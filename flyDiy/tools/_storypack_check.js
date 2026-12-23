@@ -28,7 +28,7 @@ const fs = require('fs');
 const path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js'));
-let fails = 0, n = 0;
+let fails = 0, n = 0, parked = 0;
 const ok = (c, msg, extra) => { n++; console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
 const J = o => JSON.stringify(o), clone = o => JSON.parse(J(o));
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'missions', 'builtin.json'), 'utf8'));
@@ -314,7 +314,11 @@ C.missionPackUse(mk({ jobs: 'none' }));
   { const used = new Set();
     for (const id of ids) for (const u of C.contractSubsOf(C.contractAuthored()[id])) for (const k of ['from', 'to', 'at']) if (u[k]) used.add(u[k]);
     const not = Object.keys(C.CONTRACT_FIELDS).filter(f => !used.has(f));
-    ok(!not.length, '13 EVERY aerodrome of the island is a place of some mission', not.join() || Object.keys(C.CONTRACT_FIELDS).length + ' aerodromes'); }
+    // PARKED, THIS ROW ALONE (the user, 20 Dec 2026, while the story is paused; on the list of checks that waited for him: "ok with your suggestions",
+    // via A0): the map grew past the pack. It still names the aerodromes without a mission; it fails nothing. When the story resumes it is an ok() again
+    ok(Object.keys(C.CONTRACT_FIELDS).length > 5 && used.size > 0, '13 the island\'s aerodromes and the pack\'s places are both read', Object.keys(C.CONTRACT_FIELDS).length + ' aerodromes, ' + used.size + ' places');
+    console.log((not.length ? '  PARKED (the user, 20 Dec, while the story is paused) ' : '  ok   [parked 20 Dec, whole again: take it off the parked list] ') + '13 EVERY aerodrome of the island is a place of some mission  (' + (not.join() || Object.keys(C.CONTRACT_FIELDS).length + ' aerodromes') + ')');
+    if (not.length) parked++; }
   // (live) every scored mission of the pack is one the runtime runs, and needs the commercial certificate
   { const AUL = C.contractAuthored(), sc = ids.filter(id => AUL[id].timers || AUL[id].stol || AUL[id].course);
     ok(sc.every(id => !C.contractRuntimeOk(AUL[id]) && C.contractCertNeed(AUL[id]) === 'comm'), '13 every scored mission (a lap, a STOL line, a course) is one the runtime runs', sc.length + ' scored, ' + sc.filter(id => AUL[id].repeat).length + ' of them repeat'); }
@@ -423,7 +427,13 @@ C.missionPackUse(mk({ jobs: 'none' }));
 // ---- 18 THE MISSION EDITOR HAS A WAY IN, A WAY BACK AND A WAY TO TRY (the user 22 Nov: "there should be an in-game path") ----
 function editorRows() {
   const WEL = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'welcome.js'), 'utf8'), ED = fs.readFileSync(path.join(T, 'mission_editor.html'), 'utf8'), APP = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
-  ok(/row\('missions', '[^']+', 'Mission editor', '[^']+', '',\s+\(\) => \{ try \{ location\.href = 'tools\/mission_editor\.html'; \}/.test(WEL), '18 the start menu has a "Mission editor" row that opens the editor (a light page: the game is left, not loaded)');
+  // RE-PINNED 22 Dec (LAB-MENU; the user: "Put the mission editor under the dev tab in the menu options for now pls"): the start
+  // menu's row left by ruling (the menu is Lab / Sandbox / Story / Settings); the way in is kept, twice - the menu's Settings
+  // carries a developer line, and the options' DEV tab (the editors' section) a button - both opening the same light page
+  ok(!/row\('missions'/.test(WEL) && /me\.onclick = \(\) => \{ try \{ location\.href = 'tools\/mission_editor\.html'; \} catch \(e\) \{\} \};/.test(WEL) && /dataset\.act = 'missions'/.test(WEL),
+    '18 the menu\'s Settings has a "Mission editor" developer line that opens the editor (a light page: the game is left, not loaded); no start-menu row any more');
+  ok(/b\.dataset\.dev = 'missions'; b\.textContent = 'open the mission editor';/.test(APP) && /try \{ location\.href = 'tools\/mission_editor\.html'; \} catch \(e\) \{\} \};\n        body\.appendChild\(b\); \}/.test(APP),
+    '18 ...and the options\' DEV tab (the editors\' section) has an "open the mission editor" button, the work saved first');
   ok(/<a class="btn ghost" id="bGame" href="\.\.\/index\.html"/.test(ED), '18 the editor has a way back to the game');
   ok(/\$\('bStory'\)\.onclick = \(\) => fetch\('\.\.\/src\/missions\/story\.json'\)/.test(ED), '18 ...opens the story pack with one button');
   ok(/window\.open\('\.\.\/index\.html\?career=1&pack=draft', '_blank'\)/.test(ED), '18 ...and tries the pack being written in the game, on the TEST career (never a player\'s own)');
@@ -451,6 +461,7 @@ C.missionPackUse(B);
 ok(C.missionPackRules() === null && J(walk('jolene', 8)) === J(before), '7 the built-in pack back in use: today\'s board again (the rules are the pack\'s, not a switch left on)');
 
 console.log(n + ' checks, ' + fails + ' failed');
+if (parked) console.log('PARKED ROWS: ' + parked + ' (the user, 20 Dec 2026)');
 console.log('GATE STORYPACK: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
 }

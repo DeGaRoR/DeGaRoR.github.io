@@ -36,6 +36,13 @@
 //   broken document is skipped, never a crash. THE CAREER CHOSEN IS window.FLYDIY_CAREER_ID (+ FLYDIY_CAREER_NAME for a
 //   new one), written here alone before app.js runs, like FLYDIY_MODE.
 //
+// - LAB-MENU (A0 22 Dec; the user: "have the lab under the main menu ... All devices launch the menu, we can select lab, sandbox
+//   or story. Remove the rest"): the menu is Lab (the phone profile on any device: the garage and the test field), Sandbox,
+//   Story (its own screen: Continue, New career, New career with no tutorial, Careers...) and Settings (the graphics card, and
+//   a developer line: the Mission editor). Every device sees it, the phone too; below the full game's minimum (or on the 0
+//   rung) Story and Sandbox are greyed - still buttons, a warning card first -, on the 1 Laptop rung a warning line. The
+//   one-time offer card is gone (the menu is the choice). THE LAB'S OWN ADDRESS, lab/index.html (build.js: the shipped page
+//   under <base href="../">, window.FLYDIY_LAB_SITE set): the Lab at once, no card and no menu, its own manifest and worker.
 // The pick reaches the graphics menu as WELCOME.pick: gfx_settings.js takes it the way it takes ?gfx= (the preset's
 // options, saved), so a later choice in the menu still wins. GATE GFX tests the pure half (gpuClass, memClass, mobile,
 // decide) in a vm with stubbed navigators.
@@ -60,6 +67,10 @@
   // THE RIGS (gfx_settings.js G528, the same test): a headless or driven browser measures a fixed frame and sees no screen
   const isRig = nav => !!(nav && (nav.webdriver || /HeadlessChrome/.test(nav.userAgent || '')));
   const force = (k, q) => new RegExp('[?&]' + k + '=1').test(q);
+  // WS-455: THE FULL GAME'S MINIMUM (the user 21 Dec: "min ~1060"; A0 22 Dec: "HD 620-class / 2 cores") - an integrated or a
+  // phone graphics part (the GPU table's 'laptop' class), or two threads or fewer. The answer says why, for the card
+  const EXP_KEY = 'flydiy.experience';   // (profile.js EXP_KEY: the same key, read here before the profile is asked)
+  const belowMin = (env, g) => g && g.cls === 'laptop' ? (g.why || 'integrated graphics') : env && env.threads > 0 && env.threads <= 2 ? env.threads + ' processor threads' : '';
 
   // ---- THE GPU TABLE: the card's name -> its class --------------------------------------------------------------
   // The browser's name for a card is ANGLE's on Windows ("ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206)
@@ -200,16 +211,28 @@
     if (isLocal(host) && !force('welcome', q) && !force('devgate', q)) { out.why = 'localhost (a rig or a dev server)'; return out; }
     if (/[?&]gfx=[a-z]/.test(q) && !force('welcome', q) && !force('devgate', q)) { out.why = '?gfx= chose the preset'; return out; }
     let rec = null; try { rec = JSON.parse(read(store, KEY) || 'null'); } catch (e) {}
+    // WS-455 (the user 22 Dec): THE EXPERIENCE - the player's own choice (profile.js flydiy.experience) is kept; a phone or a
+    // tablet stays the phone profile unless the player chose the full game. LAB-MENU (the user, the same night: "All devices
+    // launch the menu, we can select lab, sandbox or story"): the one-time offer card is gone - the menu IS the choice -, and
+    // a machine BELOW THE FULL GAME'S MINIMUM (out.below) greys the menu's Story and Sandbox (still clickable, a warning first)
+    const exp = read(store, EXP_KEY), bw = belowMin(env, g);
+    if (bw) out.below = bw;
+    // THE LAB'S OWN ADDRESS (lab/index.html sets FLYDIY_LAB_SITE): the Lab at once - no graphics card, no menu (the device gate only)
+    if (W.FLYDIY_LAB_SITE) {
+      if (!env.webgl2 && !(rec && rec.tried)) { out.screen = 'gate'; out.why = 'no WebGL2'; return out; }
+      out.profile = 'phone'; out.why = 'the Lab\'s own address'; return out;
+    }
     // PHONE-NO-GATE (the user 3 Nov): a phone or a tablet with WebGL2 is the phone profile at once - no card, whatever an
     // older visit chose there ("try anyway" or "Build on this phone"); ?profile=desktop (profile.js) keeps the trunk
     if (out.mobile && env.webgl2 && !force('devgate', q)) {
-      if (!/[?&]profile=desktop(&|$)/.test(q || '')) out.profile = 'phone';
+      if (!/[?&]profile=desktop(&|$)/.test(q || '') && exp !== 'desktop') out.profile = 'phone';   // (WS-455: the player's full game kept)
       out.why = 'a phone or tablet (' + out.mobile + '): the phone garage'; return out;
     }
     if (force('devgate', q) || (!env.webgl2 && !(rec && rec.tried))) {
       out.screen = 'gate'; out.why = !env.webgl2 ? 'no WebGL2' : '?devgate=1'; return out;
     }
     if (force('welcome', q)) { out.screen = 'welcome'; out.why = '?welcome=1'; return out; }
+    if (rec && rec.exp === 'phone' && exp === 'desktop' && env.webgl2) { out.screen = 'welcome'; out.why = 'the full game, chosen after the light experience: its graphics asked once'; return out; }   // WS-455
     if (rec && rec.gpu === gpuName) { out.why = 'this card was seen (' + rec.preset + ')'; return out; }
     if (!rec && read(store, 'flydiy.gfx')) { out.why = 'a choice saved in the menu'; out.adopt = true; return out; }
     out.screen = 'welcome'; out.why = rec ? 'a new graphics card' : 'the first visit';
@@ -245,6 +268,7 @@
   color:#1a1815; background:#e6a15a; border:1px solid #e6a15a; }
 #welcome .wlink { background:none; border:0; padding:0; color:#a59d8f; text-decoration:underline; cursor:pointer; font:inherit; font-size:13px; }
 #welcome .wnote { margin-top:12px; color:#7d766a; font-size:12px; }
+#welcome .wdev { margin-top:14px; } #welcome .wdev small { color:#7d766a; font-size:12px; font-weight:400; }
 #welcome .wbuild { margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,.08); color:#7d766a; font-size:11px; letter-spacing:.04em; }
 #welcome p { margin:8px 0; color:#d8d1c4; }
 #welcome button { transition:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
@@ -266,6 +290,10 @@
   border:1px solid var(--ed-btn-bd); font:500 15px/1.25 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; font-style:normal;
   letter-spacing:normal; text-transform:none; }   /* the page's buttons are small capitals (style.css): a menu row is a sentence */
 #welcome .wmode:hover:not([disabled]) { background:var(--ed-acc-soft); }
+/* LAB-MENU (the user 22 Dec): below the full game's minimum Story and Sandbox are greyed - still a button, a warning first */
+#welcome .wmode.wdim { opacity:.5; }
+#welcome .wwarn { margin:10px 0 2px; padding:8px 12px; border-radius:8px; border:1px solid rgba(230,161,90,.45); color:#e9d9c2;
+  background:rgba(230,161,90,.08); font:400 12.5px/1.4 'IBM Plex Sans', sans-serif; }
 #welcome .wmode:active { transform:none; }
 #welcome .wmode .wico { font-size:17px; line-height:1; text-align:center; color:var(--ed-dim); }
 #welcome .wmode small { display:block; margin-top:2px; font:400 12px/1.35 'IBM Plex Sans', sans-serif; color:var(--ed-dim); }
@@ -354,6 +382,7 @@
     card.appendChild(el('h1', null, opt && opt.recheck ? 'Your computer, checked again' : opt && opt.back ? 'Settings' : 'Welcome'));
     facts(card, env, d);
     let pick = opt && opt.start && ORDER.indexOf(opt.start) >= 0 ? opt.start : d.suggest;
+    if (pick === 'laptop' && !(opt && opt.start) && !(W.PROFILE && W.PROFILE.name === 'phone')) pick = 'potato';   // WS-455: the full game's lightest rung is 1 Laptop
     const sug = el('div', 'wsug');
     const sugT = el('div'); sug.appendChild(sugT);
     const sugW = el('small'); sug.appendChild(sugW);
@@ -371,6 +400,7 @@
       play.textContent = (opt && (opt.next || opt.back) ? 'Use ' : 'Play on ') + LABEL[pick];
     };
     for (const p of ORDER) {
+      if (p === 'laptop' && pick !== 'laptop' && !(W.PROFILE && W.PROFILE.name === 'phone')) continue;   // WS-455: the phone rung is the experience's, not the full game's list
       const b = el('button', 'pill', LABEL[p]); b.type = 'button'; b.dataset.p = p; b.title = WHY[p];
       b.onclick = () => { pick = p; paint(); };
       pills.appendChild(b);
@@ -384,6 +414,16 @@
     // G2210: the menu's Settings can be left as it was (resolves null: nothing chosen)
     if (opt && opt.back) { const back = el('button', 'wlink', 'back'); back.type = 'button'; back.onclick = () => { o.remove(); res(null); }; foot.appendChild(back); }
     card.appendChild(foot);
+    // LAB-MENU (the user 22 Dec: "Put the mission editor under the dev tab in the menu options for now"): the menu's Settings
+    // carries the developer's line - the Mission editor, a light page of its own (the game is left, not loaded), as its old
+    // menu row did; in a flight it is the options' DEV tab (app.js, the editors' section)
+    if (opt && opt.back) {
+      const dev = el('div', 'wdev'); dev.appendChild(el('div', 'wsec', 'Developer'));
+      const me = el('button', 'wlink', 'Mission editor'); me.type = 'button'; me.dataset.act = 'missions';
+      me.onclick = () => { try { location.href = 'tools/mission_editor.html'; } catch (e) {} };
+      dev.appendChild(me); dev.appendChild(el('small', null, ' write the game: contracts, projects, club events - then try them'));
+      card.appendChild(dev);
+    }
     card.appendChild(el('div', 'wnote', 'Asked once for this graphics card. Every option can be changed later in GRAPHICS, where "re-check my computer" asks again.'));
     stampFoot(card);
     play.onclick = () => { o.remove(); res(pick); };
@@ -495,6 +535,7 @@
   // (query, navigator, host) -> { mode: a MODES entry, or null for the menu; why; asked: what ?mode= said }. Pure, GATE GFX
   const decideMode = (q, nav, host) => {
     const m = /[?&]mode=([a-z]+)/.exec(q || ''), asked = m ? m[1] : null;
+    if (W.FLYDIY_LAB_SITE) return { mode: 'garage', why: 'the Lab\'s own address (lab/)', asked, lab: true };
     // G2320 (CAREER-WIRE): ?career=1 is THE DEV CAREER (app.js: flydiy.career.dev) - the career mode for the page's
     // game code, on any host and on the rigs. (G2740: the menu's career - New career / Continue - is flydiy.career.main)
     if (/[?&]career=1(&|$)/.test(q || '')) return { mode: 'career', why: '?career=1: the dev career', asked, dev: true };
@@ -564,7 +605,61 @@
     foot.appendChild(back); card.appendChild(foot);
     stampFoot(card);
   });
-  // THE MENU: resolves with the mode chosen. Settings opens the graphics card in place and comes back here
+  // THE MENU: resolves with the mode chosen. Settings opens the graphics card in place and comes back here.
+  // LAB-MENU (the user, 22 Dec ~02:10: "have the lab under the main menu ... All devices launch the menu, we can select lab,
+  // sandbox or story. Remove the rest. Story would then show a list of saves or a new carreer, so we keep the menu clean.
+  // Anyone can access anything (for now) ... If minimal settings have been selected, buttons career and sandbox are greyed
+  // out. You can still click them, but there is a warning message before. Under the laptop settings, there is a warning, but
+  // the buttons aren't greyed out"; then "keep the options under the main menu pls"; the Mission editor "under the dev tab in
+  // the menu options"). Four rows: the Lab (the phone profile, any device), Sandbox, Story (the careers, a screen of its own),
+  // Settings. Garage only went (the Lab is it); the Mission editor is in Settings' developer line and the options' DEV tab.
+  // The names are profile.js's (EXP), never spelt here (GATE EXPERIENCE 2c)
+  const NAMES = () => (W.PROFILE && W.PROFILE.EXP) || { phone: 'the light experience', desktop: 'the full game' };
+  // the row maker, shared by the menu and the Story screen (one look, one data-mode per row: the gates press them by it)
+  const rowMaker = (list, BETA) => (k, ico, label, sub, tag, on) => {
+    if (BETA && k !== 'sandbox' && k !== 'settings') return el('button', 'wmode');
+    const b = el('button', 'wmode'); b.type = 'button'; b.dataset.mode = k; b.setAttribute('role', 'menuitem');
+    b.appendChild(el('span', 'wico', ico));
+    const t = el('span', null, label); if (sub) t.appendChild(el('small', null, sub)); b.appendChild(t);
+    b.appendChild(tag ? el('span', 'wtag', tag) : el('span'));
+    if (on) b.onclick = on; else { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+    list.appendChild(b);
+    return b;
+  };
+  // how far below the full game this machine (or its chosen rung) stands: 'below' (greyed, a warning card first: under the
+  // minimum - an integrated or phone graphics part, 2 threads, a phone - or the 0 rung chosen), 'light' (a warning line: the
+  // 1 Laptop class or rung), '' (nothing said). why: the reason, in the player's words
+  const fullFit = (d, pre) => {
+    if (d && (d.below || d.mobile)) return { level: 'below', why: d.below || d.mobile };
+    if (pre === 'laptop') return { level: 'below', why: 'the graphics are set to ' + (LABEL.laptop || 'the lightest rung') };
+    if (pre === 'potato' || (d && d.suggest === 'potato')) return { level: 'light', why: pre === 'potato' ? 'the graphics are set to ' + LABEL.potato : 'a light graphics card' };
+    return { level: '', why: '' };
+  };
+  // THE WARNING CARD (a greyed row pressed): resolves true (go on) or false (back to the menu)
+  const showWarn = (what, fit) => new Promise(res => {
+    const N = NAMES();
+    const { o, card } = open();
+    card.classList.add('wmenu');
+    card.appendChild(el('h1', null, what + ' needs more than this computer has'));
+    card.appendChild(el('p', null, 'This computer is below ' + N.desktop + '\'s minimum (' + fit.why + '). The island can take many minutes to load and fly slowly here; ' +
+      N.phone + ' is made for it: the garage and the test field, in seconds.'));
+    const foot = el('div', 'wfoot');
+    const go = el('button', 'wplay', 'Open ' + what + ' anyway'); go.type = 'button'; go.dataset.act = 'proceed';
+    const back = el('button', 'wlink', 'back'); back.type = 'button'; back.dataset.act = 'back';
+    go.onclick = () => { o.remove(); res(true); };
+    back.onclick = () => { o.remove(); res(false); };
+    foot.appendChild(go); foot.appendChild(back); card.appendChild(foot);
+    stampFoot(card);
+    try { back.focus(); } catch (e) {}
+  });
+  // the experience a row leads to: the Lab = the phone profile, Sandbox / Story = the trunk; remembered (profile.js
+  // flydiy.experience: the GRAPHICS switch and the next boot's profile follow it); switched here, before the island loader
+  // reads anything (the offer card did the same, G2100's device gate before it)
+  const takeExp = x => {
+    const P = W.PROFILE; if (!P) return;
+    try { if (P.expSet) P.expSet(x); } catch (e) {}
+    if (P.name !== x && P.set) P.set(x, 'the player chose ' + NAMES()[x] + ' in the menu');
+  };
   const showMenu = (env, d, store) => new Promise(res => {
     const { o, card } = open();
     card.classList.add('wmenu');
@@ -575,44 +670,26 @@
     // (?beta=0 leaves it: the remembered flag cleared - a browser that opened beta.html once is the game again)
     // (the user 4 Dec, 'stuck in beta test mode': the address alone - ?beta=1 - makes the beta; the old remembered flag is cleared)
     try { localStorage.removeItem('flydiy.beta'); BETA = /[?&]beta=1(&|$)/.test(location.search || ''); } catch (e) {}
-    const row = (k, ico, label, sub, tag, on) => {
-      if (BETA && k !== 'sandbox' && k !== 'settings') return el('button', 'wmode');
-      const b = el('button', 'wmode'); b.type = 'button'; b.dataset.mode = k; b.setAttribute('role', 'menuitem');
-      b.appendChild(el('span', 'wico', ico));
-      const t = el('span', null, label); if (sub) t.appendChild(el('small', null, sub)); b.appendChild(t);
-      b.appendChild(tag ? el('span', 'wtag', tag) : el('span'));
-      if (on) b.onclick = on; else { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
-      list.appendChild(b);
-      return b;
-    };
+    const row = rowMaker(list, BETA);
     const done = m => { o.remove(); res(m); };
-    // G3360 (CAREERS): Continue = the last played (its name and a line); New career = a NEW id beside the others;
-    // Careers... = the list (shown once there is one)
-    let all = [], c = null;
-    try { all = careersList(store); c = careersLast(store); } catch (e) { all = []; c = null; }
-    const cont = c ? row('continue', '▶', 'Continue', '“' + c.name + '” · ' + c.line, '', () => { careersPick(store, c.id); careerChoose(c.id); done('career'); }) : null;
-    row('career', '✚', 'New career', all.length ? 'a new career beside your ' + (all.length === 1 ? 'other one' : all.length + ' others') : 'contracts, money, your own fleet', READY.career ? '' : 'coming',
-      READY.career ? () => { const n = careersNew(store, Date.now()); careerChoose(n.id, n.name); done('career'); } : null);
-    // TUTORIAL-LOCK (the user 13 Nov: "skip tutorial = a choice at the start, later a menu item"): a new career that starts
-    // where the tutorial ends - the one checkpoint (79_story.js storySkip): Rufus, the cabin and the WWII field, day 3
-    if (READY.career) row('careerSkip', '⏭', 'New career, no tutorial', 'start where the tutorial ends: your ultralight, the cabin and the field, day 3', '',
-      () => { const n = careersNew(store, Date.now()); careerChoose(n.id, n.name); W.FLYDIY_CAREER_SKIP = true; done('career'); });
-    if (all.length) row('careers', '☰', 'Careers…', all.length + (all.length === 1 ? ' career' : ' careers') + ': continue, rename or delete', '', () => {
+    const N = NAMES(), XW = (W.PROFILE && W.PROFILE.EXP_WHY) || {};
+    const pre = presetNow(store, search(), API.pick), fit = fullFit(d, pre);
+    // a greyed row: still a button, the warning card first (back = this menu again)
+    const full = (what, then) => () => {
+      if (fit.level !== 'below') { then(); return; }
       o.remove();
-      showCareers(store).then(m => (m ? res(m) : showMenu(env, d, store).then(res)));
-    });
-    const go = row('sandbox', '◇', 'Sandbox', 'everything free: the garage, the island, every aeroplane', '', () => done('sandbox'));
+      showWarn(what, fit).then(go => (go ? then() : showMenu(env, d, store).then(res)));
+    };
+    const lab = row('lab', '⚒', N.phone, (XW.phone || 'build your planes and test-fly them') + ' - the builder\'s minimum, any computer or phone', '',
+      () => { takeExp('phone'); done('garage'); });
+    const go = row('sandbox', '◇', 'Sandbox', 'everything free: the garage, the island, every aeroplane', '', full('Sandbox', () => { takeExp('desktop'); done('sandbox'); }));
     go.classList.add('wgo');
-    row('garage', '✎', 'Garage only', READY.garage ? 'build without loading the island' : 'build without loading the island: not built yet', READY.garage ? '' : 'coming',
-      READY.garage ? () => done('garage') : null);
-    // (THE DRAFTING TABLE moved, the user 22 Nov: "the start reference plane should actually not be its own option in the start
-    // menu" - it is the garage's plane shelf's "new from ref", garage.js gNewRef)
-    // THE MISSION EDITOR (STORY-REVAMP, the user 22 Nov: "I think there should be an in-game path for having it ... a start
-    // menu option even"): a light page of its own (tools/mission_editor.html), so the game is left, not loaded; its
-    // "← The game" brings back here, its "Try it in the game" opens a test career on the pack being written
-    row('missions', '✍', 'Mission editor', 'write the game: contracts, projects, club events - then try them', '',
-      () => { try { location.href = 'tools/mission_editor.html'; } catch (e) {} });
-    const pre = presetNow(store, search(), API.pick);
+    const story = row('story', '▶', 'Story', 'your careers, or a new one: contracts, money, your own fleet', READY.career ? '' : 'coming',
+      READY.career ? full('Story', () => {
+        o.remove();
+        showStory(store).then(m => { if (m) { takeExp('desktop'); res(m); } else showMenu(env, d, store).then(res); });
+      }) : null);
+    if (fit.level === 'below') { go.classList.add('wdim'); story.classList.add('wdim'); }
     row('settings', '⚙', 'Settings', 'graphics: ' + (LABEL[pre] || pre || 'not chosen yet'), '', () => {
       o.remove();
       const saved = presetNow(store, '', null);
@@ -624,12 +701,46 @@
       });
     });
     card.appendChild(list);
+    if (fit.level && !BETA) card.appendChild(el('div', 'wwarn', fit.level === 'below'
+      ? 'Below ' + N.desktop + '\'s minimum here (' + fit.why + '): ' + N.phone + ' is the one made for this computer. Story and Sandbox still open, after a warning.'
+      : 'A light computer for ' + N.desktop + ' (' + fit.why + '): the island loads slowly and flies on the lightest pictures. ' + N.phone + ' is quick here.'));
     // AUDIO-ROBUST 5 (the user 22 Nov): the music, on by default from the menu on - its switch and what plays (a station,
     // Random, Radio Jolene, or one song): audio/menu_music.js, in the BOOT slot ahead of this file
     try { if (W.MENU_MUSIC && W.MENU_MUSIC.mount) W.MENU_MUSIC.mount(card); } catch (e) {}
     card.appendChild(el('div', 'wnote', 'Shown at every start. The sandbox is the game as it has always been.'));
     stampFoot(card);
-    try { (cont || go).focus(); } catch (e) {}
+    try { (fit.level === 'below' ? lab : go).focus(); } catch (e) {}
+  });
+  // STORY (LAB-MENU): the careers' own screen - Continue (the last played), New career, New career without the tutorial,
+  // Careers... (the list: continue / rename / delete). Resolves 'career' (FLYDIY_CAREER_ID set) or null (back to the menu)
+  const showStory = store => new Promise(res => {
+    const { o, card } = open();
+    card.classList.add('wmenu');
+    card.appendChild(el('h1', null, 'Story'));
+    const list = el('div', 'wmodes'); list.setAttribute('role', 'menu');
+    const row = rowMaker(list, false);
+    const done = m => { o.remove(); res(m); };
+    // G3360 (CAREERS): Continue = the last played (its name and a line); New career = a NEW id beside the others;
+    // Careers... = the list (shown once there is one)
+    let all = [], c = null;
+    try { all = careersList(store); c = careersLast(store); } catch (e) { all = []; c = null; }
+    const cont = c ? row('continue', '▶', 'Continue', '“' + c.name + '” · ' + c.line, '', () => { careersPick(store, c.id); careerChoose(c.id); done('career'); }) : null;
+    const nw = row('career', '✚', 'New career', all.length ? 'a new career beside your ' + (all.length === 1 ? 'other one' : all.length + ' others') : 'contracts, money, your own fleet', '',
+      () => { const n = careersNew(store, Date.now()); careerChoose(n.id, n.name); done('career'); });
+    // TUTORIAL-LOCK (the user 13 Nov: "skip tutorial = a choice at the start, later a menu item"): a new career that starts
+    // where the tutorial ends - the one checkpoint (79_story.js storySkip): Rufus, the cabin and the WWII field, day 3
+    row('careerSkip', '⏭', 'New career, no tutorial', 'start where the tutorial ends: your ultralight, the cabin and the field, day 3', '',
+      () => { const n = careersNew(store, Date.now()); careerChoose(n.id, n.name); W.FLYDIY_CAREER_SKIP = true; done('career'); });
+    if (all.length) row('careers', '☰', 'Careers…', all.length + (all.length === 1 ? ' career' : ' careers') + ': continue, rename or delete', '', () => {
+      o.remove();
+      showCareers(store).then(m => (m ? res(m) : showStory(store).then(res)));
+    });
+    card.appendChild(list);
+    const foot = el('div', 'wfoot');
+    const back = el('button', 'wlink', 'back'); back.type = 'button'; back.onclick = () => { o.remove(); res(null); };
+    foot.appendChild(back); card.appendChild(foot);
+    stampFoot(card);
+    try { (cont || nw).focus(); } catch (e) {}
   });
 
   // ---- THE LOST CONTEXT -----------------------------------------------------------------------------------------
@@ -732,17 +843,18 @@
   // G2100: the phone garage, remembered (no screen: the profile at once, before the island loader reads the world)
   if (d.profile === 'phone' && W.PROFILE && W.PROFILE.name === 'desktop') W.PROFILE.set('phone', d.why);
   if (d.adopt) { let pr = 'menu'; try { pr = JSON.parse(W.localStorage.getItem('flydiy.gfx')).preset || pr; } catch (e) {} remember(W.localStorage, d, pr); }
-  if (d.screen === 'none' && md.mode) return;   // today's skip, byte for byte: nothing shown, nothing held
+  if (d.screen === 'none' && md.mode) return;   // today's skip, byte for byte: nothing shown, nothing held (the Lab's address too)
   const t0 = Date.now();
-  // the graphics card (or the device gate) first, as today; then the menu unless the mode is known
+  // the graphics card (or the device gate) first, as today; then the menu unless the mode is known (LAB-MENU: the one-time
+  // offer card is gone, the menu's Lab row is the choice)
   const first = d.screen === 'gate' ? showGate(API.env, d).then(p => { remember(W.localStorage, d, p, { tried: true }); return p; })
     : d.screen === 'welcome' ? showWelcome(API.env, d, md.mode ? null : { next: 'menu' }).then(p => { remember(W.localStorage, d, p); return p; })
     : Promise.resolve(null);
   W.FLYDIY_WELCOME = first
     .then(p => {
       if (p) API.pick = p;
-      // G2203 (game integration): MOBILE-GARAGE 1's phone profile is the garage-only mode - no menu on the phone
-      if (!md.mode && W.PROFILE && W.PROFILE.name === 'phone') return 'garage';
+      // LAB-MENU (the user 22 Dec: "All devices launch the menu"): the phone too - its Lab row is the phone garage (G2203's
+      // garage-only mode), Sandbox and Story the trunk
       return md.mode ? md.mode : showMenu(API.env, d, W.localStorage);
     })
     .then(m => {

@@ -874,6 +874,11 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
   padding:9px 11px; cursor:pointer;
   transition:background .12s ease, color .12s ease; }
 
+/* LAB-MENU (22 Dec): the Lab's Test flight heads the shelf, set apart from the file verbs under it */
+#edFleet #edShelf #gTestFly { margin-bottom:5px; padding-bottom:12px; color:#e8dccb;
+  border-bottom:1px solid var(--ed-hair); border-radius:0; }
+#edFleet #edShelf #gTestFly[hidden] { display:none; }
+
 #edFleet #edShelf #gImport { margin-top:5px; padding-top:12px;
   border-top:1px solid var(--ed-hair); border-radius:0; }
 

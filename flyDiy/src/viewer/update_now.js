@@ -244,7 +244,7 @@ html.updNowUp #bootPanel { bottom:84px; }
   const swOf = () => { try { return nav.serviceWorker || null; } catch (e) { return null; } };
   function checkNow() {
     const sw = swOf();
-    const reg = sw && typeof sw.getRegistration === 'function' ? sw.getRegistration().catch(() => null) : Promise.resolve(null);
+    const reg = sw && typeof sw.getRegistration === 'function' ? sw.getRegistration(loc().href).catch(() => null)   /* (LAB-MENU: the page's own address - the Lab's <base> is ../, so the default would name the game's) */ : Promise.resolve(null);
     return reg.then(r => (r && typeof r.update === 'function' ? r.update().catch(() => null) : null))
       .then(() => { try { W.sessionStorage.removeItem(DISMISS); } catch (e) {} return check(); })
       .then(b => {

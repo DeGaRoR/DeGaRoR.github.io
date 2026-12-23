@@ -616,6 +616,10 @@ function phoneFlyAskChecks() {
   if (!row || row.hidden) throw new Error('the phone garage does not show the plaque\'s Test flight (#pqFlyRow)');
   if (typeof handlers['pqFly'] !== 'function') throw new Error('#pqFly (the plaque\'s Test flight) is not wired');
   if (typeof handlers['phFlyOk'] !== 'function') throw new Error('#phFlyOk (the hand-off screen\'s OK) is not wired');
+  // LAB-MENU (the user 22 Dec: "In the lab, the test flight option should also be the first option under the plane icon"):
+  // #gTestFly is the plane's shelf's FIRST button, hidden by its markup; the Lab shows it and wires it to the same ask
+  if (!/<div id="edShelf" role="menu" hidden>\s*(<!--[\s\S]*?-->\s*)?<button id="gTestFly" type="button" hidden\b/.test(html)) throw new Error('index.html: #gTestFly (hidden) is not the plane shelf\'s first button');
+  if (!els.gTestFly || els.gTestFly.hidden || typeof handlers['gTestFly'] !== 'function') throw new Error('the Lab\'s garage does not show and wire the plane shelf\'s Test flight (#gTestFly)');
   if (!B || typeof B.testFlight !== 'function') throw new Error('the bench api has no testFlight (the hand-off)');
   const keep = { R: W.BENCH_RUN, ss: W.sessionStorage, loc: W.location };
   const runs = [];
@@ -647,6 +651,12 @@ function phoneFlyAskChecks() {
     handlers['pqFly']();
     if (box().hidden || box().className !== 'bad' || !/bench is busy/.test(msg())) throw new Error('a busy bench is not said (' + box().className + ' "' + msg() + '")');
     console.log('a busy bench: "' + msg() + '"');
+    handlers['phFlyOk']();
+    // 3b. THE PLANE SHELF'S TEST FLIGHT (LAB-MENU) ASKS THE SAME
+    runs.length = 0; W.BENCH_RUN = Object.assign(id => { runs.push(id); return false; }, { why: 'busy' });
+    handlers['gTestFly']();
+    if (runs.join() !== 'flight' || box().hidden || box().className !== 'bad' || !/bench is busy/.test(msg())) throw new Error('the plane shelf\'s Test flight does not ask as the plaque does (ran ' + runs.join() + ', ' + box().className + ' "' + msg() + '")');
+    console.log('the plane shelf\'s Test flight (the Lab): the same ask ("' + msg() + '")');
     handlers['phFlyOk']();
     // 4. THE MENU'S LINE ASKS THE SAME (the hand-off screen, then the bench's row)
     runs.length = 0; W.BENCH_RUN = Object.assign(id => { runs.push(id); return false; }, { why: 'off' });
@@ -816,6 +826,11 @@ try {
   if (sandbox.window.FLYDIY_ECON !== undefined || els.ecWallet || els.ecSum) throw new Error('the sandbox booted with the wallet (FLYDIY_ECON / #ecWallet) without ?career=1');
   console.log('the sandbox without the flag: no FLYDIY_ECON, no wallet line');
   if (PHONE) { phoneChecks(); storageChecks(); console.log('GATE UISMOKE-PHONE: PASS'); process.exit(0); }
+  // LAB-MENU: the full game's plane shelf keeps its verbs - no Test flight there (the Lab's alone)
+  //   (the shim's elements start shown: what holds is the markup's hidden and that nothing here wires or unhides it)
+  if (!PHONEFLY && (!/<button id="gTestFly" type="button" hidden\b/.test(html) || typeof handlers['gTestFly'] === 'function'))
+    throw new Error('the full game wires the Lab\'s plane-shelf Test flight (#gTestFly), or its markup is not hidden');
+  if (!PHONEFLY) console.log('the full game\'s plane shelf: no Test flight (hidden by its markup, never wired: the Lab\'s alone)');
   if (PHONEFLY) { phoneFlyChecks(); console.log('GATE UISMOKE-PHONEFLY: PASS'); process.exit(0); }
   // ---- G1065 (POLISH-1): THE FLY BUTTON DRAWS THE EYE ONCE THE SETUP IS TOUCHED ----
   // The user: "when the player changes any option on the roll-out setup screen during the load, the Fly button must draw
