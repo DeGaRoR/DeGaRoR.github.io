@@ -200,6 +200,7 @@ async function pageRun(query, preset) {
     const L = L1(), sc = L && L.scenes ? L.scenes() : null;
     const keys = R().info.programs.map(p => p.cacheKey);
     const out = { where, programs: keys.length, twins: twins(keys), lightOne: L ? L.on : null, state: L ? L.state() : null };
+    out.layouts = {}; for (const k of keys) { const f = lightFields(k); if (f) out.layouts[f] = (out.layouts[f] || 0) + 1; }   // (which light layouts the programs were linked under)
     if (sc) { out.shed = lightFields(probe(sc.garage)); out.world = lightFields(probe(sc.world)); out.pads = { shed: 0, world: 0 };
       sc.garage.traverse(o => { if (/^lightOne:/.test(o.name || '')) out.pads.shed++; }); sc.world.traverse(o => { if (/^lightOne:/.test(o.name || '')) out.pads.world++; }); }
     return out;
