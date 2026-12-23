@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROFILE,DESTTO,FINALCLEAR,ROUTE,VEHICLE,DRIVE-TRIP
+start 2026-12-23T10:31:29Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/10 jobs done · running FINALCLEAR 30 s, DESTTO/0 30 s
+[run_gates] 1/10 jobs done · running DESTTO/0 60 s, DESTTO/1 7 s
+[run_gates] 1/10 jobs done · running DESTTO/0 90 s, DESTTO/1 38 s
+[run_gates] 1/10 jobs done · running DESTTO/0 120 s, DESTTO/1 68 s
+[run_gates] 1/10 jobs done · running DESTTO/0 150 s, DESTTO/1 98 s
+[run_gates] 1/10 jobs done · running DESTTO/0 180 s, DESTTO/1 128 s
+[run_gates] 1/10 jobs done · running DESTTO/0 210 s, DESTTO/1 158 s
+[run_gates] 1/10 jobs done · running DESTTO/0 240 s, DESTTO/1 188 s
+[run_gates] 1/10 jobs done · running DESTTO/0 270 s, DESTTO/1 218 s
+[run_gates] 1/10 jobs done · running DESTTO/0 300 s, DESTTO/1 248 s
+[run_gates] 1/10 jobs done · running DESTTO/0 330 s, DESTTO/1 278 s
+[run_gates] 1/10 jobs done · running DESTTO/0 360 s, DESTTO/1 308 s
+[run_gates] 1/10 jobs done · running DESTTO/0 390 s, DESTTO/1 338 s
+[run_gates] 2/10 jobs done · running DESTTO/1 368 s, DESTTO/2 13 s
+[run_gates] 2/10 jobs done · running DESTTO/1 398 s, DESTTO/2 43 s
+[run_gates] 2/10 jobs done · running DESTTO/1 428 s, DESTTO/2 73 s
+[run_gates] 2/10 jobs done · running DESTTO/1 458 s, DESTTO/2 103 s
+[run_gates] 2/10 jobs done · running DESTTO/1 488 s, DESTTO/2 133 s
+[run_gates] 2/10 jobs done · running DESTTO/1 518 s, DESTTO/2 163 s

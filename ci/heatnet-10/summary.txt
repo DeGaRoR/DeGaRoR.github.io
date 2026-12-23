@@ -223,12 +223,12 @@ FLIGHTQ          line14  FAIL
     row:   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
 SAILPLANE        line14  PASS
     GATE SAILPLANE: PASS
-PROFILE          line15  PENDING
-DESTTO           line15  PENDING
-FINALCLEAR       line15  PENDING
-ROUTE            line15  PENDING
-VEHICLE          line15  PENDING
-DRIVE-TRIP       line15  PENDING
+PROFILE          line15  PENDING (line running)
+DESTTO           line15  PENDING (line running)
+FINALCLEAR       line15  PENDING (line running)
+ROUTE            line15  PENDING (line running)
+VEHICLE          line15  PENDING (line running)
+DRIVE-TRIP       line15  PENDING (line running)
 TOW              line16  PENDING
 TRAILER          line16  PENDING
 STABILATOR       line16  PENDING
