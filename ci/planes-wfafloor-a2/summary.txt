@@ -1,4 +1,5 @@
 DONE planes-wfafloor-a2 (a2 = claude/planes-wfafloor-2 7b9d50ea99c93669a5ed50ca86fc33934775fbbf, m2 = master 30bc6dbc9c454b9a806e1f44de43fb22984d394e; each a fresh worktree, built locally, never committed)
+VERDICTS: WINGFLEX a2 FAIL (1) / m2 FAIL (3): the one a2 red (arch chinook 1 g - park 1.12 % [NEW]) is red on m2 too, word for word; a2 clears m2's arch skymaster (linearity 4.13, WORSE than 2.827) and arch pushPull (linearity 4.39, NEW). WINGSTRUCT, FLEX (3 shards), GEN (4 shards), COMMITHYGIENE PASS on both. 7 card lines differ (Cessna floats, arch motorglider, etrainer, ls4, skymaster, pushPull, beaver). a2 SELFTEST: both ok.
   a2: HEAD checked 7b9d50ea99c93669a5ed50ca86fc33934775fbbf 2026-1 | build exit 0 10:51:44Z;wingflex exit 1 10:56:56Z;gates exit 1 11:10:16Z;
   m2: HEAD checked 30bc6dbc9c454b9a806e1f44de43fb22984d394e 2026-1 | build exit 0 10:51:44Z;wingflex exit 1 10:56:50Z;gates exit 1 11:10:06Z;
 
