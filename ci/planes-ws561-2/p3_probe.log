@@ -1,0 +1,16 @@
+CARD rows: wgDx 0.3 hangAt 0.8 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+DEF mass 193.21 kg  xCG 0.841 yCG 0.285
+LOW node 100 TW       x -0.175 y -0.808 z 0.000
+LOW node 98 AXLEC    x 1.164 y -0.680 z 0.000
+LOW node 99 TOWH     x 0.914 y -0.040 z 0.000
+LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+LOW node 101 VSNL     x -0.060 y 0.000 z -0.331
+LOW node 102 VSNR     x -0.060 y 0.000 z 0.331
+LOW node 12 S3BL     x 1.942 y 0.035 z -0.295
+GEN xLEmac 0.1763 cBar 0.9128050176345255
+SHAKEDOWN error Cannot read properties of undefined (reading 'gen')

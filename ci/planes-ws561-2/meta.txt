@@ -1,0 +1,5 @@
+job: planes-ws561-2 (* Planes, scratch probe, never lands)
+points: p0:01236b0a3bce7a2bba3439556701ce90e05a977a p1:74c3a1fa3025c485ba76c2380ee5103e65efa51a p2:628b13aad591db88d1d8a10184a020d4ff0a0484 p3:048b94e8ea0c7349b556266fc92e950c9fb21019 p4:a813c6357477edd5c07838405346a5e4f654563b
+probe: git show 8bcb9150c57a53d162d9f3db78f71a7a01c23510:flyDiy/tools/_scratch_archcg.js > flyDiy/tools/_scratch_archcg.js (never committed)
+each, from flyDiy/: node tools/build.js; node tools/_scratch_archcg.js; node tools/_arch_check.js --only=archaeopteryx
+utc start 2026-12-23T18:33:23Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)
