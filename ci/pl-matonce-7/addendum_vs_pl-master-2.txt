@@ -1,0 +1,16 @@
+pl-matonce-7 vs control pl-master-2, row by row (FAIL rows compared with every number masked to #); both alone on this box, --jobs=1
+
+GATE           | card pl-matonce-7          | control pl-master-2
+MATONCE        | PASS                       | (not in control: new on the card)
+BOOT           | PASS                       | PASS
+UISMOKE        | PASS                       | PASS
+WATER          | PASS                       | PASS
+LIGHT          | PASS                       | PASS
+GARAGEFIRST    | PASS                       | PASS
+COMMITHYGIENE  | PASS                       | PASS
+
+== FAIL rows on the card only ==
+== FAIL rows on the control only ==
+== FAIL rows on both: 0 ==
+
+card-only FAIL rows: 0
