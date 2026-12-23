@@ -1,0 +1,101 @@
+== run_gates summary lines ==
+card:   TOUR      FAIL  3600.2 s  [4 shards]
+master: TOUR      FAIL  3600.2 s  [4 shards]
+card:   ALTIPORT  FAIL  1831.2 s  [4 shards]
+master: ALTIPORT  FAIL  1590.6 s  [4 shards]
+card:   UNIFY     FAIL  1775.7 s  [4 shards]
+master: UNIFY     FAIL  2398.5 s  [4 shards]
+card:   CESSNAVREF PASS  1100.0 s  [2 shards]
+master: CESSNAVREF PASS  1613.7 s  [2 shards]
+card:   DMGCERTCOST FAIL   726.4 s
+master: DMGCERTCOST FAIL   522.3 s
+card:   COMMITHYGIENE PASS     1.9 s
+master: COMMITHYGIENE PASS     1.1 s
+card:   JOINPARITY FAIL   340.1 s
+master: JOINPARITY FAIL   242.6 s
+card:   SIMWORKER PASS   175.8 s
+master: SIMWORKER PASS   111.7 s
+card:   APSMOOTH  FAIL  1800.0 s
+master: APSMOOTH  FAIL  1800.0 s
+card:   BUILT     PASS     4.4 s
+master: BUILT     PASS     3.9 s
+
+== each gate's own GATE lines ==
+[TOUR]
+  card: GATE TOUR: FAIL (4)
+  card: GATE TOUR: FAIL (1)
+  card: GATE TOUR: PASS
+  master: GATE TOUR: FAIL (4)
+  master: GATE TOUR: FAIL (1)
+  master: GATE TOUR: PASS
+[ALTIPORT]
+  card: GATE ALTIPORT: FAIL (2)
+  card: GATE ALTIPORT: FAIL (2)
+  card: GATE ALTIPORT: FAIL (4)
+  card: GATE ALTIPORT: PASS
+  master: GATE ALTIPORT: FAIL (2)
+  master: GATE ALTIPORT: FAIL (2)
+  master: GATE ALTIPORT: FAIL (4)
+  master: GATE ALTIPORT: PASS
+[UNIFY]
+  card: GATE UNIFY: FAIL
+  card: GATE UNIFY: FAIL
+  card: GATE UNIFY: FAIL
+  card: GATE UNIFY: FAIL
+  master: GATE UNIFY: FAIL
+  master: GATE UNIFY: FAIL
+  master: GATE UNIFY: FAIL
+  master: GATE UNIFY: FAIL
+[CESSNAVREF]
+  card: GATE CESSNAVREF: PASS
+  card: GATE CESSNAVREF: PASS
+  master: GATE CESSNAVREF: PASS
+  master: GATE CESSNAVREF: PASS
+[DMGCERTCOST]
+  card: GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+  card: GATE DMGCERTCOST: FAIL
+  master: GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+  master: GATE DMGCERTCOST: FAIL
+[COMMITHYGIENE]
+  card: GATE COMMITHYGIENE: PASS
+  master: GATE COMMITHYGIENE: PASS
+[JOINPARITY]
+  card: GATE JOINPARITY: 3 FAIL
+  master: GATE JOINPARITY: 3 FAIL
+[SIMWORKER]
+  card: GATE SIMWORKER: PASS
+  master: GATE SIMWORKER: PASS
+[APSMOOTH]
+  card: (no GATE line)
+  master: (no GATE line)
+[BUILT]
+  card: GATE BUILT: PASS
+  master: GATE BUILT: PASS
+
+== red rows that differ ==
+[TOUR] none (121 red rows identical on both sides)
+[ALTIPORT] 8 red rows identical on both sides
+  red on both, numbers differ - card:   6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.75 m/s, 13.8 m/s, run 43 m, off -0.4 m | fuel 25.8 L | FAULTS yield (194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (1100 s)
+  red on both, numbers differ - card:   the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (1696 s)
+  red on both, numbers differ - master: 6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.75 m/s, 13.8 m/s, run 43 m, off -0.4 m | fuel 25.8 L | FAULTS yield (194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (1002 s)
+  red on both, numbers differ - master: the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (1229 s)
+[UNIFY] none (5 red rows identical on both sides)
+[CESSNAVREF] none (0 red rows identical on both sides)
+[DMGCERTCOST] 0 red rows identical on both sides
+  card only:   FAIL 1. 22.4 s in node (ceiling 18 s; the uncut 32.4 s; the target ~5 s: 17.4 s over) - static 3.5, settle 2.2, drop 0.9, dropLevel 0.5, dropOne 0.4, drop473 0.4, taxiRough 9.1, ground 0.6, flown 1.5, flownElev 1.5, flownRud 0.8, flownElevF 1.0
+  card only:   FAIL 1. 43.7 s in node (ceiling 32 s; the uncut 66.1 s; the target ~5 s: 38.7 s over) - static 3.8, settle 5.6, drop 1.6, dropLevel 0.9, dropOne 0.9, drop473 1.5, taxiRough 19.7, ground 0.5, flown 2.4, flownElev 2.8, flownRud 1.5, flownElevF 2.4
+  red on both, numbers differ - card:   FAIL 1. 50.6 s in node (ceiling 30 s; the uncut 71.3 s; the target ~5 s: 45.6 s over) - static 3.1, settle 5.2, drop 2.4, dropNoseUp 1.9, dropOne 1.6, drop473 1.1, taxiRough 23.9, ground 0.8, flown 2.6, flownElev 3.0, flownRud 2.1, flownElevF 3.0
+  red on both, numbers differ - card:   FAIL 1. 88.6 s in node (ceiling 42 s; the uncut 133.5 s; the target ~5 s: 83.6 s over) - static 3.2, settle 13.4, drop 6.9, bow 3.7, dropStep 4.7, dropOne 5.0, dropDriftR 5.9, dropDriftL 5.0, drop473 4.7, wWeave 15.4, ground 1.6, flown 4.6, flownElev 5.7, flownRud 2.4, flownElevF 6.2
+  red on both, numbers differ - card:   FAIL 1. 52.3 s in node (ceiling 48 s; the uncut 81.9 s; the target ~5 s: 47.3 s over) - static 6.3, settle 9.3, drop 2.8, bow 2.2, dropStep 2.6, dropOne 2.9, dropDriftR 2.6, dropDriftL 2.4, drop473 2.8, wWeave 9.6, ground 0.6, flown 2.3, flownElev 2.4, flownRud 1.3, flownElevF 2.1
+  red on both, numbers differ - card:   FAIL 1. 135.8 s in node (ceiling 70 s; the uncut 215.7 s; the target ~5 s: 130.8 s over) - static 20.5, settle 18.1, drop 6.3, bow 5.9, dropStep 7.2, dropOne 6.2, dropDriftR 8.6, dropDriftL 8.4, drop473 9.3, wWeave 18.7, ground 4.6, flown 5.5, flownElev 5.8, flownRud 4.6, flownElevF 5.9
+  red on both, numbers differ - master: FAIL 1. 38.2 s in node (ceiling 30 s; the uncut 52.9 s; the target ~5 s: 33.2 s over) - static 3.9, settle 3.8, drop 1.4, dropNoseUp 1.1, dropOne 1.1, drop473 0.9, taxiRough 17.1, ground 0.6, flown 1.3, flownElev 1.8, flownRud 1.9, flownElevF 3.4
+  red on both, numbers differ - master: FAIL 1. 57.6 s in node (ceiling 42 s; the uncut 104.4 s; the target ~5 s: 52.6 s over) - static 2.2, settle 11.4, drop 4.0, bow 2.7, dropStep 5.5, dropOne 3.0, dropDriftR 3.6, dropDriftL 3.1, drop473 3.1, wWeave 8.6, ground 0.8, flown 2.4, flownElev 2.9, flownRud 1.5, flownElevF 2.7
+  red on both, numbers differ - master: FAIL 1. 95.7 s in node (ceiling 70 s; the uncut 145.3 s; the target ~5 s: 90.7 s over) - static 14.8, settle 11.4, drop 7.2, bow 3.2, dropStep 4.9, dropOne 5.2, dropDriftR 6.0, dropDriftL 5.2, drop473 4.9, wWeave 13.2, ground 4.4, flown 4.2, flownElev 4.2, flownRud 2.4, flownElevF 4.2
+[COMMITHYGIENE] none (0 red rows identical on both sides)
+[JOINPARITY] none (4 red rows identical on both sides)
+[SIMWORKER] none (0 red rows identical on both sides)
+[APSMOOTH] none (0 red rows identical on both sides)
+[BUILT] none (0 red rows identical on both sides)
+
+== REPORT rows that differ once every "<number> ms" is masked (a timing alone is not listed); full text of both ==
+[JOINPARITY] card 1 REPORT rows, master 1; equal up to timings 1

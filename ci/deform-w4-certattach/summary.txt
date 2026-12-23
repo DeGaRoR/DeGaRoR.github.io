@@ -1,4 +1,41 @@
-PARTIAL deform-w4-certattach: card 3def14c76 PASS 4 / FAIL 5 / NO VERDICT 1 (of 10); master RUNNING; tour bits identical yes; strict ok yes
+DONE deform-w4-certattach: card 4/5 vs master 4/5 (each + 1 NO VERDICT: APSMOOTH, ETIMEDOUT at 1800 s on both), card-only rows 3, tour bits identical yes, strict ok yes
+
+card 3def14c7662a2cf88b20f199f2f8915e2790c163 vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, neither rebuilt (built files as committed).
+
+1) GATES (card_run.log 04:59:16Z->08:38:19Z, master_run.log 08:38:19Z->12:26Z; alone, one after the other, env | grep FLYDIY empty on both
+   (env_gates_*.txt); node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR,ALTIPORT,CESSNAVREF,JOINPARITY,
+   UNIFY,APSMOOTH,SIMWORKER,DMGCERTCOST,COMMITHYGIENE,BUILT). Verdicts from each gate's own GATE lines:
+   gate           card                                   master
+   TOUR           FAIL (shard 0 NO VERDICT*; 1 FAIL (4);  FAIL (shard 0 NO VERDICT*; 1 FAIL (4); 2 FAIL (1); 3 PASS)
+                  2 FAIL (1); 3 PASS)
+   ALTIPORT       FAIL (FAIL (2), FAIL (2), FAIL (4), PASS) FAIL (the same)
+   UNIFY          FAIL (4 shards FAIL)                   FAIL (4 shards FAIL)
+   CESSNAVREF     PASS                                   PASS
+   DMGCERTCOST    FAIL                                   FAIL
+   COMMITHYGIENE  PASS                                   PASS
+   JOINPARITY     FAIL ("GATE JOINPARITY: 3 FAIL")       FAIL ("GATE JOINPARITY: 3 FAIL")
+   SIMWORKER      PASS                                   PASS
+   APSMOOTH       NO VERDICT (no GATE line; "[spawn error] ETIMEDOUT after 1800000 ms")   NO VERDICT (the same)
+   BUILT          PASS                                   PASS
+   * TOUR shard 0: "[spawn error] ETIMEDOUT after 3600000 ms" on both, after the strips' INFO block (no GATE line from that shard).
+   card PASS 4 / FAIL 5 / NO VERDICT 1; master PASS 4 / FAIL 5 / NO VERDICT 1.
+
+   FAIL ROWS THAT DIFFER (diff of each gate's section, card vs master; cmp_gates.txt = cmp6.py's output):
+   CARD ONLY (3, all DMGCERTCOST's wall-clock ceilings, master "ok" on the same rows):
+     Cub:             "FAIL 1. 22.4 s in node (ceiling 18 s; the uncut 32.4 s; the target ~5 s: 17.4 s over) - static 3.5, settle 2.2, drop 0.9, dropLevel 0.5, dropOne 0.4, drop473 0.4, taxiRough 9.1, ground 0.6, flown 1.5, flownElev 1.5, flownRud 0.8, flownElevF 1.0"
+                      master: "ok   1. 16.9 s in node (ceiling 18 s; the uncut 20.9 s; ...)"
+     Jodel:           "FAIL 1. 43.7 s in node (ceiling 32 s; the uncut 66.1 s; the target ~5 s: 38.7 s over) - static 3.8, settle 5.6, drop 1.6, dropLevel 0.9, dropOne 0.9, drop473 1.5, taxiRough 19.7, ground 0.5, flown 2.4, flownElev 2.8, flownRud 1.5, flownElevF 2.4"
+                      master: "ok   1. 29.5 s in node (ceiling 32 s; the uncut 50.2 s; ...)"
+     twin floatplane: "FAIL 1. 52.3 s in node (ceiling 48 s; the uncut 81.9 s; the target ~5 s: 47.3 s over) - static 6.3, settle 9.3, drop 2.8, bow 2.2, dropStep 2.6, dropOne 2.9, dropDriftR 2.6, dropDriftL 2.4, drop473 2.8, wWeave 9.6, ground 0.6, ..."
+                      master: "ok   1. 43.5 s in node (ceiling 48 s; the uncut 64.4 s; ...)"
+     (read: on the card's run the UNCUT certificate - the same computation on both trees - was also slower: 32.4/20.9, 66.1/50.2,
+      71.3/52.9, 133.5/104.4, 81.9/64.4, 215.7/145.3 s card/master, i.e. x1.27-1.55; the frame counts ("frames stepped") and
+      "the envelope against the uncut ... equal to the bit" rows are the same on both. Both DMGCERTCOST runs were the only job
+      running (19 of 20 done).)
+   MASTER ONLY: none.
+   Red on both with other numbers: DMGCERTCOST metal Cessna 50.6 / 38.2 s (ceiling 30), Cessna floats 88.6 / 57.6 s (42),
+     Super Petrel 135.8 / 95.7 s (70). ALTIPORT: 5 lines differ only in the trailing wall seconds "(<n> s)". TOUR, UNIFY, JOINPARITY:
+     red rows identical (121 / 5 / 4); JOINPARITY's REPORT row equal once ms are masked.
 
 2) BITS (probe only), clean env (FLYDIY_CERT / _STRICT / _CACHE unset; env | grep FLYDIY printed nothing: env_bits.txt), card and master
    side by side, each from its own flyDiy/:
@@ -28,9 +65,3 @@ PARTIAL deform-w4-certattach: card 3def14c76 PASS 4 / FAIL 5 / NO VERDICT 1 (of 
           (2) attachCert: 9 ms (wall, around the call) ...; attachCert log: cert 8c819a04 disk 8 ms
           (2) makeSim WITH the cert: did not throw (as required)
    STRICT OK: yes (throws without, does not throw with; the second attachCert read the disk: 16225 ms -> 9 ms).
-
-1) GATES, card done (card_run.log; 04:59:16Z -> 08:38:19Z, alone, env | grep FLYDIY empty), master running. Card, each from its GATE lines:
-   TOUR FAIL (shard 0: NO VERDICT - "[spawn error] ETIMEDOUT after 3600000 ms"; shard 1 "GATE TOUR: FAIL (4)"; shard 2 "GATE TOUR: FAIL (1)"; shard 3 PASS)
-   ALTIPORT FAIL | UNIFY FAIL | CESSNAVREF PASS | DMGCERTCOST FAIL | COMMITHYGIENE PASS | JOINPARITY FAIL ("GATE JOINPARITY: 3 FAIL") | SIMWORKER PASS
-   APSMOOTH NO VERDICT ("[spawn error] ETIMEDOUT after 1800000 ms", no GATE line) | BUILT PASS
-   The FAIL rows card vs master come with master's run.

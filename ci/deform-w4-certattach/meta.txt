@@ -7,3 +7,9 @@ bits: card and master at once, UTC 2026-12-23T04:43:58Z -> 2026-12-23T04:51:07Z,
 3b:   cd <card> && env -u FLYDIY_CERT FLYDIY_CERT_STRICT=1 FLYDIY_CERT_CACHE=<scratch>/ca/certcache node strict_test.js   (x2, ~04:45Z)
 env | grep FLYDIY before the bits: (nothing) - env_bits.txt
 nproc: 4   node -v: v22.24.0
+gates: alone (nothing else of mine running; between polls only sleep/tail), card then master, the same command, from <wt>/flyDiy:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR,ALTIPORT,CESSNAVREF,JOINPARITY,UNIFY,APSMOOTH,SIMWORKER,DMGCERTCOST,COMMITHYGIENE,BUILT
+  card   UTC 2026-12-23T04:59:16Z -> 2026-12-23T08:38:19Z, exit 1
+  master UTC 2026-12-23T08:38:19Z -> 2026-12-23T12:22:29Z, exit 1
+  exception: at ~05:09Z (during the card's APSMOOTH) a 29 s single-build trial of the next job's probe ran (one core).
+3a's default cache /tmp/flydiy-cert (written by the FLYDIY_CERT=1 run) was removed at 05:05:51Z, before any gate read a certificate.
