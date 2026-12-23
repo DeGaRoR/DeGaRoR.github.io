@@ -1,4 +1,68 @@
 RUNNING pilot-bs-b-bsD: batch 1 of 1 since 2026-12-23T15:40:36Z
-WS109 (not run yet)
+WS109 PASS [4 shards: PASS,PASS,PASS,PASS]
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 1
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 of 1
+
+== WS109: its whole output, verbatim (every row, ok and FAIL), from G1.log:
+--- shard 0/4 (337.4 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (139 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (50 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (149 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (11.5s rejected-takeoff: nose-over: 13 deg nose-down on the wheels at V=18.3 — the thrust line is pushing the nose into the ground (a high pu) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (43.8 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (818.6 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (177 s)
+  .. jodel:w4:expert: completed, 0 GA (316 s)
+  .. jodel:w4:student: completed, 0 GA (326 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.8 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":94}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (637.1 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (179 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (229 s)
+  .. jodel:tw_ski:student: completed, 0 GA (229 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":48}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (389.8 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (91 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (299 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+
