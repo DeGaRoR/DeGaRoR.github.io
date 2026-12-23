@@ -14,3 +14,5 @@ master: checkout 30bc6dbc9c454b9a806e1f44de43fb22984d394e; git status --porcelai
 master: run_gates_long.js written
 master_R01.log: HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; nproc 4, loadavg 1.26 1.88 2.25 2/157 2462; start 2026-12-23T10:01:10Z
 master_R01.log: end 2026-12-23T11:07:30Z
+/workspace/wt: run_gates_long.js deleted; status: 
+/workspace/wtfix: run_gates_long.js deleted; status: 

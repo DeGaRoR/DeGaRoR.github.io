@@ -1,4 +1,4 @@
-RUNNING a0-reds2-2: card lines 2 of 2 done (the job file lines 3 and 4; its lines 1-2 went to WORKER-6c), card PASS 5 / FAIL 4 / NO VERDICT 0; card reds on master: 4 of 4 run
+DONE a0-reds2-2: card lines 2 of 2 done (the job file lines 3 and 4; its lines 1-2 went to WORKER-6c), card PASS 5 / FAIL 4 / NO VERDICT 0; card reds on master: 4 of 4 run
 a0-reds2-2 (A0 Assist): CARD 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2) vs MASTER 30bc6dbc9c454b9a806e1f44de43fb22984d394e; both BUILT as committed (not built here); run_gates_long.js (3 h gate timeout); verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -46,3 +46,5 @@ a0-reds2-2 (A0 Assist): CARD 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0
   card_L03.log
   card_L04.log
   master_R01.log
+
+run_gates_long.js deleted from both worktrees (meta.txt)
