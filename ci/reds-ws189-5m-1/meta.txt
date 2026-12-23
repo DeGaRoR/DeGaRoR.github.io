@@ -4,7 +4,7 @@ UTC start 2026-12-23T00:14:36Z
 UTC end 
 nproc 4
 node v22.24.0
-memory peak used 1813 MB of 16087 MB; browser processes seen: 0
+memory peak used 1924 MB of 16087 MB; browser processes seen: 0
 build: inside the command (flyDiy/tools/build.js), see build.log; the build stays in the worktree and `git checkout -q -- .` restores it; nothing built is committed here
 orphan watch: --part children with ppid 1 (of a cut gate) are killed by the poller and listed in run.log
 command (from the repo root, exactly):

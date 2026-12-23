@@ -1,0 +1,3 @@
+00:44:44 killed orphan --part pid 2483: /opt/node22/bin/node /workspace/wt/r5m/flyDiy/tools/_dmg_gear_check.js --part petrel xw
+00:44:44 killed orphan --part pid 2523: /opt/node22/bin/node /workspace/wt/r5m/flyDiy/tools/_dmg_gear_check.js --part petrel circ
+00:44:44 killed orphan --part pid 2998: /opt/node22/bin/node /workspace/wt/r5m/flyDiy/tools/_dmg_gear_check.js --part petrel bracket
