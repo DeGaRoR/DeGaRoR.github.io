@@ -1,0 +1,26 @@
+DONE car2-b: A PASS 2 / FAIL 0 / NO VERDICT 0; M PASS 2 / FAIL 0 / NO VERDICT 0
+
+Skipped: PAUSE and WORKSHOP are not gate ids in run_gates.js on either side (ENV).
+
+== A (2ec0d5583 garage-car-2) ==
+GATE DRIVE-TRIP: PASS
+GATE STARTCHOOSER: PASS
+FAIL rows:
+  (none)
+CAR-UI / CAR-PAUSE rows:
+ok   CAR-PAUSE menu holds the moving car, resumes it, and preserves a prior pause
+ok   CAR-UI  driving, the corner buttons (map, view, photo, minimap) stay; the photo holds the moving car: yes, lets it go after: yes, a car the user paused stays paused: yes; a paused drive holds the world (FLYDIY_HELD: its traffic, sea, trees): yes
+BATTERY: PASS
+rc=0
+
+== M (8dec759d6 master) ==
+GATE DRIVE-TRIP: PASS
+GATE STARTCHOOSER: PASS
+FAIL rows:
+  (none)
+CAR-UI / CAR-PAUSE rows:
+ok   CAR-PAUSE menu holds the moving car, resumes it, and preserves a prior pause
+  (no CAR-UI row on this side)
+BATTERY: PASS
+rc=0
+

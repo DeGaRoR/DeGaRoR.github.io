@@ -1,0 +1,7 @@
+A (claude/garage-car-2): HEAD 2ec0d55833f7e839e6cdf44771668ea44172f2f4, checked (expected 2ec0d55833f7e839e6cdf44771668ea44172f2f4); built with node tools/build.js, uncommitted, not pushed
+  A built sha256 5ffd9e49fbe3d37731249411622eaa3f67129013216c3da4ec76966e46aef47a flyDiy/index.html
+  A built sha256 b11c5cef3222d4129822394c78f2729a4a543290b0ef448426636a813d9a6f32 flyDiy/dev.html
+  A built sha256 450f4efabd8f1757ef790b1ae265a340af6292d719bc7bbf3e3095ca4c5a9f8f flyDiy/sw.js
+  A built sha256 7e01eb456e2ad4eb77d9c170182ba066e63078f04b6c07fcdc91b34f84d3e997 flyDiy/version.json
+  A built sha256 494452358858eedeb337c175a626838e4190a3603c6a35fad834901000f72b4e flyDiy/tools/flight_core.js
+M (origin/master): HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (expected 8dec759d69ab53a0ca2d5745bd10ef3e4429c302); built as committed, no build
