@@ -1,0 +1,101 @@
+DONE planes-ws551-a4 (a4 and m4): a4 PASS 24 / FAIL 1 / NO VERDICT 0
+
+planes-ws551-a4 + m4 (Planes, WS-551 rebased on master): a4 aaeee8296 (claude/planes-ws551-3) and m4 30bc6dbc9 (master), each built here, sources only (never committed), from flyDiy/, the 25 gates (a3's list less PHONETAP) --jobs=2 --verbose. Logs whole: L01.log (a4), m4_L01.log (m4). MEDIA on a4 may name a new built chunk untracked: the sources-only rule, expected.
+HEADCHECK git rev-parse HEAD = aaeee8296dfdb609b943e2d68b8c16f2a13f0842 = the job's ref aaeee8296dfdb609b943e2d68b8c16f2a13f0842
+MASTERFETCH origin/master = dfbb58b97c1c997d9e75a4adbf6fccbdf79f2c48 (2026-12-23T12:04:54Z)
+=== build exit=0
+LINE 1/2 start 12:04:57: a4 aaeee8296 (claude/planes-ws551-3), built above (sources only, never committed), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT
+LINE 1 exit 1 | memory kills 0
+LINE 2/2 start 12:33:18: m4 30bc6dbc9 (master) in its own worktree, built (never committed), the same gates (m4_L01.log)
+m4 build exit 0
+LINE 2 exit 0 | memory kills 0
+
+# by gate, a4 aaeee8296 vs m4 30bc6dbc9 (master, same branch):
+  gate         a4                               m4                              
+  REFBLOCK     PASS                             PASS                            
+  REF          PASS                             PASS                            
+  REFLOCK      PASS                             PASS                            
+  DRAFTING     PASS                             PASS                            
+  STORY        PASS                             PASS                            
+  STORYPACK    PASS                             PASS                            
+  TUTORLOCK    PASS                             PASS                            
+  TUTORFLY     PASS                             PASS                            
+  TUTORWALK    PASS                             PASS                            
+  STORAGE      PASS                             PASS                            
+  STOREDRAW    PASS                             PASS                            
+  STORESPOT    PASS                             PASS                            
+  UISMOKE      PASS                             PASS                            
+  CANDIDATES   PASS                             PASS                            
+  FLEET        PASS                             PASS                            
+  GARAGEFIRST  PASS                             PASS                            
+  GARAGEBUGS   PASS                             PASS                            
+  PHONEBENCH   PASS                             PASS                            
+  PHONELAND    PASS                             PASS                            
+  PHONETRIP    PASS                             PASS                            
+  CTXRESTORE   PASS                             PASS                            
+  BOOT         PASS                             PASS                            
+  MEDIA        FAIL                             PASS                              <- differs
+  COMMITHYGIENE PASS                             PASS                            
+  BUILT        PASS                             PASS                            
+
+# for each gate red on either side, the FAIL lines that differ (a4 only / m4 only):
+  MEDIA: 1 FAIL rows on a4, 0 on m4, 0 the same word for word
+    a4 only: FAIL index.html names career_core.98c7191e.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+
+# a4 per gate, whole:
+# per gate: the verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word
+  REFBLOCK     PASS                                     0.2 s
+  REF          PASS                                     0.6 s
+  REFLOCK      PASS                                     0.0 s
+  DRAFTING     PASS                                     11.4 s
+  STORY        PASS                                     3.3 s
+  STORYPACK    PASS                                     15.6 s
+  TUTORLOCK    PASS                                     9.2 s
+  TUTORFLY     PASS                                     1701.1 s
+  TUTORWALK    PASS                                     22.5 s
+  STORAGE      PASS                                     1.6 s
+  STOREDRAW    PASS                                     0.4 s
+  STORESPOT    PASS                                     814.4 s
+  UISMOKE      PASS                                     123.9 s
+  CANDIDATES   PASS                                     234.4 s
+  FLEET        PASS                                     0.3 s
+  GARAGEFIRST  PASS                                     0.2 s
+  GARAGEBUGS   PASS                                     58.4 s
+  PHONEBENCH   PASS                                     2.1 s
+  PHONELAND    PASS                                     0.0 s
+  PHONETRIP    PASS                                     335.5 s
+  CTXRESTORE   PASS                                     37.6 s
+  BOOT         PASS                                     0.1 s
+  MEDIA        FAIL                                     1.5 s
+          FAIL index.html names career_core.98c7191e.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  COMMITHYGIENE PASS                                     1.1 s
+  BUILT        PASS                                     2.9 s
+
+# run_gates' own table, whole:
+UISMOKE   PASS   123.9 s
+CTXRESTORE PASS    37.6 s
+PHONEBENCH PASS     2.1 s
+PHONETRIP PASS   335.5 s
+PHONELAND PASS     0.0 s
+BOOT      PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+MEDIA     FAIL     1.5 s
+GARAGEBUGS PASS    58.4 s
+REFLOCK   PASS     0.0 s
+DRAFTING  PASS    11.4 s
+COMMITHYGIENE PASS     1.1 s
+FLEET     PASS     0.3 s
+REF       PASS     0.6 s
+REFBLOCK  PASS     0.2 s
+STORAGE   PASS     1.6 s
+STORESPOT PASS   814.4 s
+STOREDRAW PASS     0.4 s
+STORYPACK PASS    15.6 s  [1 row PARKED]
+TUTORWALK PASS    22.5 s
+TUTORFLY  PASS  1701.1 s
+STORY     PASS     3.3 s
+TUTORLOCK PASS     9.2 s
+CANDIDATES PASS   234.4 s
+BUILT     PASS     2.9 s
+total           3378.3 s
+wall            1701.1 s  (jobs 2)

@@ -1,0 +1,11 @@
+job planes-ws551-a4
+ref aaeee8296dfdb609b943e2d68b8c16f2a13f0842 -> aaeee8296dfdb609b943e2d68b8c16f2a13f0842
+start 2026-12-23T12:04:51Z
+nproc 4
+build 1
+cwd /workspace/wt-job-planes-ws551-a4
+cmd:
+O=$PWD/ci/planes-ws551-a4; mkdir -p $O; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): a4 aaeee8296 (claude/planes-ws551-3), built above (sources only, never committed), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT > $O/L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/L01.log | cut -c1-80; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+O=$PWD/ci/planes-ws551-a4; echo "LINE 2/2 start $(date -u +%T): m4 30bc6dbc9 (master) in its own worktree, built (never committed), the same gates (m4_L01.log)"; git worktree add -q --detach /workspace/wt-p551-m4 30bc6dbc9c454b9a806e1f44de43fb22984d394e && cd /workspace/wt-p551-m4/flyDiy && node tools/build.js > $O/m4_build.log 2>&1; echo "m4 build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT > $O/m4_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/m4_L01.log | cut -c1-80; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-p551-m4; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+HEADCHECK git rev-parse HEAD = aaeee8296dfdb609b943e2d68b8c16f2a13f0842 = the job's ref aaeee8296dfdb609b943e2d68b8c16f2a13f0842
+end 2026-12-23T12:59:06Z

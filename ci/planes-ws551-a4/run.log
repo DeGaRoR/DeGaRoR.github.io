@@ -1,0 +1,64 @@
+HEADCHECK git rev-parse HEAD = aaeee8296dfdb609b943e2d68b8c16f2a13f0842 = the job's ref aaeee8296dfdb609b943e2d68b8c16f2a13f0842
+MASTERFETCH origin/master = dfbb58b97c1c997d9e75a4adbf6fccbdf79f2c48 (2026-12-23T12:04:54Z)
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5261.9 KB), index.html (21357.5 KB), dev.html (154.8 KB), career_core.98c7191e.js (688.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b3cef9bcd3ad (496 named inputs), 2421 ms
+=== build exit=0
+=== CMD 2026-12-23T12:04:57Z: O=$PWD/ci/planes-ws551-a4; mkdir -p $O; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): a4 aaeee8296 (claude/planes-ws551-3), built above (sources only, never committed), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT > $O/L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/L01.log | cut -c1-80; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+LINE 1/2 start 12:04:57: a4 aaeee8296 (claude/planes-ws551-3), built above (sources only, never committed), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT
+GATE UISMOKE: PASS
+GATE CTXRESTORE: PASS
+GATE PHONEBENCH: PASS
+GATE PHONETRIP: PASS
+GATE PHONELAND: PASS
+GATE BOOT: PASS
+GATE GARAGEFIRST: PASS
+GATE MEDIA: FAIL
+GATE GARAGEBUGS: PASS
+GATE REFLOCK: PASS
+GATE DRAFTING: PASS
+GATE COMMITHYGIENE: PASS
+GATE FLEET: PASS
+GATE REF: PASS
+GATE REFBLOCK: PASS
+GATE STORAGE: PASS
+GATE STORESPOT: PASS
+GATE STOREDRAW: PASS
+GATE STORYPACK: PASS
+GATE TUTORWALK: PASS
+GATE TUTORFLY: PASS
+GATE STORY: PASS
+GATE TUTORLOCK: PASS
+GATE CANDIDATES: PASS
+GATE BUILT: PASS
+LINE 1 exit 1 | memory kills 0
+=== CMD exit=0 2026-12-23T12:33:18Z
+=== CMD 2026-12-23T12:33:18Z: O=$PWD/ci/planes-ws551-a4; echo "LINE 2/2 start $(date -u +%T): m4 30bc6dbc9 (master) in its own worktree, built (never committed), the same gates (m4_L01.log)"; git worktree add -q --detach /workspace/wt-p551-m4 30bc6dbc9c454b9a806e1f44de43fb22984d394e && cd /workspace/wt-p551-m4/flyDiy && node tools/build.js > $O/m4_build.log 2>&1; echo "m4 build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT > $O/m4_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/m4_L01.log | cut -c1-80; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-p551-m4; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+LINE 2/2 start 12:33:18: m4 30bc6dbc9 (master) in its own worktree, built (never committed), the same gates (m4_L01.log)
+m4 build exit 0
+GATE UISMOKE: PASS
+GATE CTXRESTORE: PASS
+GATE PHONEBENCH: PASS
+GATE PHONETRIP: PASS
+GATE PHONELAND: PASS
+GATE BOOT: PASS
+GATE GARAGEFIRST: PASS
+GATE MEDIA: PASS
+GATE GARAGEBUGS: PASS
+GATE REFLOCK: PASS
+GATE DRAFTING: PASS
+GATE COMMITHYGIENE: PASS
+GATE FLEET: PASS
+GATE REF: PASS
+GATE REFBLOCK: PASS
+GATE STORAGE: PASS
+GATE STORESPOT: PASS
+GATE STOREDRAW: PASS
+GATE STORYPACK: PASS
+GATE TUTORWALK: PASS
+GATE TUTORFLY: PASS
+GATE STORY: PASS
+GATE TUTORLOCK: PASS
+GATE CANDIDATES: PASS
+GATE BUILT: PASS
+LINE 2 exit 0 | memory kills 0
+=== CMD exit=0 2026-12-23T12:59:06Z
