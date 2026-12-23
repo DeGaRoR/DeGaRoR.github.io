@@ -11,3 +11,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 29 revisions left to test after this (roughly 5 steps)
 [5126023b2496082cbf5ebcdd3de80fff95a0c7a3] train L40c: merge origin/claude/ready/fiche-metal
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 14 revisions left to test after this (roughly 4 steps)
+[ebd11144e63d6b99166b77b2f5863990e6238842] train L40d: merge origin/claude/ready/compete-score
+running 'bash' '/tmp/reds-bis/step.sh'

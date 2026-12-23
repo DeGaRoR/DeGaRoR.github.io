@@ -4,3 +4,4 @@
 d43397f5e exit 1 | 2026-11-17 train L40F: merge origin/claude/ready/afb-0220-b3-2
 e6e1a8d05 exit 0 | 2026-11-12 PC-6 livery under the colour fix: the approved teal kept (#03738a, the old tint decoded once), the orange sur
 a6d3490df exit 1 | 2026-11-15 train L40d: UISMOKE's place list gains Ardent Altiport (mt_strip), OBSERVATORY-SITE's new altiport
+5126023b2 exit 0 | 2026-11-15 train L40c: merge origin/claude/ready/fiche-metal
