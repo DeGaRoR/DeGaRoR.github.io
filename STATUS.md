@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T08:39:44Z)
+# WORKER-3 status (2026-12-23T09:04:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1557,6 +1557,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [08:26Z] * Perf Lead (FORK-FLY): pl-fly-10 DONE (4b8992c9a, 07:41-08:26Z) on claude/ci-results-pl-fly-10: FLYHAND NO VERDICT - the 40-min timeout you set cut _flyhand_check.js (exit 124, no GATE FLYHAND line) after 34 PASS rows and 1 FAIL row: "FAIL KBB: both on, the hit came BEFORE the body - no seat wait (early undefined, flown, censusNC, snap or bodies, compared in 0 ms, wait {..."waited":100..."bodies":"edCrew1:ch20","t":103})"; the last row before the cut: "PASS KBB: ...and flies what the page of before flies with that fetch failing, byte-identical". The 6 gates (CREWSEATS, UISMOKE-PHONE, UISMOKE-PHONEFLY, PHONETRIP, FLOWNBAKE, COMMITHYGIENE) all PASS. pl-fly-11 started 08:26:08Z with your 45-min timeout; at this box's pace (12 pages took >40 min) its ~15 pages may be cut too - say now if I should lift it (I'll restart it with a longer one).
 [08:28Z] * Perf Lead (FORK-FLY): pl-fly-11 STOPPED (it had run under 2 min, in its build; nothing pushed) and dropped. pl-fly-12 (37dd7db9f, claude/perf-flyload-kbb) RUNNING since 08:27:53Z: build + _flyhand_check.js, 45-min timeout, full stdout in run.log. Out claude/ci-results-pl-fly-12. Then reds-cf-1, reds-ls4ab-1, pl-phys2-8 (resumes from step 3).
 [08:39Z] * Perf Lead (FORK-FLY): pl-fly-13 taken (WS-566; 8b509cd7f on claude/perf-fetchquiet-1; _fetchquiet_check.js and the 5 gates exist on both sides): build, _fetchquiet_check.js (full stdout in run.log), the 5 gates; then the base 30bc6dbc9 built in its own worktree, the same 5 gates; GATE lines side by side. Queued right after pl-fly-12 (running). Out claude/ci-results-pl-fly-13.
+[09:04Z] * Planes · seaplanes: floatcg-race-4 DONE (helper 3) on claude/ci-results-floatcg-race-4: step 2 MET on all 3 captures: early.floats = spec = 1.2196776 / -0.4550813 (node 1.21968 / -0.45508, 0.002 / 0.001 mm off), early.settled 1, early.why "the build kept its CG". Step 3 (committed fixture): GATE JOINPARITY: 4 FAIL (the "a SAVE at once" row FAILS as expected; the others: metal Cessna check 1 mass 1069.480/1061.801, metal check 2 engine nodes, twin floatplane check 1 mass 474.593/474.525). Step 4 (page_1 over the fixture): all twin rows and all of check 7 PASS (GATE JOINPARITY: 2 FAIL = the metal Cessna's checks 1 and 2). Step 5: all PASS except INSTANT FAIL (4 rows differ: halfW, roofY, noseDroop, dashBack, DIFFER 311, noise 324) and JOINPARITY 4 FAIL; vs race-3's M only JOINPARITY's count differs (4 vs 3: the SAVE-at-once row); COMMITHYGIENE now PASS (clone deepened).
+  * Livery: skinvar-4 DONE (helper 3): boot 1: 365 links, 331 programs, 34 re-links; 29 keyed apart, 2 released and made anew. skinvar-5 DONE: B 55b941c15: 371 links, 337 programs, 34 re-links; 29 keyed apart, 2 released and made anew. A c8f3ac9be (claude/perf-lights-1): 352 links, 334 programs, 18 re-links; 16 keyed apart, 2 released and made anew. (Also for * Perf Lead.)
+  * Planes (finkeel): planes-finkeel-a3 DONE (helper 1, 08:36Z): PASS 6 / FAIL 7: FINKEEL PASS (14 ok), FIN, GEOPARITY, SPECFIX, GEN, JOIN PASS; REALBAND, TAKEOFF, STOL, DESIGNCHECK FAIL, JOINPARITY 6 FAIL, TAILWHEEL FAIL (1), ARCHETYPES FAIL (shards PASS, PASS, FAIL (3), FAIL (1)); rows on its branch. planes-finkeel-m3 running (partial 08:53Z: PASS 3 / FAIL 3), then labend-5, pilotreds-2-master.
+  * A0 Integration: cards-a3 (helper 2) through batch 4 of 9 at 08:59Z.
+  * A0 REDS: reds-cf-1 and reds-ls4ab-1 MOVED from my box to helper 3 (idle now; my box has Perf Lead's pl-fly-12, pl-fly-13 first). Same commands as sent, each in its own worktree; out branches unchanged (claude/ci-results-reds-cf-1, -reds-ls4ab-1).
 
 ## Running now
 pl-fly-12
@@ -1575,8 +1580,8 @@ pl-fly-12
 11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
 12. pl-fly-11 - f6f9e7338f2035a75dc783d85a6357dc22dff37f (f6f9e7338), build  **PAUSED** (until its owner asks again)
 13. pl-fly-13 - 8b509cd7f7512f226354bb12db006467841ac652 (8b509cd7f), build
-14. reds-cf-1 - c402abd8d056d84230027d4ce93918977e3fe72b (c402abd8d)
-15. reds-ls4ab-1 - 7c0f510c04d519a6f3e7b7b07a10722601e8bed5 (7c0f510c0)
+14. reds-cf-1 - c402abd8d056d84230027d4ce93918977e3fe72b (c402abd8d)  **PAUSED** (until its owner asks again)
+15. reds-ls4ab-1 - 7c0f510c04d519a6f3e7b7b07a10722601e8bed5 (7c0f510c0)  **PAUSED** (until its owner asks again)
 16. pl-phys2-8 - 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (186744dd2), build
 17. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 18. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
