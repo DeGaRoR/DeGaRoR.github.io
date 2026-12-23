@@ -1,4 +1,4 @@
-COUNTS 320 PASS / 33 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 89 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 325 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 83 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -886,12 +886,19 @@ GFXLOOK          line59  PASS
     GATE GFXLOOK: PASS
 WHEELSIZE        line59  PASS
     GATE WHEELSIZE: PASS
-ROUGHWHEEL       line60  PENDING
-MUDLADDER        line60  PENDING
-WATERDAMP        line60  PENDING
-WETFX            line60  PENDING
-PAVEMENT         line60  PENDING
-MICRO            line60  PENDING
+ROUGHWHEEL       line60  PASS
+    GATE ROUGHWHEEL: PASS
+MUDLADDER        line60  PASS
+    GATE MUDLADDER: PASS
+WATERDAMP        line60  PASS
+    GATE WATERDAMP: PASS
+WETFX            line60  PASS
+    GATE WETFX: PASS
+PAVEMENT         line60  PASS
+    GATE PAVEMENT: PASS
+MICRO            line60  FAIL
+    GATE MICRO: FAIL
+    row: FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
 AFB0220          line61  PENDING
 RWYTREES         line61  PENDING
 COVERBOOT        line61  PENDING
