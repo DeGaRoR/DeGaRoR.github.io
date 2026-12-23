@@ -3591,3 +3591,23 @@ cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build
 [run_gates] 0/15 jobs done · running PROFILE 300 s
 [run_gates] 0/15 jobs done · running PROFILE 330 s
 [run_gates] 0/15 jobs done · running PROFILE 360 s
+[run_gates] 0/15 jobs done · running PROFILE 390 s
+[run_gates] 0/15 jobs done · running PROFILE 420 s
+[run_gates] 0/15 jobs done · running PROFILE 450 s
+[run_gates] 2/15 jobs done · running ROLLSND 23 s, PROPCLEAR 20 s
+[run_gates] 2/15 jobs done · running ROLLSND 53 s, PROPCLEAR 50 s
+[run_gates] 3/15 jobs done · running PROPCLEAR 80 s, TAXICLEAR/0 7 s
+[run_gates] 3/15 jobs done · running PROPCLEAR 110 s, TAXICLEAR/0 37 s
+[run_gates] 3/15 jobs done · running PROPCLEAR 140 s, TAXICLEAR/0 67 s
+[run_gates] 3/15 jobs done · running PROPCLEAR 170 s, TAXICLEAR/0 97 s
+[run_gates] 3/15 jobs done · running PROPCLEAR 200 s, TAXICLEAR/0 127 s
+[run_gates] 4/15 jobs done · running TAXICLEAR/0 157 s, TAXICLEAR/1 0 s
+[run_gates] 4/15 jobs done · running TAXICLEAR/0 187 s, TAXICLEAR/1 30 s
+[run_gates] 4/15 jobs done · running TAXICLEAR/0 217 s, TAXICLEAR/1 60 s
+[run_gates] 4/15 jobs done · running TAXICLEAR/0 247 s, TAXICLEAR/1 90 s
+[run_gates] 4/15 jobs done · running TAXICLEAR/0 277 s, TAXICLEAR/1 120 s
+[run_gates] 5/15 jobs done · running TAXICLEAR/1 150 s, TAXICLEAR/2 20 s
+[run_gates] 5/15 jobs done · running TAXICLEAR/1 180 s, TAXICLEAR/2 50 s
+[run_gates] 5/15 jobs done · running TAXICLEAR/1 210 s, TAXICLEAR/2 80 s
+[run_gates] 5/15 jobs done · running TAXICLEAR/1 240 s, TAXICLEAR/2 110 s
+[run_gates] 6/15 jobs done · running TAXICLEAR/2 140 s, TAXICLEAR/3 21 s
