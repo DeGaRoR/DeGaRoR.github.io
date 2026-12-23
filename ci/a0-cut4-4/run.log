@@ -5660,3 +5660,6 @@ total             94.0 s
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-23T02:16:38Z
+=================== line-23.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+# UTC start 2026-12-23T02:16:41Z
