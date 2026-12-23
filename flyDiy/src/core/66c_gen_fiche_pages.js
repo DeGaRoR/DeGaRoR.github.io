@@ -276,10 +276,21 @@ function genFicheCooling(def) {
                    fus: ST0 ? { yb: R(ST0.yb), yt: R(ST0.yt) } : null } };
 }
 
+// WS-524 THE SIZING, NEVER SILENT (USER 23 Dec): what the card's sizing added (64_gen_build buildGen parts.sizing), or
+// that the design changed since and flies unsized; null for a card that carries none
+function genFicheSizing(def) {
+  const Z = def.parts && def.parts.sizing;
+  if (!Z) return null;
+  const kg = Z.kg && typeof Z.kg === 'object' ? Z.kg : {}, by = {};
+  let tot = 0; for (const k of ['fittings', 'tail', 'wing', 'fuselage']) { by[k] = +(+kg[k] || 0).toFixed(2); tot += by[k]; }
+  return Z.stale ? { stale: true, kg: by, kgTot: +tot.toFixed(2) }
+    : { applied: true, n: Z.n || 0, kg: by, kgTot: +(+kg.total || tot).toFixed(2), under: Z.short > 0 ? Z.short : Array.isArray(Z.under) ? Z.under.length : 0 };
+}
 function genFichePages(def, opts) {
   const o = opts || {};
   return { v: GEN_FICHE_PAGES_V, model: genFicheModel(def, o),
            load: o.load === false ? null : genFicheLoad(def),
            destroy: o.destroy === false ? null : genFicheDestroy(def, o),
-           drag: genFicheDrag(def), elec: genFicheElec(def), tanks: genFicheTanks(def), cooling: genFicheCooling(def) };
+           drag: genFicheDrag(def), elec: genFicheElec(def), tanks: genFicheTanks(def), cooling: genFicheCooling(def),
+           sizing: genFicheSizing(def) };
 }

@@ -1563,9 +1563,30 @@ function genCertDrive(def, item) {
   });
   return out;
 }
-// WS-524 THE SIZING PASS's map (61_gen_frame B(): '<a>,<b>' -> r), set only by tools/_size_probe.js around a buildGen
-let GEN_SIZE_MAP = null;
-function genSizeMapSet(m) { GEN_SIZE_MAP = m || null; }
+// WS-524 THE SIZING (USER 23 Dec, "Yes, ok" to the fleet table: W10 deform-table): a member the certificate asks more
+// of than its section gives is grown by its factor r - its section, k and billed mass x r (61_gen_frame B()). The map
+// ('<a>,<b>' -> r, the member's two node indices) is the DESIGN's: spec.sizing { v, of, map, kg, under }, cut by
+// tools/size_cards.js (the probe's rounds, tools/_size_probe.js), applied by buildGen while its frame IS the frame it was
+// cut on (genSizeSig over the unsized members: ends, class, material, seam, section). A design edited since flies
+// unsized and says so (def.parts.sizing.stale): never silent. GEN_SIZE_MAP is the map in force during one genFrame;
+// genSizeMapSet (the probe's, the tools') overrides the card's: a map, null (unsized whatever the card), or undefined
+// (the card's own again)
+const GEN_SIZE_V = 1;
+let GEN_SIZE_MAP = null, GEN_SIZE_OVERRIDE;
+function genSizeMapSet(m) { GEN_SIZE_OVERRIDE = m === undefined ? undefined : (m && Object.keys(m).length ? m : null); }
+function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
+// the frame a map was cut on: every member's ends, class, material, seam and UNSIZED section (a sized member's A / r),
+// so the same signature comes from the unsized build and from the sized one
+function genSizeSig(beams, map) {
+  let h = 0x811c9dc5;
+  const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };
+  mix('size' + GEN_SIZE_V + ':' + beams.length);
+  for (const b of beams) {
+    const r = map ? map[genSizeKey(b)] : 0, A = b.A > 0 ? b.A / (r > 1 ? r : 1) : 0;
+    mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || '') + ',' + (A > 0 ? +A.toPrecision(6) : 0));
+  }
+  return h.toString(16);
+}
 // THE CACHE: one certificate per build (its spec hash), a few builds deep
 const GEN_CERT_CACHE = new Map();
 function genCertAttach(def, opt) {

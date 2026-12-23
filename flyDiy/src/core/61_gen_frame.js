@@ -397,10 +397,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // so GATE GENPAIRS sees a call site that asked for one; a node that
     // coincides with another is the call site's to alias.
     if (!(L >= 1e-6) || a === b) { degenerate.push([a, b, cls]); return; }
-    // WS-524 THE SIZING PASS (Deform 23 Dec, A0's go; a PROBE until the user has seen the fleet table): a member the
-    // certificate asks more of than its section gives is grown by its factor r - its section, its k and its billed mass
-    // all x r (a heavier tube, as the stab's tie row). GEN_SIZE_MAP (66_gen_cert genSizeMapSet) is keyed by the member's
-    // two node indices; null (always, outside tools/_size_probe.js) = every member as before, to the bit
+    // WS-524 THE SIZING (USER 23 Dec): a member the certificate asks more of than its section gives is grown by its
+    // factor r - its section, its k and its billed mass all x r (a heavier tube, as the stab's tie row). GEN_SIZE_MAP
+    // (66_gen_cert: the card's spec.sizing, set by buildGen around genFrame) is keyed by the member's two node indices;
+    // null (a card without sizing, or one edited since) = every member as before, to the bit
     if (typeof GEN_SIZE_MAP !== 'undefined' && GEN_SIZE_MAP) {
       const rS = GEN_SIZE_MAP[a < b ? a + ',' + b : b + ',' + a];
       if (rS > 1) opt = Object.assign({}, opt, { kMul: ((opt && opt.kMul) || 1) * rS, aMul: ((opt && opt.aMul > 1) ? opt.aMul : 1) * rS,

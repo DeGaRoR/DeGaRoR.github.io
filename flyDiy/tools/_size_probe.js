@@ -7,7 +7,11 @@
 // ledger definition) before / after, the kg added by class, the destroy verdict before / after, the members still
 // past their ceiling at the cap, and the certificate's time.
 //
-//   node tools/_size_probe.js <build.json> [more.json ...] [--rounds=3] [--cap=4] [--tol=1.02] [--out=file.jsonl]
+//   node tools/_size_probe.js <build.json> [more.json ...] [--rounds=3] [--cap=4] [--tol=1.02] [--out=file.jsonl] [--mapdir=dir]
+//
+// --mapdir: each card's final map (map_<card>.json) and its record (sz_<card>.jsonl) - what tools/size_cards.js --from
+// writes into the cards (USER 23 Dec: the production cut is --tol=1.02 --rounds=5 --cap=8). The card's own spec.sizing is
+// ignored here (genSizeMapSet: null = unsized, whatever the card carries)
 //
 // The gear (its own bracket, gearStamp) and the engine's own members (both ends on ENG / CGE) are not sized, as the
 // certificate does not stamp them from the envelope. A member whose compression ceiling is its Euler load (below the
@@ -17,7 +21,7 @@ const fs = require('fs'), path = require('path');
 const T = __dirname, C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_load_build.js'));
 const args = process.argv.slice(2), opt = (k, d) => { const a = args.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : d; };
 const files = args.filter(a => !a.startsWith('--'));
-const ROUNDS = +opt('rounds', 3), CAP = +opt('cap', 4), OUT = opt('out', ''), TOL = +opt('tol', 1.02);
+const ROUNDS = +opt('rounds', 3), CAP = +opt('cap', 4), OUT = opt('out', ''), TOL = +opt('tol', 1.02), MAPDIR = opt('mapdir', '');
 if (!files.length) { console.log('usage: node tools/_size_probe.js <build.json> ... [--rounds=3] [--cap=4] [--out=file.jsonl]'); process.exit(2); }
 const now = () => Date.now();
 const keyOf = b => (b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a);
@@ -25,7 +29,7 @@ const classOf = b => b.seam === 'fitting' ? 'fittings' : b.cls === 'tail' ? 'tai
   : /^(wing|strut|interplane|cabane|wire|bracing)$/.test(b.cls || '') ? 'wing' : 'fuselage';
 const emptyOf = def => { const L = (def.parts && def.parts.ledger) || {}; let e = 0; for (const k in L) if (!L[k].payload) e += L[k].mass; return e; };
 const ledgerOf = def => { const L = (def.parts && def.parts.ledger) || {}, o = {}; for (const k in L) if (!L[k].payload) o[k] = +L[k].mass.toFixed(2); return o; };
-function build(spec, map) { C.genSizeMapSet(map && Object.keys(map).length ? map : null); try { return C.buildGen(spec); } finally { C.genSizeMapSet(null); } }
+function build(spec, map) { C.genSizeMapSet(map && Object.keys(map).length ? map : null); try { return C.buildGen(spec); } finally { C.genSizeMapSet(undefined); } }
 function ratios(def, cert) {
   const K = C.GEN_CERT, DS = C.makeSim(Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: true }) }), null);
   const isEng = i => /^(ENG|CGE)/.test(def.nodes[i].tag || '');
@@ -71,6 +75,7 @@ for (const f of files) {
     def.cert = cert;
     rec.empty1 = +emptyOf(def).toFixed(2); rec.ledger1 = ledgerOf(def); rec.destroy1 = destroyOf(def);
     rec.sized = Object.keys(map).length;
+    if (MAPDIR) { fs.mkdirSync(MAPDIR, { recursive: true }); fs.writeFileSync(path.join(MAPDIR, 'map_' + path.basename(f, '.json') + '.json'), JSON.stringify(map)); }
     // the kg by class: the map restricted to one class at a time (builds only, no certificate)
     const def0 = build(spec, {}), cls0 = {}; def0.beams.forEach(b => { cls0[keyOf(b)] = classOf(b); });
     rec.kgByClass = {};
@@ -82,4 +87,5 @@ for (const f of files) {
   rec.ms = now() - t0;
   const ln = JSON.stringify(rec); lines.push(ln); console.log(ln);
   if (OUT) fs.appendFileSync(OUT, ln + '\n');
+  if (MAPDIR) fs.writeFileSync(path.join(MAPDIR, 'sz_' + path.basename(f, '.json') + '.jsonl'), ln + '\n');
 }
