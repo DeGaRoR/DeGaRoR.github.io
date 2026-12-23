@@ -57,9 +57,11 @@
 //      four maps per set on disk at 512 (colour, normal, height, rough) and its
 //      cooked layer file, a mean in 0..1 - GATE MEDIA's reverse direction.
 //   3. THE SHADER'S RULES, STATIC (the GLSL splat_ground.js actually splices,
-//      obtained by running the module against a stub THREE): no textureGrad /
-//      textureLod on the arrays (an fxc INTERNAL ERROR under ANGLE/D3D - the
-//      trap that took the pane's GPU process down); the loops over the codes
+//      obtained by running the module against a stub THREE): no textureLod on
+//      the arrays, and textureGrad only the chain's own on its carried gradients
+//      (Sept 2026 an fxc INTERNAL ERROR under ANGLE/D3D that took the pane's GPU
+//      process down; it links since - WS-445, 22 Dec); the chain inlined once,
+//      its two loops alone (WS-445: sets x projections, hex corners); the loops over the codes
 //      and the candidates bound by UNIFORMS (a constant bound unrolls the
 //      material chain fourteen times); the arrays declared highp; the colour
 //      decoded in the shader (no sRGB array upload); no `out` parameter on the
@@ -242,9 +244,17 @@ function checkShader(G, splice, quiet) {
   const out = []; const say = (ok, line) => { out.push([ok, line]); return ok; };
   const glslAll = splice.glslCommon + splice.glslMap + splice.glslNormal + splice.glslRough;
   const glsl = oneVariant(glslAll, false);   // the full programs' text (the rules below hold for both; the lean one's own after)
-  say(!/textureGrad\s*\(|textureLod\s*\(/.test(glsl), 'no textureGrad / textureLod anywhere in the splat (fxc internal error on a sampler2DArray)');
+  // WS-445 (23 Dec; G2610's Sept rule re-scoped, not dropped): textureGrad on the arrays LINKS on today's ANGLE/driver (box bench 22 Dec:
+  // no internal error, 0.1-0.3 s a probe) and is what lets the chain run as one loop. It stays in its cage: textureLod never (it drops the
+  // anisotropic filter); a textureGrad only in sTile / sFetch, on the chain's own gradients (e1..e3, gFx/gFy - the chain rule from gPdx/gPdy,
+  // taken once at the hook's top level), and no derivative taken inside the chain (a dFdx in divergent flow is the real trap)
+  { const grads = glsl.match(/textureGrad\s*\([^;]*;/g) || [];
+    say(!/textureLod\s*\(/.test(glsl), 'no textureLod anywhere in the splat (it drops the anisotropic filter; fxc internal error in Sept 2026)');
+    say(grads.length >= 2 && grads.length <= 4 && grads.every(g => /^textureGrad\((uSplat|uSplatN), vec3\((u[123]|uv), layer\), (e[123]x|gFx), (e[123]y|gFy)\)/.test(g)),
+      'the textureGrads on the arrays (' + grads.length + ') are the chain\x27s own (sTile\x27s corners, sFetch\x27s normal) on its carried gradients');
+    say(/vec3 gPdx = vec3\(0\.0\), gPdy = vec3\(0\.0\);/.test(glsl), 'the chain\x27s gradients declared once (gPdx / gPdy: render_world sets them at the hook\x27s top level)'); }
   say(/uniform highp sampler2DArray uSplat, uSplatN;/.test(glsl), 'the two arrays declared highp sampler2DArray');
-  say((glsl.match(/texture\(uSplat,/g) || []).length >= 1 && (glsl.match(/texture\(uSplatN,/g) || []).length >= 1, 'the arrays read with implicit texture()');
+  say((glsl.match(/texture(Grad)?\(uSplat,/g) || []).length >= 1 && (glsl.match(/texture(Grad)?\(uSplatN,/g) || []).length >= 1, 'the arrays read with texture() / the chain\x27s textureGrad()');
   // THE LEAN PROGRAM'S OWN TEXT (G2075: #ifdef SPLAT_ONE ... #else - the full programs keep the arrays, the lean one the registers)
   const lean = oneVariant(glslAll, true);
   say(/for \(int i = 0; i < uSNCode; i\+\+\)/.test(glsl) && /for \(int j = 0; j < uSNCand; j\+\+\)/.test(glsl), 'the full programs\' code and candidate loops bound by uniforms (uSNCode, uSNCand)');
@@ -258,12 +268,22 @@ function checkShader(G, splice, quiet) {
   // a 412 KB program and a 110-220 s COLD compile per ground program under ANGLE/D3D11; a loop holding the sets
   // inside the candidate loop compiled in 3 s but drew the ground 1.5-2x slower (even where it ran zero times)
   for (const [nm, tx] of [['full', glsl], ['lean', lean]]) { const n = fn => (tx.match(new RegExp('\\b' + fn + '\\(', 'g')) || []).length - 1;
-    say(n('sMatPass') === 1 && n('sTriplet') === 1 && n('sSet') <= 3 && n('sTile') <= 3 && n('sFetch') <= 3,
-      `the sample chain inlined small (${nm}): call sites sMatPass ${n('sMatPass')}, sTriplet ${n('sTriplet')}, sSet ${n('sSet')}, sTile ${n('sTile')}, sFetch ${n('sFetch')} (1, 1, <=3, <=3, <=3)`); }
+    say(n('sMatPass') === 1 && n('sTriplet') === 1 && n('sSet') <= 0 && n('sTile') === 1 && n('sFetch') === 1,
+      `the sample chain inlined ONCE (${nm}, WS-445): call sites sMatPass ${n('sMatPass')}, sTriplet ${n('sTriplet')}, sSet ${n('sSet')}, sTile ${n('sTile')}, sFetch ${n('sFetch')} (1, 1, 0, 1, 1)`); }
   { const n = fn => (glsl.match(new RegExp('\\b' + fn + '\\(', 'g')) || []).length - 1;
     const body = f => { const i = glsl.indexOf(f); if (i < 0) return ''; let d = 0, k = glsl.indexOf('{', i); const k0 = k;
       for (; k < glsl.length; k++) { if (glsl[k] === '{') d++; else if (glsl[k] === '}' && --d === 0) break; } return glsl.slice(k0, k); };
-    say(!/\bfor\s*\(/.test(['bool sMatPass(', 'Smp sTriplet(', 'Smp sSet(', 'Smp sTile(', 'Smp sFetch('].map(body).join('')), 'no loop inside the sample chain (nested in the candidate loop it costs the GPU)'); }
+    // (WS-445: the chain's two loops, and only them - sTriplet's sets x projections, sTile's hex corners - bounds made of a uniform (a
+    // constant bound is unrolled: the inlined copies come back); none in sMatPass or sFetch, no derivative inside the chain. G568's loop of
+    // sets drew the ground 1.5-2x slower: the ready that brought these carries ground_cost's GPU ms, before / after)
+    const loops = f => body(f).match(/\bfor\s*\([^)]*\)/g) || [];
+    const lt = loops('Smp sTriplet('), lh = loops('Smp sTile(');
+    say(!loops('bool sMatPass(').length && !loops('Smp sFetch(').length && lt.length === 1 && lh.length === 1
+      && /for \(int k = 0; k < nT; k\+\+\)/.test(lt[0]) && /for \(int h = 0; h < nH; h\+\+\)/.test(lh[0])
+      && /int nT = 9 \+ min\(uSNCode, 0\);/.test(body('Smp sTriplet(')) && /int nH = 3 \+ min\(uSNCode, 0\);/.test(body('Smp sTile(')),
+      'the sample chain\x27s loops: sTriplet\x27s 9 taps and sTile\x27s 3 corners alone, bounds made of a uniform (WS-445)');
+    say(!/\b(dFdx|dFdy|fwidth)\s*\(/.test(['bool sMatPass(', 'Smp sTriplet(', 'Smp sFetch('].map(body).join('')) && (body('Smp sTile(').match(/\b(dFdx|dFdy|fwidth)\s*\(/g) || []).length === 1,
+      'no derivative taken inside the chain but WINNER-ONLY\x27s fwidth (the gradients are carried from the hook\x27s top level)'); }
   say(/o\.c\.rgb = sRGBTransferEOTF\(vec4\(o\.c\.rgb, 1\.0\)\)\.rgb;/.test(glsl), 'the colour array decoded in the shader (no sRGB array upload: GL 1281) - in the fetch itself (R1\'s green decodes its own too)');
   // ROCK-STUDY R1 RIDES THE CHAIN (A0's box, 16 Nov: its own sample chain, 7 more inlined sFetch, linked every ground program
   // ~15 s slower): the tiles are the rock codes' sets; R1's own functions call nothing of the chain, its post runs once a
@@ -702,9 +722,12 @@ async function checkGPU() {
     verdict(!checkManifest(G, manifest.replace('"metres":1.25', '"metres":2.5'), ROOT, true), 'a manifest metres off the library is caught');
     const sp = spliceOf(G, splatSrc, G.RECIPE.library);
     const brk = (a, b) => { const s2 = Object.assign({}, sp); s2.glslCommon = sp.glslCommon.replace(a, b); return s2; };
-    verdict(!checkShader(G, brk('o.c = texture(uSplat, vec3(uv, layer), uSFilt.x);', 'o.c = textureGrad(uSplat, vec3(uv, layer), dFdx(uv), dFdy(uv));'), true), 'a textureGrad on the array is caught');
+    verdict(!checkShader(G, brk('vec4 c1 = textureGrad(uSplat, vec3(u1, layer), e1x, e1y)', 'vec4 c1 = textureGrad(uSplat, vec3(u1, layer), dFdx(u1), dFdy(u1))'), true), 'a textureGrad on its own derivatives (inside the chain) is caught');
+    verdict(!checkShader(G, brk('vec4 c1 = textureGrad(uSplat, vec3(u1, layer), e1x, e1y)', 'vec4 c1 = textureLod(uSplat, vec3(u1, layer), 0.0)'), true), 'a textureLod on the array is caught');
+    verdict(!checkShader(G, brk('    int nH = 3 + min(uSNCode, 0);', '    int nH = 3;'), true), 'a constant-bound loop in the chain (unrolled: the copies come back) is caught');
     verdict(!checkShader(G, brk('for (int j = 0; j < uSNSlot; j++) {', 'for (int j = 0; j < 34; j++) {'), true), 'a constant-bound candidate loop is caught');
-    verdict(!checkShader(G, brk('    Smp a = sSet(A.x, S.x, P, tw, ang);', '    Smp a = sSet(A.x, S.x, P, tw, ang); for (int q = 0; q < uSNSlot; q++) a = sSet(A.x, S.x, P, tw, ang);'), true), 'a loop in the sample chain (and a 4th sSet call site) is caught');
+    verdict(!checkShader(G, brk('#endif\n    return o;\n  }\n  // FEW FETCHES IN THE PROGRAM', '#endif\n    for (int q = 0; q < uSNSlot; q++) o.c *= 1.0;\n    return o;\n  }\n  // FEW FETCHES IN THE PROGRAM'), true), 'a loop in sFetch is caught');
+    verdict(!checkShader(G, brk('        Smp t = sTile(layer, st / scale);', '        Smp t = sTile(layer, st / scale); Smp t9 = sTile(layer, st);'), true), 'a second sTile call site is caught');
     verdict(!checkShader(G, brk('    float ma = -10.0;\n    vec4 C0', '    float ma = -10.0; float w[17];\n    vec4 C0'), true), 'a local array back in the lean program\'s vote is caught (G2075)');
     verdict(!checkShader(G, brk('uniform highp sampler2DArray uSplat, uSplatN;', 'uniform sampler2DArray uSplat, uSplatN;'), true), 'an array without highp is caught');
     verdict(!checkShader(G, brk('Smp sFetch(float layer, vec2 uv, vec2 cs){', 'void sFetch2(float layer, out Smp o){ }\n  Smp sFetch(float layer, vec2 uv, vec2 cs){'), true), 'an `out` parameter on the chain is caught');

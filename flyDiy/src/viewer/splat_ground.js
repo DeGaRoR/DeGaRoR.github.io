@@ -31,16 +31,24 @@
 // --gpu holds these numbers as the ratchet).
 //
 // THE SHADER'S RULES (learned on the bench, ANGLE/D3D):
-//   - implicit texture() on the arrays: textureGrad/textureLod on a
-//     sampler2DArray is an fxc INTERNAL ERROR (links unoptimised on the third
-//     retry and took the GPU process down);
+//   - the material chain's tile fetches on textureGrad with gradients carried
+//     by the chain rule from dFdx/dFdy(vWPi), taken ONCE at the hook's top
+//     level (gPdx/gPdy; the mip bias as 2^bias on both). Sept 2026 this was an
+//     fxc INTERNAL ERROR on a sampler2DArray; re-tested 22 Dec 2026 (WS-445,
+//     the box's ANGLE/driver): it links, with no error, 0.1-0.3 s for a probe.
+//     It is what lets the chain run as a LOOP (one inlined copy). textureLod
+//     stays out (it drops the anisotropic filter). Everywhere else: texture();
 //   - loop bounds are UNIFORMS: a constant-bound loop with the material chain
 //     inside is unrolled fourteen times;
 //   - one struct through the chain, no `out` parameters;
 //   - an oriented set (the beach facing the sea) tiles plainly, never turned;
-//   - FEW CALL SITES, NO LOOP IN THE SAMPLE CHAIN (G568): HLSL inlines every
-//     call (144 inlined fetches were a 110-220 s COLD compile), and a loop of
-//     sets nested in the candidate loop drew the ground 1.5-2x slower (GATE SPLAT 3);
+//   - ONE CALL SITE EACH (G568 -> WS-445): HLSL inlines every call (144 inlined
+//     fetches were a 110-220 s COLD compile; 9 inlined tiles were still 33-36 s
+//     per ground program on the box, 23 Dec). sTriplet runs its sets x their
+//     projections as ONE loop of 9 (one sTile site) and sTile its hex corners
+//     as one loop of 3 (one sFetch site), bounds made of a uniform: 12.5-15 s.
+//     (G568 measured a loop of sets nested in the candidate loop drawing the
+//     ground 1.5-2x slower: the WS-445 ready carries ground_cost's GPU ms);
 //   - no ?: on a struct (WebGL refuses it: the ground drew flat grey).
 // THE ISLAND'S OWN ROCK (ROCK-STUDY R1, Nov 2026; futureDesigns/ROCK-STUDY-2026-11.md, reports/evidence/ROCK-STUDY/r1): under
 // the dial (uTrOn, ?rocks=0 off) the rock codes WEAR the trondhjemite tiles as their own sets - push() points code 6 at the
@@ -159,6 +167,7 @@ const SPLAT_GROUND = (() => {
     }
     return c;
   }
+  vec3 gPdx = vec3(0.0), gPdy = vec3(0.0); vec2 gSdx = vec2(0.0), gSdy = vec2(0.0), gFx = vec2(0.0), gFy = vec2(0.0);
   Smp sFetch(vec4 tx, float layer, vec2 uv, vec2 cs){   // tx: the colour texel, read (sTile): its decode, grade and the relief here - WINNER-ONLY
     Smp o;
     o.c = tx;
@@ -176,7 +185,7 @@ const SPLAT_GROUND = (() => {
     vec4 nr = vec4(0.5, 0.5, 1.0, 0.85);
     if (gSNrmOn > 0.5) nr = texture(uSplatN, vec3(uv, layer), uSFilt.x);
 #else
-    vec4 nr = texture(uSplatN, vec3(uv, layer), uSFilt.x);
+    vec4 nr = textureGrad(uSplatN, vec3(uv, layer), gFx, gFy);
 #endif
     vec2 t = nr.xy * 2.0 - 1.0;
     t = vec2(cs.x * t.x + cs.y * t.y, -cs.y * t.x + cs.x * t.y);
@@ -223,8 +232,10 @@ const SPLAT_GROUND = (() => {
   // code in the candidate loop: 412 KB of bytecode, 110-220 s to compile COLD per ground program under ANGLE/D3D11
   // (six at the roll-out). Now ONE triplet (sTriplet, three sSet) is inlined once and the candidate loop runs it
   // twice per terrain type in the band (sMatPass), and sTile's plain tile shares the first hex vertex's fetch:
-  // 27 fetch sites. NO LOOP INSIDE the candidate loop: a nested loop holding the sets (tried: the fetches in one
-  // loop, 3 s to compile) drew the ground 1.5-2x slower on the GPU even where it ran zero times.
+  // 27 fetch sites. G568 then kept loops OUT of the candidate loop: a nested loop holding the sets (the fetches in one loop, 3 s to
+  // compile) drew the ground 1.5-2x slower on the GPU even where it ran zero times. WS-445 (23 Dec): the 27 sites were still 33-36 s
+  // per program cold, and the first in-flight shadows change paid four of them (62-64 s); sTriplet and sTile are loops again, now on
+  // explicit gradients (one sFetch site, one sTile site: 12.5-15 s). Its ready measures the ground's GPU ms before / after.
   Smp sTile(float layer, vec2 st){
 #ifdef GS_NOHEX
     bool hex = false;
@@ -244,8 +255,9 @@ const SPLAT_GROUND = (() => {
     // 2 x 2 quad astride an edge fed one texture() two vertices' coordinates (offsets 7.3 tiles apart) and its implicit derivative
     // took the smallest mip - a 1-2 px line of wrong-mip texels along every edge of the hex lattice. The lattice (edges (1,0), (0,1),
     // (1,-1)) is three-coloured by (i - j) mod 3 - every triangle holds one corner of each colour - so fetch k reads THE CORNER OF
-    // COLOUR k: across an edge the two shared corners stay in their fetch and the third comes in at weight 0. (Explicit gradients on
-    // an array are an fxc internal error.) The weights follow their corners; the height blend is symmetric in them.
+    // COLOUR k: across an edge the two shared corners stay in their fetch and the third comes in at weight 0. (Since WS-445 the
+    // gradients are explicit - the chain rule from vWPi, the same across the quad - so no fetch takes a seam's mip any more.) The
+    // weights follow their corners; the height blend is symmetric in them.
     {
       float cb = base.x - base.y; cb -= 3.0 * floor((cb + 0.5) / 3.0);   // v1's colour, 0..2 (v2 is cb + s2, v3 cb - s2)
       float c2 = cb + s2; c2 -= 3.0 * floor((c2 + 0.5) / 3.0);
@@ -259,14 +271,16 @@ const SPLAT_GROUND = (() => {
     mat2 R1 = mat2(cos(a1), sin(a1), -sin(a1), cos(a1));
     // the first vertex's fetch is the plain tile's too (one call site): no hex = the tile as it lies
     vec2 u1 = hex ? R1 * st + r1 * 7.3 : st, u2 = u1, u3 = u1, k1 = hex ? vec2(cos(a1), sin(a1)) : vec2(1.0, 0.0), k2 = k1, k3 = k1;
-    vec4 c1 = texture(uSplat, vec3(u1, layer), uSFilt.x), c2t = c1, c3t = c1;
+    float eb = exp2(uSFilt.x); vec2 e1x = (hex ? R1 * gSdx : gSdx) * eb, e1y = (hex ? R1 * gSdy : gSdy) * eb, e2x = e1x, e2y = e1y, e3x = e1x, e3y = e1y;
+    vec4 c1 = textureGrad(uSplat, vec3(u1, layer), e1x, e1y), c2t = c1, c3t = c1;
     vec3 hw = vec3(1.0, 0.0, 0.0), hq = hw;
     if (hex) {
       vec2 r2 = sHash2(v2), r3 = sHash2(v3);
       float a2 = (r2.x - 0.5) * 2.0 * gSHexRot, a3 = (r3.x - 0.5) * 2.0 * gSHexRot;
       mat2 R2 = mat2(cos(a2), sin(a2), -sin(a2), cos(a2)), R3 = mat2(cos(a3), sin(a3), -sin(a3), cos(a3));
       u2 = R2 * st + r2 * 7.3; u3 = R3 * st + r3 * 7.3; k2 = vec2(cos(a2), sin(a2)); k3 = vec2(cos(a3), sin(a3));
-      c2t = texture(uSplat, vec3(u2, layer), uSFilt.x); c3t = texture(uSplat, vec3(u3, layer), uSFilt.x);
+      e2x = R2 * gSdx * eb; e2y = R2 * gSdy * eb; e3x = R3 * gSdx * eb; e3y = R3 * gSdy * eb;
+      c2t = textureGrad(uSplat, vec3(u2, layer), e2x, e2y); c3t = textureGrad(uSplat, vec3(u3, layer), e3x, e3y);
       hw = sHweights3(c1.a, w.x, c2t.a, w.y, c3t.a, w.z, uSHex.x);
       hq = hw + fwidth(hw) + uSWin;
     }
@@ -275,34 +289,19 @@ const SPLAT_GROUND = (() => {
     // fetched, decoded and graded to be multiplied by 0. The same sum, its zero terms not computed. (fwidth: a 2 x 2 quad astride a seam
     // reads the corner whole, so its mip is right. uSWin 1 = every corner, as before)
     Smp o; o.c = vec4(0.0); o.n = vec4(0.0);
-    if (hq.x > 0.0) { Smp t1 = sFetch(c1, layer, u1, k1); o.c += t1.c * hw.x; o.n += t1.n * hw.x; }
-    if (hq.y > 0.0) { Smp t2 = sFetch(c2t, layer, u2, k2); o.c += t2.c * hw.y; o.n += t2.n * hw.y; }
-    if (hq.z > 0.0) { Smp t3 = sFetch(c3t, layer, u3, k3); o.c += t3.c * hw.z; o.n += t3.n * hw.z; }
+    int nH = 3 + min(uSNCode, 0);
+    for (int h = 0; h < nH; h++) {
+      float hqh = h == 0 ? hq.x : (h == 1 ? hq.y : hq.z), hwh = h == 0 ? hw.x : (h == 1 ? hw.y : hw.z);
+      if (hqh > 0.0) { gFx = h == 0 ? e1x : (h == 1 ? e2x : e3x); gFy = h == 0 ? e1y : (h == 1 ? e2y : e3y);
+        Smp th = sFetch(h == 0 ? c1 : (h == 1 ? c2t : c3t), layer, h == 0 ? u1 : (h == 1 ? u2 : u3), h == 0 ? k1 : (h == 1 ? k2 : k3)); o.c += th.c * hwh; o.n += th.n * hwh; }
+    }
     return o;
   }
-  Smp sSet(float layer, float scale, vec3 P, vec3 tw, float ang){
-    scale = max(scale, 0.01);
-    vec2 p = P.xz; float ca = 1.0, sa = 0.0;
-    gSHexRot = ang != 0.0 ? -1.0 : uSHex.w;
-    // THE HEX CUT WAS A DIAL LEFT AT 0 (PERF 2026-09-23): the hex tiling dropped where a set's tile spans under
-    // uSHexPx pixels. At 4 it showed the tiles repeating as a checker over the far field (a tile of 4-16 px
-    // still has its low frequencies, and they repeat), and its 'saving' was the mip-0 bug below (NO CONTINUE):
-    // with the mips honoured the far samples are cheap and the hex costs nothing measurable. Nothing ever set it
-    // off 0, and its test was inlined at every sSet call site: out of the program (COLD-LINKS G1311).
-    if (ang != 0.0) { ca = cos(ang); sa = sin(ang); mat2 R = mat2(ca, sa, -sa, ca); p = R * p; }
-    Smp t = sTile(layer, p / scale);
-    vec2 tt = vec2(ca * t.n.x + sa * t.n.y, -sa * t.n.x + ca * t.n.y);
-    Smp o; o.c = t.c * tw.y; o.n = vec4(tt.x, 0.0, tt.y, t.n.a) * tw.y;
-    if (tw.x > 0.01) { Smp u = sTile(layer, P.zy / scale); o.c += u.c * tw.x; o.n += vec4(0.0, u.n.y, u.n.x, u.n.a) * tw.x; }
-    if (tw.z > 0.01) { Smp u = sTile(layer, P.xy / scale); o.c += u.c * tw.z; o.n += vec4(u.n.x, u.n.y, 0.0, u.n.a) * tw.z; }
-    // THE RECOLOUR ONCE PER SET (2026-09-25): after the triplanar sum, not per projection - one inlined copy per sSet call
-    // site instead of three (ANGLE/fxc inlines every call; the ground program's compile is the long pole on D3D). The
-    // weights sum to 1, so a recolour of the blend is the blend of the recolours up to the recolour's curvature.
-#ifndef GS_NORECOL
-    if (uSRecolOn > 0.5) { int Li = int(layer + 0.5); o.c.rgb = sRecolour(o.c.rgb, Li, uSLum[Li]); }
-#endif
-    return o;
-  }
+  // ONE SET, ITS THREE PROJECTIONS: sTriplet's loop (WS-445, 23 Dec - it was sSet, one call site per set). Its rules, kept there:
+  // THE HEX CUT WAS A DIAL LEFT AT 0 (PERF 2026-09-23): the hex tiling dropped where a set's tile spans under uSHexPx pixels; at 4 it
+  // showed the tiles repeating as a checker over the far field, and its 'saving' was a mip-0 bug - out of the program (COLD-LINKS G1311).
+  // THE RECOLOUR ONCE PER SET (2026-09-25): after the triplanar sum, not per projection. The weights sum to 1, so a recolour of the blend
+  // is the blend of the recolours up to the recolour's curvature.
   // the triplet's height blend of its (up to) three sampled sets; A says which exist
   Smp sBlend(vec4 A, Smp a, Smp b, Smp c, float m1, float m2){
     if (A.y < 0.0) return a;
@@ -320,12 +319,41 @@ const SPLAT_GROUND = (() => {
     float q1 = A.y < 0.0 ? 0.0 : m1, q2 = A.z < 0.0 ? 0.0 : m2;
     vec3 W = vec3((1.0 - q1) * (1.0 - q2), q1 * (1.0 - q2), q2); float top = max(W.x, max(W.y, W.z)) - uSSkip;
     Smp a; a.c = vec4(0.0, 0.0, 0.0, -9.0); a.n = vec4(0.0); Smp b = a, c = a;
-    if (W.x > top) a = sSet(A.x, S.x, P, tw, ang);
+    gSHexRot = ang != 0.0 ? -1.0 : uSHex.w;
+    float ca = 1.0, sa = 0.0; if (ang != 0.0) { ca = cos(ang); sa = sin(ang); }
+    mat2 Rr = mat2(ca, sa, -sa, ca);
+    vec2 pxz = P.xz; if (ang != 0.0) pxz = Rr * pxz;
+    vec2 dX0 = gPdx.xz, dY0 = gPdy.xz; if (ang != 0.0) { dX0 = Rr * dX0; dY0 = Rr * dY0; }
+    bool on0 = W.x > top, on1 = A.y >= 0.0 && W.y > top, on2 = A.z >= 0.0 && W.z > top;
+    Smp o; o.c = vec4(0.0); o.n = vec4(0.0);
+#ifdef SPLAT_ONE
+    on1 = false; on2 = false; int nT = 3 + min(uSNCode, 0);   // (lean: one set a type - its three projections)
+#else
+    int nT = 9 + min(uSNCode, 0);
+#endif
+    for (int k = 0; k < nT; k++) {
+      int s = k / 3, j = k - s * 3;
+      bool on = s == 0 ? on0 : (s == 1 ? on1 : on2);
+      float layer = s == 0 ? A.x : (s == 1 ? A.y : A.z);
+      if (on && (j == 0 || (j == 1 ? tw.x : tw.z) > 0.01)) {
+        float scale = max(s == 0 ? S.x : (s == 1 ? S.y : S.z), 0.01);
+        vec2 st = j == 0 ? pxz : (j == 1 ? P.zy : P.xy);
+        gSdx = (j == 0 ? dX0 : (j == 1 ? gPdx.zy : gPdx.xy)) / scale; gSdy = (j == 0 ? dY0 : (j == 1 ? gPdy.zy : gPdy.xy)) / scale;
+        Smp t = sTile(layer, st / scale);
+        if (j == 0) { vec2 tt = vec2(ca * t.n.x + sa * t.n.y, -sa * t.n.x + ca * t.n.y); o.c = t.c * tw.y; o.n = vec4(tt.x, 0.0, tt.y, t.n.a) * tw.y; }
+        else if (j == 1) { o.c += t.c * tw.x; o.n += vec4(0.0, t.n.y, t.n.x, t.n.a) * tw.x; }
+        else { o.c += t.c * tw.z; o.n += vec4(t.n.x, t.n.y, 0.0, t.n.a) * tw.z; }
+      }
+      if (on && j == 2) {
+#ifndef GS_NORECOL
+        if (uSRecolOn > 0.5) { int Li = int(layer + 0.5); o.c.rgb = sRecolour(o.c.rgb, Li, uSLum[Li]); }
+#endif
+        if (s == 0) a = o; else if (s == 1) b = o; else c = o;
+      }
+    }
 #ifdef SPLAT_ONE
     return a;   // (one set a type, near and far - 'lean': the second and third sets and their blend out of the program)
 #endif
-    if (A.y >= 0.0 && W.y > top) b = sSet(A.y, S.y, P, tw, ang);
-    if (A.z >= 0.0 && W.z > top) c = sSet(A.z, S.z, P, tw, ang);
     return sBlend(A, a, b, c, m1, m2);
   }
   // ONE TERRAIN TYPE IN ONE OR TWO PASSES (G568): pass 0 samples the near triplet, pass 1 the far one; a pixel

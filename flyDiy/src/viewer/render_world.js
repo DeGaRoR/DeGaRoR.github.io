@@ -2876,7 +2876,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             '  float can = gA.g * 255.0;\n' +
             // SNOW SHEDS OFF STEEP GROUND (G409, the user): full below 25 deg, none by 40
             // (`normal` is not yet defined at map_fragment: the slope comes from the world position's screen derivatives)
-            '  vec3 gN = normalize(cross(dFdx(vWPi), dFdy(vWPi))); gN *= sign(gN.y);\n' +
+            '  gPdx = dFdx(vWPi); gPdy = dFdy(vWPi); vec3 gN = normalize(cross(gPdx, gPdy)); gN *= sign(gN.y);\n' +   // (WS-445: the splat's gradients, once at the top level)
             '  float gSlope = acos(clamp(gN.y, 0.0, 1.0));\n' +
             '  float snowA = smoothstep(uGSnow - 60.0, uGSnow + 60.0, vWPi.y) * (1.0 - smoothstep(0.436, 0.698, gSlope));\n' +
             '  vec3 t = vec3(0.5);\n' +
