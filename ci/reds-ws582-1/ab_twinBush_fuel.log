@@ -1,0 +1,18 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+           ARCH_KNOB=fuel: engines z 2.80/2.80, prop D1.91, fuel {"litres":120}
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+  ok     Twin bush hauler: no NaN in flight
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  ok     Twin bush hauler: full stop inside 700 s
+           9.5 s  rotate-pull  the nose will not come up at 26.4 m/s on the stop - full back stick
+           16.9 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 25.8 m/s until clear
+           19 s  capsized  on its back in CLIMB at 25.7 m/s (bank -91 deg)
+           20 s  out-of-energy  the engine seized at t=20 s, 13 m up — an emergency: gliding straight ahead for a forced landing
+           20.8 s  wings-level  the rudder eased off: the aileron on its stop against 109 deg of bank (-52 deg of sideslip)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

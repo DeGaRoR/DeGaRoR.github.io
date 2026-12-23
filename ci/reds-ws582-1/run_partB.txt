@@ -1,0 +1,15 @@
+da62 none: FAIL   DA62-alike: the circuit completes — capsized ok     DA62-alike: full stop inside 700 s 
+da62 prop: FAIL   DA62-alike: the circuit completes — rejected-takeoff ok     DA62-alike: full stop inside 700 s 
+da62 z: FAIL   DA62-alike: the circuit completes — capsized ok     DA62-alike: full stop inside 700 s 
+da62 fuel: FAIL   DA62-alike: the circuit completes — rejected-takeoff ok     DA62-alike: full stop inside 700 s 
+da62 all: FAIL   DA62-alike: the circuit completes — rejected-takeoff ok     DA62-alike: full stop inside 700 s 
+twinBush none: FAIL   Twin bush hauler: the circuit completes — capsized FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s 
+twinBush prop: FAIL   Twin bush hauler: the circuit completes — capsized ok     Twin bush hauler: full stop inside 700 s 
+twinBush z: FAIL   Twin bush hauler: the circuit completes — capsized FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s 
+twinBush fuel: FAIL   Twin bush hauler: the circuit completes — capsized ok     Twin bush hauler: full stop inside 700 s 
+twinBush all: FAIL   Twin bush hauler: the circuit completes — gave-up FAIL   Twin bush hauler: full stop inside 700 s — GOAROUND at 700 s 
+pushPull none: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
+pushPull prop: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
+pushPull z: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
+pushPull fuel: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
+pushPull all: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
