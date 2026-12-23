@@ -75,3 +75,13 @@ For each ref:
   node flyDiy/tools/program_census.js --url "http://localhost:8361/flyDiy/dev.html?world=jolene" --boots 1 --linkless --out ci/skinvar-5/census_<A|B>.json > ci/skinvar-5/census_<A|B>.out 2>&1
   Stop the server by that pid (only that pid); then git checkout flyDiy/tools/program_census.js to undo the tool before the next ref. Push both json and out files after each ref.
 summary.txt: for each ref, the "boot 1: N links, P programs, R re-links" line and the "N keyed apart, M released and made anew" line, word for word. Last line: SKINVAR5 DONE.
+
+=== ROUND 7 (added 09:0xZ) - two * A0 REDS proof jobs moved off WORKER-3's box ===
+Both scripts CHECK OUT THEIR OWN TREES: run each in its OWN fresh worktree (git worktree add --detach /workspace/<id> <ref>), from that worktree's root, exactly as below. Built files are never committed or pushed. Commit ONLY the folder ci/<id>/ (whole) onto claude/ci-results-<id> (hyphen). Done = "END 0" as the last line of ci/<id>/run.txt; say in summary.txt (first line) whether it is there, and copy run.txt word for word into summary.txt.
+JOB reds-cf-1: ref=c402abd8d056d84230027d4ce93918977e3fe72b  cmd (repo root of its worktree):
+   cp -r ci/reds-cf ci/reds-cowl /tmp/ && OUT=ci/reds-cf-1 bash /tmp/reds-cf/proof.sh
+   (~25 min: builds f9bb4cb18, one headless page capture of the metal Cessna, JOINPARITY, POD, the fin lines.) Out claude/ci-results-reds-cf-1.
+JOB reds-ls4ab-1: ref=7c0f510c04d519a6f3e7b7b07a10722601e8bed5  FIRST: git fetch origin claude/deform-ls4gear-wip (its B side bf0d329b7b lives there).  cmd (repo root of its worktree):
+   cp ci/reds-ls4ab/ab.sh /tmp/ab.sh && OUT=ci/reds-ls4ab-1 bash /tmp/ab.sh
+   (~10 min: _arch_check --only=ls4 on 30bc6dbc9 and bf0d329b7b, each built.) Out claude/ci-results-reds-ls4ab-1.
+In each summary.txt also give the GATE line(s) and every FAIL row word for word from the logs the script wrote (joinparity.log, pod.log; ls4_A.log, ls4_B.log).
