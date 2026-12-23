@@ -28,3 +28,32 @@ GATE SNAPSAME SELFTEST: PASS
 [run_gates] 2/20 jobs done · running ROUNDTRIP 390 s, HOTHIGH 25 s
 [run_gates] 2/20 jobs done · running ROUNDTRIP 420 s, HOTHIGH 55 s
 [run_gates] 3/20 jobs done · running ROUNDTRIP 450 s, SKIS 7 s
+[run_gates] 3/20 jobs done · running ROUNDTRIP 480 s, SKIS 37 s
+[run_gates] 3/20 jobs done · running ROUNDTRIP 510 s, SKIS 67 s
+[run_gates] 3/20 jobs done · running ROUNDTRIP 540 s, SKIS 97 s
+[run_gates] 3/20 jobs done · running ROUNDTRIP 570 s, SKIS 127 s
+[run_gates] 4/20 jobs done · running ROUNDTRIP 600 s, DMGINST 14 s
+[run_gates] 4/20 jobs done · running ROUNDTRIP 631 s, DMGINST 44 s
+[run_gates] 4/20 jobs done · running ROUNDTRIP 661 s, DMGINST 74 s
+[run_gates] 4/20 jobs done · running ROUNDTRIP 691 s, DMGINST 104 s
+[run_gates] 5/20 jobs done · running ROUNDTRIP 721 s, SOFTGROUND 13 s
+[run_gates] 5/20 jobs done · running ROUNDTRIP 751 s, SOFTGROUND 43 s
+[run_gates] 5/20 jobs done · running ROUNDTRIP 781 s, SOFTGROUND 73 s
+[run_gates] 6/20 jobs done · running ROUNDTRIP 811 s, BEAMSIMD 29 s
+[run_gates] 6/20 jobs done · running ROUNDTRIP 841 s, BEAMSIMD 59 s
+[run_gates] 6/20 jobs done · running ROUNDTRIP 871 s, BEAMSIMD 89 s
+[run_gates] 6/20 jobs done · running ROUNDTRIP 901 s, BEAMSIMD 119 s
+[run_gates] 6/20 jobs done · running ROUNDTRIP 931 s, BEAMSIMD 149 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 0c8a15a8e8d99015, flat 0c8a15a8e8d99015, plain 0c8a15a8e8d99015
+  ok   Cub, crash (404 members): two at a time 72b3b18e3cd4a70c, flat 72b3b18e3cd4a70c, plain 72b3b18e3cd4a70c
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 41b1293dedda0a83, flat 41b1293dedda0a83, plain 41b1293dedda0a83
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 7/20 jobs done · running ROUNDTRIP 961 s, BENCHTIME 19 s
+[run_gates] 7/20 jobs done · running ROUNDTRIP 991 s, BENCHTIME 49 s
+[run_gates] 8/20 jobs done · running ROUNDTRIP 1021 s, BENCH 29 s
+[run_gates] 9/20 jobs done · running ROUNDTRIP 1051 s, SNAPSAME 28 s
