@@ -178,3 +178,21 @@ done tools/fixtures/test_copies/build_v9_stock_2026-09-15.json nb 404 cert 17947
 ### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json builds/tools__fixtures__test_copies__cessnaMetal_pod_2026-10-22.json   (04:27:29)
 done tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json nb 474 cert 23994 ms under 45 (t 12 c 42) tailJ 24 excl {"gear":37,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/dc3_2026-10.json builds/tools__fixtures__test_copies__dc3_2026-10.json   (04:27:56)
+done tools/fixtures/test_copies/dc3_2026-10.json nb 627 cert 32684 ms under 63 (t 22 c 58) tailJ 24 excl {"gear":15,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/dc3_study_2026-10-23.json builds/tools__fixtures__test_copies__dc3_study_2026-10-23.json   (04:28:28)
+done tools/fixtures/test_copies/dc3_study_2026-10-23.json nb 511 cert 38371 ms under 87 (t 48 c 82) tailJ 24 excl {"gear":15,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json builds/tools__fixtures__test_copies__dc3_study_fullsize_2026-10-23.json   (04:29:07)
+done tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json nb 535 cert 37507 ms under 183 (t 122 c 175) tailJ 24 excl {"gear":15,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/mosquito.json builds/tools__fixtures__test_copies__mosquito.json   (04:29:45)
+done tools/fixtures/test_copies/mosquito.json nb 481 cert 39492 ms under 91 (t 36 c 81) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/mosquito_1.json builds/tools__fixtures__test_copies__mosquito_1.json   (04:30:24)
+done tools/fixtures/test_copies/mosquito_1.json nb 481 cert 39386 ms under 85 (t 36 c 76) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/mosquito_2.json builds/tools__fixtures__test_copies__mosquito_2.json   (04:31:04)
+done tools/fixtures/test_copies/mosquito_2.json nb 485 cert 29459 ms under 40 (t 8 c 37) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
