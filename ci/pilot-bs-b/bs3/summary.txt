@@ -1,4 +1,4 @@
-RUNNING pilot-bs-b-bs3: batch 1 of 1 since 2026-12-23T14:56:38Z
+DONE pilot-bs-b-bs3 on 2a4718ef7: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109
 WS109 FAIL [4 shards: PASS,FAIL,FAIL,PASS] | FAIL 4 jodel:w4:student completed (no capsize)  (capsized) (+3 more FAIL rows in G1.log)
 
 totals: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 1
