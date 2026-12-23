@@ -1,0 +1,5 @@
+job: ws553-a11
+ref: 8bef49ebec6e673acaf20c7cb612762920556ac7
+sha: 8bef49ebec6e673acaf20c7cb612762920556ac7
+job file: ws553-a11.txt on claude/a0-hp3-jobs 67094c3ab (side run beside pl-phys2-8)
+out: claude/ci-results-ws553-a11 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

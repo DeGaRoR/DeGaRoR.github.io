@@ -1,0 +1,7 @@
+DONE ws553-a11 (A0 Assist / * Garage · phone UI): GATE PANELRULES: PASS; GATE COMMITHYGIENE: PASS; 
+
+ref 8bef49ebec = 8bef49ebec6e673acaf20c7cb612762920556ac7 (claude/ready/ws553-dash-a-1), built in a detached worktree (uncommitted, never pushed); job file run as written.
+
+== run_gates --no-build --jobs=1 --only=PANELRULES,COMMITHYGIENE: the runner's table and every FAIL row, word for word:
+  COMMITHYGIENE PASS     1.4 s
+  PANELRULES PASS   115.5 s
