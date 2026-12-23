@@ -44,3 +44,10 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
 GATE DMGUPLOAD: PASS
 [stderr]
 SHARD 2/3: 2 of 7 heavy jobs
+
+──────── summary ────────
+DMGUPLOAD PASS  1755.1 s  [3 shards]
+total           1755.1 s
+
+BATTERY: PASS
+## LINE EXIT CODE 0 at 2026-12-23T04:02:12Z
