@@ -112,11 +112,13 @@ console.log('MONOTONE (5.2-4, the Cub)');
 {
   const d = defs[0][1], S0 = d.spec, base = coolOf(d);
   const withC = patch => coolOf(d, Object.assign({}, S0, { cooling: Object.assign({}, S0.cooling, patch) }));
-  const e0 = +S0.cooling.exit || 0;
-  const big = withC({ exit: Math.max(0.01, 2 * e0) }), gill = withC({ exit: Math.max(0.01, 2 * e0), gills: 0.02 });
-  ok(big.hot.flow > base.hot.flow, 'a lowered bottom twice as big passes more air: ' + r3(base.hot.flow) + ' -> ' + r3(big.hot.flow) + ' kg/s');
+  // (the drawn way out at the firewall end: the RING when the join measured it - the lowered bottom is part of the ring then,
+  // and the exit key is not read - else the lowered bottom's exit key, as before the ring)
+  const OK = S0.cooling.ring != null ? 'ring' : 'exit', e0 = +S0.cooling[OK] || 0;
+  const big = withC({ [OK]: Math.max(0.01, 2 * e0) }), gill = withC({ [OK]: Math.max(0.01, 2 * e0), gills: 0.02 });
+  ok(big.hot.flow > base.hot.flow, 'a way out at the firewall end twice as big (' + OK + ') passes more air: ' + r3(base.hot.flow) + ' -> ' + r3(big.hot.flow) + ' kg/s');
   ok(gill.hot.flow > big.hot.flow && gill.cdA >= big.cdA, 'gills on top pass more again (' + r3(gill.hot.flow) + ' kg/s) and cost drag (cdA ' + r3(big.cdA) + ' -> ' + r3(gill.cdA) + ' m2)');
-  const none = withC({ exit: 0, gills: 0, scoop: 0, nacInlet: 0 });
+  const none = withC({ exit: 0, gills: 0, scoop: 0, nacInlet: 0, ring: OK === 'ring' ? 0 : undefined, band: OK === 'ring' ? 0 : undefined });
   ok(none.hot.flow === 0 && none.hot.limit === 'outlet', 'a face and no way out: ' + r3(none.hot.flow) + ' kg/s through the fins, the margin ' + r3(none.hot.margin) + ', the limit ' + none.hot.limit);
 }
 
@@ -250,7 +252,7 @@ console.log('ADVISORY (heatAdvice on, heatNet off: shown, never deciding)');
        ' and the needle are the advisory-off answer' + (same ? '' : ' (DIFFERS: rows ' + B.rows.map(lv).join(', ') + ')'));
     const adv = B.cool.advice, row = B.rows.find(r => r.id === 'cool.climb');
     R.heatNet = true; const N = coolOf(d); R.heatNet = false;
-    ok(adv && row && row.advice === adv && Math.abs(adv.margin - Math.round(N.hot.margin * 100) / 100) < 1e-9 && adv.limit === N.hot.limit && typeof adv.hint === 'string' && !A.cool.advice,
+    ok(adv && row && JSON.stringify(row.advice) === JSON.stringify(adv) && Math.abs(adv.margin - Math.round(N.hot.margin * 100) / 100) < 1e-9 && adv.limit === N.hot.limit && typeof adv.hint === 'string' && !A.cool.advice,
        n + ': the advice is the network\'s own verdict, on the climb row - ' + (adv ? adv.margin + ' ' + adv.level + ' (' + adv.limit + ')' + (adv.hint ? ': ' + adv.hint : '') : '(none)'));
     ok(!B.oil || !('advice' in B.oil), n + ': the cockpit\'s needle solves no advice (bench only)');
   }
