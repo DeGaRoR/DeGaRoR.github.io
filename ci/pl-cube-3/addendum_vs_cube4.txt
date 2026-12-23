@@ -1,0 +1,4 @@
+pl-cube-3 addendum (card bdd24a862 vs pl-cube-4 = 099066c8f, an ancestor of the card; same box, both --jobs=1):
+- No gate said SKIPPED-BROWSER on either run (Chromium headless, SwiftShader).
+- ROUNDTRIP FAIL (5) on both; the 5 FAIL rows are the same rows on card and base (numbers masked) = known, not the card's.
+- PROGRAMS, GARAGEFIRST, BOOT, UISMOKE, COMMITHYGIENE: PASS on both => no card-only red.
