@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T21:24:44Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.00 2.05 2.07
+- State: ALIVE. Updated: 2026-12-23T21:43:08Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.64 7.35 6.02
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfcap (Deform, 20:58Z: LS4 G/H/I/J + Beaver/C172 H/I on 6c2cdc8f1a; out claude/ci-results-deform-tfcap), then deform-stabtie.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfdef (Deform, 21:44Z: the 21 builds A vs K on 04a9abd01e + * Game's LS4 card; out claude/ci-results-deform-tfdef), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
@@ -85,6 +85,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-tfcap (helper) -> claude/ci-results-deform-tfcap: DONE deform-tfcap: LS4 (on E = tailRootFrame=1 + minL 0.2), sized first break / atCap / stillUnder / kg: E 7.01 / 2 / 25 / +21.34; G (capfit 20) 6.78 / 0 / 6 / +21.65; H (box 0.20) 7.02 / 2 / 11 / +21.54; I (box 0.26) 7.43 / 0 / 12 / +27.42; J (box 0.20 + capfit 20) 7.02 / 0 / 5 / +21.43. All below 
 - deform-tfminl (helper) -> claude/ci-results-deform-tfminl: DONE deform-tfminl: LS4 E (minL 0.2) and F (minL 0.3) both CONVERGE at round 0, but this exposes the real ask: VX-S6T r 9.04 (E) / 8.98 (F), vs 1.05 in B (unconverged) and 6.04 in A. Sized: first break 7.01 / 7.02 g (ult 7.95, unchanged from B's 7.02), atCap 2 / 2 (VX-S6T L/R, r 1.86 / 2.04), stillU
 - deform-tfdiag (helper) -> claude/ci-results-deform-tfdiag: DONE deform-tfdiag: LS4 unconverged 0 -> 3 (elevUpD, elevUpDuL, elevUpDuR); pc6 / beaver / spitfire 0 -> 0. The rule adds 20 members on each plane and makes no new small angle at any tail root. Spitfire: the 5.72 g break-off is a knife-edge in the post-break cascade, not a load path. B lets go at 5.
 - v2-noisetex-1 (* World - rocks & ground) -> claude/ci-results-v2-noisetex-1: DONE 20:13Z, no red on either side. Branch f9aa08876 and master 099066c8f: 6 PASS each; PROGRAMS SKIPPED-BROWSER.
