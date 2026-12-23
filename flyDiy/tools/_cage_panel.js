@@ -98,6 +98,11 @@ function fromSpec(sy) {
   { const bp = s.battPlace, o = {};
     if (bp && typeof bp === 'object') for (const k of BATT_KEYS) if (typeof bp[k] === 'number' && isFinite(bp[k])) o[k] = bp[k];
     if (Object.keys(o).length) SY.battPlace = o; else delete SY.battPlace; }
+  // WS-553: the v2 layout rules - in the spec only at 2 (new builds, a card re-laid out); absent = the rules it was
+  // laid out with, byte for byte
+  if (s.layoutV === 2) SY.layoutV = 2; else delete SY.layoutV;
+  // ...and a new build's compass-free tier (written at its birth only: every older card keeps its compass)
+  if (s.noCompass === true) SY.noCompass = true; else delete SY.noCompass;
   seeded = true;
   if (panelBody) renderPanel();
 }
@@ -346,6 +351,15 @@ function commit() {
   // during the editor's build, not on a spec update — the tanks relayout
   // themselves, a dial is part of the cage's own post chain)
   if (window.CAGE_UI && window.CAGE_UI.build) try { window.CAGE_UI.build(); } catch (e) {}
+  // WS-553 (the noRoom fix): the update above carried no `noRoom` (toSpecRaw), so the aeroplane stood billed with the
+  // PREVIOUS layout's - a dial that just stopped fitting weighed and drew amps until the next sync. The dash has now
+  // been laid out from this fit: when what it could not hold differs from what the spec carries, the spec is told
+  // (one more update, only on such a change; an empty list over none writes nothing, so a build keeps its bytes)
+  try {
+    const nr = noRoom(), g = G.get && G.get();
+    const had = g && g.systems && Array.isArray(g.systems.noRoom) ? g.systems.noRoom : [];
+    if (nr.slice().sort().join('|') !== had.slice().sort().join('|')) G.update({ systems: { noRoom: nr } });
+  } catch (e) { console.error('instruments (noRoom):', e); }
 }
 // an edit to the list, the electrics or the radios makes the fit CUSTOM with
 // every field explicit — the tier is a preset, not a live rule; a tier pick
@@ -463,6 +477,19 @@ function renderPanel() {
   select(B, 'side', 'which side of the dash the flight instruments are built in front of',
     C.SIDES.map(k => [k, k]), R.side,
     v => { SY.side = v; renderPanel(); commit(); });
+  // WS-553: RE-LAY OUT WITH THE NEW RULES - a card laid out before them keeps its dash until asked (the user's own
+  // saves are never moved by an update); the press writes layoutV 2 and moves things only: what is fitted, and so the
+  // mass, stays (A0, 23 Dec - the compass too: untick it below)
+  if (SY.layoutV !== 2) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'wide';
+    b.textContent = 're-lay out the dash with the new rules';
+    b.title = 'the screens first, then the switches in small groups along the bottom (the flaps by the pilot\'s hand), ' +
+      'then the dials: the flight group before the pilot, the engine and the radios on the passenger\'s side; a wide ' +
+      'board in two clusters. Nothing is added or taken off';
+    b.onclick = () => { SY.layoutV = 2; renderPanel(); commit(); };
+    B.appendChild(b);
+  }
   // ---- the looks (G371): what the hardware is made of, no bill ------------
   const looks = fold(B, 'looks', true);
   select(looks, 'dial bezels', 'the clamp ring round every dial: moulded black plastic, or alloy ' +
@@ -480,7 +507,7 @@ function renderPanel() {
   // ---- the dials -----------------------------------------------------------
   const dials = fold(B, 'dials · ' + RB.items.length + ' fitted', true);
   const fitted = new Set(RB.items);
-  const wanted = new Set(SY.items || (C.TIERS[R.tier].items || C.TIERS.basic.items));
+  const wanted = new Set(SY.items || (C.TIERS[R.tier].items || C.TIERS.basic.items).filter(k => !(SY.noCompass === true && k === 'compass')));   // (WS-553: a new build's tier carries no compass)
   const dropped = {};
   for (const d of RB.dropped) dropped[d.key] = d.why;
   for (const k of Object.keys(C.INSTR)) {
@@ -1966,8 +1993,10 @@ function gpsFace(R) {
 function gpsScreens(R) {
   const f = gpsFace(R);
   if (!f) return [];
-  if (f.n === 2) return [Object.assign({ k: 'gps', line: 'pilot' }, f), Object.assign({ k: 'gps2', line: 'centre' }, f)];
-  return [Object.assign({ k: 'gps', cradle: R.avionics.gps === 'portable', line: R.avionics.gpsSide === 'copilot' ? 'copilot' : 'pilot' }, f)];
+  const kd = SY.layoutV === 2 ? { kind: R.avionics.gps } : {};   // (v2 reads the kind: a navigator's side, a glass PFD's)
+  if (f.n === 2) return [Object.assign({ k: 'gps', line: 'pilot' }, kd, f), Object.assign({ k: 'gps2', line: 'centre' }, kd, f)];
+  return [Object.assign({ k: 'gps', cradle: R.avionics.gps === 'portable', line: R.avionics.gpsSide === 'copilot' ? 'copilot' : 'pilot' },
+                       SY.layoutV === 2 ? { kind: R.avionics.gps } : {}, f)];
 }
 // the screen's material is the moving map's own (src/viewer/gps_face.js: FLYDIY_GPS.material(), one instance the
 // shed, the flight and a parked aeroplane share); a page without it (the bench) gets a dark glass in its place
@@ -2190,6 +2219,8 @@ function build(parent, A, P, pilotX) {
     ...(engSelOf(P) > 4 ? { engSel: engSelOf(P) } : {}),
     // GEAR-LEVER: the selector and its lamps, a retracting gear's only (the key absent on every other build)
     ...(gearLeverOf(P) ? { gearLever: gearLeverOf(P) } : {}),
+    // WS-553: the v2 rules (GPS, then the controls in groups, then the dials; the pilot's and the passenger's sides)
+    ...(SY.layoutV === 2 ? { layoutV: 2 } : {}),
   });
   // WEIGHT STUDY (the user, 13 Nov: no dashboard, the gauges in glider size on a small mount): THE INSTRUMENT POD
   // (cage instPod, the dash off): the fitted dials in ONE ROW of 57 mm faces (GEN_INSTR_POD.d) centred on the pilot's
