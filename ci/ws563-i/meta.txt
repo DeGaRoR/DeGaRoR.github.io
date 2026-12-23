@@ -1,0 +1,5 @@
+job ws563-i from * Garage (WS-563, the probe's --bisect mode)
+ref 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2 (claude/garage-ws563-probe (not to land); built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T22:26:28Z
+NOTE: No gates, branch side only. One step per card (so bisect.txt is pushed after each); a failing one does not stop the next; each exit code echoed into its G log.
