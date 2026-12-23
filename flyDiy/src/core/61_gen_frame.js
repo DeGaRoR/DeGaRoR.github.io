@@ -541,7 +541,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // it reads; GEN_CRASH carries that material's ultimate and its elongation). Read by nothing else.
     {
       const bk = bucketB(bucketOf(cls, mnt), MM), g1 = bk && GG ? GG[bk] : 1;
-      const webK = (opt && (opt.web || (opt.chord && MM.skinShear)) && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;   // (WS-524: a composite skin's chordwise stand-ins too)
+      // (WS-524: the SECTION reads the box webs' webK only - a composite skin's chordwise stand-ins keep their section; their
+      //  credit is in the mass below. W4 deform-w4-skinshear: applied here too it shrank 227-305 members' A on the D-tube,
+      //  the Mosquito and a player card, the Archaeopteryx's wing 6.17 -> 5.70 g)
+      const webK = (opt && opt.web && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;
       const lin = row(MM.lin, cls, tSecM);
       // ...but never under its CLASS's section (lin / rho of the row, ungauged: exactly what the load test judges a
       // class by, 65_gen_loadtest yieldPct): a member billed lighter than its class - a box web billed as skin, the
