@@ -1,13 +1,15 @@
-PARTIAL - heatnet-10m (from * Engines · heat, a PHYSICS-REL ready): heatnet-10's 38 red gates (37 FAIL + 1 NO VERDICT on claude/engines-heat-wip b14221be0) run on master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, the SHA the job names. origin/master has since moved on (a6ee96595 at 19:15Z); the named SHA is used. Master is BUILT, so there was no build step.
+DONE - heatnet-10m (from * Engines · heat, a PHYSICS-REL ready): heatnet-10's 38 red gates (37 FAIL + 1 NO VERDICT on claude/engines-heat-wip b14221be0) run on master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, the SHA the job names. origin/master has since moved on (a6ee96595 at 19:15Z); the named SHA is used. Master is BUILT, so there was no build step.
 Run as heatnet-10 ran: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<line> (run_gates_long.js = run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000', made in each worktree, never committed); INSTANT alone at --jobs=1. All 38 are node; none was skipped.
 Split over three boxes at the same SHA: here/ (WORKER-9: the engine gates first), b/ (the baron-1 helper), c/ (the heads-1 helper). Branch side = claude/ci-results-heatnet-10's line logs (WORKER-7f), red rows read with the same reader. A red row = a line starting FAIL / REGRESSED / Error:, or an INSTANT row with DIFFER > 0. NOT RUN = not finished yet.
 MEMORY KILLS HERE: line 3 had 2 kernel memory kills (~20:2x and ~20:3xZ, ROUNDTRIP beside STRIPWORKER, then beside TAKEOFF). ROUNDTRIP ("the page booted and made its five trips (exit null)" x2) and STRIPWORKER ("CHILD load/near ended: exit code null, signal SIGKILL") gave FAILs from killed children; both are re-run alone at --jobs=1 (here/rerun6.log, rerun7.log) and the table uses the re-run once it has a GATE line. The killed line-3 blocks stay in here/line3.log.
 UISMOKE-PHONEFLY: test_ui_smoke.js --phonefly prints its base id, so its block's own line is "GATE UISMOKE: FAIL", on master (b/line2.log) AND in heatnet-10's line18 log (heatnet-10's summary calls it NO VERDICT (THROW)). Both throw the same "Error: the phone test flight is not on the test field (flat true)". The branch column counts its run and its re-run.
 heatnet-10's own branch-only reds on PATCHWORKER ("FAIL the inline child: exit null") and PAVEXACT ("FAIL the new child: exit null") are killed children too (exit null): look at them before calling them the branch's.
 
-master: 32 FAIL, 6 PASS of 38 gates
+READING (WORKER-9): of the gates red only on the branch, 4 carry real rows: PARTS (cowlBodyGap claimed by no part; 1695 vs 1696 rows), ENGUNITS (official cards' spec no longer byte-identical to the base, 17 of 49), SKIS (7 builds' def hash moved, sheet and 300 steps the same) and REALREFS (c172v2f's builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final). 3 more, PAVEXACT, PATCHWORKER and STRIPWORKER, are red on heatnet-10 only through a KILLED CHILD (exit null / SIGKILL), with no row of their own; master PASSes all three (STRIPWORKER alone at --jobs=1). Re-run those 3 alone on the branch to settle them. JOINPARITY, ENGCONFIG, INSTANT and the other 28 reds are master's own (the same rows by name).
 
-gates with branch-only reds: SKIS, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS
+master: 31 FAIL, 7 PASS of 38 gates
+
+gates with branch-only reds: SKIS, PAVEXACT, STRIPWORKER, PATCHWORKER, REALREFS, PARTS, ENGUNITS
 
 gate              master 30bc6dbc9          branch (heatnet-10, b14221be0)
 ------------------------------------------------------------------------------------
@@ -35,7 +37,7 @@ DMGSCAR           FAIL [FAIL (2 of 111)]      FAIL [FAIL (2 of 111)]
 FRAMECOST         FAIL [FAIL (15)]            FAIL [FAIL (15)]
 ROUNDTRIP         FAIL [FAIL (5)]             FAIL [FAIL (5)]
 PAVEXACT          PASS [PASS]                 FAIL [FAIL]
-STRIPWORKER       FAIL [FAIL]                 FAIL [FAIL]
+STRIPWORKER       PASS [PASS]                 FAIL [FAIL]
 PATCHWORKER       PASS [PASS]                 FAIL [FAIL]
 REALREFS          PASS [PASS]                 FAIL [FAIL]
 CONTACT           FAIL [FAIL]                 FAIL [FAIL]
@@ -223,6 +225,10 @@ INSTANT           FAIL [FAIL (4 row(s) differ)]  FAIL [FAIL (4 row(s) differ)]
 [PAVEXACT] master PASS | branch FAIL -> BRANCH-ONLY RED GATE
   BRANCH-ONLY (1):
     FAIL the new child: exit null
+
+[STRIPWORKER] master PASS | branch FAIL -> BRANCH-ONLY RED GATE
+  BRANCH-ONLY (1):
+    CHILD load ended: exit code null, signal SIGKILL
 
 [PATCHWORKER] master PASS | branch FAIL -> BRANCH-ONLY RED GATE
   BRANCH-ONLY (1):
