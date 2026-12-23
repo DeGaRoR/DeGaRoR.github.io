@@ -1,0 +1,11 @@
+JOB reds-ws189-5m-1
+SHA 419e47b2d42889d8f05b5e938ef08a4b47c17e16 (fresh worktree /workspace/wt/r5m, full history; HEAD checked)
+UTC start 2026-12-23T00:14:36Z
+UTC end 
+nproc 4
+node v22.24.0
+memory peak used 1610 MB of 16087 MB; browser processes seen: 0
+build: inside the command (flyDiy/tools/build.js), see build.log; the build stays in the worktree and `git checkout -q -- .` restores it; nothing built is committed here
+orphan watch: --part children with ppid 1 (of a cut gate) are killed by the poller and listed in run.log
+command (from the repo root, exactly):
+mkdir -p ci/reds-ws189-5m-1 && (cd flyDiy && node tools/build.js > ../ci/reds-ws189-5m-1/build.log 2>&1; echo "build exit $?" >> ../ci/reds-ws189-5m-1/build.log; node tools/run_gates.js --no-build --jobs=2 --verbose --only=OBSTACLE,DMGTYRE,DMGSCAR,DMGGEAR,DMGCLUSTERS,DMGDAMP,DMGSETTLE,DMGWALL,DMGLOOK,TAXICLEAR,HITBOX,COMMITHYGIENE > ../ci/reds-ws189-5m-1/gates.log 2>&1; echo "exit $?" >> ../ci/reds-ws189-5m-1/gates.log; git checkout -q -- .); WV=0 OUT=ci/reds-ws189-5m-1/sweep KS="1" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh; echo "END 0" >> ci/reds-ws189-5m-1/done.txt

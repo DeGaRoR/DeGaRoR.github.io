@@ -1,0 +1,19 @@
+STATUS: RUNNING
+
+## gates (verdict from each gate's own GATE line; ETIMEDOUT = CUT)
+OBSTACLE | PENDING  [no section in runner output]
+DMGTYRE | PENDING  [no section in runner output]
+DMGSCAR | PENDING  [no section in runner output]
+DMGGEAR | PENDING  [no section in runner output]
+DMGCLUSTERS | PENDING  [no section in runner output]
+DMGDAMP | PENDING  [no section in runner output]
+DMGSETTLE | PENDING  [no section in runner output]
+DMGWALL | PENDING  [no section in runner output]
+DMGLOOK | PENDING  [no section in runner output]
+TAXICLEAR | PENDING  [no section in runner output]
+HITBOX | PENDING  [no section in runner output]
+COMMITHYGIENE | PENDING  [no section in runner output]
+totals: PENDING 12
+
+## done.txt
+
