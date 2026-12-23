@@ -1,0 +1,28 @@
+DONE engrows-2-show3: A PASS 5 / FAIL 1 / NO VERDICT 0; B PASS 6 / FAIL 0 / NO VERDICT 0 (6 gates each)
+
+engrows-2-show3 (* Engine Rows, under A0). A = d4df2b2da5acfab7548ec9f71f521a012f245458 (claude/engrows-2-wip), B = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (master). Each built in its own checkout with node flyDiy/tools/build.js (uncommitted, never pushed); HEAD checked on each (meta.txt); origin/master fetched at the start.
+From the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH. Browser gates: none of the 6 launches a browser (no playwright / chromium / puppeteer in their files; HINGE uses the node headless scene), so none was skipped. Verdicts from each gate's own GATE line; a gate with no GATE line (a throw) is shown as NO VERDICT, and its rows are listed with the FAIL rows, as you asked.
+
+##### A: 6 gates (d4df2b2da): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH (20:01:33)
+##### A: 6 gates exit 1 (20:10:12)
+##### B: 6 gates (b9fafbf67): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH (20:10:31)
+##### B: 6 gates exit 0 (20:19:13)
+##### A: build at the end (its build line) (d4df2b2da): node flyDiy/tools/build.js (20:19:22)
+##### A: build at the end (its build line) exit 0 (20:19:25)
+
+== gate | A | B
+  STOL         | A FAIL                                     | B PASS
+  HINGE        | A PASS                                     | B PASS
+  DMGNOSEOVER  | A PASS                                     | B PASS
+  PLANELISTS   | A PASS                                     | B PASS
+  PILOT        | A PASS (3 shards)                          | B PASS (3 shards)
+  HOTHIGH      | A PASS                                     | B PASS
+
+== A: every FAIL (and thrown) gate's failing lines, word for word:
+--- STOL: FAIL
+    FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m)
+  FAILED CHECKS: floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m)
+
+== B: every FAIL (and thrown) gate's failing lines, word for word:
+
+== A's build line (node flyDiy/tools/build.js at the end, on A): tools/flight_core.js (5248.5 KB), index.html (21251.4 KB), dev.html (153.2 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 534d22f596e8 (496 named inputs), 3210 ms
