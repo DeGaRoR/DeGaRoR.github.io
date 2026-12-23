@@ -1,0 +1,205 @@
+##### step 2: cd flyDiy && node tools/perf/phys2_prof.js --build builds/cub_2026-09-20_corrected.json --secs 150 --prof 50 (00:57:13)
+builds/cub_2026-09-20_corrected.json · world flat · 97 nodes, 404 beams, substeps 75 · 150 s timed after 5 s
+phase          frames | step med/p90 ms | meta (write+meta) med/p90 ms | clone med/p90 ms
+ROLL              360 | 2.108 2.946 | 0.088 0.133 | 0.058 0.087
+LIFTOFF           556 | 1.231 1.400 | 0.074 0.104 | 0.053 0.073
+CLIMB            3476 | 1.260 1.854 | 0.076 0.124 | 0.057 0.091
+CROSSWIND        1328 | 1.344 1.771 | 0.458 0.850 | 0.713 1.048
+DOWNWIND         3280 | 1.333 2.102 | 0.464 0.882 | 0.713 1.206
+GROUP ground     916 frames | step med 1.299 ms | meta med 0.080 ms | clone med 0.055 ms
+GROUP air       8084 frames | step med 1.307 ms | meta med 0.387 ms | clone med 0.591 ms
+GROUP all       9000 frames | step med 1.307 ms | meta med 0.350 ms | clone med 0.536 ms
+PROFILE 53167 samples (self %, top 50)
+  self  19.34 % structuredClone js_transferable:112
+  self  17.13 % wasm-function[0] d0776442:1
+  self  10.75 % aeroPass flight_core.js:21294
+  self   9.57 % simHostPlain sim_host.js:247
+  self   7.73 % substep flight_core.js:22602
+  self   4.60 % integrate flight_core.js:22116
+  self   2.60 % (garbage collector) :0
+  self   2.25 % applyInduction flight_core.js:20818
+  self   1.62 % terrainH flight_core.js:5407
+  self   1.59 % hyp3 flight_core.js:332
+  self   1.34 % shapeMatch flight_core.js:18216
+  self   1.31 % H.meta sim_host.js:833
+  self   1.31 %  sim_host.js:251
+  self   1.22 % ap.update flight_core.js:32321
+  self   1.08 % step flight_core.js:22957
+  self   0.97 % swirlAt flight_core.js:21261
+  self   0.94 % polar flight_core.js:21030
+  self   0.90 % H.step sim_host.js:785
+  self   0.77 % beamPassFlat flight_core.js:22544
+  self   0.71 % buildAIC flight_core.js:20734
+  self   0.71 % armFrame flight_core.js:19422
+  self   0.60 % extractRotation flight_core.js:18181
+  self   0.54 % fpow flight_core.js:182
+  self   0.53 % weighSources flight_core.js:20807
+  self   0.51 % beamFlatten flight_core.js:22531
+  self   0.47 % vkSegment flight_core.js:17738
+  self   0.44 % cpOf flight_core.js:20708
+  self   0.39 % run phys2_prof.js:72
+  self   0.33 % propMoments flight_core.js:21208
+  self   0.32 % burn flight_core.js:20558
+  self   0.30 % blob flight_core.js:21710
+  self   0.27 % apply flight_core.js:32904
+  self   0.23 % bodyRate flight_core.js:21136
+  self   0.22 % applyCouple flight_core.js:21181
+  self   0.20 % bodyAxes flight_core.js:21014
+  self   0.19 % structuredClone :0
+  self   0.17 % recompute flight_core.js:2326
+  self   0.15 % H.write sim_host.js:808
+  self   0.15 % tecs flight_core.js:32579
+  self   0.15 % wind flight_core.js:4286
+  self   0.15 % airNow flight_core.js:6125
+  self   0.14 % advance flight_core.js:2526
+  self   0.13 % treesNear flight_core.js:5732
+  self   0.13 % g flight_core.js:28946
+  self   0.13 % _fdRem flight_core.js:102
+  self   0.12 % vkHorseshoe flight_core.js:17768
+  self   0.12 % measureTailEps flight_core.js:20830
+  self   0.11 %  phys2_prof.js:134
+  self   0.11 % readPanel flight_core.js:20599
+  self   0.10 % avgP flight_core.js:21011
+PROFILE total % (inclusive, top 50)
+  incl 100.00 % (root) :0
+  incl  97.40 %  phys2_prof.js:134
+  incl  97.27 % run phys2_prof.js:72
+  incl  64.48 % H.step sim_host.js:785
+  incl  58.83 % step flight_core.js:22957
+  incl  54.66 % substep flight_core.js:22602
+  incl  21.39 % aeroPass flight_core.js:21294
+  incl  19.54 % structuredClone js_transferable:112
+  incl  17.90 % beamPassFlat flight_core.js:22544
+  incl  17.13 % wasm-function[0] d0776442:1
+  incl  12.47 % H.meta sim_host.js:833
+  incl  10.88 % simHostPlain sim_host.js:247
+  incl   7.71 %  sim_host.js:251
+  incl   4.60 % integrate flight_core.js:22116
+  incl   3.33 % ap.update flight_core.js:32321
+  incl   2.74 % applyInduction flight_core.js:20818
+  incl   2.60 % (garbage collector) :0
+  incl   2.00 % shapeMatch flight_core.js:18216
+  incl   1.77 % buildAIC flight_core.js:20734
+  incl   1.75 % terrainH flight_core.js:5407
+  incl   1.59 % hyp3 flight_core.js:332
+  incl   1.37 % norm3 flight_core.js:21008
+  incl   1.18 % H.dayTick sim_host.js:784
+  incl   1.15 % dayTick flight_core.js:6152
+  incl   1.01 % advance flight_core.js:2526
+  incl   0.97 % swirlAt flight_core.js:21261
+  incl   0.94 % polar flight_core.js:21030
+  incl   0.84 % recompute flight_core.js:2326
+  incl   0.82 % propMoments flight_core.js:21208
+  incl   0.79 % apply flight_core.js:32904
+  incl   0.72 % armFrame flight_core.js:19422
+  incl   0.64 % extractRotation flight_core.js:18181
+  incl   0.58 % vkHorseshoe flight_core.js:17768
+  incl   0.54 % fpow flight_core.js:182
+  incl   0.53 % weighSources flight_core.js:20807
+  incl   0.51 % beamFlatten flight_core.js:22531
+  incl   0.47 % vkSegment flight_core.js:17738
+  incl   0.44 % cpOf flight_core.js:20708
+  incl   0.40 % sigma flight_core.js:1895
+  incl   0.38 % bodyAxes flight_core.js:21014
+  incl   0.37 % p flight_core.js:1882
+  incl   0.33 % burn flight_core.js:20558
+  incl   0.31 % moon flight_core.js:2173
+  incl   0.30 % blob flight_core.js:21710
+  incl   0.29 % airOf flight_core.js:17976
+  incl   0.27 % applyCouple flight_core.js:21181
+  incl   0.26 % bodyRate flight_core.js:21136
+  incl   0.23 % rho flight_core.js:1896
+  incl   0.23 % sun flight_core.js:2140
+  incl   0.23 % get atmos flight_core.js:6262
+PROFILE hot lines (top 12 lines of the top 10 functions by self; % of all samples)
+  structuredClone js_transferable:112
+     19.33 % L126  
+      0.01 % L117  
+      0.00 % L112  
+  wasm-function[0] d0776442:1
+     17.13 % L1  
+  aeroPass flight_core.js:21294
+      0.85 % L21572  let al = Math.atan2(w_, u);
+      0.85 % L21685  const i = SWI[q], w = SWW[q]; f[i] += Fx*w; f[i+1] += Fy*w; f[i+2] += Fz*w;
+      0.54 % L21557  if (world && world.wind) { const wv = world.wind(spx, spy, spz, simT); wx_ = wv[0]; wy_ = wv[1]; wz_ = wv[2]; }
+      0.47 % L338  return Math.sqrt(s1 + (d * d - ((s1 - q0) - q1))) * M;
+      0.46 % L21009  a[0] /= L; a[1] /= L; a[2] /= L; return a; };
+      0.43 % L21008  const norm3 = a => { const L = hyp3(a[0], a[1], a[2]) || 1e-9;
+      0.41 % L21548  vx+=v[i]*w; vy+=v[i+1]*w; vz+=v[i+2]*w;
+      0.32 % L21298  for (let i = 0; i < n; i++) { vmx+=v[i*3]*m[i]; vmy+=v[i*3+1]*m[i]; vmz+=v[i*3+2]*m[i];
+      0.32 % L21704  f[i*3] += Fc*w*sn[0]; f[i*3+1] += Fc*w*sn[1]; f[i*3+2] += Fc*w*sn[2];
+      0.22 % L21508  sc[0]=(p[ri]+(p[ro]-p[ri])*t)-(p[fi]+(p[fo]-p[fi])*t);
+      0.19 % L21546  for (let q = SWO[stripIdx], e = SWO[stripIdx+1]; q < e; q++) {
+      0.19 % L21562  if (swirlOn && st.wash > 0 && !probe && st.kind !== 'wing') { swirlAt(spx, spy, spz, _sw); rx += _sw[0] * st.wash; ry += _sw[1] * st.wash; rz += _sw[2
+  simHostPlain sim_host.js:247
+      3.98 % L255  const d = Object.getOwnPropertyDescriptor(o, k);
+      3.20 % L258  if (v !== undefined) r[k] = v;
+      0.63 % L247  function simHostPlain(o, depth, skip) {
+      0.54 % L251  if (Array.isArray(o)) return o.map(x => simHostPlain(x, depth - 1));
+      0.51 % L249  if (ArrayBuffer.isView(o)) return o.length <= 64 ? Array.from(o) : undefined;
+      0.51 % L253  for (const k of Object.keys(o)) {
+      0.15 % L248  if (o === null || typeof o !== 'object') return typeof o === 'function' ? undefined : o;
+      0.02 % L256  if (!d || d.get || typeof d.value === 'function') continue;
+      0.01 % L257  const v = simHostPlain(d.value, depth - 1);
+      0.01 % L260  return r;
+      0.01 % L254  if (skip && skip.indexOf(k) >= 0) continue;
+      0.01 % L252  const r = {};
+  substep flight_core.js:22602
+      1.35 % L22606  if (aeroPh === 0) { roPass = subLeft <= AERO_K; aeroPass(false); roPass = false; for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { fAero[i3] = f[i3]; fAe
+      1.10 % L22651  if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
+      1.03 % L22603  for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
+      1.02 % L22650  const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
+      0.99 % L22607  else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }
+      0.62 % L22649  const dx = p[i3] - gcx[i], dz = p[i3+2] - gcz[i];
+      0.48 % L22945  for (let i = 0; i < n; i++) cy += p[i*3+1]*m[i];
+      0.17 % L22645  for (let i = 0; i < n; i++) {
+      0.16 % L22941  for (const C of clusters) { if (C.off) continue; shapeMatch(C, dt); twistHold(C, dt); }
+      0.10 % L22648  if (coneLive) {
+      0.08 % L22604  if (kF === 1) aeroPass(false);
+      0.06 % L22946  out.alt = cy/totalM;
+  integrate flight_core.js:22116
+      0.78 % L22157  const vx = v[i3] += f[i3]*im, vy = v[i3+1] += f[i3+1]*im, vz = v[i3+2] += f[i3+2]*im;
+      0.68 % L22160  Lx += my*vz - mz*vy; Ly += mz*vx - mx*vz; Lz += mx*vy - my*vx;
+      0.51 % L22197  const nx = rgx + (v[i3] - rgx) * dp, ny = rgy + (v[i3+1] - rgy) * dp, nz = rgz + (v[i3+2] - rgz) * dp;
+      0.37 % L22155  } else for (let i = 0; i < n; i++) {
+      0.31 % L22199  p[i3] = px + nx*dt; p[i3+1] = py + ny*dt; p[i3+2] = pz + nz*dt;
+      0.28 % L22158  const mx = mi*(p[i3] - ox), my = mi*(p[i3+1] - oy), mz = mi*(p[i3+2] - oz);
+      0.28 % L22198  v[i3] = nx; v[i3+1] = ny; v[i3+2] = nz;
+      0.25 % L22196  const rgx = gx + wy*pz - wz*py, rgy = gy + wz*px - wx*pz, rgz = gz + wx*py - wy*px;
+      0.23 % L22195  const i3 = i*3, px = p[i3], py = p[i3+1], pz = p[i3+2];
+      0.22 % L22156  const i3 = i*3, mi = m[i], im = dt/mi;
+      0.18 % L22159  Px += mi*vx; Py += mi*vy; Pz += mi*vz; Rx += mx; Ry += my; Rz += mz;
+      0.17 % L22194  for (let i = 0; i < n; i++) {
+  applyInduction flight_core.js:20818
+      1.35 % L20825  vi[ti*3] += AIC[q*3] * g; vi[ti*3+1] += AIC[q*3+1] * g; vi[ti*3+2] += AIC[q*3+2] * g;
+      0.34 % L20822  const g = Wg[PQj[q]];
+      0.14 % L20821  if (PQv[q] === 0) continue;
+      0.13 % L20824  const ti = PQt[q];
+      0.12 % L20820  for (let q = 0; q < NP; q++) {
+      0.08 % L20819  vi.fill(0); weighSources();
+      0.04 % L20823  if (!g) continue;
+      0.02 % L20827  }
+      0.02 % L20818  function applyInduction() {
+  terrainH flight_core.js:5407
+      1.22 % L5411  if (thX[i] === x && thZ[i] === z) {
+      0.08 % L5407  function terrainH(x, z) {
+      0.05 % L5442  thX[i] = x; thZ[i] = z; thH[i] = h;
+      0.05 % L5177  h += (HYD.carve(x, z, h) - h) * r;
+      0.03 % L5390  let h = Math.imul((x * 4096) | 0, 73856093) ^ Math.imul((z * 4096) | 0, 19349663);
+      0.02 % L5181  const g = SET.roadDelta(x, z, h) - h;
+      0.02 % L5409  if (!thX) { thX = new Float64Array(TH_N).fill(NaN); thZ = new Float64Array(TH_N); thH = new Float64Array(TH_N); if (terrainWearMemo) thWear = new Uint
+      0.02 % L5180  h = blendM(x, z, h);
+      0.01 % L5179  _cd = carveDepth;
+      0.01 % L5393  h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); h ^= h >>> 16;
+      0.01 % L5080  if (dxR * dxR + dzR * dzR >= 67600 * (1 + 1e-9)) return smf(1);
+      0.01 % L5408  if (buildDepth && PM && PM.rasterLazyAt && PM.rasterLazyAt(x, z)) return PM.terrainH(x, z, baseH(x, z));
+  hyp3 flight_core.js:332
+      0.94 % L338  return Math.sqrt(s1 + (d * d - ((s1 - q0) - q1))) * M;
+      0.30 % L337  const a = x / M, b = y / M, d = z / M, q0 = a * a, q1 = b * b, s1 = q0 + q1;
+      0.12 % L332  function hyp3(x, y, z) {
+      0.11 % L333  x = Math.abs(x); y = Math.abs(y); z = Math.abs(z);
+      0.05 % L336  if (M > 0 && M < Infinity && x === x && y === y && z === z) {
+      0.05 % L335  let M = x > y ? x : y; if (z > M) M = z;
+      0.01 % L342  if (m !== m || x !== x || y !== y || z !== z) return NaN;
+      0.01 % L340  if (x === Infinity || y === Infinity || z === Infinity) return Infinity;
+##### step 2 exit 0 (00:57:43)
