@@ -2,3 +2,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 121 revisions left to test after this (roughly 7 steps)
 [6aea173921dd9fe3f7293de3c0fe47f78b4b063e] Merge master (hotfix 192) into perf-evenwait-1
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 60 revisions left to test after this (roughly 6 steps)
+[c7c3811ea03214d3d9a29d04fe7ee37f6068067e] AB-SWEEP: the rows go in the menu's way (GFX.set then FLYDIY_SETTLE; 8 quiet polls), the settings screen's seconds in and out logged and read
+running 'bash' '/tmp/reds-bis/step.sh'
