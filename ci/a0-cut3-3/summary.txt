@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L18 of L25 started 2026-12-23T05:09:52Z
-counts: PASS 100 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 6 of 123
+RUNNING a0-cut3-3: L19 of L25 started 2026-12-23T05:22:16Z
+counts: PASS 101 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 5 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -118,7 +118,7 @@ counts: PASS 100 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   GAUGECULL        | PASS   [L16.log]
   PROFILE          | PASS   [L17.log]
   SKIP-AMPHIB      | PASS   [L18.log]
-  SKISEL           | (not run yet, line 19)
+  SKISEL           | PASS   [L19.log]
   ROUNDTRIP        | (not run yet, line 20)
   SIMWORKER-EDGES  | (not run yet, line 21)
   PILOTMATRIX      | (not run yet, line 22)

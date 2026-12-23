@@ -5889,3 +5889,15 @@ total            742.1 s
 BATTERY: PASS
 
 ##### L18 exit 0 (2026-12-23T05:22:14Z)
+
+##### L19 (2026-12-23T05:22:16Z): cd /workspace/wt-a0-cut3-3/flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+=== SKISEL ===
+GATE SKISEL: PASS
+
+──────── summary ────────
+SKISEL    PASS   950.7 s
+total            950.7 s
+
+BATTERY: PASS
+
+##### L19 exit 0 (2026-12-23T05:38:07Z)
