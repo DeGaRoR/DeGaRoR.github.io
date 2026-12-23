@@ -1,4 +1,4 @@
-RUNNING ws553-a9: progress 11:58Z
+RUNNING ws553-a9: progress 12:06Z
 ref 00dc5732617f36e918927e2b32c95abb0868614a (claude/ws553-dash-a-r1, HEAD checked), built locally (never committed); master 30bc6dbc9 (committed build). ALONE on the container, --jobs=1.
 CARDS: SKIPPED-BROWSER (its part D spawns headless Chrome: _cards_check.js runDom); dropped from line 6's --only list, the rest of the line as written.
 
@@ -18,6 +18,8 @@ per line (run.log):
   LINE 7/9 2026-12-23T11:25:14Z: node tools/ws553_roster_v2.js --digest ci/ws553-a9/digest.json > ci/ws553-a9/digest.log 2>&1
   END LINE 7 exit 0 2026-12-23T11:29:14Z
   LINE 8/9 2026-12-23T11:29:14Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER > ci/ws553-a9/openorder_branch.log 2>&1
+  END LINE 8 exit 1 2026-12-23T11:59:14Z
+  LINE 9/9 2026-12-23T11:59:14Z: echo "##### MASTER side"; M=/tmp/claude-0/s/037449165271/scratchpad/jobs/master-30bc/flyDiy; test "$(git -C $M rev-parse HEAD)" = "30bc6dbc9c454b9a806e1f44de43fb22984d
 
 gates_branch.log (PANELRULES,GPSFACE,PANEL,DASH,COMMITHYGIENE):
     GATE COMMITHYGIENE: PASS
@@ -37,6 +39,14 @@ panelrules selftest:
     GATE PANELRULES selftest: PASS (7 broken layouts caught)
 
 OPENORDER branch (openorder_branch.log):
+    GATE OPENORDER: 36 rows
+      FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+      FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+      FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+      FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
 
 OPENORDER master 30bc6dbc9 (openorder_master.log):
 

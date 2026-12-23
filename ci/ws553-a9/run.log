@@ -13,3 +13,6 @@
 ##### LINE 7/9 2026-12-23T11:25:14Z: node tools/ws553_roster_v2.js --digest ci/ws553-a9/digest.json > ci/ws553-a9/digest.log 2>&1
 ##### END LINE 7 exit 0 2026-12-23T11:29:14Z
 ##### LINE 8/9 2026-12-23T11:29:14Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER > ci/ws553-a9/openorder_branch.log 2>&1
+##### END LINE 8 exit 1 2026-12-23T11:59:14Z
+##### LINE 9/9 2026-12-23T11:59:14Z: echo "##### MASTER side"; M=/tmp/claude-0/s/037449165271/scratchpad/jobs/master-30bc/flyDiy; test "$(git -C $M rev-parse HEAD)" = "30bc6dbc9c454b9a806e1f44de43fb22984d394e" || exit 9; git -C $M rev-parse HEAD > ci/ws553-a9/master_sha.txt; (cd $M && node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER) > ci/ws553-a9/openorder_master.log 2>&1
+##### MASTER side
