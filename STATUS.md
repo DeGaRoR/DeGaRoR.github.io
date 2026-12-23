@@ -1,12 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T11:27:06Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.41 1.93 1.65
+- State: ALIVE. Updated: 2026-12-23T11:29:10Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.50 1.72 1.61
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing (Deform, 11:10Z; out claude/ci-results-deform-sizing), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: ws571-trace (* Planes - fleet fixes, 10:40Z; out claude/ci-results-ws571-trace), then pl-road-3 (61d015fbf) and pl-road-4 (30bc6dbc9) (* Perf Lead / FORK-ROADCULL, 11:25Z; 8 node gates each). pl-road-1/2 were replaced by 3/4 and dropped. Their failed "drivep.sh: /usr/bin/time" run was not this worker's driver.
-- RUNNING HERE (11:13Z): pl-lights-4 re-run on the base 55b941c15 with its 7 gates. The first try exited 2: "unknown gate id(s) in --only: LIGHTKEY, LIGHTONE" (the gates are new on the branch), so it ran nothing. Then pl-fly-18 (* Perf Lead / FORK-FLY, 11:10Z: FLYTANK alone, 13 gates at --jobs=2, INSTANT alone at --jobs=1, then the base part on 30bc6dbc9), then pl-fly-19 (FETCHQUIET), then pl-fly-20 (FLYPOSE, f8448704b: the corrected ref).
+- RUNNING HERE (11:13Z): pl-lights-4 re-run on the base 55b941c15 with its 7 gates. The first try exited 2: "unknown gate id(s) in --only: LIGHTKEY, LIGHTONE" (the gates are new on the branch), so it ran nothing. Then pl-fly-18 (* Perf Lead / FORK-FLY, 11:10Z: FLYTANK alone, 13 gates at --jobs=2, INSTANT alone at --jobs=1, then the base part on 30bc6dbc9), then pl-fly-19 (FETCHQUIET), then pl-fly-20 (FLYPOSE --stills, b547334b2: the third and current ref).
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
 - reds-fcbis-1 (* A0 REDS, A0's order, 06:10Z: a first-parent bisect of master for FRAMECOST's boot/garage rows, ~1.5-2 h) HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u after its openorder-2 and genfuel-4; out claude/ci-results-reds-fcbis-1. I read bis.sh / step.sh / p_fc.sh: a local bisect with a build each step, then git reset --hard; it pushes nothing.
