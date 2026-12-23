@@ -3,3 +3,14 @@
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
   ok     Archaeopteryx-alike: the shakedown clears it for a circuit
            role targets (measured/declared): LD 8.6/22 · Vs 14.3/16 · wingLoad 20.3/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — capsized
+  FAIL   Archaeopteryx-alike: full stop inside 900 s — ENROUTE at 900 s
+           9.3 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 19.9 m/s until clear
+           252.1 s  capsized  on its back in BASE at 15.3 m/s (bank -90 deg)
+           262.8 s  wont-climb  no climb left (-9.60 m/s) — accepting 28 m
+           262.8 s  terrain-react  the ground ahead stands within 40 m of the plan on BASE - climbing to 51 m
+           426.9 s  leg-timeout  BASE took 184 s — moving to FINAL
+           426.9 s  go-around  terrain under the approach (attempt 1)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)
