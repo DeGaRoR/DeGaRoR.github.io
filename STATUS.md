@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T09:46:50Z
+2026-12-23T09:59:01Z
 RUNNING: reds-r47-c since 09:03Z (master 30bc6dbc9: 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; --jobs=2)
 QUEUE PLACES: 1 certattach gates (master ~10:30Z), then tailgust / 2 ninefl-8 / 3 ws547-5 (Livery, not urgent) / 4 deform-w4-compk's master DERIVED (18 shards; car4-h done) / 5 heatnet-h1d-1 (* Engines · heat; b461c3ade FULL battery + master 30bc6dbc9 reds)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -329,3 +329,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - car4-h CLAIMED by helper 23 (~09:33Z; claim commit on claude/ci-results-car4-h): running a60fe0db7 as sent (claude/garage-car-4's tip has since moved to 51b19ca3a: not this job), then master 8dec759d6, 7 gates, builds uncommitted
 - car4-h DONE (helper 23; read on the branch ac53fb3b6: GATE lines of both logs, both rev-parses checked): branch a60fe0db7 PASS 5 / FAIL 2 / NO VERDICT 0 of 7; master 8dec759d6 PASS 5 / FAIL 2 / NO VERDICT 0 of 7; red on the branch only: none. Both sides: PHONETAP FAIL (2) ('not on a real GPU', SwiftShader: an environment limit); DESIGNCHECK FAIL, its only row 'FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)' identical on both; DRIVE-TRIP PASS on both, the CAR-CARD row 'ok' on the branch, no CAR-CARD row on master -> claude/ci-results-car4-h. (garage-car-4's tip moved to 51b19ca3a: not tested)
 - deform-w4-compk's LAST part (master 8dec759d6 DERIVED, 18 shards one at a time; card side done: 0-16 PASS, 17 FAIL) MOVED from helper 8 to helper 23 (free); helper 8 told not to touch it (pc6lock, then free)
+- ninefl-8 DONE (helper 19; read on the branch f61627259: gates.log GATE lines + 1 '[spawn error] ETIMEDOUT after 1800000 ms' checked; f66a40914): PASS 2 (WS109 x4, STOL) / FAIL 3 (ALTIPORT 4 of 4 shards: FAIL (1) x2, (2), (4); NINESTRIPS shard 3 of 10 FAIL (1); PILOTMATRIX FAIL (3 regressed)) / NO VERDICT 1 (APSMOOTH: ETIMEDOUT after 1800000 ms, a timeout, not a restart); probe exit 0 (3 Jodel csv) -> claude/ci-results-ninefl-8. heatnet-5 STOPPED (014f4df3). Follow-up ninefl-8b to helper 19: APSMOOTH alone at --jobs=1 with a 10800 s timeout (labelled; the original stays NO VERDICT)
