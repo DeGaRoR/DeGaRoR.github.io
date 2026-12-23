@@ -29,3 +29,40 @@ G3 exit 0: R=$(node /workspace/worker6/verdicts.js /workspace/worker6/logs-ws556
    GATE BUILT: PASS
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^== side|^side |^no side B)
 files: A/ (4 files, from /workspace/wt-ws556-pick-1/flyDiy/ci/ws556-pick-1/A), B/ (4 files, from /workspace/wt-ws556-pick-1-B/flyDiy/ci/ws556-pick-1/B)
+
+== probes: all 8 exit 1 at the boot, the same error on both sides. Each log in full (it is under 30 lines):
+--- side A dc3 (A/dc3.log, 2 lines; no dc3.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1/flyDiy/tools/perf/pick_probe.js:29:7
+--- side A superpetrel (A/superpetrel.log, 2 lines; no superpetrel.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1/flyDiy/tools/perf/pick_probe.js:29:7
+--- side A ls4 (A/ls4.log, 2 lines; no ls4.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1/flyDiy/tools/perf/pick_probe.js:29:7
+--- side A cub (A/cub.log, 2 lines; no cub.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1/flyDiy/tools/perf/pick_probe.js:29:7
+--- side B dc3 (B/dc3.log, 2 lines; no dc3.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1-B/flyDiy/tools/perf/pick_probe.js:29:7
+--- side B superpetrel (B/superpetrel.log, 2 lines; no superpetrel.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1-B/flyDiy/tools/perf/pick_probe.js:29:7
+--- side B ls4 (B/ls4.log, 2 lines; no ls4.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1-B/flyDiy/tools/perf/pick_probe.js:29:7
+--- side B cub (B/cub.log, 2 lines; no cub.json written):
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1-B/flyDiy/tools/perf/pick_probe.js:29:7
+
+== gate table, A vs B (each gate's own GATE line):
+  GARAGEBUGS     A PASS | B not run (passed on A)
+  UISMOKE        A PASS | B not run
+  GEAR           A PASS | B not run
+  COMMITHYGIENE  A PASS | B not run
+  BUILT          A GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json) | B GATE BUILT: PASS
+  GARAGEBUGS-PAGE, GARAGETAPS: SKIPPED-BROWSER (the real garage via plane_shot.js; this worker is node-only)
+  EDITOR: no gate of that name in run_gates.js at 8e52e7504
+
+== infra note: G1's exit 'signal SIGTERM' is WORKER-6d's own: its wait loop matched its own command line and never ended after all 8 probes had finished (12:47:54Z); WORKER-6d killed that shell at 12:50:41Z. No probe was cut.
