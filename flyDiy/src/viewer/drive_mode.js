@@ -370,6 +370,19 @@
     return { meshes: n, wheels: rig.wheels.length, inScene: !!rig.g.parent, at: [e[12], e[13], e[14]].map(v => +v.toFixed(2)), target: DM.target().map(v => +v.toFixed(2)), cg: def && def.cg, garageCar: !!carCtx }; };
   DM.tailAxis = () => { const f = car.axes().fwd; return [-f[0], -f[1], -f[2]]; };
   DM.upAxis = () => [0, 1, 0];
+  // B.1 (the user 23 Dec, the car as a plane: the shared UI) THE DRIVER'S EYE, for the cockpit view: the sheet's own
+  // cameras.driver_eye (the Conquer's, measured off its model), else ESTIMATED off the drawing - mid-wheelbase, 0.42 m under the
+  // roof (the Conquer's measured eye: 0.42 under its 1.87), left of the middle by a third of the half-width, at most 0.36 m (a
+  // left-hand drive: +z is right). In the sheet's frame (+x forward), with the body's matrix that takes it into the world.
+  DM.EYE_K = { mid: 0.5, under: 0.42, side: 0.35, sideMax: 0.36 };
+  DM.eyeOf = sh => {
+    const C = (sh.estimates && sh.estimates.cameras) || sh.cameras;
+    if (C && C.driver_eye) return { p: C.driver_eye.slice(), est: false };
+    const xs = Object.values(sh.wheels).map(w => w.centre[0]), xR = Math.min(...xs), xF = Math.max(...xs), K = DM.EYE_K;
+    const half = (sh.box.hi[2] - sh.box.lo[2]) / 2;
+    return { p: [xR + K.mid * (xF - xR), sh.box.hi[1] - K.under, -Math.min(K.sideMax, K.side * half)], est: true };
+  };
+  DM.eyeLoc = () => { if (!rig || !sheet || !car) return null; const e = DM.eyeOf(sheet); return { p: e.p, f: [1, 0, 0], M: rig.g.matrix, est: e.est }; };
 
   // ---- THE WORDS: the status line (the TAXI card's way), the phase, the distance to go ----
   function legLeft() {
