@@ -1,0 +1,21 @@
+JOB deform-tailfit (WORKER-10 helper) - node probe only, no gates
+CARD: origin/claude/deform-tailgust-wip = c4a525f10cb1fda85b824c989b511500a3365e66 (worktree /workspace/wt/card; node flyDiy/tools/build.js -> build 503d5aabf947, uncommitted)
+MASTER: origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (worktree /workspace/wt/mast; node flyDiy/tools/build.js -> build f78a66a730ee, which equals its committed build)
+UTC start: 2026-12-23T01:16:54Z
+UTC end: 2026-12-23T01:23:47Z
+nproc: 4
+node: v22.24.0
+memory: 15 GB; one probe process at a time
+commands:
+  git fetch -q origin master:refs/remotes/origin/master +refs/heads/claude/deform-tailgust-wip:refs/remotes/origin/claude/deform-tailgust-wip
+  git worktree add --detach /workspace/wt/card origin/claude/deform-tailgust-wip ; git worktree add --detach /workspace/wt/mast origin/master
+  (in each, from the root) node flyDiy/tools/build.js
+  node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/archaeopteryx_2026-11-10.json /tmp/claude-0/s/107926742082/scratchpad/out/card_A.json 535,536,581,582
+  node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/candidates/ls4_2026-11.json /tmp/claude-0/s/107926742082/scratchpad/out/card_L.json 
+  node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/candidates/sailPlane.json /tmp/claude-0/s/107926742082/scratchpad/out/card_P.json 
+  node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/archaeopteryx_2026-11-10.json /tmp/claude-0/s/107926742082/scratchpad/out/mast_A.json 535,536,581,582
+  node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/candidates/ls4_2026-11.json /tmp/claude-0/s/107926742082/scratchpad/out/mast_L.json 
+  node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/candidates/sailPlane.json /tmp/claude-0/s/107926742082/scratchpad/out/mast_P.json 
+  node report.js > summary.txt   (assembles the six <side>_<A|L|P>.json probe outputs)
+files: probe.js (the probe: def the game's way, genCertify, makeSim(def, null) damageCaps with / without the cert, cert.cases, genFicheDestroy), report.js, card_*.json / mast_*.json (raw probe output; A archaeopteryx, L LS4, P sailPlane)
+never read: flydiy-notes/private

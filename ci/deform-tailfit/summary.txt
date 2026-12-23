@@ -1,0 +1,318 @@
+DONE deform-tailfit: archaeopteryx 535/536/581/582 cap 1.26 -> 1.26 kN, set by NO case: the members' own physics ceiling (fu, the material x section) caps the stamp on both sides. The certificate's tension envelope F_t fell from 13.15 (rudRA), 12.38 (rudRA) kN on master to 1.88 (flown), 2.02 (flown) kN on the card, so the joint stamp 1.5 F_t m uFit went from 19.50-20.72 kN to 2.96-3.19 kN. Both are still above the 1.26 kN ceiling, so the sim holds 1.26 kN on both sides (compression 1.32 -> 1.31 kN).
+
+Sides: CARD = origin/claude/deform-tailgust-wip c4a525f10cb1fda85b824c989b511500a3365e66 (build 503d5aabf947, uncommitted); MASTER = origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (its committed build f78a66a730ee; the build changed nothing there).
+Builds: builds/archaeopteryx_2026-11-10.json, builds/candidates/ls4_2026-11.json, builds/candidates/sailPlane.json (the sailPlane build; plane_lists names it). Each def: buildGen(genMigrateSpec(LB.gameSpec(file))), cert = genCertify(def), one process each under --max-old-space-size=3000, one at a time.
+GEN_CERT (both sides): m 1.05, uFit 1, uMember 1.15, kappa (wing) 0.1, GEN_CERT_FLOOR.body 0.5.
+
+== 1) ARCHAEOPTERYX members 535 / 536 / 581 / 582 ==
+The stamping (src/core/30_solver.js certStamp, ~line 1042): fit = !!b.seam; b.fu = cap(1.5 m Ft (fit ? uFit : uMember) scat, fuP); b.fc0 = cap(1.5 m Fc uMember, fcP); cap(x, ph) = min(max(x, kap ph), ph). All four are cls tail, seam "fitting" -> the JOINT rule applies: 1.5 x F_t x m x uFit (= 1.575 F_t); compression always x uMember (1.81 F_c).
+
+-- MASTER --
+beam | end tags (a - b) | cls/seam | Ft kN (case) | Fc kN (case) | formula 1.5 m Ft uFit | 1.5 m Fc uMember | physics fu / fc0 (PHY) | stamped sim FY / FC (KAP) | sim without cert FY / FC | sim as built (no cert) FY / FC
+535 | HTL - S6TL | tail/fitting | 13.15 (rudRA) | 2.10 (flown) | 20.72 | 3.79 | 1.26 / 1.32 | 1.26 / 1.32 (0.5) | 1.26 / 1.32 | 1.26 / 1.32
+536 | HTL - S6BL | tail/fitting | 12.38 (rudRA) | 2.25 (flown) | 19.50 | 4.07 | 1.26 / 1.32 | 1.26 / 1.32 (0.5) | 1.26 / 1.32 | 1.26 / 1.32
+581 | HTR - S6TR | tail/fitting | 13.15 (rudRA) | 2.10 (flown) | 20.72 | 3.79 | 1.26 / 1.32 | 1.26 / 1.32 (0.5) | 1.26 / 1.32 | 1.26 / 1.32
+582 | HTR - S6BR | tail/fitting | 12.38 (rudRA) | 2.25 (flown) | 19.50 | 4.07 | 1.26 / 1.32 | 1.26 / 1.32 (0.5) | 1.26 / 1.32 | 1.26 / 1.32
+
+-- CARD --
+beam | end tags (a - b) | cls/seam | Ft kN (case) | Fc kN (case) | formula 1.5 m Ft uFit | 1.5 m Fc uMember | physics fu / fc0 (PHY) | stamped sim FY / FC (KAP) | sim without cert FY / FC | sim as built (no cert) FY / FC
+535 | HTL - S6TL | tail/fitting | 1.88 (flown) | 2.13 (flown) | 2.96 | 3.87 | 1.26 / 1.31 | 1.26 / 1.31 (0.5) | 1.26 / 1.31 | 1.26 / 1.31
+536 | HTL - S6BL | tail/fitting | 2.02 (flown) | 2.23 (elevUpD) | 3.19 | 4.05 | 1.26 / 1.31 | 1.26 / 1.31 (0.5) | 1.26 / 1.31 | 1.26 / 1.31
+581 | HTR - S6TR | tail/fitting | 1.88 (flown) | 2.13 (flown) | 2.96 | 3.87 | 1.26 / 1.31 | 1.26 / 1.31 (0.5) | 1.26 / 1.31 | 1.26 / 1.31
+582 | HTR - S6BR | tail/fitting | 2.02 (flown) | 2.23 (elevUpD) | 3.19 | 4.05 | 1.26 / 1.31 | 1.26 / 1.31 (0.5) | 1.26 / 1.31 | 1.26 / 1.31
+
+Reading: end tags HTL-S6TL (535), HTL-S6BL (536), HTR-S6TR (581), HTR-S6BR (582): 582 is HTR-S6BR itself, the other three its mirror / top twins. makeSim runs headless (makeSim(def, null)). The sims' FY/FC EQUAL THE MATERIAL'S OWN on both sides, cert or no cert: the stamp asks 2.96-3.19 kN tension / 3.87-4.05 kN compression, and the physics ceiling (fu = fy0 = 1.26 kN, fc0 = 1.31 kN) caps it. So the certificate's stamp and the material's caps are the same numbers here, because the stamp is clipped to the physics. (WORKER-10's glider_probe note, beam 46 fc0 349 N with def.cert undefined, is the no-cert path: for these four that path gives the same 1.26 / 1.31 kN.)
+
+Per case (cert.cases[name].t / .c at each member, kN), CARD:
+case | 535 t / c kN | 536 t / c kN | 581 t / c kN | 582 t / c kN
+gustStabUp | 0.00 / 0.14 | 0.14 / 0.00 | 0.00 / 0.14 | 0.14 / 0.00
+gustStabDn | 0.21 / 0.00 | 0.00 / 0.38 | 0.21 / 0.00 | 0.00 / 0.38
+gustFinR | 0.06 / 0.00 | 0.00 / 0.16 | 0.13 / 0.00 | 0.00 / 0.18
+gustFinL | 0.13 / 0.00 | 0.00 / 0.18 | 0.05 / 0.00 | 0.00 / 0.16
+elevUpD | 1.43 / 0.00 | 0.00 / 2.23 <MAX | 1.42 / 0.00 | 0.00 / 2.23 <MAX
+elevUpDuL | 1.15 / 0.00 | 0.00 / 2.12 | 0.14 / 0.00 | 0.00 / 1.34
+elevUpDuR | 0.18 / 0.00 | 0.00 / 1.38 | 1.19 / 0.00 | 0.00 / 2.15
+elevDownD | 0.00 / 1.52 | 1.50 / 0.00 | 0.00 / 1.50 | 1.49 / 0.00
+elevDownDuL | 0.00 / 1.57 | 1.67 / 0.00 | 0.00 / 0.77 | 0.74 / 0.00
+elevDownDuR | 0.00 / 0.77 | 0.74 / 0.00 | 0.00 / 1.57 | 1.67 / 0.00
+rudRA | 0.00 / 0.16 | 0.00 / 0.00 | 0.05 / 0.00 | 0.00 / 0.07
+rudLA | 0.05 / 0.00 | 0.00 / 0.07 | 0.00 / 0.16 | 0.00 / 0.00
+pullA | 0.36 / 0.00 | 0.00 / 0.46 | 0.35 / 0.00 | 0.00 / 0.46
+pullD | 0.24 / 0.00 | 0.00 / 0.32 | 0.23 / 0.00 | 0.00 / 0.31
+negC | 0.05 / 0.00 | 0.00 / 0.12 | 0.05 / 0.00 | 0.00 / 0.12
+pullAq | 0.50 / 0.00 | 0.00 / 0.70 | 0.50 / 0.00 | 0.00 / 0.70
+pullDq | 0.33 / 0.00 | 0.00 / 0.47 | 0.33 / 0.00 | 0.00 / 0.47
+rollR | 0.00 / 0.30 | 0.25 / 0.00 | 0.12 / 0.00 | 0.00 / 0.14
+rollL | 0.12 / 0.00 | 0.00 / 0.14 | 0.00 / 0.30 | 0.26 / 0.00
+hookAhead | 0.00 / 0.19 | 0.19 / 0.00 | 0.00 / 0.19 | 0.19 / 0.00
+hookUp | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+hookDown | 0.00 / 0.47 | 0.45 / 0.00 | 0.00 / 0.48 | 0.45 / 0.00
+hookSideR | 0.00 / 0.14 | 0.17 / 0.00 | 0.00 / 0.17 | 0.15 / 0.00
+hookSideL | 0.00 / 0.16 | 0.15 / 0.00 | 0.00 / 0.15 | 0.17 / 0.00
+winch30 | 0.00 / 0.12 | 0.11 / 0.00 | 0.00 / 0.12 | 0.11 / 0.00
+winch60 | 0.00 / 0.16 | 0.13 / 0.00 | 0.00 / 0.17 | 0.13 / 0.00
+winch75 | 0.00 / 0.16 | 0.12 / 0.00 | 0.00 / 0.16 | 0.13 / 0.00
+flown | 1.88 / 2.04 <MAX | 1.92 / 2.15 | 1.86 / 2.13 <MAX | 2.02 / 2.16
+flownElev | 0.67 / 0.71 | 0.49 / 0.96 | 0.83 / 0.67 | 0.44 / 0.94
+flownRud | 0.59 / 0.88 | 0.77 / 0.72 | 0.47 / 0.71 | 0.61 / 0.59
+flownElevF | 0.95 / 0.70 | 0.49 / 0.96 | 0.55 / 0.58 | 0.60 / 0.69
+drop | 0.99 / 1.01 | 0.86 / 1.13 | 0.87 / 0.78 | 0.70 / 1.06
+dropNoseUp | 1.01 / 0.60 | 0.55 / 1.24 | 1.10 / 0.87 | 0.86 / 1.36
+dropOne | 0.98 / 0.98 | 0.97 / 1.28 | 1.01 / 0.64 | 0.64 / 1.20
+drop473 | 0.71 / 0.65 | 0.61 / 0.89 | 0.69 / 0.47 | 0.47 / 0.83
+largest listed case per member: 535 flown, 536 elevUpD, 581 flown, 582 elevUpD (the envelope over ALL cases: 535 t flown, c flown; 536 t flown, c elevUpD; 581 t flown, c flown; 582 t flown, c elevUpD)
+
+Per case, MASTER:
+case | 535 t / c kN | 536 t / c kN | 581 t / c kN | 582 t / c kN
+gustStabUp | (no such case on this side)
+gustStabDn | (no such case on this side)
+gustFinR | (no such case on this side)
+gustFinL | (no such case on this side)
+elevUpD | 1.44 / 0.00 | 0.00 / 2.22 | 1.33 / 0.00 | 0.00 / 2.21
+elevUpDuL | 1.15 / 0.00 | 0.00 / 2.13 | 0.14 / 0.00 | 0.00 / 1.38
+elevUpDuR | 0.15 / 0.00 | 0.00 / 1.38 | 1.15 / 0.00 | 0.00 / 2.12
+elevDownD | 0.00 / 1.37 | 1.41 / 0.00 | 0.00 / 1.44 | 1.47 / 0.00
+elevDownDuL | 0.00 / 1.53 | 1.65 / 0.00 | 0.00 / 0.77 | 0.74 / 0.00
+elevDownDuR | 0.00 / 0.77 | 0.74 / 0.00 | 0.00 / 1.53 | 1.65 / 0.00
+rudRA | 13.15 / 0.00 <MAX | 11.04 / 0.00 | 9.98 / 0.00 | 12.38 / 0.00 <MAX
+rudLA | 9.98 / 0.00 | 12.37 / 0.00 <MAX | 13.14 / 0.00 <MAX | 11.04 / 0.00
+pullA | 0.34 / 0.00 | 0.00 / 0.44 | 0.33 / 0.00 | 0.00 / 0.44
+pullD | 0.22 / 0.00 | 0.00 / 0.30 | 0.21 / 0.00 | 0.00 / 0.29
+negC | 0.06 / 0.00 | 0.00 / 0.13 | 0.06 / 0.00 | 0.00 / 0.13
+pullAq | 0.48 / 0.00 | 0.00 / 0.68 | 0.48 / 0.00 | 0.00 / 0.68
+pullDq | 0.31 / 0.00 | 0.00 / 0.45 | 0.30 / 0.00 | 0.00 / 0.44
+rollR | 0.00 / 0.30 | 0.24 / 0.00 | 0.10 / 0.00 | 0.00 / 0.13
+rollL | 0.10 / 0.00 | 0.00 / 0.13 | 0.00 / 0.30 | 0.25 / 0.00
+hookAhead | (no such case on this side)
+hookUp | (no such case on this side)
+hookDown | (no such case on this side)
+hookSideR | (no such case on this side)
+hookSideL | (no such case on this side)
+winch30 | (no such case on this side)
+winch60 | (no such case on this side)
+winch75 | (no such case on this side)
+flown | 1.96 / 2.09 | 1.95 / 2.25 | 1.82 / 2.10 | 2.14 / 2.14
+flownElev | 0.70 / 0.71 | 0.49 / 0.92 | 0.85 / 0.69 | 0.43 / 0.98
+flownRud | 0.54 / 0.92 | 0.79 / 0.73 | 0.51 / 0.73 | 0.64 / 0.66
+flownElevF | 0.97 / 0.70 | 0.50 / 0.97 | 0.51 / 0.57 | 0.59 / 0.65
+drop | 0.95 / 1.00 | 0.85 / 1.06 | 0.91 / 0.79 | 0.76 / 1.09
+dropNoseUp | 0.97 / 0.57 | 0.53 / 1.13 | 1.06 / 0.83 | 0.78 / 1.31
+dropOne | 0.92 / 0.91 | 0.91 / 1.21 | 1.05 / 0.67 | 0.67 / 1.25
+drop473 | 0.65 / 0.61 | 0.55 / 0.80 | 0.72 / 0.48 | 0.49 / 0.86
+largest listed case per member: 535 rudRA, 536 rudLA, 581 rudLA, 582 rudRA (the envelope over ALL cases: 535 t rudRA, c flown; 536 t rudRA, c flown; 581 t rudRA, c flown; 582 t rudRA, c flown)
+
+== 2) LS4: the 8 tail-class joints with the largest max(Ft, Fc) on the card (cls tail, seam fitting: 44 such) ==
+-- CARD --
+beam | tags | seam | Ft kN (case) | Fc kN (case) | formula T / C | physics fu / fc0 | stamped sim FY / FC | no-cert sim FY / FC
+413 | VX - S6TL | fitting | 2.38 (flownRud) | 16.39 (elevUpDuL) | 3.75 / 29.69 | 4.05 / 7.04 | 3.75 / 7.04 | 4.05 / 7.04
+418 | VX - S6TR | fitting | 2.38 (flownRud) | 16.39 (elevUpDuL) | 3.75 / 29.69 | 4.05 / 7.04 | 3.75 / 7.04 | 4.05 / 7.04
+414 | VX - S6TR | fitting | 15.50 (elevUpDuL) | 4.06 (flownRud) | 24.42 / 7.36 | 4.05 / 7.04 | 4.05 / 7.04 | 4.05 / 7.04
+417 | VX - S6TL | fitting | 15.50 (elevUpDuL) | 4.06 (flownRud) | 24.42 / 7.36 | 4.05 / 7.04 | 4.05 / 7.04 | 4.05 / 7.04
+352 | HTL - S6TL | fitting | 11.99 (elevUpDuR) | 8.21 (flownRud) | 18.89 / 14.86 | 4.05 / 7.04 | 4.05 / 7.04 | 4.05 / 7.04
+398 | HTR - S6TR | fitting | 11.99 (elevUpDuR) | 8.21 (flownRud) | 18.89 / 14.86 | 4.05 / 7.04 | 4.05 / 7.04 | 4.05 / 7.04
+314 | HR - S6TL | fitting | 5.37 (elevUpDuL) | 10.78 (elevUpDuL) | 8.45 / 19.52 | 4.05 / 7.04 | 4.05 / 7.04 | 4.05 / 7.04
+360 | HR - S6TR | fitting | 5.37 (elevUpDuL) | 10.78 (elevUpDuL) | 8.45 / 19.52 | 4.05 / 7.04 | 4.05 / 7.04 | 4.05 / 7.04
+-- MASTER --
+beam | tags | seam | Ft kN (case) | Fc kN (case) | formula T / C | physics fu / fc0 | stamped sim FY / FC | no-cert sim FY / FC
+413 | VX - S6TL | fitting | 204.95 (elevUpDuL) | 2.81 (flownRud) | 322.79 / 5.09 | 4.09 / 7.11 | 4.09 / 5.09 | 4.09 / 7.11
+418 | VX - S6TR | fitting | 204.95 (elevUpDuL) | 2.81 (flownRud) | 322.79 / 5.09 | 4.09 / 7.11 | 4.09 / 5.09 | 4.09 / 7.11
+414 | VX - S6TR | fitting | 44.12 (rudRA) | 4.11 (flownRud) | 69.49 / 7.45 | 4.09 / 7.11 | 4.09 / 7.11 | 4.09 / 7.11
+417 | VX - S6TL | fitting | 44.12 (rudRA) | 4.11 (flownRud) | 69.49 / 7.45 | 4.09 / 7.11 | 4.09 / 7.11 | 4.09 / 7.11
+352 | HTL - S6TL | fitting | 3234.35 (elevUpDuL) | 6.22 (flownRud) | 5094.10 / 11.27 | 4.09 / 7.11 | 4.09 / 7.11 | 4.09 / 7.11
+398 | HTR - S6TR | fitting | 3234.35 (elevUpDuL) | 6.22 (flownRud) | 5094.10 / 11.27 | 4.09 / 7.11 | 4.09 / 7.11 | 4.09 / 7.11
+314 | HR - S6TL | fitting | 3638.63 (elevUpDuL) | 1.60 (flownRud) | 5730.84 / 2.89 | 4.09 / 7.11 | 4.09 / 3.56 | 4.09 / 7.11
+360 | HR - S6TR | fitting | 3638.63 (elevUpDuL) | 1.60 (flownRud) | 5730.84 / 2.89 | 4.09 / 7.11 | 4.09 / 3.56 | 4.09 / 7.11
+(master's beams at the same indices carry the same tags: true)
+
+Per case, LS4 CARD:
+case | 413 t / c kN | 418 t / c kN | 414 t / c kN | 417 t / c kN | 352 t / c kN | 398 t / c kN | 314 t / c kN | 360 t / c kN
+gustStabUp | 0.00 / 0.03 | 0.00 / 0.03 | 0.05 / 0.00 | 0.05 / 0.00 | 0.00 / 0.13 | 0.00 / 0.13 | 0.04 / 0.00 | 0.04 / 0.00
+gustStabDn | 0.00 / 0.06 | 0.00 / 0.06 | 0.08 / 0.00 | 0.08 / 0.00 | 0.00 / 0.16 | 0.00 / 0.16 | 0.00 / 0.01 | 0.00 / 0.01
+gustFinR | 0.00 / 0.20 | 0.21 / 0.00 | 0.00 / 0.29 | 0.57 / 0.00 | 0.00 / 0.15 | 0.19 / 0.00 | 0.00 / 0.04 | 0.00 / 0.03
+gustFinL | 0.21 / 0.00 | 0.00 / 0.20 | 0.57 / 0.00 | 0.00 / 0.29 | 0.19 / 0.00 | 0.00 / 0.15 | 0.00 / 0.03 | 0.00 / 0.04
+elevUpD | 0.00 / 0.37 | 0.00 / 0.38 | 2.64 / 0.00 | 2.62 / 0.00 | 2.74 / 0.00 | 2.73 / 0.00 | 4.00 / 0.00 | 4.00 / 0.00
+elevUpDuL | 0.00 / 8.58 | 0.00 / 16.39 <MAX | 9.35 / 0.00 | 15.50 / 0.00 <MAX | 11.99 / 0.00 <MAX | 2.52 / 0.00 | 0.00 / 10.78 <MAX | 5.37 / 0.00
+elevUpDuR | 0.00 / 16.39 <MAX | 0.00 / 8.58 | 15.50 / 0.00 <MAX | 9.35 / 0.00 | 2.52 / 0.00 | 11.99 / 0.00 <MAX | 5.37 / 0.00 | 0.00 / 10.78 <MAX
+elevDownD | 0.00 / 0.15 | 0.00 / 0.15 | 0.53 / 0.00 | 0.53 / 0.00 | 0.31 / 0.00 | 0.31 / 0.00 | 1.20 / 0.00 | 1.20 / 0.00
+elevDownDuL | 0.00 / 0.25 | 0.00 / 0.14 | 0.55 / 0.00 | 0.57 / 0.00 | 0.00 / 0.28 | 0.77 / 0.00 | 1.06 / 0.00 | 0.88 / 0.00
+elevDownDuR | 0.00 / 0.14 | 0.00 / 0.25 | 0.57 / 0.00 | 0.55 / 0.00 | 0.77 / 0.00 | 0.00 / 0.28 | 0.88 / 0.00 | 1.06 / 0.00
+rudRA | 0.00 / 0.40 | 0.18 / 0.00 | 0.05 / 0.00 | 1.40 / 0.00 | 0.00 / 0.04 | 0.25 / 0.00 | 0.11 / 0.00 | 0.23 / 0.00
+rudLA | 0.18 / 0.00 | 0.00 / 0.40 | 1.40 / 0.00 | 0.05 / 0.00 | 0.25 / 0.00 | 0.00 / 0.04 | 0.23 / 0.00 | 0.11 / 0.00
+pullA | 0.00 / 0.16 | 0.00 / 0.16 | 0.48 / 0.00 | 0.48 / 0.00 | 0.42 / 0.00 | 0.45 / 0.00 | 0.51 / 0.00 | 0.51 / 0.00
+pullD | 0.00 / 2.69 | 0.00 / 1.71 | 4.27 / 0.00 | 3.58 / 0.00 | 0.00 / 5.62 | 5.59 / 0.00 | 1.91 / 0.00 | 0.00 / 0.66
+negC | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.07 | 0.00 / 0.07 | 0.00 / 0.17 | 0.00 / 0.17 | 0.00 / 0.05 | 0.00 / 0.05
+pullAq | 0.00 / 0.20 | 0.00 / 0.20 | 0.60 / 0.00 | 0.60 / 0.00 | 0.63 / 0.00 | 0.63 / 0.00 | 0.77 / 0.00 | 0.77 / 0.00
+pullDq | 0.00 / 0.18 | 0.00 / 0.18 | 0.42 / 0.00 | 0.42 / 0.00 | 0.11 / 0.00 | 0.17 / 0.00 | 0.37 / 0.00 | 0.36 / 0.00
+rollR | 0.00 / 0.96 | 0.00 / 0.36 | 1.77 / 0.00 | 0.91 / 0.00 | 0.00 / 3.12 | 2.87 / 0.00 | 0.79 / 0.00 | 0.00 / 0.39
+rollL | 0.00 / 0.36 | 0.00 / 0.96 | 0.91 / 0.00 | 1.77 / 0.00 | 2.87 / 0.00 | 0.00 / 3.12 | 0.00 / 0.39 | 0.79 / 0.00
+hookAhead | 0.00 / 0.02 | 0.00 / 0.02 | 0.06 / 0.00 | 0.06 / 0.00 | 0.00 / 0.03 | 0.00 / 0.03 | 0.06 / 0.00 | 0.06 / 0.00
+hookUp | 0.00 / 0.01 | 0.00 / 0.01 | 0.04 / 0.00 | 0.04 / 0.00 | 0.00 / 0.05 | 0.00 / 0.05 | 0.04 / 0.00 | 0.04 / 0.00
+hookDown | 0.00 / 0.03 | 0.00 / 0.03 | 0.09 / 0.00 | 0.09 / 0.00 | 0.06 / 0.00 | 0.06 / 0.00 | 0.08 / 0.00 | 0.08 / 0.00
+hookSideR | 0.00 / 0.01 | 0.00 / 0.02 | 0.04 / 0.00 | 0.08 / 0.00 | 0.18 / 0.00 | 0.00 / 0.22 | 0.03 / 0.00 | 0.07 / 0.00
+hookSideL | 0.00 / 0.02 | 0.00 / 0.01 | 0.08 / 0.00 | 0.04 / 0.00 | 0.00 / 0.22 | 0.18 / 0.00 | 0.07 / 0.00 | 0.03 / 0.00
+winch30 | 0.00 / 0.03 | 0.00 / 0.03 | 0.09 / 0.00 | 0.09 / 0.00 | 0.03 / 0.00 | 0.03 / 0.00 | 0.08 / 0.00 | 0.08 / 0.00
+winch60 | 0.00 / 0.04 | 0.00 / 0.04 | 0.11 / 0.00 | 0.11 / 0.00 | 0.10 / 0.00 | 0.10 / 0.00 | 0.10 / 0.00 | 0.10 / 0.00
+winch75 | 0.00 / 0.04 | 0.00 / 0.04 | 0.13 / 0.00 | 0.13 / 0.00 | 0.12 / 0.00 | 0.12 / 0.00 | 0.10 / 0.00 | 0.10 / 0.00
+flown | 0.31 / 0.30 | 0.31 / 0.30 | 1.23 / 0.88 | 1.23 / 0.88 | 2.35 / 1.81 | 2.35 / 1.81 | 2.37 / 0.89 | 2.37 / 0.89
+flownElev | 0.09 / 0.29 | 0.09 / 0.29 | 0.99 / 0.24 | 0.99 / 0.24 | 1.97 / 0.82 | 1.97 / 0.82 | 1.62 / 0.44 | 1.62 / 0.44
+flownRud | 0.39 / 2.08 | 0.05 / 2.38 | 3.40 / 0.31 | 4.06 / 0.23 | 5.85 / 5.07 | 3.28 / 8.21 | 1.72 / 0.87 | 1.94 / 1.21
+flownElevF | 0.04 / 0.14 | 0.04 / 0.14 | 0.53 / 0.10 | 0.53 / 0.10 | 0.71 / 0.49 | 0.71 / 0.49 | 0.84 / 0.19 | 0.84 / 0.19
+drop | 0.13 / 0.11 | 0.13 / 0.11 | 0.39 / 0.37 | 0.39 / 0.37 | 0.63 / 0.63 | 0.63 / 0.63 | 0.51 / 0.38 | 0.51 / 0.38
+dropNoseUp | (no such case on this side)
+dropOne | 0.13 / 0.11 | 0.10 / 0.13 | 0.33 / 0.26 | 0.32 / 0.24 | 0.47 / 0.55 | 0.40 / 0.51 | 0.41 / 0.28 | 0.43 / 0.30
+drop473 | 0.06 / 0.08 | 0.06 / 0.08 | 0.27 / 0.21 | 0.27 / 0.21 | 0.34 / 0.38 | 0.34 / 0.38 | 0.36 / 0.23 | 0.36 / 0.23
+largest listed case per member: 413 elevUpDuR, 418 elevUpDuL, 414 elevUpDuR, 417 elevUpDuL, 352 elevUpDuL, 398 elevUpDuR, 314 elevUpDuL, 360 elevUpDuR (the envelope over ALL cases: 413 t flownRud, c elevUpDuL; 418 t flownRud, c elevUpDuL; 414 t elevUpDuL, c flownRud; 417 t elevUpDuL, c flownRud; 352 t elevUpDuR, c flownRud; 398 t elevUpDuR, c flownRud; 314 t elevUpDuL, c elevUpDuL; 360 t elevUpDuL, c elevUpDuL)
+
+Per case, LS4 MASTER:
+case | 413 t / c kN | 418 t / c kN | 414 t / c kN | 417 t / c kN | 352 t / c kN | 398 t / c kN | 314 t / c kN | 360 t / c kN
+gustStabUp | (no such case on this side)
+gustStabDn | (no such case on this side)
+gustFinR | (no such case on this side)
+gustFinL | (no such case on this side)
+elevUpD | 0.11 / 0.00 | 0.11 / 0.00 | 3.22 / 0.00 | 3.22 / 0.00 | 21.50 / 0.00 | 21.50 / 0.00 | 12.47 / 0.00 | 12.47 / 0.00
+elevUpDuL | 165.76 / 0.00 | 204.95 / 0.00 <MAX | 5.45 / 0.00 | 38.65 / 0.00 | 3234.35 / 0.00 <MAX | 2537.00 / 0.00 | 3638.63 / 0.00 <MAX | 3571.93 / 0.00
+elevUpDuR | 204.95 / 0.00 <MAX | 165.76 / 0.00 | 38.65 / 0.00 | 5.45 / 0.00 | 2537.00 / 0.00 | 3234.35 / 0.00 <MAX | 3571.93 / 0.00 | 3638.63 / 0.00 <MAX
+elevDownD | 0.00 / 0.93 | 0.00 / 0.93 | 1.73 / 0.00 | 1.73 / 0.00 | 0.00 / 5.64 | 0.00 / 5.64 | 4.45 / 0.00 | 4.45 / 0.00
+elevDownDuL | 64.11 / 0.00 | 69.62 / 0.00 | 0.97 / 0.00 | 5.61 / 0.00 | 1026.66 / 0.00 | 898.78 / 0.00 | 552.85 / 0.00 | 554.49 / 0.00
+elevDownDuR | 69.62 / 0.00 | 64.11 / 0.00 | 5.61 / 0.00 | 0.97 / 0.00 | 898.78 / 0.00 | 1026.66 / 0.00 | 554.49 / 0.00 | 552.85 / 0.00
+rudRA | 167.20 / 0.00 | 146.41 / 0.00 | 44.12 / 0.00 <MAX | 22.63 / 0.00 | 1470.04 / 0.00 | 1460.97 / 0.00 | 43.37 / 0.00 | 77.77 / 0.00
+rudLA | 146.41 / 0.00 | 167.20 / 0.00 | 22.63 / 0.00 | 44.12 / 0.00 <MAX | 1460.97 / 0.00 | 1470.04 / 0.00 | 77.77 / 0.00 | 43.37 / 0.00
+pullA | 0.00 / 0.17 | 0.00 / 0.17 | 0.43 / 0.00 | 0.43 / 0.00 | 0.37 / 0.00 | 0.37 / 0.00 | 0.44 / 0.00 | 0.44 / 0.00
+pullD | 0.00 / 0.15 | 0.00 / 0.15 | 0.35 / 0.00 | 0.35 / 0.00 | 0.18 / 0.00 | 0.22 / 0.00 | 0.29 / 0.00 | 0.28 / 0.00
+negC | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.01 | 0.00 / 0.01 | 0.00 / 0.15 | 0.00 / 0.15 | 0.00 / 0.00 | 0.00 / 0.00
+pullAq | 0.00 / 0.20 | 0.00 / 0.20 | 0.53 / 0.00 | 0.53 / 0.00 | 0.63 / 0.00 | 0.63 / 0.00 | 0.69 / 0.00 | 0.69 / 0.00
+pullDq | 0.00 / 0.18 | 0.00 / 0.18 | 0.40 / 0.00 | 0.40 / 0.00 | 0.18 / 0.00 | 0.11 / 0.00 | 0.35 / 0.00 | 0.36 / 0.00
+rollR | 21.65 / 0.00 | 24.95 / 0.00 | 0.00 / 1.92 | 0.00 / 1.08 | 393.29 / 0.00 | 480.79 / 0.00 | 1922.63 / 0.00 | 1926.91 / 0.00
+rollL | 24.95 / 0.00 | 21.65 / 0.00 | 0.00 / 1.08 | 0.00 / 1.92 | 480.79 / 0.00 | 393.29 / 0.00 | 1926.91 / 0.00 | 1922.63 / 0.00
+hookAhead | (no such case on this side)
+hookUp | (no such case on this side)
+hookDown | (no such case on this side)
+hookSideR | (no such case on this side)
+hookSideL | (no such case on this side)
+winch30 | (no such case on this side)
+winch60 | (no such case on this side)
+winch75 | (no such case on this side)
+flown | 0.31 / 0.32 | 0.31 / 0.32 | 1.27 / 0.90 | 1.27 / 0.90 | 2.70 / 2.02 | 2.70 / 2.02 | 2.38 / 0.88 | 2.38 / 0.88
+flownElev | 0.20 / 0.28 | 0.20 / 0.28 | 1.02 / 0.65 | 1.02 / 0.65 | 1.55 / 1.17 | 1.55 / 1.17 | 1.54 / 0.69 | 1.54 / 0.69
+flownRud | 0.29 / 2.43 | 0.35 / 2.81 | 3.78 / 0.59 | 4.11 / 0.80 | 6.10 / 4.94 | 3.68 / 6.22 | 1.50 / 0.57 | 1.60 / 1.07
+flownElevF | 0.04 / 0.13 | 0.04 / 0.13 | 0.51 / 0.11 | 0.51 / 0.11 | 0.78 / 0.59 | 0.78 / 0.59 | 0.77 / 0.14 | 0.77 / 0.14
+drop | 0.14 / 0.13 | 0.14 / 0.13 | 0.42 / 0.40 | 0.42 / 0.40 | 0.53 / 0.62 | 0.53 / 0.62 | 0.53 / 0.37 | 0.53 / 0.37
+dropNoseUp | (no such case on this side)
+dropOne | 0.11 / 0.12 | 0.13 / 0.14 | 0.28 / 0.24 | 0.38 / 0.26 | 0.46 / 0.61 | 0.48 / 0.46 | 0.47 / 0.31 | 0.47 / 0.30
+drop473 | 0.06 / 0.09 | 0.06 / 0.09 | 0.28 / 0.19 | 0.28 / 0.19 | 0.35 / 0.40 | 0.35 / 0.40 | 0.37 / 0.25 | 0.37 / 0.25
+largest listed case per member: 413 elevUpDuR, 418 elevUpDuL, 414 rudRA, 417 rudLA, 352 elevUpDuL, 398 elevUpDuR, 314 elevUpDuL, 360 elevUpDuR (the envelope over ALL cases: 413 t elevUpDuL, c flownRud; 418 t elevUpDuL, c flownRud; 414 t rudRA, c flownRud; 417 t rudRA, c flownRud; 352 t elevUpDuL, c flownRud; 398 t elevUpDuL, c flownRud; 314 t elevUpDuL, c flownRud; 360 t elevUpDuL, c flownRud)
+
+== 2) sailPlane: the 8 tail-class joints with the largest max(Ft, Fc) on the card (cls tail, seam fitting: 44 such) ==
+-- CARD --
+beam | tags | seam | Ft kN (case) | Fc kN (case) | formula T / C | physics fu / fc0 | stamped sim FY / FC | no-cert sim FY / FC
+240 | HTL - S6TL | fitting | 3.46 (elevUpDuL) | 2.31 (elevDownDuL) | 5.45 / 4.18 | 4.45 / 4.65 | 4.45 / 4.18 | 4.45 / 4.65
+286 | HTR - S6TR | fitting | 3.46 (elevUpDuL) | 2.31 (elevDownDuL) | 5.45 / 4.18 | 4.45 / 4.65 | 4.45 / 4.18 | 4.45 / 4.65
+241 | HTL - S6BL | fitting | 2.09 (elevDownDuL) | 3.18 (elevUpDuL) | 3.29 / 5.76 | 4.45 / 4.65 | 3.29 / 4.65 | 4.45 / 4.65
+287 | HTR - S6BR | fitting | 2.09 (elevDownDuL) | 3.18 (elevUpDuL) | 3.29 / 5.76 | 4.45 / 4.65 | 3.29 / 4.65 | 4.45 / 4.65
+199 | HF - S6BL | fitting | 0.75 (elevDownD) | 1.76 (elevUpD) | 1.18 / 3.19 | 4.45 / 4.65 | 2.23 / 3.19 | 4.45 / 4.65
+245 | HF - S6BR | fitting | 0.75 (elevDownD) | 1.76 (elevUpD) | 1.18 / 3.19 | 4.45 / 4.65 | 2.23 / 3.19 | 4.45 / 4.65
+201 | HR - TPT | fitting | 0.33 (flownRud) | 0.91 (elevDownDuL) | 0.52 / 1.65 | 4.45 / 4.65 | 2.23 / 2.32 | 4.45 / 4.65
+247 | HR - TPT | fitting | 0.33 (flownRud) | 0.91 (elevDownDuL) | 0.52 / 1.65 | 4.45 / 4.65 | 2.23 / 2.32 | 4.45 / 4.65
+-- MASTER --
+beam | tags | seam | Ft kN (case) | Fc kN (case) | formula T / C | physics fu / fc0 | stamped sim FY / FC | no-cert sim FY / FC
+240 | HTL - S6TL | fitting | 3.46 (elevUpDuL) | 2.32 (elevDownDuL) | 5.45 / 4.21 | 4.45 / 4.65 | 4.45 / 4.21 | 4.45 / 4.65
+286 | HTR - S6TR | fitting | 3.46 (elevUpDuL) | 2.32 (elevDownDuL) | 5.45 / 4.21 | 4.45 / 4.65 | 4.45 / 4.21 | 4.45 / 4.65
+241 | HTL - S6BL | fitting | 2.09 (elevDownDuL) | 3.28 (elevUpDuL) | 3.29 / 5.93 | 4.45 / 4.65 | 3.29 / 4.65 | 4.45 / 4.65
+287 | HTR - S6BR | fitting | 2.09 (elevDownDuL) | 3.28 (elevUpDuL) | 3.29 / 5.93 | 4.45 / 4.65 | 3.29 / 4.65 | 4.45 / 4.65
+199 | HF - S6BL | fitting | 0.75 (elevDownD) | 1.78 (elevUpD) | 1.19 / 3.22 | 4.45 / 4.65 | 2.23 / 3.22 | 4.45 / 4.65
+245 | HF - S6BR | fitting | 0.75 (elevDownD) | 1.78 (elevUpD) | 1.19 / 3.22 | 4.45 / 4.65 | 2.23 / 3.22 | 4.45 / 4.65
+201 | HR - TPT | fitting | 0.33 (flownRud) | 0.86 (elevDownDuL) | 0.51 / 1.56 | 4.45 / 4.65 | 2.23 / 2.32 | 4.45 / 4.65
+247 | HR - TPT | fitting | 0.33 (flownRud) | 0.86 (elevDownDuL) | 0.51 / 1.56 | 4.45 / 4.65 | 2.23 / 2.32 | 4.45 / 4.65
+(master's beams at the same indices carry the same tags: true)
+
+Per case, sailPlane CARD:
+case | 240 t / c kN | 286 t / c kN | 241 t / c kN | 287 t / c kN | 199 t / c kN | 245 t / c kN | 201 t / c kN | 247 t / c kN
+gustStabUp | 0.22 / 0.00 | 0.00 / 0.03 | 0.00 / 0.40 | 0.00 / 0.16 | 0.00 / 0.10 | 0.00 / 0.05 | 0.00 / 0.00 | 0.00 / 0.00
+gustStabDn | 0.31 / 0.00 | 0.20 / 0.00 | 0.00 / 0.77 | 0.00 / 0.64 | 0.00 / 0.28 | 0.00 / 0.25 | 0.03 / 0.00 | 0.05 / 0.00
+gustFinR | 0.42 / 0.00 | 0.01 / 0.00 | 0.00 / 0.75 | 0.00 / 0.35 | 0.00 / 0.26 | 0.00 / 0.11 | 0.00 / 0.07 | 0.12 / 0.00
+gustFinL | 0.22 / 0.00 | 0.21 / 0.00 | 0.00 / 0.59 | 0.00 / 0.54 | 0.00 / 0.16 | 0.00 / 0.21 | 0.12 / 0.00 | 0.00 / 0.07
+elevUpD | 2.48 / 0.00 | 2.18 / 0.00 | 0.00 / 2.76 | 0.00 / 2.57 | 0.00 / 1.76 <MAX | 0.00 / 1.69 <MAX | 0.00 / 0.28 | 0.00 / 0.26
+elevUpDuL | 3.46 / 0.00 <MAX | 0.66 / 0.00 | 0.00 / 3.18 <MAX | 0.00 / 1.47 | 0.00 / 1.70 | 0.00 / 1.15 | 0.00 / 0.15 | 0.00 / 0.28
+elevUpDuR | 0.92 / 0.00 | 3.20 / 0.00 <MAX | 0.00 / 1.63 | 0.00 / 3.00 <MAX | 0.00 / 1.21 | 0.00 / 1.63 | 0.00 / 0.30 | 0.00 / 0.12
+elevDownD | 0.00 / 1.99 | 0.00 / 1.89 | 1.73 / 0.00 | 1.64 / 0.00 | 0.72 / 0.00 | 0.75 / 0.00 | 0.00 / 0.76 | 0.00 / 0.59
+elevDownDuL | 0.00 / 2.31 | 0.00 / 0.94 | 2.09 / 0.00 | 0.67 / 0.00 | 0.69 / 0.00 | 0.59 / 0.00 | 0.00 / 0.91 <MAX | 0.00 / 0.24
+elevDownDuR | 0.00 / 1.01 | 0.00 / 2.22 | 0.73 / 0.00 | 2.02 / 0.00 | 0.56 / 0.00 | 0.72 / 0.00 | 0.00 / 0.39 | 0.00 / 0.77 <MAX
+rudRA | 0.74 / 0.00 | 0.12 / 0.00 | 0.00 / 1.24 | 0.00 / 0.63 | 0.00 / 0.43 | 0.00 / 0.18 | 0.00 / 0.10 | 0.19 / 0.00
+rudLA | 0.49 / 0.00 | 0.40 / 0.00 | 0.00 / 1.04 | 0.00 / 0.89 | 0.00 / 0.28 | 0.00 / 0.34 | 0.19 / 0.00 | 0.00 / 0.10
+pullA | 0.73 / 0.00 | 0.60 / 0.00 | 0.00 / 0.80 | 0.00 / 0.71 | 0.00 / 0.24 | 0.00 / 0.20 | 0.00 / 0.03 | 0.00 / 0.01
+pullD | 1.16 / 0.00 | 0.98 / 0.00 | 0.00 / 1.53 | 0.00 / 1.40 | 0.00 / 0.62 | 0.00 / 0.58 | 0.00 / 0.01 | 0.00 / 0.00
+negC | 0.00 / 0.30 | 0.00 / 0.30 | 0.21 / 0.00 | 0.21 / 0.00 | 0.06 / 0.00 | 0.06 / 0.00 | 0.00 / 0.06 | 0.00 / 0.06
+pullAq | 0.73 / 0.00 | 0.60 / 0.00 | 0.00 / 0.80 | 0.00 / 0.71 | 0.00 / 0.24 | 0.00 / 0.20 | 0.00 / 0.03 | 0.00 / 0.01
+pullDq | 1.39 / 0.00 | 1.24 / 0.00 | 0.00 / 1.57 | 0.00 / 1.47 | 0.00 / 0.72 | 0.00 / 0.68 | 0.00 / 0.06 | 0.00 / 0.05
+rollR | 0.49 / 0.00 | 0.60 / 0.00 | 0.00 / 0.52 | 0.00 / 0.69 | 0.00 / 0.22 | 0.00 / 0.20 | 0.00 / 0.07 | 0.03 / 0.00
+rollL | 0.73 / 0.00 | 0.36 / 0.00 | 0.00 / 0.78 | 0.00 / 0.43 | 0.00 / 0.23 | 0.00 / 0.19 | 0.01 / 0.00 | 0.00 / 0.05
+hookAhead | (no such case on this side)
+hookUp | (no such case on this side)
+hookDown | (no such case on this side)
+hookSideR | (no such case on this side)
+hookSideL | (no such case on this side)
+winch30 | (no such case on this side)
+winch60 | (no such case on this side)
+winch75 | (no such case on this side)
+flown | 0.86 / 0.00 | 0.73 / 0.32 | 0.00 / 0.96 | 0.04 / 0.83 | 0.00 / 0.34 | 0.00 / 0.30 | 0.07 / 0.07 | 0.09 / 0.03
+flownElev | 0.52 / 0.86 | 0.48 / 0.76 | 0.87 / 0.76 | 0.77 / 0.72 | 0.19 / 0.21 | 0.17 / 0.24 | 0.12 / 0.23 | 0.06 / 0.26
+flownRud | 0.63 / 0.48 | 0.68 / 0.32 | 0.12 / 0.82 | 0.00 / 0.94 | 0.00 / 0.19 | 0.00 / 0.21 | 0.33 / 0.14 | 0.18 / 0.28
+flownElevF | 0.44 / 0.75 | 0.41 / 0.65 | 0.76 / 0.64 | 0.66 / 0.63 | 0.17 / 0.18 | 0.15 / 0.20 | 0.11 / 0.19 | 0.06 / 0.22
+drop | 0.18 / 0.36 | 0.12 / 0.35 | 0.25 / 0.52 | 0.27 / 0.48 | 0.05 / 0.05 | 0.05 / 0.05 | 0.02 / 0.08 | 0.01 / 0.06
+dropNoseUp | (no such case on this side)
+dropOne | 0.28 / 0.34 | 0.23 / 0.30 | 0.19 / 0.61 | 0.16 / 0.82 | 0.04 / 0.09 | 0.02 / 0.09 | 0.05 / 0.10 | 0.07 / 0.08
+drop473 | 0.11 / 0.15 | 0.08 / 0.15 | 0.05 / 0.35 | 0.05 / 0.37 | 0.01 / 0.06 | 0.00 / 0.06 | 0.00 / 0.04 | 0.00 / 0.04
+largest listed case per member: 240 elevUpDuL, 286 elevUpDuR, 241 elevUpDuL, 287 elevUpDuR, 199 elevUpD, 245 elevUpD, 201 elevDownDuL, 247 elevDownDuR (the envelope over ALL cases: 240 t elevUpDuL, c elevDownDuL; 286 t elevUpDuL, c elevDownDuL; 241 t elevDownDuL, c elevUpDuL; 287 t elevDownDuL, c elevUpDuL; 199 t elevDownD, c elevUpD; 245 t elevDownD, c elevUpD; 201 t flownRud, c elevDownDuL; 247 t flownRud, c elevDownDuL)
+
+Per case, sailPlane MASTER:
+case | 240 t / c kN | 286 t / c kN | 241 t / c kN | 287 t / c kN | 199 t / c kN | 245 t / c kN | 201 t / c kN | 247 t / c kN
+gustStabUp | (no such case on this side)
+gustStabDn | (no such case on this side)
+gustFinR | (no such case on this side)
+gustFinL | (no such case on this side)
+elevUpD | 2.49 / 0.00 | 2.18 / 0.00 | 0.00 / 2.82 | 0.00 / 2.62 | 0.00 / 1.78 <MAX | 0.00 / 1.70 <MAX | 0.00 / 0.28 | 0.00 / 0.26
+elevUpDuL | 3.46 / 0.00 <MAX | 0.64 / 0.00 | 0.00 / 3.28 <MAX | 0.00 / 1.52 | 0.00 / 1.72 | 0.00 / 1.16 | 0.00 / 0.15 | 0.00 / 0.31
+elevUpDuR | 0.91 / 0.00 | 3.19 / 0.00 <MAX | 0.00 / 1.70 | 0.00 / 3.10 <MAX | 0.00 / 1.23 | 0.00 / 1.64 | 0.00 / 0.33 | 0.00 / 0.12
+elevDownD | 0.00 / 2.01 | 0.00 / 1.91 | 1.73 / 0.00 | 1.64 / 0.00 | 0.72 / 0.00 | 0.75 / 0.00 | 0.00 / 0.75 | 0.00 / 0.61
+elevDownDuL | 0.00 / 2.32 | 0.00 / 0.97 | 2.09 / 0.00 | 0.69 / 0.00 | 0.70 / 0.00 | 0.59 / 0.00 | 0.00 / 0.86 <MAX | 0.00 / 0.29
+elevDownDuR | 0.00 / 1.01 | 0.00 / 2.23 | 0.73 / 0.00 | 2.02 / 0.00 | 0.56 / 0.00 | 0.72 / 0.00 | 0.00 / 0.40 | 0.00 / 0.75 <MAX
+rudRA | 0.74 / 0.00 | 0.11 / 0.00 | 0.00 / 1.24 | 0.00 / 0.62 | 0.00 / 0.43 | 0.00 / 0.18 | 0.00 / 0.09 | 0.18 / 0.00
+rudLA | 0.49 / 0.00 | 0.39 / 0.00 | 0.00 / 1.04 | 0.00 / 0.89 | 0.00 / 0.27 | 0.00 / 0.34 | 0.19 / 0.00 | 0.00 / 0.10
+pullA | 0.73 / 0.00 | 0.60 / 0.00 | 0.00 / 0.80 | 0.00 / 0.71 | 0.00 / 0.24 | 0.00 / 0.21 | 0.00 / 0.03 | 0.00 / 0.01
+pullD | 1.14 / 0.00 | 0.97 / 0.00 | 0.00 / 1.53 | 0.00 / 1.40 | 0.00 / 0.62 | 0.00 / 0.58 | 0.00 / 0.01 | 0.00 / 0.00
+negC | 0.00 / 0.29 | 0.00 / 0.29 | 0.20 / 0.00 | 0.20 / 0.00 | 0.06 / 0.00 | 0.06 / 0.00 | 0.00 / 0.06 | 0.00 / 0.06
+pullAq | 0.73 / 0.00 | 0.60 / 0.00 | 0.00 / 0.80 | 0.00 / 0.71 | 0.00 / 0.24 | 0.00 / 0.21 | 0.00 / 0.03 | 0.00 / 0.01
+pullDq | 1.37 / 0.00 | 1.22 / 0.00 | 0.00 / 1.59 | 0.00 / 1.48 | 0.00 / 0.72 | 0.00 / 0.68 | 0.00 / 0.06 | 0.00 / 0.05
+rollR | 0.50 / 0.00 | 0.59 / 0.00 | 0.00 / 0.53 | 0.00 / 0.69 | 0.00 / 0.22 | 0.00 / 0.20 | 0.00 / 0.07 | 0.03 / 0.00
+rollL | 0.72 / 0.00 | 0.36 / 0.00 | 0.00 / 0.78 | 0.00 / 0.44 | 0.00 / 0.23 | 0.00 / 0.19 | 0.01 / 0.00 | 0.00 / 0.05
+hookAhead | (no such case on this side)
+hookUp | (no such case on this side)
+hookDown | (no such case on this side)
+hookSideR | (no such case on this side)
+hookSideL | (no such case on this side)
+winch30 | (no such case on this side)
+winch60 | (no such case on this side)
+winch75 | (no such case on this side)
+flown | 0.87 / 0.00 | 0.73 / 0.34 | 0.00 / 0.91 | 0.05 / 0.83 | 0.00 / 0.34 | 0.00 / 0.30 | 0.07 / 0.07 | 0.08 / 0.03
+flownElev | 0.53 / 0.86 | 0.49 / 0.77 | 0.87 / 0.77 | 0.78 / 0.74 | 0.19 / 0.21 | 0.17 / 0.23 | 0.13 / 0.23 | 0.07 / 0.26
+flownRud | 0.62 / 0.47 | 0.68 / 0.33 | 0.11 / 0.82 | 0.00 / 0.94 | 0.00 / 0.19 | 0.00 / 0.21 | 0.33 / 0.14 | 0.18 / 0.28
+flownElevF | 0.45 / 0.75 | 0.41 / 0.66 | 0.76 / 0.65 | 0.66 / 0.65 | 0.17 / 0.18 | 0.15 / 0.20 | 0.11 / 0.20 | 0.06 / 0.22
+drop | 0.13 / 0.38 | 0.09 / 0.38 | 0.32 / 0.61 | 0.33 / 0.57 | 0.05 / 0.06 | 0.05 / 0.05 | 0.03 / 0.08 | 0.01 / 0.07
+dropNoseUp | (no such case on this side)
+dropOne | 0.28 / 0.39 | 0.23 / 0.30 | 0.22 / 0.60 | 0.16 / 0.81 | 0.04 / 0.09 | 0.02 / 0.09 | 0.05 / 0.11 | 0.07 / 0.08
+drop473 | 0.10 / 0.17 | 0.08 / 0.17 | 0.05 / 0.34 | 0.06 / 0.36 | 0.01 / 0.06 | 0.00 / 0.06 | 0.00 / 0.04 | 0.00 / 0.04
+largest listed case per member: 240 elevUpDuL, 286 elevUpDuR, 241 elevUpDuL, 287 elevUpDuR, 199 elevUpD, 245 elevUpD, 201 elevDownDuL, 247 elevDownDuR (the envelope over ALL cases: 240 t elevUpDuL, c elevDownDuL; 286 t elevUpDuL, c elevDownDuL; 241 t elevDownDuL, c elevUpDuL; 287 t elevDownDuL, c elevUpDuL; 199 t elevDownD, c elevUpD; 245 t elevDownD, c elevUpD; 201 t flownRud, c elevDownDuL; 247 t flownRud, c elevDownDuL)
+
+== 3) genFicheDestroy(def, {cert}) and cert.unconv, card vs master ==
+build | side | verdict | yieldAt g | breakAt (first break) g | brokeAt (a part lets go) g | brokeKey / seam | firstBreak beam (tags, how, cls) | broken members | unconv
+archaeopteryx | MASTER | BROKE AT 6.21 g | 6.02 | 6.02 | 6.21 | wing0L:strut / fitting | 112 (WF - WR, tension, wing) | 156 | none (no unconv key on the certificate)
+archaeopteryx | CARD | BROKE AT 5.70 g | 3.42 | 3.42 | 5.70 | wing0R:strut / fitting | 118 (WF - WR, kink, wing) | 82 | none (no unconv key on the certificate)
+LS4 | MASTER | BROKE AT 3.32 g | 3.06 | 3.06 | 3.32 | wing0R:root / fitting | 303 (WB - WB, tension, wing) | 43 | none (no unconv key on the certificate)
+LS4 | CARD | BROKE AT 3.37 g | 3.13 | 3.13 | 3.37 | wing0L:root / fitting | 303 (WB - WB, tension, wing) | 43 | none (no unconv key on the certificate)
+sailPlane | MASTER | BROKE AT 6.02 g | 6.02 | 6.02 | 6.02 | wing0R:strut / fitting | 156 (S1BR - WF, tension, wing) | 44 | none (no unconv key on the certificate)
+sailPlane | CARD | BROKE AT 6.01 g | 6.01 | 6.01 | 6.01 | wing0R:strut / fitting | 156 (S1BR - WF, tension, wing) | 40 | none (no unconv key on the certificate)
+
+Archaeopteryx destroy: the card first kinks a wing member at 3.42 g (beam 118 WF - WR) against 6.02 g on master, and lets go at 5.70 g against 6.21 g. LS4 and sailPlane hardly move (3.32 -> 3.37 g, 6.02 -> 6.01 g).
+LS4 on MASTER: its tail joints carry runaway envelopes (elevUpDuL / elevUpDuR / rudRA up to 3638 kN at 314 / 360, 3234 kN at 352 / 398, 205 kN at 413 / 418). On the card the same joints read 2-16 kN. So the master LS4 tail stamps are all clipped to the physics; on the card some sit below it (413 / 418 FY 3.75 kN < fu 4.05).
+Archaeopteryx unconverged cases: none on either side (genCertify adds the unconv key only when a case does not converge; it is absent).
+Certificate case names, CARD only: gustStabUp gustStabDn gustFinR gustFinL hookAhead hookUp hookDown hookSideR hookSideL winch30 winch60 winch75; MASTER only: none.
