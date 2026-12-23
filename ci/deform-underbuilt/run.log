@@ -1,0 +1,18 @@
+### node --max-old-space-size=3000 under.js $PWD builds/cub_2026-09-20_corrected.json builds/cub_2026-09-20_corrected.json   (03:53:57)
+done builds/cub_2026-09-20_corrected.json nb 404 cert 20319 ms under 20 (t 1 c 19) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/jodel_2026-09-20_corrected.json builds/jodel_2026-09-20_corrected.json   (03:54:20)
+done builds/jodel_2026-09-20_corrected.json nb 502 cert 27757 ms under 13 (t 0 c 13) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/chinook_modified_2026-12-04.json builds/player__chinook_modified_2026-12-04.json   (03:54:48)
+done builds/player/chinook_modified_2026-12-04.json nb 422 cert 40565 ms under 40 (t 12 c 30) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/stearman_2026-10.json builds/candidates__stearman_2026-10.json   (03:55:29)
+done builds/candidates/stearman_2026-10.json nb 711 cert 30291 ms under 81 (t 18 c 70) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/tigermoth_2026-10.json builds/candidates__tigermoth_2026-10.json   (03:55:59)
+done builds/candidates/tigermoth_2026-10.json nb 685 cert 31747 ms under 9 (t 2 c 7) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/camel_2026-10.json builds/candidates__camel_2026-10.json   (03:56:31)
+done builds/candidates/camel_2026-10.json nb 659 cert 31508 ms under 73 (t 18 c 63) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
