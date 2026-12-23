@@ -355,3 +355,19 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 0/17 jobs done · running PILOTMATRIX 300 s
 [run_gates] 0/17 jobs done · running PILOTMATRIX 330 s
 [run_gates] 0/17 jobs done · running PILOTMATRIX 360 s
+[run_gates] 0/17 jobs done · running PILOTMATRIX 390 s
+[run_gates] 0/17 jobs done · running PILOTMATRIX 420 s
+[run_gates] 0/17 jobs done · running PILOTMATRIX 450 s
+[run_gates] 1/17 jobs done · running TOW/0 27 s, TOW/1 27 s
+[run_gates] 1/17 jobs done · running TOW/0 57 s, TOW/1 57 s
+[run_gates] 1/17 jobs done · running TOW/0 87 s, TOW/1 87 s
+[run_gates] 1/17 jobs done · running TOW/0 117 s, TOW/1 117 s
+[run_gates] 1/17 jobs done · running TOW/0 147 s, TOW/1 147 s
+[run_gates] 1/17 jobs done · running TOW/0 177 s, TOW/1 177 s
+[run_gates] 1/17 jobs done · running TOW/0 207 s, TOW/1 207 s
+[run_gates] 1/17 jobs done · running TOW/0 237 s, TOW/1 237 s
+[run_gates] 2/17 jobs done · running TOW/0 267 s, TOW/2 15 s
+[run_gates] 3/17 jobs done · running TOW/2 45 s, MISSIONFEAS 22 s
+[run_gates] 3/17 jobs done · running TOW/2 75 s, MISSIONFEAS 52 s
+[run_gates] 3/17 jobs done · running TOW/2 105 s, MISSIONFEAS 82 s
+[run_gates] 3/17 jobs done · running TOW/2 135 s, MISSIONFEAS 112 s

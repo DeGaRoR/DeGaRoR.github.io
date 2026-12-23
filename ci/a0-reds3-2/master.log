@@ -54,3 +54,19 @@ BATTERY: FAIL — never deliver red.
 ##### END LINEUP exit 1 2026-12-23T15:12:53Z
 ##### MASTER ROUTE start 2026-12-23T15:12:53Z (HEAD checked 153f9bd52628759ed74b64d65c74163074b49a4d): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
 [run_gates] 0/3 jobs done · running ROUTE/0 30 s, ROUTE/1 30 s
+[run_gates] 0/3 jobs done · running ROUTE/0 60 s, ROUTE/1 60 s
+[run_gates] 0/3 jobs done · running ROUTE/0 90 s, ROUTE/1 90 s
+[run_gates] 0/3 jobs done · running ROUTE/0 120 s, ROUTE/1 120 s
+[run_gates] 0/3 jobs done · running ROUTE/0 150 s, ROUTE/1 150 s
+[run_gates] 0/3 jobs done · running ROUTE/0 180 s, ROUTE/1 180 s
+[run_gates] 0/3 jobs done · running ROUTE/0 210 s, ROUTE/1 210 s
+[run_gates] 0/3 jobs done · running ROUTE/0 240 s, ROUTE/1 240 s
+[run_gates] 0/3 jobs done · running ROUTE/0 270 s, ROUTE/1 270 s
+[run_gates] 1/3 jobs done · running ROUTE/1 300 s, ROUTE/2 2 s
+[run_gates] 2/3 jobs done · running ROUTE/2 32 s
+[run_gates] 2/3 jobs done · running ROUTE/2 62 s
+[run_gates] 2/3 jobs done · running ROUTE/2 92 s
+[run_gates] 2/3 jobs done · running ROUTE/2 122 s
+[run_gates] 2/3 jobs done · running ROUTE/2 153 s
+[run_gates] 2/3 jobs done · running ROUTE/2 183 s
+[run_gates] 2/3 jobs done · running ROUTE/2 213 s
