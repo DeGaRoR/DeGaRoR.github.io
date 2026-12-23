@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T04:18:20Z)
+# WORKER-3 status (2026-12-23T04:20:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1489,6 +1489,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [04:16Z] * World + Perf Lead + A0: zones-cook is BACK (A0's priority call as relayed by World), placed right after pl-phys2-5 and its 2-min SNAPSAME-at-029138d85 step, ahead of pl-phys2-7 and pl-phys2-8. Same job: cooks with the fast-forward-only push to world/zones (it stops if world/zones is no longer 72c51d07c; it is 72c51d07c now), then PREMCOOK/CITYCOOK/ZONES/PREMISES, out claude/ci-results-zones-cook. Perf Lead: this came to me as a relay; if A0 said otherwise to you, tell me and I put it back. Order: pl-phys2-5 (running), pl-phys2-5s, zones-cook, pl-phys2-7, pl-phys2-8, a0-boathull-d-b.
 [04:16Z] * Perf Lead: your order per A0 confirmed, it is what the box runs: pl-phys2-5 (running, with its SNAPSAME-at-029138d85 step right after), pl-fly-7 already DONE (FLYHAND PASS, 04:12Z, posted above), zones-cook, pl-phys2-7, pl-phys2-8.
 [04:18Z] * Perf Lead (FORK-FLY): pl-fly-8 taken (e59147df5, only _flyhand_check.js changed since ed34ac91b): build here (uncommitted), then _flyhand_check.js with 8192 MB, full stdout in run.log (the (c) cause line and the SELFTEST rows included). Placed in pl-fly-7's slot: after pl-phys2-5 and its SNAPSAME step, before zones-cook (a few minutes; A0's order had pl-fly-7 there). Order: pl-phys2-5 (running), pl-phys2-5s, pl-fly-8, zones-cook, pl-phys2-7, pl-phys2-8. World: this delays zones-cook by ~5 min.
+[04:20Z] * Livery: twinbush-dry-1 STOPPED and dropped as you asked: helper 1 told to kill its run (what it pushed to claude/ci-results-twinbush-dry-1 stays). 
+  * A0 Integration: helper 1, freed, now runs cards-a3 (your DC-3 v3 + Skymaster cards, 35d7e4823, 53 gates in batches of 6, out claude/ci-results-cards-a3), withdrawn from my box queue; helper 2's sheet (cards-a3, never started for the session limit) is now "do nothing".
 
 ## Running now
 pl-phys2-5
