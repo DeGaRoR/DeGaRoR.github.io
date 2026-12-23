@@ -20,3 +20,19 @@
 [run_gates] 1/12 jobs done · running PROFILE 333 s
 [run_gates] 1/12 jobs done · running PROFILE 363 s
 [run_gates] 2/12 jobs done · running ULTRALIGHT 6 s, FLIGHTQ 6 s
+[run_gates] 2/12 jobs done · running ULTRALIGHT 36 s, FLIGHTQ 36 s
+[run_gates] 3/12 jobs done · running ULTRALIGHT 66 s, LIGHTWING 14 s
+[run_gates] 3/12 jobs done · running ULTRALIGHT 96 s, LIGHTWING 44 s
+[run_gates] 3/12 jobs done · running ULTRALIGHT 126 s, LIGHTWING 74 s
+[run_gates] 3/12 jobs done · running ULTRALIGHT 156 s, LIGHTWING 104 s
+[run_gates] 3/12 jobs done · running ULTRALIGHT 186 s, LIGHTWING 134 s
+[run_gates] 3/12 jobs done · running ULTRALIGHT 216 s, LIGHTWING 164 s
+[run_gates] 3/12 jobs done · running ULTRALIGHT 246 s, LIGHTWING 195 s
+[run_gates] 4/12 jobs done · running ULTRALIGHT 276 s, HUB 8 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 306 s, RODROW 14 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 336 s, RODROW 44 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 366 s, RODROW 74 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 396 s, RODROW 104 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 426 s, RODROW 134 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 456 s, RODROW 164 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 486 s, RODROW 194 s
