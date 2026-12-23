@@ -15,6 +15,8 @@ HITBOX | PENDING  [no section in runner output]
 COMMITHYGIENE | PENDING  [no section in runner output]
 totals: PENDING 12
 
+DMGLOOK: no 'worst plan ... ms [over 2 ms, printed only]' row in this run (the worst-plan figures are wall-clock and not judged here)
+
 ## 5m-1 (419e47b2d428) vs 5b-1 (7187fb26ccee)
 gate | 5m-1 | 5b-1
 OBSTACLE | PASS | PENDING   <- differs
