@@ -1046,6 +1046,7 @@ const GATES = [
   // the report from the snapshots (red)
   { id: 'APHONEST', file: '_aphonest_check.js', tier: 'core', timeout: 2 * 3600_000, weight: 2, wall: 300 },
   { id: 'WS087', file: '_ws087_check.js', tier: 'core', timeout: 3600_000, weight: 2, wall: 300 },   // WS-087: the pause menu's Restart starts the new flight (the fl2 screen has no Go) and offers the autopilot
+  { id: 'APPRFLY', file: '_apprfly_check.js', tier: 'core', timeout: 1800_000, wall: 900 },   // WS-546: the approach set by hand (kit.papiGs, fly.ends) flown - the Rufus at 9 deg onto Cabin Strip, the Cub at 3 deg onto HOME - and planApproach's line; --selftest: the flights without the record go red
   { id: 'WS109', file: '_ws109_check.js', tier: 'core', shards: 4, timeout: 3600_000, wall: 1200 },   // WS-109/112: the Chinook flared onto 02/20 first time, the fleet's finals stabilised (30 s) and landed first time, the Jodel up Mountainside / Skyline / Ardent on power (Expert to the top, Student top or braked, never rolling back), the forced roll parked on the brakes
   // G3320 (PILOTPAGE, the user 18 Oct: "some actual browser-based flying ... in case the numerical simulations would not be
   // fully representative"): the validated builds' legs flown BY THE PAGE (tools/pilotpage_legs.json: the persona the user
