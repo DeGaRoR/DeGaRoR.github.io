@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T07:23:46Z (UTC)
+- updated: 2026-12-23T07:40:15Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -15,6 +15,7 @@
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. RUNNING on the heads-1 helper since ~19:3xZ. out: claude/ci-results-cards-m3b
 
 ## Queue (in order)
+- heat-impact-8 (from * Engines · heat, 21a4a9d66, built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). Starts HERE when the landing run is done (est. ~10Z), beside b1 batch 3; gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
 - planes-ws518-a3 (from * Planes, 8d13e3a57 = the Dart 40's spinner inlet enlarged, on * Planes' word; built): 81 gates (77 by run_gates + CARDS's node part; BETA / DMGCERTCOST / PHONETAP SKIPPED-BROWSER). On the baron-1 helper: PAUSED at ~06:05Z for the landing job sgrdy-1 (landing first; every gate already printed stands), then resumed on its unfinished gates. out: claude/ci-results-planes-ws518-a3; WORKER-9 adds a3 vs b1 and a3 vs m1 when all three are in
 - planes-ws518-m1 (from * Planes, master 8dec759d6, built): the same 81. RUNNING on the heads-1 helper since 22:35Z (the helper restarted at ~03:16Z too and resumed). out: claude/ci-results-planes-ws518-m1
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
