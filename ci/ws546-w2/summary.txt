@@ -2,5 +2,9 @@ ws546-w2 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FA
 
 build: f9c3bdcf9701 build exit 0
 
+PILOT [shard 0/3] PASS   [GATE PILOT: PASS]
+PILOT [shard 1/3] PASS   [GATE PILOT: PASS]
+PILOT [shard 2/3] PASS   [GATE PILOT: PASS]
+APPRFLY PASS   [GATE APPRFLY: PASS]
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+totals: 4 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
