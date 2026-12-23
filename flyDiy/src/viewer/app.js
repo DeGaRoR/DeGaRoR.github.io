@@ -17459,6 +17459,8 @@
   // that frozen payload (TANK-LOOP's skip keeps holding for a build whose crew did not change)
   const snapKey = k => {
     if (k == null) return k;
+    // FLY-TANK (b): the snapshot in hand froze a nose tank still being shaped, the shaping has landed since: no key, take it again
+    { const ST = window.FLYDIY_SNAP_TANK; if (ST && typeof ST.isStale === 'function' && ST.isStale()) return null; }
     const job = window.FLYDIY_CREW_JOB ? '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : '';
     const bodies = window.CAGE_CREW && typeof window.CAGE_CREW.bodies === 'string' ? '|bodies ' + window.CAGE_CREW.bodies : '';
     return k + job + bodies;
@@ -18289,7 +18291,7 @@
   //  (a) The field page (PHONE_FLY) shapes it to the end at once while its loading screen is up (nothing there is interactive;
   //      the garage keeps its slicing): _cage_energy.js noseSliced reads this.
   //  (b) Every snapshot waits for a pending shaping, TANK_WAIT_CAP_MS at most (the line saying so), like the crew's seat
-  //      above; one taken while it was still pending is STALE (SNAP_TANK.stale), and the snapshot step's key reads null
+  //      above; one taken while it was still pending is STALE (SNAP_TANK.stale), and the snapshot's key (snapKey) reads null
   //      once the shaping has landed - the next trip (the recheck, Go, the roll-out) takes the snapshot again.
   //  Off switch (the A/B, GATE FLYTANK's arm of before): ?flytank=0 or sessionStorage 'flydiy.flytank' = '0'.
   //  window.FLYDIY_TANK_WAIT_MS: a rig's knob for the cap (GATE FLYTANK's stale arm), never set by the game.
@@ -18305,11 +18307,11 @@
     return up;
   };
   // the snapshot in hand was frozen while a tank was still being shaped, and that shaping has landed since: take it again
-  const snapTankStale = () => SNAP_TANK.stale && !tankPending();
+  const snapTankStale = SNAP_TANK.isStale = () => SNAP_TANK.stale && !tankPending();   // (snapKey reads it)
   const TRIP_STEPS = [
     // ---- THE AIRCRAFT: from the shed, the build committed (G680's sync, cut in its three) and its programs
     // G2715 (CREW-SEATS): ...and on the crew the job seats (CAGE_CREW_JOB): a load's passengers are the snapshot's people
-    { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapTankStale() ? null : snapKey(buildKey()),   // (FLY-TANK (b): null = take it again)
+    { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),   // (FLY-TANK (b): snapKey reads null for a stale one = take it again)
       // PILOT-SNAP 2 (A0 21 Dec, for the user): a body still on the wire is waited for, 3 s at most, the line saying so
       fn: () => {
         const go = () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build');
