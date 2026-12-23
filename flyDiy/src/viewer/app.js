@@ -17177,7 +17177,8 @@
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
     // WS-552: a floatplane rolled out in its CG handshake's window flies the settled float station (garage.js settleFloatCg)
-    if (sync && inGarage && window.GARAGE_SPEC && GARAGE_SPEC.settleFloats) GARAGE_SPEC.settleFloats();
+    // (window.GARAGE_SPEC read once: a bare GARAGE_SPEC throws where window is not the global - GATE UISMOKE's node page)
+    { const GS = window.GARAGE_SPEC; if (sync && inGarage && GS && GS.settleFloats) GS.settleFloats(); }
     certKick();                        // G1831: the certificate's thread starts with the roll-out
     // G2715 (CREW-SEATS): the job's seats on the crew layer NOW (a rig's load first), so the snapshot below takes them
     if (FREIGHT_PAGE && inGarage) try { fsRigDue(); fsCrewSync(true); } catch (e) { console.warn('flyDiy (crew seats):', e && e.message); }
@@ -23675,7 +23676,7 @@
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
     // (WS-552: a floatplane measured in its CG handshake's window is measured on the settled float station)
-    sync: () => { if (window.GARAGE_SPEC && GARAGE_SPEC.settleFloats) GARAGE_SPEC.settleFloats(); return syncBuild(); },
+    sync: () => { const GS = window.GARAGE_SPEC; if (GS && GS.settleFloats) GS.settleFloats(); return syncBuild(); },
     loadTest: () => startLoadTest(),
     loadTestState: () => loadTestState(),
     endLoadTest: () => endLoadTest(),

@@ -68,9 +68,9 @@ async function capture(key, slot) {
       // WS-552: A SAVE AT ONCE AFTER THE LOAD - what Save writes inside the CG handshake's window (garage.js saveAs: the
       // handshake settled at once, then the join's export). A floatplane's station here is GATE JOINPARITY's row; a page
       // without settleFloats (before WS-552) reports the first station unsettled
-      early = await ev('(() => { const st = window.GARAGE_SPEC && GARAGE_SPEC.settleFloats ? GARAGE_SPEC.settleFloats() : null;' +
+      early = await ev('(() => { const GS = window.GARAGE_SPEC, st = GS && GS.settleFloats ? GS.settleFloats() : null;' +
         ' const g = window.CAGE_JOIN && CAGE_JOIN.export ? (CAGE_JOIN.export().gear || {}) : {}, f = g.floats;' +
-        ' return { settled: st, why: GARAGE_SPEC.settleWhy ? GARAGE_SPEC.settleWhy() : null, floats: f && typeof f.x === "number" ? [f.x, f.y] : null }; })()');
+        ' return { settled: st, why: GS && GS.settleWhy ? GS.settleWhy() : null, floats: f && typeof f.x === "number" ? [f.x, f.y] : null }; })()');
     }
     let last = null, same = 0;
     for (let i = 0; i < 900; i++) {
