@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T14:16:29Z (UTC)
+- updated: 2026-12-23T14:16:31Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: ws556-row-1 (* Planes · fleet fixes (WS-556, the new pick: row in _instant_check.js); ref 4783b05d8)
-- last progress: 2026-12-23T14:16:29Z ws556-row-1: DONE
+- running: none
+- last progress: 2026-12-23T14:16:31Z ws556-row-1 finished
 
 ## Queue (in order)
 
@@ -19,3 +19,4 @@
 - car4-r: DONE car4-r on ade2dc38f: 2 commands run (exit codes below) -> claude/ci-results-car4-r
 - ws556-pick-1: DONE ws556-pick-1 on 8e52e7504: 3 commands run (exit codes below) -> claude/ci-results-ws556-pick-1
 - ws556-pick-2: DONE ws556-pick-2 on cb955e444: 2 commands run (exit codes below) -> claude/ci-results-ws556-pick-2
+- ws556-row-1: DONE ws556-row-1 on 4783b05d8: 2 commands run (exit codes below) -> claude/ci-results-ws556-row-1
