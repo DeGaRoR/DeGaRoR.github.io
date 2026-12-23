@@ -951,7 +951,7 @@ function makePilot(sim, def, world, opts) {
   let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
   let stabPk = 0, stabWhy = null;                              // G2460: this final's longest dwell and its reason (the tolerated, named)
   let starvedSaid = false, glideTo = null, glideHdg = 0;      // G435: the forced landing
-  let gliderLD = null;   // GLIDER-FIELD: a glider's best L/D measured when the sheet has none (null: not yet)
+  let gliderLD = null, gliderVbg = 0;   // GLIDER-FIELD: a glider's best L/D measured when the sheet has none (null: not yet)
   let gcirc = null, glideKind = null, unpowT = 0, powerT = 0;   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
@@ -3750,7 +3750,7 @@ function makePilot(sim, def, world, opts) {
         // (GLIDER-FIELD, 23 Dec - Game's gliders-fix5: the LS4 released at 370 m over HOME chose 02/20 and landed off it, the Glider Field
         //  8.2 km away out of reach on the 15:1 stand-in - its pilot was made without a shakedown, so the sheet had no LDbest. A glider's
         //  own polar is measured when the sheet has none: genShakedown's best L/D, once)
-        if (glider && !(SH && SH.LDbest > 0) && gliderLD == null) { gliderLD = 0; try { const shk = typeof genShakedown === 'function' ? genShakedown(def) : null; if (shk && shk.LDbest > 0) gliderLD = shk.LDbest; } catch (e) {} }
+        if (glider && !(SH && SH.LDbest > 0) && gliderLD == null) { gliderLD = 0; try { const shk = typeof genShakedown === 'function' ? genShakedown(def) : null; if (shk && shk.LDbest > 0) gliderLD = shk.LDbest; if (shk && shk.VbestLD > 0) gliderVbg = shk.VbestLD; } catch (e) {} }
         const ld = (SH && SH.LDbest > 0) ? SH.LDbest : glider && gliderLD > 0 ? gliderLD : glider ? 15 : 8;
         const ok = a => a && !(typeof stripAllows === 'function' && !stripAllows(gearK, a).ok);   // G1375: never on the wrong surface
         const cone = (a, k) => Math.hypot(a.x - cg[0], a.z - cg[2]) < k * ld * Math.max(0, cg[1] - (a.elev || 0));
@@ -4038,7 +4038,12 @@ function makePilot(sim, def, world, opts) {
         // the nose up with no power - the first cut mushed on at 1.01 Vs and
         // 6 m/s of sink. TECS asked for the sheet's idle sink at Vbg puts the
         // speed on the elevator once the (dead) throttle saturates.
-        const vbg = Math.max(A.VAppr || 18, (SH && SH.Vbg > 0) ? SH.Vbg : 0) || 20;
+        // (GLIDER-FIELD 2, 23 Dec - Game's gliders-p1: the LS4 glided at its approach speed, 33.5 m/s = 1.49 Vs, its best L/D at 28.4: the
+        //  floor A.VAppr is an emergency's (a powered aeroplane's best glide sits under its approach speed only by a little). A GLIDER
+        //  flies its own best glide, measured, to the field - never under 1.2 Vs; the circuit's legs fly their own speeds below)
+        const vbgM = (SH && SH.Vbg > 0) ? SH.Vbg : glider && gliderVbg > 0 ? gliderVbg : 0;
+        const vsG = (SH && SH.Vs > 0) ? SH.Vs : (def.params.gen && def.params.gen.Vs) || 0;
+        const vbg = glider && vbgM > 0 ? Math.max(vbgM, 1.2 * vsG) : Math.max(A.VAppr || 18, vbgM) || 20;
         const tec = { vs: -tSinkIdle, alt: null, gs: null, vsUp: null, vsDn: null, ias: vbg, deadThr: true };
         if (gcirc) {
           // TOW-LAUNCH: THE GLIDER'S CIRCUIT, flown on energy - no throttle to hold a height, so the PATH is what the height
