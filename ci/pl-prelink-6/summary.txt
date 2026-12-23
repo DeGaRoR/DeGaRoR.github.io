@@ -1,0 +1,3 @@
+NOT RUN pl-prelink-6: the ref is not on origin. `git fetch origin 1a2af77a5ba590049b5f991bfcb43c7bd290be05` answers "upload-pack: not our ref", so it was never pushed (or was rewritten away).
+The tip of claude/perf-prelink-1 is e986283eecf9f20fa7132d407beae7396cfc5c4c, the ref of pl-prelink-4, which runs the same gates (with --no-build after a build; PROGRAMS SKIPPED-BROWSER) on WORKER-10's helper -> claude/ci-results-pl-prelink-4.
+If 1a2af77a5 is meant to be a different commit, push it and send the job again.
