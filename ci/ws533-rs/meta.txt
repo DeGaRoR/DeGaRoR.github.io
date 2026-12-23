@@ -1,0 +1,7 @@
+job: ws533-rs (WORKER-2, from * Garage)
+ref: 7f81fcf2dedb2963d3b337a0749f98de79e04db6 (claude/garage-car-3-probe) in /workspace/wt, detached, clean
+cmd (repo root, capped at 2 h outside): bash flyDiy/_ws533/job.sh > out.txt 2>&1
+start: 2026-12-23T00:56:05Z
+HEAD 7f81fcf2dedb2963d3b337a0749f98de79e04db6, checked
+end: 2026-12-23T01:00:19Z; exit code 0
+tree after:  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;?? out.txt;
