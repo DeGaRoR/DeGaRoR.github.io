@@ -120,6 +120,8 @@
       // CHOOSER-ALIKES (FLAGSHIP): a SHAPE row (a design card, no file) the build cannot make here says why, greyed (NEW_PLANE.shapeWhy:
       // null = it builds; its Load goes through openListed -> NEW_PLANE.openShape like any row)
       let why = null; try { why = p.shape && W.NEW_PLANE && W.NEW_PLANE.shapeWhy ? W.NEW_PLANE.shapeWhy(p.shape) : null; } catch (e) { why = null; }
+      // WS-498: a row whose file rides another branch (the dev's list only) is greyed the same way, its branch named
+      if (p.rides) why = 'Waits on branch ' + p.rides + ': its file has not landed';
       // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
       // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
       // thumb_bake bakes it as 'list:<n>' (THUMBS-ROUND3) - the row's own key now)
