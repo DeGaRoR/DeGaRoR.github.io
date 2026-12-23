@@ -1,0 +1,43 @@
+wxmenu-1b vs master wxmenu-m1 (claude/ci-results-wxmenu-m1, 8dec759d6, via WORKER-2): master 10 PASS / 0 FAIL on HONESTY, CLIMATE, CLOUD, WEATHERPLAN, DAY, CLOCK, FOG, UISMOKE, VIEW, MEDIA (WXMENU is new on the card, not on master).
+card (claude/wx-menu 778ead81f, build 58edd8e90cc1): 9 PASS, 2 FAIL. CLOUD FAIL (3 of 257) is red on the card only. WXMENU FAIL (7 of 2830 checks).
+
+===== WXMENU, the whole section as printed (gates.log):
+TABLE: 26 presets in 5 groups, 26 rows
+PRESET / ROUND TRIP / RELOAD / JSON: 26 presets; SLIDERS: 556 rows moved
+JSON: clamps and refusals held
+STORY DAY: grey-drizzle shown, kept over a reload, taken over by a slider
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+  FAIL SLIDERS: showcase picked again reads as itself
+  FAIL SLIDERS: showcase picked again reads as itself
+  FAIL SLIDERS: after / front 1->0 reads 0, and moved frontIn -4->1
+  FAIL SLIDERS: storm / front 1->0 reads 0, and moved frontIn 0->1
+  FAIL SLIDERS: blue picked again reads as itself
+  FAIL SLIDERS: blue picked again reads as itself
+  FAIL SLIDERS: blue picked again reads as itself
+2830 checks, 7 failed
+GATE WXMENU: FAIL
+(exit code 1)
+
+===== CLOUD, each FAIL row with 3 lines before and after (gates.log):
+  ok   the mist takes the in-cloud slab (the ONE copy of the mist GLSL)
+  ok   clouds.js writes the veil and the slab from the day (the slab: the deck the eye is in)
+  ok   ?cloud=<cover>[,<type>][;<cover>,<type>[,<base>]]* on the URL
+  FAIL the clouds panel carries the low deck's cover and type
+  FAIL the day slot no longer draws the cover itself; the day panel opens the clouds flyout
+  ok   the WORLD editor carries the cover and the type
+  ok   the OVERCAST mood follows the day's cover (moodFor), it does not set it
+  ok   the march is GLSL3 (a sampler3D needs it)
+--
+  ok   the ambient falls with the depth toward the sun (a core darker than a fringe)
+  ok   sunT sums the column over the decks above the point
+  ok   the probe reports the noise's percentiles (the instrument that found the slab)
+  FAIL the weather menu carries the upper deck (cover, type, base) and writes it as the day's cloudUpper
+  ok   the flight rail has the cloud look (DEV) and mounts the panel with the day clock
+  ok   the cloud look: the base override, the veil, the look, the motion, the render - and no presets of its own (the weather menu's are the only ones)
+  ok   the look is saved as flydiy.clouds and applied at load; the weather is saved with the day (WEATHER-SEASON: its DECLARED decks, never a plan's)
+--
+  ok   no level chain on the noise by default: generateMipmap on the 3D target froze the taxi 1-9 s (L32f)
+  ok   the resolve is in the warm list
+257 checks, 3 failed
+GATE CLOUD: FAIL (3 of 257)
+(exit code 1)
