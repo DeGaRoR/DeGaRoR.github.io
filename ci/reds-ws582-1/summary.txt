@@ -1,3 +1,16 @@
-RUNNING reds-ws582-1 (* A0 REDS, WS-582): try 1 STOPPED at 17:30, NO VERDICT (hung).
-page_birth.js --jobs 2 printed one spec at 15:42 ("twinBush_design.json n 104 nb 444 mass 1359.495 kg  (380 s)") and then nothing for 1 h 47 min (Chromium alive, no output); the part-A task was near its 2 h cap. Killed (my own page_birth.js and its Chromium only). No A/B had run yet.
-Retrying: page_birth capped at 1800 s (if cut, once more at --jobs 1, cap 2400 s), then the 40 A/Bs and the page flights in their own tasks. try1/ holds the logs.
+RUNNING (part A of A/B/C/D in) reds-ws582-1 (* A0 REDS, WS-582): their run3.sh's commands run in 4 parts (A page birth + diffs; B-D the A/Bs; D the page births flown) (each its own task under the 2 h cap; each _arch_check run capped at 900 s), master 30bc6dbc9's built files, no build
+
+HEAD f69139300670daf7e671a12da529de6a34897001
+page_birth exit 124 (--jobs 2, capped at 1800 s by WORKER-2; 124 = cut)
+page_birth retry exit 0 (--jobs 1 by WORKER-2 after the --jobs 2 run was cut, capped at 2400 s)
+da62_design.json     n 110 nb 502 mass 914.312 kg  (163 s)
+twinBush_design.json n 104 nb 444 mass 1359.495 kg  (157 s)
+c172_design.json     n 111 nb 467 mass 996.601 kg  (137 s)
+p38_design.json      n 142 nb 674 mass 567.238 kg  (155 s)
+wrote ../ci/reds-ws582-1/page_birth.json
+== the page birth: engines / prop / fuel
+da62      engines [{"m":"wing","x":-0.348,"z":2.45,"s":1},{"m":"wing","x":-0.348,"z":2.45,"s":1}] | prop D1.91 | fuel {"litres":58,"tank":"nose"}
+twinBush  engines [{"m":"wing","x":-0.339,"z":2.8,"s":1},{"m":"wing","x":-0.339,"z":2.8,"s":1}] | prop D1.91 | fuel {"litres":55,"tank":"nose"}
+c172      engines [{"m":"nose","x":-1.102,"z":null,"s":1}] | prop D1.905 | fuel {"litres":212,"tank":"wing"}
+p38       engines [{"m":"wing","x":0.06,"z":1.347,"s":1},{"m":"wing","x":0.06,"z":1.347,"s":1}] | prop D1.91 | fuel {"litres":30,"tank":"nose"}
+== single-knob A/Bs (game birth of the tailed spec; 'circuit completes' and 'full stop')
