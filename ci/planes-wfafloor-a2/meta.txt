@@ -1,0 +1,9 @@
+job: planes-wfafloor-a2 + planes-wfafloor-m2 (* Planes; the WINGFLEX fix rebased on 30bc6dbc9; replace a1/m1 for the ready), one out branch
+a2: claude/planes-wfafloor-2 = 7b9d50ea99c93669a5ed50ca86fc33934775fbbf (fetched by name; = 7b9d50ea9 as asked), HEAD checked
+m2: master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, HEAD checked
+each side: a fresh detached worktree; from flyDiy/: node tools/build.js (never committed); node tools/_wingflex_check.js --verbose > wingflex_verbose.txt; node tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,WINGSTRUCT,FLEX,GEN,COMMITHYGIENE > gates.log; then force-checked-out
+runner: WORKER-7 (cloud); a2 and m2 side by side
+utc start: 2026-12-23T10:51:32Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
