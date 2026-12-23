@@ -292,13 +292,13 @@ if (!process.argv.includes('--selftest')) {
     // (a glider's game birth is read for its engines - the sailplane's winch launch above; a card with an engine in the
     //  game flies designBake's spec from the strip as before)
     let game = null;
-    if (role && role.value === 'glider') {
+    if (process.env.ARCH_ALLGAME || (role && role.value === 'glider')) {   // (WS-576 probe, never to land: ARCH_ALLGAME=1 = every card)
       try { const g0 = D.designBake(a.sel, a.over); game = LB.gameSpecFull({ v: g0.v, birth: 1, spec: g0 }).spec; }
       catch (e) { check(false, a.name + ': the game birth (gameSpecFull)', e.message); continue; }
-      if (!sailplane(game)) game = null;
+      if (!sailplane(game) && !process.env.ARCH_ALLGAME) game = null;
     }
     const fs0 = game || spec, half = fs0.fuel && fs0.fuel.litres > 0 ? genSpecAtFuel(fs0, fs0.fuel.litres / 2) : fs0;
-    const r = game ? flyWinch(half, maxS) : fly(half, maxS);
+    const r = game && sailplane(game) ? flyWinch(half, maxS) : fly(half, maxS);
     if (game) console.log('           the game birth (no engine): winch-launched on HOME, ' + r.launch);
     checkFlight(a.name, r, maxS);
     // G3914: half tanks hid the radial's take-off: at full tanks its tail is lighter, G3800's wheel broke out on the step to full power and it gave up in ROLL
