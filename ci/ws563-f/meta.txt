@@ -1,0 +1,5 @@
+job ws563-f from * Garage (WS-563, the alone-vs-sequence probe)
+ref 41bc00fdc943e5e40ead2029b3a557060f978cd4 (claude/garage-ws563-probe (not to land); built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T21:33:57Z
+NOTE: No gates. Branch: node tools/_ws563_alone_probe.js from flyDiy > probe_branch.txt. Master: 30bc6dbc9c454b9a806e1f44de43fb22984d394e in its own checkout /workspace/wt-ws563-f-master with its own build; the probe copied in with git show 41bc00fdc:flyDiy/tools/_ws563_alone_probe.js > /tmp/claude-0/s/332331117311/scratchpad/ws563_probe.js (the scratch folder instead of /tmp/ws563_probe.js; the probe reads the checkout from its working directory) and run from master's flyDiy > probe_master.txt.
