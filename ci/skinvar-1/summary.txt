@@ -1,21 +1,22 @@
-RUNNING skinvar-1: line(s) 1 done so far (of 1, 2, 4); line 3 (core tier) not run
+STOPPED skinvar-1: the rest moved to another worker on A0's word; line 1 kept
 skinvar-1 (* Livery): A = 1b4240a5cfb7ce0033ad89aa358fdd1b1a572e5f, B = 5a71de4a3350e84e628c73f1f2b282632b937084; verdicts from each gate's own GATE line only
+line 1 (A) ran whole; line 2 (B) was stopped at 8/9 jobs done (PARKED running) with no GATE lines (run_gates prints them at the end), so its column is NO VERDICT (no GATE line); lines 3 (core), 4 (census) and 5 (A2 ATMO) were never started.
 
 == LINES 1 (A) and 2 (B): each gate's GATE line, word for word
   gate           | A | B
-  LIGHT          | GATE LIGHT: PASS | not run yet
-  SHADOWSKY      | GATE SHADOWSKY: PASS | not run yet
-  MEDIA          | GATE MEDIA: PASS | not run yet
-  UILAYER        | GATE UILAYER: PASS | not run yet
-  PARKED         | GATE PARKED: PASS | not run yet
-  ATMO           | GATE ATMO: FAIL (1 of 121) | not run yet
-  COMMITHYGIENE  | GATE COMMITHYGIENE: PASS | not run yet
-  SNAPSHOTS      | GATE SNAPSHOTS: PASS | not run yet
-  SIMWORKER      | GATE SIMWORKER: PASS | not run yet
+  LIGHT          | GATE LIGHT: PASS | GATE LIGHT: PASS
+  SHADOWSKY      | GATE SHADOWSKY: PASS | GATE SHADOWSKY: PASS
+  MEDIA          | GATE MEDIA: PASS | GATE MEDIA: PASS
+  UILAYER        | GATE UILAYER: PASS | GATE UILAYER: PASS
+  PARKED         | GATE PARKED: PASS | NO VERDICT (no GATE line)
+  ATMO           | GATE ATMO: FAIL (1 of 121) | GATE ATMO: PASS
+  COMMITHYGIENE  | GATE COMMITHYGIENE: PASS | GATE COMMITHYGIENE: PASS
+  SNAPSHOTS      | GATE SNAPSHOTS: PASS | NO VERDICT (no GATE line)
+  SIMWORKER      | GATE SIMWORKER: PASS | GATE SIMWORKER: PASS
   SHADERWARM     | missing on A (no such gate id) | missing on B (no such gate id)
 
 == A-only reds (red on A, not on B)
-  (both lines not run yet)
+  ATMO: A GATE ATMO: FAIL (1 of 121) | B GATE ATMO: PASS
 
 == FAIL rows, word for word, per side
   A ATMO:
@@ -39,4 +40,7 @@ run_gates' own table (A):
 -- B:
   not run yet
 -- A:
+  not run yet
+
+== LINE 5: ATMO on A2 = 8ec4524a52fe52b09d79e36cdb9f8ff80f5ead31 (claude/skinvar-wip: A plus a one-line change to tools/_atmo_check.js)
   not run yet
