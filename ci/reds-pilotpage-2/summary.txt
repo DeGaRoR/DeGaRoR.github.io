@@ -6,3 +6,5 @@ GATE line: NO VERDICT (cut at the 1 h cap)
 every FAIL / THROW row, word for word (gates.log):
 
 the run's tail (gates.log):
+
+note.txt (added after the run): no "no page target" this time; every tour threw "THREE.WebGLRenderer: Error creating WebGL context." at ~15 s, the game never booted, each tour timed out (~10 min) and the 1 h cap cut the run. tours/ holds the tours run.logs.

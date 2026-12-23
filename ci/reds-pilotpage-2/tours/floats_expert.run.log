@@ -1,0 +1,5 @@
+[    0.0 s] tour_real: root /workspace/wt · build bugReports/cessnaFloatsWOrks.json · damage 1 · rate 2 · SEA > mk_sea · out /tmp/pilotpage_20261223T025648/floats_expert
+[    0.3 s]   version.json {"build":"f78a66a730ee","date":"2026-12-22T05:51:06.424Z"}
+[    0.3 s]   chrome pid 2389 · devtools 9867 · profile /tmp/tour_real_udd_20261223T035325
+[    0.8 s]   -> http://localhost:8771/flyDiy/index.html?damage=1&town=1
+[   16.1 s]   page exception: Error: THREE.WebGLRenderer: Error creating WebGL context.

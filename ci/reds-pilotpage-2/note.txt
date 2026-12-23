@@ -1,0 +1,17 @@
+Added after the run (evidence only; the verdict stays NO VERDICT (cut at the 1 h cap)):
+"no page target" did NOT appear this time: under xvfb-run Chrome opened and the page loaded.
+But in every tour the page threw at ~15 s: "Error: THREE.WebGLRenderer: Error creating WebGL context." - so the game never booted: "garage: boot timeout after 315.5 s", "roll-out screen: loading after 301.8 s", then "*** Error: page: ReferenceError: FLIGHT_PROBE is not defined" at ~622 s.
+Five tours ran in the hour (cub_expert, cub_student, rufus_student, metal_expert ~10.4 min each, floats_expert started 03:53Z), each ending the same way; the cap cut the run before PILOTPAGE printed anything (gates.log is empty: run_gates prints at the end).
+So on this box (no GPU, Xvfb) the blocker is WebGL, an ENV condition, not the gate's checks. The tours' own run.logs are in tours/ (copied from /tmp/pilotpage_20261223T025648).
+
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:           16087         448       14555          16        1357       15638
+Swap:              0           0           0
+
+$ xvfb-run --help | head -3
+Usage: xvfb-run [OPTION ...] COMMAND
+Run COMMAND (usually an X client) in a virtual X server environment.
+Options:
+
+Chromium: Google Chrome for Testing 159.0.8154.112 
