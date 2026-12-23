@@ -1937,3 +1937,41 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 3/13 jobs done · running ROUNDTRIP 1270 s, TAKEOFF 218 s
 [run_gates] 3/13 jobs done · running ROUNDTRIP 1300 s, TAKEOFF 248 s
 [run_gates] 3/13 jobs done · running ROUNDTRIP 1330 s, TAKEOFF 278 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1360 s, TAKEOFF 308 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1390 s, TAKEOFF 338 s
+[run_gates] 4/13 jobs done · running ROUNDTRIP 1420 s, LINEUP 7 s
+[run_gates] 5/13 jobs done · running LINEUP 37 s, SOFTGROUND 4 s
+[run_gates] 5/13 jobs done · running LINEUP 68 s, SOFTGROUND 34 s
+[run_gates] 5/13 jobs done · running LINEUP 98 s, SOFTGROUND 64 s
+=== SOFTGROUND ===
+(94 s)
+GATE SOFTGROUND: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 19.2 s CPU, 19.3 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 6/13 jobs done · running LINEUP 128 s, TAXICLEAR/0 0 s
+[run_gates] 6/13 jobs done · running LINEUP 158 s, TAXICLEAR/0 30 s
+[run_gates] 6/13 jobs done · running LINEUP 188 s, TAXICLEAR/0 60 s
+[run_gates] 6/13 jobs done · running LINEUP 218 s, TAXICLEAR/0 90 s
+[run_gates] 6/13 jobs done · running LINEUP 248 s, TAXICLEAR/0 120 s
+[run_gates] 6/13 jobs done · running LINEUP 278 s, TAXICLEAR/0 150 s
+[run_gates] 6/13 jobs done · running LINEUP 308 s, TAXICLEAR/0 180 s
+[run_gates] 6/13 jobs done · running LINEUP 338 s, TAXICLEAR/0 210 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/0 240 s, TAXICLEAR/1 24 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/0 270 s, TAXICLEAR/1 54 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/0 300 s, TAXICLEAR/1 84 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 114 s, TAXICLEAR/2 17 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 144 s, TAXICLEAR/2 47 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 174 s, TAXICLEAR/2 77 s
