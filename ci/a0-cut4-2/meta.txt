@@ -27,3 +27,4 @@ L20: NOT RUN - whole line skipped: BETA (SKIPPED-BROWSER): node tools/run_gates_
 L21: 2026-12-23T06:07:26Z -> 2026-12-23T06:19:23Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
 L22: 2026-12-23T06:19:27Z -> 2026-12-23T06:42:13Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 L23: 2026-12-23T06:42:17Z -> 2026-12-23T07:01:52Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+L24: NOT RUN - whole line skipped: CLOUDSOFT (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
