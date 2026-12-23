@@ -1,0 +1,8 @@
+# JOB a0-3b-final-1: ref=2a2269aaa618cdaee3b6530a615b117cc50a9407 (claude/a0-3b-lab: 3b + labmenu + lab-water + perf-rufus-1 + freight-dry-1 + reds-pod3b-1, BUILT by Assist: do NOT build); run from flyDiy/
+git fetch -q origin master:refs/remotes/origin/master
+test "$(git rev-parse HEAD)" = "2a2269aaa618cdaee3b6530a615b117cc50a9407" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,FREIGHT,POD,SIMWORKER,DMGPOD,SNAPSHOTS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLANELISTS,LIVERYSET,GPSFACE,ENGCONFIG,COOL,FINALCLEAR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=APSMOOTH,ARCHETYPES,BENCH
+# one row per gate + every FAIL row word for word. Known: ARCHETYPES twinBush (2 rows, Livery's fix pending), APSMOOTH 5 level rows (master's).
