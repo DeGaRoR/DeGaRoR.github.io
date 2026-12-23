@@ -1,14 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T21:43:08Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.64 7.35 6.02
+- State: ALIVE. Updated: 2026-12-23T22:01:52Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.96 6.17 6.20
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfdef (Deform, 21:44Z: the 21 builds A vs K on 04a9abd01e + * Game's LS4 card; out claude/ci-results-deform-tfdef), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
-- ALSO HERE (21:26Z, beside the bisect): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50) (* Perf Lead, release tree, 14:49Z). I took them back from the fly helper, which had not reached them in 6.5 h.
 - RUNNING HERE (18:57Z): reds-pmbis-2 (* A0 REDS: the PILOTMATRIX bisect again with STEP_CUT=3600, ref 2d6f3f109; partial pushes every ~20 min). Then snow-detail-1's core (its first chunk was cut twice, 18:32Z and 18:57Z, and restarts after).
 - After the bisect: snow-detail-1's part 3, the core tier on 89a780345 (459 gates; node only, in chunks with partial pushes; browser and timing gates SKIPPED), then the rest of the queue.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
@@ -85,6 +84,8 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-ft2-1 (* Perf Lead, release tree) -> claude/ci-results-pl-ft2-1: DONE 22:03Z. 4f3fef74d: FLYTANK PASS (row 8 too), ENERGY, TANKMOUNT, TANKBAYS and CREWSEATS PASS. COMMITHYGIENE FAIL (1): reds-3's built commit ea6330c02 is read as a source commit. The base has the same row.
+- pl-ft2-2 (* Perf Lead, the base) -> claude/ci-results-pl-ft2-2: DONE 22:03Z. 53403ca50: 4 PASS, COMMITHYGIENE FAIL (the same row); FLYTANK ABSENT (exit 2 "unknown gate id", re-run without it).
 - deform-tfcap (helper) -> claude/ci-results-deform-tfcap: DONE deform-tfcap: LS4 (on E = tailRootFrame=1 + minL 0.2), sized first break / atCap / stillUnder / kg: E 7.01 / 2 / 25 / +21.34; G (capfit 20) 6.78 / 0 / 6 / +21.65; H (box 0.20) 7.02 / 2 / 11 / +21.54; I (box 0.26) 7.43 / 0 / 12 / +27.42; J (box 0.20 + capfit 20) 7.02 / 0 / 5 / +21.43. All below 
 - deform-tfminl (helper) -> claude/ci-results-deform-tfminl: DONE deform-tfminl: LS4 E (minL 0.2) and F (minL 0.3) both CONVERGE at round 0, but this exposes the real ask: VX-S6T r 9.04 (E) / 8.98 (F), vs 1.05 in B (unconverged) and 6.04 in A. Sized: first break 7.01 / 7.02 g (ult 7.95, unchanged from B's 7.02), atCap 2 / 2 (VX-S6T L/R, r 1.86 / 2.04), stillU
 - deform-tfdiag (helper) -> claude/ci-results-deform-tfdiag: DONE deform-tfdiag: LS4 unconverged 0 -> 3 (elevUpD, elevUpDuL, elevUpDuR); pc6 / beaver / spitfire 0 -> 0. The rule adds 20 members on each plane and makes no new small angle at any tail root. Spitfire: the 5.72 g break-off is a knife-edge in the post-break cascade, not a load path. B lets go at 5.
