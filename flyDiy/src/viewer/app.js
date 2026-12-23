@@ -19660,7 +19660,17 @@
     // the aeroplane's again when it leaves
     window.FLYDIY_DEST_REFILL = () => {
       const s = $('selDest'), DM = driveOn();
-      if (DM) { s.innerHTML = ''; for (const c of DM.choices()) { const o = document.createElement('option'); o.value = c.id; o.textContent = c.label; o.disabled = c.ok === false; s.appendChild(o); } s.value = DM.to || ''; }
+      // (the car's places under their groups - the user 23 Dec: "Categorize the car possible locations" - in the drive mode's order)
+      if (DM) {
+        s.innerHTML = ''; const L = DM.choices(), ord = DM.CAT_ORDER || [], gs = {};
+        for (const c of L) { const g = c.group || ''; (gs[g] = gs[g] || []).push(c); }
+        const keys = Object.keys(gs).sort((a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99));
+        for (const g of keys) {
+          const host = g && keys.length > 1 ? s.appendChild(Object.assign(document.createElement('optgroup'), { label: g })) : s;
+          for (const c of gs[g]) { const o = document.createElement('option'); o.value = c.id; o.textContent = c.label; o.disabled = c.ok === false; host.appendChild(o); }
+        }
+        s.value = DM.to || '';
+      }
       else { fill(s, routeGear(false)); s.value = destId; }
     };
     // G710: a remembered id the world does not have (another island, a strip deleted) is not a route
@@ -26120,7 +26130,7 @@
       if (startStory()) return [];
       if (startKind() === 'car') {
         await window.FLYDIY_LAZY(CAR_PACK);
-        return window.DRIVE_MODE.placeList(world).map(p => ({ id: 'place:' + p.id, mode: 'place', label: p.name,
+        return window.DRIVE_MODE.placeList(world).map(p => ({ id: 'place:' + p.id, mode: 'place', label: p.name, group: p.cat,
           sub: p.what === 'field' ? 'an aerodrome\'s stand' : p.what === 'town' ? 'the town' : 'a place by the road', ok: true }));
       }
       const gear = routeGear(true);
@@ -26153,7 +26163,7 @@
         // (the user, 13 Nov: a car with no destination - "Surprise me", a reachable place picked at go(); or a loop out to one
         //  and back to the start)
         return [{ id: 'random', label: 'Surprise me - a place its roads reach', ok: any, why: none }, { id: 'LOOP', label: 'A loop out and back here', ok: any, why: none }]
-          .concat(window.DRIVE_MODE.placeList(world).filter(p => p.id !== from).map(p => ({ id: 'place:' + p.id, label: p.name, ok: R.has(p.id), why: R.has(p.id) ? undefined : 'no road from there' })));
+          .concat(window.DRIVE_MODE.placeList(world).filter(p => p.id !== from).map(p => ({ id: 'place:' + p.id, label: p.name, group: p.cat, ok: R.has(p.id), why: R.has(p.id) ? undefined : 'no road from there' })));
       }
       const L = startPlaneFields(routeGear(true), true).map(d => ({ id: d.id, label: d.label, ok: d.ok, why: d.why }));
       return [{ id: 'CIRCUIT', label: 'A circuit, back where it started', ok: true }].concat(L);
