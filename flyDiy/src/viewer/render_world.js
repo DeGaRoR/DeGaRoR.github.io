@@ -1265,7 +1265,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const gs = per ? B.geos.concat(fg.filter((g, i) => g !== B.geos[i])) : B.geos.map(geoOf);
           let nv = 0, ni = 0; for (const g of gs) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
           const bm = new THREE.BatchedMesh(B.list.length, nv, ni, B.one ? B.mat : parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
-          const idOf = new Map(gs.map(g => [g, bm.addGeometry(g)])), ids = new Map(B.geos.map(g => [g, idOf.get(g)]));
+          const idOf = new Map(gs.map(g => [g, bm.addGeometry(g)])), ids = new Map(B.geos.map((g, i) => [g, idOf.get(per ? g : gs[i])]));   // (a part -> its id in THIS batch: the far level's batch holds the far copies)
           const L = per ? { near: [], far: [], x: [], z: [], sw2: [], cur: [], eye: null } : null;
           for (const [g, m4, ext] of B.list) { const i = bm.addInstance(ids.get(g)); bm.setMatrixAt(i, m4);
             if (L) { const sw = Math.max(STONE_SW0, STONE_SW * ext); L.near.push(ids.get(g)); L.far.push(idOf.get(parts.farOf.get(g) || g)); L.x.push(cx + m4.elements[12]); L.z.push(cz + m4.elements[14]); L.sw2.push(sw * sw); L.cur.push(ids.get(g)); } }
