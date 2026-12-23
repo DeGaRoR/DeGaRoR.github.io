@@ -24748,8 +24748,8 @@
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     // MSAA-PLANE (prototype, OFF by default: ?msaaplane=1 or FLYDIY_AA.setPlaneOnly(true) live): a FLIGHT frame hands the craft
     // over for this one render - the smoothing on it alone, the world at zero samples (aa_resolve.js); the garage (its intro
-    // included) never does, and draws as today. Switch off: nothing here runs
-    if (aa && aa.planeOnly && aa.planeOnly() && !inGarage) aa.setPlaneCraft(craft, scene, msaaPlaneAfter(), msaaPlaneFx());
+    // included) never does, and draws as today. Switch off: nothing here runs. (v4: + the model group, the crop's sphere)
+    if (aa && aa.planeOnly && aa.planeOnly() && !inGarage) aa.setPlaneCraft(craft, scene, msaaPlaneAfter(), msaaPlaneFx(), model ? model.grp : null);
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the

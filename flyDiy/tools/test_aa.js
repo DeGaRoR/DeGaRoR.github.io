@@ -239,12 +239,13 @@ try {
   PR.gStrips = r.blits.length === 4 && !!bx && area + bx[2] * bx[3] === Wd * Hd && r.blits.every(b => b.same && !inBox(b) && b.scissor === false && b.mask === 1
     && b.read && b.read !== aa.target() && b.read.samples === 0 && b.draw === aa.target());
   PR.gState = aa.planeState(); PR.gBack = putBack();
-  // H. the cockpit view: the eye inside the plane's box - no crop (a corner behind the eye), v1's two renders, no strips
-  r.wing.matrixWorld.elements[14] = 0; r.blits.length = 0;
+  // H. the cockpit view: the eye inside the plane's sphere - no crop, v1's two renders, no strips (v4: the sphere rides the
+  //    model's matrix - the model, here the craft, brought 10 m back onto the eye)
+  r.craft.matrixWorld.elements[14] = 10; r.blits.length = 0;
   r.log.length = 0; flight(); PR.h = r.log.map(e => e.scene); PR.hWhy = aa.planeState().cropWhy; PR.hNoCut = (r.log[1] || {}).scissor === null && r.blits.length === 0;
-  r.wing.matrixWorld.elements[14] = -10;
+  r.craft.matrixWorld.elements[14] = 0;
   // I. a drawn part with no bound of its own (frustumCulled off): no crop
-  r.wing.frustumCulled = false; r.log.length = 0; flight(); PR.iWhy = aa.planeState().cropWhy; PR.iN = r.log.length; r.wing.frustumCulled = true;
+  r.wing.frustumCulled = false; r.log.length = 0; flight(); PR.iWhy = aa.planeState().cropWhy; PR.iN = r.log.length; PR.iBox = Array.isArray(aa.planeState().box); r.wing.frustumCulled = true;
   // J. crop on, dust after the plane: the dust drawn in the box AND outside it again with the clouds' quad
   aa.setPlaneOpts({ dustInWorld: false }); r.log.length = 0; flight();
   PR.jW = ((r.log[0] || {}).drew || []).join(','); PR.jC = ((r.log[1] || {}).drew || []).join(','); PR.jA = ((r.log[2] || {}).drew || []).join(','); PR.jBack = putBack();
@@ -268,6 +269,24 @@ try {
     k.done(); return ok ? 'ok' : c.join(',') + ' | ' + JSON.stringify({ skipped: st.skipped, copyFunc: st.copyFunc, box: st.box });
   };
   PR.k = [moving(true, true), moving(true, false), moving(false, true)];
+  // M. v4, the model group handed over (app.js's model.grp): the craft = { model { wing (frustumCulled off) }, spray sheet,
+  //    lamp, ui post }. The box from the model's sphere; the spray (outside the model) drawn by the world pass, not the plane's
+  { const k = planeRig(null), A = k.aa, T3 = k.THREE; A.setSize(800, 600); A.setTier('msaa4'); A.setPlaneOnly(true);
+    const model = new T3.Group('model'); k.craft.add(model); model.add(k.wing); k.wing.frustumCulled = false;
+    const spray = new T3.Mesh({ boundingSphere: { center: { x: 0, y: -1e4, z: 0 }, radius: 0 } }, {}, 'spraySheet'); spray.frustumCulled = false; k.craft.add(spray);
+    const fr = () => { k.log.length = 0; k.blits.length = 0; A.setPlaneCraft(k.craft, k.world, [k.clouds], [k.dust], model); A.render(k.world, k.camera); return A.planeState(); };
+    const st = fr(), W0 = k.log[0] || {}, C0 = k.log[1] || {};
+    const bx = st.box;
+    PR.m = (Array.isArray(bx) && st.cropWhy === '' && st.outside === 2 && st.sphere > 1 && st.sphere < 1.5 && st.strips === 4
+      && (W0.drew || []).indexOf('spraySheet') >= 0 && (C0.drew || []).indexOf('spraySheet') < 0 && (C0.drew || []).indexOf('wing') >= 0
+      && spray.layers.mask === 1 && k.wing.layers.mask === (1 | (1 << 5))) ? 'ok' : JSON.stringify({ st, w: W0.drew, c: C0.drew });
+    // the model moved 3 m right: the box follows; a part added to the model re-measures the sphere (bigger)
+    model.matrixWorld.elements[12] = 3; const st2 = fr(); model.matrixWorld.elements[12] = 0;
+    const tail = new T3.Mesh({ boundingSphere: { center: { x: 0, y: 0, z: 0 }, radius: 1 } }, {}, 'tail'); tail.geometry.id = 77; tail.matrixWorld.elements[14] = -12; model.add(tail);
+    const st3 = fr();
+    PR.mMove = (Array.isArray(st2.box) && Array.isArray(bx) && st2.box[0] > bx[0] + 50 && st2.box[2] > bx[2] + 50 && st3.sphere > st.sphere + 0.5) ? 'ok'
+      : JSON.stringify({ b: bx, b2: st2.box, s: st.sphere, s3: st3.sphere });
+    k.done(); }
   // L. v3, the copy's program not linked yet (parallel compile): that frame draws as today, the next ones take the plane path
   { const k = planeRig(null), A = k.aa; k.renderer.slowLink = true; A.setSize(800, 600); A.setTier('msaa4'); A.setPlaneOnly(true);
     const fr = () => { k.log.length = 0; A.setPlaneCraft(k.craft, k.world, [k.clouds], [k.dust]); A.render(k.world, k.camera); return k.log.map(e => e.scene + '>' + (e.target === A.target() ? 'rt' : e.target ? 'world-rt' : 'canvas')).join(' '); };
@@ -431,7 +450,7 @@ const checks = {
     [2, 3, 4, 5, 29, 30, 31].indexOf(API.PLANE_LAYER) < 0 && API.PLANE_LAYER >= 0 && API.PLANE_LAYER < 32
     && !new RegExp('LAYER\\s*=\\s*' + API.PLANE_LAYER + '\\b').test(app),
   'MSAA-PLANE: app.js hands the craft over only with the switch on and out of the garage, before the one render line':
-    /if \(aa && aa\.planeOnly && aa\.planeOnly\(\) && !inGarage\) aa\.setPlaneCraft\(craft, scene, msaaPlaneAfter\(\), msaaPlaneFx\(\)\);\s*\n\s*if \(aa\) framePresented = aa\.render\(/.test(app),
+    /if \(aa && aa\.planeOnly && aa\.planeOnly\(\) && !inGarage\) aa\.setPlaneCraft\(craft, scene, msaaPlaneAfter\(\), msaaPlaneFx\(\), model \? model\.grp : null\);\s*\n\s*if \(aa\) framePresented = aa\.render\(/.test(app),
   'MSAA-PLANE: the copy writes the depth as stored (gl_FragDepth, the test at ALWAYS, no blending) and the copy material is MATLIB\'s':
     /gl_FragDepth = texelFetch\(tDep, p, 0\)\.r;/.test(src) && /depthFunc: THREE\.AlwaysDepth, blending: THREE\.NoBlending/.test(src)
     && /MATLIB\.make\(THREE, 'shader'/.test(src),
@@ -450,8 +469,11 @@ const checks = {
   'MSAA-PLANE v2 crop: planeState tells the box and the strips; everything put back (the scissor, the lent clouds\' quad home)':
     !!PR.gState && Array.isArray(PR.gState.box) && PR.gState.strips === 4 && PR.gState.crop > 0 && PR.gState.crop < 0.1 && PR.gState.cropWhy === '' && PR.gBack === true,
   'MSAA-PLANE v2 crop: the cockpit view (the eye inside the box) is not cropped - v1\'s two renders, no scissor, no strips':
-    JSON.stringify(PR.h) === '["world","world","scene"]' && PR.hWhy === 'a corner behind the eye' && PR.hNoCut === true,
-  'MSAA-PLANE v2 crop: a drawn part with no bound of its own (frustumCulled off) is not cropped': /^unbounded/.test(PR.iWhy || '') && PR.iN === 3,
+    JSON.stringify(PR.h) === '["world","world","scene"]' && /eye inside the plane's sphere|a corner behind the eye/.test(PR.hWhy || '') && PR.hNoCut === true,
+  // v4 (the 3080: every craft mesh of app.js is frustumCulled off, and v2/v3 never cropped): the box is the model's rest sphere
+  'MSAA-PLANE v4 crop: a model whose meshes are all frustumCulled off still crops (the rest sphere, not the cull flag)': PR.iWhy === '' && PR.iN === 4 && PR.iBox === true,
+  'MSAA-PLANE v4 crop: the model group handed over boxes the crop; a craft part outside it (spray, the UI post) is drawn with the world, not cut by the box': PR.m === 'ok',
+  'MSAA-PLANE v4 crop: the model sphere follows the model (moved 3 m right: the box moves right) and a changed part set re-measures it': PR.mMove === 'ok',
   'MSAA-PLANE v2: dust after the plane with the crop - drawn in the box and again outside it, never by the world pass':
     PR.jW === 'ground' && PR.jC.split(',').sort().join(',') === 'cloudComposite,dust,msaaPlaneCopy,wing' && PR.jA === 'cloudComposite,dust' && PR.jBack === true,
   'MSAA-PLANE v2 crop: the resolve is held by the scissor and the outside comes back by blit (the source says so)':
