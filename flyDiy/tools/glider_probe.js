@@ -40,12 +40,22 @@ console.log('SPEC engines ' + JSON.stringify(lb.spec.engines) + ' prop ' + JSON.
 // --sizemap=<file.json> (* Deform 23 Dec): a sized member map ({'a,b': r}) set by the core's genSizeMapSet BEFORE the def is
 // built - a trial flight of Deform's sizing pass (the core must carry genSizeMapSet: deform-sizing-wip and on)
 if (arg('sizemap')) { if (typeof C.genSizeMapSet !== 'function') { console.error('--sizemap: this core has no genSizeMapSet (build on deform-sizing-wip or later)'); process.exit(2); }
-  const SM0 = JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8')), SM = SM0.map || SM0; global.__SIZEHITS = new Set();
+  const SM0 = JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8')), SM = SM0.map || SM0;   // (a bare map, or spec.sizing's { v, of, map, kg }) global.__SIZEHITS = new Set();
   const r = C.genSizeMapSet(new Proxy(SM, { get: (t, k) => { if (typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k)) global.__SIZEHITS.add(k); return t[k]; } }));
   // (the proxy: the members the frame looked up AND found - the map's matched count, printed after the build)
   console.log('SIZEMAP ' + arg('sizemap') + ': ' + Object.keys(SM).length + ' entries set' + (r != null ? ' (' + JSON.stringify(r).slice(0, 120) + ')' : '')); }
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
-if (global.__SIZEHITS) { const SMk = Object.keys(JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8'))); const miss = SMk.filter(k => !global.__SIZEHITS.has(k)); console.log('SIZEMAP matched ' + global.__SIZEHITS.size + ' of ' + SMk.length + (miss.length ? ' - not found: ' + miss.slice(0, 20).join(' ') : '')); }
+// THE MAP'S FRAME (* Deform 23 Dec: a map is keyed by node INDEX pairs - on a card that numbers its nodes differently the
+// matched keys land on OTHER members, silently; gliders-size1's LS4 took +42 kg so): the map's signature 'of' (spec.sizing's,
+// tools/size_cards.js) against genSizeSig over THIS build's members with the map undone - a mismatch refuses the flight
+// (--sizemap-force flies it anyway, marked); a bare map without 'of' flies UNCHECKED, said so
+if (global.__SIZEHITS) { const SZ0 = JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8')), mapOnly = SZ0.map || SZ0;
+  if (SZ0.of && typeof C.genSizeSig === 'function') { const sig = C.genSizeSig(def.beams, mapOnly, def.spec && def.spec.category);
+    if (sig !== SZ0.of) { console.log('SIZEMAP FRAME MISMATCH: the map was cut on ' + SZ0.of + ', this build is ' + sig + (process.argv.includes('--sizemap-force') ? ' - flown anyway (--sizemap-force)' : ' - refused (a map keyed by node index lands on other members on another frame; --sizemap-force to fly it marked)')); if (!process.argv.includes('--sizemap-force')) process.exit(3); }
+    else console.log('SIZEMAP frame checked: ' + sig + ' (rating ' + (SZ0.rating || '?') + ')'); }
+  else console.log('SIZEMAP frame UNCHECKED: ' + (SZ0.of ? 'this core has no genSizeSig' : 'the map carries no signature (of) - its keys may land on other members if the card numbers its nodes differently'));
+}
+if (global.__SIZEHITS) { const SZ1 = JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8')), SMk = Object.keys(SZ1.map || SZ1); const miss = SMk.filter(k => !global.__SIZEHITS.has(k)); console.log('SIZEMAP matched ' + global.__SIZEHITS.size + ' of ' + SMk.length + (miss.length ? ' - not found: ' + miss.slice(0, 20).join(' ') : '')); }
 console.log('DEF powerplant ' + (def.params && def.params.powerplant) + ' spec.prop ' + JSON.stringify(def.spec && def.spec.prop ? { pitch: def.spec.prop.pitch, pitchUsed: def.spec.prop.pitchUsed, D: def.spec.prop.D, powerW: def.spec.prop.powerW } : null));
 // (the build's certificate attached as the game does - app.js certKick / bench_worker 'cert': without it every member broke at its
 //  bare material cap, beam 46's compression 0.35 kN against 0.61-0.78 certified - * Deform, 23 Dec; --nocert the old way)
