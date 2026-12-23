@@ -11,6 +11,8 @@ LINE 03/4 start 17:05:41, batch 3 of 4, from the repo root (built above): node -
 LINE 03 exit 1, 255 s | 3 GATE lines, 0 FAIL
 LINE 03: JOINPARITY no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1
 LINE 03 JOINPARITY alone exit 1 | GATE JOINPARITY: 4 FAIL
+LINE 04/4 start 17:10:35, batch 4 of 4, from the repo root (built above): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PLAYER,BETA
+LINE 04 exit 1, 350 s | 2 GATE lines, 1 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   CARDCORPUS       FAIL       line 01: GATE CARDCORPUS: FAIL
@@ -25,7 +27,8 @@ LINE 03 JOINPARITY alone exit 1 | GATE JOINPARITY: 4 FAIL
   JOINPARITY       NO VERDICT line 03: JOINPARITY FAIL   167.4 s NO GATE LINE in the line (table row: JOINPARITY FAIL   167.4 s) REASON no GATE line printed | ALONE again --jobs=1: NO VERDICT, no GATE line, REASON no GATE line printed (JOINPARITY FAIL    36.3 s)
   GARAGEFIRST      PASS       line 03: GATE GARAGEFIRST: PASS
   UISMOKE          PASS       line 03: GATE UISMOKE: PASS
-  PLAYER           NOT RUN YET (line 04)
-  BETA             NOT RUN YET (line 04)
+  PLAYER           PASS       line 04: GATE PLAYER: PASS
+  BETA             FAIL       line 04: GATE BETA: FAIL
+        FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
 
-SO FAR: PASS 9 / FAIL 2 / NO VERDICT 1
+SO FAR: PASS 10 / FAIL 3 / NO VERDICT 1
