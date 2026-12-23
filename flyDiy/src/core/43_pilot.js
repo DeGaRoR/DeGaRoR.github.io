@@ -1790,7 +1790,7 @@ function makePilot(sim, def, world, opts) {
       const sThr0 = alongOf(F, [to.x, 0, to.z]) - to.len / 2;
       if (RE.gs != null) { ap.gs = Math.tan(RE.gs * Math.PI / 180); gsWhy = 'record'; }
       if (RE.aim != null) { ap.xAim = sThr0 + RE.aim; ap.appr.aimIn = Math.round(RE.aim); delete ap.appr.displaced; }
-      ap.appr.record = { end: RE.k, gs: RE.gs, aim: RE.aim, faf: RE.faf != null ? Math.round(RE.faf) : null, base: RE.base, ga: RE.ga };
+      ap.appr.record = { to: to.id, end: RE.k, gs: RE.gs, aim: RE.aim, faf: RE.faf != null ? Math.round(RE.faf) : null, base: RE.base, ga: RE.ga };
       if (!ap.recordSaid || ap.recordSaid !== to.id + ':' + RE.k) {
         ap.recordSaid = to.id + ':' + RE.k;
         say('record-approach', 'flying the approach set for ' + (to.name || to.id) + ' end ' + RE.k + ': ' + (RE.gs != null ? RE.gs.toFixed(1) + ' deg' : 'the computed slope') +
@@ -5997,14 +5997,22 @@ function makePilot(sim, def, world, opts) {
         // full power, flaps to the take-off setting, straight ahead on the
         // runway heading to the crosswind height, then the circuit again
         ap.dirX = 1;
-        engage('LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: ap.VClimb, bank: 0.20 });
-        flapTgt = fTO;
         const hTurn = Math.min(ap.hCruise - 15, Math.max(A.hSafe + 10, ST.hTurnK * 0.6 * ap.hCruise));
+        // WS-546: THE END'S MISSED APPROACH AS SET (fly.ends[k].ga: a heading or a point) - straight ahead to half the turn height
+        // (60 m at most), then on the record's heading, climbing; without one, as before: the runway heading to the turn height
+        const RG = ap.appr && ap.appr.record && ap.appr.record.ga && ap.route && ap.appr.record.to === ap.route.to.id ? ap.appr.record.ga : null;
+        if (RG && aglG > Math.min(60, 0.5 * hTurn)) {
+          engage('HDG', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: ap.VClimb, bank: Math.min(bankLim, 0.35) });
+          SEL.hdg = RG.hdg != null ? RG.hdg : Math.atan2(RG.pt[1] - cg[2], RG.pt[0] - cg[0]);
+          if (!ap.gaRecSaid) { ap.gaRecSaid = true; say('go-around-set', 'the missed approach set for ' + (ap.route.to.name || ap.route.to.id) + ': ' + (RG.hdg != null ? 'turning onto its heading' : 'turning for its point') + ', climbing'); }
+        } else engage('LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: ap.VClimb, bank: 0.20 });
+        flapTgt = fTO;
         pubH = ap.refAlt + hTurn; pubN = 'CROSSWIND TURN'; pubX = null; pubZ = null;
         setStatus('going around: climbing on the runway heading', [
           cond('height', Math.round(agl), Math.round(hTurn), agl >= hTurn, 'm')]);
         if (agl >= hTurn || (phaseT > 60 && vsSlow < 0.15)) {
-          ap.takeoffDir = [F.ux, F.uz];
+          ap.takeoffDir = RG && aglG > Math.min(60, 0.5 * hTurn) ? [CORE_MATH.cos(SEL.hdg), CORE_MATH.sin(SEL.hdg)] : [F.ux, F.uz];   // (WS-546: after the set missed approach, the heading flown)
+          ap.gaRecSaid = false;
           ap.xc = !!ap.diverting; ap.diverting = false;   // G1936: a diversion flies on as a cross-country
           go(planFromHere()); climbMode = true; ceilT = 0;
         }
