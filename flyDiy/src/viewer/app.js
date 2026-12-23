@@ -18205,7 +18205,14 @@
   // Off for a paired A/B: sessionStorage 'flydiy.seatfresh' = '0' or ?seatfresh=0 (the page of before). GATE FLYHAND
   const SEAT_FRESH = (() => { try { if (/[?&]seatfresh=0(&|$)/.test(location.search || '')) return false; } catch (e) {}
     try { if (window.sessionStorage && window.sessionStorage.getItem('flydiy.seatfresh') === '0') return false; } catch (e) {} return true; })();
+  // (the HP A/B's measurement: after the wait, is any body still pending - CAGE_CREW_PENDING, which the energy layer reads
+  // before it keeps a body tank's shape - and what the crew's stamp says; r.ran: seatFresh ran, r.fresh: the export moved)
+  function crewAfter(r) {
+    try { r.pendAfter = !!(typeof window.CAGE_CREW_PENDING === 'function' && window.CAGE_CREW_PENDING());
+      r.bodies = String(window.CAGE_CREW && window.CAGE_CREW.bodies || ''); r.t = Math.round(perfNow()); } catch (e) {}
+  }
   function seatFresh(r) {
+    if (r) r.ran = !!(SEAT_FRESH && tripSync);
     if (!SEAT_FRESH || !r || !tripSync) return;
     try {
       if (window.CAGE_UI && typeof window.CAGE_UI.sliceFlush === 'function') window.CAGE_UI.sliceFlush();
@@ -18241,7 +18248,7 @@
         // true through the roll-out for other bodies (the page proof, 21 Dec: 3.4 s waited with the pilot already dressed)
         const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
           f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
-        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; seatFresh(r); return go(); }) : go();   // (PERF-FLYLOAD (c): seatFresh, above)
+        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; seatFresh(r); crewAfter(r); return go(); }) : go();   // (PERF-FLYLOAD (c): seatFresh, above)
       } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
@@ -19234,6 +19241,11 @@
         if (!k || role !== 'read') return null;
         if (!rec) { if (!S.hit) S.why = readDone ? 'no record' : 'the record not read yet'; return null; }   // (a hit took it: a later capture on this page is its own)
         if (!same(rec.parts, k)) { S.why = 'inputs differ'; S.parts = Object.keys(k).filter(p => rec.parts[p] !== k[p]);
+          S.recWrites = rec.writes || null;
+          S.diffAt = S.parts.map(p => { const a = String(rec.parts[p]), b = String(k[p]);
+            if (a.length < 80 && b.length < 80) return { p, garage: a, field: b };
+            let i = 0; while (i < a.length && i < b.length && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+            return { p, at: i, len: [a.length, b.length], garage: a.slice(Math.max(0, i - 80), i + 160), field: b.slice(Math.max(0, i - 80), i + 160) }; });
           if (S.parts.indexOf('census') >= 0 && rec.list && lastList) { const had = new Set(rec.list), now = new Set(lastList);
             S.censusDiff = { garage: rec.list.filter(e => !now.has(e)).slice(0, 12), field: lastList.filter(e => !had.has(e)).slice(0, 12), n: [rec.list.length, lastList.length] }; }
           return null; }
@@ -19247,7 +19259,11 @@
         // THE COPY IS TAKEN NOW, in the snapshot's task: the spec applied next builds the flown model on these very arrays
         // (mkGeo wraps them) and its poses write into them. IndexedDB's put clones synchronously; before the database is
         // open (a first snapshot racing the open) the copy is a structuredClone of its own, put when the database opens
-        const t0 = perfNow(), rq = { v: V, at: Date.now(), parts: k0, list: lastList, visual: null };
+        const t0 = perfNow(), rq = { v: V, at: Date.now(), parts: k0, list: lastList, visual: null, writes: null };
+        // (the log of the captures this page kept: which one the field page compares against - FLYDIY_FLYHAND.writes / .recWrites)
+        S.writes = (S.writes || []).concat([{ t: Math.round(perfNow()), boot: !!(W.BOOT && W.BOOT.state && W.BOOT.state !== 'gone'),
+          snap: k0.snap.length, flown: k0.flown.length, census: k0.census, bodies: String(W.CAGE_CREW && W.CAGE_CREW.bodies || '') }]).slice(-8);
+        rq.writes = S.writes;
         const put = d => new Promise(res => {
           try { const tx = d.transaction(ST, 'readwrite');
             tx.objectStore(ST).put(rq, REC);
