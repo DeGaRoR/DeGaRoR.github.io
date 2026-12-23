@@ -1,0 +1,46 @@
+DONE car4-b: branch 6f7d74b0a INPUT: PASS VEHICLE: PASS DRIVE-TRIP: FAIL DRIVETRAFFIC: PASS TRAILER: PASS STARTCHOOSER: PASS | master 8dec759d6 INPUT: PASS VEHICLE: PASS DRIVE-TRIP: PASS TRAILER: PASS STARTCHOOSER: PASS
+
+car4-b (Garage; replaces car4-a, which had not run): branch 6f7d74b0a (claude/garage-car-4, car-1 + car-3), HEAD checked (meta.txt); origin/master fetched when its line ran, own worktree. Each side built (node flyDiy/tools/build.js, not committed; logs build_branch.log / build_master.log), then from flyDiy/ run_gates.js --no-build --jobs=2 --verbose --only=<the list> (--no-build since it was just built; --verbose for the rows). WORKSHOP is not a gate on either side and run_gates refuses an unknown id, so it is left out. Logs whole: branch.log, master.log.
+HEADCHECK git rev-parse HEAD = 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a = the job's ref 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:24:09Z)
+LINE 1/2 start 01:24:09: branch 6f7d74b0a (claude/garage-car-4): node flyDiy/tools/build.js (build_branch.log, not committed), then from flyDiy/ node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT (WORKSHOP left out: no such gate, run_gates refuses an unknown id)
+build exit 0 | last line: tools/flight_core.js (5229.0 KB), index.html (21236.5 KB), dev.html (153.3 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build bddbdc7a0ee3 (497 named inputs
+LINE 1 exit 1
+LINE 2/2 start 01:29:29: origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (fetched now), own worktree, built (build_master.log), the same minus DRIVETRAFFIC
+build exit 0 | last line: tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs
+LINE 2 exit 0
+
+## branch 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
+# build last line: tools/flight_core.js (5229.0 KB), index.html (21236.5 KB), dev.html (153.3 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build bddbdc7a0ee3 (497 named inputs), 2849 ms
+# GATE lines:
+  GATE INPUT: PASS
+  GATE VEHICLE: PASS
+  GATE DRIVE-TRIP: FAIL
+  GATE DRIVETRAFFIC: PASS
+  GATE TRAILER: PASS
+  GATE STARTCHOOSER: PASS
+  WORKSHOP: no such gate on this side (left out: run_gates refuses an unknown id)
+# every FAIL row, word for word:
+  DRIVE-TRIP: FAIL CARPARKS car parks on the map: ; not driven
+  DRIVE-TRIP: FAIL ZONES   a record with zones: Ferry dock [Harbour & water], Jolene AFB 13/31 [Airfields], Jolene Island fuel storage [Airfields], Mini-mart [Airfields], Lighthouse [Harbour & water], Odd lot [Landmarks] (want 6, each named by its zone, no "P " - WRONG); the plane_park and the bare parking marks left out; its graph: zones false, 0 zone places on the network, 21 field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker's optgroups, the start chooser's headers): yes; this record (no zones): the parking-marks read as before: yes
+# DRIVE-TRIP's ZONES, CARPARKS, TRIP and LANE rows, in full:
+  ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 17.2 min, 12.08 km, 69 km/h at most, 0.61 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.92 m max on the streets (the town's 90 deg corners; < 2.5), 1.64 m on the airfield's taxiways (the body on the pavement rules there), 0.230 m rms; the body's corners off the road 0.57 m at most (3 corner-samples past 0.3 m, the worst at -3274, -8901 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+  ok   LANE    on the two-way roads (3215 samples) the body -0.00 m off its lane (the traffic's quarter-width, 0.9-1.6 m right of the centreline) at the median, 90 % within 0.3 m (>= 90 %); on the single-track roads (0) NaN m off the middle at the median, 0 % within 0.3 m; the stop in the lane 1.60 m right of Cedar Harbour's place (its road 7.4 m: 1.60); one rule: the drive mode passes it, the AI traffic reads it: yes
+  FAIL CARPARKS car parks on the map: ; not driven
+  FAIL ZONES   a record with zones: Ferry dock [Harbour & water], Jolene AFB 13/31 [Airfields], Jolene Island fuel storage [Airfields], Mini-mart [Airfields], Lighthouse [Harbour & water], Odd lot [Landmarks] (want 6, each named by its zone, no "P " - WRONG); the plane_park and the bare parking marks left out; its graph: zones false, 0 zone places on the network, 21 field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker's optgroups, the start chooser's headers): yes; this record (no zones): the parking-marks read as before: yes
+
+## master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+# build last line: tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 2750 ms
+# GATE lines:
+  GATE INPUT: PASS
+  GATE VEHICLE: PASS
+  GATE DRIVE-TRIP: PASS
+  GATE TRAILER: PASS
+  GATE STARTCHOOSER: PASS
+  DRIVETRAFFIC: absent on master (left out, as asked)
+  WORKSHOP: no such gate on this side (left out: run_gates refuses an unknown id)
+# every FAIL row, word for word:
+  (none)
+# DRIVE-TRIP's ZONES, CARPARKS, TRIP and LANE rows, in full:
+  ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 16.9 min, 12.08 km, 69 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.86 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.233 m rms; the body's corners off the road 0.45 m at most (3 corner-samples past 0.3 m, the worst at -2818, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+

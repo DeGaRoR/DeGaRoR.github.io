@@ -1,0 +1,11 @@
+job car4-b
+ref 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a -> 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
+start 2026-12-23T01:24:09Z
+nproc 4
+build 0
+cwd /workspace/wt-job-car4-b
+cmd:
+O=$PWD/ci/car4-b; mkdir -p $O; echo "LINE 1/2 start $(date -u +%T): branch 6f7d74b0a (claude/garage-car-4): node flyDiy/tools/build.js (build_branch.log, not committed), then from flyDiy/ node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT (WORKSHOP left out: no such gate, run_gates refuses an unknown id)"; node flyDiy/tools/build.js > $O/build_branch.log 2>&1; echo "build exit $? | last line: $(tail -1 $O/build_branch.log | cut -c1-200)"; cd flyDiy; node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT > $O/branch.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/branch.log | cut -c1-80; echo "LINE 1 exit $e"
+O=$PWD/ci/car4-b; git fetch -q origin master; A=$(git rev-parse FETCH_HEAD); echo "LINE 2/2 start $(date -u +%T): origin/master = $A (fetched now), own worktree, built (build_master.log), the same minus DRIVETRAFFIC"; echo "MASTER SHA $A" > $O/master_sha.txt; git worktree add -q --detach /workspace/wt-c4b-master $A && cd /workspace/wt-c4b-master && node flyDiy/tools/build.js > $O/build_master.log 2>&1; echo "build exit $? | last line: $(tail -1 $O/build_master.log | cut -c1-200)"; cd /workspace/wt-c4b-master/flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,STARTCHOOSER,VEHICLE,TRAILER,INPUT > $O/master.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/master.log | cut -c1-80; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-c4b-master; echo "LINE 2 exit $e"
+HEADCHECK git rev-parse HEAD = 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a = the job's ref 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
+end 2026-12-23T01:35:07Z

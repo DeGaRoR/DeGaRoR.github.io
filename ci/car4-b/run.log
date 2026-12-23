@@ -1,0 +1,23 @@
+HEADCHECK git rev-parse HEAD = 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a = the job's ref 6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:24:09Z)
+=== CMD 2026-12-23T01:24:09Z: O=$PWD/ci/car4-b; mkdir -p $O; echo "LINE 1/2 start $(date -u +%T): branch 6f7d74b0a (claude/garage-car-4): node flyDiy/tools/build.js (build_branch.log, not committed), then from flyDiy/ node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT (WORKSHOP left out: no such gate, run_gates refuses an unknown id)"; node flyDiy/tools/build.js > $O/build_branch.log 2>&1; echo "build exit $? | last line: $(tail -1 $O/build_branch.log | cut -c1-200)"; cd flyDiy; node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT > $O/branch.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/branch.log | cut -c1-80; echo "LINE 1 exit $e"
+LINE 1/2 start 01:24:09: branch 6f7d74b0a (claude/garage-car-4): node flyDiy/tools/build.js (build_branch.log, not committed), then from flyDiy/ node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT (WORKSHOP left out: no such gate, run_gates refuses an unknown id)
+build exit 0 | last line: tools/flight_core.js (5229.0 KB), index.html (21236.5 KB), dev.html (153.3 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build bddbdc7a0ee3 (497 named inputs
+GATE INPUT: PASS
+GATE VEHICLE: PASS
+GATE DRIVE-TRIP: FAIL
+GATE DRIVETRAFFIC: PASS
+GATE TRAILER: PASS
+GATE STARTCHOOSER: PASS
+LINE 1 exit 1
+=== CMD exit=0 2026-12-23T01:29:28Z
+=== CMD 2026-12-23T01:29:28Z: O=$PWD/ci/car4-b; git fetch -q origin master; A=$(git rev-parse FETCH_HEAD); echo "LINE 2/2 start $(date -u +%T): origin/master = $A (fetched now), own worktree, built (build_master.log), the same minus DRIVETRAFFIC"; echo "MASTER SHA $A" > $O/master_sha.txt; git worktree add -q --detach /workspace/wt-c4b-master $A && cd /workspace/wt-c4b-master && node flyDiy/tools/build.js > $O/build_master.log 2>&1; echo "build exit $? | last line: $(tail -1 $O/build_master.log | cut -c1-200)"; cd /workspace/wt-c4b-master/flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,STARTCHOOSER,VEHICLE,TRAILER,INPUT > $O/master.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/master.log | cut -c1-80; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-c4b-master; echo "LINE 2 exit $e"
+LINE 2/2 start 01:29:29: origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (fetched now), own worktree, built (build_master.log), the same minus DRIVETRAFFIC
+build exit 0 | last line: tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs
+GATE INPUT: PASS
+GATE VEHICLE: PASS
+GATE DRIVE-TRIP: PASS
+GATE TRAILER: PASS
+GATE STARTCHOOSER: PASS
+LINE 2 exit 0
+=== CMD exit=0 2026-12-23T01:35:07Z
