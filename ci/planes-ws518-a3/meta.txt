@@ -6,6 +6,7 @@ START 2026-12-22T22:35:49Z
 CARDS START 2026-12-22T22:35:52Z
 GATES START 2026-12-22T22:35:53Z
 RESTART (part 2) GATES START 2026-12-23T01:08:11Z - the gates without a verdict in part 1
+END 2026-12-23T07:24:03Z
 nproc: 4
 node: v22.24.0
 commands (in flyDiy/ of the worktree):
