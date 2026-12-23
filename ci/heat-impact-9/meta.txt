@@ -1,0 +1,6 @@
+SHA 4be3dbb70a6328995840d247b1420ce34389e8f6 (HEAD checked); node tools/build.js (not committed)
+cmd (from flyDiy/): node tools/build.js > ../ci/heat-impact-9/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HEATNET,COOL,COWL,JOIN,STOL,BENCH > ../ci/heat-impact-9/gates.log 2>&1 ; node --max-old-space-size=6144 tools/heat_real.js --rows=1,2,50,126,12,41,65,77,23,108,4 --json=../ci/heat-impact-9/heat_real.json > ../ci/heat-impact-9/heat_real.txt 2>&1 ; node --max-old-space-size=6144 tools/heat_impact.js --out=../ci/heat-impact-9/table.md > ../ci/heat-impact-9/heat_impact.log 2>&1
+HEAD 4be3dbb70a6328995840d247b1420ce34389e8f6 start 2026-12-23T11:58:13Z
+build exit 0 build abac99de36fe
+gates exit 0 2026-12-23T12:28:57Z
+nproc 4, node v22.24.0; beside glrdy-1 side m (--jobs=2)
