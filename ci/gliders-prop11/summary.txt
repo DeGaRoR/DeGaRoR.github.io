@@ -1,0 +1,79 @@
+DONE - gliders-prop11 (* Game, USER-ASKED, WS-524), ebfa92a6ba4caa143b2bf9a25f2b6a677147b17d. 3 stills (side), 6 flights, all rc=0, logs whole.
+Every flight ends with one tail member broken at a fitting ('crashed true (a tail member broke)', outcome null):
+  D 0.95 engY -0.29  HOME: lift-off 6.3 s; BREAK beam 535 tail fitting kink at 78.7 s, agl 191.3, V 17.6; END phase CROSSWIND
+  D 0.95 engY -0.29  w23 : lift-off 10.2 s; BREAK beam 536 tail fitting kink at 518.2 s, agl 173.9, V 16.4 (after a GOAROUND); END phase CROSSWIND
+  D 0.80 engY -0.20  HOME: lift-off 7.3 s; BREAK beam 536 tail fitting kink at 10.8 s, agl 5.2, V 14.8; END phase LIFTOFF
+  D 0.80 engY -0.20  w23 : lift-off 13.0 s; BREAK beam 536 tail fitting kink at 14.2 s, agl 1.3, V 13.2; END phase LIFTOFF
+  D 0.75 engY -0.18  HOME: lift-off 7.7 s; BREAK beam 582 tail fitting kink at 8.0 s, agl 0.8, V 13.1; END phase LIFTOFF
+  D 0.75 engY -0.18  w23 : lift-off 14.4 s; BREAK beam 582 tail fitting kink at 16.8 s, agl 2.5, V 13.3; END phase LIFTOFF
+(Each BREAK row's 'first' object is in stdout below and in the logs: all grp 5, seam fitting.)
+
+stdout (word for word):
+wells cut: S1 box (4 pts, ceiling -0.209 m)
+tris: sheet 34816, layers 167655 (1 skinned meshes - the occupants, 3 painted maps) (12.7 s build, 3 builds)
+livery: 1 decal(s) (field letters); the registration HB-WXA in the stand-in face (no font rasteriser in node)
+frame side: [-3.6891,2.3296,-0.6488,2.3682]
+wrote ci/gliders-prop11/D0.95_Y-0.29_side.png 1400x754 (13.3 s)
+== D 0.95 engY -0.29 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.40 deg, nose 0.47 deg under its rest (-7.8); lift-off 6.33 s at 12.91 m/s
+   6.3 LIFT-OFF 12.9 m/s, 39 m from the start
+  78.7 BREAK x1 (total 1) agl 191.3 V 17.6 gPeak 1.5 first {"beam":535,"cls":"tail","t":80.70850000139895,"seam":"fitting","grp":5,"how":"kink"}
+END archae self: phase CROSSWIND, outcome null; at HOME (139 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+WHERE HOME along 138.6 m, across -0.1 m (half-width 22.5)
+  10.0   h 5 V 16.0 vs 1.9 pitch 4 bank 0 aoa 6.4 (41% of stall) V/Vs 1.39 q -0.6 nz 1.00 de -0.03 thr 1.00 to 1056 m
+  15.0   h 17 V 16.6 vs 2.6 pitch 6 bank 0 aoa 5.6 (36% of stall) V/Vs 1.45 q 0.8 nz 0.97 de -0.06 thr 1.00 to 974 m
+  20.0   h 30 V 17.1 vs 2.3 pitch 5 bank -0 aoa 6.3 (40% of stall) V/Vs 1.49 q 1.1 nz 0.98 de -0.03 thr 1.00 to 892 m
+  30.0   h 56 V 17.9 vs 2.7 pitch 5 bank -0 aoa 5.5 (35% of stall) V/Vs 1.56 q -0.4 nz 0.98 de -0.05 thr 1.00 to 717 m
+  40.0   h 84 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -0.6 nz 0.98 de -0.05 thr 1.00 to 541 m
+  60.0   h 139 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -0.7 nz 0.98 de -0.05 thr 1.00 to 190 m
+== D 0.95 engY -0.29 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 3.50 deg, nose 0.82 deg under its rest (-4.0); lift-off 10.20 s at 12.84 m/s
+  10.2 LIFT-OFF 12.8 m/s, 64 m from the start
+ 518.2 BREAK x1 (total 1) agl 173.9 V 16.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":520.244083372557,"seam":"fitting","grp":5,"how":"kink"}
+END archae self: phase CROSSWIND, outcome null; at w23 (921 m from its centre), surface 3, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND
+WHERE w23 along 919.4 m, across 58.2 m (half-width 2.5)
+  10.0   h 1 V 12.6 vs 0.9 pitch 7 bank 1 aoa 11.5 (74% of stall) V/Vs 1.10 q 4.2 nz 0.95 de 0.20 thr 1.00 to 114 m
+  15.0   h 6 V 15.0 vs 1.8 pitch 5 bank 0 aoa 7.6 (48% of stall) V/Vs 1.31 q 0.2 nz 0.97 de 0.01 thr 1.00 to 44 m
+  20.0   h 17 V 16.1 vs 2.2 pitch 6 bank -0 aoa 7.0 (45% of stall) V/Vs 1.41 q -0.9 nz 0.97 de -0.00 thr 1.00 to 34 m
+  30.0   h 43 V 16.3 vs 2.7 pitch 7 bank -0 aoa 6.9 (44% of stall) V/Vs 1.43 q -0.5 nz 0.97 de -0.01 thr 1.00 to 196 m
+  40.0   h 54 V 16.0 vs 2.6 pitch 8 bank -1 aoa 7.3 (46% of stall) V/Vs 1.40 q 0.9 nz 0.96 de -0.00 thr 1.00 to 355 m
+  60.0   h 95 V 17.7 vs 2.6 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -1.0 nz 0.98 de -0.05 thr 1.00 to 688 m
+  90.0   h 159 V 16.1 vs 2.8 pitch 8 bank 6 aoa 7.2 (46% of stall) V/Vs 1.41 q -0.7 nz 0.97 de 0.01 thr 1.00 to 1161 m
+wells cut: S1 box (4 pts, ceiling -0.209 m)
+tris: sheet 34816, layers 167655 (1 skinned meshes - the occupants, 3 painted maps) (12.9 s build, 3 builds)
+livery: 1 decal(s) (field letters); the registration HB-WXA in the stand-in face (no font rasteriser in node)
+frame side: [-3.6891,2.3296,-0.6488,2.3682]
+wrote ci/gliders-prop11/D0.80_Y-0.20_side.png 1400x754 (13.5 s)
+== D 0.80 engY -0.20 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.28 deg, nose 0.42 deg under its rest (-7.8); lift-off 7.28 s at 12.85 m/s
+   7.3 LIFT-OFF 12.8 m/s, 46 m from the start
+  10.8 BREAK x1 (total 1) agl 5.2 V 14.8 gPeak 1.5 first {"beam":536,"cls":"tail","t":12.794249999963222,"seam":"fitting","grp":5,"how":"kink"}
+END archae self: phase LIFTOFF, outcome null; at HOME (1054 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF
+WHERE HOME along -1054.0 m, across -0.3 m (half-width 22.5)
+  10.0   h 4 V 14.5 vs 1.6 pitch 5 bank -1 aoa 8.1 (51% of stall) V/Vs 1.27 q 0.4 nz 0.97 de -0.01 thr 1.00 to 1065 m
+== D 0.80 engY -0.20 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 4.60 deg, nose 0.81 deg under its rest (-4.0); lift-off 13.02 s at 12.61 m/s
+  13.0 LIFT-OFF 12.6 m/s, 83 m from the start
+  14.2 BREAK x1 (total 1) agl 1.3 V 13.2 gPeak 1.5 first {"beam":536,"cls":"tail","t":16.190999999931172,"seam":"fitting","grp":5,"how":"kink"}
+END archae self: phase LIFTOFF, outcome null; at w23 (77 m from its centre), surface 0, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF
+WHERE w23 along -77.2 m, across -0.2 m (half-width 2.5)
+  10.0   h 1 V 10.1 vs 0.6 pitch -3 bank 1 aoa 2.6 (16% of stall) V/Vs 0.88 q -2.5 nz 0.95 de 0.02 thr 1.00 to 126 m
+wells cut: S1 box (4 pts, ceiling -0.209 m)
+tris: sheet 34816, layers 167655 (1 skinned meshes - the occupants, 3 painted maps) (15.0 s build, 3 builds)
+livery: 1 decal(s) (field letters); the registration HB-WXA in the stand-in face (no font rasteriser in node)
+frame side: [-3.6891,2.3296,-0.6488,2.3682]
+wrote ci/gliders-prop11/D0.75_Y-0.18_side.png 1400x754 (15.8 s)
+== D 0.75 engY -0.18 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.80 deg, nose 0.41 deg under its rest (-7.8); lift-off 7.72 s at 12.77 m/s
+   7.7 LIFT-OFF 12.8 m/s, 49 m from the start
+   8.0 BREAK x1 (total 1) agl 0.8 V 13.1 gPeak 1.5 first {"beam":582,"cls":"tail","t":10.026916666656001,"seam":"fitting","grp":5,"how":"kink"}
+END archae self: phase LIFTOFF, outcome null; at HOME (1096 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF
+WHERE HOME along -1096.2 m, across -0.1 m (half-width 22.5)
+== D 0.75 engY -0.18 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 4.45 deg, nose 0.82 deg under its rest (-4.0); lift-off 14.38 s at 12.39 m/s
+  14.4 LIFT-OFF 12.4 m/s, 91 m from the start
+  16.8 BREAK x1 (total 1) agl 2.5 V 13.3 gPeak 1.5 first {"beam":582,"cls":"tail","t":18.77266666657348,"seam":"fitting","grp":5,"how":"kink"}
+END archae self: phase LIFTOFF, outcome null; at w23 (54 m from its centre), surface 0, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF
+WHERE w23 along -53.6 m, across 0.0 m (half-width 2.5)
+  10.0   h 1 V 9.1 vs 0.4 pitch -4 bank -0 aoa 2.3 (15% of stall) V/Vs 0.79 q -3.2 nz 0.93 de 0.02 thr 1.00 to 131 m
+  15.0   h 1 V 12.8 vs 1.1 pitch 7 bank 1 aoa 11.4 (73% of stall) V/Vs 1.12 q -0.4 nz 0.99 de 0.14 thr 1.00 to 77 m

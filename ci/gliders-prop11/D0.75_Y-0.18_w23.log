@@ -1,0 +1,83 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.5082214293918417,"z":0,"sense":1}] prop {"pitch":"maker","D":0.75,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.75
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.75,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 42458 ms
+PROP maker D 0.75 P 10.5 kW: Tstatic 370 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 370 / 370 / 370 N (maker: law 497, momentum 369); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.103 m above the ground; wheels on ground 2; pitch -4.0 deg
+TK 0.00 V 0.25 bank -0.4 pitch -4.0 roll 0.0 deg/s line - kN tipL 1.506 tipR 1.410 m along -175.5 across 0.03 (w23) nose -1.5 deg off its axis dr -0.04
+   0.0 PHASE ROLL agl 1 V 0.2 water 5.0 kg
+   0.0   h 1 V 0.2 vs -0.0 pitch -4 bank -0 aoa 177.4 (1132% of stall) V/Vs 0.02 q 0.0 nz 0.96 de 0.02 thr 0.00 to 176 m
+TK 0.25 V 0.28 bank -1.0 pitch -4.8 roll -2.2 deg/s line - kN tipL 1.538 tipR 1.311 m along -175.6 across 0.04 (w23) nose -1.9 deg off its axis dr -0.16
+TK 0.50 V 0.28 bank -1.9 pitch -3.8 roll -3.8 deg/s line - kN tipL 1.633 tipR 1.170 m along -175.7 across 0.05 (w23) nose -2.2 deg off its axis dr -0.18
+TK 0.75 V 0.23 bank -2.7 pitch -3.8 roll -3.3 deg/s line - kN tipL 1.648 tipR 1.214 m along -175.7 across 0.02 (w23) nose 0.5 deg off its axis dr 0.05
+TK 1.00 V 0.40 bank -2.8 pitch -4.0 roll -0.2 deg/s line - kN tipL 1.782 tipR 1.080 m along -175.6 across 0.02 (w23) nose 0.2 deg off its axis dr 0.03
+TK 1.25 V 0.64 bank -4.2 pitch -3.8 roll -5.7 deg/s line - kN tipL 1.867 tipR 0.954 m along -175.5 across 0.05 (w23) nose -0.9 deg off its axis dr -0.09
+TK 1.50 V 0.90 bank -4.3 pitch -4.0 roll -0.3 deg/s line - kN tipL 1.805 tipR 1.046 m along -175.3 across 0.04 (w23) nose 0.5 deg off its axis dr 0.06
+TK 1.75 V 1.17 bank -3.8 pitch -3.8 roll 1.9 deg/s line - kN tipL 1.891 tipR 0.977 m along -175.0 across 0.05 (w23) nose -0.8 deg off its axis dr -0.07
+TK 2.00 V 1.44 bank -3.6 pitch -3.8 roll 0.7 deg/s line - kN tipL 1.780 tipR 1.071 m along -174.7 across 0.05 (w23) nose -0.1 deg off its axis dr 0.00
+TK 2.25 V 1.71 bank -2.9 pitch -3.9 roll 2.8 deg/s line - kN tipL 1.719 tipR 1.128 m along -174.3 across 0.06 (w23) nose -0.1 deg off its axis dr 0.00
+TK 2.50 V 1.97 bank -2.1 pitch -3.8 roll 3.5 deg/s line - kN tipL 1.666 tipR 1.188 m along -173.8 across 0.06 (w23) nose -0.6 deg off its axis dr -0.05
+TK 2.75 V 2.24 bank -0.9 pitch -4.0 roll 4.5 deg/s line - kN tipL 1.535 tipR 1.338 m along -173.3 across 0.04 (w23) nose 0.3 deg off its axis dr 0.04
+TK 3.00 V 2.51 bank -0.7 pitch -3.6 roll 1.1 deg/s line - kN tipL 1.494 tipR 1.360 m along -172.7 across 0.05 (w23) nose -0.4 deg off its axis dr -0.03
+TK 3.25 V 2.78 bank -0.3 pitch -3.3 roll 1.4 deg/s line - kN tipL 1.468 tipR 1.395 m along -172.1 across 0.04 (w23) nose -0.0 deg off its axis dr 0.00
+TK 3.50 V 3.03 bank -0.1 pitch -3.5 roll 0.9 deg/s line - kN tipL 1.473 tipR 1.405 m along -171.3 across 0.04 (w23) nose 0.1 deg off its axis dr 0.02
+TK 3.75 V 3.28 bank -0.7 pitch -4.0 roll -2.4 deg/s line - kN tipL 1.504 tipR 1.386 m along -170.6 across 0.06 (w23) nose -0.4 deg off its axis dr -0.03
+TK 4.00 V 3.55 bank -0.9 pitch -4.0 roll -0.8 deg/s line - kN tipL 1.503 tipR 1.385 m along -169.7 across 0.05 (w23) nose 0.0 deg off its axis dr 0.01
+TK 4.25 V 3.81 bank -0.5 pitch -3.7 roll 1.4 deg/s line - kN tipL 1.514 tipR 1.359 m along -168.8 across 0.06 (w23) nose -0.1 deg off its axis dr 0.01
+TK 4.50 V 4.05 bank -0.6 pitch -3.7 roll -0.2 deg/s line - kN tipL 1.526 tipR 1.359 m along -167.8 across 0.06 (w23) nose -0.3 deg off its axis dr -0.02
+TK 4.75 V 4.30 bank -1.0 pitch -3.8 roll -1.8 deg/s line - kN tipL 1.532 tipR 1.361 m along -166.8 across 0.05 (w23) nose -0.0 deg off its axis dr 0.00
+TK 5.00 V 4.54 bank -0.8 pitch -3.8 roll 0.9 deg/s line - kN tipL 1.543 tipR 1.359 m along -165.7 across 0.06 (w23) nose -0.1 deg off its axis dr 0.00
+   5.0   h 1 V 4.5 vs 0.3 pitch -4 bank -1 aoa 1.9 (12% of stall) V/Vs 0.40 q 1.1 nz 0.99 de 0.02 thr 1.00 to 166 m
+TK 5.25 V 4.78 bank -0.7 pitch -3.8 roll 0.6 deg/s line - kN tipL 1.539 tipR 1.365 m along -164.5 across 0.06 (w23) nose -0.3 deg off its axis dr -0.01
+TK 5.50 V 5.03 bank -1.0 pitch -3.9 roll -1.4 deg/s line - kN tipL 1.541 tipR 1.367 m along -163.3 across 0.06 (w23) nose -0.2 deg off its axis dr -0.00
+TK 5.75 V 5.28 bank -0.8 pitch -4.2 roll 0.9 deg/s line - kN tipL 1.539 tipR 1.370 m along -162.0 across 0.06 (w23) nose -0.1 deg off its axis dr 0.00
+TK 6.00 V 5.52 bank -0.6 pitch -3.5 roll 0.8 deg/s line - kN tipL 1.529 tipR 1.365 m along -160.6 across 0.06 (w23) nose -0.2 deg off its axis dr -0.00
+TK 6.25 V 5.76 bank -1.0 pitch -4.1 roll -1.6 deg/s line - kN tipL 1.532 tipR 1.373 m along -159.2 across 0.06 (w23) nose -0.2 deg off its axis dr -0.00
+TK 6.50 V 6.00 bank -0.6 pitch -3.8 roll 1.3 deg/s line - kN tipL 1.527 tipR 1.365 m along -157.8 across 0.06 (w23) nose -0.2 deg off its axis dr -0.00
+TK 6.75 V 6.24 bank -0.5 pitch -3.9 roll 0.5 deg/s line - kN tipL 1.511 tipR 1.368 m along -156.2 across 0.06 (w23) nose -0.2 deg off its axis dr -0.00
+TK 7.00 V 6.47 bank -1.0 pitch -3.7 roll -1.9 deg/s line - kN tipL 1.514 tipR 1.362 m along -154.6 across 0.06 (w23) nose -0.1 deg off its axis dr -0.00
+TK 7.25 V 6.71 bank -0.6 pitch -4.0 roll 1.4 deg/s line - kN tipL 1.497 tipR 1.357 m along -153.0 across 0.05 (w23) nose -0.1 deg off its axis dr -0.00
+TK 7.50 V 6.94 bank -0.4 pitch -3.6 roll 0.9 deg/s line - kN tipL 1.489 tipR 1.368 m along -151.3 across 0.05 (w23) nose -0.2 deg off its axis dr -0.00
+TK 7.75 V 7.16 bank -0.8 pitch -3.5 roll -1.6 deg/s line - kN tipL 1.489 tipR 1.365 m along -149.5 across 0.05 (w23) nose -0.1 deg off its axis dr -0.00
+TK 8.00 V 7.38 bank -0.4 pitch -4.1 roll 1.5 deg/s line - kN tipL 1.471 tipR 1.366 m along -147.7 across 0.05 (w23) nose -0.1 deg off its axis dr -0.00
+TK 8.25 V 7.60 bank -0.3 pitch -3.3 roll 0.6 deg/s line - kN tipL 1.468 tipR 1.374 m along -145.9 across 0.04 (w23) nose -0.2 deg off its axis dr -0.00
+TK 8.50 V 7.82 bank -0.7 pitch -3.9 roll -1.7 deg/s line - kN tipL 1.457 tipR 1.369 m along -143.9 across 0.04 (w23) nose -0.1 deg off its axis dr -0.00
+TK 8.75 V 8.04 bank -0.2 pitch -3.8 roll 2.1 deg/s line - kN tipL 1.454 tipR 1.369 m along -141.9 across 0.04 (w23) nose -0.1 deg off its axis dr -0.00
+TK 9.00 V 8.26 bank -0.3 pitch -3.4 roll -0.4 deg/s line - kN tipL 1.437 tipR 1.364 m along -139.9 across 0.03 (w23) nose -0.1 deg off its axis dr -0.00
+TK 9.25 V 8.46 bank -0.7 pitch -3.2 roll -1.7 deg/s line - kN tipL 1.444 tipR 1.363 m along -137.8 across 0.03 (w23) nose -0.1 deg off its axis dr -0.00
+TK 9.50 V 8.66 bank -0.1 pitch -3.6 roll 2.5 deg/s line - kN tipL 1.453 tipR 1.388 m along -135.7 across 0.03 (w23) nose -0.1 deg off its axis dr -0.00
+TK 9.75 V 8.86 bank -0.3 pitch -3.2 roll -0.8 deg/s line - kN tipL 1.439 tipR 1.390 m along -133.5 across 0.02 (w23) nose -0.1 deg off its axis dr -0.00
+TK 10.00 V 9.08 bank -0.5 pitch -4.0 roll -0.8 deg/s line - kN tipL 1.444 tipR 1.394 m along -131.3 across 0.02 (w23) nose -0.0 deg off its axis dr -0.00
+  10.0   h 1 V 9.1 vs 0.4 pitch -4 bank -0 aoa 2.3 (15% of stall) V/Vs 0.79 q -3.2 nz 0.93 de 0.02 thr 1.00 to 131 m
+TK 10.25 V 9.28 bank 0.0 pitch -3.3 roll 2.0 deg/s line - kN tipL 1.420 tipR 1.373 m along -129.0 across 0.01 (w23) nose -0.0 deg off its axis dr -0.00
+TK 10.50 V 9.46 bank -0.4 pitch -3.1 roll -1.7 deg/s line - kN tipL 1.437 tipR 1.397 m along -126.6 across 0.01 (w23) nose 0.0 deg off its axis dr -0.00
+TK 10.75 V 9.65 bank -0.4 pitch -3.4 roll -0.1 deg/s line - kN tipL 1.442 tipR 1.393 m along -124.3 across 0.00 (w23) nose 0.1 deg off its axis dr -0.00
+TK 11.00 V 9.82 bank 0.3 pitch -3.0 roll 2.8 deg/s line - kN tipL 1.458 tipR 1.421 m along -121.8 across 0.00 (w23) nose 0.0 deg off its axis dr -0.00
+TK 11.25 V 10.02 bank -0.4 pitch -3.6 roll -2.7 deg/s line - kN tipL 1.444 tipR 1.419 m along -119.4 across 0.00 (w23) nose 0.1 deg off its axis dr -0.00
+TK 11.50 V 10.21 bank -0.1 pitch -3.5 roll 1.4 deg/s line - kN tipL 1.470 tipR 1.426 m along -116.8 across -0.00 (w23) nose 0.1 deg off its axis dr -0.00
+TK 11.75 V 10.40 bank -0.0 pitch -3.4 roll 0.0 deg/s line - kN tipL 1.452 tipR 1.421 m along -114.3 across -0.00 (w23) nose 0.1 deg off its axis dr -0.00
+TK 12.00 V 10.59 bank -0.5 pitch -3.7 roll -1.9 deg/s line - kN tipL 1.469 tipR 1.428 m along -111.6 across -0.01 (w23) nose 0.1 deg off its axis dr -0.00
+TK 12.25 V 10.78 bank -0.1 pitch -3.6 roll 1.7 deg/s line - kN tipL 1.467 tipR 1.415 m along -109.0 across -0.01 (w23) nose 0.1 deg off its axis dr -0.00
+TK 12.50 V 10.97 bank 0.0 pitch -3.6 roll 0.4 deg/s line - kN tipL 1.451 tipR 1.416 m along -106.3 across -0.02 (w23) nose 0.0 deg off its axis dr -0.00
+TK 12.75 V 11.16 bank -0.5 pitch -3.5 roll -2.1 deg/s line - kN tipL 1.469 tipR 1.418 m along -103.5 across -0.02 (w23) nose 0.1 deg off its axis dr -0.00
+TK 13.00 V 11.36 bank 0.3 pitch -4.2 roll 3.2 deg/s line - kN tipL 1.475 tipR 1.446 m along -100.7 across -0.02 (w23) nose 0.0 deg off its axis dr -0.00
+TK 13.25 V 11.54 bank -0.4 pitch -3.2 roll -2.7 deg/s line - kN tipL 1.440 tipR 1.420 m along -97.8 across -0.02 (w23) nose 0.1 deg off its axis dr -0.00
+TK 13.50 V 11.68 bank 0.6 pitch 0.0 roll 4.0 deg/s line - kN tipL 1.469 tipR 1.411 m along -94.9 across -0.02 (w23) nose 0.2 deg off its axis dr 0.00
+TK 13.75 V 11.88 bank 0.4 pitch 3.4 roll -0.7 deg/s line - kN tipL 1.516 tipR 1.470 m along -92.0 across -0.02 (w23) nose 0.1 deg off its axis dr -0.00
+TK 14.00 V 12.09 bank -0.8 pitch 5.4 roll -4.9 deg/s line - kN tipL 1.535 tipR 1.492 m along -89.0 across -0.01 (w23) nose 0.1 deg off its axis dr -0.00
+TK 14.25 V 12.29 bank 0.8 pitch 7.0 roll 6.5 deg/s line - kN tipL 1.579 tipR 1.493 m along -86.0 across -0.00 (w23) nose 0.2 deg off its axis dr 0.00
+TAKEUP (the gate's read, V < 10 m/s): worst bank 4.45 deg, nose 0.82 deg under its rest (-4.0); lift-off 14.38 s at 12.39 m/s
+  14.4 LIFT-OFF 12.4 m/s, 91 m from the start
+  14.4 PHASE LIFTOFF agl 1 V 12.4 water 5.0 kg
+  15.0   h 1 V 12.8 vs 1.1 pitch 7 bank 1 aoa 11.4 (73% of stall) V/Vs 1.12 q -0.4 nz 0.99 de 0.14 thr 1.00 to 77 m
+        at w23 along -53.6 m, across 0.0 m (half-width 2.5)
+  16.8 BREAK x1 (total 1) agl 2.5 V 13.3 gPeak 1.5 first {"beam":582,"cls":"tail","t":18.77266666657348,"seam":"fitting","grp":5,"how":"kink"}
+       first break beam 582 cap tension 1.26 kN, compression 1.32 kN
+       its ends [94,"HTR",[4.79,1.24,1.33],25,"S6BR",[5.11,0.94,0.1]] cls tail L 1.305
+  16.8 CRASHED: a tail member broke at 18.783333333240044
+END archae self: phase LIFTOFF, outcome null; at w23 (54 m from its centre), surface 0, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF
+WHERE w23 along -53.6 m, across 0.0 m (half-width 2.5)
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null

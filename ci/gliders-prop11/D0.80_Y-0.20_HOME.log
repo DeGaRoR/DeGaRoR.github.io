@@ -1,0 +1,54 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.4882214293918417,"z":0,"sense":1}] prop {"pitch":"maker","D":0.8,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.8
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.8,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 51330 ms
+PROP maker D 0.80 P 10.5 kW: Tstatic 385 N, kV2 0.0357; T at 10 / 15 / 20.8 m/s 382 / 377 / 370 N (maker: law 497, momentum 385); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+TK 0.00 V 0.04 bank 0.2 pitch -7.8 roll 0.0 deg/s line - kN tipL 1.325 tipR 1.367 m along -1148.8 across 0.01 (HOME) nose -0.6 deg off its axis dr -0.04
+   0.0 PHASE ROLL agl 1 V 0.0 water 5.0 kg
+   0.0   h 1 V 0.0 vs 0.0 pitch -8 bank 0 aoa -139.6 (-891% of stall) V/Vs 0.00 q 0.0 nz 0.99 de 0.02 thr 0.00 to 1149 m
+TK 0.25 V 0.06 bank 0.0 pitch -8.1 roll -0.6 deg/s line - kN tipL 1.302 tipR 1.321 m along -1148.8 across 0.01 (HOME) nose -0.8 deg off its axis dr -0.07
+TK 0.50 V 0.01 bank -0.1 pitch -7.8 roll -0.7 deg/s line - kN tipL 1.310 tipR 1.272 m along -1148.8 across 0.02 (HOME) nose -1.2 deg off its axis dr -0.10
+TK 0.75 V 0.47 bank 0.1 pitch -7.3 roll 1.0 deg/s line - kN tipL 1.284 tipR 1.355 m along -1148.7 across -0.00 (HOME) nose 0.2 deg off its axis dr 0.02
+TK 1.00 V 0.97 bank 0.6 pitch -7.5 roll 2.0 deg/s line - kN tipL 1.285 tipR 1.370 m along -1148.6 across -0.01 (HOME) nose 0.5 deg off its axis dr 0.04
+TK 1.25 V 1.49 bank 0.3 pitch -7.4 roll -1.2 deg/s line - kN tipL 1.282 tipR 1.334 m along -1148.3 across 0.00 (HOME) nose -0.5 deg off its axis dr -0.05
+TK 1.50 V 2.01 bank 0.8 pitch -7.4 roll 2.2 deg/s line - kN tipL 1.196 tipR 1.423 m along -1147.8 across -0.01 (HOME) nose 0.4 deg off its axis dr 0.03
+TK 1.75 V 2.53 bank 1.3 pitch -7.3 roll 1.9 deg/s line - kN tipL 1.201 tipR 1.438 m along -1147.2 across -0.01 (HOME) nose 0.0 deg off its axis dr -0.00
+TK 2.00 V 3.05 bank 1.6 pitch -7.3 roll 0.9 deg/s line - kN tipL 1.155 tipR 1.482 m along -1146.6 across -0.02 (HOME) nose -0.0 deg off its axis dr -0.01
+TK 2.25 V 3.57 bank 2.0 pitch -7.1 roll 1.6 deg/s line - kN tipL 1.103 tipR 1.518 m along -1145.7 across -0.04 (HOME) nose 0.4 deg off its axis dr 0.02
+TK 2.50 V 4.08 bank 2.0 pitch -7.1 roll 0.2 deg/s line - kN tipL 1.100 tipR 1.527 m along -1144.8 across -0.03 (HOME) nose 0.0 deg off its axis dr -0.01
+TK 2.75 V 4.59 bank 1.8 pitch -7.0 roll -0.8 deg/s line - kN tipL 1.124 tipR 1.506 m along -1143.7 across -0.04 (HOME) nose 0.1 deg off its axis dr -0.00
+TK 3.00 V 5.11 bank 1.8 pitch -6.9 roll 0.1 deg/s line - kN tipL 1.101 tipR 1.529 m along -1142.5 across -0.04 (HOME) nose 0.2 deg off its axis dr 0.01
+TK 3.25 V 5.62 bank 2.0 pitch -6.9 roll 0.7 deg/s line - kN tipL 1.086 tipR 1.547 m along -1141.1 across -0.03 (HOME) nose 0.0 deg off its axis dr -0.01
+TK 3.50 V 6.12 bank 1.6 pitch -6.8 roll -1.5 deg/s line - kN tipL 1.164 tipR 1.474 m along -1139.7 across -0.04 (HOME) nose 0.0 deg off its axis dr -0.00
+TK 3.75 V 6.62 bank 1.2 pitch -6.8 roll -1.9 deg/s line - kN tipL 1.171 tipR 1.469 m along -1138.1 across -0.03 (HOME) nose 0.2 deg off its axis dr 0.00
+TK 4.00 V 7.12 bank 1.3 pitch -6.8 roll 0.5 deg/s line - kN tipL 1.154 tipR 1.492 m along -1136.4 across -0.02 (HOME) nose 0.1 deg off its axis dr -0.00
+TK 4.25 V 7.62 bank 1.8 pitch -6.8 roll 2.1 deg/s line - kN tipL 1.137 tipR 1.513 m along -1134.5 across -0.02 (HOME) nose 0.0 deg off its axis dr -0.00
+TK 4.50 V 8.11 bank 2.3 pitch -6.8 roll 1.8 deg/s line - kN tipL 1.122 tipR 1.531 m along -1132.5 across -0.03 (HOME) nose 0.0 deg off its axis dr -0.00
+TK 4.75 V 8.60 bank 1.6 pitch -6.8 roll -2.5 deg/s line - kN tipL 1.135 tipR 1.519 m along -1130.5 across -0.03 (HOME) nose -0.0 deg off its axis dr -0.00
+TK 5.00 V 9.07 bank 0.9 pitch -7.1 roll -2.8 deg/s line - kN tipL 1.160 tipR 1.505 m along -1128.2 across -0.02 (HOME) nose 0.1 deg off its axis dr -0.00
+   5.0   h 1 V 9.1 vs -0.0 pitch -7 bank 1 aoa 2.2 (14% of stall) V/Vs 0.79 q -0.8 nz 0.99 de 0.02 thr 1.00 to 1128 m
+TK 5.25 V 9.52 bank 1.8 pitch -7.2 roll 3.4 deg/s line - kN tipL 1.168 tipR 1.504 m along -1125.9 across -0.02 (HOME) nose 0.1 deg off its axis dr 0.00
+TK 5.50 V 9.97 bank 1.5 pitch -7.2 roll -0.9 deg/s line - kN tipL 1.164 tipR 1.505 m along -1123.5 across -0.02 (HOME) nose 0.1 deg off its axis dr -0.00
+TK 5.75 V 10.42 bank 1.1 pitch -7.2 roll -1.8 deg/s line - kN tipL 1.183 tipR 1.496 m along -1120.9 across -0.01 (HOME) nose 0.1 deg off its axis dr 0.00
+TK 6.00 V 10.86 bank 1.7 pitch -7.2 roll 2.3 deg/s line - kN tipL 1.193 tipR 1.493 m along -1118.3 across -0.01 (HOME) nose 0.0 deg off its axis dr 0.00
+TK 6.25 V 11.29 bank 1.1 pitch -7.2 roll -2.1 deg/s line - kN tipL 1.195 tipR 1.490 m along -1115.5 across -0.01 (HOME) nose 0.0 deg off its axis dr 0.00
+TK 6.50 V 11.70 bank 1.2 pitch -6.3 roll 0.1 deg/s line - kN tipL 1.210 tipR 1.482 m along -1112.6 across -0.01 (HOME) nose 0.0 deg off its axis dr 0.00
+TK 6.75 V 12.08 bank 1.2 pitch -2.7 roll 0.1 deg/s line - kN tipL 1.217 tipR 1.534 m along -1109.7 across -0.02 (HOME) nose -0.1 deg off its axis dr -0.01
+TK 7.00 V 12.45 bank 0.8 pitch 1.9 roll -1.5 deg/s line - kN tipL 1.249 tipR 1.615 m along -1106.6 across -0.02 (HOME) nose -0.2 deg off its axis dr -0.01
+TK 7.25 V 12.80 bank 1.0 pitch 4.4 roll 0.6 deg/s line - kN tipL 1.319 tipR 1.646 m along -1103.4 across -0.04 (HOME) nose -0.0 deg off its axis dr -0.00
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.28 deg, nose 0.42 deg under its rest (-7.8); lift-off 7.28 s at 12.85 m/s
+   7.3 LIFT-OFF 12.8 m/s, 46 m from the start
+   7.3 PHASE LIFTOFF agl 1 V 12.9 water 5.0 kg
+  10.0   h 4 V 14.5 vs 1.6 pitch 5 bank -1 aoa 8.1 (51% of stall) V/Vs 1.27 q 0.4 nz 0.97 de -0.01 thr 1.00 to 1065 m
+        at HOME along -1054.0 m, across -0.3 m (half-width 22.5)
+  10.8 BREAK x1 (total 1) agl 5.2 V 14.8 gPeak 1.5 first {"beam":536,"cls":"tail","t":12.794249999963222,"seam":"fitting","grp":5,"how":"kink"}
+       first break beam 536 cap tension 1.26 kN, compression 1.32 kN
+       its ends [93,"HTL",[4.79,1.24,-1.33],24,"S6BL",[5.11,0.94,-0.1]] cls tail L 1.305
+  10.8 CRASHED: a tail member broke at 12.799999999963168
+END archae self: phase LIFTOFF, outcome null; at HOME (1054 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF
+WHERE HOME along -1054.0 m, across -0.3 m (half-width 22.5)
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null
