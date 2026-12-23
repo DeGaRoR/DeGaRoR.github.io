@@ -28,11 +28,10 @@ var DAY_CLOCK = (function () {
   // game's date - the sun 6° up at 20:30, no wind, the golden evening's air, a few altocumulus at 4.2 km. GATE WXMENU
   // holds this literal and that preset to one day.
   const GAME_DAY = {
-    date: '2026-06-21', localHours: 20.5, rate: 1, cloudType: 'cuh', cloudCover: 0,
-    cloudUpper: [{ cover: 0.14, type: 'ac', base: 4200 }],
-    cloudSeed: 1, turbidity: 2.8, wind: { kts: 0, dirDeg: 131, gust: 0, refH: 10 },
-    oatC: 16, qnhPa: 102100, dewC: 7, diurnalC: null, lapse: 'mixed', mixH: 100,
-    inversion: null, storm: null, plan: null, fogHold: null, fogWhere: null, rain: null, auroraKp: null,
+    date: '2026-06-21', localHours: 17, rate: 1, cloudType: 'cu', cloudCover: 0.25, cloudUpper: null,   // PROBE ONLY: the old default day
+    cloudSeed: 1, turbidity: 2.8, wind: { kts: 1, dirDeg: 131, gust: 0, refH: 10 },
+    oatC: 22, qnhPa: 101800, dewC: 8, diurnalC: 8, lapse: 'mixed', mixH: 1900,
+    inversion: { dT: 3, thick: 200 }, storm: null, plan: null, fogHold: null, fogWhere: null, rain: null, auroraKp: null,
   };
   const RATES = [0, 1, 10, 60, 600];
   const PRESETS = ['dawn', 'morning', 'noon', 'afternoon', 'golden', 'sunset', 'dusk', 'night'];
