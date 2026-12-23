@@ -1,0 +1,38 @@
+DONE - gliders-prop4 (* Game, USER-ASKED, WS-524), d14b854172675ebcee8b0a04a649968abaa4e103, built (build b2a187d0578d), never committed. 6 flights, all rc=0, logs whole.
+engY  HOME                                   w23
+-0.29 completed, sink 0.38; TAKEUP bank 2.39   gave-up (go-arounds); TAKEUP bank 3.83
+-0.19 completed, sink 0.31; TAKEUP bank 2.09   gave-up (go-arounds); TAKEUP bank 5.32
+-0.09 completed, sink 0.31; TAKEUP bank 2.13   gave-up (go-arounds); TAKEUP bank 5.38
+No breaks in any flight.
+
+stdout (word for word):
+== engY -0.29 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.39 deg, nose 0.46 deg under its rest (-7.9); lift-off 6.37 s at 12.95 m/s
+   6.4 LIFT-OFF 13.0 m/s, 39 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (567 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.38; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 566.5 m, across 0.0 m (half-width 22.5)
+== engY -0.29 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 3.83 deg, nose 0.86 deg under its rest (-4.0); lift-off 10.17 s at 12.81 m/s
+  10.2 LIFT-OFF 12.8 m/s, 64 m from the start
+END archae self: phase GOAROUND, outcome gave-up; at w23 (338 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND
+WHERE w23 along 337.9 m, across 0.5 m (half-width 2.5)
+== engY -0.19 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.09 deg, nose 0.38 deg under its rest (-7.9); lift-off 6.42 s at 13.04 m/s
+   6.4 LIFT-OFF 13.0 m/s, 40 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (572 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.31; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 572.1 m, across 0.1 m (half-width 22.5)
+== engY -0.19 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 5.32 deg, nose 0.85 deg under its rest (-3.9); lift-off 10.22 s at 12.84 m/s
+  10.2 LIFT-OFF 12.8 m/s, 64 m from the start
+END archae self: phase GOAROUND, outcome gave-up; at w23 (317 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND
+WHERE w23 along 317.2 m, across 0.5 m (half-width 2.5)
+== engY -0.09 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.13 deg, nose 0.37 deg under its rest (-7.9); lift-off 6.33 s at 13.20 m/s
+   6.3 LIFT-OFF 13.2 m/s, 40 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (572 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.31; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 572.2 m, across 0.1 m (half-width 22.5)
+== engY -0.09 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 5.38 deg, nose 0.85 deg under its rest (-3.9); lift-off 9.95 s at 13.06 m/s
+   9.9 LIFT-OFF 13.1 m/s, 63 m from the start
+END archae self: phase GOAROUND, outcome gave-up; at w23 (530 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND
+WHERE w23 along 530.4 m, across 0.2 m (half-width 2.5)
