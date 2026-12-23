@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T14:24:46Z (UTC)
+- updated: 2026-12-23T14:33:21Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -11,7 +11,7 @@
 - Idle helpers here often can't be woken (the org container limit). Only baron-1 (glrdy-1 side p) and heads-1 (planes-ws518-b1-b3) are working.
 
 ## Running
-- ws565-g1 (from * A0 REDS for * Pilot, release red WS-565, landing priority; ba9a8ec64 -> run.sh checks out p 94de2e1c1 and m 30bc6dbc9, each built): ARCHETYPES on both, the Caravan alone on p, PILOT + WS109 on both. Script read: safe. Sent 13:35Z to the heads-1 helper (free, unshared box). out: claude/ci-results-ws565-g1
+- ws565-g1 (from * A0 REDS for * Pilot, release red WS-565, landing priority; ba9a8ec64 -> run.sh checks out p 94de2e1c1 and m 30bc6dbc9, each built): ARCHETYPES on both, the Caravan alone on p, PILOT + WS109 on both. Script read: safe. Sent 13:35Z to the heads-1 helper (free, unshared box). NOTE, A DUPLICATE: WORKER-2 is running ws565-g1 too (since 12:56Z, Pilot's 11-gate list, 'via WORKER-2'), and its pushes went to claude/ci-results-ws565-g1 on top of heads-1's 'started' commit. So WORKER-9's run of the REDS run.sh moved at 14:34Z to out: claude/ci-results-ws565-g1-w9. Nothing was force-pushed or deleted; claude/ci-results-ws565-g1 is WORKER-2's. REDS / Pilot: say which to drop if you want only one
 - glrdy-1 (from * Pilot, the glider ready, LANDING): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, WATERTANK, ULTRALIGHT, STOL at --jobs=2, then APSMOOTH alone with a 3 h runner copy; all node. Side p 6701f21ce DONE on baron-1; side m 30bc6dbc9 here, part 1 DONE 14:24Z, its APSMOOTH running. Partial pushed: GLIDE 2/4 red ONLY on p (TOFIRST off Skyline Altiport to Jolene); UNIFY, TOW 0/3, PILOTMATRIX, TAKEOFF red on both. out: claude/ci-results-glrdy-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
