@@ -4004,11 +4004,12 @@ function makePilot(sim, def, world, opts) {
       const thG = th - (Number.isFinite(gpN) ? gpN : 0);
       if (piv.th0 == null) piv.th0 = thG;
       const graded = Number.isFinite(gpN) && Math.abs(Math.tan(gpN)) > 0.06;
-      const noseDown = !graded && thG < (thRest != null ? thRest : piv.th0) - 0.10;      // the tail coming up: no power, no brake
+      const noseDown = thG < (thRest != null ? thRest : piv.th0) - 0.10;      // the tail coming up: no power (A0 Assist: on a grade too) -
+      const brakeOff = noseDown && !graded;                                     // ... and no brake, but never on a grade
       const deP = trike || !slow ? (A.taxiDe ?? 0.30) : 0;
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
-      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: deP, thr: 0 }); c.brakeD = 0; c.brake = noseDown ? 0 : 0.6; c.da = groundAil(0, 0.25); return false; }
+      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: deP, thr: 0 }); c.brakeD = 0; c.brake = brakeOff ? 0 : 0.6; c.da = groundAil(0, 0.25); return false; }
       // near the heading the power comes off while the nose still swings, and back on (60 %) if it has stopped short
       const thr = (!slow || noseDown || (near && r > rT)) ? 0 : piv.thr;
       // the last 25 deg proportional (bang-bang there hunted +-4 deg about the heading for 60 s)
@@ -4016,8 +4017,8 @@ function makePilot(sim, def, world, opts) {
       // the SIGN: e > 0 (the target at a larger atan2(z, x) angle) is turned by NEGATIVE rudder - groundSteer's
       // own -kP x e - and the differential brake turns the aeroplane the way the rudder of its sign does (G1938)
       engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: deP, thr });
-      c.brakeD = slow && !noseDown ? -sg * k : 0;
-      c.brake = noseDown ? 0 : slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
+      c.brakeD = slow && !brakeOff ? -sg * k : 0;
+      c.brake = brakeOff ? 0 : slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
       c.da = groundAil(0, 0.25);
       return false;
     };
