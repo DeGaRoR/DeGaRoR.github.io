@@ -924,7 +924,8 @@ function makeSimHost(CORE, init, keptWorld) {
   // the pilot's rare fields go again after a re-init of the view (a new epoch)
   H.forgetRare = () => { for (const k of Object.keys(rare)) delete rare[k]; dmgHop = simDmgHop0(); if (occHop) occHop.forget(); };   // (G1850: a new view holds nothing)
   H.ready = () => ({ kind: 'ready', n, substeps: def.params.substeps, withV, len: LEN, fuelIdx: fuelIdx.slice(),
-                     slots: SIM_SNAP, dt: SIM_HOST_DT, defSig: simHostDefSig(def), epoch: H.epoch });
+                     slots: SIM_SNAP, dt: SIM_HOST_DT, defSig: simHostDefSig(def), epoch: H.epoch,
+                     phys2: snapSame });   // PHYS2: what THIS worker flies (true = the paths sent once), for the A/B's own check
   return H;
 }
 

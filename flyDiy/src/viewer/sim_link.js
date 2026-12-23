@@ -749,7 +749,8 @@ const SIM_LINK = (() => {
     }
     const api = {
       frame, idle, warm, shed, prewarm, leg, dest, route, perf, card, place, accept,
-      state: () => Object.assign({}, st, { dead, flight: flight ? { live: flight.live, inline: flight.inline, posted: flight.posted, frames: flight.frames, epoch: flight.epoch } : null,
+      state: () => Object.assign({}, st, { dead, flight: flight ? { live: flight.live, inline: flight.inline, posted: flight.posted, frames: flight.frames, epoch: flight.epoch,
+                                                                   phys2: flight.ready && typeof flight.ready.phys2 === 'boolean' ? flight.ready.phys2 : null } : null,   // PHYS2: the worker's own word (the A/B's check)
                                            view: flight && flight.view ? flight.view.state() : null,
                                            ring: flight && flight.view && flight.view.delay ? flight.view.delay() : null }),   // G1100: the view's ring and delay
       live: () => !!(flight && flight.live),
