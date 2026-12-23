@@ -1,1 +1,3 @@
 probe: HOME end 0+1 papiGs 3, aim 300, faf 3000 (len 2325)
+{"outcome":"completed","goArounds":0,"verdicts":["236.5s pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot","356.7s record-approach: flying the approach set for Jolene AFB 13/31 end 0: 3.0 deg, the aim 300 m in, the final from 3000 m"],"landing":{"sink":1.3,"V":15.4,"VoverVs":1.07,"pastAim":-41,"off":0,"run":98,"three":false,"drift":-0.13},"appr":{"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":300,"flap":0.7,"len":2325,"surface":5,"runNeed":111,"record":{"end":0,"gs":3,"aim":300,"faf":3000,"ga":null},"gs":0.052,"reqGs":0.055,"gsWhy":"record","obst":{"d":175,"h":9.6}}}
+exit 0
