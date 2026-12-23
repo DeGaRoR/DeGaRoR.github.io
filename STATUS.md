@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 11:34Z
+# WORKER-2 status, 2026-12-23 11:38Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -806,6 +806,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a10 DONE 11:23 here: claude/ci-results-ws553-a10 7ebe593a1. 00dc57326 built; roster from ws553-a9's branch (a612d73d3) --applied (36 files +36/-21); GATE CARDS: PASS, no FAIL rows
 - reds-r47-b DONE 11:34 (A0 REDS; all 16 gates on master 30bc6dbc9 in 5 shares, no shard cut, no OOM): claude/ci-results-reds-r47-b 4105b30d3. PASS: SLOPE, BETA. FAIL: APSMOOTH, ARCHETYPES (2 of 4 shards), FLIGHTQ (1), TOUR (3 of 4), ALTIPORT (3 of 4), DESTTO (1 of 3), UNIFY (4 of 4), ROUTE (2 of 3), LINEUP (6), MISSIONFEAS (2), PILOTMATRIX (6 regressed), RADIALDIV (3), TAKEOFF, TOW (1 of 3). Summary first line DONE, run.txt END 0.
 - a0-reds2-ws109 STARTED 11:34 here in the main lane
+- ws553-a5 (HELPER-D): DERIVED (18 shards, 3-4 h at --jobs=2) can't fit any capped run_gates line, and a cut loses the whole line. Now: DERIVED by shard (node tools/_derived_check.js --shard=i/18 directly, one at a time, ~4-5 shards per capped task), branch side; master DERIVED only if the branch side shows FAIL rows. FLEET, BENCH, CANDIDATES rerun without it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
