@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T20:03:21Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.08 2.04 2.06
+- State: ALIVE. Updated: 2026-12-23T20:04:02Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.76 2.23 2.12
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfdiag (Deform, 20:03Z, + A0's Spitfire addendum; 07415da7e; out claude/ci-results-deform-tfdiag), then deform-stabtie.
@@ -85,6 +85,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-tailframe (helper) -> claude/ci-results-deform-tailframe: DONE deform-tailframe: LS4 first break A 6.78 B 7.02 C 7.02 D 7.02 (ult 7.95); atCap A 8 B 0 C 0 D 0; kg A/B/C/D per plane: ls4 +25.1/+19.5/+25.7/+19.5; beaver +14.7/+10.8/+17.1/+10.8; dc3 +47.7/+48.9/+54.8/+50.0; cessna172r +6.9/+6.4/+6.9/+6.4; pc6 +17.7/+17.7/+18.3/+17.7; spitfire +32.6/+31.9/+32.6/+31.9; cub +0.8/+0.8/+0.8/+0.8
 - reds-pmbis-1 (* A0 REDS) -> claude/ci-results-reds-pmbis-1: DONE 18:58Z, END 2. The cause was step.sh's 1500 s cut on the GOOD end's probe (exit 124). On the retry, with a 3000 s cut, the GOOD end 3e2602e8f probes GOOD: PILOTMATRIX PASS, exit 0, 1467 s. The BAD end 30bc6dbc9 is bad (6 REGRESSED cub:HOME). So reds-pmbis-2 runs, per A0 REDS.
 - deform-camel (helper) -> claude/ci-results-deform-camel: DONE. First break (a) 6.17 g, (b) 6.17 g vs 6.55 today; +19.69 kg (both). Neither gets back to 6.55 g: the 6.17 g break comes from the certificate's stamps, not from the members' ceilings.
 - snow-detail-1 parts 1-2 (* World - rocks & ground, ready candidate) -> claude/ci-results-snow-detail-1: DONE 17:56Z, NO branch-only red. Merge-check 89a780345 and master 099066c8f: 11 PASS, DMGSCAR FAIL (2 of 111) with the same 2 rows on both, SPLAT SKIPPED-BROWSER. Part 3 (core) follows the bisect.
