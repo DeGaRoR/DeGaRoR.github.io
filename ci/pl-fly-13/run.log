@@ -13,3 +13,8 @@ FAIL 10 the service worker's first load (a miss: the network's answer, cached on
 FAIL 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (rejected asset fetch: media/geo/chars/ch20.704853cc.gz.bin -> no bytes for 15 s (3 tries), network asked 1 times)
 PASS 10 offline with nothing cached: the network's error at once, no retry, as before (Failed to fetch)
 PASS 11 the off switch: the plain fetch of before - a held request still pends after 120 s (on false, tries 1)
+##### WORKER-3: _fetchquiet_check.js killed at 09:57:39 after 45 min - no output after 09:13:42 (all rows above came within its first seconds), node at 100% CPU since: hung. Expected 1-2 min.
+Terminated
+##### _fetchquiet_check.js exit 143
+##### gates A (09:57:39)
+##### gates A exit 0
