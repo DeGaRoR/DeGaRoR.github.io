@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T00:53:23Z (UTC)
+- updated: 2026-12-23T01:03:08Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c reruns (* Pilot) HERE: RADIALDIV alone --jobs=1, then TOUR --jobs=4; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, ninefl-5 on 7f
-- last progress: 00:53Z nine64-c reruns: TOUR --jobs=4 (run_gates_lon · 0/4 jobs done · running TOUR/1 510 s, TOUR/0 510 s, TOUR/2 510 s, TOUR/3 510 s
+- running job: a0-hp3b-bw3 (A0 Assist, PRIORITY) HERE; next: nine64-c TOUR rerun (stopped for it); helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, ninefl-5 on 7f
+- last progress: 01:03Z a0-hp3b-bw3: 3/6 lines; 
 - queue: empty
 
 ## With helpers / alongside
@@ -15,6 +15,7 @@
 - ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
+- a0-hp3b-bw3 (A0 Assist, PRIORITY, 7187fb26c built: BOOTLIFT alone, then HWCOV, BOOT, COVERBOOT, GARAGEFIRST, BUILT, COMMITHYGIENE, then _hwcov_check --selftest): HERE, started 00:54Z (the nine64-c TOUR rerun stopped for it at 00:54Z, to be rerun whole after); out claude/ci-results-a0-hp3b-bw3
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
