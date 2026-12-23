@@ -13,3 +13,5 @@ p_caravan.txt: end 2026-12-23T14:56:03Z
 m: clean checkout of 30bc6dbc9c454b9a806e1f44de43fb22984d394e in /workspace/wtfix; built: syntax OK, build f511611a9496
 m_L1.log: HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; nproc 4, loadavg 0.87 1.24 1.70 1/155 9287; start 2026-12-23T14:56:21Z
 m_L1.log: end 2026-12-23T15:44:44Z
+m_L2.log: HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; nproc 4, loadavg 0.82 1.43 1.81 2/153 9781; start 2026-12-23T15:44:59Z
+m_L2.log: end 2026-12-23T16:56:30Z
