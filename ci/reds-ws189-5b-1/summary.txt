@@ -1,0 +1,26 @@
+STATUS: RUNNING
+
+## gates (verdict from each gate's own GATE line; ETIMEDOUT = CUT)
+OBSTACLE | PENDING  [no section in runner output]
+DMGTYRE | PENDING  [no section in runner output]
+DMGSCAR | PENDING  [no section in runner output]
+DMGGEAR | PENDING  [no section in runner output]
+DMGCLUSTERS | PENDING  [no section in runner output]
+DMGDAMP | PENDING  [no section in runner output]
+DMGSETTLE | PENDING  [no section in runner output]
+DMGWALL | PENDING  [no section in runner output]
+DMGLOOK | PENDING  [no section in runner output]
+TAXICLEAR | PENDING  [no section in runner output]
+HITBOX | PENDING  [no section in runner output]
+COMMITHYGIENE | PENDING  [no section in runner output]
+totals: PENDING 12
+
+## done.txt
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/656458915344/scratchpad/r3/reds-ws189-5b-1.extra.py", line 2, in <module>
+    from summ import parse, rd, IDS
+  File "/tmp/claude-0/s/656458915344/scratchpad/r3/summ.py", line 2, in <module>
+    job=sys.argv[1]; wt=sys.argv[2]; D=f'{wt}/ci/{job}'
+        ~~~~~~~~^^^
+IndexError: list index out of range
