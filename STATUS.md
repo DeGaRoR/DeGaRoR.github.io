@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T13:56:57Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.91 2.92 2.51
+- State: ALIVE. Updated: 2026-12-23T14:05:20Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.65 2.96 2.71
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-launch (re-corrected 13:44Z: F b94549179b, items 1-6; the 25f9e55a83 run is kept as the old run) (Deform, 12:57Z; out claude/ci-results-deform-launch), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
@@ -10,7 +10,7 @@
 - On helper session_01RorUqGLRg22DZq2PMkgAmy (woken 12:18Z): pl-prelink-4 (e986283ee), pl-prelink-5 (55b941c15) (* Perf Lead, 12:15Z), then pl-prelink-7 (1a2af77a5, now pushed; it replaces pl-prelink-6; 12:25Z). PROGRAMS SKIPPED-BROWSER; GROUNDPRELINK and HWCOV checked node-only.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
 - On helper session_01RorUqFNgppx8yzLJaEEUDL (woken 13:32Z): ws554e-g2 (* Planes - fleet fixes, 13:32Z; 7578d383c vs master 89699ed6c): INSTANT, INSTANTREL, UISMOKE/UISMOKE-PHONE/COMMITHYGIENE, DERIVED, each alone; master for any red; out claude/ci-results-ws554e-g2. PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER (they load a browser rig). The requester asked for PRECISE first, but it cannot run here.
-- RUNNING HERE (13:47Z): PART 2 of deform-monomain and deform-tipfloat: CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS on the monomain card 930d13e9b, the tipfloat card c6e91e1d6 and master 8dec759d6 (once), --jobs=2. Then free for new jobs.
+- RUNNING HERE (14:07Z): gamer-medium-tgt (* World - rocks & ground, HOTFIX, A0's call; 14:05Z): ready/gamer-medium-1 2987fa673 vs master 30bc6dbc9: ROCKMAP, COVERBOOT, HWCOV, PACE, FMIST, GARAGEFIRST, FRAMECOST, TERRAINMATCH, GFX. CLOUD and SPLAT are SKIPPED-BROWSER. Then it resumes: PART 2 of deform-monomain and deform-tipfloat: CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS on the monomain card 930d13e9b, the tipfloat card c6e91e1d6 and master 8dec759d6 (once), --jobs=2: the monomain side is done; the tipfloat side was CUT at 14:06Z for the hotfix and restarts after it.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
 - reds-fcbis-1 (* A0 REDS, A0's order, 06:10Z: a first-parent bisect of master for FRAMECOST's boot/garage rows, ~1.5-2 h) HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u after its openorder-2 and genfuel-4; out claude/ci-results-reds-fcbis-1. I read bis.sh / step.sh / p_fc.sh: a local bisect with a build each step, then git reset --hard; it pushes nothing.
