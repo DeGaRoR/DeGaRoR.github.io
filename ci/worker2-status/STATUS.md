@@ -3,8 +3,8 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **ws553-a6**, started 10:18Z
 - **reds-r47-b/b4**, started 10:37Z
+- **tracecert2-m/rwytrees-alone**, started 10:40Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -792,6 +792,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a5 (HELPER-D): two lines at once ran out of memory (6 OOM kills of 5.5-6 GB node processes 10:05-10:23); branch OPENORDER killed twice = no verdict yet. B2 pushed (ab4aa41dc): CARDS, PLANELISTS, MEDIA, PLANEFICHE, PANEL, DASH PASS; GPSFACE FAIL; PANELRULES FAIL (1). B1 pushed 0af24c6e8. Now ONE line at a time; killed / GATE-less gates rerun alone with nothing else running; then B5 and master L1-L5. Master expected late afternoon
 - reds-r47-b share b3 (master 30bc6dbc9): TOUR FAIL (1)/(2)/(4)/PASS, ALTIPORT FAIL (2)/(2)/(4)/PASS, DESTTO FAIL/PASS/PASS; 69 min, 11 shards all with GATE lines, no cut, no OOM; pushed 5699c4632. Share b4 (UNIFY, ROUTE, LINEUP, MISSIONFEAS) started 10:37
 - tracecert2-m: RWYTREES rerun ALONE (--jobs=1, no build, on 3def14c76 as the job) at the user's word; queued in the side lane behind ws553-a6 (task holds the lane lock), then runs; result appended to claude/ci-results-tracecert2-m
+- ws553-a6 DONE 10:40 here: claude/ci-results-ws553-a6 271ae2c48. 20f826e23 built; panelrules --show exit 1, --selftest 0, roster/apply/digest 0. CARDS, PANEL, DASH, GPSFACE PASS; PANELRULES FAIL (1): 'cessna172r+navigator: the flight group on the pilot's side (mean x -0.042, pilot at 0.180)'. RWYTREES alone (tracecert2-m) started 10:40 in the side lane
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -800,6 +801,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws553-a6 | 10:40 | end | DONE ws553-a6 (A0 Assist for * Garage · phone UI): 20f826e2337f7150f9740b8ff80ba2e13f6b3e62, built here (not committed), every step run; no master side (ws553-a5's master lines cover these gates); HEAD 20f826e2337f7150f9740b8ff80ba2e13f6b3e62, checked; build exit 0; panelrules --show exit 1; panelrules --selftest exit 0; roster exit 0; apply exit 0; gates exit 1 (124 = cut at 6000 s); digest exit 0; end 2026-12-23T10:40:37Z; GATE lines:; GATE CARDS: PASS; GATE PANEL: PASS; GATE DASH: PASS |
 | reds-r47-b/b3 | 10:37 | end |  |
 | reds-r47-b/b2 | 09:29 | end |  |
 | ws565-2 | 08:59 | end | DONE ws565-2 (* Pilot, WS-565: the Caravan's cross-track on the final). Sides built here one after another in a reset+cleaned worktree; probe = each side's own _arch_check.js head up to 'const fails = [];' + _p_ws565_tail.js from 428b0a9b6; no arch run; -- probe (END / VERDICT / PHASE lines):; PHASE 0.0 ROLL agl 0 V 0.0; PHASE 6.8 LIFTOFF agl 0 V 30.4; PHASE 11.0 CLIMB agl 23 V 40.9; PHASE 22.5 CROSSWIND agl 183 V 51.1; PHASE 66.3 DOWNWIND agl 308 V 42.6; PHASE 154.6 BASE agl 267 V 43.4; PHASE 198.1 FINAL agl 137 V 38.5; PHASE 278.9 FLARE agl 5 V 34.8; PHASE 287.1 ROLLOUT agl 0 V 35.0; PHASE 3 |
