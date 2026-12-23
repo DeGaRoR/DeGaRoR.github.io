@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 13:39Z
+# WORKER-2 status, 2026-12-23 14:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -827,6 +827,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-instcf-1 DONE 13:25 here (alone, no OOM): claude/ci-results-reds-instcf-1 f6babca29, run.txt ends END 0, both JSON dumps in. GATE INSTANT: FAIL (1 row(s) differ): wgSpan objects 961/961, DIFFER 0, spec 849e8c0bd8be2a0f vs 40e9dd3a4c1d8dd6. The diff of the two CAGE_JOIN exports: ONE field, '.fuselage.cowlDeck: 0.6780604099799512 vs 0.6780604099799511' (the last digit of a float). ws550-3 L3 + stills started
 - reds-cf-3 (* A0 REDS: the JOINPARITY ready's final tree e256df149: build, metal row re-captured with join_parity_page.js and kept, JOINPARITY --selftest, JOINPARITY POD INSTANT INSTANTREL --jobs=1; alone on the box) QUEUED here: starts in the side worktree when ws550-3's stage b2 (branch L3 + stills, running) ends; ws550-3's master gates (m2) after it. Script read. Out claude/ci-results-reds-cf-3
 - ws550-3 branch done (13:39): L3 UISMOKE, UISMOKE-PHONE, GARAGEBUGS, GARAGEBUGS-PAGE PASS; so branch 13 PASS / 4 FAIL (PLANEFICHE, PLANELISTS, CANDIDATES, BETA), no cut. Stills: phone fiche drawn (17.2 s, board 390x844, tabs Main/Cutaway, no errors), desktop 38.8 s; the p2 probe found no tab index 2 (only 2 tabs). Master before stills: desktop drawn 43.8 s; phone printed no js line. PARTIAL pushed 45e64c849 (claude/ci-results-ws550-3); the 4 reds on master after reds-cf-3 (running alone since 13:39)
+- zones-cook3 (* World under A0: re-cook on world/zones 3bd1970c8, the 02/20 patch 8 m further from the pond; same steps as zones-cook2, FF-push only if world/zones is still 3bd1970c8) QUEUED here in the side worktree right behind reds-cf-3 (running alone, at its last gates). Out claude/ci-results-zones-cook3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
