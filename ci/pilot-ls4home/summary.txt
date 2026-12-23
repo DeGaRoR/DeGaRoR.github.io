@@ -1,0 +1,4 @@
+NOT RUN pilot-ls4home: ref 5caedefadd21bb43d727e138d110a2c5731840a7 (HEAD checked, built: build.log, rc=1) has NO flyDiy/tools/glider_probe.js.
+The command as written, from flyDiy/, exits at once: node:internal/modules/cjs/loader:1433   throw err;   ^ 
+git ls-files at 5caedefad has no glider_probe.js anywhere (only futureDesigns probes). 5caedefad is the glider ready merged with claude/ready/reds-ls4arch-1, without the probe tool. dbadf79fa (pilot-push2's ref) has tools/glider_probe.js: yes.
+HOME/home/w1 not tried: the tool is missing, so the field name never comes into it. Nothing spliced in from another commit (that would change the job). Send a ref with the probe (e.g. 5caedefad + the probe commit) and it runs at once.
