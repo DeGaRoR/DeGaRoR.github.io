@@ -44,3 +44,8 @@ GATE STORY: PASS
 GATE TANKMOUNT: PASS
 GATE GPSFACE: PASS
 ### card_instantrel start 07:46:09: cd /workspace/wt/ld-card/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL
+### card_instantrel exit 0 (08:06:44)
+GATE INSTANTREL: PASS
+### master_gates: done before, skipped
+### master_instantrel: done before, skipped
+LANE-LD DONE 08:06:44
