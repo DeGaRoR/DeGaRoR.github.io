@@ -243,5 +243,7 @@ const G = run();
 for (const l of G.lines) console.log('  ' + l);
 for (const n of G.notes) console.log('  note: ' + n);
 for (const f of G.fails) console.log('  FAIL ' + f);
-console.log('GATE PANELRULES: ' + (G.fails.length ? 'FAIL (' + G.fails.length + ')' : 'PASS') + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
+// (the verdict line exactly as run_gates reads it - /^GATE PANELRULES: PASS$/ - the time on its own line before it)
+console.log('  ran in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
+console.log('GATE PANELRULES: ' + (G.fails.length ? 'FAIL (' + G.fails.length + ')' : 'PASS'));
 process.exit(G.fails.length ? 1 : 0);
