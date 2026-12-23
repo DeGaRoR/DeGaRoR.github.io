@@ -335,12 +335,12 @@ TREECRASH        line22  FAIL
     row:   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 DMGMEMBERS       line22  PASS
     GATE DMGMEMBERS: PASS
-DMGCERT          line23  PENDING
-DMGGEAR          line23  PENDING
-GEARFALL         line23  PENDING
-WILGAGEAR        line23  PENDING
-SKIS             line23  PENDING
-WORKSHOP         line23  PENDING
+DMGCERT          line23  PENDING (line running)
+DMGGEAR          line23  PENDING (line running)
+GEARFALL         line23  PENDING (line running)
+WILGAGEAR        line23  PENDING (line running)
+SKIS             line23  PENDING (line running)
+WORKSHOP         line23  PENDING (line running)
 EXPERIENCE       line24  PENDING
 CERTPACE         line24  PENDING
 DMGWIND          line24  PENDING
