@@ -52,7 +52,7 @@ const GEN_KVISC = 0.845;
 function genOswald(AR, strut, tipE, matCd0) {
   let e = 1.78 * (1 - 0.045 * CORE_MATH.pow(AR, 0.68)) - 0.64;
   const SP = GEN_DRAG.span;
-  if (SP && AR > SP.arLo) {
+  if (SP && AR > SP.arLo && !(typeof process!=='undefined'&&process.env&&process.env.FLYDIY_PROBE_OSWALD_OLD)) {   // PROBE ONLY
     const kv = matCd0 != null && matCd0 <= SP.smoothCd0 ? SP.kvSmooth : SP.kv;
     const e2 = 1 / (1 / SP.eInv + Math.PI * AR * kv);
     if (e2 > e) e += Math.min(1, (AR - SP.arLo) / (SP.arHi - SP.arLo)) * (e2 - e);

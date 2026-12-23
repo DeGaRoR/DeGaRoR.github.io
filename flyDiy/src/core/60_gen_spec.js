@@ -3178,6 +3178,7 @@ function genPropVtop(o) {
 // pitchUsed); `o` the aeroplane: { nE, f (m2, wheels up), W (N), S (m2), eAR }. Writes Tstatic, kV2, V0, VPeak and the
 // fit's own Vtop / Vd / etaD / V1 on `pr`; returns it, or null when there is nothing to fit (and `pr` is as it was).
 function genPropFit(pr, o) {
+  if (typeof process!=='undefined'&&process.env&&process.env.FLYDIY_PROBE_NOPROPFIT) return null;   // PROBE ONLY
   const F = GEN_PROP_FIT;
   if (!pr || pr.none || !(pr.Tstatic > 0) || !(pr.powerW > 0) || !o || !(o.f > 0) || !(o.W > 0) || !(o.S > 0) || !(o.eAR > 0)) return null;
   const A = pr.area > 0 ? pr.area : Math.PI * pr.D * pr.D / 4, etaB = F.etaBlade[pr.material] || F.etaBlade.wood;
@@ -3227,6 +3228,7 @@ function genPropFit(pr, o) {
 const GEN_PROP_IDLE = { run: 0.05, dead: 0.10, stopped: 0.04, electric: 0.03, governedDead: 0.02 };
 // `state` 'run' (the engine turning, by its throttle) | 'dead' (windmilling) | 'stopped' (seized)
 function genPropIdleK(eng, pr, state) {
+  if (typeof process!=='undefined'&&process.env&&process.env.FLYDIY_PROBE_IDLEK0) return 0;   // PROBE ONLY
   if (!pr || !(pr.D > 0) || !(pr.Tstatic > 0)) return 0;
   const K = GEN_PROP_IDLE, e = eng || {};
   if (e.aspiration === 'electric') return K.electric;
