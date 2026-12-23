@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 162 PASS / 24 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 186 of 481 gates, 15 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 166 PASS / 26 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 192 of 481 gates, 16 of 44 batches
 
-COUNTS: PASS 162, FAIL 24, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 166, FAIL 26, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -392,6 +392,29 @@ TREEPACKJS             PASS       B16   GATE TREEPACKJS: PASS
 GRASSSIDES             PASS       B16   GATE GRASSSIDES: PASS
 GREENGRASS             PASS       B16   GATE GREENGRASS: PASS
 LAWN                   PASS       B16   GATE LAWN: PASS
+FRAMECOST              FAIL       B16   GATE FRAMECOST: FAIL (15)
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+CABINFAR               PASS       B16   GATE CABINFAR: PASS
+GAUGECULL              PASS       B16   GATE GAUGECULL: PASS
+ROUNDTRIP              FAIL       B16   GATE ROUNDTRIP: FAIL (2)
+      FAIL cub: the page booted and made its five trips  (exit null: )
+      FAIL cessna: the page booted and made its five trips  (exit null: )
+HOUSEWORKER            PASS       B16   GATE HOUSEWORKER: PASS
+PAVEXACT               PASS       B16   GATE PAVEXACT: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
