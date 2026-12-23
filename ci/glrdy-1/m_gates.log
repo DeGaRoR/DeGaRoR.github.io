@@ -1,0 +1,1014 @@
+[run_gates] 0/23 jobs done · running PILOTMATRIX 30 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 60 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 90 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 120 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 150 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 180 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 210 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 240 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 270 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 300 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 330 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 360 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 390 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 420 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 450 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 480 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 510 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 541 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 571 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 601 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 631 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 661 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 691 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 721 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 751 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 781 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 811 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 841 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 871 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 901 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 931 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 961 s
+[run_gates] 0/23 jobs done · running PILOTMATRIX 991 s
+[run_gates] 1/23 jobs done · running TOW/0 21 s, TOW/1 21 s
+[run_gates] 1/23 jobs done · running TOW/0 51 s, TOW/1 51 s
+[run_gates] 1/23 jobs done · running TOW/0 81 s, TOW/1 81 s
+[run_gates] 1/23 jobs done · running TOW/0 111 s, TOW/1 111 s
+[run_gates] 1/23 jobs done · running TOW/0 141 s, TOW/1 141 s
+[run_gates] 1/23 jobs done · running TOW/0 171 s, TOW/1 171 s
+[run_gates] 1/23 jobs done · running TOW/0 201 s, TOW/1 201 s
+[run_gates] 1/23 jobs done · running TOW/0 231 s, TOW/1 231 s
+[run_gates] 1/23 jobs done · running TOW/0 261 s, TOW/1 261 s
+[run_gates] 1/23 jobs done · running TOW/0 291 s, TOW/1 291 s
+[run_gates] 1/23 jobs done · running TOW/0 321 s, TOW/1 321 s
+[run_gates] 1/23 jobs done · running TOW/0 351 s, TOW/1 351 s
+[run_gates] 1/23 jobs done · running TOW/0 381 s, TOW/1 381 s
+[run_gates] 1/23 jobs done · running TOW/0 411 s, TOW/1 411 s
+[run_gates] 1/23 jobs done · running TOW/0 441 s, TOW/1 441 s
+[run_gates] 1/23 jobs done · running TOW/0 471 s, TOW/1 471 s
+[run_gates] 1/23 jobs done · running TOW/0 501 s, TOW/1 501 s
+[run_gates] 1/23 jobs done · running TOW/0 531 s, TOW/1 531 s
+[run_gates] 1/23 jobs done · running TOW/0 561 s, TOW/1 561 s
+[run_gates] 1/23 jobs done · running TOW/0 591 s, TOW/1 591 s
+[run_gates] 1/23 jobs done · running TOW/0 621 s, TOW/1 621 s
+[run_gates] 1/23 jobs done · running TOW/0 651 s, TOW/1 651 s
+[run_gates] 1/23 jobs done · running TOW/0 681 s, TOW/1 681 s
+[run_gates] 1/23 jobs done · running TOW/0 711 s, TOW/1 711 s
+[run_gates] 2/23 jobs done · running TOW/0 741 s, TOW/2 2 s
+[run_gates] 3/23 jobs done · running TOW/2 32 s, STOL 4 s
+[run_gates] 3/23 jobs done · running TOW/2 62 s, STOL 34 s
+[run_gates] 3/23 jobs done · running TOW/2 92 s, STOL 64 s
+[run_gates] 3/23 jobs done · running TOW/2 122 s, STOL 94 s
+[run_gates] 3/23 jobs done · running TOW/2 152 s, STOL 124 s
+[run_gates] 3/23 jobs done · running TOW/2 182 s, STOL 154 s
+[run_gates] 3/23 jobs done · running TOW/2 213 s, STOL 184 s
+[run_gates] 3/23 jobs done · running TOW/2 243 s, STOL 214 s
+[run_gates] 3/23 jobs done · running TOW/2 273 s, STOL 244 s
+[run_gates] 3/23 jobs done · running TOW/2 303 s, STOL 274 s
+[run_gates] 3/23 jobs done · running TOW/2 333 s, STOL 304 s
+[run_gates] 3/23 jobs done · running TOW/2 363 s, STOL 334 s
+[run_gates] 3/23 jobs done · running TOW/2 393 s, STOL 364 s
+[run_gates] 3/23 jobs done · running TOW/2 423 s, STOL 394 s
+[run_gates] 3/23 jobs done · running TOW/2 453 s, STOL 424 s
+[run_gates] 3/23 jobs done · running TOW/2 483 s, STOL 454 s
+[run_gates] 3/23 jobs done · running TOW/2 513 s, STOL 485 s
+[run_gates] 3/23 jobs done · running TOW/2 543 s, STOL 515 s
+[run_gates] 3/23 jobs done · running TOW/2 573 s, STOL 545 s
+[run_gates] 3/23 jobs done · running TOW/2 603 s, STOL 575 s
+[run_gates] 3/23 jobs done · running TOW/2 633 s, STOL 605 s
+[run_gates] 3/23 jobs done · running TOW/2 663 s, STOL 635 s
+[run_gates] 3/23 jobs done · running TOW/2 693 s, STOL 665 s
+[run_gates] 3/23 jobs done · running TOW/2 723 s, STOL 695 s
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  ok   every card builds, flies 4 s and draws to the bit master 1a223f427 did
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  ok   jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  ok   metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  ok   floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m)
+  ok   twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  ok   rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.4 km/h, D(2 deg) 436.7 N, D(12 deg) 1017.7 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.1 km/h, D(2 deg) 402.6 N, D(12 deg) 982.0 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.3 km/h, D(2 deg) 403.7 N, D(12 deg) 986.5 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.4 km/h, D(2 deg) 405.9 N, D(12 deg) 1000.9 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.0 km/h, D(2 deg) 407.6 N, D(12 deg) 990.2 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 69.9 km/h, D(2 deg) 413.1 N, D(12 deg) 978.0 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.864)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0099)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (3.9 N of 38.1 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0127)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 978.0 vs 981.7 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +30 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.864
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.04 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 79.9 km/h on the slot (clean 90.0), 1.30 x the measured Vs0
+  ok   the touchdown attitude 14.99 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4695 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.5 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.8 ( +35 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 35 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1}
+     Vs1 clean  without   75.1 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.3 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  107.0 ( +75 %)   sheet 61
+     LDG roll~  without   89.6 ( -16 %)   with   63.6 ( -41 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 107 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  101.0 (+237 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   50.9 ( +11 %)   with   44.8 (  -3 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 3 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (101 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 78 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 60887 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.1 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.5 km/h, the wing's 42.5, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.3 km/h, the wing's 43.3
+  ok   a slower approach: Vref 56.3 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.56)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.2}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":29,"sink":1.25,"V":12.2,"offCentre":0.9,"pastAim":14,"k":1,"three":false,"onStrip":true,"tdIn":24,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.25,"V":12.2}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.2 m/s (three true, 1 touch(es)); roll 28 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.1 deg at the touch (< 5), 1.25 m/s (<= 1.6) at 12.2 m/s; roll 29 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1.1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 170 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+[run_gates] 4/23 jobs done · running TOW/2 753 s, ULTRALIGHT 2 s
+[run_gates] 4/23 jobs done · running TOW/2 783 s, ULTRALIGHT 32 s
+[run_gates] 4/23 jobs done · running TOW/2 813 s, ULTRALIGHT 63 s
+[run_gates] 4/23 jobs done · running TOW/2 843 s, ULTRALIGHT 93 s
+[run_gates] 4/23 jobs done · running TOW/2 873 s, ULTRALIGHT 123 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 153 s, PILOT/0 29 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 183 s, PILOT/0 59 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 213 s, PILOT/0 89 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 243 s, PILOT/0 119 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 273 s, PILOT/0 149 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 303 s, PILOT/0 179 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 333 s, PILOT/0 209 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 363 s, PILOT/0 239 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 393 s, PILOT/0 269 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 423 s, PILOT/0 299 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 453 s, PILOT/0 329 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 483 s, PILOT/0 359 s
+[run_gates] 5/23 jobs done · running ULTRALIGHT 513 s, PILOT/0 389 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 543 s, PILOT/1 11 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 573 s, PILOT/1 42 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 603 s, PILOT/1 72 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 633 s, PILOT/1 102 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 663 s, PILOT/1 132 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 693 s, PILOT/1 162 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 723 s, PILOT/1 192 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 753 s, PILOT/1 222 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 783 s, PILOT/1 252 s
+[run_gates] 6/23 jobs done · running ULTRALIGHT 813 s, PILOT/1 282 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 843 s, PILOT/2 24 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 873 s, PILOT/2 54 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 903 s, PILOT/2 84 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 933 s, PILOT/2 114 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 963 s, PILOT/2 144 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 993 s, PILOT/2 174 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1023 s, PILOT/2 204 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1053 s, PILOT/2 234 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1083 s, PILOT/2 264 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1113 s, PILOT/2 294 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1144 s, PILOT/2 324 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1174 s, PILOT/2 354 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1204 s, PILOT/2 384 s
+[run_gates] 7/23 jobs done · running ULTRALIGHT 1234 s, PILOT/2 414 s
+=== PILOT ===
+--- shard 0/3 (407.4 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   8s rejected-takeoff — not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere
+  ok     heavy: no NaN
+  ok     heavy: the takeoff is REJECTED
+  ok     heavy: rejected and stopped inside 60 s
+  ok     heavy: never airborne (agl max 0.0 m)
+  ok     heavy: the verdict says why, on the record
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   148.6s cant-hold-speed — full throttle holds 147 of the 180 km/h asked
+  ok     fast: the pilot still completes, flying what it CAN
+  ok     fast: an impossible speed ask is SAID, not silently missed
+  ok     fast: the flown speed is the aeroplane's truth (41.2 m/s of 50 asked)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   lift-off run 143 m of a 151 m sheet
+  ok     trike: the tricycle completes its circuit
+  ok     trike: lifts off inside 1.5x the sheet run (143 of 151 m)
+  ok     trike: a landing, not an arrival (0.59 m/s)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   alt 0.7 m, hdg 0.0 deg, ias 0.1 m/s, vs 0.03 m/s | hand da 0.05, alt 4.8 m | nav xtk 2 m, 2017 m nearer | completed at 559 s
+  ok     box: no NaN
+  ok     box: the phase and the status say the box is flying
+  ok     box: ALT holds the selected altitude (0.7 m off)
+  ok     box: HDG holds the selected heading (0.0 deg off)
+  ok     box: SPD holds the selected airspeed (0.1 m/s off)
+  ok     box: VS holds the selected vertical speed (0.03 m/s off)
+  ok     box: an axis released to the hand is left untouched (da 0.05)
+  ok     box: ALT still holds while the hand rolls (4.8 m)
+  ok     box: NAV direct-to converges on the course (xtk 2 m)
+  ok     box: NAV closes on the waypoint (2017 m nearer)
+  ok     box: the pilot resumes on disengage and lands
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   showcase {"on":true,"ratio":0.848,"Vs0":11.8,"VsPlain0":13.92} | kit {"on":false,"ratio":1.018,"Vs0":14.05,"VsPlain0":13.8}
+  ok     STOL: the showcase STOL Cub qualifies (its Vs0 0.848 x its wing without the devices)
+  ok     STOL: the kit Cub does not (the elevator-held Vs0, 1.018 x - its tail cannot use the slot)
+   validated: cub null, jodel null, metal null, floats null, twinFloats null, petrel null, rufus null, c172 null
+  ok     STOL: no validated build (cub, jodel, metal, floats, twinFloats, petrel, rufus, c172) carries a STOL device - the law is never even probed
+   qualified: expert true, bush true, club false, student false, hamfist false | custom true, custom with the knob off false
+  ok     STOL: the qualification - the expert and the bush pilot fly the law; the club pilot, the student, the ham-fist do not; the knob decides a custom person
+   the shakedown's stolGain {"gain":0.8477895824646486,"VsPlain0":13.92303536164501}, the first ap.stol read with it 0 ms
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 92 s wall]
+GATE PILOT: PASS
+[stderr]
+SHARD 0/3: 5 of 13 heavy jobs
+--- shard 1/3 (288.2 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   39.6s rejected-takeoff — nose-over: 12 deg nose-down on the wheels at V=21.3 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+  ok     hover: no NaN
+  ok     hover: put back down = a rejected takeoff
+  ok     hover: the wont-climb (or rejected-takeoff) verdict is on the record
+  ok     hover: down and stopped inside 150 s — the donor hangs here forever
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+  ok     good: no NaN
+  ok     good: full stop inside 440 s
+  ok     good: outcome is completed
+  ok     good: no rejection and no giving up on a sound aeroplane
+  ok     good: the landing run came back (227 m)
+  ok     good: touched within 200 m of the aim (72 m)
+  ok     good: a landing, not an arrival (0.62 m/s)
+   77.5s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   second leg: TAXI STOP HOLD ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED | completed at 433 s
+  ok     again: a second leg was flown from the stopped pose
+  ok     again: it taxied (the turn-around) to a hold before rolling
+  ok     again: the second circuit completes inside 560 s
+  ok     again: no rejection and no lost taxi on the turn-around
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet
+  ok     trike-xwind: the pusher completes its circuit across the wind
+  ok     trike-xwind: the roll holds its pursuit line (3.1 deg, bound 12)
+  ok     trike-xwind: no rudder limit cycle on the roll (0 reversals past 0.2, bound 4)
+  ok     trike-xwind: wings level on three wheels (1.3 deg of bank on the ground, bound 5)
+  ok     trike-xwind: lifts off near the centreline (-0.5 m, bound 5)
+  ok     trike-xwind: rotates, not floats (113 of 115 m sheet, bound 1.6x)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   calm: from the +hdg end 1 (wind 0.0), from the -hdg end -1 (wind 0.0)
+   wind along hdg: from the +hdg end -1 (wind 8.0), from the -hdg end -1 (wind 8.0)
+   wind against hdg: from the +hdg end 1 (wind 8.0), from the -hdg end 1 (wind 8.0)
+  ok     LAND-WAY: landWayFrom answers { u (unit), way +-1 along the runway heading, why } from both ends
+  ok     LAND-WAY: asking changes nothing (dirWhy, phase, verdicts as they were)
+  ok     LAND-WAY: 8 m/s down the runway - both ends answer into the wind
+  ok     LAND-WAY: no aerodrome or no point - null
+   finalFrom calm: way 1 aim -125,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+   finalFrom wind along hdg: way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+  ok     FINAL-FROM: { u, way, why, aim, aimY, gs, dIaf } - the way landWayFrom gives, a finite aim, a slope in 2-30 %, the IAF out
+  ok     FINAL-FROM: the aim is on the centreline through the field, inside the strip
+  ok     FINAL-FROM: asking plans nothing (frame, aim, slope, plan, approach as they were; nothing said)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 1/3: 4 of 13 heavy jobs
+--- shard 2/3 (421.6 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   0s card-clamped — speed 25.0 m/s asked, 25.5 m/s flown (92 km/h) — not slower than the approach, not absurd
+  ok     card: the carded circuit completes
+  ok     card: the ask is on the report, unclamped
+  ok     card: held the asked altitude (78 m of 70)
+  ok     card: held the asked speed (25.5 m/s of 25)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   190.4s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   landed along [1,0] in 544 s
+  ok     wind: the windy circuit completes
+  ok     wind: the landing is INTO the wind
+  ok     wind: touched within 200 m of the aim (50 m)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   51.6s vx-climb — ground ahead above the aeroplane — climbing at Vx 18.5 m/s until clear
+   flap at the flare 1.00 | roll status: accelerating to rotation speed [RWY PITCH SET]
+  ok     flaps: the flapped build completes from the stand
+  ok     flaps: the flare flies the build's own landing flap (1.00 of 1.00)
+  ok     status: the roll says its goal and its conditions (airspeed, runway left)
+  ok     status: the AFCS modes are annunciated
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   stock Cub (GATE STOL's baseline lap): lift-off run 105.5 m, landing 93 m
+   STOL Cub:   completed, lift-off run 36.9 m, landing {"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047}, appr {"tq":"short","Vref":14.2,"aimIn":10,"gs":0.12,"stol":true}, dep {"technique":"short","Vx":16.5,"runNeed":52,"len":1100,"surface":0,"stol":true}
+  ok     STOL: the showcase flies the STOL law - the plan says so, landed first time
+  ok     STOL: the approach slope 6.8 deg (gsStol 0.12 = 6.8 deg)
+  ok     STOL: a three-point touch at the stall (11.2 m/s for a Vs0 of 11.80, three true) and not hard (1.32 m/s, 1.6 at most)
+  ok     STOL: the landing roll 28 m, at most 0.60 x the stock Cub's 93 m
+  ok     STOL: on the aim (15 m past it, 30 m at most)
+  ok     STOL: the lift-off run 36.9 m under 0.6 x the stock Cub's 105.5
+   [STOL part: 90 s wall]
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 2/3: 4 of 13 heavy jobs
+[run_gates] 8/23 jobs done · running ULTRALIGHT 1264 s, TAKEOFF 22 s
+[run_gates] 8/23 jobs done · running ULTRALIGHT 1294 s, TAKEOFF 52 s
+[run_gates] 8/23 jobs done · running ULTRALIGHT 1324 s, TAKEOFF 82 s
+[run_gates] 8/23 jobs done · running ULTRALIGHT 1354 s, TAKEOFF 112 s
+[run_gates] 9/23 jobs done · running TAKEOFF 143 s, UNIFY/0 16 s
+[run_gates] 9/23 jobs done · running TAKEOFF 173 s, UNIFY/0 46 s
+[run_gates] 9/23 jobs done · running TAKEOFF 203 s, UNIFY/0 76 s
+[run_gates] 9/23 jobs done · running TAKEOFF 233 s, UNIFY/0 106 s
+[run_gates] 9/23 jobs done · running TAKEOFF 263 s, UNIFY/0 136 s
+[run_gates] 9/23 jobs done · running TAKEOFF 293 s, UNIFY/0 166 s
+[run_gates] 9/23 jobs done · running TAKEOFF 323 s, UNIFY/0 196 s
+[run_gates] 9/23 jobs done · running TAKEOFF 353 s, UNIFY/0 226 s
+[run_gates] 9/23 jobs done · running TAKEOFF 383 s, UNIFY/0 256 s
+[run_gates] 9/23 jobs done · running TAKEOFF 413 s, UNIFY/0 286 s
+[run_gates] 9/23 jobs done · running TAKEOFF 443 s, UNIFY/0 316 s
+[run_gates] 9/23 jobs done · running TAKEOFF 473 s, UNIFY/0 346 s
+[run_gates] 9/23 jobs done · running TAKEOFF 503 s, UNIFY/0 376 s
+[run_gates] 9/23 jobs done · running TAKEOFF 533 s, UNIFY/0 407 s
+[run_gates] 9/23 jobs done · running TAKEOFF 563 s, UNIFY/0 437 s
+[run_gates] 9/23 jobs done · running TAKEOFF 593 s, UNIFY/0 467 s
+[run_gates] 9/23 jobs done · running TAKEOFF 623 s, UNIFY/0 497 s
+[run_gates] 9/23 jobs done · running TAKEOFF 653 s, UNIFY/0 527 s
+[run_gates] 9/23 jobs done · running TAKEOFF 683 s, UNIFY/0 557 s
+[run_gates] 9/23 jobs done · running TAKEOFF 713 s, UNIFY/0 587 s
+[run_gates] 9/23 jobs done · running TAKEOFF 743 s, UNIFY/0 617 s
+[run_gates] 9/23 jobs done · running TAKEOFF 773 s, UNIFY/0 647 s
+[run_gates] 9/23 jobs done · running TAKEOFF 803 s, UNIFY/0 677 s
+[run_gates] 9/23 jobs done · running TAKEOFF 833 s, UNIFY/0 707 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 48.5 s CPU, 48.2 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 10/23 jobs done · running UNIFY/0 737 s, UNIFY/1 20 s
+[run_gates] 10/23 jobs done · running UNIFY/0 767 s, UNIFY/1 50 s
+[run_gates] 10/23 jobs done · running UNIFY/0 797 s, UNIFY/1 80 s
+[run_gates] 10/23 jobs done · running UNIFY/0 827 s, UNIFY/1 110 s
+[run_gates] 10/23 jobs done · running UNIFY/0 857 s, UNIFY/1 140 s
+[run_gates] 10/23 jobs done · running UNIFY/0 887 s, UNIFY/1 170 s
+[run_gates] 10/23 jobs done · running UNIFY/0 917 s, UNIFY/1 200 s
+[run_gates] 10/23 jobs done · running UNIFY/0 947 s, UNIFY/1 230 s
+[run_gates] 10/23 jobs done · running UNIFY/0 977 s, UNIFY/1 260 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1007 s, UNIFY/1 290 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1037 s, UNIFY/1 320 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1067 s, UNIFY/1 350 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1097 s, UNIFY/1 380 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1127 s, UNIFY/1 410 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1157 s, UNIFY/1 441 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1187 s, UNIFY/1 471 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1217 s, UNIFY/1 501 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1247 s, UNIFY/1 531 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1277 s, UNIFY/1 561 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1307 s, UNIFY/1 591 s
+[run_gates] 10/23 jobs done · running UNIFY/0 1337 s, UNIFY/1 621 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1367 s, UNIFY/2 0 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1397 s, UNIFY/2 30 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1427 s, UNIFY/2 60 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1457 s, UNIFY/2 90 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1487 s, UNIFY/2 120 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1517 s, UNIFY/2 150 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1548 s, UNIFY/2 180 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1578 s, UNIFY/2 210 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1608 s, UNIFY/2 240 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1638 s, UNIFY/2 270 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1668 s, UNIFY/2 300 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1698 s, UNIFY/2 330 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1728 s, UNIFY/2 360 s
+[run_gates] 11/23 jobs done · running UNIFY/0 1758 s, UNIFY/2 390 s
+[run_gates] 12/23 jobs done · running UNIFY/0 1788 s, UNIFY/3 16 s
+[run_gates] 13/23 jobs done · running UNIFY/3 46 s, WATERTANK 26 s
+[run_gates] 13/23 jobs done · running UNIFY/3 76 s, WATERTANK 56 s
+[run_gates] 14/23 jobs done · running UNIFY/3 106 s, WS109/0 3 s
+[run_gates] 14/23 jobs done · running UNIFY/3 136 s, WS109/0 33 s
+[run_gates] 14/23 jobs done · running UNIFY/3 166 s, WS109/0 63 s
+[run_gates] 14/23 jobs done · running UNIFY/3 196 s, WS109/0 93 s
+[run_gates] 14/23 jobs done · running UNIFY/3 226 s, WS109/0 123 s
+[run_gates] 14/23 jobs done · running UNIFY/3 256 s, WS109/0 153 s
+[run_gates] 14/23 jobs done · running UNIFY/3 286 s, WS109/0 183 s
+[run_gates] 14/23 jobs done · running UNIFY/3 316 s, WS109/0 213 s
+[run_gates] 14/23 jobs done · running UNIFY/3 346 s, WS109/0 243 s
+[run_gates] 14/23 jobs done · running UNIFY/3 376 s, WS109/0 273 s
+[run_gates] 14/23 jobs done · running UNIFY/3 406 s, WS109/0 303 s
+[run_gates] 14/23 jobs done · running UNIFY/3 436 s, WS109/0 333 s
+[run_gates] 15/23 jobs done · running WS109/0 363 s, WS109/1 21 s
+[run_gates] 15/23 jobs done · running WS109/0 393 s, WS109/1 51 s
+[run_gates] 15/23 jobs done · running WS109/0 423 s, WS109/1 81 s
+[run_gates] 15/23 jobs done · running WS109/0 454 s, WS109/1 111 s
+[run_gates] 15/23 jobs done · running WS109/0 484 s, WS109/1 141 s
+[run_gates] 15/23 jobs done · running WS109/0 514 s, WS109/1 171 s
+[run_gates] 15/23 jobs done · running WS109/0 544 s, WS109/1 201 s
+[run_gates] 15/23 jobs done · running WS109/0 574 s, WS109/1 231 s
+[run_gates] 15/23 jobs done · running WS109/0 604 s, WS109/1 261 s
+[run_gates] 15/23 jobs done · running WS109/0 634 s, WS109/1 291 s
+[run_gates] 15/23 jobs done · running WS109/0 664 s, WS109/1 321 s
+[run_gates] 15/23 jobs done · running WS109/0 694 s, WS109/1 351 s
+[run_gates] 15/23 jobs done · running WS109/0 724 s, WS109/1 381 s
+[run_gates] 16/23 jobs done · running WS109/1 411 s, WS109/2 13 s
+[run_gates] 16/23 jobs done · running WS109/1 441 s, WS109/2 43 s
+[run_gates] 16/23 jobs done · running WS109/1 471 s, WS109/2 73 s
+[run_gates] 16/23 jobs done · running WS109/1 501 s, WS109/2 103 s
+[run_gates] 16/23 jobs done · running WS109/1 531 s, WS109/2 133 s
+[run_gates] 16/23 jobs done · running WS109/1 561 s, WS109/2 163 s
+[run_gates] 16/23 jobs done · running WS109/1 591 s, WS109/2 193 s
+[run_gates] 16/23 jobs done · running WS109/1 621 s, WS109/2 223 s
+[run_gates] 16/23 jobs done · running WS109/1 651 s, WS109/2 253 s
+[run_gates] 16/23 jobs done · running WS109/1 681 s, WS109/2 283 s
+[run_gates] 16/23 jobs done · running WS109/1 711 s, WS109/2 313 s
+[run_gates] 16/23 jobs done · running WS109/1 742 s, WS109/2 343 s
+[run_gates] 16/23 jobs done · running WS109/1 772 s, WS109/2 373 s
+[run_gates] 16/23 jobs done · running WS109/1 802 s, WS109/2 403 s
+[run_gates] 16/23 jobs done · running WS109/1 832 s, WS109/2 433 s
+[run_gates] 16/23 jobs done · running WS109/1 862 s, WS109/2 463 s
+[run_gates] 16/23 jobs done · running WS109/1 892 s, WS109/2 493 s
+[run_gates] 16/23 jobs done · running WS109/1 922 s, WS109/2 523 s
+[run_gates] 16/23 jobs done · running WS109/1 952 s, WS109/2 553 s
+[run_gates] 16/23 jobs done · running WS109/1 982 s, WS109/2 583 s
+[run_gates] 16/23 jobs done · running WS109/1 1012 s, WS109/2 613 s
+[run_gates] 16/23 jobs done · running WS109/1 1042 s, WS109/2 643 s
+[run_gates] 16/23 jobs done · running WS109/1 1072 s, WS109/2 673 s
+[run_gates] 16/23 jobs done · running WS109/1 1102 s, WS109/2 704 s
+[run_gates] 16/23 jobs done · running WS109/1 1132 s, WS109/2 734 s
+[run_gates] 16/23 jobs done · running WS109/1 1162 s, WS109/2 764 s
+[run_gates] 16/23 jobs done · running WS109/1 1192 s, WS109/2 794 s
+[run_gates] 16/23 jobs done · running WS109/1 1222 s, WS109/2 824 s
+[run_gates] 16/23 jobs done · running WS109/1 1252 s, WS109/2 854 s
+[run_gates] 16/23 jobs done · running WS109/1 1282 s, WS109/2 884 s
+[run_gates] 16/23 jobs done · running WS109/1 1312 s, WS109/2 914 s
+[run_gates] 16/23 jobs done · running WS109/1 1342 s, WS109/2 944 s
+[run_gates] 16/23 jobs done · running WS109/1 1372 s, WS109/2 974 s
+[run_gates] 16/23 jobs done · running WS109/1 1402 s, WS109/2 1004 s
+[run_gates] 16/23 jobs done · running WS109/1 1432 s, WS109/2 1034 s
+[run_gates] 16/23 jobs done · running WS109/1 1462 s, WS109/2 1064 s
+[run_gates] 16/23 jobs done · running WS109/1 1492 s, WS109/2 1094 s
+[run_gates] 16/23 jobs done · running WS109/1 1522 s, WS109/2 1124 s
+[run_gates] 16/23 jobs done · running WS109/1 1552 s, WS109/2 1154 s
+[run_gates] 16/23 jobs done · running WS109/1 1582 s, WS109/2 1184 s
+[run_gates] 16/23 jobs done · running WS109/1 1612 s, WS109/2 1214 s
+[run_gates] 16/23 jobs done · running WS109/1 1642 s, WS109/2 1244 s
+[run_gates] 16/23 jobs done · running WS109/1 1672 s, WS109/2 1274 s
+[run_gates] 16/23 jobs done · running WS109/1 1702 s, WS109/2 1304 s
+[run_gates] 16/23 jobs done · running WS109/1 1732 s, WS109/2 1334 s
+[run_gates] 17/23 jobs done · running WS109/1 1762 s, WS109/3 15 s
+[run_gates] 18/23 jobs done · running WS109/3 45 s, GLIDE/0 1 s
+[run_gates] 18/23 jobs done · running WS109/3 75 s, GLIDE/0 31 s
+[run_gates] 18/23 jobs done · running WS109/3 105 s, GLIDE/0 61 s
+[run_gates] 18/23 jobs done · running WS109/3 135 s, GLIDE/0 91 s
+[run_gates] 18/23 jobs done · running WS109/3 165 s, GLIDE/0 121 s
+[run_gates] 18/23 jobs done · running WS109/3 195 s, GLIDE/0 151 s
+[run_gates] 18/23 jobs done · running WS109/3 226 s, GLIDE/0 181 s
+[run_gates] 18/23 jobs done · running WS109/3 256 s, GLIDE/0 211 s
+[run_gates] 18/23 jobs done · running WS109/3 286 s, GLIDE/0 241 s
+[run_gates] 18/23 jobs done · running WS109/3 316 s, GLIDE/0 271 s
+[run_gates] 19/23 jobs done · running WS109/3 346 s, GLIDE/1 9 s
+[run_gates] 19/23 jobs done · running WS109/3 376 s, GLIDE/1 39 s
+[run_gates] 19/23 jobs done · running WS109/3 406 s, GLIDE/1 69 s
+[run_gates] 19/23 jobs done · running WS109/3 436 s, GLIDE/1 99 s
+[run_gates] 19/23 jobs done · running WS109/3 466 s, GLIDE/1 129 s
+[run_gates] 19/23 jobs done · running WS109/3 496 s, GLIDE/1 159 s
+[run_gates] 19/23 jobs done · running WS109/3 526 s, GLIDE/1 189 s
+[run_gates] 19/23 jobs done · running WS109/3 556 s, GLIDE/1 219 s
+[run_gates] 19/23 jobs done · running WS109/3 586 s, GLIDE/1 249 s
+[run_gates] 19/23 jobs done · running WS109/3 616 s, GLIDE/1 279 s
+[run_gates] 19/23 jobs done · running WS109/3 646 s, GLIDE/1 309 s
+[run_gates] 19/23 jobs done · running WS109/3 676 s, GLIDE/1 339 s
+[run_gates] 19/23 jobs done · running WS109/3 706 s, GLIDE/1 369 s
+[run_gates] 19/23 jobs done · running WS109/3 736 s, GLIDE/1 399 s
+[run_gates] 19/23 jobs done · running WS109/3 766 s, GLIDE/1 429 s
+[run_gates] 19/23 jobs done · running WS109/3 796 s, GLIDE/1 459 s
+[run_gates] 19/23 jobs done · running WS109/3 826 s, GLIDE/1 489 s
+[run_gates] 19/23 jobs done · running WS109/3 856 s, GLIDE/1 519 s
+[run_gates] 20/23 jobs done · running WS109/3 886 s, GLIDE/2 25 s
+[run_gates] 21/23 jobs done · running GLIDE/2 55 s, GLIDE/3 25 s
+[run_gates] 21/23 jobs done · running GLIDE/2 85 s, GLIDE/3 55 s
+[run_gates] 21/23 jobs done · running GLIDE/2 115 s, GLIDE/3 85 s
+[run_gates] 21/23 jobs done · running GLIDE/2 145 s, GLIDE/3 116 s
+[run_gates] 21/23 jobs done · running GLIDE/2 175 s, GLIDE/3 146 s
+[run_gates] 21/23 jobs done · running GLIDE/2 205 s, GLIDE/3 176 s
+[run_gates] 21/23 jobs done · running GLIDE/2 235 s, GLIDE/3 206 s
+[run_gates] 21/23 jobs done · running GLIDE/2 265 s, GLIDE/3 236 s
+[run_gates] 21/23 jobs done · running GLIDE/2 295 s, GLIDE/3 266 s
+[run_gates] 21/23 jobs done · running GLIDE/2 325 s, GLIDE/3 296 s
+[run_gates] 21/23 jobs done · running GLIDE/2 355 s, GLIDE/3 326 s
+[run_gates] 22/23 jobs done · running GLIDE/3 356 s
+[run_gates] 22/23 jobs done · running GLIDE/3 386 s
+[run_gates] 22/23 jobs done · running GLIDE/3 416 s
+[run_gates] 22/23 jobs done · running GLIDE/3 446 s
+[run_gates] 22/23 jobs done · running GLIDE/3 476 s
+[run_gates] 22/23 jobs done · running GLIDE/3 506 s
+[run_gates] 22/23 jobs done · running GLIDE/3 536 s
+[run_gates] 22/23 jobs done · running GLIDE/3 566 s
+=== GLIDE ===
+--- shard 0/4 (292.5 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 198 m, base 124 m, final 91 m; landed on the runway 874 m in (361 past the aim), 1.6 m off the centreline, sink 0.23 m/s, 1039 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 82 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (524.2 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 15.5: burn 356 m, downwind 122 m, base 73 m, final 55 m; landed on the runway 919 m in (405 past the aim), 0.4 m off the centreline, sink 0.37 m/s, 1297 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 147 m; landed on the runway 106 m in (87 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (379.9 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 65 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (595.9 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 720 m in (348 past the aim), 1.7 m off the centreline, sink 0.57 m/s, 610 m left (completed)
+ok   ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 23.4: burn 338 m, downwind 154 m, base 92 m, final 75 m; landed on the runway 982 m in (468 past the aim), 8.7 m off the centreline, sink 0.36 m/s, 112 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+GATE GLIDE: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== UNIFY ===
+--- shard 0/4 (1791.8 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (650.5 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (404.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.28, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (445.1 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.71, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.32 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== TOW ===
+--- shard 0/3 (767.4 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 9.594 ms without the line, 18.637 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (739.0 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 878 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (874.7 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 909 m in (395 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1307 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== WS109 ===
+--- shard 0/4 (740.9 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (307 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (118 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (316 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (11.5s rejected-takeoff: nose-over: 13 deg nose-down on the wheels at V=18.3 — the thrust line is pushing the nose into the ground (a high pu) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (43.8 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (1791.5 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (397 s)
+  .. jodel:w4:expert: completed, 0 GA (670 s)
+  .. jodel:w4:student: completed, 0 GA (725 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.8 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":94}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (1348.8 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (360 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (503 s)
+  .. jodel:tw_ski:student: completed, 0 GA (486 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":48}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (890.7 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (195 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (696 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798026550796.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ok c172:HOME:calm              completed 361.2 s · sink 1.14 · 1.09 Vs · aim 35 · swing 2
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ok c172:HOME:x2                completed 359 s · sink 1.18 · 1.08 Vs · aim 27 · swing 3.1
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.49 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+  ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.9 · 1.12 Vs · aim 20 · swing 2.3
+  ok c172:HOME:calm:rh           completed 361.6 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.78 · 1.14 Vs · aim 13 · swing 1
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 33 · swing 2.2
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+  c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s   1.14 m/s       1.09       35 m      0.6 m      2 deg          0 361.2
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.18 m/s       1.08       27 m      0.5 m    3.1 deg          1   359
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s   1.49 m/s       1.14       10 m        0 m    3.1 deg          0   293
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s   1.14 m/s       1.09       36 m      0.1 m    2.3 deg          0 361.6
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s    0.9 m/s       1.12       20 m      0.3 m    2.3 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.78 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.78
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       33 m      0.2 m    2.2 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+
+18 cells: 10 good, 4 warn, 4 bad
+wall 1000 s
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 4 warn
+GATE PILOTMATRIX: FAIL (6 regressed)
+(exit code 1)
+
+──────── summary ────────
+STOL      PASS   722.3 s
+PILOT     PASS   421.6 s  [3 shards]
+TAKEOFF   FAIL   843.1 s
+GLIDE     PASS   595.9 s  [4 shards]
+UNIFY     FAIL  1791.8 s  [4 shards]
+ULTRALIGHT PASS  1367.6 s
+WATERTANK PASS    82.9 s
+TOW       FAIL   874.7 s  [3 shards]
+WS109     PASS  1791.5 s  [4 shards]
+PILOTMATRIX FAIL  1000.3 s
+total           9491.7 s
+wall            9308.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
