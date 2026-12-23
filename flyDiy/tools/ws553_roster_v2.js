@@ -68,7 +68,7 @@ function lost(file, v2) {
   if (err || !n || !last) return { err: err || 'no layout' };
   const L = last.layout;
   return { lost: [...new Set((L.overflow || []).concat(L.extraOverflow || [], L.swLost || []))].sort(),
-           v2: !!L.v2, dials: (L.dials || []).length, switches: (L.switches || []).length, screens: (L.screens || []).length };
+           v2: !!L.v2, fb: !!L.v2fallback, dials: (L.dials || []).length, switches: (L.switches || []).length, screens: (L.screens || []).length };
 }
 
 const cards = [];
@@ -80,11 +80,11 @@ for (const id of OFF) {
   const a = lost(p.file, false), b = lost(p.file, true);
   const rec = { n: id, name: p.name, file: p.file, stored: (stored || []).slice().sort() };
   if (a.err || b.err) Object.assign(rec, { eligible: false, err: a.err || b.err });
-  else Object.assign(rec, { v1: a, v2: b, eligible: b.v2 && JSON.stringify(a.lost) === JSON.stringify(b.lost) });
+  else Object.assign(rec, { v1: a, v2: b, eligible: (b.v2 || b.fb) && JSON.stringify(a.lost) === JSON.stringify(b.lost) });
   rec.ms = Date.now() - t0;
   cards.push(rec);
   console.log((rec.eligible ? 'MOVE ' : 'KEEP ') + '#' + id + ' ' + p.name + ' | v1 lost [' + (a.lost || []).join(',') + '] v2 lost [' + (b.lost || []).join(',') +
-    '] stored [' + rec.stored.join(',') + ']' + (rec.err ? ' ERR ' + rec.err : '') + ' ' + rec.ms + ' ms');
+    '] stored [' + rec.stored.join(',') + ']' + (b.fb ? ' (v1 stands in: v2fallback)' : '') + (rec.err ? ' ERR ' + rec.err : '') + ' ' + rec.ms + ' ms');
 }
 fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
 fs.writeFileSync(outFile, JSON.stringify({ what: 'ws553-roster-v2', cards }, null, 1));

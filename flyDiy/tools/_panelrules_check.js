@@ -14,8 +14,8 @@
 // What is protected, and how each failure would read if nothing said so:
 //   1. ORDER: the v2 layout loses no screen and no control the v1 layout of the same card placed (a screen 1000, a
 //      control 100, a dial 10: the user's priority), and no control at all on these cards
-//   2. SIDES (a side-by-side cabin): the flight group's middle is on the pilot's side of the panel, the engine group's on
-//      the passenger's; a glass pair's PFD nearer the pilot's line than its MFD; a navigator on the passenger's side
+//   2. SIDES (a side-by-side cabin): the flight group's middle is on the pilot's side of the panel (on a glass panel the
+//      PFD is the flight group: the dials are its standbys, wherever they fit), the engine group's on the passenger's; a glass pair's PFD nearer the pilot's line than its MFD; a navigator on the passenger's side
 //   3. CONTROLS LOW: the switches sit lower than the dials, on average, and every switch in the plate's lower half
 //      unless the plate is a single short band (under 0.16 m)
 //   4. FLAPS IN REACH: the flap switch within V2.reach of the pilot's line, never past the middle of a two-seat panel
@@ -25,6 +25,7 @@
 //   6. CLUSTERS (a board wider than V2.wide with a seat beside the pilot): the flight group inside the pilot's cluster,
 //      the engine group inside the passenger's, each cluster at most V2.cluster wide
 //   7. DETERMINISM: the same card laid out twice is the same layout, to the bit
+//   0. A v2 layout that would leave off more than v1 stands down to v1's (v2fallback): judged by row 1 and 5 only
 //   8. THE KEY: layoutV survives the clamp only at 2; a card without it lays out through v1 (the dispatch is the only
 //      door - GATE PANEL / GPSFACE / DASH hold v1's bytes)
 // ~1 min (five cards and a variant, each built headless twice).
@@ -86,7 +87,8 @@ function judge(name, v1, v2, G) {
   const bad = (ok, what) => { if (!ok) out.push(name + ': ' + what); };
   const L = v2.L, o = v2.o, PG = W.PANEL_GEN, V = PG.V2;
   const info = L.v2 || {};
-  bad(!!L.v2, 'the layout is a v2 one (o.layoutV reached the dispatch)');
+  bad(!!L.v2 || !!L.v2fallback, 'the layout is a v2 one, or v1\'s standing in (o.layoutV reached the dispatch)');
+  if (L.v2fallback) G.notes.push(name + ': v2 left more off than v1 - v1\'s layout stands (v2fallback)');
   // 1. ORDER
   const lostOf = Lx => new Set((Lx.overflow || []).concat(Lx.extraOverflow || [], Lx.swLost || []));
   const l1 = lostOf(v1.L), l2 = lostOf(L);
@@ -100,13 +102,18 @@ function judge(name, v1, v2, G) {
   const dLost = [...l2].filter(k => !l1.has(k) && !/^breaker:/.test(k) && k !== 'gear' && !sw1.has(k));
   if (dLost.length) G.notes.push(name + ': v2 has no room for ' + dLost.join(',') + ' (v1 placed it)');
   bad(dLost.filter(k => k === 'gps' || k === 'gps2').length === 0, 'no GPS screen lost');
-  // 2. SIDES
+  // 2. SIDES (not on a fallback: that is v1's layout, judged by rows 1 and 5)
+  const fb = !!L.v2fallback;
   const dials = (L.dials || []).filter(d => !d.coaming);
   const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
   const sP = info.xP > 1e-9 ? 1 : info.xP < -1e-9 ? -1 : 1;
   const tD = dials.filter(d => T_SET.has(d.k)), eD = dials.filter(d => ENG_SET.has(d.k));
-  if (info.twoSeat) {
-    if (tD.length) bad(sP * mean(tD.map(d => d.cx)) > 0, 'the flight group on the pilot\'s side (mean x ' + mean(tD.map(d => d.cx)).toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
+  const pfd0 = (L.screens || []).find(q => q.k === 'gps' && !q.coaming && !q.side);
+  const asked0 = (o.screens || []).find(S => S.k === 'gps');
+  const glassPfd = !!(pfd0 && asked0 && asked0.kind && asked0.kind !== 'panel' && asked0.kind !== 'portable' && (asked0.line || 'pilot') === 'pilot');
+  if (fb) { /* v1's */ } else if (info.twoSeat) {
+    if (glassPfd) bad(sP * pfd0.cx > 0, 'the PFD on the pilot\'s side (x ' + pfd0.cx.toFixed(3) + ')');
+    else if (tD.length) bad(sP * mean(tD.map(d => d.cx)) > 0, 'the flight group on the pilot\'s side (mean x ' + mean(tD.map(d => d.cx)).toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
     if (eD.length) bad(sP * mean(eD.map(d => d.cx)) < 0.02, 'the engine group on the passenger\'s side (mean x ' + mean(eD.map(d => d.cx)).toFixed(3) + ')');
     const pfd = (L.screens || []).find(q => q.k === 'gps'), mfd = (L.screens || []).find(q => q.k === 'gps2');
     if (pfd && mfd) bad(Math.abs(pfd.cx - info.xP) <= Math.abs(mfd.cx - info.xP) + 1e-9, 'the PFD nearer the pilot\'s line than the MFD');
@@ -116,12 +123,12 @@ function judge(name, v1, v2, G) {
   } else if (tD.length) bad(Math.abs(mean(tD.map(d => d.cx)) - info.xP) < 0.12, 'the flight group in front of the pilot');
   // 3. CONTROLS LOW
   const sws = L.switches || [];
-  if (sws.length && dials.length)
+  if (!fb && sws.length && dials.length)
     bad(mean(sws.map(s => s.y)) < mean(dials.map(d => d.cy)), 'the switches lower than the dials on average');
-  if (L.yTop - L.yBot >= 0.16) for (const s of sws) bad(s.y <= (L.yTop + L.yBot) / 2 + 1e-9, 'the control ' + s.k + ' in the plate\'s lower half');
+  if (!fb && L.yTop - L.yBot >= 0.16) for (const s of sws) bad(s.y <= (L.yTop + L.yBot) / 2 + 1e-9, 'the control ' + s.k + ' in the plate\'s lower half');
   // 4. FLAPS IN REACH
   const fl = sws.find(s => s.kind === 'flap');
-  if (o.flapSwitch) {
+  if (o.flapSwitch && !fb) {
     bad(!!fl, 'the flap switch placed');
     if (fl) {
       bad(Math.abs(fl.x - info.xP) <= V.reach + 1e-9, 'the flap switch within ' + V.reach + ' m of the pilot (' + Math.abs(fl.x - info.xP).toFixed(3) + ')');
@@ -133,7 +140,7 @@ function judge(name, v1, v2, G) {
   bad(fitOf(v2.R0) === fitOf(v1.R0), 'the v2 layout fits what v1 fits (layout only: the list, the electrics, the radios)');
   bad((v2.R0.items || []).includes('compass') === (L.dials || []).some(d => d.k === 'compass'), 'the compass drawn exactly when fitted');
   // 6. CLUSTERS
-  if (info.wide) {
+  if (info.wide && !fb) {
     const zP = info.zone.pilot, zC = info.zone.copilot;
     bad(zP[1] - zP[0] <= V.cluster + 1e-9 && zC[1] - zC[0] <= V.cluster + 1e-9, 'each cluster at most ' + V.cluster + ' m');
     for (const d of tD) bad(d.cx - d.r >= zP[0] - 1e-6 && d.cx + d.r <= zP[1] + 1e-6, 'the ' + d.k + ' inside the pilot\'s cluster');
