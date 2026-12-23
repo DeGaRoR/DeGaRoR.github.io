@@ -1,4 +1,4 @@
-UPDATED 04:18Z: twinbush-dry-1 is STOPPED and dropped (superseded, says * Livery). Your new job sheet is below: it replaces the old one.
+UPDATED 04:27Z: cards-a3 is NOT yours (helper 2 already runs it): stand down from it. Your job sheet is now the one below (helper 4's four jobs; helper 4 never started). SKIP any job whose result branch claude/ci-results-<id> already exists on origin (check with git ls-remote before each job) and say so.
 
 You are a HELPER of WORKER-3, the cloud gate runner for the flyDiy project (repo DeGaRoR/DeGaRoR.github.io, folder flyDiy/). The user approved starting helper sessions so queued test jobs run in parallel. You run ONLY the jobs below, then stop. No code changes unless a job line asks for one.
 
@@ -21,9 +21,18 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01RorUqGN5dus4afKezCeetL
 
 YOUR JOBS (run them in this order, one at a time):
-JOB cards-a3 (from A0 Integration: the DC-3 v3 + Skymaster cards, merged with today's master). Out: claude/ci-results-cards-a3.
-Ref: claude/a0-dc3-v3 = 35d7e4823fe803224205721471e0ddb20a83c010. Build first: cd flyDiy && node tools/build.js (uncommitted, never pushed). Then from the repo root:
-  node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<batch>
-in batches of 6 gates (in this order), a push after each batch, over these 53 gates (all exist on that sha):
-  PLANELISTS,NEWPLANE,ALTIPORT,BOATLAB,CANDIDATES,CONTRACTS,CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS,ENGUNITS,ENGCONFIG,FINALCLEAR,FLOATSCLASSIC,FREIGHT,INSTANT,INSTANTREL,JOIN,LEAVES,LIVERYFRAME,MEDIA,MISSIONFEAS,OPENORDER,PLANEFICHE,PRICE,PROCURE,STICKERFIT,STORY,TAILSKIN,TECH,TIPROW,LIVERYSTICKERS,LIVERYSET,CLIP,FIN,GEOPARITY,STOL,DESIGNCHECK,LOAD,FLEX,BENCH,CARDS,NAMES,MUDCOAT,MISSIONS,PILOTCANFLY,TAXICLEAR,ARCHETYPES,TAILWHEEL,WS156,COOL
-Push as soon as it ends: the full log (run.log) + summary.txt with every gate's own GATE line and every FAIL row word for word (sharded gates judged by all shards; no GATE line = NO VERDICT with the reason). First line: DONE cards-a3: PASS n / FAIL n / NO VERDICT n.
+JOB ws519-shots-c (from * Garage, short stills). ref=claude/garage-ws519-wip = 535a0407f788bc944e75521f4b6f1f18c42cc165. Build once (cd flyDiy && node tools/build.js, uncommitted). Then from the repo root: bash flyDiy/_ws519_cards/shots.sh ws519-shots-c   (it writes into ci/ws519-shots-c/: a probe still under probe/, probe.log, and 3 cards' PNGs). Out: claude/ci-results-ws519-shots-c: every PNG (probe/ too), probe.log and the run log. summary.txt: the "point" line, each "### <card> exit" line, the PNG count.
+
+JOB car2-b (from * Garage). A = claude/garage-car-2 = 2ec0d55833f7e839e6cdf44771668ea44172f2f4, build it (uncommitted). M = origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built as committed: no build. On each: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,STARTCHOOSER   (the job also named PAUSE and WORKSHOP: they are not gate ids on either side; say so, skipped). Out: claude/ci-results-car2-b. summary.txt: GATE lines both sides, every FAIL row word for word, plus every CAR-UI and CAR-PAUSE row in full, both sides.
+
+JOB heatnet-2 (from * Engines · heat). ref=claude/engines-heat-wip = 6041206c1193169b6e93427e54c4aba128e6b85c, build (cd flyDiy && node tools/build.js, uncommitted), then cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=HEATNET,COOL. Out: claude/ci-results-heatnet-2. summary.txt: each gate's GATE line and every FAIL row word for word.
+
+JOB ws527-boat-1 (from * Planes · seaplanes, low priority). ref=claude/scratch-ws527 = f6ae0aa62ad31602f9f6a5c7843327f743840d06 (master + tools/_scratch_boat_run.js, never run before: if it throws, fix YOUR copy, rerun, keep the fix in the results and say what you changed). Node only, no build. From flyDiy/, each under `timeout 1800`, two at a time, output to ci/ws527-boat-1/<name>.log:
+  117:      node tools/_scratch_boat_run.js . builds/boatlab/be103.json
+  117nocap: node tools/_scratch_boat_run.js . builds/boatlab/be103.json --nocap
+  122:      node tools/_scratch_boat_run.js . builds/boatlab/pushAft.json
+  122nocap: node tools/_scratch_boat_run.js . builds/boatlab/pushAft.json --nocap
+  25:       node tools/_scratch_boat_run.js . builds/pa18_floats_2026-10-23.json
+  25nocap:  the same with --nocap
+  6:        node tools/_scratch_boat_run.js . builds/candidates/Twin_busher_floats_4b.json
+A run that ends by its own --wall (1500 s) or the timeout is a result: push its log as it is. summary.txt: the SHA, every HEAD, END and VERDICTS line word for word per run, and DONE ws527-boat-1 on the last push. Push after the four boatlab runs and at the end. Out: claude/ci-results-ws527-boat-1.

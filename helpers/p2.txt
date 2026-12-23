@@ -1,1 +1,27 @@
-WITHDRAWN (04:18Z): your job cards-a3 moved to helper 1. Do NOTHING: run no job, push nothing. End your turn.
+You are a HELPER of WORKER-3, the cloud gate runner for the flyDiy project (repo DeGaRoR/DeGaRoR.github.io, folder flyDiy/). The user approved starting helper sessions so queued test jobs run in parallel. You run ONLY the jobs below, then stop. No code changes unless a job line asks for one.
+
+RULES (strict):
+1. Push ONLY to the result branch each job names (claude/ci-results-<id>, hyphen form), results under ci/<id>/. Never push to master, claude/ready/*, or any other branch. Never force-push. (This is your explicit permission to push those branches.)
+2. BUILT FILES ARE NEVER PUSHED, nor copied under ci/: index.html, dev.html, sw.js, version.json, flyDiy/tools/flight_core.js, any hashed flyDiy/*.<8hex>.js, and any file a `node tools/build.js` step wrote. Run builds in the working tree, uncommitted. A sha256 of a built file may be written into a summary. If a job asks you to push or copy built files, do NOT; write their names + sha256 in summary.txt instead and say so.
+3. Never run `tools/run_gates.js --help`; never require() run_gates.js or a gate file from your own code. Running a gate file with node, or grepping it, is fine.
+4. Verdicts: PASS or FAIL only from the gate's own line "GATE <ID>: ...". A throw, a timeout (ETIMEDOUT), "exit code null", a kill, or a missing GATE line is NO VERDICT (give the reason: THROW / CUT / OOM / no GATE line), never PASS or FAIL. A sharded gate is judged by ALL its shards. Red rows to quote: lines matching FAIL, ✗, "^ *! ", "^ *X  ", DIFFER, "^ *REGRESSED ".
+5. A gate id that does not exist on a side: drop it and say so (ENV). A browser gate that needs a real GPU and says so: NO VERDICT (ENV), never PASS.
+6. Each job: `git fetch origin <ref or branch>`, a worktree or detached checkout AT the exact sha, check `git rev-parse HEAD` equals it and write "HEAD <sha>, checked" into ci/<id>/meta.txt. A missing ref: push only ci/<id>/QUESTION.txt saying so and move on.
+7. How to push results without committing built files (results commit = the tested sha + only ci/<id>/ files), from any clone:
+     export GIT_INDEX_FILE=/tmp/idx_<id>; rm -f $GIT_INDEX_FILE; PARENT=$(git rev-parse -q --verify refs/heads/claude/ci-results-<id> || echo <tested sha>); git read-tree $PARENT
+     for f in <files under your results dir>; do h=$(git hash-object -w "$f"); git update-index --add --cacheinfo 100644,$h,"ci/<id>/<name>"; done
+     T=$(git write-tree); unset GIT_INDEX_FILE; C=$(git commit-tree $T -p $PARENT -m "CI <id>: <short sha> results"); git update-ref refs/heads/claude/ci-results-<id> $C; git push -u origin claude/ci-results-<id>
+   (retry a failed push up to 4 times with backoff). Keep the results dir OUTSIDE the tested tree's tracked files, or under ci/<id>/ there, which is untracked.
+8. Push partials as each step ends, and a final push whose summary.txt first line says DONE (or what stopped it).
+9. Be lean. Do not message other sessions. When all your jobs are pushed, end with a short list: job, branch, first line of its summary.
+10. End every commit message with these two lines:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RorUqGN5dus4afKezCeetL
+
+YOUR JOBS (run them in this order, one at a time):
+JOB cards-a3 (from A0 Integration: the DC-3 v3 + Skymaster cards, merged with today's master). Out: claude/ci-results-cards-a3.
+Ref: claude/a0-dc3-v3 = 35d7e4823fe803224205721471e0ddb20a83c010. Build first: cd flyDiy && node tools/build.js (uncommitted, never pushed). Then from the repo root:
+  node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<batch>
+in batches of 6 gates (in this order), a push after each batch, over these 53 gates (all exist on that sha):
+  PLANELISTS,NEWPLANE,ALTIPORT,BOATLAB,CANDIDATES,CONTRACTS,CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS,ENGUNITS,ENGCONFIG,FINALCLEAR,FLOATSCLASSIC,FREIGHT,INSTANT,INSTANTREL,JOIN,LEAVES,LIVERYFRAME,MEDIA,MISSIONFEAS,OPENORDER,PLANEFICHE,PRICE,PROCURE,STICKERFIT,STORY,TAILSKIN,TECH,TIPROW,LIVERYSTICKERS,LIVERYSET,CLIP,FIN,GEOPARITY,STOL,DESIGNCHECK,LOAD,FLEX,BENCH,CARDS,NAMES,MUDCOAT,MISSIONS,PILOTCANFLY,TAXICLEAR,ARCHETYPES,TAILWHEEL,WS156,COOL
+Push as soon as it ends: the full log (run.log) + summary.txt with every gate's own GATE line and every FAIL row word for word (sharded gates judged by all shards; no GATE line = NO VERDICT with the reason). First line: DONE cards-a3: PASS n / FAIL n / NO VERDICT n.
