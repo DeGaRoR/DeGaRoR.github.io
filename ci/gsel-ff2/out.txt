@@ -1,0 +1,11 @@
+FAIL firefox: could not launch (browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox)
+ok   chromium: a click opens the game's list - headers ["Airfields","Town & shops","Harbour & water","Utilities","Landmarks"], 12 rows, 1 greyed, its panel rgb(32, 29, 26)
+ok   chromium: a click on a row picks it (Ferry dock, change x1) and shuts the list
+FAIL chromium: a greyed row is not picked (still Ferry dock, the list open)
+ok   chromium: Escape shuts it
+ok   chromium: Enter opens, Down x2 marks Lighthouse, Enter picks it (Lighthouse)
+ok   chromium: a letter jumps (j -> Jolene AFB 13/31)
+ok   chromium: a data-native select keeps the browser's list
+ok   chromium: no page error
+GSEL SHOT: FAIL (stills in /workspace/wt/ci/gsel-ff2)
+exit 1

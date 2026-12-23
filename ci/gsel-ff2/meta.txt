@@ -1,0 +1,7 @@
+job: gsel-ff2 (WORKER-2, from * Garage, asked by A0 Integration)
+ref: cda789f7242d0aa5263c381b9b7f0476111831f7 (claude/garage-car-4) in /workspace/wt, detached, clean; no build
+cmd (repo root, capped at 15 min outside): mkdir -p ci/gsel-ff2 && node flyDiy/tools/gsel_shot.js ci/gsel-ff2 > ci/gsel-ff2/out.txt 2>&1; echo "exit $?" >> ci/gsel-ff2/out.txt
+start: 2026-12-23T01:36:00Z
+HEAD cda789f7242d0aa5263c381b9b7f0476111831f7, checked
+end: 2026-12-23T01:36:02Z; shell exit 0; files: chromium.png meta.txt out.txt 
+tree after: ?? ci/;
