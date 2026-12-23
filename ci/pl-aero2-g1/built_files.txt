@@ -1,0 +1,11 @@
+build "build":"a6d501fdb4be" made from 253f10022 by node flyDiy/tools/build.js (NOT committed, NOT pushed to claude/perf-aerostep-2: see summary.txt)
+  sha256 c9ee98720d2ff900a8fbccbf60ce5cb12e9f705542ac70ce89cc1e57a98c7078  flyDiy/index.html
+  sha256 d6237ad701dbe6d07b6c6f3dbb1d6f4abfd4a62dace8a52c7e7a87f7b3b41e3c  flyDiy/dev.html
+  sha256 21bc103dcbc00e7afa68191ee75335b1e557fe3f20c92c0679b44b63c2d59063  flyDiy/sw.js
+  sha256 fb8c41f9ab95e05ebcd352ec3e3c624be5515eef5bf08a2c71103639d9e06fa6  flyDiy/version.json
+  sha256 c5856c52f16b5820f85cfd7d4aacfe978a0273d3a0092bbdcb8d187935ac87c7  flyDiy/tools/flight_core.js
+  git status:  M flyDiy/dev.html
+  git status:  M flyDiy/index.html
+  git status:  M flyDiy/sw.js
+  git status:  M flyDiy/tools/flight_core.js
+  git status:  M flyDiy/version.json

@@ -1,0 +1,41 @@
+pl-aero2-g1 (Perf Lead): on 253f10022 (claude/perf-aerostep-2), built by node tools/build.js (not committed), from flyDiy/ the 19 gates --no-build --jobs=2 --verbose; in progress.
+
+build "build":"a6d501fdb4be" made from 253f10022 by node flyDiy/tools/build.js (NOT committed, NOT pushed to claude/perf-aerostep-2: see summary.txt)
+  sha256 c9ee98720d2ff900a8fbccbf60ce5cb12e9f705542ac70ce89cc1e57a98c7078  flyDiy/index.html
+  sha256 d6237ad701dbe6d07b6c6f3dbb1d6f4abfd4a62dace8a52c7e7a87f7b3b41e3c  flyDiy/dev.html
+  sha256 21bc103dcbc00e7afa68191ee75335b1e557fe3f20c92c0679b44b63c2d59063  flyDiy/sw.js
+  sha256 fb8c41f9ab95e05ebcd352ec3e3c624be5515eef5bf08a2c71103639d9e06fa6  flyDiy/version.json
+  sha256 c5856c52f16b5820f85cfd7d4aacfe978a0273d3a0092bbdcb8d187935ac87c7  flyDiy/tools/flight_core.js
+  git status:  M flyDiy/dev.html
+  git status:  M flyDiy/index.html
+  git status:  M flyDiy/sw.js
+  git status:  M flyDiy/tools/flight_core.js
+  git status:  M flyDiy/version.json
+
+HEADCHECK git rev-parse HEAD = 253f10022993d76c203d576a1d2ebfb386d61624 = the job's ref 253f10022993d76c203d576a1d2ebfb386d61624
+MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23T17:16:51Z)
+LINE 01 exit 0 | built, not committed
+LINE 02/2 start 17:16:54, from flyDiy/ (cd flyDiy && ...), on the build made above (node tools/build.js, not committed): node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,AUDIO,ATMOS,SUBSTEP,FLIGHTREC,RECDIVERGE,SIMDIVERGE,SIMWORKER,TAKEOFF,PILOT,PILOTCANFLY,STOL,STRESS,GLIDE,FLIGHTSCRIPT,TAILWHEEL,DMGDETERMINISM,PHONETRIP
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  BUILD            RUNNING    (line 02)
+  COMMITHYGIENE    RUNNING    (line 02)
+  AUDIO            RUNNING    (line 02)
+  ATMOS            RUNNING    (line 02)
+  SUBSTEP          RUNNING    (line 02)
+  FLIGHTREC        RUNNING    (line 02)
+  RECDIVERGE       RUNNING    (line 02)
+  SIMDIVERGE       RUNNING    (line 02)
+  SIMWORKER        RUNNING    (line 02)
+  TAKEOFF          RUNNING    (line 02)
+  PILOT            RUNNING    (line 02)
+  PILOTCANFLY      RUNNING    (line 02)
+  STOL             RUNNING    (line 02)
+  STRESS           RUNNING    (line 02)
+  GLIDE            RUNNING    (line 02)
+  FLIGHTSCRIPT     RUNNING    (line 02)
+  TAILWHEEL        RUNNING    (line 02)
+  DMGDETERMINISM   RUNNING    (line 02)
+  PHONETRIP        RUNNING    (line 02)
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
