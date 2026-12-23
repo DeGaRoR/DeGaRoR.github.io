@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T20:52:36Z (UTC)
+- updated: 2026-12-23T20:52:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: none
-- last progress: 2026-12-23T20:52:36Z ws563-c finished
+- running: size-a (* Garage (WS-585); ref 76d63970e)
+- last progress: 2026-12-23T20:52:45Z size-a: started
 
 ## Queue (in order)
 
