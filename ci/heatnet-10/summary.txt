@@ -1,4 +1,4 @@
-COUNTS 44 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 399 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 48 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 395 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -88,10 +88,14 @@ ATMO             line8  PASS
     GATE ATMO: PASS
 FMIST            line8  PASS
     GATE FMIST: PASS
-CLOUD            line8  PENDING (line running)
-CLOUDGHOST       line8  PENDING (line running)
-FARSLOTS         line8  PENDING (line running)
-RAIN             line8  PENDING (line running)
+CLOUD            line8  PASS
+    GATE CLOUD: PASS
+CLOUDGHOST       line8  PASS
+    GATE CLOUDGHOST: PASS
+FARSLOTS         line8  PASS
+    GATE FARSLOTS: PASS
+RAIN             line8  PASS
+    GATE RAIN: PASS
 SWAY             line9  PENDING
 GE               line9  PENDING
 FLAPS            line9  PENDING

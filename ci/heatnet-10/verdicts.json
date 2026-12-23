@@ -444,26 +444,42 @@
  {
   "id": "CLOUD",
   "line": 8,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CLOUD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLOUDGHOST",
   "line": 8,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CLOUDGHOST: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FARSLOTS",
   "line": 8,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FARSLOTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "RAIN",
   "line": 8,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE RAIN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SWAY",
