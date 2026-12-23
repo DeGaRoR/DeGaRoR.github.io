@@ -1,0 +1,1 @@
+STARTED 2026-12-23T17:12:50Z: FRAMECOST at 5 steps (run.txt follows as it grows)

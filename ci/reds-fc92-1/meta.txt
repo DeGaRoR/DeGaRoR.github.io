@@ -1,0 +1,5 @@
+JOB reds-fc92-1 (* A0 REDS): FRAMECOST at hotfixes 92-95 and the step before (58785f053 7da4f5836 6fa1b83f9 b39b4c4ad b46dcb9b7), each built (not committed), --jobs=1, one after another
+ref f53cf9f0b773cd572d94eaa777f85394d7ab4c38; rev-parse f53cf9f0b773cd572d94eaa777f85394d7ab4c38
+origin/master fetched at job start (2026-12-23T17:12:50Z): 099066c8f57582858efb8130f9151e255a528e32
+nproc 4; node v22.23.5; mem 15 GiB, no swap; ran BESIDE stone-master-1's core run (master dfbb58b97, --jobs=2) on WORKER-4 at nice 10 (FRAMECOST counts on a virtual clock), started with MemAvailable >= 6 GB
+cmd (as sent): cp ci/reds-fc92/run.sh /tmp/fc92.sh && OUT=ci/reds-fc92-1 bash /tmp/fc92.sh   (run in the worktree /workspace/wt-reds-fc92-1, detached at the ref; the script checks out each step in that worktree)
