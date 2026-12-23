@@ -1,0 +1,9 @@
+HEADCHECK git rev-parse HEAD = 31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 = the job's ref 31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:12:43Z)
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5228.3 KB), index.html (21240.5 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7af3f06e53cd (496 named inputs), 3900 ms
+=== build exit=0
+=== CMD 2026-12-23T01:12:47Z: W=$PWD; O=$W/ci/ws522-proud-b; mkdir -p $O; C='bash flyDiy/_ws522_cards/proud.sh ws522-proud-b'; echo "LINE 01/1 start $(date -u +%T), from the repo root (built once above, not committed): $C"; st=$(date +%s); K0=$(dmesg | grep -c "Killed process"); bash -c "$C" > $O/L01.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(find $O -name '*.png' | wc -l) PNGs, $(cat $O/L01.log $O/probe.log 2>/dev/null | grep -c 'PROBE') PROBE lines, place.log $( [ -f $O/place.log ] && echo yes || echo NO), cub_proud_fit.json $( [ -f $O/cub_proud_fit.json ] && echo yes || echo NO), memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; exit $e
+LINE 01/1 start 01:12:47, from the repo root (built once above, not committed): bash flyDiy/_ws522_cards/proud.sh ws522-proud-b
+LINE 01 exit 0, 571 s | 7 PNGs, 3 PROBE lines, place.log yes, cub_proud_fit.json yes, memory kills 0
+=== CMD exit=0 2026-12-23T01:22:18Z
