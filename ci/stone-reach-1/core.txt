@@ -1334,3 +1334,81 @@ GATE RADIALDIV: FAIL (3)
 [run_gates] 330/510 jobs done · running COVERBLOCKS 797 s, CONTACT 393 s
 [run_gates] 330/510 jobs done · running COVERBLOCKS 827 s, CONTACT 423 s
 [run_gates] 330/510 jobs done · running COVERBLOCKS 857 s, CONTACT 453 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 887 s, CONTACT 483 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 917 s, CONTACT 513 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 947 s, RWYKIT 9 s
+[run_gates] 335/510 jobs done · running COVERBLOCKS 977 s, LAKEBED 6 s
+[run_gates] 344/510 jobs done · running LIVERY 20 s, LIVERYFRAME 17 s
+[run_gates] 351/510 jobs done · running CABINLAMP 15 s, FIT 1 s
+[run_gates] 352/510 jobs done · running CABINLAMP 45 s, FITMANUAL 20 s
+[run_gates] 354/510 jobs done · running CABINLAMP 75 s, HINGE 21 s
+[run_gates] 355/510 jobs done · running HINGE 51 s, CLIP 3 s
+[run_gates] 359/510 jobs done · running CLIP 33 s, KNIFE 10 s
+[run_gates] 364/510 jobs done · running ENGMESH 23 s, JOIN 6 s
+[run_gates] 371/510 jobs done · running FLOATKIT 21 s, HOUSE 7 s
+[run_gates] 372/510 jobs done · running HOUSE 37 s, LODS 16 s
+[run_gates] 377/510 jobs done · running LODS 46 s, DESIGN 5 s
+[run_gates] 385/510 jobs done · running NEWPLANE 19 s, SITE 3 s
+[run_gates] 386/510 jobs done · running NEWPLANE 49 s, PREMISES 21 s
+[run_gates] 388/510 jobs done · running PREMISES 51 s, PARKING 5 s
+[run_gates] 390/510 jobs done · running PREMISES 81 s, SCENERYED 20 s
+[run_gates] 393/510 jobs done · running SCENERYED 50 s, PREMRASTER 12 s
+[run_gates] 396/510 jobs done · running PREMRASTER 42 s, TOWNKIT 16 s
+[run_gates] 397/510 jobs done · running PREMRASTER 72 s, KITHOST 9 s
+[run_gates] 398/510 jobs done · running PREMRASTER 102 s, CITYHOST 5 s
+[run_gates] 399/510 jobs done · running PREMRASTER 132 s, METKIT 7 s
+[run_gates] 399/510 jobs done · running PREMRASTER 162 s, METKIT 37 s
+[run_gates] 401/510 jobs done · running PREMRASTER 192 s, OBSTACLE 14 s
+[run_gates] 401/510 jobs done · running PREMRASTER 222 s, OBSTACLE 44 s
+[run_gates] 401/510 jobs done · running PREMRASTER 252 s, OBSTACLE 74 s
+[run_gates] 401/510 jobs done · running PREMRASTER 282 s, OBSTACLE 104 s
+[run_gates] 402/510 jobs done · running PREMRASTER 312 s, HYDRODYN 11 s
+[run_gates] 402/510 jobs done · running PREMRASTER 342 s, HYDRODYN 41 s
+[run_gates] 405/510 jobs done · running HYDRODYN 71 s, WETFX 11 s
+[run_gates] 406/510 jobs done · running HYDRODYN 101 s, PAVEMENT 7 s
+[run_gates] 406/510 jobs done · running HYDRODYN 131 s, PAVEMENT 37 s
+[run_gates] 410/510 jobs done · running HYDRODYN 161 s, GAMEPREM 21 s
+[run_gates] 420/510 jobs done · running CONTRACTS 26 s, ECON 11 s
+[run_gates] 422/510 jobs done · running PRICE 12 s, WEARTAB 3 s
+[run_gates] 429/510 jobs done · running ENERGY 20 s, TANKMOUNT 19 s
+[run_gates] 430/510 jobs done · running TANKMOUNT 49 s, RPM 5 s
+[run_gates] 432/510 jobs done · running TANKMOUNT 79 s, DASH 17 s
+[run_gates] 432/510 jobs done · running TANKMOUNT 109 s, DASH 47 s
+[run_gates] 432/510 jobs done · running TANKMOUNT 139 s, DASH 77 s
+[run_gates] 434/510 jobs done · running TANKMOUNT 169 s, WORLD 9 s
+[run_gates] 436/510 jobs done · running TANKMOUNT 199 s, BIOME 2 s
+[run_gates] 441/510 jobs done · running TANKMOUNT 229 s, PLANELISTS 0 s
+[run_gates] 454/510 jobs done · running TANKMOUNT 259 s, PLANEFICHE 15 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 289 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 319 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 349 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 379 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 409 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 439 s
+[run_gates] 458/510 jobs done · running DMGGEAR 26 s
+[run_gates] 458/510 jobs done · running DMGGEAR 56 s
+[run_gates] 458/510 jobs done · running DMGGEAR 86 s
+[run_gates] 458/510 jobs done · running DMGGEAR 116 s
+[run_gates] 458/510 jobs done · running DMGGEAR 146 s
+[run_gates] 458/510 jobs done · running DMGGEAR 176 s
+[run_gates] 458/510 jobs done · running DMGGEAR 206 s
+[run_gates] 458/510 jobs done · running DMGGEAR 236 s
+[run_gates] 458/510 jobs done · running DMGGEAR 266 s
+[run_gates] 458/510 jobs done · running DMGGEAR 296 s
+[run_gates] 458/510 jobs done · running DMGGEAR 326 s
+[run_gates] 458/510 jobs done · running DMGGEAR 356 s
+[run_gates] 458/510 jobs done · running DMGGEAR 386 s
+[run_gates] 458/510 jobs done · running DMGGEAR 416 s
+[run_gates] 458/510 jobs done · running DMGGEAR 446 s
+[run_gates] 458/510 jobs done · running DMGGEAR 476 s
+[run_gates] 458/510 jobs done · running DMGGEAR 506 s
+[run_gates] 458/510 jobs done · running DMGGEAR 536 s
+[run_gates] 458/510 jobs done · running DMGGEAR 566 s
+[run_gates] 458/510 jobs done · running DMGGEAR 596 s
+[run_gates] 458/510 jobs done · running DMGGEAR 626 s
+[run_gates] 458/510 jobs done · running DMGGEAR 656 s
+[run_gates] 458/510 jobs done · running DMGGEAR 686 s
+[run_gates] 458/510 jobs done · running DMGGEAR 716 s
+[run_gates] 458/510 jobs done · running DMGGEAR 746 s
+[run_gates] 458/510 jobs done · running DMGGEAR 776 s
+[run_gates] 458/510 jobs done · running DMGGEAR 807 s
