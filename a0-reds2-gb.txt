@@ -1,0 +1,5 @@
+# JOB a0-reds2-gb: GARAGEBUGS alone, both sides (the reds release). It is a NODE gate as run_gates runs it (argv --only=node; plane_shot.js is only in its 'page' block, never run here): no browser. CARD 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2, BUILT: do NOT build), detached; then MASTER 30bc6dbc9c454b9a806e1f44de43fb22984d394e (BUILT), detached. ~1 min each. Out: claude/ci-results-a0-reds2-gb, both GATE lines + every FAIL row by side.
+git fetch -q origin master:refs/remotes/origin/master
+test "$(git rev-parse HEAD)" = "1c9c5bc4399f985fefa7377e210c09844158b615" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS
+# then the same line in a detached worktree at 30bc6dbc9c454b9a806e1f44de43fb22984d394e (HEAD check first)
