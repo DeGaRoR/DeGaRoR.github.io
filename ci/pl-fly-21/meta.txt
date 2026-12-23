@@ -1,0 +1,6 @@
+JOB pl-fly-21 (WORKER-10 helper)
+start 2026-12-23T12:39:53Z HEAD 06d1745841f17e0b359c87a4e4f9cc3ec4529909 nproc 4 node v22.24.0 loadavg 1.65 0.81 0.34
+cmd (from flyDiy/): timeout 3000 node --max-old-space-size=8192 tools/_flytank_check.js --stills ci_out/flytank
+end 2026-12-23T12:53:14Z
+worktree /workspace/wt/pf21, built uncommitted
+files: run.log (full stdout), run.err (stderr), build.log, start.txt, summary.txt, the stills folder

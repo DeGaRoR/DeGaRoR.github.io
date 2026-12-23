@@ -1,0 +1,85 @@
+DONE pl-fly-21: GATE FLYTANK: PASS.
+Built files: never committed or pushed. The tree was built here uncommitted (node tools/build.js, then: build exit 0). cmd (from flyDiy/): timeout 3000 node --max-old-space-size=8192 tools/_flytank_check.js --stills ci_out/flytank
+start 2026-12-23T12:39:53Z HEAD 06d1745841f17e0b359c87a4e4f9cc3ec4529909 nproc 4 node v22.24.0 loadavg 1.65 0.81 0.34; end 2026-12-23T12:53:14Z; exit 0. The jobs ran one after the other with nothing beside them. Node only: no Chrome or headless process appeared (I watched every 20 s).
+
+== GATE line ==
+GATE FLYTANK: PASS
+
+== FAIL rows, word for word ==
+(none)
+
+== every PASS/FAIL row ==
+PASS 1 the field page shapes the tank at once under its screen (3 shaping(s)) and every capture holds it (5,5 tank meshes)
+PASS 2 the off switch: the field page captures WITHOUT the tank (today's flight; 0p; the shaping took 6 frames)
+PASS 3 the full game: every capture holds the tank, the boot's and the roll-out's (steps:5; waits [{"waited":150,"timedOut":false}])
+PASS 4 the off switch: the full game captures WITHOUT the tank (0p,5)
+PASS 5 the cap cut to 40 ms: a capture taken while the shaping was pending is stale (1), a later trip takes the snapshot again (true) and the last capture holds the tank (0p,5)
+PASS 6 the phone garage keeps its slicing (4 sliced, 0 at once) and its captures hold the tank (5)
+PASS 7 IDENTITY: the tank each page flies and the export's energy section are the reference's (b787f23fcc62ea32 / 4f582be3d22d2df1; field page b787f23fcc62ea32 / 4f582be3d22d2df1; full game b787f23fcc62ea32 / 4f582be3d22d2df1; full game, cap 40 ms b787f23fcc62ea32 / 4f582be3d22d2df1; phone garage b787f23fcc62ea32 / 4f582be3d22d2df1)
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 31 (out_az45_el8 126 px, out_az90_el8 50 px, out_az135_el8 172 px, out_az180_el8 50 px, out_az225_el8 158 px, out_az270_el8 50 px, out_az315_el8 126 px, out_az0_el25 83 px, out_az45_el25 178 px, out_az90_el25 210 px, out_az270_el25 210 px, out_az315_el25 177 px, out_az0_el50 211 px, out_az45_el50 246 px, out_az90_el50 263 px, out_az135_el50 93 px, out_az180_el50 26 px, out_az225_el50 94 px, out_az270_el50 262 px, out_az315_el50 246 px, out_az45_below 103 px, out_az135_below 183 px, out_az225_below 178 px, out_az315_below 104 px, cockpit_fwd 9425 px, cockpit_fwd_down 8110 px, cockpit_down 7423 px, cockpit_left 988 px, cockpit_right 4884 px, cockpit_left_down 6498 px, cockpit_right_down 10019 px); PNGs in ci_out/flytank
+
+== stills copied (64) ==
+flytank_cockpit_down_missing.png
+flytank_cockpit_down_present.png
+flytank_cockpit_fwd_down_missing.png
+flytank_cockpit_fwd_down_present.png
+flytank_cockpit_fwd_missing.png
+flytank_cockpit_fwd_present.png
+flytank_cockpit_left_down_missing.png
+flytank_cockpit_left_down_present.png
+flytank_cockpit_left_missing.png
+flytank_cockpit_left_present.png
+flytank_cockpit_right_down_missing.png
+flytank_cockpit_right_down_present.png
+flytank_cockpit_right_missing.png
+flytank_cockpit_right_present.png
+flytank_out_az0_el25_missing.png
+flytank_out_az0_el25_present.png
+flytank_out_az0_el50_missing.png
+flytank_out_az0_el50_present.png
+flytank_out_az135_below_missing.png
+flytank_out_az135_below_present.png
+flytank_out_az135_el50_missing.png
+flytank_out_az135_el50_present.png
+flytank_out_az135_el8_missing.png
+flytank_out_az135_el8_present.png
+flytank_out_az180_el25_missing.png
+flytank_out_az180_el25_present.png
+flytank_out_az180_el50_missing.png
+flytank_out_az180_el50_present.png
+flytank_out_az180_el8_missing.png
+flytank_out_az180_el8_present.png
+flytank_out_az225_below_missing.png
+flytank_out_az225_below_present.png
+flytank_out_az225_el50_missing.png
+flytank_out_az225_el50_present.png
+flytank_out_az225_el8_missing.png
+flytank_out_az225_el8_present.png
+flytank_out_az270_el25_missing.png
+flytank_out_az270_el25_present.png
+flytank_out_az270_el50_missing.png
+flytank_out_az270_el50_present.png
+flytank_out_az270_el8_missing.png
+flytank_out_az270_el8_present.png
+flytank_out_az315_below_missing.png
+flytank_out_az315_below_present.png
+flytank_out_az315_el25_missing.png
+flytank_out_az315_el25_present.png
+flytank_out_az315_el50_missing.png
+flytank_out_az315_el50_present.png
+flytank_out_az315_el8_missing.png
+flytank_out_az315_el8_present.png
+flytank_out_az45_below_missing.png
+flytank_out_az45_below_present.png
+flytank_out_az45_el25_missing.png
+flytank_out_az45_el25_present.png
+flytank_out_az45_el50_missing.png
+flytank_out_az45_el50_present.png
+flytank_out_az45_el8_missing.png
+flytank_out_az45_el8_present.png
+flytank_out_az90_el25_missing.png
+flytank_out_az90_el25_present.png
+flytank_out_az90_el50_missing.png
+flytank_out_az90_el50_present.png
+flytank_out_az90_el8_missing.png
+flytank_out_az90_el8_present.png
