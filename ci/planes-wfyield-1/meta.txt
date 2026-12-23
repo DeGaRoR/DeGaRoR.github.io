@@ -1,0 +1,10 @@
+job planes-wfyield-1
+ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 -> 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-23T04:50:24Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-wfyield-1
+cmd:
+O=$PWD/ci/planes-wfyield-1; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): four points, each its own fresh worktree: git show 780bdda4a:flyDiy/tools/_scratch_wf_yield.js into it (never committed), node tools/build.js, from flyDiy/ node tools/_scratch_wf_yield.js --verbose --only='pushPull|skymaster|c172'"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wfy.sh $O; echo "LINE 1 exit 0"
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+end 2026-12-23T04:55:09Z

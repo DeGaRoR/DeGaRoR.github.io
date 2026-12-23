@@ -1,0 +1,143 @@
+DONE planes-wfyield-1: POINT 1 7a4bed598 (before engrows-1): build exit 0, probe exit 0, 24 Y POINT 2 90a50484c (the engrows-1 merge): build exit 0, probe exit 1, 2|POINT 3 5a71de4a3 (claude/a0-hp-test-3b): build exit 0, probe exit 1,  POINT 4 8dec759d6 (master): build exit 0, probe exit 0, 24 YIELD lines
+
+planes-wfyield-1 (Planes, which members take a permanent set by 2 g on the twin-booms): each point in its own fresh worktree, the probe written in from 780bdda4a (claude/scratch-wfyield; read first: it writes only with --rebase, not used), node tools/build.js (never committed), from flyDiy/ node tools/_scratch_wf_yield.js --verbose --only='pushPull|skymaster|c172'. Logs whole: point<n>_<sha>.log.
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T04:50:25Z)
+LINE 1/1 start 04:50:25: four points, each its own fresh worktree: git show 780bdda4a:flyDiy/tools/_scratch_wf_yield.js into it (never committed), node tools/build.js, from flyDiy/ node tools/_scratch_wf_yield.js --verbose --only='pushPull|skymaster|c172'
+POINT 1 7a4bed598 (before engrows-1): build exit 0, probe exit 0, 24 YIELD lines
+POINT 2 90a50484c (the engrows-1 merge): build exit 0, probe exit 1, 24 YIELD lines
+POINT 3 5a71de4a3 (claude/a0-hp-test-3b): build exit 0, probe exit 1, 24 YIELD lines
+POINT 4 8dec759d6 (master): build exit 0, probe exit 0, 24 YIELD lines
+LINE 1 exit 0
+
+# per card: the card line, the YIELD lines and the top set lines, side by side across the points (in each point, = where the same as point 1)
+
+## c172
+  -- point 1 7a4bed598 (before engrows-1):
+    arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+    YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 4 / 668
+    YIELD new in the 1 g hold (0):
+    YIELD new in the 2 g hold (4): wing/alloy 4
+    set 0.538 %  wing/alloy  S1BR-WF  x 0.90 |z| 2.07  (2 g)
+    set 0.537 %  wing/alloy  S1BL-WF  x 0.90 |z| 2.07  (2 g)
+    set 0.002 %  wing/alloy  S1BR-WR  x 1.30 |z| 2.07  (2 g)
+    set 0.001 %  wing/alloy  S1BL-WR  x 1.30 |z| 2.07  (2 g)
+  -- point 2 90a50484c (engrows-1 merge):
+    =  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+    =  YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 4 / 173
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (4): wing/alloy 4
+    set 0.139 %  wing/alloy  WF-WR  x 1.57 |z| 2.93  (2 g)
+    set 0.135 %  wing/alloy  WF-WR  x 1.57 |z| 2.93  (2 g)
+    set 0.010 %  wing/alloy  WR-WR  x 1.97 |z| 2.93  (2 g)
+    set 0.003 %  wing/alloy  WR-WR  x 1.97 |z| 2.93  (2 g)
+  -- point 3 5a71de4a3 (a0-hp-test-3b):
+    =  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+    =  YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 4 / 173
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (4): wing/alloy 4
+    set 0.139 %  wing/alloy  WF-WR  x 1.57 |z| 2.93  (2 g)
+    set 0.135 %  wing/alloy  WF-WR  x 1.57 |z| 2.93  (2 g)
+    set 0.010 %  wing/alloy  WR-WR  x 1.97 |z| 2.93  (2 g)
+    set 0.003 %  wing/alloy  WR-WR  x 1.97 |z| 2.93  (2 g)
+  -- point 4 8dec759d6 (master):
+    =  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 4 / 668
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (4): wing/alloy 4
+    =  set 0.538 %  wing/alloy  S1BR-WF  x 0.90 |z| 2.07  (2 g)
+    =  set 0.537 %  wing/alloy  S1BL-WF  x 0.90 |z| 2.07  (2 g)
+    =  set 0.002 %  wing/alloy  S1BR-WR  x 1.30 |z| 2.07  (2 g)
+    =  set 0.001 %  wing/alloy  S1BL-WR  x 1.30 |z| 2.07  (2 g)
+
+## skymaster
+  -- point 1 7a4bed598 (before engrows-1):
+    arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+    YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 4 / 1202
+    YIELD new in the 1 g hold (0):
+    YIELD new in the 2 g hold (4): wing/alloy 4
+    set 0.599 %  wing/alloy  S1BL-WR  x 1.27 |z| 2.07  (2 g)
+    set 0.598 %  wing/alloy  S1BR-WR  x 1.27 |z| 2.07  (2 g)
+    set 0.336 %  wing/alloy  S1BL-WF  x 0.87 |z| 2.07  (2 g)
+    set 0.334 %  wing/alloy  S1BR-WF  x 0.87 |z| 2.07  (2 g)
+  -- point 2 90a50484c (engrows-1 merge):
+    arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+    =  YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 6 / 355
+    =  YIELD new in the 1 g hold (0):
+    YIELD new in the 2 g hold (6): wing/alloy 6
+    set 0.272 %  wing/alloy  WF-WR  x 1.52 |z| 2.93  (2 g)
+    set 0.258 %  wing/alloy  WF-WR  x 1.52 |z| 2.93  (2 g)
+    set 0.031 %  wing/alloy  WR-WR  x 1.92 |z| 2.93  (2 g)
+    set 0.030 %  wing/alloy  WR-WR  x 1.92 |z| 2.93  (2 g)
+    set 0.019 %  wing/alloy  S1BR-WR  x 1.27 |z| 2.07  (2 g)
+    set 0.017 %  wing/alloy  S1BL-WR  x 1.27 |z| 2.07  (2 g)
+  -- point 3 5a71de4a3 (a0-hp-test-3b):
+    arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+    =  YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 6 / 355
+    =  YIELD new in the 1 g hold (0):
+    YIELD new in the 2 g hold (6): wing/alloy 6
+    set 0.272 %  wing/alloy  WF-WR  x 1.52 |z| 2.93  (2 g)
+    set 0.258 %  wing/alloy  WF-WR  x 1.52 |z| 2.93  (2 g)
+    set 0.031 %  wing/alloy  WR-WR  x 1.92 |z| 2.93  (2 g)
+    set 0.030 %  wing/alloy  WR-WR  x 1.92 |z| 2.93  (2 g)
+    set 0.019 %  wing/alloy  S1BR-WR  x 1.27 |z| 2.07  (2 g)
+    set 0.017 %  wing/alloy  S1BL-WR  x 1.27 |z| 2.07  (2 g)
+  -- point 4 8dec759d6 (master):
+    =  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 4 / 1202
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (4): wing/alloy 4
+    =  set 0.599 %  wing/alloy  S1BL-WR  x 1.27 |z| 2.07  (2 g)
+    =  set 0.598 %  wing/alloy  S1BR-WR  x 1.27 |z| 2.07  (2 g)
+    =  set 0.336 %  wing/alloy  S1BL-WF  x 0.87 |z| 2.07  (2 g)
+    =  set 0.334 %  wing/alloy  S1BR-WF  x 0.87 |z| 2.07  (2 g)
+
+## pushPull
+  -- point 1 7a4bed598 (before engrows-1):
+    arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+    YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    YIELD new in the 1 g hold (0):
+    YIELD new in the 2 g hold (0):
+    YIELD parked-sim members 0 ()
+    YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    YIELD new in the 1 g hold (0):
+    YIELD new in the 2 g hold (0):
+  -- point 2 90a50484c (engrows-1 merge):
+    arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (0):
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (0):
+  -- point 3 5a71de4a3 (a0-hp-test-3b):
+    arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (0):
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (0):
+  -- point 4 8dec759d6 (master):
+    =  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (0):
+    =  YIELD parked-sim members 0 ()
+    =  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+    =  YIELD new in the 1 g hold (0):
+    =  YIELD new in the 2 g hold (0):

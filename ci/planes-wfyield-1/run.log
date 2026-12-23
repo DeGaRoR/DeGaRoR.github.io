@@ -1,0 +1,10 @@
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T04:50:25Z)
+=== CMD 2026-12-23T04:50:25Z: O=$PWD/ci/planes-wfyield-1; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): four points, each its own fresh worktree: git show 780bdda4a:flyDiy/tools/_scratch_wf_yield.js into it (never committed), node tools/build.js, from flyDiy/ node tools/_scratch_wf_yield.js --verbose --only='pushPull|skymaster|c172'"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wfy.sh $O; echo "LINE 1 exit 0"
+LINE 1/1 start 04:50:25: four points, each its own fresh worktree: git show 780bdda4a:flyDiy/tools/_scratch_wf_yield.js into it (never committed), node tools/build.js, from flyDiy/ node tools/_scratch_wf_yield.js --verbose --only='pushPull|skymaster|c172'
+POINT 1 7a4bed598 (before engrows-1): build exit 0, probe exit 0, 24 YIELD lines
+POINT 2 90a50484c (the engrows-1 merge): build exit 0, probe exit 1, 24 YIELD lines
+POINT 3 5a71de4a3 (claude/a0-hp-test-3b): build exit 0, probe exit 1, 24 YIELD lines
+POINT 4 8dec759d6 (master): build exit 0, probe exit 0, 24 YIELD lines
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T04:55:09Z

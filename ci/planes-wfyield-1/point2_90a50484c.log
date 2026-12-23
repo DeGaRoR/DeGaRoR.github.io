@@ -1,0 +1,49 @@
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  YIELD parked-sim members 0 ()
+  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+  YIELD new in the 1 g hold (0): 
+  YIELD new in the 2 g hold (0): 
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  YIELD parked-sim members 0 ()
+  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 4 / 173
+  YIELD new in the 1 g hold (0): 
+  YIELD new in the 2 g hold (4): wing/alloy 4
+    set 0.139 %  wing/alloy  WF-WR  x 1.57 |z| 2.93  (2 g)
+    set 0.135 %  wing/alloy  WF-WR  x 1.57 |z| 2.93  (2 g)
+    set 0.010 %  wing/alloy  WR-WR  x 1.97 |z| 2.93  (2 g)
+    set 0.003 %  wing/alloy  WR-WR  x 1.97 |z| 2.93  (2 g)
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  YIELD parked-sim members 0 ()
+  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 6 / 355
+  YIELD new in the 1 g hold (0): 
+  YIELD new in the 2 g hold (6): wing/alloy 6
+    set 0.272 %  wing/alloy  WF-WR  x 1.52 |z| 2.93  (2 g)
+    set 0.258 %  wing/alloy  WF-WR  x 1.52 |z| 2.93  (2 g)
+    set 0.031 %  wing/alloy  WR-WR  x 1.92 |z| 2.93  (2 g)
+    set 0.030 %  wing/alloy  WR-WR  x 1.92 |z| 2.93  (2 g)
+    set 0.019 %  wing/alloy  S1BR-WR  x 1.27 |z| 2.07  (2 g)
+    set 0.017 %  wing/alloy  S1BL-WR  x 1.27 |z| 2.07  (2 g)
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  YIELD parked-sim members 0 ()
+  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+  YIELD new in the 1 g hold (0): 
+  YIELD new in the 2 g hold (0): 
+  YIELD parked-sim members 0 ()
+  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+  YIELD new in the 1 g hold (0): 
+  YIELD new in the 2 g hold (0): 
+  ok   deterministic: the metal Cessna twice, to the bit
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  3 wings measured, 2 findings: 0 known, 2 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  YIELD parked-sim members 0 ()
+  YIELD flown: at release 0 members / 0 steps; after 1 g 0 / 0; after 2 g 0 / 0
+  YIELD new in the 1 g hold (0): 
+  YIELD new in the 2 g hold (0): 
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  RED arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX: FAIL (2)
