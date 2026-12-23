@@ -1,0 +1,6 @@
+JOB pl-road-6 (WORKER-10 helper)
+ref d87d49ad1ce2ccdcd678d059fa63ef0b7243a60c ("ROAD-CULL fallback = master's layout"; parent 61d015fbf; 30bc6dbc9 is an ancestor)
+worktree /workspace/wt/pr6, built uncommitted
+start 2026-12-23T12:00:20Z HEAD d87d49ad1ce2ccdcd678d059fa63ef0b7243a60c nproc 4 node v22.24.0 loadavg 0.77 1.93 2.16
+end 2026-12-23T12:17:43Z
+files: run.log (full stdout), run.err (stderr), build.log, start.txt, summary.txt
