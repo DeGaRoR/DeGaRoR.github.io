@@ -365,3 +365,26 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 32/77 jobs done · running LOAD 311 s, PROPCLEAR 62 s
 [run_gates] 32/77 jobs done · running LOAD 341 s, PROPCLEAR 92 s
 [run_gates] 32/77 jobs done · running LOAD 371 s, PROPCLEAR 122 s
+---- RESUME 2026-12-23T10:01:20Z: part A was paused at 09:30:21Z for a landing job; run_gates had printed only the sections above, so the gates with no verdict run again below in batches of the same command form, each pushed as it ends ----
+---- resume batch 1 start 2026-12-23T10:01:20Z ----
+cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,AUDIOENG,BOATLAB,BRAKEDRAW,CANDIDATES,CLIP,CONTRACTS,CREWSEATS,CTXRESTORE,DESIGNCHECK
+[run_gates] 0/15 jobs done · running BRAKEDRAW 30 s, AUDIOENG 30 s
+[run_gates] 1/15 jobs done · running AUDIOENG 60 s, CREWSEATS 26 s
+[run_gates] 2/15 jobs done · running AUDIOENG 90 s, ACCEPT 21 s
+[run_gates] 2/15 jobs done · running AUDIOENG 120 s, ACCEPT 51 s
+[run_gates] 2/15 jobs done · running AUDIOENG 150 s, ACCEPT 81 s
+[run_gates] 2/15 jobs done · running AUDIOENG 180 s, ACCEPT 111 s
+[run_gates] 4/15 jobs done · running ACCEPT 141 s, CTXRESTORE 11 s
+[run_gates] 4/15 jobs done · running ACCEPT 171 s, CTXRESTORE 41 s
+[run_gates] 5/15 jobs done · running ACCEPT 201 s, ALTIPORT/0 17 s
+[run_gates] 5/15 jobs done · running ACCEPT 231 s, ALTIPORT/0 47 s
+[run_gates] 5/15 jobs done · running ACCEPT 262 s, ALTIPORT/0 77 s
+[run_gates] 5/15 jobs done · running ACCEPT 292 s, ALTIPORT/0 107 s
+[run_gates] 5/15 jobs done · running ACCEPT 322 s, ALTIPORT/0 137 s
+[run_gates] 5/15 jobs done · running ACCEPT 352 s, ALTIPORT/0 167 s
+[run_gates] 5/15 jobs done · running ACCEPT 382 s, ALTIPORT/0 198 s
+[run_gates] 6/15 jobs done · running ALTIPORT/0 228 s, ALTIPORT/1 18 s
+[run_gates] 6/15 jobs done · running ALTIPORT/0 258 s, ALTIPORT/1 48 s
+[run_gates] 6/15 jobs done · running ALTIPORT/0 288 s, ALTIPORT/1 78 s
+[run_gates] 6/15 jobs done · running ALTIPORT/0 318 s, ALTIPORT/1 108 s
+[run_gates] 6/15 jobs done · running ALTIPORT/0 348 s, ALTIPORT/1 138 s

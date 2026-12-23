@@ -1,4 +1,3 @@
-PAUSED for a landing job (planes-cabin-1-a4 DERIVED) at 2026-12-23T09:30:21Z. run_gates had printed 3 section(s) when it was stopped (it holds a gate's output until it prints it); the rest of part A and part B resume after the landing job.
 IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 66 PENDING, 3 PASS (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
