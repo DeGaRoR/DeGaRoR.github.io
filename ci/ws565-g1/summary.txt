@@ -1,4 +1,4 @@
-RUNNING ws565-g1: p PASS 3 / FAIL 2 / NO VERDICT 0; m PASS 0 / FAIL 0 / NO VERDICT 0 (not all in yet)
+RUNNING ws565-g1: p PASS 3 / FAIL 6 / NO VERDICT 0; m PASS 0 / FAIL 0 / NO VERDICT 0 (not all in yet)
 ws565-g1 (* Pilot, WS-565): p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude/ws565-slip-1) vs m = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master); each built here (never committed); verdicts from each gate's own GATE line only
 
   gate         | p                                        | m
@@ -7,10 +7,10 @@ ws565-g1 (* Pilot, WS-565): p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude
   WS109        | PASS / PASS / PASS / PASS                | not run yet
   STOL         | PASS                                     | not run yet
   TAKEOFF      | FAIL                                     | not run yet
-  PILOTMATRIX  | not run yet                              | not run yet
-  ALTIPORT     | not run yet                              | not run yet
-  TAILWHEEL    | not run yet                              | not run yet
-  APSMOOTH     | not run yet                              | not run yet
+  PILOTMATRIX  | FAIL (6 regressed)                       | not run yet
+  ALTIPORT     | FAIL (2) / FAIL (2) / FAIL (4) / PASS    | not run yet
+  TAILWHEEL    | FAIL (1)                                 | not run yet
+  APSMOOTH     | FAIL                                     | not run yet
   NINESTRIPS   | missing (not a gate id on either side): not run
   APPROACH     | missing (not a gate id on either side): not run
 
@@ -18,6 +18,20 @@ ws565-g1 (* Pilot, WS-565): p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude
   ARCHETYPES: FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
   ARCHETYPES: FAIL   LS4-alike: the circuit completes — capsized
   TAKEOFF: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  ALTIPORT: FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  ALTIPORT: FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  ALTIPORT: FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  ALTIPORT: FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  ALTIPORT: FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+  ALTIPORT: FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1970,"breaks":14,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1970 member(s) yielded (first: {"beam":212,"cls":"wing","t":693.490833295253}); break: 14 member(s) broke; prop-strike: the propeller struck (ground, t 691.8); dent: the airframe dented; obstacle: a node inside an obstacle on 26 steps (max 32 nodes))
+  ALTIPORT: FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1970 member(s) yielded (first: {"beam":212,"cls":"wing","t":693.490833295253}); break: 14 member(s) broke; prop-strike: the propeller struck (ground, t 691.8); dent: the airframe dented; obstacle: a node inside an obstacle on 26 steps (max 32 nodes))
+  ALTIPORT: FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  TAILWHEEL: FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  APSMOOTH: FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  APSMOOTH: FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  APSMOOTH: FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  APSMOOTH: FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+  APSMOOTH: FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
 
 == m-only reds (FAIL rows by gate, word for word) - so far
   none

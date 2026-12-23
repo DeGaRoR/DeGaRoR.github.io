@@ -6,3 +6,5 @@ a gate with no GATE line or a cut shard (ETIMEDOUT / exit code null) reruns once
 p: clean checkout of 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 in /workspace/wta2; built: syntax OK, build 6a015390f230
 p_L1.log: HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3, checked; nproc 4, loadavg 0.95 1.63 2.22 1/149 7535; start 2026-12-23T12:56:26Z
 p_L1.log: end 2026-12-23T13:48:57Z
+p_L2.log: HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3, checked; nproc 4, loadavg 0.81 1.49 1.89 3/159 8055; start 2026-12-23T13:49:15Z
+p_L2.log: end 2026-12-23T14:54:32Z
