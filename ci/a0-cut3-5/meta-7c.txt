@@ -14,3 +14,4 @@ L14	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED
 L15	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGN,MOUNTMATCH
 withheld gates: none (every named gate/check file is node-only; no browser launch, no wall-clock benchmark gate)
 restart after worker restart: 2026-12-23T00:52:37Z; L02c re-checks HEAD; L14r = L14 again as written; then L15
+BASE 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (as committed, no build) started 2026-12-23T03:24:43Z in its own worktree; B02 checks HEAD

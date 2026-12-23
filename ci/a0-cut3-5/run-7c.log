@@ -1822,3 +1822,6 @@ wall             202.2 s  (jobs 2)
 
 BATTERY: PASS
 ### L15 2026-12-23T03:21:51Z END rc=0
+### B02 2026-12-23T03:24:43Z START: test "$(git rev-parse HEAD)" = "8dec759d69ab53a0ca2d5745bd10ef3e4429c302" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD checked
+### B02 2026-12-23T03:24:43Z END rc=0
