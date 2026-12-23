@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 16:05Z
+# WORKER-2 status, 2026-12-23 16:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -839,6 +839,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-ws582-1 (* A0 REDS, WS-582: 4 specs through the page's load door, 40 single-knob _arch_check A/Bs, 4 page births flown; no build) STARTED 15:35 here in the side worktree. ~44 arch runs of ~3-5 min won't fit one 2 h task, so run3.sh's own commands in 3 parts (A: page birth + diffs + da62 twinBush pushPull; B: skymaster mw5 pittsAlike; C: p38 fourEngine + page births flown + END 0), push after each. zones-full-1 L02 meanwhile in the main lane. Out claude/ci-results-reds-ws582-1
 - ws550-5 (* Planes fleet fixes: PLANELISTS + CANDIDATES re-pinned by their owner on claude/planes-ws550-3 6fdf9cf21; checked: only _planelists_check.js and _candidates_check.js changed since e5ca41683, +6/-2; 5 gates --jobs=1) STARTED 15:55 here in a throwaway worktree (both lanes busy). (A first start at 15:4x was launched by mistake outside the task system; I stopped it within seconds and removed its worktree; nothing pushed.) Out claude/ci-results-ws550-5
 - ws550-5 DONE 16:04 here: claude/ci-results-ws550-5. 6fdf9cf21: PLANELISTS, FLEET, PLANEFICHE, COMMITHYGIENE PASS; CANDIDATES FAIL, branch only (master PASS), now on its own self-test: 'selftest the candidate opened without its reference: GREEN - the check is inert' (the re-pin made that row inert); the ws550-4 row is gone
+- ws553-a5 (HELPER-D): branch DERIVED by shard done, no kills: shards 0-16 PASS, shard 17 FAIL ('FAIL list:106 Spitfire (WIP)', '2 aeroplanes here: 1 the same in both modes, 1 differ (list:106)'), pushed 14741c485. FLEET, BENCH, CANDIDATES PASS. Branch L5 done. Master L2-L5 running since 16:05; master DERIVED = shard 17 only (the branch's only red shard)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
