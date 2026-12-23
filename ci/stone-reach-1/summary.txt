@@ -1,1 +1,28 @@
-RUNNING stone-reach-1 on b602880515 (helper 19): step 0 done (merged b602880515; the b18317c1f files renamed *_b1: stones_b1.txt, stones_rerun_STRIPINC_b1.txt, summary_b1.txt are helper 23's step 1 on b18317c1f); step 1 on b602880515 running
+RUNNING stone-reach-1 (helper 19): step 1 on b602880515: stones PASS 1 / FAIL 3 / NO VERDICT 1 of 5 (STRIPINC no GATE line, OOM kill; its rerun alone --jobs=1: GATE STRIPINC: PASS); core next on 373c4c8ad (the owner's second update), then MATLIB alone on 373c4c8ad
+
+files and the SHA each ran on:
+  stones.txt, stones_rerun_STRIPINC.txt: b602880515 (helper 19)
+  stones_b1.txt, stones_rerun_STRIPINC_b1.txt, summary_b1.txt: b18317c1f (helper 23)
+
+step 1 on b602880515, GATE lines word for word (stones.txt):
+GATE CONTACT: FAIL
+GATE MATLIB: FAIL (1)
+GATE WALKSKIP: PASS
+GATE ROCKDARK: FAIL
+STRIPINC: no GATE line in stones.txt ((exit code null); the container reported an OOM kill during the run) = NO VERDICT; rerun alone (node tools/run_gates.js --no-build --jobs=1 --only=STRIPINC --verbose > stones_rerun_STRIPINC.txt):
+GATE STRIPINC: PASS
+
+FAIL rows (stones.txt) word for word:
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  FAIL 3 WS-577: the size classes stand the same stones (geometry, matrix, material, caster) as the old cells  (1820 stones, 49 class cells against 9)
+  FAIL 3 every strip stone has its shade  (3640 shades, 1820 stones)
+  FAIL 3 the ground under a strip's stones is at most 15 % darker, shades over one another counted  (the most 22.6 %, 508832 points under two or more)
+  FAIL 4 each shade lies on its stone's outline at the ground, as long and as wide  (off centre 0.0 %, size x1.35 - 1.35 of the outline, 1820 stones paired)
+
+vs b18317c1f's step 1 (stones_b1.txt): CONTACT's 7 rows and MATLIB's row identical; ROCKDARK is NEW red on b602880515 (PASS on b18317c1f): its 3 rows above.
