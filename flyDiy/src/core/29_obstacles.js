@@ -226,7 +226,7 @@ const OBSTACLES = (() => {
       } else C = G.cells[gj * G.nx + gi];
       if (!C) return null;
     }
-    let best = Infinity, bx = 0, by = 0, bz = 0, any = false;
+    let best = Infinity, bx = 0, by = 0, bz = 0, any = false, bTd = 0;
     const nC = C ? C.length : L.length;
     for (let c = 0; c < nC; c++) {
       const i = C ? C[c] : c, pc = L[i];
@@ -234,6 +234,12 @@ const OBSTACLES = (() => {
       any = true;
       const P = pc.planes, grounded = pc.bb[1] < 0.25;
       const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
+      // (REDS 22 Dec, Deform's rule: the skips below choose the push's DIRECTION, never its DEPTH. The depth handed to the
+      // solver's side law, q[4], is the node's true depth in the piece - its nearest face over all of them, skipped or not.
+      // With the skipped face's own depth the lower wing's tip, 6 mm into the float's pontoon with only the far end left as a
+      // way out, was read 9.87 m deep and the side spring threw it at 550 m/s in four substeps - GATE OBSTACLE's drift at
+      // 1.0 m/s, probe claude/reds-ws189-probe, JOB reds-ws189-ctl2)
+      let td = -1;
       for (let m = 0; m < P.length; m += 4) {
         const depth = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz);
         if (depth >= best) continue;
@@ -244,11 +250,13 @@ const OBSTACLES = (() => {
         for (let j = 0; j < L.length && !inner; j++) if (j !== i && inBox(L[j].bb, qx, qy, qz) && sdist(L[j], qx, qy, qz) < 0) inner = true;
         if (inner) continue;                                      // a face shared with the next piece is no way out
         best = depth; bx = P[m]; by = P[m + 1]; bz = P[m + 2];
+        if (td < 0) { td = Infinity; for (let t = 0; t < P.length; t += 4) td = Math.min(td, P[t + 3] - (P[t] * lx + P[t + 1] * y + P[t + 2] * lz)); }
+        bTd = td;
       }
     }
     if (!any) return null;
-    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; }   // deep in a knot of pieces: over the top
-    return [bx, by, bz, best];
+    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; bTd = best; }   // deep in a knot of pieces: over the top
+    return [bx, by, bz, best, bTd];
   }
 
   // ---- A PARKED AEROPLANE FROM ITS OWN SPEC (G1060) -------------------------------------------------------------
@@ -490,6 +498,18 @@ const OBSTACLES = (() => {
   // out) and the hull was pushed up the flank, a slope with no friction, until it rolled over. Without `py0` (the
   // tools' census, GATE HITBOX's probes) the answer is the old shortest way.
   const MARGIN = 0.05;
+  // WS-189: HOW DEEP, for the solver's push (out[3], written only into an `out` four long; the way out itself is as it was).
+  // The grid's way out is a whole cell's, the same anywhere in it: a node a millimetre through a wall of 1 m cells was read
+  // 1.55 m deep, shoved back by a constant force and given its speed back on the way out. The depth is the distance to
+  // the drawn face: the distance field moved onto the cells' edges (the 3-4 chamfer counts whole cells: half a cell off each
+  // side) and read between the cells' centres - 0 on a straight face, a metre per metre inside it; a corner is rounded by
+  // a fraction of a cell. A piece's is its face's own distance; up and down are the column's
+  function gridDepth(S, lx, lz) {
+    const u = (lx - S.ox) / S.cell - 0.5, w = (lz - S.oz) / S.cell - 0.5, i0 = Math.floor(u), j0 = Math.floor(w), fu = u - i0, fw = w - j0, h = S.cell * 0.5;
+    const at = (i, j) => { if (i < 0 || j < 0 || i >= S.nx || j >= S.nz) return h; const d = S.d[j * S.nx + i]; return d < 0 ? d + h : d - h; };
+    const s = (at(i0, j0) * (1 - fu) + at(i0 + 1, j0) * fu) * (1 - fw) + (at(i0, j0 + 1) * (1 - fu) + at(i0 + 1, j0 + 1) * fu) * fw;
+    return s < 0 ? -s : 0;
+  }
   function penetration(rec, px, py, pz, out, py0) {
     const S = rec.shape;
     const dx = px - rec.x, dz = pz - rec.z;
@@ -501,6 +521,7 @@ const OBSTACLES = (() => {
       const q = penPieces(S, lx, py - rec.y0, lz, ly0); if (!q) return null;
       const o = out || [0, 0, 0], e = q[3] + MARGIN;
       o[0] = (q[0] * rec.c + q[2] * rec.s) * e; o[1] = q[1] * e; o[2] = (-q[0] * rec.s + q[2] * rec.c) * e;
+      if (o.length > 3) o[3] = q[4];
       return o;
     }
     const i = Math.floor((lx - S.ox) / S.cell), j = Math.floor((lz - S.oz) / S.cell);
@@ -522,10 +543,11 @@ const OBSTACLES = (() => {
     const fromUp = ly0 === undefined || ly0 >= S.hi[k], fromDown = ly0 === undefined || ly0 <= S.lo[k];
     // down only from under something that stands clear of the ground (a deck on posts, a wing): a
     // box on the ground never pushes a node into the ground
-    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; return o; }
-    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; return o; }
+    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; if (o.length > 3) o[3] = down; return o; }
+    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; if (o.length > 3) o[3] = up; return o; }
     // local (gx, gz) -> world through the yaw (world = R(yaw) local: wx = lx c + lz s, wz = -lx s + lz c)
     o[0] = (gx * rec.c + gz * rec.s) * side; o[1] = 0; o[2] = (-gx * rec.s + gz * rec.c) * side;
+    if (o.length > 3) o[3] = gridDepth(S, lx, lz);
     return o;
   }
 
