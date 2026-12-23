@@ -704,6 +704,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * Pilot: tracecert-m (22 gates on master 8dec759d6, whole log, each gate's wall time) sent to HELPER-A (idle), split into lines of a few gates so the 2 h cap can't lose a batch; out claude/ci-results-tracecert-m
 - * A0 REDS: reds-pilotpage-1 (PILOTPAGE alone on master 8dec759d6, --jobs=1; note.txt with free -m and Chromium version if 'no page target' again) sent to HELPER-G (idle); out claude/ci-results-reds-pilotpage-1
 - HELPER-G declined reds-pilotpage-1 (its brief: no new jobs after jobs_G), so it runs HERE after heatadv-1 (~01:25); out claude/ci-results-reds-pilotpage-1
+- * Pilot: tracecert-m DROPPED (superseded by Deform's WS-548); HELPER-A told to stop it and push nothing more
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
