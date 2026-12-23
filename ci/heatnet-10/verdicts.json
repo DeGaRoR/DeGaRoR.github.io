@@ -484,32 +484,42 @@
  {
   "id": "SWAY",
   "line": 9,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SWAY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GE",
   "line": 9,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "FLAPS",
   "line": 9,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "STRESS",
   "line": 9,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "FLIGHTSCRIPT",
   "line": 9,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "GEN",
   "line": 9,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "PILOT",

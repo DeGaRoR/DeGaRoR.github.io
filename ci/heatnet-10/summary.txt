@@ -1,4 +1,4 @@
-COUNTS 48 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 395 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 49 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 394 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -96,12 +96,13 @@ FARSLOTS         line8  PASS
     GATE FARSLOTS: PASS
 RAIN             line8  PASS
     GATE RAIN: PASS
-SWAY             line9  PENDING
-GE               line9  PENDING
-FLAPS            line9  PENDING
-STRESS           line9  PENDING
-FLIGHTSCRIPT     line9  PENDING
-GEN              line9  PENDING
+SWAY             line9  PASS
+    GATE SWAY: PASS
+GE               line9  PENDING (line running)
+FLAPS            line9  PENDING (line running)
+STRESS           line9  PENDING (line running)
+FLIGHTSCRIPT     line9  PENDING (line running)
+GEN              line9  PENDING (line running)
 PILOT            line10  PENDING
 PILOTCANFLY      line10  PENDING
 NAV              line10  PENDING
