@@ -1,0 +1,9 @@
+HEAD 535a0407f788bc944e75521f4b6f1f18c42cc165, checked
+ref claude/garage-ws519-wip = 535a0407f788bc944e75521f4b6f1f18c42cc165
+build: cd flyDiy && node tools/build.js (uncommitted, not pushed): tools/flight_core.js (5228.3 KB), index.html (21233.5 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 31ab9a68821a (496 named inputs), 3033 ms
+built sha256 7d16a2021eba3804c854befb45b752952becba99f3f7f7c6084f5ef7b1167d6f flyDiy/index.html
+built sha256 729fcf27c79b94584e560fd9b68ca6c3267cc89a648418ba2b8e28da829b8f2d flyDiy/dev.html
+built sha256 e4afdef05242c87c6bb95d487fc71c8d2b6861aa87785d5277b8b8b0ee0b47a4 flyDiy/sw.js
+built sha256 d7389913e19aed38195f10ae006288de245235f615f3785f8a8134dd361b950d flyDiy/version.json
+built sha256 494452358858eedeb337c175a626838e4190a3603c6a35fad834901000f72b4e flyDiy/tools/flight_core.js
+renderer: SwiftShader (no GPU), Chrome 159
