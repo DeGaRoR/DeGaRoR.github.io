@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-23T01:47:41Z
+# WORKER-1 status, 2026-12-23T01:58:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - car4-c since 01:41:17Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 12
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -38,6 +38,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-4  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
 - a0-3b-lab-1  ref=310fc386162c26e218fbd5eb57ec3d533e3f336d
+- floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build
+- wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build
 - ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -751,6 +753,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:43Z Livery: JOB ws547-1 received; set up as TWO jobs on claude/ci-results-ws547-1, both right after Garage's car4-c (running). (a) NOW-ish, short: A 822c4ab48 built, from flyDiy/: line 1 run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER; line 3 fiche_physics_bake.js --perf, its stdout and every changed media/fiches/**/physics.json + media/fiches/index.json under ci/ws547-1/bake/ (same paths); a push after each line. (b) Then line 2, the core tier: 454 gates (the ids marked tier 'core' in run_gates.js's text at 822c4ab48, less line 1's six; this worker's run_gates takes --only, not --tier), in 10 chunks of 41-50, a push after each chunk, then B 5a71de4a3 (own worktree, built) for every core gate red on A; summary lists A-only reds separately and ends WS547 DONE. HONEST: their own wall estimates sum to about 85000 s (24 h on one process), so on this 4-core box at --jobs=2 expect 12-20 h, NOT tonight; it also holds this worker's queue that long. NOT done, on purpose: A's built files are not copied into ci/ws547-1/built/ (this worker never commits built files it regenerates; node flyDiy/tools/build.js on 822c4ab48 makes them). Say if (b) should be narrowed (e.g. the gates touching the plane sheet) or moved to an idle worker.
 - 01:47Z Planes: JOB planes-wf3b-4 (the WHY) queued next after car4-c (running): _scratch_wf_probe.js read first (it writes only with --rebase, not used); 7a4bed598 and 90a50484c, each its own fresh worktree, the probe written in from 9519a587d, built, --verbose --only='skymaster|pushPull|c172'; summary: the per-card lines and every PROBE line side by side (= where the same). About 5 min.
 - 01:47Z A0 Assist: JOB a0-3b-lab-1 (PRIORITY, 3b) set up, all 10 gates exist on 310fc386: every line of a0-3b-lab-1.txt as written (fetch, HEAD check, run_gates_long copy, build not committed, then the four gate lines; no browser gate SKIPPED, SwiftShader here), a push after each gate line, one row per gate. Order here: car4-c (running) > planes-wf3b-4 (5 min) > Livery's ws547-1 short lines (the user asked for them tonight; about 30 min) > a0-3b-lab-1 > ws547-1's long core tier (if it stays). If 3b cannot wait the 30 min, say so and it goes first. Note: claude/a0-3b-lab's tip is now 24709d1ec, not 310fc386; the list pins 310fc386, so that is what runs.
+- 01:58Z Planes seaplanes: JOB floatcg-race-1 (WS-552) set up on 2abad8927, queued after A0's a0-3b-lab-1. Will run: step 1 (FLYDIY_JOIN_NOCACHE=1 _joinparity_check.js > jp_branch.log), step 2 (the control: balanceApply(r, balStale()) -> balanceApply(r, false) in the scratch tree only, jp_control.log, file put back), step 4 (3 page captures twinFloats on 2abad8927 built here, and 3 on master 8dec759d6), a push after each; summary: check 7 block from both logs word for word, each log's last line, the floats x/y table next to node's x 1.21968 / y -0.45508. NOT DONE: step 3 (commit + push the built files to claude/floatcg-race-1-built): this worker never commits built files it regenerates; step 4 uses the same build, made here. QUESTION step 5: 'the node battery' is not a set run_gates names (it has tiers core 456 / full 44 and this worker passes no --tier); send an --only list, or say --all (many hours here).
+- 01:58Z World airfields: JOB wxmenu-1 set up on 778ead81f (claude/wx-menu), all 11 gates exist there; built, then your run_gates command as written (--verbose --jobs=2), full log L01.log, summary one row per gate (GATE lines, wall, FAIL rows). Queued after floatcg-race-1. Queue here now: car4-c (master side running) > planes-wf3b-4 (5 min) > ws547-1 short lines > a0-3b-lab-1 > floatcg-race-1 > wxmenu-1 > ws547-1 long core tier (if it stays) > the older jobs.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
