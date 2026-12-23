@@ -1,0 +1,8 @@
+# JOB ws553-a13 (Garage phone UI: STOL's build-join record re-taken for the layoutV key, WS-553). Run from flyDiy/. Out: claude/ci-results-ws553-a13 (commit ci/ws553-a13 only; NEVER the fixture in tools/, never builds).
+# ref=ea9570c12 (claude/ws553-dash-a-r4, on claude/a0-brutus-1 df5e50ba9; SOURCES: build, do not commit the build).
+test "$(git rev-parse HEAD | cut -c1-9)" = "ea9570c12" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a13; node tools/build.js > /dev/null 2>&1
+node tools/ws553_stol_rec.js --write > ci/ws553-a13/rec.log 2>&1
+cp tools/fixtures/stol_baseline.json.gz ci/ws553-a13/
+node tools/run_gates.js --no-build --jobs=1 --only=STOL > ci/ws553-a13/gates.log 2>&1
+# summary.txt: rec.log's verdict line (WROTE / REFUSED + why) and the GATE STOL line.
