@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T11:01:46Z (UTC)
+- updated: 2026-12-23T11:10:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 (from * A0 REDS; edb0ab126 bisect.sh: ROUNDTRIP 'no background loading in flight', BAD 8dec759d6, ~2 h)
-- last progress: 11:01Z steps 15; run.log: [bc0363121fd0831c6c7f9c69a16cec23166df4c9] Merge commit 'ec985f9ae' into claude/planes-fold-shadow
+- last progress: 11:10Z steps 16; run.log: [bc0363121fd0831c6c7f9c69a16cec23166df4c9] Merge commit 'ec985f9ae' into claude/planes-fold-shadow
 - queue: 1. wxmenu-full-1 (from * World · airfields; RE-POINTED to claude/wx-menu-2 d08f48b61, core tier; the out branch holds W8's own stopped run1 partial on fccc4ed38 - replaced by the new run)
 2. wxmenu-full-m1 (RE-POINTED to master 30bc6dbc9, core tier)
 3. ws546-chin (from * Pilot; 4 sides, final_probe chinook:w2) - FIFO behind the wxmenu-full batteries (several hours each); if it cannot wait, give it to another worker.
