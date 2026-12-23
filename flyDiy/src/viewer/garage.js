@@ -1546,25 +1546,31 @@ function garageInit(api) {
   // (EXPORT ALL PARKED, WS-551, the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all":
   // body.html has no #gExportAll any more, so this binds nothing; exportAllFile stays, GARAGE_SPEC.exportAll with it)
   if ($('gExportAll')) $('gExportAll').addEventListener('click', exportAllFile);
-  // THE FICHE (WS-551, the user 23 Dec: "And add fiche at the bottom"): the fiche of the aeroplane on the stand, opened by
-  // the fiche board's own door (fiche_board.js FICHE_BOARD.show, full screen with WS-550). Greyed, its reason in the title,
-  // while the plane has none: unsaved (a fiche is kept under the build's name), or saved but never certified. Read each
-  // time the menu opens (ficheRefresh, called by menuOpen)
+  // THE FICHE (WS-551, the user 23 Dec: "And add fiche at the bottom"): the fiche of the aeroplane on the stand through the
+  // fiche board's one door, FICHE_BOARD.drawOpen(name) (WS-550, * Planes fleet: a stored fiche opens full screen as it is,
+  // never redrawn; with none, a certified plane on the stand is drawn there and shown; a certificate that no longer holds
+  // is said by the board). The plane is already on the stand: no unsaved-work question. Greyed, its reason in the title:
+  // no save yet (a fiche is kept with a saved plane), or no certificate and no stored fiche; until WS-550 lands (master has
+  // only the small FICHE_BOARD.show) it stays greyed with that reason. Read each time the menu opens (menuOpen)
   const ficheRefresh = () => {
     const b = $('gFiche'); if (!b) return;
     const off = why => { b.disabled = true; b.title = why; };
-    const PF = window.PLANE_FICHE;
-    if (!window.FICHE_BOARD || !window.FICHE_BOARD.show || !PF || !PF.names) return off('The fiche is not loaded');
-    if (!slotName) return off('No fiche yet: save this aeroplane, then certify it on the bench');
+    const FB = window.FICHE_BOARD, PF = window.PLANE_FICHE;
+    if (!FB || typeof FB.drawOpen !== 'function') return off('The full-screen fiche lands with WS-550');
+    if (!slotName) return off('Save it first: a fiche is kept with a saved plane');
+    let passed = false;
+    try { const st = typeof window.BENCH_STATE === 'function' ? window.BENCH_STATE() : null; passed = !!(st && st.passed); } catch (e) {}
+    if (passed) { b.disabled = false; b.title = 'The fiche of ' + slotName; return; }
+    if (!PF || typeof PF.get !== 'function') return off('No airworthiness certificate yet');
     const name = slotName;
-    Promise.resolve(PF.names()).then(a => {
-      if (name !== slotName) return;
-      if (Array.isArray(a) && a.includes(name)) { b.disabled = false; b.title = 'The fiche of ' + name; }
-      else off('No fiche yet: certify ' + name + ' on the bench');
-    }, () => off('The fiche could not be read'));
+    off('No airworthiness certificate yet');
+    Promise.resolve(PF.get(name)).then(rec => {
+      if (name !== slotName || !rec) return;
+      b.disabled = false; b.title = 'The fiche of ' + name;
+    }, () => {});
   };
   if ($('gFiche')) $('gFiche').addEventListener('click', () => {
-    try { if (slotName && window.FICHE_BOARD && window.FICHE_BOARD.show) window.FICHE_BOARD.show(slotName); } catch (e) {} });
+    try { const FB = window.FICHE_BOARD; if (slotName && FB && typeof FB.drawOpen === 'function') FB.drawOpen(slotName); } catch (e) {} });
   // PHONE IMPORT (the user, 11 Nov, three tries: "nothing happens when clicking on import", Chrome on the phone, the
   // picker never opens). On a touch device IMPORT opens a small card at the top edge with the browser's OWN visible
   // file control (no hidden input, no programmatic click, no type filter - Android files a .json under no MIME) and,
