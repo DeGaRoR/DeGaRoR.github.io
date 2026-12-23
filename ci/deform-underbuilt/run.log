@@ -124,3 +124,21 @@ done tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json nb 391 cert 27
 ### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v7_twin_2026-09-04.json builds/tools__fixtures__test_copies__build_v7_twin_2026-09-04.json   (04:15:33)
 done tools/fixtures/test_copies/build_v7_twin_2026-09-04.json nb 409 cert 21059 ms under 41 (t 14 c 30) tailJ 24 excl {"gear":15,"engine":2,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/build_v7_ultralight_2026-09-05.json builds/tools__fixtures__build_v7_ultralight_2026-09-05.json   (04:15:56)
+done tools/fixtures/build_v7_ultralight_2026-09-05.json nb 409 cert 18808 ms under 33 (t 14 c 24) tailJ 24 excl {"gear":15,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json builds/tools__fixtures__test_copies__build_v8_twin-boom_2026-09-11.json   (04:16:15)
+done tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json nb 619 cert 24348 ms under 44 (t 9 c 42) tailJ 0 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/composite_jodel_2026-10-07.json builds/tools__fixtures__test_copies__composite_jodel_2026-10-07.json   (04:16:40)
+done tools/fixtures/test_copies/composite_jodel_2026-10-07.json nb 502 cert 25071 ms under 34 (t 18 c 25) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/Twin_busher_floats_2.json builds/tools__fixtures__test_copies__Twin_busher_floats_2.json   (04:17:05)
+done tools/fixtures/test_copies/Twin_busher_floats_2.json nb 731 cert 33025 ms under 110 (t 53 c 98) tailJ 0 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/Twin_busher_floats_3.json builds/tools__fixtures__test_copies__Twin_busher_floats_3.json   (04:17:38)
+done tools/fixtures/test_copies/Twin_busher_floats_3.json nb 747 cert 35825 ms under 197 (t 119 c 181) tailJ 0 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json builds/tools__fixtures__test_copies__c172r_wipline2350_stcprop_2026-10-20.json   (04:18:14)
+done tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json nb 558 cert 27558 ms under 265 (t 158 c 233) tailJ 24 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
