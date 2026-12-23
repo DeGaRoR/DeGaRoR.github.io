@@ -4189,7 +4189,10 @@ function makePilot(sim, def, world, opts) {
             // (GLIDER-LINEUP, gliders-ab1: the LS4's winch final touched 14 m off w23's 5 m strip - 150 m ahead the pursuit asked 5 deg
             //  for 14 m and the height's bank cap let it have 4-6. A glider's final is short and its strip narrow: under 40 m the point
             //  pursued comes in to 2.5 s ahead (70 m at the least), so the same offset asks twice the heading)
-            const Lpur = Math.max(150, 3 * V), Lpur0 = Math.max(70, 2.5 * V);
+            //  GLIDER-LINEUP 2 (gliders-ab3: the LS4 dry, 25 m/s - its car-tow final begun 44 m up out of a 27 deg turn, the 150 m point
+            //  asked 8 deg for the offset left and it touched 4.9 m off the 2.5 m half-width): a glider's point is 3 s ahead, 100 m at
+            //  the least, over 40 m, and 2 s / 50 m low down
+            const Lpur = glideKind === 'glider' ? Math.max(100, 3 * V) : Math.max(150, 3 * V), Lpur0 = glideKind === 'glider' ? Math.max(50, 2 * V) : Math.max(70, 2.5 * V);
             trk = wp(F, Math.max(sN, G.sAim - 300) + (glideKind === 'glider' ? Lpur0 + (Lpur - Lpur0) * clamp(aglG / 40, 0, 1) : Lpur), 0);
             ias = G.abk ? Vap * (1 + 0.06 * G.ab) : Vap;   // (GLIDER-AIRBRAKE 2: the brakes spoil the lift on their span - the speed a little up with the handle)
             const dAim = G.sAim - sN;
