@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 16:55Z
+# WORKER-2 status, 2026-12-23 16:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **reds-ws582-1/A**, started 15:35Z
-- **zones-full-1/L03**, started 16:10Z
+- **zones-full-1/L04**, started 16:55Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -845,6 +845,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a5 DONE (HELPER-D): claude/ci-results-ws553-a5 3c7e0b946, 'FAIL ws553-a5  PASS 39 / FAIL 8 / NO VERDICT 0 (ENV 1)'. Branch 236ed5573 vs master 30bc6dbc9: only GPSFACE differs (branch FAIL: 'F cub + portable: the screen in front of the pilot (on the pilot's line) - -0.217 / 0.000', 'F metal + portable: ... - -0.085 / 0.180'); PANELRULES FAIL (1) branch only (not a gate on master): 'cessna_stol_2026-12-07: the flight group on the pilot's side (mean x -0.046, pilot at 0.225)'; known on both: DERIVED shard 17 (list:106 Spitfire WIP), JOINPARITY 3 FAIL, MISSIONFEAS (2); 19 PASS on both; OPENORDER moved to WORKER-7 (ws553-a8)
 - zones-full-1 split: lines L13-L22 (10 lines, 243 gates) given to HELPER-D at 16:52 as job zones-full-1-d (same ref c383342fa, its own build, --jobs=2, one line at a time, cut gates rerun alone), out claude/ci-results-zones-full-1-d. WORKER-2 keeps L01-L12 in the main lane (L03 running), then DERIVED by shard, then the master side of all reds; the final zones-full-1 summary merges both
 - HELPER-D notes: (1) ws553-a5's 15 result commits 10:08-16:47 went out with EMPTY messages (no subject, no attribution: its drivers lacked the footer variable); files right; no history rewritten; d969943fd on top restores the subject and both attribution lines; footer now set inside every runner. (2) zones-full-1-d started ~16:57: c383342fa checked, built (exit 0, not committed), all L13-L22 gate ids known on the ref (no ENV); one line at a time, --jobs=2, timeout 6000; reports after L15, L18, L22
+- ws565-g1 DONE (HELPER-A): claude/ci-results-ws565-g1 0aed5a9f7. p 94de2e1c1 PASS 3 / FAIL 6 / NV 0; m 30bc6dbc9 PASS 3 / FAIL 6 / NV 0; same gate verdicts. New on p: none in substance (ALTIPORT metal Cessna tw_ski/tw_skia 'broke up' fails both, numbers differ). Fixed by p: ARCHETYPES Caravan-alike ('circuit completes - null', 'full stop inside 700 s - FINAL at 700 s'). Same on both: ARCHETYPES Archaeopteryx/LS4, TAKEOFF cub East Point, ALTIPORT 7, TAILWHEEL down&out, APSMOOTH 5, PILOTMATRIX 6 regressed. NINESTRIPS, APPROACH not gate ids (not run)
+- zones-full-1 split again: L09-L12 to HELPER-A at 16:57 as job zones-full-1-a, out claude/ci-results-zones-full-1-a. Now: WORKER-2 L01-L08 (L04 running) + DERIVED by shard + master side; HELPER-A L09-L12; HELPER-D L13-L22
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -853,6 +855,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| zones-full-1/L03 | 16:55 | end |  |
 | ws550-6 | 16:25 | end | DONE ws550-6 (* Planes fleet fixes): claude/planes-ws550-3 6d627e3e3 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD 6d627e3e30daa7f8efc7b9f7476a546c41a94e42, checked; build exit 0 (in the tree only; never committed or pushed); branch gates exit 0, wall 886 s (124 = cut at 4000 s); red or no verdict on the branch: none; gate             / branch                   / master; CANDIDATES       / PASS                     / -; PLANELISTS       / PASS                     / -; FLEET            / PASS          |
 | ws550-5 | 16:04 | end | DONE ws550-5 (* Planes fleet fixes): claude/planes-ws550-3 6fdf9cf21 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD 6fdf9cf2198e9ad96f6f036934b7187ab14c886c, checked; build exit 0 (in the tree only; never committed or pushed); branch gates exit 1, wall 280 s (124 = cut at 4000 s); red or no verdict on the branch: CANDIDATES; master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; master gates (CANDIDATES) exit 0, wall 252 s (its committed build); gate             / branch                   /  |
 | zones-full-1/L02 | 16:10 | end |  |
