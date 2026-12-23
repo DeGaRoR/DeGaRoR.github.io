@@ -218,6 +218,12 @@ console.log('WHERE ' + onStrip(sim.cgPos())); LPK.report();
 if (YLD && YLD.L0) { const N = def.nodes, ord = [...YLD.at.keys()].filter(i => YLD.at[i] > 0 || YLD.inY[i] > 0).sort((p, q) => (YLD.inY[q] - YLD.inY[p]) || (YLD.at[q] - YLD.at[p])).slice(0, YLD.n);
   console.log('YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): ' + ord.length + ' members');
   for (const i of ord) { const b = def.beams[i], A = b.a ?? b[0], Bb = b.b ?? b[1]; console.log('  Y ' + i + ' ' + (N[A].tag || A) + '-' + (N[Bb].tag || Bb) + ' ' + b.cls + ' atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i] + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN)'); } }
+// --watch-tags=<pat,..> (* Deform 23 Dec, the LS4 tail-frame redesign renumbers the members after the tail): every member whose
+// node-tag pair contains a pattern (either order), its peak against the cap whatever its rank - the before / after table (needs --yields)
+if (YLD && YLD.L0 && arg('watch-tags')) { const N = def.nodes, pats = arg('watch-tags').split(','), rows = [];
+  def.beams.forEach((b, i) => { const A = b.a ?? b[0], Bb = b.b ?? b[1], ta = N[A].tag || A, tb = N[Bb].tag || Bb, k1 = ta + '-' + tb, k2 = tb + '-' + ta; if (pats.some(p => k1.includes(p) || k2.includes(p))) rows.push([i, k1, b.cls]); });
+  console.log('WATCH ' + rows.length + ' members on ' + arg('watch-tags'));
+  for (const [i, k, c] of rows) console.log('  W ' + i + ' ' + k + ' ' + c + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN) atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i]); }
 if (sim.out.waterKg != null) console.log('WATER at the end ' + f(sim.out.waterKg, 1) + ' kg (A0 23 Dec: a local circuit dumps before downwind)');
 // (the pilot's own account, * Pilot 23 Dec: the verdict list and the glider's stage log)
 try { console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts || null).slice(0, 2000)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null).slice(0, 2000)); } catch (e) { console.log('VERDICTS ? ' + e.message); }
