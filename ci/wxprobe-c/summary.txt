@@ -1,11 +1,18 @@
-RUNNING wxprobe-c (queued)
+DONE wxprobe-c: PASS 3 / FAIL 0 / NO VERDICT 0 of 3 
 card PROBE 4bdb1e12d (wx-menu-3 with only the OLD default day restored; sources only, built here); HEAD checked. From flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=DMGPAGEW,HOUSEWORKER,GPSFACE (gates.log whole). The three jobs ran one after the other on one 4-CPU container, alone (order: wxprobe-c, wxre3-c, wxre3-m). All 3 gates node-only; DMGPAGEW and HOUSEWORKER read the clock only to report times (no wall-clock verdict).
 
 per gate, the three runs side by side (own GATE lines): wxprobe-c | wxre3-c | wxre3-m
-  DMGPAGEW                      |                  | 
-  HOUSEWORKER                   |                  | 
-  GPSFACE                       |                  | 
+  DMGPAGEW     PASS             |                  | 
+  HOUSEWORKER  PASS             |                  | 
+  GPSFACE      PASS             |                  | 
 
 FAIL lines here:
 
 run_gates summary:
+  ──────── summary ────────
+  DMGPAGEW  PASS   292.2 s
+  HOUSEWORKER PASS   961.4 s
+  GPSFACE   PASS   359.8 s
+  total           1613.4 s
+  
+  BATTERY: PASS
