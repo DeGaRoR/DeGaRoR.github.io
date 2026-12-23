@@ -1,4 +1,4 @@
-IN PROGRESS brutus1-g4: card so far 14/1/0 (P/F/NV by gate), NEW rows 0 so far (none)
+IN PROGRESS brutus1-g4: card so far 26/1/0 (P/F/NV by gate), NEW rows 0 so far (none)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
@@ -37,18 +37,18 @@ DMGGLASS        | SKIPPED-BROWSER | not run: drives a browser (playwright chromi
 LAZY            | SKIPPED-BROWSER | not run: drives a browser (playwright chromium.launch); this box runs node only
 COOKWAIT        | PASS | GATE COOKWAIT: PASS
 GROUNDQUERY     | PASS | GATE GROUNDQUERY: PASS
-POSTFX          | PENDING | 
-PACE            | PENDING | 
-FMIST           | PENDING | 
-RAIN            | PENDING | 
-PILOTACT        | PENDING | 
-SAILPLANE       | PENDING | 
-PROPS           | PENDING | 
-CARS            | PENDING | 
-TREEHIT         | PENDING | 
-DMGFLOATTO      | PENDING | 
-WORLDRAIL       | PENDING | 
-LAWN            | PENDING | 
+POSTFX          | PASS | GATE POSTFX: PASS
+PACE            | PASS | GATE PACE: PASS
+FMIST           | PASS | GATE FMIST: PASS
+RAIN            | PASS | GATE RAIN: PASS
+PILOTACT        | PASS | GATE PILOTACT: PASS
+SAILPLANE       | PASS | GATE SAILPLANE: PASS
+PROPS           | PASS | GATE PROPS: PASS
+CARS            | PASS | GATE CARS: PASS
+TREEHIT         | PASS | GATE TREEHIT: PASS
+DMGFLOATTO      | PASS | GATE DMGFLOATTO: PASS
+WORLDRAIL       | PASS | GATE WORLDRAIL: PASS
+LAWN            | PASS | GATE LAWN: PASS
 GARAGEFIRST     | PENDING | 
 FLOATDUP        | SKIPPED-BROWSER | not run: drives a browser (google-chrome --headless); this box runs node only
 MEDIA           | PENDING | 
@@ -114,3 +114,5 @@ B02 START 2026-12-23T21:58:06Z SIMWORKER-PAGE
 B02 END exit=0 2026-12-23T22:21:32Z
 B03 START 2026-12-23T22:21:34Z SKISFLY,DMGCRASHUI,SIMDIVERGE,GENFUEL,WINCH,FLYPOSE,MOUNTMATCH,HOUSEWORKER,PLAN,STORESPOT,COOKWAIT,GROUNDQUERY
 B03 END exit=1 2026-12-23T23:32:01Z
+B04 START 2026-12-23T23:32:03Z POSTFX,PACE,FMIST,RAIN,PILOTACT,SAILPLANE,PROPS,CARS,TREEHIT,DMGFLOATTO,WORLDRAIL,LAWN
+B04 END exit=0 2026-12-23T23:41:54Z
