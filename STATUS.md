@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 01:18Z
+# WORKER-2 status, 2026-12-23 01:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -703,10 +703,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - car1-a DONE 01:13 (* Garage, WS-531): claude/ci-results-car1-a c083322fa. Branch 2fe53f33d: DRIVE-TRIP FAIL, VEHICLE PASS, TOW FAIL, TRAILER PASS. Master 8dec759d6: DRIVE-TRIP PASS, VEHICLE PASS, TOW FAIL, TRAILER PASS. Branch's own red row: TRIP (the body's corners off the road 1.52 m at most, 29 corner-samples past 0.3 m, worst at -3275, -8902; master 0.45 m, 3 samples). TOW's ALTIPORT (landed OFF Glider Field) and PERF (glider frame 9.974 ms with the line, master 8.594) red on both. LANE ok on the branch (0.00 m median, 91 % within 0.3 m); master prints no LANE row. PLAIN, RUNWAY, CARPLACES ok both. heatadv-1 STARTED 01:13
 - * Pilot: tracecert-m (22 gates on master 8dec759d6, whole log, each gate's wall time) sent to HELPER-A (idle), split into lines of a few gates so the 2 h cap can't lose a batch; out claude/ci-results-tracecert-m
 - * A0 REDS: reds-pilotpage-1 (PILOTPAGE alone on master 8dec759d6, --jobs=1; note.txt with free -m and Chromium version if 'no page target' again) sent to HELPER-G (idle); out claude/ci-results-reds-pilotpage-1
+- HELPER-G declined reds-pilotpage-1 (its brief: no new jobs after jobs_G), so it runs HERE after heatadv-1 (~01:25); out claude/ci-results-reds-pilotpage-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | reds-pilotpage-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
