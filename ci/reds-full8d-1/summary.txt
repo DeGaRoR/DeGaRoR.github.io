@@ -38,6 +38,8 @@ LINE 17/19 start 23:36:21, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 17 exit 0, 2309 s | 1 GATE lines
 LINE 18/19 start 00:14:53, from flyDiy/: for n in 106 8 1 18 85 109 110 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 8 of 42; a row per aeroplane in summary.txt
 LINE 18 exit 0, 2355 s | 8 GATE lines
+LINE 19/19 start 00:54:11, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+LINE 19 exit 0, 657 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -167,6 +169,6 @@ LINE 18 exit 0, 2355 s | 8 GATE lines
   DERIVED list:109 PASS       line 18
   DERIVED list:110 PASS       line 18
   DERIVED list:7   PASS       line 18
-  IMPSHARE         NOT RUN YET (line 19)
+  IMPSHARE         PASS       line 19: GATE IMPSHARE: PASS
 
-SO FAR: PASS 85 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane)
