@@ -1037,8 +1037,11 @@ function garageInit(api) {
   // still waiting out its 400 ms was lost - the reload came back on the build before the last edit. The page going
   // hidden (visibilitychange) or away (pagehide, the last event a discarded tab gets) commits what is waiting, now.
   function flushTouch() {
-    if (!touchT) return;
-    if (typeof clearTimeout === 'function') clearTimeout(touchT);
+    // (WS-552: ...and a floatplane hidden in its CG handshake's window - the load's autosave holds the first station, and a
+    // discarded tab restores it HELD: settled here, and committed when that moved the step)
+    let settled = 0; try { settled = settleFloatCg(); } catch (e) {}
+    if (!touchT && !settled) return;
+    if (touchT && typeof clearTimeout === 'function') clearTimeout(touchT);
     touchT = null;
     try { commit(); } catch (e) {}
   }
@@ -1484,6 +1487,7 @@ function garageInit(api) {
   // export is really buried (under load), and it's not real clear what it
   // exports.") It is a ribbon verb now; the popup keeps the NOUNS.
   function exportFile() {
+    settleFloatCg();                // WS-552: an export in the CG handshake's window takes the settled station
     commit();
     stampKind(spec);
     const name = slotName || 'flydiy-build';
@@ -1771,7 +1775,7 @@ function garageInit(api) {
       ledger: () => (api.ledger ? api.ledger() : null),
       // a PERSIST door like the other two: the fleet rack and the gates read
       // it, and a stale answer here is the same lie in a smaller room
-      json: () => { commit();
+      json: () => { settleFloatCg(); commit();   // (WS-552: the settled float station)
                     return envelope(slotName || 'build', spec, plaque, log, true); },
       list: slotNames,
       // G2316 (GARAGE-RESIDENTS' swap): a saved build onto the stand - the fleet rack's own door (loadSlot)

@@ -23500,7 +23500,8 @@
     },
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
-    sync: () => syncBuild(),
+    // (WS-552: a floatplane measured in its CG handshake's window is measured on the settled float station)
+    sync: () => { if (window.GARAGE_SPEC && GARAGE_SPEC.settleFloats) GARAGE_SPEC.settleFloats(); return syncBuild(); },
     loadTest: () => startLoadTest(),
     loadTestState: () => loadTestState(),
     endLoadTest: () => endLoadTest(),
