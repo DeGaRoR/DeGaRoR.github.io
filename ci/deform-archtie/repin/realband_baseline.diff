@@ -1,0 +1,58 @@
+diff --git a/flyDiy/tools/realband_baseline.json b/flyDiy/tools/realband_baseline.json
+index d23ed0b5c..8613ac5c6 100644
+--- a/flyDiy/tools/realband_baseline.json
++++ b/flyDiy/tools/realband_baseline.json
+@@ -261,6 +261,20 @@
+     "petrel42 typ.sm 1.3106 -> 2.03316",
+     "petrel42 mtow.sm 12.2234 -> 13.0578"
+    ]
++  },
++  {
++   "date": "2026-12-23",
++   "reason": "USER 23 Dec: the Archaeopteryx's stiffer tail fittings (stTieK 10: its stab's tip ties x10; ring +0.79 -> -1.73 1/s, +0.28 kg, ties 1.26 -> 12.65 kN, destroy 6.21 -> 6.07 g; its first self-launch circuit completed)",
++   "core": "550f73f1b4e962df",
++   "moved": [
++    "archaeo"
++   ],
++   "figures": [
++    "archaeo min.cgMAC 50.1642 -> 50.7554",
++    "archaeo typ.cgMAC 48.5807 -> 49.1528",
++    "archaeo min.sm 19.9934 -> 19.3981",
++    "archaeo typ.sm 21.7682 -> 21.1927"
++   ]
+   }
+  ],
+  "planes": {
+@@ -1021,8 +1035,8 @@
+   "archaeo": {
+    "stamp": {
+     "file": "builds/archaeopteryx_2026-11-10.json",
+-    "blob": "7164d86bb27e4e3a8463ff00a1682e56eb0e47cd",
+-    "core": "ea7daad8996024c8"
++    "blob": "6ac3c00b6be70ce3bd656ad51a35d7c9c1a522c5",
++    "core": "550f73f1b4e962df"
+    },
+    "facts": {
+     "empty": 81.1626,
+@@ -1049,8 +1063,8 @@
+      "roc": 2.53343,
+      "LD": 17.2815,
+      "TOgrass": 52,
+-     "cgMAC": 50.1642,
+-     "sm": 19.9934
++     "cgMAC": 50.7554,
++     "sm": 19.3981
+     },
+     "typ": {
+      "mass": 166.163,
+@@ -1060,8 +1074,8 @@
+      "roc": 2.41709,
+      "LD": 17.2815,
+      "TOgrass": 57,
+-     "cgMAC": 48.5807,
+-     "sm": 21.7682
++     "cgMAC": 49.1528,
++     "sm": 21.1927
+     },
+     "mtow": {
+      "mass": 191,

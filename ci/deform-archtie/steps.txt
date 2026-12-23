@@ -1,2 +1,4 @@
 af | node tools/run_gates.js --no-build --jobs=2 --verbose --only=STOL,REALBAND,REALREFS,ULTRALIGHT,LIGHTWING,ARCHETYPES,POD,GLIDE,TOW,DMGCERT,CERTGATES,WEIGHT,DESIGNCHECK,GEN > f_run.log | exit 1 | 2026-12-23T11:01:55Z | 2026-12-23T12:21:55Z
 ab | node tools/run_gates.js --no-build --jobs=2 --verbose --only=STOL,REALBAND,REALREFS,ULTRALIGHT,LIGHTWING,ARCHETYPES,POD,GLIDE,TOW,DMGCERT,CERTGATES,WEIGHT,DESIGNCHECK,GEN > b_run.log | exit 1 | 2026-12-23T11:01:55Z | 2026-12-23T12:22:26Z
+af | node tools/_realband_check.js --write --only="archaeo" --reason="<the owner's reason>" | exit 0 | 2026-12-23T12:23:37Z | 2026-12-23T12:26:23Z
+af (re-pinned) | node tools/run_gates.js --no-build --jobs=2 --verbose --only=REALBAND > f_rerun_realband.log | exit 0 | 2026-12-23T12:26:36Z | 2026-12-23T12:29:12Z
