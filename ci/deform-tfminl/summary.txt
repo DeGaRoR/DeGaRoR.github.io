@@ -30,7 +30,7 @@ LS4 (ult 7.95)              A (deform-tailframe)   B (frame, minL 0)        E (m
 
 Reading:
  - The short ties are what breaks the elevator cases: dropping the 4 VX ties (0.17 m) alone (E) is enough; the certificate converges with no unconverged case at round 0.
- - B's low tail asks were the unconverged solve, not the frame: once converged, VX-S6T (the fin's front-spar root fitting to the S6 top ring) is asked MORE than in A (r 9.0 vs 6.0),
+ - B's low tail asks were the unconverged solve, not the frame: once converged, VX-S6T (the VX node to the S6 top ring, a fitting) is asked MORE than in A (r 9.0 vs 6.0),
    now under elevUpDu* / flownRud, while VX-TPB / VX-TPT / HB-HB drop to about half of A's. HF-S6T stays about A's (2.9 vs 2.7). The frame (minus the short ties) still
    unloads the stab root, but concentrates the fin's root on VX-S6T.
  - Sizing does not converge in 5 rounds on E or F (25 / 27 still under, rising again at round 5); the at-cap pair is VX-S6T L/R (x8, still r 1.86 / 2.04). A --capfit or a
