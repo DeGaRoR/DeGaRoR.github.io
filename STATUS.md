@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:57:01Z (UTC)
+- updated: 2026-12-23T16:00:39Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut4-1 (* A0 Assist, cut 4; 4320f7a86; alone; resumed from L08)
-- last progress: 2026-12-23T15:57:01Z pilot-bs-b DONE: bsC FAIL (capsize), bsD PASS; a0-cut4-1 resumed from L08 (HEAD rechecked)
+- running: a0-cut4-1 (* A0 Assist, HOTFIX CANDIDATE a0-cut4 (cut 4 release); run by WORKER-6 itself; ref 4320f7a86, 26 lines, one lane)
+- last progress: 2026-12-23T16:00:39Z L08 exit 0
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
