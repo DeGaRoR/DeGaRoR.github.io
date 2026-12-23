@@ -1,0 +1,10 @@
+DONE - gliders-watch5 (* Game, USER-ASKED, WS-524), ref 7e016a12eea7b5509dad7b71362b8e3556a948c7, built (build b44a000bac79, exit 0), never committed. 5 logs whole.
+base (--attAft=list) printed no ATTAFT line (grep -c ATTAFT base.log: 0).
+
+stdout (word for word):
+== base rc=0  536 -0.922 .. 0.943
+== S1 rc=0 ATTAFT S1 [4,5,6,7] 536 -1.227 .. 1.092
+== S2 rc=0 ATTAFT S2 [8,9,10,11] 536 -2.046 .. 1.138
+== S3 rc=0 ATTAFT S3 [12,13,14,15] 536 -0.917 .. 0.942
+== S4 rc=0 ATTAFT S4 [16,17,18,19] 536 -0.92 .. 0.944
+STATIONS S0@0.00 S1@1.10 S2@1.70 S3@2.55 S4@3.41 S5@4.26 S6@5.11
