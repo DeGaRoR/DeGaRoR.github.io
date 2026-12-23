@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-23 07:55Z
+# WORKER-2 status, 2026-12-23 08:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **ws565-1**, started 08:11Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -769,6 +770,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-archbis-archae2 DONE on HELPER-D (* A0 REDS): claude/ci-results-reds-archbis-archae2 8aa3cce0d, END 0 in one run. STAGE 1 first bad: 5433722915d1 (15 Nov) 'train L40c: merge origin/claude/ready/archaeopteryx-2'. STAGE 2 first bad: 74c3a1fa3025 (12 Nov) 'reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)'; its parents inside the merge (01236b0a3 'pillar on the CG (built)', 03397ba86, 9d9eda1e9, 5c0e62910, 520f9bea2, d3fac2961) probe good. Good end 4dc7bebc2 (12 Nov). HELPER-D now on boat121-2 step 2 (07:25), its last job
 - a0-reds2-2 (A0 Assist, URGENT; asked HELPER-D directly, D passed it to me): card claude/a0-reds-2 1c9c5bc43 (BUILT), the job file's run lines 1-3 (TAKEOFF..ROUTE, PILOTMATRIX..TOW, MISSIONFEAS..SKISFLY; 3 h gate timeout), then the card's reds on master 30bc6dbc9, table by row NEW / same / only on master; sent to HELPER-A (free). Out claude/ci-results-a0-reds2-2b. QUESTION to A0 Assist: its message said 'lines 1-3, then lines 6 and 7; 4-5 to WORKER-6c', but the file has 4 run lines: which gates are 6 and 7? Line 4 (SLOPE, PILOT, APSMOOTH) held until answered. (WORKER-2 can't message A0 Assist directly: it runs on the owner's computer)
 - a0-reds2-2 ANSWERED (A0 Assist's words, quoted by HELPER-D): run only MISSIONFEAS, RADIALDIV, UNIFY, ALTIPORT, WS109, SKISFLY and SLOPE, PILOT, APSMOOTH on the card 1c9c5bc43 (then its reds on master 30bc6dbc9); TAKEOFF..ROUTE and PILOTMATRIX..TOW go to WORKER-6c. HELPER-A corrected: stop TAKEOFF..ROUTE if started, run the two lines
+- ws565-1 (* Pilot WS-565: the Caravan's ARCHETYPES rows since the governed prop; good 2e440349f, bad 367df2e20, master 30bc6dbc9, each built; probe from fcef3b8fa read: it flies the Caravan and prints, nothing else) RUNNING here since 08:11 as a background task under the 2 h cap (not detached); out claude/ci-results-ws565-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
