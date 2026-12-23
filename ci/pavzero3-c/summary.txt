@@ -1,0 +1,21 @@
+DONE - pavzero3-c (from * World · airfields, WS-579), aa4f844de (claude/pav-zero-3), build 3cee5bf37c85. PASS 7. BATTERY: PASS. No FAIL rows.
+Each gate's own GATE line:
+  GATE WORLDRENDER: PASS
+  GATE PROGRAMS: PASS
+  GATE ROADLOD: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PAVEMENT: PASS
+  GATE MICRO: PASS
+  GATE BUILT: PASS
+
+gate verdicts  (each gate's own GATE line, every shard):
+MICRO          PASS  [PASS]
+PAVEMENT       PASS  [PASS]
+PROGRAMS       PASS  [PASS]
+WORLDRENDER    PASS  [PASS]
+ROADLOD        PASS  [PASS]
+COMMITHYGIENE  PASS  [PASS]
+BUILT          PASS  [PASS]
+counts: PASS 7
+
+==== FAIL rows word for word (A) ====
