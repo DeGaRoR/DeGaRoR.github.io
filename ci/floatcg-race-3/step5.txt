@@ -1,0 +1,35 @@
+== step 5: narrow gates, ref built vs M built (--jobs=2; M with its committed join_parity_page.js; the ref with its committed fixture restored) ==
+REF:
+  GATE BOATLAB: PASS
+  GATE BUILD: PASS
+  GATE GARAGEBUGS: PASS
+  GATE INSTANT: FAIL (4 row(s) differ)
+  GATE COMMITHYGIENE: FAIL
+  GATE JOINPARITY: 4 FAIL
+  GATE CREWLOAD: PASS
+  GATE FLOATKIT: PASS
+  GATE SIMWORKER: PASS
+  GATE ENERGY: PASS
+  GATE GPSFACE: PASS
+M:
+  GATE BOATLAB: PASS
+  GATE BUILD: PASS
+  GATE GARAGEBUGS: PASS
+  GATE INSTANT: FAIL (4 row(s) differ)
+  GATE COMMITHYGIENE: PASS
+  GATE JOINPARITY: 3 FAIL
+  GATE CREWLOAD: PASS
+  GATE FLOATKIT: PASS
+  GATE SIMWORKER: PASS
+  GATE ENERGY: PASS
+  GATE GPSFACE: PASS
+VERDICTS THAT DIFFER:
+  COMMITHYGIENE: ref 'GATE COMMITHYGIENE: FAIL' vs M 'GATE COMMITHYGIENE: PASS'. The ref's only row is 'FAIL no merge-base between origin/master and HEAD': my clone is shallow (depth 1), so this is an ENV artifact of this container, not of the branch.
+  JOINPARITY: ref 'GATE JOINPARITY: 4 FAIL' vs M 'GATE JOINPARITY: 3 FAIL' (both FAIL; the count differs)
+THE REF'S FAIL ROWS THAT M LACKS (word for word):
+  FAIL no merge-base between origin/master and HEAD
+  FAIL twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y none vs node 1.21968 / -0.45508 (within 5 mm; no early capture: re-capture with node tools/join_parity_page.js)
+  (the 'twin floatplane  node = page' row is on both sides; only its trailing tag differs in the logs)
+Same on both: INSTANT FAIL (4 row(s) differ: halfW, roofY, noseDroop, dashBack, DIFFER 311 on each side), and the JOINPARITY rows metal Cessna node = page, twin floatplane node = page, metal Cessna engine nodes.
+Totals: ref PASS 8 / FAIL 3 / NO VERDICT 0; M PASS 9 / FAIL 2 / NO VERDICT 0.
+

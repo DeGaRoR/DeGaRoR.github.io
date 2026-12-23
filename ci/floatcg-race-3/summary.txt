@@ -1,4 +1,4 @@
-PARTIAL floatcg-race-3: steps 1-3 done
+DONE floatcg-race-3: ref PASS 8 / FAIL 3 / NO VERDICT 0; M PASS 9 / FAIL 2 / NO VERDICT 0 (step 5)
 
 REF 5fc44affd9543e128d9cc8f6952a289e5d1e47c7 (claude/floatcg-race-1, round 3)
 M   8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
@@ -19,6 +19,18 @@ FAIL twin floatplane, SLOW: the older aeroplane's answer was handed in (4 answer
 last line: GATE JOINPARITY: 5 FAIL
 EXPECTED: check 7's "built nothing" row FAILS in the control, and it does (4 answers, 2 builds).
 
+== jp_branch_fix.log: check 7 ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 3 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+FAIL twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.29226 / -0.44231 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 0 build(s))
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+last line: GATE JOINPARITY: 3 FAIL
+(step 4: the ref with page_1.json's twinFloats row over the fixture's twinFloats row, scratch, never committed)
+check 1 twin rows:
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21968, y -0.45508 / page -0.45508 (within 5 mm)
+PASS twin floatplane  node = page: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0  [chain computed]
+
 == step 3: twinFloats (page) vs node ==
 page_1   spec x 1.21968 / y -0.45508 | early x 1.292256258253933 / y -0.4423070803898289 settled 0 | wall 127 s | node x 1.21968 / y -0.45508
 page_2   spec x 1.21968 / y -0.45508 | early x 1.292256258253933 / y -0.4423070803898289 settled 0 | wall 132 s | node x 1.21968 / y -0.45508
@@ -30,4 +42,39 @@ page_m3  spec x 1.21968 / y -0.45508 | early x 1.292256258253933 / y -0.44230708
 STEP 3 READING, NOT AS EXPECTED: the ref's early.floats is x 1.29226 / y -0.44231 (settled 0) in all 3 captures, NOT node's 1.21968 / -0.45508 within 5 mm. M's early is the same 1.29226 / -0.44231 (settled absent) in all 3, as expected for M. So the round-3 Save-at-once value does not differ between the ref and M on this page.
 The settled spec (builds.twinFloats.spec.gear.floats) equals node in 6 of 6 captures (ref 3/3, M 3/3); in round 1 (floatcg-race-1) it was node's in 1 of 3 on each side, so that race is timing-dependent here.
 Both trees were built (uncommitted, never pushed); M ran the ref's tools/join_parity_page.js copied over its own (scratch). Every capture exited 0, SwiftShader soft render, ~2 min each.
+
+== step 5: narrow gates, ref built vs M built (--jobs=2; M with its committed join_parity_page.js; the ref with its committed fixture restored) ==
+REF:
+  GATE BOATLAB: PASS
+  GATE BUILD: PASS
+  GATE GARAGEBUGS: PASS
+  GATE INSTANT: FAIL (4 row(s) differ)
+  GATE COMMITHYGIENE: FAIL
+  GATE JOINPARITY: 4 FAIL
+  GATE CREWLOAD: PASS
+  GATE FLOATKIT: PASS
+  GATE SIMWORKER: PASS
+  GATE ENERGY: PASS
+  GATE GPSFACE: PASS
+M:
+  GATE BOATLAB: PASS
+  GATE BUILD: PASS
+  GATE GARAGEBUGS: PASS
+  GATE INSTANT: FAIL (4 row(s) differ)
+  GATE COMMITHYGIENE: PASS
+  GATE JOINPARITY: 3 FAIL
+  GATE CREWLOAD: PASS
+  GATE FLOATKIT: PASS
+  GATE SIMWORKER: PASS
+  GATE ENERGY: PASS
+  GATE GPSFACE: PASS
+VERDICTS THAT DIFFER:
+  COMMITHYGIENE: ref 'GATE COMMITHYGIENE: FAIL' vs M 'GATE COMMITHYGIENE: PASS'. The ref's only row is 'FAIL no merge-base between origin/master and HEAD': my clone is shallow (depth 1), so this is an ENV artifact of this container, not of the branch.
+  JOINPARITY: ref 'GATE JOINPARITY: 4 FAIL' vs M 'GATE JOINPARITY: 3 FAIL' (both FAIL; the count differs)
+THE REF'S FAIL ROWS THAT M LACKS (word for word):
+  FAIL no merge-base between origin/master and HEAD
+  FAIL twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y none vs node 1.21968 / -0.45508 (within 5 mm; no early capture: re-capture with node tools/join_parity_page.js)
+  (the 'twin floatplane  node = page' row is on both sides; only its trailing tag differs in the logs)
+Same on both: INSTANT FAIL (4 row(s) differ: halfW, roofY, noseDroop, dashBack, DIFFER 311 on each side), and the JOINPARITY rows metal Cessna node = page, twin floatplane node = page, metal Cessna engine nodes.
+Totals: ref PASS 8 / FAIL 3 / NO VERDICT 0; M PASS 9 / FAIL 2 / NO VERDICT 0.
 
