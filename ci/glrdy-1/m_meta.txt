@@ -5,4 +5,5 @@ part 1 start 2026-12-23T11:49:10Z: node --max-old-space-size=4096 tools/run_gate
 part 1 exit 1 end 2026-12-23T14:24:19Z
 runner copy (run_gates_long.js: default timeout and APSMOOTH's own 1800_000 -> 10800_000; untracked, deleted after) exit 0
 part 2 start 2026-12-23T14:24:19Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
+part 2 exit 1 end 2026-12-23T15:16:04Z
 nproc 4, node v22.24.0; beside heat-impact-9 (one lane) during part 1

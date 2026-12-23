@@ -1,7 +1,7 @@
-PARTIAL (side m's APSMOOTH running) - glrdy-1 (from * Pilot, the glider ready). Side p 6701f21ce on the baron-1 helper (p_*); side m 30bc6dbc9 on WORKER-9's box (m_*). Each built, never committed. Part 1: GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, WATERTANK, ULTRALIGHT, STOL at --jobs=2. Part 2: APSMOOTH alone at --jobs=1, through a runner copy with the default and APSMOOTH's own 1800 s timeout raised to 10800 s (untracked, deleted after; no gate edited).
+DONE - glrdy-1 (from * Pilot, the glider ready). Side p 6701f21ce on the baron-1 helper (p_*); side m 30bc6dbc9 on WORKER-9's box (m_*). Each built, never committed. Part 1: GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, WATERTANK, ULTRALIGHT, STOL at --jobs=2. Part 2: APSMOOTH alone at --jobs=1, through a runner copy with the default and APSMOOTH's own 1800 s timeout raised to 10800 s (untracked, deleted after; no gate edited).
 Verdicts only from each gate's or shard's own GATE line (THROW, kill or missing = NO VERDICT; ETIMEDOUT = CUT).
 
-p (6701f21ce): 15 PASS, 9 FAIL; m (master 30bc6dbc9): 16 PASS, 7 FAIL, 1 NO (rows = gate or shard)
+p (6701f21ce): 15 PASS, 9 FAIL; m (master 30bc6dbc9): 16 PASS, 8 FAIL (rows = gate or shard)
 
 gate            | p                             | m
 --------------------------------------------------------------------------------
@@ -28,7 +28,7 @@ TAKEOFF         | FAIL                          | FAIL
 WATERTANK       | PASS                          | PASS
 ULTRALIGHT      | PASS                          | PASS
 STOL            | PASS                          | PASS
-APSMOOTH        | FAIL                          | NO VERDICT (not run)
+APSMOOTH        | FAIL                          | FAIL
 
 == red rows (FAIL / REGRESSED) by name, numbers stripped
 [GLIDE]
@@ -92,12 +92,17 @@ APSMOOTH        | FAIL                          | NO VERDICT (not run)
     m: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 [APSMOOTH]
   only on p:
-    FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
-    FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
-    FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
-    FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
-    FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+    (none)
   only on m:
     (none)
   on both:
-    (none)
+    p: FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+    m: FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+    p: FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+    m: FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+    p: FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+    m: FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+    p: FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+    m: FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+    p: FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+    m: FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
