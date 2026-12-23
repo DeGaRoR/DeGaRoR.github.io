@@ -99,3 +99,71 @@ GATE HWCOV: PASS
 [run_gates] 11/12 jobs done · running BOOTLIFT 1723 s
 [run_gates] 11/12 jobs done · running BOOTLIFT 1753 s
 [run_gates] 11/12 jobs done · running BOOTLIFT 1783 s
+=== BOOTLIFT ===
+fly (267 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","restore","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (289 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":["restore"]}, the screen: rollout)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (96 s)
+  FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+  ok   hard: no page error ([])
+under (273 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (859 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:277","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (43 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: FAIL (1)
+(exit code 1)
+=== WORLDRENDER ===
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== PROPS ===
+  ok   levels: 76 for 40 hangar props (6 under the ladder's floor), each under 0.7 of the one above, the full prop's records, in media/geo/props_lod/
+props 124, parts 241, 822061 verts, 862323 tris, 205 unique textures
+GATE PROPS: PASS
+=== LOADS ===
+in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
+  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
+GATE LOADS: PASS
+=== TOTEM ===
+GATE TOTEM: PASS
+
+──────── summary ────────
+PHONETRIP PASS   379.2 s
+GARAGERES PASS   155.3 s
+PHONELAND PASS     0.1 s
+TESTFIELD PASS   131.6 s
+BOOT      PASS     0.1 s
+MAPBAKE   PASS    40.4 s
+HWCOV     PASS     0.2 s
+BOOTLIFT  FAIL  1784.0 s
+WORLDRENDER PASS     9.3 s
+PROPS     PASS     0.6 s
+LOADS     PASS     0.3 s
+TOTEM     PASS     0.1 s
+total           2501.2 s
+wall            2163.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### B10 END 2026-12-23T18:11:25Z rc=1

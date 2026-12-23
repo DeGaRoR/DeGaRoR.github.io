@@ -1655,3 +1655,172 @@ wall             239.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ### B09 END 2026-12-23T17:35:19Z rc=1
+### B10 2026-12-23T17:35:21Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=PHONETRIP,GARAGERES,PHONELAND,TESTFIELD,BOOT,MAPBAKE,HWCOV,BOOTLIFT,WORLDRENDER,PROPS,LOADS,TOTEM
+[run_gates] 0/12 jobs done · running PHONETRIP 30 s, GARAGERES 30 s
+[run_gates] 0/12 jobs done · running PHONETRIP 60 s, GARAGERES 60 s
+[run_gates] 0/12 jobs done · running PHONETRIP 90 s, GARAGERES 90 s
+[run_gates] 0/12 jobs done · running PHONETRIP 120 s, GARAGERES 120 s
+[run_gates] 0/12 jobs done · running PHONETRIP 150 s, GARAGERES 150 s
+[run_gates] 1/12 jobs done · running PHONETRIP 180 s, TESTFIELD 25 s
+[run_gates] 1/12 jobs done · running PHONETRIP 210 s, TESTFIELD 55 s
+[run_gates] 1/12 jobs done · running PHONETRIP 240 s, TESTFIELD 85 s
+[run_gates] 1/12 jobs done · running PHONETRIP 270 s, TESTFIELD 115 s
+[run_gates] 2/12 jobs done · running PHONETRIP 300 s, MAPBAKE 13 s
+[run_gates] 6/12 jobs done · running PHONETRIP 330 s, WORLDRENDER 3 s
+[run_gates] 10/12 jobs done · running PHONETRIP 360 s
+=== PHONETRIP ===
+PASS WS-451: and flies (sim t 0 -> 3.000000000000161)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+=== GARAGERES ===
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+=== PHONELAND ===
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+=== TESTFIELD ===
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  33 checks, 0 failed
+GATE TESTFIELD: PASS
+=== BOOT ===
+  ok: the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  ok: the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+GATE BOOT: PASS
+=== MAPBAKE ===
+  ok   red: the tram's top station 2 px off
+(40.4 s)
+GATE MAPBAKE: PASS
+=== HWCOV ===
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+[run_gates] 11/12 jobs done · running BOOTLIFT 11 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 41 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 71 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 101 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 131 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 161 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 191 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 221 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 251 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 281 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 311 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 341 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 371 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 401 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 431 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 462 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 492 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 522 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 552 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 582 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 612 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 642 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 672 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 702 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 732 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 762 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 792 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 822 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 852 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 882 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 912 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 942 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 972 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1002 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1032 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1062 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1092 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1122 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1152 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1182 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1212 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1242 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1272 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1302 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1332 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1362 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1392 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1422 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1452 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1482 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1512 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1543 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1573 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1603 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1633 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1663 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1693 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1723 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1753 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 1783 s
+=== BOOTLIFT ===
+fly (267 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","restore","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (289 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":["restore"]}, the screen: rollout)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (96 s)
+  FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+  ok   hard: no page error ([])
+under (273 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (859 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:277","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (43 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: FAIL (1)
+(exit code 1)
+=== WORLDRENDER ===
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== PROPS ===
+  ok   levels: 76 for 40 hangar props (6 under the ladder's floor), each under 0.7 of the one above, the full prop's records, in media/geo/props_lod/
+props 124, parts 241, 822061 verts, 862323 tris, 205 unique textures
+GATE PROPS: PASS
+=== LOADS ===
+in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
+  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
+GATE LOADS: PASS
+=== TOTEM ===
+GATE TOTEM: PASS
+
+──────── summary ────────
+PHONETRIP PASS   379.2 s
+GARAGERES PASS   155.3 s
+PHONELAND PASS     0.1 s
+TESTFIELD PASS   131.6 s
+BOOT      PASS     0.1 s
+MAPBAKE   PASS    40.4 s
+HWCOV     PASS     0.2 s
+BOOTLIFT  FAIL  1784.0 s
+WORLDRENDER PASS     9.3 s
+PROPS     PASS     0.6 s
+LOADS     PASS     0.3 s
+TOTEM     PASS     0.1 s
+total           2501.2 s
+wall            2163.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### B10 END 2026-12-23T18:11:25Z rc=1
