@@ -32,3 +32,5 @@
 GATE DERIVED: PASS
 SHARD 6/18: 3 of 46 heavy jobs
 ######## DERIVED shard 6/18  exit 0  END 2026-12-23T12:09:17Z ########
+######## DERIVED shard 8/18  START 2026-12-23T12:09:19Z  cmd: node --max-old-space-size=6144 tools/_derived_check.js --shard=8/18 ########
+  GATE DERIVED [shard 8/18]: 46 aeroplanes, a process each
