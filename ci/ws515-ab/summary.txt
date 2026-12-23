@@ -1,0 +1,7 @@
+DONE. ws515-ab (* Pilot), WORKER-10, 22 Dec 23:31Z - 23 Dec 00:11Z, node only, one side after the other, each side built in its own worktree (build exit 0 on all three, build_<side>.log). The txt and csv files are whole, as given by the probe (m.txt, m.csv, b.txt, b.csv, b2.txt, b2.csv).
+side | ref | probe exit | outcome | goArounds | landing | final
+M  | c87407f6f (master per the job) | 0 | completed | 0 | {"sink":0.46,"V":13.3,"VoverVs":1.08,"pastAim":7,"off":0,"run":32,"three":false,"drift":0.01} | {"captureT":562.1,"aboveRms":1.3,"vRms":0.16,"vErrMean":0.03,"thrMin":0.16,"thrMax":0.26}
+B  | e511b7e56 (it had started before the update) | 0 | capsized | 1 | null | {"captureT":491.5,"aboveRms":0.8,"vRms":0.1,"vErrMean":0,"thrMin":0.34,"thrMax":0.44}
+B2 | ffd5b071f (the update: + a second fix, 43_pilot.js 4+/1-) | 0 | capsized | 1 | null | {"captureT":491.5,"aboveRms":0.8,"vRms":0.1,"vErrMean":0,"thrMin":0.34,"thrMax":0.44}
+NOTE: b2.txt and b2.csv are BYTE-IDENTICAL to b.txt and b.csv (cmp): the second fix changed nothing on this circuit. csv rows: m 7188, b 15001, b2 15001.
+Both sides print 'probe: w1 len 383.3, obstacles 9.5 m at 2734,-15842 / 2558,-16238'.
