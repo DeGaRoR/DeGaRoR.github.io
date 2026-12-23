@@ -1,0 +1,1152 @@
+######## archaeopteryx  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## archaeopteryx  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## beaver  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## beaver  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## c172  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## c172  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## camel  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## camel  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## caravan  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## caravan  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## chinook  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## chinook  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## cub  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## cub  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## da62  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## da62  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## etrainer  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## etrainer  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## floatplane  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## floatplane  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## fourEngine  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## fourEngine  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## jodel  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## jodel  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## ls4  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## ls4  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## motorglider  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## motorglider  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## mw5  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## mw5  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## p38  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## p38  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pietenpol  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pietenpol  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pittsAlike  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pittsAlike  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pushPull  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pushPull  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pusherPod  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## pusherPod  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## radial  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## radial  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## rv  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## rv  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## savannah  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## savannah  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## sesqui  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## sesqui  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## skymaster  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## skymaster  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## stearman  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## stearman  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## tigermoth  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## tigermoth  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## trimotor  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## trimotor  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## ttail  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## ttail  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## twinBush  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## twinBush  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## ul1  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## ul1  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## vtail  design vs game0 (fresh designBake's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+######## vtail  design vs gameT (the tailed spec's birth)
+/workspace/wt_ws576b/ci/reds-ws576/diff.js:8
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
+                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:8:87)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at walk (/workspace/wt_ws576b/ci/reds-ws576/diff.js:10:68)
+    at Object.<anonymous> (/workspace/wt_ws576b/ci/reds-ws576/diff.js:12:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0

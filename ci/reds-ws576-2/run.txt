@@ -1,0 +1,83 @@
+HEAD 6ff84d33e4b854848c8bfcaf090c5fd8f0592b1a
+gameT exit 1
+== gameT verdicts and FAIL rows
+  FAIL   Caravan-alike: the circuit completes — rejected-takeoff
+  FAIL   DA62-alike: the circuit completes — capsized
+  FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+  FAIL   Push-pull starter: the circuit completes — null
+  FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Skymaster-alike: the circuit completes — null
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+  FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (4)
+GATE ARCHETYPES: PASS
+== diff line counts per card (game0 / gameT)
+archaeopteryx g0 17
+archaeopteryx gT 17
+beaver g0 17
+beaver gT 17
+c172 g0 17
+c172 gT 17
+camel g0 17
+camel gT 17
+caravan g0 17
+caravan gT 17
+chinook g0 17
+chinook gT 17
+cub g0 17
+cub gT 17
+da62 g0 17
+da62 gT 17
+etrainer g0 17
+etrainer gT 17
+floatplane g0 17
+floatplane gT 17
+fourEngine g0 17
+fourEngine gT 17
+jodel g0 17
+jodel gT 17
+ls4 g0 17
+ls4 gT 17
+motorglider g0 17
+motorglider gT 17
+mw5 g0 17
+mw5 gT 17
+p38 g0 17
+p38 gT 17
+pietenpol g0 17
+pietenpol gT 17
+pittsAlike g0 17
+pittsAlike gT 17
+pushPull g0 17
+pushPull gT 17
+pusherPod g0 17
+pusherPod gT 17
+radial g0 17
+radial gT 17
+rv g0 17
+rv gT 17
+savannah g0 17
+savannah gT 17
+sesqui g0 17
+sesqui gT 17
+skymaster g0 17
+skymaster gT 17
+stearman g0 17
+stearman gT 17
+tigermoth g0 17
+tigermoth gT 17
+trimotor g0 17
+trimotor gT 17
+ttail g0 17
+ttail gT 17
+twinBush g0 17
+twinBush gT 17
+ul1 g0 17
+ul1 gT 17
+vtail g0 17
+vtail gT 17
+END 0

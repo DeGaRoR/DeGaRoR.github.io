@@ -1,0 +1,11 @@
+SHA 6ff84d33e4b854848c8bfcaf090c5fd8f0592b1a
+HEAD check: git rev-parse HEAD = 6ff84d33e4b854848c8bfcaf090c5fd8f0592b1a (equal)
+UTC start: Wed Dec 23 14:30:52 UTC 2026
+UTC end: Wed Dec 23 15:28:34 UTC 2026
+nproc: 4
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          11           0           3          14
+Swap:              0           0           0
+node: v22.24.0
+command: cd <worktree> && nohup env OUT=ci/reds-ws576-2 bash ci/reds-ws576/run2.sh > ../ws576b_outer.log 2>&1 &
