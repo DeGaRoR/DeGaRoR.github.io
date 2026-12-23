@@ -918,7 +918,16 @@ function layoutV2Pass(A, o, zoneK) {
   const tPos = k => (k === aiKey ? T_KEYS.ai : T_KEYS[k]);
   let tDone = false, tAnchor = null;
   const tTop = tKeys.filter(k => tPos(k)[1] === 0);
-  for (const blk of [tKeys, tTop.length >= 2 && tTop.length < tKeys.length ? tTop : null]) {
+  // (a zoned board: a whole T that stands only OUTSIDE the pilot's cluster - the DC-3 v3's yoke in front of him pushed
+  // the block 18 cm inboard - is held back while the top row is tried as the block inside it, the others at their slots
+  // round what is in the way; the held block stands if the top row finds no place in the cluster either)
+  const tOut = b => (wide && zoneK ? outside(ZONE.pilot, b.ax - colW - D_BIG / 2, b.ax + colW + D_BIG / 2) : 0);
+  let tHeld = null;
+  for (const blk of [tKeys, tTop.length >= 2 && tTop.length < tKeys.length ? tTop : null, 'held']) {
+    if (blk === 'held') {
+      if (tHeld && !tDone && !tAnchor) { for (const k of tKeys) { const [c, rr] = tPos(k); putDial(k, tHeld.ax + (1 - c) * colW, tHeld.ay - rr * rowH, D_BIG / 2, 't'); } tDone = true; }
+      continue;
+    }
     if (!blk || tDone || tAnchor || blk.length < 2) continue;
     const rows = blk.some(k => tPos(k)[1] === 1) ? 2 : 1, R0 = D_BIG / 2;
     let best = null;
@@ -934,6 +943,8 @@ function layoutV2Pass(A, o, zoneK) {
         if (!best || sc < best.score - 1e-12) best = { ax, ay, score: sc };
         break;
       }
+    if (best && blk === tKeys && tOut(best) > 1e-9 && tTop.length >= 2 && tTop.length < tKeys.length) { tHeld = best; continue; }
+    if (best && blk !== tKeys && tHeld && tOut(best) > 1e-9) continue;     // (the top row outside too: the held block stands)
     if (best) {
       for (const k of blk) { const [c, rr] = tPos(k); putDial(k, best.ax + (1 - c) * colW, best.ay - rr * rowH, R0, 't'); }
       if (blk === tKeys) tDone = true; else tAnchor = [best.ax, best.ay];   // (the top row stands: the rest aim at their slots)
