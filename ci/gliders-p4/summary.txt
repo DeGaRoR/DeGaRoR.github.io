@@ -1,0 +1,19 @@
+DONE gliders-p4 (* Pilot): e5d0143f6e47c54fcec4b9e22c3b5c3b3fe796d9, built locally (never committed); glider_probe prints VERDICTS/GLIDER itself (nothing appended)
+# side | name | exit | wall s | END line
+- | build | 0 | 1 | tools/flight_core.js (5244.7 KB), index.html (21249.9 KB), dev.html (153.2 KB), career_core.12b12171.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 279afb2a83e4 (496 named inputs), 1833 ms
+- | ls4_cartow | 0 | 392 | END ls4 cartow: phase ROLLOUT, outcome null; at w23 (540 m from its centre), surface 3, wet ?; breaks 6, yields 35, crashed true (a gear member broke), gPeak 1.3; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+- | ls4_winch | 0 | 358 | END ls4 winch: phase ROLLOUT, outcome null; at w23 (261 m from its centre), surface 3, wet ?; breaks 6, yields 539, crashed true (a gear member broke), gPeak 2.4; glider Glider Field downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+- | archae_winch | 0 | 391 | END archae winch: phase STOPPED, outcome completed; at w2 (25 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+
+# the VERDICTS and GLIDER lines, whole (from each txt):
+- ls4_cartow:
+  VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 371 m up — gliding to Glider Field, 8902 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":12.6,"code":"glider-circuit","note":"direct at 363 m over the aim"},{"t":313.9,"code":"glider-circuit","note":"final at 65 m over the aim"}]
+  GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":25.7,"Em":28.5,"stages":[{"t":12.6,"stage":"direct","h":363},{"t":313.9,"stage":"final","h":65}]}
+- ls4_winch:
+  VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 384 m up — gliding to Glider Field, 8191 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":278.9,"code":"glider-circuit","note":"downwind at 101 m over the aim"},{"t":316.6,"code":"glider-circuit","note":"base at 63 m over the aim"},{"t":329.5,"code":"glider-circuit","note":"final at 48 m over the aim"}]
+  GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":26.4,"Em":29.3,"stages":[{"t":278.9,"stage":"downwind","h":101},{"t":316.6,"stage":"base","h":63},{"t":329.5,"stage":"final","h":48}]}
+- archae_winch:
+  VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 236 m up — gliding to Jolene AFB 02/20, 1058 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":84.5,"code":"glider-circuit","note":"burn at 165 m over the aim"},{"t":134.4,"code":"glider-circuit","note":"downwind at 116 m over the aim"},{"t":181.1,"code":"glider-circuit","note":"base at 74 m over the aim"},{"t":195.9,"code":"glider-circuit","note":"final at 60 m over the aim"}]
+  GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":223,"E":15.3,"Em":17,"stages":[{"t":84.5,"stage":"burn","h":165},{"t":134.4,"stage":"downwind","h":116},{"t":181.1,"stage":"base","h":74},{"t":195.9,"stage":"final","h":60}]}
+
+the three runs ran side by side (3 processes on 4 CPUs): wall s is not a timing measure

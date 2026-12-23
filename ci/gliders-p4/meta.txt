@@ -1,0 +1,11 @@
+job: gliders-p4 (* Pilot)
+ref: e5d0143f6e47c54fcec4b9e22c3b5c3b3fe796d9, a detached worktree, HEAD checked, built with node tools/build.js (never committed; force-checked-out after)
+runs, from flyDiy/, side by side, each to ci/gliders-p4/<name>.txt whole (stdout+stderr):
+  ls4_cartow:   node tools/glider_probe.js ls4 cartow w23 --T=600 --trace --dt=2
+  ls4_winch:    node tools/glider_probe.js ls4 winch w23 --T=600 --trace --dt=2
+  archae_winch: node tools/glider_probe.js archae winch w23 --T=600 --trace --dt=2
+runner: WORKER-7 (cloud) itself
+utc start: 2026-12-23T05:30:23Z
+utc end: 2026-12-23T05:37:12Z
+nproc: 4
+node: v22.24.0
