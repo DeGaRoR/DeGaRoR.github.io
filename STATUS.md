@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T17:35:44Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.16 2.25 1.98
+- State: ALIVE. Updated: 2026-12-23T17:41:41Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.09 2.35 2.15
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-table (Deform, 14:16Z: 21 builds on b94549179b, the probe + destroy, the rule check; out claude/ci-results-deform-table; deform-launch stands as run, per Deform), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50, the base) (* Perf Lead, release tree, 14:49Z; FIRST, after its current gate run), then ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
@@ -85,6 +85,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-table (helper) -> claude/ci-results-deform-table: DONE deform-table: rule PASS 15/21, FAIL dc3_2026-10 (5.71 -> 5.70, ult 5.70), camel_2026-10 (6.55 -> 6.17, ult 5.70), pc6_drafting_2026-11-11 (6.13 -> 6.12, ult 5.70), ls4_2026-11 (3.13 -> 6.78, ult 7.95), chinook_modified_2026-12-04 (6.24 -> 5.94, ult 5.70), chinook_stol_2026-12-04 (6.14 -> 6.12, ult 5.70); validated +126.66 kg (+1.03 %, 10 builds), user +70.47 kg (+1.18 %, 11 builds); not converging cessna172r_202
 - a0-reds3-1 (* A0 Assist, landing) -> claude/ci-results-a0-reds3-1: DONE 17:02Z. Card ea6330c02: 9 PASS / 3 FAIL / 0 NO VERDICT. ONE NEW red: COMMITHYGIENE (its own built commit "reds-3 (built, on hotfix 3): ..." is read as a source commit; master PASS). ROUNDTRIP 1 row, the same as master's (master 5). FRAMECOST the same 15 rows (lower values on 4). INSTANT PASS. UISMOKE-PHONEFLY PASS on the card, FAIL on master.
 - deform-launch (helper) -> claude/ci-results-deform-launch: DONE. Runs yes. The nose bay's r is 2.31 on B and on F (members 44/45, compression under DROP on both; no hook case governs S0-S1). Movers: the Archaeopteryx and the LS4. The summary's first line has the rest (every fleet certificate changes F vs B).
 - gamer-medium-tgt (* World - rocks & ground, HOTFIX) -> claude/ci-results-gamer-medium-tgt (on top of 2987fa673): DONE 15:04Z, NO branch-only red. Branch and master 30bc6dbc9 match gate by gate: 7 PASS, FRAMECOST FAIL (15, the same rows), TERRAINMATCH FAIL (the same 15 rows); CLOUD and SPLAT SKIPPED-BROWSER. merge-check 8323005087, GFX alone: PASS.
