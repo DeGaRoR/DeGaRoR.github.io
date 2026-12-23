@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 64 PASS, 16 FAIL (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+DONE — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 64 PASS, 16 FAIL (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
