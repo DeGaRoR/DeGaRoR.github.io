@@ -577,6 +577,8 @@ html.phone #ctlStrip .csNum, html.phone #ctlStrip #csTrimT { display:none; }
 #ui .rd b .gl.r { background:#e04a33; box-shadow:0 0 6px rgba(224,74,51,0.7); }
 /* GEAR-LEVER: an amphibian's wheels up - blue (Wipline's advisory: water) */
 #ui .rd b .gl.b { background:#3a86ff; box-shadow:0 0 6px rgba(58,134,255,0.7); }
+/* A0-SKIS: the wheel-skis' pump running - amber, as the cockpit box's PUMP lamp */
+#ui .rd b .gl.a { background:#f0a830; box-shadow:0 0 6px rgba(240,168,48,0.7); }
 
 #ui .rd[hidden] { display:none; }
 

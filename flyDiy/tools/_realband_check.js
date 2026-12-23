@@ -14,6 +14,9 @@
 //
 //   node tools/_realband_check.js [--selftest] [--jobs=2]   -> "GATE REALBAND: PASS|FAIL"
 //   node tools/_realband_check.js --write --reason="AERO-BODY: PHYSICS_V 8, the body's drag"   accept the current numbers
+//   ... --write --only="dc3r:Sv,height;c172v2:Sv;archaeo" --reason=...   accept the NAMED figures of the named planes, nothing else
+//       (A0, 16 Dec: field by field, never the whole set. A fact or dim by its name, a load's as min.sm; a plane alone = every
+//       figure of its that is red now; a figure still red and not named stays red)
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -91,6 +94,24 @@ function runQuick(keys, jobs) {
   if (has('write') && !reason) { console.log('--write needs --reason="<the change that moved the numbers, or why the set changed>"'); process.exit(2); }
   const keys = ST.liveKeys(PLANES), t0 = Date.now();
   const { out: now, errs } = await runQuick(keys, +opt('jobs', 2));
+  if (has('write') && opt('only', '')) {
+    const old = JSON.parse(fs.readFileSync(BASE, 'utf8')), P = old.planes, took = [];
+    const red = (n, b) => { const q = [];
+      for (const [g, tol] of [['facts', FACT_TOL], ['dims', null], ['cases', CASE_TOL]]) for (const f of Object.keys(g === 'cases' ? CASE_TOL : n[g])) {
+        if (g !== 'cases') { if (moved(n[g][f], b[g][f], tol ? tol[f] : DIM_TOL)) q.push(f); } else for (const id of Object.keys(n.cases)) if (b.cases[id] && moved(n.cases[id][f], b.cases[id][f], tol[f])) q.push(id + '.' + f); }
+      return q; };
+    const at = (o, f) => { const m = f.split('.'); return m.length === 2 ? [o.cases[m[0]], m[1]] : [f in o.facts ? o.facts : o.dims, f]; };
+    for (const w of opt('only').split(';').filter(Boolean)) { const [k, fs0] = w.split(':');
+      if (!now[k] || !P[k]) { console.log('--only: no plane ' + k + errs.filter(e => e.startsWith(k)).join(' ')); process.exit(2); }
+      for (const f of fs0 ? fs0.split(',') : red(now[k], P[k])) { const [n, q] = at(now[k], f), [b] = at(P[k], f);
+        if (!n || !b || !(q in n)) { console.log('--only: ' + k + ' has no figure ' + f); process.exit(2); }
+        took.push(k + ' ' + f + ' ' + b[q] + ' -> ' + n[q]); b[q] = n[q]; }
+      if (!red(now[k], P[k]).length) P[k].stamp = now[k].stamp; }
+    old.history.push({ date: new Date().toISOString().slice(0, 10), reason, core: Object.values(now)[0].stamp.core, moved: [...new Set(took.map(t => t.split(' ')[0]))], figures: took });
+    fs.writeFileSync(BASE, JSON.stringify(old, null, 1) + '\n');
+    console.log('wrote ' + took.length + ' figures:\n  ' + took.join('\n  '));
+    process.exit(0);
+  }
   if (has('write')) {
     const old = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {};
     const movedKeys = Object.keys(now).filter(k => !old.planes || !old.planes[k] || compare({ [k]: now[k] }, { [k]: old.planes[k] }).length);
@@ -103,6 +124,9 @@ function runQuick(keys, jobs) {
   }
   const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')).planes : {};
   const bad = errs.concat(compare(now, base));
+  // THE DC-3 STANDS TALLER THAN THE BOOK (A0, 16 Dec: printed on every run, not red): its baseline height is what the four tail
+  // spring leaves give (WS-237 09634e44d, the user's ask), not the real one
+  { const n = now.dc3r, h = REFS.dc3 && REFS.dc3.dims && REFS.dc3.dims.height; if (n && h) console.log('  note: the DC-3 stands ' + n.dims.height.toFixed(2) + ' m high, ' + (n.dims.height - h).toFixed(2) + ' m over the book\'s ' + h + ' m (tail down; WS-237 counts its four tail leaves)'); }
   if (has('selftest')) {
     const red = (name, b) => { if (!b.length) bad.push('selftest: not red on ' + name); else console.log('  selftest red on ' + name + ': ' + b[0].slice(0, 110)); };
     // (the planted errors go on the LIGHTEST live plane: the empty mass's tolerance is relative (0.5 %), so a 5 kg plant

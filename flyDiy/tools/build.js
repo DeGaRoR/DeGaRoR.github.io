@@ -889,7 +889,7 @@ const SCAN_EXT = /\.(?:js|mjs|json|css|html)$/;
 // and what is made FROM a build is never an input to its id: src/core/parked_packs.json is the parked cook's manifest,
 // written by tools/parked_cook.js AFTER the build and keyed on its id - hashed, every re-cook would move the id and
 // stale its own cook (the cooked bodies are media/parked/<content hash>, named by that manifest)
-const GENERATED = new Set(['tools/flight_core.js', 'index.html', 'dev.html', 'sw.js', 'version.json', 'src/core/parked_packs.json']);
+const GENERATED = new Set(['tools/flight_core.js', 'index.html', 'dev.html', 'sw.js', 'version.json', 'src/core/parked_packs.json', 'lab/index.html', 'lab/sw.js']);   // (LAB-MENU: the Lab's own address)
 // paths built at run time ('tools/fixtures/island_' + id + '.json', the KTX2 transcoder's folder), and the manifests the
 // BUILD reads and inlines (the music / sfx / voice catalogues - FLYDIY_MUSIC, FLYDIY_AUDIO_MEDIA, FLYDIY_VOICE - and the
 // boot shots): the page already carries their content, they are named here so the closure lists them and a manifest
@@ -1870,6 +1870,28 @@ window.FLYDIY_BOOT.then(function () {
   fs.writeFileSync(outPath('sw.js'), sw);
   fs.writeFileSync(outPath('index.html'), art);
   fs.writeFileSync(outPath('dev.html'), dev);
+  // LAB-MENU (the user 22 Dec: "we publish a lab only under a new URL too" - "the lab can be installed as a separate PWA,
+  // without carrying the full game"): THE LAB'S OWN ADDRESS, lab/ - the shipped page itself, with (1) <base href="../"> so
+  // every relative URL it names (media/, src/, vendor/, version.json, the workers) is the game's own, nothing copied; (2)
+  // window.FLYDIY_LAB_SITE, before profile.js and welcome.js read it: the phone profile, the garage mode, no graphics card and no
+  // menu; (3) its own manifest (lab/manifest.webmanifest, scope lab/: an install of its own) and its own title, the Lab's
+  // name read off profile.js's EXP (the names live there only); and lab/sw.js, the game's worker over its own cache
+  // (flydiy-lab-media-v1), registered by storage.js with scope lab/: what the Lab fetched, never the island
+  {
+    const EXPN = (/P\.EXP = \{ phone: '([^']+)'/.exec(read(path.join(VIEW_DIR, 'profile.js'))) || [])[1];
+    if (!EXPN) { console.error('BUILD FAIL: the Lab\'s name (profile.js P.EXP.phone) was not found'); process.exit(1); }
+    const MLINK = '<link rel="manifest" href="manifest.webmanifest">';
+    if (art.split(MLINK).length !== 2 || !/<title>[^<]*<\/title>/.test(art)) { console.error('BUILD FAIL: the Lab page needs index.html\'s one manifest link and its title'); process.exit(1); }
+    const lab = art.replace(/<title>[^<]*<\/title>/, () => '<title>' + EXPN + '</title>')
+      .replace(MLINK, () => '<base href="../">\n<script>window.FLYDIY_LAB_SITE = true;</script>\n<link rel="manifest" href="lab/manifest.webmanifest">');
+    const CK = "const CACHE = 'flydiy-media-v1';";
+    if (sw.split(CK).length !== 2) { console.error('BUILD FAIL: sw.js\'s cache line moved (the Lab\'s worker renames it)'); process.exit(1); }
+    const labSw = sw.replace('// GENERATED FILE - DO NOT EDIT.', () => '// GENERATED FILE - DO NOT EDIT. THE LAB\'S WORKER (lab/, LAB-MENU): sw.js over its own cache.')
+      .replace(CK, () => "const CACHE = 'flydiy-lab-media-v1';");
+    syntaxCheck('lab/sw.js', labSw, { served: true });
+    fs.writeFileSync(outPath('lab/index.html'), lab);
+    fs.writeFileSync(outPath('lab/sw.js'), labSw);
+  }
   LAST.build = ID; LAST.inputs = inputs;
 
   return [
@@ -1899,7 +1921,7 @@ function build(opts) {
 
 // the files every build writes, relative to flyDiy/ (GATE BUILT compares them; tools/pages_check.js reads version.json)
 // + G2685: career_core.<h8>.js, this build's name (known once built: build() appends it; careerCoreName() reads it off disk)
-const BASE_OUTPUTS = ['index.html', 'dev.html', 'sw.js', 'tools/flight_core.js', 'version.json'];
+const BASE_OUTPUTS = ['index.html', 'dev.html', 'sw.js', 'tools/flight_core.js', 'version.json', 'lab/index.html', 'lab/sw.js'];   // (LAB-MENU: lab/ is the Lab's own address)
 const OUTPUTS = BASE_OUTPUTS.slice();
 // the career core in a folder: the one career_core.<h8>.js there (null: none; more than one is an error the gates name)
 const careerCoreNames = dir => fs.readdirSync(dir || ROOT).filter(f => CAREER_RE.test(f)).sort();
