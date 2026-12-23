@@ -62,37 +62,50 @@ const GROUND_V2 = (() => {
   // wrapped (N x K cells: the texture tiles seamlessly - a code's period x K, 0.5-1.5 km on the island); read at the pixel's (u, w)
   // / K at level 0 (no mips: the same detail at every distance, as the noise drawn). R x R half floats, one channel: R 1024 = 2 MiB,
   // ~2.7 texels a cell of the finest octave (6 % of the sum), linear between them. Behind ?v2noise=1 until the A/B (off: the text as it was)
-  const NOISE = { on: false, K: 8, R: 1024, tex: null, ms: 0 };
-  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); } catch (e) {}
-  const noiseBake = (renderer, U, G) => {
-    if (!NOISE.on || !renderer || !U || !G || !G.glsl || !G.C || !G.C.mix) return null;
-    if (NOISE.tex) { U.uV2Noise.value = NOISE.tex; return NOISE.tex; }
-    const ex = renderer.extensions;   // a half-float target must be renderable, else the noise stays drawn by the ALU (NOISE.on off before any link)
-    if (!ex || !(ex.has('EXT_color_buffer_float') || ex.has('EXT_color_buffer_half_float'))) { NOISE.on = false; NOISE.why = 'no half-float target'; return null; }
-    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now(), C = G.C.mix, K = NOISE.K;
-    const rt = new THREE.WebGLRenderTarget(NOISE.R, NOISE.R, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: false, stencilBuffer: false,
+  // THE VARY'S NOISE FROM A TEXTURE too (item 2: the vary - 28b gfShade's 4 value noises, 16 hashes - and its hue turn were ~0.8 ms at w15):
+  // one gfVnoise wrapped every P cells, 8 texels a cell (P 64: 512^2 half floats, 0.5 MiB), read where gfShade read it - the function's
+  // own text with gfVnoise( -> v2VN( (so its octaves, offsets and weights stay 28b's). Behind ?v2vary=1, apart from ?v2noise=1
+  const NOISE = { on: false, K: 8, R: 1024, tex: null, vary: false, P: 64, RV: 512, vtex: null, ms: 0 };
+  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); NOISE.vary = /[?&]v2vary=1(&|$)/.test(location.search); } catch (e) {}
+  const BKV = '\n  float bkV(float px, float pz, int P){   // gfVnoise, the lattice wrapped every P cells\n' +
+    '    int iu = int(floor(px)), iw = int(floor(pz)); float tu = px - float(iu), tw = pz - float(iw);\n' +
+    '    tu = tu * tu * (3.0 - 2.0 * tu); tw = tw * tw * (3.0 - 2.0 * tw);\n' +
+    '    int a0 = ((iu % P) + P) % P, b0 = ((iw % P) + P) % P, a1 = (a0 + 1) % P, b1 = (b0 + 1) % P;\n' +
+    '    float a = gfHash2(a0 + 16384, b0 + 16384), b = gfHash2(a1 + 16384, b0 + 16384), c = gfHash2(a0 + 16384, b1 + 16384), d = gfHash2(a1 + 16384, b1 + 16384);\n' +
+    '    return (a + (b - a) * tu) + ((c + (d - c) * tu) - (a + (b - a) * tu)) * tw;\n  }\n';
+  // one R x R half-float texture, tiling, filled by a fragment body over vUv (0..1) on the GPU; null if it cannot be made
+  const bakeTex = (renderer, G, R, name, body) => {
+    const rt = new THREE.WebGLRenderTarget(R, R, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: false, stencilBuffer: false,
       minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, generateMipmaps: false });
-    rt.texture.name = 'ground v2: mask noise';
-    const oct = C.oct.map(([N, k, du, dw]) => k.toFixed(4) + ' * bkV(u * ' + N.toFixed(1) + ' + ' + du.toFixed(4) + ', w * ' + N.toFixed(1) + ' + ' + dw.toFixed(4) + ', ' + Math.round(N * K) + ')').join(' + ');
+    rt.texture.name = name;
     const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,
       vertexShader: 'in vec3 position; out vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'precision highp float; precision highp int; in vec2 vUv; out vec4 oC;\n' + G.glsl +
-        '\n  float bkV(float px, float pz, int P){   // gfVnoise, the lattice wrapped every P cells\n' +
-        '    int iu = int(floor(px)), iw = int(floor(pz)); float tu = px - float(iu), tw = pz - float(iw);\n' +
-        '    tu = tu * tu * (3.0 - 2.0 * tu); tw = tw * tw * (3.0 - 2.0 * tw);\n' +
-        '    int a0 = ((iu % P) + P) % P, b0 = ((iw % P) + P) % P, a1 = (a0 + 1) % P, b1 = (b0 + 1) % P;\n' +
-        '    float a = gfHash2(a0 + 16384, b0 + 16384), b = gfHash2(a1 + 16384, b0 + 16384), c = gfHash2(a0 + 16384, b1 + 16384), d = gfHash2(a1 + 16384, b1 + 16384);\n' +
-        '    return (a + (b - a) * tu) + ((c + (d - c) * tu) - (a + (b - a) * tu)) * tw;\n  }\n' +
-        '  void main(){ float u = vUv.x * ' + K.toFixed(1) + ', w = vUv.y * ' + K.toFixed(1) + ';\n' +
-        '    oC = vec4((' + oct + ') / ' + C.norm.toFixed(4) + ', 0.0, 0.0, 1.0); }' });
+      fragmentShader: 'precision highp float; precision highp int; in vec2 vUv; out vec4 oC;\n' + G.glsl + BKV + '  void main(){ ' + body + ' }' });
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false;
     const sc = new THREE.Scene(); sc.add(quad); const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const old = renderer.getRenderTarget(), oldAuto = renderer.autoClear;
     try { renderer.setRenderTarget(rt); renderer.autoClear = false; renderer.render(sc, cam); }
-    catch (e) { console.warn('ground v2: the mask noise did not bake', e); rt.dispose(); NOISE.on = false; NOISE.why = String(e); return null; }
+    catch (e) { console.warn('ground v2: ' + name + ' did not bake', e); rt.dispose(); NOISE.why = String(e); return null; }
     finally { renderer.setRenderTarget(old); renderer.autoClear = oldAuto; mat.dispose(); quad.geometry.dispose(); }
-    NOISE.tex = rt.texture; U.uV2Noise.value = rt.texture; NOISE.ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
     return rt.texture;
+  };
+  const noiseBake = (renderer, U, G) => {
+    if (!(NOISE.on || NOISE.vary) || !renderer || !U || !G || !G.glsl || !G.C || !G.C.mix) { NOISE.on = NOISE.vary = false; return null; }
+    if (NOISE.tex || NOISE.vtex) { U.uV2Noise.value = NOISE.tex; U.uV2VNoise.value = NOISE.vtex; return NOISE.tex || NOISE.vtex; }
+    const ex = renderer.extensions;   // a half-float target must be renderable, else the noise stays drawn by the ALU (both off before any link)
+    if (!ex || !(ex.has('EXT_color_buffer_float') || ex.has('EXT_color_buffer_half_float'))) { NOISE.on = NOISE.vary = false; NOISE.why = 'no half-float target'; return null; }
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now(), C = G.C.mix, K = NOISE.K;
+    if (NOISE.on) {
+      const oct = C.oct.map(([N, k, du, dw]) => k.toFixed(4) + ' * bkV(u * ' + N.toFixed(1) + ' + ' + du.toFixed(4) + ', w * ' + N.toFixed(1) + ' + ' + dw.toFixed(4) + ', ' + Math.round(N * K) + ')').join(' + ');
+      NOISE.tex = bakeTex(renderer, G, NOISE.R, 'ground v2: mask noise', 'float u = vUv.x * ' + K.toFixed(1) + ', w = vUv.y * ' + K.toFixed(1) + '; oC = vec4((' + oct + ') / ' + C.norm.toFixed(4) + ', 0.0, 0.0, 1.0);');
+      if (!NOISE.tex) NOISE.on = false; U.uV2Noise.value = NOISE.tex;
+    }
+    if (NOISE.vary) {
+      NOISE.vtex = bakeTex(renderer, G, NOISE.RV, 'ground v2: vary noise', 'oC = vec4(bkV(vUv.x * ' + NOISE.P.toFixed(1) + ', vUv.y * ' + NOISE.P.toFixed(1) + ', ' + NOISE.P + '), 0.0, 0.0, 1.0);');
+      if (!NOISE.vtex) NOISE.vary = false; U.uV2VNoise.value = NOISE.vtex;
+    }
+    NOISE.ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
+    return NOISE.tex || NOISE.vtex;
   };
 
   // the uniforms: x the code's plain colour (linear rgb) + w its set's layer (-1: none) | its set's tile (m), its set's
@@ -101,6 +114,7 @@ const GROUND_V2 = (() => {
     const V4 = (x, y, z, w) => new THREE.Vector4(x, y, z, w);
     return {
       uV2Noise: { value: null },   // (NOISE: the baked mask noise, set by noiseBake)
+      uV2VNoise: { value: null },  // (NOISE: the vary's value noise, set by noiseBake)
       uV2Col: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, -1)) },
       // S0.1 (the user 8 Dec: "S0 turns a lot of the green into brown"): the code's FAR colour - its far sets as the splat's
       // far tier draws them (rgb; w unused), crossed from uV2Col over the splat's detail band (uSDist.x .. y)
@@ -168,6 +182,13 @@ const GROUND_V2 = (() => {
   // gVnoise, gLuma, cameraPosition; the splat's knobs it shares (uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSFilt,
   // uSCon, uSBank, uSBank2, uSSeam) - declared here, the splat's text is not in a v2 program
   // S0.2's mask noise: 28b's gfMixK before its bias and sharpness (the same constants, so the same blotches as the splat's)
+  // the vary's shade read from the vary noise texture: 28b's gfShade text itself, renamed, each value noise a fetch (NOISE.vary)
+  const v2ShadeTex = G => { const m = /vec2 gfShade\(vec2 xz, float cell\)\{[\s\S]*?\n  \}/.exec(G.glsl); if (!m) throw new Error('ground v2: gfShade not found in 28b');
+    return `
+  uniform sampler2D uV2VNoise;   // the vary's value noise, baked (NOISE above)
+  float v2VN(float px, float pz){ return textureLod(uV2VNoise, vec2(px, pz) * ${(1 / NOISE.P).toFixed(6)}, 0.0).r; }
+  `
+      + m[0].replace('vec2 gfShade(', 'vec2 v2Shade(').split('gfVnoise(').join('v2VN(') + '\n'; };
   const mixN = C => `
   float v2MixN(vec2 xz, float period){
     float u = xz.x / period, w = xz.y / period;
@@ -190,7 +211,7 @@ const GROUND_V2 = (() => {
 ${patch ? `#define V2_PATCH
   uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
   uniform vec4 uV2NA[${NCODE}], uV2NB[${NCODE}], uV2NC[${NCODE}], uV2FA[${NCODE}], uV2FB[${NCODE}], uV2FC[${NCODE}];
-${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE above)\n' : ''}  ${G.glsl}
+${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE above)\n' : ''}  ${G.glsl}${NOISE.vary ? v2ShadeTex(G) : ''}
   ${mixN(G.C)}
   // the pixel's two mask noises and its vary (h, v), once, at the DOMINANT code's period and cell (v2Ground, before the sum)
   float gV2n1 = 0.5, gV2n2 = 0.5; vec2 gV2sh = vec2(0.0);
@@ -337,7 +358,7 @@ ${pools ? `#define V2_POOLS
       gV2n1 = v2MixN(xz, per); gV2n2 = v2MixN(xz + vec2(101.0, -77.0), per * 1.61);
 #endif
 #ifndef GS_V2NOVARY
-      gV2sh = gfShade(xz, uSVary[dc].z);
+      gV2sh = ${NOISE.vary ? 'v2Shade' : 'gfShade'}(xz, uSVary[dc].z);
 #endif
     }
 #endif
