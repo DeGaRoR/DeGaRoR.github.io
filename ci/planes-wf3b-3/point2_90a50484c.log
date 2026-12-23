@@ -1,0 +1,14 @@
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  ok   deterministic: the metal Cessna twice, to the bit
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  2 wings measured, 2 findings: 0 known, 2 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  RED arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX: FAIL (2)

@@ -1,0 +1,10 @@
+job planes-wf3b-3
+ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 -> 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-23T01:35:30Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-wf3b-3
+cmd:
+O=$PWD/ci/planes-wf3b-3; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): Planes' fixed points, each its own fresh worktree, node tools/build.js then node tools/_wingflex_check.js --verbose --only='skymaster|pushPull'"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b3.sh $O; echo "LINE 1 exit 0"
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+end 2026-12-23T01:41:09Z

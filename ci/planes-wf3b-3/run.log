@@ -1,0 +1,19 @@
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:35:30Z)
+=== CMD 2026-12-23T01:35:30Z: O=$PWD/ci/planes-wf3b-3; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): Planes' fixed points, each its own fresh worktree, node tools/build.js then node tools/_wingflex_check.js --verbose --only='skymaster|pushPull'"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b3.sh $O; echo "LINE 1 exit 0"
+LINE 1/1 start 01:35:30: Planes' fixed points, each its own fresh worktree, node tools/build.js then node tools/_wingflex_check.js --verbose --only='skymaster|pushPull'
+POINT 1 7a4bed598 (the parent of the engrows-1 merge) build exit 0:
+      arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+      arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+POINT 2 90a50484c (the engrows-1 merge) build exit 0:
+      arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+      arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+POINT 3 13096de6a (the parent of the width-1-3 merge) build exit 0:
+      arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+      arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+POINT 4 612192425 (the width-1-3 merge) build exit 0:
+      arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+      arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+MOVES: engrows-1 merge (1 -> 2): yes (skymaster 2.83 -> 4.13, pushPull 2.30 -> 4.39); width-1-3 merge (3 -> 4): no (skymaster 2.83 -> 2.83, pushPull 2.30 -> 2.30); 'moves' = a linearity change over 0.05
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T01:41:09Z
