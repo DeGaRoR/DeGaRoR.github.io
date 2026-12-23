@@ -5,3 +5,5 @@ build ws 7578d383cc31d6bf46588c5da882e9559e907cdb 2026-12-23T14:46:01Z
 ### br_b_INSTANTREL end 2026-12-23T15:40:31Z exit 1
 ### br_c_UISMOKE3 tree ws 7578d383cc31d6bf46588c5da882e9559e907cdb start 2026-12-23T15:40:34Z loadavg 2.59 1.98 1.76 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,UISMOKE-PHONE,COMMITHYGIENE
 ### br_c_UISMOKE3 end 2026-12-23T15:43:38Z exit 0
+### br_d_DERIVED tree ws 7578d383cc31d6bf46588c5da882e9559e907cdb start 2026-12-23T15:43:40Z loadavg 1.22 1.54 1.62 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED
+### br_d_DERIVED end 2026-12-23T20:23:48Z exit 1
