@@ -1,4 +1,4 @@
-RUNNING ws563-g: batch 1 of 2 since 2026-12-23T21:56:43Z
+RUNNING ws563-g: batch 2 of 2 since 2026-12-23T22:00:05Z
 G1 exit 0: mkdir -p /workspace/worker6/ws563-g-files && : > /workspace/worker6/ws563-g-files/why_branch.txt && cd flyDiy && for id in f:floats a:stearman a:da62 a:chinook; do node tools/_ws563_alone_probe.js --why $id >> /workspace/worker6/ws563-g-files/why_branch.txt; echo "branch --why $id exit $?"; done
    branch --why f:floats exit 0
    branch --why a:stearman exit 0
@@ -6,4 +6,4 @@ G1 exit 0: mkdir -p /workspace/worker6/ws563-g-files && : > /workspace/worker6/w
    branch --why a:chinook exit 0
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit |HEAD)
-files: ./ (7 files, from /workspace/worker6/ws563-g-files)
+files: ./ (8 files, from /workspace/worker6/ws563-g-files)
