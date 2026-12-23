@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T00:14:58Z (UTC)
+- updated: 2026-12-23T00:15:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-rt-fix-4 (A0 Integration (a fork; claude/a0-roundtrip); ref 6cf0a0fea)
-- last progress: 2026-12-23T00:14:58Z a0-rt-fix-4: DONE
+- running: none
+- last progress: 2026-12-23T00:15:00Z a0-rt-fix-4 finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
@@ -41,6 +41,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut3-1 (* A0 Assist, cut 3; helper 6e; 1bcac9b09, HEAD checked; ALONE): DONE 20:22Z. PASS 95 / FAIL 10 / NO VERDICT 0 / SKIPPED 18 (browser 6, timing 12) of 123. Red: MEDIA, SLOPE, DESIGNCHECK, ENGCONFIG, CONTACT, MISSIONFEAS, UNIFY, TOUR, ROUTE, BOOTLIFT. On the base 8dec759d6: 9 of them FAIL with the same rows word for word (BOOTLIFT, TOUR, UNIFY, ROUTE and CONTACT reuse a0-hp3-1's base logs; the other 5 were run fresh on the base). NEW ON CUT 3: MEDIA (base PASS): 'index.html is 7.03 MiB gzipped against a declared 7 MiB budget' -> claude/ci-results-a0-cut3-1
 - a0-cut3-2: DONE a0-cut3-2 on 1bcac9b09: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6) of 123; red: STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR; rows NOT word for word on the base 8dec759d6: none -> claude/ci-results-a0-cut3-2
 - a0-3b-flips: STOPPED a0-3b-flips: WRONG HEAD (2026-12-23T00:13:55Z) -> claude/ci-results-a0-3b-flips
+- a0-rt-fix-4: STOPPED a0-rt-fix-4: WRONG HEAD -> claude/ci-results-a0-rt-fix-4
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
