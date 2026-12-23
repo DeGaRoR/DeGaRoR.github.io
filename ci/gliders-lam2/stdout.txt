@@ -20,3 +20,7 @@ CERT attached, limit 5.30 g, ult 7.95 g, 32494 ms
 END ls4 cartow: phase ROLLOUT, outcome null; at w23 (392 m from its centre), surface 3, wet ?; breaks 6, yields 75, crashed true (a gear member broke), gPeak 3.4; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
 gate DRAG rc=0 GATE DRAG: PASS
 gate DESIGNCHECK rc=1 GATE DESIGNCHECK: FAIL
+gate DERIVED rc=1 GATE DERIVED: FAIL
+gate CARDDRAG rc=0 GATE CARDDRAG: PASS
+gate DRAGROWS rc=0 GATE DRAGROWS: PASS
+gate WINGFLEX rc=1 GATE WINGFLEX: FAIL (1)

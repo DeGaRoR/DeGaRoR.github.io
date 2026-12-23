@@ -1,0 +1,19 @@
+=== DRAGROWS ===
+the float Super Cub: floats 0.195 m2 (2 x 0.25 x 0.74 x 0.53), struts 0.115 (19.2 m), lift struts 0.040; gear row 0.350
+  ok     1. the floats and their struts are billed as stated
+  ok     1. the gear row is the floats, their struts and the lift struts - no wheel, no leg
+  ok     1. ...where it was a phantom wheeled gear (0.202 m2)
+  ok     2. the stock landplane: its gear row is genGearCdA's own, and it carries none of the three keys
+  ok     3. the Super Petrel is a hull (gear.hull) and says so (hullK 1.5)
+  ok     3. its body row is hullK x the wetted build-up (0.164 = 1.5 x 0.109 m2)
+the Stearman-alike: a bare radial, its disc over 51 % of the body's frontal; body 0.361 -> 0.315 m2
+  ok     4. a bare radial on the nose: the body row less the form share its disc covers (0.047 m2)
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+
+──────── summary ────────
+DRAGROWS  PASS    45.7 s
+total             45.7 s
+
+BATTERY: PASS

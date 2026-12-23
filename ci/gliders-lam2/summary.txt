@@ -1,6 +1,32 @@
-RUNNING (partial) - gliders-lam2 (* Game, USER-ASKED, WS-558), ref c05cd1f6033f101abd3fe95e1370c479d67f6f3b, built, never committed. Gates so far from their own GATE lines; the rest are running one by one.
+PARTIAL - gliders-lam2 (* Game, USER-ASKED), c05cd1f6033f101abd3fe95e1370c479d67f6f3b, built (build 49ae83411e1e), never committed. All its steps ran (05:28-10:22Z).
 
-stdout so far (word for word):
+GATES (from each gate's own GATE lines):
+  DRAG	PASS
+  DESIGNCHECK	FAIL
+  DERIVED	3 x FAIL; 14 x PASS
+  CARDDRAG	PASS
+  DRAGROWS	PASS
+  WINGFLEX	FAIL (1)
+
+FAIL rows, word for word:
+  [DESIGNCHECK]   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  [WINGFLEX]   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  [DERIVED]   FAIL list:102 Beaver: NO VERDICT, its process ended first (signal SIGKILL)
+  [DERIVED]   FAIL list:26 Client Cub: NO VERDICT, its process ended first (signal SIGKILL)
+  [DERIVED]   FAIL list:105 Mini-Max: NO VERDICT, its process ended first (signal SIGKILL)
+  [DERIVED]   FAIL list:106 Spitfire (WIP)
+
+DERIVED, read shard by shard: 18 shards, 17 GATE lines.
+  - Shards 0-7, 9-12, 14, 15: PASS (13 shards).
+  - Shard 17: FAIL on a real row. 'FAIL list:106 Spitfire (WIP)': s1X -> 0, 'objects 750/750  DIFFER 3  (noise 4)' (AEROSKIN_SURF 0 on, 1 off).
+  - Shards 13 and 16: FAIL only from three planes whose processes the kernel killed for lack of memory ('NO VERDICT, its process ended first (signal SIGKILL)'): list:102 Beaver, list:26 Client Cub, list:105 Mini-Max. The machine had OOM kills at 08:19-08:27Z and ~08:3xZ, with pl-aero-g1's page and strip gates running beside it. These three planes are NO VERDICT.
+  - Shard 8: NO VERDICT, '[spawn error] ETIMEDOUT after 1800000 ms' (run_gates' own per-shard limit). Its list:41 Super Petrel LS printed 'ok' (1653 s, peak 5.8 GB) before the cut; its other heavy job never reported.
+  - run_gates' own line: '(shard partition disagrees: ... none ... — a heavy job was dropped or flown twice)', caused by the shard-8 cut.
+  So DERIVED here = 1 real FAIL (list:106 Spitfire (WIP)) and NO VERDICT for shard 8 and three planes. It is NOT yet a clean verdict.
+
+NEXT (WORKER-5's decision): DERIVED alone, --no-build --jobs=2 --verbose, on this same SHA, goes to a WORKER-5 helper session with its own machine, so no other gate shares the memory. Its result will land on claude/ci-results-gliders-lam2-derived, and I will add it on top of this branch. lam1's master side (8dec759d6, the 5 cut gates) goes the same way.
+
+The polars and the probes (stdout, word for word):
 polar ls4 rc=0
 SHAKEDOWN {"Vs":22.55,"LD":28.22,"LDbest":29.85,"VbestLD":29.63}
  30.0  0.909   29.9   1.00    0.3234  0.0928   0.2306        0.1465          0.0841  (CD0-ish 0.0079)
@@ -23,6 +49,7 @@ CERT attached, limit 5.30 g, ult 7.95 g, 32494 ms
 END ls4 cartow: phase ROLLOUT, outcome null; at w23 (392 m from its centre), surface 3, wet ?; breaks 6, yields 75, crashed true (a gear member broke), gPeak 3.4; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
 gate DRAG rc=0 GATE DRAG: PASS
 gate DESIGNCHECK rc=1 GATE DESIGNCHECK: FAIL
-
-DESIGNCHECK FAIL rows, word for word:
-  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+gate DERIVED rc=1 GATE DERIVED: FAIL
+gate CARDDRAG rc=0 GATE CARDDRAG: PASS
+gate DRAGROWS rc=0 GATE DRAGROWS: PASS
+gate WINGFLEX rc=1 GATE WINGFLEX: FAIL (1)

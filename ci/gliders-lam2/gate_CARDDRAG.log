@@ -1,0 +1,10 @@
+=== CARDDRAG ===
+C census: 219 files, 33 card-like ids - 17 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+GATE CARDDRAG: PASS
+
+──────── summary ────────
+CARDDRAG  PASS     0.5 s
+total              0.5 s
+
+BATTERY: PASS
