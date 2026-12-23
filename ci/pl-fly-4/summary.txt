@@ -1,12 +1,12 @@
-PARTIAL pl-fly-4
+DONE pl-fly-4
 
 base = 7187fb26cceecf366ec325eaeb5ec5a49afb3424, branch = 15a723aa3f0ee803231fc16e8a29c91a5db495ad (claude/perf-flyload-1); each built here with node tools/build.js (uncommitted, never pushed); run_gates --no-build --jobs=1 --verbose --only=ROUNDTRIP,PHONETRIP,BENCH. Browser gates on SwiftShader (no real GPU).
 
 | gate | base | branch |
 |---|---|---|
-| ROUNDTRIP | FAIL (5) | not run yet |
-| PHONETRIP | PASS | not run yet |
-| BENCH | FAIL | not run yet |
+| ROUNDTRIP | FAIL (5) | FAIL (5) |
+| PHONETRIP | PASS | PASS |
+| BENCH | FAIL | FAIL |
 
 == base: ROUNDTRIP's roll-out 1 line and first FAIL cub line
       roll-out 1 (after the boot): ran [restore] skipped [snapshot bake spec craft shedWarm world stages town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost gl.calls 6499509, draws.total 953053, bytes.bufferData 5770492, bytes.bufferSubData 790366224, world.terrainH 54225, three.updateMatrixWorld 1957452
@@ -18,4 +18,16 @@ base = 7187fb26cceecf366ec325eaeb5ec5a49afb3424, branch = 15a723aa3f0ee803231fc1
       FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
   -- PHONETRIP FAIL rows (base):
   -- BENCH FAIL rows (base):
+      FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+
+== branch: ROUNDTRIP's roll-out 1 line and first FAIL cub line
+      roll-out 1 (after the boot): ran [restore] skipped [snapshot bake spec craft shedWarm world stages town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost gl.calls 6499509, draws.total 953053, bytes.bufferData 5770492, bytes.bufferSubData 790366224, world.terrainH 54225, three.updateMatrixWorld 1957452
+  -- ROUNDTRIP FAIL rows (branch):
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  -- PHONETRIP FAIL rows (branch):
+  -- BENCH FAIL rows (branch):
       FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
