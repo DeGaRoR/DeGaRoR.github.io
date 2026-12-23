@@ -1,1 +1,37 @@
-DONE-PENDING openorder-2: running (helper run 2)
+DONE openorder-2: OPENORDER PASS on all 4 branch shards (master: FAIL 2/3/1/2, 8 rows, all gone on the branch); the branch adds no red: its 3 red gates (DESIGNCHECK, JOINPARITY 3, ENGCONFIG) are red on master with the same rows.
+DECLINED step 1: this worker never commits or pushes built files; built here uncommitted, gates --no-build. Master side: plain 8dec759d6, its committed build.
+
+BRANCH claude/planes-openorder-2 25ba1db2797450a299123e8985b13312c1ad8445, build 924e33789949 (node flyDiy/tools/build.js, uncommitted; git status: M dev.html, index.html, sw.js, version.json). MASTER 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, its committed build, no build step. One run at a time, nothing else on the box; no OOM (lowest available ~2.4 GB during the OPENORDER shards). No browser launched. BUILT and COMMITHYGIENE on the branch read HEAD's committed copies (the build is uncommitted).
+cmd (each side, from the worktree root): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=OPENORDER,BOATLAB,FLOATKIT,ENGCONFIG,JOINPARITY,DESIGNCHECK,GEN,BUILT,COMMITHYGIENE
+
+gate | BRANCH | MASTER
+GEN [0/4] | PASS | PASS
+GEN [1/4] | PASS | PASS
+GEN [2/4] | PASS | PASS
+GEN [3/4] | PASS | PASS
+BOATLAB | PASS | PASS
+COMMITHYGIENE | PASS | PASS
+DESIGNCHECK | FAIL | FAIL
+JOINPARITY | 3 FAIL | 3 FAIL
+OPENORDER [0/4] | PASS | FAIL (2)
+OPENORDER [1/4] | PASS | FAIL (3)
+OPENORDER [2/4] | PASS | FAIL (1)
+OPENORDER [3/4] | PASS | FAIL (2)
+FLOATKIT | PASS | PASS
+ENGCONFIG | FAIL | FAIL
+BUILT | PASS | PASS
+
+FAIL rows only the BRANCH has: none
+FAIL rows only MASTER has (word for word):
+[OPENORDER]
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+FAIL rows on BOTH sides (same words): DESIGNCHECK 1, JOINPARITY 3, ENGCONFIG 7 (listed in branch.log / master.log)
+
+TOTALS (GATE lines, 15 each side): BRANCH 12 PASS, 3 FAIL (gates: 6 PASS - GEN, BOATLAB, COMMITHYGIENE, OPENORDER, FLOATKIT, BUILT; 3 FAIL - DESIGNCHECK, JOINPARITY, ENGCONFIG); MASTER 8 PASS, 7 FAIL (gates: 5 PASS, 4 FAIL - OPENORDER added). 0 NO VERDICT.
