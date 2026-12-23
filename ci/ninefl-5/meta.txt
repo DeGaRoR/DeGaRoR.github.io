@@ -14,3 +14,6 @@ Built files: built once in the worktree, never committed.
 2026-12-22T23:43:50Z probe end: exit 0
 2026-12-22T23:43:53Z gates start: (flyDiy/) node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF
 2026-12-23T01:15:33Z gates end: exit 1
+2026-12-23T01:15:35Z ALL DONE
+UTC end 2026-12-23T01:15:35Z (gates exit 1). The container restarted after the final push (01:15Z); nothing was cut: run.log ends with the gates' summary and "##### gates exit 1".
+Build id 1b8173ed1375 (node flyDiy/tools/build.js in the worktree root, 3.4 s, exit 0).

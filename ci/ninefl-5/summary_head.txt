@@ -1,0 +1,4 @@
+DONE ninefl-5 on e7f7f0e1ba50094a49e47fd25a7fb86751ec3e70 (built once in the worktree, build 1b8173ed1375, never committed): probe exit 0; gates 1 PASS / 5 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+PASS: PILOT (3/3 shards). FAIL: WS109 (shard 1/4), NINESTRIPS (shard 3/10), STOL, ALTIPORT (4/4 shards), TAKEOFF. Rows below word for word.
+UTC: start 2026-12-22T23:35Z, probe 23:35-23:43Z, gates 23:43Z-2026-12-23T01:15:33Z. 4 cores, node v22.24.0. Probe form: the fallback (see meta.txt).
+
