@@ -34,3 +34,30 @@ GATE TAKEOFF: FAIL
 [run_gates] 1/15 jobs done · running RADIALDIV 510 s, UNIFY/0 146 s
 [run_gates] 1/15 jobs done · running RADIALDIV 540 s, UNIFY/0 176 s
 [run_gates] 1/15 jobs done · running RADIALDIV 570 s, UNIFY/0 206 s
+[run_gates] 1/15 jobs done · running RADIALDIV 601 s, UNIFY/0 236 s
+[run_gates] 1/15 jobs done · running RADIALDIV 631 s, UNIFY/0 266 s
+[run_gates] 1/15 jobs done · running RADIALDIV 661 s, UNIFY/0 296 s
+[run_gates] 1/15 jobs done · running RADIALDIV 691 s, UNIFY/0 326 s
+[run_gates] 1/15 jobs done · running RADIALDIV 721 s, UNIFY/0 356 s
+[run_gates] 1/15 jobs done · running RADIALDIV 751 s, UNIFY/0 386 s
+[run_gates] 1/15 jobs done · running RADIALDIV 781 s, UNIFY/0 416 s
+[run_gates] 1/15 jobs done · running RADIALDIV 811 s, UNIFY/0 446 s
+[run_gates] 1/15 jobs done · running RADIALDIV 841 s, UNIFY/0 476 s
+[run_gates] 1/15 jobs done · running RADIALDIV 871 s, UNIFY/0 506 s
+[run_gates] 1/15 jobs done · running RADIALDIV 901 s, UNIFY/0 536 s
+[run_gates] 1/15 jobs done · running RADIALDIV 931 s, UNIFY/0 566 s
+[run_gates] 1/15 jobs done · running RADIALDIV 961 s, UNIFY/0 596 s
+[run_gates] 1/15 jobs done · running RADIALDIV 991 s, UNIFY/0 626 s
+[run_gates] 2/15 jobs done · running RADIALDIV 1021 s, UNIFY/1 10 s
+[run_gates] 2/15 jobs done · running RADIALDIV 1051 s, UNIFY/1 40 s
+[run_gates] 2/15 jobs done · running RADIALDIV 1081 s, UNIFY/1 70 s
+[run_gates] 2/15 jobs done · running RADIALDIV 1111 s, UNIFY/1 100 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 3/15 jobs done · running UNIFY/1 130 s, UNIFY/2 22 s
+[run_gates] 3/15 jobs done · running UNIFY/1 160 s, UNIFY/2 52 s
+[run_gates] 3/15 jobs done · running UNIFY/1 190 s, UNIFY/2 82 s
