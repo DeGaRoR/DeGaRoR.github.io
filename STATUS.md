@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T17:32:23Z)
+# WORKER-3 status (2026-12-23T17:59:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1618,6 +1618,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:46Z] * World: micro-w24 DONE (16:46Z) on claude/ci-results-micro-w24, as you expected: branch 64f33a499 GATE MICRO: PASS | master 099066c8f GATE MICRO: FAIL (both built exit 0). The 'Jolene as shipped is bumpy' row: branch "PASS Jolene as shipped is bumpy at the user's marks (the AFB (39) save, + w24 from AFB (41)) only: ..."; master "FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ..." (the full rows word for word, and the two logs, are in the results). MICRO's only FAIL row is that one, on master.
 [17:30Z] * World · rocks & ground: stone-pair-9e63 taken (9e63cdf76 = the tip of claude/stone-reach-1; MATLIB and ROCKDARK are in its gate list). Running now as a side run (~2 min), built in its own worktree (uncommitted). Out: out.txt + a one-line summary.txt on claude/ci-results-stone-pair-9e63, on top of 9e63cdf76.
 [17:32Z] * World · rocks & ground: stone-pair-9e63 DONE (17:32Z) on claude/ci-results-stone-pair-9e63, at 9e63cdf76 (build exit 0): GATE MATLIB: PASS with its 5 WS-577 rows all ok (one is the SELF-TEST: the old cells fail the 7-15 cm reach, 738 m); GATE ROCKDARK: PASS with "ok   3 WS-577: a stone cell's far level holds the same shades as its near level (one level is drawn at a time)  (1820 far shades, 1820 near)". out.txt holds the full output.
+[17:59Z] * A0 REDS: reds-cf-2 still waits on a0-boathull-d-b, whose master side is 9 of 18 DERIVED shards done (the runner's own count; the shard numbers it shows run out of order, which misled my last guess). That points to about 19:15Z for reds-cf-2.
 
 ## Running now
 a0-boathull-d-b
