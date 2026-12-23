@@ -5,6 +5,7 @@ Batch 02 (06:36-09:41Z) ran while the kernel OOM-killed processes three times (~
 Batch 03 (09:41-10:29Z) ran beside another job's DERIVED (~6 GB a plane) and the machine reached 13 of 15 GB at ~09:59Z. Seven of its gates printed 'GATE <ID>: FAIL' only because their child processes were killed: their rows read 'exit null', 'the child failed (null)' or 'signal SIGKILL', and STRIPINC printed no GATE line at all ('(exit code null)'). These are NO VERDICT, not FAIL, and are counted so in the totals: ROUNDTRIP HOUSEWORKER PAVEXACT STRIPWORKER STRIPINC PATCHWORKER COMPSTEPS. (ROUNDTRIP's fourth row, G3649 'FLYDIY_FL2.on undefined', is a real check row; the gate is still rerun whole.) Each is rerun alone at the end, with nothing heavy beside it; that other job's DERIVED has since moved to a helper machine.
 Timing: every batch ran at --jobs=2 on 4 CPUs, often beside other jobs' probes (load 4-6). Gates that measure wall time (FRAMECOST in batch 02, BENCHTIME in batch 05: '8622 ms', '11158 ms' against <= 8000) read that load as well; their FAIL rows are given as printed.
 Batch 06: BRAKEDRAW prints 183 lines starting 'FAIL' inside its own section '5. the self-test: each broken copy of _gear_gen.js red' - the deliberately broken copies it expects red ('SELFTEST: 7/7 mutants red'); its GATE line is 'GATE BRAKEDRAW: PASS'. Those self-test lines are left out of the FAIL rows below (they are in rerun/b06.log).
+Batch 01: PHONETAP's two FAIL rows say 'the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device ...))' - this cloud machine has no GPU, only SwiftShader; the gate's verdict is given as printed.
 
 == FIRST RUN, 56 gates
 AA	PASS
@@ -458,6 +459,8 @@ SCENERYED	FAIL (1)
   [TOW] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
   [TOW] FAIL PERF     the glider's frame 2.654 ms without the line, 4.648 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 -- batch 01
+  [PHONETAP] [3.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  [PHONETAP] [4.9s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
   [TREECRASH]   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54.5 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13726.25 (pooled p10-p90 spread 849.7)
   [TREECRASH]   FAIL  metal/trunk0 against the reference: broken p 0.018, pieces p 0.015, work MOVED p 0.000, mountOff p 0.653, cowlOff p 1.000 - work median 36580.55 -> 71940.75 (pooled p10-p90 spread 51157.2)
   [TREECRASH]   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
@@ -575,6 +578,10 @@ SCENERYED	FAIL (1)
   [TERRAINMATCH]   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 -- batch 04
   [BETA]   FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+  [INSTANT]   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (8.8 s)
+  [INSTANT]   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.7 s)
+  [INSTANT]   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.6 s)
+  [INSTANT]   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (9.3 s)
   [DERIVED]   FAIL list:106 Spitfire (WIP)
 -- batch 05
   [WORKBENCH]   FAIL no .claude/skills/workbench-* skill found
