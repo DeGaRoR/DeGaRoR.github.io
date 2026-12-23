@@ -7,7 +7,8 @@ DONE deform-w4-nosecap on 3d8aa5d11: 40 records; identical 5, differing 35 (= no
    /spec/... (cage rows only master's fixture has - boomRound, boomRoundAt, cw_deckFall, cw_deckLevel, cw_keelLevel, finVentralLand,
    frLeanCap ...; fin / rudder / tail dimensions on radial, rv, motorglider, twinBush, beaver; chinook's cabin; archaeopteryx's hang
    points and positions; the full list per record is in compare.txt). Of nosestol's 18, only mw5, pushPull, pusherPod, roadster, skymaster
-   differ in /fly alone; the other 13 carry spec drift too (and archaeopteryx, caravan, da62, rv, twinBush def / draw drift).
+   differ in /fly alone; the other 12 cards carry spec drift too (archaeopteryx, caravan, da62, rv, twinBush also def / draw), and
+   the metal build its lap (/lap/hash, /lap/liftRun).
    Top level: `master` 3d8aa5d11 vs 1a223f427 and the `note` (it names the root) differ, as any capture's do.
 
 2. WHY (EXTRA, a control): the same capture with master 8dec759d6 as the root (stol_baseline_master_recapture.json.gz):
