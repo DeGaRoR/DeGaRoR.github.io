@@ -1,0 +1,7 @@
+ref: claude/perf-prelink-1
+sha: e986283eecf9f20fa7132d407beae7396cfc5c4c
+cmd: cd flyDiy && node tools/run_gates.js --only=GROUNDPRELINK,GARAGEFIRST,PROGRAMS,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE --jobs=2 --verbose
+ran: same with --jobs=1
+start: 2026-12-23T12:30:44Z
+end: 2026-12-23T13:05:01Z
+node: v22.24.0
