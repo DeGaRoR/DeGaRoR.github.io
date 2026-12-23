@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T02:52:55Z (UTC)
+- updated: 2026-12-23T03:00:54Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-rt-reds-1 (A0 Assist, LANDING) HERE; next: nine64-c TOUR rerun (stopped at 00:54Z for a0-hp3b-bw3); helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, gliders-p1 on 7b
-- last progress: 02:52Z a0-rt-reds-1: 10/12 lines; 0/3 jobs done · running FRAMECOST 360 s
+- running job: a0-rt-reds-1 (A0 Assist, LANDING) HERE; next: nine64-c TOUR rerun (stopped at 00:54Z for a0-hp3b-bw3); helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e
+- last progress: 03:00Z a0-rt-reds-1: 10/12 lines; 0/3 jobs done · running FRAMECOST 360 s
 - queue: empty
 
 ## With helpers / alongside
@@ -14,7 +14,6 @@
 - a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): STARTED ~20:28Z on WORKER-7e (moved there 17:33Z; container refused until then) (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
-- gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1, built each, six glider_probe runs per side): STARTED ~02:1xZ on WORKER-7b (sent 01:11Z); out claude/ci-results-gliders-p1
 - a0-rt-reds-1 (A0 Assist, LANDING, a97a80985 unbuilt, list 1ddd6a597): HERE, started 01:37Z; then the nine64-c TOUR rerun; out claude/ci-results-a0-rt-reds-1
 
 ## Finished jobs
@@ -46,6 +45,7 @@
 - a0-cut4-5 (A0 Assist, LANDING, 4320f7a86; WORKER-7d): DONE 48 PASS / 2 FAIL / 3 NO VERDICT (no GATE line by the list's design: _mist_default_check exit 1, _linkframe_check MODULE_NOT_FOUND); red DERIVED Spitfire (WIP) only, same on the base 8dec759d6; out claude/ci-results-a0-cut4-5
 - a0-hp3b-bw3 (A0 Assist, PRIORITY, 7187fb26c; HERE 00:54Z-01:37Z): DONE 6 PASS / 1 FAIL (BOOTLIFT 'hard timeout', master's word for word) + HWCOV selftest PASS; out claude/ci-results-a0-hp3b-bw3
 - ninefl-5 (* Pilot, e7f7f0e1b built; WORKER-7f, done by 01:18Z): DONE probe exit 0 (c172:HOME:student completed 209 s, jodel:w4:expert completed 313 s, 0 GA); gates 1 PASS (PILOT) / 5 FAIL (WS109, NINESTRIPS, STOL, ALTIPORT, TAKEOFF) / 0 NO VERDICT; out claude/ci-results-ninefl-5
+- gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1; WORKER-7b, done by 02:26Z): DONE 12 runs, all exit 0 (6 per side, each txt whole); per side: archae self w23/HOME crashed in CROSSWIND, archae cartow crashed in ROLL, ls4 winch/cartow and archae winch completed; out claude/ci-results-gliders-p1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
