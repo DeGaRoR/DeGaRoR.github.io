@@ -1,0 +1,38 @@
+[run_gates] 0/1 jobs done · running ACCEPT 30 s
+[run_gates] 0/1 jobs done · running ACCEPT 60 s
+[run_gates] 0/1 jobs done · running ACCEPT 90 s
+[run_gates] 0/1 jobs done · running ACCEPT 120 s
+[run_gates] 0/1 jobs done · running ACCEPT 150 s
+[run_gates] 0/1 jobs done · running ACCEPT 180 s
+[run_gates] 0/1 jobs done · running ACCEPT 210 s
+[run_gates] 0/1 jobs done · running ACCEPT 240 s
+[run_gates] 0/1 jobs done · running ACCEPT 270 s
+[run_gates] 0/1 jobs done · running ACCEPT 300 s
+[run_gates] 0/1 jobs done · running ACCEPT 330 s
+[run_gates] 0/1 jobs done · running ACCEPT 360 s
+[run_gates] 0/1 jobs done · running ACCEPT 390 s
+[run_gates] 0/1 jobs done · running ACCEPT 420 s
+[run_gates] 0/1 jobs done · running ACCEPT 450 s
+[run_gates] 0/1 jobs done · running ACCEPT 480 s
+[run_gates] 0/1 jobs done · running ACCEPT 511 s
+[run_gates] 0/1 jobs done · running ACCEPT 541 s
+[run_gates] 0/1 jobs done · running ACCEPT 571 s
+[run_gates] 0/1 jobs done · running ACCEPT 601 s
+[run_gates] 0/1 jobs done · running ACCEPT 631 s
+=== ACCEPT ===
+THE LEGS (5 min, 75 % throttle, HOME + 300 m; TAS calm-air)        TAS km/h  VCruise (clamp)    flow           endurance flown / shakedown   range
+    cub                                                                   124.1   112.7 (129.4)      10.887 kg/h 15.12 L/h 178.6 min / 199 min   338.4 km (shakedown 375)
+    jodel                                                                 133.5   126.4 (150.8)      10.887 kg/h 15.12 L/h 198.4 min / 222 min   408.1 km (shakedown 467)
+    c172                                                                  199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+    metal                                                                 199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+  (the flights: 552 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+
+──────── summary ────────
+ACCEPT    PASS   648.2 s
+total            648.2 s
+wall             648.2 s  (jobs 2)
+
+BATTERY: PASS
+exit 0
