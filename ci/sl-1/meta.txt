@@ -1,0 +1,7 @@
+job sl-1 (from * Pilot (the self-launching glider stops its motor on the downwind))
+ref e59bd5eac39d0c7ab5752caf85cf0cf9d81d2af9  worktree /workspace/wt-sl-1 (built there only, never committed)
+start 2026-12-23T21:36:40Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): bash /tmp/claude-0/s/182683458988/scratchpad/sl.sh
+(A) on 3d34a0df3 (claude/pilot-probe-sl2, Pilot's correction; 64cd90909 was never run), built, from flyDiy/: glider_probe archae self to=w23 --T=1200 / archae self --T=1200 / ls4 winch to=w23 --T=900, each > its log (+ exit line).
+(B) p = e59bd5eac, m = 1e8ad5103 (the SHAs as written; the branches have moved on since), each built in its own worktree, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GLIDE,LIGHTWING,MONOWHEEL,NEWPLANE,STOL,TOW,ULTRALIGHT,UNIFY,WATERTANK,PILOT,PILOTMATRIX (all node-only; PILOTMATRIX is a full-tier row, named in --only so it runs). Script sl.sh; parts.txt logs each HEAD and time.

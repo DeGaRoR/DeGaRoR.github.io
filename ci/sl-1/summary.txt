@@ -1,0 +1,57 @@
+sl-1 (WORKER-8)
+
+(A) glider_probe on 3d34a0df3 (claude/pilot-probe-sl2), built (A_build.log: build exit 0); the commands exactly as written; no probe asked for FLYDIY_STALE_OK.
+
+== archae_self_w23.log (exit 1)
+  NO PHASE / VERDICTS / END line - an error; the whole log (its last 30 lines = all 16), word for word:
+  | /workspace/wt-sl-A/flyDiy/tools/glider_probe.js:23
+  | if (!aTo) throw new Error('no aerodrome ' + toId + ' in the jolene world');
+  |           ^
+  | 
+  | Error: no aerodrome to=w23 in the jolene world
+  |     at Object.<anonymous> (/workspace/wt-sl-A/flyDiy/tools/glider_probe.js:23:17)
+  |     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+  |     at Object..js (node:internal/modules/cjs/loader:1913:10)
+  |     at Module.load (node:internal/modules/cjs/loader:1505:32)
+  |     at Function._load (node:internal/modules/cjs/loader:1309:12)
+  |     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+  |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+  |     at node:internal/main/run_main_module:36:49
+  | 
+  | Node.js v22.24.0
+  | exit 1
+
+== archae_self_home.log (exit 0)
+   0.0 PHASE ROLL agl 1 V 0.2 water 5.0 kg
+  10.2 PHASE LIFTOFF agl 1 V 12.8 water 5.0 kg
+  16.7 PHASE CLIMB agl 11 V 15.4 water 5.0 kg
+  75.1 PHASE CROSSWIND agl 151 V 17.8 water 5.0 kg
+  97.0 PHASE DOWNWIND agl 195 V 16.0 water 5.0 kg
+  97.0 PHASE GLIDE agl 195 V 16.0 water 5.0 kg (dumping 1.67 kg/s)
+ 359.3 PHASE FLARE agl 3 V 14.5 water 0.5 kg
+ 363.9 PHASE ROLLOUT agl 1 V 13.8 water 0.5 kg
+ 371.2 PHASE STOPPED agl 1 V 0.3 water 0.5 kg
+VERDICTS [{"t":16.7,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"},{"t":97,"code":"motor-off","note":"motor off on the downwind, 194 m up - landing as a glider"},{"t":97,"code":"out-of-energy","note":"gliding (no engine running) at t=97 s, 194 m up — gliding to Glider Field, 1089 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":97,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":166.5,"code":"glider-circuit","note":"burn at 188 m over the aim"},{"t":240.5,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":296.1,"code":"glider-circuit","note":"base at 65 m over the aim"},{"t":309.3,"code":"glider-circuit","note":"final at 53 m over the aim"},{"t":371.2,"code":"off-the-strip","note":"touched 361 m in, stopped 46 m past the end of 378 m (1 m off the centreline)"}]
+END archae self: phase STOPPED, outcome completed; at w23 (235 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing OFF  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+
+== ls4_winch_w23.log (exit 1)
+  NO PHASE / VERDICTS / END line - an error; the whole log (its last 30 lines = all 16), word for word:
+  | /workspace/wt-sl-A/flyDiy/tools/glider_probe.js:23
+  | if (!aTo) throw new Error('no aerodrome ' + toId + ' in the jolene world');
+  |           ^
+  | 
+  | Error: no aerodrome to=w23 in the jolene world
+  |     at Object.<anonymous> (/workspace/wt-sl-A/flyDiy/tools/glider_probe.js:23:17)
+  |     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+  |     at Object..js (node:internal/modules/cjs/loader:1913:10)
+  |     at Module.load (node:internal/modules/cjs/loader:1505:32)
+  |     at Function._load (node:internal/modules/cjs/loader:1309:12)
+  |     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+  |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+  |     at node:internal/main/run_main_module:36:49
+  | 
+  | Node.js v22.24.0
+  | exit 1
+
+  NOTE: both 'to=w23' runs stop at once on 'no aerodrome to=w23': the probe took the word 'to=w23' itself as the aerodrome id. W8 ran the job's literal text (A0's default 6) and did not guess another syntax.
+(B) running: p side started 2026-12-23T21:42:23Z
