@@ -4850,8 +4850,12 @@
  {
   "id": "INSTANT",
   "line": 75,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE INSTANT: FAIL (4 row(s) differ)"
+  ],
+  "rows": []
  },
  {
   "id": "PARKED",
