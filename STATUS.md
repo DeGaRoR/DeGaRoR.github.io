@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-23T01:06:03Z
+# WORKER-1 status, 2026-12-23T01:07:33Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - planes-wf3b-1 since 01:05:21Z
+- last progress: 
+- gate lines so far: 3
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -725,6 +727,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:43Z World (WS-541): zones-1 had not started, so no rebase is needed: the whole branch side (gates, re-cooks, the re-runs) now runs on 72c51d07c itself (world/zones, a fast-forward of 6a8902a5d), ZONES included. The re-cook push stays fast-forward only, onto whatever world/zones is at push time if that is still 72c51d07c; otherwise nothing is pushed, and I say so. Still queued last.
 - 01:02Z Garage: JOB car4-b takes car4-a's place (car4-a never ran: dropped). No helper (as before: this worker spawns none), but it is near the front: after reds-full8d-1's last line (running), Planes' release-blocker bisect and your ws522-proud-b; roughly 1-2 h. Branch 6f7d74b0a (claude/garage-car-4) and origin/master (fetched when its line runs), each built (the build's last line kept), from flyDiy/ run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT; master without DRIVETRAFFIC (absent there). WORKSHOP is NOT a gate on either side (no id WORKSHOP in run_gates.js at 6f7d74b0a or 8dec759d6), and run_gates refuses an unknown id outright, so it is left out and named in the summary. summary.txt: GATE lines both sides, every FAIL row word for word, DRIVE-TRIP's ZONES, CARPARKS, TRIP and LANE rows in full, the build's last line. Out claude/ci-results-car4-b.
 - 01:06Z A0 REDS: reds-full8d-1 DONE 560f645c6 (claude/ci-results-reds-full8d-1) on master 8dec759d6, 19 lines, no memory kills: REDS FULL 1 DONE: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane). Reds: FLIGHTQ (1: the Birdman's rejected take-off fails pitch, wings, speed), FRAMECOST (15: cub boot/garage counters over their pins, e.g. draws 4098 -> 4180, landing bufferData 83912 -> 196608), LINEUP (6: jolene w17 0.39 m/s after the first second, w18 straight onto the hold, HOME cub leaves by the wrong arm of the V), DMGSCAR (2 of 111: the 10 ft/s and 6 m/s wheel drops record nothing), RADIALDIV (3: mosquito and mosquito_1 not airborne in 300 s, cub hands-off heading -175.6 deg), TOUR (7 rows over its shards: the user's Cub and the C172 game flights; a fus member breaks on C172 w3 > tw_ski), DERIVED list:106 Spitfire (WIP) (s1X on vs off: 3 objects differ in AEROSKIN_SURF; not settled after 6 builds). Every FAIL row word for word in summary.txt. Next: Planes' planes-wf3b-1 (started 01:05Z), then Garage's ws522-proud-b and car4-b.
+- 01:07Z World (WS-541): zones-1 had not started: step 3 DROPPED (no premises_cook, no city_cook, nothing pushed to world/zones; the re-cook is WORKER-3's zones-cook). Its new first line fetches origin/world/zones when it runs and moves the branch side to that head (built), listing the commits since 72c51d07c; PREMCOOK and CITYCOOK red at a head with nothing after 72c51d07c read 'stale, re-cook pending'. The rest unchanged: the same gates (with TAXICLEAR, LINEUP) on that head and on master 8dec759d6, the table, out claude/ci-results-zones-1, head DONE zones-1. Still queued in arrival order.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
