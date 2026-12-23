@@ -366,6 +366,9 @@ const GATES = [
   // mass, bench and trip keys byte-identical with and without it, a changed build rebuilds; and (c) (app.js seatFresh): the
   // snapshot after the pilot's seat wait on the export as it settled - one visual, the recheck runs nothing. Five pages in node
   { id: 'FLYHAND', file: '_flyhand_check.js', tier: 'core', wall: 900 },
+  // ...and (c) in the FULL game (A0 23 Dec): the desktop page's boot snapshot, its recheck and the first roll-out with seatFresh on
+  // and off - one snapshot, nothing built again at Go, the visual that flies identical. Two pages in node
+  { id: 'FLYHAND-DESKTOP', file: '_flyhand_check.js', argv: ['--desktop'], tier: 'core', wall: 600 },
   // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
   { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets
