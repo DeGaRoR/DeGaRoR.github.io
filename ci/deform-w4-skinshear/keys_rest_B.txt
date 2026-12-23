@@ -1,0 +1,38 @@
+49 tools/fixtures/test_copies/superpetrel_V0.json
+52 builds/candidates/pc6_floats_2026-11-13.json
+55 tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json
+58 tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json
+61 tools/fixtures/test_copies/dc3_2026-10.json
+64 tools/fixtures/test_copies/mosquito.json
+2 builds/player/chinook_modified_2026-12-04.json
+5 builds/candidates/camel_2026-10.json
+8 builds/candidates/superpetrel_V4_2.json
+11 builds/candidates/carbon_cub_ss.json
+14 bugReports/cessnaFloatsWOrks.json
+17 tools/fixtures/test_copies/cessnaMetal (1).json
+20 builds/candidates/ugly_bi.json
+23 builds/candidates/flydiy-build (4).json
+26 builds/candidates/pawnee (1).json
+29 builds/candidates/cub_chord160.json
+32 builds/candidates/jodel_geo.json
+35 tools/fixtures/test_copies/carbon_cub_ss_skis.json
+38 tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json
+41 tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json
+44 tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json
+47 tools/fixtures/test_copies/Twin_busher_floats_3.json
+50 tools/fixtures/test_copies/flydiy-build (3).json
+53 tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json
+56 tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+59 tools/fixtures/test_copies/build_v9_stock_2026-09-15.json
+62 tools/fixtures/test_copies/dc3_study_2026-10-23.json
+100 builds/player/beaver_2026-12-04.json
+101 builds/player/chinook_modified_2026-12-04.json
+102 builds/player/chinook_stol_2026-12-04.json
+103 builds/player/christen_eagle_2026-12-04.json
+104 builds/player/garage_touring_prototype_2026-12-04.json
+105 builds/player/lazair_2026-12-04.json
+106 builds/player/minimax_2026-12-04.json
+107 builds/player/pa28_cherokee_2026-12-04.json
+108 builds/player/pipistrel_starter_2026-12-04.json
+109 builds/player/risen_2026-12-04.json
+110 builds/player/spitfire_wip_2026-12-04.json

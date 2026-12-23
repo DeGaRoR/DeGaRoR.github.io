@@ -1,0 +1,17 @@
+job: deform-w4-skinshear
+B = 275d762eecc80eab1dd6364bbd20d4895b7d2f55 (worktree wtB2, rev-parse 275d762eecc80eab1dd6364bbd20d4895b7d2f55); built: node tools/build.js exit 0, not committed
+F = c4a525f10cb1fda85b824c989b511500a3365e66 (worktree wtF, rev-parse c4a525f10cb1fda85b824c989b511500a3365e66); built: exit 0, not committed
+LS4 = c49238834b2954501fa3c0f2e30f0a5e946c5123 (worktree wtL, rev-parse c49238834b2954501fa3c0f2e30f0a5e946c5123); built: exit 0, not committed
+probes (from each worktree's flyDiy/; scripts skinshear_probe.js and skinshear_table.py committed here):
+  node skinshear_probe.js F keys74.txt 0 1 ss_F.jsonl ss_env_F auto   (and B the same in wtB2)
+  node skinshear_probe.js L keys_ls4.txt 0 1 ss_L.jsonl ss_env_L full   (wtL)   UTC 2026-12-23T01:55:20Z -> 2026-12-23T01:56:41Z
+  python3 skinshear_table.py ss_B.jsonl ss_F.jsonl ss_env_B ss_env_F cc_0.jsonl cc_1.jsonl cc_2.jsonl -- keys74.txt table
+  control: cmp ss_env_B/def_<i>.json ss_env_F/def_<i>.json for i in 0 1 12 51
+gates (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=REALBAND,REALREFS,DRAFTING,PLANEFICHE,LOADS,LOAD,BENCH,SAILPLANE,ULTRALIGHT,LIGHTWING,DMGCOMPOSITE,ARCHETYPES,STOL > f_run.log / b_run.log 2>&1
+  F: UTC 2026-12-23T01:19:07Z -> 2026-12-23T02:05:04Z; EXIT=1
+  B: UTC 2026-12-23T01:55:28Z -> 2026-12-23T02:45:18Z; EXIT=1
+THE CONTAINER RESTART: about 01:40 UTC it killed every process. F's first gate run was killed at 6/16 jobs (its log kept as f_run_killed_by_restart.log; no verdict taken from it) and the gates were restarted from scratch (f_run.log). The probes were killed at 36/74 builds per side and resumed on the remaining 38 (keys_rest_F/B), appending to the same jsonl and logs.
+Run beside this job: gsel-ff (before the restart), freight-dry-2, a0-3b-lab-b, ws553-a1 and ws553-a2 (all short, each in its own worktree); B's gates ran beside F's last hour (2 jobs each, 4 cores).
+git status after, in each worktree: only the built outputs modified (dev.html, index.html, sw.js, flight_core.js, version.json).
+nproc: 4
+node -v: v22.24.0

@@ -1,1 +1,68 @@
-PARTIAL deform-w4-skinshear: probes (1)-(3) DONE (74 builds each side + the LS4 on c49238834); gates (4) still running on F and B. summary to come.
+DONE deform-w4-skinshear: (1) 10 glass/carbon builds (9 glass/carbon + the Archaeopteryx's dtube; mosquito counted twice, candidate and fixture copy); empty mass moved on 10 (largest -11.82 kg garage_touring_prototype_2026-12-04); member A differs on 4; first own-cap member/g differs on 10 (g on all 10, the member on 1: Archaeopteryx); limit/destroy g moved on 9 (limit on 0, destroy on 9); (2) LS4 c49238834 empty 268.97 kg (real 238), wing 9.18 kg/m2 (14.16 with bracing), own caps first 63(WB)-43(WB) 8.73 g, destroy 6.97 g; (3) control identical: yes (Cub, C172, PC-6/B2-H4, Jodel); (4) F: PASS 7 / FAIL 6 / NO VERDICT 0; B: PASS 10 / FAIL 3 / NO VERDICT 0; red on F only: STOL, ULTRALIGHT, LIGHTWING
+
+refs: B = 275d762eecc80eab1dd6364bbd20d4895b7d2f55, F = c4a525f10cb1fda85b824c989b511500a3365e66 (claude/deform-tailgust-wip), LS4 pair = c49238834b2954501fa3c0f2e30f0a5e946c5123.
+All numbers come from this job's own probe output (probe_B/F/L.jsonl, envelopes.tgz) and gate logs (f_run.log, b_run.log).
+
+(1) THE COMPOSITES, B -> F (composites.txt has the full line per build; table/ has every column for all 74 builds, columns.txt the names)
+ - 13 Electric trainer (glass): empty 419.63 -> 411.05 (-8.58; real 428); webs+chordwise 12.76 -> 5.36 kg; A same; destroy 4.44 -> 4.54 g, first 68(WB)-48(WB) same; own cap 68(WB)-48(WB) 4.40 -> 4.48 g
+ - 21 / 64 mosquito (carbon; candidate and test_copies fixture): empty 501.02 -> 497.15 (-3.86); webs+chordwise 6.13 -> 2.65; A differs on 305 members, all smaller on F (F/B 0.940 .. 0.998, the smallest 39(WF)-42(WR)); destroy 5.39 -> 5.51 g, first 53(WF)-37(WF) same; own cap 53(WF)-37(WF) 4.49 -> 4.50 g
+ - 27 sailPlane (carbon): empty 268.77 -> 265.56 (-3.21); webs+chordwise 4.78 -> 1.85; A same; destroy 6.02 -> 6.01 g, first 5(S1BR)-40(WF) same; own cap 37(WF)-39(WF) 14.97 -> 15.10 g
+ - 31 Archaeopteryx (dtube): empty 81.14 -> 79.82 (-1.33; real 54); webs+chordwise 2.10 -> 0.85; A differs on 227 members, all smaller on F (F/B 0.299 .. 0.997, the smallest 32(WF)-36(WR)); destroy 6.17 -> 5.70 g, first 62(WB)-65(WB) -> 32(WF)-37(WR) (CHANGED); own cap 52(WF)-53(WF) 7.29 g -> 32(WF)-37(WR) 3.38 g (CHANGED)
+ - 45 JodelGlass (glass): empty 361.92 -> 352.03 (-9.88); webs+chordwise 14.68 -> 6.34; A same; destroy 6.104 -> 6.096 g (one load step), first 48(WB)-49(WB) same; own cap 68(WB)-48(WB) 11.57 -> 11.83 g
+ - 49 superpetrel_V0 (carbon): empty 330.40 -> 324.41 (-5.99); webs+chordwise 9.81 -> 4.64; A same; destroy 6.104 -> 6.096 g (one load step), first 41(WB)-42(WB) same; own cap 50(WF)-30(WF) 10.19 -> 10.32 g
+ - 104 garage_touring_prototype (glass, player card): empty 551.29 -> 539.47 (-11.82); webs+chordwise 18.05 -> 8.16; A differs on 285 members, all smaller on F (F/B 0.808 .. 0.996, the smallest 39(WF)-42(WR)); destroy 5.44 -> 5.53 g, first 46(WB)-47(WB) same; own cap 46(WB)-47(WB) 5.38 -> 5.49 g
+ - 108 pipistrel_starter (glass, player card): empty 284.33 -> 276.52 (-7.80); webs+chordwise 11.72 -> 4.87; A same; destroy 5.80 -> 5.80 g (same), first 47(WB)-1(S0BR) same; own cap 68(WB)-48(WB) 9.55 -> 9.77 g
+ - 109 risen (carbon, player card): empty 296.65 -> 293.03 (-3.62); webs+chordwise 5.47 -> 2.30; A same; destroy 5.90 -> 5.95 g, first 57(WF)-37(WF) same; own cap 57(WF)-37(WF) 5.81 -> 5.87 g
+ limit 3.8 on all, unchanged. The 4-s settled CG moved by at most 0.015 m (pipistrel 1.0808 -> 1.0659); Vs, Vref and TO roll fell slightly on all (composites.txt).
+ Non-composite rows (64 of 74): def sha, empty, limit, destroy verdict/g and first break identical on every one.
+ A_differs.txt: the per-build count of differing members by end-tag kind.
+
+(2) THE LS4 on c49238834 (probe_L.jsonl, full mode): LS4-alike, glass; empty 268.97 kg (real 238, ref ls4), payload 250, Sw 10.623 m2
+ - wing row 97.49 kg = 9.18 kg/m2 (36.2 % of empty); bracing row 52.91 kg; both 14.16 kg/m2 (55.9 %)
+ - wing split (kg): caps 29.48, webs+chordwise 12.18 (of which flagged 8.11), root 8.24, skin 40.65 (skinA 18.61), ribs 6.94, other 0
+ - own caps: first 63(WB)-43(WB) 8.73 g (T), then 43(WB)-44(WB) 8.91 g, 52(WF)-53(WR) 8.97 g
+ - destroy: BROKE AT 6.97 g (breakAt 6.59 g), first beam 117 32(WF)-11(S2TR) tension at the fitting; limit 5.3; settled CG 0.511 m; Vs 22.03; TO roll 3017
+(3) CONTROL, def_<i>.json byte-compared with cmp, B vs F: def_0 (Cub corrected), def_1 (Jodel corrected), def_12 (C172r 2026-11-08), def_51 (PC-6 drafting): all 4 identical.
+
+(4) GATES (from flyDiy/, built, --no-build --jobs=2, the 13 ids): F | B, from each gate's own GATE line (gates_F_vs_B.txt has this in full)
+REALBAND     FAIL | FAIL
+REALREFS     FAIL | FAIL
+DRAFTING     PASS | PASS
+PLANEFICHE   PASS | PASS
+LOADS        PASS | PASS
+LOAD         PASS | PASS
+BENCH        PASS | PASS
+SAILPLANE    PASS | PASS
+ULTRALIGHT   FAIL (1) | PASS
+LIGHTWING    FAIL (1) | PASS
+DMGCOMPOSITE PASS | PASS
+ARCHETYPES   (4 shards) PASS; PASS; FAIL (3); FAIL (1) | PASS; PASS; FAIL (3); FAIL (1)
+STOL         FAIL | PASS
+F: PASS 7 / FAIL 6 / NO VERDICT 0.  B: PASS 10 / FAIL 3 / NO VERDICT 0.  Red on F only: STOL, ULTRALIGHT, LIGHTWING.
+
+FAIL rows, word for word (whitespace collapsed):
+REALBAND
+  both:   FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  F only: FAIL etrainer moved, the core changed (3fce445188586285 -> 92673de438f30cf3): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+  F only: FAIL dc3r moved, the core changed (3fce445188586285 -> 92673de438f30cf3): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  B only: FAIL dc3r moved, the core changed (3fce445188586285 -> 93fd4c47d5aff3bf): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+          (the dc3r row's numbers are the same on both; only the core hash in it differs)
+  F only: FAIL ls4 moved, the core changed (3fce445188586285 -> 92673de438f30cf3): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+  F only: FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): empty 81.1626 -> 79.8173; height 3.70461 -> 3.61558; min mass 160.076 -> 158.732; min LD 16.8372 -> 17.2842; min cgMAC 65.1824 -> 50.0273; min sm 6.97288 -> 20.2361; typ mass 166.163 -> 164.817; typ LD 16.8372 -> 17.2842; typ cgMAC 63.7711 -> 48.4367; typ sm 8.5762 -> 22.0155; mtow LD 16.8372 -> 17.2842; mtow cgMAC 65.5202 -> 49.68; mtow sm 7.50564 -> 21.4697
+  B only: FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+REALREFS
+  both:   FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+ULTRALIGHT
+  F only: FAIL C the wing's destroy bench: BROKE AT 5.70 g at wing0R:strut (the ultimate 5.7 g)
+LIGHTWING
+  F only: FAIL C the Archaeopteryx (W0 165 kg) on its D-tube wing holds the ultimate: BROKE AT 5.70 g (moulded: BROKE AT 6.16 g)
+ARCHETYPES
+  both:   FAIL Caravan-alike: the circuit completes — null
+  both:   FAIL Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  both:   FAIL Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  F only: FAIL LS4-alike: the circuit completes — in-the-water
+  B only: FAIL LS4-alike: the circuit completes — capsized
+STOL
+  F only: FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: motorglider def fly draw, etrainer def fly draw, archaeopteryx def fly draw, ls4 def fly draw, da62 def fly draw
+  (the cards STOL names on F: motorglider, etrainer, archaeopteryx, ls4, da62)
+The user's own cards (builds/player/*) are rows 100-110 of table/; three are composites (104, 108, 109 above); the other eight are identical B vs F.

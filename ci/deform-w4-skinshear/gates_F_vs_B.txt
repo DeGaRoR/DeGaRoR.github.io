@@ -1,0 +1,29 @@
+REALBAND: F FAIL | B FAIL
+   both:    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+   F only:  FAIL etrainer moved, the core changed (3fce445188586285 -> 92673de438f30cf3): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+   F only:  FAIL dc3r moved, the core changed (3fce445188586285 -> 92673de438f30cf3): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+   F only:  FAIL ls4 moved, the core changed (3fce445188586285 -> 92673de438f30cf3): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+   F only:  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): empty 81.1626 -> 79.8173; height 3.70461 -> 3.61558; min mass 160.076 -> 158.732; min LD 16.8372 -> 17.2842; min cgMAC 65.1824 -> 50.0273; min sm 6.97288 -> 20.2361; typ mass 166.163 -> 164.817; typ LD 16.8372 -> 17.2842; typ cgMAC 63.7711 -> 48.4367; typ sm 8.5762 -> 22.0155; mtow LD 16.8372 -> 17.2842; mtow cgMAC 65.5202 -> 49.68; mtow sm 7.50564 -> 21.4697
+   B only:  FAIL dc3r moved, the core changed (3fce445188586285 -> 93fd4c47d5aff3bf): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+   B only:  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+REALREFS: F FAIL | B FAIL
+   both:    FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+DRAFTING: F PASS | B PASS
+PLANEFICHE: F PASS | B PASS
+LOADS: F PASS | B PASS
+LOAD: F PASS | B PASS
+BENCH: F PASS | B PASS
+SAILPLANE: F PASS | B PASS
+ULTRALIGHT: F FAIL (1) | B PASS
+   F only:  FAIL C the wing's destroy bench: BROKE AT 5.70 g at wing0R:strut (the ultimate 5.7 g)
+LIGHTWING: F FAIL (1) | B PASS
+   F only:  FAIL C the Archaeopteryx (W0 165 kg) on its D-tube wing holds the ultimate: BROKE AT 5.70 g (moulded: BROKE AT 6.16 g)
+DMGCOMPOSITE: F PASS | B PASS
+ARCHETYPES: F PASS; PASS; FAIL (3); FAIL (1) | B PASS; PASS; FAIL (3); FAIL (1)
+   both:    FAIL Caravan-alike: the circuit completes — null
+   both:    FAIL Caravan-alike: full stop inside 700 s — FINAL at 700 s
+   both:    FAIL Archaeopteryx-alike: the circuit completes — rejected-takeoff
+   F only:  FAIL LS4-alike: the circuit completes — in-the-water
+   B only:  FAIL LS4-alike: the circuit completes — capsized
+STOL: F FAIL | B PASS
+   F only:  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: motorglider def fly draw, etrainer def fly draw, archaeopteryx def fly draw, ls4 def fly draw, da62 def fly draw
