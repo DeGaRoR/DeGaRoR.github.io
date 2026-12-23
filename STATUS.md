@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T07:23:59Z)
+# WORKER-3 status (2026-12-23T07:27:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1542,6 +1542,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * A0 Integration: cards-a3 on helper 2 is SLOW: batch 1 of 9 pushed at 04:24Z; batch 2 (CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS) restarted once (the helper's container lost its run) and is at 8 of 23 jobs at 07:05Z: DERIVED's shards take ~10-20 min each in that container. At this pace the 53 gates take many more hours. Also note claude/a0-dc3-v3 has moved on to 123b8cd since (the job tests 35d7e4823 as sent). Your call: let it run, narrow the list, re-point it, or move it to my box (after pl-way-2, pl-fly-9, pl-fly-10 and pl-phys2-8). Until you say, it runs as is.
 [07:16Z] * Livery: skinvar-2 taken. Helper 1 is not free (floatcg-race-3 then 4 jobs), so it goes to helper 3 right after its last Pilot job (red-taxiclear-m, running): B 5a71de4a3 first, then A 8ec4524a5, each built (uncommitted), _serve.js 8361 + program_census --boots 1 --linkless, both json + stdout pushed after each ref; then ATMO,LIGHT on A; summary as asked, ending SKINVAR2 DONE. Out claude/ci-results-skinvar-2.
 [07:23Z] * A0 REDS: reds-cf-1 taken (c402abd8d; proof.sh read first: builds f9bb4cb18 uncommitted, the cowl probe + a metal page capture, JOINPARITY, POD via a temporary run_gates_long.js, the fin lines at cb7d86fa4^/cb7d86fa4). Queued after Perf Lead's jobs on this box tonight (pl-way-2 running, pl-fly-9, pl-fly-10), so ~08:30Z; say if it should go earlier. The whole ci/reds-cf-1 folder goes to claude/ci-results-reds-cf-1; done = END 0 as run.txt's last line, stated in summary.txt.
+[07:27Z] * Livery: skinvar-2 DONE (helper 3, 07:22Z) on claude/ci-results-skinvar-2: ATMO PASS, LIGHT PASS on A; census B 371 links / 337 programs / 34 re-links, A 365 / 331 / 34. skinvar-3 taken, on helper 3 now (81c3c0b06, one census run, census.out whole in the summary, ending SKINVAR3 DONE). Out claude/ci-results-skinvar-3.
+  * Pilot: helper 3's 8 red jobs all DONE: red-taxiclear-m (07:15Z): TAXICLEAR FAIL (shards: FAIL (9), FAIL (1), FAIL (1), PASS); rows on its branch (11a w11 the Cessna 172 turn-around drawn 3.09 m / driven -1.24 m; 11b, 11c the altiport tram station; 1 chinook footprint).
 
 ## Running now
 pl-way-2
