@@ -11,3 +11,33 @@ ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (
 == step 3: step 3: cd flyDiy && node tools/_snapsame_check.js --selftest (04:14:58)
   GATE SNAPSAME SELFTEST: PASS
   ##### step 3 exit 0 (04:15:13)
+
+== step 4: run_gates --all --no-build --jobs=2 on the 20 gates. Every GATE line word for word (+ the base for reds):
+  GATE CONTACT: FAIL
+  GATE FRAMECOST: FAIL (15)
+  GATE ROUNDTRIP: FAIL (5)
+  GATE PILOTCANFLY: PASS
+  GATE FLIGHTQ: FAIL (1)
+  GATE POSEBACK: PASS
+  GATE SKIS: PASS
+  GATE HOTHIGH: PASS
+  GATE SOFTGROUND: PASS
+  GATE WATERDAMP: PASS
+  GATE BENCH: FAIL
+  GATE BENCHTIME: PASS
+  GATE SIMWORKER: PASS
+  GATE SNAPSAME: FAIL (2) | base: ENV (no such gate on the base)
+  GATE BEAMSIMD: PASS
+  GATE DMGINST: PASS
+  GATE DMGPAGEW: PASS
+  GATE ACCEPT: PASS
+  GATE BUILT: PASS
+  GATE COMMITHYGIENE: PASS
+
+== every FAIL row, word for word (branch; then the base's rows for the same gate):
+--- CONTACT: FAIL
+--- FRAMECOST: FAIL (15)
+--- ROUNDTRIP: FAIL (5)
+--- FLIGHTQ: FAIL (1)
+--- BENCH: FAIL
+--- SNAPSAME: FAIL (2)
