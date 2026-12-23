@@ -1,4 +1,4 @@
-RUNNING wxmenu-tgt-m: L02 of 4 in; so far PASS 13 / FAIL 0 / NO VERDICT 0
+RUNNING wxmenu-tgt-m: L03 of 4 in; so far PASS 20 / FAIL 0 / NO VERDICT 0
 wxmenu-tgt-m: ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built as committed); four lines from flyDiy/ (lines.txt), each its own background task
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -15,13 +15,13 @@ L02 SIMWORKER      PASS
 L02 SOILWET        PASS
 L02 WEATHERPLAN    PASS
 L02 CLIMATE        PASS
-L03 DAY            not run yet
-L03 FOG            not run yet
-L03 FMIST          not run yet
-L03 ATMO           not run yet
-L03 VIEW           not run yet
-L03 UISMOKE        not run yet
-L03 UISMOKE-PHONE  not run yet
+L03 DAY            PASS
+L03 FOG            PASS
+L03 FMIST          PASS
+L03 ATMO           PASS
+L03 VIEW           PASS
+L03 UISMOKE        PASS
+L03 UISMOKE-PHONE  PASS
 L04 UISMOKE-PHONEFLY not run yet
 L04 UNIFY          not run yet
 L04 PILOT          not run yet
@@ -32,6 +32,7 @@ L04 FLIGHTSCRIPT   not run yet
 
 == L01.log: ===== LINE 1/4 2026-12-23T11:59:45Z: node tools/run_gates.js --no-build --verbose --jobs=3 --only=CLOUD,CLOCK,CONTRACTS,HANGAR,HONESTY,MEDIA,MUDLADDER -> ===== EXIT 0 2026-12-23T12:26:24Z
 == L02.log: ===== LINE 2/4 2026-12-23T12:26:35Z: node tools/run_gates.js --no-build --verbose --jobs=3 --only=NIGHTVISIBILITY,RAIN,SIMWORKER,SOILWET,WEATHERPLAN,CLIMATE -> ===== EXIT 0 2026-12-23T12:27:47Z
+== L03.log: ===== LINE 3/4 2026-12-23T12:27:57Z: node tools/run_gates.js --no-build --verbose --jobs=3 --only=DAY,FOG,FMIST,ATMO,VIEW,UISMOKE,UISMOKE-PHONE -> ===== EXIT 0 2026-12-23T12:30:15Z
 
 WXMENU: missing on master 30bc6dbc9 (no such gate id): left out of L02, not run
 
@@ -41,6 +42,10 @@ every FAIL row with its detail, per line:
 FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
   none
 -- L02.log
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  none
+-- L03.log
 
 FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
   none
