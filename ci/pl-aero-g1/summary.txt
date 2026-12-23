@@ -1,12 +1,13 @@
-FINISHING - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 10 of 10.
+FINISHING (3 more gates rerun alone: DMGOCCUPANT, FRAMECOST, CABINFAR) - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier: 456 gates: 393 PASS, 59 FAIL, 4 NO VERDICT (after the 12 no-verdict gates were rerun alone).
 The first run (2026-12-22T06:31:54Z, node tools/run_gates.js --no-build --jobs=2 --verbose) was KILLED by a container restart at 01:53:30Z at 463/507 jobs; run_gates prints a gate only in list order, so only its first 56 gates got their output. The other 400 core gates are rerun in registry order, 10 batches of 40: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids> (batch 00 was killed once more by a 2nd restart at ~02:27Z at 5/58 jobs, no verdict, and restarted).
 Verdicts: from each gate's own 'GATE <ID>:' lines (one per shard). Incidents during batch 00 (02:29-05:06Z): the disk was full 03:48-03:57Z and the kernel OOM-killed one process at ~04:42Z (other jobs ran beside it); batch 00's log holds no ENOSPC, 'no space left', SIGKILL or heap-out-of-memory line, and every one of its 40 gates printed GATE lines.
-Batch 02 (06:36-09:41Z) ran while the kernel OOM-killed processes three times (~04:42Z was before it; 08:19-08:27Z and ~08:3xZ during it; one victim was a DERIVED child of another job running beside it). In batch 02's log every one of its 40 gates printed GATE lines; each count-less FAIL has its own FAIL check rows and '(exit code 1)'; the log holds no 'spawn error', 'exit code null', SIGKILL or heap-out-of-memory line. Batch 01's DMGGEAR has no verdict: '[spawn error] ETIMEDOUT after 1800000 ms' (run_gates' own per-gate limit); it is rerun alone at the end.
-Batch 03 (09:41-10:29Z) ran beside another job's DERIVED (~6 GB a plane) and the machine reached 13 of 15 GB at ~09:59Z. Seven of its gates printed 'GATE <ID>: FAIL' only because their child processes were killed: their rows read 'exit null', 'the child failed (null)' or 'signal SIGKILL', and STRIPINC printed no GATE line at all ('(exit code null)'). These are NO VERDICT, not FAIL, and are counted so in the totals: ROUNDTRIP HOUSEWORKER PAVEXACT STRIPWORKER STRIPINC PATCHWORKER COMPSTEPS RWYTREES NOCONES TREESHEETS IMPSHARE. (ROUNDTRIP's fourth row, G3649 'FLYDIY_FL2.on undefined', is a real check row; the gate is still rerun whole.) Each is rerun alone at the end, with nothing heavy beside it; that other job's DERIVED has since moved to a helper machine.
+Batch 02 (06:36-09:41Z) ran while the kernel OOM-killed processes three times (~04:42Z was before it; 08:19-08:27Z and ~08:3xZ during it; one victim was a DERIVED child of another job running beside it). In batch 02's log every one of its 40 gates printed GATE lines and the log holds no 'spawn error', '(exit code null)', SIGKILL or heap-out-of-memory line - BUT (corrected at the end of the job, when the FAIL rows were compared by name) three gates hold rows of a child process killed by a signal: DMGOCCUPANT 'FAIL  page: child exit null' (its only FAIL row), FRAMECOST 'FAIL cub: the page booted, rolled out and rendered its views  (exit null: ...' (beside 8 cessna 'rose' rows), CABINFAR 'FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit 0' and 'FAIL RUN cessna172r_2026-11-08 ... | off exit null' (beside C15). They are counted NO VERDICT and rerun alone, like the others. (The first run's CLOUD rows 'no PROBE line (exit null)' are superseded by batch 00's clean CLOUD: PASS.) Batch 01's DMGGEAR has no verdict: '[spawn error] ETIMEDOUT after 1800000 ms' (run_gates' own per-gate limit); it is rerun alone at the end.
+Batch 03 (09:41-10:29Z) ran beside another job's DERIVED (~6 GB a plane) and the machine reached 13 of 15 GB at ~09:59Z. Seven of its gates printed 'GATE <ID>: FAIL' only because their child processes were killed: their rows read 'exit null', 'the child failed (null)' or 'signal SIGKILL', and STRIPINC printed no GATE line at all ('(exit code null)'). These are NO VERDICT, not FAIL, and are counted so in the totals: ROUNDTRIP HOUSEWORKER PAVEXACT STRIPWORKER STRIPINC PATCHWORKER COMPSTEPS RWYTREES NOCONES TREESHEETS IMPSHARE DMGOCCUPANT FRAMECOST CABINFAR. (ROUNDTRIP's fourth row, G3649 'FLYDIY_FL2.on undefined', is a real check row; the gate is still rerun whole.) Each is rerun alone at the end, with nothing heavy beside it; that other job's DERIVED has since moved to a helper machine.
 Timing: every batch ran at --jobs=2 on 4 CPUs, often beside other jobs' probes (load 4-6). Gates that measure wall time (FRAMECOST in batch 02, BENCHTIME in batch 05: '8622 ms', '11158 ms' against <= 8000; in batch 07 HITBOX '233 ms against 170 ms' and SNOWMUDFX 'p99 1886 us' / 'p99 3841 us' against under 1 ms) read that load as well; their FAIL rows are given as printed.
 Batch 06: BRAKEDRAW prints 183 lines starting 'FAIL' inside its own section '5. the self-test: each broken copy of _gear_gen.js red' - the deliberately broken copies it expects red ('SELFTEST: 7/7 mutants red'); its GATE line is 'GATE BRAKEDRAW: PASS'. Those self-test lines are left out of the FAIL rows below (they are in rerun/b06.log).
 Batch 07 (13:38-15:05Z): RWYTREES ran in 5 shards; shards 0, 2, 3 and 4 print 'GATE RWYTREES: PASS', shard 1/5 printed '[spawn error] ETIMEDOUT after 1800000 ms' and '(exit code null)' (run_gates' own per-shard limit), then '(shard partition disagrees: 1/5 none 1/5 1/5 1/5 - a heavy job was dropped or flown twice)'. RWYTREES is NO VERDICT and is rerun alone at the end.
 Batch 08 (15:05-15:32Z): the kernel OOM-killed two Chrome processes during it ('Memory cgroup out of memory: Killed process 21581 (chrome)' at 15:11:43Z, anon-rss 4.9 GB; 21582 (chrome) at 15:17:55Z, 5.4 GB; a probe job of another owner ran beside it). The batch's three page gates, which ran first (NOCONES, TREESHEETS, IMPSHARE), fail only with 'page_rig: a page call took over 150 s' / 'the page run threw'. They are counted NO VERDICT (killed browser), not FAIL, and are rerun alone at the end. POD and STORYPACK fail on their own check rows.
+Reruns alone (15:59-19:18Z): TREESHEETS ran its checks T1-T6, P1 ('[983 s]'), P1b and P2 'ok', then '[spawn error] ETIMEDOUT after 1800000 ms' / '(exit code 130)' (run_gates' own per-gate limit) before its GATE line. That was its one retry (A0's rule: split, retry once, else no verdict): TREESHEETS stays NO VERDICT. RWYTREES' shard 1/5 took 1581.8 s alone (cut at 1800 s in batch 07).
 Batch 01: PHONETAP's two FAIL rows say 'the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device ...))' - this cloud machine has no GPU, only SwiftShader; the gate's verdict is given as printed.
 
 == FIRST RUN, 56 gates
@@ -488,8 +489,8 @@ BUILT	PASS
 LAZY	FAIL (1)
 
 == TOTALS so far
-     60 FAIL
-     12 NO VERDICT
+     57 FAIL
+     15 NO VERDICT
     384 PASS
 
 == FAIL rows, word for word
@@ -779,3 +780,140 @@ LAZY	FAIL (1)
   batch 07: PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN,WATER,DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP,ROCKDARK - done
   batch 08: IMPHOLD,NOCONES,TREESHEETS,IMPSHARE,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT,PLAYER,GAMEPREM,WS156,STORAGE,STOREDRAW,ACCEPT,POD,PODEDITOR,DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,MISSIONPROPS,MISSIONLIVE,STAGES,STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE - done
   batch 09: WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE,HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,BIOME,SETTLE,AERO,PAGERIG,FLEX,LOAD,WINGFLEX,LINKFLEX,MOUNT,ENGCONFIG,ENGDRAWN,AUDIOENG,OBSTFRAME,SCENES,STRIPGROUND,GENPAIRS,BUILT,LAZY - done
+
+== RERUN ALONE (one gate per run, node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<gate>, nothing heavy beside it; single-process probe flights of other jobs ran beside some)
+  CABINFAR  2026-12-23T19:19:58Z .. : NO VERDICT - no GATE line;  
+  COMPSTEPS  2026-12-23T15:59:58Z .. 2026-12-23T16:08:14Z rc=0: PASS
+  DMGGEAR  2026-12-23T16:08:14Z .. 2026-12-23T16:35:05Z rc=0: FAIL
+  DMGOCCUPANT   .. : NO VERDICT - no GATE line;  
+  FRAMECOST   .. : NO VERDICT - no GATE line;  
+  HOUSEWORKER  2026-12-23T16:35:05Z .. 2026-12-23T16:50:07Z rc=0: PASS
+  IMPSHARE  2026-12-23T16:50:07Z .. 2026-12-23T17:00:38Z rc=0: PASS
+  NOCONES  2026-12-23T17:00:38Z .. 2026-12-23T17:13:15Z rc=0: PASS
+  PATCHWORKER  2026-12-23T17:13:15Z .. 2026-12-23T17:21:28Z rc=0: PASS
+  PAVEXACT  2026-12-23T17:21:28Z .. 2026-12-23T17:29:51Z rc=0: PASS
+  ROUNDTRIP  2026-12-23T17:29:51Z .. 2026-12-23T17:49:26Z rc=0: FAIL (5)
+  RWYTREES  2026-12-23T17:49:26Z .. 2026-12-23T18:28:59Z rc=0: PASS PASS PASS PASS PASS
+  STRIPINC  2026-12-23T18:28:59Z .. 2026-12-23T18:36:05Z rc=0: PASS
+  STRIPWORKER  2026-12-23T18:36:05Z .. 2026-12-23T18:48:19Z rc=0: PASS
+  TREESHEETS  2026-12-23T18:48:19Z .. 2026-12-23T19:18:19Z rc=0: NO VERDICT - no GATE line; [spawn error] ETIMEDOUT after 1800000 ms (exit code 130)
+-- FAIL rows of the reruns alone, word for word
+  [DMGGEAR]   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  [DMGGEAR]   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  [DMGGEAR]   FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  [DMGGEAR]   FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  [DMGGEAR]   FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  [DMGGEAR]   FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, gearR:gear, wing0L:root, wing0R:root, wing1L:interplane, wing1L:strut, wing1R:strut, wing1R:interplane; a wing member broke
+  [ROUNDTRIP]   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  [ROUNDTRIP]   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  [ROUNDTRIP]   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  [ROUNDTRIP]   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  [ROUNDTRIP]   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+== FINAL TOTALS (the rerun-alone verdict replaces the batch's NO VERDICT)
+     59 FAIL
+      4 NO VERDICT
+    393 PASS
+-- FAIL gates: ALTIPORT AUDIO BEAMSIMD BENCH BENCHTIME BETA CLOUDSOFT CONTACT DERIVED DESIGNCHECK DESTTO DMGCLUSTERS DMGDAMP DMGDETERMINISM DMGDRIVE DMGFABRIC DMGGEAR DMGLOOK DMGPAGEW DMGSCAR DMGSETTLE DMGSKINGPU DMGTYRE DMGWALL DMGWRECK ENGCONFIG ENGTORQUE FLIGHTQ HITBOX INSTANT JOINPARITY LAZY LINEUP MICRO OBSTACLE PHONETAP POD PREMCOOK PREMRASTER RADIALDIV REALBAND ROUNDTRIP ROUTE SCENERYED SKIS SLOPE SNOWMUDFX SOFTGROUND STOL STORYPACK TAILWHEEL TAKEOFF TAXICLEAR TERRAINMATCH TOW TREECRASH UNIFY WINGFLEX WORKBENCH
+
+== BY-NAME COMPARISON with master
+Master side: the GATE lines of these logs run on master 28eb53644d1633992c9a4fd50a2f758dd4221a6e (built): a0-cand7-3r/run.log pl-master-tf/g1.log width-c7-2/B_gates.log a0-hp-5/BASE_L05.log a0-hp-5/BASE_L07.log a0-hp-5/BASE_L08.log a0-hp-5/BASE_derived.log a0-cand7-2/L0_head.log a0-cand7-2/L1_CLOUDSOFT.log
+Gates with a verdict on both sides: 27 (of 456 on the branch; the others have no master-side log here - no full master battery was run, as decided at the job's start).
+
+gate | branch bb1d86b64 | master 28eb53644 (@log)
+  ASSETS | PASS | PASS @width-c7-2/B_gates.log
+  ATMO | PASS | PASS @a0-cand7-3r/run.log
+  BEAMSIMD | FAIL | PASS @pl-master-tf/g1.log
+  BUILT | PASS | PASS @width-c7-2/B_gates.log
+  CLOUDSOFT | FAIL | PASS @a0-cand7-2/L1_CLOUDSOFT.log
+  COMMITHYGIENE | PASS | PASS @width-c7-2/B_gates.log
+  COMPSTEPS | PASS | PASS @pl-master-tf/g1.log
+  COWL | PASS | PASS @width-c7-2/B_gates.log
+  DERIVED | FAIL; 17 x PASS | FAIL @a0-hp-5/BASE_derived.log
+  DESIGNCHECK | FAIL | FAIL @width-c7-2/B_gates.log
+  ENGCONFIG | FAIL | FAIL @width-c7-2/B_gates.log
+  ENGID | PASS | PASS @width-c7-2/B_gates.log
+  ENGINE | PASS | PASS @width-c7-2/B_gates.log
+  ENGINEDIALS | PASS | PASS @width-c7-2/B_gates.log
+  ENGMESH | PASS | PASS @width-c7-2/B_gates.log
+  ENGTORQUE | FAIL (2) | FAIL (2) @width-c7-2/B_gates.log
+  FMIST | PASS | PASS @a0-cand7-3r/run.log
+  FRAMECOST | NO VERDICT (no GATE line) | FAIL (15) @a0-cand7-3r/run.log
+  GFX | PASS | PASS @pl-master-tf/g1.log
+  GFXLOOK | PASS | PASS @a0-cand7-3r/run.log
+  PARTS | PASS | PASS @width-c7-2/B_gates.log
+  PHONETRIP | PASS | PASS @pl-master-tf/g1.log
+  PROCURE | PASS | PASS @width-c7-2/B_gates.log
+  PROGRAMS | PASS | PASS @a0-cand7-3r/run.log
+  SAVE | PASS | PASS @width-c7-2/B_gates.log
+  SHADOWSKY | PASS | PASS @a0-cand7-3r/run.log
+  TESTFIELD | PASS | PASS @pl-master-tf/g1.log
+
+== FAIL rows by name, gates red on either side
+-- BEAMSIMD (branch: logs/pl-aero-g1/main.log; master: pl-master-tf/g1.log)
+   on both:
+   branch only:
+     FAIL Cessna 172, crash (495 members): two at a time 94d51514cea471c4, flat 94d51514cea471c4, plain 3e796304dba3d5c1
+     FAIL Cessna 172, take-off (495 members): two at a time 293a791bc0f6c101, flat 293a791bc0f6c101, plain b1c9a7bfb7fb9570
+     FAIL Cub, crash (404 members): two at a time 63568d1b3be19b06, flat 63568d1b3be19b06, plain 42e04bb8c1dad8cf
+     FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+   master only:
+-- CLOUDSOFT (branch: logs/pl-aero-g1/main.log; master: a0-cand7-2/L1_CLOUDSOFT.log)
+   on both:
+   branch only:
+     FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+     FAIL [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched null -> off live, the page not reloaded (before null, after {"tier":"full","mark":0,"rt":{"samples":0,"depth":true,"w":300,"h":675}})
+     FAIL [aaoff] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+     FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+     FAIL [potato] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+   master only:
+-- DERIVED (branch: logs/pl-aero-g1/rerun/b04.log; master: a0-hp-5/BASE_derived.log)
+   on both:
+     FAIL list:106 Spitfire (WIP)
+   branch only:
+   master only:
+-- DESIGNCHECK (branch: logs/pl-aero-g1/rerun/b05.log; master: width-c7-2/B_gates.log)
+   on both:
+     FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+   branch only:
+   master only:
+-- ENGCONFIG (branch: logs/pl-aero-g1/rerun/b09.log; master: width-c7-2/B_gates.log)
+   on both:
+     FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+     FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+     FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+     FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+     FAIL  quad level: never wings-level on the downwind
+     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+     FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+   branch only:
+   master only:
+-- ENGTORQUE (branch: logs/pl-aero-g1/rerun/b09.log; master: width-c7-2/B_gates.log)
+   on both:
+   branch only:
+     FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.8640
+     FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.8640 vs 36.8640
+   master only:
+     FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+     FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+-- FRAMECOST (branch: logs/pl-aero-g1/rerun/b02.log; master: a0-cand7-3r/run.log)
+   on both:
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+   branch only:
+     FAIL SELF-TEST: the injections ran
+     FAIL cub: the page booted, rolled out and rendered its views  (exit null:   (framecost: 120 more warm frames for both cover rings to go idle)
+   master only:
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602

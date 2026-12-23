@@ -1,0 +1,2 @@
+start 2026-12-23T15:59:58Z gate COMPSTEPS cmd: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=COMPSTEPS
+end 2026-12-23T16:08:14Z rc=0
