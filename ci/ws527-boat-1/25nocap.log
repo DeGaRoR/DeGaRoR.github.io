@@ -1,25 +1,14 @@
-node:internal/modules/cjs/loader:1433
-  throw err;
-  ^
-
-Error: Cannot find module 'tools/pilot_trace.js'
-Require stack:
-- /tmp/claude-0/s/934516885058/scratchpad/BT/flyDiy/tools/_scratch_boat_run.js
-    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
-    at Function._load (node:internal/modules/cjs/loader:1216:25)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Module.require (node:internal/modules/cjs/loader:1527:12)
-    at require (node:internal/modules/helpers:147:16)
-    at Object.<anonymous> (/tmp/claude-0/s/934516885058/scratchpad/BT/flyDiy/tools/_scratch_boat_run.js:15:12)
-    at Module._compile (node:internal/modules/cjs/loader:1781:14)
-    at Object.<anonymous> (node:internal/modules/cjs/loader:1913:10) {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: [
-    '/tmp/claude-0/s/934516885058/scratchpad/BT/flyDiy/tools/_scratch_boat_run.js'
-  ]
-}
-
-Node.js v22.24.0
-rc=1
+HEAD {"build":"pa18_floats_2026-10-23.json","nocap":true,"mass":753.3,"staticThrustN":2122,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":92,"nodes":122,"refs":{"mains":2,"tw":-1}}
+PHASE {"t":0,"wall":21,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-3.4,"up":1,"agl":0.05,"thr":0,"de":0.005,"wet":[0,0],"bad":false}
+AT {"t":0,"wall":21,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-3.4,"up":1,"agl":0.05,"thr":0,"de":0.005,"wet":[0,0],"bad":false}
+AT {"t":5,"wall":23.5,"ph":"ROLL","V":5.64,"vy":0.01,"pitch":6.2,"up":0.986,"agl":-0.32,"thr":1,"de":0.45,"wet":[2.95,2.73],"bad":false}
+AT {"t":10,"wall":25.2,"ph":"ROLL","V":9.47,"vy":0.04,"pitch":8.5,"up":0.979,"agl":-0.19,"thr":1,"de":0.45,"wet":[0.59,0.96],"bad":false}
+AT {"t":15,"wall":27.1,"ph":"ROLL","V":12.45,"vy":0.21,"pitch":6.9,"up":0.984,"agl":-0.13,"thr":1,"de":0.02,"wet":[0.31,0.4],"bad":false}
+AT {"t":20,"wall":29.3,"ph":"ROLL","V":18.22,"vy":0.09,"pitch":2.7,"up":0.995,"agl":-0.06,"thr":1,"de":0.02,"wet":[0.14,0.21],"bad":false}
+PHASE {"t":22.5,"wall":29.9,"ph":"LIFTOFF","V":21.36,"vy":0.02,"pitch":2.3,"up":0.995,"agl":-0.01,"thr":1,"de":0.053,"wet":[0.02,0.05],"bad":false}
+AT {"t":25,"wall":30.5,"ph":"LIFTOFF","V":23.02,"vy":2.87,"pitch":10.6,"up":0.971,"agl":2.68,"thr":1,"de":0.074,"wet":[0,0],"bad":false}
+AT {"t":30,"wall":31.9,"ph":"LIFTOFF","V":21.55,"vy":2.06,"pitch":4.9,"up":0.99,"agl":22.26,"thr":1,"de":-0.096,"wet":[0,0],"bad":false}
+PHASE {"t":33.9,"wall":33.1,"ph":"CLIMB","V":27.15,"vy":0.46,"pitch":0.8,"up":0.997,"agl":22.28,"thr":1,"de":-0.027,"wet":[0,0],"bad":false}
+END {"t":33.9,"wall":33.1,"ph":"CLIMB","V":27.15,"vy":0.46,"pitch":0.8,"up":0.997,"agl":22.28,"thr":1,"de":-0.027,"wet":[0,0],"bad":false}
+VERDICTS [] end=CLIMB
+rc=0

@@ -1,4 +1,4 @@
-PARTIAL ws527-boat-1: 4 boatlab runs done, 3 running
+DONE ws527-boat-1
 
 FIX (my copy, not committed): tools/_scratch_boat_run.js threw at once on every run: Error: Cannot find module tools/pilot_trace.js (ROOT "." made path.join(ROOT,"tools") the bare "tools", which require() treats as a package). Changed line 9 to const T = path.resolve("tools") after the chdir; diff in FIX_scratch_boat_run.diff; the first try logs are in first_try_throw/. The earlier partial push (3fd0917) held those throw logs.
 
@@ -29,14 +29,21 @@ VERDICTS ["2 capsized: on its back in ROLL at 1.1 m/s (bank 171 deg)","42 reject
 rc=0
 
 == 25 ==
-rc=1
-  (no END line) last line: Node.js v22.24.0
+HEAD {"build":"pa18_floats_2026-10-23.json","nocap":false,"mass":753.3,"staticThrustN":2122,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":92,"nodes":122,"refs":{"mains":2,"tw":-1}}
+END {"t":33.9,"wall":32,"ph":"CLIMB","V":27.15,"vy":0.46,"pitch":0.8,"up":0.997,"agl":22.28,"thr":1,"de":-0.027,"wet":[0,0],"bad":false}
+VERDICTS [] end=CLIMB
+rc=0
 
 == 25nocap ==
-rc=1
-  (no END line) last line: Node.js v22.24.0
+HEAD {"build":"pa18_floats_2026-10-23.json","nocap":true,"mass":753.3,"staticThrustN":2122,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":92,"nodes":122,"refs":{"mains":2,"tw":-1}}
+END {"t":33.9,"wall":33.1,"ph":"CLIMB","V":27.15,"vy":0.46,"pitch":0.8,"up":0.997,"agl":22.28,"thr":1,"de":-0.027,"wet":[0,0],"bad":false}
+VERDICTS [] end=CLIMB
+rc=0
 
 == 6 ==
-rc=1
-  (no END line) last line: Node.js v22.24.0
+HEAD {"build":"Twin_busher_floats_4b.json","nocap":false,"mass":820.5,"staticThrustN":2561,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":161,"nodes":158,"refs":{"mains":2,"tw":-1}}
+END {"t":33.3,"wall":38.7,"ph":"CLIMB","V":33.09,"vy":-0.67,"pitch":2.8,"up":0.994,"agl":26.78,"thr":1,"de":0.063,"wet":[0,0],"bad":false}
+VERDICTS [] end=CLIMB
+rc=0
 
+NOTE: every card's HEAD shows groundCap cap:1 (ratio 0), so --nocap changed nothing: each nocap run's END and VERDICTS lines equal its capped twin's. All 7 ended by themselves (none hit --wall 1500 or timeout 1800). The full HEAD/END/VERDICTS lines are above.
