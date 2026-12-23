@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T22:03:06Z (UTC)
+- updated: 2026-12-23T23:21:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3, (B) 11 gates on p e59bd5eac / m 1e8ad5103)
-- last progress: 22:03Z sl-1 (B) p side running; wxmenu-full-m1 FINISHED (helper), card-vs-master table pushed
-- queue: 1. wxmenu-retries (W8's own follow-up, A0's default 3): DERIVED alone on the card d08f48b61 (its shard 0 red is an OOM-killed row), INSTANT and STRIPINC alone on master 30bc6dbc9 (OOM-killed in the helper's battery). Results added to claude/ci-results-wxmenu-full-1 and claude/ci-results-wxmenu-full-m1.
+- last progress: 23:21Z sl-1 (B) m side running; wxmenu retries FINISHED
+- queue: empty
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -51,6 +51,7 @@
 - wxmenu-full-1 (from * World · airfields; claude/wx-menu-2 d08f48b61 built 068c1501cb55; core tier minus 18 SKIPPED-BROWSER + BENCHTIME SKIPPED-TIMING = 441 rows, 492 jobs, --jobs=3, 9 h): battery 443 PASS / 45 FAIL / 4 NO VERDICT (per shard). NO VERDICTs: UISMOKE-PHONEFLY has its own line 'GATE UISMOKE: FAIL' (the flat-field throw REDS' reds-phonefly-1 fixes); DMGGEAR ETIMEDOUT 1800 s, INSTANT and STRIPINC OOM-killed -> retried alone once: INSTANT FAIL (4 rows differ), STRIPINC PASS, DMGGEAR FAIL (uncapped, 21 min). FAIL gates: ALTIPORT BIOME CONTACT DERIVED DESIGNCHECK DESTTO DMGCLUSTERS DMGDAMP DMGPAGEW DMGSCAR DMGSETTLE DMGTYRE DMGWALL ENGCONFIG FLIGHTQ FRAMECOST GPSFACE HOUSEWORKER JOINPARITY LINEUP MICRO OBSTACLE PATCHWORKER PAVEXACT RADIALDIV ROUNDTRIP ROUTE TAILWHEEL TAKEOFF TAXICLEAR TERRAINMATCH TOW TREECRASH UNIFY WINGFLEX . Master side on the helper; card-vs-master table to follow. out: claude/ci-results-wxmenu-full-1 @ 5e10bdf11a65
 - ws546-chin (from * Pilot; final_probe chinook:w2 expert+student on mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, each built): all four sides the same flight to the bit (probe.json and csvs identical), both personas COMPLETED, 0 GA on every side - final_probe does not reproduce WS109's rejected take-off on any side. out: claude/ci-results-ws546-chin @ 2a1c617f3b1d
 - wxmenu-full-m1 (from * World · airfields; master 30bc6dbc9 built, the same 440 node-only core rows, --jobs=3): run by W8's helper session_01RorUqFCui9LgLAoFtbC3uV (archived after it): 443 PASS / 45 FAIL / 3 NO VERDICT by W8's reader (UISMOKE-PHONEFLY 'GATE UISMOKE: FAIL', the same throw as the card; STRIPINC, INSTANT OOM-killed; the helper's own summary also calls JOINPARITY no verdict, its line is 'GATE JOINPARITY: 3 FAIL'). Card-vs-master table: cmp_master.txt on claude/ci-results-wxmenu-full-1. out: claude/ci-results-wxmenu-full-m1 @ f0aba92ce (master retries to follow)
+- wxmenu-retries (W8's follow-up, A0's default 3): master 30bc6dbc9 INSTANT alone FAIL (the card's 4 rows word for word = KNOWN), STRIPINC alone PASS -> claude/ci-results-wxmenu-full-m1 @ 26cdad0b5; card d08f48b61 DERIVED alone PASS on all 18 shards (its battery red was an OOM kill) -> claude/ci-results-wxmenu-full-1 @ 63e071718033. Card-vs-master: cmp_master.txt.
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
