@@ -16,6 +16,10 @@ const f = (x, n = 1) => (x == null || !isFinite(x)) ? '-' : (+x).toFixed(n);
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
 const aero = id => W.aerodromes.find(a => a.id === id);
 const aH = aero('HOME'), aTo = aero(toId);
+// (where on a strip: along / across its own axis - the world's hdg is radians from +x toward +z; * Deform asked whether the LS4's
+//  02/20 roll-out was on the centre line)
+const onStrip = p => { const a = W.aerodromes.map(q => ({ q, d: Math.hypot(p[0] - q.x, p[2] - q.z) })).sort((u, v) => u.d - v.d)[0].q, ux = Math.cos(+a.hdg || 0), uz = Math.sin(+a.hdg || 0), rx = p[0] - a.x, rz = p[2] - a.z;
+  return a.id + ' along ' + (rx * ux + rz * uz).toFixed(1) + ' m, across ' + (-rx * uz + rz * ux).toFixed(1) + ' m (half-width ' + ((+a.wid || 0) / 2).toFixed(1) + ')'; };
 if (!aTo) throw new Error('no aerodrome ' + toId + ' in the jolene world');
 // (--cage=key:value[,..] and --nolw are applied to the FILE's cage BEFORE the load chain's join - after it, the joined spec
 //  had already taken the card's rows: the 1.17 m trials flew 0.95 m, gliders-prop1)
@@ -149,6 +153,7 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   if (line && !line.on && !R.rel) { R.rel = { t, agl, why: line.released }; console.log(f(t).padStart(6) + ' RELEASED ' + f(agl, 0) + ' m (' + line.released + '), line max ' + f(R.lineMax / 1000, 2) + ' kN'); }
   if (A_ST && line && line.on && Vg > 0.8 * (sheet.Vs || 0)) { const q = aW() / A_ST; if (!R.aPk || q > R.aPk.q) R.aPk = { q, t, agl, V: Vg, pitch: -Math.asin(sim.axes()[0][1]) * 57.3, T: line.T }; }   // (the peak wing AoA on the line)
   const Dm = sim.damage ? sim.damage() : null;
+  if (Dm && Dm.breaks > brk0) console.log('        at ' + onStrip(sim.cgPos()));
   if (Dm && Dm.breaks > brk0) { console.log(f(t).padStart(6) + ' BREAK x' + (Dm.breaks - brk0) + ' (total ' + Dm.breaks + ') agl ' + f(agl, 1) + ' V ' + f(Vg) + ' gPeak ' + f(Dm.gPeak, 1) + ' first ' + JSON.stringify(Dm.firstBreak).slice(0, 200)); brk0 = Dm.breaks; }
   if (ap.phase !== lastPh && (R.handed || mode === 'self')) { console.log(f(t).padStart(6) + ' PHASE ' + ap.phase + ' agl ' + f(agl, 0) + ' V ' + f(Vg)); lastPh = ap.phase; }
   const pNow = -Math.asin(sim.axes()[0][1]) * 57.3, qNow = R.p0 == null ? 0 : (pNow - R.p0) / dt; R.p0 = pNow;   // (the pitch rate, deg/s, frame to frame)
@@ -166,5 +171,6 @@ console.log('END ' + plane + ' ' + mode + ': phase ' + ap.phase + ', outcome ' +
   '; breaks ' + (Dm.breaks || 0) + ', yields ' + (Dm.yields || 0) + ', crashed ' + !!Dm.crashed + (Dm.reason ? ' (' + Dm.reason + ')' : '') + ', gPeak ' + f(Dm.gPeak, 1) +
   '; glider ' + (Gd ? Gd.field + ' ' + Gd.stages.map(q => q.stage).join('>') : '-') + '; landing ' + (Ld ? (Ld.onStrip ? 'ON ' : 'OFF ') + (Ld.field || '') + ' sink ' + f(Ld.sink, 2) : '-') +
   '; phases ' + (ap.report.phases || []).map(q => q.phase).join('>'));
+console.log('WHERE ' + onStrip(sim.cgPos()));
 // (the pilot's own account, * Pilot 23 Dec: the verdict list and the glider's stage log)
 try { console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts || null).slice(0, 2000)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null).slice(0, 2000)); } catch (e) { console.log('VERDICTS ? ' + e.message); }
