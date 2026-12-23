@@ -1,3 +1,4 @@
 start 2026-12-23T06:13:56Z HEAD edb0ab1265227aafe75be25e154fc486d9d9eb3e
 PROBE: bash /tmp/reds-bis/p_rt.sh
 BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+GOOD candidate 4162234b1cae1a1ed91526ac5019a6035a3f330e probe exit 1
