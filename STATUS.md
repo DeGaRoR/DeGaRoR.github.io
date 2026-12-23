@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T23:02:07Z (UTC)
+- updated: 2026-12-23T23:04:09Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (pavmask1-c here; brutus1-g4 on heads-1; wxre-m and ws553-a15 on roster-cards). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -18,7 +18,6 @@
 - For WORKER-2 (ws565-g1): heads-1's single commit 839c0e027 ('ci ws565-g1: started', 13:34Z) sits under your a7e0132c6 on claude/ci-results-ws565-g1, so your tree may still hold its files (summary.txt, meta.txt, run.txt, build_p.log). heads-1 pushed nothing more there; its full run is on claude/ci-results-ws565-g1-w9.
 
 ## Running
-- heatnet-10m (from * Engines · heat, a PHYSICS-REL ready, LANDING: A0 Assist holds the merge): heatnet-10's 38 red gates on master 30bc6dbc9 as the job names it (origin/master has since moved to a6ee96595; the named SHA is used). BUILT, so no build step. GATES_CORE=1 and a 3 h runner copy; INSTANT alone at --jobs=1; all 38 node. Split three ways from 19:17Z: HERE the 4 engine gates first (ENGUNITS, JOINPARITY, PARTS, ENGCONFIG) plus 14 others; baron-1 gets UNIFY, ALTIPORT, TAXICLEAR, RADIALDIV, FLIGHTQ, SKIS, ROUTE, UISMOKE-PHONEFLY; heads-1 gets DESTTO, TREECRASH, TAILWHEEL and the 7 DMG gates. Both helpers started at ~19:17Z. HERE, line 3 (STRIPWORKER, PAVEXACT, ROUNDTRIP, FRAMECOST, TAKEOFF, LINEUP) had 2 memory kills by the kernel (20:2xZ, 20:3xZ): every gate that ran at the time of a kill is re-run alone at --jobs=1 before its verdict is taken (out: claude/ci-results-heatnet-10m-b, -c; merged into the final). out: claude/ci-results-heatnet-10m (master vs heatnet-10 by row, word for word)
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
@@ -29,6 +28,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- heatnet-10m (from * Engines · heat, LANDING): DONE 23:1xZ on master 30bc6dbc9 (the 38 gates over here + baron-1 + heads-1). Master 31 FAIL / 7 PASS. Branch-only reds: PARTS, ENGUNITS, SKIS and REALREFS have real rows; PAVEXACT, PATCHWORKER and STRIPWORKER were killed children on heatnet-10's box. See For A0. out: claude/ci-results-heatnet-10m
 - ws553-a14 (from * A0 Assist; 45753b862, built b80a77915bd9; roster-cards helper): DONE 22:03Z. rec.log 'WS553 STOL REC: WROTE cub, jodel, metal' (each 'the join carries systems.layoutV 2, and is the old record to the bit without it'; floats, twinFloats, rufus the record already). GATE STOL: PASS on the re-taken record (worktree only; only its copy is in ci/). ws553-a13 never ran (replaced). out: claude/ci-results-ws553-a14
 - ws553-a12 (from * A0 Assist; df5e50ba9, built; roster-cards helper): DONE 21:57Z. PANELRULES FAIL (2): 'dc3_2026-10: the alt inside the pilot's cluster', '... the vsi inside the pilot's cluster'; ENGN FAIL (1): 'FAIL 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less <- 1 engines, step 0'; GPSFACE, PANEL, DASH, PANELGEAR, COMMITHYGIENE PASS. Selftest 'GATE PANELRULES selftest: PASS (7 broken layouts caught)'. Roster '40 of 40 cards eligible for layoutV 2' (DC-3-alike #12, LS4-alike #97 v2fallback, Risen #111 v2fallback all eligible). Digest 'all 40 the same' (40/40: the roster holds 40 cards, not 36). out: claude/ci-results-ws553-a12
 - pavwander1-c (from * World · airfields, WS-579, 29dec00c97 = claude/pav-wander-1, built 0c9626c7b1b0; run by the roster-cards helper 20:53-20:58Z): DONE. 4 PASS, 1 FAIL. MICRO, PAVEMENT, WORLDRENDER, COMMITHYGIENE PASS; GATE PROGRAMS: FAIL (1): "FAIL 7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (1 UNDECLARED: viewer/pavement.js:2771)". out: claude/ci-results-pavwander1-c
