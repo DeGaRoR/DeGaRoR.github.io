@@ -1,0 +1,19 @@
+IN PROGRESS — JOB ws565-stol, ref 1a1cb1d51d9a081d660422d47d914b1efce380c7. p = 94de2e1c1 (claude/ws565-slip-1), m = 30bc6dbc9 (master). 2 PENDING.
+Verdict = each shard's own GATE STOL line. THROW, kill or missing = NO VERDICT; ETIMEDOUT = CUT.
+
+side | gate/shard | verdict | its own GATE line
+------------------------------------------------------------------------------------------
+p    | STOL | PENDING | (no section)
+m    | STOL | PENDING | (no section)
+
+==== FAIL rows by name (numbers stripped to #): p | m ====
+-- only on p (0) --
+(none)
+-- only on m (0) --
+(none)
+-- both (0) --
+(none)
+
+==== run.txt ====
+p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
+p build exit 0

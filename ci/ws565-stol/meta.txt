@@ -1,0 +1,7 @@
+JOB ws565-stol (WS-565 STOL line, GATE STOL on p and m; for * A0 REDS / * Pilot) — helper heads-1 of WORKER-9
+worktree SHA: 1a1cb1d51d9a081d660422d47d914b1efce380c7  HEAD at start 1a1cb1d51d9a081d660422d47d914b1efce380c7
+script checks out inside the worktree: p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude/ws565-slip-1), m = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master); both builds never committed
+nproc: 4   node: v22.24.0   nothing else running beside it
+COMMAND (from the worktree root; the job said /tmp/ws565s.sh, the scratchpad path was used instead):
+  cp ci/reds-ws565/stol.sh /tmp/claude-0/s/847602218536/scratchpad/ws565s.sh && OUT=ci/ws565-stol bash /tmp/claude-0/s/847602218536/scratchpad/ws565s.sh > /tmp/claude-0/s/847602218536/scratchpad/ws565s_stdout.log 2>&1
+UTC: START 2026-12-23T14:53:03Z 
