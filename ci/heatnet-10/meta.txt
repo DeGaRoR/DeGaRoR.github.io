@@ -95,3 +95,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T15:41:04Z line36 end rc=0
 2026-12-23T15:41:06Z line37 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,STICKERFIT -> line37.log
 2026-12-23T15:45:09Z line37 end rc=0
+2026-12-23T15:45:11Z line38 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER -> line38.log
+2026-12-23T15:46:14Z line38 end rc=0

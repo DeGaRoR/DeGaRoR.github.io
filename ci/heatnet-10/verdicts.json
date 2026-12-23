@@ -2409,32 +2409,62 @@
  {
   "id": "LIVERYSET",
   "line": 38,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYSET: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYTEXT",
   "line": 38,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYTEXT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYSTICKERS",
   "line": 38,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYSTICKERS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYSTROKE",
   "line": 38,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYSTROKE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERY10",
   "line": 38,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERY10: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WEATHER",
   "line": 38,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WEATHER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SURF",
