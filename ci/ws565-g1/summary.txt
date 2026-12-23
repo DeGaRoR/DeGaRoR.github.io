@@ -1,4 +1,4 @@
-IN PROGRESS — JOB ws565-g1, ref ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1. p = 94de2e1c1 (claude/ws565-slip-1), m = 30bc6dbc9 (master). 3 PASS, 2 FAIL, 1 RUNNING, 4 PENDING.
+IN PROGRESS — JOB ws565-g1, ref ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1. p = 94de2e1c1 (claude/ws565-slip-1), m = 30bc6dbc9 (master). 8 PASS, 4 FAIL, 1 RUNNING, 2 PENDING.
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; ETIMEDOUT = CUT.
 
 side | gate/shard                                 | verdict | its own GATE line
@@ -7,9 +7,14 @@ p    | ARCHETYPES/0 of 4                          | PASS | GATE ARCHETYPES: PASS
 p    | ARCHETYPES/1 of 4                          | PASS | GATE ARCHETYPES: PASS
 p    | ARCHETYPES/2 of 4                          | FAIL | GATE ARCHETYPES: FAIL (1)
 p    | ARCHETYPES/3 of 4                          | FAIL | GATE ARCHETYPES: FAIL (1)
-m    | ARCHETYPES                                 | RUNNING | (no section printed yet)
-p    | PILOT                                      | PENDING | (no section printed yet)
-p    | WS109                                      | PENDING | (no section printed yet)
+m    | ARCHETYPES/0 of 4                          | PASS | GATE ARCHETYPES: PASS
+m    | ARCHETYPES/1 of 4                          | PASS | GATE ARCHETYPES: PASS
+m    | ARCHETYPES/2 of 4                          | FAIL | GATE ARCHETYPES: FAIL (3)
+m    | ARCHETYPES/3 of 4                          | FAIL | GATE ARCHETYPES: FAIL (1)
+p    | PILOT/0 of 3                               | PASS | GATE PILOT: PASS
+p    | PILOT/1 of 3                               | PASS | GATE PILOT: PASS
+p    | PILOT/2 of 3                               | PASS | GATE PILOT: PASS
+p    | WS109                                      | RUNNING | (no section printed yet)
 m    | PILOT                                      | PENDING | (no section printed yet)
 m    | WS109                                      | PENDING | (no section printed yet)
 p    | caravan alone (_arch_check --only=caravan) | PASS | GATE ARCHETYPES: PASS
@@ -19,15 +24,22 @@ p    | caravan alone (_arch_check --only=caravan) | PASS | GATE ARCHETYPES: PASS
   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 -- p ARCHETYPES/3 of 4 --
   FAIL   LS4-alike: the circuit completes — capsized
+-- m ARCHETYPES/2 of 4 --
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+-- m ARCHETYPES/3 of 4 --
+  FAIL   LS4-alike: the circuit completes — capsized
 
 ==== p vs m by name (numbers stripped to #; per gate/shard) ====
--- only on p (2) --
+-- only on p (0) --
+(none)
+-- only on m (2) --
+ARCHETYPES/2 of 4: FAIL Caravan-alike: full stop inside # s — FINAL at # s
+ARCHETYPES/2 of 4: FAIL Caravan-alike: the circuit completes — null
+-- both (2) --
 ARCHETYPES/2 of 4: FAIL Archaeopteryx-alike: the circuit completes — rejected-takeoff
 ARCHETYPES/3 of 4: FAIL LS#-alike: the circuit completes — capsized
--- only on m (0) --
-(none)
--- both (0) --
-(none)
 
 ==== run.txt ====
 p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
@@ -43,3 +55,10 @@ p caravan   ok     Caravan-alike: the circuit completes
 p caravan   ok     Caravan-alike: full stop inside 700 s
 m HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
 m build exit 0
+m gates(ARCHETYPES) exit 1
+m GATE ARCHETYPES: PASS
+m GATE ARCHETYPES: PASS
+m GATE ARCHETYPES: FAIL (3)
+m GATE ARCHETYPES: FAIL (1)
+p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
+p build exit 0

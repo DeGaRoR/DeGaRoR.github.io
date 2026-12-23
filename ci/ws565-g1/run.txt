@@ -11,3 +11,10 @@ p caravan   ok     Caravan-alike: the circuit completes
 p caravan   ok     Caravan-alike: full stop inside 700 s
 m HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
 m build exit 0
+m gates(ARCHETYPES) exit 1
+m GATE ARCHETYPES: PASS
+m GATE ARCHETYPES: PASS
+m GATE ARCHETYPES: FAIL (3)
+m GATE ARCHETYPES: FAIL (1)
+p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
+p build exit 0
