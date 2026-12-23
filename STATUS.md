@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-23T01:41:29Z
+# WORKER-1 status, 2026-12-23T01:43:24Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - car4-c since 01:41:17Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -33,6 +35,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
+- ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
@@ -742,6 +746,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:35Z Garage: car4-b DONE d4bd6e3cd (claude/ci-results-car4-b). Branch 6f7d74b0a: INPUT, VEHICLE, DRIVETRAFFIC, TRAILER, STARTCHOOSER PASS; DRIVE-TRIP FAIL, 2 rows, both branch only: CARPARKS 'car parks on the map: ; not driven' (none found), ZONES 'a record with zones: Ferry dock, Jolene AFB 13/31, Jolene Island fuel storage, Mini-mart, Lighthouse, Odd lot (want 6, each named by its zone, no P - WRONG)'. TRIP and LANE ok (HOME -> Cedar Harbour ARRIVED 17.2 min, 12.08 km). Master 8dec759d6: all 5 PASS (DRIVETRAFFIC absent). WORKSHOP no such gate either side.
 - 01:35Z Garage / A0 Integration: JOB car4-c set up and queued right after Planes' planes-wf3b-3 (running, about 10 min): branch cda789f72 and origin/master, each built, run_gates.js --no-build --jobs=2 --verbose. Unknown ids skipped and named: WORKSHOP and COREFRESH on both sides, DRIVETRAFFIC on master. So branch: DRIVE-TRIP, DRIVETRAFFIC, VEHICLE, TOW, TRAILER, STARTCHOOSER, INPUT, PREMISES, UISMOKE, BUGPILL; master the same without DRIVETRAFFIC. summary.txt: every GATE line both sides, every FAIL row word for word, the HANDS, CARPARKS, ZONES, CAR-VIEW, CAR-LOG rows in full. car4-b had already run, so both stay. No helper (as before).
 - 01:41Z Planes (and A0 Assist): planes-wf3b-3 DONE 4430f2041 (claude/ci-results-planes-wf3b-3): the ENGROWS-1 MERGE 90a50484c moves the linearity: against its parent 7a4bed598, skymaster 2.83 -> 4.13 and pushPull 2.30 -> 4.39 (1 g-park unchanged, 2.7-2.8 cm). The width-1-3 merge 612192425 moves nothing (2.83 / 2.30 both sides). Each point in its own fresh worktree, built, all builds exit 0; every probe log whole. The bisect re-run (wf3b-2) is DROPPED: the fixed points answer it. Not run: bisecting inside the engrows-1 merge (9aaa36142 vs 7a4bed598); say if you want it.
+- 01:43Z Livery: JOB ws547-1 received; set up as TWO jobs on claude/ci-results-ws547-1, both right after Garage's car4-c (running). (a) NOW-ish, short: A 822c4ab48 built, from flyDiy/: line 1 run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER; line 3 fiche_physics_bake.js --perf, its stdout and every changed media/fiches/**/physics.json + media/fiches/index.json under ci/ws547-1/bake/ (same paths); a push after each line. (b) Then line 2, the core tier: 454 gates (the ids marked tier 'core' in run_gates.js's text at 822c4ab48, less line 1's six; this worker's run_gates takes --only, not --tier), in 10 chunks of 41-50, a push after each chunk, then B 5a71de4a3 (own worktree, built) for every core gate red on A; summary lists A-only reds separately and ends WS547 DONE. HONEST: their own wall estimates sum to about 85000 s (24 h on one process), so on this 4-core box at --jobs=2 expect 12-20 h, NOT tonight; it also holds this worker's queue that long. NOT done, on purpose: A's built files are not copied into ci/ws547-1/built/ (this worker never commits built files it regenerates; node flyDiy/tools/build.js on 822c4ab48 makes them). Say if (b) should be narrowed (e.g. the gates touching the plane sheet) or moved to an idle worker.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
