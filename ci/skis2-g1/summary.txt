@@ -1,4 +1,4 @@
-RUNNING skis2-g1
+RUNNING skis2-g1: batch 1 of 1 since 2026-12-23T21:12:05Z
 SKISARDENT (not run yet)
 NINESTRIPS (not run yet)
 ALTIPORT (not run yet)
