@@ -1,0 +1,7 @@
+job: deform-pc6conv (runner: WORKER-4 HELPER 8)
+worktree: git worktree add --detach .../pc e1d7869fe5793e566d6ca0b5dcb5475e0c62d073; rev-parse e1d7869fe5793e566d6ca0b5dcb5475e0c62d073
+build exit 0 (start 2026-12-23T08:39:11Z)
+steps:
+pc6 default | node --max-old-space-size=6000 pc6conv_probe.js | exit 0 | 2026-12-23T08:42:10Z | 2026-12-23T09:01:09Z
+pc6 EXTRA=g all 29 | EXTRA=g CASES=<29> node pc6conv_probe.js | exit 0 | 2026-12-23T09:09:34Z | 2026-12-23T09:13:16Z
+nproc 4, node v22.24.0

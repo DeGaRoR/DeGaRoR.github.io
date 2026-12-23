@@ -1,0 +1,29 @@
+DONE deform-pc6conv: 29 cases; cause hinge node TW (the tail wheel's node, 13.43 kg, hung on ONE member TW-TOB of k 0.000877 N/m: a free mass in the static frame); two-way wires converge 0/29 (no wire is slack at the end of any case); rounds×4 gSide no (gSideR/L res 0.00168 -> 0.0243; only gustStabDn and gustFinL converge at x4)
+
+side = e1d7869fe5793e566d6ca0b5dcb5475e0c62d073 (origin/claude/deform-tailgust-wip tip), worktree rev-parse = e1d7869fe5793e566d6ca0b5dcb5475e0c62d073, built (node tools/build.js exit 0, not committed).
+build: builds/candidates/pc6_drafting_2026-11-11.json through LB.loadBuild + C.buildGen; 124 nodes, 517 members, 2 clusters.
+PROBE ONLY (probe/pc6conv_probe.js, no GATE verdict). The core is compiled IN MEMORY with hooks; nothing in the tree is edited. Hooks: put() records each unconverged case's system, loads and caps;
+genCertSystem remembers its opt; genCertForcesDiag is a COPY of genCertForces (its text, extracted and renamed). The copy differs only in the rounds limit read as an override, the tangent's unshifted
+matrix and shift kept, and its end state returned. On all 29 cases the copy reproduces the core's iters, conv and res exactly ("copy same" true).
+tailCase: this side has no GEN_CERT.tailCase switch (it is undefined on e1d7869fe; the switch came with 0e33bac1e5, WS-557). So only the default case set ran: 29 cases, as Deform counted. The 35-case 'reg' set was not run here.
+
+THE FRAME: b.tens members 4, all class wire (HTL-TPT, HTL-TPB, HTR-TPT, HTR-TPB: the stab's bracing wires, pre 0.0005).
+ Nodes whose members span fewer than 3 dimensions: ONE, node 120 TW (class gear, 13.43 kg, not in a cluster), with 1 member: #513 TW-TOB (gear, fitting), k = 0.0008771 N/m.
+ (For scale: CGE's six members are 3.13e6 N/m each.)
+
+PER CASE (cases_table.txt has every row; pc6conv.jsonl the raw ones):
+ (a) iters / steps / conv / res: 25 cases 360 rounds, steps 5 (the load-step retry ran), conv 0.1 (every step at the step cap), res 0.84-1.45 of the largest load; gustStabDn and gustFinL 540 rounds (res 0.845 / 0.838); gSideR/L 1260 rounds, res 0.00168.
+ (b) the largest residual node is the node carrying the largest load in each case: CGE (the engine's CG node) in pullA/D, pullAq/Dq, rolls, elev*; ENGR/ENGL in rudders, gusts and impacts; HTL/HTR in negC, flapF and gustStabUp/FinR; AXLEL/R in gBrake and gTail*.
+     Its residual is about that load (e.g. pullA CGE 5966.8 N against a largest load of 5933.8 N). On gSideR/L the largest residual is TW itself, 25.2 N.
+ (c) slack tension-only members at the end: none, in any case.
+ (d) the final tangent (372 dofs, free body: the 3 lowest are the rigid modes at ~1e-8, rigid share 1): the lowest ELASTIC eigenvalues are 0.000867-0.000884 N/m. That is 2 or 3 of them in every case, against 13-1353 N/m for the next.
+     In every case the lowest elastic mode is node TW alone: 0.996 of the mode, every other node 0.008 or less. The Cholesky factored at the first shift (S.eps).
+ (e) every b.tens made two-way (tens deleted on a COPY of def): 0 of 29 converge; res unchanged to the digit (no wire was slack, so nothing changes).
+ (f) rounds x4 (960) on the copied solver: 27 of 29 stop where they did (the 60-round "residual still falling" rule stops them, not the round limit). gustStabDn and gustFinL converge (res 3.7e-11 / 3.4e-11 after 3200 / 3069 rounds).
+     gSideR/L do NOT reach 1e-4: 3534 rounds, res 0.0243 (worse than the core's 0.00168).
+ (g) THE CHECK OF THE CAUSE (a diagnostic on a COPY of def, beyond (a)-(f)): member #513 TW-TOB given the median k of the other gear-class members (877132 N/m), nothing else changed.
+     ALL 29 cases converge by the core's own test (conv < 1e-3 or res < 1e-4), in 24-276 rounds (pc6conv_g_all.jsonl). gSideR 1260 rounds res 0.00168 -> 276 rounds res 4.2e-7; pullA 360 / 0.976 -> 24 / 9.3e-8.
+     So the PC-6's unconverged cases come from that one near-zero member: the 13.43 kg tail-wheel node has no stiffness to hold it in the flight frame. The solve chases it at the 0.1 m step cap every round.
+     It is not the wires and not slowness. Why TW-TOB's k is 0.000877 on this card I did not look into.
+Commands (steps.txt), from the side's flyDiy/: node --max-old-space-size=6000 pc6conv_probe.js (08:42:10Z -> 09:01:09Z, exit 0); EXTRA=g CASES=<6, then all 29> node ... pc6conv_probe.js (exit 0).
+Run beside ls4gear's F2 and B gate batteries (2 jobs each). nproc 4, node v22.24.0.
