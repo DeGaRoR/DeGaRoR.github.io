@@ -1,0 +1,9 @@
+DONE. ws515-cd (* Pilot), WORKER-10, 23 Dec 2026-12-23T00:11:15Z to 2026-12-23T00:33:16Z, node only, the three runs one after the other, each built in its own worktree (build exit: build exit 0 build exit 0 build exit 0 ). The txt and csv files are whole (mf, bf, b). Commands and SHAs: meta.txt.
+run | ref | flags | probe exit | outcome | goArounds | landing | final
+MF | b39d49def --flapless | probe exit 0 | "gave-up" | 2 | null | {"captureT":510.9,"aboveRms":270.6,"vRms":4.33,"vErrMean":4.25,"thrMin":0,"thrMax":0.65}
+BF | 0917a884c --flapless | probe exit 0 | "completed" | 0 | {"sink":0.3,"V":19.3,"VoverVs":1.28,"pastAim":5,"off":-0.2,"run":75,"three":true,"drift":-0.06} | {"captureT":495.9,"aboveRms":3.1,"vRms":1.86,"vErrMean":1.84,"thrMin":0,"thrMax":0.08}
+B | 0917a884c (plain) | probe exit 0 | "completed" | 0 | {"sink":0.46,"V":13.3,"VoverVs":1.08,"pastAim":7,"off":0,"run":32,"three":false,"drift":0.01} | {"captureT":562.1,"aboveRms":1.3,"vRms":0.16,"vErrMean":0.03,"thrMin":0.16,"thrMax":0.26}
+csv rows: mf 15001  bf 6200  b 7188  
+mf: probe: w1 len 383.3, obstacles 9.5 m at 2734,-15842 / 2558,-16238
+bf: probe: w1 len 383.3, obstacles 9.5 m at 2734,-15842 / 2558,-16238
+b: probe: w1 len 383.3, obstacles 9.5 m at 2734,-15842 / 2558,-16238
