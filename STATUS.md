@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T12:34:44Z (UTC)
+- updated: 2026-12-23T12:34:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: car4-r (* Garage (CAR lane WS-541; A0 Integration named WORKER-6d idle); ref ade2dc38f)
-- last progress: 2026-12-23T12:34:44Z car4-r: DONE
+- running: none
+- last progress: 2026-12-23T12:34:45Z car4-r finished
 
 ## Queue (in order)
 
@@ -16,3 +16,4 @@
 - pl-edit-pa2: DONE pl-edit-pa2 on b77c90e14: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pa2
 - pl-edit-pb3: DONE pl-edit-pb3 on 020e66c75: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pb3
 - pl-edit-pa3: DONE pl-edit-pa3 on 5f3ae2b3f: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pa3
+- car4-r: DONE car4-r on ade2dc38f: 2 commands run (exit codes below) -> claude/ci-results-car4-r
