@@ -1,0 +1,36 @@
+DONE - gliders-prop5 (* Game, USER-ASKED, WS-524), 67ff9bec3501df67c50b6329cdf80e6621516e69. 4 PNGs (before_side, before_q, after_side, after_q; 1400 px wide), before.json, prop_before.log, prop_after.log.
+DISC: engY -0.290 -> hub y -0.033, the disc's lowest point y -0.508; engY -0.090 -> hub y 0.167, lowest point y -0.308 (the main tyre's bottom y -0.629). The polar at 13/15/17 m/s is identical at both engY.
+
+stdout (word for word):
+wells cut: S1 box (4 pts, ceiling -0.209 m)
+tris: sheet 34816, layers 167655 (1 skinned meshes - the occupants, 3 painted maps) (14.2 s build, 3 builds)
+livery: 1 decal(s) (field letters); the registration HB-WXA in the stand-in face (no font rasteriser in node)
+frame side: [-3.6891,2.3296,-0.6488,2.3682]
+wrote ci/gliders-prop5/before_side.png 1400x754 (14.9 s)
+frame q: [-5.3926,3.0828,-1.7222,2.7733]
+wrote ci/gliders-prop5/before_q.png 1400x792 (15.4 s)
+wells cut: S1 box (4 pts, ceiling -0.209 m)
+tris: sheet 34816, layers 167655 (1 skinned meshes - the occupants, 3 painted maps) (16.0 s build, 3 builds)
+livery: 1 decal(s) (field letters); the registration HB-WXA in the stand-in face (no font rasteriser in node)
+frame side: [-3.6891,2.3296,-0.6488,2.3682]
+wrote ci/gliders-prop5/after_side.png 1400x754 (16.7 s)
+frame q: [-5.3926,3.0828,-1.7222,2.7733]
+wrote ci/gliders-prop5/after_q.png 1400x792 (17.2 s)
+== prop before
+DISC archae cw_propD 0.95 engY -0.290: drawn radius 0.475 m (D 0.950), hub x 0.000 y -0.033 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.508 z 0.424):
+== prop after
+DISC archae cw_propD 0.95 engY -0.090: drawn radius 0.475 m (D 0.950), hub x 0.000 y 0.167 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.308 z 0.424):
+== polar engY -0.29
+SHAKEDOWN {"Vs":11.44,"LD":15.95,"LDbest":17.28,"VbestLD":15.12,"VsFlap":10.63,"VsRatio":0.92}
+ 13.0  1.227   16.6   0.78    0.9464  0.2436   0.7028        0.5175          0.1853  (CD0-ish 0.0145)
+ 15.0  0.922   17.3   0.87    0.6836  0.2436   0.4400        0.2920          0.1480  (CD0-ish 0.0116)
+ 17.0  0.718   16.7   1.02    0.5508  0.2436   0.3072        0.1770          0.1302  (CD0-ish 0.0102)
+== polar engY -0.09
+SHAKEDOWN {"Vs":11.44,"LD":15.95,"LDbest":17.28,"VbestLD":15.12,"VsFlap":10.63,"VsRatio":0.92}
+ 13.0  1.227   16.6   0.78    0.9464  0.2436   0.7028        0.5175          0.1853  (CD0-ish 0.0145)
+ 15.0  0.922   17.3   0.87    0.6836  0.2436   0.4400        0.2920          0.1480  (CD0-ish 0.0116)
+ 17.0  0.718   16.7   1.02    0.5508  0.2436   0.3072        0.1770          0.1302  (CD0-ish 0.0102)

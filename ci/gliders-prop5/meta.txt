@@ -1,0 +1,6 @@
+HEAD 67ff9bec3501df67c50b6329cdf80e6621516e69
+start 2026-12-23T14:00:32Z
+build: build exit 0, never committed; build 10ab60adf911
+end 2026-12-23T14:01:44Z
+nproc 4; node v22.23.5
+ref 67ff9bec3 = 67ff9bec3501df67c50b6329cdf80e6621516e69 (claude/gliders-wip). Built in a throwaway worktree first (build.log), nothing committed; then from flyDiy: cmd.txt (the owner's fallback for the before picture is in it after '||'; it was NOT needed - the quickshot of the extracted before.json worked).
