@@ -238,8 +238,20 @@ var WEATHER_UI = (function () {
 
   // ---- THE HOUR A PRESET SETS -----------------------------------------------------------------------------------------
   // on the day's own date, snapped to the hour slider's 5 minutes; a sun height that the date never reaches -> the nearest
-  function hourOf(p, day) {
+  // THE LOCAL DATE (the island keeps ~8 h behind UT: on an evening the UT date is already tomorrow). DAY.set's localHours
+  // counts from the day's UT date, so every hour this menu sets carries the local date with it (atLocal), and a sun
+  // height is solved on the local date (refDay) - before, each evening set hopped a day on (the old hour slider too)
+  const atLocal = (d, h) => ({ date: (d && (d.localDate || d.date)) || undefined, localHours: h });
+  let refKey = null, refD = null;
+  function refDay(day) {
+    const ld = day && (day.localDate || day.date);
+    if (!ld || typeof DAY === 'undefined' || !DAY.makeDay || !day.geo) return day;
+    if (refKey !== ld + '|' + day.geo.lat + '|' + day.geo.lon) { refKey = ld + '|' + day.geo.lat + '|' + day.geo.lon; refD = DAY.makeDay({ date: ld }, day.geo); }
+    return refD;
+  }
+  function hourOf(p, day0) {
     if (typeof p.at === 'number') return p.at;
+    const day = refDay(day0);
     if (!day || !day.utcFor) return 12;
     let u = day.utcFor(p.at.sun, !!p.at.rising);
     if (u == null) u = p.at.rising ? day.sunriseUtc : day.sunsetUtc;
@@ -253,7 +265,7 @@ var WEATHER_UI = (function () {
     if (p.date === 'fullmoon' && CK.nextFullMoon) CK.nextFullMoon();
     const d = CK.day();
     const P = patchOf(p.v, d.utc); delete P.storm;
-    CK.set(Object.assign(P, { localHours: hourOf(p, d) }));
+    CK.set(Object.assign(P, atLocal(d, hourOf(p, d))));
     const V = full(p.v); CK.set({ storm: V.front ? { at: CK.day().utc + V.frontIn * 3600, intensity: V.strength } : null });
   }
   // presetOf(day): the preset this day IS (every value, and its hour within the slider's 5 minutes), else null = custom
@@ -275,7 +287,7 @@ var WEATHER_UI = (function () {
       if (o.stormIn != null) { o.storm = { at: (dayNow ? dayNow.utc : 0) + o.stormIn, intensity: 1 }; delete o.stormIn; }
       return o;
     }
-    return Object.assign(patchOf(p.v, dayNow ? dayNow.utc : 0), { localHours: hourOf(p, dayNow) });
+    return Object.assign(patchOf(p.v, dayNow ? dayNow.utc : 0), atLocal(dayNow, hourOf(p, dayNow)));
   }
 
   // ---- A STORY DAY: the season's crafted days, played in the sandbox -------------------------------------------------
@@ -324,7 +336,7 @@ var WEATHER_UI = (function () {
   }
   function applyImport(CK, r) {
     if (!CK || !r || !r.ok) return;
-    const t = {}; if (r.date) t.date = r.date; if (r.hour != null) t.localHours = r.hour;
+    const t = {}; if (r.hour != null) Object.assign(t, atLocal(CK.day(), r.hour)); if (r.date) t.date = r.date;
     const d = CK.day(); const P = patchOf(r.values, d.utc); delete P.storm;
     CK.set(Object.assign(P, t));
     CK.set({ storm: r.values.front ? { at: CK.day().utc + r.values.frontIn * 3600, intensity: r.values.strength } : null });
@@ -393,10 +405,10 @@ var WEATHER_UI = (function () {
       o => { if (o.value === 'export') exportFile(CK.day()); else importFile(CK, refresh); });
     // ---- the time
     head('time');
-    H.range(host, 'hour', 0, 24, 1 / 12, () => CK.localHours(), v => { CK.set({ localHours: v }); refresh(); }, hhmm);
+    H.range(host, 'hour', 0, 24, 1 / 12, () => CK.localHours(), v => { CK.set(atLocal(CK.day(), v)); refresh(); }, hhmm);
     if (H.field && typeof document !== 'undefined') {
-      const i = document.createElement('input'); i.type = 'date'; i.value = CK.day().date;
-      i.onchange = () => { if (i.value) { CK.set({ date: i.value }); refresh(); } };
+      const i = document.createElement('input'); i.type = 'date'; i.value = CK.day().localDate || CK.day().date;
+      i.onchange = () => { if (i.value) { CK.set({ date: i.value, localHours: CK.localHours() }); refresh(); } };
       H.field(host, 'date', i);
     }
     if (CK.RATES) H.pills(host, CK.RATES.map(r => ({ label: r === 0 ? 'stopped' : r + '×', value: r })),
