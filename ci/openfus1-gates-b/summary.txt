@@ -56,15 +56,15 @@ RADIALDIV FAIL | FAIL mosquito: FLIGHT airborne inside 300 s (+2 more FAIL rows 
 PILOTACT PASS
 TAXICLEAR FAIL [4 shards: FAIL,FAIL,FAIL,PASS] | FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2) (+10 more FAIL rows in G2.log)
 ALTIPORT FAIL [4 shards: FAIL,FAIL,FAIL,PASS] | FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6}) (+7 more FAIL rows in G2.log)
-GLIDE (not run yet)
-UNIFY (not run yet)
-PLAN (not run yet)
-LINEUP (not run yet)
-SLOPE (not run yet)
-SPAWNSEAT (not run yet)
-SIMWORKER-START (not run yet)
-ONEWAYLAND (not run yet)
-TAILWHEEL (not run yet)
+GLIDE PASS [4 shards: PASS,PASS,PASS,PASS]
+UNIFY FAIL [4 shards: FAIL,FAIL,FAIL,FAIL] | FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal) (+4 more FAIL rows in G3.log)
+PLAN PASS
+LINEUP FAIL | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s (+5 more FAIL rows in G3.log)
+SLOPE FAIL | FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s (+2 more FAIL rows in G3.log)
+SPAWNSEAT PASS
+SIMWORKER-START PASS
+ONEWAYLAND PASS
+TAILWHEEL FAIL | FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
 LEAVES (not run yet)
 MONOWHEEL (not run yet)
 HUB (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 52 / FAIL 3 / NO VERDICT 0 / SKIPPED 38 / not run yet 363 of 456
+totals: PASS 57 / FAIL 7 / NO VERDICT 0 / SKIPPED 38 / not run yet 354 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -493,3 +493,29 @@ totals: PASS 52 / FAIL 3 / NO VERDICT 0 / SKIPPED 38 / not run yet 363 of 456
       FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
       FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
    shard 3: GATE ALTIPORT: PASS
+--- UNIFY: FAIL
+   shard 0: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+   shard 1: GATE UNIFY: FAIL
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+   shard 2: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+   shard 3: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+--- LINEUP: FAIL
+   GATE LINEUP: FAIL (6)
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+      FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+      FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+      FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+      FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+      FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+--- SLOPE: FAIL
+   GATE SLOPE: FAIL (3)
+      FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+      FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+      FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+--- TAILWHEEL: FAIL
+   GATE TAILWHEEL: FAIL (1)
+      FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
