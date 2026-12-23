@@ -7,3 +7,4 @@ cmd (repo root): OUT=ci/reds-ws189-4ab bash ci/reds-ws189/ab.sh
 browser: the 11 gate files name no browser ('headless' there = node); HITBOX times its steps with process.hrtime - a timing row in it is flagged in summary.txt
 beside it: reds-ws189-k300 (one node probe at a time) from 22:04Z; HITBOX timing rows read with that in mind
 beside it: reds-dsim-state-1 (builds + one node probe) from 23:03Z
+end 2026-12-23T00:39:41Z; script exit exit 0
