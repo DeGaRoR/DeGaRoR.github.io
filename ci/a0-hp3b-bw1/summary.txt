@@ -48,3 +48,20 @@ diag (744 s)
   ok   diag: no page error ([])
 GATE BOOTLIFT: FAIL (1)
 (exit code 1)
+
+== _hwcov_check.js --selftest (direct, G6.log): GATE HWCOV SELFTEST: PASS (exit 0)
+
+== COMPARISON by row with claude/ci-results-pl-bootwd-g1 side A (fb1463d5a; its ci/pl-bootwd-g1/A/<GATE>.log), as asked:
+== by check name: ours (scratchpad/bw/ours.log) | pl-bootwd-g1-A (scratchpad/bw/plA.log)
+--- BOOTLIFT: ours FAIL | pl-bootwd-g1-A FAIL
+   red on: ours / pl-bootwd-g1-A  | row
+   YES / YES  | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+--- BOOT: ours PASS | pl-bootwd-g1-A PASS
+   (no FAIL row on any side)
+--- HWCOV: ours PASS | pl-bootwd-g1-A PASS
+   (no FAIL row on any side)
+--- GARAGEFIRST: ours PASS | pl-bootwd-g1-A PASS
+   (no FAIL row on any side)
+--- COVERBOOT: ours PASS | pl-bootwd-g1-A PASS
+   (no FAIL row on any side)
+-> the same verdicts on all 5 gates; BOOTLIFT's one FAIL row is word for word the same on both sides. Nothing new against pl-bootwd-g1.
