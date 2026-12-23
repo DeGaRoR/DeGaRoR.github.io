@@ -5980,7 +5980,10 @@ function makePilot(sim, def, world, opts) {
         // round-out begins a second of the rising ground earlier - the path turns from down to up
         altG = altiGrade();
         const hFl = altG > 0 ? cg[1] - (aimAlt() + altG * (sAl - ap.xAim)) : aglG;
-        let flareArm = hFl < (A.flareArmK ?? 1.0) * A.flareAgl * (PRA ? PRF.flareK : 1) + altG * V;   // G2813: armed at the height the round out's law is sized for
+        // WS-546: ON A SET SLOPE SHALLOWER THAN THE TYPE'S OWN THE ROUND-OUT HAS LESS SINK TO ARREST - armed lower in proportion
+        // (never under half): the Cub at 3 deg onto HOME (its own ~5) armed at 7.7 m, 140 m before the set aim, and touched 41 m short
+        const recFl = ap.appr && ap.appr.record && ap.appr.record.gs != null && A.gs > 0 && ap.gs < A.gs ? clamp(ap.gs / A.gs, 0.5, 1) : 1;
+        let flareArm = hFl < (A.flareArmK ?? 1.0) * A.flareAgl * (PRA ? PRF.flareK : 1) * recFl + altG * V;   // G2813: armed at the height the round out's law is sized for   // G2813: armed at the height the round out's law is sized for
         // WS-112 ALTI-ENERGY: ONTO AN UPHILL'S ENERGY PLAN ALSO ARMED BY THE GROUND AHEAD - the wheels' path (the sink it flies)
         // under flareAgl over the ground altiArmT (2.5 s) ahead. Armed on the slope's line alone the level-off began 1.5 s
         // before w4's 22-33 %: the law asked 26 deg at once, the nose reached 15 by the touch, the Jodel bounced off it at
