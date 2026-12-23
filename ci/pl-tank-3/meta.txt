@@ -1,0 +1,8 @@
+JOB pl-tank-3 (* Perf Lead; replaces pl-tank-2; release, Wed 12:00): run right after pl-tank-1, in its heavy slot, alone on WORKER-4.
+card: 211eaf5adcab362efa906ecd8907bda510963653 (claude/perf-tank-1, includes pl-tank-2 bb0c4a2fc; REPLACES pl-tank-2); rev-parse 211eaf5adcab362efa906ecd8907bda510963653
+master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; rev-parse 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+origin/master fetched at job start (2026-12-23T03:48:34Z): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc 4; node v22.23.5; mem 15 GiB, no swap; no real GPU (SwiftShader)
+each side, from flyDiy/, after node tools/build.js (not committed): one at a time: node tools/test_build.js; node tools/_commit_hygiene.js; node tools/_tanktail_check.js; node tools/_energy_check.js; node tools/test_ui_smoke.js; node tools/test_ui_smoke.js --phone; node tools/_garagebugs_check.js --only=node; node tools/_edbugs_check.js; node tools/_garagefirst_check.js; 
+then: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT ALONE (in pl-tank-1 at --jobs=2 beside INSTANTREL the kernel OOM-killed INSTANT, a 9 GB node); then --jobs=2 --only=ENERGYBASE,TANKBAYS,INSTANTREL,WEATHER,GFXLOOK,MUDCOAT,RAIN ; and --jobs=1 --only=TANKMOUNT,WATERTANK,SKINMAT,FLOWNBAKE,LIVERY,DMGGLASS (TANKMOUNT, WATERTANK, SKINMAT, FLOWNBAKE, LIVERY, DMGGLASS drive headless Chrome)
+tools/_tanktail_check.js is not on master: that line is 'not on master' there
