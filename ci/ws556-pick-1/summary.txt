@@ -1,0 +1,6 @@
+RUNNING ws556-pick-1
+G1 (not run yet)
+G2 (not run yet)
+G3 (not run yet)
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^== side|^side |^no side B)
+files: A/ (0 files, from /workspace/wt-ws556-pick-1/flyDiy/ci/ws556-pick-1/A), B/ (0 files, from /workspace/wt-ws556-pick-1-B/flyDiy/ci/ws556-pick-1/B)
