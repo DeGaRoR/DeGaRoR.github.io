@@ -74,6 +74,7 @@ const CAGE_JOIN_ENGINES = {
   'RC 2212 outrunner': 'outrunner2212_9x47',
   'RC 6374 outrunner': 'outrunner6374_18x10',
   'e-PPG 12 kW': 'eppg_direct_130',
+  'Ruppert 10.5 kW': 'ruppert_e105',
   'FES sustainer': 'fes_folding_100',
   'EMRAX 228': 'emrax228_3blade',
   // TWO MORE ORPHANS (2026-09-05, found by GATE ENGID's new row): the two

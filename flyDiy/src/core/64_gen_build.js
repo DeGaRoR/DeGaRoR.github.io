@@ -1153,6 +1153,20 @@ function buildGen(specIn) {
       params.prop.Tstatic = S.prop.Tstatic; params.prop.kV2 = S.prop.kV2; params.prop.V1 = S.prop.V1;
     }
   }
+  // THE MAKER'S CURVE (GLIDERS WS-524; GEN_RULES.propMaker): the pitch row's 'maker' on an engine row with a quoted point
+  if (S.prop && !S.prop.none && params.prop && S.prop.pitch === 'maker') {
+    const MK = S.pplant && S.pplant.prop && S.pplant.prop.maker, pr = S.prop;
+    if (MK && MK.V > 0 && MK.T > 0 && pr.powerW > 0 && pr.D > 0) {
+      const P = pr.powerW, a = MK.V / (GEN_RULES.propV0K * P), A = Math.PI * pr.D * pr.D / 4;
+      let Tl = MK.T; for (let k = 0; k < 60; k++) { const r = 1 - (a * Tl) * (a * Tl); if (!(r > 0)) break; Tl = MK.T / r; }   // (the law's lower root)
+      const Tm = ((GEN_RULES.propMaker && GEN_RULES.propMaker.fmMax) || 0.75) * Math.cbrt(2 * RHO * A) * CORE_MATH.pow(P, 2 / 3);
+      const T0 = Math.max(MK.T, Math.min(Tl, Tm));
+      pr.Tstatic = T0; pr.kV2 = (T0 - MK.T) / (MK.V * MK.V);
+      pr.V0 = pr.kV2 > 0 ? Math.sqrt(T0 / pr.kV2) : 0; pr.VPeak = pr.V0 / Math.sqrt(3); pr.V1 = 0; pr.pitchUsed = 'maker';
+      pr.maker = { V: MK.V, T: MK.T, Tlaw: Tl, Tmom: Tm };
+      params.prop.Tstatic = T0; params.prop.kV2 = pr.kV2; delete params.prop.V1; delete params.prop.cs;
+    }
+  }
   if (params.flaps) {
     const g = genClMax(def, params.flaps.ldg ?? 1);
     const VsFlap = Math.sqrt(2 * g.W / (RHO * g.Sw * Math.max(1e-6, g.CLmax)));

@@ -84,7 +84,7 @@ function makeWinchLine(sim, W, o) {
   const A = W.anchor, H0 = hookPos();
   const EA = o.EA || 1e6, zeta = o.zeta ?? 0.5;
   const T = { on: true, kind: 'winch', released: null, L: 0, T: 0, Tmax: 0, angle: 0, slack: 0, hook, hookW: hw, hookPos, carP: A.slice(), hitch: null,
-              L0: o.L0 || Math.hypot(A[0] - H0[0], A[1] - H0[1], A[2] - H0[2]) + 1, Lrest: 0, weak: o.weak || 1.6 * Wt,
+              L0: o.L0 || Math.hypot(A[0] - H0[0], A[1] - H0[1], A[2] - H0[2]) + 1, Lrest: 0, weak: o.weak || ((typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakDefault && GEN_RULES.towLine.weakDefault.winchW) || 1.6) * Wt,
               vTarget: o.vTarget || 24, relDeg: o.relDeg ?? 70, easeDeg: o.easeDeg ?? 50, cutDeg: o.cutDeg ?? 80, cutT: o.cutT || 2.2 * Wt,
               Tlaunch: o.Tlaunch || 1.1 * Wt, Tclimb: o.Tclimb || 1.3 * Wt, k: 0, c: 0, W, tOn: 0, agl: 0, Vg: 0, cut: false, Tmean: 0 };
   T.Lrest = T.L0;

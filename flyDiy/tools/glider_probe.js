@@ -21,9 +21,13 @@ const lb = LB.loadBuild(FILES[plane]);
 // (A4 isolation: --hook=N overrides the card's tow hook row, 0 none / 1 nose / 2 CG, the line force row cleared with it; --noline: the lineup and the hands, no line and no car)
 if (arg('hook') != null) { const hk = +arg('hook'); lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.towLineDaN; if (hk > 0) lb.spec.gear.towHook = ['nose', 'cg'][hk - 1]; else delete lb.spec.gear.towHook; if (lb.spec.cage) { lb.spec.cage = Object.assign({}, lb.spec.cage, { towHook: hk, towLine: 0 }); } console.log('OVERRIDE towHook ' + hk + ' (line force row cleared)'); }
 const NOLINE = process.argv.includes('--noline');
+// (--nolw: the launch wheel's row off - the skid alone, the maker's hard-surface take-off; A0 23 Dec: the run on concrete and on grass + wheel)
+if (process.argv.includes('--nolw')) { lb.spec.cage = Object.assign({}, lb.spec.cage, { s2LaunchWheel: 0 }); if (lb.spec.gear) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; } }
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 const sim = C.makeSim(def, W); sim.reset(0);
 const sheet = C.machineSheet(def);
+{ const PRp = def.params && def.params.prop, Sp = def.spec && def.spec.prop, Tv = v => PRp ? Math.max(0, PRp.Tstatic - PRp.kV2 * v * v) : 0;
+  console.log('PROP ' + (Sp ? (Sp.pitchUsed || Sp.pitch) + ' D ' + f(Sp.D, 2) + ' P ' + f((Sp.powerW || 0) / 1000) + ' kW' : '-') + (PRp ? ': Tstatic ' + f(PRp.Tstatic, 0) + ' N, kV2 ' + f(PRp.kV2, 4) + (PRp.V1 ? ' V1 ' + f(PRp.V1) : '') + '; T at 10 / 15 / 20.8 m/s ' + [10, 15, 20.83].map(v => f(Tv(v), 0)).join(' / ') + ' N' : '') + (Sp && Sp.maker ? ' (maker: law ' + f(Sp.maker.Tlaw, 0) + ', momentum ' + f(Sp.maker.Tmom, 0) + ')' : '') + '; launch wheel ' + (def.params && def.params.launchWheel ? 'fitted' : 'none')); }
 // (the user 22 Dec on the LS4's tow: 'a far too high AoA'): the WING's angle of attack (the body's + the wing's incidence) against its stall
 const PW = def.params && def.params.polarWing, INC = ((def.spec.wing && def.spec.wing.incidence) || 0) * Math.PI / 180, A_ST = PW ? PW.aStall : null;
 const aW = () => (sim.out.alpha || 0) + INC;

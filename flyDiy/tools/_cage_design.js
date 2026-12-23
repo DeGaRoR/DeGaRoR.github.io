@@ -3292,8 +3292,9 @@ const ARCHETYPES = [
            boomStyle: 1, section: 3,
            wgPos: 0, wgBrace: 1, wgTip: 5, wgFlapType: 1,
            // (L7 OF THE WEIGHT PATH, 12 Nov: the real drive - the e-PPG 12 kW direct drive, 7 kg, the real one's ~10.5 kW;
-           // it was the Velis's 57.6 kW, 30 kg E-811)
-           engFamily: 'electric', engModel: 'e-PPG 12 kW', engMount: 'pusher',
+           // it was the Velis's 57.6 kW, 30 kg E-811. GLIDERS WS-524, 23 Dec: THE REAL ONE - 00_registry ruppert_e105, 10.5 kW,
+           // its manual's 370 N at 75 km/h flown by the pitch row's 'maker' (spec.prop.pitch below))
+           engFamily: 'electric', engModel: 'Ruppert 10.5 kW', engMount: 'pusher',
            gearLayout: 'mono', suspension: 'spring', s1Fair: 0,
            finArch: 'tall', empennage: 'conv', scheme: 'trim', base: 0xefe6cf, trim: 0xc96f2a },
     over: { cage: { rodY: 0.8129, rodD: 0.27, boomLen: 4.326,
@@ -3527,7 +3528,7 @@ const ARCHETYPES = [
             // no fuel - the card's avgas nose tank under an electric motor was a stage-1 leftover; the shaft 0.50 ->
             // 0.58 m (the shorter case brought the blades into the aft pod). And the motor BOLTED ON THE MAST in the frame
             // (61_gen_frame: a hanging nacelle's pusher ties to the mast's back face, no 4130 bearers billed: -3.6 kg)
-            spec: { fuel: { litres: 0 },
+            spec: { fuel: { litres: 0 }, prop: { pitch: 'maker' },   // (GLIDERS WS-524: the maker's curve, the drive's manual)
                     // THE PACKS WHERE THE REAL ONES ARE (15 Nov, the user: "at the level of the thighs of the pilot"; then
                     // the photos: TWO packs standing on the cabin's side walls, left and right of the pilot's legs, below the
                     // sill, forward of the seat). It had no station (L7: 'under the floor', settled by the bay at 1.18 m, 0.13 m

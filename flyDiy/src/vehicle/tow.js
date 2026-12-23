@@ -95,7 +95,8 @@ function makeTowLine(sim, car, o) {
   const hook = o.hook || towHookNodes(sim), nh = hook.length;
   const L0 = o.L0 || 400, k = (o.EA || 1e6) / L0;
   const mG = sim.totalM || 300, c = 2 * (o.zeta ?? 0.5) * Math.sqrt(k * mG);
-  const weak = o.weak || 6000, relDeg = o.relDeg ?? 65;
+  const WD = typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakDefault;   // (the cert's hook cases read it too)
+  const weak = o.weak || (WD && WD.tow) || 6000, relDeg = o.relDeg ?? 65;
   // (the car's drawn tow ball when its sheet has one - vehicleDef's def.hitch, the CAR session's garage cars; else the
   //  reference point's body x less the rear overhang, 0.5 m up: the conquer's)
   const hitchB = o.hitch || car.def.hitch || [car.def.steer.xRef - car.def.foot.rear, 0.5, 0];

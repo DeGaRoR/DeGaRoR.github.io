@@ -4523,7 +4523,15 @@ const GEN_RULES = {
   // and the winch hold (src/vehicle/tow.js towPlan, winch.js), and the WEAK LINK chosen for it - weakK x the figure (the
   // pull plus the snatch of a take-up; ours, not a rule read anywhere). The Archaeopteryx's maker: 80 daN, the ideal
   // line force of its car tow and winch (tools/ref_match/refs/archaeopteryx_bp.json sources)
-  towLine: { minDaN: 20, maxDaN: 1000, weakK: 2 },
+  // weakDefault (GLIDERS WS-524 with * Deform, 23 Dec): the weak link of a launch with NO card line force - the car tow's
+  // and the aerotow's 6 kN, the winch's 1.6 x the glider's weight; the sim (tow.js, winch.js) and the certificate's hook
+  // cases (66_gen_cert) read this one rule
+  // THE MAKER'S CURVE (GLIDERS WS-524, A0 23 Dec): the pitch row's 'maker' value flies the engine row's one quoted point
+  // (prop.maker { V m/s, T N }) instead of the synthesis - the curve T = Tstatic - kV2 V^2 through it, Tstatic the
+  // generator's law (Tstatic x V0 = propV0K x P) through the point, BOUNDED by momentum theory on the DRAWN disc at a figure
+  // of merit fmMax (A0: never a static the disc cannot make). Absent: the synthesis, as before
+  propMaker: { fmMax: 0.75 },
+  towLine: { minDaN: 20, maxDaN: 1000, weakK: 2, weakDefault: { tow: 6000, winchW: 1.6 } },
   // GLIDERS (WS-524, Deform 22 Dec): THE ROOT SPAR CAPS - wings[0].sparCap (x) multiplies the SECTION (the damage layer's A:
   // the strength) and the mass (the laminate added is billed) of the first plane's wing members; k stays the class's (the
   // load share does not move). Two shares (Deform's bench on the LS4's own caps, deform-w4-ls4e): the SPANWISE members
@@ -7246,7 +7254,7 @@ function clampSpec(spec) {
   // 'auto' is a legal pitch and is NOT a class: it means "choose one for me",
   // and buildGen does the choosing once the wing has been measured. See
   // genPropSynth / genPropAuto below.
-  if (S.prop.pitch !== 'auto' && !GEN_PROP_PITCH[S.prop.pitch])
+  if (S.prop.pitch !== 'auto' && S.prop.pitch !== 'maker' && !GEN_PROP_PITCH[S.prop.pitch])
     S.prop.pitch = 'standard';
   // the shape half — visual only, so the bounds are what reads as a propeller
   // rather than what flies
