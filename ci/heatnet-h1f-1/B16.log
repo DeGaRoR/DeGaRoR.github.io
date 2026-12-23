@@ -1,0 +1,6 @@
+### B16 2026-12-23T22:27:19Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=COVERBLOCKS,WORLDRAIL,TREEPACKJS,GRASSSIDES,GREENGRASS,LAWN,FRAMECOST,CABINFAR,GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT
+[run_gates] 0/12 jobs done · running ROUNDTRIP 30 s, HOUSEWORKER 30 s
+[run_gates] 0/12 jobs done · running ROUNDTRIP 60 s, HOUSEWORKER 60 s
+[run_gates] 0/12 jobs done · running ROUNDTRIP 90 s, HOUSEWORKER 90 s
+[run_gates] 0/12 jobs done · running ROUNDTRIP 120 s, HOUSEWORKER 120 s
+[run_gates] 0/12 jobs done · running ROUNDTRIP 150 s, HOUSEWORKER 150 s
