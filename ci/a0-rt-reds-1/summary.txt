@@ -10,17 +10,33 @@ per line (each gate's own GATE line(s) in that line; UISMOKE's three runs separa
   L7/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
   L8/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
   L9/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+  L10/12 exit 1 | GATE FRAMECOST: FAIL (15) ; GATE GARAGEFIRST: PASS ; GATE LIGHT: PASS | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,FRAMECOST,LIGHT
 
 per gate (summ.js over the whole log; for UISMOKE see the per-line rows):
 ROUNDTRIP FAIL  ((exit code 1))
       FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
 UISMOKE PASS
-GARAGEFIRST PENDING (not printed yet)
-FRAMECOST PENDING (not printed yet)
-LIGHT PENDING (not printed yet)
+GARAGEFIRST PASS
+FRAMECOST FAIL  ((exit code 1))
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63431
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71200
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+LIGHT PASS
 COMMITHYGIENE PASS
 BOOTLIFT PENDING (not printed yet)
 INSTANT PENDING (not printed yet)
 MICRO PENDING (not printed yet)
 
-totals: 2 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 6 PENDING (run still going) of 9
+totals: 4 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED, 3 PENDING (run still going) of 9
