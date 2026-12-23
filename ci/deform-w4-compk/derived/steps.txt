@@ -17,3 +17,4 @@ card 14 | cd /tmp/claude-0/s/234689479037/scratchpad/c13/flyDiy/tools && timeout
 card 15 | cd /tmp/claude-0/s/234689479037/scratchpad/c13/flyDiy/tools && timeout 2400 node _derived_check.js --shard=15/18 | exit 0 | 2026-12-23T06:02:15Z | 2026-12-23T06:10:01Z | MemAvailable 15 GB
 card 16 | cd /tmp/claude-0/s/234689479037/scratchpad/c13/flyDiy/tools && timeout 2400 node _derived_check.js --shard=16/18 | exit 0 | 2026-12-23T06:10:01Z | 2026-12-23T06:16:57Z | MemAvailable 15 GB
 card 17 | cd /tmp/claude-0/s/234689479037/scratchpad/c13/flyDiy/tools && timeout 2400 node _derived_check.js --shard=17/18 | exit 1 | 2026-12-23T06:16:57Z | 2026-12-23T06:29:52Z | MemAvailable 15 GB
+master 0 | STOPPED by the runner at 06:37:52Z on WORKER-4's order (higher-priority jobs first); no GATE line, NO VERDICT; master side paused, resumes last from shard 0
