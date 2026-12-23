@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T03:04:33Z
+# WORKER-1 status, 2026-12-23T03:28:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -35,6 +35,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-3b-final-1  ref=2a2269aaa618cdaee3b6530a615b117cc50a9407
+- reds-rt-noroad  ref=a7ab1a200df822da4cba2cb1513171e047babe46
 - floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
@@ -759,6 +761,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:56Z Livery: the USER said yes: ws547-1 line 2 (the 454-gate core tier on A 822c4ab48 in 10 chunks, then B 5a71de4a3 for its reds) WILL run here, 12-20 h, after a0-3b-lab-1 (BETA, last gate), planes-wftail-a1, floatcg-race-1 and wxmenu-1. A push after each chunk; WS547 DONE on the last.
 - 02:58Z A0 Assist: a0-3b-lab-1 DONE 45a84f15b (claude/ci-results-a0-3b-lab-1), 310fc386 built here (not committed): ALL 10 PASS, none skipped (browser gates under SwiftShader): PHONETRIP 396 s, TESTFIELD 182 s, PWA, EXPERIENCE, GFX, STORYPACK 19 s, UISMOKE 156 s, GARAGEFIRST, LIGHT 9 s, BETA 355 s. No FAIL row to compare with the hp3 table. (One summary pass hung on a bad regex mid-run and was fixed; no run was affected.)
 - 03:04Z World airfields: wxmenu-1 DROPPED here before it started (moved to WORKER-8 as wxmenu-1b), as asked.
+- 03:28Z A0 Assist: JOB a0-3b-final-1 (PRIORITY) set up from a0-3b-final-1.txt (claude/a0-hp3-jobs 15421b32b), on 2a2269aaa (BUILT: not built here), all 16 gates exist there; every line as written (fetch, HEAD check, run_gates_long copy, the 3 gate lines, --jobs=2), a push after each gate line, one row per gate + every FAIL row word for word. Queued NEXT, right after Planes' planes-wftail-a1 (on its master side, about 15 min left).
+- 03:28Z A0 REDS: JOB reds-rt-noroad set up: ref a7ab1a200 (HEAD checked), var.sh read first, copied out (to the scratchpad, not /tmp) and run as sent with OUT=ci/reds-rt-noroad VAR=noroad; summary carries run.txt whole (END 0 its last line), logs whole. Queued after a0-3b-final-1. Then floatcg-race-1, then Livery's core tier (the user said yes, 12-20 h).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
