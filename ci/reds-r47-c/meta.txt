@@ -1,0 +1,4 @@
+JOB reds-r47-c (* A0 REDS, on A0's order): probe ref ccc0aac5835bb84556b87294e9e514b902728776 (rev-parse ccc0aac5835bb84556b87294e9e514b902728776); r47.sh run as sent, from the probe worktree's root; it checks out master 30bc6dbc9c454b9a806e1f44de43fb22984d394e itself (built; --no-build --jobs=2; run_gates_long.js 10800 s timeout).
+origin/master fetched at job start (2026-12-23T09:03:08Z): 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+nproc 4; node v22.23.5; alone on WORKER-4
+start 2026-12-23T09:03:08Z
