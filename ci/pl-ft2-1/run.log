@@ -1,0 +1,19 @@
+### ft1 start 2026-12-23T21:25:07Z load 2.54 2.17 2.11: cd /workspace/wt/ft2-1/flyDiy && echo "HEAD $(git rev-parse HEAD)" && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=FLYTANK,ENERGY,TANKMOUNT,TANKBAYS,CREWSEATS,COMMITHYGIENE
+### ft1 exit 1 2026-12-23T21:47:17Z
+GATE FLYTANK: PASS
+GATE COMMITHYGIENE: FAIL
+GATE CREWSEATS: PASS
+GATE ENERGY: PASS
+GATE TANKMOUNT: PASS
+GATE TANKBAYS: PASS
+### ft2 start 2026-12-23T21:47:27Z load 3.97 5.37 5.52: cd /workspace/wt/ft2-2/flyDiy && echo "HEAD $(git rev-parse HEAD)" && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=FLYTANK,ENERGY,TANKMOUNT,TANKBAYS,CREWSEATS,COMMITHYGIENE
+### ft2 exit 2 2026-12-23T21:47:30Z
+run_gates: unknown gate id(s) in --only: FLYTANK
+### ft2b start 2026-12-23T21:47:30Z load 3.90 5.33 5.50: cd /workspace/wt/ft2-2/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ENERGY,TANKMOUNT,TANKBAYS,CREWSEATS,COMMITHYGIENE
+### ft2b exit 1 2026-12-23T22:01:16Z
+GATE COMMITHYGIENE: FAIL
+GATE CREWSEATS: PASS
+GATE ENERGY: PASS
+GATE TANKMOUNT: PASS
+GATE TANKBAYS: PASS
+LANE-FT2 DONE 22:01:16

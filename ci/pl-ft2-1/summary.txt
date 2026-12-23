@@ -1,0 +1,5 @@
+DONE pl-ft2-1: 5 PASS / 1 FAIL / 0 NO VERDICT. FLYTANK PASS, ENERGY PASS, TANKMOUNT PASS, TANKBAYS PASS, CREWSEATS PASS, COMMITHYGIENE FAIL (1). The base pl-ft2-2 53403ca50 has the same COMMITHYGIENE row word for word, so it is not this branch's.
+ref 4f3fef74d765be02c78e91aef6e705df7889f1ce, built here (node tools/build.js), uncommitted.
+COMMITHYGIENE FAIL row: FAIL built file(s) in source commit ea6330c02 "reds-3 (built, on hotfix 3): index.html, dev.html, sw.js, version.json": flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+FLYTANK: rows 1-7 PASS (log in gates.log). Row 8: PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 2 (out_az90_el8 1 px, out_az270_el8 1 px)
+Note: the same COMMITHYGIENE row (ea6330c02, reds-3's built commit) is the one NEW red of a0-reds3-1 on claude/a0-reds-3.
