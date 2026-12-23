@@ -1,0 +1,9 @@
+job: heatfix-2 (runner: WORKER-4 HELPER 8)
+ref 3f14612bbf51fedae8140779bec8a2cd3bc1bc7d, rev-parse 3f14612bbf51fedae8140779bec8a2cd3bc1bc7d; branch tip at push 3f14612bbf51fedae8140779bec8a2cd3bc1bc7d
+build (flyDiy/): node tools/build.js > build.log | exit 0 | 2026-12-23T21:11:39Z -> 2026-12-23T21:11:41Z
+steps (from flyDiy/):
+a | GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PARTS,ENGUNITS,SKIS,HEATNET,STOL,COOL,JOIN > gates.log 2>&1 | exit 0 | 2026-12-23T21:11:41Z | 2026-12-23T21:22:39Z
+b | GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC > stripinc.log 2>&1 | exit 0 | 2026-12-23T21:22:39Z | 2026-12-23T21:29:05Z
+c | node tools/_engunits_check.js --verbose --jobs=2 > engunits_verbose.log 2>&1 | exit 0 | 2026-12-23T21:29:05Z | 2026-12-23T21:29:14Z
+c1d0e0def present (git cat-file -e ok)
+alone; nproc 4, node v22.24.0
