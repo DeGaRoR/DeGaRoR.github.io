@@ -18,3 +18,23 @@
 [run_gates] 1/12 jobs done · running DMGDRIVE 342 s
 [run_gates] 1/12 jobs done · running DMGDRIVE 372 s
 [run_gates] 1/12 jobs done · running DMGDRIVE 402 s
+[run_gates] 1/12 jobs done · running DMGDRIVE 432 s
+[run_gates] 1/12 jobs done · running DMGDRIVE 462 s
+[run_gates] 1/12 jobs done · running DMGDRIVE 492 s
+[run_gates] 1/12 jobs done · running DMGDRIVE 523 s
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+[run_gates] 2/12 jobs done · running DMGWALL 7 s
+[run_gates] 2/12 jobs done · running DMGWALL 37 s
+[run_gates] 2/12 jobs done · running DMGWALL 67 s
+[run_gates] 2/12 jobs done · running DMGWALL 97 s
+[run_gates] 2/12 jobs done · running DMGWALL 127 s
+[run_gates] 2/12 jobs done · running DMGWALL 157 s
+[run_gates] 2/12 jobs done · running DMGWALL 187 s
+[run_gates] 2/12 jobs done · running DMGWALL 217 s
+[run_gates] 2/12 jobs done · running DMGWALL 247 s
+[run_gates] 2/12 jobs done · running DMGWALL 277 s
+[run_gates] 2/12 jobs done · running DMGWALL 307 s
+[run_gates] 2/12 jobs done · running DMGWALL 337 s
