@@ -1,4 +1,4 @@
-COUNTS 71 PASS / 7 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 365 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 76 PASS / 8 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 359 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -210,12 +210,19 @@ NACELLE          line13  PASS
     GATE NACELLE: PASS
 LIGHTWING        line13  PASS
     GATE LIGHTWING: PASS
-RODROW           line14  PENDING
-ULTRALIGHT       line14  PENDING
-ENGINELESS       line14  PENDING
-WATERTANK        line14  PENDING
-FLIGHTQ          line14  PENDING
-SAILPLANE        line14  PENDING
+RODROW           line14  PASS
+    GATE RODROW: PASS
+ULTRALIGHT       line14  PASS
+    GATE ULTRALIGHT: PASS
+ENGINELESS       line14  PASS
+    GATE ENGINELESS: PASS
+WATERTANK        line14  PASS
+    GATE WATERTANK: PASS
+FLIGHTQ          line14  FAIL
+    GATE FLIGHTQ: FAIL (1)
+    row:   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+SAILPLANE        line14  PASS
+    GATE SAILPLANE: PASS
 PROFILE          line15  PENDING
 DESTTO           line15  PENDING
 FINALCLEAR       line15  PENDING

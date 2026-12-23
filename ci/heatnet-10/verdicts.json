@@ -848,32 +848,64 @@
  {
   "id": "RODROW",
   "line": 14,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE RODROW: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ULTRALIGHT",
   "line": 14,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ULTRALIGHT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENGINELESS",
   "line": 14,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENGINELESS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WATERTANK",
   "line": 14,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WATERTANK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLIGHTQ",
   "line": 14,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE FLIGHTQ: FAIL (1)"
+  ],
+  "rows": [
+   "  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: "
+  ]
  },
  {
   "id": "SAILPLANE",
   "line": 14,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SAILPLANE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PROFILE",
