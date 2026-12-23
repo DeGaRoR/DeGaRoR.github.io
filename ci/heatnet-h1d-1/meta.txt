@@ -1,13 +1,50 @@
 job: heatnet-h1d-1 (from WORKER-4), ref claude/engines-heat-h1d-wip
 SHA asked: b461c3adef88856382ef30d8a17c9e4a39415289
-git rev-parse HEAD in the worktree: b461c3adef88856382ef30d8a17c9e4a39415289
-worktree: git worktree add --detach /workspace/wt-heatnet b461c3adef88856382ef30d8a17c9e4a39415289
-commands (from flyDiy/):
+git rev-parse HEAD in the branch worktree: b461c3adef88856382ef30d8a17c9e4a39415289
+branch worktree: git worktree add --detach /workspace/wt-heatnet b461c3adef88856382ef30d8a17c9e4a39415289
+commands on the branch (from flyDiy/):
   node tools/build.js > ../ci/heatnet-h1d-1/build.log 2>&1      (exit 0, UTC 2026-12-23T08:49:38Z -> 2026-12-23T08:49:40Z; not committed)
-  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > ../ci/heatnet-h1d-1/run.log 2>&1      (UTC start 2026-12-23T08:49:40Z; RUNNING)
-machine: nproc 4, node -v v22.24.0, 15 GiB RAM (free -g), swap: none (swapon --show empty), no real GPU (cloud container; Chromium is SwiftShader)
-beside it: nothing else of mine (no other gate run, no probe)
-the session's notes on this run:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > ../ci/heatnet-h1d-1/run.log 2>&1      (exit 1, UTC 2026-12-23T08:49:40Z -> 2026-12-23T17:13:51Z); the FULL default battery, 511 jobs / 460 gates
+git status --porcelain on the branch worktree after the battery:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/reports/evidence/ACCEPT/flights.json
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
+ M flyDiy/reports/evidence/TESTFIELD/flights.json
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
+master side: SHA 30bc6dbc9c454b9a806e1f44de43fb22984d394e, git rev-parse HEAD in its worktree: 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+  worktree: git worktree add --detach /workspace/wt-heatnet-master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (made UTC 2026-12-23T14:45:46Z -> 2026-12-23T14:45:59Z, while the branch battery's serial tail ran; no gate or build beside it then)
+  node tools/build.js > master_build.log 2>&1      (exit 0, UTC 2026-12-23T17:14:18Z -> 2026-12-23T17:14:21Z; not committed)
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CLOUDSOFT,TAKEOFF,RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TOW,UISMOKE-PHONEFLY,PHONETAP,TREECRASH,DMGGEAR,SKIS,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,DMGDETERMINISM,FRAMECOST,ROUNDTRIP,STRIPINC,REALREFS,CONTACT,TERRAINMATCH,INSTANT,DESIGNCHECK,JOINPARITY,PARTS,ENGUNITS,OBSTACLE,MICRO,NOCONES,TREESHEETS,WINGFLEX,ENGCONFIG,LAZY > master_reds.log 2>&1      (exit 1, UTC 2026-12-23T17:14:21Z -> 2026-12-23T20:34:11Z)
+  git status --porcelain on the master worktree after:
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
+NO VERDICT re-runs on the branch worktree, each alone, after the master side:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT > rerun_INSTANT.log 2>&1      (exit 1, UTC 2026-12-23T20:34:13Z -> 2026-12-23T20:47:28Z)
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=STRIPINC > rerun_STRIPINC.log 2>&1      (exit 0, UTC 2026-12-23T20:47:28Z -> 2026-12-23T20:52:47Z)
+HEATNET whole section (the owner asked for all of it; a passing gate prints only 3 lines without --verbose), alone on the branch worktree:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HEATNET > heatnet_verbose.log 2>&1      (exit 0, UTC 2026-12-23T20:52:47Z -> 2026-12-23T20:52:48Z)
+git status --porcelain on the branch worktree after the re-runs:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/reports/evidence/ACCEPT/flights.json
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
+ M flyDiy/reports/evidence/TESTFIELD/flights.json
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
+machine: nproc 4, node -v v22.24.0, 15 GiB RAM (free -g), no swap (swapon --show empty), no real GPU (cloud container; Chromium is SwiftShader)
+beside it: nothing else of mine ran beside any of these runs (one run at a time; no probe)
+the session's notes:
 2026-12-23T08:54:42Z harness reported: kernel killed at least one process for lack of memory (during the first ~5 min of the run: TREESHEETS, CLOUDSOFT running)
 2026-12-23T09:02:45Z harness reported again: kernel killed at least one process for lack of memory (CLOUDSOFT, NOCONES running)
-- the network proxy refused connections to redirector.gvt1.com:443 (HTTP 403, host not allowed) during the run
+- the network proxy refused connections to redirector.gvt1.com:443 (HTTP 403, not allowed) several times during the runs
+- the INSTANT and STRIPINC "(exit code null)" in run.log: no GATE line, killed; the harness reported kernel OOM kills only in the first ~20 min, so whether these two were OOM kills is not shown in any log
+- progress commits on this branch were pushed every ~40 min while it ran; this commit is the final one
