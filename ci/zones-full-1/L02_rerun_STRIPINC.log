@@ -1,0 +1,15 @@
+===== ALONE AGAIN 2026-12-23T16:03:19Z: node tools/run_gates.js --no-build --verbose --jobs=1 --only=STRIPINC
+=== STRIPINC ===
+GATE STRIPINC - build 1ed294b1e449; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 10628 ms; the full repaint 44194 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13574 ms; the full repaint 44956 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   428.0 s
+total            428.0 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-23T16:10:27Z (124 = cut at 1900 s)
