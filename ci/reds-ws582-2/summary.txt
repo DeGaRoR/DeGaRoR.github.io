@@ -1,0 +1,7 @@
+RUNNING (partial; a/split.txt as it stands) reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's two split.js calls on d953d9338, master 30bc6dbc9's built files, no build.
+Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js's process by 'node -r'; your files untouched) that reads back an _arch_check run already flown for the same card + the same paths put back, so each run is flown once. a/split.txt and b/split.txt are the last, complete replay.
+Tries:
+  21:34:07 split a exit 124 (124 = this task's slot ran out; resumes next task)
+Shim: 
+
+HEAD d953d933859c36b07bea145e90e5e95c1aca84f4
