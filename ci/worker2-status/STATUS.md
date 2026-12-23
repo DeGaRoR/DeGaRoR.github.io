@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 18:11Z
+# WORKER-2 status, 2026-12-23 18:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-full-1/L04**, started 16:55Z
 - **reds-ws582-1/B**, started 18:11Z
+- **zones-full-1/L05**, started 18:29Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -849,6 +849,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-full-1 split again: L09-L12 to HELPER-A at 16:57 as job zones-full-1-a, out claude/ci-results-zones-full-1-a. Now: WORKER-2 L01-L08 (L04 running) + DERIVED by shard + master side; HELPER-A L09-L12; HELPER-D L13-L22
 - reds-ws582-1 try 1 STOPPED 17:30, NO VERDICT: page_birth.js (--jobs 2) printed 1 spec at 15:42 (twinBush 380 s) then nothing for 1 h 47 min; killed my page_birth + its Chromium; partials pushed 8f922ecc8. Retry STARTED 17:30: part A = page birth capped 1800 s (once more at --jobs 1, cap 2400 s, if cut) + diffs; parts B, C, D = the 40 A/Bs (3+3+2 cards) and D the page births flown + END 0
 - reds-ws582-1 part A DONE 18:10 (bfcae8dd8): page_birth --jobs 2 cut at 1800 s AGAIN (it hangs at 2 jobs here); the --jobs 1 retry did all 4 in ~10 min, exit 0 (da62 914.312 kg, twinBush 1359.495, c172 996.601, p38 567.238); diffs written. Part B (A/Bs da62 twinBush pushPull) STARTED 18:11
+- zones-full-1 L04 DONE 18:29 (16:55-18:29, 1 h 34 min): 16 of 21 PASS. FAIL: APSMOOTH, MICRO; COMPSTEPS FAIL in the line ('the steps child: exit null') but PASS alone; OPENORDER FAIL (2) on the batch line, but shards 0-2 ended '(exit code null)' after their rows (no ETIMEDOUT, oom_kill 0) = NO VERDICT for those shards until rerun directly (queued after L08); UISMOKE-PHONEFLY NO VERDICT (THROW) twice: 'Error: the phone test flight is not on the test field (flat true)'. L05 STARTED 18:29
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -857,6 +858,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| zones-full-1/L04 | 18:29 | end |  |
 | zones-full-1/L03 | 16:55 | end |  |
 | ws550-6 | 16:25 | end | DONE ws550-6 (* Planes fleet fixes): claude/planes-ws550-3 6d627e3e3 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD 6d627e3e30daa7f8efc7b9f7476a546c41a94e42, checked; build exit 0 (in the tree only; never committed or pushed); branch gates exit 0, wall 886 s (124 = cut at 4000 s); red or no verdict on the branch: none; gate             / branch                   / master; CANDIDATES       / PASS                     / -; PLANELISTS       / PASS                     / -; FLEET            / PASS          |
 | ws550-5 | 16:04 | end | DONE ws550-5 (* Planes fleet fixes): claude/planes-ws550-3 6fdf9cf21 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD 6fdf9cf2198e9ad96f6f036934b7187ab14c886c, checked; build exit 0 (in the tree only; never committed or pushed); branch gates exit 1, wall 280 s (124 = cut at 4000 s); red or no verdict on the branch: CANDIDATES; master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; master gates (CANDIDATES) exit 0, wall 252 s (its committed build); gate             / branch                   /  |
