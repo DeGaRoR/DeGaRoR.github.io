@@ -1,0 +1,176 @@
+DONE reds-full8d-1: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane)
+
+reds-full8d-1 (A0 REDS, the fresh full count of master asked for today): ONE full count on 8dec759d6 (master after hotfix 2, built: no build), HEAD checked (HEADCHECK and HEAD in meta.txt). The 19 lines of full8d/reds-full8d-1.txt (origin/claude/reds-full-jobs 3dfee2d61, README read), run from flyDiy/ in order, red or not, nothing beside; a push after every line. A gate with no GATE line or a killed page ran once more ALONE --jobs=1, both reported. tools/run_gates_long.js is the uncommitted copy (3 h timer), never committed. Logs: L<NN>.log per line. Pages ran with this box's chromium (software GL); none skipped.
+
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T19:54:58Z)
+LINE 01/19 start 19:54:58, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the copy below is made
+LINE 01 exit 0, 3 s | 2 GATE lines
+LINE 02/19 start 19:55:04, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+LINE 02 exit 0, 0 s | 0 GATE lines
+LINE 03/19 start 19:55:06, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,STAND,BEACON,SHADOWSKY,WS156,RAIN,ENGINEDIALS,COWL,STOREDRAW,GEAR,PANEL,HANGAR,OBSTFRAME,MEDIA
+LINE 03 exit 0, 4 s | 14 GATE lines
+LINE 04/19 start 19:55:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
+LINE 04 exit 0, 60 s | 14 GATE lines
+LINE 05/19 start 19:56:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,HYDRODYN,NODUMMY,CLIMATE,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
+LINE 05 exit 0, 207 s | 14 GATE lines
+LINE 06/19 start 19:59:46, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
+LINE 06 exit 1, 746 s | 14 GATE lines
+LINE 07/19 start 20:12:15, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
+LINE 07 exit 0, 829 s | 9 GATE lines
+LINE 08/19 start 20:26:06, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,DMGGLASS,WETFX-PAGE,FRAMECOST
+LINE 08 exit 1, 707 s | 4 GATE lines
+LINE 09/19 start 20:37:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+LINE 09 exit 0, 1566 s | 7 GATE lines
+LINE 10/19 start 21:04:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+LINE 10 exit 1, 3931 s | 7 GATE lines
+LINE 11/19 start 22:09:39, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
+LINE 11 exit 0, 821 s | 1 GATE lines
+LINE 12/19 start 22:23:23, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+LINE 12 exit 0, 208 s | 1 GATE lines
+LINE 13/19 start 22:26:53, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
+LINE 13 exit 0, 391 s | 1 GATE lines
+LINE 14/19 start 22:33:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+LINE 14 exit 0, 504 s | 1 GATE lines
+LINE 15/19 start 22:41:54, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+LINE 15 exit 0, 1360 s | 1 GATE lines
+LINE 16/19 start 23:04:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+LINE 16 exit 0, 1901 s | 1 GATE lines
+LINE 17/19 start 23:36:21, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+LINE 17 exit 0, 2309 s | 1 GATE lines
+LINE 18/19 start 00:14:53, from flyDiy/: for n in 106 8 1 18 85 109 110 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 8 of 42; a row per aeroplane in summary.txt
+LINE 18 exit 0, 2355 s | 8 GATE lines
+LINE 19/19 start 00:54:11, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+LINE 19 exit 0, 657 s | 1 GATE lines
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  BUILT            PASS       line 01: GATE BUILT: PASS
+  COMMITHYGIENE    PASS       line 01: GATE COMMITHYGIENE: PASS
+  BOOT             PASS       line 03: GATE BOOT: PASS
+  STAND            PASS       line 03: GATE STAND: PASS
+  BEACON           PASS       line 03: GATE BEACON: PASS
+  SHADOWSKY        PASS       line 03: GATE SHADOWSKY: PASS
+  WS156            PASS       line 03: GATE WS156: PASS
+  RAIN             PASS       line 03: GATE RAIN: PASS
+  ENGINEDIALS      PASS       line 03: GATE ENGINEDIALS: PASS
+  COWL             PASS       line 03: GATE COWL: PASS
+  STOREDRAW        PASS       line 03: GATE STOREDRAW: PASS
+  GEAR             PASS       line 03: GATE GEAR: PASS
+  PANEL            PASS       line 03: GATE PANEL: PASS
+  HANGAR           PASS       line 03: GATE HANGAR: PASS
+  OBSTFRAME        PASS       line 03: GATE OBSTFRAME: PASS
+  MEDIA            PASS       line 03: GATE MEDIA: PASS
+  SINKVIS          PASS       line 04: GATE SINKVIS: PASS
+  STRUT            PASS       line 04: GATE STRUT: PASS
+  AERO             PASS       line 04: GATE AERO: PASS
+  MIRROWN          PASS       line 04: GATE MIRROWN: PASS
+  DERELICT         PASS       line 04: GATE DERELICT: PASS
+  STRIPGROUND      PASS       line 04: GATE STRIPGROUND: PASS
+  DEFAULT          PASS       line 04: GATE DEFAULT: PASS
+  MISSIONS         PASS       line 04: GATE MISSIONS: PASS
+  MUDCOAT          PASS       line 04: GATE MUDCOAT: PASS
+  KNIFE            PASS       line 04: GATE KNIFE: PASS
+  RWYKIT           PASS       line 04: GATE RWYKIT: PASS
+  WORLDRENDER      PASS       line 04: GATE WORLDRENDER: PASS
+  VEHICLE          PASS       line 04: GATE VEHICLE: PASS
+  PLANEFICHE       PASS       line 04: GATE PLANEFICHE: PASS
+  INTROSCENE       PASS       line 05: GATE INTROSCENE: PASS
+  GROUNDQUERY      PASS       line 05: GATE GROUNDQUERY: PASS
+  CLOUDGHOST       PASS       line 05: GATE CLOUDGHOST: PASS
+  SMALLFAR         PASS       line 05: GATE SMALLFAR: PASS
+  VIEW             PASS       line 05: GATE VIEW: PASS
+  HYDRODYN         PASS       line 05: GATE HYDRODYN: PASS
+  NODUMMY          PASS       line 05: GATE NODUMMY: PASS
+  CLIMATE          PASS       line 05: GATE CLIMATE: PASS
+  LIVERY           PASS       line 05: GATE LIVERY: PASS
+  BATTPLACE        PASS       line 05: GATE BATTPLACE: PASS
+  CLIP             PASS       line 05: GATE CLIP: PASS
+  WEIGHT           PASS       line 05: GATE WEIGHT: PASS
+  MATLIB           PASS       line 05: GATE MATLIB: PASS
+  ENGDRAWN         PASS       line 05: GATE ENGDRAWN: PASS
+  METKIT           PASS       line 06: GATE METKIT: PASS
+  HINGE            PASS       line 06: GATE HINGE: PASS
+  LIVERYFRAME      PASS       line 06: GATE LIVERYFRAME: PASS
+  HULL             PASS       line 06: GATE HULL: PASS
+  COVER            PASS       line 06: GATE COVER: PASS
+  DASH             PASS       line 06: GATE DASH: PASS
+  FLIGHTQ          FAIL       line 06: GATE FLIGHTQ: FAIL (1)
+        FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+  BIPLANE          PASS       line 06: GATE BIPLANE: PASS
+  VILLAGE          PASS       line 06: GATE VILLAGE: PASS
+  AUDIOENG         PASS       line 06: GATE AUDIOENG: PASS
+  DMGINTEGRITY     PASS       line 06: GATE DMGINTEGRITY: PASS
+  DMGWRECK         PASS       line 06: GATE DMGWRECK: PASS
+  TAILSKIN         PASS       line 06: GATE TAILSKIN: PASS
+  DMGFLOATTO       PASS       line 06: GATE DMGFLOATTO: PASS
+  GE               PASS       line 07: GATE GE: PASS
+  AUDIO            PASS       line 07: GATE AUDIO: PASS
+  DMGHULL          PASS       line 07: GATE DMGHULL: PASS
+  PILOTACT         PASS       line 07: GATE PILOTACT: PASS
+  WIPLINE          PASS       line 07: GATE WIPLINE: PASS
+  FLEX             PASS       line 07: GATE FLEX: PASS (3 GATE lines, one per shard)
+  DMGINST          PASS       line 07: GATE DMGINST: PASS
+  SPLAT            PASS       line 08: GATE SPLAT: PASS
+  DMGGLASS         PASS       line 08: GATE DMGGLASS: PASS
+  WETFX-PAGE       PASS       line 08: GATE WETFX-PAGE: PASS
+  FRAMECOST        FAIL       line 08: GATE FRAMECOST: FAIL (15)
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  FREIGHT          PASS       line 09: GATE FREIGHT: PASS
+  CESSNAVREF       PASS       line 09: GATE CESSNAVREF: PASS (2 GATE lines, one per shard)
+  INSTANTREL       PASS       line 09: GATE INSTANTREL: PASS (3 GATE lines, one per shard)
+  MONOWHEEL        PASS       line 09: GATE MONOWHEEL: PASS
+  LINEUP           FAIL       line 10: GATE LINEUP: FAIL (6)
+        FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+        FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+        FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+        FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+        FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+        FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  DMGSCAR          FAIL       line 10: GATE DMGSCAR: FAIL (2 of 111)
+        FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+        FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  RADIALDIV        FAIL       line 10: GATE RADIALDIV: FAIL (3)
+        FAIL mosquito: FLIGHT airborne inside 300 s
+        FAIL mosquito_1: FLIGHT airborne inside 300 s
+        FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+  TOUR             FAIL       line 10: GATE TOUR: FAIL (2) + GATE TOUR: FAIL (4) + GATE TOUR: FAIL (1) (4 GATE lines, one per shard)
+        FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+        FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+        FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+        FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+  RETRACT          PASS       line 11: GATE RETRACT: PASS
+  FLOATDUP         PASS       line 12: GATE FLOATDUP: PASS
+  HITBOX           PASS       line 13: GATE HITBOX: PASS
+  PAVEXACT         PASS       line 14: GATE PAVEXACT: PASS
+  SIMWORKER-PAGE   PASS       line 15: GATE SIMWORKER-PAGE: PASS
+  SIMWORKER-EDGES  PASS       line 16: GATE SIMWORKER-EDGES: PASS
+  RWYTREES         PASS       line 17: GATE RWYTREES: PASS
+  DERIVED list:106 FAIL       line 18
+        FAIL list:106 Spitfire (WIP)
+  DERIVED list:8   PASS       line 18
+  DERIVED list:1   PASS       line 18
+  DERIVED list:18  PASS       line 18
+  DERIVED list:85  PASS       line 18
+  DERIVED list:109 PASS       line 18
+  DERIVED list:110 PASS       line 18
+  DERIVED list:7   PASS       line 18
+  IMPSHARE         PASS       line 19: GATE IMPSHARE: PASS
+
+REDS FULL 1 DONE: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane)
