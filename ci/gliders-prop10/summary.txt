@@ -1,0 +1,89 @@
+DONE - gliders-prop10 (* Game, USER-ASKED, WS-524), ebfa92a6ba4caa143b2bf9a25f2b6a677147b17d. 9 cases, logs whole.
+Read from the lines (the job's head -8 shows only 7 sheet rows per case; the rest is in each log):
+- In every case the sheet/* rows printed carry the SAME radial value and the same point 'at y 0.505 z 0.633' for every part name (body, ceilingLoop, drawnPane, floorLoop, pillars...).
+- Radial at that point: D0.95/-0.29 0.063; D0.95/-0.09 -0.137 INSIDE (gap 0.174); D0.85/-0.22 0.043; -0.20 0.023; -0.18 0.003; D0.80/-0.20 0.048; -0.18 0.028; -0.15 -0.002 INSIDE (boomTube gap -0.031 at z 0.420; others gap 0.174); D0.75/-0.18 0.053.
+
+sheet rows per log (counted): D0.75_Y-0.18=9 D0.80_Y-0.15=9 D0.80_Y-0.18=9 D0.80_Y-0.20=9 D0.85_Y-0.18=9 D0.85_Y-0.20=9 D0.85_Y-0.22=9 D0.95_Y-0.09=9 D0.95_Y-0.29=9 
+
+stdout (word for word):
+== D 0.95 engY -0.29
+  on the skid (the run):  0.135 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial 0.063 at y 0.505 z 0.633
+  sheet/ceilingLoop                            radial 0.063 at y 0.505 z 0.633
+  sheet/drawnPane                              radial 0.063 at y 0.505 z 0.633
+  sheet/floorLoop                              radial 0.063 at y 0.505 z 0.633
+  sheet/pillarCabin                            radial 0.063 at y 0.505 z 0.633
+  sheet/pillarFront                            radial 0.063 at y 0.505 z 0.633
+  sheet/pillarPassenger                        radial 0.063 at y 0.505 z 0.633
+== D 0.95 engY -0.09
+  on the skid (the run):  0.335 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial -0.137 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.100 y 0.617 z 0.633
+  sheet/ceilingLoop                            radial -0.137 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.100 y 0.617 z 0.633
+  sheet/drawnPane                              radial -0.137 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.100 y 0.617 z 0.633
+  sheet/floorLoop                              radial -0.137 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.100 y 0.617 z 0.633
+  sheet/pillarCabin                            radial -0.137 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.100 y 0.617 z 0.633
+  sheet/pillarFront                            radial -0.137 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.100 y 0.617 z 0.633
+  sheet/pillarPassenger                        radial -0.137 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.100 y 0.617 z 0.633
+== D 0.85 engY -0.22
+  on the skid (the run):  0.255 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial 0.043 at y 0.505 z 0.633
+  sheet/ceilingLoop                            radial 0.043 at y 0.505 z 0.633
+  sheet/drawnPane                              radial 0.043 at y 0.505 z 0.633
+  sheet/floorLoop                              radial 0.043 at y 0.505 z 0.633
+  sheet/pillarCabin                            radial 0.043 at y 0.505 z 0.633
+  sheet/pillarFront                            radial 0.043 at y 0.505 z 0.633
+  sheet/pillarPassenger                        radial 0.043 at y 0.505 z 0.633
+== D 0.85 engY -0.20
+  on the skid (the run):  0.275 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial 0.023 at y 0.505 z 0.633
+  sheet/ceilingLoop                            radial 0.023 at y 0.505 z 0.633
+  sheet/drawnPane                              radial 0.023 at y 0.505 z 0.633
+  sheet/floorLoop                              radial 0.023 at y 0.505 z 0.633
+  sheet/pillarCabin                            radial 0.023 at y 0.505 z 0.633
+  sheet/pillarFront                            radial 0.023 at y 0.505 z 0.633
+  sheet/pillarPassenger                        radial 0.023 at y 0.505 z 0.633
+== D 0.85 engY -0.18
+  on the skid (the run):  0.295 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial 0.003 at y 0.505 z 0.633
+  sheet/ceilingLoop                            radial 0.003 at y 0.505 z 0.633
+  sheet/drawnPane                              radial 0.003 at y 0.505 z 0.633
+  sheet/floorLoop                              radial 0.003 at y 0.505 z 0.633
+  sheet/pillarCabin                            radial 0.003 at y 0.505 z 0.633
+  sheet/pillarFront                            radial 0.003 at y 0.505 z 0.633
+  sheet/pillarPassenger                        radial 0.003 at y 0.505 z 0.633
+== D 0.80 engY -0.20
+  on the skid (the run):  0.300 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial 0.048 at y 0.505 z 0.633
+  sheet/ceilingLoop                            radial 0.048 at y 0.505 z 0.633
+  sheet/drawnPane                              radial 0.048 at y 0.505 z 0.633
+  sheet/floorLoop                              radial 0.048 at y 0.505 z 0.633
+  sheet/pillarCabin                            radial 0.048 at y 0.505 z 0.633
+  sheet/pillarFront                            radial 0.048 at y 0.505 z 0.633
+  sheet/pillarPassenger                        radial 0.048 at y 0.505 z 0.633
+== D 0.80 engY -0.18
+  on the skid (the run):  0.320 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial 0.028 at y 0.505 z 0.633
+  sheet/ceilingLoop                            radial 0.028 at y 0.505 z 0.633
+  sheet/drawnPane                              radial 0.028 at y 0.505 z 0.633
+  sheet/floorLoop                              radial 0.028 at y 0.505 z 0.633
+  sheet/pillarCabin                            radial 0.028 at y 0.505 z 0.633
+  sheet/pillarFront                            radial 0.028 at y 0.505 z 0.633
+  sheet/pillarPassenger                        radial 0.028 at y 0.505 z 0.633
+== D 0.80 engY -0.15
+  on the skid (the run):  0.350 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial -0.002 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.011 y 0.505 z 0.633
+  sheet/boomTube                               radial -0.002 at y 0.505 z 0.633   INSIDE THE DISC: gap -0.031 at x 0.008 y 0.505 z 0.420
+  sheet/ceilingLoop                            radial -0.002 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.011 y 0.505 z 0.633
+  sheet/drawnPane                              radial -0.002 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.011 y 0.505 z 0.633
+  sheet/floorLoop                              radial -0.002 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.011 y 0.505 z 0.633
+  sheet/pillarFront                            radial -0.002 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.011 y 0.505 z 0.633
+  sheet/pillarPassenger                        radial -0.002 at y 0.505 z 0.633   INSIDE THE DISC: gap 0.174 at x 0.011 y 0.505 z 0.633
+== D 0.75 engY -0.18
+  on the skid (the run):  0.345 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  sheet/body                                   radial 0.053 at y 0.505 z 0.633
+  sheet/ceilingLoop                            radial 0.053 at y 0.505 z 0.633
+  sheet/drawnPane                              radial 0.053 at y 0.505 z 0.633
+  sheet/floorLoop                              radial 0.053 at y 0.505 z 0.633
+  sheet/pillarCabin                            radial 0.053 at y 0.505 z 0.633
+  sheet/pillarFront                            radial 0.053 at y 0.505 z 0.633
+  sheet/pillarPassenger                        radial 0.053 at y 0.505 z 0.633
