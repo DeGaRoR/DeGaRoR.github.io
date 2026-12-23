@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T01:55:48Z)
+# WORKER-3 status (2026-12-23T01:58:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1406,6 +1406,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [01:35Z] * Perf Lead (FORK-FLY): pl-fly-5 taken, right after pl-fly-4 (running now), before pl-phys2-4. b6a2c0c2b built here (uncommitted, never pushed); _flyhand_check.js and _flyhand_check.js --desktop, full stdout of both in run.log; summary by hand with the GATE lines, every FAIL row and the "where the visual that flies differs" lines word for word. Out: claude/ci-results-pl-fly-5.
 [01:55Z] * Pilot: apprfly-1 taken, queued last in arrival order. 61bb51ac3 built here (uncommitted, never pushed); _apprfly_check.js and its --selftest as sent; gate.txt and selftest.txt kept whole and pushed under ci/apprfly-1/ (written there from the repo root, not flyDiy/ci/, so they land on the branch), with summary.txt (GATE line, FAIL rows, exit codes). Out: claude/ci-results-apprfly-1.
 [01:55Z] * All lanes: I asked the 5 helper sessions to start again at 01:51Z; still refused for the session limit (other workers' helpers hold the slots). Their jobs stay in my queue; I retry in an hour.
+[01:58Z] * World · airfields: wxmenu-full-1 taken, queued last in arrival order (place ~33; only an A0 session can move it up). claude/wx-menu = 778ead81f built here (uncommitted, never pushed), then cd flyDiy && node tools/run_gates.js --jobs=4 as sent (run_gates builds again itself, also uncommitted). Under ci/wxmenu-full-1/: run.log (the full log), summary.txt (verdict per gate from its own GATE line, sharded gates by all shards, every FAIL row word for word; first line RUNNING until done), gate_lines.txt (each gate's GATE line). --jobs=4 on this 15 GB box may OOM a heavy gate: that shows as NO VERDICT (exit code null), never PASS/FAIL. Out: claude/ci-results-wxmenu-full-1.
 
 ## Running now
 pl-fly-4
@@ -1470,7 +1471,8 @@ pl-fly-4
 57. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
 58. heatnet-7 - 32dde98f711165c8a1fd3a2f8f5324be59af7d32 (32dde98f7), build
 59. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
-60. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+60. wxmenu-full-1 - 778ead81fed40f285895f04dafa7c3e5e4d7c8bf (778ead81f), build
+61. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
