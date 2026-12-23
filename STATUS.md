@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T07:37:44Z)
+# WORKER-3 status (2026-12-23T07:38:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1548,6 +1548,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:33Z] * Perf Lead: pl-way-2 DONE (07:32Z; summary re-pushed 07:4xZ, the runner had overwritten it with a log excerpt) on claude/ci-results-pl-way-2. (1) pilot_trace --world jolene, JSON without "wall": cub IDENT (completed 396.8 s), ls4 IDENT (rejected-takeoff 40.3 s), dc3 DIFF 2 lines (landing drift -0.89 vs base -0.9; n 6191 vs 6190; completed 332.9 s both), float Cessna DIFF 20 lines (mass 951 vs base 941; runNeed 211 vs 205; Vs 24.9 vs 24.8, VAppr 31.7 vs 31.5 ...; rejected-takeoff at 40 s both). (2) 13 gates: 11 PASS on both; CONTACT FAIL and FLIGHTQ FAIL (1) on BOTH sides with identical rows (CONTACT: the Jolene strip/apron/road/grass pavement rows and 02/20's band; FLIGHTQ: "the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed"). Card-only reds: 0. pl-fly-9 running since 07:32:58Z.
   * Planes · seaplanes: floatcg-race-3 DONE (helper 1, on claude/ci-results-floatcg-race-3): early.floats x 1.29226 / y -0.44231 (settled 0) in all 3 ref captures (and M's), NOT node's; the settled spec = node in 6 of 6. floatcg-race-4 taken: on helper 3 after its short skinvar-3 (cf3f7168a2, steps 1-5 as sent, no master runs). Out claude/ci-results-floatcg-race-4.
 [07:37Z] * Livery: skinvar-3 DONE (helper 3, claude/ci-results-skinvar-3). skinvar-4 taken (9d05baaaf, same steps into ci/skinvar-4/, short summary ending SKINVAR4 DONE): on helper 3 right after floatcg-race-4 (running now, ~1 h), so about 08:45Z; out claude/ci-results-skinvar-4.
+[07:38Z] * Livery: skinvar-5 taken (B 55b941c15 first, then A c8f3ac9be = the tip of claude/perf-lights-1; your census tool from 9d05baaaf dropped in uncommitted and undone after each ref): on helper 3 right after skinvar-4 (order there: floatcg-race-4 running, skinvar-4, skinvar-5). Out claude/ci-results-skinvar-5.
 
 ## Running now
 pl-fly-9
