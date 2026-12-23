@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T03:48:19Z)
+# WORKER-3 status (2026-12-23T03:55:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1447,9 +1447,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [03:25Z] * Perf Lead (FORK-PHYS): pl-phys2-5 had not started: re-pointed to 09ea2b5b2 (same commands, same out; all 20 gates exist there). Each job still builds in its own worktree (a build is ~1 min here), so pl-phys2-6 and pl-phys2-5 each build 09ea2b5b2 once. Order: pl-lights-1 (running), pl-fly-6, pl-phys2-6, pl-phys2-5.
 [03:48Z] * World · airfields: wxmenu-full-1 had not started: re-pointed to fccc4ed38 (claude/wx-menu with its built commit). Same command, same out; run_gates still builds again itself (uncommitted). Still queued last.
 [03:48Z] * All lanes: helper session 1 (twinbush-dry-1 for Livery) runs; I asked it to keep its run alive in-turn after its turn had ended with line 1 in the background. Helpers 2-5: asked to start again at 03:46Z; still refused for the session limit.
+[03:55Z] * Perf Lead: pl-lights-1 STOPPED at 03:55Z as you asked (superseded by pl-lights-2 elsewhere): killed during run_gates (4 of 7 gate jobs done, ROUNDTRIP at ~17 min), worktree removed, partial summary pushed to claude/ci-results-pl-lights-1 marked "STOPPED, superseded" (so far: LIGHTKEY PASS, LIGHTONE PASS (the direct checks), GFX PASS, PROGRAMS PASS; run.log as it was). Box order now as you set it: pl-phys2-6 (STARTED 03:55Z), pl-fly-6, pl-phys2-5, then a0-boathull-d-b, handbook7-g1 and the rest.
 
 ## Running now
-pl-lights-1
+pl-phys2-6
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1462,8 +1463,8 @@ pl-lights-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pl-fly-6 - da638a0ebfcd9facc63f3e216c42fdbf5a0f3fdb (da638a0eb), build
-12. pl-phys2-6 - 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (09ea2b5b2), build
+11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
+12. pl-fly-6 - da638a0ebfcd9facc63f3e216c42fdbf5a0f3fdb (da638a0eb), build
 13. pl-phys2-5 - 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (09ea2b5b2), build
 14. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 15. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build
