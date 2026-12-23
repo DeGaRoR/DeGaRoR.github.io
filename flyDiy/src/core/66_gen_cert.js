@@ -1527,6 +1527,9 @@ function genCertDrive(def, item) {
   });
   return out;
 }
+// WS-524 THE SIZING PASS's map (61_gen_frame B(): '<a>,<b>' -> r), set only by tools/_size_probe.js around a buildGen
+let GEN_SIZE_MAP = null;
+function genSizeMapSet(m) { GEN_SIZE_MAP = m || null; }
 // THE CACHE: one certificate per build (its spec hash), a few builds deep
 const GEN_CERT_CACHE = new Map();
 function genCertAttach(def, opt) {

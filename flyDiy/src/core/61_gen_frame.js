@@ -397,6 +397,15 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // so GATE GENPAIRS sees a call site that asked for one; a node that
     // coincides with another is the call site's to alias.
     if (!(L >= 1e-6) || a === b) { degenerate.push([a, b, cls]); return; }
+    // WS-524 THE SIZING PASS (Deform 23 Dec, A0's go; a PROBE until the user has seen the fleet table): a member the
+    // certificate asks more of than its section gives is grown by its factor r - its section, its k and its billed mass
+    // all x r (a heavier tube, as the stab's tie row). GEN_SIZE_MAP (66_gen_cert genSizeMapSet) is keyed by the member's
+    // two node indices; null (always, outside tools/_size_probe.js) = every member as before, to the bit
+    if (typeof GEN_SIZE_MAP !== 'undefined' && GEN_SIZE_MAP) {
+      const rS = GEN_SIZE_MAP[a < b ? a + ',' + b : b + ',' + a];
+      if (rS > 1) opt = Object.assign({}, opt, { kMul: ((opt && opt.kMul) || 1) * rS, aMul: ((opt && opt.aMul > 1) ? opt.aMul : 1) * rS,
+                                                 massK: ((opt && opt.massK > 0) ? opt.massK : 1) * rS });
+    }
     const isG = cls === 'gear';
     const ulG = isG && GUL ? GUL.linK : 1;            // (L6: the ultralight monowheel's members, GEN_RULES.ulGear)
     // GEN_RULES.wingK: the wing class is x19 softer than the cap its own mass
