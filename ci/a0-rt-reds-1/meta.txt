@@ -6,3 +6,4 @@ utc start: 2026-12-23T01:37:49Z
 utc end: (running)
 nproc: 4
 node: v22.24.0
+note: the cloud worker restarted (container reboot) at ~02:3xZ during line 11 (BOOTLIFT); lines 11-12 run again from 02:3xZ on the same worktree and local build

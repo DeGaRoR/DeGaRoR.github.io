@@ -1036,3 +1036,5 @@ wall             378.5 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 ##### END LINE 10 exit 1 2026-12-23T02:18:23Z
 ##### LINE 11/12 2026-12-23T02:18:23Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+##### KILLED: the cloud worker restarted (container reboot) at ~02:3xZ during line 11 - no GATE line, no verdict from that try; the list resumes at line 11 (same worktree, same local build) 2026-12-23T02:37:11Z
+##### LINE 11/12 2026-12-23T02:37:11Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
