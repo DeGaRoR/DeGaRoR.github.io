@@ -74,6 +74,9 @@ const PAVEMENT = (() => {
   // grass strip's cost is its rasterising and the work before the exit: the most an exact mesh trim could ever save. Set at load (its own
   // program key): the pavtest modes recompile live, and that stalled the 1060's page out of the world (Perf Lead's z7, 23 Dec)
   const CEIL_ON = typeof location !== 'undefined' && /[?&]pavceil=1(?:&|$)/.test(location.search || '');
+  // PAV-NOLOOP (WS-579, 23 Dec; a measurement, NEVER a look - the strips lose their tyre tracks): ?pavnoloop=1 skips a soft strip's passes'
+  // loop. Its cost against the shipped program is the most a cheaper loop (the passes' wander baked per strip, ?pavwander) could save. At load
+  const NOLOOP_ON = typeof location !== 'undefined' && /[?&]pavnoloop=1(?:&|$)/.test(location.search || '');
   const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
   // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
   // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
@@ -2285,6 +2288,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   { float pvS = uSpec.x * smoothstep(0.85, 0.45, roughnessFactor); reflectedLight.directSpecular *= pvS; reflectedLight.indirectSpecular *= pvS; }`;
   GLSL.debug = `
   if (uPavDbg > 0.5) gl_FragColor = vec4(gPavDbg, 1.0);`;
+  if (NOLOOP_ON) {
+    const k = '          if (fk >= uRoad.x) continue;\n';
+    if (GLSL.map.split(k).length !== 2) throw new Error('PAV-NOLOOP: the loop line moved');
+    GLSL.map = GLSL.map.replace(k, '          continue;   // PAV-NOLOOP: the passes not drawn (a measurement)\n');
+  }
   if (CEIL_ON) {
     const k = '    if (out0) { diffuseColor = vec4(0.0);';
     if (GLSL.map.split(k).length !== 2) throw new Error('PAV-CEIL: the exit line moved');
@@ -2727,7 +2735,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (NOLOOP_ON ? ':noloop' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3008,7 +3016,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       return tableMat(THREE);
     }
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (NOLOOP_ON ? ':noloop' : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
