@@ -3,3 +3,23 @@ MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-23
 === CMD 2026-12-23T22:13:26Z: O=$PWD/ci/planes-ws518-s2; mkdir -p $O; echo "RUNNING planes-ws518-s2 (started $(date -u +%T)): S e4b558cb4 then B 7dd1884f5, each built, never committed" > $O/summary.txt; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): S e4b558cb4 (claude/planes-ws518-3, sources only) in its own fresh worktree, from flyDiy/: node tools/build.js (never committed), then node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose (--verbose added so each gate's block is whole in the log)"; node tools/build.js > $O/S_build.log 2>&1; echo "S build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose > $O/S_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/S_L01.log | cut -c1-80; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
 LINE 1/2 start 22:13:26: S e4b558cb4 (claude/planes-ws518-3, sources only) in its own fresh worktree, from flyDiy/: node tools/build.js (never committed), then node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose (--verbose added so each gate's block is whole in the log)
 S build exit 0
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE UISMOKE: PASS
+GATE PLANELISTS: FAIL
+GATE MEDIA: FAIL
+GATE LIVERYSTICKERS: PASS
+GATE BUGBATCH: PASS
+GATE COMMITHYGIENE: PASS
+GATE COWL: PASS
+GATE JOIN: PASS
+GATE JOINPARITY: 2 FAIL
+GATE COOL: PASS
+GATE ENERGYBASE: PASS
+GATE ENERGY: FAIL
+LINE 1 exit 1 | memory kills 0
+=== CMD exit=0 2026-12-23T22:29:53Z
+=== CMD 2026-12-23T22:29:53Z: O=$PWD/ci/planes-ws518-s2; echo "LINE 2/2 start $(date -u +%T): B 7dd1884f5 (claude/a0-brutus-1 as the job names it; the branch has since moved to b1bf1f6a8) in its own fresh worktree, built (never committed), the same command (B_L01.log)"; git worktree add -q --detach /workspace/wt-ws518-b 7dd1884f51e266209919b456008fdf895a4e1f32 && cd /workspace/wt-ws518-b/flyDiy && { echo "B HEAD $(git rev-parse HEAD)"; node tools/build.js > $O/B_build.log 2>&1; echo "B build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose > $O/B_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/B_L01.log | cut -c1-80; }; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-ws518-b; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+LINE 2/2 start 22:29:53: B 7dd1884f5 (claude/a0-brutus-1 as the job names it; the branch has since moved to b1bf1f6a8) in its own fresh worktree, built (never committed), the same command (B_L01.log)
