@@ -138,7 +138,8 @@ const GEN_CERT_V = 8;        // the certificate's own version (a cached answer i
                              // 6: G2361-G2363 (DMG-MOUNTRIG) - the nose engine on a mount ring (new members), its tubes and its isolators each one kind
                              // 7: G2366 (DMG-BUNDLE-GREEN) - the whole airframe built symmetric (every member and its mirror one envelope)
                              // 8: WS-524 (Deform 22 Dec) - the static solve converges (round 0 capped, a line search, rounds on while
-                             //    the residual falls); a case that still does not is named (unconv), never stamped
+                             //    the residual falls); a case that still does not is named (unconv), never stamped; the load steps (round 3);
+//    an oleo tailwheel's piston locked in the static frame (round 4, the PC-6's 29 cases)
 
 // is the damage layer on for this def? (30_solver's own DMG_ON: params.damage, else the page's ?damage, else the
 // default) - the page asks before it spends a thread on a certificate
@@ -564,6 +565,23 @@ function genCertSubsTrue(def) { return (def.params && (def.params.substepsTrue |
 // frame, as the rig's do) through its CG; the wing's nodes free, everything else on the trestles; the bags (the rig's
 // own: the weight over the wing strips by area, through their node weights) pressing world-down, the wing's own
 // weight with them, a wing-carried node's n m g against them; the true box
+// WS-524 round 4 (Deform 23 Dec, W4 deform-pc6conv): THE OLEO TAILWHEEL'S PISTON IN THE STATIC FRAME. 61_gen_frame
+// draws the PC-6's piston TW-TOB at kMul 1e-9 (the solver's telescope pass carries its force, 30_solver TELE); the
+// certificate's static solve has no telescope, so the 13.4 kg wheel node hung free in it (the frame's lowest elastic
+// mode, 0.0009 N/m, the wheel alone) and all 29 of the PC-6's unconverged cases were that node chased at the step cap
+// (residual about the case's load, the cases never stamped). In the static frame the piston is LOCKED at the cylinder's
+// own stiffness: in flight the oleo hangs topped out; on the ground its load goes up the strut into the clamps, the
+// fittings the certificate sizes. With it every one of the 29 converges (24-276 rounds). Only a def whose parts carry
+// a sprung twOleo moves (a rigid strut's piston is steel already, WS-076)
+function genCertKLock(def, kOf) {
+  const TO = def.parts && def.parts.twOleo;
+  if (!TO || TO.rigid || !(TO.tw >= 0) || !(TO.ob >= 0) || !(TO.oa >= 0)) return kOf;
+  const same = (b, p, q) => (b.a === p && b.b === q) || (b.a === q && b.b === p);
+  const cyl = def.beams.find(b => same(b, TO.oa, TO.ob));
+  if (!cyl || !(kOf(cyl) > 0)) return kOf;
+  const kC = kOf(cyl);
+  return b => same(b, TO.tw, TO.ob) ? kC : kOf(b);
+}
 function genCertBenchPose(def) {
   const sim = makeSim(Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: false }) }), null);
   sim.reset(0);
@@ -602,7 +620,7 @@ function genLoadStatic(def, cfg) {
   res.semi = def.nodes[tip.f].p[2];
   const b0 = genCertBench(def, 0);
   if (!b0) { res.ok = false; res.why = 'no wing strips to lay the bags on'; return res; }
-  const kT = b => (b.kTrue != null ? b.kTrue : b.k);
+  const kT = genCertKLock(def, b => (b.kTrue != null ? b.kTrue : b.k));
   let S = null;
   const sys = () => S || (S = genCertSystem(def, { kOf: kT, sub: genCertSubsTrue(def), pinned: b0.pinned, pos: b0.pos }));
   const solve = nz => { const bc = nz === 0 ? b0 : genCertBench(def, nz), out = genCertForces(sys, bc.F); if (out) res.iters += out.iters || 0; return out; };
@@ -1041,7 +1059,7 @@ function* genCertifySteps(def, opt) {
   opt = opt || {};
   const t0 = (typeof performance !== 'undefined' ? performance : Date).now(), s0 = GEN_CERT_HOOK.steps;
   const nb = def.beams.length, nN = def.nodes.length;
-  const kF = b => b.k, kT = b => (b.kTrue != null ? b.kTrue : b.k);
+  const kF = genCertKLock(def, b => b.k), kT = genCertKLock(def, b => (b.kTrue != null ? b.kTrue : b.k));
   const sysCache = {};
   const sysOf = (key, o) => () => sysCache[key] || (sysCache[key] = genCertSystem(def, o));
   const flight = sysOf('flight', { kOf: kF, sub: genCertSubs(def), free: true });
