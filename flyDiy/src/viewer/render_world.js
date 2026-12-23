@@ -6759,6 +6759,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // low flight, the ring whole, they bought nothing (p95 9 -> 13 ms). Moving (over paceStillMps in the last paceStillS) = budgetMs a frame
       FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = FILL.paceStillMps || 2; FILL.paceStillS = FILL.paceStillS || 1;
       FILL.pace = !(typeof location !== 'undefined' && /[?&]treepace=0(?:&|$)/.test(location.search || ''));   // ?treepace=0: the old per-frame budget (the A/B)
+      // TREE-SPARE (perf lead, 23 Dec; ?treepace=spare, the A/B - off by default): a CPU profile on a 30-capped 3080 had the step at
+      // 7.5 ms every frame while the frame was already late (50 ms): a slow frame gave the step more, which kept the frame slow. In
+      // 'spare' the step's time past budgetMs comes ONLY out of the last frame's spare time (FLYDIY_PACE: the cap's frame less the
+      // frame's own work less the step's own extra, less FILL.spareMarginMs), up to paceMaxMs; none after a late frame or while moving
+      FILL.paceMode = typeof location !== 'undefined' && /[?&]treepace=spare(?:&|$)/.test(location.search || '') ? 'spare' : FILL.pace ? 'pace' : 'flat';
+      FILL.spareMarginMs = FILL.spareMarginMs || 2;
       FILL.calm = typeof location !== 'undefined' && /[?&]plantcalm=1(?:&|$)/.test(location.search || '');   // OFF by default (cover_ring.js CALM, 20 Dec)
       FILL.calmMs = 0.5;   // PLANT-CALM (cover_ring.js; fillUpdate)
       FILL.urgentR = FILL.urgentR || 1200; // ...within this of the eye (the roll-out waits for 1.5 km: never at the reveal)
@@ -7464,6 +7470,30 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .catch(e => console.warn('trees: the grown catalogue did not settle (' + (e && e.message) + ')'));
         return true;
       };
+      // TREE-SPARE (perf lead, 23 Dec): the step's books for ?treepace=spare and the rig (TREE_FILL.stat): what the last step was granted and
+      // spent (and over the last 60), the extra out of spare time, and when the queue last went from empty to busy (startedAt) and back (doneAt)
+      const SPARE = { extraMs: 0, grantedMs: 0, fillMs: 0, ring: new Float32Array(60), ri: 0, rn: 0, sum: 0, wasBusy: false, startedAt: 0, doneAt: 0, late: false, frameMs: 0, workMs: 0 };
+      // the extra past budgetMs: the cap's frame less the last frame's work less what its own step spent past budgetMs (so the next frame
+      // lands on the frame less the margin, without a swing between a long step and a short one), less FILL.spareMarginMs, to paceMaxMs;
+      // none when the clock is not there, its work unmeasured, or the last frame came late (over the cap's frame + 2 ms)
+      const spareExtra = gap => {
+        const PC = typeof window !== 'undefined' ? window.FLYDIY_PACE : null;
+        if (!PC || !(PC.lastWorkMs > 0)) { SPARE.late = false; return 0; }
+        const fb = +PC.frameBudgetMs || 1000 / 60, iv = +PC.lastIvMs || 0, w = +PC.lastWorkMs;
+        SPARE.frameMs = fb; SPARE.workMs = w;
+        if ((SPARE.late = iv > fb + 2)) return 0;
+        const own = gap > 0 && gap < 1.5 * Math.max(fb, iv) ? SPARE.fillMs - FILL.budgetMs : 0;   // (the last step ran in the last frame)
+        return Math.max(0, Math.min(FILL.paceMaxMs - FILL.budgetMs, fb - (w - own) - FILL.spareMarginMs));
+      };
+      const spareBusy = t => { const b = !!cur || queue.length > 0; if (b && !SPARE.wasBusy) SPARE.startedAt = t; else if (!b && SPARE.wasBusy) SPARE.doneAt = t; SPARE.wasBusy = b; };
+      const spareFrame = (granted, ms) => {
+        SPARE.grantedMs = granted; SPARE.fillMs = ms;
+        SPARE.sum += ms - SPARE.ring[SPARE.ri]; SPARE.ring[SPARE.ri] = ms; SPARE.ri = (SPARE.ri + 1) % 60; if (SPARE.rn < 60) SPARE.rn++;
+        spareBusy(performance.now());
+      };
+      const spareStat = () => ({ mode: FILL.paceMode, paceK: +paceK.toFixed(2), paceMs: +paceMs.toFixed(3), budgetMs: +SPARE.grantedMs.toFixed(3), extraMs: +SPARE.extraMs.toFixed(3),
+        fillMs: +SPARE.fillMs.toFixed(3), avgFillMs: SPARE.rn ? +(SPARE.sum / SPARE.rn).toFixed(3) : 0, pending: queue.length + (cur ? 1 : 0), urgent: urgentNow,
+        late: SPARE.late, frameMs: +SPARE.frameMs.toFixed(2), workMs: +SPARE.workMs.toFixed(2), startedAt: SPARE.startedAt, doneAt: SPARE.doneAt });
       if (typeof window !== 'undefined')
         window.TREE_FILL = { get: () => FILL.ng,
           // WS-171 (7 Dec): the cones' state - the fill on its real trees, the walks and woodland sides refused for want of them
@@ -7569,7 +7599,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // the world rail's tree cards: one species' size multiplier over the canopy's (1 = the map's), all biomes; replants
           speciesSize: (name, k) => { if (k !== undefined) { if (+k === 1 || !(+k > 0)) delete SP_SIZE[name]; else SP_SIZE[name] = +k; staleAll(); } return SP_SIZE[name] || 1; },
           speciesSizes: () => Object.assign({}, SP_SIZE),
-          stat: () => Object.assign({}, STAT, { queued: queue.length, live: chunks.size, busy: !!cur || queue.length > 0 }),
+          stat: () => Object.assign({}, STAT, { queued: queue.length, live: chunks.size, busy: !!cur || queue.length > 0 }, spareStat()),   // (+ TREE-SPARE's books)
+          // TREE-SPARE: the step's pacing, live (the rig's A/B without a reload): 'pace' (the default), 'flat' (?treepace=0), 'spare' (?treepace=spare)
+          paceMode: m => { if (m === 'pace' || m === 'flat' || m === 'spare') { FILL.paceMode = m; FILL.pace = m !== 'flat'; SPARE.extraMs = 0; } return FILL.paceMode; },
           // G2933 (TREE-STREAM): the ring's own clock and census - need -> ready (n, meanMs, maxMs, maxFr, nearMaxMs: a new
           // part the eye could see the fill of, late: past FILL.lateS), the cards standing in (standIn, standInNear inside
           // the cards' edge), holes (an unready cell inside the edge whose cards are not built either; null off an island),
@@ -7675,11 +7707,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // TREE-PACE-2: the aircraft's own ground speed, not the camera's (an orbit round a parked aeroplane is standing still)
         if (cg && paceCg && t > paceLast && Math.hypot(cg[0] - paceCg[0], cg[2] - paceCg[1]) * 1000 > FILL.paceStillMps * (t - paceLast)) paceMoved = t;
         if (cg) paceCg = [cg[0], cg[2]];
-        paceK = FILL.pace && paceLast && t - paceMoved > FILL.paceStillS * 1000 ? Math.max(1, Math.min(250, t - paceLast) * 0.06) : 1; paceLast = t;
-        const full = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
+        const still = !!paceLast && t - paceMoved > FILL.paceStillS * 1000, prevT = paceLast;
+        paceK = FILL.pace && still ? Math.max(1, Math.min(250, t - paceLast) * 0.06) : 1; paceLast = t;
+        let full = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
+        if (FILL.paceMode === 'spare') { SPARE.extraMs = still ? spareExtra(t - prevT) : 0; full = FILL.budgetMs + SPARE.extraMs; paceK = full / FILL.budgetMs; }   // TREE-SPARE
         // PLANT-CALM (A0 20 Dec): while the aircraft moves, the frame that redraws the world's sun map builds no far trees on top (an urgent chunk still does)
         const paced = paceMs = FILL.calm && paceK === 1 && SHADOW_RATE.due() ? Math.min(full, FILL.calmMs) : full;
-        fillStep(eye, urgentNow ? Math.max(paced, FILL.urgentMs) : paced, cg);
+        const granted = urgentNow ? Math.max(paced, FILL.urgentMs) : paced;
+        spareBusy(t);
+        const f0 = performance.now();
+        fillStep(eye, granted, cg);
+        spareFrame(granted, performance.now() - f0);
         rdyFrame(eye);
         LAT.frame++;
         STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);

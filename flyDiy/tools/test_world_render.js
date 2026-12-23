@@ -267,7 +267,8 @@ const premStub = {
 const PLACE = {};
 const PREM_WINDOW = new Proxy({}, {
   get: (o, k) => k === 'RENDER_PREMISES' ? { make(T, sc, w, rec, opts) { PREM.calls.push(['make', !!(opts && opts.game)]); return premStub; } }
-               : k === 'PREMISES_HOST_OPEN' ? false : k === 'TREE_PLACE' ? PLACE.h : k === 'TREE_FILL' ? PLACE.fill : undefined,
+               : k === 'PREMISES_HOST_OPEN' ? false : k === 'TREE_PLACE' ? PLACE.h : k === 'TREE_FILL' ? PLACE.fill
+               : k === 'FLYDIY_PACE' ? PLACE.pace : undefined,   // TREE-SPARE (S6): the frame clock's stub, undefined (as before) until S6 sets it
   set: (o, k, v) => { if (k === 'TREE_PLACE') PLACE.h = v; if (k === 'TREE_FILL') PLACE.fill = v; return true; },   // TREE_FILL: the stream rows (G2934)
 });
 const warn0 = console.warn;
@@ -561,6 +562,47 @@ for (const m of trees.slice(0, 5))
           chk(lo(still) > 2 * B && lo(orbit) > 2 * B && lo(after) > 2 * B, `S5 a standing aircraft lost the long steps at ${DT} ms a frame (the ring fills slower after a reveal)`);
           chk(hi(taxi) <= B && hi(fly) <= B && hi(stopped) <= B, `S5 a moving aircraft's step may take ${Math.max(hi(taxi), hi(fly), hi(stopped))} ms at ${DT} ms a frame, over the ${B} ms budget`); }
       } finally { delete performance.now; if (performance.now !== real) performance.now = real; } }
+    // S6 (TREE-SPARE, perf lead 23 Dec; ?treepace=spare): the step's time past budgetMs comes ONLY out of the last frame's spare time
+    //    (window.FLYDIY_PACE's frameBudgetMs, lastWorkMs, lastIvMs, stubbed): none after a late frame, up to paceMaxMs - budgetMs on a
+    //    frame with room, budgetMs while moving, in the first second stopped, or with no clock; the default ('pace') hands fillStep what
+    //    it did before (TREE_FILL.stat().budgetMs = TREE-PACE's own number, a clock or none); the books (stat) carry the queue's clock
+    chk(typeof TF.paceMode === 'function', 'S6 TREE_FILL has no paceMode() (TREE-SPARE)');
+    if (typeof TF.paceMode === 'function') {
+      const real = performance.now, R0 = WF.ringStat(), B = R0.budgetMs, MX = R0.paceMaxMs, FB = 1000 / 30; let vt = real.call(performance) + 3600e3, ax = x;   // (an hour on: S5's faked clock ran ~40 s ahead of the real one)
+      performance.now = () => vt;
+      const run = (n, dt, v, pc) => { const a = []; PLACE.pace = pc; for (let i = 0; i < n; i++) { vt += dt; ax += v * dt / 1000; frame([ax, y, 0], [ax - 30, y + 8, 0]); a.push(TF.stat()); } return a; };
+      const near = (a, b) => Math.abs(a - b) < 2e-3, lo = a => Math.min(...a), hi = a => Math.max(...a), P = a => a.map(s => s.paceMs), span1 = a => lo(a).toFixed(2) + '-' + hi(a).toFixed(2);
+      try {
+        // the default: the grant TREE-PACE gave, with no clock and with one (25 ms frames: 1.5 x budgetMs; 42 ms: paceMaxMs)
+        TF.paceMode('pace');
+        for (const DT of [25, 42]) {
+          run(Math.ceil(1600 / DT), DT, 0);
+          const want = Math.min(Math.max(B, MX), B * Math.max(1, Math.min(250, DT) * 0.06));
+          const got = run(10, DT, 0).concat(run(10, DT, 0, { frameBudgetMs: FB, lastWorkMs: 15, lastIvMs: DT }));
+          const bad = got.filter(s => !near(s.paceMs, want) || !(s.urgent ? s.budgetMs >= s.paceMs : near(s.budgetMs, s.paceMs)));
+          out.push(`S6 default at ${DT} ms a frame: the step's allowance ${span1(P(got))} ms (TREE-PACE's ${want}), mode ${got[0].mode}`);
+          chk(got[0].mode === 'pace' && !bad.length, `S6 the default mode no longer hands fillStep TREE-PACE's grant at ${DT} ms a frame (${bad.length} frames off, e.g. ${bad[0] && bad[0].budgetMs} against ${want})`);
+        }
+        TF.paceMode('spare');
+        const room = w => ({ frameBudgetMs: FB, lastWorkMs: w, lastIvMs: FB + 0.1 });
+        run(50, FB, 0, room(15));                                      // standing 1.7 s on time
+        const full = run(10, FB, 0, room(15));                          // 15 ms of work: room for all of it
+        const part = run(10, FB, 0, room(25));                          // 25 ms: 33.3 - 25 - budgetMs - 2 ms (the step's own time out of the work)
+        const want2 = s => B + Math.max(0, Math.min(MX - B, FB - (25 - (s.fillMs - B)) - 2));
+        const late = run(10, 50, 0, { frameBudgetMs: FB, lastWorkMs: 10, lastIvMs: 50 });   // a late frame (50 ms on a 33.3 cap) with little work of its own (the GPU's)
+        const none = run(10, FB, 0);                                     // no clock
+        const taxi = run(90, FB, 6, room(15)), fly = run(90, FB, 27, room(15)), stopped = run(24, FB, 0, room(15)); run(18, FB, 0, room(15)); const after = run(10, FB, 0, room(15));
+        out.push(`S6 spare (budget ${B}, max ${MX}): room ${span1(P(full))}, 25 ms of work ${span1(P(part))}, late ${span1(P(late))}, no clock ${span1(P(none))}, taxi ${span1(P(taxi))}, flight ${span1(P(fly))}, stopped 0.8 s ${span1(P(stopped))}, after 1.4 s ${span1(P(after))}`);
+        chk(full.every(s => near(s.paceMs, MX)) && after.every(s => near(s.paceMs, MX)), `S6 spare: a standing frame with room was not granted paceMaxMs (${span1(P(full))}, after a stop ${span1(P(after))})`);
+        chk(part.slice(1).every((s, i) => near(s.paceMs, want2(part[i]))) && hi(P(part)) < MX, `S6 spare: 25 ms of work was not granted only its spare time (${span1(P(part))})`);
+        chk(late.every(s => near(s.paceMs, B) && s.late), `S6 spare: a late frame still gave the step extra time (${span1(P(late))})`);
+        chk(none.every(s => near(s.paceMs, B)), `S6 spare: no frame clock and still extra time (${span1(P(none))})`);
+        chk(hi(P(taxi)) <= B && hi(P(fly)) <= B && hi(P(stopped)) <= B && lo(P(taxi)) >= B, `S6 spare: a moving aircraft's step is not budgetMs (taxi ${span1(P(taxi))}, flight ${span1(P(fly))}, stopped ${span1(P(stopped))})`);
+        const st = TF.stat();
+        chk(st.mode === 'spare' && typeof st.avgFillMs === 'number' && typeof st.fillMs === 'number' && typeof st.pending === 'number' && st.startedAt > 0 && st.doneAt > 0,
+            `S6 TREE_FILL.stat() lacks the books (mode ${st.mode}, avgFillMs ${st.avgFillMs}, pending ${st.pending}, startedAt ${st.startedAt}, doneAt ${st.doneAt})`);
+      } finally { delete performance.now; if (performance.now !== real) performance.now = real; TF.paceMode('pace'); PLACE.pace = undefined; }
+    }
   }
   console.log(out.join('\n'));
 }

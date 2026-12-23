@@ -23948,6 +23948,7 @@
       if (P.even && P.refT) { const g = ts - P.refT; P.refT = 0; if (g > 3 && g < 40) P.tick = P.tick ? P.tick + 0.1 * (g - P.tick) : g; }
       if (iv && P.lastT && ts < P.due - 2) { P.refT = ts; return null; }
       const dms = P.lastT ? ts - P.lastT : 1000 / 60;
+      P.lastIv = dms; P.frameIv = iv;   // TREE-SPARE (perf lead, 23 Dec): the interval that ended at this frame and the cap's own frame, for lastIvMs / frameBudgetMs
       if (iv) P.due = (P.due && ts - P.due < iv) ? P.due + iv : ts + iv;
       const hadT = P.lastT > 0;
       P.lastT = ts;
@@ -24013,6 +24014,7 @@
     // (REVEAL, A0 22 Oct: `held` - a frame the loop ran and did not draw (holdRender) reports itself too, so a reader of the
     // frames sees each one; it is no reading of the pace: nothing here counts it)
     function end(workMs, physMs, steps, now, ran, held) {
+      P.workLast = workMs;   // TREE-SPARE: the last frame's own main-thread work (lastWorkMs), a held frame's too
       if (P.legacy || held) return;
       stWork(workMs);   // STEADY-20: would a 20 hold
       if (ran == null) ran = steps;
@@ -24073,6 +24075,9 @@
       get alpha() { return P.legacy ? 1 : Math.max(0, Math.min(1, P.acc * 60 + 0.25)); },
       get dilation() { const w = wk(); if (w) return w.dil; return P.wallW > 0.2 ? P.simW / P.wallW : 1; },   // the sim's seconds over the wall's, the last second (G612)
       budgetMs: () => 1000 / (capOf() || 60),
+      // TREE-SPARE (perf lead, 23 Dec; render_world's ?treepace=spare): the frame the cap gives NOW (the steady 20's included; 60's
+      // when uncapped), the last frame's work (end()'s workMs: the loop from rAF to its end) and the interval that ended at this frame
+      get frameBudgetMs() { return P.frameIv || 1000 / 60; }, get lastWorkMs() { return P.workLast || 0; }, get lastIvMs() { return P.lastIv || 0; },
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
                       simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
