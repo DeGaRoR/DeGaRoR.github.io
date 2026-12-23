@@ -7,7 +7,10 @@
 //            a page that kept its card fails;
 //   TABS     the rig's tabs are recorded by id; a closed tab leaves the record; a dead run's recorded tab is closed by the
 //            next run (sweepOwn) - by id, only a recorded one: the user's tab and another session's are never touched;
-//            the last tab of that Chrome is never closed (a blank one is left in its place).
+//            the last tab of that Chrome is never closed (a blank one is left in its place);
+//   LOCK     the heartbeat (23 Dec): a lock held past 30 min by a live run is kept fresh and NOT taken by a second rig;
+//            the beat leaves a file it no longer owns alone; a dead run's lock (30 min without a beat) IS taken; unlock
+//            stops the beat and removes only its own file.
 'use strict';
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 
@@ -34,6 +37,7 @@ srv.listen(0, '127.0.0.1', async () => {
   process.env.FLYDIY_REMOTE_HOST = '127.0.0.1';
   process.env.FLYDIY_REMOTE_HOSTS = path.join(dir, 'no_hosts.json');   // never the real hosts file
   process.env.FLYDIY_REMOTE_LOCKDIR = dir;
+  process.env.FLYDIY_REMOTE_HB_MS = '150'; process.env.FLYDIY_REMOTE_POLL_MS = '100';   // the LOCK rows on a short clock
   const RC = require('./remote_chrome.js');
   try {
     console.log('VERDICT the remote import');
@@ -58,6 +62,9 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(V({}).ok && V({}).how === 'none', 'no before (the box\'s own door): no verdict, the share check stands');
 
     console.log('TABS the rig\'s own, by id');
+    let threw = ''; try { await RC.sweepOwn(() => {}); } catch (e) { threw = e.message; }
+    ok(/needs this run to hold/.test(threw), 'sweepOwn refuses without the machine\'s lock (the 23 Dec guard)');
+    await RC.lock('unitT');   // the rig holds the lock before it opens or sweeps a tab
     tabs.push({ id: 'USER', type: 'page', url: 'http://example.test/' }, { id: 'OTHER', type: 'page', url: 'http://x.test/airfields' });
     const a = await RC.openTarget();
     ok(RC._tabs.read().some(t => t.id === a.id && t.pid === process.pid), 'openTarget records its tab by id and pid');
@@ -84,6 +91,28 @@ srv.listen(0, '127.0.0.1', async () => {
     const lastCmd = await RC.openTarget(); tabs.splice(0, tabs.length, tabs.find(t => t.id === lastCmd.id));
     const r2 = await RC.closeTarget(lastCmd.id, async () => ({}));
     ok(tabs.length === 1 && /about:blank/.test(r2), 'with its socket, the last tab is left on about:blank (' + r2 + ')');
+    RC.unlock();
+
+    console.log('LOCK the heartbeat');
+    const sleep = ms => new Promise(r => setTimeout(r, ms)), lf = RC.lockFile(), ago = new Date(Date.now() - RC.STALE_MS - 60000);
+    const age = () => Date.now() - fs.statSync(lf).mtimeMs;
+    ok(await RC.lock('unitA') === lf && RC._held() && !!RC._held().hb, 'lock() takes the file and starts its heartbeat');
+    fs.utimesSync(lf, ago, ago);                       // the run has held it past 30 min...
+    await sleep(500);                                  // ...and its heartbeat runs
+    ok(age() < 60000, 'a lock held past 30 min by a live run is kept fresh by its heartbeat (age ' + Math.round(age()) + ' ms)');
+    delete require.cache[require.resolve('./remote_chrome.js')];
+    const RC2 = require('./remote_chrome.js');       // a second rig (its own module: nothing held)
+    process.env.FLYDIY_REMOTE_WAIT = '0.6';
+    let took = null; try { await RC2.lock('unitB'); took = 'taken'; } catch (e) { took = String(e.message); }
+    ok(/stayed held/.test(took) && /owner=unitA/.test(fs.readFileSync(lf, 'utf8')), 'a second rig does NOT take a live run\'s lock past 30 min (' + took.slice(0, 50) + ')');
+    fs.writeFileSync(lf, 'owner=someone-else\n'); fs.utimesSync(lf, ago, ago);
+    ok(RC._beat() === false && age() > RC.STALE_MS, 'the beat leaves a file it no longer owns alone');
+    RC.unlock();
+    ok(RC._held() === null && fs.existsSync(lf), 'unlock stops the beat and never removes a file that is not its own');
+    process.env.FLYDIY_REMOTE_WAIT = '5';
+    ok(await RC2.lock('unitB') === lf && /owner=unitB/.test(fs.readFileSync(lf, 'utf8')), 'a dead run\'s lock (30 min without a beat) IS taken over');
+    RC2.unlock();
+    ok(!fs.existsSync(lf), 'unlock removes its own file');
   } catch (e) { ok(false, 'threw: ' + (e && e.stack || e)); }
   srv.close();
   try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}

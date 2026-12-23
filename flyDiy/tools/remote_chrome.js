@@ -16,6 +16,9 @@
 // THE LOCK: one remote run at a time per remote machine: <lockdir>/remote_gpu_<name>.lock (the machine's name, else its host).
 // Any existing file holds it - a hand-written one too (owner text, maybe no pid) - until it is removed or is older than 30 min
 // (its mtime). The rig waits (FLYDIY_REMOTE_WAIT seconds, default 3600) and writes its own on take.
+// THE HEARTBEAT (23 Dec, A0: a 33-min parts run lost its lock at 30 min while its page server still held the port, and the
+// next rig met it - World rocks lost 7 of 8 legs): while a run holds the lock it touches the file's mtime every minute
+// (FLYDIY_REMOTE_HB_MS), only while the file still holds its own body, so "older than 30 min" means a DEAD run, as meant.
 //
 // THE ORIGIN: the page loads from http://<box>:<port>. A LAN http origin is not a secure context unless the remote Chrome was
 // started with --unsafely-treat-insecure-origin-as-secure naming it; the rig says which it got (isSecureContext) in its log.
@@ -44,6 +47,8 @@ function resolve(asked) {
 const CFG = ASKED ? resolve(ASKED) : { remote: '', name: '', box: '', port: 0 };
 const REMOTE = CFG.remote, LAN_HOST = CFG.box, PORT = CFG.port;
 const STALE_MS = 30 * 60 * 1000;
+const HB_MS = +(process.env.FLYDIY_REMOTE_HB_MS || 60000);      // the heartbeat: a held lock's mtime touched this often
+const POLL_MS = +(process.env.FLYDIY_REMOTE_POLL_MS || 10000);  // a waiting rig looks again this often
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const enabled = () => !!REMOTE;
 const base = () => 'http://' + REMOTE;
@@ -59,14 +64,17 @@ async function lock(owner, log) {
     if (st && Date.now() - st.mtimeMs > STALE_MS) { (log || console.log)('remote: the lock ' + f + ' is older than 30 min: taken over (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); try { fs.unlinkSync(f); } catch (e) {} st = null; }
     if (!st) {
       const body = 'owner=' + (owner || 'remote_chrome') + '\npid=' + process.pid + '\nstart=' + new Date().toISOString() + '\n';
-      try { fs.writeFileSync(f, body, { flag: 'wx' }); held = { f, body, owner: owner || 'remote_chrome' }; process.on('exit', unlock); return f; } catch (e) { /* lost the race: wait again */ }
+      try { fs.writeFileSync(f, body, { flag: 'wx' }); held = { f, body, owner: owner || 'remote_chrome' }; held.hb = setInterval(beat, HB_MS); if (held.hb.unref) held.hb.unref(); process.on('exit', unlock); return f; } catch (e) { /* lost the race: wait again */ }
     } else if (!said) { said = true; (log || console.log)('remote: waiting for the lock ' + f + ' (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); }
     if (Date.now() - t0 > waitS * 1000) throw new Error('remote: the lock ' + f + ' stayed held for ' + waitS + ' s');
-    await sleep(10000);
+    await sleep(POLL_MS);
   }
 }
+function beat() {   // the heartbeat: our own file only (a file taken over holds another body and is left alone)
+  if (!held) return false; try { if (fs.readFileSync(held.f, 'utf8') !== held.body) return false; const t = new Date(); fs.utimesSync(held.f, t, t); return true; } catch (e) { return false; }
+}
 function unlock() {   // only our own file
-  if (!held) return; try { if (fs.readFileSync(held.f, 'utf8') === held.body) fs.unlinkSync(held.f); } catch (e) {} held = null;
+  if (!held) return; if (held.hb) clearInterval(held.hb); try { if (fs.readFileSync(held.f, 'utf8') === held.body) fs.unlinkSync(held.f); } catch (e) {} held = null;
 }
 
 // THE TAB RECORD (WS-523, 22 Dec: a BETA leg killed by its runner left its beta page drawing on the 1060, and the next run's
@@ -157,5 +165,5 @@ function importVerdict({ mark, still, before, got, want, keys, share }) {
   return { ok: true, how: 'rows', detail };
 }
 
-module.exports = { enabled, importVerdict, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin, asRig,
+module.exports = { enabled, importVerdict, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, _beat: beat, _held: () => held, STALE_MS, openTarget, closeTarget, pages, pageBase, freshOrigin, asRig,
                    sweepOwn, holdsLock, tabsFile, _tabs: { read: tabsRead, add: tabAdd, drop: tabDrop } };
