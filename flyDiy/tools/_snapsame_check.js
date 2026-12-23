@@ -10,8 +10,9 @@
 // (structured-cloned), and on EVERY snapshot the view's ap.intent against the full copy (simHostPlain(ap.intent, 4), what was
 // sent before) as the page got it through the clone: the same keys in the same order, the same numbers (Object.is).
 //   1 the strings and keys of the two sides agree
-//   2 the Cub's circuit from the runway (lift-off, crosswind, downwind ...): every snapshot equal; the marker carried most of
-//     the air's snapshots; a new path sent whole again (more than one full send)
+//   2 the Cub's circuit from the runway (lift-off, crosswind, downwind ...): every snapshot equal; every snapshot with a path
+//     carried it whole or as the marker, whole at most 5 % (the circuit's one path is built once: one full send; a path sent
+//     whole AGAIN is row 5's new view)
 //   3 the DC-3's circuit: the same
 //   4 the Cub from HOME's stand (the taxi path, intent.taxi): the same
 //   5 a reset mid-flight (a new pilot: apNew) and a NEW VIEW mid-flight (the page's 'resend'): the next snapshot whole, equal
@@ -105,9 +106,9 @@ if (SELF) {
 }
 
 const cub = fly({ build: 'builds/cub_2026-09-20_corrected.json', secs: 150 });
-row(cub.bad === 0 && cub.paths > 600 && cub.same + cub.full === cub.paths && cub.full >= 2 && cub.full <= 0.05 * cub.paths && cub.phases.has('DOWNWIND'), '2 the Cub\'s circuit: ' + fmt(cub));
+row(cub.bad === 0 && cub.paths > 600 && cub.same + cub.full === cub.paths && cub.full >= 1 && cub.full <= 0.05 * cub.paths && cub.phases.has('DOWNWIND'), '2 the Cub\'s circuit: ' + fmt(cub));
 const dc3 = fly({ build: 'builds/candidates/dc3_2026-10.json', secs: 120 });
-row(dc3.bad === 0 && dc3.paths > 600 && dc3.same + dc3.full === dc3.paths && dc3.full >= 2 && dc3.full <= 0.05 * dc3.paths && dc3.phases.has('DOWNWIND'), '3 the DC-3\'s circuit: ' + fmt(dc3));
+row(dc3.bad === 0 && dc3.paths > 600 && dc3.same + dc3.full === dc3.paths && dc3.full >= 1 && dc3.full <= 0.05 * dc3.paths && dc3.phases.has('DOWNWIND'), '3 the DC-3\'s circuit: ' + fmt(dc3));
 const taxi = fly({ build: 'builds/cub_2026-09-20_corrected.json', secs: 45, stand: true });
 row(taxi.bad === 0 && taxi.same > 0 && taxi.phases.has('TAXI'), '4 the Cub from HOME\'s stand (the taxi path): ' + fmt(taxi));
 const rs = fly({ build: 'builds/cub_2026-09-20_corrected.json', secs: 110, newViewAt: 60 * 95, resetAt: 60 * 100 });
