@@ -1,0 +1,4 @@
+job: zones-full-1-a (share a of zones-full-1, * World's full run of world/zones; via WORKER-2). ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d in /workspace/wt, built here once with node tools/build.js (never committed or pushed). Lines L09-L12, one at a time, each its own background task, from flyDiy/. All 92 gate ids checked present on the ref (no ENV).
+clean checkout of c383342fa7533b54d4aec1e674dc864f0fbd0a6d in /workspace/wt; built: syntax OK, build 1ed294b1e449; ===== EXIT 0 2026-12-23T16:58:34Z
+L09: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d, checked; nproc 4, loadavg 0.32 0.85 1.51 1/155 11389; start 2026-12-23T16:58:34Z
+L09: end 2026-12-23T17:37:20Z, ===== EXIT 1 2026-12-23T17:37:20Z

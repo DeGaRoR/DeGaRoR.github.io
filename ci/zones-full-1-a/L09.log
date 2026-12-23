@@ -1,0 +1,923 @@
+===== LINE L09 2026-12-23T16:58:34Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,FLIGHTSCRIPT,STRIPSURF,DESTTO,UISMOKE-PHONE,PHONEFX,PHONETRIP,CHARS,GARAGEFIRST,ROLLANIM,GROUNDLIB,PILLAR,GARAGEVIEW,ENGINEDIALS,PROPFIT,FENCES,FLOWNBAKE,WS156,MISSIONFEAS,HANGAR,TANKBAYS,GPSFACE
+[run_gates] 0/24 jobs done · running PHONETRIP 30 s, FLIGHTSCRIPT 30 s
+[run_gates] 0/24 jobs done · running PHONETRIP 60 s, FLIGHTSCRIPT 60 s
+[run_gates] 0/24 jobs done · running PHONETRIP 90 s, FLIGHTSCRIPT 90 s
+[run_gates] 0/24 jobs done · running PHONETRIP 120 s, FLIGHTSCRIPT 120 s
+[run_gates] 0/24 jobs done · running PHONETRIP 150 s, FLIGHTSCRIPT 150 s
+[run_gates] 0/24 jobs done · running PHONETRIP 180 s, FLIGHTSCRIPT 180 s
+[run_gates] 0/24 jobs done · running PHONETRIP 210 s, FLIGHTSCRIPT 210 s
+[run_gates] 0/24 jobs done · running PHONETRIP 240 s, FLIGHTSCRIPT 240 s
+[run_gates] 0/24 jobs done · running PHONETRIP 270 s, FLIGHTSCRIPT 270 s
+[run_gates] 0/24 jobs done · running PHONETRIP 300 s, FLIGHTSCRIPT 300 s
+[run_gates] 0/24 jobs done · running PHONETRIP 330 s, FLIGHTSCRIPT 330 s
+[run_gates] 0/24 jobs done · running PHONETRIP 360 s, FLIGHTSCRIPT 360 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 390 s, MISSIONFEAS 16 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 420 s, MISSIONFEAS 46 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 450 s, MISSIONFEAS 76 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 480 s, MISSIONFEAS 106 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 510 s, MISSIONFEAS 136 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 541 s, MISSIONFEAS 166 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 571 s, MISSIONFEAS 196 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 601 s, MISSIONFEAS 226 s
+[run_gates] 1/24 jobs done · running FLIGHTSCRIPT 631 s, MISSIONFEAS 256 s
+[run_gates] 2/24 jobs done · running MISSIONFEAS 286 s, DESTTO/0 9 s
+[run_gates] 2/24 jobs done · running MISSIONFEAS 316 s, DESTTO/0 39 s
+[run_gates] 2/24 jobs done · running MISSIONFEAS 346 s, DESTTO/0 69 s
+[run_gates] 2/24 jobs done · running MISSIONFEAS 376 s, DESTTO/0 99 s
+[run_gates] 2/24 jobs done · running MISSIONFEAS 406 s, DESTTO/0 129 s
+[run_gates] 2/24 jobs done · running MISSIONFEAS 437 s, DESTTO/0 159 s
+[run_gates] 2/24 jobs done · running MISSIONFEAS 467 s, DESTTO/0 189 s
+[run_gates] 3/24 jobs done · running DESTTO/0 219 s, DESTTO/1 15 s
+[run_gates] 3/24 jobs done · running DESTTO/0 249 s, DESTTO/1 45 s
+[run_gates] 3/24 jobs done · running DESTTO/0 279 s, DESTTO/1 75 s
+[run_gates] 3/24 jobs done · running DESTTO/0 309 s, DESTTO/1 105 s
+[run_gates] 3/24 jobs done · running DESTTO/0 339 s, DESTTO/1 135 s
+[run_gates] 3/24 jobs done · running DESTTO/0 369 s, DESTTO/1 165 s
+[run_gates] 3/24 jobs done · running DESTTO/0 399 s, DESTTO/1 195 s
+[run_gates] 3/24 jobs done · running DESTTO/0 429 s, DESTTO/1 225 s
+[run_gates] 3/24 jobs done · running DESTTO/0 459 s, DESTTO/1 255 s
+[run_gates] 4/24 jobs done · running DESTTO/1 285 s, DESTTO/2 8 s
+[run_gates] 4/24 jobs done · running DESTTO/1 315 s, DESTTO/2 38 s
+[run_gates] 4/24 jobs done · running DESTTO/1 345 s, DESTTO/2 68 s
+[run_gates] 4/24 jobs done · running DESTTO/1 375 s, DESTTO/2 98 s
+[run_gates] 4/24 jobs done · running DESTTO/1 405 s, DESTTO/2 128 s
+[run_gates] 4/24 jobs done · running DESTTO/1 435 s, DESTTO/2 158 s
+[run_gates] 4/24 jobs done · running DESTTO/1 465 s, DESTTO/2 188 s
+[run_gates] 4/24 jobs done · running DESTTO/1 495 s, DESTTO/2 218 s
+[run_gates] 4/24 jobs done · running DESTTO/1 525 s, DESTTO/2 248 s
+[run_gates] 4/24 jobs done · running DESTTO/1 555 s, DESTTO/2 278 s
+[run_gates] 4/24 jobs done · running DESTTO/1 585 s, DESTTO/2 308 s
+[run_gates] 4/24 jobs done · running DESTTO/1 615 s, DESTTO/2 338 s
+[run_gates] 4/24 jobs done · running DESTTO/1 645 s, DESTTO/2 368 s
+[run_gates] 4/24 jobs done · running DESTTO/1 675 s, DESTTO/2 398 s
+[run_gates] 4/24 jobs done · running DESTTO/1 705 s, DESTTO/2 428 s
+[run_gates] 4/24 jobs done · running DESTTO/1 735 s, DESTTO/2 458 s
+[run_gates] 4/24 jobs done · running DESTTO/1 765 s, DESTTO/2 488 s
+[run_gates] 5/24 jobs done · running DESTTO/1 795 s, PHONEFX 10 s
+[run_gates] 5/24 jobs done · running DESTTO/1 825 s, PHONEFX 40 s
+[run_gates] 5/24 jobs done · running DESTTO/1 855 s, PHONEFX 70 s
+[run_gates] 5/24 jobs done · running DESTTO/1 885 s, PHONEFX 100 s
+[run_gates] 6/24 jobs done · running DESTTO/1 915 s, PILLAR 9 s
+[run_gates] 6/24 jobs done · running DESTTO/1 945 s, PILLAR 39 s
+[run_gates] 6/24 jobs done · running DESTTO/1 975 s, PILLAR 69 s
+[run_gates] 6/24 jobs done · running DESTTO/1 1005 s, PILLAR 99 s
+[run_gates] 6/24 jobs done · running DESTTO/1 1035 s, PILLAR 129 s
+[run_gates] 7/24 jobs done · running DESTTO/1 1066 s, TANKBAYS 10 s
+[run_gates] 7/24 jobs done · running DESTTO/1 1096 s, TANKBAYS 40 s
+[run_gates] 8/24 jobs done · running DESTTO/1 1126 s, GPSFACE 21 s
+[run_gates] 8/24 jobs done · running DESTTO/1 1156 s, GPSFACE 51 s
+[run_gates] 8/24 jobs done · running DESTTO/1 1186 s, GPSFACE 81 s
+[run_gates] 8/24 jobs done · running DESTTO/1 1216 s, GPSFACE 111 s
+[run_gates] 8/24 jobs done · running DESTTO/1 1246 s, GPSFACE 141 s
+[run_gates] 8/24 jobs done · running DESTTO/1 1276 s, GPSFACE 171 s
+[run_gates] 10/24 jobs done · running GPSFACE 201 s, UISMOKE-PHONE 8 s
+[run_gates] 11/24 jobs done · running GPSFACE 231 s, ROLLANIM 21 s
+[run_gates] 11/24 jobs done · running GPSFACE 261 s, ROLLANIM 51 s
+[run_gates] 14/24 jobs done · running GPSFACE 291 s, SUBSTEP 1 s
+[run_gates] 14/24 jobs done · running GPSFACE 321 s, SUBSTEP 31 s
+=== SUBSTEP ===
+pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
+  tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
+  stearman                           132 -> 92 substeps, 4 dampers cut (zeta >= 3.88), network 2.40
+  camel                              the flight box: 200 -> 120 substeps, 178 wing springs softened (x0.34 at most), network 2.54
+  sesqui                             the flight box: 148 -> 120 substeps, 2 wing springs softened (x0.66 at most), network 1.92
+  jodel                              200 -> 183 substeps, 2 dampers cut (zeta >= 4.63), network 2.42
+  jodel                              the flight box: 183 -> 120 substeps, 88 wing springs softened (x0.43 at most), network 2.84
+  c172                               the flight box: 200 -> 121 substeps, 66 wing springs softened (x0.26 at most), network 2.69
+  caravan                            174 -> 162 substeps, 2 dampers cut (zeta >= 3.62), network 2.84
+  rv                                 the flight box: 200 -> 142 substeps, 46 wing springs softened (x0.39 at most), network 2.85
+  floatplane                         the flight box: 142 -> 120 substeps, 0 wing springs softened (xInfinity at most), network 1.33
+  motorglider                        the flight box: 200 -> 120 substeps, 98 wing springs softened (x0.25 at most), network 2.29
+  radial                             200 -> 200 substeps, 4 dampers cut (zeta >= 4.31), network 2.33
+  radial                             the flight box: 200 -> 145 substeps, 34 wing springs softened (x0.48 at most), network 2.86
+  etrainer                           the flight box: 200 -> 142 substeps, 88 wing springs softened (x0.25 at most), network 2.30
+  ttail                              the flight box: 200 -> 132 substeps, 51 wing springs softened (x0.39 at most), network 2.85
+  vtail                              the flight box: 200 -> 131 substeps, 52 wing springs softened (x0.39 at most), network 2.85
+  archaeopteryx                      the flight box: 128 -> 120 substeps, 4 wing springs softened (x0.88 at most), network 1.51
+  ls4                                199 -> 158 substeps, 4 dampers cut (zeta >= 3.03), network 2.38
+  ls4                                the flight box: 158 -> 124 substeps, 19 wing springs softened (x0.62 at most), network 2.85
+  da62                               the flight box: 200 -> 141 substeps, 78 wing springs softened (x0.25 at most), network 2.70
+  skymaster                          200 -> 141 substeps, 2 dampers cut (zeta >= 3.14), network 2.84
+  p38                                the flight box: 200 -> 145 substeps, 22 wing springs softened (x0.43 at most), network 2.85
+  trimotor                           the flight box: 200 -> 157 substeps, 38 wing springs softened (x0.47 at most), network 2.84
+  fourEngine                         the flight box: 200 -> 162 substeps, 24 wing springs softened (x0.47 at most), network 2.86
+  beaver                             200 -> 131 substeps, 4 dampers cut (zeta >= 2.67), network 2.84
+  test_copies/build_v10_birdman_2026-09-18.json 121 -> 78 substeps, 2 dampers cut (zeta >= 3.42), network 2.46
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.70
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== FLIGHTSCRIPT ===
+ok   1 the library holds the home circuit and the standard flights  (altiport, cub_home_taxi, east_point, float_circuit, high_final_cessna, high_final_cub, high_final_rufus, home_circuit, rufus_cabin, rufus_cabin_trees, strip_jumbo)
+  ok   1 altiport: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 cub_home_taxi: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 east_point: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 float_circuit: well formed, its plane list:4 there  (bugReports/cessnaFloatsWOrks.json)
+  ok   1 high_final_cessna: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 high_final_cub: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 high_final_rufus: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 home_circuit: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 rufus_cabin: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 rufus_cabin_trees: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 strip_jumbo: well formed, its plane list:2 there  (builds/jodel_2026-09-20_corrected.json)
+  ok   2 a bad scenario is refused, each fault said  (trees: a list of [x, z, r, h]; step 3 (taxi to the hold): until.phse unknown; step 4 (take-off): a step that waits needs its capS; step 8 (a leg nowhere): a leg needs its to; step 9 (a lift of nothing): a lift needs its by (metres))
+  ok   3 the capped taxi fails its own step with the WHY  (taxi to the hold: the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL | phase TAXI, following the taxi route to the hold)
+  ok   3 no step after it ran, the log ends on it  (3 step lines, end {"step":2,"name":"taxi to the hold","what":"the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL"})
+  ok   4 board  (t 0 > 0 s )
+  ok   4 start-up  (t 0 > 0 s )
+  ok   4 taxi to the hold  (t 0 > 224.8 s TAXI>STOP>HOLD)
+  ok   4 take-off  (t 224.8 > 325.1 s HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF)
+  ok   4 climb to 150 m  (t 325.1 > 363.1 s LIFTOFF>CLIMB)
+  ok   4 the circuit to the final  (t 363.1 > 582 s CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL)
+  ok   4 land and stop on HOME  (t 582 > 669.5 s FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   4 the home circuit flew every step, stopped on HOME  (669.5 s flown, 620 s wall)
+  ok   5 the JSONL parses, a run line first, an ok end line last  (678 lines)
+  ok   5 a step line per step, each flown one with its solver ms  (board; start-up; taxi to the hold p50 21.08/p99 56.17; take-off p50 17.71/p99 34.51; climb to 150 m p50 7.17/p99 11.45; the circuit to the final p50 6.71/p99 13.45; land and stop on HOME p50 9.07/p99 30.82)
+  ok   5 the landing step flight figures: least air speed, most sink, the touch  ({"iasMin":24.4,"sinkMax":-3.1,"hMax":159.4,"hMin":35.6,"touch":{"t":643.3,"sink":-1.15,"Va":23.8,"pitch":4.6,"ph":"FLARE"}})
+  ok   5 a sample a second, each with its phase, height and speed  (669 samples for 669.5 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== STRIPSURF ===
+(16.3 s)
+GATE STRIPSURF: PASS
+=== DESTTO ===
+--- shard 0/3 (481.2 s) ---
+ltd:cub: ok (286 s) [shard 0/3]
+  air:cub: ok (56 s) [shard 0/3]
+  air:metal: ok (129 s) [shard 0/3]
+DESTTO: 0 failure(s), 481 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1290.3 s) ---
+ltd:metal: ok (795 s) [shard 1/3]
+  ltd:jodel: ok (316 s) [shard 1/3]
+  store:cub: 1 failed (179 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1290 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (508.6 s) ---
+ltd:floats: ok (294 s) [shard 2/3]
+  ltd:twinFloats: ok (214 s) [shard 2/3]
+DESTTO: 0 failure(s), 508 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+=== UISMOKE-PHONE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the phone's bottom sheet; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 11 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+the phone garage: no sim worker, preset laptop, roll-out refused (still in the garage after 10 frames)
+the plaque's Test flight: the bench's row run, the intent stored, the page reloaded, the screen "Taking Garage Special to the test field…"
+a refused hand-off: "Could not start the test flight: this browser would not open the test field. Try again, or reload the page." with an OK
+a busy bench: "The bench is busy: wait for its check or flight to finish, then try again."
+the plane shelf's Test flight (the Lab): the same ask ("The bench is busy: wait for its check or flight to finish, then try again.")
+the menu's Test flight line: the same ask ("Could not start the test flight. Try again, or reload the page.")
+phone.css: 185 selectors, every one under html.phone (or hiding a phone-only element)
+STORAGE (phone): the view (inside 1/2, outside 1/6, long-term 1), a refusal with its reason, tap-then-column and a drop moved the aeroplanes (✓ Jodel inside 2); Fly off
+GATE UISMOKE-PHONE: PASS
+=== PHONEFX ===
+PASS the phone profile (the studio room)
+PASS the studio baked the panes their own reflections (STUDIO.glassDome 0.5, GLASS_DOME 0.5; a texture apart from the room's)
+PASS the Cub stands with its panes (8 glass materials)
+PASS every pane mirrors the glass bake (material.envMap)
+PASS the metals and the skin keep the room's (183 materials; the PHONE-1b look)
+PASS a restored context re-bakes the glass's reflections too, and the panes take the new one (canvas true, restores 0 -> 1, new texture true)
+PASS PROFILE fx is few on the phone
+PASS the dust is made on its few tier (few, 24 puffs)
+PASS the render scale is the laptop preset's (laptop 0.5; the user's 10 Dec) while profile.js scale is null
+PASS ?studioglass=0: no glass bake, the panes on the room's reflections (the look before)
+PASS ?fx=full: the dust on the preset's tier (phone)
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+=== PHONETRIP ===
+PASS the phone profile, trip page (?phtrip=1)
+PASS the garage page boots on the test field (FLYDIY_WORLD testfield)
+PASS the garage is up first, in the studio
+PASS the world is HELD for the first Test, not built behind the garage (held for the first Test (no parallel shader compile))
+PASS the garage keeps its resolution at the first garage (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS Test 1 rolls out IN THE PAGE (trip 17 ms, wall 17965 ms; steps shedWarm)
+PASS after the first Test the world is built (garage first ran 410 ms, under the roll-out's screen)
+PASS the flight draws at the phone's render scale (0.5) on Test 1 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6000000000000261 -> 4.599999999999851)
+PASS the way back 1 rolls in to the garage (trip 51 ms, wall 94 ms)
+PASS the garage keeps its resolution after the way back 1 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS Test 2 rolls out IN THE PAGE (trip 0 ms, wall 100 ms; steps )
+PASS the flight draws at the phone's render scale (0.5) on Test 2 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6166666666666937 -> 4.616666666666494)
+PASS the way back 2 rolls in to the garage (trip 51 ms, wall 77 ms)
+PASS the garage keeps its resolution after the way back 2 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS the garage keeps its resolution after a graphics row changed in it (GFX.set scale 0.67) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS nothing reloaded the page (reload 0, replace 0, a stored intent false)
+PASS the default trip: the garage alone (FLYDIY_WORLD none)
+PASS the garage keeps its resolution on the reload trip's garage page (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS the garage keeps its resolution on the reload trip's garage page after a graphics row changed in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS its Test stores the intent and reloads, as since G3791 (reload 1)
+PASS WS-451: the desktop page on the Phone preset stands its garage in the studio (studio true, the phone's false)
+PASS WS-451: its world is HELD for Go, nothing built behind the garage (held for Go (the Phone preset's garage, WS-451))
+PASS WS-451: Go builds the world under the roll-out's screen and rolls out (trip 21 ms; garage first 3623 ms, joined)
+PASS WS-451: and flies (sim t 0 -> 3.000000000000161)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+=== CHARS ===
+PASS 0 the table reads (tools/chars_table.py through python)
+PASS 0 src/chars/crowd_pack.json is baked (python tools/char_prep.py)
+PASS 1 the cast in table order: ch22, elizabeth, james, martha, leonard, david, adam, jody, kate, pete
+PASS 1 ch22: reuses the crew's manifest ch22_char.js
+PASS 1 elizabeth: its manifest media/chars/elizabeth.b98259f7.json is on disk
+PASS 1 james: its manifest media/chars/james.be11fc43.json is on disk
+PASS 1 martha: its manifest media/chars/martha.82baf12d.json is on disk
+PASS 1 leonard: its manifest media/chars/leonard.5ae347bb.json is on disk
+PASS 1 david: its manifest media/chars/david.3628450d.json is on disk
+PASS 1 adam: its manifest media/chars/adam.67a9f56a.json is on disk
+PASS 1 jody: its manifest media/chars/jody.626857c5.json is on disk
+PASS 1 kate: its manifest media/chars/kate.ec3f11ad.json is on disk
+PASS 1 pete: its manifest media/chars/pete.5c18bb9e.json is on disk
+PASS 1 the clips: briefcase, happy, idle, lookabout, pacing, phone, sad, swat, texting, walk
+PASS 1 role walk: walk
+PASS 1 role idle: idle
+PASS 1 role queue: lookabout, texting, phone, briefcase, happy, sad, swat
+PASS 1 role sit: sitidle
+PASS 1 role pace: pacing
+PASS 2 ch22: the geometry's as-is bytes hash to its name (ch22.b61d157a.gz.bin)
+PASS 2 ch22: decodeChar reads every mesh inside its slice
+PASS 2 ch22: 65 joints, 34164 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 ch22: its KTX2 budget row (chars_ktx2.js)
+PASS 2 elizabeth: the manifest's bytes hash to its name (elizabeth.b98259f7.json)
+PASS 2 elizabeth: the geometry's as-is bytes hash to its name (elizabeth.0165a6f9.gz.bin)
+PASS 2 elizabeth: decodeChar reads every mesh inside its slice
+PASS 2 elizabeth: 65 joints, 35999 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 elizabeth: 48229 triangles as its manifest says (48229)
+PASS 2 elizabeth: its KTX2 budget row (crowd_pack.json)
+PASS 2 james: the manifest's bytes hash to its name (james.be11fc43.json)
+PASS 2 james: the geometry's as-is bytes hash to its name (james.f257e26f.gz.bin)
+PASS 2 james: decodeChar reads every mesh inside its slice
+PASS 2 james: 65 joints, 30257 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 james: 53878 triangles as its manifest says (53878)
+PASS 2 james: its KTX2 budget row (crowd_pack.json)
+PASS 2 martha: the manifest's bytes hash to its name (martha.82baf12d.json)
+PASS 2 martha: the geometry's as-is bytes hash to its name (martha.dc30bb8a.gz.bin)
+PASS 2 martha: decodeChar reads every mesh inside its slice
+PASS 2 martha: 65 joints, 30469 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 martha: 49678 triangles as its manifest says (49678)
+PASS 2 martha: its KTX2 budget row (crowd_pack.json)
+PASS 2 leonard: the manifest's bytes hash to its name (leonard.5ae347bb.json)
+PASS 2 leonard: the geometry's as-is bytes hash to its name (leonard.3c1bf16b.gz.bin)
+PASS 2 leonard: decodeChar reads every mesh inside its slice
+PASS 2 leonard: 65 joints, 33097 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 leonard: 50266 triangles as its manifest says (50266)
+PASS 2 leonard: its KTX2 budget row (crowd_pack.json)
+PASS 2 david: the manifest's bytes hash to its name (david.3628450d.json)
+PASS 2 david: the geometry's as-is bytes hash to its name (david.3c5c100a.gz.bin)
+PASS 2 david: decodeChar reads every mesh inside its slice
+PASS 2 david: 65 joints, 36725 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 david: 47869 triangles as its manifest says (47869)
+PASS 2 david: its KTX2 budget row (crowd_pack.json)
+PASS 2 adam: the manifest's bytes hash to its name (adam.67a9f56a.json)
+PASS 2 adam: the geometry's as-is bytes hash to its name (adam.ba4e229b.gz.bin)
+PASS 2 adam: decodeChar reads every mesh inside its slice
+PASS 2 adam: 65 joints, 35787 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 adam: 56258 triangles as its manifest says (56258)
+PASS 2 adam: its KTX2 budget row (crowd_pack.json)
+PASS 2 jody: the manifest's bytes hash to its name (jody.626857c5.json)
+PASS 2 jody: the geometry's as-is bytes hash to its name (jody.7ba57380.gz.bin)
+PASS 2 jody: decodeChar reads every mesh inside its slice
+PASS 2 jody: 65 joints, 30397 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 jody: 52126 triangles as its manifest says (52126)
+PASS 2 jody: its KTX2 budget row (crowd_pack.json)
+PASS 2 kate: the manifest's bytes hash to its name (kate.ec3f11ad.json)
+PASS 2 kate: the geometry's as-is bytes hash to its name (kate.24d9bb72.gz.bin)
+PASS 2 kate: decodeChar reads every mesh inside its slice
+PASS 2 kate: 65 joints, 36391 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 kate: 59192 triangles as its manifest says (59192)
+PASS 2 kate: its KTX2 budget row (crowd_pack.json)
+PASS 2 pete: the manifest's bytes hash to its name (pete.5c18bb9e.json)
+PASS 2 pete: the geometry's as-is bytes hash to its name (pete.df301a4c.gz.bin)
+PASS 2 pete: decodeChar reads every mesh inside its slice
+PASS 2 pete: 65 joints, 32933 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 pete: 53738 triangles as its manifest says (53738)
+PASS 2 pete: its KTX2 budget row (crowd_pack.json)
+PASS 3 clip walk: its bytes hash to its name (anim_walk.806e68c2.gz.bin)
+PASS 3 clip walk: 33 frames x 65 joints @ 30 fps (1.07 s), 0 quaternions off unit
+PASS 3 clip walk: drives the body (15 joints)
+PASS 3 clip walk: root travel 1.6656 m/s, 33 bob samples
+PASS 3 clip walk: a walk's travel is a walking pace (1.6656 m/s; 0 = in place, the default speed)
+PASS 3 clip idle: its bytes hash to its name (anim_idle.a2589f51.gz.bin)
+PASS 3 clip idle: 133 frames x 65 joints @ 15 fps (8.80 s), 0 quaternions off unit
+PASS 3 clip idle: drives the body (15 joints)
+PASS 3 clip idle: root travel 0 m/s, 133 bob samples
+PASS 3 clip lookabout: its bytes hash to its name (anim_lookabout.99151fa0.gz.bin)
+PASS 3 clip lookabout: 97 frames x 65 joints @ 15 fps (6.40 s), 0 quaternions off unit
+PASS 3 clip lookabout: drives the body (15 joints)
+PASS 3 clip lookabout: root travel 0 m/s, 97 bob samples
+PASS 3 clip texting: its bytes hash to its name (anim_texting.19af0612.gz.bin)
+PASS 3 clip texting: 355 frames x 65 joints @ 15 fps (23.60 s), 0 quaternions off unit
+PASS 3 clip texting: drives the body (15 joints)
+PASS 3 clip texting: root travel 0 m/s, 355 bob samples
+PASS 3 clip phone: its bytes hash to its name (anim_phone.e831593b.gz.bin)
+PASS 3 clip phone: 448 frames x 65 joints @ 12 fps (37.25 s), 0 quaternions off unit
+PASS 3 clip phone: drives the body (15 joints)
+PASS 3 clip phone: root travel 0 m/s, 448 bob samples
+PASS 3 clip briefcase: its bytes hash to its name (anim_briefcase.879101a9.gz.bin)
+PASS 3 clip briefcase: 210 frames x 65 joints @ 15 fps (13.93 s), 0 quaternions off unit
+PASS 3 clip briefcase: drives the body (15 joints)
+PASS 3 clip briefcase: root travel 0.0001 m/s, 210 bob samples
+PASS 3 clip happy: its bytes hash to its name (anim_happy.1f3ba78d.gz.bin)
+PASS 3 clip happy: 46 frames x 65 joints @ 15 fps (3.00 s), 0 quaternions off unit
+PASS 3 clip happy: drives the body (15 joints)
+PASS 3 clip happy: root travel 0 m/s, 46 bob samples
+PASS 3 clip sad: its bytes hash to its name (anim_sad.d18f007c.gz.bin)
+PASS 3 clip sad: 43 frames x 65 joints @ 15 fps (2.80 s), 0 quaternions off unit
+PASS 3 clip sad: drives the body (15 joints)
+PASS 3 clip sad: root travel 0 m/s, 43 bob samples
+PASS 3 clip swat: its bytes hash to its name (anim_swat.54f6cba1.gz.bin)
+PASS 3 clip swat: 101 frames x 65 joints @ 15 fps (6.67 s), 0 quaternions off unit
+PASS 3 clip swat: drives the body (15 joints)
+PASS 3 clip swat: root travel 0.4502 m/s, 101 bob samples
+PASS 3 clip pacing: its bytes hash to its name (anim_pacing.fc845f9c.gz.bin)
+PASS 3 clip pacing: 142 frames x 65 joints @ 15 fps (9.40 s), 0 quaternions off unit
+PASS 3 clip pacing: drives the body (15 joints)
+PASS 3 clip pacing: root travel 0.0824 m/s, 142 bob samples
+PASS 3 clip pacing: a pace's drift 142 samples, reach 1.28 m (<= 1.5), the loop closes to 0.00 m (<= 0.3)
+PASS 4 straight 30 m: all 4 board (31.1 s)
+PASS 4 straight 30 m: in seat order (1,2,3,4)
+PASS 4 straight 30 m: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 straight 30 m: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 straight 30 m: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 straight 30 m: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 bent: out of a door, round a wing: all 4 board (32.9 s)
+PASS 4 bent: out of a door, round a wing: in seat order (1,2,3,4)
+PASS 4 bent: out of a door, round a wing: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 bent: out of a door, round a wing: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 bent: out of a door, round a wing: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 bent: out of a door, round a wing: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 route from aft (the hangar behind): 5 points, ends at the door with the queue's line square to it, closest to the fuselage 4.67 m, faces the door
+PASS 4 route from forward (the propeller side): 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from abeam, far out: 4 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 route from aft, the far side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 3.53 m, faces the door
+PASS 4 route from abeam, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the door side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 a path shorter than the queue: everyone boards, none closer than the spacing (closest 0.900 m)
+PASS 4 the line (four standing): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (four standing): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 31.9 s), closest 0.900 m, 0 passings
+PASS 4 the line (a pacer at the back): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (a pacer at the back): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 33.4 s), closest 0.900 m, 0 passings
+PASS 4 the line is seeded: the same job draws the same line, another job another
+PASS 5 w 0: the seated figure hidden, its own material kept
+PASS 5 w 0.4: the twin draws it, uFade 0.4, the cutout kept
+PASS 5 the twin: its own program key, the original's uniforms by reference (not a JSON copy)
+PASS 5 the twin's hook runs the original's first, then the dissolve
+PASS 5 w 1: the seated figure is its OWN material again (the crew layer's occupant untouched)
+PASS 5 a walker's twin: outdoors (uInside 0), the seated material still indoors
+PASS 6 ch22: 4.59 MiB on the wire (<= 6.1)
+PASS 6 ch22: 54961 triangles (<= 60000)
+PASS 6 elizabeth: 3.24 MiB on the wire (<= 6.1)
+PASS 6 elizabeth: 48229 triangles (<= 60000)
+PASS 6 james: 4.44 MiB on the wire (<= 6.1)
+PASS 6 james: 53878 triangles (<= 60000)
+PASS 6 martha: 3.84 MiB on the wire (<= 6.1)
+PASS 6 martha: 49678 triangles (<= 60000)
+PASS 6 leonard: 3.52 MiB on the wire (<= 6.1)
+PASS 6 leonard: 50266 triangles (<= 60000)
+PASS 6 david: 2.68 MiB on the wire (<= 6.1)
+PASS 6 david: 47869 triangles (<= 60000)
+PASS 6 adam: 6.01 MiB on the wire (<= 6.1)
+PASS 6 adam: 56258 triangles (<= 60000)
+PASS 6 jody: 4.19 MiB on the wire (<= 6.1)
+PASS 6 jody: 52126 triangles (<= 60000)
+PASS 6 kate: 4.38 MiB on the wire (<= 6.1)
+PASS 6 kate: 59192 triangles (<= 60000)
+PASS 6 pete: 4.47 MiB on the wire (<= 6.1)
+PASS 6 pete: 53738 triangles (<= 60000)
+PASS 6 the cast: 41.36 MiB on the wire (<= 42)
+PASS 6 clip walk: 27 KiB (<= 400)
+PASS 6 clip idle: 108 KiB (<= 400)
+PASS 6 clip lookabout: 90 KiB (<= 400)
+PASS 6 clip texting: 327 KiB (<= 400)
+PASS 6 clip phone: 334 KiB (<= 400)
+PASS 6 clip briefcase: 152 KiB (<= 400)
+PASS 6 clip happy: 42 KiB (<= 400)
+PASS 6 clip sad: 24 KiB (<= 400)
+PASS 6 clip swat: 86 KiB (<= 400)
+PASS 6 clip pacing: 95 KiB (<= 400)
+PASS 7 crowd.js is a MANIFEST.lazy file (build.js)
+PASS 7 index.html inlines no crowd code and names no cast manifest
+PASS 7 no cast member has a boot manifest (src/chars/<key>_char.js)
+PASS 8 _cage_char.js declares BODY_K
+PASS 8 ch42 stands 1.78 m (1.6-1.9)
+PASS 8 ch02 stands 1.74 m (1.6-1.9)
+PASS 8 remy stands 1.75 m (1.6-1.9)
+PASS 8 ch22 stands 1.73 m (1.6-1.9)
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c six boot sites leave the world out under it (the world's steps, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (6 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+  ok   WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone's own profile are not  ([true,false,false,false,false,false])
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== GROUNDLIB ===
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+PASS 1 every file the table names is on disk (66 sets)
+PASS 1 every cooked file (57) is one gzip stream of two 512^2 RGBA planes, named by the raw bytes' hash
+PASS 2 splat: every key's two cooked planes are the texels the old code packed in Chrome (22 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 pavement: every key's two cooked planes are the texels the old code packed in Chrome (35 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 lot: every map file is byte for byte the old manifest's (15 maps; bound as plain textures)
+PASS 2 site: every map file is byte for byte the old manifest's (30 maps; bound as plain textures)
+PASS 2 splat: every map file is byte for byte the old manifest's (88 maps; the previews)
+PASS 2 pavement: every map file is byte for byte the old manifest's (140 maps; the bench)
+PASS 3 splat: the same 22 keys, in the same order
+PASS 3 pavement: the same 35 keys, in the same order
+PASS 3 lot: the same 5 keys, in the same order
+PASS 3 site: the same 10 keys, in the same order
+PASS 3 the splat's rows are RECIPE.library's order (a row's index is its layer)
+PASS 3 every set the splat's codes name has a cooked layer (14)
+PASS 3 every set the pavement's classes name has a cooked layer (24)
+PASS 4 every cooked file is what the cook makes from the table's maps now (57 re-cooked in memory)
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 9.6 s
+GATE GROUNDLIB: PASS
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 239 mm · 2.81 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 30
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 30
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.466 1.466 | strut: snap 198 mm · 2.63 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 4d jolene_cabin: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [w1: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_cabin: the same measure sees the uncut shadow over the floor  [396 m2 at the least]
+  PASS 4e jolene_cabin: no part of the apron's near picture over the room's floor, all of it kept outdoors  [w1 ground:near:w1: 108 -> 0.000 m2 over the floor of 1560]
+  PASS 4e CONTROL jolene_cabin: the same measure sees the cooked picture over the floor  [108 m2]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 4d jolene_home: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [HOME: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %; HOME.2: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_home: the same measure sees the uncut shadow over the floor  [750 m2 at the least]
+  PASS 4e jolene_home: no part of the apron's near picture over the room's floor, all of it kept outdoors  [HOME ground:near:HOME: 180 -> 0.000 m2 over the floor of 2340; HOME ground:near:HOME.2: 0 -> 0.000 m2 over the floor of 2770; HOME.2 ground:near:HOME: 0 -> 0.000 m2 over the floor of 2340; HOME.2 ground:near:HOME.2: 292 -> 0.000 m2 over the floor of 2770]
+  PASS 4e CONTROL jolene_home: the same measure sees the cooked picture over the floor  [292 m2]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5o the sheet the page draws is that shape, cut to the same floor the ground is held under (shadowShape, roomFloor)
+  PASS 5p the page cuts every decal of the scene by the room's floor (cutFloor)
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+=== ENGINEDIALS ===
+1. EVERY REGISTRY ENGINE IS A POINT ON THE DIALS
+  ok     a point for each of the 75 registry engines
+  ok     a65_sensenich74      <- continental A-65: rpm 2300, geared 0, liquid 0, bmepK 0.923533, massK 1.06811  [cg aft 0.199 m, price 13520 vs 11000]
+  ok     r1830_hs23e50        <- P&W R-1830: rpm 2700, geared 1, gearRatio 1.78, cs 1, bmepK 0.863858, massK 1.0587  [cg aft 0.16 m, price 95698 vs 78000]
+  ok     io360_mccauley       <- lycoming IO-360: rpm 2700, geared 0, liquid 0, bore 0.130175, bmepK 1.02726, massK 0.843596  [cg aft 0.243 m, price 49233 vs 52000]
+  ok     rotax277_pusher      <- rotax 277: rpm 6250, geared 1, gearRatio 2.58, liquid 0, bore 0.072, bmepK 0.766484, massK 2.06117  [cg aft 0.113 m, price 4476 vs 5300]
+  ok     rotax185_direct      <- rotax 185: rpm 5800, geared 0, liquid 0, bmepK 0.413899, massK 1.69038  [cg aft 0.106 m, price 1265 vs 1200]
+  ok     pioneer55_chainsaw   <- Pioneer chainsaw 5.5 hp: rpm 7500, geared 0, liquid 0, bmepK 0.465365, massK 1.87005  [cg aft 0.097 m, price 684 vs 450]
+  ok     hirthf33_belt        <- Hirth F-33: rpm 6500, geared 1, gearRatio 2.2, liquid 0, bmepK 0.648775, massK 1.1978  [cg aft 0.116 m, price 4451 vs 5900]
+  ok     thor202_belt         <- Polini Thor 202: rpm 9000, geared 1, gearRatio 3.4, liquid 0, bmepK 0.840991, massK 1.41206  [cg aft 0.109 m, price 5369 vs 5700]
+  ok     thor250_belt         <- Polini Thor 250: rpm 8500, geared 1, gearRatio 3.3, liquid 1, bmepK 0.81515, massK 1.12537  [cg aft 0.113 m, price 5925 vs 6750]
+  ok     thor303_belt         <- Polini Thor 303: rpm 8000, geared 1, gearRatio 3.1, liquid 1, bmepK 0.794356, massK 1.14157  [cg aft 0.116 m, price 6308 vs 7800]
+  ok     simonini_mini3       <- Simonini Mini 3: rpm 7000, geared 1, gearRatio 2.6, liquid 0, bmepK 0.825973, massK 1.40278  [cg aft 0.113 m, price 5369 vs 6750]
+  ok     vw2180_wood          <- VW 2180: rpm 3200, geared 0, liquid 0, bmepK 0.770713, massK 1.09312  [cg aft 0.191 m, price 11913 vs 8700]
+  ok     rotax582_ivo         <- rotax 582: rpm 6500, geared 1, gearRatio 2.62, liquid 1, rpmMax 6800, bmepK 0.803209, massK 1.41802  [cg aft 0.168 m, price 11581 vs 8800]
+  ok     jabiru2200_std       <- jabiru 2200: rpm 3300, geared 0, liquid 0, bore 0.0975, bmepK 1.05777, massK 0.928002  [cg aft 0.198 m, price 18996 vs 21800]
+  ok     rotax912_warp        <- rotax 912 (flat): rpm 5800, geared 1, gearRatio 2.27, liquid 1, bore 0.0795, bmepK 1.03717, massK 1.02257  [cg aft 0.228 m, price 17674 vs 22000]
+  ok     rotax912is_warp      <- rotax 912 iS: rpm 5800, geared 1, gearRatio 2.43, liquid 1, bore 0.084, bmepK 1.14568, massK 1.05429  [cg aft 0.236 m, price 23211 vs 22000]
+  ok     o200_eprops          <- continental O-200: rpm 2750, geared 0, liquid 0, bmepK 1.00891, massK 0.997747  [cg aft 0.206 m, price 23664 vs 43000]
+  ok     r985_hs2b20          <- P&W R-985: rpm 2300, geared 0, bmepK 0.925665, massK 0.803741  [cg aft 0.154 m, price 67918 vs 52000]
+  ok     verner7u_wood        <- Verner Scarlett 7U: rpm 2300, geared 0, bmepK 1.04198, massK 0.697963  [cg aft 0.127 m, price 30639 vs 31900]
+  ok     clerget9b_wood       <- Clerget 9B: rpm 1250, geared 0, bmepK 0.595603, massK 0.495546  [cg aft 0.146 m, price 33291 vs 37700]
+  ok     merlin66_rotol4      <- Rolls-Royce Merlin 66: rpm 3000, geared 1, gearRatio 2.096, liquid 1, bmepK 0.900007, massK 1.08509  [cg aft 0.631 m, price 108554 vs 261000]
+  ok     rotec3600_std        <- Rotec R3600: rpm 3600, geared 1, gearRatio 1.5, bore 0.08, bmepK 1.07454, massK 1.09115  [cg aft 0.119 m, price 40133 vs 43500]
+  ok     rotax912uls_3blade   <- rotax 912 ULS: rpm 5800, geared 1, gearRatio 2.4286, liquid 1, bmepK 1.14756, massK 0.961135  [cg aft 0.236 m, price 23211 vs 24500]
+  ok     c85_wood             <- continental C85: rpm 2575, geared 0, liquid 0, bmepK 0.979103, massK 1.00751  [cg aft 0.206 m, price 19153 vs 19200]
+  ok     c90_wood             <- continental C90: rpm 2625, geared 0, liquid 0, bmepK 1.00311, massK 0.98733  [cg aft 0.206 m, price 22109 vs 22100]
+  ok     o235_mccauley        <- lycoming O-235: rpm 2800, geared 0, liquid 0, bmepK 1.00786, massK 1.00573  [cg aft 0.217 m, price 29332 vs 29300]
+  ok     o360_sensenich       <- lycoming O-360: rpm 2700, geared 0, liquid 0, bmepK 1.02879, massK 0.833884  [cg aft 0.243 m, price 49258 vs 49300]
+  ok     cc363i_catto         <- CubCrafters CC363i: rpm 2700, geared 0, liquid 0, bmepK 1.06329, massK 0.761734  [cg aft 0.243 m, price 49830 vs 49800]
+  ok     aeio360_mt3          <- lycoming AEIO-360: rpm 2700, geared 0, liquid 0, bmepK 1.14225, massK 0.946965  [cg aft 0.243 m, price 51095 vs 51100]
+  ok     io390_hartzell       <- lycoming IO-390: rpm 2700, geared 0, liquid 0, bmepK 1.11738, massK 0.905654  [cg aft 0.25 m, price 52039 vs 52000]
+  ok     io540ab_hartzell3    <- lycoming IO-540 230 hp: rpm 2400, geared 0, liquid 0, bmepK 0.986052, massK 0.777482  [cg aft 0.333 m, price 53673 vs 53700]
+  ok     io540d_hartzell3     <- lycoming IO-540 260 hp: rpm 2700, geared 0, liquid 0, bmepK 0.990971, massK 0.843692  [cg aft 0.333 m, price 56030 vs 56000]
+  ok     io540k_hartzell3     <- lycoming IO-540 300 hp: rpm 2700, geared 0, liquid 0, bore 0.130175, bmepK 1.14327, massK 0.969297  [cg aft 0.333 m, price 58905 vs 58900]
+  ok     aeio540_mt3          <- lycoming AEIO-540: rpm 2700, geared 0, liquid 0, bmepK 1.1448, massK 0.984875  [cg aft 0.333 m, price 58932 vs 58900]
+  ok     aeio580_mt4          <- lycoming AEIO-580: rpm 2700, geared 0, liquid 0, bore 0.135103, bmepK 1.11501, massK 0.922978  [cg aft 0.343 m, price 59929 vs 59900]
+  ok     io360c_mccauley      <- continental IO-360 six: rpm 2800, geared 0, liquid 0, bmepK 1.16495, massK 0.941023  [cg aft 0.296 m, price 52039 vs 52000]
+  ok     ai14ra_us122         <- Ivchenko AI-14RA: rpm 2350, geared 1, gearRatio 1.2706, bore 0.105, bmepK 1.01804, massK 0.740888  [cg aft 0.136 m, price 56030 vs 56000]
+  ok     asz62ir_aw4          <- PZL ASz-62IR: rpm 2200, geared 1, gearRatio 1.4556, bmepK 0.995302, massK 0.837403  [cg aft 0.171 m, price 88724 vs 88700]
+  ok     scarab_wood          <- Warner Scarab: rpm 2050, geared 0, bmepK 0.821706, massK 0.801367  [cg aft 0.138 m, price 31605 vs 31600]
+  ok     superscarab165_wood  <- Warner Super Scarab 165: rpm 2250, geared 0, bmepK 0.88519, massK 0.807754  [cg aft 0.144 m, price 48779 vs 48800]
+  ok     mikron3_wood         <- Walter Mikron III: rpm 2600, geared 0, liquid 0, bmepK 0.954596, massK 1.08982  [cg aft 0.312 m, price 13339 vs 23200]
+  ok     gipsymajor1_wood     <- DH Gipsy Major: rpm 2350, geared 0, liquid 0, bmepK 0.851372, massK 0.917258  [cg aft 0.389 m, price 33291 vs 55000]
+  ok     hirth508_wood        <- Hirth HM 508D: rpm 3000, geared 1, gearRatio 1.5, liquid 0, bmepK 1.10465, massK 0.905329  [cg aft 0.353 m, price 57520 vs 58000]
+  ok     argus10c_wood        <- Argus As 10C: rpm 2000, geared 0, liquid 0, bmepK 0.877546, massK 0.799892  [cg aft 0.394 m, price 54162 vs 55100]
+  ok     o320_mccauley        <- lycoming O-320: rpm 2700, geared 0, liquid 0, bmepK 0.969391, massK 0.833036  [cg aft 0.243 m, price 40133 vs 52000]
+  ok     o540_hartzell        <- lycoming O-540: rpm 2575, geared 0, liquid 0, bmepK 0.937795, massK 0.821297  [cg aft 0.333 m, price 54054 vs 64000]
+  ok     io550_hartzell3      <- continental IO-550: rpm 2700, geared 0, liquid 0, bore 0.13335, bmepK 1.15812, massK 0.931626  [cg aft 0.339 m, price 59570 vs 60900]
+  ok     io720_hartzell3      <- lycoming IO-720: rpm 2650, geared 0, liquid 0, bmepK 1.1638, massK 0.980734  [cg aft 0.422 m, price 65124 vs 65300]
+  ok     rotax915_carbon      <- rotax 915 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bmepK 1.21435, massK 1.24349  [cg aft 0.236 m, price 36903 vs 51600]
+  ok     rotax916_carbon      <- rotax 916 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bore 0.084, bmepK 1.21782, massK 1.30103  [cg aft 0.236 m, price 42478 vs 55300]
+  ok     ranger440_wood       <- Ranger L-440: rpm 2450, geared 0, liquid 0, bmepK 1.06298, massK 0.970759  [cg aft 0.497 m, price 51095 vs 50800]
+  ok     w670_hs2b            <- Continental W-670: rpm 2075, geared 0, bmepK 0.902708, massK 0.855281  [cg aft 0.153 m, price 52840 vs 52200]
+  ok     r755_hs2b            <- Jacobs R-755: rpm 2200, geared 0, bore 0.13335, bmepK 1.02508, massK 0.835019  [cg aft 0.155 m, price 58932 vs 59500]
+  ok     m14p_v530            <- Vedeneyev M-14P: rpm 2900, geared 1, gearRatio 1.52, bmepK 0.844615, massK 0.773867  [cg aft 0.136 m, price 62750 vs 62400]
+  ok     r1340_hs12d40        <- P&W R-1340: rpm 2250, geared 0, bmepK 0.939759, massK 0.846479  [cg aft 0.164 m, price 75054 vs 75400]
+  ok     rotax503_wood        <- rotax 503: rpm 6800, geared 1, gearRatio 2.58, liquid 0, bmepK 0.586142, massK 1.50474  [cg aft 0.163 m, price 8586 vs 4700]
+  ok     emrax268_carbon      <- EMRAX 268: canD 0.3, rpm 2400, geared 0, liquid 0, bmepK 1.15103, massK 0.922247  [cg aft 0.144 m, price 19200 vs 32000]
+  ok     outrunner2212_9x47   <- RC 2212 outrunner: rpm 9000, geared 0, liquid 0, bmepK 1.09078, massK 1.23884  [cg aft 0.025 m, price 13 vs 25]
+  ok     outrunner3548_12x6   <- RC 2212 outrunner: canD 0.035, canL 0.048, volts 14.8, rpm 11000, geared 0, liquid 0, bmepK 1.35547, massK 1.54776  [cg aft 0.045 m, price 49 vs 55]
+  ok     outrunner6374_18x10  <- RC 6374 outrunner: rpm 6300, geared 0, liquid 0, bmepK 1.30298, massK 0.961259  [cg aft 0.069 m, price 122 vs 130]
+  ok     eppg_direct_130      <- e-PPG 12 kW: rpm 2500, geared 0, liquid 0, bmepK 1.05727, massK 0.986922  [cg aft 0.13 m, price 3600 vs 3800]
+  ok     jobyjm1_direct       <- Joby JM1: rpm 4550, geared 0, liquid 0, bmepK 1.03877, massK 0.85531  [cg aft 0.099 m, price 3000 vs 3000]
+  ok     fes_folding_100      <- FES sustainer: rpm 4500, geared 0, liquid 0, bmepK 1.48826, massK 1.37941  [cg aft 0.123 m, price 6600 vs 9500]
+  ok     emrax228_3blade      <- EMRAX 228: canD 0.26, rpm 2400, geared 0, liquid 0, bmepK 1.32614, massK 0.878673  [cg aft 0.13 m, price 14400 vs 11000]
+  ok     e811_velis           <- pipistrel E-811: rpm 2500, geared 0, liquid 1, bmepK 1.0208, massK 1.83069  [cg aft 0.194 m, price 17280 vs 31500]
+  ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
+  ok     pt6a114a_hartzell3   <- P&W PT6A-114A: tRpm 1900, tCanD 0.4, bmepK 1.00817, massK 1.08392, tCanL 1.192  [cg aft 0.684 m, price 365418 vs 390000]
+  ok     pt6a34_hartzell4     <- P&W PT6A-34: tRpm 2200, bmepK 1.00179, massK 0.923506, tCanL 1.1263  [cg aft 0.68 m, price 411217 vs 420000]
+  ok     pt6a42_hartzell4     <- P&W PT6A-42: tRpm 2000, bmepK 1.00006, massK 1.09143, tCanL 1.24375  [cg aft 0.731 m, price 471371 vs 455000]
+  ok     pt6a60a_hartzell4    <- P&W PT6A-60A: tRpm 1700, bmepK 1.00009, massK 1.17455, tCanL 1.35122  [cg aft 0.796 m, price 594569 vs 590000]
+  ok     pt6a27_hartzell3     <- P&W PT6A-27: tRpm 2200, bmepK 0.999971, massK 1.14111, tCanL 1.20362  [cg aft 0.664 m, price 291934 vs 410000]
+  ok     pt6a20_hartzell3     <- P&W PT6A-20: tRpm 2200, bmepK 1.0003, massK 1.10788, tCanL 1.23907  [cg aft 0.658 m, price 291906 vs 291900]
+  ok     pt6a135a_hartzell3   <- P&W PT6A-135A: tRpm 1900, bmepK 1.00021, massK 1.09667, tCanL 1.17481  [cg aft 0.671 m, price 410410 vs 386000]
+  ok     pt6a140_hartzell3    <- P&W PT6A-140: tRpm 1900, bmepK 1.00001, massK 1.20359, tCanL 1.19825  [cg aft 0.699 m, price 482014 vs 646000]
+  ok     pt6a25c_hartzell3    <- P&W PT6A-25C: tRpm 2200, tCanD 0.3873, bmepK 1.00024, massK 1.13156, tCanL 1.20295  [cg aft 0.68 m, price 410652 vs 410700]
+2. EVERY PROPELLER OFFICIAL CONTENT FLIES IS ON THE EDITOR'S ROWS
+  ok     bugReports/cessnaFloatsWOrks.json: 2.06 m, 2-blade alu, standard pitch
+  ok     builds/candidates/B-ITES.json: 1.69 m, 2-blade alu, standard pitch
+  ok     builds/candidates/Twin_busher_floats_4b.json: 1.91 m, 3-blade carbon, climb pitch
+  ok     builds/candidates/build_v7_ultralight_2026-09-05_floats.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/build_v8_pusher_2026-09-11.json: 1.59 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/camel_2026-10.json: 2.59 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/carbon_cub_ss.json: 2.03 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/cub_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/dc3_2026-10.json: 3 m, 3-blade alu, standard pitch
+  ok     builds/candidates/electric_trainer.json: 1.62 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/flydiy-build (4).json: 1.62 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/jodel_geo.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/ls4_2026-11.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/mosquito.json: 2.34 m, 3-blade wood, standard pitch
+  ok     builds/candidates/pa18_floats_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/pawnee (1).json: 1.52 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/pc6_drafting_2026-11-11.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/pc6_floats_2026-11-13.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/ruckus_2026-11-09.json: 1.73 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/ruckus_std_2026-11-09.json: 1.6 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/sailPlane.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/stearman_2026-10.json: 2.5 m, 2-blade alu, standard pitch
+  ok     builds/candidates/stol_cub_showcase.json: 1.8 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/superpetrel_V4_2.json: 1.6 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/tigermoth_2026-10.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/ugly_bi.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/cessna172r_2026-11-08.json: 1.905 m, 2-blade alu, standard pitch
+  ok     builds/cessna_stol_2026-12-07.json: 1.85 m, 3-blade carbon, climb pitch
+  ok     builds/cub_2026-09-20_corrected.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/jodel_2026-09-20_corrected.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     tools/fixtures/build_v7_ultralight_2026-09-05.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     the pitch row offers exactly what the physics flies: auto, climb, standard, cruise, seaplane (GEN_PROP_PITCH + auto)
+  ok     the float kit's pitch list is the row's, in its order
+  ok     the float kit sets the pitch through the row's writer
+3. A CUSTOM ENGINE INHERITS NOTHING FROM ITS FALLBACK KEY
+  ok     rotax582_ivo as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (2 cyl), one wing station, one tech stage, one price
+  ok     verner7u_wood as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (7 cyl), one wing station, one tech stage, one price
+  ok     r1830_hs23e50 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (14 cyl), one wing station, one tech stage, one price
+  ok     emrax268_carbon as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+  ok     pt6a114a_hartzell3 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+4. THE LATENT PHYSICS FIELDS: A ROW, OR A CONSTANT THE JOIN WRITES
+  ok     the join's constants are GEN_DEFAULT's: camber 0, crownTop 0.72, crownSide 0.07
+  ok     the mains' stiffness row writes gear.stiffness off its default (1.7 -> 1.7); at 1 it stays absent, the physics' 1
+  ok     the join leaves the camber and the crown absent: the physics flies GEN_DEFAULT's, the constants
+  ok     builds/candidates/dc3_2026-10.json: its stiffness 3 loads onto the row (s1Stiff 3)
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== PROPFIT ===
+the stock: 2-blade wood 1.88 m on 48.5 kW; design top speed 156 km/h, cut for 156, efficiency there 0.744; Tstatic 1202 N, kV2 0.1964 (it was 0.1941), redline speed 156
+  ok     1. the stock keeps its class's static thrust to the bit (1201.9 N)
+  ok     1. ...and its thrust within 5 % of the old curve from standing to its top speed (worst 0.5 %)
+  ok     1. the def flies the fitted numbers (params.prop)
+  ok     2. at the design speed the thrust is the actuator disc's at the blade's efficiency
+  ok     2. ...an efficiency of 0.744 there (wood: 0.70-0.76, under the blade's own 0.79)
+  ok     3. alu blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     3. carbon blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     4. the stock: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.000)
+a slow one: design top speed 105 km/h; Tstatic 1368 N (its class: 1202)
+  ok     4. a slow aeroplane: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.031)
+  ok     4. the draggy airframe's design top speed is the lower one (105 against 156 km/h)
+  ok     4. ...and its static thrust is at least its class's
+  ok     4. a faster one (IO-360, metal): the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.003)
+  ok     5. a standard propeller's redline speed is its aeroplane's design top speed (156 km/h)
+  ok     5. flat out at the redline speed the shaft turns its rated 2300 rpm (2300.0)
+  ok     5. ...and 2116 standing (staticK, as ever)
+  ok     5. past it the tachometer stays on the redline
+  ok     5. below the redline speed the thrust is the law's own, to the bit
+  ok     5. past it the thrust is held (555 N of the law's 625 at 195 km/h)
+  ok     5. a lower rpm limit (0.92 of rated) holds it sooner (757 against 903 N at 140 km/h)
+  ok     5. flown past the redline speed at full throttle the shaft reads 2300 rpm (rated 2300)
+  ok     6. standing: climb 1335 > standard 1202 > cruise 1058 N
+  ok     6. cut for: climb 133 < standard 156 < cruise 172 km/h
+  ok     6. the climb propeller meets its redline before the top speed (125 of 156), the cruise one never in level flight (179)
+a governed one: r1830_hs23e50 (895 kW, 2 wood blades, D 3.40 m); design top speed 375 km/h; static cap 16977 N, efficiency at the top speed 0.770
+  ok     7. a governed propeller (r1830_hs23e50) carries the disc law (params.prop.cs) and no redline speed
+  ok     7. its static cap is fm 0.65 x the blade-count factor of the ideal (16977 N, under the disc's own 22321)
+  ok     7. standing, the sim pulls the cap (16977 N)
+  ok     7. ...and at every speed to 1.3 x its top speed the thrust is min(cap, the disc's) (worst 2.2e-16)
+  ok     7. its efficiency climbs with the speed and stays under the blade's 0.79 (0.780 at 1.3 x the top speed)
+  ok     7. the published quadratic is the estimate through the disc at 0.4 x and 1 x the design top speed
+  ok     7. ...and the def carries it (params.prop.Tstatic, kV2)
+  ok     7. in thin air (3000 m) it pulls less at the same speed (6753 against 8078 N at 300 km/h)
+  flown at 300 km/h, full throttle: thrust 8078 N (the disc in that air: 8078)
+  ok     7. flown at full throttle the thrust is the disc's (within 2 %: the spool and the step's own speed)
+  ok     7. its governor holds the rated 1517 rpm standing and at the top speed
+  ok     7. the R-1830 / Hamilton Standard 23E50 row is governed
+  ok     7. a fixed-pitch build carries no disc law
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== FENCES ===
+ok   a residential building in the catalogue  (house/shore cabin)
+1 AS BUILT
+  ok   the site's fence runs are built  (4 runs)
+  ok   the house's lot is fenced  (4 lot fence segments)
+2 FENCES: NONE
+  ok   PG.siteFencesOf exists (the one reader of a site's runs)
+  ok   no fence thing: the site's runs are not built  (none)
+  ok   the house's lot is not fenced (its item record says noFence)  (0 lot fence segments)
+  ok   ...so nothing is drawn there to hit (a fence is an obstacle only by its drawn mesh)
+3 THE ITEM ALONE
+  ok   its lot fence off: the runs stay, that lot alone unfenced  (4 runs, 0 lot segments)
+4 BACK TO AS BUILT
+  ok   the fences return, thing for thing
+5 THE SAVE AND THE EDITOR
+  ok   saved and loaded back: the site's none and the item's lot fence off
+  ok   no issue
+  ok   the site's inspector has the fences row, each item its lot's fence
+GATE FENCES: PASS
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
+  (481 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== TANKBAYS ===
+1. THE CORE: four mounted bays, billed where they are
+  ok   1a the mounted bays are appended after the old ones, whose order is untouched  (nose cabin underFloor aftCabin wingRoot wingPanel wing2Root wing2Panel wing2LE strut podAft boom aeroAft aeroNose)
+  ok   1a each is a body bay to the frame, with its mount, its rule and its name
+  ok   1b every bay, the new ones too, has a volume (the outside ones: their rule's room)  (podAft 60 L, boom 40 L, aeroAft 499 L, aeroNose 366 L)
+  ok   1b behind the pod: outside the skin (its room is the rule's), from the pod's aft end  (1.40..2.00 m)
+  ok   1c a tank behind the pod weighs where it sits: 0.3 m aft moves the CG by its kilos (fuel and shell) x 0.3 / M  (CG moved 14.1 mm, 17.5 kg x 0.3 / 372 kg = 14.1 mm; 14.4 kg of fuel on the nodes)
+  ok   1c the burn drains it in place: its fuel on the nodes at its station, and an empty tank moves the CG away from it  (4 fuel nodes, their centre -0.495 m from the CG; empty: CG 20.0 mm)
+2. THE EDITOR: behind the pod, on the rod, in the fairing - placed, judged, drawn, said
+  ok   2a behind the pod is offered on a pod and rod whose aft face is free, the face measured  (face at 2.175 m)
+  ok   2a the 20 L jug finds its place and fits  (clear)
+  ok   2a ...on the centreline, upright (taller than it is deep)  (W 0.319 H 0.375 L 0.206 m)
+  ok   2a ...against the pod's aft face (the cradle reaches it), behind it  (gap 13 mm, station 2.294 m)
+  ok   2a the station written into the vessel IS the drawn one (the ledger bills what is drawn)
+  ok   2a ...and committed to the spec the aeroplane flies  (2.294 / 0.5)
+  ok   2a its cradle is drawn (the tray and the two pads to the face), none of it red
+  ok   3a the clean jug: no scanned map (no grunge), translucent  (maps [], opacity 0.72)
+  ok   3a its owner is declared (GATE PROGRAMS: feature / system / variant)  (aircraft / fuel tanks and batteries / clean plastic jug)
+  ok   3a ...and the fuel inside's own program variant (a plain transparent standard material): no new shader
+  ok   3b the flown aeroplane's door (CAGE_ENERGY.material off the payload's record) rebuilds the same clean jug
+  ok   3b the moulded plastic is kept as it was (its scanned set where the page has it, opaque)  (maps [])
+  ok   2a the flown aeroplane carries the 20 L where the spec put it  (14.40 kg of fuel)
+  ok   2b pushed into the pod it is red, with what it meets  (84 mm into a crew member; not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2b slid away from the face it is red: the cradle has nothing to bolt to  (not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2c on the rod: offered as a tank slung under the tube  (2.28..3.83 m)
+  ok   2c ...a cylinder under the rod, its top a clamp's band below it  (22 mm under the rod)
+  ok   2c ...on two clamps round the tube and their hangers
+  ok   2d with the aero aft drawn, behind the pod is not offered, in words  (the aero aft fairing covers the pod’s aft face: put the tank inside the aft fairing)
+  ok   2d ...the aft fairing is  ({"key":"aeroAft","mode":"inside","x0":2.222927451604767,"x1":2.825580109426366,"roomL":113.29274660254512,"face":null})
+  ok   2d a 15 L tank inside the fairing finds its place under the rod  (at 2.39 m, lv 0.25)
+  ok   2e with the pusher on the aft face, behind the pod is not offered, in words  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it)
+  ok   2e a tank left there keeps its bay: drawn nowhere, red with the reason  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it - the tank is kept and weighed at its station but not drawn: move it to another bay)
+  ok   2e ...and the spec keeps it (weighed at its station, the builder's fuel never dropped silently)
+  ok   2e a rod tank behind a pusher: placed where it clears, or red with its reason  (clear at 3.12 m)
+  ok   2d with the taper panels closing the frame behind the pod, its face is not offered, in words  (the taper’s panels close the frame behind the pod: there is no open face to strap a tank to (the taper panels off opens it))
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+[run_gates] 23/24 jobs done · running GPSFACE 351 s
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at 0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    31.6 s
+FLIGHTSCRIPT PASS   651.9 s
+STRIPSURF PASS    16.5 s
+DESTTO    FAIL  1290.3 s  [3 shards]
+UISMOKE-PHONE PASS    17.4 s
+PHONEFX   PASS   121.3 s
+PHONETRIP PASS   374.3 s
+CHARS     PASS     1.7 s
+GARAGEFIRST PASS     0.2 s
+ROLLANIM  PASS    54.0 s
+GROUNDLIB PASS     9.7 s
+PILLAR    PASS   149.2 s
+GARAGEVIEW PASS     9.5 s
+ENGINEDIALS PASS     0.7 s
+PROPFIT   PASS     1.2 s
+FENCES    PASS     7.3 s
+FLOWNBAKE PASS     0.2 s
+WS156     PASS     0.2 s
+MISSIONFEAS FAIL   482.0 s
+HANGAR    PASS     1.8 s
+TANKBAYS  PASS    48.4 s
+GPSFACE   PASS   365.5 s
+total           3634.9 s
+wall            2326.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T17:37:20Z

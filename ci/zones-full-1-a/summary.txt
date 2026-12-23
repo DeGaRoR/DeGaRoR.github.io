@@ -1,0 +1,105 @@
+RUNNING zones-full-1-a: 1 of 4 lines in (L09-L12); so far PASS 20 / FAIL 2 / NO VERDICT 0
+zones-full-1-a: ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d (world/zones), built here (never committed); lines L09-L12 of zones-full-1 from flyDiy/ (lines.txt; L01-L08 are other shares)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L09 SUBSTEP        PASS
+L09 FLIGHTSCRIPT   PASS
+L09 STRIPSURF      PASS
+L09 DESTTO         PASS / FAIL / PASS
+L09 UISMOKE-PHONE  PASS
+L09 PHONEFX        PASS
+L09 PHONETRIP      PASS
+L09 CHARS          PASS
+L09 GARAGEFIRST    PASS
+L09 ROLLANIM       32 archetypes, the club shed; the eye planned in the works and field sheds too / PASS
+L09 GROUNDLIB      PASS
+L09 PILLAR         PASS
+L09 GARAGEVIEW     2 packs (jolene_cabin, jolene_home) / PASS
+L09 ENGINEDIALS    PASS
+L09 PROPFIT        PASS
+L09 FENCES         PASS
+L09 FLOWNBAKE      PASS
+L09 WS156          PASS
+L09 MISSIONFEAS    FAIL (2)
+L09 HANGAR         PASS
+L09 TANKBAYS       PASS
+L09 GPSFACE        PASS
+L10 HULLWARM       not run yet
+L10 INPUT          not run yet
+L10 DAY            not run yet
+L10 HONEST         not run yet
+L10 TREEHIT        not run yet
+L10 TREECRASH      not run yet
+L10 DMGSKINGPU     not run yet
+L10 UPDATE         not run yet
+L10 FLOATDUP       not run yet
+L10 TAILSKIN       not run yet
+L10 LIVERY         not run yet
+L10 CAGEFIT        not run yet
+L10 BENCHREPORT    not run yet
+L10 SIMWORKER-FLOAT not run yet
+L10 SPITFIX        not run yet
+L10 REFBLOCK       not run yet
+L10 DRYHULL        not run yet
+L10 MUDFLY         not run yet
+L10 IMPSHARE       not run yet
+L10 CONTRACTS      not run yet
+L10 PROCURE        not run yet
+L10 TANKMOUNT      not run yet
+L10 MOUNT          not run yet
+L11 INTROSTATE     not run yet
+L11 EVENWAIT       not run yet
+L11 CLOUDSOFT      not run yet
+L11 RAIN           not run yet
+L11 PILOT          not run yet
+L11 RADIALDIV      not run yet
+L11 PLAN           not run yet
+L11 SPAWNSEAT      not run yet
+L11 HUB            not run yet
+L11 LOADS          not run yet
+L11 SKISEL         not run yet
+L11 DMGDAMP        not run yet
+L11 WORLDRAIL      not run yet
+L11 RWYKIT         not run yet
+L11 HISTORY        not run yet
+L11 ENGMESH        not run yet
+L11 WS087          not run yet
+L11 FLEET          not run yet
+L11 TARR           not run yet
+L11 ROCKDARK       not run yet
+L11 HULL           not run yet
+L11 ECON           not run yet
+L11 ENGDRAWN       not run yet
+L11 OBSTFRAME      not run yet
+L12 BEAMSIMD       not run yet
+L12 PACE           not run yet
+L12 ALTIPORT       not run yet
+L12 NACELLE        not run yet
+L12 RODROW         not run yet
+L12 PROFILE        not run yet
+L12 VEHICLE        not run yet
+L12 CABIN          not run yet
+L12 DMGCLUSTERS    not run yet
+L12 DMGWALL        not run yet
+L12 DMGSCUFF       not run yet
+L12 HOUSEWORKER    not run yet
+L12 STAND          not run yet
+L12 BUILD          not run yet
+L12 HINGE          not run yet
+L12 STARTER        not run yet
+L12 AIDS           not run yet
+L12 SIMWORKER      not run yet
+L12 IDLEPROP       not run yet
+L12 OBSTACLE       not run yet
+L12 WETFX-PAGE     not run yet
+L12 STORAGE        not run yet
+L12 DERELICT       not run yet
+
+== L09.log: ===== LINE L09 2026-12-23T16:58:34Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,FLIGHTSCRIPT,STRIPSURF,DESTTO,UISMOKE-PHONE,PHONEFX,PHONETRIP,CHARS,GARAGEFIRST,R -> ===== EXIT 1 2026-12-23T17:37:20Z
+  DESTTO FAIL rows, word for word:
+        FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  MISSIONFEAS FAIL rows, word for word:
+      FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+        FAIL 3d ...and stops on the stand  (913.4 m)
+
+SKIP rows, per log:
