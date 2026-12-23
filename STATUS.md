@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T11:49:17Z (UTC)
+- updated: 2026-12-23T11:58:00Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- heat-impact-9 (from * Engines · heat, 4be3dbb70 = 49f4f2857 + the ring-0 fix, built): the same 6 gates at --jobs=1, then heat_real.js (rows 1,2,50,126,12,41,65,77,23,108,4) and heat_impact.js, node, one lane; HERE since 11:59Z beside glrdy-1 side m (2 cores free). out: claude/ci-results-heat-impact-9
 - glrdy-1 (from * Pilot, the glider ready, LANDING): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, WATERTANK, ULTRALIGHT, STOL at --jobs=2, then APSMOOTH alone with a 3 h runner copy; all node. Side p 6701f21ce on the baron-1 helper after sgrdy-1's APSMOOTH re-runs; side m 30bc6dbc9 RUNNING HERE since 11:49Z. WORKER-9 writes the by-name comparison. out: claude/ci-results-glrdy-1
 - sgrdy-1 (from * Pilot, a ready's gate table; on the baron-1 helper): both sides DONE, 13 PASS / 7 FAIL / 1 CUT each (APSMOOTH CUT on both); APSMOOTH re-runs in progress there. out: claude/ci-results-sgrdy-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
