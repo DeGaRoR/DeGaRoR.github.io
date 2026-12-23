@@ -4,6 +4,7 @@ master: 153f9bd52628759ed74b64d65c74163074b49a4d (hotfix 3 live, BUILT), its own
 node-only check: all 12 gates read: no browser launcher (ALTIPORT's one hit is a comment), no wall-clock verdict; nothing withheld
 runner: WORKER-7 (cloud), alone on the container
 utc start: 2026-12-23T14:17:58Z
-utc end: (running)
+utc end: card lines 2026-12-23T16:34:02Z; master side 2026-12-23T17:10:39Z
 nproc: 4
 node: v22.24.0
+master side (cd flyDiy, on 153f9bd52628759ed74b64d65c74163074b49a4d, HEAD checked before each run, run_gates_long.js made the same way): node tools/run_gates_long.js --no-build --jobs=<1|2> --verbose --only=<gate>, each card red in turn as it appeared (master.log: TAKEOFF, RADIALDIV, LINEUP, ROUTE, TAXICLEAR, TOUR, UNIFY, ALTIPORT; master2.log: --jobs=2 --only=PILOTMATRIX,MISSIONFEAS,TOW, in parallel once the card was done)

@@ -1,4 +1,4 @@
-RUNNING a0-reds3-2 (card ea6330c02, BUILT, no build, HEAD checked; a0-reds3-2.txt (claude/a0-hp3-jobs 83f6b2d43), all its lines) - verdicts from each gate's own GATE line
+DONE a0-reds3-2: PASS 1 / FAIL 11 / NO VERDICT 0 / SKIPPED 0 of 12 (WS109 PASS 4/4 shards). Reds WS109-less: LINEUP, ROUTE, RADIALDIV, TAXICLEAR, TAKEOFF, UNIFY, PILOTMATRIX, TOUR, ALTIPORT, MISSIONFEAS, TOW - every card red row is red on master 153f9bd52 too, word for word: NEW rows none; master has 5 more (TOUR 3, ALTIPORT 2).
 
 per line (each gate's own GATE line(s) in that line; master side after the list):
   L1/5   exit 0 | (no GATE line) | git fetch -q origin master:refs/remotes/origin/master
@@ -270,3 +270,17 @@ UNIFY: card GATE UNIFY: FAIL GATE UNIFY: FAIL GATE UNIFY: FAIL GATE UNIFY: FAIL 
       FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
     NEW (card only):
     only on master (green on the card):
+ALTIPORT: card GATE ALTIPORT: FAIL (1) GATE ALTIPORT: FAIL (2) GATE ALTIPORT: FAIL (3) GATE ALTIPORT: PASS | master GATE ALTIPORT: FAIL (2) GATE ALTIPORT: FAIL (2) GATE ALTIPORT: FAIL (4) GATE ALTIPORT: PASS 
+    same (word for word):
+      FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+      FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no f
+      FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damag
+      FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 me
+      FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+      FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the ai
+    NEW (card only):
+    only on master (green on the card):
+      FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+      FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+
+SUMMARY of the master side: for all 11 red gates every card red row (FAIL, or PILOTMATRIX's REGRESSED) is red on master 153f9bd52 too, word for word - NEW rows: none. Master has 5 more FAIL rows the card clears (TOUR 3, ALTIPORT 2: the 'game's flight' rows).
