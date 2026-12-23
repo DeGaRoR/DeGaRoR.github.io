@@ -1,4 +1,4 @@
-DONE deform-table: rule PASS 6/21, FAIL dc3_2026-10 (5.71 -> 5.70, ult 5.70), camel_2026-10 (6.55 -> 6.17, ult 5.70), pc6_drafting_2026-11-11 (6.13 -> 6.12, ult 5.70); validated +101.57 kg (+0.84 %, 9 builds), user +0.00 kg (+0.00 %, 0 builds); not converging cessna172r_2026-11-08(12), dc3_2026-10(4), archaeopteryx_2026-11-10(8), pc6_drafting_2026-11-11(3); NO VERDICT ls4_2026-11, beaver_2026-12-04, chinook_modified_2026-12-04, chinook_stol_2026-12-04, christen_eagle_2026-12-04, garage_touring_prototype_2026-12-04, lazair_2026-12-04, minimax_2026-12-04, pa28_cherokee_2026-12-04, pipistrel_starter_2026-12-04, risen_2026-12-04, spitfire_wip_2026-12-04
+DONE deform-table: rule PASS 15/21, FAIL dc3_2026-10 (5.71 -> 5.70, ult 5.70), camel_2026-10 (6.55 -> 6.17, ult 5.70), pc6_drafting_2026-11-11 (6.13 -> 6.12, ult 5.70), ls4_2026-11 (3.13 -> 6.78, ult 7.95), chinook_modified_2026-12-04 (6.24 -> 5.94, ult 5.70), chinook_stol_2026-12-04 (6.14 -> 6.12, ult 5.70); validated +126.66 kg (+1.03 %, 10 builds), user +70.47 kg (+1.18 %, 11 builds); not converging cessna172r_2026-11-08(12), dc3_2026-10(4), archaeopteryx_2026-11-10(8), pc6_drafting_2026-11-11(3), ls4_2026-11(25), beaver_2026-12-04(8), chinook_modified_2026-12-04(14, rises at round 3,5), chinook_stol_2026-12-04(11, rises at round 1,3), lazair_2026-12-04(2, rises at round 3), pipistrel_starter_2026-12-04(2), risen_2026-12-04(1), spitfire_wip_2026-12-04(3)
 
 == builds/cub_2026-09-20_corrected.json [validated]
   empty 354.90 -> 355.69 kg (+0.79, +0.22 %); sized members 16; kgByClass {'fittings': 0, 'tail': 0.03, 'wing': 0, 'fuselage': 0.76}
@@ -63,15 +63,76 @@ DONE deform-table: rule PASS 6/21, FAIL dc3_2026-10 (5.71 -> 5.70, ult 5.70), ca
   stillUnder 3 (worst 5 of the last round: [['VX-TPB', 'fittings', 1.27, 'rudRA'], ['VX-TPB', 'fittings', 1.27, 'rudRA'], ['HB-HB', 'tail', 1.21, 'elevUpD']]); atCap [['VX-TPB', 'fittings', 1.27, 'rudRA'], ['VX-TPB', 'fittings', 1.27, 'rudRA'], ['HB-HB', 'tail', 1.21, 'elevUpD']]
   unsized ult 5.70 | first member break 6.13 g | verdict BROKE AT 6.14 g (lets go at 6.14) | first broken S1BR-WB beam 197 cls wing seam fitting how tension map 1.059
   sized   ult 5.70 | first member break 6.12 g | verdict BROKE AT 6.16 g (lets go at 6.16) | first broken S1BR-WF beam 163 cls wing seam fitting how tension map x1
-== builds/candidates/ls4_2026-11.json [val]: NO VERDICT (probe ok, destroy missing)
-== builds/player/beaver_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/chinook_modified_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/chinook_stol_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/christen_eagle_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/garage_touring_prototype_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/lazair_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/minimax_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/pa28_cherokee_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/pipistrel_starter_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/risen_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
-== builds/player/spitfire_wip_2026-12-04.json [user]: NO VERDICT (probe missing, destroy missing)
+== builds/candidates/ls4_2026-11.json [validated]
+  empty 219.27 -> 244.36 kg (+25.09, +11.44 %); sized members 141; kgByClass {'fittings': 5.75, 'tail': 0.64, 'wing': 18.48, 'fuselage': 0}
+  REALBAND real empty 238 kg: before -7.9 %, after +2.7 %
+  under per round [112, 77, 58, 39, 25, 25]; unconv per round [0, 1, 1, 0, 0, 1]; cert time round 5 / round 0 x0.96 (probe total 542 s)
+  stillUnder 25 (worst 5 of the last round: [['VX-S6TR', 'fittings', 1.79, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.79, 'elevUpDuR'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['WB-WF', 'wing', 1.12, 'flown']]); atCap [['VX-S6TR', 'fittings', 1.79, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.79, 'elevUpDuR'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['HF-S6TL', 'fittings', 1.08, 'elevUpDuL'], ['HF-S6TR', 'fittings', 1.08, 'elevUpDuL'], ['VX-TPT', 'fittings', 1.06, 'elevUpDuR'], ['VX-TPT', 'fittings', 1.06, 'elevUpDuR']]
+  unsized ult 7.95 | first member break 3.13 g | verdict BROKE AT 3.37 g (lets go at 3.37) | first broken WB-WB beam 303 cls wing seam None how tension map 4.2
+  sized   ult 7.95 | first member break 6.78 g | verdict BROKE AT 7.06 g (lets go at 7.06) | first broken WB-S2BL beam 295 cls wing seam fitting how tension map x1
+== builds/player/beaver_2026-12-04.json [user]
+  empty 1115.42 -> 1130.11 kg (+14.69, +1.32 %); sized members 168; kgByClass {'fittings': 5.88, 'tail': 8.79, 'wing': 0, 'fuselage': 0}
+  under per round [166, 46, 36, 17, 9, 8]; unconv per round [0, 0, 0, 0, 0, 0]; cert time round 5 / round 0 x1.83 (probe total 287 s)
+  stillUnder 8 (worst 5 of the last round: [['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-S7TR', 'fittings', 1.14, 'flownRud']]); atCap [['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-S7TR', 'fittings', 1.14, 'flownRud'], ['VX-S7TL', 'fittings', 1.14, 'flownRud'], ['HR-HR', 'tail', 1.13, 'elevDownD'], ['HB-HB', 'tail', 1.1, 'elevUpD']]
+  unsized ult 5.70 | first member break 6.02 g | verdict BROKE AT 6.02 g (lets go at 6.02) | first broken S1BR-WF beam 173 cls wing seam fitting how tension map x1
+  sized   ult 5.70 | first member break 6.02 g | verdict BROKE AT 6.02 g (lets go at 6.02) | first broken S1BR-WF beam 173 cls wing seam fitting how tension map x1
+== builds/player/chinook_modified_2026-12-04.json [user]
+  empty 188.35 -> 192.02 kg (+3.67, +1.95 %); sized members 41; kgByClass {'fittings': 1.37, 'tail': 0.28, 'wing': 0.25, 'fuselage': 1.77}
+  under per round [36, 15, 12, 16, 10, 14]  <-- RISES AGAIN at round 3,5; unconv per round [0, 1, 0, 3, 3, 3]; cert time round 5 / round 0 x1.38 (probe total 286 s)
+  stillUnder 14 (worst 5 of the last round: [['HR-S6TL', 'fittings', 1.43, 'elevDownDuR'], ['HR-S6TR', 'fittings', 1.43, 'elevDownDuR'], ['HR-S6BL', 'fittings', 1.3, 'elevDownDuR'], ['HR-S6BR', 'fittings', 1.3, 'elevDownDuR'], ['HB-S6BL', 'fittings', 1.2, 'elevDownDuR']]); atCap none
+  unsized ult 5.70 | first member break 6.24 g | verdict BROKE AT 6.24 g (lets go at 6.24) | first broken JS-WR beam 137 cls wing seam fitting how tension map x1
+  sized   ult 5.70 | first member break 5.94 g | verdict BROKE AT 5.94 g (lets go at 5.94) | first broken S1BR-WF beam 143 cls wing seam fitting how tension map x1
+== builds/player/chinook_stol_2026-12-04.json [user]
+  empty 220.88 -> 222.03 kg (+1.15, +0.52 %); sized members 23; kgByClass {'fittings': 1.05, 'tail': 0.1, 'wing': 0, 'fuselage': 0}
+  under per round [20, 22, 15, 17, 15, 11]  <-- RISES AGAIN at round 1,3; unconv per round [0, 0, 0, 0, 0, 0]; cert time round 5 / round 0 x1.17 (probe total 186 s)
+  stillUnder 11 (worst 5 of the last round: [['HB-S6TL', 'fittings', 1.13, 'elevDownDuR'], ['HB-S6TR', 'fittings', 1.13, 'elevDownDuR'], ['HF-HB', 'tail', 1.07, 'elevDownD'], ['HF-HB', 'tail', 1.07, 'elevDownD'], ['HB-HB', 'tail', 1.05, 'elevDownD']]); atCap none
+  unsized ult 5.70 | first member break 6.14 g | verdict BROKE AT 6.14 g (lets go at 6.14) | first broken S1BR-WF beam 143 cls wing seam fitting how tension map x1
+  sized   ult 5.70 | first member break 6.12 g | verdict BROKE AT 6.12 g (lets go at 6.12) | first broken S1BR-WF beam 143 cls wing seam fitting how tension map x1
+== builds/player/christen_eagle_2026-12-04.json [user]
+  empty 552.10 -> 553.52 kg (+1.42, +0.26 %); sized members 23; kgByClass {'fittings': 0.94, 'tail': 0.47, 'wing': 0, 'fuselage': 0}
+  under per round [23, 13, 9, 5, 0]; unconv per round [0, 0, 0, 0, 0]; cert time round 4 / round 0 x1.72 (probe total 212 s)
+  stillUnder 0; atCap none
+  unsized ult 9.00 | first member break 6.33 g | verdict BROKE AT 6.33 g (lets go at 6.33) | first broken WF-WF beam 451 cls wire seam fitting how tension map 1.705
+  sized   ult 9.00 | first member break 9.35 g | verdict BROKE AT 9.50 g (lets go at 9.50) | first broken WR-WB beam 197 cls wing seam None how tension map x1
+== builds/player/garage_touring_prototype_2026-12-04.json [user]
+  empty 517.18 -> 529.30 kg (+12.12, +2.34 %); sized members 94; kgByClass {'fittings': 10.84, 'tail': 0.96, 'wing': 0.12, 'fuselage': 0.17}
+  under per round [81, 67, 50, 4, 2, 0]; unconv per round [0, 0, 2, 3, 3, 3]; cert time round 5 / round 0 x3.12 (probe total 388 s)
+  stillUnder 0; atCap none
+  unsized ult 5.70 | first member break 5.72 g | verdict BROKE AT 5.72 g (lets go at 5.72) | first broken WB-WB beam 179 cls wing seam bond how tension map 1.125
+  sized   ult 5.70 | first member break 5.85 g | verdict BROKE AT 5.85 g (lets go at 5.85) | first broken WF-WB beam 228 cls wing seam bond how kink map x1
+== builds/player/lazair_2026-12-04.json [user]
+  empty 181.43 -> 182.24 kg (+0.81, +0.45 %); sized members 10; kgByClass {'fittings': 0.63, 'tail': 0, 'wing': 0, 'fuselage': 0.18}
+  under per round [6, 6, 4, 6, 6, 2]  <-- RISES AGAIN at round 3; unconv per round [0, 0, 0, 0, 0, 0]; cert time round 5 / round 0 x1.41 (probe total 303 s)
+  stillUnder 2 (worst 5 of the last round: [['HTL-S6TL', 'fittings', 1.02, 'flownRud'], ['HTR-S6TR', 'fittings', 1.02, 'flownRud']]); atCap none
+  unsized ult 4.50 | first member break 5.20 g | verdict BROKE AT 9.73 g (lets go at 9.73) | first broken S1BR-WB beam 172 cls wing seam fitting how tension map x1
+  sized   ult 4.50 | first member break 5.20 g | verdict BROKE AT 9.63 g (lets go at 9.63) | first broken S1BR-WB beam 172 cls wing seam fitting how tension map x1
+== builds/player/minimax_2026-12-04.json [user]
+  empty 188.52 -> 188.52 kg (+0.00, +0.00 %); sized members 12; kgByClass {'fittings': 0, 'tail': 0, 'wing': 0, 'fuselage': 0}
+  under per round [12, 0]; unconv per round [0, 1]; cert time round 1 / round 0 x1.06 (probe total 82 s)
+  stillUnder 0; atCap none
+  unsized ult 5.70 | first member break 7.62 g | verdict BROKE UP (lets go at none) | first broken WF-WF beam 146 cls wing seam None how kink map x1
+  sized   ult 5.70 | first member break 7.62 g | verdict BROKE UP (lets go at none) | first broken WF-WF beam 146 cls wing seam None how kink map x1
+== builds/player/pa28_cherokee_2026-12-04.json [user]
+  empty 611.56 -> 615.21 kg (+3.65, +0.60 %); sized members 66; kgByClass {'fittings': 0.44, 'tail': 1.25, 'wing': 1.95, 'fuselage': 0}
+  under per round [64, 19, 9, 3, 0]; unconv per round [0, 0, 0, 0, 0]; cert time round 4 / round 0 x2.36 (probe total 285 s)
+  stillUnder 0; atCap none
+  unsized ult 5.70 | first member break 6.49 g | verdict BROKE UP (lets go at none) | first broken WF-WF beam 141 cls wing seam None how kink map 1.741
+  sized   ult 5.70 | first member break 6.52 g | verdict BROKE UP (lets go at none) | first broken WF-WB beam 166 cls wing seam None how kink map x1
+== builds/player/pipistrel_starter_2026-12-04.json [user]
+  empty 276.52 -> 276.68 kg (+0.16, +0.06 %); sized members 22; kgByClass {'fittings': 0.09, 'tail': 0.07, 'wing': 0, 'fuselage': 0}
+  under per round [22, 9, 6, 6, 4, 2]; unconv per round [0, 0, 0, 0, 0, 0]; cert time round 5 / round 0 x1.63 (probe total 170 s)
+  stillUnder 2 (worst 5 of the last round: [['HB-HF', 'tail', 1.02, 'elevDownD'], ['HB-HF', 'tail', 1.02, 'elevDownD']]); atCap none
+  unsized ult 5.70 | first member break 5.79 g | verdict BROKE AT 5.80 g (lets go at 5.80) | first broken WB-S0BR beam 219 cls wing seam fitting how tension map x1
+  sized   ult 5.70 | first member break 5.79 g | verdict BROKE AT 5.80 g (lets go at 5.80) | first broken WB-S0BR beam 219 cls wing seam fitting how tension map x1
+== builds/player/risen_2026-12-04.json [user]
+  empty 287.33 -> 287.55 kg (+0.22, +0.08 %); sized members 13; kgByClass {'fittings': 0.01, 'tail': 0, 'wing': 0.22, 'fuselage': 0}
+  under per round [12, 5, 2, 2, 2, 1]; unconv per round [0, 0, 0, 0, 0, 0]; cert time round 5 / round 0 x1.38 (probe total 201 s)
+  stillUnder 1 (worst 5 of the last round: [['WF-WF', 'wing', 1.03, 'flownElev']]); atCap none
+  unsized ult 5.70 | first member break 6.03 g | verdict BROKE AT 6.03 g (lets go at 6.03) | first broken WF-WF beam 312 cls wing seam None how kink map 1.545
+  sized   ult 5.70 | first member break 6.08 g | verdict BROKE AT 6.09 g (lets go at 6.09) | first broken WB-WB beam 189 cls wing seam bond how tension map x1
+== builds/player/spitfire_wip_2026-12-04.json [user]
+  empty 1825.30 -> 1857.88 kg (+32.58, +1.78 %); sized members 161; kgByClass {'fittings': 3.08, 'tail': 7.51, 'wing': 20.79, 'fuselage': 1.12}
+  under per round [159, 69, 46, 7, 5, 3]; unconv per round [0, 0, 0, 0, 0, 0]; cert time round 5 / round 0 x2.22 (probe total 396 s)
+  stillUnder 3 (worst 5 of the last round: [['HB-HB', 'tail', 1.24, 'elevUpD'], ['HB-HF', 'tail', 1.02, 'elevUpD'], ['HB-HF', 'tail', 1.02, 'elevUpD']]); atCap [['HB-HB', 'tail', 1.24, 'elevUpD']]
+  unsized ult 9.00 | first member break 5.41 g | verdict BROKE AT 13.45 g (lets go at 13.45) | first broken WB-WB beam 277 cls wing seam None how tension map 2.339
+  sized   ult 9.00 | first member break 9.52 g | verdict BROKE AT 15.99 g (lets go at 15.99) | first broken WF-WB beam 156 cls wing seam None how kink map x1

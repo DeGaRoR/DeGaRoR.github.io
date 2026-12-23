@@ -1,0 +1,30 @@
+DONE deform-table: rule PASS 15/21, FAIL dc3_2026-10 (5.71 -> 5.70, ult 5.70), camel_2026-10 (6.55 -> 6.17, ult 5.70), pc6_drafting_2026-11-11 (6.13 -> 6.12, ult 5.70), ls4_2026-11 (3.13 -> 6.78, ult 7.95), chinook_modified_2026-12-04 (6.24 -> 5.94, ult 5.70), chinook_stol_2026-12-04 (6.14 -> 6.12, ult 5.70); validated +126.66 kg (+1.03 %, 10 builds), user +70.47 kg (+1.18 %, 11 builds); not converging cessna172r_2026-11-08(12), dc3_2026-10(4), archaeopteryx_2026-11-10(8), pc6_drafting_2026-11-11(3), ls4_2026-11(25), beaver_2026-12-04(8), chinook_modified_2026-12-04(14, rises at round 3,5), chinook_stol_2026-12-04(11, rises at round 1,3), lazair_2026-12-04(2, rises at round 3), pipistrel_starter_2026-12-04(2), risen_2026-12-04(1), spitfire_wip_2026-12-04(3)
+
+Side: b94549179be01328293a1bda831f39caa3b15423 (origin/claude/deform-sizing-wip), built, uncommitted. 21 builds: the 10 validated + the 11 builds/player/*.json.
+_size_probe with --tol=1.02 --rounds=5 --cap=8, one process per build (tools/_size_probe_map.js = the probe + --mapout only, local and untracked; see local_edits.diff).
+Then sz2c.js --map: genFicheDestroy with each def's own certificate, on the unsized and the sized def, plus the break-order replica. The replica's verdict matches the official one.
+Files: tables.txt (per build), rule.txt (one line per build), out/ (sz_*.jsonl, map_*.json, d_*.json).
+
+RULE (rule.txt): PASS if the sized first member break >= ult AND (>= today's first break, OR today's was below ult). Compared with 1e-6 slack, because the ramp lands
+  on ult as 5.6999999. Failures:
+  dc3: sized 5.700 (exactly at ult 5.70) vs today 5.708 -> FAIL by 0.008 g (earlier than today; not below ult).
+  camel: 6.55 -> 6.17. The first break is the same member, WF-WF 473 (an interplane wire fitting), sized x1.488, yet it breaks earlier.
+    deform-camel found why: the stamped fu is the certificate's ask x margin, so a member that is sized but not asked for more gets no stronger in the destroy test.
+  pc6_drafting: 6.13 -> 6.12 (0.01 g).
+  ls4: 3.13 -> 6.78 vs ult 7.95. Still below ult (sailplane ult 7.95), though +3.65 g better than today. Lets go 3.37 -> 7.06.
+  chinook_modified: 6.24 -> 5.94 (the first break moves from JS-WR 137 to S1BR-WF 143, both unsized wing fittings). Under-count rises again (36,15,12,16,10,14); unconv 3 in rounds 3-5.
+  chinook_stol: 6.14 -> 6.12. Under-count rises again (20,22,15,17,15,11).
+KG: validated +126.66 kg (+1.03 %), user +70.47 kg (+1.18 %). The LS4 is +25.09 of the validated total (+11.4 %: wing 18.5, fittings 5.75).
+REALBAND, after sizing over real empty + 3 %: cub +3.1 (was +2.9, so it crosses), jodel +7.5, camel +37.0, tigermoth +3.8, archaeopteryx +53.6.
+  All but the cub were already over before sizing. LS4 goes from -7.9 to +2.7 %.
+NOT CONVERGING in 5 rounds at cap 8 (stillUnder): cessna172r 12, dc3 4, archaeopteryx 8, pc6 3, ls4 25, beaver 8, chinook_modified 14, chinook_stol 11, lazair 2,
+  pipistrel 2, risen 1, spitfire 3.
+  Under-count rises again: chinook_modified (r3, r5), chinook_stol (r1, r3), lazair (r3).
+LS4 QUESTION: no, it does not converge with the hook only at TOWH. Under-count per round: 112, 77, 58, 39, 25, 25.
+  It no longer rises (deform-launch saw it rise from round 4), but it stalls at 25.
+  8 of the 25 are at cap (x8): tail fittings VX-S6T L/R r 1.79, VX-TPB x2 1.29, HF-S6T L/R 1.08, VX-TPT x2 1.06, all governed by elevUpDu*.
+  Also WB-WF r 1.12 (flown). unconv 1 in rounds 1, 2 and 5.
+Notes:
+  - "map" next to a first-broken member = that member's factor in the FINAL sized map (printed on both sides; on the unsized side the member was not yet sized).
+  - The stillUnder rows with their case are what the probe records: the 5 worst of the last round, plus every atCap row.
+  - cert time = the last round's certificate time / round 0's (from the probe's certMs). Probe total wall time is in tables.txt.

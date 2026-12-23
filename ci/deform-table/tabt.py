@@ -30,13 +30,14 @@ for f in files:
     P('  stillUnder %d%s; atCap %s' % (s.get('stillUnder', 0), (' (worst 5 of the last round: %s)' % rd[-1].get('worst')) if not conv else '', s.get('atCap') or 'none'))
     for nm, x in (('unsized', U), ('sized', Sz)):
         fb = x['firstBreak']
-        P('  %-7s ult %.2f | first member break %s g | verdict %s (lets go at %s) | first broken %s' % (nm, x['ult'], br(x['breakAt']), x['verdict'], br(x['brokeAt']),
+        P('  %-7s ult %.2f | first member break %s g | verdict %s (lets go at %s) | first broken %s' % (nm, x['ult'], br(x.get('breakAt')), x['verdict'], br(x.get('brokeAt')),
           ('%s beam %d cls %s seam %s how %s map %s' % (fb['tags'], fb['beam'], fb['cls'], fb['seam'], fb['how'], fb['sized'] or 'x1')) if fb else 'none'))
-    ult = Sz['ult']; b0, b1 = U['breakAt'], Sz['breakAt']
+    ult = Sz['ult']; b0, b1 = U.get('breakAt'), Sz.get('breakAt')
     inf = lambda v: 1e9 if v is None else v
-    ok = inf(b1) >= ult and (inf(b1) >= inf(b0) or inf(b0) < U['ult'])
+    EPS = 1e-6   # float: the ramp lands on ult as 5.6999999999999
+    ok = inf(b1) >= ult - EPS and (inf(b1) >= inf(b0) - EPS or inf(b0) < U['ult'] - EPS)
     line = '%-45s %s  sized first break %s vs ult %.2f; today %s (ult %.2f)' % (n, 'PASS' if ok else 'FAIL', br(b1), ult, br(b0), U['ult'])
-    if not ok: line += '  <-- ' + ('below ult' if inf(b1) < ult else 'earlier than today (%.2f < %.2f)' % (inf(b1), inf(b0))); failed.append('%s (%s -> %s, ult %.2f)' % (n, br(b0), br(b1), ult))
+    if not ok: line += '  <-- ' + ('below ult' if inf(b1) < ult - EPS else 'earlier than today (%.3f < %.3f)' % (inf(b1), inf(b0))); failed.append('%s (%s -> %s, ult %.2f)' % (n, br(b0), br(b1), ult))
     else: passed.append(n)
     R.append(line)
 def g(k):
