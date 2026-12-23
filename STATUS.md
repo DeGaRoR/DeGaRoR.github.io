@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T15:43:21Z (UTC)
+- updated: 2026-12-23T15:51:42Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -11,7 +11,6 @@
 - Idle helpers here often can't be woken (the org container limit). Only baron-1 (glrdy-1 side p) and heads-1 (planes-ws518-b1-b3) are working.
 
 ## Running
-- ws565-g1 (from * A0 REDS for * Pilot, release red WS-565, landing priority; ba9a8ec64 -> run.sh checks out p 94de2e1c1 and m 30bc6dbc9, each built): ARCHETYPES on both, the Caravan alone on p, PILOT + WS109 on both. Script read: safe. Sent 13:35Z to the heads-1 helper (free, unshared box). NOTE, A DUPLICATE: WORKER-2 is running ws565-g1 too (since 12:56Z, Pilot's 11-gate list, 'via WORKER-2'), and its pushes went to claude/ci-results-ws565-g1 on top of heads-1's 'started' commit. So WORKER-9's run of the REDS run.sh moved at 14:34Z to out: claude/ci-results-ws565-g1-w9. Nothing was force-pushed or deleted; claude/ci-results-ws565-g1 is WORKER-2's. REDS / Pilot: say which to drop if you want only one
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. RUNNING on the heads-1 helper since ~19:3xZ. out: claude/ci-results-cards-m3b
@@ -20,6 +19,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- ws565-g1 (from * A0 REDS for * Pilot, release red WS-565; ba9a8ec64 -> run.sh, p 94de2e1c1 vs m 30bc6dbc9, each built; on the heads-1 helper): END 0 at 14:51Z. The Caravan's two ARCHETYPES rows ('the circuit completes - null', 'full stop inside 700 s - FINAL at 700 s') are red ONLY on m: fixed on p. The Caravan alone on p: PASS (all 3 rows ok). Nothing red only on p. On both: Archaeopteryx-alike rejected-takeoff, LS4-alike capsized. PILOT and WS109 PASS on both. out: claude/ci-results-ws565-g1-w9 (claude/ci-results-ws565-g1 is WORKER-2's separate run of the same ticket)
 - ws565-stol (from * A0 REDS for * Pilot; 1a1cb1d51 -> stol.sh, p 94de2e1c1 and m 30bc6dbc9, each built): END 0. GATE STOL: PASS on p, PASS on m. out: claude/ci-results-ws565-stol
 - glrdy-1 (from * Pilot, the glider ready; p 6701f21ce on baron-1, m 30bc6dbc9 here; each built): DONE 15:16Z. p 15 PASS / 9 FAIL, m 16 PASS / 8 FAIL (rows). The ONE red only on p: GLIDE 2/4, 'FAIL TOFIRST off Skyline Altiport (696 m), sent to Jolene 7.6 km away...'. Nothing only on m. On both, the same rows by name: UNIFY 0-3, TOW 0/3 (ALTIPORT + PERF; PERF is a frame-time row and its ms differ with box load), PILOTMATRIX 6 regressed, TAKEOFF, APSMOOTH (run alone with a 3 h runner copy on both: FAIL, 5 level rows). WATERTANK, ULTRALIGHT, STOL PASS on both. out: claude/ci-results-glrdy-1
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): DONE 13:14Z, every gate with a verdict. 66 PASS / 11 FAIL of the 77 run_gates gates; CARDS node part PASS; 3 SKIPPED-BROWSER. Batches 1-2 here; batch 3 and the DERIVED 6/8/17 re-runs on heads-1 (6, 8 PASS; 17 FAIL). out: claude/ci-results-planes-ws518-b1 (+ claude/ci-results-planes-ws518-b1-b3)
