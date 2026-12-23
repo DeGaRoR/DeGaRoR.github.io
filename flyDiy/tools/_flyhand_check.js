@@ -163,7 +163,37 @@ function trips(W, label) {
 }
 const fh = W => W.FLYDIY_FLYHAND || {};
 
+// ---- --desktop (GATE FLYHAND-DESKTOP): (c) in the FULL game (A0 23 Dec: "check the double craft build in the full game too") -
+// the desktop page (?world=none: the analytic world, the boot's crew and snapshot as on any world), the Cub, seatFresh on and
+// off: the boot's snapshot, its recheck and the first roll-out (#bGo, the in-page roll-out) - on: one visual, the recheck
+// and the roll-out snapshot nothing; IDENTITY of the visual that flies, the spec, CG, mass, bench, plaque and trip keys
+async function desktop() {
+  const run = async (label, flags) => {
+    const o = await load({ query: 'fleet=0&world=none', session: flags });
+    const W = o.W, boot = { vis: o.vis.slice(), recheck: ((W.FLYDIY_TRIPS || []).find(t => t.kind === 'recheck') || { steps: [] }).steps.filter(s => s.ran).map(s => s.id) };
+    console.log('  desktop (' + label + ') booted in ' + o.wall + ' ms wall; visuals ' + JSON.stringify(boot.vis) + '; recheck ran ' + (boot.recheck.join(',') || 'nothing') + '; seat wait ' + JSON.stringify(W.FLYDIY_CREW_WAIT || null));
+    trips(W, 'desktop ' + label + ' (boot)');
+    const n0 = (W.FLYDIY_TRIPS || []).length;
+    const go = W.document.getElementById('bGo'); if (go) go.click();
+    await o.P.until(() => { const L = W.FLYDIY_TRIPS || [], t = L[L.length - 1]; return L.length > n0 && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'; }, 900000);
+    const ro = (W.FLYDIY_TRIPS || []).slice(n0).find(t => t.kind === 'rollout');
+    const roRan = ro ? ro.steps.filter(s => s.ran && s.part !== 'world').map(s => s.id).filter(id => ['snapshot', 'bake', 'spec', 'craft'].includes(id)) : null;
+    await o.P.until(() => false, 2000);
+    const r = { boot, ro: roRan, vis: o.vis.slice(), st: state(W) };
+    console.log('  desktop (' + label + ') roll-out: ' + (ro ? 'aircraft steps run ' + (roRan.join(',') || 'none') + ', ' + ro.ms + ' ms' : 'NO ROLL-OUT TRIP') + '; visuals in all ' + r.vis.length);
+    trips(W, 'desktop ' + label + ' (after Go)');
+    try { o.P.close(); } catch (e) {}
+    return r;
+  };
+  const N = await run('seatFresh on', {}), O = await run('seatFresh off', { 'flydiy.seatfresh': '0' });
+  ok(N.boot.vis.length === 1 && N.boot.recheck.length === 0, '(c) full game: one snapshot at the boot, its recheck runs nothing (' + N.boot.vis.length + ' visual(s), recheck ' + (N.boot.recheck.join(',') || 'nothing') + '; before: ' + O.boot.vis.length + ', recheck ' + (O.boot.recheck.join(',') || 'nothing') + ')');
+  ok(!!N.ro && N.ro.length === 0, '(c) full game: the first roll-out builds no aircraft step again (' + (N.ro ? N.ro.join(',') || 'none' : 'no trip') + '; before: ' + (O.ro ? O.ro.join(',') || 'none' : 'no trip') + ')');
+  const last = r => r.vis.length ? r.vis[r.vis.length - 1][0] : null;
+  ok(!!last(N) && last(N) === last(O), 'IDENTITY (full game): the visual that flies after Go is byte-identical with and without seatFresh (' + last(N) + ' / ' + last(O) + ')');
+  for (const k of Object.keys(O.st)) ok(N.st[k] === O.st[k], 'IDENTITY (full game): ' + k + ' the same (' + N.st[k] + ' / ' + O.st[k] + ')');
+}
 (async () => {
+  if (process.argv.includes('--desktop')) { await desktop(); console.log('GATE FLYHAND-DESKTOP: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS')); process.exit(bad ? 1 : 0); }
   // 1. THE GARAGE
   let { P, W, R, vis, wall } = await load({});
   const G = fh(W);
@@ -219,4 +249,4 @@ const fh = W => W.FLYDIY_FLYHAND || {};
   try { P.close(); } catch (e) {}
   console.log('GATE FLYHAND: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
   process.exit(bad ? 1 : 0);
-})().catch(e => { console.error('_flyhand_check: ' + (e && e.stack || e)); console.log('GATE FLYHAND: FAIL (threw)'); process.exit(1); });
+})().catch(e => { console.error('_flyhand_check: ' + (e && e.stack || e)); console.log('GATE FLYHAND' + (process.argv.includes('--desktop') ? '-DESKTOP' : '') + ': FAIL (threw)'); process.exit(1); });
