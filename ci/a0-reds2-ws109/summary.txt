@@ -1,0 +1,18 @@
+RUNNING a0-reds2-ws109 (A0 Assist, via HELPER-A): GATE WS109's jodel:w4 rows at the 3 merges that touch src/core, then the card again (a repeat)
+
+step1 18d5a4780b22452d54b265a985db8ecf31160f29 HEAD checked; built in place, exit 0 (not committed)
+
+== step1 18d5a4780
+    .. jodel:w4:expert: completed, 0 GA (262 s)
+    .. jodel:w4:student: completed, 0 GA (269 s)
+    ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+    ok   4 jodel:w4:expert completed (no capsize)  (completed)
+    ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+    ok   4 jodel:w4:student completed (no capsize)  (completed)
+    .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (262 s)
+  GATE WS109: PASS
+  GATE WS109: PASS
+  GATE WS109: PASS
+  GATE WS109: PASS
+
+Rows word for word above (each FAIL/PASS row as the gate prints it). Each GATE WS109 line is one shard's.
