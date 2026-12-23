@@ -1,0 +1,5 @@
+job: deform-sizecore2 (runner: WORKER-4 HELPER 8)
+ref f450c8a4060c3a912497cb6921f7e9ed13d792e4, rev-parse f450c8a4060c3a912497cb6921f7e9ed13d792e4
+build (repo root): node flyDiy/tools/build.js > build.log | exit 0 | 2026-12-23T20:56:33Z -> 2026-12-23T20:56:37Z (not committed)
+sizecore (repo root): node flyDiy/tools/_size_core_check.js > sizecore.log 2>&1 | exit 0 | 2026-12-23T20:56:37Z -> 2026-12-23T20:57:05Z
+alone; nproc 4, node v22.24.0
