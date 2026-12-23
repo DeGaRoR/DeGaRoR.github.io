@@ -1,0 +1,23 @@
+== cards (recorded master 1a223f427)
+c172         old core = recorded: YES | def e3738c08f2181737 -> 7cf3943003488c39 fly e97439bde5e694eb -> f35eda90daae4505 draw 9ce30458ad486c82 -> 196e79605c7c4618
+     spec cuts the old bounds made: cabin.h 1.45 -> 1.5103; cab.h 1.45 -> 1.5103
+caravan      old core = recorded: YES | def 9980b1c3f774b1ca -> 5c81b2a84cd1e3d5 fly 8fbbfbb548d2cc47 -> 7b4c27fc805db3c7 draw cd27e33998f4fd57 -> 22acc63de9d84685
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 7.6988; cabin.len 2.6 -> 3.2035; cab.len 2.6 -> 3.2035; fuse.tailArm 6.5 -> 7.6988
+spitfire     old core = recorded: YES | def 73dfa48b937fb0f0 -> 49e36b7e273a851c fly 5f2b5d9769c11069 -> da94ec180dd0b036 draw 835aecc51cae42a1 -> c0c37d9bc382726f
+     spec cuts the old bounds made: cabin.h 1.45 -> 1.523; cab.h 1.45 -> 1.523
+vtail        old core = recorded: YES | def e08fe58718d9fcd8 -> b1a62646530079b4 fly a3149723527321f2 -> b3f13e270e7cc0e2 draw bf082347c2a0315b -> 8f901abbb8c1a08e
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+da62         old core = recorded: YES | def c050e7551f0901f5 -> 243d7396ad8229f2 fly 56e7ffdb2c0e73e8 -> acf7aac31b2597e5 draw e107db3a0ddca57e -> 7751683333718ad0
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+twinBush     old core = recorded: YES | def ea4e1774dd90c260 -> f415a9c692120d2c fly 035a59dd57ed3dff -> 403ac9b5a7a732ac draw 882cb040e51e3ba7 -> 91a54b2512fd5e77
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 7.6988; cabin.len 2.6 -> 3.2035; cab.len 2.6 -> 3.2035; fuse.tailArm 6.5 -> 7.6988
+beaver       old core = recorded: YES | def 9b2633a282d8ec20 -> 97369cb20c14fe67 fly dd8f6ed54a2eb6a3 -> b233620b528d214d draw cc19ea0b862e808e -> 318cb885483836d8
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+== validated builds
+floats       old core = recorded: YES | pass Vref 113.40 km/h, Vs0 87.23, TO 205 m -> pass Vref 113.45 km/h, Vs0 87.27, TO 206 m
+     spec cuts the old bounds made: cabin.h 1.45 -> 1.5103; cab.h 1.45 -> 1.5103
+moved: 8
+
+real	2m11.925s
+user	2m26.893s
+sys	0m1.330s
