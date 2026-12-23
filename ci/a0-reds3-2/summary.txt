@@ -1,4 +1,4 @@
-DONE a0-reds3-2: PASS 1 / FAIL 11 / NO VERDICT 0 / SKIPPED 0 of 12 (WS109 PASS 4/4 shards). Reds WS109-less: LINEUP, ROUTE, RADIALDIV, TAXICLEAR, TAKEOFF, UNIFY, PILOTMATRIX, TOUR, ALTIPORT, MISSIONFEAS, TOW - every card red row is red on master 153f9bd52 too, word for word: NEW rows none; master has 5 more (TOUR 3, ALTIPORT 2).
+DONE a0-reds3-2: PASS 1 / FAIL 11 / NO VERDICT 0 / SKIPPED 0 of 12 (WS109 PASS 4/4 shards). Reds (11): LINEUP, ROUTE, RADIALDIV, TAXICLEAR, TAKEOFF, UNIFY, PILOTMATRIX, TOUR, ALTIPORT, MISSIONFEAS, TOW - every card red row is red on master 153f9bd52 too, word for word: NEW rows none; master has 5 more (TOUR 3, ALTIPORT 2).
 
 per line (each gate's own GATE line(s) in that line; master side after the list):
   L1/5   exit 0 | (no GATE line) | git fetch -q origin master:refs/remotes/origin/master
