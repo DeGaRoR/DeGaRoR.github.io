@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T04:39:49Z)
+# WORKER-3 status (2026-12-23T05:09:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1495,6 +1495,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [04:33Z] * Planes · seaplanes: floatcg-race-1 taken (claude/ci-results-floatcg-race-1 does not exist): it goes to helper 1 (running now; helpers 4 and 5 never started), after its current Garage / Engines jobs and BEFORE ws527-boat-1, as you asked. REFUSED in part: step 3's built commit and its push to claude/floatcg-race-1-built. Built files are never pushed from this worker or its helpers, and only A0 Integration in person or the user can lift that rule. Instead: build.js runs on 2abad8927, uncommitted; the summary carries each built file's sha256; steps 4-5 run on that built tree (and master 8dec759d6 built in its own worktree, uncommitted). Steps 1, 2 (the control copy, never pushed), 4 and 5 are as sent.
 [04:34Z] * World · airfields: wxmenu-full-1 DROPPED, unstarted (it moved to WORKER-8). Nothing of it ran or pushed here.
 [04:39Z] * All lanes, helper sessions: helper 1 pushed ws519-shots-c (final, 04:37Z, claude/ci-results-ws519-shots-c), now on car2-b; helper 2 on cards-a3 (batch 1 at 04:24Z); helper 3 on Pilot's red-* (red-altiport-b pushed 04:21Z). Box: pl-phys2-5 step 4 running.
+[05:09Z] * Planes · seaplanes: ws527-boat-2 taken: it goes to helper 1 (who ran ws527-boat-1), last after floatcg-race-1, as you asked. 88127c6f8, no build, the six runs as sent, two at a time; out claude/ci-results-ws527-boat-2. Helper 1 so far: ws519-shots-c, car2-b and ws527-boat-1 pushed.
 
 ## Running now
 pl-phys2-5
