@@ -1,0 +1,18 @@
+side B HEAD cb955e444e6a264b746b8e707895d975f690d2cc, checked
+M  flyDiy/src/viewer/app.js
+M  flyDiy/tools/_cage_gear.js
+== side A card superpetrel (builds/candidates/superpetrel_V4_2.json) 2026-12-23T13:05:47Z
+== side B card dc3 (builds/candidates/dc3_2026-10.json) 2026-12-23T13:05:47Z
+== side B card dc3 exit 0 2026-12-23T13:11:35Z
+== side B card superpetrel (builds/candidates/superpetrel_V4_2.json) 2026-12-23T13:11:35Z
+== side A card superpetrel exit 0 2026-12-23T13:12:26Z
+== side A card ls4 (builds/candidates/ls4_2026-11.json) 2026-12-23T13:12:26Z
+== side A card ls4 exit 0 2026-12-23T13:17:15Z
+== side A card cub (builds/cub_2026-09-20_corrected.json) 2026-12-23T13:17:15Z
+== side B card superpetrel exit 0 2026-12-23T13:17:51Z
+== side B card ls4 (builds/candidates/ls4_2026-11.json) 2026-12-23T13:17:51Z
+== side A card cub exit 0 2026-12-23T13:21:56Z
+== side B card ls4 exit 0 2026-12-23T13:22:40Z
+== side B card cub (builds/cub_2026-09-20_corrected.json) 2026-12-23T13:22:40Z
+== side B card cub exit 0 2026-12-23T13:27:05Z
+all probes ended

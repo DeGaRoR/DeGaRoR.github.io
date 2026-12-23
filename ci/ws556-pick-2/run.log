@@ -20,3 +20,25 @@ HEAD cb955e444e6a264b746b8e707895d975f690d2cc, checked
 side A dc3 got past the boot
 
 ##### G1 exit 0 (2026-12-23T13:05:25Z)
+
+##### G2 (2026-12-23T13:05:33Z): cd /workspace/wt-ws556-pick-2 && test -s flyDiy/ci/ws556-pick-2/A/dc3.json || { echo 'not run: side A dc3 died'; exit 3; }; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-ws556-pick-2-B 2>/dev/null; git -C /workspace/DeGaRoR.github.io worktree add -q --detach /workspace/wt-ws556-pick-2-B cb955e444e6a264b746b8e707895d975f690d2cc && ( cd /workspace/wt-ws556-pick-2-B && test "$(git rev-parse HEAD)" = cb955e444e6a264b746b8e707895d975f690d2cc && echo 'side B HEAD cb955e444e6a264b746b8e707895d975f690d2cc, checked' && git checkout 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 -- flyDiy/src/viewer/app.js flyDiy/tools/_cage_gear.js && git status --short ) || exit 4; (cd flyDiy && JOBDIR=ws556-pick-2 /workspace/worker6/scripts/ws556_probes2.sh A rest) & (cd /workspace/wt-ws556-pick-2-B/flyDiy && JOBDIR=ws556-pick-2 /workspace/worker6/scripts/ws556_probes2.sh B) & wait; echo 'all probes ended'
+side B HEAD cb955e444e6a264b746b8e707895d975f690d2cc, checked
+M  flyDiy/src/viewer/app.js
+M  flyDiy/tools/_cage_gear.js
+== side A card superpetrel (builds/candidates/superpetrel_V4_2.json) 2026-12-23T13:05:47Z
+== side B card dc3 (builds/candidates/dc3_2026-10.json) 2026-12-23T13:05:47Z
+== side B card dc3 exit 0 2026-12-23T13:11:35Z
+== side B card superpetrel (builds/candidates/superpetrel_V4_2.json) 2026-12-23T13:11:35Z
+== side A card superpetrel exit 0 2026-12-23T13:12:26Z
+== side A card ls4 (builds/candidates/ls4_2026-11.json) 2026-12-23T13:12:26Z
+== side A card ls4 exit 0 2026-12-23T13:17:15Z
+== side A card cub (builds/cub_2026-09-20_corrected.json) 2026-12-23T13:17:15Z
+== side B card superpetrel exit 0 2026-12-23T13:17:51Z
+== side B card ls4 (builds/candidates/ls4_2026-11.json) 2026-12-23T13:17:51Z
+== side A card cub exit 0 2026-12-23T13:21:56Z
+== side B card ls4 exit 0 2026-12-23T13:22:40Z
+== side B card cub (builds/cub_2026-09-20_corrected.json) 2026-12-23T13:22:40Z
+== side B card cub exit 0 2026-12-23T13:27:05Z
+all probes ended
+
+##### G2 exit 0 (2026-12-23T13:27:05Z)

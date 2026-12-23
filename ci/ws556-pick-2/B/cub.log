@@ -1,0 +1,29 @@
+{
+ "build": "builds/cub_2026-09-20_corrected.json",
+ "grid": [
+  48,
+  28
+ ],
+ "lineThreshold": 1,
+ "kinds": {
+  "Mesh": 452,
+  "LineSegments": 1
+ },
+ "cells": 38,
+ "lineFirst": 0,
+ "hiddenFirst": 0,
+ "byOwner": {},
+ "examples": [],
+ "pickAt": {
+  "canvas": [
+   300,
+   150
+  ],
+  "answered": 38,
+  "gear": 5,
+  "gearWhereSurfaceIsNot": 0,
+  "gearOnEmpty": 0,
+  "partOnEmpty": 0,
+  "examples": []
+ }
+}

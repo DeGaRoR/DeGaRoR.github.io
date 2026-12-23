@@ -1,0 +1,225 @@
+{
+ "build": "builds/candidates/ls4_2026-11.json",
+ "grid": [
+  48,
+  28
+ ],
+ "lineThreshold": 1,
+ "kinds": {
+  "Mesh": 334,
+  "LineSegments": 2
+ },
+ "cells": 31,
+ "lineFirst": 17,
+ "hiddenFirst": 0,
+ "byOwner": {
+  "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost": {
+   "n": 17,
+   "inFront": 4,
+   "empty": 13
+  }
+ },
+ "examples": [
+  {
+   "ndc": [
+    -0.021,
+    0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.414,
+   "instead": "nothing (empty space)"
+  },
+  {
+   "ndc": [
+    -0.063,
+    -0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.123,
+   "instead": "nothing (empty space)"
+  },
+  {
+   "ndc": [
+    -0.021,
+    -0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.138,
+   "instead": "nothing (empty space)"
+  },
+  {
+   "ndc": [
+    0.021,
+    -0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.135,
+   "instead": "nothing (empty space)"
+  },
+  {
+   "ndc": [
+    0.063,
+    -0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.226,
+   "instead": "nothing (empty space)"
+  },
+  {
+   "ndc": [
+    -0.104,
+    -0.107
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.415,
+   "instead": "Mesh / at 15.981"
+  },
+  {
+   "ndc": [
+    -0.063,
+    -0.107
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.134,
+   "instead": "Mesh / at 15.013"
+  },
+  {
+   "ndc": [
+    -0.021,
+    -0.107
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.149,
+   "instead": "Mesh / at 14.173"
+  },
+  {
+   "ndc": [
+    -0.063,
+    -0.179
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.132,
+   "instead": "nothing (empty space)"
+  },
+  {
+   "ndc": [
+    -0.021,
+    -0.179
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.147,
+   "instead": "Mesh / at 14.375"
+  },
+  {
+   "ndc": [
+    -0.063,
+    -0.25
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.118,
+   "instead": "nothing (empty space)"
+  },
+  {
+   "ndc": [
+    -0.021,
+    -0.25
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 14.133,
+   "instead": "nothing (empty space)"
+  }
+ ],
+ "pickAt": {
+  "canvas": [
+   300,
+   150
+  ],
+  "answered": 31,
+  "gear": 17,
+  "gearWhereSurfaceIsNot": 4,
+  "gearOnEmpty": 13,
+  "partOnEmpty": 0,
+  "examples": [
+   {
+    "ndc": [
+     -0.021,
+     0.036
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "nothing"
+   },
+   {
+    "ndc": [
+     -0.063,
+     -0.036
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "nothing"
+   },
+   {
+    "ndc": [
+     -0.021,
+     -0.036
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "nothing"
+   },
+   {
+    "ndc": [
+     0.021,
+     -0.036
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "nothing"
+   },
+   {
+    "ndc": [
+     0.063,
+     -0.036
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "nothing"
+   },
+   {
+    "ndc": [
+     -0.104,
+     -0.107
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "/"
+   },
+   {
+    "ndc": [
+     -0.063,
+     -0.107
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "/"
+   },
+   {
+    "ndc": [
+     -0.021,
+     -0.107
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "/"
+   },
+   {
+    "ndc": [
+     -0.063,
+     -0.179
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "nothing"
+   },
+   {
+    "ndc": [
+     -0.021,
+     -0.179
+    ],
+    "answered": "gear/edWellGhost",
+    "drawnFirst": "/"
+   }
+  ]
+ }
+}
