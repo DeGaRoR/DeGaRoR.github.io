@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T02:18:04Z (UTC)
+- updated: 2026-12-23T02:18:14Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3b-bw1 (* A0 Assist (list a0-hp3b-bw1.txt on claude/a0-hp3-jobs a6ce1b159); ref 0ba475b0d)
-- last progress: 2026-12-23T02:18:04Z a0-hp3b-bw1: batch 3 starts
+- running: a0-hp3b-bw1 (* A0 Assist; 0ba475b0d; local build; alone)
+- last progress: 2026-12-23T02:18:14Z delayed mail read: pilotreds-6-pilot queued (APSMOOTH only; 16 gates already done on its SHA); Perf Lead's proofs recorded
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-hp3b-bw1 (* A0 Assist; 0ba475b0d, local build), since 02:16Z.
@@ -18,6 +18,7 @@ THEN (automatic, when a0-hp3-1 ends):
  3. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
  4. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
  5. stallg-g1 (* Pilot): 0db2cf568 [build]; 8 gates (PILOT, TAKEOFF SKIPPED-TIMING). Not a landing job: it waits for the side lane (beside openfus), after the one-lane landing lists.
+ 6. pilotreds-6-pilot (* Pilot, sent 22nd 10:34Z, reached here only 23rd 02:17Z): a31137fd6 [build]; REDUCED to APSMOOTH alone. The other 16 gates already have gate-own verdicts on this SHA in claude/ci-results-pilotreds-6-all{,-1,-2,-3}. Send the full list again if a fresh run is wanted.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -46,6 +47,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut3-2: DONE a0-cut3-2 on 1bcac9b09: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6) of 123; red: STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR; rows NOT word for word on the base 8dec759d6: REALBAND (1) -> claude/ci-results-a0-cut3-2
 - a0-cut3-2 (* A0 Assist, cut 3; WORKER-6; 1bcac9b09, HEAD checked; ALONE): DONE (run 18:37Z-00:11Z; comparison 00:20Z). PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6: HITBOX among them) of 123. Red: STORYPACK, DESIGNSIM, MICRO, REALBAND, DMGDAMP, PREMRASTER, FRAMECOST, TERRAINMATCH, DMGCLUSTERS, LINEUP, DMGSCAR, RADIALDIV, ALTIPORT, TAXICLEAR. ALL 14 ALSO FAIL on the base 8dec759d6 (base logs reused from claude/ci-results-a0-hp3-2 etc.), with the same rows word for word, except REALBAND's 1 row: the same 'dc3r moved, the core changed' check with other hashes and numbers. Nothing new on cut 3 in this list -> claude/ci-results-a0-cut3-2
 - a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3, HEAD checked; ALONE): DONE 01:5xZ. PASS 2 (SKIS, REALBAND) / FAIL 5 / SKIPPED 3 (GARAGETAPS browser; BENCHTIME, ACCEPT timing) of 10. On the base 8dec759d6: NEW reds POD (2 rows), BENCH (1), FREIGHT (2: c172stol and c172f 'FREIGHT_CARDS = its build measured off its mesh'), all PASS on the base; WINGFLEX WORSE (3 rows against 1: skymaster worse than the baseline, pushPull new); TREECRASH red on both with other numbers. _mist_default_check.js THROWS on both sides (the same assert at :5): NO VERDICT -> claude/ci-results-a0-3b-flips (53be4dc, supplement included)
+- (helper 6d, for * Perf Lead, who cannot be reached from 6d; recorded here) pl-edit-pb DONE on dccb99fc2: INSTANTPICK FAIL (2 rows), as predicted. pl-edit-pa on 78fd06e62 STOPPED at Perf Lead's request (35 rows, 15 differ). pl-edit-pb2 DONE on 8098d3c04: FAIL (2 rows), as predicted. pl-edit-pa2 DONE on b77c90e14: FAIL (7 rows), NOT as predicted. pl-edit-pa3 DONE on 5f3ae2b3f: INSTANTPICK PASS, as predicted. pl-edit-pb3 DONE on 020e66c75: FAIL (2 rows: crewOn DIFFER 698, lightSw DIFFER 449), as predicted. Each is on claude/ci-results-<id>.
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
@@ -97,3 +99,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 01:39Z DISK (asked by * A0 Assist): finished worktrees removed at 00:15Z (8 x 3.8 GB), and gate caches older than 1 h removed from /tmp. Now df -h /workspace /tmp: size 252G, used 41G, avail 28G (60%) (/tmp is on the same disk). Kept: the main clone, wt-base-8dec759d6 (the base), wt-openfus1-gates-b (its resume needs its build), and the running job's worktrees. From now on, a finished job's worktree is removed when it ends.
 - 02:16Z CONTAINER RESTART at ~02:14Z: every process stopped; the disk survived. a0-hp3b-bw1 was cut in its BOOTLIFT batch (NO VERDICT, nothing kept) and was restarted from the beginning at 02:16Z. The chain was restarted (after-v9).
 - 02:16Z ORDER DECIDED again (WORKER-6, on the user's word): here, one lane: 1. a0-hp3b-bw1 (running); 2. a0-cut4-2; 3. a0-cut4-3; 4. a0-cut4-1. Each cut4 list is skipped if a helper starts it first. 5. openfus1-gates-b resumes from batch 2 (main lane), with the side lane beside it: dc3v3-pics, skis2-g1, labback-4, stallg-g1. On helpers: a0-cut3-3 on 6e (restarted ~01:5xZ, L11 of 25 at 02:08Z). Withdrawn: a0-rt-fix-4 (A0 Assist: replaced by a0-rt-reds-1 on W7), ws522-b (Garage: moved to WORKER-4).
+- 02:18Z DELAYED MAIL: 16 notifications from 22nd 10:34Z to 23rd 01:43Z reached WORKER-6 only at 02:17Z, after the container restart. Answers: * Perf Lead's 'is pl-edit-g2 stalled?': NO, it is DONE (6d, 15:45Z; see finished). * Pilot's pilotreds-6-pilot: queued, REDUCED to APSMOOTH (see queue #6). 6b DECLINED a0-cut3-3 (its brief allows one job); 6e runs it.
