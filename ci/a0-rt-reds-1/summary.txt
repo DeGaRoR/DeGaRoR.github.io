@@ -1,11 +1,11 @@
 RUNNING a0-rt-reds-1 (a97a80985, built locally after COMMITHYGIENE, HEAD checked) - verdicts from each gate's own GATE line
 
 per line (each gate's own GATE line(s) in that line; UISMOKE's three runs separately):
-  L1/12  exit exit | (no GATE line) | ##### LINE 1/12 2026-12-23T01:37:49Z: git fetch -q origin master:refs/remotes/origin/master
-  L2/12  exit exit | (no GATE line) | ##### LINE 2/12 2026-12-23T01:37:49Z: test "$(git rev-parse HEAD)" = "a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3
-  L3/12  exit exit | (no GATE line) | ##### LINE 3/12 2026-12-23T01:37:49Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.j
-  L4/12  exit exit | GATE COMMITHYGIENE: PASS | ##### LINE 4/12 2026-12-23T01:37:49Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMIT
-  L5/12  exit exit | (no GATE line) | ##### LINE 5/12 2026-12-23T01:37:51Z: node tools/build.js
+  L1/12  exit 0 | (no GATE line) | git fetch -q origin master:refs/remotes/origin/master
+  L2/12  exit 0 | (no GATE line) | test "$(git rev-parse HEAD)" = "a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3" && echo "HEAD checked" || { echo WRO
+  L3/12  exit 0 | (no GATE line) | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate
+  L4/12  exit 0 | GATE COMMITHYGIENE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # on the commit as pushed, B
+  L5/12  exit 0 | (no GATE line) | node tools/build.js
 
 per gate (summ.js over the whole log; for UISMOKE see the per-line rows):
 ROUNDTRIP PENDING (not printed yet)
