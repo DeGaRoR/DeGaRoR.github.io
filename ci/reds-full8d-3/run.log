@@ -15,3 +15,4 @@ awk: cannot open "/workspace/wt-reds-full8d-3/ci/reds-full8d-3/L19.log" (No such
 awk: cannot open "/workspace/wt-reds-full8d-3/ci/reds-full8d-3/L19.log" (No such file or directory)
 awk: cannot open "/workspace/wt-reds-full8d-3/ci/reds-full8d-3/L19.log" (No such file or directory)
 awk: cannot open "/workspace/wt-reds-full8d-3/ci/reds-full8d-3/L19.log" (No such file or directory)
+REDS FULL 3 DONE: PASS 74 / FAIL 8 / NO VERDICT 0 (82 gates by --only, + DERIVED's planes by row)
