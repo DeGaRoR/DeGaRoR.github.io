@@ -533,3 +533,15 @@ GATE BACKGUARD
   ok   with card_drag.js on the page: FLYDIY_DRAG.card(box, 'backGuard', its title line)
   ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
 GATE BACKGUARD: PASS
+[run_gates] 24/35 jobs done · running LIVERY 10 s, WEATHER 8 s
+[run_gates] 28/35 jobs done · running CABINLAMP 29 s, FLOATKIT 0 s
+[run_gates] 30/35 jobs done · running CABINLAMP 59 s, STORAGE 0 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 28 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 58 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 88 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 118 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 148 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 178 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 208 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 238 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 269 s
