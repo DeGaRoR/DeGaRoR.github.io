@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 117 revisions left to test after this (roughly 7 steps)
 [e6e1a8d0525fecfbdfd27db102dedd6afb5c9729] PC-6 livery under the colour fix: the approved teal kept (#03738a, the old tint decoded once), the orange surfaces the decals' own
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 58 revisions left to test after this (roughly 6 steps)
+[a6d3490df069757738764dd8392211ecb010a92b] train L40d: UISMOKE's place list gains Ardent Altiport (mt_strip), OBSERVATORY-SITE's new altiport
+running 'bash' '/tmp/reds-bis/step.sh'
