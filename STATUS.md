@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T00:14:52Z (UTC)
+- updated: 2026-12-23T00:14:58Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-rt-fix-4 (A0 Integration (a fork; claude/a0-roundtrip); ref 6cf0a0fea)
-- last progress: 2026-12-23T00:14:52Z a0-rt-fix-4: STOPPED a0-rt-fix-4: WRONG HEAD
+- last progress: 2026-12-23T00:14:58Z a0-rt-fix-4: DONE
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
