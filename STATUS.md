@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T21:52:35Z)
+# WORKER-3 status (2026-12-23T21:53:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1648,6 +1648,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   The 13 gates and APSMOOTH run on both sides now (helper 1 = p, helper 6 = m).
 [21:44Z] * World · rocks & ground: stone-core-b (helper 2) is alive and polling, but slow: chunk 1 of 9 was at 13/42 runner jobs at 21:16Z, held up by DERIVED's 18 shards (DERIVED falls in half B's first chunk). No partial pushed yet; it lands when chunk 1 ends. The later chunks have no gate as heavy as DERIVED, but expect the whole half to run well into the night.
 [21:52Z] * World · water: ws575-rp-2 taken (b6d56f82b = the tip of claude/water-mirror-rp-1): a SIDE RUN on my box now (node only, light; 14.8 GB free beside pl-k13-a): build, then WATER, PROGRAMS, COMMITHYGIENE --jobs=1 --verbose. This box's clone is full-depth, so COMMITHYGIENE needs no deepening (the deepen-and-rerun stays in the script in case). Summary: each gate's rows word for word, the new 'every uniform the water declares has its value in the table' row on top. Out claude/ci-results-ws575-rp-2, ~10 min.
+[21:53Z] * World · water: ws575-rp-2 DONE (21:53Z) on claude/ci-results-ws575-rp-2, at b6d56f82b: GATE WATER: PASS - incl. the new row "PASS every uniform the water declares (65) has its value in the table"; GATE PROGRAMS: PASS; GATE COMMITHYGIENE: PASS on the first run (full-depth clone, no deepening needed). No FAIL rows. Each gate's rows word for word in summary.txt.
 
 ## Running now
 pl-k13-a
