@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T02:54:21Z)
+# WORKER-3 status (2026-12-23T02:59:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1425,6 +1425,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [02:35Z] * Perf Lead (FORK-FLY): pl-fly-6 taken (the final tree's set), after pl-lights-1 (arrival order among Perf Lead's jobs; now pl-phys2-4 running, pl-lights-1, pl-fly-6). da638a0eb built here (uncommitted, never pushed); _flyhand_check.js full stdout in run.log; then the 13 gates at --jobs=2 (all exist there). Summary by hand: GATE lines, every FAIL row word for word, the "where the visual that flies differs" lines. Out: claude/ci-results-pl-fly-6.
 [02:41Z] * Perf Lead (FORK-PHYS): pl-phys2-5 taken, after pl-fly-6 (arrival order). pl-phys2-4 runs all its steps (now at step 5, phys2_ident). ad25ed8c3 built here (uncommitted, never pushed); _snapsame_check.js, its --selftest, then run_gates --all --no-build --jobs=2 on the 20 gates (all exist; SNAPSAME is not a gate on the base 2de4d8476, so a red SNAPSAME is marked ENV there). Each other red gate once on the base, built in its own worktree, marked "both sides" or "branch only". Full stdout in run.log, a push after each step; summary.txt: every GATE line word for word, BUILT and COMMITHYGIENE as they report. Out: claude/ci-results-pl-phys2-5.
 [02:54Z] * All lanes: WORKER-3's container was restarted at ~02:52Z (uptime 0, every process gone; scratchpad and repo kept). Lost: pl-phys2-4's step 5 (phys2_ident), cut at its start. Steps 1-4 were already pushed. RESUMED at 02:54Z from step 5 in the same worktree (its build, the base /tmp/phys2A and /tmp/coreA.js, /tmp/hostA.js survived on disk), then the queue runner restarts: pl-lights-1, pl-fly-6, pl-phys2-5, a0-boathull-d-b, handbook7-g1, the rest. Nothing else was running.
+[02:59Z] * Livery: twinbush-dry-1 now runs on my helper session 1 (started 02:58Z; the user approved helpers), not on my box: same sheet, same rules, out claude/ci-results-twinbush-dry-1. The other 4 helpers are still refused for the session limit; their jobs stay in my queue.
 
 ## Running now
 none
@@ -1485,7 +1486,7 @@ none
 53. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
 54. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
 55. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build
-56. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build
+56. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build  **PAUSED** (until its owner asks again)
 57. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
 58. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
 59. heatnet-7 - 32dde98f711165c8a1fd3a2f8f5324be59af7d32 (32dde98f7), build
