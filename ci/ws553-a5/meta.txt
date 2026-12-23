@@ -50,3 +50,10 @@ branch DERIVED task 3: start 2026-12-23T14:41:01Z shards 10 11 12 13
   branch shard 12: GATE DERIVED: PASS ===== EXIT 0 2026-12-23T15:12:19Z
   branch shard 13: GATE DERIVED: PASS ===== EXIT 0 2026-12-23T15:20:55Z
 branch DERIVED task 3: end 2026-12-23T15:20:55Z 
+branch DERIVED task 3 pushed: 77803d8d22 CI ws553-a5 (branch DERIVED task 3; RUNNING) 15:20:59
+branch DERIVED task 4: start 2026-12-23T15:20:59Z shards 14 15 16 17
+  branch shard 14: GATE DERIVED: PASS ===== EXIT 0 2026-12-23T15:34:22Z
+  branch shard 15: GATE DERIVED: PASS ===== EXIT 0 2026-12-23T15:43:01Z
+  branch shard 16: GATE DERIVED: PASS ===== EXIT 0 2026-12-23T15:50:50Z
+  branch shard 17: GATE DERIVED: FAIL ===== EXIT 1 2026-12-23T16:05:14Z
+branch DERIVED task 4: end 2026-12-23T16:05:14Z 
