@@ -1,0 +1,4 @@
+V9 K- C- P3 d00.12 D- pid 31258 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0252,"node":[49,"WF"],"n":173},"float":{"max":0.0912,"node":[151,"HLK"],"n":15747}}}
+V9 K- C- P3 d00.12 D- pid 31301 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0599,"node":[49,"WF"],"n":359},"float":{"max":0.0912,"node":[151,"HLK"],"n":15747}}}
+V9 K- C- P3 d00.12 D- pid 31345 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0744,"node":[49,"WF"],"n":388},"float":{"max":0.0912,"node":[151,"HLK"],"n":15747}}}
+V9 K- C- P3 d00.12 D- pid 31551 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0861,"node":[49,"WF"],"n":419},"float":{"max":0.0912,"node":[151,"HLK"],"n":15747}}}
