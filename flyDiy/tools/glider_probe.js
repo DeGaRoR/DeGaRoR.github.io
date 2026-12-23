@@ -22,6 +22,8 @@ if (!aTo) throw new Error('no aerodrome ' + toId + ' in the jolene world');
 const RAW = JSON.parse(fs.readFileSync(path.join(ROOT, FILES[plane]), 'utf8')), RS = RAW.spec || RAW;
 if (arg('cage')) { RS.cage = Object.assign({}, RS.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); RS.cage[k] = +v; } }
 if (process.argv.includes('--nolw')) RS.cage = Object.assign({}, RS.cage, { s2LaunchWheel: 0 });
+// (--preset=<engine page name>: the Engine model tile's own write before the build - the load chain's 'engPreset:' door)
+if (arg('preset')) RAW.afters = ['engPreset:' + arg('preset')];
 const lb = LB.loadBuild(RAW);
 // (A4 isolation: --hook=N overrides the card's tow hook row, 0 none / 1 nose / 2 CG, the line force row cleared with it; --noline: the lineup and the hands, no line and no car)
 if (arg('hook') != null) { const hk = +arg('hook'); lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.towLineDaN; if (hk > 0) lb.spec.gear.towHook = ['nose', 'cg'][hk - 1]; else delete lb.spec.gear.towHook; if (lb.spec.cage) { lb.spec.cage = Object.assign({}, lb.spec.cage, { towHook: hk, towLine: 0 }); } console.log('OVERRIDE towHook ' + hk + ' (line force row cleared)'); }
@@ -53,7 +55,7 @@ if (mode === 'self') {
   // the game's lineup pose (the pilot's own) on the Glider Field
   const lp = C.lineupPose ? C.lineupPose(aTo, W) : null;
   if (lp) lineUp(aTo, lp.x, lp.z, lp.hdg); else { const ux = Math.cos(aTo.hdg), uz = Math.sin(aTo.hdg); lineUp(aTo, aTo.x - ux * (aTo.len / 2 - 15), aTo.z - uz * (aTo.len / 2 - 15), aTo.hdg); }
-  ap.reEngage ? null : null;
+  { const c0 = sim.cgPos(); x0 = c0[0]; z0 = c0[2]; }   // (the run measured from the lineup - it was from the world's origin)
 } else if (mode === 'push') {
   const alt = aero('tw_ski'); start = alt;
   const ux = Math.cos(alt.hdg), uz = Math.sin(alt.hdg); x0 = alt.x + ux * (alt.len / 2 - 120); z0 = alt.z + uz * (alt.len / 2 - 120);
