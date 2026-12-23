@@ -1096,6 +1096,27 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const P of out) for (const q of P.parts) { const i = maps.indexOf(q.mat.map);
         q.geo.setAttribute('aRockM', new THREE.Float32BufferAttribute(new Array(q.geo.attributes.position.count).fill(i % per), 1)); q.one = mats[Math.floor(i / per)]; }
     }
+    // WS-577 THE FAR STONE (Perf Lead's 1060 split, 23 Dec: the w15 stones' batch drew 4.1 M triangles at the threshold, 7.0 ms of retro's
+    // ~52, 11.7 of gamer medium's): each part's copy with its vertices clustered on a grid of 6 along its longest side - every attribute
+    // averaged over a cluster (the normal renormalised; aRockM, one value a part, stays), the triangles that collapse dropped. Drawn past
+    // a few tens of metres, where a 7-75 cm stone is a few to a few tens of pixels (standRocks' far level). out.farOf: part geometry -> its far copy
+    out.farOf = new Map();
+    { const clusterGeo = (geo, n) => {
+        const A = geo.attributes.position, N = A.count, I = geo.index; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+        for (let i = 0; i < N; i++) { const x = A.getX(i), y = A.getY(i), z = A.getZ(i); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+        const c = Math.max(x1 - x0, y1 - y0, z1 - z0, 1e-4) / n, id = new Array(N), key = new Map(); let K = 0;
+        for (let i = 0; i < N; i++) { const k = Math.floor((A.getX(i) - x0) / c) + ',' + Math.floor((A.getY(i) - y0) / c) + ',' + Math.floor((A.getZ(i) - z0) / c); let j = key.get(k); if (j === undefined) key.set(k, j = K++); id[i] = j; }
+        const names = Object.keys(geo.attributes), cnt = new Array(K).fill(0), acc = {};
+        for (const nm of names) acc[nm] = new Array(K * geo.attributes[nm].itemSize).fill(0);
+        for (let i = 0; i < N; i++) { const j = id[i]; cnt[j]++; for (const nm of names) { const B = geo.attributes[nm], sz = B.itemSize; for (let e = 0; e < sz; e++) acc[nm][j * sz + e] += B.getComponent(i, e); } }
+        const g = new THREE.BufferGeometry();
+        for (const nm of names) { const sz = geo.attributes[nm].itemSize, a = acc[nm]; for (let j = 0; j < K; j++) for (let e = 0; e < sz; e++) a[j * sz + e] /= cnt[j];
+          if (nm === 'normal') for (let j = 0; j < K; j++) { const l = Math.hypot(a[j * 3], a[j * 3 + 1], a[j * 3 + 2]) || 1; a[j * 3] /= l; a[j * 3 + 1] /= l; a[j * 3 + 2] /= l; }
+          g.setAttribute(nm, new THREE.Float32BufferAttribute(a, sz)); }   // (three's own typed array: GATE MATLIB's realm)
+        const idx = [], T = I ? I.count : N;
+        for (let t = 0; t + 2 < T; t += 3) { const a = id[I ? I.getX(t) : t], b = id[I ? I.getX(t + 1) : t + 1], d = id[I ? I.getX(t + 2) : t + 2]; if (a !== b && b !== d && a !== d) idx.push(a, b, d); }
+        g.setIndex(idx); g.computeBoundingSphere(); return g; };
+      for (const P of out) for (const q of P.parts) { try { const g = clusterGeo(q.geo, 6); if (g.index && g.index.count >= 3) out.farOf.set(q.geo, g); } catch (e) {} } }
     // THE SHADE ON THE GROUND (the user, 9 Nov 21:50: "a little dark edge on the ground where the stones lie ... retrofit that
     // for the ones on the border of the runway"; 19 Dec: "very dark patches are drawn below stones, and the size is not matching well"):
     // was a black round disc of 0.5, 1.6 x the stone's longer half with its buried skirt in it. Now each stone's shade is the outline it
@@ -1181,13 +1202,26 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (parts.ring) { const A = rows.map(r => { const s = shadeOf(r); return { r, x: s.x, z: s.z, R: Math.max(s.hx, s.hz) }; }).sort((a, b) => a.x - b.x); let big = 0; for (const a of A) big = Math.max(big, a.R);
       for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length && A[j].x - A[i].x < A[i].R + big; j++) if (Math.hypot(A[j].x - A[i].x, A[j].z - A[i].z) < A[i].R + A[j].R) for (const q of [A[i].r, A[j].r]) shadeN.set(q, (shadeN.get(q) || 1) + 1); }
     const ROCK_CELL = 400, cellsOf = new Map();
-    for (const r of rows) { const k = Math.floor(r[0] / ROCK_CELL) + ',' + Math.floor(r[1] / ROCK_CELL); let a = cellsOf.get(k); if (!a) cellsOf.set(k, a = []); a.push(r); }
+    // WS-577 (STONE REACH, the user 23 Dec: 'stones are shown on 2 km without any culling or hiding... Grass disappears within 100 m'):
+    // a cell went at its BIGGEST stone's 1.5 px plus the cell's own reach (half a 400 m cell's diagonal, to ~280 m), so a 7 cm stone
+    // (1.5 px at ~50 m) stood to 330 m at least, and to 1-2 km in any cell holding one 0.75 m stone or a bumpy strip's field stone.
+    // Now each stone goes to a SIZE CLASS with cells of its own size - [largest extent m, cell m] - so a cell's reach stays under its
+    // own cut: A to 15 cm in 100 m cells, B to 30 cm in 200 m, C to 75 cm (the casters) and D (a strip's field stones, r[5], and
+    // anything bigger) in 400 m. The same stones, matrices, batches, rings and casters - only grouped by size. ?stonereach=0 = the cells as before
+    const STONE_REACH = !(typeof location !== 'undefined' && /[?&]stonereach=0/.test(location.search || ''));
+    const SIZE_CLS = STONE_REACH ? [[0.15, 100], [0.3, 200], [0.75, 400], [Infinity, 400]] : [[Infinity, ROCK_CELL]];
+    // (WS-577 the far stone: a class cell's second level, the same stones in the parts' far copies past reach + max(40 m, 60 x its biggest);
+    //  the batches only - ?stonelod=0 without it)
+    const STONE_LOD = STONE_REACH && ROCK_BATCH && !(typeof location !== 'undefined' && /[?&]stonelod=0/.test(location.search || '')) && !!(parts.farOf && parts.farOf.size);
+    const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
+    for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
+      const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
     for (const cellRows of cellsOf.values()) {
       const yOf = r => { const P = parts[r[4]], h0 = Math.max(0.05, P.bb[4] - P.bb[1]), sc = r[3] / h0; return groundH(r[0], r[1]) - P.bb[1] * sc - r[3] * (parts.bury || 0.15); };   // a third in the ground (the user, 9 Nov)
-      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity, big = 0;
-      const ys = cellRows.map(r => { const y = yOf(r); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0]); z0 = Math.min(z0, r[1]); z1 = Math.max(z1, r[1]); y0 = Math.min(y0, y); y1 = Math.max(y1, y); big = Math.max(big, r[3]); return y; });
+      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity, big = 0, lo = Infinity;
+      const ys = cellRows.map(r => { const y = yOf(r); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0]); z0 = Math.min(z0, r[1]); z1 = Math.max(z1, r[1]); y0 = Math.min(y0, y); y1 = Math.max(y1, y); big = Math.max(big, extOf(r)); lo = Math.min(lo, extOf(r)); return y; });
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, reach = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2;
-      const grp = new THREE.Group();
+      const grp = new THREE.Group(); let ringM = null, grpFar = null;
       // the rings (THE RING ON THE GROUND, rockPartsOf): one mesh a cell, each a 3 x 3 grid draped on terrainH, 2 cm over it, turned and sized to its stone (shadeOf),
       // drawn after the strips (their renderOrder ~2: the pavement is a blended draw)
       if (parts.ring) {
@@ -1203,7 +1237,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.setIndex(idx);
         g.computeBoundingSphere();
-        const ringM = new THREE.Mesh(g, parts.ring); ringM.renderOrder = 3; ringM.name = 'rocks:ring:' + o.id; ringM.castShadow = false; ringM.receiveShadow = false;
+        ringM = new THREE.Mesh(g, parts.ring); ringM.renderOrder = 3; ringM.name = 'rocks:ring:' + o.id; ringM.castShadow = false; ringM.receiveShadow = false;
         grp.add(ringM);
       }
       // NO SHADOW UNDER HALF A METRE (G667, the playtest's cut list): a 7-30 cm stone's shadow is a few texels
@@ -1221,18 +1255,23 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             B.list.push([part.geo, mtx.clone()]);
           }
         });
-        const made = [];
+        const mkBatches = (geoOf, into, far) => { const made = [];
         for (const B of bat.values()) {
-          let nv = 0, ni = 0; for (const g of B.geos) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
+          const gs = B.geos.map(geoOf);
+          let nv = 0, ni = 0; for (const g of gs) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
           const bm = new THREE.BatchedMesh(B.list.length, nv, ni, B.one ? B.mat : parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
-          const ids = new Map(B.geos.map(g => [g, bm.addGeometry(g)]));
+          const ids = new Map(B.geos.map((g, gi) => [g, bm.addGeometry(gs[gi])]));
           for (const [g, m4] of B.list) bm.setMatrixAt(bm.addInstance(ids.get(g)), m4);
           bm.perObjectFrustumCulled = true; bm.sortObjects = false;   // three's per-stone culling, each camera; opaque, no sort
           bm.castShadow = B.cast; bm.receiveShadow = true; bm.name = 'rocks:' + o.id;
-          bm.userData.geos = B.geos;   // geometry id -> geometry (GATE MATLIB reads the stones back)
-          grp.add(bm); made.push(bm);
+          bm.userData.geos = gs;   // geometry id -> geometry (GATE MATLIB reads the stones back)
+          if (far) bm.userData.far = true;
+          into.add(bm); made.push(bm);
         }
-        grp.userData.rockBatches = made;
+        return made; };
+        grp.userData.rockBatches = mkBatches(g => g, grp, false);
+        if (STONE_LOD) { grpFar = new THREE.Group(); grp.userData.rockBatchesFar = mkBatches(g => parts.farOf.get(g) || g, grpFar, true);
+          if (ringM) { const rf = new THREE.Mesh(ringM.geometry, ringM.material); rf.renderOrder = ringM.renderOrder; rf.name = ringM.name; rf.castShadow = false; rf.receiveShadow = false; grpFar.add(rf); } }
       } else
       parts.forEach((P, pi) => {
         const h0 = Math.max(0.05, P.bb[4] - P.bb[1]);
@@ -1249,9 +1288,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
       });
       let obj = grp;
-      if (THREE.LOD) { obj = new THREE.LOD(); obj.addLevel(grp, 0); obj.addLevel(new THREE.Group(), reach + 730 * Math.max(0.3, big)); }
+      // gone where the cell's largest stone is under ~1.5 px at 1080p, past the cell's own reach (WS-577: a size class's cell floors at its 7 cm, not at 0.3 m)
+      const cut = reach + 730 * Math.max(STONE_REACH ? 0.07 : 0.3, big);
+      const near = grpFar ? reach + Math.max(40, 60 * big) : null;
+      if (THREE.LOD) { obj = new THREE.LOD(); obj.addLevel(grp, 0); if (grpFar && near < cut) obj.addLevel(grpFar, near); obj.addLevel(new THREE.Group(), cut); }
       obj.name = 'rocks:' + o.id; obj.position.set(cx, cy, cz);
-      obj.userData.rockBatches = grp.userData.rockBatches;   // the repaint disposes them (a batch owns its buffers)
+      obj.userData.rockBatches = (grp.userData.rockBatches || []).concat(grp.userData.rockBatchesFar || []);   // the repaint disposes them (a batch owns its buffers; the far level's too)
+      obj.userData.stones = { cls: cellRows.cls, n: cellRows.length, lo, big, reach, near, cut };   // (WS-577: the size class, its stones and where they go)
       // WS-154 (PERF-LEAD 3 Dec, perf-lead-31; the walk probe: the new sites' rock fields rocks:w9-w15 composed their matrices
       // every frame, +200 of the census's updateMatrix rise): a field never moves once built (a repaint builds a new one) - its
       // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built

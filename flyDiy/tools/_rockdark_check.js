@@ -57,7 +57,12 @@ async function stripSide(fault) {
   L.standRocks({ at: (x, z) => ({ dEdge: 15 - Math.abs(z) }) }, { id: 'T', seed: 12345, len: 1300, wid: 30, band: 4, toWorld: (u, v) => [u, v] }, o => o);
   scene.updateMatrixWorld(true);
   const P = L.rockPartsOf(), img = P.ring.alphaMap.image, quads = [], st = new Map(), M4 = new THREE.Matrix4(), V = new THREE.Vector3();
+  // (WS-577: a stone cell's LOD draws ONE level at a time - the near batches, or past their distance the far copies with the same shades:
+  //  the measures read the near level, and the far level must hold the same shades)
+  const farLvl = o => { for (let p = o; p && p.parent; p = p.parent) if (p.parent.isLOD) return p.parent.levels.findIndex(l => l.object === p) > 0; return false; };
+  let farQuads = 0;
   scene.traverse(o => {
+    if (farLvl(o)) { if (o.isMesh && /^rocks:ring/.test(o.name)) farQuads += o.geometry.attributes.position.count / 9; return; }
     if (o.isBatchedMesh) for (let i = 0; i < o.instanceCount; i++) { o.getMatrixAt(i, M4); M4.premultiply(o.matrixWorld); const k = M4.elements.map(v => v.toFixed(4)).join(); let s = st.get(k); if (!s) st.set(k, s = { m: M4.clone(), geos: [] }); s.geos.push(o.userData.geos[o.getGeometryIdAt(i)]); }
     else if (o.isMesh && /^rocks:ring/.test(o.name)) { const p = o.geometry.attributes.position, c = o.geometry.attributes.color, w = i => V.set(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(o.matrixWorld).clone();
       for (let b = 0; b < p.count; b += 9) { const c0 = w(b + 4), u = w(b + 5).sub(c0), v = w(b + 7).sub(c0); quads.push({ x: c0.x, z: c0.z, ux: u.x / u.length(), uz: u.z / u.length(), hx: u.length(), hz: v.length(), a: c.getW(b) * o.material.opacity }); } } });
@@ -78,7 +83,7 @@ async function stripSide(fault) {
       const off = Math.max(Math.abs(u0 + u1) / 2 / q.hx, Math.abs(v0 + v1) / 2 / q.hz), r = [q.hx / ((u1 - u0) / 2), q.hz / ((v1 - v0) / 2)], e = off + Math.abs(Math.log(r[0] / P.shadeWide)) + Math.abs(Math.log(r[1] / P.shadeWide));
       if (!best || e < best.e) best = { e, off, r, s }; }
     if (!best) { offC = 9; continue; } taken.add(best.s); offC = Math.max(offC, best.off); rLo = Math.min(rLo, ...best.r); rHi = Math.max(rHi, ...best.r); }
-  return { n: quads.length, stones: S.length, worst, over, offC, rLo, rHi, pairs: taken.size, wide: P.shadeWide };
+  return { farQuads, n: quads.length, stones: S.length, worst, over, offC, rLo, rHi, pairs: taken.size, wide: P.shadeWide };
 }
 
 (async () => {
@@ -92,6 +97,7 @@ async function stripSide(fault) {
   { let same = true; for (const b of [[0.3, 0.12, 0.04], [0.1, 0.11, 0.03], [0.5, 0.2, 0.3]]) for (const t of Object.values(GROUNDS)) for (const a of [0.2, 0.45, 1]) { const r = read(t, b, a, F.tone); if (r.gS !== 0 || r.c.some((v, i) => v !== mix(t, b, a)[i])) same = false; } ok(same, '2 a bush\'s sprite is mixed as before'); }
   const s = await stripSide();
   ok(s.n > 500 && s.n === s.stones, '3 every strip stone has its shade', s.n + ' shades, ' + s.stones + ' stones');
+  ok(s.farQuads === s.n, '3 WS-577: a stone cell\'s far level holds the same shades as its near level (one level is drawn at a time)', s.farQuads + ' far shades, ' + s.n + ' near');
   ok(s.worst > 0.02 && s.worst <= BOUND + EPS, '3 the ground under a strip\'s stones is at most 15 % darker, shades over one another counted', 'the most ' + pc(s.worst) + ', ' + s.over + ' points under two or more');
   ok(s.pairs === s.n && s.offC < 0.03 && s.rLo > s.wide - 0.05 && s.rHi < s.wide + 0.05, '4 each shade lies on its stone\'s outline at the ground, as long and as wide', 'off centre ' + pc(s.offC) + ', size x' + s.rLo.toFixed(2) + ' - ' + s.rHi.toFixed(2) + ' of the outline, ' + s.pairs + ' stones paired');
   { const w = darkest(F.grey, { keep: 0.5, mix: F.tone.mix }); ok(w.w > BOUND + EPS, 'SELF-TEST the far tone at half the ground\'s brightness is seen', pc(w.w)); }

@@ -256,9 +256,12 @@ async function stonesSide(batch, query, perturb) {
     const k = a.getX(0); for (let i = 1; i < a.count; i++) if (a.getX(i) !== k) return null; return R[k] || null; };
   const matVal = (m, map) => [m.type, map ? 'map' + maps.indexOf(map) : '-', m.roughness, m.metalness, m.color.getHexString(), m.side, m.transparent].join('/');
   const stones = [], M4 = new THREE.Matrix4(), W = new THREE.Matrix4();
-  let meshes = 0; const mats = new Set();
+  let meshes = 0; const mats = new Set(), far = [], farTris = [0, 0];
   scene.traverse(o => {
     if (o.isInstancedMesh) { meshes++; mats.add(o.material); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); stones.push([geoLab.get(o.geometry), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material, o.material.map), o.castShadow ? 1 : 0].join('|')); } }
+    else if (o.isBatchedMesh && o.userData.far) { const farOf = parts.farOf; for (let i = 0; i < o.instanceCount; i++) { if (!o.getVisibleAt(i)) continue; o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); const G = o.userData.geos[o.getGeometryIdAt(i)];
+        let src = null; if (farOf) for (const [k, v] of farOf) if (v === G) { src = k; break; } far.push([geoLab.get(src), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material, picOf(o.material, G)), o.castShadow ? 1 : 0].join('|'));
+        farTris[0] += (src && src.index ? src.index.count : 0) / 3; farTris[1] += (G.index ? G.index.count : 0) / 3; } }   // (WS-577: the far level - the same stones in the parts' far copies)
     else if (o.isBatchedMesh) { meshes++; mats.add(o.material); for (let i = 0; i < o.instanceCount; i++) { if (!o.getVisibleAt(i)) continue; o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); const G = o.userData.geos[o.getGeometryIdAt(i)]; stones.push([geoLab.get(G), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material, picOf(o.material, G)), o.castShadow ? 1 : 0].join('|')); } }
   });
   // a frame from above each cell of the strip (the cells' LODs pick their level from the eye): the draws, their states
@@ -266,9 +269,9 @@ async function stonesSide(batch, query, perturb) {
   for (let x = 200; x < len; x += 400) { const c = new THREE.PerspectiveCamera(110, 1, 0.1, 1e5); c.position.set(x, 80, 0); c.lookAt(x, 0, 0.01); c.updateMatrixWorld(); draws = draws.concat(E.frame(scene, c)); }
   // a sampler's UNIT moves (the batch's own textures take the first ones): the map is compared on the material
   const states = new Set([].concat(...draws.map(d => { const u = Object.assign({}, d.u); for (const k of Object.keys(u)) if (/batching|modelMatrix|modelViewMatrix|normalMatrix|@tex$|^rockMap\d$/.test(k) || (k + '@tex') in d.u) delete u[k]; return (d.mat.userData.rockMaps || [d.mat.map]).map(t => JSON.stringify([u, matVal(d.mat, t)])); })));
-  let perCell = 0; for (const o of stood) perCell = Math.max(perCell, (o.userData.rockBatches || []).length);
+  let perCell = 0; for (const o of stood) perCell = Math.max(perCell, (o.userData.rockBatches || []).filter(b => !b.userData.far).length);
   let frag = ''; for (const m of mats) if (m.userData.rockMaps) { const sh = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader }; (m._atmoHook || m.onBeforeCompile).call(m, sh); frag = sh.fragmentShader; }
-  return { perCell, frag, stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx };
+  return { perCell, frag, stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx, cells: stood.map(o => o.userData.stones).filter(Boolean), far: far.sort(), farTris };
 }
 
 // ---- 4. the program keys -----------------------------------------------------------------------------------------
@@ -456,6 +459,26 @@ function editCheck() {
     ok(SP.mats === 7 && SP.stones.length === SB.stones.length && SP.stones.every((s, i) => s === SB.stones[i]), '3 ?rockmaps=1 stands the same stones a batch a picture', SP.mats + ' materials');
     ok(S4.mats === 2 && S4.stones.length === SB.stones.length && S4.stones.every((s, i) => s === SB.stones[i]), '3 ?rockmaps=4 stands them in two groups of pictures', S4.mats + ' materials');
     ok(SW.stones.some((s, i) => s !== SB.stones[i]), 'SELF-TEST 3 one part pointed at its neighbour\'s picture turns the stones\' check red');
+    // WS-577 (STONE REACH, the user 23 Dec: 'stones are shown on 2 km'): the stones grouped by size class, each class in cells of its own size, go at their
+    // own 1.5 px - the same stones as the old 400 m cells (?stonereach=0), and no 7-15 cm stone drawn past ~180 m (the old cells: to its cell's biggest stone's)
+    { const SR = await stonesSide(true, '?stonereach=0');
+      // (a stone's world matrix is its cell's centre + its offset in float32: another cell, another rounding past the 4th decimal - compared to a
+      //  millimetre, every other field exactly, the lists in the stones' own x, z order)
+      const parse = L => L.map(t => { const p = t.split('|'), mi = p.findIndex(x => { const n = x.split(','); return n.length === 16 && n.every(v => v !== '' && isFinite(+v)); });   // (a part's label may hold a '|' itself)
+        return { k: p.filter((x, i) => i !== mi).join('|'), m: mi < 0 ? [] : p[mi].split(',').map(Number) }; })
+        .sort((u, v) => (u.k < v.k ? -1 : u.k > v.k ? 1 : 0) || (Math.abs(u.m[12] - v.m[12]) > 1e-3 ? u.m[12] - v.m[12] : Math.abs(u.m[14] - v.m[14]) > 1e-3 ? u.m[14] - v.m[14] : u.m[13] - v.m[13]));
+      const PA = parse(SR.stones), PB = parse(SB.stones); let worst = 0, odd = null;
+      if (PA.length === PB.length) PA.forEach((u, i) => { const v = PB[i]; if (u.k !== v.k && !odd) odd = u.k + ' vs ' + v.k; for (let e = 0; e < 16; e++) { const d = Math.abs(u.m[e] - v.m[e]); worst = d === d ? Math.max(worst, d) : Infinity; } });
+      ok(PA.length === PB.length && !odd && worst < 1e-3, '3 WS-577: the size classes stand the same stones (geometry, matrix to a millimetre, material, caster) as the old cells', SB.stones.length + ' stones, ' + SB.cells.length + ' class cells against ' + SR.cells.length + '; the largest matrix difference ' + worst.toExponential(1) + (odd ? '; first other stone ' + odd : ''));
+      const LIM = [0.15, 0.3, 0.75, Infinity], CELL = [100, 200, 400, 400], small = C => Math.max(0, ...C.filter(c => c.lo <= 0.15).map(c => c.cut));
+      const off = SB.cells.filter(c => !(c.big <= LIM[c.cls] && c.reach <= CELL[c.cls] * Math.SQRT1_2 + 1 && Math.abs(c.cut - (c.reach + 730 * Math.max(0.07, c.big))) < 1e-6));
+      ok(SB.cells.length > SR.cells.length && !off.length && small(SB.cells) <= 0.15 * 730 + 100 * Math.SQRT1_2 + 1, '3 WS-577: each size class goes at its own distance (a 7-15 cm stone by ~180 m)', 'the farthest cut of a cell holding a 7-15 cm stone ' + small(SB.cells).toFixed(0) + ' m (the old cells ' + small(SR.cells).toFixed(0) + ' m); by class: ' + [0, 1, 2, 3].map(k => { const C = SB.cells.filter(c => c.cls === k); return C.length ? k + ': ' + C.length + ' cells to ' + Math.max(...C.map(c => c.cut)).toFixed(0) + ' m' : null; }).filter(Boolean).join(', ') + (off.length ? '; OFF: ' + JSON.stringify(off[0]) : ''));
+      ok(small(SR.cells) > 0.15 * 730 + 100 * Math.SQRT1_2 + 1, 'SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach', small(SR.cells).toFixed(0) + ' m');
+      // THE FAR STONE: every class cell's far level holds the same stones (part, matrix, material, caster) in the parts' far copies, at under a third
+      // of the triangles, between its own near distance and its cut; ?stonelod=0 has no far level (the same stones as the old cells either way)
+      const SL = await stonesSide(true, '?stonelod=0'), nearOk = SB.cells.every(c => c.near != null && c.near > c.reach && c.near < c.cut);
+      ok(SB.far.length === SB.stones.length && SB.far.every((s, i) => s === SB.stones[i]) && SB.farTris[1] > 0 && SB.farTris[1] * 3 < SB.farTris[0] && nearOk, '3 WS-577: the far level holds the same stones in the parts\' far copies, under a third of the triangles', SB.far.length + ' stones, triangles ' + SB.farTris[0].toFixed(0) + ' -> ' + SB.farTris[1].toFixed(0) + ' (' + (SB.farTris[1] / Math.max(1, SB.farTris[0]) * 100).toFixed(0) + ' %); near distances ' + (nearOk ? 'between reach and cut' : 'OFF'));
+      ok(!SL.far.length && SL.stones.length === SB.stones.length && SL.stones.every((s, i) => s === SB.stones[i]), '3 WS-577: ?stonelod=0 stands no far level, the same stones', SL.far.length + ' far stones'); }
     { const b = SB.frag, n = (b.match(/textureGrad\(/g) || []).length; ok(n === 7 && !/texture2D\(\s*(map|rockMap)/.test(b) && b.indexOf('dFdx(vMapUv)') < b.indexOf('if (vRockM'), '3 the shader reads one picture behind a branch, its gradients taken before', n + ' reads'); }
     const CL = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'cliffs.js'), 'utf8');
     ok(/MATLIB\.shared\(THREE, 'std', \{ map: q\.mat\.map \|\| null, roughness: 1, metalness: 0 \}(?:, null, '[^']*')?\)/.test(CL), '3 the cliffs ask the stones\' record (one material per map)');
