@@ -1,0 +1,14 @@
+job: gliders-gates1m
+ref (SHA): a6ee965958bdf3d24f2915ca654c11f664f730fb
+HEAD check (git rev-parse HEAD in job worktree /workspace/wt-gliders-gates1m): a6ee965958bdf3d24f2915ca654c11f664f730fb
+UTC start: Wed Dec 23 21:55:18 UTC 2026
+nproc: 4
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              15           6           1           0           7           8
+Swap:              0           0           0
+node -v: v22.24.0
+commands:
+  git fetch -q origin a6ee965958bdf3d24f2915ca654c11f664f730fb
+  git worktree add -q --detach /workspace/wt-gliders-gates1m a6ee965958bdf3d24f2915ca654c11f664f730fb
+  cd /workspace/wt-gliders-gates1m && nohup bash -c 'node --max-old-space-size=4096 flyDiy/tools/run_gates.js --all --jobs=2; echo "run_gates exit $?"' > ../gliders-gates1m_run.log 2>&1 &
