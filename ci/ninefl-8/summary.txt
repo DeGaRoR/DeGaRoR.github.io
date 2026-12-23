@@ -1,4 +1,4 @@
-RUNNING — partial: ninefl-8 on f66a40914: gates PASS 0 / FAIL 0 / NO VERDICT 0 of 6; probe exit 0 (6 pending)
+RUNNING — partial: ninefl-8 on f66a40914: gates PASS 1 / FAIL 0 / NO VERDICT 0 of 6; probe exit 0 (5 pending)
 
 == probe ==
 probe exit code: 0
@@ -10,8 +10,8 @@ probe files: probe/jodel_w4_club.csv, probe/jodel_w4_expert.csv, probe/jodel_w4_
    (no section in gates.log)
 -- NINESTRIPS: pending
    (no section in gates.log)
--- STOL: pending
-   (no section in gates.log)
+-- STOL: PASS
+   GATE STOL: PASS
 -- PILOTMATRIX: pending
    (no section in gates.log)
 -- APSMOOTH: pending
