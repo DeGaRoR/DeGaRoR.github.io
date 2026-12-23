@@ -1,11 +1,11 @@
 RUNNING a0-hp3b-bw1: batch 4 of 6 since 2026-12-23T02:43:20Z
 BOOTLIFT FAIL | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
-HWCOV (not run yet)
-BOOT (not run yet)
-COVERBOOT (not run yet)
-GARAGEFIRST (not run yet)
+HWCOV PASS
+BOOT PASS
+COVERBOOT PASS
+GARAGEFIRST PASS
 
-totals: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 / not run yet 4 of 5
+totals: PASS 4 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 5
 
 == every FAIL / NO VERDICT row, word for word:
 --- BOOTLIFT: FAIL
