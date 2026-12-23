@@ -1,0 +1,13 @@
+RUNNING labback-4
+LABEND (not run yet)
+LINEUP (not run yet)
+TAXICLEAR (not run yet)
+TOUR (not run yet)
+ONEWAYLAND (not run yet)
+ALTIPORT (not run yet)
+UNIFY (not run yet)
+BUILT (not run yet)
+COMMITHYGIENE (not run yet)
+TESTFIELD SKIPPED SKIPPED-TIMING (_testfield_check.js:93: a check passes only if the test field is made in < 100 ms wall-clock)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 9 of 10
