@@ -1,10 +1,13 @@
-PARTIAL cards-a3: through batch 8 of 9
+PARTIAL cards-a3: through batch 9 of 9
 
 GATE lines:
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
 GATE ALTIPORT: FAIL (2)
 GATE ALTIPORT: FAIL (4)
 GATE ALTIPORT: PASS
+GATE ARCHETYPES: FAIL (1)
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
 GATE BENCH: PASS
 GATE BOATLAB: PASS
 GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
@@ -13,6 +16,7 @@ GATE CARDS: PASS
 GATE CLIP — fittings against the drawn skin, at rest and posed
 GATE CLIP: PASS
 GATE CONTRACTS: PASS
+GATE COOL: PASS
 GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
 GATE CREWSEATS: PASS
 GATE DERELICT: PASS
@@ -80,9 +84,14 @@ GATE STICKERFIT: PASS
 GATE STOL: PASS
 GATE STORY: PASS
 GATE TAILSKIN: PASS
+GATE TAILWHEEL: FAIL (1)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: FAIL (9)
+GATE TAXICLEAR: PASS
 GATE TECH: PASS
 GATE TIPROW
 GATE TIPROW: PASS
+GATE WS156: PASS
 
 Red rows:
 57:  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
@@ -144,3 +153,29 @@ Red rows:
 3637:GATE DESIGNCHECK: FAIL
 3978:DESIGNCHECK FAIL   167.7 s
 3984:BATTERY: FAIL — never deliver red.
+4380:FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+4385:  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+4386:  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+4387:  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+4388:  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+4389:  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+4390:  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+4391:  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+4392:  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+4396:GATE TAXICLEAR: FAIL (9)
+4403:  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+4406:GATE TAXICLEAR: FAIL (1)
+4416:  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+4418:GATE TAXICLEAR: FAIL (1)
+4476:  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+4535:GATE TAILWHEEL: FAIL (1)
+4805:  FAIL   Caravan-alike: the circuit completes — null
+4806:  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+4829:  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+4849:GATE ARCHETYPES: FAIL (3)
+4901:  FAIL   LS4-alike: the circuit completes — capsized
+4921:GATE ARCHETYPES: FAIL (1)
+4930:TAXICLEAR FAIL   609.4 s  [4 shards]
+4931:TAILWHEEL FAIL   599.2 s
+4933:ARCHETYPES FAIL  1170.0 s  [4 shards]
+4938:BATTERY: FAIL — never deliver red.
