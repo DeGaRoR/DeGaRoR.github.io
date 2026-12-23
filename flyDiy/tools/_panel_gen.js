@@ -675,8 +675,9 @@ function placeExtras(A, o, L) {
 // like the DC3, arrange in clusters rather than spanning the whole width. A pilot cluster and a co pilot cluster."
 // Plan: D:/Dev/flydiy-notes/plans/DASH-EDITOR-2026-12-23.md, Part A. Only a fit with `layoutV: 2` comes here.
 //   1. THE SCREENS: a PFD on the pilot's line as high as it fits; the pair's MFD beside it toward the middle (on a
-//      wide board: the co-pilot cluster's line); a NAVIGATOR (portable / panel GPS) on the pilot's line too (the 25 Oct
-//      ruling, GATE GPSFACE; A0 23 Dec); a single 10 in display put before the passenger on his line.
+//      two-seat board: the co-pilot's line); a NAVIGATOR (portable / panel GPS) on the co-pilot's line (the user, 23 Dec:
+//      "PFD in front of the pilot, MFD in front of co pilot"; a one-seat / tandem panel: the pilot's own, in front of
+//      him); a single 10 in display put before the passenger on his line.
 //   2. THE CONTROLS, in small groups, each placed on its own as LOW as it fits near its anchor (they need not share a
 //      height): POWER (key, master, alt, avionics) the pilot's outboard side; OUTSIDE LIGHTS under the pilot; the
 //      INSIDE DIMMERS in the middle; the FLAP switch in the pilot's right hand's reach (V2.reach of his line, never
@@ -770,13 +771,16 @@ function layoutV2Pass(A, o, zoneK) {
   // ---- 1. THE SCREENS ----------------------------------------------------------------------------------------------
   const lostScreens = [];
   for (const S of (Array.isArray(o.screens) ? o.screens : [])) {
-    const w = +S.w, h = +S.h;
+    const w = +S.w, h = +S.h, nav = S.kind === 'portable' || S.kind === 'panel';
     const pfd = screens.find(q => q.k === 'gps');
     let xt = xP, zn = wide ? ZONE.pilot : null;
-    if (S.k === 'gps2') { xt = wide ? xCo : pfd ? pfd.cx - sP * (pfd.w / 2 + GAP + w / 2) : 0; zn = wide ? ZONE.copilot : null; }
+    // THE USER, 23 Dec ~11:50: "PFD in front of the pilot, MFD in front of co pilot" (it replaces the 25 Oct "GPS in front
+    // of the pilot" for the MFD / navigator role): a pair's MFD and a NAVIGATOR (portable / panel) stand on the co-pilot's
+    // line, the PFD on the pilot's. A single seat or tandem has no co-pilot: its one GPS is the pilot's, in front of him
+    // (the MFD of a pair there sits beside the PFD toward the middle, as before)
+    if (S.k === 'gps2') { xt = twoSeat ? xCo : pfd ? pfd.cx - sP * (pfd.w / 2 + GAP + w / 2) : 0; zn = twoSeat ? ZONE.copilot : null; }
     else if (S.line === 'copilot') { xt = twoSeat ? xCo : -xP; zn = wide ? ZONE.copilot : null; }
-    // (a NAVIGATOR - portable / panel - stands in front of the pilot like any GPS: the 25 Oct ruling "GPS placement is in
-    //  front of the pilot" (GATE GPSFACE's F rows) prevails over the plan's defaulted Q2, A0 23 Dec; the user is asked)
+    else if (nav && twoSeat) { xt = xCo; zn = ZONE.copilot; }
     let best = null;
     for (let cx = -xLim + w / 2; cx <= xLim - w / 2 + 1e-9; cx += 0.005)
       for (let cy = yTop - h / 2; cy - h / 2 >= yBot - 1e-9; cy -= 0.005) {
