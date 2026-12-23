@@ -1,4 +1,4 @@
-IN PROGRESS - JOB planes-cabin-1-a4 (5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6, claude/planes-cabin-1 = claude/ready/planes-cabin-1-1), the WS-518 81-gate list (77 run by run_gates, CARDS's node part alone, 3 SKIPPED-BROWSER). Run alone on WORKER-9's box, in three parts: a worker restart rebooted the box at ~03:16Z with the first run at 50/113 jobs, and only STOL, GEN, PILOT had printed (run_part1.log). Part 2 (run_part2.log) re-ran the other 73 gates but DERIVED, at --jobs=2; part 3 (run_part3.log) ran DERIVED beside part 2 at --jobs=2, through a copy of run_gates with the per-job timeout raised to 10800 s (shared cores; a shard is never cut early). Verdicts only from each gate's own GATE line (every shard).
+IN PROGRESS - JOB planes-cabin-1-a4 (5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6, claude/planes-cabin-1 = claude/ready/planes-cabin-1-1), the WS-518 81-gate list (77 run by run_gates, CARDS's node part alone, 3 SKIPPED-BROWSER). Run on WORKER-9's box (shared at times with REDS probes, see STATUS), in three parts: a worker restart rebooted the box at ~03:16Z with the first run at 50/113 jobs, and only STOL, GEN, PILOT had printed (run_part1.log). Part 2 (run_part2.log) re-ran the other 73 gates but DERIVED, at --jobs=2; part 3 (run_part3.log) ran DERIVED beside part 2 at --jobs=2, through a copy of run_gates with the per-job timeout raised to 10800 s (shared cores; a shard is never cut early). Verdicts only from each gate's own GATE line (every shard).
 DERIVED shards 12-17: run directly on the heads-1 helper at the same SHA (from 09:35Z, landing priority: on WORKER-9's shared box the 18 would have ended ~14Z). Part 3's runner here had those children killed as they started (cab_meta.txt), so it reports shards 0-11 only. The helper's logs are in derived_heads/, from claude/ci-results-planes-cabin-1-a4-d @ .
 Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ 1fed1a11c - DONE — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 95 PASS, 19 FAIL, 3 SKIPPED-BROWSER (rows = gates and shards).
 
@@ -12,7 +12,7 @@ PHONETAP       SKIPPED-BROWSER (page_rig.js)
 gate verdicts a4 (each gate's own GATE line, every shard):
 ACCEPT         pending
 AIDS           pending
-ALTIPORT       pending
+ALTIPORT       FAIL  [FAIL (2) / FAIL (2) / FAIL (4) / PASS]
 ARCHETYPES     pending
 AUDIOENG       pending
 BENCH          pending
@@ -45,7 +45,7 @@ HANDLE         pending
 HULL           pending
 JOIN           pending
 JOINPARITY     pending
-LEAVES         pending
+LEAVES         PASS  [PASS]
 LIVERYFRAME    pending
 LIVERYSET      pending
 LIVERYSTICKERS pending
@@ -64,7 +64,7 @@ PHONEFX        pending
 PHONETRIP      pending
 PILLAR         pending
 PILOT          PASS  [PASS / PASS / PASS]
-PILOTCANFLY    pending
+PILOTCANFLY    PASS  [PASS]
 PLANEFICHE     pending
 PLANELISTS     pending
 POD            pending
@@ -81,13 +81,13 @@ STICKERFIT     pending
 STOL           PASS  [PASS]
 STORY          pending
 TAILSKIN       pending
-TAXICLEAR      pending
+TAXICLEAR      FAIL  [FAIL (9) / FAIL (1) / FAIL (1)]
 TECH           pending
 TIPROW         pending
 UISMOKE        pending
 WINGFLEX       pending
 WINGSTRUCT     pending
-counts: pending 74, PASS 3
+counts: pending 70, FAIL 2, PASS 5
 
 gate verdicts m1 (each gate's own GATE line, every shard):
 ACCEPT         PASS  [PASS]
@@ -170,6 +170,27 @@ WINGSTRUCT     PASS  [PASS]
 counts: PASS 66, FAIL 11
 
 ==== FAIL rows word for word (a4) ====
+-- ALTIPORT: GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (4) | GATE ALTIPORT: PASS
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":888.6,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":3001,"breaks":80,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 3001 member(s) yielded (first: {"beam":196,"cls":"wing","t":1143.075277585953}); break: 80 member(s) broke; prop-strike: the propeller struck (ground, t 1138); dent: the airframe dented; obstacle: a node inside an obstacle on 20 steps (max 18 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 3001 member(s) yielded (first: {"beam":196,"cls":"wing","t":1143.075277585953}); break: 80 member(s) broke; prop-strike: the propeller struck (ground, t 1138); dent: the airframe dented; obstacle: a node inside an obstacle on 20 steps (max 18 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.1 m MSL, 1678.4 m out)
+-- TAXICLEAR: GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1)
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 
 ==== FAIL rows word for word (m1) ====
 -- ALTIPORT: GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (4) | GATE ALTIPORT: PASS
@@ -427,17 +448,12 @@ FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.
   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
 ==== red rows only on a4 (by name, numbers stripped) ====
-(none)
+ALTIPORT: FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":3001,"breaks":80,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 3001 member(s) yielded (first: {"beam":196,"cls":"wing","t":1143.075277585953}); break: 80 member(s) broke; prop-strike: the propeller struck (ground, t 1138); dent: the airframe dented; obstacle: a node inside an obstacle on 20 steps (max 18 nodes))
+ALTIPORT: FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 3001 member(s) yielded (first: {"beam":196,"cls":"wing","t":1143.075277585953}); break: 80 member(s) broke; prop-strike: the propeller struck (ground, t 1138); dent: the airframe dented; obstacle: a node inside an obstacle on 20 steps (max 18 nodes))
 
 ==== red rows only on m1 (by name) ====
-ALTIPORT: FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
-ALTIPORT: FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
-ALTIPORT: FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
-ALTIPORT: FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
-ALTIPORT: FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
 ALTIPORT: FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
 ALTIPORT: FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
-ALTIPORT: FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
 ARCHETYPES: FAIL   Caravan-alike: the circuit completes — null
 ARCHETYPES: FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
 ARCHETYPES: FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
@@ -658,18 +674,10 @@ PERFBENCH: FAIL 2 until.stoppedAt: STOPPED on that strip
 PERFBENCH: FAIL 2 until.s: the step's own seconds (a wait needs no sim)
 PERFBENCH: FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
 PERFBENCH: FAIL 6 cold AND warm: a second launch with the cache kept
-TAXICLEAR: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
-TAXICLEAR: FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
-TAXICLEAR: FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-TAXICLEAR: FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-TAXICLEAR: FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-TAXICLEAR: FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-TAXICLEAR: FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-TAXICLEAR: FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-TAXICLEAR: FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-TAXICLEAR: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
-TAXICLEAR: FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 WINGFLEX: FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
 ==== same row on both, numbers differ (a4 then m1) ====
-(none)
+ALTIPORT: FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":888.6,"fuel":25})
+   vs FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+ALTIPORT: FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.1 m MSL, 1678.4 m out)
+   vs FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
