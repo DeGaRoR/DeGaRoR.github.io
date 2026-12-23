@@ -436,13 +436,13 @@ const W8 = world(withMicro('w7', MICRO8));
   const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
   const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
   const got = {}, bad = [];
-  for (const q of ['?pavpass=0', '']) {
+  for (const q of ['?pavpass=0', '?pavmask=0']) {   // (the pass change alone: PAV-MASK, on by default on top of it, is row 9h's)
     delete require.cache[file]; global.location = { search: q }; const P = require(file);
     const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
     got[q] = { key: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P };
   }
   delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
-  const D = got['?pavpass=0'], O = got[''], loop = t => { const a = t.indexOf('for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {'), b = t.indexOf('// THE LANES:', a); return a < 0 || b < 0 ? null : [a, b]; };
+  const D = got['?pavpass=0'], O = got['?pavmask=0'], loop = t => { const a = t.indexOf('for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {'), b = t.indexOf('// THE LANES:', a); return a < 0 || b < 0 ? null : [a, b]; };
   const LD = loop(D.t), LO = loop(O.t);
   if (!LD || !LO) bad.push('the passes loop not found');
   else {
@@ -507,8 +507,8 @@ const W8 = world(withMicro('w7', MICRO8));
   verdict(!bad.length, 'pav-ceil: never in the default text; ?pavceil=1 sends every grass pixel out at the exit (both paths), its own key, nothing else moved' + (bad.length ? ' - ' + bad.join('; ') : ''));
 }
 // ---- 9h. PAV-MASK (WS-579, 23 Dec: the 1060 w15, the passes' loop ~2 ms of GPU time, all of it the visit) -----------------------------------
-// ?pavmask=1 (OFF by default): per strip, 32 bins across v, a 16-bit mask of the passes whose LEAN reach can touch the bin; a clear bit skips
-// the pass before its read. Pinned: off, no trace; on, the mask read once before the loop and the skip right after the count test (LEAN only),
+// ON BY DEFAULT (A0 24 Dec, the 1060 A/B: w15 ~1-1.5 ms, the strip's pixels unmoved; ?pavmask=0 the A/B): per strip, 32 bins across v, a 16-bit mask of the passes whose LEAN reach can touch the bin; a clear bit skips
+// the pass before its read. Pinned: under ?pavmask=0 the text is the shipped one, no trace; by default, the mask read once before the loop and the skip right after the count test (LEAN only),
 // its own key, the old path unchanged; and EXACTNESS: on 400 strips (seeds, widths, rut bands, counts) x 400 v each, every pass the shader's own
 // LEAN test would keep (its line for line, at the row's float32 hashes, the pass turned or not) has its bit set in that v's bin - so a skipped
 // pass is one the loop would have dropped anyway, and the pixels cannot move
@@ -516,13 +516,13 @@ const W8 = world(withMicro('w7', MICRO8));
   const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
   const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
   const got = {}, bad = [];
-  for (const q of ['', '?pavmask=1']) {
+  for (const q of ['?pavmask=0', '']) {
     delete require.cache[file]; global.location = { search: q }; const P = require(file);
     const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
     got[q] = { k: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P };
   }
   delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
-  const D = got[''], O = got['?pavmask=1'];
+  const D = got['?pavmask=0'], O = got[''];
   if (/pvMask|PAV-MASK/.test(D.t) || /:mask/.test(D.k) || D.P.MASK()) bad.push('off: a trace of it');
   if (!O.P.MASK()) bad.push('on: the switch');
   const a = O.t.indexOf('for (int ka = 0; ka < 4; ka++)'), m = O.t.indexOf('int pvMask = 65535;');
@@ -554,7 +554,7 @@ const W8 = world(withMicro('w7', MICRO8));
     }
   }
   if (miss) bad.push('NOT EXACT: ' + miss + ' kept passes with a clear bit (first: ' + firstMiss + ')');
-  verdict(!bad.length, 'pav-mask: off by default with no trace; ?pavmask=1 reads its bin\'s mask once and skips a clear pass before its read (LEAN only), its own key, nothing else moved, the old path unchanged; exact - ' + checks + ' pass x pixel checks, every pass the LEAN test keeps has its bit' + (bad.length ? ' - ' + bad.join('; ') : ''));
+  verdict(!bad.length, 'pav-mask (A0 24 Dec): on by default, ?pavmask=0 the shipped text with no trace; on, it reads its bin\'s mask once and skips a clear pass before its read (LEAN only), its own key, nothing else moved, the old path unchanged; exact - ' + checks + ' pass x pixel checks, every pass the LEAN test keeps has its bit' + (bad.length ? ' - ' + bad.join('; ') : ''));
 }
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the

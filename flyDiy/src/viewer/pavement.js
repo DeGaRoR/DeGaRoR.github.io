@@ -75,12 +75,13 @@ const PAVEMENT = (() => {
   // program key): the pavtest modes recompile live, and that stalled the 1060's page out of the world (Perf Lead's z7, 23 Dec)
   const CEIL_ON = typeof location !== 'undefined' && /[?&]pavceil=1(?:&|$)/.test(location.search || '');
   const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
-  // PAV-MASK (WS-579, 23 Dec; ?pavmask=1, OFF until the 1060 A/B). The 1060 split the passes' loop at w15 (gc1060, GPU ms): ~2 ms, all of it the
+  // PAV-MASK (WS-579, 23 Dec; ON BY DEFAULT since the 1060 A/B (A0 24 Dec: exact, cheap) - w15 taxi ~0.9 ms, low ~1.4 ms, the strip's
+  // pixels as two control loads differ; ?pavmask=0 is the A/B, the shipped text byte for byte). The 1060 split the passes' loop at w15 (gc1060, GPU ms): ~2 ms, all of it the
   // VISIT (every pass read and reach-tested), ~0 the drawing of the few that reach the pixel. With the hashes on the CPU (PAV-PASS) the reach is
   // known per strip: across the strip's v (32 bins over halfW + 6 m each side) a 16-bit mask of the passes whose LEAN reach can touch the bin -
   // the shader's own test (centre clamped +-0.66, +- half-track + 1.01), widened 1 cm, a turning pass in every bin. A pixel skips a pass whose
   // bit is clear before reading it; the passes left still run the LEAN test, so the pixels are the same by construction (GATE MICRO 9h). At load
-  const MASK_ON = PASS_ON && typeof location !== 'undefined' && /[?&]pavmask=1(?:&|$)/.test(location.search || '');
+  const MASK_ON = PASS_ON && !(typeof location !== 'undefined' && /[?&]pavmask=0(?:&|$)/.test(location.search || ''));
   // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
   // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
   // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
