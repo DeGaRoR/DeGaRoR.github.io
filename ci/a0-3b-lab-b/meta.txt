@@ -1,0 +1,15 @@
+job: a0-3b-lab-b (A0 Assist, for the 3b release); job file a0-3b-lab-b.txt on claude/a0-hp3-jobs 922318138c86d7384b178aa3cfcb23030f1fd435 (read there)
+ref: 24709d1ecb0cd10f6af76ba9e6924aaded4dc977 (claude/a0-3b-lab; origin tip at fetch: the same); NOT built here (built by Assist)
+git rev-parse HEAD (detached worktree): 24709d1ecb0cd10f6af76ba9e6924aaded4dc977
+commands, from flyDiy/, the file's lines exactly, UTC 2026-12-23T01:54:15Z -> 2026-12-23T01:54:19Z:
+  git fetch -q origin master:refs/remotes/origin/master
+  test "$(git rev-parse HEAD)" = "24709d1ecb0cd10f6af76ba9e6924aaded4dc977" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE
+output capture:
+- the first three lines wrote to run.log (> run.log), with "fetch exit" and "long copy exit" echo lines of mine;
+- the gate line appended to it (>> run.log 2>&1) so the HEAD check line stays in run.log; EXIT=0.
+tools/run_gates_long.js is a scratch copy in the worktree, never committed. git status after: ?? flyDiy/run.log, ?? flyDiy/tools/run_gates_long.js (nothing else)
+run beside skinshear (its probes and gate battery running), as asked
+nproc: 4
+node -v: v22.24.0
