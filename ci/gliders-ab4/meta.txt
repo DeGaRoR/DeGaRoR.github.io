@@ -1,0 +1,9 @@
+job id: gliders-ab4 (from * Pilot via WORKER-7)
+runner: WORKER-7b (cloud, spawned by WORKER-7)
+SHA: ecd422e6c6540f1603672eec7441a6989f93d2ce (HEAD checked, worktree HEAD ecd422e6c6540f1603672eec7441a6989f93d2ce)
+build: build abeacda387a8, build rc=0 (built locally, never committed)
+nproc: 4; node: v22.24.0
+UTC start: 2026-12-23T11:02:37Z; UTC end: 2026-12-23T11:32:30Z
+commands (from flyDiy/ of a fresh detached worktree at the SHA):
+  mkdir -p ci/gliders-ab4 && node tools/build.js > ci/gliders-ab4/build.log 2>&1
+  mkdir -p ci/gliders-ab4 && export FLYDIY_JOIN_NOCACHE=1 && for r in "ls4 winch w23" "ls4 cartow w23" "archae winch w23"; do n=$(echo $r | tr ' ' '_'); timeout 1200 node tools/glider_probe.js $r --T=900 --trace --dt=1 > ci/gliders-ab4/$n.log 2>&1; echo "$r rc=$?"; grep -E "^PLANE|RELEASED|PHASE ROLLOUT|PHASE FLARE|BREAK|  at |^END|^WHERE|GLIDER|VERDICTS|water|WATER|water-dump" ci/gliders-ab4/$n.log | cut -c1-400; done
