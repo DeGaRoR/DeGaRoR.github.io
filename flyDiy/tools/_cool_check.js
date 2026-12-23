@@ -320,5 +320,34 @@ console.log('THE NEEDLE (the oil temperature now, display only)');
   const ck = require('fs').readFileSync(path.join(ROOT, 'src/viewer/cockpit.js'), 'utf8');
   ok(/genCoolOilC\(CK\.coolS/.test(ck), 'the cockpit\'s needle reads it');
 }
+
+// WS-563 (* Engines · heat, filed by A0 23 Dec): THE LOAD DOOR. A headless consumer bakes many cards in one process
+// (heat_real.js, heat_impact.js, the perf study); the drawing layers keep their module state across builds as in the
+// page, so a card baked after another engine's card had its engine-preset starter fire on the difference and its engine
+// preset's cowl drawn over its own rows - the DC-3-alike after the Baron measured its two NACA cowls' face at 0.023 m2 (no
+// lobes, the preset's lid) for its own 0.472. A card bake is a LOAD (_bake_joined -> sceneBuild opts.load -> PAGE.load,
+// as the editor's file doors): the card's face is its own whatever was baked before it.
+console.log('THE LOAD DOOR (WS-563: a card baked after another engine\'s card measures its own cowl)');
+{
+  const BJ = require('./_bake_joined.js');
+  const rd = f => { const j = JSON.parse(require('fs').readFileSync(path.join(ROOT, f), 'utf8')); return j.spec || j; };
+  const BARON = rd('builds/player/baron_2026-12-20.json'), DC3 = rd('builds/candidates/dc3_2026-10.json');
+  const faceOf = r => (r.spec.cooling || {}).face;
+  const ap = r => { const L = r.W.COWL_GEN.apertureList(); return L.length ? L[0].w : 0; };
+  BJ.bakeJoined(BARON);
+  const a = BJ.bakeJoined(DC3), fa = faceOf(a), wa = ap(a), lobes = a.W.COWL_GEN.P.lobeN, lid = a.W.COWL_GEN.P.lidR;
+  const b = BJ.bakeJoined(DC3), fb = faceOf(b);
+  // the open annulus of its NACA cowl: the face's aperture (cw_apW 0.4007, round) less the spinner (cw_spinR 0.101)
+  const annulus = Math.PI * (0.4007 * 0.4007 - 0.101 * 0.101);
+  ok(fa === fb && Math.abs(fa - annulus) < 0.01 * annulus && Math.abs(wa - 0.4007) < 1e-6 && lobes === 14 && Math.abs(lid - 0.17) < 1e-9,
+     'list:12 DC-3-alike baked after the Baron: its NACA cowl\'s face ' + fa + ' m2 = baked again ' + fb + ' = its open annulus ' + r3(annulus) +
+     ' (aperture ' + wa + ', its own 14 lobes and lid ' + lid + ', not the R-1830 preset\'s)');
+  // the old door (a second build as a slider drag) on the same two cards: the row above would see it
+  BJ.bakeJoined(BARON, { slider: true });
+  const s = BJ.bakeJoined(DC3, { slider: true }), fs0 = faceOf(s);
+  ok(fs0 < 0.2 * annulus, 'the old door (no load, the Baron then the DC-3-alike as slider drags) still gives the preset\'s cowl: face ' + fs0 + ' m2 - the row above tells them apart');
+  const again = BJ.bakeJoined(BARON), back = BJ.bakeJoined(DC3);
+  ok(faceOf(back) === fa && faceOf(again) > 0, 'the load door after the old one: the DC-3-alike reads ' + faceOf(back) + ' again (nothing is left behind)');
+}
 console.log(`GATE COOL: ${fails ? 'FAIL' : 'PASS'}`);
 process.exit(fails ? 1 : 0);

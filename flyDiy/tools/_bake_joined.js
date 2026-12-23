@@ -80,11 +80,14 @@ function joinIn(W) {
   JOIN_IN = W;
 }
 
-function bakeJoined(spec0) {
+function bakeJoined(spec0, opt) {
   const SH = require(path.join(T, '_scene_headless.js'));
   const t0 = Date.now();
   const spec = JSON.parse(JSON.stringify(spec0));
-  const r = SH.sceneBuild(spec, { garage: spec });
+  // (WS-563: a card bake is a LOAD - the page's load door first, so what was baked before in this process changes
+  // nothing: no engine-preset starter fires on the difference from the previous card; opt.slider keeps the old door,
+  // a second build as a slider drag, for the gate that shows what the load door changes)
+  const r = SH.sceneBuild(spec, { garage: spec, load: !(opt && opt.slider) });
   const W = r.W;
   // THE PAGE'S MOUNT HIERARCHY (measured, 2026-09-15): the join's edMount()
   // walks up from the wing group to the group whose GRANDPARENT is the
