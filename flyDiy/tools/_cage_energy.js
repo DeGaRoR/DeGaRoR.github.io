@@ -3831,9 +3831,29 @@ function balanceCompute(job, core) {
 // stale answers behind the one that mattered. A request while one is out
 // only marks `balPending`; the answer's arrival posts the newest spec.
 let balSeq = 0, balSeen = 0, balErr = null, balBusy = false, balPending = false, LAST_BAL = null;
-function balanceApply(r) {
+// WS-552 (REDS, GATE JOINPARITY's twin floatplane): THE HANDSHAKE ACTS ON AN ANSWER ABOUT THE AEROPLANE AS IT STANDS.
+// One job in flight means a commit while it is out only marks `balPending` - balSeq does not move, so the answer still
+// in flight passed `r.seq === balSeq` and the float layer was rebuilt on the CG of a spec the page had already left (the
+// boot's aeroplane, or the load's first round). The station the loop then settled on depended on which answer won the
+// race: inside the 2 cm deadband the step can sit 7 cm apart (the floats are 15 % of the mass), so the same build stood
+// its floats at 1.219 or 1.292 m - node (tools/_load_build.js 3c) is deterministic and said 1.219. A floatplane's job now
+// keeps the bytes of the spec it was posted with (`balKey`); an answer about other bytes is stale: it publishes no CG
+// and builds nothing, and the newest spec is posted (the pending job). The posts and listeners still read every answer,
+// as before. Other aeroplanes never read the CG, and pay nothing (no key)
+let balKey = null;
+const balFloats = () => { const UI = window.CAGE_UI, P = UI && UI.P; return !!(P && +P.gearFloats > 0); };
+const balStale = () => {
+  if (!balFloats()) return false;
+  try { return balKey == null || JSON.stringify(window.GARAGE_SPEC.get()) !== balKey; } catch (e) { return true; }
+};
+function balanceApply(r, stale) {
   if (!r || r.gearX == null) return;
   LAST_BAL = r;
+  if (stale) {
+    balPending = true;     // (balanceDone posts the spec as it now stands)
+    for (const fn of (window.BALANCE_LISTENERS || [])) { try { fn(r); } catch (e) {} }
+    return;
+  }
   // G396: THE CG HANDSHAKE, LIVE. Publish the model-frame CG for the float
   // layer; when the floats are on and the CG has moved more than 2 cm from
   // what the step was placed off, build once more — the step follows the
@@ -3864,6 +3884,13 @@ function balanceApply(r) {
   }
   for (const fn of (window.BALANCE_LISTENERS || [])) { try { fn(r); } catch (e) {} }
 }
+// the worker's balance answer (a door of its own for GATE JOINPARITY's timing rows: CAGE_ENERGY.balanceAnswer)
+function balanceAnswer(r) {
+  balSeen++;
+  if (r.error) { balErr = r.error; console.warn('balance job: the worker could not compute —', r.error); }
+  else if (r.seq === balSeq) balanceApply(r, balStale());
+  balanceDone();
+}
 function balanceDone() {
   balBusy = false;
   if (balPending) { balPending = false; balanceRequest(); }
@@ -3872,6 +3899,7 @@ function balanceRequest() {
   if (!inGame() || !window.GARAGE_SPEC || !window.GARAGE_SPEC.get) return;
   if (balBusy) { balPending = true; return; }
   const job = { kind: 'balance', spec: window.GARAGE_SPEC.get(), seq: ++balSeq };
+  balKey = balFloats() ? JSON.stringify(job.spec) : null;   // (WS-552: the bytes this answer will be about)
   const w = readoutWorker();
   if (w) { try { balBusy = true; w.postMessage(job); return; } catch (e) { balBusy = false; } }
   if (typeof buildGen !== 'function' || typeof genShakedown !== 'function') return;
@@ -3910,13 +3938,7 @@ function readoutWorker() {
     const w = new Worker(url, { name: 'garage / readouts / energy and balance' });
     w.onmessage = e => {
       const r = e.data;
-      if (r && r.kind === 'balance') {
-        balSeen++;
-        if (r.error) { balErr = r.error; console.warn('balance job: the worker could not compute —', r.error); }
-        else if (r.seq === balSeq) balanceApply(r);
-        balanceDone();
-        return;
-      }
+      if (r && r.kind === 'balance') { balanceAnswer(r); return; }
       if (!r || r.seq !== readSeq) return;        // an older aeroplane's answer
       if (r.error) {
         console.warn('energy readouts: the worker could not compute, reading on the page instead —', r.error);
@@ -4723,8 +4745,12 @@ window.CAGE_ENERGY = {
   chart: () => LAST_CHART, view: VIEW,
   // the slim balance job's state, for the probe page and the gates
   balance: () => ({ last: LAST_BAL, seq: balSeq, seen: balSeen, err: balErr, hooked: commitHooked,
-                    worker: !!readWorker, workerDead: readWorkerDead }),
+                    worker: !!readWorker, workerDead: readWorkerDead, busy: balBusy, pending: balPending }),
   balanceRequest,
+  // WS-552, GATE JOINPARITY's worker-timing rows (node has no Worker): the job's own computation, the answer's door, and
+  // a stand-in worker (any object with postMessage; null puts the page's own fallback back)
+  balanceCompute, balanceAnswer,
+  balanceWorker: w => { readWorker = w || null; readWorkerDead = !w; balBusy = false; balPending = false; },
   // the part tree's two doors: the column asks for the panel, a viewport
   // click asks for one vessel of the list
   panel: panelElement,
