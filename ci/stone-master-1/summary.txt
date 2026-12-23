@@ -1,4 +1,4 @@
-RUNNING stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates so far); core_master.txt: PASS 0 / FAIL 0 / NO VERDICT 0 (of 0 gates so far)
+RUNNING stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates so far); core_master.txt: PASS 55 / FAIL 2 / NO VERDICT 1 (of 58 gates so far)
 
 == stones_master.txt: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
 STRIPINC               PASS
@@ -25,7 +25,136 @@ GATE ROCKDARK: PASS
    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
 
 == core_master.txt: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
+COVERIDLE              PASS
+NIGHTVISIBILITY        PASS
+NIGHTEXPOSURE          PASS
+INTROSCENE             PASS
+INTROSTATE             PASS
+PACKINPUTS             PASS
+HULLWARM               PASS
+COOKWAIT               PASS
+FLIGHTEVIDENCE         PASS
+WINDRASTER             PASS
+SCENEDETAIL            PASS
+GROUNDQUERY            PASS
+PLOTQUERY              PASS
+PATCHBOUNDS            PASS
+PACECADENCE            PASS
+EVENWAIT               PASS
+STEADY20               PASS
+SCENERYLIGHTS          PASS
+AA                     PASS
+POSTFX                 PASS
+INPUT                  PASS
+ATMOS                  PASS
+HYPOT                  PASS
+BEAMSIMD               PASS
+SUBSTEP                PASS
+PACE                   PASS
+FLIGHTREC              PASS
+AUDIO                  PASS
+BOOMBOX                PASS
+MIXLEAD                PASS
+DAY                    PASS
+CLOCK                  PASS
+CLOCKBAKE              PASS
+CLIMATE                PASS
+WEATHERPLAN            PASS
+SOILWET                PASS
+FOG                    PASS
+ATMO                   PASS
+FMIST                  PASS
+CLOUD                  PASS
+CLOUDSOFT              NO VERDICT
+CLOUDGHOST             PASS
+FARSLOTS               PASS
+RAIN                   PASS
+SWAY                   PASS
+GE                     PASS
+FLAPS                  PASS
+STOL                   PASS
+STRESS                 PASS
+FLIGHTSCRIPT           PASS
+GEN                    PASS
+PILOT                  PASS
+PILOTCANFLY            PASS
+NAV                    PASS
+STRIPSURF              PASS
+SOFTGROUND             PASS
+TAKEOFF                FAIL
+RADIALDIV              FAIL
 
 == core_master.txt: every GATE line, word for word ==
+GATE COVERIDLE: PASS
+GATE NIGHTVISIBILITY: PASS
+GATE NIGHTEXPOSURE: PASS
+GATE INTROSCENE: PASS
+GATE INTROSTATE: PASS
+GATE PACKINPUTS: PASS
+GATE HULLWARM: PASS
+GATE COOKWAIT: PASS
+GATE FLIGHTEVIDENCE: PASS
+GATE WINDRASTER: PASS
+GATE SCENEDETAIL: PASS
+GATE GROUNDQUERY: PASS
+GATE PLOTQUERY: PASS
+GATE PATCHBOUNDS: PASS
+GATE PACECADENCE: PASS
+GATE EVENWAIT: PASS
+GATE STEADY20: PASS
+GATE SCENERYLIGHTS: PASS
+GATE AA: PASS
+GATE POSTFX: PASS
+GATE INPUT: PASS
+GATE ATMOS: PASS
+GATE HYPOT: PASS
+GATE BEAMSIMD: PASS
+GATE SUBSTEP: PASS
+GATE PACE: PASS
+GATE FLIGHTREC: PASS
+GATE AUDIO: PASS
+GATE BOOMBOX: PASS
+GATE MIXLEAD: PASS
+GATE DAY: PASS
+GATE CLOCK: PASS
+GATE CLOCKBAKE: PASS
+GATE CLIMATE: PASS
+GATE WEATHERPLAN: PASS
+GATE SOILWET: PASS
+GATE FOG: PASS
+GATE ATMO: PASS
+GATE FMIST: PASS
+GATE CLOUD: PASS
+(no GATE line for CLOUDSOFT)
+GATE CLOUDGHOST: PASS
+GATE FARSLOTS: PASS
+GATE RAIN: PASS
+GATE SWAY: PASS
+GATE GE: PASS
+GATE FLAPS: PASS
+GATE STOL: PASS
+GATE STRESS: PASS
+GATE FLIGHTSCRIPT: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOTCANFLY: PASS
+GATE NAV: PASS
+GATE STRIPSURF: PASS
+GATE SOFTGROUND: PASS
+GATE TAKEOFF: FAIL
+GATE RADIALDIV: FAIL (3)
 
 == core_master.txt: FAIL / DIFFER rows, word for word, per gate ==
+-- CLOUDSOFT
+   FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+-- TAKEOFF
+   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+-- RADIALDIV
+   FAIL mosquito: FLIGHT airborne inside 300 s
+   FAIL mosquito_1: FLIGHT airborne inside 300 s
+   FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
