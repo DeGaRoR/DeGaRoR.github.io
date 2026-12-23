@@ -1,0 +1,1 @@
+node tools/_realband_check.js --write --only="dc3r:mtow.sm" --reason="CABIN-1 on brutus-1 (claude/planes-cabin-1-3): the DC-3's MTOW static margin re-taken with its other W&B figures (it was missing from planes-cabin-r3's --only list); the drawn cabin flown"

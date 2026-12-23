@@ -1,0 +1,4 @@
+job: planes-cabin-r4 (* Planes, URGENT)
+ref: d280d419710f093a1ba4de5b683d328813fbb783 (claude/planes-cabin-1-3w), built
+pushed: claude/planes-cabin-1-3x = c5afbff0083fc4dc6c36b3d6e8fc36432031847d
+utc start 2026-12-23T21:13:52Z, end 2026-12-23T21:21:43Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)
