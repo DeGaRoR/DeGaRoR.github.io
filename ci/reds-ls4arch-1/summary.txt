@@ -1,0 +1,45 @@
+DONE reds-ls4arch-1: ls4 exit 0 winch_new exit 0|winch_master exit 0 gates exit 1 GATE WINCH: PASS|GATE ARCHETYPES: PASS GATE ARCHETYPES: PASS GATE ARCHETYPES: FAIL (3)|GATE ARCHETYPES: PASS END 0
+
+reds-ls4arch-1 (A0 REDS: the proof for a tools-only gate change): on 6f0628a0e (HEAD checked; master 30bc6dbc9 + the change, built: --no-build), A0 REDS' command as sent, from flyDiy/. Logs whole: ls4.log, winch_new.log, winch_master.log, gates.log, run.txt.
+HEADCHECK git rev-parse HEAD = 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe = the job's ref 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe
+MASTERFETCH origin/master = a813c6357477edd5c07838405346a5e4f654563b (2026-12-23T12:59:28Z)
+LINE 1/1 start 12:59:28: A0 REDS' command as sent, on 6f0628a0e (tools-only on master 30bc6dbc9, already built: no build)
+LINE 1 exit 0
+
+# run.txt, whole:
+  ls4 exit 0
+  winch_new exit 0
+  winch_master exit 0
+  gates exit 1
+  GATE WINCH: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: FAIL (3)
+  GATE ARCHETYPES: PASS
+  END 0
+
+# winch_new.log vs winch_master.log, row by row (they must match):
+  DIFFER: 2 changed lines (< master copy, > as committed):
+  < ok   PERF      the glider's frame 3.535 ms without the line, 4.801 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+  > ok   PERF      the glider's frame 3.398 ms without the line, 4.358 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+
+# ls4.log, its archetype lines and GATE line:
+    ok     the stock 'chinook' is its file, verbatim (cage and build)
+    LS4-alike: flies the DRAWN tail
+    ok     LS4-alike: clamp did not bite the declared span
+    ok     LS4-alike: clamp did not bite the declared chord
+    ok     LS4-alike: the shakedown clears it for a circuit
+    ok     LS4-alike: no NaN in flight
+    ok     LS4-alike: the circuit completes
+    ok     LS4-alike: full stop inside 900 s
+  GATE ARCHETYPES: PASS
+
+# gates.log, every FAIL row:
+  GATE WINCH: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: PASS
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  GATE ARCHETYPES: FAIL (3)
+  GATE ARCHETYPES: PASS

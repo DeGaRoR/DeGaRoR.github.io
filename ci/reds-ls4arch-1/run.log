@@ -1,0 +1,11 @@
+HEADCHECK git rev-parse HEAD = 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe = the job's ref 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe
+MASTERFETCH origin/master = a813c6357477edd5c07838405346a5e4f654563b (2026-12-23T12:59:28Z)
+=== CMD 2026-12-23T12:59:28Z: echo "LINE 1/1 start $(date -u +%T): A0 REDS' command as sent, on 6f0628a0e (tools-only on master 30bc6dbc9, already built: no build)"; O=$(pwd)/ci/reds-ls4arch-1 && mkdir -p $O && cd flyDiy && (timeout 2400 node tools/_arch_check.js --only=ls4 > $O/ls4.log 2>&1; echo "ls4 exit $?"; timeout 1800 node tools/_winch_check.js > $O/winch_new.log 2>&1; echo "winch_new exit $?"; git show 30bc6dbc9c454b9a806e1f44de43fb22984d394e:flyDiy/tools/_winch_check.js > tools/_winch_check_master.js && timeout 1800 node tools/_winch_check_master.js > $O/winch_master.log 2>&1; echo "winch_master exit $?"; rm -f tools/_winch_check_master.js; node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,WINCH > $O/gates.log 2>&1; echo "gates exit $?"; grep -hE "^GATE [A-Z0-9-]+:" $O/gates.log; echo "END 0") > $O/run.txt 2>&1; tail -5 $O/run.txt | cut -c1-140; echo "LINE 1 exit 0"
+LINE 1/1 start 12:59:28: A0 REDS' command as sent, on 6f0628a0e (tools-only on master 30bc6dbc9, already built: no build)
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+END 0
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T13:33:14Z

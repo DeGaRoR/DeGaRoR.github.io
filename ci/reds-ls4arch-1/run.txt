@@ -1,0 +1,10 @@
+ls4 exit 0
+winch_new exit 0
+winch_master exit 0
+gates exit 1
+GATE WINCH: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+END 0
