@@ -1,12 +1,13 @@
-RUNNING — partial (6 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 0 / NO VERDICT 0 of 6
+RUNNING — partial (5 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 1 / NO VERDICT 0 of 6
 
 == per gate (all shards), GATE lines word for word ==
 -- WS109: pending
    (no section yet)
 -- NINESTRIPS: pending
    (no section yet)
--- STOL: pending
-   (no section yet)
+-- STOL: FAIL
+   GATE STOL: FAIL
+   (exit code 1)
 -- PILOTMATRIX: pending
    (no section yet)
 -- ALTIPORT: pending
@@ -15,3 +16,6 @@ RUNNING — partial (6 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 0 / N
    (no section yet)
 
 == every FAIL / REGRESSED row word for word (per shard) ==
+-- STOL
+  FAIL gust: one touch (2), bank -3.1 deg at the touch (< 5), 1.75 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+GATE STOL: FAIL
