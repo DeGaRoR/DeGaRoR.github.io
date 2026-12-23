@@ -13,3 +13,6 @@ g4 b7660c1a829643d3a551a923af064dc84b07d6d8: HEAD checked (2026-12-23T16:39:59Z)
 g4 build rc=0 build 259bbffb5ec9
 g4 run_gates rc=0 (2026-12-23T16:49:47Z)
 g4 fiche selftest rc=0
+m4 aaeee8296dfdb609b943e2d68b8c16f2a13f0842: HEAD checked (2026-12-23T16:50:05Z)
+m4 build rc=0 build b3cef9bcd3ad
+m4 run_gates rc=0 (2026-12-23T16:59:31Z)
