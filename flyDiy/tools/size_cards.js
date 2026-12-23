@@ -10,6 +10,12 @@
 //   node tools/size_cards.js --check           every card's sizing applies on the game's own spec (tools/_load_build.js),
 //                                              its kg is the build's, the LS4 carries none (GATE SIZING)
 //   node tools/size_cards.js --list            the cards and what they carry
+//   node tools/size_cards.js --cut=<card> --out=<file.json> [--rule=k=v ...] [--rounds=5] [--cap=8] [--capfit=N]
+//                                              ONE card cut by the core's own pass (66_gen_cert genSize) on the game's
+//                                              spec, written as its spec.sizing (with 'of', the frame + rating it fits)
+//                                              and a report: empty kg and the empty CG (x, z) before/after, kg by class.
+//                                              --rule sets C.GEN_RULES[k] (e.g. tailRootFrame=1) for the cut AND
+//                                              the signature, so fly it with the same rule
 //
 // THE LS4 IS NOT SIZED (USER 23 Dec): its tail fittings are short at the x8 cap under the elevator case; it stays unsized
 // until they are redesigned (the board's row). The kg by part are the probe's split (fittings = a seam 'fitting'; tail;
@@ -107,5 +113,25 @@ if (args.includes('--check')) {
   console.log(bad ? 'SIZING FAIL ' + bad : 'SIZING PASS ' + (CARDS.length + Object.keys(UNSIZED).length));
   process.exit(bad ? 1 : 0);
 }
-console.log('usage: node tools/size_cards.js --from=<dir> | --check | --list');
+if (opt('cut')) {
+  const f = opt('cut'), out = opt('out');
+  if (!out) { console.log('--cut needs --out=<file.json>'); process.exit(2); }
+  for (const a of args.filter(x => x.startsWith('--rule='))) { const [k, v] = a.slice(7).split('='); C.GEN_RULES[k] = +v; console.log('RULE', k, '=', +v); }
+  const spec = gameSpec(f), t0 = Date.now();
+  const o = {}; for (const k of ['rounds', 'cap', 'capfit', 'tol']) if (opt(k)) o[k] = +opt(k);
+  const g = C.genSizeSteps(JSON.parse(JSON.stringify(spec)), o);
+  let r = g.next();
+  while (!r.done) { if (r.value && r.value.round != null) console.log('round', r.value.round + '/' + r.value.of, 'under', r.value.under, ((Date.now() - t0) / 1000).toFixed(0) + ' s'); r = g.next(); }
+  const Z = Object.assign(r.value, { cut: 'size_cards --cut ' + new Date().toISOString().slice(0, 10) + (args.filter(x => x.startsWith('--rule=')).map(x => ' ' + x.slice(2)).join('')), user: 'USER 23 Dec' });
+  // the empty CG: every node's mass, the payload's ledger rows taken off where the ledger says (else the node masses as built)
+  const cg = d => { let m = 0, x = 0, z = 0; for (const n of d.nodes) { m += n.m; x += n.m * n.p[0]; z += n.m * n.p[1]; } return { m: +m.toFixed(2), x: +(x / m).toFixed(4), z: +(z / m).toFixed(4) }; };
+  const d0 = build(spec, null), d1 = build(spec, Z.map);
+  const rep = { card: f, of: Z.of, rating: Z.rating, members: Object.keys(Z.map).length, short: Z.short, under: Z.under, rounds: Z.rounds, kg: Z.kg,
+    empty: [+emptyOf(d0).toFixed(2), +emptyOf(d1).toFixed(2)], nodeMassCG: { before: cg(d0), after: cg(d1) }, s: (Date.now() - t0) / 1000 };
+  fs.writeFileSync(out, JSON.stringify(Z));
+  fs.writeFileSync(out.replace(/\.json$/, '') + '.report.json', JSON.stringify(rep, null, 1));
+  console.log(JSON.stringify(rep, null, 1));
+  process.exit(0);
+}
+console.log('usage: node tools/size_cards.js --from=<dir> | --check | --list | --cut=<card> --out=<f>');
 process.exit(2);
