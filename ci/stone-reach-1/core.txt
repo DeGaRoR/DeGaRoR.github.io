@@ -935,3 +935,208 @@ tools/flight_core.js (5260.9 KB), index.html (21360.7 KB), dev.html (154.1 KB), 
 [run_gates] 163/510 jobs done · running TAXICLEAR/3 609 s, STICKERFIT 157 s
 [run_gates] 163/510 jobs done · running TAXICLEAR/3 639 s, STICKERFIT 188 s
 [run_gates] 163/510 jobs done · running TAXICLEAR/3 669 s, STICKERFIT 218 s
+[run_gates] 164/510 jobs done · running TAXICLEAR/3 699 s, BENCH 14 s
+[run_gates] 164/510 jobs done · running TAXICLEAR/3 729 s, BENCH 44 s
+[run_gates] 165/510 jobs done · running TAXICLEAR/3 759 s, PETRELTRIM 25 s
+[run_gates] 166/510 jobs done · running PETRELTRIM 55 s, ENGTORQUE 23 s
+[run_gates] 166/510 jobs done · running PETRELTRIM 85 s, ENGTORQUE 53 s
+[run_gates] 168/510 jobs done · running ENGDRAWN 27 s, SPECFIX 14 s
+[run_gates] 169/510 jobs done · running SPECFIX 44 s, MATLIB 2 s
+[run_gates] 169/510 jobs done · running SPECFIX 74 s, MATLIB 32 s
+[run_gates] 169/510 jobs done · running SPECFIX 104 s, MATLIB 62 s
+[run_gates] 170/510 jobs done · running SPECFIX 134 s, SIMWORKER 24 s
+[run_gates] 170/510 jobs done · running SPECFIX 164 s, SIMWORKER 54 s
+[run_gates] 171/510 jobs done · running SIMWORKER 84 s, VILLAGE 16 s
+[run_gates] 172/510 jobs done · running VILLAGE 46 s, STAGES 29 s
+[run_gates] 172/510 jobs done · running VILLAGE 76 s, STAGES 59 s
+[run_gates] 172/510 jobs done · running VILLAGE 106 s, STAGES 89 s
+[run_gates] 173/510 jobs done · running STAGES 119 s, SLOPE 17 s
+[run_gates] 173/510 jobs done · running STAGES 149 s, SLOPE 47 s
+[run_gates] 173/510 jobs done · running STAGES 179 s, SLOPE 77 s
+[run_gates] 173/510 jobs done · running STAGES 209 s, SLOPE 107 s
+[run_gates] 174/510 jobs done · running SLOPE 137 s, ONEWAYLAND 16 s
+[run_gates] 174/510 jobs done · running SLOPE 167 s, ONEWAYLAND 46 s
+[run_gates] 175/510 jobs done · running ONEWAYLAND 76 s, UISMOKE-PHONE 18 s
+[run_gates] 178/510 jobs done · running BOATLAB 27 s, GARAGEBUGS 2 s
+[run_gates] 178/510 jobs done · running BOATLAB 57 s, GARAGEBUGS 32 s
+[run_gates] 178/510 jobs done · running BOATLAB 87 s, GARAGEBUGS 62 s
+[run_gates] 179/510 jobs done · running BOATLAB 117 s, BUGBATCH 14 s
+[run_gates] 179/510 jobs done · running BOATLAB 147 s, BUGBATCH 44 s
+[run_gates] 181/510 jobs done · running BOATLAB 177 s, JOINPARITY 13 s
+[run_gates] 182/510 jobs done · running JOINPARITY 43 s, SPITFIX 5 s
+[run_gates] 184/510 jobs done · running JOINPARITY 73 s, WHEELSIZE 20 s
+[run_gates] 185/510 jobs done · running JOINPARITY 103 s, MICRO 15 s
+[run_gates] 185/510 jobs done · running JOINPARITY 133 s, MICRO 45 s
+[run_gates] 186/510 jobs done · running MICRO 75 s, FLOATSCLASSIC 14 s
+[run_gates] 188/510 jobs done · running MICRO 105 s, HEADING 3 s
+[run_gates] 189/510 jobs done · running MICRO 135 s, SIMWORKER-START 10 s
+[run_gates] 190/510 jobs done · running MICRO 165 s, ROLLANIM 23 s
+[run_gates] 191/510 jobs done · running ROLLANIM 53 s, AIDS 23 s
+[run_gates] 192/510 jobs done · running AIDS 53 s, MUDDEPOSIT 28 s
+[run_gates] 195/510 jobs done · running MAPBAKE 8 s, ANIMOTION 8 s
+[run_gates] 196/510 jobs done · running MAPBAKE 38 s, HONESTY 21 s
+[run_gates] 200/510 jobs done · running HONESTY 51 s, LIVERYSET 8 s
+[run_gates] 200/510 jobs done · running HONESTY 81 s, LIVERYSET 38 s
+[run_gates] 206/510 jobs done · running INTERIORCUT 19 s, DRIVE-TRIP 7 s
+[run_gates] 207/510 jobs done · running DRIVE-TRIP 37 s, CREWLOAD 17 s
+[run_gates] 208/510 jobs done · running DRIVE-TRIP 67 s, CITYCOOK 16 s
+[run_gates] 213/510 jobs done · running DRIVE-TRIP 97 s, ASSETS 13 s
+[run_gates] 215/510 jobs done · running DRIVE-TRIP 127 s, QSCUT 12 s
+[run_gates] 217/510 jobs done · running GEOPARITY 27 s, DRYHULL 18 s
+[run_gates] 223/510 jobs done · running PODEDITOR 8 s, WEATHERPLAN 4 s
+[run_gates] 227/510 jobs done · running GARAGEVIEW 8 s, WINGROWS 8 s
+[run_gates] 235/510 jobs done · running NAMES 8 s, IDLEPROP 3 s
+[run_gates] 244/510 jobs done · running NAMES 38 s, DRAFTING 5 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.8124413000000004,"onUs":0.9169751,"deltaUs":0.10453379999999968,"off":[0.7869355333333335,0.8053789333333327,0.8124413000000004,1.009432266666668,1.0946546666666666],"on":[0.7951729999999998,0.8454464333333325,0.9169751,0.9756157666666657,1.2968176]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":50}
+=== INPUT ===
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+224/224 checks
+GATE INPUT: PASS
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 272/510 jobs done · running SUBSTEP 9 s, CLIMATE 3 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.70
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (sound: running, NO WORKLET (not a secure page (https or localhost needed)), engine voice silent (no AudioWorklet: not a secure page (https or localhost needed)), 0 songs, 2 setting changes, 0 radio breaks | at the start: running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight off, while loading on, in the garage off, mute unfocused on, headset off; in the world | at the save:  running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight on, while loading on, in the garage off, mute unfocused on, headset off; in the world | 1.2 s  set music 60 % -> 30 % in the world (panel) | 0.1 s  sound started)
+PASS SND-LOG: wired - the recorder's header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel's settings say so; both log readers print the sound
+GATE FLIGHTREC: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 8.4 s
+GATE WEATHERPLAN: PASS
+=== SOILWET ===
+  ok   a cold hour under 60 ms (1.7 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.4 s
+GATE SOILWET: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+[run_gates] 279/510 jobs done · running CLOUD 4 s, FARSLOTS 0 s
+[run_gates] 282/510 jobs done · running CLOUD 34 s, GE 19 s
+[run_gates] 282/510 jobs done · running CLOUD 64 s, GE 49 s
+[run_gates] 282/510 jobs done · running CLOUD 94 s, GE 79 s
+[run_gates] 282/510 jobs done · running CLOUD 124 s, GE 109 s
+[run_gates] 282/510 jobs done · running CLOUD 154 s, GE 139 s
+[run_gates] 282/510 jobs done · running CLOUD 184 s, GE 169 s
+[run_gates] 282/510 jobs done · running CLOUD 214 s, GE 199 s
+[run_gates] 282/510 jobs done · running CLOUD 244 s, GE 229 s
+[run_gates] 284/510 jobs done · running CLOUD 274 s, STRESS 7 s
+[run_gates] 285/510 jobs done · running CLOUD 304 s, PILOTCANFLY 23 s
+[run_gates] 288/510 jobs done · running CLOUD 334 s, HONEST 17 s
+[run_gates] 302/510 jobs done · running CLOUD 364 s, ASSETBUDGET 1 s
+[run_gates] 308/510 jobs done · running CLOUD 394 s, TREEHIT 11 s
+[run_gates] 308/510 jobs done · running CLOUD 424 s, TREEHIT 41 s
+[run_gates] 313/510 jobs done · running CLOUD 454 s, COVER 7 s
+[run_gates] 313/510 jobs done · running CLOUD 484 s, COVER 37 s
+[run_gates] 313/510 jobs done · running CLOUD 514 s, COVER 67 s
+[run_gates] 314/510 jobs done · running CLOUD 544 s, COVERGROW 23 s
+[run_gates] 314/510 jobs done · running CLOUD 574 s, COVERGROW 53 s
+[run_gates] 314/510 jobs done · running CLOUD 604 s, COVERGROW 83 s
+[run_gates] 314/510 jobs done · running CLOUD 634 s, COVERGROW 113 s
