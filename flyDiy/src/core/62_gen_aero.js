@@ -49,11 +49,13 @@ const GEN_KVISC = 0.845;
 // the surface's own finish - a smooth composite skin 0.0035, a riveted or fabric one 0.007). Taken where it is the
 // LARGER of the two, phased in between arLo and arHi so no slider meets a step: at or below arLo (6) every wing is
 // Raymer's, to the bit; a fabric or metal wing's two laws cross at 7.9, so it is Raymer's to there.
-function genOswald(AR, strut, tipE, matCd0) {
+function genOswald(AR, strut, tipE, matCd0, laminar) {
   let e = 1.78 * (1 - 0.045 * CORE_MATH.pow(AR, 0.68)) - 0.64;
   const SP = GEN_DRAG.span;
   if (SP && AR > SP.arLo) {
-    const kv = matCd0 != null && matCd0 <= SP.smoothCd0 ? SP.kvSmooth : SP.kv;
+    // (GLIDERS WS-558: a laminar section carries its own profile growth with lift - its bucket, 30_solver polar - so kv is not
+    //  counted twice: its span efficiency is the planform's alone, eInv)
+    const kv = laminar ? 0 : matCd0 != null && matCd0 <= SP.smoothCd0 ? SP.kvSmooth : SP.kv;
     const e2 = 1 / (1 / SP.eInv + Math.PI * AR * kv);
     if (e2 > e) e += Math.min(1, (AR - SP.arLo) / (SP.arHi - SP.arLo)) * (e2 - e);
   }
@@ -63,7 +65,7 @@ function genOswald(AR, strut, tipE, matCd0) {
 }
 
 // naca: 4-digit code; AR/taper/strut: planform; finish: material cd0 penalty.
-function genPolar(naca, AR, strut, matCd0, clmaxK, sweepDeg, tipE) {
+function genPolar(naca, AR, strut, matCd0, clmaxK, sweepDeg, tipE, laminar) {
   const { m, p, t } = nacaParts(naca);
   const { aL0, Cm0 } = genThinAirfoil(m, p);
   // Simple-sweep theory: only the velocity component NORMAL to the quarter
@@ -73,14 +75,17 @@ function genPolar(naca, AR, strut, matCd0, clmaxK, sweepDeg, tipE) {
   // free way to move the CG.
   const cosL = CORE_MATH.cos((sweepDeg || 0) * Math.PI / 180);
   const a0 = 2 * Math.PI * GEN_KVISC * (1 + 0.77 * t) * cosL;
-  const eAR = Math.PI * genOswald(AR, strut, tipE, matCd0) * AR;
+  const eAR = Math.PI * genOswald(AR, strut, tipE, matCd0, laminar) * AR;
   const a3d = 1 / (1 / a0 + 1 / eAR);
   const Cl0 = a3d * (-aL0);
   const ClMax = (1.38 + 5.0 * m + 1.2 * (t - 0.12)) * clmaxK * cosL;
+  // GLIDERS (WS-558): a laminar section (GEN_RULES.laminar) - its own profile law and its low-drag bucket (30_solver polar)
+  const LAM = laminar && typeof GEN_RULES !== 'undefined' && GEN_RULES.laminar ? GEN_RULES.laminar : null;
   return {
     a3d, Cl0, aStall: Math.max(0.16, (ClMax - Cl0) / a3d),
-    Cd0: 0.0055 + 0.018 * t + matCd0, eAR, Cm0,
+    Cd0: LAM ? LAM.base + LAM.kt * t + matCd0 : 0.0055 + 0.018 * t + matCd0, eAR, Cm0,
     _ClMax: ClMax,
+    ...(LAM ? { lamLo: LAM.lo, lamHi: LAM.hi, lamK: LAM.k } : {}),
   };
 }
 
@@ -712,7 +717,7 @@ function genCoolVy(def) {
   const D = PR.D || 1.8, Ad = Math.PI * D * D / 4;
   const T = V => PR.cs && PR.cs.T0 > 0 && typeof genPropDiscT === 'function'
     ? Math.min(PR.cs.T0 * rho / RHO, genPropDiscT(P, Ad, V, PR.cs.etaB, rho))
-    : Math.max(0, ((PR.Tstatic || 0) - (PR.kV2 || 0) * V * V) * rho / RHO);
+    : Math.min(Math.max(0, ((PR.Tstatic || 0) - (PR.kV2 || 0) * V * V) * rho / RHO), PR.Pcap > 0 ? PR.Pcap * (P / Math.max(1, eng.powerW || 0)) / Math.max(1, V) : Infinity);   // (the solver's Pcap, GLIDERS WS-524)
   const k = 1 / (Math.PI * 0.8 * g.AR), Vmd = Math.sqrt(2 * g.W / (rho * g.Sw)) * Math.sqrt(2 * k * g.LD);
   let best = -Infinity, Vy = null;
   for (let V = Math.max(5, 0.6 * Vmd); V <= 4 * Vmd; V += 0.25) {
@@ -1932,7 +1937,7 @@ function genParams(S, fr, strips) {
     const MW = genSurfMaterial(S, 'wing', k);
     return reP(genPolar(wk.naca, Gk.AR, (k === 0 && S.wing.strut) || interplane, MW.cd0, MW.clmaxK,
                     wk.sweepEff != null ? wk.sweepEff : wk.sweep,
-                    (GEN_TIPS[wk.tip] || GEN_TIPS.rounded).e), Gk.cBar, MW.cd0);
+                    (GEN_TIPS[wk.tip] || GEN_TIPS.rounded).e, wk.laminar === 1), Gk.cBar, MW.cd0);
   });
   // PRICE-CAL step 2: an old airframe's surfaces (GEN_AGING dragK on each polar's Cd0; absent spec.aging: x1)
   const AGk = genAgingOf(S).dragK, aged = P => (AGk === 1 || !P ? P : Object.assign({}, P, { Cd0: P.Cd0 * AGk }));
@@ -2215,6 +2220,8 @@ function genParams(S, fr, strips) {
     // is a real aeroplane in this spec and the day `engines` has two entries
     // this must already be right.
     nEngines: S.engines.length,
+    // GLIDERS (WS-524): the glider's own tow line force, N (gear.towLineDaN; the key only when set): tow.js / winch.js
+    ...(S.gear && +S.gear.towLineDaN > 0 ? { towLineN: S.gear.towLineDaN * 10 } : {}),
     engTilt: S.engines.map(e => (+e.tilt || 0) * Math.PI / 180),   // G477: downthrust +, per engine
     // WS-027 / WS-065 (the user's Lazair: "the thrust direction, not updated and pointing downwards"): THE SHAFT'S AXIS
     // ON A ROD. The solver turns each engine's force from the body line (the nose ring to the tail post: xAft), which
@@ -2312,6 +2319,8 @@ function genParams(S, fr, strips) {
     // MONOWHEEL: a NOSE SKID (a tricycle's third unit on the skid row, 4) slides on the tail skid's law - the key on a
     // tricycle only then (its nose wheel stays the rudder's, no key, as before)
     ...(S.gear.type === 'tricycle' && S.gear.twMode === 'skid' ? { twMode: 4 } : {}),
+    // GLIDERS (WS-524): the launch wheel under that nose skid (30_solver LW) - the key only when fitted
+    ...(S.gear.type === 'tricycle' && S.gear.twMode === 'skid' && S.gear.launchWheel === true ? { launchWheel: 1 } : {}),
     // RETRACT-1 (RETRACT-STUDY §3.1): the retractable gear - the key only when chosen. `cdA` is the gear's own drag area
     // (genGearCdA, inside fusCdA[0] as on every build: every design-time number - the plaque, the AP's speeds - stays the
     // gear-DOWN aeroplane's), which the solver takes back off as the gear comes up (30_solver gearPos)

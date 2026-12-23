@@ -463,9 +463,9 @@
     car = car1;                                   // (the rig poses `car`: the tow's car is the one drawn)
     // (WS-134: the glider's own launch - the speed, the climb, the pull - and the driver who lifts off over it: tow.js towPlan)
     const sheet = ctx.def && typeof machineSheet === 'function' ? machineSheet(ctx.def) : null;
-    const plan = towPlan(ctx.def, sheet && sheet.Vs); TW.Vtow = plan.v;
+    const plan = towPlan(ctx.def, sheet && sheet.Vs, sim.totalM); TW.Vtow = plan.v;   // (GLIDERS: the glider's own line force, when its card gives one)
     TW.car = car1; TW.D = makeDriver(car1, G, { vCruise: TW.Vtow }); TW.to = to; TW.go = false;
-    TW.line = makeTowLine(sim, car1, { L0: TW.L0, hook, groundAt: (x, z) => world_.terrainH(x, z) });
+    TW.line = makeTowLine(sim, car1, { L0: TW.L0, hook, weak: plan.weak, groundAt: (x, z) => world_.terrainH(x, z) });
     TW.drv = makeTowDriver(TW.D, TW.line, plan, sim);
     if (!rig) { rig = buildRig(); } if (!rig.g.parent) scene_.add(rig.g);
     const T = THREE_, gm = new T.BufferGeometry(); gm.setAttribute('position', new T.BufferAttribute(new Float32Array(25 * 3), 3));

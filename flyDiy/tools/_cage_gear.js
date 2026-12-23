@@ -159,10 +159,19 @@ const station = (i, name) => [name, [
   // auto-tow) - GEN_RULES.towHook, the tow line pulls on it
   ...(i === 1 ? [['towHook', 'tow hook', 0, 2, 1, ['none', 'nose (aerotow)', 'CG (winch, auto-tow)'],
                   { when: P => +P.s1On, absent: 0 }]] : []),
+  // GLIDERS (WS-524): THE GLIDER'S OWN LINE FORCE (daN) - the pull the car tow and the winch hold, its weak link
+  // GEN_RULES.towLine.weakK x it; 0 = the launch's own default (absent). The Archaeopteryx's maker: 80 daN
+  ...(i === 1 ? [['towLine', 'tow line force (daN, 0 = the launch\'s own)', 0, 1000, 5,
+                  { when: P => +P.s1On && Math.round(+P.towHook || 0) > 0, absent: 0 }]] : []),
   ...(i === 1 ? [['s1Ul', 'ultralight wheel (built for ~250 kg)', 0, 1, 1, ['off', 'on'],
                   { when: P => +P.s1On && !(+P.s1X > 0.01) && Math.round(+P.s1Leg) !== 3 && !GEAR_RETRACTABLE(P), absent: 0 }]] : []),
   ...(i === 2 ? [['s2Nose', 'spring at', 0, 1, 1, ['the tail', 'the nose (a nose skid)'],
                   { when: P => +P.s2On && Math.round(+P.s2Leg) === 3 && !+P.boomTwin }]] : []),
+  // GLIDERS (WS-524): THE LAUNCH WHEEL - a quick-release auxiliary wheel under a NOSE SKID (the third unit on the skid,
+  // s2Steer 4): it rolls for the take-off run and is left on the strip at the lift-off (30_solver LW). The Archaeopteryx's
+  // maker: it takes off on its own 'on a hard surface and - by using a quick release auxiliary wheel - on grass'
+  ...(i === 2 ? [['s2LaunchWheel', 'launch wheel under the nose skid', 0, 1, 1, ['none', 'quick-release'],
+                  { when: P => +P.s2On && Math.round(+P.s2Steer || 0) === 4, absent: 0 }]] : []),
   // G3503 (DC3-BUILD): the half track to 3.2 m, the wheel to 0.65 m and the leg drop to
   // 1.6 m (metres, unscaled: a DC-3's 2.82 m half track and 1.14 m tyres under the nacelles)
   // DC3-EDITABLE: to the big box's 8 m track (4 m), 0.90 m wheel and 1.80 m leg (gear.legDrop's clampBig)
@@ -1470,7 +1479,9 @@ const fitNote = () => { const B = window.CAGE_ROW_BAD ? window.CAGE_ROW_BAD() : 
 // (GR: any wing - a low wing's mains root on the wing, any other's on the body: the Catalina's hull)
 // (the ULTRALIGHT MONOWHEEL's retraction, the LS4's: one centreline main with the ultralight wheel (s1Ul) swings up into
 //  the belly; the tail wheel stays down - its own unit is not in the swing)
-const MONO_UL = P => !!(+P.s1On && !(+P.s1X > 0.01) && +P.s1Ul);
+// (WS-558: ...or ANY monowheel that retracts - a full-weight sailplane's (the LS4's, 525 kg) swings up the same way; a fixed
+//  full-weight monowheel draws as before)
+const MONO_UL = P => !!(+P.s1On && !(+P.s1X > 0.01) && (+P.s1Ul || +P.gearRetract));
 // TAIL-RETRACT (2026-11-09, the user: "lift the restriction on tail draggers"): a taildragger retracts its MAINS (the DC-3
 // into its nacelles, partly); its tailwheel (s2Leg 3) stays down and fixed, as the DC-3's, the Spitfire's, the Bf 109's
 const GEAR_TAIL = P => Math.round(+P.s2Leg) === 3;
@@ -3439,6 +3450,7 @@ PAGE.post = ctx => {
   // yaws for ground manoeuvring; its leaf SPRING stays in the leg unit.
   const legUnits = [];
   let castorUnitOut = null;
+  let launchWheelBags = null;   // GLIDERS (WS-524): the launch wheel's dolly - its own group, left on the strip at the lift-off
 
   // IDENTICAL to the bench's loop, deliberately: if this had to be written
   // differently to run on a real body, the contract would not be one.
@@ -3953,7 +3965,8 @@ PAGE.post = ctx => {
         const pc6B = yaws && Math.round(+st.P.twStyle || 0) === 1 && +st.steer !== 4
           ? { collar: allBags(), upper: allBags(), lower: allBags(), slider: cb } : null;
         if (pc6B) Object.defineProperty(cb, 'pc6', { value: pc6B, enumerable: false });
-        const proxy = Object.assign({}, lb, wu.wb, yaws ? { castorBags: cb } : {});
+        if (st.id === 2 && +st.steer === 4 && +P.s2LaunchWheel) launchWheelBags = allBags();
+        const proxy = Object.assign({}, lb, wu.wb, yaws ? { castorBags: cb } : {}, st.id === 2 && launchWheelBags ? { launchBags: launchWheelBags } : {});
         // G326: the steering springs run to the RUDDER'S horn, which the
         // hinge layer draws — so it draws the runs too, from the ears the
         // castor publishes below. Without that layer (a bench without it)
@@ -4156,6 +4169,19 @@ PAGE.post = ctx => {
       if (typeof window !== 'undefined') window.CAGE_TOW_RELEASE = rel ? { ring: rel.ring, z: zAx + ahead } : null;
     }
   }
+  // GLIDERS (WS-524, the user 22 Dec: 'the hook point of the archeopteryx does not match its real one at all'): towHook 1,
+  // THE NOSE RELEASE (the aerotow's, the Archaeopteryx's maker's) - the same housing on the keel, its jaw at the station
+  // 61_gen_frame builds the release's node at (0.05 m aft of the nose's first section, under its keel): the mouth open
+  // forward, the faired tail aft. It was not drawn: the line pulled on an invisible point
+  else if (Math.round(+P.towHook || 0) === 1 && AF && typeof AF.surf === 'function' && GG.towRelease && AF.z1 > AF.z0) {
+    const zJ = AF.z1 - 0.05;
+    const tb = { steel: GG.Bag(), alloy: GG.Bag(), chrome: GG.Bag(), dark: GG.Bag() };
+    const rel = GG.towRelease(tb, AFx.nrmAt ? AFx : AF, zJ, { fore: 0.03, aft: 0.09 });
+    const rg = new THREE.Group(); rg.name = 'edTowRelease';
+    for (const k in tb) if (tb[k].tris) { const m = tb[k].mesh(rg, GG.gearMat(k)); if (m) m.name = 'edTowRelease'; }
+    group.add(rg);
+    if (typeof window !== 'undefined') window.CAGE_TOW_RELEASE = rel ? { ring: rel.ring, z: zJ } : null;
+  }
   // the LEGS take a livery section too (phase C): steel tube by default,
   // following nobody — but a builder can paint a leg without repainting the
   // chrome piston or the tyres, which stay hardware. Only the 'steel' bag
@@ -4219,6 +4245,11 @@ PAGE.post = ctx => {
   const leverOut = legUnits.filter(u => u.lever).map(u => ({ kind: u.kind, piv: u.lever.piv, ax: u.lever.ax, w: u.lever.w,
     axle: u.lever.axle, horn: u.lever.horn, top: u.lever.top, root: u.lever.root, rows: u.lever.rows,
     ...(u.lever.boot ? { boot: u.lever.boot, ...(u.lever.boot.rootFit ? { rootFit: u.lever.boot.rootFit } : {}) } : {}) }));   // (the fairing's own figures: GATE WILGAGEAR 7b)
+  if (launchWheelBags) {   // GLIDERS (WS-524): the dolly, rigid with the airframe, hidden once the solver has left it behind
+    const lg = new THREE.Group(); lg.name = 'edLaunchWheel';
+    for (const k in launchWheelBags) launchWheelBags[k].mesh(lg, legM(k, launchWheelBags[k]));
+    group.add(lg);
+  }
   if (castorUnitOut) {
     const cgp = new THREE.Group();
     cgp.name = 'edCastorT';
@@ -4507,6 +4538,7 @@ PAGE.post = ctx => {
     units: { legs: legUnits.map(u => ({ kind: u.kind, axle: u.axle,
                                         root: u.root, moving: u.moving, wing: u.wing, fixed: !!u.fixed,
                                         ...(u.members ? { members: u.members } : {}) })),
+             ...(launchWheelBags ? { launchWheel: true } : {}),
              castor: castorUnitOut
                ? { top: castorUnitOut.top, ax: castorUnitOut.ax,
                    axle: castorUnitOut.axle,
