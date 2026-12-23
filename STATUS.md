@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T21:29:27Z (UTC)
+- updated: 2026-12-23T21:29:29Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: ws563-e (* Garage (WS-563, a re-run of WATERTANK and COOL after ws563-d); ref af9de7696)
-- last progress: 2026-12-23T21:29:27Z ws563-e: DONE
+- running: none
+- last progress: 2026-12-23T21:29:29Z ws563-e finished
 
 ## Queue (in order)
 
@@ -23,3 +23,4 @@
 - ws563-c: DONE ws563-c on 3ff81d39c: 2 commands run (exit codes below) -> claude/ci-results-ws563-c
 - ws563-d: DONE ws563-d on c37df4fb4: 1 commands run (exit codes below) -> claude/ci-results-ws563-d
 - size-a: DONE size-a on 76d63970e: 2 commands run (exit codes below) -> claude/ci-results-size-a
+- ws563-e: DONE ws563-e on af9de7696: 1 commands run (exit codes below) -> claude/ci-results-ws563-e
