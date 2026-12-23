@@ -4565,32 +4565,62 @@
  {
   "id": "TANKBAYS",
   "line": 70,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TANKBAYS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "RPM",
   "line": 70,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE RPM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENGTORQUE",
   "line": 70,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENGTORQUE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HEADING",
   "line": 70,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HEADING: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PANEL",
   "line": 70,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PANEL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DASH",
   "line": 70,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DASH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ELEC",

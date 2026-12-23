@@ -1,4 +1,4 @@
-COUNTS 379 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 29 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 385 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 23 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -1011,12 +1011,18 @@ ENERGY           line69  PASS
     GATE ENERGY: PASS
 TANKMOUNT        line69  PASS
     GATE TANKMOUNT: PASS
-TANKBAYS         line70  PENDING
-RPM              line70  PENDING
-ENGTORQUE        line70  PENDING
-HEADING          line70  PENDING
-PANEL            line70  PENDING
-DASH             line70  PENDING
+TANKBAYS         line70  PASS
+    GATE TANKBAYS: PASS
+RPM              line70  PASS
+    GATE RPM: PASS
+ENGTORQUE        line70  PASS
+    GATE ENGTORQUE: PASS
+HEADING          line70  PASS
+    GATE HEADING: PASS
+PANEL            line70  PASS
+    GATE PANEL: PASS
+DASH             line70  PASS
+    GATE DASH: PASS
 ELEC             line71  PENDING
 GPSFACE          line71  PENDING
 WORLD            line71  PENDING
