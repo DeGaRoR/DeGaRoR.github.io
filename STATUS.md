@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T21:29:23Z (UTC)
+- updated: 2026-12-23T21:29:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: ws563-e (* Garage (WS-563, a re-run of WATERTANK and COOL after ws563-d); ref af9de7696)
-- last progress: 2026-12-23T21:29:23Z ws563-e: batch 1 done
+- last progress: 2026-12-23T21:29:27Z ws563-e: DONE
 
 ## Queue (in order)
 
