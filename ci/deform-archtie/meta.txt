@@ -1,0 +1,7 @@
+job: deform-archtie (runner: WORKER-4 HELPER 8)
+B rev-parse 96e30dbcf2777df3d59491fdd58e386f23905f2b build exit 0 (start 2026-12-23T11:01:45Z)
+F rev-parse 3b4d52b49885615a814407173995b37ffc70ae12 build exit 0 (start 2026-12-23T11:01:45Z)
+steps:
+af | node tools/run_gates.js --no-build --jobs=2 --verbose --only=STOL,REALBAND,REALREFS,ULTRALIGHT,LIGHTWING,ARCHETYPES,POD,GLIDE,TOW,DMGCERT,CERTGATES,WEIGHT,DESIGNCHECK,GEN > f_run.log | exit 1 | 2026-12-23T11:01:55Z | 2026-12-23T12:21:55Z
+ab | node tools/run_gates.js --no-build --jobs=2 --verbose --only=STOL,REALBAND,REALREFS,ULTRALIGHT,LIGHTWING,ARCHETYPES,POD,GLIDE,TOW,DMGCERT,CERTGATES,WEIGHT,DESIGNCHECK,GEN > b_run.log | exit 1 | 2026-12-23T11:01:55Z | 2026-12-23T12:22:26Z
+nproc 4, node v22.24.0
