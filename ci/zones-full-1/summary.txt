@@ -1,5 +1,5 @@
-RUNNING zones-full-1: 4 of 22 lines in (DERIVED by shard and the master side of the reds after)
-zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 4 of 22 lines in
+RUNNING zones-full-1: 5 of 22 lines in (DERIVED by shard and the master side of the reds after)
+zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 5 of 22 lines in
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
 L01 NIGHTEXPOSURE  PASS
@@ -73,7 +73,7 @@ L04 LIVERY10       PASS
 L04 HANDLE         PASS
 L04 QSCUT          PASS
 L04 PROPCLEAR      38 cards, each disc >= 0.1 m over the ground braked at rest / PASS
-L04 OPENORDER      FAIL (2)  | alone again --jobs=1: 36 rows
+L04 OPENORDER      FAIL (2)
 L04 BAY            PASS
 L04 APSMOOTH       FAIL
 L04 PARKING        PASS
@@ -82,27 +82,27 @@ L04 MICRO          FAIL
 L04 PETRELTRIM     PASS
 L04 MISSIONLIVE    PASS
 L04 WORLD          PASS
-L05 SCENEDETAIL    not run yet
-L05 ATMO           not run yet
-L05 PHONELAND      not run yet
-L05 DMGMEMBERS     not run yet
-L05 DMGSKIN        not run yet
-L05 PROGRAMS       not run yet
-L05 REALBAND       not run yet
-L05 CARDDRAG       not run yet
-L05 WEATHER        not run yet
-L05 WORKBENCH      not run yet
-L05 BEACON         not run yet
-L05 PIERS          not run yet
-L05 PARKED         not run yet
-L05 HITBOX         not run yet
-L05 MIRROWN        not run yet
-L05 RWYTREES       not run yet
-L05 FLOATSCLASSIC  not run yet
-L05 FLOATSCLASSIC-WATER not run yet
-L05 DMGPOD         not run yet
-L05 STORY          not run yet
-L05 HYDRO          not run yet
+L05 SCENEDETAIL    PASS
+L05 ATMO           PASS
+L05 PHONELAND      PASS
+L05 DMGMEMBERS     PASS
+L05 DMGSKIN        PASS
+L05 PROGRAMS       PASS
+L05 REALBAND       PASS
+L05 CARDDRAG       PASS
+L05 WEATHER        PASS
+L05 WORKBENCH      PASS
+L05 BEACON         PASS
+L05 PIERS          PASS
+L05 PARKED         NO VERDICT (no GATE line)  | alone again --jobs=1: PASS
+L05 HITBOX         PASS
+L05 MIRROWN        PASS
+L05 RWYTREES       PASS / PASS / PASS / PASS  | alone again --jobs=1: NO VERDICT (CUT)
+L05 FLOATSCLASSIC  PASS
+L05 FLOATSCLASSIC-WATER PASS
+L05 DMGPOD         PASS
+L05 STORY          PASS
+L05 HYDRO          PASS
 L06 INTROSCENE     not run yet
 L06 PACECADENCE    not run yet
 L06 FARSLOTS       not run yet
@@ -734,10 +734,6 @@ L22 SOFTGPU        not run yet
         FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
         FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
         FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
-  OPENORDER (alone again) FAIL rows, word for word:
-        FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
-        FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
-        FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
   APSMOOTH FAIL rows, word for word:
         FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
         FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
@@ -746,3 +742,4 @@ L22 SOFTGPU        not run yet
         FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
   MICRO FAIL rows, word for word:
       FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+== L05.log: ===== LINE 5/22 2026-12-23T18:29:15Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=SCENEDETAIL,ATMO,PHONELAND,DMGMEMBERS,DMGSKIN,PROGRAMS,REALBAND,CARDDRAG,WEATHER,WORKBENCH,BEACON,PIE -> ===== EXIT 1 2026-12-23T19:29:45Z (124 = cut at 6000 s)

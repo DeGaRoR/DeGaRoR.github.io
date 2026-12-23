@@ -1,0 +1,12 @@
+===== ALONE AGAIN 2026-12-23T19:40:01Z: node tools/run_gates.js --no-build --verbose --jobs=1 --only=RWYTREES
+=== RWYTREES ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+RWYTREES  FAIL  1800.0 s
+total           1800.0 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T20:10:02Z (124 = cut at 1900 s)
