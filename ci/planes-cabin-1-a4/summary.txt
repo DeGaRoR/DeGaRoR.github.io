@@ -1,5 +1,5 @@
 IN PROGRESS - JOB planes-cabin-1-a4 (5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6, claude/planes-cabin-1 = claude/ready/planes-cabin-1-1), the WS-518 81-gate list (77 run by run_gates, CARDS's node part alone, 3 SKIPPED-BROWSER). Run alone on WORKER-9's box, in three parts: a worker restart rebooted the box at ~03:16Z with the first run at 50/113 jobs, and only STOL, GEN, PILOT had printed (run_part1.log). Part 2 (run_part2.log) re-ran the other 73 gates but DERIVED, at --jobs=2; part 3 (run_part3.log) ran DERIVED alone at --jobs=3. Verdicts only from each gate's own GATE line (every shard).
-Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ 391117c9b - IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 21 PASS, 5 FAIL, 63 PENDING, 3 SKIPPED-BROWSER (rows = gates and shards).
+Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ d1053a886 - IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 43 PASS, 8 FAIL, 39 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
 
 Rows set by hand (not in run_gates), a4:
 CARDS          PASS - node part only: node tools/_cards_check.js --no-browser (S1 the scan, S2 the cards' own rules); D, the Chrome boxes, not run (cards.log)
@@ -101,32 +101,32 @@ CANDIDATES     PASS  [PASS]
 CLIP           PASS  [PASS]
 CONTRACTS      PASS  [PASS]
 COOL           PASS  [PASS]
-COWL           NO VERDICT (no output)
-CREWSEATS      NO VERDICT (no output)
-CTXRESTORE     NO VERDICT (no output)
+COWL           PASS  [PASS]
+CREWSEATS      PASS  [PASS]
+CTXRESTORE     PASS  [PASS]
 DERIVED        NO VERDICT (no output)
-DESIGNCHECK    NO VERDICT (no output)
-DESIGNSIM      NO VERDICT (no output)
-DMGMEMBERS     NO VERDICT (no output)
-DMGPOD         NO VERDICT (no output)
-ECON           NO VERDICT (no output)
-ENGCONFIG      NO VERDICT (no output)
-ENGINEDIALS    NO VERDICT (no output)
-ENGUNITS       NO VERDICT (no output)
-FIN            NO VERDICT (no output)
-FLEET          NO VERDICT (no output)
-FLEX           NO VERDICT (no output)
-FREIGHT        NO VERDICT (no output)
+DESIGNCHECK    FAIL  [FAIL]
+DESIGNSIM      FAIL  [FAIL]
+DMGMEMBERS     PASS  [PASS]
+DMGPOD         PASS  [PASS]
+ECON           PASS  [PASS]
+ENGCONFIG      FAIL  [FAIL]
+ENGINEDIALS    PASS  [PASS]
+ENGUNITS       PASS  [PASS]
+FIN            PASS  [PASS]
+FLEET          PASS  [PASS]
+FLEX           PASS  [PASS / PASS / PASS]
+FREIGHT        PASS  [PASS]
 GEN            PASS  [PASS / PASS / PASS / PASS]
-GEOPARITY      NO VERDICT (no output)
-GPSFACE        NO VERDICT (no output)
-HANDLE         NO VERDICT (no output)
-HULL           NO VERDICT (no output)
-JOIN           NO VERDICT (no output)
-JOINPARITY     NO VERDICT (no output)
-LEAVES         NO VERDICT (no output)
-LIVERYFRAME    NO VERDICT (no output)
-LIVERYSET      NO VERDICT (no output)
+GEOPARITY      PASS  [PASS]
+GPSFACE        PASS  [PASS]
+HANDLE         PASS  [PASS]
+HULL           PASS  [PASS]
+JOIN           PASS  [PASS]
+JOINPARITY     FAIL  [3 FAIL]
+LEAVES         PASS  [PASS]
+LIVERYFRAME    PASS  [PASS]
+LIVERYSET      PASS  [PASS]
 LIVERYSTICKERS NO VERDICT (no output)
 LOAD           NO VERDICT (no output)
 MEDIA          NO VERDICT (no output)
@@ -166,7 +166,7 @@ TIPROW         NO VERDICT (no output)
 UISMOKE        NO VERDICT (no output)
 WINGFLEX       NO VERDICT (no output)
 WINGSTRUCT     NO VERDICT (no output)
-counts: PASS 13, FAIL 2, NO 62
+counts: PASS 33, FAIL 6, NO 38
 
 ==== FAIL rows word for word (a4) ====
 
@@ -369,6 +369,24 @@ counts: PASS 13, FAIL 2, NO 62
   FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
   FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
   FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+-- DESIGNCHECK: GATE DESIGNCHECK: FAIL
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+-- DESIGNSIM: GATE DESIGNSIM: FAIL
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+-- ENGCONFIG: GATE ENGCONFIG: FAIL
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- JOINPARITY: GATE JOINPARITY: 3 FAIL
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 
 ==== red rows only on a4 (by name, numbers stripped) ====
 (none)
@@ -569,6 +587,20 @@ BRAKEDRAW: FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, 
 BRAKEDRAW: FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
 BRAKEDRAW: FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
 BRAKEDRAW: FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+DESIGNCHECK: FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNSIM: FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+DESIGNSIM: FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+ENGCONFIG: FAIL  quad level: never wings-level on the downwind
+ENGCONFIG: FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+ENGCONFIG: FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+ENGCONFIG: FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+ENGCONFIG: FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+ENGCONFIG: FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+ENGCONFIG: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+ENGCONFIG: FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+JOINPARITY: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+JOINPARITY: FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+JOINPARITY: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 
 ==== same row on both, numbers differ (a4 then m1) ====
 (none)
