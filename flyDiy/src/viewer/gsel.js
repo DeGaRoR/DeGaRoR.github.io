@@ -30,7 +30,10 @@
   }
   function outside(e) { if (cur && !cur.el.contains(e.target) && e.target !== cur.sel) close(false); }
   function onResize() { close(false); }
-  function onScroll(e) { if (cur && !(e.target && e.target.nodeType === 1 && cur.el.contains(e.target))) close(false); }   // (a panel scrolled under it: the list would float off its box)
+  function onScroll(e) {   // (a panel scrolled under it: the list would float off its box - only if the box MOVED: a scroll that leaves it, or the list's own, keeps it)
+    if (!cur || (e.target && e.target.nodeType === 1 && cur.el.contains(e.target))) return;
+    const r = cur.sel.getBoundingClientRect(); if (Math.abs(r.top - cur.at[0]) > 1 || Math.abs(r.left - cur.at[1]) > 1) close(false);
+  }
 
   function pick(i) {
     if (!cur) return;
@@ -81,10 +84,11 @@
     const w = el.offsetWidth;
     el.style.left = Math.max(6, Math.min(vw - w - 6, r.left)) + 'px';
     if (up) el.style.bottom = (vh - r.top + 2) + 'px'; else el.style.top = (r.bottom + 2) + 'px';
-    cur = { sel, el, items, hi: Math.max(0, items.findIndex(it => it.value === sel.value)) };
+    const r0 = sel.getBoundingClientRect();
+    cur = { sel, el, items, hi: Math.max(0, items.findIndex(it => it.value === sel.value)), at: [r0.top, r0.left] };
     mark(cur.hi, true);
     el.addEventListener('pointerdown', e => e.preventDefault());   // (the select keeps the focus: the keys stay with it)
-    el.addEventListener('click', e => { const n = e.target.closest('.gsO'); if (n) pick(+n.dataset.i); });
+    el.addEventListener('click', e => { e.stopPropagation(); const n = e.target.closest('.gsO'); if (n) pick(+n.dataset.i); });   // (a greyed row: nothing, the list stays)
     el.addEventListener('pointermove', e => { const n = e.target.closest('.gsO'); if (n && !n.classList.contains('dis') && +n.dataset.i !== cur.hi) mark(+n.dataset.i, false); });
     document.addEventListener('pointerdown', outside, true);
     window.addEventListener('resize', onResize);
