@@ -1,0 +1,2 @@
+HEAD 35d7e4823fe803224205721471e0ddb20a83c010, checked
+ref claude/a0-dc3-v3 tip at fetch: 123b8cd796f722dbbf372bf45436965f4771871d (job sha 35d7e48 is its ancestor; tested the job sha)
