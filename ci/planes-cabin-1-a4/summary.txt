@@ -26,7 +26,7 @@ COOL           PASS  [PASS]
 COWL           PASS  [PASS]
 CREWSEATS      PASS  [PASS]
 CTXRESTORE     PASS  [PASS]
-DERIVED        FAIL  [PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / FAIL]
+DERIVED        FAIL  [PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / FAIL / PASS / PASS]
 DESIGNCHECK    FAIL  [FAIL]
 DESIGNSIM      FAIL  [FAIL]
 DMGMEMBERS     PASS  [PASS]
@@ -435,7 +435,7 @@ counts: PASS 66, FAIL 11
   FAIL stock+panel/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
   FAIL stock+panel/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
   FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (64 new, 6 known in the baseline)
--- DERIVED: GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: FAIL
+-- DERIVED: GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: FAIL | GATE DERIVED: PASS | GATE DERIVED: PASS
      s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
   FAIL list:106 Spitfire (WIP)
 -- DESIGNCHECK: GATE DESIGNCHECK: FAIL

@@ -1,3 +1,3 @@
 === OPENORDER ===
---- shard 0/4 (re-run alone: part 2's run was CUT at 1800 s)
+--- shard 0/4 (re-run 2: part 2's run CUT at 1800 s; re-run 1 OOM-killed, see rerun_OPENORDER_oom.log)
 GATE OPENORDER [shard 0/4]: 36 rows

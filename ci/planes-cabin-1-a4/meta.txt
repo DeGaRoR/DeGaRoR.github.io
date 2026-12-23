@@ -23,3 +23,7 @@ derived shard 13/18 start 2026-12-23T10:28:55Z: node _derived_check.js --shard=1
 part 3 end 2026-12-23T10:28:58Z (exit code not kept: its parent shell was replaced at 08:00Z; the verdicts are the log's GATE lines)
 rerun TAXICLEAR shard 3/4 end 2026-12-23T10:34:10Z
 rerun OPENORDER shard 0/4 start 2026-12-23T10:34:10Z: node _openorder_check.js --shard=0/4 (cwd tools, no timeout)
+rerun OPENORDER shard 0/4 end 2026-12-23T10:41:06Z
+derived shard 12/18 end 2026-12-23T10:43:52Z
+derived shard 13/18 end 2026-12-23T10:44:16Z
+rerun 2 OPENORDER shard 0/4 start 2026-12-23T10:47:25Z: the first re-run was OOM-killed (exit 137) at 10:41Z beside DERIVED 12+13; now beside light jobs only (DMGGEAR parts ~250 MB, heat-impact-8 one lane)
