@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T06:54:15Z
+2026-12-24T06:54:41Z
 RUNNING: stone-walk-1 since 06:43Z (World rocks: b side f48c56ea4, 9 gates then FRAMECOST alone)
-QUEUE PLACES: 1 WORKER-4: stone-walk-1 b side (World rocks; f48c56ea4, 9 gates then FRAMECOST alone), since 06:43Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: deform-ulretract (Deform; FIX 8437f04d4 vs BASE c361a101f, ULTRALIGHT+COMMITHYGIENE --jobs=1), then ws553-s3 (A0 Assist: POD+COMMITHYGIENE on 2719ea57b) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+QUEUE PLACES: 1 WORKER-4: stone-walk-1 b side (World rocks; f48c56ea4, 9 gates then FRAMECOST alone), since 06:43Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: ws553-s3 (A0 Assist: POD+COMMITHYGIENE on 2719ea57b) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws547-5 (helper 20, sent 21:48Z): A 492/510, 153 GATE lines, FAIL so far CLOUDSOFT TAKEOFF TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW PHONETAP TREECRASH (helper's count); B worktree built. Asked helper 20 for B's exact spec to start it now on a free helper
 - handbook7-g1 (* Planes · fleet fixes, from A0 Integration, ~22:27Z; supersedes WORKER-3/6f copies): 1807000c6 (build) vs master 8dec759d6, 24 browser gates --jobs=1; checked: all ids on the branch, HANDBOOK absent on master. WORKER-4 is NOT idle (master core 460/510), so -> helper 8 (free), alone
 - ws547-5 side A ended (helper 20; A_run.log on the branch 3fa587863, 'CORE BATTERY: FAIL'): helper's count PASS 409 / FAIL 45 / NO VERDICT 5 (RADIALDIV, DMGGEAR ETIMEDOUT 1800 s; STRIPINC, INSTANT exit null; DERIVED shard 1/18 ETIMEDOUT); raw GATE lines in the log 452 PASS / 53 FAIL (several lines per gate) - the summary will be checked by gate name. Next: the 5 reruns alone, then B on the A reds
 - deform-w4-tailgust DMGGEAR cross-check (helper 9; read on the branch 939fd309c, pushed on top, not forced): uncapped alone T FAIL 3825.5 s / P FAIL 3504.4 s, the same 5 rows as helper 8's = known; confirms. (The duplicate helper 9 was told to stop; kept as a labelled cross-check.) Helper 9 free
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-walk-1 (* World · rocks & ground ~06:40Z; REPLACES stone-cull-1, which had already finished): b f48c56ea4 (claude/stone-walk-1, STONE-WALK, render_world.js +8) on WORKER-4 since 06:43Z; m c361a101f -> helper 9 (claude/ci-results-stone-walk-1-m); 9 gates --jobs=2 then FRAMECOST alone --jobs=1 on each; WORKER-4 writes out.txt
 - ws553-s3 (* A0 Assist ~06:50Z, for Garage · phone UI): job file claude/a0-hp3-jobs 21516aaae ws553-s3.txt; POD + COMMITHYGIENE --jobs=1 + _pod_check --show on 2719ea57b (claude/ws553-pins-w); light; queued on helper 23 after deform-ulretract (every helper busy, WORKER-4 heavy)
 - stone-reach-1 DONE (helper 19; read on the branch b2318df1a, summary.txt): stones on b602880515 PASS 1 / FAIL 3 / NV 1 (MATLIB FAIL new WS-577 row, ROCKDARK FAIL, CONTACT both); core on 373c4c8ad 413/42/4 vs master dfbb58b97 419/36/4; red on branch only: DMGCERTCOST PATCHWORKER MATLIB BETA BENCHTIME ROCKDARK IMPSHARE BIOME. Helper 19 had not run brutus1-road (no branch on origin): re-sent brutus1-road then deform-sizedgates F
+- deform-ulretract DONE (helper 23; read on the branch 1aa94a86a): FIX 8437f04d4 ULTRALIGHT PASS, COMMITHYGIENE PASS, no FAIL; BASE c361a101f ULTRALIGHT FAIL (1) row G 'none on the standard taildragger monowheel', COMMITHYGIENE PASS. As expected. Helper 23 -> ws553-s3
