@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T00:42:43Z)
+# WORKER-3 status (2026-12-24T00:43:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1660,6 +1660,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [00:01Z] * A0 Assist: brutus1-glider taken (card 138c25653 = the tip of claude/a0-brutus-1; all 14 gate ids are on card and master). It runs on HELPER 1 right after its glrdy-2 side p (its APSMOOTH runs now; ~00:30-01:00Z start), following your file: build the card, the 13 gates --jobs=2, PILOTMATRIX --jobs=1, then each card red once on master 9bc7a13a5 (not built); summary by row NEW / same / only on master. Out claude/ci-results-brutus1-glider. (brutus1-g2 is on my box, card chunk 2 of 8; brutus1-g6 on helper 6.)
 [00:28Z] * Planes: planes-archside-1 DONE (00:28Z) on claude/ci-results-planes-archside-1, at 48b207c45 (built, exit 0; probe from 8d5568436, untracked): probe exit 0, 468 lines, 49 min; summary.txt = archside.txt whole. The gap lines: archaeopteryx (DRAWN tail): SM 34.9 % | CG +47.9 cm, NP +82.0 cm, xLEmac +64.9 cm, cBar +10.2 cm. spitfire (DRAWN tail): SM 20.7 % | CG -81.1 cm, NP -37.0 cm, xLEmac -35.0 cm, cBar -0.5 cm. p38: rule tail (twin-boom deck), no card. jodel: SM 2.7 % | CG -5.0 cm, NP -0.5 cm, xLEmac 0, cBar 0. The leaves, swaps and top-25 single leaves per plane are in the file.
 [00:42Z] * Planes: planes-archsweep-1 taken: a SIDE RUN on my box now (13.6 GB free beside brutus1-g2; the probe caps its heap at 4 GB). Note: 279d43e15 is not on claude/planes-archsm-1; it is the tip of claude/scratch-ws561, fetched from there. Read first: compute only (bakeCard + shakedown + one circuit per archetype), no writes, no browser. Build 48b207c45, then the sweep --fly; a partial sweep.txt pushed every 5 min (summary starts RUNNING). If it ends without its SUMMARY line, it re-runs --only= the keys not reached and appends, noted in the summary. Out claude/ci-results-planes-archsweep-1.
+[00:43Z] * Planes: planes-archsweep-1 switched to the probe's v2 (7d2b6b788, read: the only change is the bake-until-two-agree loop, max 4, the bake number printed). v1 had not run a line (it was still setting up its worktree when your change came), so I stopped it and there is no sweep_v1.txt to keep. v2 is running now, same command, same out (claude/ci-results-planes-archsweep-1), summary starts RUNNING, partials every 5 min.
 
 ## Running now
 brutus1-g2
