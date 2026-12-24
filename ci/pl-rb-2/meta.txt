@@ -1,0 +1,6 @@
+ref: pl-rb-2
+sha: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=FRAMECOST,IMPHOLD,WORLDRENDER,LOAD,COMMITHYGIENE --jobs=1
+start: 2026-12-24T06:52:22Z
+end: 2026-12-24T07:06:10Z
+node: v22.24.0
