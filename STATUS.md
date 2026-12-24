@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-24 15:16Z
+# WORKER-2 status, 2026-12-24 15:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **floatkit-r7**, started 15:13Z
-- **wingfence-g2**, started 15:15Z
+- **rg-gates-1**, started 15:17Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -980,6 +979,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:13 anday-1 DONE (c053a4c4d, before the ~16:00 cut): ALL 10 PASS (CLOCK, CLOCKBAKE, WXMENU, HONESTY, FLYTANK, CTXRESTORE, PHONEFX, NIGHTVISIBILITY, CLOUD, MICRO), no reruns. twin-pose-gates-1 (* Twin Otter perf via A0 Integration: branch 6a81dc17e vs base brutus-1 2e09b516a, 12 gates each incl. FRAMECOST) put BEFORE twin-weld-1 as asked (twin-weld-1 had not started). Queue here: floatkit-r7 (running) > twin-still-1 > twin-pose-gates-1 branch, base > twin-weld-1 > b2reds-1 BASE, R, PM
 - 15:15 wingfence-g2 (* Planes · fleet fixes, short, node only: probe2.js defs of the Twin Otter + 2 cards, branch vs base 63_gen_wing.js, run to run) running now in a throwaway worktree beside floatkit-r7 (light: builds + 4 probe processes, no gates); out claude/ci-results-wingfence-g2
 - 15:16 rg-gates-1 (A0 for * Perf Lead, URGENT brutus-1 fix 9fe82293e, 9 gates incl. FRAMECOST) put next, right after floatkit-r7; twin-still-1 and twin-pose-gates-1 (not started) moved behind it. Queue: floatkit-r7 (running) > rg-gates-1 > twin-still-1 > twin-pose-gates-1 > twin-weld-1 > b2reds-1
+- 15:17 wingfence-g2 DONE (claude/ci-results-wingfence-g2): the Twin Otter's def REPEATS run to run (br1 = br2 and ba1 = ba2, byte for byte); branch vs base differs only on the Twin Otter (beams A/c/k ~2e-6 relative; mass 3801.1467 vs 3801.1565 kg, ~10 g); Cessna STOL and the Bee identical. floatkit-r7 DONE (49df32b78): COMMITHYGIENE PASS, FLOATKIT PASS, the four SAME as r6's
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -988,6 +988,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| wingfence-g2 | 15:17 | end | wingfence-g2: Twin Otter def br1 vs br2: identical (byte for byte); ba1 vs ba2: identical (byte for byte); br1 vs ba1: .beams[0].A: 0.0007778922758869888 / 0.0007778939697399239; HEAD d5879b096e0a273eef8876db88201afa45d8d002 checked (git rev-parse HEAD in /workspace/wta17); BRANCH build exit 0; br1 exit 0; br2 exit 0 (a new process, the Twin Otter alone); BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over; git diff --stat:  9 files changed, 17972 insertions(+), 12645 deletions(-); (WORKER-2: that count includes the built files the BRANCH build had just rew |
+| floatkit-r7 | 15:17 | end | DONE floatkit-r7: GATE COMMITHYGIENE: PASS; GATE FLOATKIT: PASS; four vs r6: SAME; HEAD 025e51fdf2fb9efecd852388b25129e3e01430b6 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); engconfig_fixtures exit 1; -- GATE lines; GATE COMMITHYGIENE: PASS; GATE FLOATKIT: PASS; -- FAIL rows, word for word; (none); -- efx.log (node tools/engconfig_fixtures.js); pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake; -- cmp.txt (the four vs cla |
 | anday-1 | 15:13 | end | DONE anday-1: 10 PASS / 0 FAIL / 0 NO VERDICT (by gate, the last verdict where a gate ran alone again); HEAD b6a8bc8f08c28e676a81161d496b6605e527675f checked (git rev-parse HEAD in /workspace/wt); build exit 0 14:44:41 (never committed); -- GATE lines; GATE CLOCK: PASS; GATE CLOCKBAKE: PASS; GATE WXMENU: PASS; GATE HONESTY: PASS; GATE FLYTANK: PASS; GATE CTXRESTORE: PASS; GATE PHONEFX: PASS; GATE NIGHTVISIBILITY: PASS; GATE CLOUD: PASS; GATE MICRO: PASS; -- FAIL rows, word for word |
 | zones-w17-1/step1 | 14:37 | end |  |
 | zones-fix-3 | 14:21 | end | DONE zones-fix-3: cook 66a33f74e7451ebfc6cd3061080c567f18d5729f; gates PASS 13 / not PASS 5 of 12; NOTE: world/zones-fix is now at FETCH_HEAD, not 7b41bee1c6da50fe690f3468513d7aa9290c7ccf; build exit 0; premises_cook exit 0; city_cook exit 0; fleet_spots --cook exit 0; map_bake exit 0; afb0220_splice --check exit 0 : AFB0220 SPLICE: the shipped files are the part, byte for byte; cook commit 66a33f74e7451ebfc6cd3061080c567f18d5729f: 3 files ( 3 files changed, 5 insertions(+), 5 deletions(-)); hygiene: GATE COMMITHYGIENE: PASS; pushed 66a33f74e7451ebfc6cd3061080c567f18d5729f to world/zones-fix ( |
