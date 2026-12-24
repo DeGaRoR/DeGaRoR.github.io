@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 15:57Z
+# WORKER-2 status, 2026-12-24 15:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -987,6 +987,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:49 twin-still-1 DONE (84a5aaf0b): TWIN_BISECT_OK; largest node move frame to frame (mm, p50/p90): v1 ground 5.82/19.4, air 0.82/3.9; v2 ground 2.57/11.26, air 0.34/1.11; cub ground 0.52/3.92, air 0/0.09; cessna ground 0.06/1.7, air 0.02/0.14. wingfence-g4 now running
 - 15:52 twin-pose-gates-1 and twin-posewin-1 DROPPED here (A0's call: moved to WORKER-4); neither had started (no output, no START line). Queue: wingfence-g4 (running) > twin-weld-1 > b2reds-1 BASE, R, PM. HELPER-A twin-page-3; HELPER-D zones-w17-1. No OOM since 08:03
 - 15:57 wingfence-g4 DONE (dc839f5ba): the fix 537c28495 did NOT change the result: the Twin Otter's spec still differs br vs ba only in engines[0..1].x/y (the same values as g3, digit for digit; fresh joincache in a cleaned tree, so not a cache hit), def still differs only in beams A/c/k; Cessna STOL identical; branch gates STOL, CLIP, COMMITHYGIENE, GEOPARITY, JOINPARITY all PASS; the wbox join probe returns "null" on both (window.CAGE_WING.wbox absent: the probe asks for the wrong object or it is not exposed). twin-weld-1 running
+- 15:59 wingfence-g5 (* Planes · fleet fixes: BRANCH 99fedb100 = fence tip 495450171 with the fences out of the surface probes; BASE 66d9f3a3a + ci_input copied in; spec br/ba, BASE with fences=0 and wgFence=0 (both present on the card), probe2, 6 branch gates) queued after twin-weld-1, before b2reds-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
