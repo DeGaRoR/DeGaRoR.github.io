@@ -1,0 +1,31 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,STOL,FLIGHTSCRIPT,PILOTCANFLY,STRIPSURF,TAXICLEAR,GLIDE,CESSNAVREF,PLAN,LINEUP,SLOPE
+start 2026-12-24T02:08:35Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 30 s, STOL 30 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 60 s, STOL 60 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 90 s, STOL 90 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 120 s, STOL 120 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 150 s, STOL 150 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 180 s, STOL 180 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 210 s, STOL 210 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 240 s, STOL 240 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 270 s, STOL 270 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 300 s, PLAN 1 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 330 s, PLAN 31 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 360 s, PLAN 61 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 390 s, PLAN 91 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 420 s, PLAN 121 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 450 s, PLAN 151 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 480 s, PLAN 181 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 510 s, PLAN 211 s
+[run_gates] 2/18 jobs done · running PLAN 241 s, CESSNAVREF/0 8 s
+[run_gates] 2/18 jobs done · running PLAN 271 s, CESSNAVREF/0 38 s
+[run_gates] 2/18 jobs done · running PLAN 301 s, CESSNAVREF/0 68 s
+[run_gates] 2/18 jobs done · running PLAN 331 s, CESSNAVREF/0 98 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 128 s, CESSNAVREF/1 29 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 158 s, CESSNAVREF/1 60 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 188 s, CESSNAVREF/1 90 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 218 s, CESSNAVREF/1 120 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 248 s, CESSNAVREF/1 150 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 278 s, CESSNAVREF/1 180 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 308 s, CESSNAVREF/1 210 s
+[run_gates] 3/18 jobs done · running CESSNAVREF/0 338 s, CESSNAVREF/1 240 s
