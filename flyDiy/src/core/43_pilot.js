@@ -6371,7 +6371,13 @@ function makePilot(sim, def, world, opts) {
           // brake, the lower your speed, the more you pull towards you to avoid the nose over" - from where the flare left
           // it, at most 0.6 /s (snatched at the touch it bounces), its target rising with the brake held and the speed
           // lost, to the stick's whole travel; the instant the tail goes light it is full back
-          if (feelOn() && feelS) {
+          // SOFT-BACK 6 (Deform's SKI-TOE, 24 Dec: the Cub landed in powder from the air noses over with the stick NEUTRAL, stays
+          // upright held back - 41 m): IN A DEEP LAYER THE STICK IS FULL BACK FROM THE TOUCH, before the feel stop's progressive
+          // pull (0.6 /s from where the flare left it: a second and more at part stick, the second the toe digs in). Powder, wet
+          // snow, soft mud (GROUND_SOFT zMax >= 0.15, as the departure's SOFT-BACK 2); a packed or firm layer keeps the feel
+          const sDeep = typeof GROUND_SOFT !== 'undefined' && world && typeof world.surface === 'function' ? GROUND_SOFT[world.surface(cg[0], cg[2])] : null;
+          if (sDeep && (sDeep.zMax || 0) >= 0.15) engage('RWY', 'DE', 'SET', { thr: 0, de: A.deStol ?? 0.70 });
+          else if (feelOn() && feelS) {
             const deFull = A.deStol ?? 0.70;
             const lost = Math.max(0, Math.min(1, (feelS.Vtd - V) / Math.max(1, feelS.Vtd - feelS.Vmt)));
             const deT = feelS.light ? deFull : feelS.de0 + (deFull - feelS.de0) * Math.max(feelS.b / Math.max(0.01, A.brakeFeelMax ?? 1.0), lost);
