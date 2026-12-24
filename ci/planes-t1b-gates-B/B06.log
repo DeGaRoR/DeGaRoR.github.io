@@ -45,3 +45,18 @@ $ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --o
 [run_gates] 2/4 jobs done · running ARCHETYPES/2 562 s, ARCHETYPES/3 501 s
 [run_gates] 2/4 jobs done · running ARCHETYPES/2 592 s, ARCHETYPES/3 531 s
 [run_gates] 2/4 jobs done · running ARCHETYPES/2 622 s, ARCHETYPES/3 561 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 652 s, ARCHETYPES/3 591 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 682 s, ARCHETYPES/3 621 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 712 s, ARCHETYPES/3 651 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 742 s, ARCHETYPES/3 681 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 773 s, ARCHETYPES/3 711 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 803 s, ARCHETYPES/3 741 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 833 s, ARCHETYPES/3 771 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 863 s, ARCHETYPES/3 801 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 893 s, ARCHETYPES/3 831 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 923 s, ARCHETYPES/3 861 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 953 s, ARCHETYPES/3 891 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 921 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 951 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 981 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 1011 s
