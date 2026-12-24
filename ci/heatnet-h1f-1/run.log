@@ -8095,3 +8095,79 @@ wall             174.9 s  (jobs 2)
 
 BATTERY: PASS
 ### B40 END 2026-12-24T10:08:08Z rc=0
+### B41 2026-12-24T10:08:10Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE
+[run_gates] 0/12 jobs done · running FREIGHT 30 s, TANKBAYS 30 s
+[run_gates] 1/12 jobs done · running FREIGHT 60 s, ENGTORQUE 6 s
+[run_gates] 1/12 jobs done · running FREIGHT 90 s, ENGTORQUE 36 s
+[run_gates] 8/12 jobs done · running ENERGY 9 s, TANKMOUNT 5 s
+[run_gates] 8/12 jobs done · running ENERGY 39 s, TANKMOUNT 35 s
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+[run_gates] 11/12 jobs done · running TANKMOUNT 65 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 95 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 125 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 155 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 185 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 215 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 245 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 275 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 305 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 335 s
+=== TANKMOUNT ===
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+=== TANKBAYS ===
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGTORQUE ===
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+
+──────── summary ────────
+SNAPSHOTS PASS     0.0 s
+FREIGHT   PASS   102.2 s
+PILOTS    PASS     0.6 s
+NODUMMY   PASS     0.9 s
+HANGAR    PASS     1.5 s
+DERELICT  PASS     5.9 s
+ENERGYBASE PASS     0.3 s
+ENERGY    PASS    38.9 s
+TANKMOUNT PASS   335.2 s
+TANKBAYS  PASS    54.5 s
+RPM       PASS    14.6 s
+ENGTORQUE PASS    60.8 s
+total            615.4 s
+wall             450.4 s  (jobs 2)
+
+BATTERY: PASS
+### B41 END 2026-12-24T10:15:41Z rc=0

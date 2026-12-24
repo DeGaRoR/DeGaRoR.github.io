@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 397 PASS / 45 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 444 of 481 gates, 40 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 409 PASS / 45 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 456 of 481 gates, 41 of 44 batches
 
-COUNTS: PASS 397, FAIL 45, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 409, FAIL 45, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -735,6 +735,18 @@ PRICE                  PASS       B40   GATE PRICE: PASS
 WEARTAB                PASS       B40   GATE WEARTAB: PASS
 WEARPRICE              PASS       B40   GATE WEARPRICE: PASS
 PROCURE                PASS       B40   GATE PROCURE: PASS
+SNAPSHOTS              PASS       B41   GATE SNAPSHOTS: PASS
+FREIGHT                PASS       B41   GATE FREIGHT: PASS
+PILOTS                 PASS       B41   GATE PILOTS: PASS
+NODUMMY                PASS       B41   GATE NODUMMY: PASS
+HANGAR                 PASS       B41   GATE HANGAR: PASS
+DERELICT               PASS       B41   GATE DERELICT: PASS
+ENERGYBASE             PASS       B41   GATE ENERGYBASE: PASS
+ENERGY                 PASS       B41   GATE ENERGY: PASS
+TANKMOUNT              PASS       B41   GATE TANKMOUNT: PASS
+TANKBAYS               PASS       B41   GATE TANKBAYS: PASS
+RPM                    PASS       B41   GATE RPM: PASS
+ENGTORQUE              PASS       B41   GATE ENGTORQUE: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
