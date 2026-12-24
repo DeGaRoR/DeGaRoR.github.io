@@ -1,0 +1,14 @@
+GATE ROUNDTRIP
+  the first 40 frames after roll-out 1: gl.calls 365320, draws.total 41513, bytes.bufferData 14299724, bytes.bufferSubData 196464668, world.terrainH 15721, three.updateMatrixWorld 425944
+  the first 40 frames after roll-out 2: gl.calls 371642, draws.total 41830, bytes.bufferData 29567020, bytes.bufferSubData 176616044, world.terrainH 64932, three.updateMatrixWorld 426290
+  the first 40 frames after roll-out 3: gl.calls 362065, draws.total 41486, bytes.bufferData 83958, bytes.bufferSubData 168537784, world.terrainH 5389, three.updateMatrixWorld 425253
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 14 / 30 / 0 (roll-out 2: the new aeroplane's own))
+  the first 40 frames after roll-out 1: gl.calls 374076, draws.total 41767, bytes.bufferData 22087596, bytes.bufferSubData 155977836, world.terrainH 15656, three.updateMatrixWorld 449286
+  the first 40 frames after roll-out 2: gl.calls 380367, draws.total 42105, bytes.bufferData 40014384, bytes.bufferSubData 136146476, world.terrainH 64935, three.updateMatrixWorld 449632
+  the first 40 frames after roll-out 3: gl.calls 370828, draws.total 41766, bytes.bufferData 83958, bytes.bufferSubData 130135864, world.terrainH 5383, three.updateMatrixWorld 448333
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+GATE ROUNDTRIP: FAIL (1)
+ROUNDTRIP FAIL  1064.3 s
+BATTERY: FAIL — never deliver red.

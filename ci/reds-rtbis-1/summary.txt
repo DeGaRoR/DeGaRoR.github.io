@@ -1,7 +1,10 @@
 reds-rtbis-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
 build: none (built files as committed)
-probe_9bc7a13a5.log: (no GATE line)  (running)
+bisect1.log: (no GATE line)  (running)
+probe_453f54181.log: (no GATE line)  (running)
+probe_9bc7a13a5.log: GATE ROUNDTRIP: FAIL (1)  (running)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
 probe_df5e50ba9.log: GATE ROUNDTRIP: FAIL (4)  (running)
      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
