@@ -855,3 +855,63 @@ Like a slider sub selection to help newbies."
   key to the part table and every quick figure to the form.
 - The plaque's "against the reference" section (app.js, REF_BLOCK.compare) is unchanged from ready-2.
 - tools/ref_wizard_rig.js walks it in a headed Chrome (desktop, `--mode phone`; `--base` takes the page before).
+
+## Garage gaps (the log; moved here from REF_MATCH.md section 7 on 24 Dec 2026, word for word)
+
+The rule for every card fitted on this table: every value is a garage row in the card; a shape the garage cannot make is a
+GARAGE GAP, logged below and then built as a row ABSENT at its default, on its own garage branch. The 3D-reference fitting
+tools that started this log (tools/ref_match/, REF_MATCH.md) were retired on 24 Dec 2026 (the user: "The method is now: do a
+new plane, then import blueprints, and that's it") and are in archive/2026-12-24-retired/; the log goes on here.
+
+### (REF_MATCH section 7) Garage gaps found (flag them; the garage gets the control)
+
+| gap | status |
+|---|---|
+| the round body's front had no bottom roundness of its own | added: `aeroRound` ("front roundness (bottom)") |
+| a gear leg could not root on the fuselage under a low plane | added: `s1Root` / `s2Root` ("legs root on") |
+| the cross axle had no bracing | added: `s1_linkAxleX` ("cross-bracing wires (X)") |
+| the boom's pinch could not differ in plan and in side view | added: `boomMidPinchW` ("pod pinch (plan)") |
+| the wing envelope: the upper LE held 0.20 m ahead of the datum, the second plane's size and placement bound | opened (the user, 27 Oct) |
+| selecting each wing on its own in the garage (the user, 27 Oct) | OPEN: a garage UI task |
+| no tip rounded on its trailing corner only (the DH.82's, the PT-17's): the tip types round the leading corner or both | OPEN: the closest taken by measurement |
+| a leg cannot root ahead of the body's face (the DH.82's front legs on the engine bearers) | OPEN |
+| the DH.82's split axle hinges on a bracket under the belly centreline: ours is the split axle with its shock strut, or one straight bar | OPEN: the closest taken |
+| an inverted in-line's induction is drawn on top of the crankcase only (the DH.82's bonnet has no room for it) | OPEN: an induction-side row on the engine page |
+| the cowl's front section has no waist of its own (the DH.82's tombstone face, widest at the thrust line) | OPEN: a nose-ring waist row |
+| the prop check's body test samples past the body's end ("through the body" on a deep bonnet) | OPEN: a check fix |
+| a truly elliptic planform (the Spitfire's): the tip types only rounded the last metre | added: `wgPlan` / `w2Plan` ("planform": elliptic) and `wgPlanAxis` (the straight chord line, 0.10-0.50 of the chord) - the chord c0 sqrt(1 - (z/s)^2), area, MAC and xAC integrated |
+| cooling radiators under the wing (the Spitfire's coolant and oil radiators) | added: the `radiators` part (`radMode` none / one / a pair, `radX` `radAt` `radLen` `radW` `radH` `radFlap` `radOilK`; section `radSkin`) |
+| the propeller held on the engine's face: no shaft extension (a long nose, an extension shaft) | added: `cw_noseOff` ("shaft length (prop off the engine)", 0-1.5 m) |
+| side ejector exhausts (the Merlin's) | added: exhaust style 4 "ejector stubs" (`eng_exStyle 4`, `eng_exPair` in pairs) |
+| the split flap on the design tile | added |
+| a liquid-cooled V-12's long stand-off from the firewall | `eng_mountGap` opened to 8 case radii |
+| retractable gear (the Spitfire's outward-retracting legs) | OPEN |
+| a wing-root fillet (the low wing's fairing into the body) | OPEN |
+| a sliding hood on rails (a canopy that slides aft) | OPEN: the cabin's skylight + bubble glass is the closest |
+| the supercharger casing and the long intake under the nose | OPEN |
+| a waist row along the body (the line where a fighter's sides turn under) | OPEN |
+| the induction's side (as for the DH.82, above) | OPEN |
+| a twin's datum: no nose engine, the propellers on the nacelles (the DC-3) | added: `"datum": "nose"` (stations aft of the fuselage's nose tip) and `"level": "body"` (heights above its deepest section's centre), both sides; `refmatch.py --dump-ref` (the match frame, every role and marker, for slicing by hand) |
+| a big wing's taper under 0.45 and a crank chord over 2.10 m (the DC-3's 4.63 m centre section, 0.30 taper) | added: the big envelope's `taper` 0.25-1 and `crankChord` to 5 m (spans past 18 m only); the editor's `wgCrankChord` to 5 m and `wgTipX` to 4 m |
+| holding the user's shape choices while a fitter places the rest | added: `fit_tail.js ... --hold k=v,...` |
+| a fin station: the hinge ahead of the tail post (the DC-3's rudder overhangs the cone 0.5 m, ours 1.9 m) | OPEN: reached by the Cub start's own rows this time |
+| a dorsal fillet that curves CONCAVE into the spine (the DC-3's): ours stands convex above it | OPEN: the dorsal left off, the LE run to the spine |
+| a nacelle role in the tool, and the nacelles / props' station (the DC-3's nacelle 2.98-6.88 m aft of the nose, ours 3.59-6.98) | OPEN: step 3 |
+| a strut boot where a gear leg passes the skin (the 172's nose strut enters the lower cowl: GATE CLIP declares it, `DECLARED` in tools/_clip_check.js, C172-CLIP 9 Nov) | OPEN: the honest visual fix |
+| a high wing sunk into its pod: the wing rides on the cabin roof, the Archaeopteryx's rod runs at the wing's mid-depth (section 12) | OPEN |
+| a glider's centreline gear: a nose wheel and a main wheel in tandem, a tail skid (the Archaeopteryx; the tricycle's mains follow the CG onto the rod) | OPEN |
+| a window with a kinked bottom edge (the Archaeopteryx's lower aft window, 12 Nov) | added: the free quad's fifth corner, `<row>Q5On` / `Q5Z` / `Q5Y` / `R5` |
+| a rudder carried down over the boom's height, a fin slid along the boom (the Archaeopteryx's) | added: `finRudBelow`, `finShiftZ` |
+| airbrake flaps: the Archaeopteryx's inner-span flaps double as airbrakes (deflecting far, drag over lift); the garage's flap types are all lift flaps | OPEN: plain flaps stand in (wgFlapType 1, the span the real one's) |
+| the flown tail envelope on a mid-size type: the PC-6's 5.13 m stab and 2.5 m fin fly clamped (hSpan 1.5-4.5, vHeight 0.6-2.2; the big envelope is for spans past 18 m) (DRAFTING_TABLE.md, 11 Nov) | CLOSED 12 Nov (PC6-TAIL): 1.5-6.0 / 0.6-3.0, the PC-6 flies its drawn tail |
+| the tail wheel's station held at the tail post (`s2Z` moves nothing; the PC-6's sits 0.21 m aft of ours) | OPEN |
+| the stab's station `stZ` stops at -0.6 cage units | OPEN: reached by the chord |
+| the engine auto-fit: a type's engine from its power, mass and kind (the PC-6's PT6A-27, 550 shp / 149 kg, is not in the catalogue) | the -27 itself CLOSED 12 Nov (pt6a27_hartzell3, catalogue 46); the auto-fit OPEN |
+| `topRound` 0 is the PITCHED roof mode, not a sharp corner: a square cabin wants 0.05 (DRAFTING_TABLE.md round 3) | OPEN: label it in the row |
+| a square cowl's split line opens to a dark wedge in its default mode (`cw_partLevel` 0: the width is in the section's parameter) | the answer exists: `cw_partLevel` 1; OPEN: make it the default for a boxy section |
+| the float rigging's FRONT STRUT station: it rises from the float's front deck fitting (the Wipline 2350 parts-manual stations); the PC-6 float sheet draws it ~0.9 m further forward and no row moved it (`fltFrontRing` 1 only stands it upright) | CLOSED 13 Nov: `fltRigFwd` (the fitting moved forward: the drawing, gear.floats.rigFwd and the flown truss together), and `fltLadder` (the step rails) |
+| the fin flag: no Brazil (or Bahamas) in AERO_FLAGS - the yellow PC-6 on Wiplines flies without its fin flag; a rhombus primitive draws Brazil | OPEN (13 Nov) |
+| THE CANTILEVER BOX IS NOT SIZED TO ITS ROOT MOMENT (the Electric trainer, 17 Nov): a cantilever wing's box caps are the wing material's fixed section, whatever the span and the weight (the braced biplane spar IS sized by its moment, `trussSparK`), so a long or heavy cantilever buckles in the sandbag test (target 5.7 g): the Electric trainer 3.5 g (glass) / 4.2 g (carbon), Stearman 4.0, motorglider 5.25, Tiger Moth 5.3 (and the strut twinBush 4.9). Fix: size the caps from the root moment, held at today's section where it passes | OPEN (fleet-wide: moves mass / CG / handling of the long cantilevers; its own branch) |
+| a continuous rpm limit below the rated (the Velis-type E-811: MTOP 2500 rpm 90 s, continuous 2300): `eng_rpmMax` is a 5-min MAXIMUM above the rated, so level speed runs 12 % over the manual's VH | OPEN |
+| a fuel tank OUTSIDE a pod: behind its aft face (the Lazair's jug strapped behind the seat back, in the open frame between the pod and the boom), on the tail rod, inside the aero aft fairing, inside the aero nose (the user 24 Nov: "the software prevents me from putting it there") | added (TANK-BAYS, 24 Nov): the energy page's bays `podAft` "Behind the pod (on its aft face)", `boom` "On the boom" (slung under a rod on two clamps; inside a lofted boom), `aeroAft` "Inside the aft fairing", `aeroNose` "Inside the aero nose" - each offered only where the drawing has the thing, the tank put by the first place that clears and weighed where it is drawn (GATE TANKBAYS) |
+| a clean plastic tank: the moulded finish wears a scanned grunge that no row takes off | added (TANK-BAYS): the finish "clean plastic (translucent)" (`cleanPoly`: natural HDPE, the tint row its colour, the fuel level showing through); the moulded one is kept as it was |

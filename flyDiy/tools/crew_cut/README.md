@@ -55,3 +55,26 @@ It writes:
 - **A reclined pilot billed 0.1 m too far forward.** The join's station was 0.20 m ahead of the seat back for every
   seat. The drawn body bears that out upright (0.19 m), but measures 0.127 m in a 42° seat and 0.088 m in a 50° seat.
   The fix is `seatsAt[].cgFwd` (SEAT-CG), blended in between 28° and 42° of back.
+
+## How a fitting session used it (moved here from REF_MATCH.md section 13 on 24 Dec 2026, word for word)
+
+crew_cut checks the cockpit of ANY card through the load chain; it stays when the 3D-reference fitting tools were retired
+(archive/2026-12-24-retired/). GATE CREWSKIN holds its poke rule in node.
+
+### The cockpit, checked with the pilot in it (16 Nov 2026, the LS4)
+
+Once the hull fits, seat the pilot and check the cockpit with `tools/crew_cut/` (its README has the details). Run
+`tools/crew_cut/check.sh <build> <out-dir> <name> ['<rows JSON>']`. It draws the load chain's own scene, pilot
+included, as a cut with the near half of the hull removed. It lists what pokes through the skin and where the pilot's
+body clashes with the dash and panel, and it gives the head height and the reach misses. Iterate on the seat, pedal,
+stick and dash rows through the JSON argument, then write the winning rows to the card and its builds.
+
+For a sailplane, judge against a cockpit photo:
+- the head sits at the back of the canopy;
+- the instrument pod reaches back over the knees (`dashBack`, now up to 1.00);
+- the legs are extended to the pedals;
+- the stick is between the knees, its pivot inside the belly;
+- the airbrake handle is in the left hand.
+
+`tools/crew_cut/bodycg.js` measures where the drawn pilot's mass sits. The join's seat station (`seatsAt[].cgFwd`,
+SEAT-CG) was fitted to it.
