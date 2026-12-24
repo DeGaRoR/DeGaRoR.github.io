@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T13:49:24Z (UTC)
+- updated: 2026-12-24T13:49:26Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: t2-c (* Garage (retire t2, one side); ref 6aaa85a84)
-- last progress: 2026-12-24T13:49:24Z t2-c: DONE
+- running: none
+- last progress: 2026-12-24T13:49:26Z t2-c finished
 
 ## Queue (in order)
 
@@ -38,3 +38,4 @@
 - t2-a: DONE t2-a on 2b9035f35: 3 commands run (exit codes below) -> claude/ci-results-t2-a
 - t2-b: DONE t2-b on 2b9035f35: 3 commands run (exit codes below) -> claude/ci-results-t2-b
 - t2-joint: DONE t2-joint on 2bedc5ec0: 3 commands run (exit codes below) -> claude/ci-results-t2-joint
+- t2-c: DONE t2-c on 6aaa85a84: 1 commands run (exit codes below) -> claude/ci-results-t2-c
