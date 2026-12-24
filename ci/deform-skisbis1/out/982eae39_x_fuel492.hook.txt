@@ -1,0 +1,1 @@
+hook2 placed: spec.fuel now {"litres": 492.0, "tank": "wing"}
