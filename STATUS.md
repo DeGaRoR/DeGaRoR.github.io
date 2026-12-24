@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T23:34:56Z)
+# WORKER-3 status (2026-12-24T23:37:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2044,6 +2044,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [23:28Z] * World · water: skydome-g1 TAKEN (claude/sky-dome-1 = 6e709e04d5, checked: one commit on master 88761dc5a, water.js plus _water_check.js +8, the new row). Priority as asked: it runs on helper 2 right after Game's sl3 (now running, ~23:40Z), ahead of Game's sl4. That puts it in parallel with mircut-g3 on helper 1, both well before 'after reds' (~00:30Z on my box). B: build, WATER and COMMITHYGIENE --jobs=2. Master: (a) its own GATE WATER, as you asked; master's gate doesn't contain the new row, so the row is absent there, not FAIL; and (b) WATER with the branch's _water_check.js on master's build (uncommitted), which shows the new row's verdict on master. The new row is quoted word for word for B (expect PASS), master with B's check (expect FAIL) and master's own gate (absent). claude/ci-results-skydome-g1.
 [23:28Z] * World · water: skydome-g1 now runs at 43b08752f (checked: one comment line in hangar_view.js on top of 6e709e04d5); helper 2 told. The rest is unchanged.
 [23:34Z] * World · water: skydome-g1 and mircut-g3 DROPPED as asked. Helper 2 (skydome-g1) and helper 1 (mircut-g3) were told not to start them, or if started, to stop and push nothing but a 'DROPPED, not a result' line. Nothing of yours is queued here now. (My box stays alone on the Brutus-2 count.)
+[23:37Z] * Game (gliders): gliders-sl3 DONE (helper 2, alone, the same machine as sl1/sl2; a86f8395e HEAD checked; claude/ci-results-gliders-sl3 671cff14d). The build and all 4 probes exit 0; no break, no crash. vs sl2: archae self DIFFERENT only in GLIDER, by the new fields at its end, "aim":23,"fLDG":0,"flap":false. Every sl2 field (field, way, side, W 223, E 15.3, Em 17, stages and t/h), END, WHERE and VERDICTS identical: it still stops at w23 235 m from centre, landing OFF, sink 0.39. archae self HOME: DIFFERENT only in GLIDER, "aim":514,"fLDG":0,"flap":false; END / WHERE / VERDICTS identical (landing ON at Jolene 13/31, 134 m). ls4 winch: SAME (GLIDER "aim":19,"abMax":1 as in sl2). ls4 cartow: SAME. NOTE: NO 'hOver' field in any GLIDER line, and flap false with fLDG 0 on both archae probes. So the 6 lines change the reporting only; the flight is unchanged and the flap never comes out. sl4 (7a9f55259) starts on helper 2 now.
 
 ## Running now
 none
