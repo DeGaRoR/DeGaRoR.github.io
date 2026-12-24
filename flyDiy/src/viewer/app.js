@@ -17820,9 +17820,30 @@
     B.xrayRun = true;
     lateBgPh('xray');
     Promise.resolve().then(() => compileXrayVariants())
-      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow, true); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
+      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash-wait'); return lateBgWorldAtRest().then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow, true); }); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
       .then(() => { B.ms = Math.round(performance.now() - B.startedAt); B.scuffLinks = progs() - n0 - B.xrayLinks; lateBgPh('done'); B.done = true; B.running = false; },
             e => { B.xrayRun = false; B.running = false; B.err = String(e && e.message); console.warn('late links (background):', e && e.message); });
+  }
+  // (step 3b, A0 + Perf Lead 24 Dec): THE CRASH STEP WAITS FOR THE WORLD. The garage-first world landing between the crash's
+  // sliced compile and its warm draw re-keyed the 23 programs (the world's lights and fog) and the warm draw linked them again
+  // in the frame - 46 links, tasks of 7.1 and 10.8 s on the 3080. The crash is drawn in the world: compiled once it is there
+  // (done, held, not armed or not in the garage), after a quiet second; 120 s at most
+  function lateBgWorldAtRest() {
+    const B = LAB.bg, t0 = performance.now();
+    return new Promise(res => {
+      const G = LAB.gfS;
+      const settled = () => !inGarage || !LAB.gf || !G || G.done || G.held || (!G.armed && !G.running);
+      let at = 0;
+      const poll = () => {
+        const now = performance.now();
+        if (now - t0 > 120000) { B.crashWaitMs = Math.round(now - t0); B.crashWaitCap = true; res(); return; }
+        if (!settled()) { at = 0; setTimeout(poll, 250); return; }
+        if (!at) at = now;
+        if (now - at < 1000) { setTimeout(poll, 250); return; }
+        B.crashWaitMs = Math.round(now - t0); res();
+      };
+      poll();
+    });
   }
   function lateBgScuff() {
     const B = LAB.bg, at = model && model.scuff;
@@ -25219,6 +25240,22 @@
   // decoded and the environment baked off it, the skin's sheets on, the crew
   // seated and textured. In GATE UISMOKE's vm the same list runs
   // synchronously (its setTimeout fires at once).
+  // SLICED LATE LINKS 3a (A0 + Perf Lead 24 Dec; ?proplinks=1, off by default): A PROP THAT LANDS LATE LINKS BEFORE IT IS
+  // DRAWN. props.js hands a late group here before its books: three's compileAsync (the links off the main thread, polled
+  // through KHR_parallel_shader_compile), its meshes hidden till then; the screen waits on 'props' as before. Without the
+  // extension (node, old drivers) nothing changes. 10 s at most
+  if (LABQ('proplinks=1') && typeof window !== 'undefined') {
+    const PL = LAB.propLinks = { n: 0, ms: 0, worst: 0, timedOut: 0 };
+    window.FLYDIY_PROP_LINK = g => {
+      const ext = renderer && renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
+      if (!ext || typeof renderer.compileAsync !== 'function' || !camera || !scene) return null;
+      const t0 = performance.now();
+      let cap; const capP = new Promise(res => { cap = setTimeout(() => { PL.timedOut++; res(); }, 10000); });
+      return Promise.race([Promise.resolve().then(() => renderer.compileAsync(g, camera, scene)), capP])
+        .then(() => { clearTimeout(cap); const ms = performance.now() - t0; PL.n++; PL.ms += Math.round(ms); if (ms > PL.worst) PL.worst = Math.round(ms); },
+              e => { clearTimeout(cap); console.warn('prop links:', e && e.message); });
+    };
+  }
   const bootSteps = [];
   // PERF-LEAD LAB (?boot=garagefirst): the boot runs NONE of the world's steps (the list below, as the phone's garage boot
   // leaves them out); they run behind the garage once its screen is gone (gfArm, at the boot's done)
