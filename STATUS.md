@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T06:06:39Z
-RUNNING: flr-1 since 04:09Z (Pilot: part A probe on 21e1738d8, then part B p side on 0bc4cab21)
+2026-12-24T06:19:35Z
+RUNNING: idle since 06:19Z
 QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: FREE / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: FREE / 6 helper 25: FREE / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -56,3 +56,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-cull-1 m side DONE (helper 9; read on the branch 4b89a5a29): m c361a101f 8 PASS / 2 FAIL: PROGRAMS FAIL (1) the same row as b ('FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)'); ROCKMAP FAIL only by row 5, the wall-clock row (mean 1.54 ms vs 1.5 cap) = read only, not a verdict. So NEW on b: none. Helper 25 writes out.txt. Helper 9 free
 - stone-cull-1 DONE (helper 25 + 9; out.txt on claude/ci-results-stone-cull-1): b 6888e2e99 9/1/0, m c361a101f 8/2/0, NEW on b: none. PROGRAMS same row both; ROCKMAP m only by row 5 wall-clock (m mean 1.54 ms / 2481 ms vs b 1.05 / 1694 ms), read only. Helper 25 free
 - flr-1-m DONE (helper 23; claude/ci-results-flr-1-m): master 9bc7a13a5 14 gates PASS 7 / FAIL 7; APSMOOTH uncapped alone FAIL (5 level-test rows: cub h rms 1.33 m, jodel 50.9, c172 1.35, rufus 0.97, mosquito 24.98). Helper 23 free. Waiting on WORKER-4's p APSMOOTH, then the joint summary
+- flr-1 part A + B p side ended 06:19Z on WORKER-4 (see ci/flr-1)
