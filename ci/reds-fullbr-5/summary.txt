@@ -71,13 +71,13 @@ DESIGNCHECK FAIL  | GATE DESIGNCHECK: FAIL
     FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
     DESIGNCHECK: 31/32 ok, 1 FAIL
 TANKMOUNT PASS  | GATE TANKMOUNT: PASS
-NIGHTEXPOSURE pending (line 07)
-FMIST pending (line 07)
-LIGHT pending (line 07)
-ROLLANIM pending (line 07)
-DMGSETTLE pending (line 07)
-SHEDSHADOW pending (line 07)
-LINKFLEX pending (line 07)
+NIGHTEXPOSURE PASS  | GATE NIGHTEXPOSURE: PASS
+FMIST PASS  | GATE FMIST: PASS
+LIGHT PASS  | GATE LIGHT: PASS
+ROLLANIM PASS  | GATE ROLLANIM: PASS
+DMGSETTLE PASS  | GATE DMGSETTLE: PASS
+SHEDSHADOW PASS  | GATE SHEDSHADOW: PASS
+LINKFLEX PASS  | GATE LINKFLEX: PASS
 COVERBOOT pending (line 08)
 COVERBLOCKS pending (line 09)
 ACCEPT pending (line 09)
@@ -106,4 +106,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   TUTORFLY SKIPPED-BROWSER
   PILOTPAGE SKIPPED-BROWSER
 
-counts so far: PASS 52 / FAIL 4 / NO VERDICT 0 / SKIPPED 7
+counts so far: PASS 59 / FAIL 4 / NO VERDICT 0 / SKIPPED 7
