@@ -1,0 +1,6 @@
+ref: floatcpu-1
+sha: 1e82c89b75643bdf177ea0f6c771b0cc7cfbfebb
+cmd: build + A1 water_still, A2 water_taxi, A3 land_air (see summary.txt)
+start: 2026-12-24T22:00:32Z
+end: 2026-12-24T22:40:45Z
+node: v22.24.0
