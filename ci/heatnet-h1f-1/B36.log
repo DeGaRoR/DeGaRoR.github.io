@@ -1,1 +1,16 @@
 ### B36 2026-12-24T07:53:12Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,WETFX-PAGE,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP
+[run_gates] 0/16 jobs done · running COVERBOOT 30 s
+[run_gates] 0/16 jobs done · running COVERBOOT 60 s
+[run_gates] 0/16 jobs done · running COVERBOOT 90 s
+[run_gates] 0/16 jobs done · running COVERBOOT 120 s
+[run_gates] 0/16 jobs done · running COVERBOOT 150 s
+[run_gates] 0/16 jobs done · running COVERBOOT 180 s
+[run_gates] 0/16 jobs done · running COVERBOOT 210 s
+[run_gates] 0/16 jobs done · running COVERBOOT 240 s
+[run_gates] 0/16 jobs done · running COVERBOOT 270 s
+[run_gates] 0/16 jobs done · running COVERBOOT 300 s
+[run_gates] 1/16 jobs done · running ROCKMAP 24 s
+[run_gates] 1/16 jobs done · running ROCKMAP 54 s
+[run_gates] 1/16 jobs done · running ROCKMAP 84 s
+[run_gates] 1/16 jobs done · running ROCKMAP 114 s
+[run_gates] 1/16 jobs done · running ROCKMAP 144 s
