@@ -958,6 +958,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:34 zones-fix-3 STEP 1 done: every cook exit 0, splice check 'the shipped files are the part, byte for byte'; cook commit 66a33f74e (3 files: city_packs.json, premises_packs.json, fleet_spots_pack.js; 5+/5-), COMMITHYGIENE PASS, fast-forward pushed to world/zones-fix (parent 7b41bee1c; verified). STEP 2: local merge of the probe exit 0, build 0, 12 gates running
 - 13:44 check: zones-fix-3 gates 3 of 18 (TUTORFLY 23 min); the task's cap is ~15:08, so I'm watching for a continuation. HELPER-A floatkit-r6 B; HELPER-D skihold-1 q. No OOM since 08:03
 - 14:02 b2reds-1 (* Pilot, A0's Brutus-2 ready proof: BASE brutus-1 3456d75df vs R ffb0187de = + TAXICLEAR re-pin + W4 park fix; 11 gates + PILOTMATRIX each, final_probe jodel:w4 on R) given to HELPER-D after skihold-1 q (my box: zones-fix-3; HELPER-A: floatkit-r6); out claude/ci-results-b2reds-1
+- 14:02 HELPER-D: skihold-1 q SKISARDENT done, direct legs 4 of 8; q DONE ~14:50, then b2reds-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
