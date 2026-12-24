@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T02:16:53Z (UTC)
+- updated: 2026-12-24T02:22:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-ws582-4 (from * A0 REDS; 4262ee989 run6.sh, 28 _arch_check runs)
-- last progress: 02:16Z 25/28 done; last: p38 game:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop insi
+- last progress: 02:22Z 29/28 done; last: END 0
 - queue: empty
 
 ## Finished jobs
