@@ -1,9 +1,10 @@
-RUNNING (partial) skichain-1 (* Pilot, A0's ski chain step 2; z added by Pilot's amendment) on WORKER-4
+DONE skichain-1 (* Pilot, A0's ski chain step 2; z added by Pilot's amendment) on WORKER-4
 x = c5b57a2cd405c8ce707d6bdbbafb11a3671c183d (claude/pilot-probe-skichain: Deform ski-slope fix 6292b0b9f + skiroll probe + ALTI-UPRUN 1-4 + SOFT-BACK; packed mu 0.04)
 y = 5d749c686b1878c92280d4a89fbc7ed9cb7933dd (claude/pilot-probe-skichain-mu10: x + Deform packed mu 0.10)
 z = 2e829027c8ae1bfdfd7e059f017ef4cd87a6942d (claude/pilot-probe-skichain2: x + SKI-HOLD + SOFT-BACK 2-5; mu 0.04)
 Per ref: a fresh detached worktree, HEAD checked, node tools/build.js (uncommitted), then from flyDiy/: node tools/_skiroll_probe.js --back --to --parked; node tools/run_gates.js --no-build --jobs=1 --verbose --only=SKISARDENT; node tools/_skis_ardent.js --trace <ref>_tr  (traces: <ref>_tr.<case>.<leg>.tsv)
 NOTE: on x and y the _skis_ardent.js --trace run was cut at 3600 s by WORKER-4's own timeout wrapper (exit 124; not part of the command). Its 8 legs run one after another (~4400 s). The legs it had not printed were rerun alone, uncapped, on a freshly built tree of the same ref: x skis_powder; y skis_packed + skis_powder (both in y_direct_skis_powder.log). z ran with no limit. Each leg below names its source.
+NOTE 2: z's _skis_ardent.js --trace (pid 31137) was PAUSED with SIGSTOP, never killed, three times so that urgent jobs ran alone on the machine: 15:16-15:34Z (ring-ab-1), 16:13-16:28Z (fc-prof-1) and 16:29-17:01Z (gliders-weak-a/-b, gliders-ul1, pp-gates-1). It resumed each time where it stopped. This affects only its wall time; its exit is 0 and all 8 legs printed.
 Exits, from meta.txt:
   x build exit 0
   x roll exit 0 end 2026-12-24T10:26:23Z
@@ -21,6 +22,8 @@ Exits, from meta.txt:
   z build exit 0
   z roll exit 0 end 2026-12-24T14:33:23Z
   z SKISARDENT exit 1 end 2026-12-24T14:51:54Z
+  z direct exit 0 end 2026-12-24T17:19:01Z
+  kernel kills during the reruns and z: 0
 
 ===== SKISARDENT rows, word for word: x | y | z =====
 -- x --
@@ -64,7 +67,13 @@ GATE SKISARDENT: FAIL (2)
       says: 1017.0 slip: high on energy on the short final (+14.0 m at idle) — slipping it down
       says: 1118.4 slope: rolling up a 11.5 % grade - power on to the top, 95 m
       says: 1132.9 slope-top: at the top of the strip
-  z: (no ARDENT line yet)
+  z [main run]: phase STOPPED | t 1135.9 | landing {"run": 54, "sink": -1.6, "V": 23.8, "offCentre": 0.1, "pastAim": 16, "k": 1, "three": true, "onStrip": true, "tdIn": 28, "stopLeft": 128} | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      says: 54.3 pivot: a turn of 35 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 567.0 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 624.3 strip-short: 210 m of strip for a 226 m landing run — landing short-field, no margin
+      says: 1017.0 slip: high on energy on the short final (+14.0 m at idle) — slipping it down
+      says: 1118.4 slope: rolling up a 11.5 % grade - power on to the top, 95 m
+      says: 1132.9 slope-top: at the top of the strip
 --- wheels_gravel / to ---
   x [main run]: phase ROLLOUT | t 59.6 | landing null | damage {"yields": 1128, "breaks": 10, "over": true, "reason": "the airframe crushed (4.4 kJ of plastic work)"}
       says: 1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
@@ -80,7 +89,13 @@ GATE SKISARDENT: FAIL (2)
       says: 58.2 glider-divert: landing at Barely A Strip instead of Jolene AFB 13/31
       says: 58.2 out-of-energy: the engine seized at t=58 s, 5 m up — an emergency: gliding to Barely A Strip, 1388 m away - a glider's circuit, right-h
       says: 58.3 wings-level: the rudder eased off: the aileron on its stop against 9 deg of bank (-2 deg of sideslip)
-  z: (no ARDENT line yet)
+  z [main run]: phase ROLLOUT | t 59.6 | landing null | damage {"yields": 1128, "breaks": 10, "over": true, "reason": "the airframe crushed (4.4 kJ of plastic work)"}
+      says: 1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 45.9 committed-takeoff: past the point of stopping at V=10.3 with 147 m left — Vr in 104 m, continuing
+      says: 58.2 strip-short: 216.6 m of strip for a 226 m landing run — landing short-field, no margin
+      says: 58.2 glider-divert: landing at Barely A Strip instead of Jolene AFB 13/31
+      says: 58.2 out-of-energy: the engine seized at t=58 s, 5 m up — an emergency: gliding to Barely A Strip, 1388 m away - a glider's circuit, right-h
+      says: 58.3 wings-level: the rudder eased off: the aileron on its stop against 9 deg of bank (-2 deg of sideslip)
 --- wheels_powder / land ---
   x [main run]: phase STOPPED | t 1135.9 | landing {"run": 54, "sink": -1.6, "V": 23.8, "offCentre": 0.1, "pastAim": 16, "k": 1, "three": true, "onStrip": true, "tdIn": 28, "stopLeft": 128} | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
       says: 54.3 pivot: a turn of 35 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
@@ -96,7 +111,13 @@ GATE SKISARDENT: FAIL (2)
       says: 1017.0 slip: high on energy on the short final (+14.0 m at idle) — slipping it down
       says: 1118.4 slope: rolling up a 11.5 % grade - power on to the top, 95 m
       says: 1132.9 slope-top: at the top of the strip
-  z: (no ARDENT line yet)
+  z [main run]: phase STOPPED | t 1135.9 | landing {"run": 54, "sink": -1.6, "V": 23.8, "offCentre": 0.1, "pastAim": 16, "k": 1, "three": true, "onStrip": true, "tdIn": 28, "stopLeft": 128} | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      says: 54.3 pivot: a turn of 35 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 567.0 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 624.3 strip-short: 210 m of strip for a 226 m landing run — landing short-field, no margin
+      says: 1017.0 slip: high on energy on the short final (+14.0 m at idle) — slipping it down
+      says: 1118.4 slope: rolling up a 11.5 % grade - power on to the top, 95 m
+      says: 1132.9 slope-top: at the top of the strip
 --- wheels_powder / to ---
   x [main run]: phase CLIMB | t 57.5 | landing null | damage {"yields": 196, "breaks": 6, "over": true, "reason": "the airframe crushed (5.1 kJ of plastic work)"}
       says: 1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
@@ -104,7 +125,9 @@ GATE SKISARDENT: FAIL (2)
   y [main run]: phase CLIMB | t 57.5 | landing null | damage {"yields": 196, "breaks": 6, "over": true, "reason": "the airframe crushed (5.1 kJ of plastic work)"}
       says: 1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
       says: 43.9 committed-takeoff: past the point of stopping at V=10.2 with 145 m left — Vr in 104 m, continuing
-  z: (no ARDENT line yet)
+  z [main run]: phase CLIMB | t 57.5 | landing null | damage {"yields": 196, "breaks": 6, "over": true, "reason": "the airframe crushed (5.1 kJ of plastic work)"}
+      says: 1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 43.9 committed-takeoff: past the point of stopping at V=10.2 with 145 m left — Vr in 104 m, continuing
 --- skis_packed / land ---
   x [main run]: phase ROLLOUT | t 1057.3 | landing null | damage {"yields": 7642, "breaks": 16, "over": true, "reason": "broke up: the fuselage parted (TPB off the core)"}
       says: 54.0 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
@@ -116,13 +139,18 @@ GATE SKISARDENT: FAIL (2)
       says: 487.6 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
       says: 540.3 strip-short: 210 m of strip for a 195 m landing run — landing short-field, no margin
       says: 933.6 slip: high on energy on the short final (+12.5 m at idle) — slipping it down
-  z: (no ARDENT line yet)
+  z [main run]: phase ROLLOUT | t 1057.3 | landing null | damage {"yields": 7642, "breaks": 16, "over": true, "reason": "broke up: the fuselage parted (TPB off the core)"}
+      says: 54.0 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 487.6 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 540.3 strip-short: 210 m of strip for a 195 m landing run — landing short-field, no margin
+      says: 933.6 slip: high on energy on the short final (+12.5 m at idle) — slipping it down
 --- skis_packed / to ---
   x [main run]: phase LINEUP | t 82.1 | landing null | damage {"yields": 8893, "breaks": 33, "over": true, "reason": "broke up: the fuselage parted (TPB off the core)"}
       says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
   y [rerun alone, uncapped]: phase LINEUP | t 150 | landing null | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
       says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
-  z: (no ARDENT line yet)
+  z [main run]: phase STOP | t 93.9 | landing null | damage {"yields": 1741, "breaks": 18, "over": true, "reason": "broke up: the fuselage parted (TPB off the core)"}
+      says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
 --- skis_powder / land ---
   x [rerun alone, uncapped]: phase STOPPED | t 1046.8 | landing {"run": 104, "sink": -1.33, "V": 22, "offCentre": 0, "pastAim": 14, "k": 1, "three": true, "onStrip": true, "tdIn": 27, "stopLeft": 79} | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
       says: 54.0 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
@@ -138,7 +166,13 @@ GATE SKISARDENT: FAIL (2)
       says: 933.6 slip: high on energy on the short final (+12.5 m at idle) — slipping it down
       says: 1035.3 slope: rolling up a 7.6 % grade - power on to the top, 45 m
       says: 1043.8 slope-top: at the top of the strip
-  z: (no ARDENT line yet)
+  z [main run]: phase STOPPED | t 1046.8 | landing {"run": 104, "sink": -1.33, "V": 22, "offCentre": 0, "pastAim": 14, "k": 1, "three": true, "onStrip": true, "tdIn": 27, "stopLeft": 79} | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      says: 54.0 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 487.6 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 540.3 strip-short: 210 m of strip for a 195 m landing run — landing short-field, no margin
+      says: 933.6 slip: high on energy on the short final (+12.5 m at idle) — slipping it down
+      says: 1035.3 slope: rolling up a 7.6 % grade - power on to the top, 45 m
+      says: 1043.8 slope-top: at the top of the strip
 --- skis_powder / to ---
   x [rerun alone, uncapped]: phase CLIMB | t 69 | landing null | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
       says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
@@ -146,7 +180,9 @@ GATE SKISARDENT: FAIL (2)
   y [rerun alone, uncapped]: phase CLIMB | t 69 | landing null | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
       says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
       says: 55.9 committed-takeoff: past the point of stopping at V=11.0 with 160 m left — Vr in 56 m, continuing
-  z: (no ARDENT line yet)
+  z [main run]: phase CLIMB | t 69 | landing null | damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 55.8 committed-takeoff: past the point of stopping at V=10.9 with 159 m left — Vr in 60 m, continuing
 
 ===== x: the three tables at the end of x_roll.log (landing, take-off, parked), word for word =====
 | case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
@@ -289,3 +325,4 @@ GATE SKISARDENT: FAIL (2)
 | pc6_packed_down8_parked | -0.08 | 0.03 | 0 |
 | pc6_powder_down8_parked | -0.08 | 0.05 | 0 |
 
+skichain-1 DONE: x, y and z complete

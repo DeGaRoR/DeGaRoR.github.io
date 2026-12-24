@@ -38,3 +38,4 @@ z SKISARDENT exit 1 end 2026-12-24T14:51:54Z
 z direct exit 0 end 2026-12-24T17:19:01Z
 z tracked changes (the build, never committed): 7
 kernel kills during the reruns and z: 0
+z trace paused by SIGSTOP 15:16-15:34Z, 16:13-16:28Z, 16:29-17:01Z for urgent solo jobs; resumed each time
