@@ -1,0 +1,9 @@
+pl-ra-2 addendum: the passing runs of the main job print no 'bytes / frame' value (a passing gate shows its last 3 lines), so ROLLANIM was re-run 3 times with --verbose on the same tree dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568, alone on the box:
+  cd flyDiy && node tools/build.js && for i in 1 2 3; do node tools/run_gates.js --no-build --only=ROLLANIM --jobs=1 --verbose; done
+
+run 1: GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+run 1: GATE ROLLANIM: PASS
+run 2: GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+run 2: GATE ROLLANIM: PASS
+run 3: GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+run 3: GATE ROLLANIM: PASS
