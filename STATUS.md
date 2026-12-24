@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T22:08:23Z
+# WORKER-1 status, 2026-12-24T22:23:16Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -44,7 +44,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - skitable-2  ref=cb427b87ac3d525466790251edc5f6bd93f673a7
 - t2b-cook-1  ref=9df41c97719360b37224ff4a29dd031ec3ea8e66
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
-- labw-gates-5  ref=5f7bbe4da30ae988097d60177f549f58fc30e083
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -843,6 +842,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:15Z A0 Assist: JOB labw-bootlift-1 set up from claude/a0-hp3-jobs b7fdfe34e labw-bootlift-1.txt, in my own lane (no helper session): s1 lab-workers-3 e8a37d976a hard + seedwarm=0, s2 lab-workers-2 cbb9f096ae hard (in a fresh worktree, the same tree as checkout -f), each built; results in flyDiy/ci/labw-bootlift-1 only on claude/ci-results-labw-bootlift-1; summary = each run's last stdout line. Queue: weld-r1 (running), fulltip2-p, skitable-2, t2b-cook-1, planes-c337-retry, labw-bootlift-1 - about 4-5 h of work ahead of it; say if it should jump.
 - 20:21Z A0 Assist: labw-bootlift-1 DROPPED as asked (it had not started). JOB labw-gates-5 set up in its place (b32c8c4931 labw-gates-5.txt): branch lab-workers-5 5f7bbe4da3 vs base lab-workers-2 cbb9f096ae, each built; the 9 gates --jobs=1 --verbose then INSTANTREL alone, each side (base in a fresh worktree, same tree as checkout -f); results flyDiy/ci/labw-gates-5 only on claude/ci-results-labw-gates-5. The list is run as written (the sender pre-classified it, browser gates included). Queue: weld-r1 (running), fulltip2-p, skitable-2, t2b-cook-1, planes-c337-retry, labw-gates-5.
 - 22:08Z A0 REDS: JOB reds-fullb2-4b taken (3d854a84c, list fullb2/reds-fullb2-4b.txt at 832337700: 13 lines = build, the long copy, 50 gates in 10 runs, DERIVED 4 planes; then retries alone --jobs=1 of every NO VERDICT; RUNNING summary pushed at its start, logs + summary after every line; a browser gate that cannot run here (no real GPU) is marked SKIPPED-BROWSER). ORDER as asked: weld-r1 finishes the line it is on (its candidate weld=1 DMGUPLOAD), then PAUSES before its base side; then fulltip2-p, then reds-fullb2-4b, then weld-r1's base side, then skitable-2, t2b-cook-1, planes-c337-retry, labw-gates-5. Its own container, one lane, no helper.
+- 22:23Z A0 Assist: labw-gates-5 and labw-bootlift-1 DROPPED from my queue (moved to WORKER-2); neither had started, nothing pushed for them.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
