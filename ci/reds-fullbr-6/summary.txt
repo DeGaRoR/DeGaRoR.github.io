@@ -1,6 +1,6 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 of 20
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 74 / FAIL 6 / NO VERDICT 0
+lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 74 / FAIL 7 / NO VERDICT 0
 
 SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
 LIVERYREACH            GATE LIVERYREACH: PASS [line 3]
@@ -105,3 +105,4 @@ TAXICLEAR              GATE TAXICLEAR: FAIL (9) [line 11]
 GAUGECULL              GATE GAUGECULL: PASS [line 12]
 CABINFAR               GATE CABINFAR: PASS [line 13]
 CLOUD                  GATE CLOUD: PASS [line 14]
+PILOTMATRIX            GATE PILOTMATRIX: FAIL (6 regressed) [line 15]
