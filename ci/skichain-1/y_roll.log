@@ -1,0 +1,83 @@
+SKIROLL {"case":"cub_packed","grade":0,"surf":"packed","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":120.1,"t":14.6,"aMean":1.395,"muEff":0.142,"bands":[{"from":18.3,"to":14.6,"a":1.649},{"from":14.6,"to":9.2,"a":1.425},{"from":9.2,"to":3.7,"a":1.092}],"sheetLDGrun":134,"muTable":[0.1,0.2],"maxSinkCm":0.4,"capsized":false,"maxPitchDeg":10.6}
+SKIROLL {"case":"cub_packed_back","grade":0,"surf":"packed","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":112.2,"t":14,"aMean":1.494,"muEff":0.152,"bands":[{"from":18.3,"to":14.6,"a":1.949},{"from":14.6,"to":9.2,"a":1.492},{"from":9.2,"to":3.7,"a":1.099}],"sheetLDGrun":134,"muTable":[0.1,0.2],"maxSinkCm":0.4,"capsized":false,"maxPitchDeg":10.8}
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":52.2,"t":3.8,"aMean":3.209,"muEff":0.327,"bands":[{"from":18.3,"to":14.6,"a":2.098},{"from":14.6,"to":9.2,"a":3.408}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.1}
+SKIROLL {"case":"cub_powder_back","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":89,"t":9.8,"aMean":1.883,"muEff":0.192,"bands":[{"from":18.3,"to":14.6,"a":2.158},{"from":14.6,"to":9.2,"a":1.761},{"from":9.2,"to":3.7,"a":1.673}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":12.9,"capsized":false,"maxPitchDeg":11.3}
+SKIROLL {"case":"pc6_packed","grade":0,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":222.9,"t":21,"aMean":1.126,"muEff":0.115,"bands":[{"from":22.4,"to":17.9,"a":1.281},{"from":17.9,"to":11.2,"a":1.113},{"from":11.2,"to":4.5,"a":0.964}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":5.4}
+SKIROLL {"case":"pc6_packed_back","grade":0,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":207.6,"t":20.1,"aMean":1.209,"muEff":0.123,"bands":[{"from":22.4,"to":17.9,"a":1.459},{"from":17.9,"to":11.2,"a":1.183},{"from":11.2,"to":4.5,"a":0.983}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":5.5}
+SKIROLL {"case":"pc6_powder","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":173.7,"t":14.8,"aMean":1.446,"muEff":0.147,"bands":[{"from":22.4,"to":17.9,"a":1.466},{"from":17.9,"to":11.2,"a":1.381},{"from":11.2,"to":4.5,"a":1.486}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"pc6_powder_back","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":157.1,"t":13.8,"aMean":1.598,"muEff":0.163,"bands":[{"from":22.4,"to":17.9,"a":1.726},{"from":17.9,"to":11.2,"a":1.509},{"from":11.2,"to":4.5,"a":1.524}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"pc6_wet","grade":0,"surf":"wet","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":193.8,"t":16.9,"aMean":1.296,"muEff":0.132,"bands":[{"from":22.4,"to":17.9,"a":1.355},{"from":17.9,"to":11.2,"a":1.222},{"from":11.2,"to":4.5,"a":1.32}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":9,"capsized":false,"maxPitchDeg":5.9}
+SKIROLL {"case":"pc6_wet_back","grade":0,"surf":"wet","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":173.5,"t":15.6,"aMean":1.447,"muEff":0.148,"bands":[{"from":22.4,"to":17.9,"a":1.606},{"from":17.9,"to":11.2,"a":1.357},{"from":11.2,"to":4.5,"a":1.369}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":9,"capsized":false,"maxPitchDeg":5.9}
+SKIROLL {"case":"pc6_grass_wheels","grade":0,"surf":"grass","ski":0,"mass":1460,"Vs0":19.48,"V0":22.41,"run":80.5,"t":6.3,"aMean":3.12,"muEff":0.318,"bands":[{"from":22.4,"to":17.9,"a":2.542},{"from":17.9,"to":11.2,"a":3.332},{"from":11.2,"to":4.5,"a":4.226}],"sheetLDGrun":195,"muTable":null,"maxSinkCm":0,"capsized":false,"maxPitchDeg":4.9}
+SKIROLL {"case":"pc6_packed_up8","grade":0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":128.5,"t":11.9,"aMean":1.954,"muEff":0.199,"bands":[{"from":22.4,"to":17.9,"a":2.188},{"from":17.9,"to":11.2,"a":1.892},{"from":11.2,"to":4.5,"a":1.739}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":10.3}
+SKIROLL {"case":"pc6_packed_up8_back","grade":0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":122.8,"t":11.6,"aMean":2.044,"muEff":0.208,"bands":[{"from":22.4,"to":17.9,"a":2.414},{"from":17.9,"to":11.2,"a":1.946},{"from":11.2,"to":4.5,"a":1.756}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":12.1}
+SKIROLL {"case":"pc6_powder_up8","grade":0.08,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":107.2,"t":9.5,"aMean":2.341,"muEff":0.239,"bands":[{"from":22.4,"to":17.9,"a":2.567},{"from":17.9,"to":11.2,"a":2.164},{"from":11.2,"to":4.5,"a":2.249}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":15.9,"capsized":false,"maxPitchDeg":11}
+SKIROLL {"case":"pc6_powder_up8_back","grade":0.08,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":101.8,"t":9.2,"aMean":2.466,"muEff":0.251,"bands":[{"from":22.4,"to":17.9,"a":2.841},{"from":17.9,"to":11.2,"a":2.253},{"from":11.2,"to":4.5,"a":2.284}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16,"capsized":false,"maxPitchDeg":11}
+SKIROLL {"case":"cub_packed_up8","grade":0.08,"surf":"packed","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":75.7,"t":8.9,"aMean":2.216,"muEff":0.226,"bands":[{"from":18.3,"to":14.6,"a":2.669},{"from":14.6,"to":9.2,"a":2.107},{"from":9.2,"to":3.7,"a":1.866}],"sheetLDGrun":134,"muTable":[0.1,0.2],"maxSinkCm":0.4,"capsized":false,"maxPitchDeg":15.3}
+SKIROLL {"case":"cub_packed_up8_back","grade":0.08,"surf":"packed","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":71.7,"t":8.6,"aMean":2.336,"muEff":0.238,"bands":[{"from":18.3,"to":14.6,"a":3.026},{"from":14.6,"to":9.2,"a":2.197},{"from":9.2,"to":3.7,"a":1.873}],"sheetLDGrun":134,"muTable":[0.1,0.2],"maxSinkCm":0.4,"capsized":false,"maxPitchDeg":15.4}
+SKIROLL {"case":"pc6_packed_down8","grade":-0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":32.5,"t":1.7,"aMean":7.719,"muEff":0.787,"bands":[{"from":22.4,"to":17.9,"a":4.07}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":0,"capsized":true,"maxPitchDeg":68.9}
+SKIROLL {"case":"pc6_packed_down8_back","grade":-0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":35.2,"t":1.9,"aMean":7.138,"muEff":0.728,"bands":[{"from":22.4,"to":17.9,"a":3.979}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":0,"capsized":true,"maxPitchDeg":68.9}
+SKIROLL {"case":"pc6_powder_down8","grade":-0.08,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":49.5,"t":4.4,"aMean":5.068,"muEff":0.517,"bands":[{"from":22.4,"to":17.9,"a":4.08},{"from":17.9,"to":11.2,"a":6.861},{"from":11.2,"to":4.5,"a":5.203}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":7.2,"capsized":false,"maxPitchDeg":67.5}
+SKIROLL {"case":"pc6_powder_down8_back","grade":-0.08,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":52.9,"t":5.1,"aMean":4.746,"muEff":0.484,"bands":[{"from":22.4,"to":17.9,"a":4.159},{"from":17.9,"to":11.2,"a":6.423},{"from":11.2,"to":4.5,"a":4.477}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":8.3,"capsized":false,"maxPitchDeg":64}
+SKIROLL {"case":"cub_packed_to","surf":"packed","ski":1,"mass":609,"to":{"d":75.9,"t":8.5,"V":19.4},"sheetTORun":88,"muTable":[0.1,0.2],"says":[]}
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":609,"to":{"d":81.7,"t":9.6,"V":19.8},"sheetTORun":88,"muTable":[0.12,0.24],"says":[]}
+SKIROLL {"case":"pc6_packed_to","surf":"packed","ski":1,"mass":1460,"to":{"d":80.4,"t":6.5,"V":28.1},"sheetTORun":89,"muTable":[0.1,0.2],"says":[]}
+SKIROLL {"case":"pc6_powder_to","surf":"powder","ski":1,"mass":1460,"to":{"d":82.7,"t":7,"V":28.2},"sheetTORun":89,"muTable":[0.12,0.24],"says":[]}
+SKIROLL {"case":"pc6_wet_to","surf":"wet","ski":1,"mass":1460,"to":{"d":81.6,"t":6.7,"V":28.3},"sheetTORun":89,"muTable":[0.1,0.2],"says":[]}
+SKIROLL {"case":"pc6_grass_wheels_to","surf":"grass","ski":0,"mass":1460,"to":{"d":78.4,"t":6.3,"V":28.1},"sheetTORun":89,"muTable":null,"says":[]}
+SKIROLL {"case":"pc6_packed_up8_to","surf":"packed","ski":1,"mass":1460,"to":{"d":145.3,"t":9.3,"V":33.7},"sheetTORun":89,"muTable":[0.1,0.2],"says":[]}
+SKIROLL {"case":"pc6_powder_up8_to","surf":"powder","ski":1,"mass":1460,"to":{"d":148.9,"t":9.8,"V":33.8},"sheetTORun":89,"muTable":[0.12,0.24],"says":[]}
+SKIROLL {"case":"cub_packed_up8_to","surf":"packed","ski":1,"mass":609,"to":{"d":176.4,"t":27.9,"V":21.2},"sheetTORun":88,"muTable":[0.1,0.2],"says":[]}
+SKIROLL {"case":"pc6_packed_down8_to","surf":"packed","ski":1,"mass":1458,"to":{"d":null,"ph":"ROLL"},"sheetTORun":89,"muTable":[0.1,0.2],"says":[]}
+SKIROLL {"case":"pc6_powder_down8_to","surf":"powder","ski":1,"mass":1457,"to":{"d":null,"ph":"ROLL"},"sheetTORun":89,"muTable":[0.12,0.24],"says":[]}
+SKIROLL {"case":"pc6_packed_up8_parked","grade":0.08,"slid60s":0,"Vend":0}
+SKIROLL {"case":"pc6_powder_up8_parked","grade":0.08,"slid60s":0,"Vend":0}
+SKIROLL {"case":"cub_packed_up8_parked","grade":0.08,"slid60s":0,"Vend":0}
+SKIROLL {"case":"pc6_packed_down8_parked","grade":-0.08,"slid60s":0.01,"Vend":0}
+SKIROLL {"case":"pc6_powder_down8_parked","grade":-0.08,"slid60s":0.05,"Vend":0}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_packed | 609 | 18.31 | 120.1 | 14.6 | 1.395 (0.142) | 0.1 | 18.3->14.6: 1.649; 14.6->9.2: 1.425; 9.2->3.7: 1.092 | 0.4 | false |
+| cub_packed_back | 609 | 18.31 | 112.2 | 14 | 1.494 (0.152) | 0.1 | 18.3->14.6: 1.949; 14.6->9.2: 1.492; 9.2->3.7: 1.099 | 0.4 | false |
+| cub_powder | 609 | 18.31 | 52.2 | 3.8 | 3.209 (0.327) | 0.12 | 18.3->14.6: 2.098; 14.6->9.2: 3.408 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 89 | 9.8 | 1.883 (0.192) | 0.12 | 18.3->14.6: 2.158; 14.6->9.2: 1.761; 9.2->3.7: 1.673 | 12.9 | false |
+| pc6_packed | 1460 | 22.41 | 222.9 | 21 | 1.126 (0.115) | 0.1 | 22.4->17.9: 1.281; 17.9->11.2: 1.113; 11.2->4.5: 0.964 | 0.5 | false |
+| pc6_packed_back | 1460 | 22.41 | 207.6 | 20.1 | 1.209 (0.123) | 0.1 | 22.4->17.9: 1.459; 17.9->11.2: 1.183; 11.2->4.5: 0.983 | 0.5 | false |
+| pc6_powder | 1460 | 22.41 | 173.7 | 14.8 | 1.446 (0.147) | 0.12 | 22.4->17.9: 1.466; 17.9->11.2: 1.381; 11.2->4.5: 1.486 | 16.1 | false |
+| pc6_powder_back | 1460 | 22.41 | 157.1 | 13.8 | 1.598 (0.163) | 0.12 | 22.4->17.9: 1.726; 17.9->11.2: 1.509; 11.2->4.5: 1.524 | 16.1 | false |
+| pc6_wet | 1460 | 22.41 | 193.8 | 16.9 | 1.296 (0.132) | 0.1 | 22.4->17.9: 1.355; 17.9->11.2: 1.222; 11.2->4.5: 1.32 | 9 | false |
+| pc6_wet_back | 1460 | 22.41 | 173.5 | 15.6 | 1.447 (0.148) | 0.1 | 22.4->17.9: 1.606; 17.9->11.2: 1.357; 11.2->4.5: 1.369 | 9 | false |
+| pc6_grass_wheels | 1460 | 22.41 | 80.5 | 6.3 | 3.12 (0.318) | - | 22.4->17.9: 2.542; 17.9->11.2: 3.332; 11.2->4.5: 4.226 | 0 | false |
+| pc6_packed_up8 | 1460 | 22.41 | 128.5 | 11.9 | 1.954 (0.199) | 0.1 | 22.4->17.9: 2.188; 17.9->11.2: 1.892; 11.2->4.5: 1.739 | 0.5 | false |
+| pc6_packed_up8_back | 1460 | 22.41 | 122.8 | 11.6 | 2.044 (0.208) | 0.1 | 22.4->17.9: 2.414; 17.9->11.2: 1.946; 11.2->4.5: 1.756 | 0.5 | false |
+| pc6_powder_up8 | 1460 | 22.41 | 107.2 | 9.5 | 2.341 (0.239) | 0.12 | 22.4->17.9: 2.567; 17.9->11.2: 2.164; 11.2->4.5: 2.249 | 15.9 | false |
+| pc6_powder_up8_back | 1460 | 22.41 | 101.8 | 9.2 | 2.466 (0.251) | 0.12 | 22.4->17.9: 2.841; 17.9->11.2: 2.253; 11.2->4.5: 2.284 | 16 | false |
+| cub_packed_up8 | 609 | 18.31 | 75.7 | 8.9 | 2.216 (0.226) | 0.1 | 18.3->14.6: 2.669; 14.6->9.2: 2.107; 9.2->3.7: 1.866 | 0.4 | false |
+| cub_packed_up8_back | 609 | 18.31 | 71.7 | 8.6 | 2.336 (0.238) | 0.1 | 18.3->14.6: 3.026; 14.6->9.2: 2.197; 9.2->3.7: 1.873 | 0.4 | false |
+| pc6_packed_down8 | 1460 | 22.41 | 32.5 | 1.7 | 7.719 (0.787) | 0.1 | 22.4->17.9: 4.07 | 0 | true |
+| pc6_packed_down8_back | 1460 | 22.41 | 35.2 | 1.9 | 7.138 (0.728) | 0.1 | 22.4->17.9: 3.979 | 0 | true |
+| pc6_powder_down8 | 1460 | 22.41 | 49.5 | 4.4 | 5.068 (0.517) | 0.12 | 22.4->17.9: 4.08; 17.9->11.2: 6.861; 11.2->4.5: 5.203 | 7.2 | false |
+| pc6_powder_down8_back | 1460 | 22.41 | 52.9 | 5.1 | 4.746 (0.484) | 0.12 | 22.4->17.9: 4.159; 17.9->11.2: 6.423; 11.2->4.5: 4.477 | 8.3 | false |
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| cub_packed_to | 609 | 75.9 | 8.5 | 19.4 | 88 | 0.1 |  |
+| cub_powder_to | 609 | 81.7 | 9.6 | 19.8 | 88 | 0.12 |  |
+| pc6_packed_to | 1460 | 80.4 | 6.5 | 28.1 | 89 | 0.1 |  |
+| pc6_powder_to | 1460 | 82.7 | 7 | 28.2 | 89 | 0.12 |  |
+| pc6_wet_to | 1460 | 81.6 | 6.7 | 28.3 | 89 | 0.1 |  |
+| pc6_grass_wheels_to | 1460 | 78.4 | 6.3 | 28.1 | 89 | - |  |
+| pc6_packed_up8_to | 1460 | 145.3 | 9.3 | 33.7 | 89 | 0.1 |  |
+| pc6_powder_up8_to | 1460 | 148.9 | 9.8 | 33.8 | 89 | 0.12 |  |
+| cub_packed_up8_to | 609 | 176.4 | 27.9 | 21.2 | 88 | 0.1 |  |
+| pc6_packed_down8_to | 1458 | none: ROLL moved - | - | - | 89 | 0.1 |  |
+| pc6_powder_down8_to | 1457 | none: ROLL moved - | - | - | 89 | 0.12 |  |
+
+| parked | grade | slid in 60 s m | V at the end m/s |
+|---|---|---|---|
+| pc6_packed_up8_parked | 0.08 | 0 | 0 |
+| pc6_powder_up8_parked | 0.08 | 0 | 0 |
+| cub_packed_up8_parked | 0.08 | 0 | 0 |
+| pc6_packed_down8_parked | -0.08 | 0.01 | 0 |
+| pc6_powder_down8_parked | -0.08 | 0.05 | 0 |

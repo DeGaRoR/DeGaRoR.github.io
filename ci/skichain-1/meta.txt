@@ -11,3 +11,10 @@ x roll exit 0 end 2026-12-24T10:26:23Z
 x SKISARDENT exit 1 end 2026-12-24T10:44:12Z
 x direct exit 124 end 2026-12-24T11:44:12Z
 x tracked changes (the build, never committed): 7
+y worktree rev-parse 5d749c686b1878c92280d4a89fbc7ed9cb7933dd
+y build exit 0
+x: _skis_ardent.js --trace writes <prefix>.<case>.<leg>.tsv beside the logs (x_tr.*.tsv); the empty x_tr directory made by the script was removed
+y roll exit 0 end 2026-12-24T11:58:56Z
+y SKISARDENT exit 1 end 2026-12-24T12:16:42Z
+y direct exit 124 end 2026-12-24T13:16:42Z
+y tracked changes (the build, never committed): 7
