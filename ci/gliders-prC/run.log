@@ -1,3 +1,5 @@
 build exit 0 19:21:07
 ls4_winch start 19:21:07: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch --trace --dt=2
 ls4_winch exit 0 19:29:41
+ls4_cartow start 19:29:44: node --max-old-space-size=4096 tools/glider_probe.js ls4 cartow --trace --dt=2
+ls4_cartow exit 0 19:39:03
