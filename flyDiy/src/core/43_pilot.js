@@ -4252,6 +4252,16 @@ function makePilot(sim, def, world, opts) {
             //  height, it cut the C172-alike's glide 500 m out and it came down 127 m short; taken only in the last 25 m,
             //  the flare met it and it touched at 3.7 m/s)
             flap = (fLDG > 0 && h > Math.max(0, dAim - floatD) / (0.6 * G.E) + 5) ? fLDG : 0;
+            // GLIDER-NOBRAKE (gliders-sl1: the Archaeopteryx self-launched, motor off on the downwind, into w23 - 378 m - with no
+            // airbrakes on its card: its final from 53 m at the ratio flown, 15.3, touched 361 m in and stopped 46 m past the end;
+            // nothing on the final took the height off). A GLIDER WITHOUT BRAKES FLIES ITS LANDING FLAP AS THE BRAKE: out while the
+            // height is 3 m over what the clean glide to the aim asks (2 m for the round-out, the float counted), in again 2 m
+            // under it - the flapped glide is ~0.75 of the clean (Game's polar, gliders-flap1: 17.1 -> 12.8 at 14 m/s)
+            if (!G.abk && glideKind === 'glider' && fLDG > 0) {
+              const hCl = 2 + Math.max(0, dAim - floatD) / G.E;
+              G.flB = G.flB ? h > hCl - 2 : h > hCl + 3;
+              if (G.flB) { flap = fLDG; if (!G.flSaid) { G.flSaid = true; say('glider-flap', 'high on the final with no airbrakes (' + Math.round(h - hCl) + ' m over the glide) - the landing flap as the brake'); } }
+            }
             // GLIDER-AIRBRAKE: THE AIRBRAKES FLY THE PATH ON THE FINAL. The height over what a clean glide to the aim asks (2 m
             // for the round-out, the flare's 3 s of float) is taken off by the handle: out by the share of what the full brakes
             // could add over the way left, 0.6 a second each way. In the flare it is HELD (a glider pilot does not move the
