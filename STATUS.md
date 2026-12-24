@@ -1,14 +1,13 @@
-2026-12-24T22:26:50Z
-RUNNING: reds-fullb2-2 since 22:26Z (* A0 REDS full count on brutus-2 3d854a84c, built for testing; 23 lines; one lane, alone; summary pushed after every line to claude/ci-results-reds-fullb2-2) | DONE since: reds-fulltip-3 3bb6ee2e9 (REDS FULL TIP 3 DONE: PASS 104 / FAIL 10 / NO VERDICT 0), gliders-gates1m 89aab1c2a (helper), perf-garage-2 + 2b 3fa6ac177, reds-fch-4 27da40cee | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | ON HELPERS: labw-gates-4 (A0 Assist; since 18:02Z); gliders-tab1 (* Game, user-asked; waiting for a session slot)
-QUEUE PLACES: 1 reds-fullb2-2 (here, one lane, ~5 h) / 2 reds-d58bis-1 (here, after fullb2-2) / 3 gliders-tab1 (helper, waiting for a slot) / 4 labw-gates-4 (helper)
+2026-12-24T22:47:15Z
+RUNNING: reds-fullb2-2 since 22:26Z (* A0 REDS full count on brutus-2 3d854a84c, built for testing; at line 6 of 23; one lane, alone; summary pushed after every line) | DONE since: labw-gates-4 340077073 (helper; branch 8 PASS / 4 FAIL, base 8 PASS / 4 FAIL; INSTANTREL rows only on branch), reds-fulltip-3 3bb6ee2e9 (PASS 104 / FAIL 10 / NO VERDICT 0), gliders-gates1m 89aab1c2a, perf-garage-2 + 2b 3fa6ac177 | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | ON HELPERS: gliders-tab1 (* Game, user-asked; asked to start 22:4xZ in the slot labw-gates-4 freed)
+QUEUE PLACES: 1 reds-fullb2-2 (here, one lane) / 2 reds-d58bis-1 (here, after fullb2-2) / 3 gliders-tab1 (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 194; every result is on its claude/ci-results-<id> branch)
-- gliders-prop2 DONE (here; c8e290245 built): clearances D 0.95-1.25 (skid margin 0.134 -> -0.016); self D 0.95 tail breaks; D 1.17 HOME rejected 35.9 s; D 1.17 w23 flies, no break
+(last 36 of 195; every result is on its claude/ci-results-<id> branch)
 - gliders-drive3 DONE (here; b28721b8d built): Ruppert preset; self x3 lift off 6.3-10.6 s, 39-64 m, no break, CLIMB at 75 s
 - gliders-prop3 DONE (here; 7673cce77 built): 15 prop runs; tail-down margin reaches +0.003 only at engY -0.09 D 0.95
 - heat-impact-5 DONE (here; d63be1362 built): HEATNET FAIL 6, COOL PASS; PASS->FAIL 30/119
@@ -44,3 +43,4 @@ perf-garage-2
 perf-garage-2b
 gliders-gates1m
 reds-fulltip-3
+labw-gates-4
