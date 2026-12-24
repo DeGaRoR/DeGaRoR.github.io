@@ -1,0 +1,14 @@
+--- ALTIPORT: B FAIL (1) / FAIL (2) / FAIL (3) / PASS | B7 FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
+    rows on both: 8
+--- LINEUP: B FAIL (6) | B7 FAIL (6)  [SAME]
+    rows on both: 6
+--- PILOT: B PASS / PASS / PASS | B7 PASS / PASS / PASS  [SAME]
+    rows on both: 0
+--- SKIS: B PASS | B7 PASS  [SAME]
+    rows on both: 0
+--- SKISFLY: B PASS | B7 PASS  [SAME]
+    rows on both: 0
+--- TAKEOFF: B FAIL | B7 FAIL  [SAME]
+    rows on both: 1
+--- UNIFY: B FAIL / FAIL / FAIL / FAIL | B7 FAIL / FAIL / FAIL / FAIL  [SAME]
+    rows on both: 5

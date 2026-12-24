@@ -1,4 +1,7 @@
-STAGE 1 DONE (H7/B7). B7's stage 2 is running on helper 1, alone; H7 has no stage 2 (as asked). Older rounds below, SUPERSEDED.
+DONE skihold-3 (amendment 5 complete: B7 stage 1, H7 stage 1, B7 stage 2).
+B7 stage 2 (66d282797, helper 1, alone; logs on claude/ci-results-skihold-3b 578215d; B7_gates.log copied here): every gate's verdicts the SAME as B 3456d75df, shard for shard, and the red rows the same line for line (cmp2_B7B_gates.txt): PILOT PASS/PASS/PASS; TAKEOFF FAIL (1 row); ALTIPORT FAIL (1) / FAIL (2) / FAIL (3) / PASS (8 rows); UNIFY FAIL x4 (5 rows); LINEUP FAIL (6) (6 rows); SKIS PASS; SKISFLY PASS. So B7's stage 2 adds no new red over B.
+
+STAGE 1 (H7/B7): Older rounds below, SUPERSEDED.
 H7 = d40d4335b (stage 1 on helper 1, NOT the box: M ran on the box, so this is a machine difference too; H7 ran side by side with B7's stage 1, as B/B2 did).
 B7 = 66d282797 (helper 1).
 
