@@ -3,3 +3,7 @@ ref c68b63423c3c3c6645ef14802441e7d3ac8360fa (claude/garage-cockpit-eye; base cl
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T08:36:55Z
 NOTE: Asked list DRIVE-TRIP,CARS,TOW,TRAILER,DRIVETRAFFIC,NAMES,UISMOKE,INPUT; DRIVE-TRIP, TOW and TRAILER are not run (wall-clock PERF rows; this worker runs no timing gates), the other 5 run on both sides with the same line. Side switch: git checkout -f to the base (-f only drops this disposable worktree's freshly built files), then node tools/build.js.
+S1-fetch: 2026-12-24T08:37:01Z -> 2026-12-24T08:38:00Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin c68b63423c3c3c6645ef14802441e7d3ac8360fa && (git worktree remove --force /workspace/wt-eye-a 2>/dev/null; git worktree add -q --detach /workspace/wt-eye-a c68b63423c3c3c6645ef14802441e7d3ac8360fa)
+S2-head: 2026-12-24T08:38:00Z -> 2026-12-24T08:38:00Z exit 0: test "$(git rev-parse HEAD)" = "c68b63423c3c3c6645ef14802441e7d3ac8360fa" && echo "HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa, checked" || { echo WRONG HEAD; exit 9; }
+HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa, checked
+S3-build: 2026-12-24T08:38:00Z -> 2026-12-24T08:38:03Z exit 0: node flyDiy/tools/build.js
