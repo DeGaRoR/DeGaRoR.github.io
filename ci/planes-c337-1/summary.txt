@@ -1,1 +1,141 @@
-RUNNING planes-c337-1 (10:12Z): P side done (P_L01.log: 98 GATE lines, 19 FAIL, 3 memory kills: ENGHEADS-PAGE, OPENORDER shards 0-1 killed, DERIVED shards 6 and 11 cut at 1800 s, to be re-run alone); P card checks done (cardsweep.txt: 127 C337D completed 342 s, 56 Skymaster completed 266 s, circuit RED none; geargap_file.log / geargap_spec.log; pilot.log completed at 374.5 s); the B side d2f7ac3db started 10:09Z
+DONE planes-c337-1: P PASS 58 / not PASS 17; B PASS 58 / not PASS 17
+
+planes-c337-1 (Planes: the Cessna 337D drafting card replayed on brutus-1): P 686eb8353 (claude/planes-c337-1) vs B d2f7ac3db (claude/a0-brutus-1, its base), each in a fresh detached worktree, HEAD checked, build.js (never committed). THE NEW-CARD GATE SET (75, gates.txt): every gate whose file in tools/ (or whose run_gates.js entry) names plane_lists / CONTRACT_DESIGNS / VALIDATED / candidates/index / builds/player / FREIGHT_CARDS / TECH_DESIGNS / ECON_REF (a plain grep, nothing require()d), + STICKERFIT, LIVERYFRAME, PLANELISTS, MEDIA, DRAFTING, JOINPARITY, COMMITHYGIENE; run_gates --jobs=2 --verbose. PLANELISTS / MEDIA may be red on P for list:127's missing baked pictures: expected until the bake. PHONETAP needs a real GPU: here it can only end as ENV. Logs whole: P_L01.log, B_L01.log, cardsweep.txt, geargap_file.log, geargap_spec.log, pilot.log, pilot.csv, the build logs, run.log.
+HEADCHECK git rev-parse HEAD = 686eb8353d489c16d59b9b623792b20b28486968 = the job's ref 686eb8353d489c16d59b9b623792b20b28486968
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T04:52:28Z)
+LINE 1/3 start 04:52:28: P 686eb8353 (claude/planes-c337-1) fresh detached worktree, HEAD checked, build.js (never committed), from flyDiy/: run_gates --jobs=2 --verbose --only= the 75 gates (the roster grep, gates.txt) into P_L01.log
+HEAD checked
+P build exit 0
+P gates: 98 GATE lines, 19 FAIL
+LINE 1 exit 1 | memory kills 3
+LINE 2/3 start 09:39:34: P's card checks, from flyDiy/: _scratch_cardsweep.js from 075c05b42 --fly --rows=127,56; _geargap.js from 991ae3bd0 --file= the card and --spec= its raw .spec; pilot_trace.js the card (default world; once more with --csv for the trace) - the probes never committed
+cardsweep exit 0
+raw .spec written exit 0
+geargap --file exit 0
+geargap --spec exit 0
+pilot exit 0:   completed at 374.5 s (598 s wall)
+pilot csv exit 0
+LINE 2 exit 0
+LINE 3/3 start 10:09:03: B d2f7ac3db (claude/a0-brutus-1) fresh detached worktree, HEAD checked, build.js (never committed), the same 75 gates (B_L01.log)
+B HEAD checked
+B build exit 0
+B gates: 99 GATE lines, 19 FAIL
+LINE 3 exit 1 | memory kills 2
+
+# P-only reds (red or no verdict on P, PASS on B):
+  none
+
+# every FAIL / WARN row on ONE side only, by gate (times in s / ms ignored):
+  MEDIA  P only: FAIL list:127 (Cessna 337D Super Skymaster, wip): no thumbs / heroes / fiches - bake it (tools/thumb_bake.js --keys list:127 [--hero]; tools/fiche_bake.js --only list:127)
+  DERIVED  P only: FAIL list:27 Ultralight twin on floats
+
+# gate | P 686eb8353 | B d2f7ac3db:
+  gate            P                                          B                                         
+  STOL            PASS                                       PASS                                      
+  PILOT           PASS + PASS + PASS                         PASS + PASS + PASS                        
+  ALTIPORT        FAIL (1) + FAIL (2) + FAIL (3) + PASS      FAIL (1) + FAIL (2) + FAIL (3) + PASS     
+  SIMWORKER-START PASS                                       PASS                                      
+  LEAVES          PASS                                       PASS                                      
+  PROFILE         PASS                                       PASS                                      
+  CTXRESTORE      PASS                                       PASS                                      
+  PHONEFX         PASS                                       PASS                                      
+  PHONETRIP       PASS                                       PASS                                      
+  PHONETAP        FAIL (2)                                   FAIL (2)                                  
+  DMGMEMBERS      PASS                                       PASS                                      
+  DMGCERTCOST     PASS                                       PASS                                      
+  FETCHQUIET      PASS                                       PASS                                      
+  FLYTANK         PASS                                       PASS                                      
+  FLYPOSE         PASS                                       PASS                                      
+  ROLLSND         PASS                                       PASS                                      
+  PLANELISTS      FAIL                                       FAIL                                      
+  BOATLAB         PASS                                       PASS                                      
+  MEDIA           FAIL                                       FAIL                                      
+  TAILSKIN        PASS                                       PASS                                      
+  LIVERYFRAME     PASS                                       PASS                                      
+  STICKERFIT      PASS                                       PASS                                      
+  LIVERYSTICKERS  PASS                                       PASS                                      
+  BETA            FAIL                                       FAIL                                      
+  HANDLE          PASS                                       PASS                                      
+  PILLAR          PASS                                       PASS                                      
+  DERIVED         PASS + PASS + PASS + PASS + PASS + PASS +  PASS + PASS + PASS + PASS + PASS + PASS +   <- differs
+  COCKPITCTL      PASS                                       PASS                                      
+  BUGBATCH        PASS                                       PASS                                      
+  DRAFTING        PASS                                       PASS                                      
+  QSCUT           PASS                                       PASS                                      
+  COMMITHYGIENE   PASS                                       PASS                                      
+  NACLAG          PASS                                       PASS                                      
+  ENGHEADS        PASS                                       PASS                                      
+  ENGHEADS-PAGE   NO VERDICT                                 NO VERDICT                                
+  JOIN            PASS                                       PASS                                      
+  TIPROW          PASS                                       PASS                                      
+  DESIGNCHECK     FAIL                                       FAIL                                      
+  DESIGNSIM       PASS                                       PASS                                      
+  PROPCLEAR       PASS                                       PASS                                      
+  SPECFIX         PASS                                       PASS                                      
+  JOINPARITY      1 FAIL                                     1 FAIL                                    
+  OPENORDER       PASS + PASS                                PASS + PASS + PASS                          <- differs
+  CREWSEATS       PASS                                       PASS                                      
+  GARAGEIDS       PASS + PASS                                PASS + PASS                               
+  ENGINEDIALS     PASS                                       PASS                                      
+  BENCHTORN       FAIL (2)                                   FAIL (2)                                  
+  AIDS            PASS                                       PASS                                      
+  COOL            PASS                                       PASS                                      
+  SIMWORKER       PASS                                       PASS                                      
+  BRAKEDRAW       PASS                                       PASS                                      
+  ENGUNITS        FAIL (3)                                   FAIL (3)                                  
+  MOUNTMATCH      PASS                                       PASS                                      
+  HULL            PASS                                       PASS                                      
+  PLANEFICHE      PASS                                       PASS                                      
+  WINGSTRUCT      PASS                                       PASS                                      
+  ACCEPT          PASS                                       PASS                                      
+  POD             FAIL                                       FAIL                                      
+  DMGPOD          PASS                                       PASS                                      
+  CONTRACTS       PASS                                       PASS                                      
+  PERFBENCH       PASS                                       PASS                                      
+  MISSIONFEAS     FAIL (2)                                   FAIL (2)                                  
+  STORY           PASS                                       PASS                                      
+  CANDIDATES      PASS                                       PASS                                      
+  TECH            PASS                                       PASS                                      
+  ECON            PASS                                       PASS                                      
+  PRICE           PASS                                       PASS                                      
+  PROCURE         PASS                                       PASS                                      
+  SNAPSHOTS       FAIL                                       FAIL                                      
+  FREIGHT         FAIL (1 of 2570)                           FAIL (1 of 2570)                          
+  GENFUEL         PASS + PASS                                PASS + PASS                               
+  GPSFACE         PASS                                       PASS                                      
+  WINGFLEX        FAIL (1)                                   FAIL (1)                                  
+  ENGCONFIG       FAIL                                       FAIL                                      
+  AUDIOENG        PASS                                       PASS                                      
+
+# the cardsweep lines (P, --fly --rows=127,56):
+row  off list          name                          | SM     worst  circ | flown (gate circuit, half tanks) | join errs | file
+56      wip           Skymaster                     |   12.8   12.8  ok  | completed 266 s | 0 | builds/player/skymaster_2026-12-21.json
+127     wip           Cessna 337D Super Skymaster   |   15.0    9.7  ok  | completed 342 s | 0 | builds/candidates/c337_drafting_2026-11-13.json
+
+SUMMARY cards 2 | no file: none
+NEGATIVE static margin drawn (margin row FAIL): none
+under +5 % (WARN): none
+shakedown circuit NO: none
+gate circuit RED: none
+ERRORS: none
+
+# the geargap table, --file= the card (the game's load):
+  builds/candidates/c337_drafting_2026-11-13.json | half tanks as loaded     | tricycle m 1308 | cgX 1.544 mainX 1.440 twX -1.091 | cg-mains 0.105 tw-cg -2.635 twShare -0.041 | noseOver 4.5 tipBack -4.5 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | solo · full fuel         | tricycle m 1312 | cgX 1.643 mainX 1.531 twX -1.018 | cg-mains 0.113 tw-cg -2.661 twShare -0.044 | noseOver 4.7 tipBack -4.7 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | solo · reserves          | tricycle m 1182 | cgX 1.579 mainX 1.562 twX -0.999 | cg-mains 0.017 tw-cg -2.578 twShare -0.006 | noseOver 0.7 tipBack -0.7 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | full cabin · full fuel   | tricycle m 1712 | cgX 1.933 mainX 1.737 twX -0.787 | cg-mains 0.196 tw-cg -2.720 twShare -0.078 | noseOver 9.2 tipBack -9.2 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | full cabin · reserves    | tricycle m 1582 | cgX 1.812 mainX 1.811 twX -0.755 | cg-mains 0.002 tw-cg -2.567 twShare -0.001 | noseOver 0.1 tipBack -0.1
+
+# the geargap table, --spec= its raw .spec (load parity: compare gear / mains / tw x with the table above):
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | half tanks as loaded     | tricycle m 916 | cgX 0.675 mainX 1.268 twX -0.344 | cg-mains -0.593 tw-cg -1.019 twShare 0.368 | noseOver -27.2 tipBack 27.2
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | solo · full fuel         | tricycle m 917 | cgX 0.678 mainX 1.267 twX -0.345 | cg-mains -0.589 tw-cg -1.023 twShare 0.365 | noseOver -24.4 tipBack 24.4
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | solo · reserves          | tricycle m 787 | cgX 0.675 mainX 1.268 twX -0.343 | cg-mains -0.593 tw-cg -1.018 twShare 0.368 | noseOver -26.5 tipBack 26.5
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | full cabin · full fuel   | tricycle m 1157 | cgX 0.786 mainX 1.271 twX -0.342 | cg-mains -0.484 tw-cg -1.129 twShare 0.300 | noseOver -23.2 tipBack 23.2
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | full cabin · reserves    | tricycle m 1027 | cgX 0.796 mainX 1.271 twX -0.341 | cg-mains -0.475 tw-cg -1.137 twShare 0.295 | noseOver -24.8 tipBack 24.8
+
+pilot outcome: completed at 374.5 s (598 s wall)
+  take-off: run 311 m, lift-off 29.4 m/s (1 lift-off, rotation 3 deg/s) · crosswind turn at 183.1 m
+  final: captured at 306.5 s · above-slope rms 4 m · V-VAppr rms 1.38 (mean -0.41) · thr 0.26..0.47
+  flare: from 10.15 m at -2.81 m/s, 7.8 s
+  landing: sink 1.55 m/s · 23.1 m/s = 1.01 Vs · 78 m past the aim · 0.9 m off · run 172 m
+(it neither floats nor times out on final: no trace printed; pilot.csv is committed whole)

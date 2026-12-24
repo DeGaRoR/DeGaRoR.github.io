@@ -21,3 +21,6 @@ LINE 2 exit 0
 LINE 3/3 start 10:09:03: B d2f7ac3db (claude/a0-brutus-1) fresh detached worktree, HEAD checked, build.js (never committed), the same 75 gates (B_L01.log)
 B HEAD checked
 B build exit 0
+B gates: 99 GATE lines, 19 FAIL
+LINE 3 exit 1 | memory kills 2
+=== CMD exit=0 2026-12-24T14:55:59Z
