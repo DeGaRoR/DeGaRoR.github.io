@@ -1,4 +1,4 @@
-RUNNING planes-geargap-1: 42 cards so far
+RUNNING planes-geargap-1: 52 cards so far
 
 == every card (half tanks as loaded from both specs; gear.x read straight from the two specs):
 n    | name                           | list         | gear.x raw -> loaded      | HALF TANKS  raw: mainX cgX cg-mains twShare | loaded: mainX cgX cg-mains twShare | NOT ON WHEELS (raw / loaded corners)
@@ -44,11 +44,22 @@ n    | name                           | list         | gear.x raw -> loaded     
 126  | Baron                          | original     |    1.574 -> 1.574    d +0.000 | 1.586 1.267 -0.319 0.132                   | 1.586 1.267 -0.319 0.132             | - / - 
 11   | Camel-alike                    | reproduction |        ? -> 0.177           | -0.021 0.712 0.733 0.156                   | 0.115 0.611 0.496 0.110              | - / - 
 4    | Cessna 172 floats (career)     | story        |    1.472 -> 1.472    d +0.000 | ? 0.861 ? ?                                | ? 0.665 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+7    | Rufus                          | story        |    0.501 -> 0.501    d +0.000 | 0.450 0.856 0.406 0.093                    | 0.458 0.849 0.391 0.089              | - / - 
+24   | Pawnee                         | wip          |    0.963 -> -1.421   d -2.383 | 1.061 0.661 -0.400 -0.193                  | -1.498 -0.216 1.282 0.267            | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / - 
+38   | sailPlane                      | wip          |        ? -> -0.047          | 0.294 0.744 0.450 0.088                    | -0.056 0.542 0.599 0.122             | - / - 
+56   | Skymaster                      | wip          |    1.634 -> 1.634    d +0.000 | 1.620 1.273 -0.347 0.175                   | 1.478 1.352 -0.126 0.063             | - / full cabin · full fuel,full cabin · reserves 
+113  | Cessna STOL                    | story        |    1.677 -> 1.677    d +0.000 | 1.708 1.188 -0.520 0.279                   | 1.518 1.164 -0.354 0.182             | - / - 
+114  | Boat lab: Aft blade pusher     | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.430 ? ?                                | ? 1.430 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+115  | Boat lab: Fin tractor on tip f | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.916 ? ?                                | ? 1.916 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+116  | Boat lab: Pylon tractor        | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.118 ? ?                                | ? 1.118 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+117  | Boat lab: Twin on the hull     | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.584 ? ?                                | ? 1.589 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+118  | Boat lab: Tandem pylon push-pu | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.242 ? ?                                | ? 1.242 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
 
-== gear.x moved at load by more than 2 cm (1):
+== gear.x moved at load by more than 2 cm (2):
   61 Electric trainer: gear.x 1.293 -> 0.820 (-0.473 m)
+  24 Pawnee: gear.x 0.963 -> -1.421 (-2.383 m)
 
-== NOT ON ITS WHEELS at any corner (loaded) (7 cards):
+== NOT ON ITS WHEELS at any corner (loaded) (13 cards):
   25 PA-18 on floats: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
   6 Twin busher floats 4b: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
   18 mosquito: half tanks as loaded, solo · reserves, full cabin · reserves
@@ -56,8 +67,14 @@ n    | name                           | list         | gear.x raw -> loaded     
   58 PC-6 on Wiplines: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
   104 Lazair: solo · reserves, full cabin · reserves
   4 Cessna 172 floats (career): half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  56 Skymaster: full cabin · full fuel, full cabin · reserves
+  114 Boat lab: Aft blade pusher: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  115 Boat lab: Fin tractor on tip floats: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  116 Boat lab: Pylon tractor: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  117 Boat lab: Twin on the hull: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  118 Boat lab: Tandem pylon push-pull: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
 
-== twShare outside 0.05-0.30 (loaded), every corner (50 rows):
+== twShare outside 0.05-0.30 (loaded), every corner (52 rows):
   85 Archaeopteryx-alike | half tanks as loaded: twShare 0.351
   85 Archaeopteryx-alike | solo · full fuel: twShare 0.351
   85 Archaeopteryx-alike | solo · reserves: twShare 0.351
@@ -108,3 +125,5 @@ n    | name                           | list         | gear.x raw -> loaded     
   111 Risen | solo · reserves: twShare 0.490
   111 Risen | full cabin · full fuel: twShare 0.478
   111 Risen | full cabin · reserves: twShare 0.445
+  56 Skymaster | full cabin · full fuel: twShare 0.028
+  56 Skymaster | full cabin · reserves: twShare 0.028
