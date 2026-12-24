@@ -1,6 +1,6 @@
 == card vs master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (committed build, worktree wtm, HEAD checked), every card FAIL gate, same flags (--no-build --jobs=2)
    row tags: NEW = on the card only; same = same row on master (word for word); same~ = same row, only numbers differ; only on master = red on master, not on the card
-   rows: 0 NEW, 164 same, 2 same~, 1 only on master; gates: same 11 (TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE); same +only-on-master 1 (TOW)
+   rows: 7 NEW, 194 same, 2 same~, 1 only on master; gates: same 22 (TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE UISMOKE-PHONEFLY BOOTLIFT TREECRASH DMGGEAR SKISARDENT DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR); same +only-on-master 1 (TOW); NEW (master PASS) 1 (SKIS)
 TAKEOFF            gate: same                       card FAIL (B05) | master FAIL (M01) GATE TAKEOFF: FAIL
       same            FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 RADIALDIV          gate: same                       card FAIL (B05) | master FAIL (M01) GATE RADIALDIV: FAIL (3)
@@ -180,18 +180,55 @@ ROUTE              gate: same                       card FAIL (B08) | master FAI
 TOW                gate: same +only-on-master       card FAIL (B08) | master FAIL (M01) shard 0/3: GATE TOW: FAIL | shard 1/3: GATE TOW: PASS | shard 2/3: GATE TOW: PASS
       same            shard 0/3: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
       only on master  shard 0/3: FAIL PERF     the glider's frame 3.752 ms without the line, 6.088 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
-UISMOKE-PHONEFLY   card FAIL (B09) | master: NOT RUN YET
-BOOTLIFT           card FAIL (B10) | master: NOT RUN YET
-TREECRASH          card FAIL (B11) | master: NOT RUN YET
-DMGGEAR            card FAIL (B12) | master: NOT RUN YET
-SKIS               card FAIL (B12) | master: NOT RUN YET
-SKISARDENT         card FAIL (B12) | master: NOT RUN YET
-DMGCLUSTERS        card FAIL (B13) | master: NOT RUN YET
-DMGSETTLE          card FAIL (B13) | master: NOT RUN YET
-DMGWALL            card FAIL (B14) | master: NOT RUN YET
-DMGDAMP            card FAIL (B14) | master: NOT RUN YET
-DMGTYRE            card FAIL (B14) | master: NOT RUN YET
-DMGSCAR            card FAIL (B15) | master: NOT RUN YET
+UISMOKE-PHONEFLY   gate: same                       card FAIL (B09) | master FAIL (M02) GATE UISMOKE: FAIL
+      same            Error: the phone test flight is not on the test field (flat true)
+BOOTLIFT           gate: same                       card FAIL (B10) | master FAIL (M02) GATE BOOTLIFT: FAIL (1)
+      same            FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+TREECRASH          gate: same                       card FAIL (B11) | master FAIL (M02) shard 0/3: GATE TREECRASH: PASS | shard 1/3: GATE TREECRASH: FAIL | shard 2/3: GATE TREECRASH: FAIL
+      same            shard 1/3: FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90
+      same            shard 1/3: FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+      same            shard 2/3: FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+DMGGEAR            gate: same                       card FAIL (B12) | master FAIL (M02) GATE DMGGEAR: FAIL
+      same            FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      same            FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      same            FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      same            FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      same            FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      same            FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+SKIS               gate: NEW (master PASS)          card FAIL (B12) | master PASS (M02) GATE SKIS: PASS
+      NEW             FAIL builds/cub_2026-09-20_corrected.json: def 4f568e062d9f, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+      NEW             FAIL builds/jodel_2026-09-20_corrected.json: def d0da4394d5bc, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+      NEW             FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 0772f3fabc28, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+      NEW             FAIL bugReports/cessnaFloatsWOrks.json: def 81b8e686ae71, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+      NEW             FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def cbf5b643abce, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+      NEW             FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0802e007e052, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+      NEW             FAIL builds/candidates/carbon_cub_ss.json: def 7ef1a38a5b71, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+SKISARDENT         gate: same                       card FAIL (B12) | master FAIL (M02) GATE SKISARDENT: FAIL (1)
+      same            FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+DMGCLUSTERS        gate: same                       card FAIL (B13) | master FAIL (M02) GATE DMGCLUSTERS: FAIL
+      same            FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      same            FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      same            FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0
+DMGSETTLE          gate: same                       card FAIL (B13) | master FAIL (M02) GATE DMGSETTLE: FAIL
+      same            FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      same            FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+DMGWALL            gate: same                       card FAIL (B14) | master FAIL (M02) GATE DMGWALL: FAIL
+      same            FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+      same            FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+DMGDAMP            gate: same                       card FAIL (B14) | master FAIL (M02) GATE DMGDAMP: FAIL (4)
+      same            FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+      same            FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+      same            FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+      same            FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGTYRE            gate: same                       card FAIL (B14) | master FAIL (M02) GATE DMGTYRE: FAIL (5)
+      same            FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      same            FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      same            FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      same            FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      same            FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGSCAR            gate: same                       card FAIL (B15) | master FAIL (M02) GATE DMGSCAR: FAIL (2 of 111)
+      same            FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      same            FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 FRAMECOST          card FAIL (B16) | master: NOT RUN YET
 ROUNDTRIP          card FAIL (R-ROUNDTRIP) | master: NOT RUN YET
 REALREFS           card FAIL (B18) | master: NOT RUN YET
