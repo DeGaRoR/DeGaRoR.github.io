@@ -1,0 +1,20 @@
+PARTIAL (2026-12-24T05:30:24Z) - steps run one at a time
+JOB ws554b3-g1 (from * Planes · fleet fixes). ref 1c53c0eea2c63742fb8c89365b77d1349c4ebe71 (claude/planes-ws554b-3; parent = base c361a101f40f192c15f08f699682815e434c046b), HEAD checked; built in my tree only (build 1d84ed0fca43, never committed); each step alone; nproc 4, node v22.24.0
+
+=== STEP 1: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --specdiff (from c1/flyDiy/tools)
+    2026-12-24T05:24:06Z -> 2026-12-24T05:29:46Z exit 0
+--- GATE line(s):
+GATE DIAG: PASS
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  (none)
+--- every gearRetFrac / gearPos / gm1Ang / 'cowl table' line:
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (24.9 s)
+  wall dc3: 340 s (boot 300 s; slowest rows gearRetFrac 25 s)
+
+=== STEP 2: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from c1/flyDiy)
+    2026-12-24T05:29:46Z -> running exit 
+--- GATE line(s):
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  (none)
+--- every gearRetFrac / gearPos / gm1Ang / 'cowl table' line:
