@@ -1,0 +1,5 @@
+job stone-walk-1 (* World · rocks & ground); b side on WORKER-4, m side (c361a101f) on helper 9; nproc 4; is-shallow false
+b ref f48c56ea474ef649204c659aa791ed80e2ba199b; worktree rev-parse f48c56ea474ef649204c659aa791ed80e2ba199b; start 2026-12-24T06:43:18Z
+b build exit 0 (never committed)
+b cmd 1 (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MATLIB,ROCKDARK,ROCKS,ROCKMAP,COVER,WORLDRENDER,MATONCE,BOOT,COMMITHYGIENE > b_gates.log
+b gates exit 0 end 2026-12-24T06:49:50Z
