@@ -1,6 +1,9 @@
 DONE gamer-medium-1 on 2987fa673: GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT 2 of 459; red on the branch only (vs master dfbb58b97): REALREFS (an environment gap, not the change: the gate reads git ref origin/claude/cessna-final, absent from this checkout; with it fetched, rerun alone: GATE REALREFS: PASS)
 
 REALREFS, the one gate red on the branch only: its only FAIL row is "FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final". tools/_realrefs_lint.js:95 tests it with `git cat-file -e origin/claude/cessna-final:<file>`. This checkout had no local ref origin/claude/cessna-final; the remote has the branch at 9e01ab57a6daa4b0142c9941028c870c11321c31. The change touches only src/viewer/gfx_settings.js and tools/_gfx_check.js. After `git fetch origin claude/cessna-final:refs/remotes/origin/claude/cessna-final`, the rerun alone (node tools/run_gates.js --no-build --only=REALREFS --jobs=1 --verbose, core_rerun_REALREFS_withref.txt) printed GATE REALREFS: PASS. The core run's first verdict (FAIL) stays as printed.
+
+MASTER RERUN PENDING (WORKER-4's part b: CLOUDSOFT, UISMOKE-PHONEFLY, PHONETAP, STRIPINC, INSTANT rerun alone, uncapped, on master; lands in ci/stone-master-1/core_master_rerun.log): those 5 are marked "master rerun pending"; the master verdicts above are the core run's first verdicts. UISMOKE / UISMOKE-PHONEFLY compared by section (the section prints "GATE UISMOKE: FAIL" on both sides): FAIL on both.
+TREESHEETS: rerun 2 alone, uncapped (tools/run_gates_long.js: only TREESHEETS' row given timeout: 10800_000), running from 02:24Z: result to follow.
 Red on MASTER only (by gate): COMPSTEPS (branch PASS, master FAIL) and PAVEXACT (branch PASS, master FAIL); CLOUDSOFT is NO VERDICT on master, FAIL first on the branch (its rerun alone PASS). STRIPINC and INSTANT are NO VERDICT on both sides in the core runs (OOM kills); the branch's reruns alone gave STRIPINC PASS and INSTANT FAIL (4 row(s) differ).
 
 master side: WORKER-4's run on dfbb58b97 (claude/ci-results-stone-master-1, ci/stone-master-1/core_master.txt), the owner's choice (dfbb58b97 contains this branch's base 30bc6dbc9). Master counts: PASS 419 / FAIL 37 / NO VERDICT 3 of 459.
@@ -14,7 +17,7 @@ RERUNS ALONE (node tools/run_gates.js --no-build --only=<gate> --jobs=1 --verbos
 
 GATE TABLE (branch | master), every gate not PASS on both sides:
   ALTIPORT           FAIL        | FAIL
-  CLOUDSOFT          FAIL        | NO VERDICT
+  CLOUDSOFT          FAIL        | NO VERDICT  (master rerun pending)
   COMPSTEPS          PASS        | FAIL
   CONTACT            FAIL        | FAIL
   DESIGNCHECK        FAIL        | FAIL
@@ -30,7 +33,7 @@ GATE TABLE (branch | master), every gate not PASS on both sides:
   ENGCONFIG          FAIL        | FAIL
   FLIGHTQ            FAIL        | FAIL
   FRAMECOST          FAIL        | FAIL
-  INSTANT            NO VERDICT  | NO VERDICT
+  INSTANT            NO VERDICT  | NO VERDICT  (master rerun pending)
   JOINPARITY         FAIL        | FAIL
   LAZY               FAIL        | FAIL
   LINEUP             FAIL        | FAIL
@@ -38,12 +41,12 @@ GATE TABLE (branch | master), every gate not PASS on both sides:
   NOCONES            FAIL        | FAIL
   OBSTACLE           FAIL        | FAIL
   PAVEXACT           PASS        | FAIL
-  PHONETAP           FAIL        | FAIL
+  PHONETAP           FAIL        | FAIL  (master rerun pending)
   RADIALDIV          FAIL        | FAIL
   REALREFS           FAIL        | PASS
   ROUNDTRIP          FAIL        | FAIL
   ROUTE              FAIL        | FAIL
-  STRIPINC           NO VERDICT  | NO VERDICT
+  STRIPINC           NO VERDICT  | NO VERDICT  (master rerun pending)
   TAILWHEEL          FAIL        | FAIL
   TAKEOFF            FAIL        | FAIL
   TAXICLEAR          FAIL        | FAIL
@@ -51,7 +54,7 @@ GATE TABLE (branch | master), every gate not PASS on both sides:
   TOW                FAIL        | FAIL
   TREECRASH          FAIL        | FAIL
   TREESHEETS         FAIL        | FAIL
-  UISMOKE-PHONEFLY   FAIL        | FAIL
+  UISMOKE-PHONEFLY   FAIL        | FAIL  (master rerun pending)
   UNIFY              FAIL        | FAIL
   WINGFLEX           FAIL        | FAIL
 
