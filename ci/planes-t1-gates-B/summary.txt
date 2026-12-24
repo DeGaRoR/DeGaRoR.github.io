@@ -1,4 +1,4 @@
-RUNNING  so far: 9 PASS / 3 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
+RUNNING  so far: 19 PASS / 4 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
 JOB planes-t1-gates-B on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -152,17 +152,18 @@ TOUR: shard 0/4 GATE TOUR: FAIL (1); shard 1/4 GATE TOUR: FAIL (3); shard 2/4 GA
         FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; yield: 51 member(s) yielded (first: {"beam":131,"cls":"fus","t":915.3049381909682}); break: 1 member(s) broke; prop-strike: the propeller struck (ground, t 915.3); dent: the airframe dented)
         FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
         FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
-SPAWNSEAT: (running - B03)
-SIMWORKER-START: (running - B03)
-TAILWHEEL: (running - B03)
-LEAVES: (running - B03)
-MONOWHEEL: (running - B03)
-HUB: (running - B03)
-NACELLE: (running - B03)
-LIGHTWING: (running - B03)
-RODROW: (running - B03)
-ULTRALIGHT: (running - B03)
-ENGINELESS: (running - B03)
+SPAWNSEAT: GATE SPAWNSEAT: PASS   [PASS, B03]
+SIMWORKER-START: GATE SIMWORKER-START: PASS   [PASS, B03]
+TAILWHEEL: GATE TAILWHEEL: FAIL (1)   [FAIL, B03]
+        FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+LEAVES: GATE LEAVES: PASS   [PASS, B03]
+MONOWHEEL: GATE MONOWHEEL: PASS   [PASS, B03]
+HUB: GATE HUB: PASS   [PASS, B03]
+NACELLE: GATE NACELLE: PASS   [PASS, B03]
+LIGHTWING: GATE LIGHTWING: PASS   [PASS, B03]
+RODROW: GATE RODROW: PASS   [PASS, B03]
+ULTRALIGHT: GATE ULTRALIGHT: PASS   [PASS, B03]
+ENGINELESS: GATE ENGINELESS: PASS   [PASS, B03]
 UNIFY: (not run yet - B04)
 WATERTANK: (not run yet - B05)
 FLIGHTQ: (not run yet - B05)
