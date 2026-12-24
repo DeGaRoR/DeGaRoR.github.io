@@ -1,0 +1,6 @@
+HEAD cddb9e18a4cfc9c52a354294925a6d0c51668b86
+build exit 0
+l_1.log [9.bullS=2,9.vP=12,10.bullS=0] exit 0 11:27:45
+l_2.log [9.bullS=2,9.vP=12,10.bullS=0,9.tyreBull=0] exit 0 11:28:12
+l_3.log [9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0] exit 0 11:28:41
+l_4.log [9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0,9.tyreBull=0] exit 0 11:29:11
