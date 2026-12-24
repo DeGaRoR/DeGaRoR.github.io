@@ -1208,7 +1208,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // Now each stone goes to a SIZE CLASS with cells of its own size - [largest extent m, cell m] - so a cell's reach stays under its
     // own cut: A to 15 cm in 100 m cells, B to 30 cm in 200 m, C to 75 cm (the casters) and D (a strip's field stones, r[5], and
     // anything bigger) in 400 m. The same stones, matrices, batches, rings and casters - only grouped by size. ?stonereach=0 = the cells as before
-    const STONE_REACH = !(typeof location !== 'undefined' && /[?&]stonereach=0/.test(location.search || ''));
+    const STONE_REACH = false;   // PROBE ONLY (World-rocks 24 Dec, brutus-1's FRAMECOST rows): stone-reach (and stone-lod with it) off - never a ready
     const SIZE_CLS = STONE_REACH ? [[0.15, 100], [0.3, 200], [0.75, 400], [Infinity, 400]] : [[Infinity, ROCK_CELL]];
     // (WS-577 the far stone: a class cell's second level, the same stones in the parts' far copies past reach + max(40 m, 60 x its biggest);
     //  the batches only - ?stonelod=0 without it)
