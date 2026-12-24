@@ -5,3 +5,17 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [390d34050f10f1853efa43c913decdccbf32595b] WS-260 (A0 8 Dec, board): THE CUB'S NOSE TANK IN GATE INSTANT, AND THE SKIN BLOCK UNDER THE CAGE. Three parts: (1) GATE INSTANT lets the nose tank settle: its node page kills requestAnimationFrame and the tank's first shaping runs in rAF slices, so a build with a new shaping key read "fitting to the nose" for good - master was blind to the Cub's tank on both ways. The shaping's own `tick` gets its frames (a timer), and each way is read once TANK_NOSE_PENDING() is false. (2) The energy layer's relayout keeps its scene slot outside the chain's run (the nose shaping's last slice re-added the group after the hinge layer: rimW, paxLen, dashDepth, shoulderT the same objects in another order); the chain's own run (PAGE.post) appends, as before. (3) THE PLAYER'S BUG: the shared skin block (footwell, plate holes, cabin, weather sources) is one for the page and in each model's own frame; in the shed every spec commit built the flown model behind the editor's cage (apply -> setAircraft -> buildModel) and its numbers - the Cub's footwell and weather sources ~13 cm off the editor's in z - stayed on the garage skin until the crew layer built again. applyStand (which decides cage or mesh) puts back the block of whichever stands: the editor's (CAGE_UI.republish) under the cage, the flown model's (kept as a call at buildModel) for the mesh - the roll-out and its shot. Cub, settling gate: 9 rows differing -> 4 (halfW, roofY, noseDroop, dashBack: the sit 0.06 mm one build behind the tank's written-back capacity; master has the same 4 under this gate - WS-260b).
 running 'bash' '/tmp/reds-bis/step.sh'
+cbbdbb88f4f55f25dc5a0cca949e8cf0da8e63a6 is the first bad commit
+commit cbbdbb88f4f55f25dc5a0cca949e8cf0da8e63a6
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Tue Dec 8 06:51:19 2026 +0100
+
+    -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b8d4 for -28): the snapshot's two whole builds gone - the boot's "committing your build" and every roll-out and bench-check capture no longer build the whole aeroplane out to neutral and back for the 'section colours' row (the tail cuts by section under AEROSKIN; VIEW_STATE reads AEROSKIN as neutral). It came out because GATE INSTANT's Cub drew its nose tank on the short way only - the gate's blind spot, settled by WS-260.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/tools/_cage_fin.js  | 5 ++++-
+ flyDiy/tools/_cage_join.js | 7 ++++++-
+ flyDiy/tools/_cage_stab.js | 5 ++++-
+ 3 files changed, 14 insertions(+), 3 deletions(-)
+bisect found first bad commit

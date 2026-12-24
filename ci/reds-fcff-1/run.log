@@ -32,3 +32,6 @@ stage 1 first bad: 7da4f58361d2d56ef89652f01003b087883bf652 2026-12-08 hotfix 92
 == stage 2: inside the merge, 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc..7da4f58361d2d56ef89652f01003b087883bf652
 Bisecting: 3 revisions left to test after this (roughly 2 steps)
 [48f99e90d77d253995faa2358aab6f203904d7ce] EDITOR-WINS -29 WIP (built): index.html, dev.html, sw.js, version.json
+stage 2 first bad: cbbdbb88f4f55f25dc5a0cca949e8cf0da8e63a6 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b8d4 for -28): the snapshot's two whole builds gone - the boot's "committing your build" and every roll-out a
+done 2026-12-24T00:22:55Z
+END 0

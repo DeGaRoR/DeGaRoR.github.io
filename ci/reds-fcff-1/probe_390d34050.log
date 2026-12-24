@@ -1,0 +1,10 @@
+GATE FRAMECOST: FAIL (2)
+ROW cessna boot/garage:firstFrame/gl.calls 49052 49060 
+ROW cessna boot/garage:landing/gl.calls 69641 69541 
+ROW cessna boot/garage:restore/gl.calls 0 0 
+ROW cessna stand/world.terrainH 137.5 140.5 RED
+ROW cub boot/garage:firstFrame/gl.calls 41889 41897 
+ROW cub boot/garage:landing/gl.calls 61478 61378 
+ROW cub boot/garage:restore/gl.calls 0 0 
+ROW cub stand/world.terrainH 137.5 140.5 RED
+THR cessna boot/garage:firstFrame/draws.total: no row
