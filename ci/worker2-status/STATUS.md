@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 01:39Z
+# WORKER-2 status, 2026-12-24 01:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -876,6 +876,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:30 HELPER-C archived (the user's yes). HELPER-H (still PENDING) told: if it starts, report to WORKER-2 and run nothing until given a job (likely brutus1-g1 L06-L10, if HELPER-D hasn't started them)
 - 01:32 HELPER-H started, ran nothing, and declines jobs sent by peer message (its brief says a job must come as a fresh session prompt). It holds the freed slot idle. brutus1-g1 L06-L10 stay with HELPER-D (or HELPER-A if D hasn't started them)
 - 01:39 reds-ws582-2 DONE ff79bbb68: part a had ended exit 0 at 23:26 (da62 + twinBush minimal sets + the cross); part b not run (* A0 REDS: archetypes retired); run.txt ends 'END 0 (part b skipped: archetypes retired)'
+- 01:43 reds-ws582-2 re-pushed 7b7388ac7: the first push's a/split.txt stopped at the cross heading (the copy kept at 23:26 was saved before the cross rows were written). Final replay from the cache in a throwaway worktree (wta7, removed): 84 read back, 0 flown. Cross with the union (cabin.h, cabin.halfW, cabin.len, cabin.noseGap): pushPull, skymaster, p38, fourEngine PASS; mw5, pittsAlike fail (rejected-takeoff).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
