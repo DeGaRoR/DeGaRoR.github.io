@@ -1679,3 +1679,6 @@ total           1060.1 s
 
 BATTERY: PASS
 ##### line 10 exit 0
+##### line 11: for n in 8 7 56 109 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 46; a row per aeroplane in summary.txt
+## DERIVED list:8
+  GATE DERIVED: 1 aeroplanes, a process each
