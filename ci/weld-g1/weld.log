@@ -1,0 +1,7 @@
+  FAIL core: segments never merge (5)
+  FAIL core: verifyCopies finds a twin vertex's copies
+  FAIL core: verifyCollect finds every copy of a changed twin vertex (2,3)
+  FAIL damage: the frame's upload is small (120436 B vs the soup's 432000 B)
+  FAIL wiring: ?weld=1 / ?weldverify=1 the only switches (OFF by default)
+  FAIL wiring: weld_draw.js is OFF unless asked
+GATE WELD: FAIL (108 checks, 6 failed)

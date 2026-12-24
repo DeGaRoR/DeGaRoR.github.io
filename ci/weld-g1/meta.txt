@@ -1,5 +1,9 @@
 job: weld-g1 (* WELD via A0 Integration)
-sha: e6ddc21190ea92cc57f591754a11c1e6ad7f7da7
+sha: 75ff87c0565235da51e008a32d1cebc915b44921
 ref: claude/weld-wip
 box, after mirflat-1; fresh worktree /workspace/wt-weld-g1; NO build (as the job says: gates --no-build on the committed tree)
 out: claude/ci-results-weld-g1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+amended by * WELD: ref 95e84d0d6 instead of e6ddc2119 (not yet run)
+amended again by * WELD: ref 75ff87c05 (tip) instead of 95e84d0d6 (neither older SHA ran)
+HEAD 75ff87c0565235da51e008a32d1cebc915b44921 checked 16:53:23
+step1 exit 1 GATE WELD: FAIL (108 checks, 6 failed) 16:53:24
