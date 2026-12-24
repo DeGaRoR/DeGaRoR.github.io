@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 2 of 10 in; card 14/4/0 so far; card reds on master: 0 of 4; NEW rows so far 0 (none)
+RUNNING brutus1-g1: card lines 3 of 10 in; card 23/4/0 so far; card reds on master: 0 of 4; NEW rows so far 0 (none)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -20,15 +20,15 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   STOL                 card: GATE STOL: FAIL [card_L02.log]  ||  master: not run yet
   SEAPLANE             card: GATE SEAPLANE: PASS [card_L02.log]  ||  master: -
   DMGFPS               card: GATE DMGFPS: PASS [card_L02.log]  ||  master: -
-  FLOATSCLASSIC-WATER  card: not run yet  ||  master: -
-  NIGHTVISIBILITY      card: not run yet  ||  master: -
-  NIGHTEXPOSURE        card: not run yet  ||  master: -
-  WINDRASTER           card: not run yet  ||  master: -
-  PACECADENCE          card: not run yet  ||  master: -
-  HYPOT                card: not run yet  ||  master: -
-  DAY                  card: not run yet  ||  master: -
-  CLOUDGHOST           card: not run yet  ||  master: -
-  FLAPS                card: not run yet  ||  master: -
+  FLOATSCLASSIC-WATER  card: GATE FLOATSCLASSIC-WATER: PASS [card_L03.log]  ||  master: -
+  NIGHTVISIBILITY      card: GATE NIGHTVISIBILITY: PASS [card_L03.log]  ||  master: -
+  NIGHTEXPOSURE        card: GATE NIGHTEXPOSURE: PASS [card_L03.log]  ||  master: -
+  WINDRASTER           card: GATE WINDRASTER: PASS [card_L03.log]  ||  master: -
+  PACECADENCE          card: GATE PACECADENCE: PASS [card_L03.log]  ||  master: -
+  HYPOT                card: GATE HYPOT: PASS [card_L03.log]  ||  master: -
+  DAY                  card: GATE DAY: PASS [card_L03.log]  ||  master: -
+  CLOUDGHOST           card: GATE CLOUDGHOST: PASS [card_L03.log]  ||  master: -
+  FLAPS                card: GATE FLAPS: PASS [card_L03.log]  ||  master: -
   RODROW               card: not run yet  ||  master: -
   MASS                 card: not run yet  ||  master: -
   TOTEM                card: not run yet  ||  master: -
@@ -107,3 +107,4 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
 == LOGS
   card_L01.log
   card_L02.log
+  card_L03.log

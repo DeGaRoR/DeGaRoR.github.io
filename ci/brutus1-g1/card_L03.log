@@ -1,0 +1,189 @@
+===== card_L03.log df5e50ba969b87d2500f7e4d505e6557bae449c3 2026-12-24T02:14:52Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATSCLASSIC-WATER,NIGHTVISIBILITY,NIGHTEXPOSURE,WINDRASTER,PACECADENCE,HYPOT,DAY,CLOUDGHOST,FLAPS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== HYPOT ===
+PASS hyp2 / hyp3 exported by flight_core
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== DAY ===
+1. rise / transit / set against USNO, four sites
+  ok   Jolene Jun 21 transit: 20:48 vs 20:48 (0.2 min)
+  ok   Jolene Jun 21 sunrise: 12:07 vs 12:07 (0.3 min)
+  ok   Jolene Jun 21 sunset: 05:30 vs 05:29 (0.7 min)
+  ok   Jolene Jun 21 noon altitude = 90 - |lat - dec|: 58.394 vs 58.39393261749425 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Jun 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Dec 21 transit: 20:45 vs 20:45 (0.5 min)
+  ok   Jolene Dec 21 sunrise: 17:10 vs 17:10 (0.1 min)
+  ok   Jolene Dec 21 sunset: 00:19 vs 00:19 (0.2 min)
+  ok   Jolene Dec 21 noon altitude = 90 - |lat - dec|: 11.519 vs 11.518891859561023 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Dec 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   equator equinox transit: 12:07 vs 12:07 (0.4 min)
+  ok   equator equinox sunrise: 06:04 vs 06:04 (0.1 min)
+  ok   equator equinox sunset: 18:11 vs 18:11 (0.2 min)
+  ok   equator equinox noon altitude = 90 - |lat - dec|: 89.959 vs 89.95874201221187 (|d| 0.000 deg, tol 0.02)
+  ok   equator equinox noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   35 S 150 E Dec 21 transit: 01:58 vs 01:58 (0.1 min)
+  ok   35 S 150 E Dec 21 sunrise: 18:43 vs 18:43 (0.5 min)
+  ok   35 S 150 E Dec 21 sunset: 09:13 vs 09:13 (0.2 min)
+  ok   35 S 150 E Dec 21 noon altitude = 90 - |lat - dec|: 78.435 vs 78.43541822297105 (|d| 0.000 deg, tol 0.02)
+  ok   35 S 150 E Dec 21 noon azimuth: 360.000 vs 0 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Jun 21 solar midnight = lat + dec - 90: -11.522 vs -11.516729999999995 (|d| 0.005 deg, tol 0.1)
+  ok   June at 55 N never leaves nautical twilight (-11.5 deg)
+2. the moon
+  ok   moon 2026-6-21 12Z illuminated 46% vs USNO 46%
+  ok   moon 2026-12-21 12Z illuminated 90% vs USNO 90%
+  ok   moon 2026-3-20 12Z illuminated 3% vs USNO 3%
+  ok   new moon at the 2026-2-17 eclipse: 0.0%
+  ok   new moon at the 2026-8-12 eclipse: 0.0%
+  ok   full moon at the 2026-3-3 eclipse: 100.0%
+  ok   full moon at the 2026-8-28 eclipse: 100.0%
+3. the day on the world
+  ok   the world carries day, geo, setDay
+  ok   boots on the FIXED default (2026-06-21 18:00Z), never the wall clock: 2026-06-21 10:00:00 AKDT
+  ok   local time with the US daylight rule: 2026-06-21 10:00:00 AKDT
+  ok   moving date, hour, humidity, turbidity, ozone, cloud leaves atmos THE SAME OBJECT
+  ok   and its numbers bit-identical
+  ok   December is standard time: 2026-12-20 16:00:00 AKST
+  ok   an AIR field rebuilds the air (oatC 20)
+  ok   setWeather(null) restores ISA
+  ok   and the exact zero wind
+  ok   the day holds no air fields afterwards
+  ok   cloud base = 125 m per degree of spread (20/12 -> 1000 m): 1000
+  ok   saturated air: dewpoint = temperature, base on the ground
+  ok   Magnus round-trips rh <-> dewpoint
+  ok   visibility falls with turbidity and humidity: 60 > 10 > 4.3 km
+  ok   the burn is exactly zero until the LAGGED sun clears 5 deg, and the density is finite all day
+  ok   a midsummer day both holds the fog (before dawn) and takes it all (by afternoon)
+  ok   through the morning the layer only ever thins
+  ok   an overcast holds the fog in: 2.18e-3 against 0.00e+0 in the clear
+  ok   the polar day: a finite density with no sunrise to divide by (rho0 8.56e-5, burn 0.96, lagged sun 24.2 deg)
+  ok   the polar night: a finite density with no sunrise to divide by (rho0 2.18e-3, burn 0.00, lagged sun -22.7 deg)
+  ok   no wind declared: the layer is the humidity law exactly (mistCalm 1, 2.178e-3 /m)
+  ok   under 3 kt: untouched
+  ok   the wind thins it and takes it all by 10 kt (calm 1.00 > 0.94 > 0.61 > 0.20 > 0.00; a 35 kt gale: none)
+  ok   the same wind in kt, in m/s and as a legacy base vector is the same calm
+  ok   a front's wind counts (windK 2.20: calm 0.94 -> 0.08)
+  ok   the law is still ONE line in 07_day.js, and the calm is a factor on it
+  ok   makeDay(spec).spec() round-trips
+  ok   and derives the same sun and clock
+  ok   advance() never bumps the version
+  ok   3600 frames at 60x = one hour exactly: 3600.000000
+  ok   the date rolls at midnight: 2026-09-14 16:01:40 AKDT
+  ok   rate 0 is frozen
+  ok   localHours sets the local clock: 2026-09-15 12:00:00 AKDT
+4. the frame
+  ok   analytic world, noon: the sun is SOUTH (+z) and high: 0.000,0.852,0.524
+  ok   the rig azimuth (0 = +z) reads 0 at noon: 0.000
+  ok   six hours before noon the sun is EAST (+x): 0.917,0.327,-0.228
+  ok   unit vector
+  ok   island grid azimuth at noon = 180 - convergence: 160.680 vs 160.68 (|d| 0.000 deg, tol 0.01)
+  ok   island noon: the sun stands 19.32 deg east of +z in grid terms: 0.173,0.852,0.494
+  ok   and the rig azimuth reads +convergence: 19.320 vs 19.32 (|d| 0.000 deg, tol 0.01)
+  ok   the twilight ladder climbs and falls once on Jun 21 at 55 N (day civil nautical)
+  ok   a December night is night
+  ok   utcFor(8 deg, descending) finds the golden hour: 22:37
+5. the sources
+  ok   06_solar.js has no Date, no THREE, no DOM
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOUDGHOST ===
+1. the source
+  ok   RP_GLSL: rpDepth, the plain read when off
+  ok   a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame's depth test
+  ok   the second read: the point at that depth, moved by the eye
+  ok   the march reads its depth (tScene, the key) through rpDepth
+  ok   the composite's upsample weighs by the same depth
+  ok   rpW1: last frame's axis distance brought to this frame's eye and axis
+  ok   the second quad draws exactly where the depth test refused the first
+  ok   the third quad (the sky's cloud beside a crown) stands, and is on by default
+  ok   it stands just short of the far plane and is depth-tested: the sky's samples alone
+  ok   the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)
+  ok   a rim against the sky with no nearer neighbour gets the sky's mist by its own distance, never bare
+  ok   the history's bounds come from this surface's texels alone (the white line at the old screen's edge)
+  ok   RP_GLSL in the march and the composite
+  ok   the march and the composite share the uniforms
+  ok   draw(): last frame's matrix swapped in, then this frame's kept, before the march
+  ok   a mirror or a capture (not the main eye) reads the plain way
+  ok   a paused pass forgets the last frame
+  ok   only the same target size reprojects
+  ok   ?cldrp=0: as it was
+2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)
+3. WS-405: a near aeroplane in front of a cloud keeps its own depth
+  ok   rpDepth: a surface nearer than uRPNear on its own spot is read plainly (march and composite: one function)
+  ok   the march and the three composites share uRPNear
+  ok   the limit follows the aeroplane by default (S.rpNearAuto, set by the game each frame), read at every draw
+  ok   until the game has said: 80 m, a DC-3 in the chase (viewDist 1.4 x 29 m + its far wingtip); ?cldnear=0 is the A/B, ?cldnear=N a fixed N
+  ok   app.js sets S.rpNearAuto every world frame: the eye to the CG + half the span + a margin
+  ok   the defect, modelled: read by the move alone, 213 of the aeroplane's 725 pixels see the SKY (the cloud behind laid over them)
+  ok   with the limit the game sets (26.0 m): 0 of 725 see the sky - the aeroplane hides the cloud behind it
+  ok   the crown 400 m off still reads where its ray was (WS-149 kept): 1520 of 1520 pixels
+  ok   a DC-3 at 120 m, modelled: the move alone 90 of 1252 pixels see the sky; a fixed 80 m limit 90
+  ok   with the limit the game sets (144.5 m): 0 of 1252
+  ok   the cockpit view (limit 16.0 m): 130 of 1120 pixels saw the sky by the move alone, 0 now
+4. WS-405 part 2: a far ridge across the key's ridge-to-sky switch has no step
+  ok   the sky fallback reads the cloud's mean distance (key.g = gTm, the march's own)
+  ok   the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on
+  ok   19 Dec kept: a texel that saw another surface does not blend in (the white line along the strip)
+  ok   19 Dec kept: the strip a turn brings in takes the nearer neighbour's mist (the GreaterDepth quad)
+  ok   the defect, modelled: the old fallback laid 0.30 more cloud alpha on the ridge above the switch than below
+  ok   now: the step across the switch is 0.000 (the forest mist on both sides: the deck lies beyond the ridge)
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 30 s
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 60 s
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 90 s
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 120 s
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 150 s
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 180 s
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 210 s
+[run_gates] 8/9 jobs done · running FLOATSCLASSIC-WATER 240 s
+=== FLOATSCLASSIC-WATER ===
+WATER - stands, floats at gross, taxies, lifts off
+  ok    the DC-3 candidate carries the EDO 78-28000 through the join (12.8 m x 1.73 m: inside the EDO family's widened bounds)
+  DC-3 on EDO 78-28000: 13058 kg, floats EDO 78-28000 12.80 x 1.73 x 1.26 m (edo), pair 26527 kg
+  ok    DC-3 on EDO 78-28000: floats at gross - reserve 2.03 (1.8 needed), sized
+  ok    DC-3 on EDO 78-28000: stands afloat - trim 3.01 deg, keel draft 0.781 m, |v| 0.025 m/s, props dry
+  ok    DC-3 on EDO 78-28000: taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+  ok    DC-3 on EDO 78-28000: the hydroplane run lifts off - 54.1 s, 39.2 m/s, 1023 m
+  PA-18 on its floats, EDO classic: 737 kg, floats Wipline 2100 5.36 x 0.74 x 0.53 m (edo), pair 1823 kg
+  ok    PA-18 on its floats, EDO classic: floats at gross - reserve 2.47 (1.8 needed), sized
+  ok    PA-18 on its floats, EDO classic: stands afloat - trim -0.35 deg, keel draft 0.296 m, |v| 0.007 m/s, props dry
+  ok    PA-18 on its floats, EDO classic: taxies - 91 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.8 s, 21.9 m/s, 221 m
+  PA-18 on EDO 2000s: 727 kg, floats EDO 2000 4.72 x 0.71 x 0.57 m (edo), pair 1820 kg
+  ok    PA-18 on EDO 2000s: floats at gross - reserve 2.50 (1.8 needed), sized
+  ok    PA-18 on EDO 2000s: stands afloat - trim 0.17 deg, keel draft 0.315 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on EDO 2000s: taxies - 89 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.2 s, 21.8 m/s, 214 m
+13/13 checks
+GATE FLOATSCLASSIC-WATER: PASS
+
+──────── summary ────────
+NIGHTVISIBILITY PASS     0.1 s
+NIGHTEXPOSURE PASS     0.1 s
+WINDRASTER PASS     0.0 s
+PACECADENCE PASS     0.5 s
+HYPOT     PASS     1.1 s
+DAY       PASS     2.2 s
+CLOUDGHOST PASS     0.3 s
+FLAPS     PASS     3.2 s
+FLOATSCLASSIC-WATER PASS   261.0 s
+total            268.5 s
+wall             261.0 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-24T02:19:13Z
