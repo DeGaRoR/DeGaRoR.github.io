@@ -1,0 +1,2 @@
+RUNNING
+card node gates done (PROGRAMS FAIL, MATONCE FAIL, 6 PASS); card browser gates running; base not started.
