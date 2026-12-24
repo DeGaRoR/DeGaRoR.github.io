@@ -1,4 +1,4 @@
-RUNNING  so far: 34 PASS / 6 FAIL / 0 NO VERDICT (43 gates)
+RUNNING  so far: 36 PASS / 7 FAIL / 0 NO VERDICT (43 gates)
 JOB planes-t1b-gates-B on 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -64,9 +64,10 @@ NEWPLANE: GATE NEWPLANE: PASS   [PASS, B07]
 NEWPLANE-BUILDS: GATE NEWPLANE-BUILDS: PASS   [PASS, B07]
 WIRES: GATE WIRES: PASS   [PASS, B07]
 HITBOX: GATE HITBOX: PASS   [PASS, B07]
-TANKMOUNT: (running - B07)
-DASH: (running - B07)
-WINGFLEX: (running - B07)
+TANKMOUNT: GATE TANKMOUNT: PASS   [PASS, B07]
+DASH: GATE DASH: PASS   [PASS, B07]
+WINGFLEX: GATE WINGFLEX: FAIL (1)   [FAIL, B07]
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 JOINPARITY: GATE JOINPARITY: PASS   [PASS, B07]
 COMMITHYGIENE: GATE COMMITHYGIENE: FAIL   [FAIL, B07]
       FAIL no merge-base between origin/master and HEAD
