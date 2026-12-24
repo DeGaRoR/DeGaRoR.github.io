@@ -1,1 +1,17 @@
-RUNNING planes-geargap-1 (dd53e7cda): build, then the cards
+RUNNING planes-geargap-1: 4 cards so far
+
+== every card (half tanks as loaded from both specs; gear.x read straight from the two specs):
+n    | name                           | list         | gear.x raw -> loaded      | HALF TANKS  raw: mainX cgX cg-mains twShare | loaded: mainX cgX cg-mains twShare | NOT ON WHEELS (raw / loaded corners)
+1    | Piper Cub                      | reproduction |    0.375 -> 0.375    d +0.000 | 0.299 0.791 0.492 0.095                    | 0.294 0.801 0.507 0.098              | - / - 
+2    | Jodel D112                     | reproduction |    0.204 -> 0.204    d +0.000 | 0.214 0.663 0.448 0.106                    | 0.215 0.639 0.425 0.100              | - / - 
+8    | Chinook                        | original     |    1.286 -> 1.286    d +0.000 | 1.295 1.853 0.559 0.152                    | 1.295 1.852 0.557 0.151              | - / - 
+9    | Stearman-alike                 | reproduction |    0.376 -> 0.376    d +0.000 | 0.332 1.065 0.733 0.131                    | 0.332 1.065 0.733 0.131              | - / - 
+
+== gear.x moved at load by more than 2 cm (0):
+  none
+
+== NOT ON ITS WHEELS at any corner (loaded) (0 cards):
+  none
+
+== twShare outside 0.05-0.30 (loaded), every corner (0 rows):
+  none
