@@ -535,6 +535,7 @@ window.CAGE_TIPFLOAT_DRAW = ctx => {
       g.setIndex(n > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
       g.computeVertexNormals();
       const m = new THREE.Mesh(g, mat); if (nm) m.name = nm; m.castShadow = true; m.receiveShadow = true;
+      if (PL2) m.userData.aeroPlane = 2;   // WS-537: under the second plane - the join binds it to that plane's stations
       ug.add(m);
     };
     if (FG) {
