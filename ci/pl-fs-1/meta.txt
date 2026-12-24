@@ -1,0 +1,6 @@
+ref: pl-fs-1
+sha: 136365f10ba2a47e29d64f9c4ccd943acde30d31
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=FARSLOTS,ROLLANIM,COMMITHYGIENE --jobs=1
+start: 2026-12-24T06:18:34Z
+end: 2026-12-24T06:19:39Z
+node: v22.24.0
