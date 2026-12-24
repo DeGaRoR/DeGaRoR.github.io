@@ -1,0 +1,1 @@
+sha: 168d731084231a590c7ec957e3d86efd552d494a (branch, claude/twinotter-gps-cand, the amended tip; the first given 61bf8dee6 was never run), HEAD 168d731084231a590c7ec957e3d86efd552d494a checked
