@@ -1,13 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T17:57:03Z (UTC)
+- updated: 2026-12-24T18:02:26Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-24T17:57:03Z dsk-b-fix: batch 8 starts
+- running: dsk-b-fix (part B on FIX f57a00a72, batch 8 of 18); 6d: B-base; 6e: retire-b-1 next (via 6d)
+- last progress: 2026-12-24T18:02:26Z pp2-ident-1 DONE (6e): IDENT ALL 8 SAME; B adds no red (FRAMECOST, CONTACT, FLIGHTQ red identically on A). B-fix PASS 116 / FAIL 12 so far
 
 ## Queue (in order)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): TAKEN by helper 6d 13:56Z, running (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
-pp2-ident-1 (A0 Integration for * Perf Lead, 24 Dec ~16:2xZ; A 88761dc5a vs B c4040323cd, phys2_ident.js + 7 gates; out claude/ci-results-pp2-ident-1): PASSED to helper 6e at 16:29Z (TAKEN, setting up 16:31Z), since this machine runs B-fix and 6d runs B-base. If 6e declines, it runs here after B-fix.
 retire-b-1 (Garage -> helper 6d, 16:44Z; claude/garage-retire-b @23bfe07716 vs claude/a0-brutus-1 @88761dc5ad, build + 15 gates each side): 6d runs only dsk-b-base (~8 h left), so it is RE-ROUTED to helper 6e, after pp2-ident-1 (6d forwards the job text). Garage: results on claude/ci-results-retire-b-1 (or the out the job names).
 
 ## Finished jobs
@@ -75,6 +74,7 @@ retire-b-1 (Garage -> helper 6d, 16:44Z; claude/garage-retire-b @23bfe07716 vs c
   car4-r (Garage), ws556-pick-1/-2 and ws556-row-1 (Planes), ws563-c..-i (Garage/Engines), size-a (Garage), settle-a/-b (Garage), stone-core-a (World, half A on 14d3da637: PASS 169 / FAIL 22 / NO VERDICT 2 / SKIPPED 23 of 216; STRIPINC, PAVEXACT, PATCHWORKER hit by memory kills, each PASS alone) -> claude/ci-results-<id>. ws563-j: branch exists (ea267ca), no DONE message received here. eye-a (Garage, 24 Dec 08:44Z): c68b63423 vs 86a4399bc, CARS, DRIVETRAFFIC, NAMES, UISMOKE, INPUT PASS on both; DRIVE-TRIP, TOW, TRAILER SKIPPED-TIMING. eye-b (Garage, 09:35Z): the raw rows of those three (no verdicts), branch-only row in trip: CAR-VIEW "the head camera placed there: NO"; tow ALTIPORT row on both sides. eye-c (Garage, 09:56Z, 8e39889f6): trip no FAIL row (CAR-VIEW "head camera placed there: yes"); tow the same ALTIPORT row. t2-a (Garage, 11:44Z): 22 gates each side, CARDS SKIPPED-BROWSER; branch-only DESIGN FAIL (PRODUCT row) and an extra PLANELISTS row; t2-b (Garage, 12:15Z, @5426566): 19 FAIL rows on each side with the same keys, differing only in cub numbers; cessna rows identical. t2-joint (2bedc5ec0) and t2-c (6aaa85a84) DONE there (13:44Z, 13:51Z): t2-c DESIGN PRODUCT row and the PLANELISTS fixture row FAIL; t2-joint TAXICLEAR, LINEUP, PLANELISTS, MEDIA FAIL, HITBOX throws (fs is not defined) = no verdict.
 - dsk-a-fix: DONE dsk-a-fix on f57a00a72: PASS 8 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 of 11; red: SKIS,SKISARDENT -> claude/ci-results-deform-skiplough-gates
 - dsk-a-base: DONE dsk-a-base on 9bc7a13a5: PASS 9 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 11; red: SKISARDENT -> claude/ci-results-deform-skiplough-gates
+- pp2-ident-1 (A0 Integration for * Perf Lead; run by helper 6e; A 88761dc5a, B c4040323c, both built locally): DONE 17:4xZ. PHYS2 IDENT: ALL 8 SAME (exit 0). B: SNAPSAME, ROUNDTRIP, COMMITHYGIENE PASS; FRAMECOST FAIL (9), CONTACT FAIL (6 rows), FLIGHTQ FAIL (1), each with every row the same word for word on A, so the branch adds no red. ACCEPT SKIPPED-TIMING (_accept_check.js:213-216, hrtime, ok(ms < 50)). No gate killed. -> claude/ci-results-pp2-ident-1 @59b1996
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
