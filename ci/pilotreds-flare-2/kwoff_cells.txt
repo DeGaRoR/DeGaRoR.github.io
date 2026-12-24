@@ -1,0 +1,15 @@
+PILOT MATRIX: 4 cells, 4 at a time (quick) on core_1798135886185.js
+  ok cub:HOME:calm               completed 353 s · sink 0.78 · 1.1 Vs · aim 25 · swing 3.6
+  ok cub:HOME:calm:hamfist       completed 356 s · sink 0.87 · 1.14 Vs · aim 16 · swing 4.7
+  ok cub:HOME:x2                 completed 345.1 s · sink 0.78 · 1.15 Vs · aim 25 · swing 5.3
+  X  cub:HOME:x4                 completed 359.5 s · sink 0.96 · 1.15 Vs · aim 33 · swing 11.3
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.1 m   0.42 m/s   0.78 m/s       1.15       25 m      0.2 m    5.3 deg          0 345.1
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  *final 25        1 m   0.43 m/s   0.96 m/s       1.15       33 m      0.2 m  ~11.3 deg          0 359.5   Δ sink 0.64->0.96, swing 15->11.3
+  cub:HOME:calm:hamfist         completed          0        9 m    7.7/min          —      1.1 m   0.47 m/s   0.87 m/s       1.14       16 m      2.3 m    4.7 deg          1   356
+  cub:HOME:calm                 completed          0        8 m    0.9/min    legs 10      0.7 m   0.31 m/s   0.78 m/s        1.1       25 m        0 m    3.6 deg          0   353
+
+4 cells: 3 good, 0 warn, 1 bad
+wall 100 s
+PILOT MATRIX: FAIL (1 bad)
