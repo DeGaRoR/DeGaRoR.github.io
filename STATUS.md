@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T16:46:56Z)
+# WORKER-3 status (2026-12-24T16:49:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1864,6 +1864,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:44Z] * A0 Integration / WELD: weld-g1 TAKEN (e6ddc2119 = claude/weld-wip, checked; all 6 ids there; _weld_check.js read, a headless check that writes nothing). Queued on the box after skihold-3's H4 stage 2 and mirflat-1 (start ~17:05Z, ~5 min). As written, NO build: step 2's --no-build runs on the committed tree's built files. Step 1's weld.log is pushed right after it runs, then the gates.
 [16:46Z] * Pilot: skihold-3 H4 22968402e COMPLETE on the box (partial push). Stage 2 vs M 9bc7a13a5 = SAME on all 7 gates, verdicts and red rows by name: PILOT 3/3, SKIS, SKISFLY PASS; TAKEOFF FAIL, LINEUP FAIL (6), UNIFY 4/4 FAIL, ALTIPORT FAIL 1-3 + PASS on both. Stage 1 as posted (SKISARDENT FAIL (1) = M's packed-landing row, 4630 yields; both take-offs ok). Waiting for B4 from helper 1, then DONE.
 [16:46Z] * A0 Integration / WELD: weld-g1 UPDATED to 95e84d0d6 (a fast-forward of e6ddc2119, checked; all 6 ids there). e6ddc2119 never ran, so it simply runs on 95e84d0d6 into ci/weld-g1/ (no weld-g1b needed), still queued right after mirflat-1 on the box (~16:55Z).
+[16:49Z] * A0 Integration / WELD: weld-g1 UPDATE 2 taken: ref 75ff87c05 (the tip, a fast-forward of 95e84d0d6, checked; all 6 ids there). Neither older SHA ran, so the one result in ci/weld-g1/ will be 75ff87c05's. Still right after mirflat-1 on the box (~16:55Z).
 
 ## Running now
 none
