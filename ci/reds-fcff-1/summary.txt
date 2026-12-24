@@ -1,19 +1,99 @@
-reds-fcff-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+reds-fcff-1 (WORKER-8): DONE, END 0. A bisect inside one merge, built at every step with the PRE hook (pre_r5.sh: R5 undone) before each build; probe p_fcrow.sh, THRS cessna:boot/garage:firstFrame/draws.total:4760 (bad = above), STEP_CUT 2400.
+BAD 7da4f5836 (hotfix 92: merge claude/ready/editor-wins-29) probes bad; GOOD 58785f053 (hotfix 86-91) probes good.
+stage 1 (first-parent, a single step): first bad 7da4f5836 hotfix 92 - the merge.
+stage 2 (inside the merge, second parent 211592aef): first bad cbbdbb88f4f55f25dc5a0cca949e8cf0da8e63a6 2026-12-08 '-29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b8d4 for -28): the snapshot's two whole builds gone - the boot's "committing your build" ...'
+No step skipped (no 124/125 in steps.txt).
 
-build: none (built files as committed)
-bisect1.log: (no GATE line)  (running)
-bisect2.log: (no GATE line)  (running)
-pre_390d34050.log: (no GATE line)  (running)
-pre_48f99e90d.log: (no GATE line)  (running)
-pre_58785f053.log: (no GATE line)  (running)
-pre_7da4f5836.log: (no GATE line)  (running)
-pre_cbbdbb88f.log: (no GATE line)  (running)
-probe_390d34050.log: GATE FRAMECOST: FAIL (2)  (running)
-probe_48f99e90d.log: GATE FRAMECOST: FAIL (11)  (running)
-probe_58785f053.log: GATE FRAMECOST: FAIL (2)  (running)
-probe_7da4f5836.log: GATE FRAMECOST: FAIL (11)  (running)
-probe_cbbdbb88f.log: GATE FRAMECOST: FAIL (11)  (running)
-run.log: (no GATE line)  (running)
+NOTE (reading, W8): at the two GOOD points (58785f053, 390d34050) the probe printed 'THR cessna boot/garage:firstFrame/draws.total: no row' - FRAMECOST's table carried no line for that counter there, and p_fcrow.sh counts a missing row as good. At the three BAD points the row read 'ROW cessna boot/garage:firstFrame/draws.total 4726 4794 RED' (and cub 4098 -> 4141 RED).
 
+steps.txt, then per step the PRE line and the probe's GATE / ROW / THR lines:
+  7da4f5836 exit 1 | 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
+      PRE: R5 undone in flyDiy/tools/_cage_fin.js 
+      GATE FRAMECOST: FAIL (11)
+      ROW cessna boot/garage:firstFrame/draws.total 4726 4794 RED
+      ROW cessna boot/garage:firstFrame/gl.calls 49052 49516 
+      ROW cessna boot/garage:firstFrame/three.frustumTests 5363 5433 RED
+      ROW cub boot/garage:firstFrame/bytes.uniforms 676536 683532 RED
+      ROW cub boot/garage:firstFrame/draws.total 4098 4141 RED
+      ROW cub boot/garage:firstFrame/gl.calls 41889 42706 ALLOW
+      ROW cub boot/garage:firstFrame/three.frustumTests 4557 4612 RED
+      THR cessna boot/garage:firstFrame/draws.total = 4794 > 4760 BAD
+  58785f053 exit 0 | 2026-12-08 hotfix 86-91 (built)
+      PRE: no R5 line in flyDiy/tools/_cage_fin.js (nothing to undo) PRE: no R5 line in flyDiy/tools/_cage_fin.js (nothing to undo) 
+      GATE FRAMECOST: FAIL (2)
+      ROW cessna boot/garage:firstFrame/gl.calls 49052 49060 
+      ROW cub boot/garage:firstFrame/gl.calls 41889 41897 
+      THR cessna boot/garage:firstFrame/draws.total: no row
+  58785f053 exit 0 | 2026-12-08 hotfix 86-91 (built)
+      PRE: no R5 line in flyDiy/tools/_cage_fin.js (nothing to undo) PRE: no R5 line in flyDiy/tools/_cage_fin.js (nothing to undo) 
+      GATE FRAMECOST: FAIL (2)
+      ROW cessna boot/garage:firstFrame/gl.calls 49052 49060 
+      ROW cub boot/garage:firstFrame/gl.calls 41889 41897 
+      THR cessna boot/garage:firstFrame/draws.total: no row
+  48f99e90d exit 1 | 2026-12-08 EDITOR-WINS -29 WIP (built): index.html, dev.html, sw.js, version.json
+      PRE: R5 undone in flyDiy/tools/_cage_fin.js 
+      GATE FRAMECOST: FAIL (11)
+      ROW cessna boot/garage:firstFrame/draws.total 4726 4794 RED
+      ROW cessna boot/garage:firstFrame/gl.calls 49052 49516 
+      ROW cessna boot/garage:firstFrame/three.frustumTests 5363 5433 RED
+      ROW cub boot/garage:firstFrame/bytes.uniforms 676536 683532 RED
+      ROW cub boot/garage:firstFrame/draws.total 4098 4141 RED
+      ROW cub boot/garage:firstFrame/gl.calls 41889 42706 ALLOW
+      ROW cub boot/garage:firstFrame/three.frustumTests 4557 4612 RED
+      THR cessna boot/garage:firstFrame/draws.total = 4794 > 4760 BAD
+  cbbdbb88f exit 1 | 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b8d4 for -28): the snapshot's two whole builds gon
+      PRE: R5 undone in flyDiy/tools/_cage_fin.js 
+      GATE FRAMECOST: FAIL (11)
+      ROW cessna boot/garage:firstFrame/draws.total 4726 4794 RED
+      ROW cessna boot/garage:firstFrame/gl.calls 49052 49516 
+      ROW cessna boot/garage:firstFrame/three.frustumTests 5363 5433 RED
+      ROW cub boot/garage:firstFrame/bytes.uniforms 676536 683532 RED
+      ROW cub boot/garage:firstFrame/draws.total 4098 4141 RED
+      ROW cub boot/garage:firstFrame/gl.calls 41889 42706 ALLOW
+      ROW cub boot/garage:firstFrame/three.frustumTests 4557 4612 RED
+      THR cessna boot/garage:firstFrame/draws.total = 4794 > 4760 BAD
+  390d34050 exit 0 | 2026-12-08 WS-260 (A0 8 Dec, board): THE CUB'S NOSE TANK IN GATE INSTANT, AND THE SKIN BLOCK UNDER THE CAGE. Three parts
+      PRE: no R5 line in flyDiy/tools/_cage_fin.js (nothing to undo) 
+      GATE FRAMECOST: FAIL (2)
+      ROW cessna boot/garage:firstFrame/gl.calls 49052 49060 
+      ROW cub boot/garage:firstFrame/gl.calls 41889 41897 
+      THR cessna boot/garage:firstFrame/draws.total: no row
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+run.log:
+  start 2026-12-23T23:49:11Z HEAD 810773782e9abe83910fa4d0efa37381870a43cc
+  PROBE: bash /tmp/reds-bis/p_fcrow.sh
+  BAD end 7da4f58361d2d56ef89652f01003b087883bf652 probe exit 1
+  GOOD candidate 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc probe exit 0
+  == stage 1: first-parent 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc..7da4f58361d2d56ef89652f01003b087883bf652
+  7da4f58361d2d56ef89652f01003b087883bf652 is the first bad commit
+  commit 7da4f58361d2d56ef89652f01003b087883bf652
+  Merge: 58785f053 211592aef
+  Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+  Date:   Tue Dec 8 10:47:02 2026 +0100
+  
+      hotfix 92: merge claude/ready/editor-wins-29
+      
+      Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+      
+      # Conflicts:
+      #       flyDiy/HANDOVER.md
+      #       flyDiy/dev.html
+      #       flyDiy/index.html
+      #       flyDiy/sw.js
+      #       flyDiy/version.json
+  
+   flyDiy/HANDOVER.md             | 29 +++++++++++++++++++++++++++++
+   flyDiy/src/viewer/app.js       | 29 ++++++++++++++++++++++++++---
+   flyDiy/tools/_cage_energy.js   | 12 ++++++++++--
+   flyDiy/tools/_cage_fin.js      |  5 ++++-
+   flyDiy/tools/_cage_join.js     |  7 ++++++-
+   flyDiy/tools/_cage_stab.js     |  5 ++++-
+   flyDiy/tools/_instant_check.js | 13 ++++++++++++-
+   7 files changed, 91 insertions(+), 9 deletions(-)
+  stage 1 first bad: 7da4f58361d2d56ef89652f01003b087883bf652 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
+  == stage 2: inside the merge, 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc..7da4f58361d2d56ef89652f01003b087883bf652
+  Bisecting: 3 revisions left to test after this (roughly 2 steps)
+  [48f99e90d77d253995faa2358aab6f203904d7ce] EDITOR-WINS -29 WIP (built): index.html, dev.html, sw.js, version.json
+  stage 2 first bad: cbbdbb88f4f55f25dc5a0cca949e8cf0da8e63a6 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b8d4 for -28): the snapshot's two whole builds gone - the boot's "committing your build"
+  done 2026-12-24T00:22:55Z
+  END 0
