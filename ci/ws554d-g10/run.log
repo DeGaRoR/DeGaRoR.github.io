@@ -1,0 +1,4 @@
+ref 843fbf185db63378e9a84ec83eacfd6993b1ad9e (origin/claude/ci-input-ws554d-g10), detached worktree, rev-parse ok
+build: node tools/build.js exit 0
+R1: node --max-old-space-size=4096 tools/_instant_check_diag.js --builds cub --interrupt stSpan --lightdbg --only stSpan,s1X,seatH
+rc=1 wall=242s
