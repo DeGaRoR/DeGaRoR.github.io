@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T22:04:30Z (UTC)
+- updated: 2026-12-24T22:23:49Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -46,7 +46,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- labw-gates-3 (from * A0 Assist, LANDING: on helper roster-cards, STARTED ~18:56Z; branch build 15ac8f46e274, base build 6c50195251d2; ready/lab-workers-3 e8a37d976a vs ready/lab-workers-2 cbb9f096ae, each built; 11 node gates at --jobs=1; LAZY SKIPPED-BROWSER (chromium.launch), CREWLOAD SKIPPED-TIMING (real-time retries over 9 s); ~1.5 h a side, too long to slot between two REDS lines; no helper free) -> claude/ci-results-labw-gates-3
+- perf-garage-4 (from * A0 Assist, LANDING; card 46f3f1d930 vs base ca43f895e6, each built; 18 node gates, GARAGEBUGS-PAGE/GARAGETAPS/PHONETAP SKIPPED-BROWSER; INSTANTREL alone): on helper roster-cards, STARTED ~22:20Z (card build ee65cb6085aa, base build 8b838bdbeada) -> claude/ci-results-perf-garage-4
 - reds-fulltip-5 (from * A0 REDS, A0's go; 88761dc5a NOT built; 20 lines of fulltip/reds-fulltip-5.txt @ d625e2281, one lane; BENCHTIME SKIPPED-TIMING; PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU SKIPPED-BROWSER - they need a PC session): HERE since 16:35Z, nothing beside it. out: claude/ci-results-reds-fulltip-5
 - deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M on baron-1 since 12:41Z -> claude/ci-results-deform-sizedgates2-m: at 18:40Z batches 01-09 done, master build 9a046efa875a, ABSENT-ON-M: SIZECORE, SIZING; ~20 h more. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
@@ -56,12 +56,12 @@
 - reds-fullb2-5a (from * A0 REDS, LANDING, A0's PRIORITY 22:15Z: next HERE right after reds-fulltip-5, own container, one lane; 3d854a84c sources only, built by the list's first line; fullb2/reds-fullb2-5a.txt @ 832337700; worktree ready) -> claude/ci-results-reds-fullb2-5a. (reds-fullb2-5 whole was split: half B to WORKER-2.)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
-- perf-garage-4 (from * A0 Assist, LANDING; card 46f3f1d930 vs base ca43f895e6, each built; 18 node gates, GARAGEBUGS-PAGE/GARAGETAPS/PHONETAP SKIPPED-BROWSER; INSTANTREL alone): handed to helper roster-cards, after labw-gates-3 and before planes-cruci-g1 -> claude/ci-results-perf-garage-4
 - heat5-1 (from * Engines · heat, for Brutus-3 at A0 Assist's word; P a1e3a8cdf built vs master 88761dc5a; 14 gates GATES_CORE=1 jobs=2 + WATERDAMP alone; all node; HEATNET ABSENT-ON-M): handed to roster-cards, after perf-garage-4 -> claude/ci-results-heat5-1
 - planes-cruci-g1 (from * Planes; P 297836a5f vs B 1540cf487; 7 gates, CARDS SKIPPED-BROWSER; ARCHETYPES on P): handed to helper roster-cards, after its labw-gates-3 -> claude/ci-results-planes-cruci-g1
 - planes-stabtype-g3 (from * Planes; P 8f3bbfa53 vs B 1540cf487; 14 node gates + NACLAG + config_matrix.js; CARDS/PHONETAP SKIPPED-BROWSER, SHEETWORKER SKIPPED-TIMING (20 s real-time wait)): handed to roster-cards, after planes-cruci-g1 -> claude/ci-results-planes-stabtype-g3
 
 ## Finished
+- labw-gates-3 (from * A0 Assist; run by helper roster-cards) DONE 22:16Z -> claude/ci-results-labw-gates-3 (f1e972243). Branch e8a37d976a (build 15ac8f46e274) vs base cbb9f096ae (build 6c50195251d2). BRANCH-ONLY: INSTANT FAIL and INSTANTREL FAIL, same row 'cub wgSpan DIFFER 19 (noise 3)' (short build MeshPhysicalMaterial vs long build MeshStandardMaterial); base PASS both. BASE TOO (same row): BOOTLIFT FAIL (1) 'hard = 1.5 s from the world on - never lifted while steps land'; NODUMMY FAIL 'tools/engconfig_fixtures.js:32 DUMMY'. PASS both: UISMOKE, BOOT, CREWSEATS, PREMCOOK, STAGES, COMMITHYGIENE, LABEND. LAZY SKIPPED-BROWSER, CREWLOAD SKIPPED-TIMING. No re-runs (branch INSTANTREL 1776 s, near the 1800 s cap).
 - planes-stabtype-g2 (from * Planes): replaced by g3 before it started; never run.
 - planes-stabtype-g1 (from * Planes): DROPPED at Planes' word before it started (branch being reworked; a new job will follow).
 - disc-f (from * World · airfields): DROPPED at World's word (moved to WORKER-3); never started here, no branch pushed.
