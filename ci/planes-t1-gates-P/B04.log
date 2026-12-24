@@ -1,0 +1,49 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SKISARDENT,BATTPLACE,DMGSETTLE,DMGLOOK,ROLLANIM,PLANELISTS,CONTACT,TERRAINMATCH,HANDLE,PILLAR,FRAMES
+start 2026-12-24T03:42:13Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+[run_gates] 1/11 jobs done · running SKISARDENT 30 s, HANDLE 9 s
+[run_gates] 1/11 jobs done · running SKISARDENT 60 s, HANDLE 39 s
+[run_gates] 1/11 jobs done · running SKISARDENT 90 s, HANDLE 69 s
+[run_gates] 1/11 jobs done · running SKISARDENT 120 s, HANDLE 99 s
+[run_gates] 1/11 jobs done · running SKISARDENT 150 s, HANDLE 129 s
+[run_gates] 1/11 jobs done · running SKISARDENT 180 s, HANDLE 159 s
+[run_gates] 2/11 jobs done · running SKISARDENT 210 s, PILLAR 11 s
+[run_gates] 2/11 jobs done · running SKISARDENT 240 s, PILLAR 41 s
+[run_gates] 2/11 jobs done · running SKISARDENT 270 s, PILLAR 71 s
+[run_gates] 2/11 jobs done · running SKISARDENT 300 s, PILLAR 101 s
+[run_gates] 2/11 jobs done · running SKISARDENT 330 s, PILLAR 131 s
+[run_gates] 3/11 jobs done · running SKISARDENT 360 s, TERRAINMATCH 3 s
+[run_gates] 3/11 jobs done · running SKISARDENT 390 s, TERRAINMATCH 33 s
+[run_gates] 3/11 jobs done · running SKISARDENT 420 s, TERRAINMATCH 63 s
+[run_gates] 3/11 jobs done · running SKISARDENT 450 s, TERRAINMATCH 93 s
+[run_gates] 3/11 jobs done · running SKISARDENT 480 s, TERRAINMATCH 123 s
+[run_gates] 3/11 jobs done · running SKISARDENT 510 s, TERRAINMATCH 154 s
+[run_gates] 3/11 jobs done · running SKISARDENT 540 s, TERRAINMATCH 184 s
+[run_gates] 3/11 jobs done · running SKISARDENT 570 s, TERRAINMATCH 214 s
+[run_gates] 3/11 jobs done · running SKISARDENT 600 s, TERRAINMATCH 244 s
+[run_gates] 3/11 jobs done · running SKISARDENT 631 s, TERRAINMATCH 274 s
+[run_gates] 3/11 jobs done · running SKISARDENT 661 s, TERRAINMATCH 304 s
+[run_gates] 3/11 jobs done · running SKISARDENT 691 s, TERRAINMATCH 334 s
+[run_gates] 3/11 jobs done · running SKISARDENT 721 s, TERRAINMATCH 364 s
+[run_gates] 3/11 jobs done · running SKISARDENT 751 s, TERRAINMATCH 394 s
+[run_gates] 3/11 jobs done · running SKISARDENT 781 s, TERRAINMATCH 424 s
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":771}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.3,"holdSlide":14.5,"to15m":272,"stripLeftAtLiftoff":119,"wallS":219}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4511,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":763}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":134.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":375}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+=== BATTPLACE ===
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+[run_gates] 4/11 jobs done · running TERRAINMATCH 454 s, ROLLANIM 6 s
+[run_gates] 4/11 jobs done · running TERRAINMATCH 484 s, ROLLANIM 37 s
+[run_gates] 5/11 jobs done · running TERRAINMATCH 514 s, CONTACT 22 s
