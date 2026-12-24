@@ -1,4 +1,29 @@
-PARTIAL weld-g4 (e8eb8b429, box alone, built uncommitted): run 1 (base) DONE, exit 0, TWIN_BISECT_OK. Run 2 (weld=1&weldverify=1) running.
+DONE weld-g4 (e8eb8b429 = the weld-wip tip, HEAD checked, [build] uncommitted; box ALONE 18:06-18:22Z; laptop preset, v1,v2, 60 frames). Both runs exit 0, TWIN_BISECT_OK. Both DREW (draws 581 v1 / 591 v2).
+
+| run | variant | frame ms (p90) | render ms | HEAP MB | boot s |
+|---|---|---|---|---|---|
+| base | v1 | 70.5 (97.16) | 22.12 | 744.43 | 141 |
+| base | v2 | 61.8 (101.4) | 22.02 | 1442.08 | 188 |
+| weld=1&weldverify=1 | v1 | 77.32 (124.8) | 30.63 | 746.77 | 148 |
+| weld=1&weldverify=1 | v2 | 73.12 (111.95) | 32.7 | 1447.26 | 216 |
+Weld run: ratio v1 0.223 / v2 0.224; heapAddMB 63.508 / 73.715; checked 158024790 / 147710991; mismatches 0 / 0; reslots 0; killed [] on both; verifyAll true.
+Page errors 108 on all 4 (the impostor 'cone sheet EMPTY' lines among them). No WELD: TypeError line (weld-g2's clearUpdateRanges) in these logs.
+
+== run 2 weld.log PAGE / HEAP / AIRCRAFT WELD lines word for word:
+   HEAP 746.77 MB (after a GC: run node --expose-gc) | WELD {"on":true,"attached":true,"damaged":false,"spaces":198,"soupV":1950048,"twinV":435307,"ratio":0.223,"twinMB":44.497,"mapMB":19.011,"heapAddMB":63.508,"soupMB":110.618,"weldMs":2.02,"frames":365,"copyMsMed":0.57,"copyMsP95":0.57,"copyMsMax":0.57,"verifyMsMed":0.57,"verifyMsP95":0.57,"verifyMsMax":0.57,"copyKBMed":863.801,"copyKBMax":863.801,"checked":158024790,"mismatches":0,"reslots":0,"reslotMs":0,"switchMaxMB":0,"switchMaxN":0,"switchedAfterDmg":0,"switchedMBAfterDmg":0,"killed":[],"verifyAll":true}
+PAGE v1 (laptop): frame 77.32 ms (p90 124.8), render 30.63 | draws {"other":581} | tris {"other":6136252} | programs 215 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 148 s, roll-out 1 s, page errors 108
+   AIRCRAFT WELD: verts 504050, unique by all attributes 365658, by pos+nrm+uv 365548, by pos 278836; tris 521611, geo MB 34.57
+   HEAP 1447.26 MB (after a GC: run node --expose-gc) | WELD {"on":true,"attached":true,"damaged":false,"spaces":222,"soupV":2348475,"twinV":527224,"ratio":0.224,"twinMB":50.862,"mapMB":22.853,"heapAddMB":73.715,"soupMB":126.498,"weldMs":2.26,"frames":365,"copyMsMed":0.57,"copyMsP95":0.57,"copyMsMax":0.57,"verifyMsMed":0.57,"verifyMsP95":0.57,"verifyMsMax":0.57,"copyKBMed":813.539,"copyKBMax":813.539,"checked":147710991,"mismatches":0,"reslots":0,"reslotMs":0,"switchMaxMB":0,"switchMaxN":0,"switchedAfterDmg":0,"switchedMBAfterDmg":0,"killed":[],"verifyAll":true}
+PAGE v2 (laptop): frame 73.12 ms (p90 111.95), render 32.7 | draws {"other":591} | tris {"other":6255691} | programs 227 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 216 s, roll-out 1 s, page errors 108
+   AIRCRAFT WELD: verts 594681, unique by all attributes 442514, by pos+nrm+uv 442404, by pos 348842; tris 641160, geo MB 39.24
+PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+  v1           77.32   30.63      0        0   215  1326
+  v2           73.12    32.7      0        0   227  1326
+TWIN_BISECT_OK
+weld/page_v1.json weld: {"on": true, "attached": true, "damaged": false, "spaces": 198, "soupV": 1950048, "twinV": 435307, "ratio": 0.223, "twinMB": 44.497, "mapMB": 19.011, "heapAddMB": 63.508, "soupMB": 110.618, "weldMs": 2.02, "frames": 365, "copyMsMed": 0.57, "copyMsP95": 0.57, "copyMsMax": 0.57, "verifyMsMed": 0.57, "verifyMsP95": 0.57, "verifyMsMax": 0.57, "copyKBMed": 863.801, "copyKBMax": 863.801, "checked": 158024790, "mismatches": 0, "reslots": 0, "reslotMs": 0, "switchMaxMB": 0, "switchMaxN": 0, "switchedAfterDmg": 0, "switchedMBAfterDmg": 0, "killed": [], "verifyAll": true}
+weld/page_v2.json weld: {"on": true, "attached": true, "damaged": false, "spaces": 222, "soupV": 2348475, "twinV": 527224, "ratio": 0.224, "twinMB": 50.862, "mapMB": 22.853, "heapAddMB": 73.715, "soupMB": 126.498, "weldMs": 2.26, "frames": 365, "copyMsMed": 0.57, "copyMsP95": 0.57, "copyMsMax": 0.57, "verifyMsMed": 0.57, "verifyMsP95": 0.57, "verifyMsMax": 0.57, "copyKBMed": 813.539, "copyKBMax": 813.539, "checked": 147710991, "mismatches": 0, "reslots": 0, "reslotMs": 0, "switchMaxMB": 0, "switchMaxN": 0, "switchedAfterDmg": 0, "switchedMBAfterDmg": 0, "killed": [], "verifyAll": true}
+
+################ run 1 (base), as pushed earlier:
 It DREW this time: draws {"other":581} v1 / 591 v2 (the PAGE TABLE's 'main draws 0' column counts only a 'main' key; the json has 'other').
 
 == run 1 base:
