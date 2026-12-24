@@ -13,3 +13,9 @@ HEAD 6aaa85a842634ac19895a01a6fe287aea37834a5, checked
 tools/flight_core.js (5347.0 KB), index.html (21910.1 KB), dev.html (175.6 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 9f5066f5c0e1 (513 named inputs), 3244 ms
 
 ##### S3-build exit 0 (2026-12-24T13:44:22Z)
+
+##### G1 (2026-12-24T13:44:30Z): cd /workspace/wt-t2-c && cd flyDiy && echo "RUN start $(date -u +%FT%TZ) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --only=NEWPLANE,FLEET,UISMOKE,BOOT,STORY,DEFAULT,PLANELISTS,CANDIDATES,DESIGN,INPUT --jobs=2 --verbose > /workspace/worker6/t2-c-files/gates.log 2>&1; echo "RUN exit $? end $(date -u +%FT%TZ)"
+RUN start 2026-12-24T13:44:30Z HEAD 6aaa85a842634ac19895a01a6fe287aea37834a5
+RUN exit 1 end 2026-12-24T13:49:17Z
+
+##### G1 exit 0 (2026-12-24T13:49:17Z)
