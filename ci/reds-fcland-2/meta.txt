@@ -1,0 +1,29 @@
+job: reds-fcland-2   helper 9   out: claude/ci-results-reds-fcland-2 (claim 5cf2ce91e "CLAIMED by helper 9 2026-12-24T00:22:32Z", from origin/master 9bc7a13a5)
+ref 810773782e9abe83910fa4d0efa37381870a43cc   git rev-parse HEAD at start and end: 810773782e9abe83910fa4d0efa37381870a43cc
+RUN 2 (this folder's top level): a fresh full-history clone (git clone --filter=blob:none, rev-parse --is-shallow-repository = false;
+  first-parent count 7da4f5836..790154f72 = 362), checked out detached at the ref. UTC start 2026-12-24T02:01:10Z, end 2026-12-24T04:20:05Z, driver exit 0.
+RUN 1 (run1_shallow_INVALID/): the same command in a worktree of the container's SHALLOW clone; invalid, see its README.txt.
+command (from the worktree root, exactly as the job gave it):
+  cp -r ci/reds-bis /tmp/rb && STEP_CUT=2400 OUT=ci/reds-fcland-2 GOODS="7da4f58361d2d56ef89652f01003b087883bf652" BAD=790154f72e85d7fe1420a704dd7f0cf6c40cad35 THRS="cub:boot/garage:landing/draws.total:12865" PROBE="bash /tmp/reds-bis/p_fcrow.sh" bash /tmp/rb/bis.sh
+  (the same variables were also exported first; run detached with setsid nohup; nothing else ran on the machine)
+nproc: 4   node -v: v22.24.0
+cub boot/garage:landing/draws.total per probed commit (the ROW line of each probe_<sha>.log: baseline / now), and its GATE FRAMECOST line:
+  25abe88c8 | GATE FRAMECOST: FAIL (18) | cub boot/garage:landing/draws.total 12304 12540 RED
+  37972fc95 | GATE FRAMECOST: FAIL (16) | cub boot/garage:landing/draws.total 12304 12933 RED
+  3e7c6a21c | GATE FRAMECOST: FAIL (18) | cub boot/garage:landing/draws.total 12304 12540 RED
+  49b2979a0 | GATE FRAMECOST: FAIL (21) | cub boot/garage:landing/draws.total 12304 12933 RED
+  62530fc55 | GATE FRAMECOST: FAIL (21) | cub boot/garage:landing/draws.total 12304 12933 RED
+  6457e14c9 | GATE FRAMECOST: FAIL (14) | cub boot/garage:landing/draws.total 12304 12540 RED
+  6f308818a | GATE FRAMECOST: FAIL (21) | cub boot/garage:landing/draws.total 12304 12933 RED
+  741d65bab | GATE FRAMECOST: FAIL (14) | cub boot/garage:landing/draws.total 12304 12540 RED
+  790154f72 | GATE FRAMECOST: FAIL (15) | cub boot/garage:landing/draws.total 12304 13189 RED
+  79cc576c4 | GATE FRAMECOST: FAIL (14) | cub boot/garage:landing/draws.total 12304 12540 RED
+  7da4f5836 | GATE FRAMECOST: FAIL (13) | cub boot/garage:landing/draws.total 12304 12540 RED
+  83652d1d2 | GATE FRAMECOST: FAIL (18) | cub boot/garage:landing/draws.total 12304 12540 RED
+  901a031d2 | GATE FRAMECOST: FAIL (16) | cub boot/garage:landing/draws.total 12304 12540 RED
+  a0938c032 | GATE FRAMECOST: FAIL (20) | cub boot/garage:landing/draws.total 12304 12933 RED
+  ae8135964 | GATE FRAMECOST: FAIL (20) | cub boot/garage:landing/draws.total 12304 12933 RED
+  c5dbb1c98 | GATE FRAMECOST: FAIL (21) | cub boot/garage:landing/draws.total 12304 12933 RED
+  da58265d8 | GATE FRAMECOST: FAIL (16) | cub boot/garage:landing/draws.total 12304 12540 RED
+  dc2773e2a | GATE FRAMECOST: FAIL (14) | cub boot/garage:landing/draws.total 12304 12540 RED
+  fad5ec4e6 | GATE FRAMECOST: FAIL (21) | cub boot/garage:landing/draws.total 12304 12933 RED

@@ -14,3 +14,6 @@ fad5ec4e6 exit 1 | 2026-12-09 Merge commit 'da40e2223' into claude/world-bench
 c5dbb1c98 exit 1 | 2026-12-09 hotfix 131 + ladder-2 (built)
 741d65bab exit 0 | 2026-12-09 hotfix 121 - freezec-1 (neutral on the freeze, its flight-log lines, no readback stall; Perf Lead 9 Dec 13:24
 dc2773e2a exit 0 | 2026-12-09 hotfix 141 - allowables-1 (glass compression allowable 180 -> 300 MPa, sources in the row; GATE LOAD green)
+da58265d8 exit 0 | 2026-12-09 THE LADDER 0-5 + THE GRAPHICS SCREEN (built)
+901a031d2 exit 0 | 2026-12-09 hotfix 131 - perf-lead-ladder-1 (THE LADDER 0-5 + the graphics screen, the user's 9 Dec ruling)
+49b2979a0 exit 1 | 2026-12-09 LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)

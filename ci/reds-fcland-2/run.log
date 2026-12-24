@@ -9,3 +9,6 @@ stage 1 first bad: 6f308818a916780d9a95699e56b7741c97c39f50 2026-12-09 world-ben
 == stage 2: inside the merge, 25abe88c8bc009d34c5a317a5ec2b45b23f432c3..6f308818a916780d9a95699e56b7741c97c39f50
 Bisecting: 103 revisions left to test after this (roughly 7 steps)
 [79cc576c4d1102491b5033260078c074768b1312] hotfix 133 - garage-phone-2 (the one-tap phone bench, GATE PHONEBENCH)
+stage 2 first bad: 49b2979a01ef4b19c034ee62390e77e7b64dfb37 2026-12-09 LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)
+done 2026-12-24T04:20:05Z
+END 0
