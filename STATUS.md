@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-24 10:50Z
+# WORKER-2 status, 2026-12-24 10:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **deform-skimu**, started 09:50Z: RUNNING FIX: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS / BASE: not in yet; FIX claude/deform-skimu-wip 2880d66038cf4aead35d51912742987c9c7721f7 (packed snow ski mu 0.04/0.08 -> 0.10/0.20, SOFTGROUND B bound 0.10-0.20; re
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -934,6 +933,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:22 flr-3 DONE (HELPER-D, claude/ci-results-flr-3 97fe2cff2): part B p-side PASS 7 / FAIL 8 / NV 0; red only on p: none; red on both: PILOTMATRIX (p 12 regressed vs m 6: 10 rows p only, mostly cub HOME calm sink ~0.75->1.8), TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL, UNIFY, TOW (p adds a PERF frame-time row: box-bound), APSMOOTH. HELPER-D free
 - 10:38 skihold-1 (* Pilot: 8 gates h vs m, q SKISARDENT + direct trace) given to HELPER-D (free; lnz-1 runs on HELPER-A, so no need to wait); out claude/ci-results-skihold-1
 - 10:50 check: deform-skimu BASE side ending (8 of 9, SKISEL last). lnz-1 (HELPER-A): z, w, p in, m running. skihold-1 (HELPER-D): h running. No OOM since 08:03
+- 10:56 deform-skimu DONE: FIX and BASE both 8 PASS / SKISARDENT FAIL (1); FIX trades the packed-landing red (now 224 m run, 41 m past the end, reported) for a packed take-off red (stuck in TAXI at 150 s; BASE off in 49 m); SKIS slide-out 60.6 -> 31.7 m
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -942,6 +942,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-skimu | 10:56 | end | DONE FIX: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS / BASE: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS; FINDING: the same verdicts on both sides (8 PASS, SKISARDENT FAIL (1)), but SKISARDENT trades one red row for another. FIX passes the PACKED LANDING (run 224 m, 41 m past the end, REPORTED; BASE: the overrun into the bank, 4511 yields) and FAILS the PACKED TAKE-OFF: "off in null m (null m left)" - the PC-6 on skis never leaves TAXI in  |
 | floatkit-r5 | 09:50 | end | DONE floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 1 of 8, B 2 of 8; FINDING: ROLLANIM is flaky on BOTH sides, the same way - 3 FAILs in 16 alternating runs, REF 1 / B 2, with two failure modes: (1) G1037 THE CHECK 96.1 B/frame when the bound's "linkage snap" measured 0.0 (B run 4; as in r3 and r4's REF run 3), and (2) G1115 THE FIXED ROLL 64.1 B/frame against a bound of 64 (B run 6, REF run 7) - a 0.1 B/frame overshoot. Neither is REF's: the four card re-bake fixed "four" (efx: the saved file is the bake); ENGCONFIG still FAILs on pushpu |
 | floatkit-r4 | 09:26 | end | DONE floatkit-r4: four.json leaves + ROLLANIM alone 3 runs a side; FINDING: THE CHECK is 96.1 bytes / frame on EVERY run, both sides (and THE ROLL 16.1). What moves is the BOUND: 64 + "the linkage's snap", measured each run - 98.0 or 96.9 in the passing runs, 0.0 in the one FAILING run (REF run 3, as in r3's line). So ROLLANIM's red is the snap allowance measuring 0.0 on that run, not REF allocating more; B can hit it the same way (its six runs here all measured the snap). run_gates prints a check's row only when it fails, so the passing runs above show "(no G1037 line)"; the six runs of the g |
 | floatkit-r3/REF-FK | 09:18 | end |  |
