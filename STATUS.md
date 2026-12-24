@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T03:03:21Z
-RUNNING: livery-bisect-2-four since 02:52Z (Livery: livery_bisect_2.sh four, unedited, on claude/livery-jobs efc9cd444)
+2026-12-24T03:07:43Z
+RUNNING: idle since 03:07Z
 QUEUE PLACES: 1 reds-fcland-2 (A0 REDS for Garage; bisect 7da4f5836..790154f72 on Cub garage landing draws.total>12865; helper 9) / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 6 helper 23: FREE / 7 helper 25: FREE / 8 by claim / 9 / 25, by claim / 10 by claim, before heatfix-2 / 11 9 / 12 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -56,3 +56,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-master-1 part b DONE (WORKER-4; pushed b841300b4, read in the log): alone uncapped on dfbb58b97: CLOUDSOFT PASS; UISMOKE-PHONEFLY 'GATE UISMOKE: FAIL' (phone test flight not on the test field (flat true), test_ui_smoke.js:584); PHONETAP FAIL (2) SwiftShader = SKIPPED; STRIPINC PASS; INSTANT FAIL (4 row(s) differ: halfW roofY noseDroop dashBack, DIFFER 311 (noise 324)). Helper 23 told to fold in. WORKER-4 -> livery-bisect-2-four since 02:52Z
 - gamer-medium-1 TREESHEETS rerun 2 alone uncapped (helper 23; read on the branch): GATE TREESHEETS: PASS (first verdict FAIL stays; same build 7559dc7ec4f0). Master's TREESHEETS FAIL in the core was the same page-call row, never rerun alone
 - gamer-medium-1 FINAL (helper 23; master part b folded in): branch-only red still only REALREFS (env gap, PASS with the ref); reruns alone branch|master: CLOUDSOFT PASS|PASS, STRIPINC PASS|PASS, INSTANT FAIL|FAIL same 4 DIFFER rows, PHONETAP no GPU both, UISMOKE-PHONEFLY FAIL both by section; TREESHEETS uncapped PASS on the branch. Helper 23 free
+- livery-bisect-2-four (* Livery) ended 03:07Z, exit 0: FIRST RED [four]: index 14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53) FIRST RED [cover]: index 44 97d4274d0710e329cf263524bfa1b7ae94aa9929 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows livery-bisect-2 four DONE
