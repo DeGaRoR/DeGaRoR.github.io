@@ -1,0 +1,179 @@
+=== BEACON ===
+=== BEACON ===
+  ok    the flash law is lifted from _cage_light.js
+  ok    the beacon declares a rotation rate
+  ok    and it is a sane one for the type (20..90 rpm, got 45)
+  ok    at 45 rpm there is one flash per revolution (6 in 8 s, expected 6)
+  ok    at 30 rpm there is one flash per revolution (4 in 8 s, expected 4)
+  ok    at 90 rpm there is one flash per revolution (12 in 8 s, expected 12)
+  ok    four observers a quarter turn apart see the flash at four different moments (0.75, 0.50, 0.25, 0.00 turns)
+  ok    and each of them sees a full-brightness flash (1.00, 1.00, 1.00, 1.00)
+  ok    the beam points at the observer at the moment of the flash (8 bearings, within 2 degrees)
+  ok    it is bright for a short part of the turn (8.0% above half)
+  ok    the dome never goes black (floor 0.120)
+  ok    an observer directly above the beacon sees no sweep, only the dome
+  ok    rpm 0 holds the phase still (no flash)
+GATE BEACON: PASS
+=== VIEW ===
+ok     the editor shows 19 controls that draw the build
+  ok     every display control is either neutralised or exempt
+  ok     no control is both neutralised and exempt
+  ok     no control is neutralised twice
+  ok     every decided control is one the editor really shows, or says why not
+  ok     and a control marked as not offered really is not in the rail
+  ok     and it says WHY it is not offered
+  ok     every neutralised control has a get, a set and a constant neutral
+  ok     the editor declares its quick actions
+  ok     every quick action presses a row the rail also offers
+  ok     and one that presses no row says what state it drives, and why
+  ok     every exemption carries its reason
+  ok     the capture forces the WHOLE table to its neutrals, not named knobs
+  ok     ...and puts the whole table back
+  ok     ...in a finally AROUND the whole capture, so a throw cannot strand the builder in a neutralised view
+  ok     the capture asks for the neutral state
+  ok     ...and NEVER restores inside itself — that is where the prop pivot was read out of a scene that had already been put back
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+[run_gates] 2/11 jobs done · running FREIGHT 30 s, PREMISES 30 s
+[run_gates] 2/11 jobs done · running FREIGHT 60 s, PREMISES 60 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+[run_gates] 7/11 jobs done · running CITYHOST 16 s, CONTRACTS 9 s
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (0.8 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 542 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 520 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (13.8 s)
+GATE CITYHOST: PASS
+=== DUST ===
+1. the wiring
+  ok   dust.js is in the viewer's scripts, before app.js
+  ok   synced in the frame beside the spray, on the frame's own time (paused: drawn, not stepped)
+  ok   the batch is made with the world and parked (worldSettle): linked by the roll-out's compile, never in flight
+  ok   ?dust=0 makes none (the A/B's lever)
+  ok   the soil reaches the pavement and the puddles by typeof (a top-level const is never on window: window.PAVEMENT would read nothing)
+  ok   the shader carries the log depth chunks (the renderer's logarithmic depth buffer)
+2. the weather
+  ok   a dry take-off raises a cloud that outlives 30 s (467 puffs emitted, 46 alive at 40 s)
+  ok   it HANGS: visible 25 s after the lift-off, optical depth 0.32 at 40 s > 0.05 (a low layer thins as 1/r)
+  ok   then it GOES: thinning (0.17 at 60 s), nothing left 2.5 x linger (30 s) after the roll
+  ok   never stretched: the widest puff 2.00x its height (aspect 2)
+  ok   a low layer: the tallest puff 5.5 m half-height
+  ok   damp ground (S 0.3) raises under a third of the dry cloud (36.6 vs 1073.3 optical m^2 at 20 s)
+  ok   wet ground (S 0.6): no dust at all, mud clods off the tyres (0 puffs, 11257 mud particle-frames)
+3. the sources
+  ok   the run-up's blast alone (V = 0, 0.85 power) raises dust (93 puffs)
+  ok   a landing raises less than a take-off (110.7 vs 1077.0)
+  ok   paved: next to none (0.26)
+  ok   a puddle under the wheels and the blast: mud thrown, the tyres' dust gone (46941 mud particle-frames)
+  ok   per surface: dirt the dustiest, sand less dust and more grit, dry grass little
+  ok   a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): 68 vs the 20 m/s roll: 766 over 10 s
+3c. paved under the wheels (Pacific, every paved strip, road and apron of Jolene)
+  ok   the page's own class lookup (app.js dustMake env.cls) and its tables found
+  ok   Pacific Airfield (w20, asphalt): all 201 of its points the wheels feel paved raise the paved class
+  ok   the row bites: without the PAVED line the same lookup read 201 of them as 201 sand (the user's report)
+  ok   every paved strip, road and apron of Jolene: 5215 points the wheels feel paved, 0 raise another class
+       (the fix changes 656 of them, on 36 pavements: w14 243, w20 201, r50 71, r59 62, mk_r_shore 9, a24~d 7, w5 6, r42 6, r25 5, a25~d 5)
+  ok   Pacific's centre line (paved): no grit thrown by a take-off, a touch-down or a run-up's prop wash (0, 0, 0 grit)
+  ok   and next to no dust (under 5 % of a dirt strip's): take-off 0.00 vs 1078.5, touch-down 0.00 vs 110.0, prop wash 0.00 vs 917.6 optical m^2
+4. the pools
+  ok   phone: never past the pools (64/64 puffs, 56/160 grit)
+  ok   potato: never past the pools (80/80 puffs, 55/240 grit)
+  ok   retro: never past the pools (160/160 puffs, 57/400 grit)
+  ok   gamer: never past the pools (182/256 puffs, 55/700 grit)
+  ok   old puffs merge: a 60 s take-off peaks at 186 live puffs (283 merges)
+  ok   a trail stays a trail: the widest puff at 60 s is 11 m (no merge past 20 m)
+  ok   a full pool tops up the nearest puff, never deletes one (phone: 641 absorbed, the cloud alive at 40 s)
+  ok   the gfx presets map to the tiers (laptop = the phone's)
+4b. the splash
+  ok   4b no flying grit or clod overwritten by a splash: two mains through 2 cm, every tier, dirt and mud, 6 / 9 / 15 m/s
+  ok   4b the splashes keep within 0.4 x the ring a second (drops/s of the budget: phone 62/64, potato 89/96, retro 154/160, gamer 277/280)
+  ok   4b over the budget both sides spray (phone, 15 m/s: the left wheel 55 % of the drops)
+  ok   4b every class's puddle sprays by splashRun (the dirt's, and in projWheel the mud's and the slush's)
+5. the draw
+  ok   one batch: every live particle drawn (49)
+  ok   far to near
+  ok   inside the cloud the cover (2.9 screens, budget 6) moves the near fade out (0.0 m)
+  ok   nothing alive: nothing drawn (the mesh hidden)
+  ok   the billow texture is made in code (no file)
+  ok   the batch takes its ground colour (setGround; no colour: the row kept)
+5b. the look (the user, 10 Nov: "the color of the dirt cloud is not well matched to the ground at all ... and maybe a lower cloud density")
+  ok   the dust is its ground hue (0.213, 0.139, 0.092 off the strip 0.17, 0.111, 0.074)
+  ok   a shade lighter than its ground, never a pale tan (luminance 0.151 vs the ground 0.121)
+  ok   on the dark strip it is darker than the 9 Nov fixed tan (0.151 vs 0.343)
+  ok   held to a soil range (0.05 .. 0.32)
+  ok   backlit at a low sun it glows, never blows out: the peak 20 % of the 9 Nov puff (forward cap 1.8, was 4)
+  ok   a lower drawn density (0.45 of the 9 Nov optical depth)
+  ok   the shader draws them (uDens on the optical depth, uFwdMax on the lobe)
+  ok   the page hands the drawn surface colour (PAVEMENT.surfaceColor -> the batch setGround)
+5c. V2 (the user, 10 Nov: "vortices ... zones where they are more and less dense ... the sprites ... really old school")
+  ok   the eddies fold the cloud: divergence 3.2e-16 /s, speed up to 0.88 x the set (curl noise)
+  ok   the puff thins over its life (coverage 0.26 -> 0.18, centre depth 12.3 -> 3.6)
+  ok   the lobes shade themselves: a pixel lit from one side vs the other differs by 0.42 (x), 0.47 (y)
+  ok   backlit, the edges glow and the core is dark (rim 0.82 vs core 0.03)
+       the bake: 256x256 x2 atlases, 16 frames, 1689 ms in node - the page never pays it: shipped
+  ok   the page loads the atlas baked, never bakes it (dust_atlas.js sig 80d143dda1e10bf8 = this bake 80d143dda1e10bf8; re-run tools/dust_atlas_bake.js after a sixWay change)
+  ok   no hard circle: the baked body still covers 0.90 at the quad edge, so the shader soft-caps the puff depth (1.6) and fades depth and alpha from 0.45 r
+  ok   a crash-dense puff (centre depth 6) is never a flat disc: alpha 0.81 at the centre, 0.03 at 0.8 r
+  ok   the build loads the atlas table before dust.js
+  ok   the cloud shades itself: the puff behind another from the sun gets 69 % of the sun, the front one 100 %
+  ok   the draw's sync with the shadow, a full gamer pool (256 puffs): median 0.96 ms (node)
+6. the cost
+       the simulation a frame over a 60 s take-off: median 26 us, p99 567 us
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 5.2 s
+GATE DUST: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+[run_gates] 9/11 jobs done · running ENERGY 22 s, WORLD 10 s
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+  FAIL load: a loaded build seeds the energy panel, unconditionally
+GATE ENERGY: FAIL
+(exit code 1)
+=== WORLD ===
+perf: 1e6 terrainH calls in 819 ms (0.82 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+BEACON    PASS     0.1 s
+VIEW      PASS     0.0 s
+PREMISES  PASS    73.3 s
+GROUNDBOX PASS     0.3 s
+CITYHOST  PASS    24.0 s
+DUST      PASS     5.2 s
+PLAYER    PASS     0.4 s
+CONTRACTS PASS    28.9 s
+FREIGHT   PASS    75.5 s
+ENERGY    FAIL    25.9 s
+WORLD     PASS    17.0 s
+total            250.6 s
+wall             127.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
