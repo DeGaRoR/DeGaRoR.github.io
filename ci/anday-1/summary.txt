@@ -1,8 +1,18 @@
-RUNNING anday-1 (partial at 15:11): 9 of 10 run_gates jobs done, CLOUD still running; GATE lines printed so far below (run_gates prints the rest as their batch ends)
+DONE anday-1: 10 PASS / 0 FAIL / 0 NO VERDICT (by gate, the last verdict where a gate ran alone again)
 
 HEAD b6a8bc8f08c28e676a81161d496b6605e527675f checked (git rev-parse HEAD in /workspace/wt); build exit 0 14:44:41 (never committed)
 
-GATE NIGHTVISIBILITY: PASS
+-- GATE lines
 GATE CLOCK: PASS
 GATE CLOCKBAKE: PASS
 GATE WXMENU: PASS
+GATE HONESTY: PASS
+GATE FLYTANK: PASS
+GATE CTXRESTORE: PASS
+GATE PHONEFX: PASS
+GATE NIGHTVISIBILITY: PASS
+GATE CLOUD: PASS
+GATE MICRO: PASS
+
+-- FAIL rows, word for word
+(none)
