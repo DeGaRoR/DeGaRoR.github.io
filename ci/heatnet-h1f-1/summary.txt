@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 276 PASS / 36 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 313 of 481 gates, 29 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 285 PASS / 38 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 324 of 481 gates, 30 of 44 batches
 
-COUNTS: PASS 276, FAIL 36, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 285, FAIL 38, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -586,6 +586,20 @@ WS109                  PASS       B29   shard 0/4: GATE WS109: PASS | shard 1/4:
 SIMWORKER-EDGES        PASS       B29   GATE SIMWORKER-EDGES: PASS
 SIMWORKER-PLACE        PASS       B29   GATE SIMWORKER-PLACE: PASS
 SIMWORKER-FLOAT        PASS       B30   GATE SIMWORKER-FLOAT: PASS
+SKIP-AMPHIB            PASS       B30   GATE SKIP-AMPHIB: PASS
+GEAR                   PASS       B30   GATE GEAR: PASS
+BRAKEDRAW              PASS       B30   GATE BRAKEDRAW: PASS
+RETRACT                PASS       B30   GATE RETRACT: PASS
+HOUSE                  PASS       B30   GATE HOUSE: PASS
+LODS                   PASS       B30   GATE LODS: PASS
+VILLAGE                PASS       B30   GATE VILLAGE: PASS
+BAY                    PASS       B30   GATE BAY: PASS
+BEACON                 PASS       B30   GATE BEACON: PASS
+PARTS                  FAIL       B30   GATE PARTS: FAIL
+      FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+      FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+ENGUNITS               FAIL       B30   GATE ENGUNITS: FAIL (1)
+      FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 406 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
