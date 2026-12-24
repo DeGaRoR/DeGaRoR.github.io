@@ -1,6 +1,6 @@
 reds-fullbr-2b on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3 of 18
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 14 / FAIL 0 / NO VERDICT 0
+lines done: 1, 2, 3, 4 of 18
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 28 / FAIL 0 / NO VERDICT 0
 
 NIGHTVISIBILITY        GATE NIGHTVISIBILITY: PASS [line 3]
 PACKINPUTS             GATE PACKINPUTS: PASS [line 3]
@@ -16,3 +16,17 @@ BOOMBOX                GATE BOOMBOX: PASS [line 3]
 FADES                  GATE FADES: PASS [line 3]
 DAY                    GATE DAY: PASS [line 3]
 LIVERYSTROKE           GATE LIVERYSTROKE: PASS [line 3]
+TECH                   GATE TECH: PASS [line 4]
+STORY                  GATE STORY: PASS [line 4]
+PLOTQUERY              GATE PLOTQUERY: PASS [line 4]
+GEO                    GATE GEO: PASS [line 4]
+DEPOSITCOST            GATE DEPOSITCOST: PASS [line 4]
+SETTLE                 GATE SETTLE: PASS [line 4]
+BLDLIGHT               GATE BLDLIGHT: PASS [line 4]
+WINGSMITH              GATE WINGSMITH: PASS [line 4]
+WATER                  GATE WATER: PASS [line 4]
+CLOCK                  GATE CLOCK: PASS [line 4]
+CGBAND                 GATE CGBAND: PASS [line 4]
+LEAVES                 GATE LEAVES: PASS [line 4]
+SNOWMUDFX              GATE SNOWMUDFX: PASS [line 4]
+ANIMOTION              GATE ANIMOTION: PASS [line 4]
