@@ -1,9 +1,9 @@
-RUNNING twin-page-2: 2 ok / 0 FAILED / 0 error or no verdict, of 2 run
+RUNNING twin-page-2: 3 ok / 0 FAILED / 0 error or no verdict, of 3 run
 twin-page-2 (* Twin Otter perf, A0, via A0 Integration and WORKER-2): ref 07d6879df859af009ca79a43605c5e7d44063e44; verdicts are run.log's PAGE lines, OWNERS tables (in run.log; OWNERS TOTAL quoted here) and TWIN_BISECT_OK / FAILED (no GATE line); see meta.txt
 
 v1 --phone  exit 0, TWIN_BISECT_OK | PAGE v1 (phone profile, [object Object] scale [object Object]): frame 0.08 ms (p90 0.17), render 0 | draws {"other":0} | tris {"other":0} | programs 21 | tex uploads: 0 calls on 0/120 frames, 0 MB | boot 32 s, roll-out 32 s, page errors 0 | OWNERS TOTAL: draws 0, tris 0, geo MB 0
 v2 --phone  exit 0, TWIN_BISECT_OK | PAGE v2 (phone profile, [object Object] scale [object Object]): frame 0.13 ms (p90 0.27), render 0 | draws {"other":0} | tris {"other":0} | programs 24 | tex uploads: 0 calls on 0/120 frames, 0 MB | boot 33 s, roll-out 34 s, page errors 0 | OWNERS TOTAL: draws 0, tris 0, geo MB 0
-v1          not run yet
+v1          exit 0, TWIN_BISECT_OK | PAGE v1 (laptop): frame 88.35 ms (p90 114.8), render 29.13 | draws {"other":580} | tris {"other":6136240} | programs 215 | tex uploads: 2652 calls on 120/120 frames, 3.05 MB | boot 209 s, roll-out 1 s, page errors 108 | OWNERS TOTAL: draws 579, tris 8619179, geo MB 356.96
 v2          not run yet
 v2-WIN      not run yet
 v2-LIVPAT   not run yet
@@ -17,5 +17,6 @@ v1+WIN      not run yet
 v1+LIVPAT   not run yet
 
 == PAGE TABLE lines from run.log
+  PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
   PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
   PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
