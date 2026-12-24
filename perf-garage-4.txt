@@ -1,0 +1,11 @@
+# JOB perf-garage-4: 21 gates (8 node --jobs=2, 13 browser --jobs=1, INSTANTREL alone), card vs base, for * Garage · phone UI via A0 Assist (GARAGE-BATCH for Brutus-2 batch 2; NO ready is pushed by this job). Out: claude/ci-results-perf-garage-4 (commit flyDiy/ci/perf-garage-4 only; never a build or a source file). ~2-3 h.
+# CARD = claude/perf-garage-2 46f3f1d930 (sources only: BUILD it). BASE = ca43f895e6 (brutus-1's ca43f895e, sources only: BUILD it).
+# For each SIDE in (card 46f3f1d930, base ca43f895e6), one after the other:
+#   git fetch -q origin claude/perf-garage-2 claude/a0-brutus-1 && git checkout -q -f <sha> && test "$(git rev-parse --short=10 HEAD)" = "<sha>" || { echo WRONG HEAD; exit 9; }
+#   mkdir -p flyDiy/ci/perf-garage-4; (cd flyDiy && node tools/build.js > ci/perf-garage-4/<side>_build.log 2>&1)
+#   (cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,GARAGEFIRST,GARAGEBUGS,EDBUGS,POSEHIDDEN,ROOMMERGE,COMMITHYGIENE > ci/perf-garage-4/<side>_node.log 2>&1)
+#   (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,ROUNDTRIP,INSTANT,GARAGEBUGS-PAGE,GARAGETAPS,SHEDSHADOW,HANGARVIEW,UISMOKE,UISMOKE-PHONE,PHONETAP,PHONEBENCH,PLANETHUMB > ci/perf-garage-4/<side>_browser.log 2>&1)
+#   (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL > ci/perf-garage-4/<side>_instantrel.log 2>&1)
+#   git checkout -q -f -- . (drop the build before the next side; keep flyDiy/ci/perf-garage-4 aside and restore it)
+# LOOK CLOSELY: ROUNDTRIP (card 6 vs base 2 earlier) and SHEDSHADOW (card 3 FAIL vs base PASS earlier): every FAIL row word for word, BOTH sides.
+# summary.txt: a table gate | card | base, every FAIL row word for word on each side, and the rows that differ between sides.
