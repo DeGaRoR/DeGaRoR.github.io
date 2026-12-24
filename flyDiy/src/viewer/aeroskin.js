@@ -5203,8 +5203,10 @@ const AEROSKIN_HOOK = function (shader) {
     .replace('#include <common>',
              AERO_NMAT_FS + AERO_PARS_FS + (W ? W.AERO_WX_PARS_FS : '')
              + '\n#include <common>')
-    // SKINFLIP: the skin's face terms see the face the material was authored for (-1 on a flipped back-side skin)
-    .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  faceDirection *= uAeroFlip;')
+    // SKINFLIP: NO faceDirection term. A BackSide material draws with gl.frontFace CW (three's setFlipSided), so the faces it
+    // draws are FRONT-facing to GL and faceDirection is +1 there; the flipped twin (FrontSide, winding reversed) draws the same
+    // faces front-facing too, +1 already. Negating it lit the cabin's inside glow (step(faceDirection, 0)) and turned the
+    // liner's bump frame: the 24 Dec diag (OFF2 = OFF exactly, ON brighter on every liner, max 253)
     .replace('#include <map_fragment>', AERO_HOLE_FS + AERO_ALBEDO_FS)
     .replace('#include <normal_fragment_maps>',
              AERO_SURFACE_FS + (W ? W.AERO_WX_SURF_FS : ''))
