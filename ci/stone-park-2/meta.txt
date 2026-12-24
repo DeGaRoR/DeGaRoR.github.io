@@ -1,0 +1,14 @@
+job: stone-park-2 (b side only, no FRAMECOST)   helper 9   out: claude/ci-results-stone-park-2 (claim 2026-12-24T11:52:40Z, from origin/master)
+b = cdf7ae72284240f5a035fa892fbd4fb58421f2a6 (claude/stone-park-1 tip; parent 72ec91764, 1 line in render_world.js)   git rev-parse HEAD: cdf7ae72284240f5a035fa892fbd4fb58421f2a6   is-shallow: false
+m = 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d: m_gates.log is REUSED, not rerun - copied byte for byte from claude/ci-results-stone-park-1 @ a4258be85 (git show a4258be85:ci/stone-park-1/m_gates.log), the same 11 gates.
+b tree: a detached worktree of a fresh full-history clone (git clone --filter=blob:none). Build never committed. Run detached, alone.
+UTC and exits:
+  b build start 2026-12-24T11:54:16Z
+  b build end 2026-12-24T11:54:18Z exit 0
+  b gates start 2026-12-24T11:54:18Z
+  b gates end 2026-12-24T12:03:14Z exit 1
+commands (from flyDiy/):
+  node tools/build.js > ../ci/stone-park-2/b_build.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MATLIB,ROCKDARK,ROCKS,ROCKMAP,COVER,WORLDRENDER,MATONCE,STRIPINC,PROGRAMS,BOOT,COMMITHYGIENE > ../ci/stone-park-2/b_gates.log 2>&1
+Every gate printed its GATE line, so no reruns. dmesg kills during the job (diff before/after): none
+nproc: 4   node -v: v22.24.0
