@@ -1,9 +1,11 @@
-C: 187 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 31; NO VERDICT: 13
-gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER
-gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS FRAMECOST HOUSEWORKER SNOWMUDFX
-NO VERDICT: PHONETRIP (fix PASS, base KILLED-CHILD (re-run)); DMGGEAR (fix CUT (1800 s), base CUT (1800 s)); DMGWIND (fix CUT (1800 s), base CUT (1800 s)); DMGPAGEW (fix KILLED-CHILD (re-run), base PASS); FRAMECOST (fix KILLED-CHILD (re-run), base FAIL (15)); CABINFAR (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); GAUGECULL (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); ROUNDTRIP (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PAVEXACT (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPINC (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PATCHWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); COMPSTEPS (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run))
+C: 232 of 423 core NODE gates run on both sides; FIX-only red rows: 2 (in 1 gates); gates with differing lines: 36; NO VERDICT: 17
+gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER CONTACT TERRAINMATCH DERIVED
+gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS FRAMECOST HOUSEWORKER CONTACT DERIVED SNOWMUDFX
+NO VERDICT: PHONETRIP (fix PASS, base KILLED-CHILD (re-run)); DMGGEAR (fix CUT (1800 s), base CUT (1800 s)); DMGWIND (fix CUT (1800 s), base CUT (1800 s)); DMGPAGEW (fix KILLED-CHILD (re-run), base PASS); FRAMECOST (fix KILLED-CHILD (re-run), base FAIL (15)); CABINFAR (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); GAUGECULL (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); ROUNDTRIP (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PAVEXACT (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPINC (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PATCHWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); COMPSTEPS (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); TERRAINMATCH (fix FAIL, base KILLED-CHILD (re-run)); DERIVED (fix KILLED-CHILD (re-run), base FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / PASS); SHEDSHADOW (fix PASS, base KILLED-CHILD (re-run)); ROOMMERGE (fix PASS, base KILLED-CHILD (re-run))
 
 FIX-ONLY RED ROWS (word for word):
+  TERRAINMATCH: FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  TERRAINMATCH: FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 
 DIFFERING LINES (base -, fix +; timings masked):
   == SCENEDETAIL (1)
@@ -223,6 +225,112 @@ DIFFERING LINES (base -, fix +; timings masked):
     +  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
     -  ok   5b it names exactly the steps left, in order  (images upload worldCompile frames craft)
     +  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  == TERRAINMATCH (5)
+    +  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+    +  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+    +  ok   render_premises: no skirt on an edge two chunks of one block share (one LOD: one row of vertices)
+    +GATE TERRAINMATCH: FAIL
+    -(exit code null)
+    +(exit code 1)
+  == MEDIA (2)
+    -  4872 references from 112 manifests, 4872 files in media/ · index.html 20.93 MiB, 7.06 MiB gzipped (budget 7.5), +24.0 KB over 251fcfdb (budget 307.2 KB), data: 118 KB (budget 400)
+    -  index.html 21944247 B (21429.9 KB, 7224.8 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the dra
+    +  4872 references from 112 manifests, 4872 files in media/ · index.html 20.93 MiB, 7.06 MiB gzipped (budget 7.5), +2.6 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+    +  index.html 21946892 B (21432.5 KB, 7225.9 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the dra
+  == DERIVED (27)
+    -  FAIL list:2 Jodel D112: NO VERDICT, its process ended first (signal SIGKILL)
+    +  == list:2 Jodel D112  derived reads on: none
+    +     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    +  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    +  list:2 Jodel D112: ok
+    -  == list:108 Garage Touring Prototype  derived reads on: none
+    -     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    -  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    -  list:108 Garage Touring Prototype: ok
+    -  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:2 list:17)
+    +  FAIL list:108 Garage Touring Prototype: NO VERDICT, its process ended first (signal SIGKILL)
+    +  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:17 list:108)
+    -  FAIL list:21 pusherLight: NO VERDICT, its process ended first (signal SIGKILL)
+    +  == list:21 pusherLight  derived reads on: none
+    +     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    +  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    +  list:21 pusherLight: ok
+    -  3 aeroplanes here: 0 the same in both modes, 0 differ, 3 without a verdict (list:9 list:21 list:110)
+    +  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:9 list:110)
+    -  FAIL list:11 Camel-alike: NO VERDICT, its process ended first (signal SIGKILL)
+    +  == list:11 Camel-alike  derived reads on: none
+    +     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    +  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    +  list:11 Camel-alike: ok
+    -  3 aeroplanes here: 0 the same in both modes, 0 differ, 3 without a verdict (list:11 list:23 list:113)
+    +  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:23 list:113)
+    -  == list:97 LS4-alike  derived reads on: s1X
+    -     called in one plain build: derived 2, over 0
+    -  == list:105 Mini-Max  derived reads on: none
+    -     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    -  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    -  list:105 Mini-Max: ok
+    -  2 aeroplanes here: 1 the same in both modes, 0 differ, 1 without a verdict (list:26)
+    +  FAIL list:105 Mini-Max: NO VERDICT, its process ended first (signal SIGKILL)
+    +  2 aeroplanes here: 0 the same in both modes, 0 differ, 2 without a verdict (list:26 list:105)
+    -     (settled: NOT the same after 6 builds)
+    -     the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+    -     s1X        -> 0        objects 750/750  same  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    -     s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    -     s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    ... 9 more
+  == SHEDSHADOW (40)
+    -
+    -(exit code null)
+    +PASS the page has SHED_SHADOW
+    +  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+    +  PASS 1 at rest: the shed's casters baked, the movers live  [baked 644, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+    +  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+    +  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+    +  PASS 2 release frees depth references while keeping copy shader materials
+    +  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 470/532/267/529/520/646]
+    +  PASS 2 the cache on again bakes within 60 frames
+    +  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+    +  PASS 2 returning to the cache reuses every copy material instead of relinking
+    +  PASS 3 a shed prop to move  [prop:jerrycan]
+    +  PASS 3 before: the prop is in the static depth
+    +  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+    +  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+    +  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+    +  PASS 3 still again, the prop is in the static depth (joined)
+    +  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+    +  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+    +  PASS 4 the hidden prop is drawn into no map  [0 draws]
+    +  PASS 4 shown again: it draws live at once  [6 live draws]
+    +  PASS 4 ...and joins the static depth
+    +  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+    +  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+    +  PASS 5 the shed's lamps cast  [5 spot lights]
+    +  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+    +  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+    +  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+    +  PASS 6 the day moved <t>: the key's pose and static depth kept  [light bakes 1 -> 1]
+    +  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+    +  PASS 7 off: the full pass every frame, the static depths released  [4256 shadow draws, 0 copies, held false]
+    +  PASS 9 the shed hands its room (its group)
+    +  PASS 9 the shed hands its window glass
+    +  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+    +  PASS 9 the glass pass: what no pane shows left out of the transmission target  [649 -> 33 draws (skipped 616, 19 panes, why "")]
+    +  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+    +  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+    +  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [649 draws (was 33), 0 behind, why ""]
+    +  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+    ... 2 more
+  == ROOMMERGE (8)
+    -(exit code null)
+    +  PASS 2 THE SAME TRIANGLES: the merged room == its sources (oriented, world space, material, casts, order)  [843401 vs 843401 tris, 0 unmatched ]
+    +  PASS 3 the garage frame: at least 300 fewer draws outside the shadow maps  [1108 -> 781]
+    +  PASS 3 the shadow cache bakes the merged shell (fewer, bigger casters; no more live)  [baked 1343 -> 644, live 3 -> 3]
+    +  PASS 4 every dressable part's material is still worn by a visible mesh  [14 parts]
+    +  PASS 5 off and on again: the same soup  [0 unmatched]
+    +  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+    +  PASS 5 opts.merge false: the room built unmerged  [null]
+    +GATE ROOMMERGE: PASS
   == SNOWMUDFX (4)
     -FAIL E the cost on powder: the frame's simulation p99 under <t> (node), the batch within the pools - median <t>, p99 <t>, 315 instances
     -  (<t>)
@@ -416,52 +524,52 @@ PWA                fix PASS                         base PASS                   
 WINGSMITH          fix PASS                         base PASS                         differ 0
 UPDATE             fix PASS                         base PASS                         differ 0
 PLANETHUMB         fix PASS                         base PASS                         differ 0
-PLANELISTS         NOT RUN YET
-BOATLAB            NOT RUN YET
-REALREFS           NOT RUN YET
-REALBAND           NOT RUN YET
-CARDDRAG           NOT RUN YET
-FADES              NOT RUN YET
-CONTACT            NOT RUN YET
-TERRAINMATCH       NOT RUN YET
-SHADOWSKY          NOT RUN YET
-RWYKIT             NOT RUN YET
-RWYLIGHTS          NOT RUN YET
-LAKEBED            NOT RUN YET
-MEDIA              NOT RUN YET
-MATLIB             NOT RUN YET
-GEO                NOT RUN YET
-GROUNDLIB          NOT RUN YET
-KTX2               NOT RUN YET
-BUILD              NOT RUN YET
-SKINMAT            NOT RUN YET
-TAILSKIN           NOT RUN YET
-LIVERYREACH        NOT RUN YET
-LIVERY             NOT RUN YET
-STICKERFIT         NOT RUN YET
-LIVERYSET          NOT RUN YET
-LIVERYTEXT         NOT RUN YET
-LIVERYSTICKERS     NOT RUN YET
-LIVERYSTROKE       NOT RUN YET
-LIVERY10           NOT RUN YET
-WEATHER            NOT RUN YET
-SURF               NOT RUN YET
-LIGHT              NOT RUN YET
-CABINLAMP          NOT RUN YET
-EDBUGS             NOT RUN YET
-HISTORY            NOT RUN YET
-BUGPILL            NOT RUN YET
-REFLOCK            NOT RUN YET
-FIT                NOT RUN YET
-HANDLE             NOT RUN YET
-PILLAR             NOT RUN YET
-FITMANUAL          NOT RUN YET
-RAYINDEX           NOT RUN YET
+PLANELISTS         fix PASS                         base PASS                         differ 0
+BOATLAB            fix PASS                         base PASS                         differ 0
+REALREFS           fix PASS                         base PASS                         differ 0
+REALBAND           fix PASS                         base PASS                         differ 0
+CARDDRAG           fix PASS                         base PASS                         differ 0
+FADES              fix PASS                         base PASS                         differ 0
+CONTACT            fix FAIL                         base FAIL                         differ 0
+TERRAINMATCH       fix FAIL                         base KILLED-CHILD (re-run)        differ 5
+SHADOWSKY          fix PASS                         base PASS                         differ 0
+RWYKIT             fix PASS                         base PASS                         differ 0
+RWYLIGHTS          fix PASS                         base PASS                         differ 0
+LAKEBED            fix PASS                         base PASS                         differ 0
+MEDIA              fix PASS                         base PASS                         differ 2
+MATLIB             fix PASS                         base PASS                         differ 0
+GEO                fix PASS                         base PASS                         differ 0
+GROUNDLIB          fix PASS                         base PASS                         differ 0
+KTX2               fix PASS                         base PASS                         differ 0
+BUILD              fix PASS                         base PASS                         differ 0
+SKINMAT            fix PASS                         base PASS                         differ 0
+TAILSKIN           fix PASS                         base PASS                         differ 0
+LIVERYREACH        fix PASS                         base PASS                         differ 0
+LIVERY             fix PASS                         base PASS                         differ 0
+STICKERFIT         fix PASS                         base PASS                         differ 0
+LIVERYSET          fix PASS                         base PASS                         differ 0
+LIVERYTEXT         fix PASS                         base PASS                         differ 0
+LIVERYSTICKERS     fix PASS                         base PASS                         differ 0
+LIVERYSTROKE       fix PASS                         base PASS                         differ 0
+LIVERY10           fix PASS                         base PASS                         differ 0
+WEATHER            fix PASS                         base PASS                         differ 0
+SURF               fix PASS                         base PASS                         differ 0
+LIGHT              fix PASS                         base PASS                         differ 0
+CABINLAMP          fix PASS                         base PASS                         differ 0
+EDBUGS             fix 40 rows, 0 red / PASS        base 40 rows, 0 red / PASS        differ 0
+HISTORY            fix PASS                         base PASS                         differ 0
+BUGPILL            fix PASS                         base PASS                         differ 0
+REFLOCK            fix PASS                         base PASS                         differ 0
+FIT                fix PASS                         base PASS                         differ 0
+HANDLE             fix PASS                         base PASS                         differ 0
+PILLAR             fix PASS                         base PASS                         differ 0
+FITMANUAL          fix PASS                         base PASS                         differ 0
+RAYINDEX           fix PASS                         base PASS                         differ 0
 INSTANT            NOT RUN YET
-DERIVED            NOT RUN YET
-PANELGEAR          NOT RUN YET
-SHEDSHADOW         NOT RUN YET
-ROOMMERGE          NOT RUN YET
+DERIVED            fix KILLED-CHILD (re-run)        base FAIL / FAIL / FAIL / FAIL /  differ 27
+PANELGEAR          fix PASS                         base PASS                         differ 0
+SHEDSHADOW         fix PASS                         base KILLED-CHILD (re-run)        differ 40
+ROOMMERGE          fix PASS                         base KILLED-CHILD (re-run)        differ 8
 HANGARVIEW         NOT RUN YET
 GARAGEVIEW         NOT RUN YET
 HINGE              NOT RUN YET
