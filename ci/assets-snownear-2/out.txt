@@ -1,5 +1,21 @@
-RUNNING assets-snownear-2
+DONE assets-snownear-2
 
 b2 7d5202b94c3bc0d6c7ced2bc9b23751f20fca425 (claude/ready/assets-snownear-2), HEAD checked
 b  c361a101f40f192c15f08f699682815e434c046b (brutus-1 tip), HEAD checked
 all 5 gate ids exist on both sides; history deepened (merge-base with origin/master 9bc7a13a5 on both)
+
+== b2 vs b, by gate (GATE lines) ==
+ASSETS         b2: GATE ASSETS: PASS   |   b: GATE ASSETS: FAIL
+SPLAT          b2: GATE SPLAT: PASS   |   b: GATE SPLAT: PASS
+GROUNDLIB      b2: GATE GROUNDLIB: PASS   |   b: GATE GROUNDLIB: PASS
+PROGRAMS       b2: GATE PROGRAMS: FAIL (1)   |   b: GATE PROGRAMS: FAIL (1)
+COMMITHYGIENE  b2: GATE COMMITHYGIENE: PASS   |   b: GATE COMMITHYGIENE: PASS
+
+== failing rows, word for word ==
+-- ASSETS
+  [b only]   FAIL jpgNormal: media/tex/ground has 65 (allowed 64) - a normal map stored as JPEG: media_lib's `normal` role writes WebP
+  [b only]   FAIL mats: src/viewer/ground_v2.js has 1 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+-- PROGRAMS
+  [both]   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+No kill or exit code null on either side; no re-runs. Built files never committed or pushed.
