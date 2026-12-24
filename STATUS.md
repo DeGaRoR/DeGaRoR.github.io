@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T07:11:57Z
+2026-12-24T07:13:27Z
 RUNNING: planes-pc6f-flap-1 since 07:09Z (Planes URGENT: bisect 63 first-parent merges for the PC-6 floats' flaps.ldg)
-QUEUE PLACES: 1 WORKER-4: planes-pc6f-flap-1 (Planes URGENT, bisect 63 first-parent merges 9bc7a13a5..d5a14527c, PC-6 floats flaps.ldg) since 07:09Z; stone-walk-1 out.txt waits for helper 9 / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+QUEUE PLACES: 1 WORKER-4: planes-pc6f-flap-1 (Planes URGENT, bisect 63 first-parent merges 9bc7a13a5..d5a14527c, PC-6 floats flaps.ldg) since 07:09Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- gamer-medium-1 PARTIAL (helper 23; read on the branch c09f2ef8a): 2987fa673 GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT 2 of 459 (helper's count), 6 OOM kills in meta. Reruns alone: STRIPINC PASS, INSTANT FAIL (4 row(s) differ), CLOUDSOFT PASS (first FAIL was page call >150 s during Chromium OOM kills), TREESHEETS ETIMEDOUT at 1800 s -> told to rerun uncapped. Branch-only reds wait for the master core (462/510)
 - deform-symcut (* Deform ~23:00Z): T claude/deform-glidertrial 720cf39df (contains b89613520) build + SIZECORE + ls4/archae cuts (r0 card args), W claude/deform-sizing-wip b89613520 build + SIZECORE; mirror check + vs r0. Checked refs, card paths, 'two sides built alike' in the check -> helper 9 (free)
 - brutus1-road (* A0 Assist ~23:00Z; file brutus1-road.txt on claude/a0-hp3-jobs 3b6d3df49, read: card 088e2a387 (build) vs master 9bc7a13a5, ROUNDTRIP ROADLOD PAVEMENT MATONCE FRAMECOST COMMITHYGIENE --jobs=1; all ids on both sides) -> helper 19 (free), alone
 - brutus1-g3 progress (helper 25, ~23:13Z): card 15/96 jobs after ~1.8 h (TOUR shard alone ~40 min); one OOM kill so far (INSTANT and NOCONES running); partials pushed
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-walk-1 b side DONE on WORKER-4 06:43-06:55Z (pushed): f48c56ea4 9 gates all PASS; FRAMECOST --jobs=1 FAIL (19) (no cap hit, no kill); out.txt waits for m (helper 9)
 - ws553-s3 DONE (helper 23; claude/ci-results-ws553-s3): 2719ea57b POD PASS, COMMITHYGIENE PASS, no FAIL rows; pod_show 'pod off'/'no pod' rows of 6 cards all ok. Helper 23 free
 - planes-pc6f-flap-1 (* Planes ~07:05Z, URGENT by ~09:30): probe 431737b67's _scratch_pc6sheet.js on pc6_floats; bisect first-parent 9bc7a13a5..d5a14527c (63), BAD = loaded flaps.ldg > 0; on WORKER-4 since 07:09Z (light)
+- stone-walk-1 DONE (out.txt on claude/ci-results-stone-walk-1): b f48c56ea4 9/1/0 vs m c361a101f 9/1/0; NEW red on b none; FRAMECOST FAIL (19) the same 19 rows both; ROCKMAP row 5 b 0.98 ms vs m 1.48 ms (read only); updateMatrixWorld per frame cub stand b 9546.5 vs m 12471.5 (cessna 10122.5 vs 13047.5), garage steps ~-25%. Helper 9 free
