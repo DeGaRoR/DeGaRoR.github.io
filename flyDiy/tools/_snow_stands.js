@@ -34,7 +34,17 @@ for (const A of W.aerodromes) {
     rows.push({ ad: A.id, stand: j, x: +s.x.toFixed(1), z: +s.z.toFixed(1), hdgDeg: +(hd * 57.2958).toFixed(0), code, alongPct: pct(gA), acrossPct: pct(gX), steepestPct: pct(gMax), steepestDirDeg: +(aMax * 57.2958).toFixed(0), over8: gMax > 0.08 });
   });
 }
+// --grid: EVERY SNOW CELL round each aerodrome (aprons, pads, taxiways, the strip: whatever W.surface lays as 8-10), a 4 m grid
+// to R m (500) - its grade (the steepest of the two axes' central differences, +-2 m), frame-free; per aerodrome: the snow cells,
+// how many past 8 %, the steepest and where
+const GRID = process.argv.includes('--grid'), GR = 500, GS = 4, gridRows = [];
+if (GRID) for (const A of W.aerodromes) { if (!Number.isFinite(A.x) || !Number.isFinite(A.z)) continue; let n = 0, n8 = 0, gM = 0, at = null, codes = {};
+  for (let dx = -GR; dx <= GR; dx += GS) for (let dz = -GR; dz <= GR; dz += GS) { if (dx * dx + dz * dz > GR * GR) continue; const x = A.x + dx, z = A.z + dz, c = S(x, z); if (!(c >= 8 && c <= 10)) continue;
+    n++; codes[c] = (codes[c] || 0) + 1; const gx = (H(x + 2, z) - H(x - 2, z)) / 4, gz = (H(x, z + 2) - H(x, z - 2)) / 4, g = Math.hypot(gx, gz); if (g > 0.08) n8++; if (g > gM) { gM = g; at = [+x.toFixed(0), +z.toFixed(0), c]; } }
+  if (n) gridRows.push({ ad: A.id, cells: n, codes, over8: n8, over8Pct: +(100 * n8 / n).toFixed(1), steepestPct: pct(gM), at }); }
 console.log('| aerodrome | stand | x | z | heading deg | surface | along % | across % | steepest % (dir) | > 8 % |');
 console.log('|---|---|---|---|---|---|---|---|---|---|');
 for (const r of rows) console.log(`| ${r.ad} | ${r.stand} | ${r.x} | ${r.z} | ${r.hdgDeg} | ${r.code} | ${r.alongPct} | ${r.acrossPct} | ${r.steepestPct} (${r.steepestDirDeg}) | ${r.over8 ? 'YES' : ''} |`);
+if (GRID) { console.log('\n| aerodrome | snow cells (4 m) | codes | cells > 8 % | share | steepest % | at (x, z, code) |'); console.log('|---|---|---|---|---|---|---|');
+  for (const r of gridRows) console.log('| ' + r.ad + ' | ' + r.cells + ' | ' + JSON.stringify(r.codes) + ' | ' + r.over8 + ' | ' + r.over8Pct + ' % | ' + r.steepestPct + ' | ' + JSON.stringify(r.at) + ' |'); }
 console.log('SNOWSTANDS ' + JSON.stringify({ n: rows.length, over8: rows.filter(r => r.over8).map(r => r.ad + '#' + r.stand) }));
