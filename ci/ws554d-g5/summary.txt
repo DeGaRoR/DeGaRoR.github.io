@@ -1,4 +1,4 @@
-ws554d-g5 (3cbf1317b = D1 9d040a745 + tools/_instant_check_diag.js; HEAD checked, built uncommitted; box alone). PARTIAL
+ws554d-g5 (3cbf1317b = D1 9d040a745 + tools/_instant_check_diag.js; HEAD checked, built uncommitted; box alone). FINAL
 
 ######## R1 --slice0 exit 1 wall 464 s 19:37:10
   DIAG --slice0: no release slicing at all
@@ -120,4 +120,4 @@ GATE INSTANT: FAIL (4 row(s) differ)
   4 row(s) differ
 GATE INSTANT: FAIL (4 row(s) differ)
 
-(partial: more runs to come)
+DONE ws554d-g5
