@@ -1,4 +1,4 @@
-RUNNING planes-archsweep-1 (48b207c45): 26 archetype lines so far at 01:33Z; sweep.txt so far:
+RUNNING planes-archsweep-1 (48b207c45): 28 archetype lines so far at 01:38Z; sweep.txt so far:
 
 key              | PRE  SM  worst  circ  xLE     pdx     engX    | JOINED SM worst circ  xLE     pdx     engX    | dSM   | joined errs | fly(joined)
 cub              |   17.5    3.1  ok    0.285   0.000  -0.892 |   17.5    3.1  ok    0.285   0.000  -0.892 |    0.0 |   0  | completed 359 s
@@ -29,3 +29,5 @@ archaeopteryx    |  -13.2  -23.7  ok        -  -0.300       - |   22.6   22.6  o
 ls4              |   75.5   58.5  ok        -   1.040       - |   39.3   39.3  NO    1.470   0.000       - |  -36.2 |   0  | RED rejected-takeoff STOPPED 8 s rejected-takeoff not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
 da62             |    8.0    6.4  ok        -  -0.100       - |   -2.1  -82.8  ok    0.375   0.000  -0.348 |  -10.1 |   0  | RED rejected-takeoff STOPPED 8 s rejected-takeoff not accelerating (-0.37 m/s^2 at V=0.1) — thrust is going nowhere (settled at bake 3)
 twinBush         |    2.7   -2.2  ok        -  -0.040       - |  -18.1  -71.1  ok    0.375   0.000  -0.339 |  -20.8 |   0  | RED capsized FLARE 700 s rotate-pull the nose will not come up at 27.2 m/s on the stop - full back stick (settled at bake 3)
+skymaster        |   29.4   28.1  ok        -   0.500       - |   11.0    8.0  ok    0.968   0.000  -0.985 |  -18.4 |   0  | RED null FINAL 700 s go-around floating with 428 m left (attempt 1) (settled at bake 3)
+p38              |    2.0   -6.4  ok        -       -       - |    5.6    0.2  ok    0.475   0.000   0.060 |    3.6 |   0  | completed 275 s (settled at bake 3)
