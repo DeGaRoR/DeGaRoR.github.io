@@ -50,8 +50,11 @@ const noCage = sp => { const o = Object.assign({}, sp); delete o.cage; return o;
 // ---- the old fixtures (row 3's pins) ----------------------------------------------------------------------------------
 const FIX = [['cub', 'builds/cub_2026-09-20_corrected.json', {}], ['c172r', 'builds/cessna172r_2026-11-08.json', {}],
              ['c172r-retract', 'builds/cessna172r_2026-11-08.json', { gearRetract: 1 }]];
-const fixHashes = () => FIX.map(([k, rel, over]) => { const sp = withCage(readCard(rel), over);
-  return [k, hash(joined(sp)), hash(gearRec(drawn(sp).G))]; });
+// (JOINPARITY, A0 24 Dec: the validated cards read through the game's load door, tools/_load_build.js - the card with its
+// option, as the game loads it; the joined spec IS the door's answer, the gear record is drawn from it)
+const LB = require(T('_load_build.js'));
+const fixHashes = () => FIX.map(([k, rel, over]) => { const sp = LB.gameSpec(withCage(readCard(rel), over));
+  return [k, hash(sp), hash(gearRec(drawn(sp).G))]; });
 if (PINS) { for (const [k, hs, hg] of fixHashes()) console.log("  ['" + k + "', '" + hs + "', '" + hg + "'],"); process.exit(0); }
 // (printed by --pins on origin/master 28eb53644: [key, joined spec, drawn gear record])
 const PIN = [
