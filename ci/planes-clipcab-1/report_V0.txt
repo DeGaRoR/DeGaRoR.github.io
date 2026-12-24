@@ -1,0 +1,20 @@
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 350668 queries — 4427 ms (build 2450, trees 84)
+    1.2 mm in  edLegR [gear] @rest
+    0.6 mm out edFit_liftstrut [wing] @rest
+  FAIL stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+  FAIL stock/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+  stock: 16 NEW red, 0 known, 0 declared, worst 19.1 mm

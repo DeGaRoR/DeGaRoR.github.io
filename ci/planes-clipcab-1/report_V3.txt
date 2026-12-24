@@ -1,0 +1,4 @@
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298100 queries — 4271 ms (build 2477, trees 81)
+    1.2 mm in  edLegR [gear] @rest
+    0.8 mm out edFit_liftstrut [wing] @rest
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm

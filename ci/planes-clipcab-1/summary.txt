@@ -1,1 +1,47 @@
-RUNNING planes-clipcab-1 (helper 6)
+DONE planes-clipcab-1 (helper 6)
+G = 6f35554915a9ba88fa7156eb83de3ab207616972 (brutus-1: merge planes-cabin-1-2). Each variant: fresh detached worktree at G, HEAD checked, the edit to flyDiy/src/core/60_gen_spec.js, then node tools/build.js and node tools/_clip_check.js, both run from flyDiy/. The edits and builds stayed in the throwaway worktree and were never committed. Count = lines with both "edFit_liftstrut [wing]" and "INSIDE edLegR" in the plain _clip_check.js output.
+
+=== count per variant | GATE CLIP line ===
+V0 (G as is)                                   16 | GATE CLIP: FAIL   (Planes expected 16: confirmed)
+V1 (line 7341 yt bound 3.60 -> 1.60 only)      16 | GATE CLIP: FAIL   (does not clear)
+V2 (6 GEN_FIELDS rows back to df5e50ba9's)      0 | GATE CLIP: PASS   (clears)
+V3 (whole file from df5e50ba9)                  0 | GATE CLIP: PASS   (clears: this file is the cause)
+V2 note: Planes wrote "five rows" but listed six names. All SIX were done: cabin.halfW, cabin.h, cabin.len, fuselage.tailArm, tail.hX, tail.vX (G lines 6120, 6125, 6126, 6134, 6135, 6136), each replaced whole by its df5e50ba9 line (6117, 6118, 6119, 6127, 6128, 6129): the old clamp, no clampAuto.
+
+=== git diff --stat per variant ===
+V0:
+  (no edit)
+V1:
+   flyDiy/src/core/60_gen_spec.js | 2 +-
+   1 file changed, 1 insertion(+), 1 deletion(-)
+V2:
+   flyDiy/src/core/60_gen_spec.js | 12 ++++++------
+   1 file changed, 6 insertions(+), 6 deletions(-)
+V3:
+   flyDiy/src/core/60_gen_spec.js | 28 ++++++++++------------------
+   1 file changed, 10 insertions(+), 18 deletions(-)
+
+=== V1 diff ===
+-                yb, yt: genClamp(r.yt, yb + 0.06, 3.60) });   // (LIMITS-UP: the cabin's height bound; 1.60 cut the DC-3's 2.26)
++                yb, yt: genClamp(r.yt, yb + 0.06, 1.60) });   // (LIMITS-UP: the cabin's height bound; 1.60 cut the DC-3's 2.26)
+=== V2 diff (the six rows) ===
+-  'cabin.halfW':   { def: null, clamp: [0.28, 1.80], clampAuto: [0.28, 0.75], clampBig: [0.28, 1.80], seatFloor: 'halfW', rule: 'derive', auto: 'cab.halfW' },
++  'cabin.halfW':   { def: null, clamp: [0.28, 0.75], clampBig: [0.28, 1.80], seatFloor: 'halfW', rule: 'derive', auto: 'cab.halfW' },
+-  'cabin.h':       { def: null, clamp: [0.75, 3.60], clampAuto: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
+-  'cabin.len':     { def: null, clamp: [0.60, 14.0], clampAuto: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },   // (CABIN-1)
++  'cabin.h':       { def: null, clamp: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
++  'cabin.len':     { def: null, clamp: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },
+-  'fuselage.tailArm':     { def: null, clamp: [2.00, 26.0], clampAuto: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
+-  'tail.hX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.hX' },
+-  'tail.vX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.vX' },
++  'fuselage.tailArm':     { def: null, clamp: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
++  'tail.hX':       { def: null, clamp: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.hX' },
++  'tail.vX':       { def: null, clamp: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.vX' },
+
+=== --report, the 'stock' build's lines for edFit_liftstrut / edLegR (report_<V>.txt) ===
+Run for V0, V2 and V3. V1 did not clear, so it was not run.
+V0: stock: 16 NEW red, worst 19.1 mm. edFit_liftstrut [wing] 19.1 mm INSIDE edLegR and edLegL in all 4 poses, plus edLegL 4.8 mm and edLegR 3.8 mm INSIDE edFit_liftstrut (strut) in all 4 poses.
+V2: stock: 0 NEW red, worst 0.0 mm. Only the near-miss lines remain: '1.2 mm in edLegR [gear] @rest', '0.8 mm out edFit_liftstrut [wing] @rest'.
+V3: identical to V2.
+
+Files: CLIP_<V>.log, CLIPREPORT_<V>.log (V0, V2, V3), report_<V>.txt, <V>_diffstat.txt, <V>_diff.txt, <V>.mk (HEAD check and build exit), <V>_count.txt.
