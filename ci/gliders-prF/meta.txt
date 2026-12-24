@@ -1,1 +1,2 @@
 sha: c992e4ef798c9e8a2df46e53f824f9d39cb3aa52, HEAD c992e4ef798c9e8a2df46e53f824f9d39cb3aa52 checked; fresh detached worktree; node only, alone in the container
+note: /tmp/archae_master.json was written to /tmp/claude-0/s/571582303081/scratchpad/archae_master.json instead (the session keeps temp files in its scratchpad); the same git show of 88761dc5a:flyDiy/builds/archaeopteryx_2026-11-10.json, 18685 bytes; the probe printed BUILD <that file> (in place of builds/archaeopteryx_2026-11-10.json)

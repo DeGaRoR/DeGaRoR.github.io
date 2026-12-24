@@ -1,0 +1,22 @@
+DONE gliders-prF: sha c992e4ef798c9e8a2df46e53f824f9d39cb3aa52; 3 of 3 steps exit 0 (build included). prC's ref with master's Archaeopteryx card (--build=, read from 88761dc5a); see meta.txt for the card path.
+
+== exit codes (run.log)
+build exit 0 20:29:01
+archae_cartow start 20:29:01: node --max-old-space-size=4096 tools/glider_probe.js archae cartow --build=/tmp/claude-0/s/571582303081/scratchpad/archae_master.json
+archae_cartow exit 0 20:40:11
+archae_self start 20:40:13: node --max-old-space-size=4096 tools/glider_probe.js archae self --build=/tmp/claude-0/s/571582303081/scratchpad/archae_master.json
+archae_self exit 0 20:41:39
+
+== archae_cartow (24 lines, the full log is archae_cartow.log)
+END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 13.0 m, across -0.1 m (half-width 7.5)
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 372 m up — gliding to Jolene AFB 02/20, 1060 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":84.6,"code":"glider-circuit","note":"burn at 304 m over the aim"},{"t":279.2,"code":"glider-circuit","note":"downwind at 114 m over the aim"},{"t":330.5,"code":"glider-circuit","note":"base at 68 m over the aim"},{"t":343.5,"code":"glider-circuit","note":"final at 56 m over the aim"}]
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":220,"E":15.3,"Em":17,"stages":[{"t":84.6,"stage":"burn","h":304},{"t":279.2,"stage":"downwind","h":114},{"t":330.5,"stage":"base","h":68},{"t":343.5,"stage":"final","h":56}]}
+
+== archae_self (16 lines, the full log is archae_self.log)
+END archae self: phase STOPPED, outcome rejected-takeoff; at w23 (175 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases ABORT>STOPPED
+WHERE w23 along -175.0 m, across -0.1 m (half-width 2.5)
+VERDICTS [{"t":8,"code":"rejected-takeoff","note":"not accelerating (-0.01 m/s^2 at V=0.0) — thrust is going nowhere"}]
+GLIDER null
+
+GLIDERS_PRF DONE
