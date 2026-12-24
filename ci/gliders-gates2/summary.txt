@@ -1,4 +1,4 @@
-IN PROGRESS (8 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (9 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -82,16 +82,16 @@ LIGHTWING              PASS
 RODROW                 PASS
 ULTRALIGHT             FAIL             FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
 ENGINELESS             PASS
-WATERTANK              PENDING
-FLIGHTQ                PENDING
-SAILPLANE              PENDING
-PROFILE                PENDING
-DESTTO                 PENDING
-FINALCLEAR             PENDING
-ROUTE                  PENDING
-VEHICLE                PENDING
-DRIVE-TRIP             PENDING
-TOW                    PENDING
+WATERTANK              PASS
+FLIGHTQ                FAIL             FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+SAILPLANE              PASS
+PROFILE                PASS
+DESTTO                 FAIL             [0:PASS 1:FAIL 2:PASS] FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+FINALCLEAR             PASS
+ROUTE                  FAIL             [0:PASS 1:FAIL 2:FAIL] FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+VEHICLE                PASS
+DRIVE-TRIP             PASS
+TOW                    FAIL             [0:FAIL 1:PASS 2:PASS] FAIL WEAK     a 1.2 kN weak link: the weak link broke (1.2 kN) at 31.6 s, 27.3 m up - the glider let go, never dragged past its link
 TRAILER                PENDING
 STABILATOR             PENDING
 WINCH                  PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 400, PASS: 70, SKIPPED-BROWSER: 23, FAIL: 10, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 390, PASS: 76, SKIPPED-BROWSER: 23, FAIL: 14, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -574,3 +574,19 @@ FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
 -- ULTRALIGHT --
   FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+-- FLIGHTQ --
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+-- DESTTO --
+  [DESTTO/1 of 3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+-- ROUTE --
+  [ROUTE/1 of 3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+  [ROUTE/2 of 3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+-- TOW --
+  [TOW/0 of 3]
+FAIL WEAK     a 1.2 kN weak link: the weak link broke (1.2 kN) at 31.6 s, 27.3 m up - the glider let go, never dragged past its link
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 15.8 m/s, 250 m down the slope; to Glider Field (divert Glider Field 599 m, burn 434 m, downwind 194 m, base 105 m, final 69 m); landed OFF it 327 m in, 1.9 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 6.226 ms without the line, 11.252 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
