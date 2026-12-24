@@ -162,3 +162,167 @@ GATE MUDLADDER: PASS
 [run_gates] 14/16 jobs done · running RWYTREES/4 44 s
 [run_gates] 14/16 jobs done · running RWYTREES/4 74 s
 [run_gates] 15/16 jobs done · running WATERDAMP 12 s
+[run_gates] 15/16 jobs done · running WATERDAMP 42 s
+[run_gates] 15/16 jobs done · running WATERDAMP 72 s
+[run_gates] 15/16 jobs done · running WATERDAMP 102 s
+[run_gates] 15/16 jobs done · running WATERDAMP 132 s
+[run_gates] 15/16 jobs done · running WATERDAMP 162 s
+=== WATERDAMP ===
+1 THE DECAY (ditched at 22 m/s, sinking 1 m/s, throttle closed; 1 s windows, the line out)
+PASS the worker steps 1/60 (SIM_HOST_DT) - the page's step; the runs below are both paths'
+   the user's Cub, the floating ditch (damage off): per second 140 311 92 150 121 50 94 31 14 9 12 9 ... mm; under 1 cm p-p from 11 s; 10-30 s at most 12.0 mm (information, WS-174)
+PASS the user's Cub's floating ditch stays finite over 30 s
+   the metal Cessna, the floating ditch (damage off): per second 149 751 334 51 7 4 11 7 7 3 1 2 ... mm; under 1 cm p-p from 18 s; 10-30 s at most 18.5 mm (information, WS-174)
+PASS the metal Cessna's floating ditch stays finite over 30 s
+   the user's Cub: crashed true (an impact of 9 g), over at 1.30 s, sinking from 1.30 s, out of sight at 30.77 s; the solver's median frame 5.31 ms sinking against 2.25 ms floating; the ditch that is no crash: crashed false, its CG -0.68 m over the water at 90 s
+PASS the user's Cub crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the user's Cub's wreck goes below the surface and out of view 29.5 s after the over (bound 45 s; the user 6 Dec, WS-174)
+FAIL the user's Cub: no runaway cost - the median frame sinking 5.31 ms within 2 x the floating ditch's 2.25 ms
+PASS the user's Cub's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.68 m)
+   the metal Cessna: crashed true (an impact of 9 g), over at 1.42 s, sinking from 1.42 s, out of sight at 21.20 s; the solver's median frame 6.55 ms sinking against 5.75 ms floating; the ditch that is no crash: crashed false, its CG -0.49 m over the water at 90 s
+PASS the metal Cessna crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the metal Cessna's wreck goes below the surface and out of view 19.8 s after the over (bound 45 s; the user 6 Dec, WS-174)
+PASS the metal Cessna: no runaway cost - the median frame sinking 6.55 ms within 2 x the floating ditch's 5.75 ms
+PASS the metal Cessna's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.49 m)
+
+2 THE CONTROL (the old law: 32_hydro.js WB_OPT all 0)
+PASS the old law's Cub never settles under 1 cm by 30 s (never; 20-30 s at least 21.8 mm every second - the limit cycle)
+
+3 THE HELD RATE (radiation off: the held compute against the force computed every substep)
+   held, the fixes            10 s windows: 1925.1 / 103.9 / 27.5 mm
+   every substep (old law)    10 s windows: 1928.5 / 95.8 / 28.1 mm
+   held, the old law          10 s windows: 1929.7 / 105.5 / 38.0 mm
+OPEN the held force is the force: the 10-20 / 20-30 s oscillation 103.9 mm / 27.5 mm held against 95.8 mm / 28.1 mm every substep (bound 2 mm) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+OPEN ...and the old law held is not (38.0 mm at 20-30 s: the cap on the buoyancy, the last compute's air share, the held pose) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+
+4 THE PROP (the Cub ditched, the throttle left at 0.6)
+   damage off: the disc wet at 0.40 s, thrust after 0 N, seized false, drowned true; damage on: wet at 0.40 s, {"eng":0,"what":"water","t":0.38333333333334724}
+PASS damage OFF: the disc meets the water at 0.40 s (bound 1 s), the engine stalls - no thrust after it, the starter cannot catch with the disc under, nothing seized, no strike
+PASS damage ON: a prop strike (water at 0.38 s), the engine seized, no thrust after it
+PASS dry on its strip the engine runs (729 N) and `out` never carries propWet
+
+5 THE FLOATS
+PASS the Cessna on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (749 N)
+PASS the twin on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (599 N)
+
+6 THE CRASH ENDING CLOSES THE THROTTLE
+PASS the worker's step: the lever at 0.6 stays 0.6 in flight, and is 0 once the crash is over (0.6 -> 0)
+PASS app.js script() (the inline path) closes the throttle on the same condition
+PASS sim_host.js's crash verdict carries the wreck's sinking and sunk (the worker's page sees them)
+PASS app.js's crash watch holds a sinking wreck until it is out of sight (WATCH_SINK at most), hides it sunk and ends the flight
+
+(wall 184 s)
+
+GATE WATERDAMP: FAIL (1)
+(exit code 1)
+=== WETFX ===
+  ok   sim_link.js hands the worker's records as sim.wetFx and restores the inline one at detach (source)
+
+GATE WETFX: PASS
+=== WETFX-PAGE ===
+  ok   no page error after 300 frames more
+
+GATE WETFX-PAGE: PASS
+=== PAVEMENT ===
+PASS strip near: 209 k triangles drawn as 10.3 to 208.9 k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out 0.21 px at most
+PASS strip reach: 121036 triangles left out over 14 grids, none that reaches inside 8 m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau
+GATE PAVEMENT: PASS
+=== MICRO ===
+FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+PASS Jolene with every strip's micro taken out publishes none (0)
+PASS chaos 0 is off whatever the other knobs say: 0 of 3000 points moved, 0 published
+PASS deterministic: two fields of one record agree bit for bit (0 differ)
+PASS 0 outside the strip's box (0 of the outside points not 0)
+PASS on the last half metre inside an edge only the crown (0 at the edge itself): 0 points carry bumps
+PASS never over its ceiling 1.182 m (0 over, 10874 inside)
+PASS ISO 8608 roughness: chaos 0.4 sd 1.41 cm (class C 0.5-2), 0.8 sd 5.62 cm (class E 2.5-7)
+PASS potholes: 30 on 400 m (expected ~31), 24 in the wheel lanes, 0 reaching the edge taper or the ends
+PASS the bumpy strip is published (1)
+PASS terrainH on w7 = the shipped ground + STRIP_MICRO.at + the stones' bodies to 13.3 mm (the raster's lattice; 303 points, bumps to 25.6 cm)
+PASS off the strip's box nothing moved (0 points)
+PASS the analytic path: the premises' terrainAt carries the field exactly (3.6e-15 m)
+PASS the ground's ceiling holds over the bumps: 0 of 400 rectangles have a point above groundMaxRect
+PASS the stones grow with chaos: the widest 27 cm at 0.2 (cap 28), 54 cm at 0.8
+PASS the clear band and the end pads: 5529 stones reach within 3 m of the centreline or into a pad (70 m on a 600 m strip, 41 m on 250 m), the tallest 6.0 cm proud (cap 6.0 cm); outside, up to 19.8 cm
+PASS the stones on w7 at chaos 0.8: 579, 14-54 cm across, whole inside the strip, none in a rut (0 not)
+PASS the wheels feel them: terrainH = the ground + the stone's body to 0.6 mm at 45 points on stones (bodies to 6.0 cm)
+PASS the drawn ground (terrainH - stoneH) carries none of them: 0.6 mm (0 where stoneH is not the field's)
+PASS the ground's ceiling holds over the stones (0 under)
+PASS no puddle with puddles 0 (0) or a dry soil (0)
+PASS puddles 1, wet 0.9: water in 1095 of 30000 points, never deeper than its hole (0)
+PASS none on a 5 % strip (0)
+  taxi chaos 0: 380 m, vertical accel rms 0.00 m/s2 (peak 0.0), airborne 0.00 s, roll 0.2 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.4: 380 m, vertical accel rms 0.92 m/s2 (peak 6.0), airborne 0.00 s, roll 2.0 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.8: 380 m, vertical accel rms 2.12 m/s2 (peak 7.2), airborne 0.00 s, roll 4.7 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 1: 380 m, vertical accel rms 2.73 m/s2 (peak 16.2), airborne 0.00 s, roll 5.8 deg, under-ground frames 0, breaks 0, yields 0
+PASS the Cub taxies 300 m+ over every chaos upright, undamaged, never under the ground
+  taxi through a row of stones: 380 m, vertical accel peak 17.4 m/s2 (the flat's 0.0), roll 0.2 deg, under 0, breaks 0, yields 0
+PASS the Cub through a row of 40 cm stones: upright, undamaged, never under, the jolt felt (17.4 against 0.0 m/s2 flat)
+PASS the bumps are felt and grow with chaos: rms 0.00 < 0.92 < 2.12 < 2.73 m/s2
+  the ribbon over w7 at chaos 0.8 (1020 x 9 m): rows as before 17719 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm; refined to 0.3 m 176865 vertices, p50 0.3 p99 1.9 max 3.3 mm
+PASS the drawn ribbon is the wheels' ground: p99 1.9 mm (< 10), max 3.3 mm (< 40: a rut's wall between two rows), 176865 vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)
+  rung x2 (0.60 m x 10 cm): 50431 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+  rung x4 (0.75 m x 20 cm): 31349 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+PASS the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 6.3 (< 90) max 9.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 31349 > the plain form 17719 (every rung refined)
+PASS 144 hazards over 4 chaos x 4 strips x 6 seeds: inside 0.3 m of the centreline to 0.5 m of the edge on ONE side, clear of the ends, the other half untouched
+PASS how many: none at chaos 0.1, at most 1 at 0.3, 3 at 0.9 where they fit (000000000000000000000000 / 111111111111111111111111 / 222222222222222222222222 / 333333333333333333333333)
+PASS a hazard's hole holds water when the soil is wet (17 of the holes tried, no potholes on)
+PASS the shader's holes, hazards and relief are the field's, line for line (37 GLSL lines, 28 JS lines), on the field's v (the ribbon's flipped)
+PASS the ribbon's (u, v) is the field's (u, -v) at 60 vertices of w7 (0 off by more than 1 cm)
+PASS the detail rung: full is the shader's text byte for byte, low cuts pvTread, pvBand, pvRuts2, pvHoles, min those and pvWays, nothing else moves (the table's text 25830 / 21465 / 19681 characters), three program keys - on low / min the wheels feel what is not drawn
+PASS exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (1 / 1 texts without the switches), 5 program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none
+PASS the strip inspector carries the bumps: the bumpiness and every knob row (crown, ruts, rut, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed) through PG.microSet
+PASS w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor's setter move the ground under the wheels (41.9 cm at most over 60 points of its lanes)
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: FAIL
+(exit code 1)
+=== AFB0220 ===
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 279 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+=== RWYTREES ===
+--- shard 0/5 (274.1 s) ---
+  w23       today - | 81.2 | -3.3   map - | 35.8 | -3.3   mapx - | 35.8 | -3.3
+  w24       today - | 54.6 | -93.7   map - | 52.5 | -108.0   mapx - | 52.5 | -108.0
+GATE RWYTREES: PASS
+--- shard 1/5 (2096.1 s) ---
+  apron       visible  today   6.8 | map   1.9 | mapx   1.9
+  road        visible  today   7.2 | map   2.0 | mapx   2.0
+GATE RWYTREES: PASS
+--- shard 2/5 (352.4 s) ---
+ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+--- shard 3/5 (172.2 s) ---
+ok   8 map: the Cub flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 639 s, highest 314 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 75.8 m, climb 69.1 m, circuit none within 64 m, final none within 64 m, landing 70.1 m)
+GATE RWYTREES: PASS
+--- shard 4/5 (91.9 s) ---
+ok   8 map: the Cub flies East Point Clearing's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 250 s, highest 242 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 70.0 m, roll 74.3 m, climb 21.5 m, circuit none within 64 m, final none within 64 m, landing 43.0 m)
+GATE RWYTREES: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== ROCKMAP ===
+ok   9e ...without the sun map's rule something is planted on its frames  [148 of 200]
+ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.47 ms]
+GATE ROCKMAP: PASS
+
+──────── summary ────────
+WHEELSIZE PASS    31.6 s
+ROUGHWHEEL PASS    75.1 s
+MUDLADDER PASS    38.3 s
+WATERDAMP FAIL   184.3 s
+WETFX     PASS    30.5 s
+WETFX-PAGE PASS   469.1 s
+PAVEMENT  PASS    34.8 s
+MICRO     FAIL   184.9 s
+AFB0220   PASS   337.4 s
+RWYTREES  PASS  2096.1 s  [5 shards]
+COVERBOOT PASS   306.5 s
+ROCKMAP   PASS   387.5 s
+total           4176.1 s
+wall            4706.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### B36 END 2026-12-24T09:11:38Z rc=1

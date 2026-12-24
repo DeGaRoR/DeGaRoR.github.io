@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 343 PASS / 42 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 387 of 481 gates, 35 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 350 PASS / 44 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 396 of 481 gates, 36 of 44 batches
 
-COUNTS: PASS 343, FAIL 42, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 350, FAIL 44, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -674,6 +674,17 @@ SNOWFLY                PASS       B35   GATE SNOWFLY: PASS
 WHEELSIZE              PASS       B36   GATE WHEELSIZE: PASS
 ROUGHWHEEL             PASS       B36   GATE ROUGHWHEEL: PASS
 MUDLADDER              PASS       B36   GATE MUDLADDER: PASS
+WATERDAMP              FAIL       B36   GATE WATERDAMP: FAIL (1)
+      FAIL the user's Cub: no runaway cost - the median frame sinking 5.31 ms within 2 x the floating ditch's 2.25 ms
+WETFX                  PASS       B36   GATE WETFX: PASS
+WETFX-PAGE             PASS       B36   GATE WETFX-PAGE: PASS
+PAVEMENT               PASS       B36   GATE PAVEMENT: PASS
+MICRO                  FAIL       B36   GATE MICRO: FAIL
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_str
+AFB0220                PASS       B36   GATE AFB0220: PASS
+RWYTREES               PASS       B36   shard 0/5: GATE RWYTREES: PASS | shard 1/5: GATE RWYTREES: PASS | shard 2/5: GATE RWYTREES: PASS | shard 3/5: GATE RWYTREES: PASS | shard 4/5: GATE RWYTREES: PASS
+COVERBOOT              PASS       B36   GATE COVERBOOT: PASS
+ROCKMAP                PASS       B36   GATE ROCKMAP: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
