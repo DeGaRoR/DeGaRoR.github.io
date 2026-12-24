@@ -137,7 +137,8 @@ line 21 (rc 1): SNOWFLY LOAD TAKEOFF FLOATSCLASSIC-WATER
   LOAD               PASS: GATE LOAD: PASS
   TAKEOFF            FAIL: GATE TAKEOFF: FAIL
   FLOATSCLASSIC-WATER FAIL: GATE FLOATSCLASSIC-WATER: FAIL
-line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+line 22 (rc 1): PILOTMATRIX
+  PILOTMATRIX        FAIL: GATE PILOTMATRIX: FAIL (6 regressed)
 
 FAIL rows, word for word (per gate):
 -- CARDS
@@ -170,5 +171,7 @@ FAIL rows, word for word (per gate):
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 -- FLOATSCLASSIC-WATER
     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+-- PILOTMATRIX
+  (no line starting FAIL in its block; see the log)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 104 / FAIL 9 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 104 / FAIL 10 / NO VERDICT 0
