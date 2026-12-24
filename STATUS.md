@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T16:35:40Z (UTC)
+- updated: 2026-12-24T16:59:59Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -53,6 +53,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - planes-c337nose-1 (from * Planes; 686eb8353; fit the c337 nose leg with table.js on a scratch copy, then the stance, the circuit, pilot_trace, the diff) -> claude/ci-results-planes-c337nose-1
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
+- disc-f (from * World · airfields; e656fe5ae; liftcut dumps/cmp, terrain_match, _stand_tail w5/w8 on/off, 7 gates, PAVEXACT alone) -> claude/ci-results-disc-f
 
 ## Finished
 - planes-freight-2 (from * Planes; HERE 16:13-16:34Z): DONE.
