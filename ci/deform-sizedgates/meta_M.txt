@@ -1,0 +1,15 @@
+job: deform-sizedgates, M side (runner: WORKER-4 HELPER 8; claim 26634c87d)
+M: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; git rev-parse HEAD in the worktree: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+M is built (its committed build), so there was no build step (--no-build)
+refetch at start (2026-12-24T01:1xZ): origin/master now 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (no newer master at start)
+origin/master at the end of the core run: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+date: 2026-12-24; nproc 4; node v22.24.0
+steps (cmd | exit | UTC start | UTC end):
+core_M | (flyDiy/) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose | exit 1 | 2026-12-24T01:16:42Z | 2026-12-24T13:05:16Z
+core_M.txt: 513 jobs; the run printed 'CORE BATTERY: FAIL — never deliver red.' EXIT=1
+dmesg kills during the run (memory cgroup OOM; this container's bash cgroup is shared by every process of the session):
+  [ 6138.658362] Memory cgroup out of memory: Killed process 5714 (chrome) total-vm:1536626120kB, anon-rss:5505416kB, file-rss:2168kB, shmem-rss:133648kB, UID:0 pgtables:32528kB oom_score_adj:300
+  [ 6526.200365] Memory cgroup out of memory: Killed process 5613 (node) total-vm:63306132kB, anon-rss:9954456kB, file-rss:34176kB, shmem-rss:0kB, UID:0 pgtables:85004kB oom_score_adj:0
+  [16338.174963] Memory cgroup out of memory: Killed process 11952 (node) total-vm:72565080kB, anon-rss:7882912kB, file-rss:36748kB, shmem-rss:0kB, UID:0 pgtables:50152kB oom_score_adj:0
+  -> the 6138 s and 6526 s kills fell while INSTANT ran (the poll then showed INSTANT and its _instant_check.js node at 7.9 GB rss); which gate's node the 16338 s kill hit is not identified (the poll just after showed PAVEXACT and PATCHWORKER running). The two sections with '(exit code null)' are STRIPINC and INSTANT.
+NO VERDICT in core_M.txt (no GATE line, '(exit code null)'): STRIPINC, INSTANT. Rerun alone, uncapped -> core_M_rerun.log.
