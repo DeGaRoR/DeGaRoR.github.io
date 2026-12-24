@@ -29,3 +29,42 @@ start 2026-12-24T05:25:14Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
 [run_gates] 2/11 jobs done · running TUTORFLY 811 s, SOAR 19 s
 [run_gates] 2/11 jobs done · running TUTORFLY 841 s, SOAR 49 s
 [run_gates] 2/11 jobs done · running TUTORFLY 871 s, SOAR 79 s
+[run_gates] 2/11 jobs done · running TUTORFLY 901 s, SOAR 109 s
+[run_gates] 2/11 jobs done · running TUTORFLY 931 s, SOAR 139 s
+[run_gates] 2/11 jobs done · running TUTORFLY 961 s, SOAR 169 s
+[run_gates] 2/11 jobs done · running TUTORFLY 991 s, SOAR 199 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1021 s, SOAR 229 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1051 s, SOAR 259 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1081 s, SOAR 289 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1111 s, SOAR 319 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1141 s, SOAR 349 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1171 s, SOAR 379 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1201 s, SOAR 409 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1231 s, SOAR 439 s
+[run_gates] 2/11 jobs done · running TUTORFLY 1261 s, SOAR 469 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1291 s, GPSFACE 13 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1321 s, GPSFACE 43 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1351 s, GPSFACE 73 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1381 s, GPSFACE 103 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1411 s, GPSFACE 133 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1441 s, GPSFACE 163 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1471 s, GPSFACE 193 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1501 s, GPSFACE 223 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1531 s, GPSFACE 253 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1561 s, GPSFACE 283 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1591 s, GPSFACE 313 s
+[run_gates] 3/11 jobs done · running TUTORFLY 1621 s, GPSFACE 343 s
+[run_gates] 4/11 jobs done · running TUTORFLY 1652 s, POD 19 s
+[run_gates] 4/11 jobs done · running TUTORFLY 1682 s, POD 49 s
+[run_gates] 4/11 jobs done · running TUTORFLY 1712 s, POD 79 s
+[run_gates] 4/11 jobs done · running TUTORFLY 1742 s, POD 109 s
+[run_gates] 4/11 jobs done · running TUTORFLY 1772 s, POD 139 s
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (141 s)
+GATE POD: PASS
+=== TUTORWALK ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+[run_gates] 6/11 jobs done · running TUTORFLY 1802 s, STAGES 17 s
