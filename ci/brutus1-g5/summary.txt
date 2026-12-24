@@ -1,3 +1,10 @@
+DONE brutus1-g5: card 78/9/0 (87 gates), NEW rows 4 gates + 2 DERIVED planes (ENGUNITS (3), SKIS (3), DMGPAGEW, TANKTAIL; DERIVED list:27 Ultralight twin on floats, list:58 PC-6 on Wiplines)
+by row against master 9bc7a13a5 (each red run on master, alone where heavy):
+  NEW on the card (master PASS): ENGUNITS (3), SKIS (3), DMGPAGEW, TANKTAIL; DERIVED list:27 (card shard 6), list:58 (card shard 12)
+  same on master: DMGCLUSTERS, FLIGHTQ (1), NODUMMY; ROUNDTRIP (card 4 rows, master 1: "no background loading in flight ... MB 22 / 40 / 0")
+  card only (not on master): DERIVED list:126 Baron (card shard 10) - the plane is not on master
+  not run on master: FRAMECOST (23) - box-bound frame cost; see JOB reds-bfc-cp: the cub compile draws row first appears at 7ae02843d (WX-MENU), first-parent merge 020b98c99 wx-menu-1
+
 DONE brutus1-g5: card PASS 78 / FAIL 9 / NO VERDICT 0 (87 of 87 gates); DERIVED by shard 18 of 18 in (PASS 15 / FAIL 3 / NV 0)
 card claude/a0-brutus-1 df5e50ba9 built here (never committed), run_gates_long from the job file (3 h gate timeout), 10 lines of 9 (lines.txt) --jobs=2; GATE-less or cut gates once more alone; DERIVED by shard (node tools/_derived_check.js --shard=i/18); master 9bc7a13a5 (built, not rebuilt) for the card reds
 verdicts from each gate's own GATE lines only
