@@ -5,7 +5,7 @@ REF claude/floatkit-props-3 bd9e2c38a51e89bbaa78c96b2dfe8b6cacaa3eca | B brutus-
 REF run 1: (no G1037 line) | GATE PASS
 REF run 2: (no G1037 line) | GATE PASS
 REF run 3: GATE ROLLANIM: FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0)) | GATE FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0))
-B   run 1: (no G1037 line) | GATE not run yet
+B   run 1: (no G1037 line) | GATE PASS
 B   run 2: (no G1037 line) | GATE not run yet
 B   run 3: (no G1037 line) | GATE not run yet
 
