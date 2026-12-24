@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 23:42Z
+# WORKER-2 status, 2026-12-24 23:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **reds-fullb2-5b**, started 23:03Z: reds-fullb2-5b: line 5/11 done 23:03:04; so far: 32 PASS / 3 FAIL / 1 NO VERDICT; lines done [1, 2, 3, 4, 5] of 11; not run yet: DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e
+- **reds-fullb2-5b**, started 23:57Z: check; so far: 34 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6] of 11; not run yet: WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources onl
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1056,6 +1056,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:14 NEW gliders-tab2 (* Game, per A0's spread: the user's physics_table.sh end to end, base ba48bc7c0 vs new 499ffb943, ~2 h; read first: it adds two git worktrees under ../tab2_out, builds them, runs fleet_scan --full, writes table.md, removes the worktrees) queued right after reds-fullb2-5b, own container, RUNNING line at its start
 - 23:18 HELPER-K ARCHIVED with the user's OK (it never got a container; its jobs were dropped)
 - 23:42 check: reds-fullb2-5b line 6 (DESTTO, ARCHETYPES, TUTORFLY at --jobs=2) running since 23:03, 5 of 8 jobs done, ARCHETYPES' shards running; 5 of 11 lines pushed (320ce40c6). No OOM kill. gliders-tab2 next
+- 23:58 reds-fullb2-5b 6 of 11 lines (7ec75f951): 34 PASS / 5 FAIL / 0 NO VERDICT. New on line 6: DESTTO FAIL (1 of 3 shards: 'store:cub outside: took off (30 m up), no crash - t 300 s'), ARCHETYPES FAIL (3: Caravan-alike circuit null and no full stop inside 700 s, Archaeopteryx-alike rejected-takeoff), TUTORFLY PASS. (My summary had cut a sharded gate's section at its first shard's verdict and missed those rows; fixed, the next push carries them.) Third task started 23:58 for lines 7+ (WS087, SKISEL alone, DERIVED 4 planes, then 4 + SOFTGPU)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
