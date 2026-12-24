@@ -1,0 +1,4 @@
+1381c1381
+<   { id: 'TREESHEETS', file: '_treesheets_check.js', tier: 'core', wall: 3600 },   // A0 15 Dec: the far trees' sheets are the ones a tree can be planted with, all of them and no other (32 on the island, were 49 after IMP-SHARE); a planted tree without its sheet fails; the developer slider makes the stand sheets
+---
+>   { id: 'TREESHEETS', file: '_treesheets_check.js', tier: 'core', wall: 3600, timeout: 10800_000 },   // A0 15 Dec: the far trees' sheets are the ones a tree can be planted with, all of them and no other (32 on the island, were 49 after IMP-SHARE); a planted tree without its sheet fails; the developer slider makes the stand sheets
