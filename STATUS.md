@@ -1,17 +1,18 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T14:14:40Z (UTC)
+- updated: 2026-12-24T16:33:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1 master M02-M05 HERE; M01 on 7c
-- last progress: 14:14Z heatnet master split
+- running job: reds-fulltip-1 (A0 REDS, landing) HERE alone - SKIPPED-BROWSER: DMGGLASS, FLOATDUP, IMPSHARE, GARAGEBUGS; heatnet-h1f-1 master M03-M06 on 7c
+- last progress: 16:33Z reds-fulltip-1 started
 - queue: 
 
 ## With helpers / alongside
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-36 (went on past 28; asked 07:58Z to stop after B36, then run the master side of 1-28 on 30bc6dbc9); WORKER-7 batches 29-44 DONE 07:54Z + master side DONE 09:04Z (claude/ci-results-heatnet-h1f-1-b: 171 PASS / 10 FAIL; card-only PARTS, ENGUNITS)
-- heatnet-h1f-1 master side: 7c runs M01 (TOUR, ALTIPORT, UNIFY...) since 11:40Z; WORKER-7 runs M02-M05 + WATERDAMP HERE since 14:14Z (7c asked to stop after M01)
+- heatnet-h1f-1 master side: 7c M01-M02 done, its drive7 runs M03-M06 on its own; WORKER-7 did WATERDAMP + M05 HERE (ROUNDTRIP NO VERDICT, 2 OOM kills; rerun pending), M02/M04 stopped (7c covers them). Combined summary when 7c is DONE.
+- reds-fulltip-1 (* A0 REDS, A0's go; brutus-1 tip 88761dc5a, list fulltip/reds-fulltip-1.txt, 24 lines, one lane): HERE since 16:33Z. SKIPPED-BROWSER (node-only runner): DMGGLASS (playwright), FLOATDUP (spawns Chrome), IMPSHARE (page_rig), GARAGEBUGS (plane_shot.js -> Chrome); all other 113 ids + DERIVED x10 run as listed.
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
