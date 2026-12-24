@@ -82,7 +82,7 @@ async function flow(fleetSrc, opt) {
                  { n: 7, list: 'story', cls: 'fantasy', name: 'Rufus', reg: 'N47RF', file: 'builds/rufus.json' },
                  { n: 52, list: 'wip', name: 'Floats draft', reg: 'F-HCSF', file: 'builds/floats.json', rides: 'claude/cessna-final' }];
   const CANDS = [{ file: 'c.json', name: 'Cand C', note: 'a note', tip: 't' }];
-  const FICHES = { 'design:cub': { name: 'Piper Cub', data: { seats: 2, gear: 'taildragger', dims: { span: 10.7 }, specs: { engine: 'Continental A-65', empty: 354.8, TORun: 157 } } }, 'list:7': { name: 'Rufus', data: {} } };
+  const FICHES = { 'design:cub': { name: 'Piper Cub', data: { seats: 2, gear: 'taildragger', dims: { span: 10.7 }, specs: { engine: 'Continental A-65', empty: 354.8, TORun: 157, Vmax: 39.404, rangeKm: 374.5, cost: 44446 }, price: 51100 } }, 'list:7': { name: 'Rufus', data: {} } };
   const W = {
     localStorage: { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) },
     matchMedia: () => ({ matches: false }),
@@ -195,6 +195,13 @@ async function flow(fleetSrc, opt) {
   F._act('list:1', null);
   t(/Continental A-65/.test(F._peek()) && /media\/heroes\/design_cub\.webp/.test(F._peek()) && /157 m/.test(F._peek()), "the peek: the hero and the numbers of the plane's fiche");
   t(/Real \(reference to add\) · #1/.test(F._peek()), 'the peek names the class, and "reference to add" on a Real row without its reference (REGROUP)');
+  // REGROUP (the user 24 Dec through A0: "Add the price of the plane, its max speed and range in the details"): the fiche's figures
+  t(/<dt>Price<\/dt><dd>51 100<\/dd>/.test(F._peek()) && /<dt>Max speed<\/dt><dd>142 km\/h<\/dd>/.test(F._peek()) && /<dt>Range<\/dt><dd>375 km<\/dd>/.test(F._peek()),
+    "the peek: the fiche's price, top speed (km/h) and range (km): " + (F._peek().match(/<dt>(Price|Max speed|Range)<\/dt><dd>[^<]*/g) || []).join(' | '));
+  F._act('list:7', null);
+  t(/<dt>Price<\/dt><dd>not priced yet<\/dd>/.test(F._peek()) && /<dt>Max speed<\/dt><dd>not flown yet<\/dd>/.test(F._peek()) && /<dt>Range<\/dt><dd>not flown yet<\/dd>/.test(F._peek()),
+    'a fiche without the figures: "not flown yet" / "not priced yet", no number made up');
+  F._act('list:1', null);
   F._facet('cand');
   t(!/Cand C/.test(names()), 'the class filter hides the candidates');
   F._facet('cand');
@@ -294,6 +301,7 @@ async function flow(fleetSrc, opt) {
     await red('Sell without asking', S.fleet.replace("else if (a === 'sell') askOn(t,", "else if (a === 'sell') (() => result(t, GS().fleetDo.sell(t.r.slot)))(t,"));
     await red('no spinner before the load', S.fleet.replace('    if (typeof requestAnimationFrame === \'function\') requestAnimationFrame(() => requestAnimationFrame(go)); else go();', '    fn(); busy = false; sp.hidden = true; close();'));
     await red('the candidates first', S.fleet.replace("['fantasy', 'Fantasy'],\n    ['cand', 'Candidates'],", "['fantasy', 'Fantasy'],\n    ['cand0', 'Candidates'],"));
+    await red('the figures computed in the page', S.fleet.replace("s2.Vmax != null ? Math.round(s2.Vmax * 3.6) + ' km/h' : nf", "Math.round((s2.Vmax || 30) * 3.6) + ' km/h'"));
     // (REGROUP: the player's page)
     const pr = async (what, src) => { const r = await flow(src, { dev: false }); console.log('  selftest ' + what + ': ' + (r.length ? 'red (ok)' : 'GREEN')); if (!r.length) bad.push('selftest inert: ' + what); };
     await pr('the candidates back on the player\'s page', S.fleet.replace('if (g.candidates && g.isDev && g.isDev()) g.candidates()', 'if (g.candidates) g.candidates()'));

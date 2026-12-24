@@ -11,6 +11,7 @@
 //
 //   node tools/fiche_bake.js --gpu [--secs 900] [--only <key,key>] [--keep <dir>] [--hydro-secs 150] [--busy-secs 60]   (a box run: one Chrome, the graphics card)
 //   node tools/fiche_bake.js --dry                                                  the list and the files, no browser
+//   node tools/fiche_bake.js --figures-only                                         the figures below, for every entry with a card, no browser
 //
 // A SEAPLANE'S TAKE-OFF (FICHE-WATER, 10 Nov): a float build's fiche prints the hydroplane test's lift-off, never the land
 // estimate (plane_fiche.js numbers: data.sea, specs.TORun = results.hydro.lift.dist, else specs.TOWater). So before its fiche
@@ -74,6 +75,37 @@ function massOf(file) {
     return FM.data(LBD.gameSpecFull(JSON.parse(fs.readFileSync(path.join(FLY, file), 'utf8'))).spec, CORE);
   } catch (e) { console.log('fiche_bake: the weights of ' + file + ' failed: ' + String(e && e.message || e).slice(0, 120)); return null; }
 }
+// THE FIGURES (REGROUP, the user 24 Dec through A0: "Add the price of the plane, its max speed and range in the details"): read in
+// node off the plane's card (the load door's spec, as massOf), by the game's own functions and nothing else - no second model:
+//   specs.Vmax     the full-throttle level speed at sea level, m/s (66d genPerfCharts' marks.Vmax: the fiche's Performance page's)
+//   specs.rangeKm  the still-air range at cruise, km (genShakedown's rangeKm: the enduranceCruiseH x VCruise the bench prints)
+//   specs.cost     the ledger, genShakedown's cost (the bill by section)
+//   price          what the Market charges for it new by its own rule: 76_procure procureEcon('model', { cost }) - the makers'
+//                  catalogue price of a stock model (the ledger x the margin), the career's own door
+// Each is null where the core says nothing (a glider has no Vmax; a plane without fuel no range). --figures-only refills them
+// for every entry that names its card (listFile), no Chrome.
+function figuresOf(file) {
+  try {
+    CORE = CORE || require(path.join(FLY, 'tools', 'flight_core.js')); LBD = LBD || require(path.join(FLY, 'tools', '_load_build.js'));
+    const spec = LBD.gameSpecFull(JSON.parse(fs.readFileSync(path.join(FLY, file), 'utf8'))).spec;
+    const def = CORE.buildGen(JSON.parse(JSON.stringify(spec)));
+    const s = CORE.genShakedown(def, { corners: false });
+    let pc = null; try { pc = CORE.genPerfCharts(def); } catch (e) { pc = null; }
+    const n = (v, d) => (v != null && isFinite(v) ? +(+v).toFixed(d) : null);
+    const cost = n(s && s.cost, 0);
+    return { Vmax: n(pc && pc.marks && pc.marks.Vmax, 3), rangeKm: n(s && s.rangeKm, 1), cost,
+             price: cost != null && typeof CORE.procureEcon === 'function' ? CORE.procureEcon('model', { cost }) : null };
+  } catch (e) { console.log('fiche_bake: the figures of ' + file + ' failed: ' + String(e && e.message || e).slice(0, 120)); return null; }
+}
+const withFigures = (data, f) => (f ? Object.assign({}, data, { specs: Object.assign({}, data.specs, { Vmax: f.Vmax, rangeKm: f.rangeKm, cost: f.cost }), price: f.price }) : data);
+if (flag('figures-only')) {
+  const ip = path.join(OUT, 'index.json'), ix = JSON.parse(fs.readFileSync(ip, 'utf8')); let n = 0, all = 0;
+  for (const [k, e] of Object.entries(ix.fiches || {})) { if (!e || !e.listFile) continue; all++; const f = figuresOf(e.listFile);
+    if (f) { e.data = withFigures(e.data || {}, f); n++; console.log('fiche_bake: ' + k.padEnd(36) + ' Vmax ' + f.Vmax + ' m/s, range ' + f.rangeKm + ' km, price ' + f.price); } }
+  fs.writeFileSync(ip, JSON.stringify(ix, null, 1) + '\n');
+  console.log('fiche_bake: figures for ' + n + ' of ' + all + ' fiche(s) with a card');
+  process.exit(n === all ? 0 : 2);
+}
 if (flag('mass-only')) {
   const ip = path.join(OUT, 'index.json'), ix = JSON.parse(fs.readFileSync(ip, 'utf8')); let n = 0, all = 0;
   for (const e of Object.values(ix.fiches || {})) { if (!e || !e.listFile) continue; all++; const m = massOf(e.listFile); if (m) { e.data = Object.assign({}, e.data, { mass: m }); n++; } }
@@ -132,6 +164,7 @@ for (const r of rows) {
   for (const [view, b] of Object.entries(v.files)) { const f = dir + '/' + view + '.webp', buf = Buffer.from(b, 'base64'); fs.writeFileSync(path.join(OUT, f), buf); pics[view] = f; kb += buf.length / 1024; }
   const data = Object.assign({}, v.data, { name: r.name });
   { const ms = massOf(r.file); if (ms) data.mass = ms; }
+  Object.assign(data, withFigures(data, figuresOf(r.file)));   // (REGROUP: the figures, as --figures-only writes them)
   // a float build the page could not run (the phone profile): the node run's lift-off on the fiche
   let nh = null;
   if (data.sea && !(v.hydro && v.hydro.lift)) {
