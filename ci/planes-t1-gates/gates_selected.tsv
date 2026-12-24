@@ -1,0 +1,83 @@
+SUBSTEP	_substep_check.js	file in diff
+STOL	_stol_check.js	requires _bake_joined
+FLIGHTSCRIPT	_flightscript_check.js	requires pilot_trace (via a lib)
+PILOTCANFLY	_canfly_check.js	requires pilot_trace
+STRIPSURF	_surface_check.js	requires _bake_joined
+TAXICLEAR	_taxiclear_check.js	file in diff; requires pilot_trace
+TOUR	_tour_check.js	requires pilot_trace
+ALTIPORT	_altiport_check.js	requires pilot_trace
+GLIDE	_glide_check.js	file in diff
+UNIFY	_unify_check.js	file in diff; requires pilot_trace
+CESSNAVREF	_cessnavref_check.js	requires pilot_trace
+PLAN	_plan_check.js	requires pilot_trace
+LINEUP	_lineup_check.js	requires _bake_joined
+SLOPE	_slope_check.js	file in diff; requires pilot_trace
+SPAWNSEAT	_spawnseat_check.js	file in diff; requires pilot_trace
+SIMWORKER-START	_simworker_start_check.js	file in diff; requires pilot_trace
+TAILWHEEL	_tailwheel_check.js	requires _bake_joined (via a lib)
+LEAVES	_leaves_check.js	file in diff; requires pilot_trace
+MONOWHEEL	_monowheel_check.js	file in diff; requires _bake_joined
+HUB	_hub_check.js	file in diff; requires _bake_joined
+NACELLE	_nacelle_check.js	file in diff; requires _bake_joined
+LIGHTWING	_lightwing_check.js	file in diff; requires _bake_joined
+RODROW	_rodrow_check.js	file in diff; requires _bake_joined
+ULTRALIGHT	_ultralight_check.js	file in diff; requires _bake_joined
+ENGINELESS	_engineless_check.js	file in diff; requires _bake_joined
+WATERTANK	_watertank_check.js	file in diff; requires _bake_joined
+FLIGHTQ	_flightq_check.js	requires pilot_trace
+SAILPLANE	_sailplane_check.js	file in diff; requires _bake_joined
+PROFILE	_profile_check.js	requires pilot_trace
+DRIVE-TRIP	_drive_trip_check.js	named in the job; requires neither file (direct or via a lib)
+TOW	_tow_check.js	file in diff
+TRAILER	_trailer_check.js	file in diff
+WINCH	_winch_check.js	file in diff
+DEFAULT	_default_check.js	file in diff; requires _bake_joined
+WEIGHT	_weight_check.js	requires _bake_joined
+DRAG	_drag_check.js	requires _bake_joined
+SKISARDENT	_skis_ardent.js	requires pilot_trace
+BATTPLACE	_battplace_check.js	file in diff; requires _bake_joined
+DMGSETTLE	_dmg_settle_check.js	requires _bake_joined (via a lib)
+DMGLOOK	_dmg_look_check.js	requires _bake_joined (via a lib)
+DMGGLASS	_dmg_glass_check.js	requires _bake_joined (via a lib)
+ROLLANIM	_rollanim_check.js	file in diff
+PLANELISTS	_planelists_check.js	file in diff
+CONTACT	_contact_check.js	requires _bake_joined (via a lib); requires pilot_trace (via a lib)
+TERRAINMATCH	_terrainmatch_check.js	requires _bake_joined (via a lib); requires pilot_trace (via a lib)
+LIVERYFRAME	_livery_frame_check.js	requires _bake_joined (via a lib)
+HANDLE	_handle_check.js	file in diff
+PILLAR	_pillar_check.js	file in diff; requires _bake_joined
+FRAMES	_frames_check.js	file in diff
+INTERIORCUT	_interiorcut_check.js	requires _bake_joined
+BUGBATCH	_bugbatch_check.js	file in diff; requires _bake_joined
+COMMITHYGIENE	_commit_hygiene.js	asked
+NACLAG	_naclag_check.js	file in diff; requires _bake_joined
+GEOPARITY	_geoparity_check.js	requires _bake_joined (via a lib)
+WINGROWS	_wingrows_check.js	requires _bake_joined (via a lib)
+DESIGNCHECK	_designcheck_check.js	requires _bake_joined
+DESIGNSIM	_designcheck_check.js	requires _bake_joined
+PROPCLEAR	_propclear_check.js	file in diff
+SPECFIX	_specfix_check.js	requires _bake_joined
+AIDS	_aids_check.js	requires _bake_joined
+COOL	_cool_check.js	file in diff; requires _bake_joined
+RETRACT	_retract_check.js	file in diff; requires _bake_joined
+DESIGN	_design_check.js	file in diff
+NEWPLANE	_newplane_check.js	file in diff; requires _bake_joined (via a lib)
+NEWPLANE-BUILDS	_newplane_check.js	file in diff; requires _bake_joined (via a lib)
+ARCHETYPES	_arch_check.js	file in diff
+WIRES	_wires_check.js	file in diff
+HITBOX	_hitbox_check.js	file in diff; requires pilot_trace
+RWYTREES	_rwytrees_check.js	requires pilot_trace
+PETRELTRIM	_petrel_trim_check.js	requires _bake_joined
+PHYSPAGES	_physpages_check.js	requires _bake_joined (via a lib)
+STORESPOT	_store_spot_check.js	requires _bake_joined
+POD	_pod_check.js	requires _bake_joined
+TUTORWALK	_tutorfly_check.js	requires pilot_trace (via a lib)
+TUTORFLY	_tutorfly_check.js	requires pilot_trace (via a lib)
+MISSIONFEAS	_missionfeas_check.js	requires pilot_trace (via a lib)
+STAGES	_stages_check.js	requires pilot_trace
+TUTORLOCK	_tutorlock_check.js	requires _bake_joined (via a lib)
+TANKMOUNT	_tank_mount_check.js	file in diff; requires _bake_joined
+DASH	_dash_check.js	file in diff; requires _bake_joined
+GPSFACE	_gpsface_check.js	requires _bake_joined
+SOAR	test_soar.js	requires _bake_joined
+WINGFLEX	_wingflex_check.js	file in diff; requires pilot_trace
