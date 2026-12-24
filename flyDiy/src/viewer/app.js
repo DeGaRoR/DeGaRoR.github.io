@@ -18083,6 +18083,14 @@
     if (L) for (const l of L) if (drawnIn(l, S)) { if (l.isPointLight) p++; else if (l.isSpotLight) s++; }
     return [p, s];
   }
+  // (SLICED LATE LINKS 6, ?lsifix=1): the craft's own lights COUNTED in a scene - drawn there (every parent shown) and on layer 0
+  const LSI_FIX = LABQ('lsifix=1'); if (LSI_FIX) LAB.lsiFix = true;
+  function craftLightsCounted(S) {
+    let p = 0, s = 0; if (!model || !model.grp) return [0, 0];
+    if (LSI.lm !== model || LSI.ln !== LSI.n || !LSI.ll) { LSI.lm = model; LSI.ln = LSI.n; LSI.ll = []; model.grp.traverse(o => { if (o.isPointLight || o.isSpotLight) LSI.ll.push(o); }); }
+    for (const l of LSI.ll) if ((l.layers.mask & 1) && drawnIn(l, S)) { if (l.isPointLight) p++; else s++; }
+    return [p, s];
+  }
   function lightStandIns(want, S) {
     const k = LIGHT_LAYOUT && S ? S : 'task';
     let g = LSI.by.get(k);
@@ -18094,7 +18102,7 @@
       g.userData.sig = want; g.name = 'craftLightStandIns';
       if (k !== 'task') {
         Object.defineProperty(g, 'visible', { configurable: true,
-          get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
+          get() { if (LSI_FIX) return true; const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
           set(v) {} });
         // (the cage's lamps shown in this group's scene take the first stand-ins of their kind)
         let ip = 0, is = 0;
@@ -18102,7 +18110,8 @@
           const pt = !!c.isPointLight, i = c.isPointLight ? ip++ : c.isSpotLight ? is++ : -1;
           if (i < 0) continue;
           Object.defineProperty(c, 'visible', { configurable: true,
-            get() { const P = g.parent; return !P || i >= cageLampsIn(P)[pt ? 0 : 1]; },
+            get() { const P = g.parent; if (!P) return true; const j = pt ? 0 : 1;
+              return LSI_FIX ? i >= cageLampsIn(P)[j] + craftLightsCounted(P)[j] : i >= cageLampsIn(P)[j]; },
             set(v) {} });
         }
       }
