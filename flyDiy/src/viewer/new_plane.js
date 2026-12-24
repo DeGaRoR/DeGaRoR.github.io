@@ -239,77 +239,18 @@ function renderStart(body) {
   big('Surprise me', 'a random set of working choices - you see them before anything is built', () => {
     choices = g.randomChoices((Date.now() ^ (Math.random() * 1e9)) >>> 0); page = 'summary'; render(); });
   body.appendChild(row);
-  // START LIKE A CARD: the shed's generated cards as choice sets (the coverage table, made usable) - to the summary,
-  // where every pick is a door back
-  // (a card whose choices the rule table now greys - N4's struck discs - is not offered as a start)
-  const gen = d.ARCHETYPES.filter(a => !g.authored(a) && !d.archInactive(a) && !g.complete(g.fromArchetype(a)).cleared.length);
-  const real = loadReal();
-  if (gen.length) {
-    body.insertAdjacentHTML('beforeend', '<div class="npSecH">start like one of the shed\'s designs - the choices filled in, yours to change</div>');
-    const gg = document.createElement('div');
-    gg.className = 'npGrid npSmall';
-    for (const a of gen) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'npTile';
-      b.innerHTML = svgFor(a.icon || (d.archIcon ? d.archIcon(a) : null)) + '<b>' + esc(a.name) + '</b>';
-      b.title = a.note || '';
-      realTile(b, a, real, () => { choices = g.complete(g.fromArchetype(a)).choices; page = 'summary'; render(); });
-      gg.appendChild(b);
-    }
-    body.appendChild(gg);
-  }
-  // CANDIDATE OFFICIAL (FINISH-4, the user 2 Nov: "offered as their own archetype ... labeled as such"): the staging
-  // pool's whole builds (builds/candidates/, garage.js candidates) - a card opens the FILE as built, unnamed and with no
-  // plaque; drawn when the pool's index answers, the same door the old overlay used (GARAGE_SPEC.openCandidate)
-  const g0 = GS();
-  const poolCards = (rows, head, word) => {
-    const host = document.createElement('div');
-    body.appendChild(host);
-    try {
-      rows().then(list => {
-        if (!list || !list.length || page !== 'start' || !isOpen()) return;
-        host.insertAdjacentHTML('beforeend', '<div class="npSecH">' + esc(head) + '</div>');
-        const gc = document.createElement('div');
-        gc.className = 'npGrid npSmall';
-        for (const c of list) {
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = 'npTile';
-          b.innerHTML = '<b>' + esc(c.name || c.file) + '</b><small>' + esc(word + (c.note ? ' — ' + c.note : '')) + '</small>';
-          b.title = c.tip;
-          b.dataset.thumb = 'cand:' + c.file; npThumb(b);
-          b.addEventListener('click', () => withSpinner(() => { LOG.generated++; g0.openCandidate(c); }));
-          gc.appendChild(b);
-        }
-        host.appendChild(gc);
-      }, () => {});
-    } catch (e) {}
-  };
-  // (BETA, the user 3 Dec: "The beta version should not show the planes in progress": no pools in the beta - its planes are
-  // the Fleet's list, builds/lists/official_planes.json; the generator stays)
-  const BETA_NP = !!(g0 && g0.isBeta && g0.isBeta());
-  if (g0 && g0.openCandidate && !BETA_NP) {
-    if (g0.officialPool) poolCards(g0.officialPool, 'official', 'official');   // (the user 4 Nov: "yes, both on the chooser")
-    if (g0.candidates) poolCards(g0.candidates, 'candidate official — built, not validated', 'candidate official');
-  }
-  // THE AUTHORED RECREATIONS: hand-made to a reference, baked as they are (one build, the same hand-over)
-  const auth = d.ARCHETYPES.filter(a => g.authored(a));
-  if (auth.length && !BETA_NP) {   // (BETA: no authored recreations either)
-    body.insertAdjacentHTML('beforeend', '<div class="npSecH">or take an authored recreation as it was drawn</div>');
-    const ga = document.createElement('div');
-    ga.className = 'npGrid npSmall';
-    for (const a of auth) {
-      const reason = d.archInactive(a);
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'npTile';
-      b.innerHTML = svgFor(a.icon || (d.archIcon ? d.archIcon(a) : null)) + '<b>' + esc(a.name) + '</b>' +
-        (reason ? '<small class="npWhy">' + esc(reason) + '</small>' : '');
-      if (reason) b.disabled = true;
-      else realTile(b, a, real, () => generateCard(a));
-      b.dataset.thumb = 'arch:' + a.key; npThumb(b);   // PLANE-RENDERS R1: the recreation's baked side profile, over its icon
-      ga.appendChild(b);
-    }
-    body.appendChild(ga);
-  }
+  // THE DEFAULT LIST (ARCHETYPES RETIRED, the user 24 Dec: "It's only new plane, or pick a plane from the default list.
+  // Nothing in between."): the second entry opens the Fleet's list of every plane (fleet_screen.js, its 'all' tab: the
+  // default list, each row its picture, Load and Fiche) - no shed designs, candidate pools or recreations here
+  body.insertAdjacentHTML('beforeend', '<div class="npSecH">or a ready-made one</div>');
+  const row2 = document.createElement('div');
+  row2.className = 'npGrid npStartGrid';
+  const pickB = document.createElement('button');
+  pickB.type = 'button'; pickB.className = 'npTile npBig'; pickB.dataset.start = 'list';
+  pickB.innerHTML = '<b>Pick from the default list</b><small>every plane the game offers, as built - load it and fly</small>';
+  pickB.addEventListener('click', () => { close(); if (window.FLEET_SCREEN && window.FLEET_SCREEN.open) window.FLEET_SCREEN.open({ tab: 'all' }); });
+  row2.appendChild(pickB);
+  body.appendChild(row2);
 }
 
 // ALL PLANES (PLANE-LISTS, the user 4 Nov) lived here until the Fleet screen took it (fleet_screen.js, 13 Nov): the list's
