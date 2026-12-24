@@ -1,1 +1,96 @@
 HEAD d953d933859c36b07bea145e90e5e95c1aca84f4
+split a exit 0
+
+######## da62  base (the game birth): FAIL | FAIL DA62-alike: the circuit completes — capsized | ok DA62-alike: full stop inside 700 s
+  193 differing leaf paths; top-level blocks: bracing cabin cage cargo controls cooling cowl energy engines fuel fuselage gear meta outfit paint prop systems tail v wings
+  -- one top-level block put back at a time:
+  test   1:    7 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]
+  test   2:   39 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]
+  test   3:   21 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]
+  test   4:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cargo
+  test   5:    5 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  controls.aileron, controls.elevator.chord, controls.flap.chord, controls.flap.span, controls.rudder.chord
+  test   6:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cooling
+  test   7:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cowl
+  test   8:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  energy
+  test   9:   12 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]
+  test  10:    2 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  fuel.litres, fuel.tank
+  test  11:   15 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]
+  test  12:   16 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]
+  test  13:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  meta
+  test  14:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  outfit
+  test  15:    2 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  paint.gloss, paint.regX
+  test  16:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  prop
+  test  17:    6 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  systems.avionics, systems.elec, systems.items, systems.look, systems.side, systems.units
+  test  18:   40 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]
+  test  19:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  v
+  test  20:   20 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]
+  test  21:  193 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]
+  test  22:   97 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]
+  test  23:   96 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — forced-landing]
+  test  24:   49 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]
+  test  25:   25 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]
+  test  26:   24 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]
+  test  27:   12 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]
+  test  28:    6 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cabin.canopy.wsCurve, cabin.canopy.x0, cabin.canopy.x1, cabin.glazedM2, cabin.glazing, cabin.glazingMat
+  test  29:    6 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]  cabin.h, cabin.halfW, cabin.len, cabin.noseGap, cabin.occupied, cabin.panel
+  test  30:    3 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cabin.h, cabin.halfW, cabin.len
+  test  31:    3 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.noseGap, cabin.occupied, cabin.panel
+  test  32:    2 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cabin.h, cabin.halfW
+  test  33:    2 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.len, cabin.noseGap
+  test  34:    2 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cabin.occupied, cabin.panel
+  test  35:    4 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.len, cabin.noseGap, cabin.occupied, cabin.panel
+  test  36:    4 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — capsized]  cabin.h, cabin.halfW, cabin.occupied, cabin.panel
+  test  37:    4 path(s) put back -> PASS  [ok DA62-alike: the circuit completes]  cabin.h, cabin.halfW, cabin.len, cabin.noseGap
+  test  38:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.h
+  test  39:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.halfW
+  test  40:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.len
+  test  41:    1 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.noseGap
+  test  42:    3 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.halfW, cabin.len, cabin.noseGap
+  test  43:    3 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.h, cabin.len, cabin.noseGap
+  test  44:    3 path(s) put back -> fail  [FAIL DA62-alike: the circuit completes — rejected-takeoff]  cabin.h, cabin.halfW, cabin.noseGap
+  MINIMAL SET for da62 (4): cabin.h, cabin.halfW, cabin.len, cabin.noseGap
+    cabin.h: designBake undefined  vs  game birth 1.3155194299514283
+    cabin.halfW: designBake undefined  vs  game birth 0.6524654627949535
+    cabin.len: designBake undefined  vs  game birth 2.4212499999999997
+    cabin.noseGap: designBake undefined  vs  game birth 1.043
+
+######## twinBush  base (the game birth): FAIL | FAIL Twin bush hauler: the circuit completes — capsized | FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+  192 differing leaf paths; top-level blocks: bracing cabin cage cargo controls cooling cowl energy engines fuel fuselage gear meta outfit paint prop systems tail v wings
+  -- one top-level block put back at a time:
+  test   1:    7 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]
+  test   2:   39 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test   3:   21 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]
+  test   4:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  cargo.kg
+  test   5:    5 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  controls.aileron, controls.elevator.chord, controls.flap.chord, controls.flap.span, controls.rudder.chord
+  test   6:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  cooling
+  test   7:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  cowl
+  test   8:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  energy
+  test   9:   12 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]
+  test  10:    2 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  fuel.litres, fuel.tank
+  test  11:   15 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test  12:   16 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]
+  test  13:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  meta
+  test  14:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  outfit
+  test  15:    2 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  paint.gloss, paint.regX
+  test  16:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  prop
+  test  17:    6 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  systems.avionics, systems.elec, systems.items, systems.look, systems.side, systems.units
+  test  18:   40 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]
+  test  19:    1 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  v
+  test  20:   19 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test  21:  192 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test  22:   96 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test  23:   48 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test  24:   24 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]
+  test  25:   24 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test  26:   12 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]
+  test  27:    6 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  cabin.canopy.wsAngle, cabin.canopy.wsCurve, cabin.canopy.x0, cabin.canopy.x1, cabin.glazedM2, cabin.glazing
+  test  28:    6 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]  cabin.glazingMat, cabin.h, cabin.halfW, cabin.len, cabin.noseGap, cabin.occupied
+  test  29:    3 path(s) put back -> fail  [FAIL Twin bush hauler: the circuit completes — capsized]  cabin.glazingMat, cabin.h, cabin.halfW
+  test  30:    3 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]  cabin.len, cabin.noseGap, cabin.occupied
+  test  31:    2 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]  cabin.len, cabin.noseGap
+  test  32:    1 path(s) put back -> PASS  [ok Twin bush hauler: the circuit completes]  cabin.len
+  MINIMAL SET for twinBush (1): cabin.len
+    cabin.len: designBake undefined  vs  game birth 3.2035
+
+######## the union of the sets (cabin.h, cabin.halfW, cabin.len, cabin.noseGap) put back on the other cards
+END 0 (part b skipped: archetypes retired)
