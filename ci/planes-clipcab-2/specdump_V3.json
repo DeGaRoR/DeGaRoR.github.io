@@ -1,0 +1,74 @@
+{
+  "S.spec": {
+    "cabin": {
+      "halfW": 0.554104,
+      "h": "(undefined)",
+      "len": "(undefined)"
+    },
+    "fuselage.tailArm": "(undefined)",
+    "tail": {
+      "hX": "(undefined)",
+      "vX": "(undefined)"
+    },
+    "gear": "(undefined)",
+    "wings[0].xLE": "(undefined)",
+    "mass": "(absent)"
+  },
+  "S.built": {
+    "cabin": "(undefined)",
+    "fuselage.tailArm": "(undefined)",
+    "tail": "(undefined)",
+    "gear": "(undefined)",
+    "wings[0].xLE": "(undefined)",
+    "mass": "(absent)"
+  },
+  "S.built top-level keys": [
+    "spec",
+    "cage",
+    "mesh",
+    "sheet"
+  ],
+  "S.spec top-level keys": [
+    "waistY",
+    "bandY",
+    "bandXFrac",
+    "ceilXFrac",
+    "gWaistT",
+    "gBandT",
+    "cabin",
+    "ring",
+    "pilot",
+    "cabinPillarW",
+    "pax",
+    "paxPillarW",
+    "aft",
+    "boom",
+    "tail",
+    "ws",
+    "top",
+    "crease",
+    "nose",
+    "windows",
+    "glazeMat",
+    "glaze",
+    "config",
+    "open",
+    "pillarW",
+    "frLeanCap",
+    "boomRound",
+    "boomRoundAt",
+    "taper",
+    "rod",
+    "hullTaper",
+    "hullTailCut",
+    "frames",
+    "paxProfile",
+    "win",
+    "cut",
+    "interior",
+    "shoulder",
+    "doorPanel",
+    "noseBody"
+  ],
+  "errors": []
+}
