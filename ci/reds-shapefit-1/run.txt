@@ -25,3 +25,6 @@ probe exit 0
  spitfire no fit | half tanks as loaded | taildragger m 1733 | cgX -0.983 mainX 0.558 twX 5.615 | cg-mains -1.541 tw-cg 6.598 twShare -0.305 | noseOver -71.9 | NOT ON ITS WHEELS
  spitfire fitted | half tanks as loaded | taildragger m 1746 | cgX -0.901 mainX -1.019 twX 6.157 | cg-mains 0.118 tw-cg 7.059 twShare 0.016 | noseOver 6.7
 FLY skymaster nofit (page spec used: 1):  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+FLY skymaster fit (page spec used: 1):  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+FLY da62 nofit (page spec used: 1):  FAIL DA62-alike: the circuit completes — rejected-takeoff |  ok DA62-alike: full stop inside 700 s
+FLY da62 fit (page spec used: 1):  ok DA62-alike: the circuit completes |  ok DA62-alike: full stop inside 700 s

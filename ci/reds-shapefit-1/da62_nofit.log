@@ -1,0 +1,14 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  DA62-alike: flies the rule tail — 
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+           ARCH_PAGE: the page birth (GARAGE_SPEC.get after the load door), engines z 2.45/2.45, prop D1.91, fuel {"litres":320,"tank":"wing"}
+           the game birth (gameSpecFull of a fresh designBake), flown from the strip
+  ok     DA62-alike: no NaN in flight
+  FAIL   DA62-alike: the circuit completes — rejected-takeoff
+  ok     DA62-alike: full stop inside 700 s
+           8 s  rejected-takeoff  not accelerating (-0.38 m/s^2 at V=0.1) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
