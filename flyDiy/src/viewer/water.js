@@ -1274,6 +1274,13 @@ const WATER = (() => {
     // N = 1 BY DEFAULT AGAIN (A0, 23 Dec 20:30): the user tried N3 in flight, "N3 is quite noticeable in flight" - the reused frames swim by the eye's move and
     // snap back on each capture. Every frame until the user has seen a reprojected N3; ?mirrorevery=3 = the user's N3 try (the parked fix stays)
     everyN: 1, everyC: 0, everyK: 1, everyKept: 0,
+    // MIRROR FLAT LIST (WS-575, 24 Dec; Perf Lead's probe v2 on the floats over the sea: the capture's scene render 11-12 ms, ~5 of it three's walk of the
+    // scene graph and its sort, ~2 more the cull's own walk, every frame - the user keeps the mirror every frame). The cull's walk (mirrorCull) already visits
+    // every visible node: it now also lists the OUTERMOST things three would draw (a mesh, points, a line, a sprite on the mirror's layers; a light, an LOD, a group
+    // with its own renderOrder: whole), and the capture's render walks that list in place of the scene's tree (mirrorRender: scene.children swapped for the
+    // draw). The groups, the culled things and every hidden subtree are no longer walked twice; three draws the same objects with the same keys in the same
+    // order (its sort ends on the objects' own ids). Only under MATRIX ONCE (the scene's matrix walk off). flatE: the list's length. ?mirflat=1, off by default
+    flat: false, flatE: 0, flatN: 0,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1290,6 +1297,7 @@ const WATER = (() => {
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
+    MIR.flat = /[?&]mirflat=1(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
@@ -1758,7 +1766,9 @@ const WATER = (() => {
     if (MIR.cull) mirrorCull(scene, camera, mc, waterY, G, h, RB);
     const rest = halves ? mirrorHalf(scene, partsN) : null; MIR.rt.texture.generateMipmaps = !rest;
     MIR.capturing = true;
-    try { renderer.render(scene, mc); } finally { scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    // MIRROR FLAT LIST (WS-575): the draw walks the cull's list in place of the scene's tree (its own children back in the finally)
+    const kids = once && MIR.flat && MIR_FL.length ? scene.children : null, n0 = MIR_FL.length; if (kids) { scene.children = MIR_FL; MIR.flatN++; }
+    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
@@ -1863,7 +1873,7 @@ const WATER = (() => {
     const e0 = mc.matrixWorld.elements, cx = e0[12], cy = e0[13], cz = e0[14], foc = h / 2 / Math.tan(Math.PI / 360 * mc.fov), out = (o, k) => { CULLED.push(o, o.layers.mask); o.layers.mask = 0; N[k]++; };
     // (WS-575, 23 Dec: the cull ran 2.1 ms a capture over ~1 150 meshes, every frame low over the sea. The same tests, the names' two
     // regexes kept per mesh (MIR_KIND, again when the name changes) and no Math.hypot: the culled set is unchanged)
-    scene.traverseVisible(o => { if (MIR.matOnce && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !MIR_SEEN.has(o)) { MIR_SEEN.add(o); o.updateWorldMatrix(true, false); }   // (MATRIX ONCE, below)
+    const visit = o => { if (MIR.matOnce && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !MIR_SEEN.has(o)) { MIR_SEEN.add(o); o.updateWorldMatrix(true, false); }   // (MATRIX ONCE, below)
       if (!o.isMesh || !o.layers.mask) return; N[0]++;
       let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name) });
       if (K.flat) return out(o, 1);
@@ -1874,11 +1884,33 @@ const WATER = (() => {
       if (L && L.every(C => C.some(p => p[0] * x + p[1] * y + p[2] * z + p[3] < -r))) return out(o, 2);
       if (!o.frustumCulled) return;
       const dx = x - cx, dy = y - cy, dz = z - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz), thin = K.thin;
-      if ((thin ? MIR.thinR : r) * foc < MIR.smallPx * Math.max(0.1, thin ? d - r : d)) out(o, 3); });
+      if ((thin ? MIR.thinR : r) * foc < MIR.smallPx * Math.max(0.1, thin ? d - r : d)) out(o, 3); };
+    MIR_FL.length = 0;
+    if (MIR.flat && MIR.matOnce) { if (scene.visible !== false) { visit(scene); const ch = scene.children; for (let i = 0; i < ch.length; i++) flatWalk(ch[i], visit, mc.layers, false); } MIR.flatE = MIR_FL.length; }   // (MIRROR FLAT LIST)
+    else scene.traverseVisible(visit);
     MIR.cullMs = performance.now() - t0;
     return R;
   }
   function mirrorUncull() { for (let i = 0; i < CULLED.length; i += 2) CULLED[i].layers.mask = CULLED[i + 1]; CULLED.length = 0; }
+  // MIRROR FLAT LIST (WS-575): flatWalk(o, visit, L, inE) - traverseVisible's own walk (the node, then its children, a hidden one and all under it skipped),
+  // visit() on each node as before; and the list of what three's walk would start a draw at (its projectObject): an outermost mesh / points / line / sprite on
+  // the layers L AFTER the cull had its say (a culled one is no entry: its children are walked for their own), a light, an LOD (three switches it for the mirror's
+  // eye, as before) and a group with a renderOrder of its own (three hands that to every child) - each WHOLE, three walking under it as it did
+  const MIR_FL = [];
+  function flatWalk(o, visit, L, inE) {
+    if (o.visible === false) return;
+    visit(o);
+    const e = !inE && (o.isLight || o.isLOD || (o.isGroup && o.renderOrder !== 0) || ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.layers.test(L)));
+    if (e) MIR_FL.push(o);
+    const ch = o.children; for (let i = 0; i < ch.length; i++) flatWalk(ch[i], visit, L, inE || e);
+  }
+  // mirrorUnflat(scene, kids, n0): the scene's own children back after the capture's draw. Nothing in a draw adds to or takes from the scene (its hooks were
+  // read, 24 Dec); should one ever add (scene.add pushes on the list), its child is kept, and one taken away (parent no longer the scene) is dropped
+  function mirrorUnflat(scene, kids, n0) {
+    scene.children = kids;
+    if (MIR_FL.length !== n0) { for (const o of MIR_FL) if (o.parent === scene && kids.indexOf(o) < 0) kids.push(o); for (let i = kids.length; i--;) if (kids[i].parent !== scene) kids.splice(i, 1); }
+    MIR_FL.length = 0;
+  }
   // obliqueClip(THREE, mc, waterY, RZ): mc's near plane made the water plane y = waterY (Lengyel; three's Reflector), so
   // nothing under the water is captured. (G650) Lengyel's form is for OpenGL's [-1, 1] clip: under the reversed buffer the
   // matrix is first made the OpenGL one (the same frustum, reversedDepth false), bent, then taken to reversed [0, 1]
