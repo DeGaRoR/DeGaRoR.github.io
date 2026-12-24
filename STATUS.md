@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T02:52:16Z
-RUNNING: stone-master-1-b since 02:06Z (re-runs alone --jobs=1 on master dfbb58b97: CLOUDSOFT,UISMOKE-PHONEFLY,PHONETAP,STRIPINC,INSTANT)
+2026-12-24T02:52:49Z
+RUNNING: livery-bisect-2-four since 02:52Z (Livery: livery_bisect_2.sh four, unedited, on claude/livery-jobs efc9cd444)
 QUEUE PLACES: 1 livery-bisect-2-four (Livery for A0 Assist ~07:30; WORKER-4 alone after part b; ~6-12 points x 3 min) / 2 reds-fcland-2 (A0 REDS for Garage; bisect 7da4f5836..790154f72 on Cub garage landing draws.total>12865; helper 9) / 3 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 4 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 5 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 6 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 7 helper 23: gamer-medium-1 follow-ups (TREESHEETS uncapped alone since 02:24Z; folds in WORKER-4 part b) / 8 helper 25: FREE / 9 by claim / 10 / 25, by claim / 11 by claim, before heatfix-2 / 12 9 / 13 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
