@@ -1,0 +1,6 @@
+job reds-fcff-1 (from * A0 REDS (for * Garage): bisect inside one merge, FRAMECOST cessna garage firstFrame draws.total > 4760, R5 undone by the PRE hook)
+ref 810773782e9abe83910fa4d0efa37381870a43cc  worktree /workspace/wt-reds-fcff-1 (built there only, never committed)
+start 2026-12-23T23:49:10Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): rm -rf /tmp/rb && cp -r ci/reds-bis /tmp/rb && export STEP_CUT=2400 OUT=ci/reds-fcff-1 GOODS="58785f0537d8fe886d4c30d72bf21ae9a1afa2cc" BAD=7da4f58361d2d56ef89652f01003b087883bf652 PRE="bash /tmp/reds-bis/pre_r5.sh" THRS="cessna:boot/garage:firstFrame/draws.total:4760" PROBE="bash /tmp/reds-bis/p_fcrow.sh" && bash /tmp/rb/bis.sh
+W8: the job's command with 'export' before the variables (REDS: 'Export PRE and THRS if your shell drops them') and 'rm -rf /tmp/rb' first; own worktree, nothing else commits in it. Ran beside sl-1's m side (REDS' turn); the probe reads counters (draws.total), not times.

@@ -1,0 +1,2 @@
+7da4f5836 exit 1 | 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
+58785f053 exit 0 | 2026-12-08 hotfix 86-91 (built)

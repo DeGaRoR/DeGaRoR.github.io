@@ -1,0 +1,22 @@
+GATE FRAMECOST: FAIL (11)
+ROW cessna boot/garage:firstFrame/draws.total 4726 4794 RED
+ROW cessna boot/garage:firstFrame/gl.calls 49052 49516 
+ROW cessna boot/garage:firstFrame/three.frustumTests 5363 5433 RED
+ROW cessna boot/garage:landing/draws.total 14178 14382 RED
+ROW cessna boot/garage:landing/gl.calls 69641 70019 
+ROW cessna boot/garage:landing/three.frustumTests 16089 16299 RED
+ROW cessna boot/garage:restore/gl.calls 0 0 
+ROW cessna boot/garage:restore/three.updateMatrixWorld 944 954 RED
+ROW cessna stand/world.terrainH 137.5 140.5 RED
+ROW cub boot/garage:firstFrame/bytes.uniforms 676536 683532 RED
+ROW cub boot/garage:firstFrame/draws.total 4098 4141 RED
+ROW cub boot/garage:firstFrame/gl.calls 41889 42706 ALLOW
+ROW cub boot/garage:firstFrame/three.frustumTests 4557 4612 RED
+ROW cub boot/garage:landing/bytes.bufferData 83912 0 down
+ROW cub boot/garage:landing/gl.calls 61478 61369 
+ROW cub boot/garage:landing/three.frustumTests 13681 13836 RED
+ROW cub boot/garage:landing/three.updateMatrixWorld 10104 8112 down
+ROW cub boot/garage:restore/gl.calls 0 0 
+ROW cub boot/garage:restore/three.updateMatrixWorld 684 697 ALLOW
+ROW cub stand/world.terrainH 137.5 140.5 RED
+THR cessna boot/garage:firstFrame/draws.total = 4794 > 4760 BAD
