@@ -22,3 +22,6 @@ commands, from flyDiy/, in order:
   node tools/_arch_check.js --selftest > selftest_ARCHETYPES.log
   node tools/_design_check.js --selftest > selftest_DESIGN.log
 withheld (by WORKER-7, not in the list): DMGGLASS, LIVERYFRAME -> SKIPPED-BROWSER
+UTC end: 2026-12-24T08:38:45Z
+result: 65 PASS / 16 FAIL / 0 NO VERDICT; no gate cut or killed, so no --jobs=1 retry was needed
+selftests: ARCHETYPES exit 1 (GATE ARCHETYPES: FAIL (1) - 'selftest MISSED a declared span the clamp bites'); DESIGN exit 1 (no GATE line: TypeError thrown after 3 'caught' rows)

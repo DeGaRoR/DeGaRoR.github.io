@@ -274,4 +274,6 @@ WINGFLEX: GATE WINGFLEX: FAIL (1)   [FAIL, B11]
         FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
 selftest ARCHETYPES: ## EXIT CODE 1 at 2026-12-24T08:38:04Z | GATE ARCHETYPES: FAIL (1)
-selftest DESIGN: ## EXIT CODE 1 at 2026-12-24T08:38:22Z
+      selftest MISSED  a declared span the clamp bites
+      FAIL   a rule cannot be broken — that check is inert
+selftest DESIGN: ## EXIT CODE 1 at 2026-12-24T08:38:22Z | no GATE line: THROW TypeError: Cannot set properties of undefined (setting 'writes')
