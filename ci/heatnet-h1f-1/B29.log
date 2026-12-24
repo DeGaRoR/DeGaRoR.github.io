@@ -1,0 +1,4 @@
+### B29 2026-12-24T03:48:00Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 30 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 60 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 90 s
