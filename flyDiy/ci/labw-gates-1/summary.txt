@@ -16,6 +16,13 @@ BR: PATCHWORKER no GATE line, no time left for a rerun alone
 BR: DMGPAGEW no GATE line, no time left for a rerun alone
 BR: LAZY no GATE line, no time left for a rerun alone
 BR: LABEND no GATE line, no time left for a rerun alone
+BR line: HEAD 92415437bc1eb6d6fdf0829cf29a573e123e882a checked; build exit 0 20:27:43 (never committed)
+BR line 20:59:11: HEAD 92415437bc1eb6d6fdf0829cf29a573e123e882a checked, the build in wt reused
+BR line: STRIPWORKER left for the next task (1423 s left here, it needs up to 1900)
+BR line: PATCHWORKER left for the next task (1423 s left here, it needs up to 1900)
+BR line: DMGPAGEW left for the next task (1423 s left here, it needs up to 1900)
+BR line: LAZY left for the next task (1423 s left here, it needs up to 1900)
+BR line: LABEND left for the next task (1423 s left here, it needs up to 1900)
 
 -- gate | branch | base | reds
 STAGES         | PASS       | not run yet | 
@@ -24,16 +31,16 @@ ENERGY         | PASS       | not run yet |
 TANKTAIL       | FAIL       | not run yet | (base not run yet)
 BENCH          | PASS       | not run yet | 
 BENCHTORN      | PASS       | not run yet | 
-BENCHTIME      | NO VERDICT | not run yet | 
-BENCHREPORT    | NO VERDICT | not run yet | 
-SHEETWORKER    | NO VERDICT | not run yet | 
-SIMWORKER      | NO VERDICT | not run yet | 
-SIMWORKER-START | NO VERDICT | not run yet | 
-SIMWORKER-PAGE | NO VERDICT | not run yet | 
-SIMWORKER-EDGES | NO VERDICT | not run yet | 
-SIMWORKER-PLACE | NO VERDICT | not run yet | 
-SIMWORKER-FLOAT | NO VERDICT | not run yet | 
-HOUSEWORKER    | NO VERDICT | not run yet | 
+BENCHTIME      | FAIL       | not run yet | (base not run yet)
+BENCHREPORT    | PASS       | not run yet | 
+SHEETWORKER    | PASS       | not run yet | 
+SIMWORKER      | PASS       | not run yet | 
+SIMWORKER-START | PASS       | not run yet | 
+SIMWORKER-PAGE | PASS       | not run yet | 
+SIMWORKER-EDGES | PASS       | not run yet | 
+SIMWORKER-PLACE | PASS       | not run yet | 
+SIMWORKER-FLOAT | PASS       | not run yet | 
+HOUSEWORKER    | PASS       | not run yet | 
 STRIPWORKER    | NO VERDICT | not run yet | 
 PATCHWORKER    | NO VERDICT | not run yet | 
 DMGPAGEW       | NO VERDICT | not run yet | 
@@ -53,16 +60,26 @@ GATE BENCH: NO VERDICT in the line
 GATE BENCH: PASS  (alone again)
 GATE BENCHTORN: NO VERDICT in the line
 GATE BENCHTORN: PASS  (alone again)
-GATE BENCHTIME: NO VERDICT (no GATE line)
-GATE BENCHREPORT: NO VERDICT (no GATE line)
-GATE SHEETWORKER: NO VERDICT (no GATE line)
-GATE SIMWORKER: NO VERDICT (no GATE line)
-GATE SIMWORKER-START: NO VERDICT (no GATE line)
-GATE SIMWORKER-PAGE: NO VERDICT (no GATE line)
-GATE SIMWORKER-EDGES: NO VERDICT (no GATE line)
-GATE SIMWORKER-PLACE: NO VERDICT (no GATE line)
-GATE SIMWORKER-FLOAT: NO VERDICT (no GATE line)
-GATE HOUSEWORKER: NO VERDICT (no GATE line)
+GATE BENCHTIME: NO VERDICT in the line
+GATE BENCHTIME: FAIL  (alone again)
+GATE BENCHREPORT: NO VERDICT in the line
+GATE BENCHREPORT: PASS  (alone again)
+GATE SHEETWORKER: NO VERDICT in the line
+GATE SHEETWORKER: PASS  (alone again)
+GATE SIMWORKER: NO VERDICT in the line
+GATE SIMWORKER: PASS  (alone again)
+GATE SIMWORKER-START: NO VERDICT in the line
+GATE SIMWORKER-START: PASS  (alone again)
+GATE SIMWORKER-PAGE: NO VERDICT in the line
+GATE SIMWORKER-PAGE: PASS  (alone again)
+GATE SIMWORKER-EDGES: NO VERDICT in the line
+GATE SIMWORKER-EDGES: PASS  (alone again)
+GATE SIMWORKER-PLACE: NO VERDICT in the line
+GATE SIMWORKER-PLACE: PASS  (alone again)
+GATE SIMWORKER-FLOAT: NO VERDICT in the line
+GATE SIMWORKER-FLOAT: PASS  (alone again)
+GATE HOUSEWORKER: NO VERDICT in the line
+GATE HOUSEWORKER: PASS  (alone again)
 GATE STRIPWORKER: NO VERDICT (no GATE line)
 GATE PATCHWORKER: NO VERDICT (no GATE line)
 GATE DMGPAGEW: NO VERDICT (no GATE line)
@@ -78,6 +95,9 @@ TANKTAIL
     FAIL 2 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
     FAIL 4 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
     FAIL 5 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+BENCHTIME
+    FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 8094 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+    FAIL   cessna172r_2026-11-08: the wing loading, computed, in 10801 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
 
 -- FAIL rows on the base only
 

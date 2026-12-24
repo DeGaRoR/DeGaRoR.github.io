@@ -14,3 +14,10 @@ BR: PATCHWORKER no GATE line, no time left for a rerun alone
 BR: DMGPAGEW no GATE line, no time left for a rerun alone
 BR: LAZY no GATE line, no time left for a rerun alone
 BR: LABEND no GATE line, no time left for a rerun alone
+BR line: HEAD 92415437bc1eb6d6fdf0829cf29a573e123e882a checked; build exit 0 20:27:43 (never committed)
+BR line 20:59:11: HEAD 92415437bc1eb6d6fdf0829cf29a573e123e882a checked, the build in wt reused
+BR line: STRIPWORKER left for the next task (1423 s left here, it needs up to 1900)
+BR line: PATCHWORKER left for the next task (1423 s left here, it needs up to 1900)
+BR line: DMGPAGEW left for the next task (1423 s left here, it needs up to 1900)
+BR line: LAZY left for the next task (1423 s left here, it needs up to 1900)
+BR line: LABEND left for the next task (1423 s left here, it needs up to 1900)
