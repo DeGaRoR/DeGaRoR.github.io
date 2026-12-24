@@ -1,0 +1,9 @@
+  CONTRACT_DESIGNS.cub: massKg 476, emptyKg 354, toM 157, cruiseKmh 113, rangeKm 375, spanM 10.7, cost 44396, tankL 47.7
+  CONTRACT_DESIGNS.jodel: massKg 464, emptyKg 341, toM 206, cruiseKmh 127, rangeKm 424, spanM 8.3, cost 45895, tankL 47.7
+  CONTRACT_DESIGNS.c172: massKg 1006, emptyKg 653, toM 351, cruiseKmh 195, rangeKm 1250, spanM 11, cost 120195, tankL 224.7
+  CONTRACT_DESIGNS.c172stol: massKg 1123, emptyKg 770, toM 165, cruiseKmh 171, rangeKm 744, spanM 11, cost 156176, tankL 224.7
+  CONTRACT_DESIGNS.c172f: massKg 1009, emptyKg 791, toM 235, cruiseKmh 203, rangeKm 104, spanM 11, cost 202821, tankL 26.5
+  CONTRACT_DESIGNS.twinf: massKg 477, emptyKg 383, toM 53, cruiseKmh 130, rangeKm 111, spanM 11.8, cost 68961, tankL 20.1
+  FREIGHT_CARDS: FREIGHT_CARDS written: cub, jodel, c172, c172stol, c172f, twinf
+  PROCURE eff: 23 effects written
+  stamped 78f57a0df9712358

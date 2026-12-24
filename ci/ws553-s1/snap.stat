@@ -1,0 +1,5 @@
+ flyDiy/src/core/72_contract_data.js |   10 +-
+ flyDiy/src/core/76_freight.js       |    2 +-
+ flyDiy/src/core/76_procure.js       |   46 +-
+ flyDiy/tools/flight_core.js         | 1314 ++++++++++++++++++++++++++++++-----
+ 4 files changed, 1157 insertions(+), 215 deletions(-)

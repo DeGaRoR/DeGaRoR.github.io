@@ -1,0 +1,2 @@
+  FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files 78f57a0df9712358 - run node tools/snapshots.js --write
+GATE SNAPSHOTS: FAIL

@@ -1,0 +1,124 @@
+DONE ws553-s1: Part A SNAPSHOTS --write diff is NOT only the stamp line: 3 source files, 58 changed lines (stamp e48e81015a72c8e4 -> 78f57a0df9712358, plus CONTRACT_DESIGNS c172stol and c172f numbers, a FREIGHT c172f card, PROCURE eff rows: c172f numbers and '{cost' -> '{ cost' spacing); after the write SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE all PASS
+Part C POD before: FAIL (11 rows); blessed into a copy: def/cert/sheet pins move for cub, jodel, c172, metal, floats; the 300 flown steps (sim) unchanged for cub, jodel, c172, metal; floats' sim changed (ce59c216 -> b6cc1a20), its cert length 501730 -> 502401 and its sheet fd7f3f67:9945; --bless dropped the note
+run: the job file (claude/a0-hp3-jobs a48f3819f, ws553-s1.txt) as written, from flyDiy/ of a throwaway worktree at c361a101f40f; both HEAD checks passed; job exit 0; the worktree's src/tools/builds restored by the job; nothing committed but ci/ws553-s1
+note: snap.diff/snap.stat also hold tools/flight_core.js (1314 lines): that is the built file rewritten by the job's own node tools/build.js, not the writer; the writer's diff is the 3 src files
+
+== PART A
+-- snap.stat
+ flyDiy/src/core/72_contract_data.js |   10 +-
+ flyDiy/src/core/76_freight.js       |    2 +-
+ flyDiy/src/core/76_procure.js       |   46 +-
+ flyDiy/tools/flight_core.js         | 1314 ++++++++++++++++++++++++++++++-----
+ 4 files changed, 1157 insertions(+), 215 deletions(-)
+-- stamp before (snap_before.log)
+  FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files 78f57a0df9712358 - run node tools/snapshots.js --write
+GATE SNAPSHOTS: FAIL
+-- the writer (snap_write.log)
+  CONTRACT_DESIGNS.cub: massKg 476, emptyKg 354, toM 157, cruiseKmh 113, rangeKm 375, spanM 10.7, cost 44396, tankL 47.7
+  CONTRACT_DESIGNS.jodel: massKg 464, emptyKg 341, toM 206, cruiseKmh 127, rangeKm 424, spanM 8.3, cost 45895, tankL 47.7
+  CONTRACT_DESIGNS.c172: massKg 1006, emptyKg 653, toM 351, cruiseKmh 195, rangeKm 1250, spanM 11, cost 120195, tankL 224.7
+  CONTRACT_DESIGNS.c172stol: massKg 1123, emptyKg 770, toM 165, cruiseKmh 171, rangeKm 744, spanM 11, cost 156176, tankL 224.7
+  CONTRACT_DESIGNS.c172f: massKg 1009, emptyKg 791, toM 235, cruiseKmh 203, rangeKm 104, spanM 11, cost 202821, tankL 26.5
+  CONTRACT_DESIGNS.twinf: massKg 477, emptyKg 383, toM 53, cruiseKmh 130, rangeKm 111, spanM 11.8, cost 68961, tankL 20.1
+  FREIGHT_CARDS: FREIGHT_CARDS written: cub, jodel, c172, c172stol, c172f, twinf
+  PROCURE eff: 23 effects written
+  stamped 78f57a0df9712358
+-- the source diff's changed lines (no built file)
+diff --git a/flyDiy/src/core/72_contract_data.js b/flyDiy/src/core/72_contract_data.js
+-// SNAPSHOTS-OF e48e81015a72c8e4 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
++// SNAPSHOTS-OF 78f57a0df9712358 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
+-            gear: 'wheels', seats: 4, bagKg: 40, massKg: 1132, emptyKg: 780, toM: 168,
+-            cruiseKmh: 172, rangeKm: 747, spanM: 11, cost: 156371, tankL: 224.7, power: 'fuel' },
++            gear: 'wheels', seats: 4, bagKg: 40, massKg: 1123, emptyKg: 770, toM: 165,
++            cruiseKmh: 171, rangeKm: 744, spanM: 11, cost: 156176, tankL: 224.7, power: 'fuel' },
+-            gear: 'floats', seats: 4, bagKg: 40, massKg: 1018, emptyKg: 800, toM: 240,
+-            cruiseKmh: 204, rangeKm: 104, spanM: 11, cost: 202874, tankL: 26.5, power: 'fuel' },
++            gear: 'floats', seats: 4, bagKg: 40, massKg: 1009, emptyKg: 791, toM: 235,
++            cruiseKmh: 203, rangeKm: 104, spanM: 11, cost: 202821, tankL: 26.5, power: 'fuel' },
+diff --git a/flyDiy/src/core/76_freight.js b/flyDiy/src/core/76_freight.js
+-  c172f: {"v":1,"id":"c172f","label":"Cessna floats","hold":{"x0":0.2,"dx":0.1,"n":29,"y0":-0.4,"dy":0.05,"ny":24,"floor":[6,5,5,4,4,3,2,1,1,1,1,1,1,1,1,1,1,1,2,2,3,3,4,4,5,5,5,5,6,6],"half":[[0,52,52,53,53,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,52,53,53,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,55,55,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,54,54,54,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,53,54,54,55,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,54,54,55,55,55,55,56,56,56,56,0,0,0,0,0,0,0,0,0,0,0,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[52,53,54,54,54,55,55,55,56,56,55,55,55,54,54,53,53,52,51,49,45,0,0,0],[51,52,52,53,53,54,54,54,54,54,54,54,53,53,52,52,51,49,47,38,10,0,0,0],[50,50,51,51,52,52,53,53,53,53,53,52,52,51,51,50,48,45,0,0,0,0,0,0],[48,49,50,50,51,51,51,51,52,52,51,51,50,49,48,47,41,10,0,0,0,0,0,0],[47,48,48,49,49,50,50,50,50,51,50,49,49,47,45,9,0,0,0,0,0,0,0,0],[46,46,47,48,48,48,49,49,49,49,49,48,46,43,9,0,0,0,0,0,0,0,0,0],[45,45,46,46,47,47,47,48,48,48,47,45,32,0,0,0,0,0,0,0,0,0,0,0],[44,44,45,45,46,46,46,46,47,47,45,9,0,0,0,0,0,0,0,0,0,0,0,0],[43,43,44,45,45,45,46,46,46,46,44,9,0,0,0,0,0,0,0,0,0,0,0,0],[0,42,43,43,44,44,44,45,45,45,43,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,41,42,42,43,43,43,43,44,44,41,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,40,40,41,41,42,42,42,42,42,40,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,38,39,40,40,40,41,41,41,41,38,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"cabinX1":1.848,"seats":[{"i":0,"x":0.499,"back":0.699,"row":0,"z":-0.272,"w":0.5},{"i":1,"x":0.499,"back":0.699,"row":0,"z":0.272,"w":0.5},{"i":2,"x":1.523,"back":1.723,"row":1,"z":-0.279,"w":0.5},{"i":3,"x":1.523,"back":1.723,"row":1,"z":0.279,"w":0.5}],"doors":[{"id":"pilot:M","side":-1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3},{"id":"pilot:P","side":1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3}],"mass":{"mtow":1166.666,"base":{"kg":887.85,"x":0.838},"cg":[0.838,0.951],"mac":[0.336,1.68],"bagKg":40,"seats":4}},
++  c172f: {"v":1,"id":"c172f","label":"Cessna floats","hold":{"x0":0.2,"dx":0.1,"n":29,"y0":-0.4,"dy":0.05,"ny":24,"floor":[6,5,5,4,4,3,2,1,1,1,1,1,1,1,1,1,1,1,2,2,3,3,4,4,5,5,5,5,6,6],"half":[[0,52,52,53,53,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,52,53,53,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,55,55,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,54,54,54,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,53,54,54,55,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,54,54,55,55,55,55,56,56,56,56,0,0,0,0,0,0,0,0,0,0,0,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[52,53,54,54,54,55,55,55,56,56,55,55,55,54,54,53,53,52,51,49,45,0,0,0],[51,52,52,53,53,54,54,54,54,54,54,54,53,53,52,52,51,49,47,38,10,0,0,0],[50,50,51,51,52,52,53,53,53,53,53,52,52,51,51,50,48,45,0,0,0,0,0,0],[48,49,50,50,51,51,51,51,52,52,51,51,50,49,48,47,41,10,0,0,0,0,0,0],[47,48,48,49,49,50,50,50,50,51,50,49,49,47,45,9,0,0,0,0,0,0,0,0],[46,46,47,48,48,48,49,49,49,49,49,48,46,43,9,0,0,0,0,0,0,0,0,0],[45,45,46,46,47,47,47,48,48,48,47,45,32,0,0,0,0,0,0,0,0,0,0,0],[44,44,45,45,46,46,46,46,47,47,45,9,0,0,0,0,0,0,0,0,0,0,0,0],[43,43,44,45,45,45,46,46,46,46,44,9,0,0,0,0,0,0,0,0,0,0,0,0],[0,42,43,43,44,44,44,45,45,45,43,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,41,42,42,43,43,43,43,44,44,41,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,40,40,41,41,42,42,42,42,42,40,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,38,39,40,40,40,41,41,41,41,38,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"cabinX1":1.848,"seats":[{"i":0,"x":0.499,"back":0.699,"row":0,"z":-0.272,"w":0.5},{"i":1,"x":0.499,"back":0.699,"row":0,"z":0.272,"w":0.5},{"i":2,"x":1.523,"back":1.723,"row":1,"z":-0.279,"w":0.5},{"i":3,"x":1.523,"back":1.723,"row":1,"z":0.279,"w":0.5}],"doors":[{"id":"pilot:M","side":-1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3},{"id":"pilot:P","side":1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3}],"mass":{"mtow":1168.099,"base":{"kg":889.296,"x":0.836},"cg":[0.836,0.95],"mac":[0.336,1.68],"bagKg":40,"seats":4}},
+diff --git a/flyDiy/src/core/76_procure.js b/flyDiy/src/core/76_procure.js
+-                                      o200: { eng: 'o200', eff: { cub: PE_({cost: 32091, emptyKg: 10, massKg: 10, toM: -57, cruiseKmh: 17, rangeKm: -94, tankL: 0, seats: 0}) } },
+-                                      r912: { eng: 'r912', eff: { cub: PE_({cost: 10855, emptyKg: -34, massKg: -34, toM: -55, cruiseKmh: 8, rangeKm: -47, tankL: 0, seats: 0}) } } } },
++                                      o200: { eng: 'o200', eff: { cub: PE_({ cost: 32091, emptyKg: 10, massKg: 10, toM: -57, cruiseKmh: 17, rangeKm: -94, tankL: 0, seats: 0 }) } },
++                                      r912: { eng: 'r912', eff: { cub: PE_({ cost: 10855, emptyKg: -34, massKg: -34, toM: -55, cruiseKmh: 8, rangeKm: -47, tankL: 0, seats: 0 }) } } } },
+-                                      long: { tank: 1.5, eff: { cub: PE_({cost: 814, emptyKg: 8, massKg: 24, toM: 24, cruiseKmh: 0, rangeKm: 187, tankL: 23.8, seats: 0}) } } } },
++                                      long: { tank: 1.5, eff: { cub: PE_({ cost: 814, emptyKg: 8, massKg: 24, toM: 24, cruiseKmh: 0, rangeKm: 187, tankL: 23.8, seats: 0 }) } } } },
+-                                         tundra: { tyre: 'tundra', eff: { cub: PE_({cost: 15, emptyKg: 3, massKg: 3, toM: 2, cruiseKmh: -2, rangeKm: -6, tankL: 0, seats: 0}) } } } },
++                                         tundra: { tyre: 'tundra', eff: { cub: PE_({ cost: 15, emptyKg: 3, massKg: 3, toM: 2, cruiseKmh: -2, rangeKm: -6, tankL: 0, seats: 0 }) } } } },
+-                                        minimal: { fit: 'minimal', eff: { cub: PE_({cost: -9118, emptyKg: -24, massKg: -24, toM: -23, cruiseKmh: 1, rangeKm: 2, tankL: 0, seats: 0}) } },
+-                                        ifr: { fit: 'ifr', eff: { cub: PE_({cost: 10652, emptyKg: 7, massKg: 7, toM: 6, cruiseKmh: 0, rangeKm: 0, tankL: 0, seats: 0}) } } } },
++                                        minimal: { fit: 'minimal', eff: { cub: PE_({ cost: -9118, emptyKg: -24, massKg: -24, toM: -23, cruiseKmh: 1, rangeKm: 2, tankL: 0, seats: 0 }) } },
++                                        ifr: { fit: 'ifr', eff: { cub: PE_({ cost: 10652, emptyKg: 7, massKg: 7, toM: 6, cruiseKmh: 0, rangeKm: 0, tankL: 0, seats: 0 }) } } } },
+-                                      o200: { eng: 'o200', eff: { jodel: PE_({cost: 32133, emptyKg: 10, massKg: 10, toM: -67, cruiseKmh: 24, rangeKm: -96, tankL: 0, seats: 0}) } },
+-                                      vw: { eng: 'vw', eff: { jodel: PE_({cost: -2473, emptyKg: -18, massKg: -18, toM: 3, cruiseKmh: -5, rangeKm: 25, tankL: 0, seats: 0}) } } } },
++                                      o200: { eng: 'o200', eff: { jodel: PE_({ cost: 32133, emptyKg: 10, massKg: 10, toM: -67, cruiseKmh: 24, rangeKm: -96, tankL: 0, seats: 0 }) } },
++                                      vw: { eng: 'vw', eff: { jodel: PE_({ cost: -2473, emptyKg: -18, massKg: -18, toM: 3, cruiseKmh: -5, rangeKm: 25, tankL: 0, seats: 0 }) } } } },
+-                                      long: { tank: 1.5, eff: { jodel: PE_({cost: 919, emptyKg: 9, massKg: 25, toM: 30, cruiseKmh: -3, rangeKm: 196, tankL: 23.8, seats: 0}) } } } },
++                                      long: { tank: 1.5, eff: { jodel: PE_({ cost: 919, emptyKg: 9, massKg: 25, toM: 30, cruiseKmh: -3, rangeKm: 196, tankL: 23.8, seats: 0 }) } } } },
+-                                        minimal: { fit: 'minimal', eff: { jodel: PE_({cost: -9224, emptyKg: -25, massKg: -25, toM: -27, cruiseKmh: 3, rangeKm: 8, tankL: 0, seats: 0}) } },
+-                                        ifr: { fit: 'ifr', eff: { jodel: PE_({cost: 10681, emptyKg: 7, massKg: 7, toM: 10, cruiseKmh: -1, rangeKm: -4, tankL: 0, seats: 0}) } } } },
++                                        minimal: { fit: 'minimal', eff: { jodel: PE_({ cost: -9224, emptyKg: -25, massKg: -25, toM: -27, cruiseKmh: 3, rangeKm: 8, tankL: 0, seats: 0 }) } },
++                                        ifr: { fit: 'ifr', eff: { jodel: PE_({ cost: 10681, emptyKg: 7, massKg: 7, toM: 10, cruiseKmh: -1, rangeKm: -4, tankL: 0, seats: 0 }) } } } },
+-                                       o320: { eng: 'o320', eff: { c172: PE_({cost: 7845, emptyKg: -50, massKg: -50, toM: -25, cruiseKmh: -3, rangeKm: 51, tankL: 0, seats: 0}),
+-                                                                   c172f: PE_({cost: -13499, emptyKg: -86, massKg: -86, toM: 60, cruiseKmh: -20, rangeKm: 42, tankL: 0, seats: 0}) } },
+-                                       io360: { eng: 'io360', eff: { c172: PE_({cost: 8299, emptyKg: -30, massKg: -30, toM: -64, cruiseKmh: 5, rangeKm: -117, tankL: 0, seats: 0}),
+-                                                                     c172f: PE_({cost: -13137, emptyKg: -66, massKg: -66, toM: 25, cruiseKmh: -8, rangeKm: 27, tankL: 0, seats: 0}) } } } },
++                                       o320: { eng: 'o320', eff: { c172: PE_({ cost: 7845, emptyKg: -50, massKg: -50, toM: -25, cruiseKmh: -3, rangeKm: 51, tankL: 0, seats: 0 }),
++                                                                   c172f: PE_({ cost: -13500, emptyKg: -86, massKg: -86, toM: 59, cruiseKmh: -21, rangeKm: 42, tankL: 0, seats: 0 }) } },
++                                       io360: { eng: 'io360', eff: { c172: PE_({ cost: 8299, emptyKg: -30, massKg: -30, toM: -64, cruiseKmh: 5, rangeKm: -117, tankL: 0, seats: 0 }),
++                                                                     c172f: PE_({ cost: -13137, emptyKg: -66, massKg: -66, toM: 25, cruiseKmh: -8, rangeKm: 27, tankL: 0, seats: 0 }) } } } },
+-                                      long: { tank: 1.5, eff: { c172: PE_({cost: 3715, emptyKg: 31, massKg: 108, toM: 102, cruiseKmh: -5, rangeKm: 580, tankL: 112.4, seats: 0}),
+-                                                                c172f: PE_({cost: 809, emptyKg: 7, massKg: 16, toM: 8, cruiseKmh: 2, rangeKm: 53, tankL: 13.3, seats: 0}) } } } },
++                                      long: { tank: 1.5, eff: { c172: PE_({ cost: 3715, emptyKg: 31, massKg: 108, toM: 102, cruiseKmh: -5, rangeKm: 580, tankL: 112.4, seats: 0 }),
++                                                                c172f: PE_({ cost: 809, emptyKg: 7, massKg: 16, toM: 9, cruiseKmh: 1, rangeKm: 53, tankL: 13.3, seats: 0 }) } } } },
+-                                    3: { seats: 1, eff: { c172: PE_({cost: -1990, emptyKg: -17, massKg: -17, toM: -17, cruiseKmh: 1, rangeKm: 5, tankL: 0, seats: -1}),
+-                                                          c172f: PE_({cost: -1535, emptyKg: -15, massKg: -15, toM: -9, cruiseKmh: -1, rangeKm: -1, tankL: 0, seats: -1}) } } } },
++                                    3: { seats: 1, eff: { c172: PE_({ cost: -1990, emptyKg: -17, massKg: -17, toM: -17, cruiseKmh: 1, rangeKm: 5, tankL: 0, seats: -1 }),
++                                                          c172f: PE_({ cost: -1537, emptyKg: -15, massKg: -15, toM: -8, cruiseKmh: -2, rangeKm: -1, tankL: 0, seats: -1 }) } } } },
+-                                         basic: { fit: 'basic', eff: { c172: PE_({cost: -13236, emptyKg: -9, massKg: -9, toM: -11, cruiseKmh: 0, rangeKm: 2, tankL: 0, seats: 0}),
+-                                                                       c172f: PE_({cost: -13193, emptyKg: -9, massKg: -9, toM: -6, cruiseKmh: -1, rangeKm: 0, tankL: 0, seats: 0}) } } } },
++                                         basic: { fit: 'basic', eff: { c172: PE_({ cost: -13236, emptyKg: -9, massKg: -9, toM: -11, cruiseKmh: 0, rangeKm: 2, tankL: 0, seats: 0 }),
++                                                                       c172f: PE_({ cost: -13193, emptyKg: -9, massKg: -9, toM: -5, cruiseKmh: -1, rangeKm: -1, tankL: 0, seats: 0 }) } } } },
+-                                       r503: { eng: 'r503', eff: { twinf: PE_({cost: -8803, emptyKg: -14, massKg: -14, toM: 10, cruiseKmh: -2, rangeKm: 30, tankL: 0, seats: 0}) } } } },
++                                       r503: { eng: 'r503', eff: { twinf: PE_({ cost: -8803, emptyKg: -14, massKg: -14, toM: 10, cruiseKmh: -2, rangeKm: 30, tankL: 0, seats: 0 }) } } } },
+-                                      long: { tank: 1.5, eff: { twinf: PE_({cost: 983, emptyKg: 7, massKg: 13, toM: 5, cruiseKmh: 2, rangeKm: 58, tankL: 10.1, seats: 0}) } } } },
++                                      long: { tank: 1.5, eff: { twinf: PE_({ cost: 983, emptyKg: 7, massKg: 13, toM: 5, cruiseKmh: 2, rangeKm: 58, tankL: 10.1, seats: 0 }) } } } },
+-- gates after the write (snap_gates.log)
+GATE CONTRACTS: PASS
+GATE PROCURE: PASS
+GATE SNAPSHOTS: PASS
+GATE FREIGHT: PASS
+
+== PART C
+-- POD before (pod_before.log)
+FAIL cub: pod off, the whole def is the base's bytes (7d2ac616:144517)
+  FAIL jodel: pod off, the whole def is the base's bytes (80501d88:171286)
+  FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL floats: pod off, the whole def is the base's bytes (eb71960f:180770)
+  FAIL floats: pod off, the shakedown sheet is the base's bytes (7bf6359a:9942)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL cub: no pod - the certificate (b71b79dd:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (80c9b708:502401) and 300 flown steps (b6cc1a20) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+GATE POD: FAIL
+-- pod_bless.log
+blessed /workspace/wta10/flyDiy/tools/_pod_base.json
+blessed the bytes into /workspace/wta10/flyDiy/tools/_pod_base.json: cub b71b79dd:379135 / 5949104c, jodel 385746e2:472524 / 183a4463, c172 47d38963:477502 / 75044baa, floats 80c9b708:502401 / b6cc1a20, twinf 819b9867:473031 / 75894bbb, metal 47d38963:477502 / 75044baa
+-- pod_base_old.json -> pod_base_new.json, leaf by leaf
+  .c172.bytes.cert 2471ebb0:477502 -> 47d38963:477502
+  .c172.def 754c169f:176538 -> 88fe9177:176550
+  .cub.bytes.cert 9ecdc42a:379135 -> b71b79dd:379135
+  .cub.def 7d2ac616:144517 -> e5fd486e:144529
+  .floats.bytes.cert 4dee0a0d:501730 -> 80c9b708:502401
+  .floats.bytes.sim ce59c216 -> b6cc1a20
+  .floats.def eb71960f:180770 -> 17b497c3:180994
+  .floats.sh 7bf6359a:9942 -> fd7f3f67:9945
+  .jodel.bytes.cert cbefedd3:472524 -> 385746e2:472524
+  .jodel.def 80501d88:171286 -> 22d60dd0:171298
+  .metal.bytes.cert 2471ebb0:477502 -> 47d38963:477502
+  .metal.def 754c169f:176538 -> 88fe9177:176550
+  .note  RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST -... -> None
