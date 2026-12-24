@@ -10012,7 +10012,7 @@
       }
     }
     model = buildModel(key, def);
-    if (window.WELD_DRAW) WELD_DRAW.attach(model ? model.grp : null, { damaged: () => { const D = dmgNow(); return !!(D && (D.vB !== 0 || D.vF !== 0 || D.br.length)); } });
+    if (window.WELD_DRAW) WELD_DRAW.attach(model ? model.grp : null, { damaged: () => { const D = dmgNow(); return !!(D && (D.vB !== 0 || D.br.length)); } });   // (the first BREAK: a scrape's sets and scuffs write a place's copies alike - the sampled net stays)
     buildFloatMeshes();          // H2: after the model, which says whether the floats are drawn parts
     buildWaterFx();              // H2: the spray and the wakes, per float
     // H2 (G389): THE AEROPLANE'S OWN CG, model frame, design pose — the float
