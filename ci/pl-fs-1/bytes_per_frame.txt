@@ -1,0 +1,5 @@
+pl-fs-1: every 'bytes / frame' line, word for word, run by run (a run = one run_gates call; a passing gate prints only its last 3 lines in a non-verbose run)
+run 1: GATE FARSLOTS: PASS
+run 1: GATE ROLLANIM: PASS
+
+count of 'bytes / frame' lines: 0
