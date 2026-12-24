@@ -1,6 +1,6 @@
 JOB reds-fulltip-3 (* A0 REDS): the lines of fulltip/reds-fulltip-3.txt (claude/reds-full-jobs d625e2281e747824a2ebb0ed0e7e478bd08736d9), run with bash from flyDiy/, in order, one lane, alone on this machine
 ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1; git rev-parse HEAD in the worktree: 88761dc5ad6603124e130cdbaa07d5c7babbafe1
-start 2026-12-24T16:54:37Z; this push 2026-12-24T16:59:22Z
+start 2026-12-24T16:54:37Z; this push 2026-12-24T17:25:30Z
 nproc 4; mem 15 GB, swap none; node v22.23.5
 NO build (the ref is the train's built commit); tools/run_gates_long.js is testing only, never committed (the worktree is never committed in)
 a gate with no GATE line or killed for memory: run once more alone, --jobs=1 (DERIVED: that aeroplane's command once more), both reported

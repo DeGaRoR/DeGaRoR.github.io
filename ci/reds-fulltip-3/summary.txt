@@ -48,7 +48,21 @@ line 03 (rc 0): NAV FITMANUAL BLUEPRINT ROCKDARK RPM INTERIORCUT FLOATS KITHOST 
   SAILPLANE          PASS: GATE SAILPLANE: PASS
   LODS               PASS: GATE LODS: PASS
   TOWNKIT            PASS: GATE TOWNKIT: PASS
-line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PI
+line 04 (rc 0): WEARPRICE ROUGHWHEEL HYDROTRIM DMGNOSEOVER PHYSPAGES DMGFABRIC COVERGROW PREMISES DESIGNSIM PILLAR POD DRIVE-TRIP REALBAND STICKERFIT
+  WEARPRICE          PASS: GATE WEARPRICE: PASS
+  ROUGHWHEEL         PASS: GATE ROUGHWHEEL: PASS
+  HYDROTRIM          PASS: GATE HYDROTRIM: PASS
+  DMGNOSEOVER        PASS: GATE DMGNOSEOVER: PASS
+  PHYSPAGES          PASS: GATE PHYSPAGES: PASS
+  DMGFABRIC          PASS: GATE DMGFABRIC: PASS
+  COVERGROW          PASS: GATE COVERGROW: PASS
+  PREMISES           PASS: GATE PREMISES: PASS
+  DESIGNSIM          PASS: GATE DESIGNSIM: PASS
+  PILLAR             PASS: GATE PILLAR: PASS
+  POD                PASS: GATE POD: PASS
+  DRIVE-TRIP         PASS: GATE DRIVE-TRIP: PASS
+  REALBAND           PASS: GATE REALBAND: PASS
+  STICKERFIT         PASS: GATE STICKERFIT: PASS
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
 line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
@@ -70,4 +84,4 @@ line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 42 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 56 / FAIL 0 / NO VERDICT 0
