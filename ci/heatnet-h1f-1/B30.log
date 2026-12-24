@@ -8,3 +8,22 @@
 [run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 210 s
 [run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 240 s
 [run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 270 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 300 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 330 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 360 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 390 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 420 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 450 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 480 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 510 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 541 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 571 s
+=== SIMWORKER-FLOAT ===
+  (superseded readies refused: 1; flights begun: 2)
+PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
+GATE SIMWORKER-FLOAT: PASS
+[run_gates] 1/12 jobs done · running ENGUNITS 28 s, BRAKEDRAW 28 s
+[run_gates] 2/12 jobs done · running ENGUNITS 58 s, RETRACT 9 s
+[run_gates] 2/12 jobs done · running ENGUNITS 88 s, RETRACT 39 s
+[run_gates] 2/12 jobs done · running ENGUNITS 118 s, RETRACT 69 s
+[run_gates] 2/12 jobs done · running ENGUNITS 148 s, RETRACT 99 s

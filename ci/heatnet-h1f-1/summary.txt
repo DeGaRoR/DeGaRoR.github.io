@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 275 PASS / 36 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 312 of 481 gates, 29 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 276 PASS / 36 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 313 of 481 gates, 29 of 44 batches
 
-COUNTS: PASS 275, FAIL 36, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 276, FAIL 36, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -585,6 +585,7 @@ WS087                  PASS       B29   GATE WS087: PASS
 WS109                  PASS       B29   shard 0/4: GATE WS109: PASS | shard 1/4: GATE WS109: PASS | shard 2/4: GATE WS109: PASS | shard 3/4: GATE WS109: PASS
 SIMWORKER-EDGES        PASS       B29   GATE SIMWORKER-EDGES: PASS
 SIMWORKER-PLACE        PASS       B29   GATE SIMWORKER-PLACE: PASS
+SIMWORKER-FLOAT        PASS       B30   GATE SIMWORKER-FLOAT: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
