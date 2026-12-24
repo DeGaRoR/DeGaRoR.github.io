@@ -29,5 +29,9 @@ totals: 0 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 W8 NOTES:
 - ROUNDTRIP: GATE ROUNDTRIP: FAIL (2) - the row "the first 40 frames of each flight link nothing" is red with links 1 / 0 / 0 (brutus-1 / the bisect: 3 / 0 / 0); "no background loading in flight" is ok (MB 1 / 17 / 0). The gate prints the red row twice (the count 2).
 - The one program linked in roll-out 1's first 40 frames (gates.log, ROUNDTRIP section, the "new programs" line and the lines under it):
+      the first 40 frames after roll-out 1: links 1, gl.calls 372092, draws.total 41449, bytes.bufferData 1282024, bytes.bufferSubData 196930420, world.terrainH 55340, three.updateMatrixWorld 408695; new programs:  61,62,highp,srgb,false,,false,false,false,false,fa
+          made by: no name, key 61,62,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fals: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < renderer.render (flight_recorder.js:861:55) < Object.render (sky_glare.js:132:14) [drawing no name Mesh plain, under no named parent, material no name ShaderMaterial side 0]
+              no other program of its kind is alive
+              its key whole: 61,62,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8388624,srgb,atmo.inject
 - FRAMECOST: GATE FRAMECOST: FAIL (17); among its rows, stand/world.terrainH 137.5 -> 149.5 on the cub and the cessna, and the cub's boot/garage compile/landing counters rose (all FAIL rows are word for word above). Not compared with brutus-1 here (no master side was asked).
 - gates.log is the full run_gates --verbose output (every "new programs", "made by" and "linked by" line).
