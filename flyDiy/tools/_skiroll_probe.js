@@ -23,18 +23,53 @@ const CASES = {
   pc6_powder:   { card: PC6, surf: 'powder', ski: 1 },
   pc6_wet:      { card: PC6, surf: 'wet', ski: 1 },
   pc6_grass_wheels: { card: PC6, surf: 'grass', ski: 0 },   // the wheel reference: skis up, the wheel brakes held
+  // THE SLOPE (A0's chain, after Deform's ski-normal fix): a uniform grade along the aeroplane's own nose - landed UP it,
+  // taken off DOWN it, and parked on it (does it slide?)
+  pc6_packed_up8:   { card: PC6, surf: 'packed', ski: 1, grade: 0.08 },
+  pc6_powder_up8:   { card: PC6, surf: 'powder', ski: 1, grade: 0.08 },
+  cub_packed_up8:   { card: CC, surf: 'packed', ski: 1, grade: 0.08 },
+  pc6_packed_down8: { card: PC6, surf: 'packed', ski: 1, grade: -0.08 },
+  pc6_powder_down8: { card: PC6, surf: 'powder', ski: 1, grade: -0.08 },
 };
 const BACK = argv.includes('--back');
 const pick = opt('case', 'all'), names = pick === 'all' ? Object.keys(CASES) : pick.split(',');
-function world(code) {
+// the field: one surface everywhere; with `grade`, the ground rises along `ax` (unit, horizontal) through (x0, z0)
+function world(code, grade, ax, x0, z0) {
   const W0 = C.makeWorld();
-  if (code == null) return W0;
-  return Object.assign(Object.create(Object.getPrototypeOf(W0)), W0, { surface: () => code });
+  if (code == null && !grade) return W0;
+  const o = {};
+  if (code != null) o.surface = () => code;
+  if (grade) { const h0 = W0.terrainH.bind(W0), hx = h0(x0, z0); o.terrainH = (x, z) => hx + grade * ((x - x0) * ax[0] + (z - z0) * ax[1]); }
+  return Object.assign(Object.create(Object.getPrototypeOf(W0)), W0, o);
+}
+// a case's field: on a slope, the axis is the nose of a first settle on the flat (the placement is the same each time)
+function fieldOf(cs, def) {
+  if (!cs.grade) return world(SURF[cs.surf]);
+  const W1 = world(SURF[cs.surf]), s1 = C.makeSim(def, W1); s1.reset(0); if (s1.stance) s1.stance();
+  const [xA] = s1.axes(), nl = Math.hypot(xA[0], xA[2]) || 1e-9, c = s1.cgPos();
+  return world(SURF[cs.surf], cs.grade, [-xA[0] / nl, -xA[2] / nl], c[0], c[2]);
+}
+// PARKED on the slope: settled with no power, the brake held, 60 s - how far it slid (a ski on 8 % of packed snow at mu 0.04
+// slides; at a breakout over the grade it holds)
+function parked(name) {
+  const cs = CASES[name], spec = LB.loadBuild(cs.card).spec;
+  const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
+  const W = fieldOf(cs, def), sim = C.makeSim(def, W); sim.reset(0);
+  if ('ski' in sim.ctl) sim.ctl.ski = cs.ski;
+  if (sim.stance) sim.stance();
+  Object.assign(sim.ctl, { thr: 0, brake: 1 });
+  for (let k = 0; k < 60 * 20; k++) sim.step(1 / 60);
+  const c0 = sim.cgPos();
+  for (let k = 0; k < 60 * 60; k++) sim.step(1 / 60);
+  const c = sim.cgPos(), v = sim.cgVel();
+  const r = { case: name + '_parked', grade: cs.grade, slid60s: +Math.hypot(c[0] - c0[0], c[2] - c0[2]).toFixed(2), Vend: +Math.hypot(v[0], v[2]).toFixed(2) };
+  console.log('SKIROLL ' + JSON.stringify(r));
+  return r;
 }
 function run(name, back) {
   const cs = CASES[name], spec = LB.loadBuild(cs.card).spec;
   const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
-  const W = world(SURF[cs.surf]);
+  const W = fieldOf(cs, def);
   const sim = C.makeSim(def, W); sim.reset(0);
   if ('ski' in sim.ctl) sim.ctl.ski = cs.ski;
   if (sim.stance) sim.stance();
@@ -59,7 +94,7 @@ function run(name, back) {
     }
     if (Vg < 0.3 || capsized) break;
   }
-  const r = { case: name + (back ? '_back' : ''), surf: cs.surf, ski: cs.ski, mass: +sim.totalM.toFixed(0), Vs0: +Vs0.toFixed(2), V0: +V0.toFixed(2),
+  const r = { case: name + (back ? '_back' : ''), grade: cs.grade || 0, surf: cs.surf, ski: cs.ski, mass: +sim.totalM.toFixed(0), Vs0: +Vs0.toFixed(2), V0: +V0.toFixed(2),
               run: +d.toFixed(1), t: +t.toFixed(1), aMean: +(V0 * V0 / (2 * Math.max(1, d))).toFixed(3), muEff: +(V0 * V0 / (2 * Math.max(1, d)) / 9.81).toFixed(3),
               bands: band, sheetLDGrun: sh.LDGrun != null ? +sh.LDGrun.toFixed(0) : null,
               muTable: SURF[cs.surf] != null && C.GROUND_SKI_MU[SURF[cs.surf]] ? C.GROUND_SKI_MU[SURF[cs.surf]] : null,
@@ -72,7 +107,7 @@ function run(name, back) {
 function takeoff(name) {
   const cs = CASES[name], spec = LB.loadBuild(cs.card).spec;
   const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
-  const W = world(SURF[cs.surf]);
+  const W = fieldOf(cs, def);
   const sim = C.makeSim(def, W); sim.reset(0);
   if ('ski' in sim.ctl) sim.ctl.ski = cs.ski;
   if (sim.stance) sim.stance();
@@ -94,8 +129,10 @@ function takeoff(name) {
 const R = [], TO = [];
 for (const nm of names) { if (!CASES[nm]) { console.error('no case ' + nm); continue; } R.push(run(nm, false)); if (BACK && CASES[nm].ski) R.push(run(nm, true)); }
 if (argv.includes('--to')) for (const nm of names) if (CASES[nm]) TO.push(takeoff(nm));
+const PK = argv.includes('--parked') ? names.filter(nm => CASES[nm] && CASES[nm].grade).map(parked) : [];
 console.log('\n| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |');
 console.log('|---|---|---|---|---|---|---|---|---|---|');
 for (const r of R) console.log(`| ${r.case} | ${r.mass} | ${r.V0} | ${r.run} | ${r.t} | ${r.aMean} (${r.muEff}) | ${r.muTable ? r.muTable[0] : '-'} | ${r.bands.map(b => b.from + '->' + b.to + ': ' + b.a).join('; ')} | ${r.maxSinkCm ?? '-'} | ${r.capsized} |`);
 if (TO.length) { console.log('\n| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |'); console.log('|---|---|---|---|---|---|---|---|');
   for (const r of TO) console.log(`| ${r.case} | ${r.mass} | ${r.to.d ?? ('none: ' + (r.to.ph || '') + ' moved ' + (r.to.moved ?? '-'))} | ${r.to.t ?? '-'} | ${r.to.V ?? '-'} | ${r.sheetTORun ?? '-'} | ${r.muTable ? r.muTable[0] : '-'} | ${r.says.join(' / ')} |`); }
+if (PK.length) { console.log('\n| parked | grade | slid in 60 s m | V at the end m/s |'); console.log('|---|---|---|---|'); for (const r of PK) console.log(`| ${r.case} | ${r.grade} | ${r.slid60s} | ${r.Vend} |`); }
