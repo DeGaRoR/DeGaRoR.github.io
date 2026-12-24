@@ -160,3 +160,59 @@ diag (936 s)
   ok   diag: no page error ([])
 GATE BOOTLIFT: FAIL (1)
 (exit code 1)
+=== INSTANT ===
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.8 s)
+     @104 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @121 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5197:30) < releaseSteps (_cage_ui.js:2577:34) < releaseSteps.next (<anonymous>)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5197:30) < releaseSteps (_cage_ui.js:2577:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.4 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.8 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (10.6 s)
+  paxLen       previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (8.3 s)
+  halfW        previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (10.8 s)
+  roofY        previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (12.3 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (10.1 s)
+  rimW         previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.8 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.1 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (14.7 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (7.3 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (8.2 s)
+  wall cub: 451 s (boot 227 s; slowest rows dashBack 15 s, roofY 12 s, halfW 11 s)
+  == metal  boot spec 742dcd73378d9575  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 3.132..4.057)
+  wgSpan       previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (16.3 s)
+  wgChord      previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (14.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (13.1 s)
+  s1X          previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (13.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: whole (the crew moved in the drag)  (15.0 s)
+  paxLen       previews 4/4 (deformed 4)  objects 943/943  same  (noise 3)  release: whole (a deformed drag)  (14.6 s)
+  halfW        previews 4/4 (deformed 4)  objects 943/943  same  (noise 3)  release: whole (a deformed drag)  (15.5 s)
+  roofY        previews 4/4 (deformed 4)  objects 943/943  same  (noise 3)  release: whole (a deformed drag)  (14.4 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 943/943  same  (noise 3)  release: whole (a deformed drag)  (15.6 s)
+  rimW         previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.9 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.9 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (18.0 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.3 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 943/943  same  (noise 3)  release: whole (the crew moved in the drag)  (15.6 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 943/943  same  (noise 3)  release: whole (the crew moved in the drag)  (15.0 s)
+  wall metal: 707 s (boot 339 s; slowest rows dashBack 18 s, wgSpan 16 s, dashDepth 16 s)
+  1 row(s) differ
+GATE INSTANT: FAIL (1 row(s) differ)
+(exit code 1)
