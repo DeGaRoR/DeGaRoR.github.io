@@ -1,0 +1,16 @@
+DONE planes-brutusreds-3: PASS 8 / FAIL 0 / NO VERDICT 0 of 8 (all expected PASS: confirmed)
+P = 525c4d81d14125e0aaae313ecd08ce00f26c2aaa (claude/planes-brutusreds-1), fresh detached worktree, HEAD checked, node tools/build.js (not committed). From flyDiy/, each gate's file run directly (found in run_gates.js by "id: 'X'" as text, never required): node tools/<file>, one after the other; wall by the shell clock. Ran beside another battery (heatnet-h1f-1-b) on one 4-CPU container; no process killed (dmesg).
+
+gate | verdict (own GATE line) | wall | file
+  ANGLEDLEG      | PASS   | 65.2 s   | tools/_angledleg_check.js
+  COWL           | PASS   | 65.2 s   | tools/_cowl_check.js
+  JOINPARITY     | PASS   | 181.3 s  | tools/_joinparity_check.js
+  PARTS          | PASS   | 10.2 s   | tools/_parts_check.js
+  ENERGY         | PASS   | 27.9 s   | tools/_energy_check.js
+  CARDDRAG       | PASS   | 0.2 s    | tools/_carddrag_check.js
+  GAMEPREM       | PASS   | 16.3 s   | tools/_gameprem_check.js
+  COMMITHYGIENE  | PASS   | 7.2 s    | tools/_commit_hygiene.js
+
+FAIL lines: none (0 in all 8 logs)
+
+planes-t1-gates (your question): NOT dropped. It runs on two helpers side by side - P on WORKER-7f (claude/ci-results-planes-t1-gates-P), B on WORKER-7e (claude/ci-results-planes-t1-gates-B) - and claude/ci-results-planes-t1-gates holds the live combined P vs B summary (RUNNING; pushed since ~04:30Z, refreshed 07:09Z: P 65 PASS / 15 FAIL / 1 to go, B 52 PASS / 14 FAIL / 15 to go). 83 gates were selected (more than your ~55: indirect requires of _bake_joined/pilot_trace through tools libs); see its summary for the selection. The DONE summary lands there when both sides finish.
