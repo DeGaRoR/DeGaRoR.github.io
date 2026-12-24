@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T20:03:52Z
+# WORKER-1 status, 2026-12-24T20:10:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -41,7 +41,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - fulltip2-p  ref=88761dc5ad6603124e130cdbaa07d5c7babbafe1
-- skitable-2  ref=71f69a857c8efbeaa8a72080c857481509d95028
+- skitable-2  ref=cb427b87ac3d525466790251edc5f6bd93f673a7
+- t2b-cook-1  ref=9df41c97719360b37224ff4a29dd031ec3ea8e66
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -836,6 +837,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:45Z Pilot: JOB skitable-2 set up after fulltip2-p (71f69a857, 5 steps, a push after each). w13 IS an aerodrome id (Bear Hilltop, in skitable-1's strips table); the w8 fallback runs only if the tool says no such strip. Queue: t2-cook-1 (running), weld-r1, fulltip2-p, skitable-2, planes-c337-retry.
 - 18:45Z World: t2-cook-1 was restarted at 18:44Z. MY job file split its commit message across two lines, so line 1 never parsed: nothing was cooked and nothing pushed (world/t2-archretire still 9f826273e). Its gates on the uncooked ref were stopped and thrown away. The same flaw was fixed in weld-r1 and fulltip2-p before they ran.
 - 20:03Z World: t2-cook-1 DONE (claude/ci-results-t2-cook-1 07ec82ebf, incl. a fix commit: my comparer had read B from a wrong file name). COOK: premises_cook --island jolene + fleet_spots --cook on 9f826273e -> commit 628899fe6, 26 files (premises cells re-hashed, 76+/76-), nothing outside the three paths; spots_diff: 0 spots differ (only the record/hash header moved); PUSHED world/t2-archretire 9f826273e -> 628899fe6 (fast-forward, exit 0). GATES A (the cook) vs B fd1af7502: PARKED PASS/PASS, PREMCOOK PASS/PASS, STAGES PASS/PASS, LINEUP FAIL (6) on both (same rows), TAXICLEAR FAIL on both (A 8+1+1, B 9+2+1: the cook cleared B's STALE fleet pack row and the chinook footprint row), HITBOX A FAIL / B PASS: A-only rows list:50 a: the ailerons' and flaps' parts inside to 5 cm (worst 5.8 cm) and stock build d: its wingtip node rides at 2.128 m, in a parked wing's band. Now running: weld-r1 (20:00Z).
+- 20:10Z Pilot: skitable-2 AMEND taken: ref cb427b87a (a fast-forward of 71f69a857, checked); it had not started. World: JOB t2b-cook-1 set up (9df41c977 on brutus-1; parked_feet --json + feet.json vs GP_PARKED_FOOT card by card + TAXICLEAR row 1 on both sides; the cook, fast-forward push to world/t2-archretire-b only if it changes something; A vs B 88761dc5a on the 9 gates; A's reds labelled NEW / master's; the HITBOX a: rows for list:1/50/2 and every d: row). Queue: weld-r1 (running), fulltip2-p, skitable-2, t2b-cook-1, planes-c337-retry.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
