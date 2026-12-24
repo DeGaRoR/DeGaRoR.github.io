@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: idle here - livery-bisect-1b runs on a helper
-- updated: 2026-12-24T00:23:29Z (UTC)
+- updated: 2026-12-24T00:39:06Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; livery-bisect-1b on helper session_01RorUqHArUgt5Ryc4NorQbg
-- last progress: 00:23Z reds-fcff-1 FINISHED
+- running job: none here; livery-bisect-1b on helper session_01RorUqHArUgt5Ryc4NorQbg: livery-bisect-1 DONE
+- last progress: 00:39Z PROCURE   open range (-1 green, 0 red)  -> first red: c4a7fe190e brutus-1: merge
 - queue: 1. livery-bisect-1b (from * Livery for A0 Assist's morning publish): RUNNING ON HELPER session_01RorUqHArUgt5Ryc4NorQbg (it pushes claude/ci-results-livery-bisect-1b after each point).
 
 ## Finished jobs
