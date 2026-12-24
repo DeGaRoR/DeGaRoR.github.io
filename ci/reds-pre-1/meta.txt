@@ -1,0 +1,18 @@
+job: reds-pre-1 (from WORKER-4, for A0 REDS)
+claim: claude/ci-results-reds-pre-1 a6459d28d "CLAIMED by helper 25", from master 9bc7a13a5
+ref = 6c900227be7e86df1e34a0a29f468b0732b29107 (parent c361a101f40f192c15f08f699682815e434c046b)
+checkout: fresh full blobless clone (git clone --filter=blob:none --no-checkout <origin> /workspace/rp-clone), git worktree add --detach /workspace/wt-rp 6c900227b...; is-shallow false
+no build, per the job
+  worktree start 2026-12-24T06:20:26Z
+  worktree end 2026-12-24T06:22:11Z rev-parse 6c900227be7e86df1e34a0a29f468b0732b29107 is-shallow false
+  run start 2026-12-24T06:22:11Z
+  run exit 1 2026-12-24T09:37:27Z
+  RDONE
+command, from flyDiy/:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PLANELISTS,JOINPARITY,CANDIDATES,MEDIA,BOATLAB,DERIVED,OPENORDER,MISSIONFEAS,PLANEFICHE,JOIN,BETA,COCKPITCTL,ENGINEDIALS,ENGUNITS,GENFUEL,LIVERYFRAME,PERFBENCH,STICKERFIT,TAILSKIN,TIPROW > ../ci/reds-pre-1/run.txt 2>&1; rc=$?; echo "END $rc" >> ../ci/reds-pre-1/run.txt
+git status --porcelain after:
+  ?? ci/
+machine: nproc 4, node -v v22.24.0, 15 GiB RAM, no swap, no real GPU (Chromium is SwiftShader); nothing else ran beside it
+dmesg kills (word for word; the machine's uptime restarted at about 06:20Z, so dmesg covers this job):
+  [ 1024.937231] Memory cgroup out of memory: Killed process 733 (node) total-vm:60779680kB, anon-rss:7585480kB, file-rss:34016kB, shmem-rss:0kB, UID:0 pgtables:79520kB oom_score_adj:0
+  (at uptime 1024 s, about 06:37Z: run_gates was then on OPENORDER's shards, by the progress lines)

@@ -366,3 +366,1668 @@
 [run_gates] 28/41 jobs done · running DERIVED/16 168 s, DERIVED/17 79 s
 [run_gates] 28/41 jobs done · running DERIVED/16 198 s, DERIVED/17 109 s
 [run_gates] 28/41 jobs done · running DERIVED/16 228 s, DERIVED/17 139 s
+[run_gates] 28/41 jobs done · running DERIVED/16 258 s, DERIVED/17 169 s
+[run_gates] 28/41 jobs done · running DERIVED/16 288 s, DERIVED/17 199 s
+[run_gates] 28/41 jobs done · running DERIVED/16 318 s, DERIVED/17 229 s
+[run_gates] 28/41 jobs done · running DERIVED/16 348 s, DERIVED/17 259 s
+[run_gates] 28/41 jobs done · running DERIVED/16 378 s, DERIVED/17 289 s
+[run_gates] 28/41 jobs done · running DERIVED/16 408 s, DERIVED/17 319 s
+[run_gates] 28/41 jobs done · running DERIVED/16 438 s, DERIVED/17 349 s
+[run_gates] 28/41 jobs done · running DERIVED/16 468 s, DERIVED/17 379 s
+[run_gates] 28/41 jobs done · running DERIVED/16 498 s, DERIVED/17 409 s
+[run_gates] 28/41 jobs done · running DERIVED/16 528 s, DERIVED/17 439 s
+[run_gates] 28/41 jobs done · running DERIVED/16 558 s, DERIVED/17 470 s
+[run_gates] 28/41 jobs done · running DERIVED/16 588 s, DERIVED/17 500 s
+[run_gates] 28/41 jobs done · running DERIVED/16 618 s, DERIVED/17 530 s
+[run_gates] 28/41 jobs done · running DERIVED/16 649 s, DERIVED/17 560 s
+[run_gates] 28/41 jobs done · running DERIVED/16 679 s, DERIVED/17 590 s
+[run_gates] 28/41 jobs done · running DERIVED/16 709 s, DERIVED/17 620 s
+[run_gates] 28/41 jobs done · running DERIVED/16 739 s, DERIVED/17 650 s
+[run_gates] 28/41 jobs done · running DERIVED/16 769 s, DERIVED/17 680 s
+[run_gates] 28/41 jobs done · running DERIVED/16 799 s, DERIVED/17 710 s
+[run_gates] 28/41 jobs done · running DERIVED/16 829 s, DERIVED/17 740 s
+=== PLANELISTS ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+                   ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 40 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 40 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 57 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 120 (want 9)
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+                   ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== MEDIA ===
+the official planes: 47 rows with a file, each with its thumb, hero and fiche asked
+  the named chunks: 2 (index.html: career_core.67203272.js, route_draw.551be74d.js · dev.html: none), each on disk and tracked by git
+  media/audio/music: 58 files, 127.19 MB
+  media/audio/sfx: 70 files, 10.76 MB
+  media/audio/voice: 353 files, 12.15 MB
+  media/blueprints/chinook2s.cec14f3e.png: 1 files, 0.20 MB
+  media/chars/adam.67a9f56a.json: 1 files, 0.01 MB
+  media/chars/david.3628450d.json: 1 files, 0.01 MB
+  media/chars/elizabeth.b98259f7.json: 1 files, 0.01 MB
+  media/chars/james.be11fc43.json: 1 files, 0.01 MB
+  media/chars/jody.626857c5.json: 1 files, 0.01 MB
+  media/chars/kate.ec3f11ad.json: 1 files, 0.01 MB
+  media/chars/leonard.5ae347bb.json: 1 files, 0.01 MB
+  media/chars/martha.82baf12d.json: 1 files, 0.01 MB
+  media/chars/pete.5c18bb9e.json: 1 files, 0.01 MB
+  media/city/jolene: 14 files, 0.70 MB
+  media/fiches/cand_B-ITES.json: 7 files, 0.15 MB
+  media/fiches/cand_Twin_busher_floats_4b.json: 7 files, 0.28 MB
+  media/fiches/cand_build_v8_pusher_2026-09-11.json: 7 files, 0.22 MB
+  media/fiches/cand_camel_2026-10.json: 7 files, 0.29 MB
+  media/fiches/cand_dc3_2026-10.json: 7 files, 0.20 MB
+  media/fiches/cand_flydiy-build_4_.json: 7 files, 0.16 MB
+  media/fiches/cand_ls4_2026-11.json: 7 files, 0.10 MB
+  media/fiches/cand_mosquito.json: 7 files, 0.19 MB
+  media/fiches/cand_pawnee_1_.json: 7 files, 0.19 MB
+  media/fiches/cand_pc6_drafting_2026-11-11.json: 7 files, 0.23 MB
+  media/fiches/cand_pc6_floats_2026-11-13.json: 7 files, 0.28 MB
+  media/fiches/cand_stearman_2026-10.json: 7 files, 0.33 MB
+  media/fiches/cand_stol_cub_showcase.json: 7 files, 0.21 MB
+  media/fiches/cand_tigermoth_2026-10.json: 7 files, 0.35 MB
+  media/fiches/cand_ugly_bi.json: 7 files, 0.28 MB
+  media/fiches/design_c172f: 7 files, 0.25 MB
+  media/fiches/design_cub: 7 files, 0.22 MB
+  media/fiches/design_jodel: 7 files, 0.22 MB
+  media/fiches/design_twinf: 7 files, 0.21 MB
+  media/fiches/index.json: 1 files, 0.23 MB
+  media/fiches/list_102: 7 files, 0.19 MB
+  media/fiches/list_103: 7 files, 0.33 MB
+  media/fiches/list_104: 7 files, 0.17 MB
+  media/fiches/list_105: 7 files, 0.21 MB
+  media/fiches/list_106: 7 files, 0.24 MB
+  media/fiches/list_107: 7 files, 0.21 MB
+  media/fiches/list_108: 7 files, 0.17 MB
+  media/fiches/list_109: 7 files, 0.24 MB
+  media/fiches/list_110: 7 files, 0.19 MB
+  media/fiches/list_111: 7 files, 0.18 MB
+  media/fiches/list_113: 7 files, 0.23 MB
+  media/fiches/list_123: 7 files, 0.26 MB
+  media/fiches/list_124: 7 files, 0.25 MB
+  media/fiches/list_125: 7 files, 0.24 MB
+  media/fiches/list_126: 7 files, 0.24 MB
+  media/fiches/list_25: 7 files, 0.27 MB
+  media/fiches/list_26: 6 files, 0.19 MB
+  media/fiches/list_38: 7 files, 0.18 MB
+  media/fiches/list_40: 7 files, 0.21 MB
+  media/fiches/list_41: 7 files, 0.24 MB
+  media/fiches/list_47: 7 files, 0.21 MB
+  media/fiches/list_50: 7 files, 0.20 MB
+  media/fiches/list_53: 7 files, 0.23 MB
+  media/fiches/list_54: 7 files, 0.24 MB
+  media/fiches/list_56: 7 files, 0.22 MB
+  media/fiches/list_61: 7 files, 0.17 MB
+  media/fiches/list_7: 7 files, 0.21 MB
+  media/fiches/list_8: 7 files, 0.23 MB
+  media/fiches/list_85: 7 files, 0.14 MB
+  media/fiches/references.json: 1 files, 0.03 MB
+  media/fiches/stock_chinook: 7 files, 0.23 MB
+  media/fonts/OFL-alfaslabone.txt: 1 files, 0.00 MB
+  media/fonts/OFL-barlowcondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-greatvibes.txt: 1 files, 0.00 MB
+  media/fonts/OFL-jost.txt: 1 files, 0.00 MB
+  media/fonts/OFL-lobstertwo.txt: 1 files, 0.00 MB
+  media/fonts/OFL-sairacondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-stardosstencil.txt: 1 files, 0.00 MB
+  media/fonts/alfa-slab-one-400.25afe043.woff: 1 files, 0.04 MB
+  media/fonts/barlow-condensed-600-italic.c8d60bac.woff2: 1 files, 0.02 MB
+  media/fonts/barlow-condensed-600.85df76c1.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700-italic.fb39eb17.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700.67219bf2.woff2: 1 files, 0.01 MB
+  media/fonts/great-vibes-400.7644eb75.woff2: 1 files, 0.03 MB
+  media/fonts/jost-500-italic.50c88745.woff2: 1 files, 0.01 MB
+  media/fonts/jost-500.77d6fb38.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700-italic.e8c84b83.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700.ba69a796.woff2: 1 files, 0.01 MB
+  media/fonts/lobster-two-400-italic.6b95c5b6.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-400.1a128147.woff: 1 files, 0.09 MB
+  media/fonts/lobster-two-700-italic.356b1a2d.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-700.809cc3a9.woff: 1 files, 0.09 MB
+  media/fonts/saira-condensed-700.144b04aa.woff: 1 files, 0.04 MB
+  media/fonts/stardos-stencil-400.0aada258.woff: 1 files, 0.02 MB
+  media/fonts/stardos-stencil-700.fe037887.woff: 1 files, 0.02 MB
+  media/garage_view/jolene_cabin: 18 files, 23.50 MB
+  media/garage_view/jolene_home: 20 files, 25.38 MB
+  media/geo/airframe: 2 files, 0.65 MB
+  media/geo/animal_lod: 10 files, 0.12 MB
+  media/geo/animals: 12 files, 1.36 MB
+  media/geo/cabin: 1 files, 0.33 MB
+  media/geo/camp: 4 files, 0.10 MB
+  media/geo/camp_lod: 6 files, 0.07 MB
+  media/geo/cars: 8 files, 0.22 MB
+  media/geo/cars_lod: 5 files, 0.10 MB
+  media/geo/chars: 27 files, 18.41 MB
+  media/geo/infra: 15 files, 0.21 MB
+  media/geo/loads: 14 files, 1.01 MB
+  media/geo/loads_lod: 26 files, 0.40 MB
+  media/geo/models: 13 files, 9.74 MB
+  media/geo/panelhw: 9 files, 0.22 MB
+  media/geo/pier: 101 files, 10.07 MB
+  media/geo/pier_lod: 202 files, 4.55 MB
+  media/geo/props: 46 files, 6.74 MB
+  media/geo/props_lod: 76 files, 2.54 MB
+  media/geo/scenery: 17 files, 3.29 MB
+  media/geo/scenery_lod: 21 files, 1.21 MB
+  media/geo/totems: 18 files, 1.51 MB
+  media/geo/trees: 40 files, 7.69 MB
+  media/handbook/body_j_m.webp: 1 files, 0.01 MB
+  media/handbook/body_j_y.webp: 1 files, 0.03 MB
+  media/handbook/body_keel_y.webp: 1 files, 0.03 MB
+  media/handbook/body_kr_y.webp: 1 files, 0.03 MB
+  media/handbook/body_nb_m.webp: 1 files, 0.01 MB
+  media/handbook/body_nb_y.webp: 1 files, 0.03 MB
+  media/handbook/body_noseL_m.webp: 1 files, 0.01 MB
+  media/handbook/body_noseL_y.webp: 1 files, 0.03 MB
+  media/handbook/body_p2t_m.webp: 1 files, 0.01 MB
+  media/handbook/body_p2t_y.webp: 1 files, 0.03 MB
+  media/handbook/body_pax2_m.webp: 1 files, 0.01 MB
+  media/handbook/body_pax2_y.webp: 1 files, 0.03 MB
+  media/handbook/body_paxB_m.webp: 1 files, 0.01 MB
+  media/handbook/body_paxB_y.webp: 1 files, 0.03 MB
+  media/handbook/body_pbt_m.webp: 1 files, 0.01 MB
+  media/handbook/body_pbt_y.webp: 1 files, 0.03 MB
+  media/handbook/body_waist_y.webp: 1 files, 0.03 MB
+  media/handbook/body_wlow_y.webp: 1 files, 0.03 MB
+  media/handbook/c172_side.webp: 1 files, 0.04 MB
+  media/handbook/c172_side_fwd.webp: 1 files, 0.04 MB
+  media/handbook/cub_front0.webp: 1 files, 0.02 MB
+  media/handbook/cub_front6.webp: 1 files, 0.03 MB
+  media/handbook/cub_front_body.webp: 1 files, 0.03 MB
+  media/handbook/cub_front_wingL.webp: 1 files, 0.01 MB
+  media/handbook/cub_front_wingR.webp: 1 files, 0.01 MB
+  media/handbook/cub_inlet_big.webp: 1 files, 0.01 MB
+  media/handbook/cub_inlet_small.webp: 1 files, 0.01 MB
+  media/handbook/cub_side.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_aft.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_body.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_fin.webp: 1 files, 0.01 MB
+  media/handbook/cub_side_floats.webp: 1 files, 0.05 MB
+  media/handbook/cub_side_nofin.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_short.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_wing.webp: 1 files, 0.01 MB
+  media/handbook/cub_top.webp: 1 files, 0.03 MB
+  media/handbook/finA_broad_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_rounded_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_straight_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_swept_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_tall_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_h13_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_hg35_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_j_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_le3_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_mD2_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_mU2_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_sh3_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_sw25_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_tip5_y.webp: 1 files, 0.02 MB
+  media/handbook/nose_exit_big.webp: 1 files, 0.03 MB
+  media/handbook/nose_exit_small.webp: 1 files, 0.03 MB
+  media/heroes/arch_c172.webp: 1 files, 0.01 MB
+  media/heroes/arch_camel.webp: 1 files, 0.01 MB
+  media/heroes/arch_chinook.webp: 1 files, 0.01 MB
+  media/heroes/arch_cub.webp: 1 files, 0.01 MB
+  media/heroes/arch_jodel.webp: 1 files, 0.01 MB
+  media/heroes/arch_pushPull.webp: 1 files, 0.01 MB
+  media/heroes/arch_skymaster.webp: 1 files, 0.01 MB
+  media/heroes/arch_spitfire.webp: 1 files, 0.01 MB
+  media/heroes/arch_stearman.webp: 1 files, 0.02 MB
+  media/heroes/arch_tigermoth.webp: 1 files, 0.02 MB
+  media/heroes/cand_B-ITES.webp: 1 files, 0.01 MB
+  media/heroes/cand_Twin_busher_floats_4b.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_camel_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_carbon_cub_ss.webp: 1 files, 0.01 MB
+  media/heroes/cand_cub_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_dc3_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_electric_trainer.webp: 1 files, 0.01 MB
+  media/heroes/cand_flydiy-build_4_.webp: 1 files, 0.01 MB
+  media/heroes/cand_ls4_2026-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_mosquito.webp: 1 files, 0.01 MB
+  media/heroes/cand_pa18_floats_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_pawnee_1_.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_floats_2026-11-13.webp: 1 files, 0.02 MB
+  media/heroes/cand_ruckus_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_ruckus_std_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_stearman_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_stol_cub_showcase.webp: 1 files, 0.01 MB
+  media/heroes/cand_superpetrel_V4_2.webp: 1 files, 0.01 MB
+  media/heroes/cand_tigermoth_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_ugly_bi.webp: 1 files, 0.02 MB
+  media/heroes/design_c172f.webp: 1 files, 0.01 MB
+  media/heroes/design_jodel.webp: 1 files, 0.01 MB
+  media/heroes/design_twinf.webp: 1 files, 0.01 MB
+  media/heroes/index.json: 1 files, 0.00 MB
+  media/heroes/list_1.webp: 1 files, 0.01 MB
+  media/heroes/list_102.webp: 1 files, 0.01 MB
+  media/heroes/list_103.webp: 1 files, 0.02 MB
+  media/heroes/list_104.webp: 1 files, 0.01 MB
+  media/heroes/list_105.webp: 1 files, 0.01 MB
+  media/heroes/list_106.webp: 1 files, 0.01 MB
+  media/heroes/list_107.webp: 1 files, 0.01 MB
+  media/heroes/list_108.webp: 1 files, 0.01 MB
+  media/heroes/list_109.webp: 1 files, 0.01 MB
+  media/heroes/list_110.webp: 1 files, 0.01 MB
+  media/heroes/list_111.webp: 1 files, 0.01 MB
+  media/heroes/list_113.webp: 1 files, 0.01 MB
+  media/heroes/list_123.webp: 1 files, 0.01 MB
+  media/heroes/list_124.webp: 1 files, 0.01 MB
+  media/heroes/list_125.webp: 1 files, 0.01 MB
+  media/heroes/list_126.webp: 1 files, 0.01 MB
+  media/heroes/list_25.webp: 1 files, 0.01 MB
+  media/heroes/list_26.webp: 1 files, 0.01 MB
+  media/heroes/list_38.webp: 1 files, 0.01 MB
+  media/heroes/list_39.webp: 1 files, 0.01 MB
+  media/heroes/list_41.webp: 1 files, 0.01 MB
+  media/heroes/list_47.webp: 1 files, 0.01 MB
+  media/heroes/list_48.webp: 1 files, 0.01 MB
+  media/heroes/list_49.webp: 1 files, 0.01 MB
+  media/heroes/list_5.webp: 1 files, 0.01 MB
+  media/heroes/list_50.webp: 1 files, 0.01 MB
+  media/heroes/list_53.webp: 1 files, 0.01 MB
+  media/heroes/list_54.webp: 1 files, 0.01 MB
+  media/heroes/list_56.webp: 1 files, 0.01 MB
+  media/heroes/list_61.webp: 1 files, 0.01 MB
+  media/heroes/list_7.webp: 1 files, 0.01 MB
+  media/heroes/list_8.webp: 1 files, 0.01 MB
+  media/heroes/list_85.webp: 1 files, 0.01 MB
+  media/heroes/list_90.webp: 1 files, 0.01 MB
+  media/heroes/stock_cessna-172.webp: 1 files, 0.01 MB
+  media/heroes/stock_chinook.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel-D112.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel.webp: 1 files, 0.01 MB
+  media/heroes/stock_piper-cub.webp: 1 files, 0.01 MB
+  media/heroes/stock_sailplane.webp: 1 files, 0.01 MB
+  media/map/jolene_art.1b6f317e.jpg: 1 files, 0.89 MB
+  media/map/jolene_map.fcdb6b74.png: 1 files, 0.68 MB
+  media/map/jolene_proj.6f35b1fc.json: 1 files, 0.13 MB
+  media/parked/arch_c172.eb65b78d.gz.bin: 1 files, 3.75 MB
+  media/parked/arch_cub.004962d8.gz.bin: 1 files, 3.79 MB
+  media/parked/arch_jodel.0ffd134c.gz.bin: 1 files, 3.44 MB
+  media/people/BG-Tim_512.2715a336.webp: 1 files, 0.07 MB
+  media/people/BG-local-man_512.d32bac64.webp: 1 files, 0.07 MB
+  media/people/BG-local-woman_512.8e1c9941.webp: 1 files, 0.07 MB
+  media/people/BG-pilot-amateur_512.a6f4f559.webp: 1 files, 0.05 MB
+  media/people/BG-pilot-bush_512.7f1cc5ef.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-normal_512.14d995f5.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-rookie_512.63a27c63.webp: 1 files, 0.07 MB
+  media/people/BG-tourist-indoorsy_512.a4858dc0.webp: 1 files, 0.06 MB
+  media/people/BG-tourist-normal_512.78f43099.webp: 1 files, 0.08 MB
+  media/people/BG-worker_512.d0bf287b.webp: 1 files, 0.07 MB
+  media/people/adam_128.584464c9.webp: 1 files, 0.01 MB
+  media/people/adam_256.d94f3b8a.webp: 1 files, 0.02 MB
+  media/people/adam_512.32e313af.webp: 1 files, 0.05 MB
+  media/people/brian_128.5922e5fb.webp: 1 files, 0.00 MB
+  media/people/brian_256.25309439.webp: 1 files, 0.01 MB
+  media/people/brian_512.49a7cce0.webp: 1 files, 0.03 MB
+  media/people/bryce_128.6930d44a.webp: 1 files, 0.01 MB
+  media/people/bryce_256.daa2314d.webp: 1 files, 0.02 MB
+  media/people/bryce_512.55b84aff.webp: 1 files, 0.05 MB
+  media/people/david_128.3c4b0f05.webp: 1 files, 0.00 MB
+  media/people/david_256.8714862f.webp: 1 files, 0.01 MB
+  media/people/david_512.39cf4231.webp: 1 files, 0.03 MB
+  media/people/elizabeth_128.5b66b5b5.webp: 1 files, 0.01 MB
+  media/people/elizabeth_256.31ff8a5b.webp: 1 files, 0.02 MB
+  media/people/elizabeth_512.544e510f.webp: 1 files, 0.06 MB
+  media/people/james_128.93923ec7.webp: 1 files, 0.01 MB
+  media/people/james_256.e5fa7d63.webp: 1 files, 0.01 MB
+  media/people/james_512.65e27d0d.webp: 1 files, 0.03 MB
+  media/people/jody_128.0d6d856a.webp: 1 files, 0.01 MB
+  media/people/jody_256.c36e4810.webp: 1 files, 0.02 MB
+  media/people/jody_512.4396816b.webp: 1 files, 0.04 MB
+  media/people/kate_128.a80874c0.webp: 1 files, 0.01 MB
+  media/people/kate_256.27937e85.webp: 1 files, 0.02 MB
+  media/people/kate_512.24d61fbe.webp: 1 files, 0.06 MB
+  media/people/leonard_128.7e898136.webp: 1 files, 0.00 MB
+  media/people/leonard_256.45b46aa2.webp: 1 files, 0.01 MB
+  media/people/leonard_512.4da17cfc.webp: 1 files, 0.03 MB
+  media/people/martha_128.ff0d5745.webp: 1 files, 0.01 MB
+  media/people/martha_256.577fa73b.webp: 1 files, 0.01 MB
+  media/people/martha_512.50ef2cdf.webp: 1 files, 0.04 MB
+  media/people/megan_128.604d5860.webp: 1 files, 0.01 MB
+  media/people/megan_256.6d0263b5.webp: 1 files, 0.01 MB
+  media/people/megan_512.2fe97fbf.webp: 1 files, 0.04 MB
+  media/people/pete_128.703b3256.webp: 1 files, 0.01 MB
+  media/people/pete_256.4727dee7.webp: 1 files, 0.02 MB
+  media/people/pete_512.e30178a4.webp: 1 files, 0.06 MB
+  media/people/remy_128.656b3883.webp: 1 files, 0.00 MB
+  media/people/remy_256.bc804d84.webp: 1 files, 0.01 MB
+  media/people/remy_512.029254fc.webp: 1 files, 0.05 MB
+  media/people/sophie_128.09bcddcd.webp: 1 files, 0.01 MB
+  media/people/sophie_256.205de36a.webp: 1 files, 0.02 MB
+  media/people/sophie_512.78520191.webp: 1 files, 0.06 MB
+  media/people/stig_128.1143636f.webp: 1 files, 0.01 MB
+  media/people/stig_256.67ae682d.webp: 1 files, 0.01 MB
+  media/people/stig_512.bbf70577.webp: 1 files, 0.04 MB
+  media/people/tim_128.e79b7778.webp: 1 files, 0.01 MB
+  media/people/tim_256.82f39c2e.webp: 1 files, 0.02 MB
+  media/people/tim_512.eab43459.webp: 1 files, 0.06 MB
+  media/scenery/jolene: 1 files, 0.00 MB
+  media/tex/animals: 20 files, 1.76 MB
+  media/tex/cabin: 2 files, 0.20 MB
+  media/tex/camp: 12 files, 2.77 MB
+  media/tex/cars: 13 files, 2.44 MB
+  media/tex/chars: 79 files, 45.13 MB
+  media/tex/crack: 2 files, 0.75 MB
+  media/tex/dust: 2 files, 0.16 MB
+  media/tex/floor: 3 files, 0.79 MB
+  media/tex/flowers: 21 files, 5.55 MB
+  media/tex/ground: 412 files, 153.36 MB
+  media/tex/house: 99 files, 10.67 MB
+  media/tex/ktx2: 845 files, 199.54 MB
+  media/tex/loads: 43 files, 2.47 MB
+  media/tex/models: 25 files, 2.58 MB
+  media/tex/panel: 1 files, 1.31 MB
+  media/tex/panelhw: 3 files, 0.08 MB
+  media/tex/pier: 317 files, 23.19 MB
+  media/tex/props: 204 files, 12.35 MB
+  media/tex/scenery: 35 files, 12.12 MB
+  media/tex/shots: 10 files, 2.25 MB
+  media/tex/signs: 17 files, 5.47 MB
+  media/tex/skin: 9 files, 0.87 MB
+  media/tex/totems: 6 files, 1.91 MB
+  media/tex/trees: 168 files, 41.72 MB
+  media/tex/vessel: 9 files, 0.67 MB
+  media/tex/walls: 23 files, 6.28 MB
+  media/tex/wood: 4 files, 0.15 MB
+  media/thumbs/arch_c172.webp: 1 files, 0.00 MB
+  media/thumbs/arch_camel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/arch_cub.webp: 1 files, 0.00 MB
+  media/thumbs/arch_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_pushPull.webp: 1 files, 0.00 MB
+  media/thumbs/arch_skymaster.webp: 1 files, 0.00 MB
+  media/thumbs/arch_spitfire.webp: 1 files, 0.00 MB
+  media/thumbs/arch_stearman.webp: 1 files, 0.00 MB
+  media/thumbs/arch_tigermoth.webp: 1 files, 0.00 MB
+  media/thumbs/cand_B-ITES.webp: 1 files, 0.00 MB
+  media/thumbs/cand_Twin_busher_floats_4b.webp: 1 files, 0.00 MB
+  media/thumbs/cand_buggy_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_camel_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_carbon_cub_ss.webp: 1 files, 0.00 MB
+  media/thumbs/cand_cub_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_dc3_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_electric_trainer.webp: 1 files, 0.00 MB
+  media/thumbs/cand_flydiy-build_4_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ls4_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_mosquito.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pa18_floats_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pawnee_1_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_floats_2026-11-13.webp: 1 files, 0.00 MB
+  media/thumbs/cand_roadster_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_std_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stearman_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stol_cub_showcase.webp: 1 files, 0.00 MB
+  media/thumbs/cand_superpetrel_V4_2.webp: 1 files, 0.00 MB
+  media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ugly_bi.webp: 1 files, 0.00 MB
+  media/thumbs/design_c172f.webp: 1 files, 0.00 MB
+  media/thumbs/design_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/design_twinf.webp: 1 files, 0.00 MB
+  media/thumbs/index.json: 1 files, 0.00 MB
+  media/thumbs/list_1.webp: 1 files, 0.00 MB
+  media/thumbs/list_102.webp: 1 files, 0.00 MB
+  media/thumbs/list_103.webp: 1 files, 0.00 MB
+  media/thumbs/list_104.webp: 1 files, 0.00 MB
+  media/thumbs/list_105.webp: 1 files, 0.00 MB
+  media/thumbs/list_106.webp: 1 files, 0.00 MB
+  media/thumbs/list_107.webp: 1 files, 0.00 MB
+  media/thumbs/list_108.webp: 1 files, 0.00 MB
+  media/thumbs/list_109.webp: 1 files, 0.00 MB
+  media/thumbs/list_110.webp: 1 files, 0.00 MB
+  media/thumbs/list_111.webp: 1 files, 0.00 MB
+  media/thumbs/list_113.webp: 1 files, 0.00 MB
+  media/thumbs/list_123.webp: 1 files, 0.00 MB
+  media/thumbs/list_124.webp: 1 files, 0.00 MB
+  media/thumbs/list_125.webp: 1 files, 0.00 MB
+  media/thumbs/list_126.webp: 1 files, 0.00 MB
+  media/thumbs/list_25.webp: 1 files, 0.00 MB
+  media/thumbs/list_26.webp: 1 files, 0.00 MB
+  media/thumbs/list_38.webp: 1 files, 0.00 MB
+  media/thumbs/list_39.webp: 1 files, 0.00 MB
+  media/thumbs/list_41.webp: 1 files, 0.00 MB
+  media/thumbs/list_47.webp: 1 files, 0.00 MB
+  media/thumbs/list_48.webp: 1 files, 0.00 MB
+  media/thumbs/list_49.webp: 1 files, 0.00 MB
+  media/thumbs/list_5.webp: 1 files, 0.00 MB
+  media/thumbs/list_50.webp: 1 files, 0.00 MB
+  media/thumbs/list_53.webp: 1 files, 0.00 MB
+  media/thumbs/list_54.webp: 1 files, 0.00 MB
+  media/thumbs/list_56.webp: 1 files, 0.00 MB
+  media/thumbs/list_61.webp: 1 files, 0.00 MB
+  media/thumbs/list_7.webp: 1 files, 0.00 MB
+  media/thumbs/list_8.webp: 1 files, 0.00 MB
+  media/thumbs/list_85.webp: 1 files, 0.00 MB
+  media/thumbs/list_90.webp: 1 files, 0.00 MB
+  media/thumbs/stock_cessna-172.webp: 1 files, 0.00 MB
+  media/thumbs/stock_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel-D112.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/stock_piper-cub.webp: 1 files, 0.00 MB
+  media/thumbs/stock_sailplane.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_mountain_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_retro_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utv_2026-11.webp: 1 files, 0.00 MB
+  media/townkit/townkit_2e8c3968b3e6.bin: 1 files, 4.72 MB
+  media/townkit/townkit_jolene_7eb989fc6c07.bin: 1 files, 0.02 MB
+  media/world/jolene: 938 files, 159.82 MB
+  5185 references from 121 manifests, 5185 files in media/ · index.html 20.93 MiB, 7.06 MiB gzipped (budget 7.5), +24.0 KB over 251fcfdb (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21944247 B (21429.9 KB, 7224.8 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+  FAIL one handbook.<h8>.js beside index.html (none)
+GATE MEDIA: FAIL
+(exit code 1)
+=== TAILSKIN ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== LIVERYFRAME ===
+FAIL   the Chinook: the snapshot builds - STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+  FAIL   the Carbon Cub SS: the snapshot builds - STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+  FAIL   the Super Petrel LS: the snapshot builds - STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+LIVERYFRAME: 65 ok, 3 failed
+GATE LIVERYFRAME: FAIL
+(exit code 1)
+=== STICKERFIT ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (40 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (1 design:cub (build 2026-12-23), 2 design:jodel (build 2026-12-23), 8 list:8 (build 2026-12-23), 9 cand:stearman_2026-10.json (build 2026-12-23), 10 cand:tigermoth_2026-10.json (build 2026-12-23), 12 cand:dc3_2026-10.json (build 2026-12-23), 25 list:25 (build 2026-12-23), 41 list:41 (build 2026-12-23), 47 list:47 (build 2026-12-23), 50 list:50 (build 2026-12-23), 53 list:53 (build 2026-12-23), 54 list:54 (build 2026-12-23), 61 list:61 (build 2026-12-23), 85 list:85 (build 2026-12-23), 97 cand:ls4_2026-11.json (build 2026-12-23), 6 cand:Twin_busher_floats_4b.json (build 2026-12-23), 13 cand:stol_cub_showcase.json (build 2026-12-23), 17 cand:ugly_bi.json (build 2026-12-23), 18 cand:mosquito.json (build 2026-12-23), 21 cand:build_v8_pusher_2026-09-11.json (build 2026-12-23), 22 cand:flydiy-build (4).json (build 2026-12-23), 23 cand:B-ITES.json (build 2026-12-23), 27 design:twinf (build 2026-12-23), 26 list:26 (build 2026-12-23), 57 cand:pc6_drafting_2026-11-11.json (build 2026-12-23), 58 cand:pc6_floats_2026-11-13.json (build 2026-12-23), 102 list:102 (build 2026-12-23), 103 list:103 (build 2026-12-23), 104 list:104 (build 2026-12-23), 105 list:105 (build 2026-12-23), 106 list:106 (build 2026-12-23), 107 list:107 (build 2026-12-23), 108 list:108 (build 2026-12-23), 109 list:109 (build 2026-12-23), 110 list:110 (build 2026-12-23), 111 list:111 (build 2026-12-23), 124 list:124 (build 2026-12-23))
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu is the normal one minus Story (Lab, Sandbox, Settings; USER 23 Dec)  (["lab","sandbox","settings"])
+  ok   BETA: below the minimum the beta warns and greys Sandbox as the normal menu does (the Lab first; USER 23 Dec, WS-574)  (warn true, greyed ["sandbox"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111,123,124,125,126] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111,123,124,125,126])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111,list:123,list:124,list:125,list:126)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: neither the plane list nor the Fleet holds a boat-lab row (plane_lists.json has the nine)  (file [114,115,116,117,118,119,120,121,122], list [], Fleet 0)
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (40 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5319,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["lab","sandbox","story","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip","boatlab"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab's nine as their own
+  ok   the boat lab is rows 114-122, all nine and no other row  ([114,115,116,117,118,119,120,121,122])
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  ok   BETA: the ?beta=0 garage booted and the probe ran
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip","boatlab"], candidates 19)
+GATE BETA: FAIL
+(exit code 1)
+[run_gates] 40/41 jobs done · running DERIVED/16 859 s
+[run_gates] 40/41 jobs done · running DERIVED/16 889 s
+=== DERIVED ===
+--- shard 0/18 (1248.0 s) ---
+GATE DERIVED [shard 0/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 681/681  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (309 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:1 Piper Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:13 STOL Cub  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 1, over 0
+     the stand   objects 548/548  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (344 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:13 STOL Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:106 Spitfire (WIP)  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 6, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 776/776  same  (noise 4)  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 747/747  same  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 776/776  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 776/776  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (594 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:106 Spitfire (WIP): ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 0/18: 3 of 47 heavy jobs
+--- shard 1/18 (1158.4 s) ---
+GATE DERIVED [shard 1/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:2 Jodel D112  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 693/693  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (369 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:2 Jodel D112: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:17 ugly bi  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 729/729  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (367 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:17 ugly bi: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:107 Chinook STOL  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 1
+     the stand   objects 322/322  same  layers that read every row: on [access], off [crew access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 23       objects 322/322  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 322/322  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 322/322  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 322/322  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (422 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:107 Chinook STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 1/18: 3 of 47 heavy jobs
+--- shard 2/18 (1037.4 s) ---
+GATE DERIVED [shard 2/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:8 Chinook  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 1
+     the stand   objects 432/432  same  layers that read every row: on [access], off [crew access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 24.2     objects 432/432  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 432/432  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 432/432  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 432/432  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (400 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:8 Chinook: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:18 mosquito  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 666/666  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (348 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:18 mosquito: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:108 Garage Touring Prototype  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 792/792  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (289 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:108 Garage Touring Prototype: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 2/18: 3 of 47 heavy jobs
+--- shard 3/18 (932.5 s) ---
+GATE DERIVED [shard 3/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:9 Stearman-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 763/763  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (319 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:9 Stearman-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:21 pusherLight  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 650/650  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (278 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:21 pusherLight: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:109 PA-28 Cherokee  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 807/807  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (334 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:109 PA-28 Cherokee: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 3/18: 3 of 47 heavy jobs
+--- shard 4/18 (865.6 s) ---
+GATE DERIVED [shard 4/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:10 Tiger Moth-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 617/617  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (311 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:10 Tiger Moth-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:22 twinBoomFail  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 517/517  same  layers that read every row: on [cowl], off [cowl]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (272 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:22 twinBoomFail: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:110 Pipistrel Starter  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 539/539  same  layers that read every row: on [cowl], off [cowl]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (282 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:110 Pipistrel Starter: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 4/18: 3 of 47 heavy jobs
+--- shard 5/18 (1086.4 s) ---
+GATE DERIVED [shard 5/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:11 Camel-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 494/494  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (305 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:11 Camel-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:23 B-ITES  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 714/714  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (306 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:23 B-ITES: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:111 Risen  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 3, over 0
+     the stand   objects 768/768  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 740/740  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 762/762  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 762/762  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (475 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:111 Risen: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 5/18: 3 of 47 heavy jobs
+--- shard 6/18 (1800.0 s) ---
+GATE DERIVED [shard 6/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:12 DC-3-alike  derived reads on: engOn engFree engMount engAim engNacAt engNacOver s1X
+     called in one plain build: derived 6, over 21
+     the stand   objects 1249/1249  same  layers that read every row: on [], off [crew]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.42     objects 1247/1247  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 1247/1247  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     s1X        -> 0        objects 1212/1212  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1247/1247  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 33.3     objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1249/1249  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1245 s, peak memory 5.8 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 9 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 17
+  list:12 DC-3-alike: ok
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 7/18 (1172.3 s) ---
+GATE DERIVED [shard 7/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:25 PA-18 on floats  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 693/693  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (355 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:25 PA-18 on floats: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:24 Pawnee  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 655/655  same  layers that read every row: on [cowl], off [cowl]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (278 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:24 Pawnee: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:123 Dart 20  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 6, over 0
+     the stand   objects 948/948  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 913/913  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 948/948  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 948/948  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (538 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:123 Dart 20: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 7/18: 3 of 47 heavy jobs
+--- shard 8/18 (1800.0 s) ---
+GATE DERIVED [shard 8/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:41 Super Petrel LS  derived reads on: engOn engFree engMount engAim engPylonAt engPylonForm s1X
+     called in one plain build: derived 6, over 1
+     (settled: NOT the same after 6 builds)
+     the stand   objects 1019/1019  same  (noise 2)  layers that read every row: on [access], off [wing access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engPylonAt (no slider)
+     engPylonForm (no slider)
+     s1X        -> 0.86     objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 0.86     objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 0.86     objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     wgSpan     -> 20       objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on whole (the wing moved under its engines), off whole (the wing moved under its engines)
+     stSpan     -> 2.1      objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off whole (the wing moved under its engines)
+     seatH      -> 1.2      objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1219 s, peak memory 5.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:41 Super Petrel LS: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:38 sailPlane  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 505/505  same  layers that read every row: on [cowl], off [cowl]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (305 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:38 sailPlane: ok
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 9/18 (1168.9 s) ---
+GATE DERIVED [shard 9/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:53 Ruckus Solo 103  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 486/486  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (290 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:53 Ruckus Solo 103: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:56 Skymaster  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 7
+     the stand   objects 921/921  same  layers that read every row: on [cowl], off [cowl eng]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 32       objects 921/921  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     stSpan     -> 2.1      objects 921/921  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     s1X        -> 3.2      objects 921/921  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     seatH      -> 1.2      objects 921/921  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (582 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:56 Skymaster: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:125 The Bee  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 1, over 0
+     the stand   objects 675/675  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (296 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:125 The Bee: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 9/18: 3 of 47 heavy jobs
+--- shard 10/18 (1302.1 s) ---
+GATE DERIVED [shard 10/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:54 Ruckus Back-Country  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 515/515  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (284 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:54 Ruckus Back-Country: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:85 Archaeopteryx-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 335/335  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (357 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:85 Archaeopteryx-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:126 Baron  derived reads on: engOn engFree engMount engAim engNacAt engNacOver s1X
+     called in one plain build: derived 6, over 0
+     the stand   objects 1300/1300  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 1278/1278  DIFFER 461  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @5 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@968: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@968: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @6 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@964: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@964: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+     engNacAt   -> 0.42     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @5 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@968: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@968: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @6 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@964: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@964: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+     engNacAt   -> 0.59     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @5 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@968: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@968: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @6 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@964: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@964: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+     engNacOver (no slider)
+     s1X        -> 0        objects 1241/1241  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1278/1278  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1278/1278  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (660 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 3 failures; crew runs saved in the ticks: 17
+  FAIL list:126 Baron
+  3 aeroplanes here: 2 the same in both modes, 1 differ (list:126), 0 without a verdict
+GATE DERIVED: FAIL
+[stderr]
+SHARD 10/18: 3 of 47 heavy jobs
+(exit code 1)
+--- shard 11/18 (648.4 s) ---
+GATE DERIVED [shard 11/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:47 Carbon Cub SS  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 1, over 0
+     the stand   objects 641/641  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (316 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:47 Carbon Cub SS: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:57 PC-6 Turbo Porter  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 845/845  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (331 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:57 PC-6 Turbo Porter: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 11/18: 2 of 47 heavy jobs
+--- shard 12/18 (895.8 s) ---
+GATE DERIVED [shard 12/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:50 Cessna 172  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 943/943  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (327 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:50 Cessna 172: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 868/868  DIFFER 14  (noise 19)  (spec noise)  layers that read every row: on [], off []
+       @705 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 30:156:-29.23058:-99.23981:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"AEROSK
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 30:156:-29.23058:-99.2398:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"AEROSKI
+       @707 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@85: 1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 36:192:11.01316:45.38016:24262:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"AEROSKIN
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@85: 1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 36:192:11.01316:45.38017:24262:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"AEROSKIN
+       @710 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@81: 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 560:2880:-1306.75232:-5227.23696:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@81: 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 560:2880:-1306.75231:-5227.23692:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (568 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 0
+  FAIL list:58 PC-6 on Wiplines
+  2 aeroplanes here: 1 the same in both modes, 1 differ (list:58), 0 without a verdict
+GATE DERIVED: FAIL
+[stderr]
+SHARD 12/18: 2 of 47 heavy jobs
+(exit code 1)
+--- shard 13/18 (790.3 s) ---
+GATE DERIVED [shard 13/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:61 Electric trainer  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 562/562  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (324 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:61 Electric trainer: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:97 LS4-alike  derived reads on: engOn s1X
+     called in one plain build: derived 3, over 0
+     the stand   objects 568/568  same  layers that read every row: on [gear], off [gear]
+     engOn      (no slider)
+     s1X        -> 2        objects 593/593  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 593/593  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (465 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 2 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 4
+  list:97 LS4-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 13/18: 2 of 47 heavy jobs
+--- shard 14/18 (824.1 s) ---
+GATE DERIVED [shard 14/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:4 Cessna 172 floats (career)  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 920/920  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (489 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:4 Cessna 172 floats (career): ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:102 Beaver  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 801/801  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (335 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:102 Beaver: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 14/18: 2 of 47 heavy jobs
+--- shard 15/18 (836.3 s) ---
+GATE DERIVED [shard 15/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:7 Rufus  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 535/535  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (312 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:7 Rufus: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:103 Christen Eagle  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 1
+     the stand   objects 638/638  same  layers that read every row: on [], off [wing]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 19.2     objects 638/638  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     stSpan     -> 2.1      objects 638/638  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     s1X        -> 3.2      objects 638/638  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     seatH      -> 1.2      objects 638/638  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (524 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:103 Christen Eagle: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 15/18: 2 of 47 heavy jobs
+--- shard 16/18 (894.1 s) ---
+GATE DERIVED [shard 16/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:26 Client Cub  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 681/681  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (298 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:26 Client Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:104 Lazair  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 0
+     the stand   objects 333/333  same  layers that read every row: on [gear access], off [gear access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.42     objects 333/333  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 333/333  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     (595 s, peak memory 4.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 2 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 6
+  list:104 Lazair: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 16/18: 2 of 47 heavy jobs
+--- shard 17/18 (753.2 s) ---
+GATE DERIVED [shard 17/18]: 47 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 755/755  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (442 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:105 Mini-Max  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 334/334  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (310 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:105 Mini-Max: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 17/18: 2 of 47 heavy jobs
+(shard partition disagrees: 3/47 3/47 3/47 3/47 3/47 3/47 none 3/47 none 3/47 3/47 2/47 2/47 2/47 2/47 2/47 2/47 2/47 — a heavy job was dropped or flown twice)
+=== COCKPITCTL ===
+A. the picks (app.js, the join)
+  ok    the ctlMove pick: its regex and its key, as app.js writes them
+  ok    every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else
+  ok    the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+  ok    the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+B. the picks fire their actions (cockpit.js, input.js)
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== JOIN ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== TIPROW ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== JOINPARITY ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== OPENORDER ===
+--- shard 0/4 (879.5 s) ---
+GATE OPENORDER [shard 0/4]: 40 rows
+  the page up, 271 s
+      1 Piper Cub after the page's own: 29 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 33 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 28 s, 0 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 30 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 38 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 60 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 47 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 69 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 33 s, 0 errors, 11 layers drawn
+     50 Cessna 172 after Carbon Cub SS: 40 s, 0 errors, 12 layers drawn
+  PASS 50 Cessna 172: the same after Carbon Cub SS and after Cessna 172
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Cessna 172
+  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+(exit code null)
+--- shard 1/4 (950.4 s) ---
+GATE OPENORDER [shard 1/4]: 40 rows
+  the page up, 245 s
+     53 Ruckus Solo 103 after the page's own: 24 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 21 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 33 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 38 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 33 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 78 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 33 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 46 s, 0 errors, 14 layers drawn
+     18 mosquito after ugly bi: 37 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 23 s, 0 errors, 11 layers drawn
+  PASS 21 pusherLight: the same after mosquito and after pusherLight
+  PASS 18 mosquito: the same after ugly bi and after pusherLight
+  PASS 17 ugly bi: the same after STOL Cub and after mosquito
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  PASS 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  PASS 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer
+  PASS 53 Ruckus Solo 103: the same after the page's own and after Ruckus Back-Country
+  950 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (980.8 s) ---
+GATE OPENORDER [shard 2/4]: 40 rows
+  the page up, 258 s
+     22 twinBoomFail after the page's own: 24 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 32 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 41 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 29 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 40 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 78 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 34 s, 0 errors, 11 layers drawn
+    103 Christen Eagle after Beaver: 37 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 49 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 30 s, 0 errors, 11 layers drawn
+  PASS 105 Mini-Max: the same after Lazair and after Mini-Max
+  PASS 104 Lazair: the same after Christen Eagle and after Mini-Max
+  PASS 103 Christen Eagle: the same after Beaver and after Lazair
+  PASS 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Beaver
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after the page's own and after B-ITES
+  980 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (984.3 s) ---
+GATE OPENORDER [shard 3/4]: 40 rows
+  the page up, 283 s
+    106 Spitfire (WIP) after the page's own: 41 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 33 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 29 s, 0 errors, 12 layers drawn
+    109 PA-28 Cherokee after Garage Touring Prototype: 48 s, 0 errors, 12 layers drawn
+    110 Pipistrel Starter after PA-28 Cherokee: 26 s, 0 errors, 12 layers drawn
+    111 Risen after Pipistrel Starter: 31 s, 0 errors, 11 layers drawn
+    123 Dart 20 after Risen: 39 s, 0 errors, 13 layers drawn
+    124 Dart 40 after Dart 20: 39 s, 0 errors, 13 layers drawn
+    125 The Bee after Dart 40: 27 s, 0 errors, 12 layers drawn
+    126 Baron after The Bee: 40 s, 0 errors, 12 layers drawn
+  PASS 126 Baron: the same after The Bee and after Baron
+  PASS 125 The Bee: the same after Dart 40 and after Baron
+  PASS 124 Dart 40: the same after Dart 20 and after The Bee
+  PASS 123 Dart 20: the same after Risen and after Dart 40
+  PASS 111 Risen: the same after Pipistrel Starter and after Dart 20
+  PASS 110 Pipistrel Starter: the same after PA-28 Cherokee and after Risen
+  PASS 109 PA-28 Cherokee: the same after Garage Touring Prototype and after Pipistrel Starter
+  PASS 108 Garage Touring Prototype: the same after Chinook STOL and after PA-28 Cherokee
+  PASS 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype
+  PASS 106 Spitfire (WIP): the same after the page's own and after Chinook STOL
+  984 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice)
+=== ENGINEDIALS ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== ENGUNITS ===
+PASS 1 the mapping: 20 engMount layouts and row variants name their units by the user's kinds
+PASS 1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair's station is engNacAt
+PASS 1 the fin engine: in a nacelle when engFinFwd > 0
+PASS 1 a nested list in a cage is not read: the list is flat rows
+PASS 1 the engines of every preset, one entry each, and who each is identical to
+PASS 2 the engine count from the list: 0:1 1:1 2:1 3:2 4:2 5:3 6:4 7:2 8:1 (the tandem 2, was 1 in the old table)
+PASS 2 the engine layer counts from the list and says the fin's own reason (no more "no wing to hang the nacelles on" for a fin or a tandem)
+PASS 3 the cascade: the Powerplant holds Engine 1, Engine 1 its Cowl 1 and its Propeller 1
+PASS 3 the mount presets are the Powerplant's, not an engine's
+PASS 3 the tree: one part per further engine, named by its number, after Engine 1's and before the fuel, claiming no row; its cowl and propeller under it once it is not identical to another
+PASS 3 the tree goes back to the declared table exactly (engine off, or one engine): no part left
+PASS 3b the editor has the block that redraws a changed engine list
+PASS 3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn
+PASS 3b ...a plane whose second engine stands elsewhere: drawn again
+PASS 3b Cowl 2 selected and Engine 2 identical again: Engine 2 is selected
+PASS 3b the same engines: nothing is drawn again
+PASS 3b a slider in hand is not pulled away: the redraw waits for the release
+PASS 3b ...and a menu pressed holds nothing back
+PASS 3b a single engine: drawn again when its mounting point is another, and only then
+PASS 3b the editor has the memory of what a selection shows
+PASS 3b the powerplant holds this plane's engines, Engine 1 its own cowl and propeller
+PASS 4 no code writes a cage's engUnits in E0 (static scan of tools, src/viewer, src/core)
+PASS 4b a unit's look is the cowl part's rows, not the engine's nor the propeller's (198 rows)
+PASS 4b with no own look a unit reads P itself
+PASS 4b "its own" starts at what Engine 1 wears, row for row
+PASS 4b its rows move alone, and stay when Engine 1's move (a row Engine 1 did not state too)
+PASS 4b saved and loaded: the same rows (the absent ones absent)
+PASS 4b what it wears: every choice reads back as itself, from every other
+PASS 4b a nacelle starts from the pod shape, and opening it keeps the shape the player gave it
+PASS 4b on the body there is a cowl or none
+PASS 4b "the same as Engine 1" leaves no key behind
+PASS 4b a build whose units share the cowl saves no unit key
+FAIL 4c every one of them has both its engines drawn  <- undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_ | undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_ | undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_ | undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_ | undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_
+FAIL 4c one cowl for both engines: two shells, neither its own  <-  / undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_
+FAIL 4c Engine 2 in its own cowl: its shell changes, Engine 1's does not move, its openings are its own  <-  / undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_
+FAIL 4c Engine 2 bare beside a cowled Engine 1  <-  / undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_
+FAIL 4c Engine 2 cowled beside a bare Engine 1  <-  / undefined STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_
+PASS 4c neither: no shell
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== PLANEFICHE ===
+selftest: 62 of 62 caught
+GATE PLANEFICHE: FAIL
+  FAIL MASS fiche_mass.js or the core is not there
+(exit code 1)
+=== PERFBENCH ===
+FAIL 1 the game menu's row "Benchmark"
+  selftest wire: red (ok)
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  selftest disarm: red (ok)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  selftest even: red (ok)
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  selftest stopped: red (ok)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  selftest seg: red (ok)
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== MISSIONFEAS ===
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+=== GENFUEL ===
+--- shard 0/2 (0.2 s) ---
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+--- shard 1/2 (0.2 s) ---
+
+[stderr]
+/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-rp/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-rp/flyDiy/tools/flight_core.js:74943:47
+    at Object.<anonymous> (/workspace/wt-rp/flyDiy/tools/flight_core.js:74944:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+(shard partition disagrees: none none — a heavy job was dropped or flown twice)
+
+──────── summary ────────
+PLANELISTS FAIL     0.2 s
+BOATLAB   FAIL     0.3 s
+MEDIA     FAIL     4.1 s
+TAILSKIN  FAIL     0.3 s
+LIVERYFRAME FAIL     0.3 s
+STICKERFIT FAIL     0.2 s
+BETA      FAIL   369.4 s
+DERIVED   FAIL  1800.0 s  [18 shards]
+COCKPITCTL FAIL     0.2 s
+JOIN      FAIL     0.2 s
+TIPROW    FAIL     0.2 s
+JOINPARITY FAIL     0.2 s
+OPENORDER FAIL   984.3 s  [4 shards]
+ENGINEDIALS FAIL     0.2 s
+ENGUNITS  FAIL     0.7 s
+PLANEFICHE FAIL     5.8 s
+PERFBENCH PASS     0.9 s
+MISSIONFEAS FAIL     0.2 s
+CANDIDATES FAIL     0.2 s
+GENFUEL   FAIL     0.2 s  [2 shards]
+total           3168.1 s
+wall            11716.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+END 1
