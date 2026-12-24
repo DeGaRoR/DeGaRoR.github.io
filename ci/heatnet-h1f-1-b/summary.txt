@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 124 PASS / 8 FAIL / 0 NO VERDICT / 49 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 136 PASS / 8 FAIL / 0 NO VERDICT / 37 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -135,18 +135,18 @@ per gate:
   B39 MISSIONPROPS: PASS
   B39 MISSIONLIVE: PASS
   B39 STAGES: PASS
-  B40 STORY: PENDING
-  B40 TUTORLOCK: PENDING
-  B40 CANDIDATES: PENDING
-  B40 CERTGATES: PENDING
-  B40 NAMES: PENDING
-  B40 ROUTES: PENDING
-  B40 TECH: PENDING
-  B40 ECON: PENDING
-  B40 PRICE: PENDING
-  B40 WEARTAB: PENDING
-  B40 WEARPRICE: PENDING
-  B40 PROCURE: PENDING
+  B40 STORY: PASS
+  B40 TUTORLOCK: PASS
+  B40 CANDIDATES: PASS
+  B40 CERTGATES: PASS
+  B40 NAMES: PASS
+  B40 ROUTES: PASS
+  B40 TECH: PASS
+  B40 ECON: PASS
+  B40 PRICE: PASS
+  B40 WEARTAB: PASS
+  B40 WEARPRICE: PASS
+  B40 PROCURE: PASS
   B41 SNAPSHOTS: PENDING
   B41 FREIGHT: PENDING
   B41 PILOTS: PENDING
@@ -256,4 +256,6 @@ B39 STOPPED 2026-12-24T06:18:07Z by WORKER-7 for a landing job (rtfix1, ROUNDTRI
 B39 RESTART 2026-12-24T06:49:27Z (whole, after rtfix1)
 B39 START 2026-12-24T06:49:27Z DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,TUTORFLY,MISSIONFEAS,MISSIONPROPS,MISSIONLIVE,STAGES
 B39 END 2026-12-24T07:16:54Z rc=0
+B40 START 2026-12-24T07:16:56Z STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE,WEARTAB,WEARPRICE,PROCURE
+B40 END 2026-12-24T07:19:48Z rc=0
 
