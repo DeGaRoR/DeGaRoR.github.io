@@ -5,3 +5,4 @@ e3848d64a | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 
 794bb8122 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge pilotreds-2own-1 (61477a955) => GOOD
 b0a0c57f1 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge deform-settle-1 (a2a411551) => GOOD
 b184d86b2 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 yields 230 OVER a tail member broke | first yield t 17.38 TAXI V 0.24 tail clr 0 m, reason None | brutus-1: merge planes-genfuel-4 (d2924de53) => BAD
+982eae392 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-thrplate-1 (0685954b4) => GOOD
