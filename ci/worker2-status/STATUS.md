@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-24 20:02Z
+# WORKER-2 status, 2026-12-24 20:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **labw-gates-1/BR**, started 18:33Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1023,6 +1022,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:43 HELPER-J archived with the user's OK (it never started; its gliders-ab pair was dropped, the new gliders-ph pair is on my box)
 - 20:01 zones-w17-1 PART A1 (HELPER-D, fccf476c2): TUTORFLY PASS; TERRAINMATCH, UNIFY, TAILWHEEL, SKISARDENT FAIL as on B; by name NEW 0 / GONE 0 / SAME 23 rows (the push subject's 'GONE 28' is wrong: it counted B's reds against A gates not yet run). A2 started 20:01
 - 20:02 check: labw-gates-1 BR is slow: 2 of 21 jobs done after 90 min (SIMWORKER-EDGES ~33 min, SIMWORKER-PLACE running); its 6200 s cap will cut it ~20:17; the gates left will run in lines (each its own task) before the base side. No OOM kill
+- 20:26 * Game: gliders-phB moved to 4d0145d13 (c992e4ef7 + Deform's stab tie merge; not started, so no phB2); NEW gliders-phA3 (88761dc5a) / phB3 (4d0145d13): COCKPITCTL, PLANELISTS, UNIFY, BENCHTORN, REALBAND, REALREFS --jobs=2, right after phA/phB; summary line 1 names the ref
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1031,6 +1031,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| labw-gates-1/BR | 20:26 | end |  |
 | gb-1 | 18:33 | end | DONE gb-1: arms 1-3 ran (exits: EXIT 0 EXIT 0 EXIT 0 ); HEAD 31114ef1a8ee24ead8e152cbdab7ad3d376e054b checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); arm 3: the Twin Otter v2 card = flyDiy/tools/perf/twinotter/v2.json on claude/twinotter-perf-wip at 522d44cca42f1c9869cf23a482281fd74c471d7c (name "Twin Otter v2"; the file twin_bisect.js reads as V2; no file named Twin_Otter_v2 / twin_v2 is on that branch), copied to builds/twin_v2.json (uncommitted); arm 1 exit: ===== EXIT 0 2026-12-24T18:20:41Z; arm 2 exit: ===== EXIT 0 2026-12-24T18:26:14Z; arm 3 exit: ===== EXI |
 | ef2-gates-1/S23 | 18:16 | end |  |
 | ef2-gates-1/S01 | 17:43 | end |  |
