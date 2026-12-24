@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T16:43:09Z
-RUNNING: skichain-1 z since (resumed 16:43Z) (Pilot)
+2026-12-24T16:43:25Z
+RUNNING: gliders-ul1 since 16:43Z (* Game; skichain-1 z paused)
 QUEUE PLACES: 1 WORKER-4: gliders-weak-a then -b (* Game for A0: _tow_check --shard=0/3 on f2c1109c1 / bb2563452, built) since 16:31Z; skichain-1 z PAUSED until they end / 2 WORKER-4: gliders-ul1 (* Game: _ultralight_check on 6f2b12d6f, built) right after the glider pair, z paused / 3 WORKER-4: pp-gates-1 (A0 Integration / Perf Lead: 311709ef4 build + 10 gates --jobs=2) after gliders-ul1, z paused / 4 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 5 helper 9: free / 6 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 7 helper 20: free / 8 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 9 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
