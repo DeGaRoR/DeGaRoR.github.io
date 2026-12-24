@@ -1,0 +1,5 @@
+job eye-b from * Garage (car cockpit-eye fix: raw rows of the three car checks, NOT a timing verdict)
+ref c68b63423c3c3c6645ef14802441e7d3ac8360fa (claude/garage-cockpit-eye; base claude/a0-brutus-1 86a4399bc7; built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T08:48:09Z
+NOTE: Raw tool runs, not gate verdicts: Garage reads the rows and ignores the PERF rows. This worker gives NO verdict for DRIVE-TRIP, TOW or TRAILER: their PERF rows are wall-clock on a shared cloud container and mean nothing. Side switch: git checkout -f to the base (drops only this disposable worktree's built files), then build.
