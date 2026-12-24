@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T02:43:13Z (UTC)
+- updated: 2026-12-24T02:43:15Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-24T02:43:13Z stallg-g1 finished
+- running: openfus1-gates-b (* Garage; ref 392d1499e)
+- last progress: 2026-12-24T02:43:15Z side lane: 95-stallg-g1.json finished
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
