@@ -1,0 +1,5 @@
+livery-diag-2: caches OFF (FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1); sides A=9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 B=c4a7fe190e72895db5b8b677213d94569e679e9a C=7facf5224aa320f205dcedd0ef153294cf488045
+side A HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+procure A exit 0
+fixtures compare A exit 1
+side B HEAD c4a7fe190e72895db5b8b677213d94569e679e9a

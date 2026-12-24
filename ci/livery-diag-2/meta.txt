@@ -1,0 +1,5 @@
+JOB livery-diag-2 (from * Livery, for A0 Assist), run by [CLOUD] WORKER-9 (partial: side A)
+script: jobs/livery_diag_2.sh on claude/livery-jobs @762fe6c69e95cb3d41921c0f4e2213aefb836538, sha1 ae116179d8b849a278cfb878bfa6690eddeb5ba6, run UNEDITED: cd <full clone root> && bash livery_diag_2.sh
+clone: /workspace/DeGaRoR.github.io (full, not shallow); its worktree: ../livery-diag2-wt
+start 2026-12-24T02:02:13Z
+nproc 4, node v22.24.0; alone on the box
