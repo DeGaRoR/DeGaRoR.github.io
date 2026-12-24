@@ -1,4 +1,4 @@
-RUNNING brutus1-g5: card PASS 78 / FAIL 9 / NO VERDICT 0 (87 of 87 gates); DERIVED by shard 9 of 18 in (PASS 8 / FAIL 1 / NV 0)
+DONE brutus1-g5: card PASS 78 / FAIL 9 / NO VERDICT 0 (87 of 87 gates); DERIVED by shard 18 of 18 in (PASS 15 / FAIL 3 / NV 0)
 card claude/a0-brutus-1 df5e50ba9 built here (never committed), run_gates_long from the job file (3 h gate timeout), 10 lines of 9 (lines.txt) --jobs=2; GATE-less or cut gates once more alone; DERIVED by shard (node tools/_derived_check.js --shard=i/18); master 9bc7a13a5 (built, not rebuilt) for the card reds
 verdicts from each gate's own GATE lines only
 
@@ -101,6 +101,17 @@ DERIVED shard 6/18  FAIL
     FAIL list:27 Ultralight twin on floats
 DERIVED shard 7/18  PASS
 DERIVED shard 8/18  PASS
+DERIVED shard 9/18  PASS
+DERIVED shard 10/18  FAIL
+    FAIL list:126 Baron
+DERIVED shard 11/18  PASS
+DERIVED shard 12/18  FAIL
+    FAIL list:58 PC-6 on Wiplines
+DERIVED shard 13/18  PASS
+DERIVED shard 14/18  PASS
+DERIVED shard 15/18  PASS
+DERIVED shard 16/18  PASS
+DERIVED shard 17/18  PASS
 
 === the card red DERIVED planes on master 9bc7a13a5 (by list number) ===
 DERIVED on master (master_DERIVED_planes.log)  PASS
@@ -112,10 +123,10 @@ DERIVED on master (master_DERIVED_planes.log)  PASS
 === card reds on master 9bc7a13a5 ===
 DMGCLUSTERS            card: FAIL | master: FAIL
 ENGUNITS               card: FAIL (3) | master: PASS
-ROUNDTRIP              card: FAIL (4) | master: (not run on master)
+ROUNDTRIP              card: FAIL (4) | master: FAIL (1)
 FLIGHTQ                card: FAIL (1) | master: FAIL (1)
 NODUMMY                card: FAIL | master: FAIL
 SKIS                   card: FAIL (3) | master: PASS
 FRAMECOST              card: FAIL (23) | master: (not run on master)
-DMGPAGEW               card: FAIL | master: (not run on master)
+DMGPAGEW               card: FAIL | master: PASS
 TANKTAIL               card: FAIL | master: PASS

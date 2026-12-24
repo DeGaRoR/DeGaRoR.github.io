@@ -1,0 +1,45 @@
+DONE brutus1-g5-a: card DERIVED shards 9-17 7/2/0; red on master: none
+brutus1-g5-a (a share of brutus1-g5, A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); timeout 3000 node tools/_derived_check.js --shard=i/18; P/F/NV = PASS/FAIL/NO VERDICT, from each shard's own GATE DERIVED line only; exit 124 = NO VERDICT
+
+== EACH SHARD (card), its FAIL rows word for word; master for each card red / no-verdict shard
+s09 PASS [a_card_DERIVED_s09.log]
+    card: 3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+s10 FAIL [a_card_DERIVED_s10.log]
+    card: engNacAt   -> 0.15     objects 1290/1290  DIFFER 473  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    card: engNacAt   -> 0.42     objects 1290/1290  DIFFER 491  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    card: engNacAt   -> 0.59     objects 1290/1290  DIFFER 491  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    card: FAIL list:126 Baron
+    card: 3 aeroplanes here: 2 the same in both modes, 1 differ (list:126), 0 without a verdict
+    master: PASS [a_master_DERIVED_s10.log]
+    master: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+s11 PASS [a_card_DERIVED_s11.log]
+    card: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+s12 FAIL [a_card_DERIVED_s12.log]
+    card: the stand   objects 883/883  DIFFER 19  (noise 8)  (spec noise)  layers that read every row: on [], off []
+    card: FAIL list:58 PC-6 on Wiplines
+    card: 2 aeroplanes here: 1 the same in both modes, 1 differ (list:58), 0 without a verdict
+    master: PASS [a_master_DERIVED_s12.log]
+    master: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+s13 PASS [a_card_DERIVED_s13.log]
+    card: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+s14 PASS [a_card_DERIVED_s14.log]
+    card: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+s15 PASS [a_card_DERIVED_s15.log]
+    card: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+s16 PASS [a_card_DERIVED_s16.log]
+    card: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+s17 PASS [a_card_DERIVED_s17.log]
+    card: 2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+
+== LOGS
+  a_card_DERIVED_s09.log
+  a_card_DERIVED_s10.log
+  a_card_DERIVED_s11.log
+  a_card_DERIVED_s12.log
+  a_card_DERIVED_s13.log
+  a_card_DERIVED_s14.log
+  a_card_DERIVED_s15.log
+  a_card_DERIVED_s16.log
+  a_card_DERIVED_s17.log
+  a_master_DERIVED_s10.log
+  a_master_DERIVED_s12.log

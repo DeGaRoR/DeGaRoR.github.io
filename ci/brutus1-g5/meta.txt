@@ -23,3 +23,4 @@ card L09 end 2026-12-24T03:15:11Z
 card L10 start 2026-12-24T03:15:21Z
 card L10 end 2026-12-24T03:15:35Z
 master M01: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked, built in git (not rebuilt), run_gates_long by the job file's line; 2026-12-24T06:45:49Z
+DERIVED shards 9-17 by HELPER-A (brutus1-g5-a 5d7729d70: a_* files, copied to card_DERIVED_sNN.log here); ROUNDTRIP and DMGPAGEW on master alone by HELPER-A (brutus1-g5-am 8cdfe675e: am_* files, copied to master_M02_ROUNDTRIP.log / master_M03_DMGPAGEW.log). a_master_DERIVED_s10/s12 are master's same-numbered shards, which run OTHER planes (kept for the record; the card's red planes on master are in master_DERIVED_planes.log, by list number)

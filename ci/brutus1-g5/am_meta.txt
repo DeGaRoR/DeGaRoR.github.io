@@ -1,0 +1,8 @@
+job: brutus1-g5-am (via WORKER-2). ref 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 in /workspace/wtfix; BUILT: not built here; each gate alone, one after the other, from flyDiy/: timeout 6600 node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP (gate per run); verdict from the gate's own GATE lines only; exit >= 124 or no GATE line = NO VERDICT
+clean checkout of 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 in /workspace/wtfix; status after checkout: clean
+run_gates_long.js written by node -e (untracked, never committed, deleted at finish)
+ROUNDTRIP: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked; nproc 4, loadavg 0.87 1.77 2.08 5/158 465, MemAvailable 15614556 kB; start 2026-12-24T07:54:29Z
+ROUNDTRIP: end 2026-12-24T08:13:10Z, ===== EXIT 1 2026-12-24T08:13:10Z
+DMGPAGEW: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked; nproc 4, loadavg 1.73 1.41 1.58 4/159 771, MemAvailable 15575808 kB; start 2026-12-24T08:13:19Z
+DMGPAGEW: end 2026-12-24T08:17:56Z, ===== EXIT 0 2026-12-24T08:17:56Z
+finish: run_gates_long.js (if any) deleted, build outputs restored; status: 
