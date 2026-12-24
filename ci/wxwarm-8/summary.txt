@@ -1,0 +1,29 @@
+DONE wxwarm-8: GATE FRAMECOST: FAIL (9)
+sha: aa6c2e2d2bea2213d5585083fbd121d1722de0c8, HEAD aa6c2e2d2bea2213d5585083fbd121d1722de0c8 checked
+Run as written (build, then run_gates --only=FRAMECOST --jobs=1), alone in the container. Both pages (cub, cessna) ran to the end: no exit code null, GATE line present, so no 6144 MB re-run was needed.
+
+GATE FRAMECOST: FAIL (9)
+
+FAIL rows, word for word:
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+RED rows, word for word (table columns: baseline, now):
+    boot/garage:landing/bytes.bufferData              83912     196608  RED
+    boot/garage:landing/bytes.uniforms              1949792    2040480  RED
+    boot/garage:landing/draws.total                   12304      12940  RED
+    boot/garage:landing/gl.calls                      61478      62766  RED
+    boot/garage:landing/three.frustumTests            13681      14308  RED
+    boot/garage:landing/bytes.bufferData                  0     196608  RED
+    boot/garage:landing/bytes.uniforms              2093728    2183736  RED
+    boot/garage:landing/draws.total                   14178      14830  RED
+    boot/garage:landing/three.frustumTests            16089      16729  RED
+
+WXWARM8 DONE
