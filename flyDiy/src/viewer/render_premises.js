@@ -3931,6 +3931,11 @@ function make(THREE, scene, world, rec0, opts) {
     if (!selectedId) return;
     const f = PG.findById(rec, selectedId);
     if (!f) return;
+    // A ZONE'S SPOTS (ZONES-EDIT): a pale disc each ('zs<i>'), dragged where a car or an aeroplane stands - beside its shape's own discs
+    { const Z = f.layer === 'areas' && f.entry.props && f.entry.props.zone, S = Z && Array.isArray(Z.spots) ? Z.spots : [];
+      S.forEach((s, i) => { if (!s || !isFinite(+s.x) || !isFinite(+s.z)) return; const w = O.frame.toWorld(+s.x, +s.z), m = new THREE.Mesh(discGeo, discMatMid);
+        m.position.set(w[0], heightAt(w[0], w[1]) + LIFT + 0.05, w[1]); m.renderOrder = 9; m.userData.handle = { id: selectedId, key: 'zs' + i, zspot: true };
+        G.handles.add(m); HANDLES.push(m); }); }
     // A ROUND PAD (v1.35): its centre (moves it) and a disc on its rim (its radius) - no corners, the circle is the truth
     if ((f.layer === 'material' || f.layer === 'areas') && PG.roundOk(f.entry.round)) {
       const F = O.frame, R0 = f.entry.round;
