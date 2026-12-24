@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 340 PASS / 42 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 384 of 481 gates, 35 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 343 PASS / 42 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 387 of 481 gates, 35 of 44 batches
 
-COUNTS: PASS 340, FAIL 42, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 343, FAIL 42, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -671,6 +671,9 @@ MUDDEPOSIT             PASS       B35   GATE MUDDEPOSIT: PASS
 GFXLOOK                PASS       B35   GATE GFXLOOK: PASS
 MUDFLY                 PASS       B35   GATE MUDFLY: PASS
 SNOWFLY                PASS       B35   GATE SNOWFLY: PASS
+WHEELSIZE              PASS       B36   GATE WHEELSIZE: PASS
+ROUGHWHEEL             PASS       B36   GATE ROUGHWHEEL: PASS
+MUDLADDER              PASS       B36   GATE MUDLADDER: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'

@@ -14,3 +14,30 @@
 [run_gates] 1/16 jobs done · running ROCKMAP 84 s
 [run_gates] 1/16 jobs done · running ROCKMAP 114 s
 [run_gates] 1/16 jobs done · running ROCKMAP 144 s
+[run_gates] 1/16 jobs done · running ROCKMAP 174 s
+[run_gates] 1/16 jobs done · running ROCKMAP 204 s
+[run_gates] 1/16 jobs done · running ROCKMAP 234 s
+[run_gates] 1/16 jobs done · running ROCKMAP 264 s
+[run_gates] 1/16 jobs done · running ROCKMAP 294 s
+[run_gates] 1/16 jobs done · running ROCKMAP 324 s
+[run_gates] 1/16 jobs done · running ROCKMAP 354 s
+[run_gates] 1/16 jobs done · running ROCKMAP 384 s
+[run_gates] 2/16 jobs done · running AFB0220 27 s, ROUGHWHEEL 27 s
+[run_gates] 2/16 jobs done · running AFB0220 57 s, ROUGHWHEEL 57 s
+[run_gates] 3/16 jobs done · running AFB0220 87 s, MUDLADDER 12 s
+[run_gates] 4/16 jobs done · running AFB0220 117 s, WHEELSIZE 3 s
+=== WHEELSIZE ===
+  0.36 m tundra               70 m 9.0 s        70 m 9.1 s        74 m 10.0 s         x1.01 / x1.12         0.6 cm
+  (31 s)
+GATE WHEELSIZE: PASS
+=== ROUGHWHEEL ===
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 10110 us a frame
+  (75 s)
+GATE ROUGHWHEEL: PASS
+=== MUDLADDER ===
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (38 s, 57 checks)
+GATE MUDLADDER: PASS
+[run_gates] 5/16 jobs done · running AFB0220 147 s, MICRO 2 s
+[run_gates] 5/16 jobs done · running AFB0220 177 s, MICRO 32 s
+[run_gates] 5/16 jobs done · running AFB0220 207 s, MICRO 62 s
