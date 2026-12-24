@@ -1,0 +1,31 @@
+pl-fast-g2 at 66dca2ee7f8f5b2629be401f321b9c39cc5de785 (rev-parse 66dca2ee7f8f5b2629be401f321b9c39cc5de785); local build 93c7f4dce451, not committed, not pushed; alone on the box; command run exactly as given
+
+== EDITFASTEQ per-plane lines, word for word ==
+cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 182106, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (555 s)
+  dc3     sliders moved 38 of 38 (every 9th of 342, from 0) | rays checked 586500, sections checked 5632 | differing 0  SAME  (1131 s)
+
+ref sha: 66dca2ee7f8f5b2629be401f321b9c39cc5de785
+exit code: 1
+build id: 93c7f4dce451
+
+== GATE lines ==
+GATE EDITFAST: PASS
+GATE COMMITHYGIENE: PASS
+
+== FAIL rows (all gates) ==
+EDITFASTEQ FAIL  1800.3 s
+BATTERY: FAIL — never deliver red.
+
+== red gate EDITFASTEQ: every row verbatim ==
+cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 182106, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (555 s)
+  dc3     sliders moved 38 of 38 (every 9th of 342, from 0) | rays checked 586500, sections checked 5632 | differing 0  SAME  (1131 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+== gate time table ==
+──────── summary ────────
+EDITFAST  PASS     0.0 s
+EDITFASTEQ FAIL  1800.3 s
+COMMITHYGIENE PASS     0.8 s
+total           1801.1 s
+BATTERY: FAIL — never deliver red.
