@@ -1,0 +1,1152 @@
+===== L22 2026-12-24T04:10:48Z: cd flyDiy && timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=CLIMATE,TAKEOFF,ONEWAYLAND,TREE,EXPERIENCE,DMGFALL,DMGWRECK,DMGHULL,DMGOCCUPANT,CARDS,LIVERYSET,POSEHIDDEN,KNIFE,BENCHTIME,GEAR,PREMISES,SNOWMUDFX,NOCONES,SEAPLANE,PROJECTS,HEADING,PANEL,SOAR,SOFTGPU
+[run_gates] 0/24 jobs done · running DMGHULL 30 s
+[run_gates] 0/24 jobs done · running DMGHULL 60 s
+[run_gates] 0/24 jobs done · running DMGHULL 90 s
+[run_gates] 0/24 jobs done · running DMGHULL 120 s
+[run_gates] 0/24 jobs done · running DMGHULL 150 s
+[run_gates] 0/24 jobs done · running DMGHULL 180 s
+[run_gates] 1/24 jobs done · running SOFTGPU 23 s
+[run_gates] 1/24 jobs done · running SOFTGPU 53 s
+[run_gates] 1/24 jobs done · running SOFTGPU 83 s
+[run_gates] 1/24 jobs done · running SOFTGPU 113 s
+[run_gates] 1/24 jobs done · running SOFTGPU 143 s
+[run_gates] 1/24 jobs done · running SOFTGPU 173 s
+[run_gates] 1/24 jobs done · running SOFTGPU 203 s
+[run_gates] 1/24 jobs done · running SOFTGPU 233 s
+[run_gates] 1/24 jobs done · running SOFTGPU 263 s
+[run_gates] 1/24 jobs done · running SOFTGPU 293 s
+[run_gates] 1/24 jobs done · running SOFTGPU 323 s
+[run_gates] 2/24 jobs done · running NOCONES 13 s, SEAPLANE 13 s
+[run_gates] 2/24 jobs done · running NOCONES 43 s, SEAPLANE 43 s
+[run_gates] 2/24 jobs done · running NOCONES 73 s, SEAPLANE 73 s
+[run_gates] 2/24 jobs done · running NOCONES 103 s, SEAPLANE 103 s
+[run_gates] 2/24 jobs done · running NOCONES 133 s, SEAPLANE 133 s
+[run_gates] 3/24 jobs done · running NOCONES 163 s, TAKEOFF 22 s
+[run_gates] 3/24 jobs done · running NOCONES 193 s, TAKEOFF 52 s
+[run_gates] 3/24 jobs done · running NOCONES 223 s, TAKEOFF 82 s
+[run_gates] 3/24 jobs done · running NOCONES 253 s, TAKEOFF 112 s
+[run_gates] 3/24 jobs done · running NOCONES 283 s, TAKEOFF 142 s
+[run_gates] 3/24 jobs done · running NOCONES 313 s, TAKEOFF 172 s
+[run_gates] 3/24 jobs done · running NOCONES 343 s, TAKEOFF 202 s
+[run_gates] 3/24 jobs done · running NOCONES 373 s, TAKEOFF 232 s
+[run_gates] 3/24 jobs done · running NOCONES 403 s, TAKEOFF 262 s
+[run_gates] 3/24 jobs done · running NOCONES 433 s, TAKEOFF 292 s
+[run_gates] 3/24 jobs done · running NOCONES 463 s, TAKEOFF 322 s
+[run_gates] 4/24 jobs done · running NOCONES 493 s, POSEHIDDEN 10 s
+[run_gates] 4/24 jobs done · running NOCONES 523 s, POSEHIDDEN 40 s
+[run_gates] 4/24 jobs done · running NOCONES 553 s, POSEHIDDEN 70 s
+[run_gates] 4/24 jobs done · running NOCONES 583 s, POSEHIDDEN 100 s
+[run_gates] 4/24 jobs done · running NOCONES 613 s, POSEHIDDEN 130 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 160 s, SOAR 8 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 190 s, SOAR 38 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 220 s, SOAR 68 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 250 s, SOAR 98 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 280 s, SOAR 128 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 310 s, SOAR 158 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 340 s, SOAR 188 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 370 s, SOAR 218 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 400 s, SOAR 248 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 430 s, SOAR 278 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 460 s, SOAR 308 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 490 s, SOAR 338 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 520 s, SOAR 368 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 550 s, SOAR 398 s
+[run_gates] 5/24 jobs done · running POSEHIDDEN 580 s, SOAR 428 s
+[run_gates] 6/24 jobs done · running POSEHIDDEN 610 s, BENCHTIME 13 s
+[run_gates] 7/24 jobs done · running POSEHIDDEN 640 s, ONEWAYLAND 2 s
+[run_gates] 9/24 jobs done · running ONEWAYLAND 32 s, LIVERYSET 3 s
+[run_gates] 9/24 jobs done · running ONEWAYLAND 62 s, LIVERYSET 33 s
+[run_gates] 16/24 jobs done · running CLIMATE 12 s, KNIFE 7 s
+=== CLIMATE ===
+1. the zero path
+  ok   no spec: the two calls return the SAME array of exact zeros
+  ok   mode is zero
+  ok   sample() is zero too, and its own array
+  ok   clearing the spec restores the shared zero
+2. the legacy field against the G72 copy
+  ok   a uniform column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a gusty column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a rough sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   10 kt from 270 blows +x at 5.144 m/s (-9.5e-16 across)
+  ok   from north (000) blows toward +z (south), the x component an exact 0
+  ok   setWind alone leaves the day untouched
+  ok   setDay({ wind }) round-trips the declared form through day.spec()
+  ok   and the climate resolved it
+  ok   setDay({ wind: null }) clears both
+  ok   the sea follows the wind: 32 trains, A 0.090 L 10.0
+  ok   the trains' golden 63eccad3
+3. determinism
+  ok   a spec with aloftK/veerDeg/terrain is rich
+  ok   4096 rich samples identical across two worlds (hash 5a105d9d)
+  ok   the relief rasters agree (07dcd716)
+4. the relief raster
+  ok   121 x 121 cells of 200 m over the bounds, built in 78 ms
+  ok   the raster built in 78 ms (52 quiet; the bound is the pool's, not the code's)
+  ok   the height channel is terrainH at every sampled centre (151 of 151)
+  ok   the smoothed slope peaks at 0.287 (a real relief, no spike)
+  ok   prominence in [-1, 1], heat in [0, 1] everywhere
+  ok   at sea (-9300,-11900) the coast distance is -400 m
+  ok   inland (2100,-11500) it is +5000 m
+  ok   water does not heat; land does
+  ok   the coast gradient points inland
+5. the ridge
+  ok   the steepest windward face (slope 0.247) lifts 5.96 m/s at 50 m agl in a 12.0 m/s wind
+  ok   the steepest lee face (slope -0.237) sinks -3.61 m/s
+  ok   the lift decays with height: 0.52 at 400 m
+  ok   and never more than the wind times the slope (5.96 <= 11.66; the true slope here 0.78)
+  ok   gust 0: the lee spreads 0.60 m/s over 30 s (the rotor), the windward face 0.00
+  ok   terrain 0: no vertical component
+6. the crest and the valley
+  ok   the crest (prominence 1.00, 42 m above its surroundings) speeds the wind up x1.17
+  ok   the valley floor (prominence -1.00, 40 m below) shelters it to x0.93
+7. the linearised sampler
+  ok   above 20 m agl the linearised HORIZONTAL wind is within 0.1163 m/s (0.87 %) of the full field over 803 pairs of the solver's footprint
+  ok   the VERTICAL within 0.725 m/s (the local band's slope, one per aeroplane, against the point's own)
+       (0.638 m/s at the 30 m radius; within 7 m of the ground the ground's own curvature costs up to 0.762 m/s)
+  ok   200 instants x 25 calls: 200 re-centres, 800 full, 4800 linear (ratio 6.0)
+  ok   a far call at the same instant is a full sample, not a re-centre
+       full sample 2.42 us
+  ok   a full sample is 2.42 us here (2.3 quiet; this bound only catches an order-of-magnitude regression)
+8. the thermals
+  ok   a summer afternoon convects: z_i 1800 m, the lid under a 1928 m base
+  ok   the beam is 525 W/m2 after the albedo and the cloud
+  ok   w* is 2.09 m/s over grass, 2.50 over rock, and exactly 0 over water
+  ok   6 live columns within 8 km, spaced 2700 m (1.5 z_i, Lenschow)
+  ok   the best of them peaks at 3.05 m/s in a 128 m core
+  ok   up the core: 2.5 / 3.8 / 3.7 / 3.0 / 2.0 / 0.6 / -0.0 m/s at 50 / 300 / 600 / 900 / 1200 / 1500 / 1790 m
+  ok   above the lid and under the ground there is nothing at all
+  ok   across it: 3.71 in the core, -0.79 in the sink ring, 0.00 outside (a 30 s mean: the layer is rough there, but the column is done)
+  ok   what the core lifts, the ring brings back: the net flux is 0.66 % of the gross
+  ok   at two in the morning there is no convection at all, and the field is an exact zero
+  ok   and the same hour is the same air again
+  ok   and the whole field walks downwind at 10.4 m/s of the boundary layer's wind
+  ok   all 14 columns stand on ground that heats (1 of them within a raster cell of open water, which is the 200 m raster's own edge)
+9. the breeze
+  ok   1.7 km inland at three in the afternoon the breeze blows ONSHORE at 2.68 m/s
+  ok   and the air it pushes inland has to rise: 0.037 m/s (broad, as a smeared front is - see the note in 09_climate.js)
+  ok   at two in the morning it has reversed and runs seaward (-0.79 m/s)
+  ok   an overcast afternoon kills it: 0.64 against 2.68 m/s in the clear
+  ok   it is 700 m deep: 0.00 m/s at 900 m against 1.79 at 100
+12. the sea
+  ok   the legacy sea is the sea it always was (63eccad3)
+  ok   thirty-two trains, eight of them felt - the swell band the hull rides
+  ok   setSea({A,L,n:2}) still gives the old pair, felt whole
+  ok   the felt band is the same eight trains at every wind from 2 to 25 m/s (111111110000...)
+  ok   with seaTau 0 a wind change steps the surface 0.277 m at once - which is what it has always done
+  ok   with seaTau 900 it steps 0.0e+0 m - the wind moved, the sea has not yet
+  ok   and builds to A 0.261 / L 23.3 over 1800 s of the day's clock
+  ok   within 120 m of the hull it never moves more than 0.0151 m in a second of it (the phase is anchored there); out at the probes 4-8 km away, 0.53 m - the slide, where the LOD has already eaten the ridges
+  ok   and the felt band came through the whole build unchanged
+16. two media, not one
+  ok   haze() hands over a COLUMN and a LAYER, and no bare rho0 to mistake for either
+  ok   the column is Koschmieder on the day's own visibility (35.6 km -> 1.10e-4 /m)
+  ok   the layer is the DAY's own density, read and not recomputed
+  ok   and it is a different medium: the layer is 10.9x denser than the column at rh 91 % (burn 80 % taken out first)
+  ok   at the surface the extinctions ADD: 11.2 km on the deck against 36 in the column
+  ok   so the deck is never rosier than the column - the fog morning cannot report 37 km any more
+  ok   a dry day has no layer at all (rho0 exactly 0)
+  ok   and then the deck IS the column, to the metre
+  ok   and a front still thickens the column
+13. one field, not two
+  ok   the climate reads the weather map the SKY is drawn from, by the day’s own seed
+  ok   38 % of 34 columns stand under cloud, where cloud covers 19 % of the ground that could hold one - twice over, because they are the same field
+  ok   and a covered sky weakens them (w* 2.09 -> 1.67 m/s)
+10. the column
+  ok   a cfg naming no shape runs the G72 closed form: sigma(0) is exactly 1 and the tables are the same numbers
+  ok   and says so: layered false
+  ok   the hot-and-high day is unlayered and reads DA 1133 m at the 420 m bench
+  ok   a mixed day is layered
+  ok   it starts at the declared temperature and QNH
+  ok   T and p are continuous across every layer edge (1.0e-8 K, 2.4e-10 rel)
+  ok   and hydrostatic to 2.6e-7 relative inside every layer
+  ok   the mixed layer lapses at the dry adiabatic (9.80 K/km)
+  ok   the inversion is an inversion: 8.28 C at 1400 m, 10.78 at 1550
+  ok   and the free atmosphere above it is the standard lapse again
+  ok   the derived condensation level IS the day's 125 m per degree rule under a mixed layer (worst 2.3e-11 m over five pairs)
+  ok   rh reaches exactly 1 at the base (2735 m) and is 41 % at the surface
+  ok   above it the air is saturated through the deck and dries out over 500 m
+  ok   a capped dry day has no base a thermal can reach (none)
+  ok   and with no dew point declared there is no water at all
+  ok   world.climate.profile(500) reads T 17.1 C, rho 1.147, rh 52 %
+  ok   the thermals' ceiling is the LOWER of the lid and the base (1600 m: the lid, under a 1855 m base)
+  ok   and the base when the lid is above it
+  ok   moving the humidity leaves world.atmos the SAME OBJECT
+  ok   while the water follows it live
+11. the front
+  ok   before it, nothing: I 0
+  ok   the wind rises ahead of it (7.1 -> 13.5 m/s at I 0.74)
+  ok   it veers through the passage (-0 -> 20 deg)
+  ok   the temperature drops 6.0 C and the pressure 9.0 hPa
+  ok   the sky closes to 0.95 cb and the visibility falls 60 -> 26 km
+  ok   and it clears: the day it leaves behind is the day it found
+  ok   and it arrives smoothly: never more than 0.14 m/s of change in a minute of the clock
+  ok   the wind's direction never moves more than 1.2 deg in a minute (the worst at 72 min) - no snap as it clears
+  ok   the temperature never moves more than 0.89 K in a minute (at 60 min) - a ramp at the passage, not a step
+  ok   and the front is half through its drop at its declared instant (3.00 K of 6)
+  ok   the clouds the renderer draws at the passage are the front's (0.95 cb)
+  ok   and the declared sky once it has cleared
+  ok   the diurnal swing: 9.3 C at 05:00, 20.9 at 15:00, 9.7 at 02:00
+  ok   and diurnalC 0 - the default - is exactly the declared temperature
+  ok   the air is its key's, a daily swing: 40 of 40 starts the same to the bit over 10 keys
+  ok   the air is its key's, a swing on a humidity: 40 of 40 starts the same to the bit over 15 keys
+  ok   the air is its key's, a front: 40 of 40 starts the same to the bit over 40 keys
+15. the two clocks
+  ok   the sim clock moves the gusts
+  ok   and moves neither the front nor the day (rate 0, and the solver never advances it)
+  ok   world.dayTick(600) walks the day and the front with it (I 0.74 -> 0.87)
+  ok   and the wind it has made is the wind the solver reads
+  ok   a day ticked to an instant and a day set to it are the same air, bit for bit
+14. the sources
+  ok   09_climate.js has no Date, no THREE, no DOM
+  ok   build.js MANIFEST.core carries 09_climate.js
+  ok   90_node_exports.js exports CLIMATE
+  ok   20_world.js has no wind() of its own: the climate makes it
+  ok   the G72 field lives in 09_climate.js verbatim
+  ok   the water is atmosWater(), outside makeAtmos: humidity cannot rebuild the density
+  ok   and the day's AIR_KEYS carry the column's shape but not the humidity
+  ok   07_day.js still has no Date, no THREE, no DOM
+  ok   the mist's density law is derived in 07_day.js, beside the visibility it is not
+  ok   and atmo.js carries no copy of it - it reads day.mistRho0
+  ok   the renderer reads the day for the density and owns only the SHAPE
+  ok   the link publishes what the RENDERER measured, so the panel can prefer it over the weather's own
+  ok   app.js has no windBase: every reader is on the climate now
+  ok   the #selCond handler is still the one keeper, and what it applies is a WEATHER panel preset
+  ok   and the panel's live rows tick on its own section (G760: the section built, not the flyout's name)
+  ok   build.js MANIFEST carries weather_ui.js
+  ok   the panel writes through the day, never through setWeather
+  ok   the WEATHER panel can set terrain - a declared term with no control is unreachable
+  ok   the WEATHER panel can set thermals - a declared term with no control is unreachable
+  ok   the WEATHER panel can set breeze - a declared term with no control is unreachable
+  ok   the WEATHER panel can set gust - a declared term with no control is unreachable
+  ok   day_clock.js parses ?wind= and ?storm=
+  ok   and saves the weather with the day
+  ok   and its tick is the world's, so a front reaches the wind
+  ok   the shed mounts the same panel (one panel, two rails)
+  ok   and the F8 panel has a climate fold
+  ok   the machine sheet carries the whole polar (sinkAt), not just two points of it
+  ok   and the pilot publishes it, as its own header has said since P0.4
+  ok   the HUD has a netto variometer, off until the instruments row asks for it
+  ok   the DAY owns the sky’s seed, so the clouds and the thermals are one field
+  ok   and the climate reads that same map to place its columns
+  ok   climate_link.js is the one place the picture asks the climate
+  ok   and the build carries it
+  ok   render_world runs it once a frame, and aims every sock in its OWN wind
+  ok   one sag law, two callers (the boot vector and the field)
+  ok   the impostor cards lean
+  ok   the leaves and the cover lean on one shared uniform
+  ok   and each is spliced ONCE however many hooks reach the material (G508: two uWind declarations stopped the bark compiling)
+  ok   and the sway bends the POSITION only - a cover tuft still shades with the ground's normal (G484)
+  ok   the clouds' drift is the link's integral, not wind x seconds
+  ok   and the graphics tier can switch the sway off without a recompile
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 16.4 s CPU, 16.2 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== ONEWAYLAND ===
+4680 of 4680 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) is below the full game's minimum - first visit, card seen, either choice made (it greys the menu's Story and Sandbox); no offer card any more (LAB-MENU)  (Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, false/false/false/false)
+  ok   1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not  (, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it  (phone, none, )
+  ok   1d a rig, localhost and ?gfx= see no screen; no decision carries an offer  (none, none, none, welcome, welcome)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab's address, ?mode=, a rig)
+  ok   4c the menu's Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back
+  ok   5a the Lab's address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate  (none, phone, gate, garage, garage)
+  ok   5b profile.js on the Lab's address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game's menu)  (, phone, https://degaror.github.io/flyDiy/)
+  ok   5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab's name (profile.js EXP) as its title
+  ok   5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab's FLYDIY_LAB
+GATE EXPERIENCE: PASS
+[run_gates] 20/24 jobs done · running PREMISES 24 s
+[run_gates] 20/24 jobs done · running PREMISES 54 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 0 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 30 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 60 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 91 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 121 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 151 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 181 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 211 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 241 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 271 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 301 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 331 s
+[run_gates] 21/24 jobs done · running DMGOCCUPANT 361 s
+[run_gates] 22/24 jobs done · running DMGFALL 15 s
+[run_gates] 22/24 jobs done · running DMGFALL 45 s
+[run_gates] 22/24 jobs done · running DMGFALL 75 s
+[run_gates] 22/24 jobs done · running DMGFALL 105 s
+[run_gates] 22/24 jobs done · running DMGFALL 135 s
+[run_gates] 22/24 jobs done · running DMGFALL 165 s
+=== DMGFALL ===
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+1. THE FREEZE
+  ---- cub fly0: over 2.30 s "a fus member broke", pieces still 7.35 s, freeze 10.37 s, 3 pieces
+       core  n=79 376.2 kg h -0.00..1.64 m, ties 0 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.32 m, ties 2 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.28 m, ties 2 lift 0.00 W
+  PASS cub fly0: the watch froze it (at 10.37 s), finite
+  PASS cub fly0: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub fly25: over 4.43 s "a wing member broke", pieces still 9.58 s, freeze 12.60 s, 2 pieces
+       core  n=92 448.9 kg h -0.01..1.75 m, ties 2 lift 0.00 W
+       piece n=4 20.6 kg h -0.00..0.16 m, ties 2 lift 0.00 W
+  PASS cub fly25: the watch froze it (at 12.60 s), finite
+  PASS cub fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- cub drop6: over 4.58 s "a gear member broke", pieces still 11.22 s, freeze 14.23 s, 1 pieces
+       core  n=94 457.6 kg h -0.01..2.05 m, ties 0 lift 0.00 W
+  PASS cub drop6: the watch froze it (at 14.23 s), finite
+  PASS cub drop6: no piece off the core in the air at the freeze (0 of 0)
+  ---- cub air (pull nz 6.45): over 9.05 s "a fus member broke", pieces still NOT (the cap), freeze 35.42 s, 1 pieces
+       core  n=97 477.3 kg h 0.00..2.79 m, ties 0 lift 0.00 W
+  PASS cub air (pull nz 6.45): the watch froze it (at 35.42 s), finite
+  PASS cub air (pull nz 6.45): no piece off the core in the air at the freeze (0 of 0)
+  ---- jodel fly0: over 2.40 s "a fus member broke", pieces still 9.33 s, freeze 12.33 s, 4 pieces
+       core  n=59 352.6 kg h -0.00..1.09 m, ties 0 lift 0.00 W
+       piece n=20 46.8 kg h -0.11..0.41 m, ties 2 lift 0.09 W
+       piece n=20 46.8 kg h -0.06..1.02 m, ties 2 lift -0.09 W
+       piece n=13 5.6 kg h -0.06..0.10 m, ties 0 lift 0.00 W
+  PASS jodel fly0: the watch froze it (at 12.33 s), finite
+  PASS jodel fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- jodel fly25: over 4.78 s "a wing member broke", pieces still 8.55 s, freeze 11.55 s, 2 pieces
+       core  n=104 437.6 kg h -0.18..1.94 m, ties 0 lift 0.00 W
+       piece n=9 17.9 kg h -0.16..0.16 m, ties 0 lift 0.00 W
+  PASS jodel fly25: the watch froze it (at 11.55 s), finite
+  PASS jodel fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- jodel drop6: no crash (intact) - nothing to watch
+  ---- jodel air (pull nz 5.59): over 9.10 s "the airframe crushed (1.6 kJ of plastic work)", pieces still NOT (the cap), freeze 31.32 s, 1 pieces
+       core  n=115 469.7 kg h 101.00..103.97 m, ties 0 lift 0.00 W
+  PASS jodel air (pull nz 5.59): the watch froze it (at 31.32 s), finite
+  PASS jodel air (pull nz 5.59): no piece off the core in the air at the freeze (0 of 0)
+  ---- metal fly0: over 3.03 s "a gear member broke", pieces still 9.08 s, freeze 12.08 s, 4 pieces
+       core  n=63 658 kg h -0.01..1.15 m, ties 4 lift -0.06 W
+       piece n=17 8.9 kg h -0.05..0.10 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.26 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.15..0.25 m, ties 0 lift 0.00 W
+  PASS metal fly0: the watch froze it (at 12.08 s), finite
+  PASS metal fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- metal fly25: over 4.37 s "a gear member broke", pieces still 14.05 s, freeze 17.05 s, 2 pieces
+       core  n=101 976.5 kg h -0.00..2.52 m, ties 1 lift 0.00 W
+       piece n=13 55.2 kg h -0.00..0.31 m, ties 1 lift 0.00 W
+  PASS metal fly25: the watch froze it (at 17.05 s), finite
+  PASS metal fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- metal drop6: no crash (intact) - nothing to watch
+  ---- metal air (pull nz 1.26): over 9.03 s "broke up: the fuselage parted (TPB off the core)" (broke up), pieces still NOT (the cap), freeze 24.03 s, 5 pieces
+       core  n=56 1004.1 kg h -0.01..1.69 m, ties 2 lift 0.00 W
+       piece n=18 38.7 kg h -0.00..0.73 m, ties 2 lift 0.00 W
+       piece n=17 8.9 kg h -0.05..0.11 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h 0.00..0.24 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.12..0.12 m, ties 0 lift 0.00 W
+  PASS metal air (pull nz 1.26): the watch froze it (at 24.03 s), finite
+  PASS metal air (pull nz 1.26): no piece off the core in the air at the freeze (0 of 4)
+2. ONE RULE
+  PASS app.js's watch constants are the gate's (WATCH_PIECES 12, WATCH_FALL 40, WATCH_HOLD 3)
+  PASS app.js's watch waits for the solver's pieces (D.rest, D.fall)
+  PASS sim_host.js sends rest and fall to the page (the physics worker)
+  PASS the HUD's word strips a break-up's own 'broke up:'
+3. A WHOLE FLIGHT
+  PASS the Cub's circuit: no crash, DMG.rest null ({"crashed":false,"rest":null,"finite":true})
+GATE DMGFALL: PASS
+[run_gates] 23/24 jobs done · running DMGWRECK 19 s
+[run_gates] 23/24 jobs done · running DMGWRECK 49 s
+[run_gates] 23/24 jobs done · running DMGWRECK 79 s
+[run_gates] 23/24 jobs done · running DMGWRECK 109 s
+=== DMGWRECK ===
+(120 s, 5 builds; CRUSH 6 cm, E_BEND 40 kJ, E_BREAK 150 kJ, the eye clear 10 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 89 broken, 70 damage payloads
+    released: blade (strike, t 1.32 s), wheel (off, t 1.42 s), pane (crushed 16 cm, t 1.42 s), cowl (crushed 27 cm, t 1.65 s); 4 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.32 s): 893 rpm, the hub at 10.00 m/s - E 32.2 kJ (spin 8.3, impact 23.9): EVERY BLADE SNAPS (at 100 % / 65 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (c60853e1)
+    body blade (strike): at rest after 2.8 s, 6.87 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.1 s, 25.45 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 3.29 s, 11.31 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.44 s, 11.72 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, -0.0, -0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -584.5 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 1.00 / 0.65
+    DMG-DRIVE nose: crush 43.7 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 29 cm clear at rest): CRUSHED - the eye -3 cm from the crushed cabin's wall: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 77 damage payloads
+    released: pane (crushed 6 cm, t 2.62 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 2.48 s): 857 rpm, the hub at 26.13 m/s - E 170.5 kJ (spin 7.6, impact 162.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a wood prop, t 2.50 s): 857 rpm, the hub at 26.14 m/s - E 170.7 kJ (spin 7.6, impact 163.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (51a13008)
+    body pane (crushed): at rest after 3.12 s, 1.16 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -20.0 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -20.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.64 / 0.45, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 35.1 cm on ground (prop), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (28 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (fcab59a2)
+    DMG-DRIVE nose: crush 13.3 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 15 broken, 40 damage payloads
+    released: cowl (crushed 30 cm, t 0.15 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 50.06 m/s - E 598.0 kJ (spin 0.0, impact 598.0): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (85abe8b5)
+    body cowl (crushed): at rest after 3.4 s, 4.60 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -66.2 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -66.2 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.7 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 97 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Jodel:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 42 damage payloads
+    released: blade (strike, t 1.3 s), cowl (crushed 50 cm, t 1.32 s), pane (crushed 9 cm, t 1.35 s); 5 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.30 s): 819 rpm, the hub at 8.40 m/s - E 22.3 kJ (spin 5.8, impact 16.6): EVERY BLADE SNAPS (at 65 % / 100 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (6ccf0d83)
+    body blade (strike): at rest after 2.58 s, 30.01 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.53 s, 39.56 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 2.55 s, 17.98 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1661.3 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 0.65 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 20 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 1.53 s): 763 rpm, the hub at 23.95 m/s - E 139.7 kJ (spin 5.0, impact 134.7): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (56758dbc)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.06 / 0.07, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike brush
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (62080e19)
+    DMG-DRIVE nose: crush 12.6 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 39 damage payloads
+    released: cowl (crushed 28 cm, t 0.07 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 49.90 m/s - E 584.9 kJ (spin 0.0, impact 584.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (b6efa1bd)
+    body cowl (crushed): at rest after 3.91 s, 3.22 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -34.9 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -34.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+metal Cessna:
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 77 damage payloads
+    released: pane (crushed 6 cm, t 1.28 s), wheel (off, t 1.32 s), wheel (off, t 1.52 s), cowl (crushed 25 cm, t 2.97 s); 3 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 1.27 s): 814 rpm, the hub at 29.53 m/s - E 473.2 kJ (spin 6.8, impact 466.4): the blades bend aft and against the rotation (0.80 / 0.82 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (1a26b37c)
+    body pane (crushed): at rest after 3.44 s, 20.57 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 6.58 s, 55.47 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.1 s, 5.89 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 1.94 s, 2.24 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -19.7 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, -0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -19.7 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.80 / 0.82, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on trunk (core), strike stoppage
+  ok    a trunk at 30 m/s: the prop struck the GROUND first (t 1.23 s, drawn), the nose then crushed on the trunk - no second strike on a stopped prop
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): CRUSHED - the cabin at 49 % of its volume: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 85 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.23 s): 718 rpm, the hub at 25.11 m/s - E 342.4 kJ (spin 5.3, impact 337.1): the blades bend aft and against the rotation (0.39 / 0.47 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.27 s): 720 rpm, the hub at 25.37 m/s - E 349.6 kJ (spin 5.3, impact 344.3): the blades bend aft and against the rotation (0.75 / 0.77 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (24ca3167)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.39 / 0.47, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.75 / 0.77, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 8 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c4fdc9a)
+    DMG-DRIVE nose: crush 23.4 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 58 damage payloads
+    released: pane (crushed 6 cm, t 2.6 s); 6 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 0.03 s): 825 rpm, the hub at 50.40 m/s - E 1365.5 kJ (spin 7.0, impact 1358.5): the blades bend aft and against the rotation (0.86 / 0.81 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 0.05 s): 827 rpm, the hub at 49.38 m/s - E 1311.1 kJ (spin 7.0, impact 1304.1): the blades bend aft and against the rotation (0.86 / 0.73 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c997491)
+    body pane (crushed): at rest after 2.84 s, 4.02 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -275.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.86 / 0.81, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.86 / 0.73, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Cessna floats:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 94 broken, 25 damage payloads
+    released: cowl (off, t 0.18 s); 3 parts stay on
+    prop strike (engine 0, water, a alu prop, t 0.13 s): 873 rpm, the hub at 41.49 m/s - E 821.5 kJ (spin 11.2, impact 810.4): the blades bend aft and against the rotation (0.54 / 0.44 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, water, a alu prop, t 0.15 s): 878 rpm, the hub at 42.15 m/s - E 847.6 kJ (spin 11.3, impact 836.3): the blades bend aft and against the rotation (0.96 / 0.75 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (68746e83)
+    body cowl (off): SUNK (out of sight) after 4.02 s, 23.88 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1819.6 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.54 / 0.44, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.96 / 0.75, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 46.3 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 4 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (902cd70d)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+twin floatplane:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 39 damage payloads
+    released: pane (crushed 7 cm, t 0.27 s); 6 parts stay on
+    prop strike (engine 0, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.55 m/s - E 242.7 kJ (spin 6.5, impact 236.2): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+    prop strike (engine 1, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.21 m/s - E 237.6 kJ (spin 6.5, impact 231.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (db22811b)
+    body pane (crushed): SUNK (out of sight) after 0 s, 22.07 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -2028.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 1)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 1): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 94 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (85b77faa)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+the drawn prop (synthetic, 2 blades of 0.95 m read off its vertices):
+  ok    the blade count read off the vertices: 2
+  ok    the curl keeps each blade's length (0.850 / 0.850 / 0.850 / 0.850 m)
+  ok    the tips curl aft (10.3 / 14.9 cm), the blades' inner 35 % untouched
+  ok    the spinner dented on the strike's side only (3.0 cm in; 0.00 cm behind)
+  ok    a wooden prop snaps on every blade at 25-45 % of its radius (44 / 32 %)
+  ok    an aluminium prop bends, none breaks (0.32 / 0.46 rad)
+  ok    in the water a slow wooden prop stops whole, an aluminium one bends less (0.14 / 0.17 rad)
+DMG-DRIVE's grade drawn (G1861.5):
+  ok    no strike graded: nothing drawn from DRIVE
+  ok    brush: the tips scuffed (0.06 / 0.06 rad), nothing lost, the spinner whole
+  ok    bent: curled back by the bite (biteR 0.06 -> k 0.18, 0.14 -> k 0.91)
+  ok    stoppage: a wooden prop stops whole below the separation tip speed, its tips splinter above it (91 / 89 %); an aluminium one fully curled; the spinner dented
+  ok    separation: ONE blade short by bladeLost (cut at 65 % of R), its piece a body
+  ok    seeded by the strike: the same grade at the same moment, the same picture
+  ok    under the physics worker the page's sim mirrors the breaks (dmgState) and DMG-DRIVE's grade (drv), saved and restored at detach; the prop reads the mirror first
+  ok    under the physics worker the wreck reads the worker's node velocities (vView) and engines (engView): released parts fly off, a seized prop stops
+  ok    a trunk at 30 m/s strikes a prop ON THE TRUNK and it is drawn on at least one build (cub, jodel)
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  158/158 checks
+GATE DMGWRECK: PASS
+=== DMGHULL ===
+LAW (the rigid bench: each build's own float at the hump and on the step of its calm take-off)
+   twin on floats hump: V 7.0 m/s, step keel 0.244 m deep, trim 6.4 deg; at 3 deg of slip the side force 241.6 N (the base's panels 115.6 N), centre -0.692 m from the step; slender body on the step keel 243.0 N
+   twin on floats step: V 12.0 m/s, step keel 0.127 m deep, trim 2.4 deg; at 3 deg of slip the side force 190.8 N (the base's panels 166.1 N), centre -0.852 m from the step; slender body on the step keel 191.0 N
+PASS twin on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats hump: F(2U) / 2F(U) = 0.9992 at the same slip velocity (1 +- 1 %)
+PASS twin on floats hump: the side term is U w x 92.8 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.63 % over 17 slip angles; by count of wet stations 9 group(s) [10 stations: 2 (5-10 deg, x92.8); 11 stations: 2 (15-20 deg, x93.0); 12 stations: 2 (25-30 deg, x93.4); 13 stations: 1 (35-35 deg, x94.8); 14 stations: 1 (40-40 deg, x96.0); 15 stations: 1 (45-45 deg, x98.0); 16 stations: 1 (50-50 deg, x101.1); 17 stations: 1 (55-55 deg, x105.9); 20 stations: 6 (60-85 deg, x92.7)], m(TE) moving 0.55 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats hump: the side term peaks at 50 deg of slip - the afterbody re-wets from 15 deg (10 -> 11 keel stations wet as U falls to 6.8 m/s), m(TE) up to x1.141; no departure from U w without it
+PASS twin on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 14785.73 N
+PASS twin on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS twin on floats step: 190.8 N against the slender body's (pi/2) rho T^2 U v = 191.0 N on T = 0.127 m (2 %)
+PASS twin on floats step: the side term is U w x 25.5 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.09 % over 17 slip angles; by count of wet stations 3 group(s) [7 stations: 15 (5-75 deg, x25.5); 10 stations: 1 (80-80 deg, x25.5); 12 stations: 1 (85-85 deg, x25.5)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS twin on floats step: at 90 deg the side term is 0 N and the cross-flow carries 4468.68 N
+PASS twin on floats step: the side force's centre -0.852 m from the step (ahead of it, on the forebody: -2.55..0)
+   Cessna on floats hump: V 10.7 m/s, step keel 0.335 m deep, trim 4.4 deg; at 3 deg of slip the side force 1049.3 N (the base's panels 524.2 N), centre -1.385 m from the step; slender body on the step keel 1052.4 N
+   Cessna on floats step: V 18.1 m/s, step keel 0.201 m deep, trim 4.9 deg; at 3 deg of slip the side force 1080.3 N (the base's panels 626.8 N), centre -0.796 m from the step; slender body on the step keel 1084.2 N
+PASS Cessna on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats hump: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats hump: the side term is U w x 175.7 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.29 % over 17 slip angles; by count of wet stations 4 group(s) [9 stations: 11 (5-55 deg, x175.7); 15 stations: 1 (60-60 deg, x175.7); 16 stations: 1 (65-65 deg, x178.3); 22 stations: 4 (70-85 deg, x175.7)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats hump: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 62919.02 N
+PASS Cessna on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats step: 1080.3 N against the slender body's (pi/2) rho T^2 U v = 1084.2 N on T = 0.201 m (2 %)
+PASS Cessna on floats step: the side term is U w x 62.9 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.36 % over 17 slip angles; by count of wet stations 3 group(s) [7 stations: 15 (5-75 deg, x62.9); 10 stations: 1 (80-80 deg, x63.1); 19 stations: 1 (85-85 deg, x81.9)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats step: at 90 deg the side term is 0 N and the cross-flow carries 28529.57 N
+PASS Cessna on floats step: the side force's centre -0.796 m from the step (ahead of it, on the forebody: -3.68..0)
+
+SWEEP (GATE SEAPLANE's crosswind take-off, THE PILOT, the SEA lane; swing from the roll's own heading)
+   twin on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |    8.9 |    0.9 |    0.5 |    0.0 | 0 | ok
+      0.5 |   10.0 |    1.4 |    0.6 |    0.0 | 1 | ok
+      1.0 |    9.2 |    2.7 |    0.9 |    0.0 | 0 | ok
+      1.5 |    9.1 |    5.6 |    1.5 |   -3.7 | 1 | ok
+      2.0 |    9.0 |    5.0 |    2.1 |   -2.5 | 0 | ok
+      2.5 |    9.9 |    5.6 |    2.9 |   -1.8 | 1 | ok
+      3.0 |   10.2 |    8.0 |    0.4 |   -0.6 | 1 | ok
+      3.5 |    9.8 |    2.7 |    0.4 |   -0.2 | 0 | ok
+      4.0 |   10.0 |    9.8 |    0.7 |   -1.2 | 1 | ok
+      4.5 |    9.5 |    8.9 |    0.6 |   -0.8 | 1 | ok
+      5.0 |   10.0 |   13.7 |    0.7 |   -3.1 | 1 | ok
+PASS twin on floats: 0-1.5 m/s across clean (the base's clean band)
+   Cessna on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |   23.3 |    4.9 |    1.3 |   -0.5 | 0 | ok
+      0.5 |   23.2 |    4.5 |    1.2 |   -0.5 | 0 | ok
+      1.0 |   23.1 |    4.1 |    1.1 |   -0.5 | 0 | ok
+      1.5 |   22.2 |    3.3 |    1.1 |   -0.5 | 0 | ok
+      2.0 |   22.7 |    2.8 |    1.1 |   -0.5 | 0 | ok
+      2.5 |   21.6 |    2.5 |    1.0 |   -0.5 | 4 | ok
+      3.0 |   21.2 |    2.2 |    1.2 |   -2.4 | 4 | ok
+      3.5 |   21.8 |    2.4 |    1.0 |   -0.5 | 1 | ok
+      4.0 |   22.1 |    1.9 |    1.0 |   -0.5 | 0 | ok
+      4.5 |   21.9 |    1.8 |    1.0 |   -0.5 | 0 | ok
+      5.0 |   22.3 |    1.0 |    0.7 |   -0.5 | 0 | ok
+PASS Cessna on floats: no yaw water loop at any crosswind 0-5 m/s
+PASS Cessna on floats: every take-off off the water, swing and lane under 30 (worst 4.9 deg, 1.3 m)
+
+KICK (0.3 rad/s of yaw rate on the water, kicked minus unkicked, controls frozen, rudder neutral)
+   twin on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.141 / 0.076 / 0.009 rad/s (t1/2 0.92 s); after 0.232 / 0.193 / 0.117 rad/s (t1/2 3.77 s); now 0.221 / 0.178 / 0.102 rad/s (t1/2 2.98 s)
+PASS twin on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.1017 against 0.1171 rad/s at 6 s
+   twin on floats hump (V 7.0 m/s): after 1 / 2 s - before 0.174 / 0.182 rad/s (t1/2 >2 s); after 0.237 / 0.289 rad/s (t1/2 >2 s); now 0.271 / 0.408 rad/s (t1/2 >2 s)
+OWED twin on floats hump: 0.271 rad/s left after 1 s against 0.237 without the side force (LESS stable: the centre ahead of the CG)
+   twin on floats step (V 12.0 m/s): after 1 / 2 s - before 0.255 / 0.231 rad/s (t1/2 >2 s); after 0.288 / 0.226 rad/s (t1/2 >2 s); now 0.374 / 0.434 rad/s (t1/2 >2 s)
+OWED twin on floats step: 0.374 rad/s left after 1 s against 0.288 without the side force (LESS stable: the centre ahead of the CG)
+   Cessna on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.084 / 0.039 / 0.003 rad/s (t1/2 0.43 s); after 0.127 / 0.084 / 0.036 rad/s (t1/2 0.72 s); now 0.120 / 0.079 / 0.033 rad/s (t1/2 0.65 s)
+PASS Cessna on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.0331 against 0.0363 rad/s at 6 s
+   Cessna on floats hump (V 10.7 m/s): after 1 / 2 s - before 0.020 / -0.123 rad/s (t1/2 0.30 s); after 0.054 / -0.174 rad/s (t1/2 0.52 s); now 0.019 / -0.170 rad/s (t1/2 0.38 s)
+NOTE Cessna on floats hump: 0.019 rad/s left after 1 s against 0.054 without the side force (damped)
+   Cessna on floats step (V 18.1 m/s): after 1 / 2 s - before 0.051 / -0.138 rad/s (t1/2 0.50 s); after 0.012 / -0.056 rad/s (t1/2 0.65 s); now 0.055 / -0.082 rad/s (t1/2 0.88 s)
+OWED Cessna on floats step: 0.055 rad/s left after 1 s against 0.012 without the side force (LESS stable: the centre ahead of the CG)
+
+(42 runs in 187 s on 4 processes)
+GATE DMGHULL: PASS
+=== DMGOCCUPANT ===
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+== the source
+  the card's code (showArrival, occLines, drawArrNotes): 131 string literals, no injury word
+== the criteria's numerics
+  the DRI of a 10 g step: 14.856 (closed form 14.857)
+  a 30 g, 0.1 s uniform pulse: Eiband voluntary 1.200 at 0.1 s, moderate 0.667 at 0.1 s (want 1.200 / 0.667 at 0.1 s)
+  FAR 23.562's pulse just under the test (25.2 g, 12.4 m/s): past false, Heavy injuries (by restraint); 15 % over the peak and 10 % over the dV: past true, Heavy injuries
+== Cub (cub)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 35.5 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.8 y 0.0 z 1.4 g, dV x 3.1 z 0.3 m/s | restraint 3.1/18.0 g | space 1.00, cell x1.00 | by -
+  noseover      Pilot: Unharmed   [crashed: a gear member broke; contact 2.9 g; 24 broken; 17.0 s]
+      Pilot        DRI 3.2 | Eiband x 0.14/0.09, y 0.11/0.07 (voluntary/moderate) | peak x 8.8 y 3.7 z 5.5 g, dV x 4.4 z 1.9 m/s | restraint 3.5/18.0 g | space 0.99, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.2 | Eiband x 0.14/0.09, y 0.11/0.07 (voluntary/moderate) | peak x 8.8 y 3.7 z 5.5 g, dV x 4.4 z 1.9 m/s | restraint 3.5/18.0 g | space 0.99, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 2.1 g; 0 broken; 10.6 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.5 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 3.3 g, dV x 0.3 z 1.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  hard          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 9.7 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 5.8 | Eiband x 0.03/0.02, y 0.00/0.00 (voluntary/moderate) | peak x 1.4 y 0.1 z 4.7 g, dV x 0.6 z 4.4 m/s | restraint 0.7/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 22.6 g; 103 broken; 6.9 s]
+      Pilot        DRI 28.3 | Eiband x 0.54/0.36, y 0.22/0.13 (voluntary/moderate) | peak x 169.8 y 9.8 z 115.5 g, dV x 21.1 z 10.2 m/s PAST 23.562 | restraint 9.2/18.0 g | space 0.00, cell x3.84 | by space
+  trunk25       Pilot: Heavy injuries   [crashed: a wing member broke; contact 16.1 g; 54 broken; 6.3 s]
+      Pilot        DRI 8.1 | Eiband x 0.56/0.36, y 0.66/0.41 (voluntary/moderate) | peak x 24.0 y 16.3 z 14.3 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 4f9f4a25 / 4f9f4a25 / 4f9f4a25, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 368.9 m up
+== Jodel (jodel)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.8 g; 0 broken; 68.5 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 2.3 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.2 y 0.1 z 1.8 g, dV x 3.1 z 0.4 m/s | restraint 3.0/18.0 g | space 1.00, cell x1.01 | by -
+  noseover      Pilot: Unharmed   [crashed: a gear member broke; contact 7.4 g; 17 broken; 25.8 s]
+      Pilot        DRI 10.8 | Eiband x 0.29/0.19, y 0.12/0.07 (voluntary/moderate) | peak x 18.8 y 5.0 z 21.5 g, dV x 5.5 z 3.7 m/s | restraint 7.2/18.0 g | space 0.99, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.8 | Eiband x 0.29/0.19, y 0.12/0.07 (voluntary/moderate) | peak x 18.8 y 5.0 z 21.5 g, dV x 5.5 z 3.7 m/s | restraint 7.2/18.0 g | space 0.99, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 3.3 g; 0 broken; 11.9 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.3 z 5.5 g, dV x 0.4 z 2.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  hard          Pilot: Unharmed   [no crash; contact 4.7 g; 0 broken; 12.5 s]
+      Pilot        DRI 10.4 | Eiband x 0.02/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.7 y 0.4 z 7.6 g, dV x 0.5 z 4.7 m/s | restraint 0.6/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.4 | Eiband x 0.02/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.7 y 0.4 z 7.6 g, dV x 0.5 z 4.7 m/s | restraint 0.6/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 33.0 g; 131 broken; 7.5 s]
+      Pilot        DRI 21.5 | Eiband x 2.80/1.86, y 0.53/0.33 (voluntary/moderate) | peak x 170.7 y 43.7 z 93.5 g, dV x 34.8 z 9.1 m/s PAST 23.562 | restraint 34.4/18.0 g FAILED | space 0.97, cell x1.04 | by eibandX
+  trunk25       Pilot: Unharmed   [crashed: a wing member broke; contact 4.7 g; 59 broken; 13.0 s]
+      Pilot        DRI 8.8 | Eiband x 0.18/0.12, y 0.23/0.14 (voluntary/moderate) | peak x 12.1 y 7.0 z 8.0 g, dV x 4.4 z 4.5 m/s | restraint 2.8/18.0 g | space 0.98, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 8.8 | Eiband x 0.18/0.12, y 0.23/0.14 (voluntary/moderate) | peak x 12.1 y 7.0 z 8.0 g, dV x 4.4 z 4.5 m/s | restraint 2.8/18.0 g | space 0.98, cell x1.01 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: dbbedb41 / dbbedb41 / dbbedb41, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 236.6 m up
+== metal Cessna (metal)
+  taxi          no record - every seat Unharmed   [no crash; contact 1.9 g; 0 broken; 72.6 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.05/0.03, y 0.00/0.00 (voluntary/moderate) | peak x 1.8 y 0.0 z 1.3 g, dV x 2.8 z 0.2 m/s | restraint 1.8/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 1.5 | Eiband x 0.05/0.03, y 0.00/0.00 (voluntary/moderate) | peak x 1.8 y 0.0 z 1.3 g, dV x 2.8 z 0.2 m/s | restraint 1.8/18.0 g | space 1.00, cell x1.00 | by -
+  noseover      Pilot: Unharmed, Co-pilot: Unharmed   [crashed: a gear member broke; contact 4.1 g; 15 broken; 22.7 s]
+      Pilot        DRI 3.7 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.1 y 2.3 z 3.1 g, dV x 4.5 z 2.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+      Co-pilot     DRI 3.6 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.4 z 3.1 g, dV x 4.3 z 2.2 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.7 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.1 y 2.3 z 3.1 g, dV x 4.5 z 2.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 3.6 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.4 z 3.1 g, dV x 4.3 z 2.2 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 4.0 g; 0 broken; 16.3 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 0.5 y 0.3 z 5.6 g, dV x 0.5 z 2.8 m/s | restraint 0.3/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 5.6 g, dV x 0.5 z 2.8 m/s | restraint 0.3/18.0 g | space 1.00, cell x1.00 | by -
+  hard          Pilot: Unharmed, Co-pilot: Unharmed   [no crash; contact 5.6 g; 0 broken; 13.7 s]
+      Pilot        DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.01 (voluntary/moderate) | peak x 1.0 y 0.4 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      Co-pilot     DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 1.0 y 0.2 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.01 (voluntary/moderate) | peak x 1.0 y 0.4 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 1.0 y 0.2 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries, Co-pilot: Fatal injuries   [crashed: a gear member broke; contact 29.1 g; 116 broken; 7.9 s]
+      Pilot        DRI 41.1 | Eiband x 1.51/1.00, y 0.68/0.42 (voluntary/moderate) | peak x 360.9 y 74.3 z 194.7 g, dV x 30.4 z 14.4 m/s PAST 23.562 | restraint 5.9/18.0 g | space 0.00, cell x3.66, PARTED | by dri
+      Co-pilot     DRI 40.9 | Eiband x 1.29/0.86, y 0.36/0.22 (voluntary/moderate) | peak x 360.5 y 74.9 z 193.9 g, dV x 28.7 z 13.9 m/s PAST 23.562 | restraint 4.6/18.0 g | space 0.00, cell x3.66, PARTED | by dri
+  trunk25       Pilot: Unharmed, Co-pilot: Unharmed   [crashed: a gear member broke; contact 7.2 g; 36 broken; 14.2 s]
+      Pilot        DRI 8.0 | Eiband x 0.27/0.18, y 0.18/0.11 (voluntary/moderate) | peak x 15.1 y 4.0 z 17.3 g, dV x 7.3 z 6.8 m/s | restraint 5.1/18.0 g | space 1.00, cell x1.02 | by -
+      Co-pilot     DRI 7.8 | Eiband x 0.23/0.16, y 0.19/0.12 (voluntary/moderate) | peak x 21.7 y 5.9 z 14.3 g, dV x 6.5 z 6.8 m/s | restraint 4.2/18.0 g | space 0.99, cell x1.02 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 8.0 | Eiband x 0.27/0.18, y 0.18/0.11 (voluntary/moderate) | peak x 15.1 y 4.0 z 17.3 g, dV x 7.3 z 6.8 m/s | restraint 5.1/18.0 g | space 1.00, cell x1.02 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 7.8 | Eiband x 0.23/0.16, y 0.19/0.12 (voluntary/moderate) | peak x 21.7 y 5.9 z 14.3 g, dV x 6.5 z 6.8 m/s | restraint 4.2/18.0 g | space 0.99, cell x1.02 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 58bbb80c / 58bbb80c / 58bbb80c, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 311.0 m up
+== Cessna floats (floats)
+  far473w       no record - every seat Unharmed   [no crash; contact 3.3 g; 0 broken; 91.9 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 5.1 | Eiband x 0.11/0.07, y 0.02/0.02 (voluntary/moderate) | peak x 5.0 y 0.7 z 5.8 g, dV x 2.9 z 4.6 m/s | restraint 3.1/18.0 g | space 0.97, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 5.0 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 4.9 y 0.6 z 5.8 g, dV x 2.9 z 4.6 m/s | restraint 3.2/18.0 g | space 0.97, cell x1.01 | by -
+  float-nosein  no record - every seat Unharmed   [no crash; contact 3.4 g; 0 broken; 19.8 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 4.4 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 5.3 y 0.8 z 6.1 g, dV x 6.7 z 3.4 m/s | restraint 3.3/18.0 g | space 0.98, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 4.4 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 5.4 y 0.8 z 6.1 g, dV x 6.7 z 3.4 m/s | restraint 3.3/18.0 g | space 0.98, cell x1.01 | by -
+  nosein-water  Pilot: Fatal injuries, Co-pilot: Fatal injuries   [crashed: broke up: the fuselage parted (TPB off the core); contact 29.5 g; 80 broken; 11.6 s]
+      Pilot        DRI 34.6 | Eiband x 1.67/1.07, y 0.40/0.25 (voluntary/moderate) | peak x 121.0 y 13.6 z 50.1 g, dV x 27.1 z 14.1 m/s PAST 23.562 | restraint 58.5/18.0 g FAILED | space 0.56, cell x1.18 | by dri
+      Co-pilot     DRI 33.9 | Eiband x 1.69/1.13, y 0.81/0.51 (voluntary/moderate) | peak x 126.7 y 20.9 z 53.9 g, dV x 27.5 z 13.1 m/s PAST 23.562 | restraint 48.6/18.0 g FAILED | space 0.64, cell x1.18 | by dri
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: d4b7b0f2 / d4b7b0f2 / d4b7b0f2, the same bands and criteria
+== twin floatplane (twinFloats)
+  far473w       no record - every seat Unharmed   [no crash; contact 2.5 g; 0 broken; 66.1 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 6.1 | Eiband x 0.05/0.03, y 0.01/0.00 (voluntary/moderate) | peak x 2.2 y 0.1 z 4.8 g, dV x 2.4 z 4.2 m/s | restraint 1.6/18.0 g | space 1.00, cell x1.00 | by -
+  float-nosein  Pilot: Unharmed   [crashed: a gear member broke; contact 5.0 g; 1 broken; 16.9 s; ran on 1.60 s to the close]
+      Pilot        DRI 7.1 | Eiband x 0.11/0.08, y 0.02/0.01 (voluntary/moderate) | peak x 4.8 y 0.6 z 6.9 g, dV x 4.9 z 5.0 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.1 | Eiband x 0.11/0.08, y 0.02/0.01 (voluntary/moderate) | peak x 4.8 y 0.6 z 6.9 g, dV x 4.9 z 5.0 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+  nosein-water  Pilot: Unharmed   [crashed: broke up: the fuselage parted (TPB off the core); contact 24.3 g; 94 broken; 28.6 s]
+      Pilot        DRI 1.7 | Eiband x 0.22/0.15, y 0.14/0.09 (voluntary/moderate) | peak x 15.2 y 3.7 z 15.2 g, dV x 4.6 z 15.5 m/s | restraint 3.2/18.0 g | space 0.99, cell x1.02 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.7 | Eiband x 0.22/0.15, y 0.14/0.09 (voluntary/moderate) | peak x 15.2 y 3.7 z 15.2 g, dV x 4.6 z 15.5 m/s | restraint 3.2/18.0 g | space 0.99, cell x1.02 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 98d5ccca / 98d5ccca / 98d5ccca, the same bands and criteria
+== Cub, the rear seat filled (cubFull)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 56.2 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.8 y 0.0 z 1.4 g, dV x 3.1 z 0.3 m/s | restraint 3.1/18.0 g | space 1.00, cell x1.00 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 2.1 g; 0 broken; 12.1 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.5 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 3.3 g, dV x 0.3 z 1.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 22.6 g; 103 broken; 8.2 s]
+      Pilot        DRI 28.3 | Eiband x 0.54/0.36, y 0.22/0.13 (voluntary/moderate) | peak x 169.8 y 9.8 z 115.5 g, dV x 21.1 z 10.2 m/s PAST 23.562 | restraint 9.2/18.0 g | space 0.00, cell x3.84 | by space
+  trunk25       Pilot: Heavy injuries   [crashed: a wing member broke; contact 16.1 g; 54 broken; 8.1 s]
+      Pilot        DRI 8.1 | Eiband x 0.56/0.36, y 0.66/0.41 (voluntary/moderate) | peak x 24.0 y 16.3 z 14.3 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 4f9f4a25 / 4f9f4a25 / 4f9f4a25, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 368.9 m up
+== the page (dev.html?simw=1&damage=1, the user's Cub under the physics worker, a trunk at 30 m/s)
+  live true, the mirror's occView true; the bands reached the page at 3.32 s; the card at 12.27 s (over true); verdict "a fus member broke"; 7645 MB
+  the card's rows: [["outcome","crashed"],["certificate","Not certified - the aeroplane was damaged: the fuselage broke"],["Pilot","Fatal injuries"],["flight time","12 s"],["distance","0.0 km"],["peak strain","2028.54 %"]]
+  the scan: the card clean; the page's text clean (117785 chars)
+== the table (bands only)
+  Cub                       taxi: Unharmed | noseover: Pilot Unharmed | far473: Unharmed | hard: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Heavy injuries
+  Jodel                     taxi: Unharmed | noseover: Pilot Unharmed | far473: Unharmed | hard: Pilot Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Unharmed
+  metal Cessna              taxi: Unharmed | noseover: Pilot Unharmed / Co-pilot Unharmed | far473: Unharmed | hard: Pilot Unharmed / Co-pilot Unharmed | trunk0: Pilot Fatal injuries / Co-pilot Fatal injuries | trunk25: Pilot Unharmed / Co-pilot Unharmed
+  Cessna floats             far473w: Unharmed | float-nosein: Unharmed | nosein-water: Pilot Fatal injuries / Co-pilot Fatal injuries
+  twin floatplane           far473w: Unharmed | float-nosein: Pilot Unharmed | nosein-water: Pilot Unharmed
+  Cub, the rear seat filled taxi: Unharmed | far473: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Heavy injuries
+  (wall 376 s)
+GATE DMGOCCUPANT: PASS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== LIVERYSET ===
+ok     the donor's livery (the Carbon Cub SS) holds its kit layers and section tints, and neither the paint job nor the wear
+  ok     cub: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     cub: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     cub: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     jodel: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     jodel: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     jodel: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     metal: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     metal: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     metal: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     floats: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     floats: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     floats: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     twin: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     twin: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     twin: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     rufus: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     rufus: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     rufus: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     OPS an old save opens as one "Livery 1", unmodified, and the envelope writes nothing (latent)
+  ok     OPS an edit marks the worn livery modified
+  ok     OPS save-as adds a named livery, worn, unmodified
+  ok     OPS wearing "Livery 1" again gives back the plane's own colours
+  ok     OPS remove: never the worn one, never the last, the other goes
+  ok     OPS the round trip through the envelope is exact (1592 bytes for two liveries)
+  ok     OPS a locked registration's measured width never reads as an edit; an unlocked one does
+  ok     OPS a hand-edited list is cleaned, never a throw
+  ok     SWATCH the Cessna T-RUEX: the white body, the cheat line's red, the lower band's grey (#f4f4f0 #c8102e #8e959e; 16 patterns read)
+  ok     SWATCH every chip follows its livery: the first layer's colour moves the second chip, the next layer's the third, the body tint the first
+  ok     SWATCH no layer on: the global tone, the paint's trim and base - as before
+  ok     SWATCH livery_ui.js draws the card's chips from liverySwatch (never paint.trim / paint.base again)
+  ok     DOOR garage.js: the envelope spreads liveries / livery in only when present; the unwrap hands them back
+  selftest the swap takes the donor's paint job: red (ok)
+  selftest the swap drops the plane's wear: red (ok)
+  selftest the swap drops a section's wear: red (ok)
+  selftest a measured width reads as an edit: red (ok)
+  selftest the key sees the registration: red (ok)
+  selftest the key loses the paint job: red (ok)
+  selftest the card's chips skip the liveries: red (ok)
+  selftest the envelope always writes: red (ok)
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== POSEHIDDEN ===
+(reference: the hidden model posed every frame; the game: skipped)
+  PASS 1 the flown model stands hidden behind the cage in the garage  [hidden true / true]
+  PASS 1 the idle garage uploads no more than before (buffer bytes over 120 frames)  [2.35 MB -> 2.35 MB]
+  PASS 2 shown for a call: the reference skin within the pose thresholds (positions 1 mm, normals 0.01)  [max position diff 0.00e+0 m, normal 1.88e-3]
+  PASS 3 rolled out: the same skin on the stand, frame for frame (10 frames)  [9925de911893625b (574 arrays)]
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
+=== KNIFE ===
+ok     IDENTITY 22 aeroplanes with drawn windows sheet as recorded
+  ok     WATERTIGHT page aeroplane, two drawn windows: 4 loops, pane edges 259 = loop points 259, over-shared 0
+  ok     SHAPES the rectangle with four equal radii is the old outline verbatim (36 points)
+  ok     SHAPES 72 corner sets are convex outlines
+  ok     SHAPES top width 0 is a triangle (3 points)
+  ok     SHAPES four oversize radii clamp to the corner they sit on (17 points)
+  ok     SHAPES radius R1 ("fwd top") rounds the forward top corner on both flanks (starboard: R1 rounds the fwd top, port: R1 rounds the fwd top)
+  ok     SHAPES a five-corner window is a convex pentagon, cut watertight (5 corners, 2 loops, refused false)
+  ok     SHAPES a fifth corner in line with its edge is refused (quad: three corners in a line (no window there))
+  ok     SHAPES trapezoid cut watertight: 4 loops, pane edges 261 = loop points 261, over-shared 0
+  ok     SHAPES parallelogram cut watertight: 4 loops, pane edges 257 = loop points 257, over-shared 0
+  ok     SHAPES triangle cut watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0
+  ok     SHAPES four radii cut watertight: 4 loops, pane edges 250 = loop points 250, over-shared 0
+  ok     ROWS three rows, none refused (1,2,3)
+  ok     ROWS a window on the pax bay, the taper and the boom: 6 loops, watertight (6, over 0)
+  ok     ROWS a sixth row cuts its window too: rows 1,2,3,6, 8 loops, watertight true
+  ok     ROWS a row with only its count set takes the row's own values (1.6 0.4x0.32)
+  ok     REFUSAL a row-2 window over a row-1 window is refused, the earlier one kept (overlaps row 1 window 1)
+  ok     REFUSAL the refused window is not cut: 4 loops, watertight (4, over 0)
+  ok     REFUSAL (informative) neighbour test ran
+  ok     GLAZING 2 m2 of glass weighs 9.03 kg more than acrylic (table 7.80, the gross-sized structure on top)
+  ok     GLAZING polycarbonate weighs what acrylic does
+  ok     GLAZING a measured area replaces the cabin-box estimate (459.92 -> 464.66 kg)
+  ok     BUBBLE rounded blister watertight: 4 loops, pane edges 259 = loop points 259, over-shared 0, dome triangles 572/572/858/847, reveal walls 0
+  ok     BUBBLE rounded stands 0.068 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE rounded a row at 0 is the flat window
+  ok     BUBBLE oval blister watertight: 4 loops, pane edges 571 = loop points 571, over-shared 0, dome triangles 1298/1298/1892/1793, reveal walls 0
+  ok     BUBBLE oval stands 0.063 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE oval a row at 0 is the flat window
+  ok     BUBBLE triangle blister watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0, dome triangles 286/286/484/495, reveal walls 0
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== BENCHTIME ===
+EVERY TEST IS COMPUTED
+  ok     no watched (live) test on the bench
+  ok     the crosswind ladder is gone (its number is the design check's rudder row)
+  ok     USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines
+  ok     the only flown row is the test flight (awarded by the first arrival)
+NOTHING FREEZES THE PAGE
+  ok     a computed row waits for the sheet off the page (api.shakeReady) and shows no freeze card
+  ok     app.js shakeReady asks the sheet thread (the stand's lane, joined) unless the sheet is known
+  ok     the bench api carries shakeReady
+  ok     the wing loading is computed on the worker (loadq)
+  ok     the hydroplane runs in 60 ms slices, the page answering between
+  ok     the cursor spins (body.benchWorking) and so does the computing row
+AS FAST AS THE BENCH CHECK
+  ok     cub_2026-09-20_corrected: the bench check in 3114 ms (<= 6000)
+  ok     cub_2026-09-20_corrected: the density altitude in 94 ms (<= 1000)
+  ok     cub_2026-09-20_corrected: the wing loading, computed, in 2285 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     jodel_2026-09-20_corrected: the bench check in 3819 ms (<= 6000)
+  ok     jodel_2026-09-20_corrected: the density altitude in 85 ms (<= 1000)
+  ok     jodel_2026-09-20_corrected: the wing loading, computed, in 6246 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     cessna172r_2026-11-08: the bench check in 4880 ms (<= 6000)
+  ok     cessna172r_2026-11-08: the density altitude in 32 ms (<= 1000)
+  ok     cessna172r_2026-11-08: the wing loading, computed, in 7079 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  ok     rufus_2026-10-18_certified: the bench check in 2668 ms (<= 6000)
+  ok     rufus_2026-10-18_certified: the density altitude in 87 ms (<= 1000)
+  ok     rufus_2026-10-18_certified: the wing loading, computed, in 2579 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     pa18_floats_2026-10-23: the bench check in 4687 ms (<= 6000)
+  ok     pa18_floats_2026-10-23: the density altitude in 17 ms (<= 1000)
+  ok     pa18_floats_2026-10-23: the wing loading, computed, in 2938 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+25 checks, 0 failed
+GATE BENCHTIME: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== SNOWMUDFX ===
+(1 s)
+GATE SNOWMUDFX: PASS
+=== NOCONES ===
+ok   1 the fill's settle hook is always registered, replants only while the fill has no real trees, logs a 'tree' event
+  ok   2 the fill's walk refuses the cones in the browser (HOSTB && !SHAPE.real: nothing walked, counted)
+  ok   3 the woodland's cone side is refused in the browser (null, counted)
+  ok   4 the only `if (!treesSettled())` hook left is the woodland's, straight after its plantWoodland() (1 found)
+  ok   5 TREE_FILL.coneStat() reports real, fillSkips, woodSkips and drawn (the visible meshes on the cone materials)
+  ok   5b the settle before / inside / after the build's fill yield: the fill ends on real trees in all three ({"before":true,"inside":true,"after":true}); the old line, the control, fails inside only ({"before":true,"inside":false,"after":true})
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    INIT script before the load: (() => { const R = window.__NC_REC = { held: 0, samples: 0, worst: -1, first: null, last: null, released: null }; let t0
+  .    load http://localhost:40229/flyDiy/index.html?gfx=potato
+  .    boot gone after 86 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (info: the rig runs the battery's own headless Chrome)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"building the field 45 / 58"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"first light"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 110 s so far
+  .    fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.19]; in the chase frame true {"x":0,"y":0,"z":0.0262,"front":true,"dist":19.08}
+  ok   7 the hold took: the fill section stood with no real trees while the maps were held ({"held":1,"samples":19,"worst":0,"first":{"real":false,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0},"last":{"real":false,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0},"released":"the fill stood 3 s at 3182 ms","calls":1})
+  ok   8 while the maps were held: no cone drawn (the most at any of 19 samples: 0)
+  ok   9 the maps let go inside the build: the fill took its real trees (1 frame calls after the release), no cone drawn ({"real":true,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0})
+  info the sheets by layer (36): 0 cedar_tree.glb|Cedar_LOD0/rungs 22.82%,60.1; 1 cedar_tree.glb|Cedar_LOD0/snag 4.95%,67.3; 2 fir_tree_georgeous.glb|Fir01_LOD0/rungs 18.91%,90.6; 3 fir_tree_georgeous.glb|Fir01_LOD0/snag 4.53%,63.5; 4 larch_tree.glb|Larch_LOD0/rungs 14.98%,82.6; 5 larch_tree.glb|Larch_LOD0/snag 2.99%,104.2; 6 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/rungs 18.37%,55.7; 7 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/snag 3.65%,25.7; 8 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/rungs 15.82%,56.1; 9 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/snag 2.89%,25.1; 10 spruce_tree.glb|Spruce_LOD0/rungs 14.11%,83.7; 11 spruce_tree.glb|Spruce_LOD0/snag 2.79%,71; 12 pine_georgeous.glb|Pine01_LOD0/rungs 2.38%,74.9; 13 pine_georgeous.glb|Pine01_LOD0/snag 1.56%,86.8; 14 pine_evolveduk.glb|Tree_0/rungs 3.63%,90.2; 15 pine_evolveduk.glb|Tree_0/snag 2.38%,86.9; 16 birch|Birch1_20/rungs 17.09%,48.2; 17 birch|Birch1_20/snag 1.37%,55.5; 18 birch|Birch2_21/rungs 16.47%,47.6; 19 birch|Birch2_21/snag 1.06%,58.5; 20 birch|Birch3_26/rungs 16.03%,47.5; 21 birch|Birch3_26/snag 1.67%,20.6; 22 oak|Oak_25/rungs 22.6%,57.1; 23 oak|Oak_25/snag 6.79%,28.3; 24 ash|AshTree_1/rungs 20.4%,76.4; 25 ash|AshTree_1/snag 2.06%,73.7; 26 dead_conifer|Coniferous Dead Tree_13/rungs 2.42%,45.5; 27 dead_conifer|Coniferous Dead Tree_13/snag 2.42%,45.5; 28 dead_conifer|Coniferous Dead Tree 2_14/rungs 3.51%,50.8; 29 dead_conifer|Coniferous Dead Tree 2_14/snag 3.51%,50.8; 30 dead_deciduous|DeciduousDead1_29/rungs 6.55%,41.7; 31 dead_deciduous|DeciduousDead1_29/snag 6.55%,41.7; 32 dead_deciduous|DeciduousDead2_28/rungs 0.99%,25.3; 33 dead_deciduous|DeciduousDead2_28/snag 0.99%,25.3; 34 pine_lampi.glb|bark04_0/rungs 7.15%,87.3; 35 pine_lampi.glb|bark04_0/snag 1.03%,82.2
+  info bad sheets here: none
+  ok   10 the boot and fly(): flying, the fill on its real trees, no cone drawn ({"real":true,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0})
+  ok   11 no page exception from the load through the frames (0)
+  .    636 s
+GATE NOCONES: PASS
+=== SEAPLANE ===
+CIRCUIT (calm, the pilot, SEA -> SEA)
+   lift-off 8.9 s; touch 306.1 s at (0, 1446), water 33.5 m deep; stopped 354.7 s; max |x| on the water 0.5 m; phases: ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+PASS the circuit stays finite
+PASS off the water inside 25 s (8.9)
+PASS the touch is on the lane's deep water (33.5 m, 0 m off the centreline)
+PASS rolled out to STOPPED (354.7 s)
+PASS never more than 0.5 m off the centreline on the water (bound 30)
+
+CROSSWIND TAKE-OFF (5.0 m/s across the lane = 0.35 V_SO; FAR 23.233 asks 0.2)
+   lift-off 10.0 s (airborne = dry 2 s; 1 skip before it); the run: max |x| 0.7 m, max heading swing 13.7 deg from the roll's -0; phases: ROLL LIFTOFF CLIMB
+PASS off the water inside 25 s (10.0)
+PASS the pilot reaches CLIMB (G1882: ROLL LIFTOFF CLIMB)
+PASS 1 skip before the aeroplane is away (bound 2)
+PASS the run holds the lane: 0.7 m off (bound 30)
+PASS the heading swings 13.7 deg at most (bound 30)
+
+TAXI (5 m/s across, throttle held at idle, 60 s)
+   max |hdg| 6.8 deg, max |x| 1.1 m
+PASS the water rudder holds the heading within 6.8 deg (bound 20)
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== PROJECTS ===
+ok   1 a pack with two projects validates  ()
+  ok   1 a step naming no mission, a project naming no project: refused  (project A step safe names no mission nope; project B names no project Z)
+  ok   2 the pack in use: its 3 missions installed  (3)
+  ok   2 at the start: only project A's first step is offered  (pa.m1)
+  ok   3 step 1's missions done: its works start (1 000 charged), the step not done yet, nothing new offered  ([{"k":"works","project":"A","step":"safe","ready":172900,"cost":1000}] wallet 49000)
+  ok   3 a day and a half later: the works still running
+  ok   3 the works done (2 days): the step done, the site at state 1, step 2's mission offered  (pa.m2)
+  ok   3 the last step done: project A done, the site at state 2, the metal shop granted, B opened  ([{"k":"site","id":"HOME.2","state":2,"project":"A"},{"k":"step","project":"A","step":"roof"},{"k":"gives","what":"metal","from":"A"},{"k":"projectDone","project":"A","abilities":["metal"],"projects":["B"],"missions":[],"clients":[]}])
+  ok   3 project B (requires A): its first step offered now  (pb.m1)
+  ok   3 a tick with nothing new changes nothing
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 17 s
+GATE HEADING: PASS
+=== PANEL ===
+GATE PANEL: PASS
+=== SOAR ===
+the motorglider: mass 273 kg, Vs 15.1, Vbg 20.2 m/s, L/D 17.2, sinkBg 1.18 m/s, sinkMin 1.03
+S1. still air
+  ok   the sim stays finite
+  ok   flown sink 1.36 m/s at 20.6 m/s vs the sheet's 1.18 (within 25 %)
+S2. the ridge
+  the face at (8700, -5900) slope 0.247, ground 91 m, the crest 400 m east at 290 m
+  the band at 80 m over the face: (8700, -6050) ground 86 m, 3.98 m/s in the 8 m/s ridge day; the beat flies it at 206 m (2.93 m/s there against 1.18 of sink)
+  ok   both runs stay finite
+  ok   on the ridge the energy height goes 233 -> 259 m over 230 s (26 m, mean vs 0.06, mean updraft 1.51)
+  ok   with the terrain term off it goes 188 -> 66 m (-122 m, mean vs -0.47) and is down at 64 m, the surface under it 119 m (water), on the face's own 86
+  ok   and it is still flying the face (231 m, the ground under it 86)
+S3. the thermal
+  the column at (-5868, -5942) tops at 2071 m, peaks 4.75 m/s; 5.72 m/s where the glider is put in, against 1.03 of sink at Vms
+  circling at 41° and 15.4 m/s: a 27 m radius inside a 128 m core
+  ok   both runs stay finite
+  ok   it stays on the column: never more than 150 m off its axis (the core is 128)
+  ok   in the thermal it climbs 0.53 m/s (the air under it averaging 2.81)
+  ok   with the thermals off the same circle sinks -2.36 m/s - a banked turn's own polar
+  ok   the column is worth 2.89 m/s of climb
+  ok   and it GAINS 66 m in 200 s (899 -> 965) where the same circle without the columns loses 476
+  ok   the netto vario reads the AIR to -0.58 m/s of the field itself on the mean of 169 samples (the instantaneous spread 2.03: a turn's load factor is not on a wings-level polar)
+GATE SOAR: PASS
+=== SOFTGPU ===
+[0.5s] nav http://127.0.0.1:45801/flyDiy/index.html?day=afternoon
+[6.3s] warn flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily
+[79.3s] garage ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) tier software
+[80.6s] roll out
+[142.4s] warn audio voice: playing past the 6 MB budget
+[298.8s] stand {"kind":"rollout","anim":"timeout","ms":32726}
+[323.9s] still /tmp/softgpu_stand.jpg {"w":960,"h":540,"clearShare":0.012685185185185185,"topShare":0.07809413580246914,"colours":1212,"lowerMean":86.1,"lowerSd":16.8} {"calls":1,"triangles":2,"programs":442,"textures":477,"geometries":3111}
+[339.7s] aero {"mean":5.21,"share":0.0643}
+  SOFTGPU {"t":{"garage":74,"stand":296.7,"view":306.3,"still":320.7,"total":339.7},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","soft":{"tier":"software","gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","forced":false,"preset":"potato"},"info":{"calls":1,"triangles":2,"programs":442,"textures":477,"geometries":3111},"picture":{"w":960,"h":540,"clearShare":0.012685185185185185,"topShare":0.07809413580246914,"colours":1212,"lowerMean":86.1,"lowerSd":16.8},"aero":{"mean":5.21,"share":0.0643},"trip":{"kind":"rollout","anim":"timeout","ms":32726}}
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 74 s)
+  ok   the roll-out reached the stand (296.7 s, trip {"kind":"rollout","anim":"timeout","ms":32726})
+  ok   the still is not the clear colour (1.3 % of the pixels are)
+  ok   nor one flat colour (the most common is 7.8 %, 1212 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 16.8)
+  ok   the frame drew the world (1126 draw calls in the scene pass, 13743926 triangles)
+  ok   the aeroplane is in it: hidden, 6.43 % of the pixels change (mean 5.21)
+  ok   no page error
+  the still: /tmp/softgpu_stand.jpg (339.7 s in all)
+GATE SOFTGPU: PASS
+
+──────── summary ────────
+CLIMATE   PASS    26.6 s
+TAKEOFF   FAIL   342.3 s
+ONEWAYLAND PASS    78.4 s
+TREE      PASS     4.7 s
+EXPERIENCE PASS     0.3 s
+DMGFALL   PASS   176.0 s
+DMGWRECK  PASS   119.8 s
+DMGHULL   PASS   187.6 s
+DMGOCCUPANT PASS   375.7 s
+CARDS     PASS     2.5 s
+LIVERYSET PASS    48.7 s
+POSEHIDDEN PASS   650.4 s
+KNIFE     PASS    12.2 s
+BENCHTIME PASS    40.9 s
+GEAR      PASS     0.7 s
+PREMISES  PASS    83.3 s
+SNOWMUDFX PASS     0.8 s
+NOCONES   PASS   635.6 s
+SEAPLANE  PASS   141.2 s
+PROJECTS  PASS     0.5 s
+HEADING   PASS    17.1 s
+PANEL     PASS     0.9 s
+SOAR      PASS   445.2 s
+SOFTGPU   PASS   340.1 s
+total           3731.5 s
+wall            2502.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T04:52:31Z
