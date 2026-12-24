@@ -20,3 +20,6 @@ OOM KILLS (dmesg, kernel 'Memory cgroup out of memory'; UTC = btime 1797988711 +
   (the progress log, a 30 s sampler of run_gates' own progress line, runs from 13:24Z; the earlier attributions are from my polls' reads of core.txt)
 nproc 4; node v22.24.0; 15 GiB RAM
 master side: WORKER-4's run on dfbb58b97 (claude/ci-results-stone-master-1), the owner's choice; read at 2026-12-23T22:52:55Z: not finished
+master side read at 2026-12-24T02:19:46Z: WORKER-4's core_master.txt on claude/ci-results-stone-master-1 at 2fbfc4355 (finished: 'CORE BATTERY: FAIL' line present); the copy compared is core_master_read.txt
+extra rerun (not a kill rerun; to test the REALREFS environment gap): git fetch origin claude/cessna-final:refs/remotes/origin/claude/cessna-final (-> 9e01ab57a6da), then node tools/run_gates.js --no-build --only=REALREFS --jobs=1 --verbose > core_rerun_REALREFS_withref.txt 2>&1   exit 0  UTC 2026-12-24T02:16:16Z -> 2026-12-24T02:16:16Z
+comparison: by gate name, each gate's verdict from its own GATE lines (all shards), FAIL rows by text with the leading [n.ns] dropped (scripts q/cmp.py + q/summ.py, copied under probe/)
