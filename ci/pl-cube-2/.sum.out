@@ -1,0 +1,2 @@
+DONE pl-cube-2: 4 PASS, 1 FAIL, 0 NO VERDICT. ROUNDTRIP FAIL (5)
+ref 099066c8f57582858efb8130f9151e255a528e32 ("hotfix 4 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/"). Built here uncommitted (node tools/build.js); built files never committed or pushed.
