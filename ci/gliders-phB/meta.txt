@@ -1,0 +1,4 @@
+sha: 4d0145d131edd0d0c5a30c831283d94ec007f433
+HEAD 4d0145d131edd0d0c5a30c831283d94ec007f433, checked (fresh detached worktree)
+container: 4 cores, 15 GB, SwiftShader (no GPU)
+run_gates builds in the working tree, uncommitted; built files never pushed
