@@ -7,3 +7,5 @@ run weld start 17:01:28 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'we
 run weld exit 0 17:03:43
 run verify start 17:03:46 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'weld=1&weldverify=1'
 run verify exit 0 17:05:50
+run noprewarm start 17:05:53 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'weld=1&weldprewarm=0'
+run noprewarm exit 0 17:08:04
