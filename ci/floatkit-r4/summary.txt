@@ -3,7 +3,7 @@ REF claude/floatkit-props-3 bd9e2c38a51e89bbaa78c96b2dfe8b6cacaa3eca | B brutus-
 
 === ROLLANIM: the six G1037 lines (side, run, line, verdict) ===
 REF run 1: (no G1037 line) | GATE PASS
-REF run 2: (no G1037 line) | GATE not run yet
+REF run 2: (no G1037 line) | GATE PASS
 REF run 3: (no G1037 line) | GATE not run yet
 B   run 1: (no G1037 line) | GATE not run yet
 B   run 2: (no G1037 line) | GATE not run yet
