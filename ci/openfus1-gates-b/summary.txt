@@ -119,13 +119,13 @@ SEATS PASS
 TREES PASS
 TREEHIT PASS
 TREECRASH FAIL [3 shards: PASS,FAIL,FAIL] | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7) (+2 more FAIL rows in G6.log)
-DMGMEMBERS (not run yet)
-DMGCERT (not run yet)
-DMGGEAR (not run yet)
-GEARFALL (not run yet)
-WILGAGEAR (not run yet)
-SKIS (not run yet)
-DMGWIND (not run yet)
+DMGMEMBERS PASS
+DMGCERT PASS
+DMGGEAR FAIL | FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension) (+5 more FAIL rows in G7.log)
+GEARFALL PASS
+WILGAGEAR PASS
+SKIS PASS
+DMGWIND PASS
 DMGNOSE (not run yet)
 DMGFALL (not run yet)
 DMGCLUSTERS (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 107 / FAIL 11 / NO VERDICT 0 / SKIPPED 38 / not run yet 300 of 456
+totals: PASS 113 / FAIL 12 / NO VERDICT 0 / SKIPPED 38 / not run yet 293 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -541,3 +541,11 @@ totals: PASS 107 / FAIL 11 / NO VERDICT 0 / SKIPPED 38 / not run yet 300 of 456
       FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
    shard 2: GATE TREECRASH: FAIL
       FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+--- DMGGEAR: FAIL
+   GATE DMGGEAR: FAIL
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
