@@ -5599,3 +5599,507 @@ wall             726.5 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### G16 exit 1 (2026-12-24T06:04:19Z)
+
+##### G17 (2026-12-24T06:04:29Z): cd /workspace/wt-openfus1-gates-b && cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ROCKDARK,IMPHOLD,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT,PLAYER,GAMEPREM,WS156,STORAGE,STOREDRAW,ACCEPT,POD,PODEDITOR,DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,MISSIONPROPS,MISSIONLIVE,STAGES,STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE,WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE,HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,SETTLE,AERO,FLEX
+[run_gates] 0/65 jobs done · running PROCURE 30 s, ACCEPT 30 s
+[run_gates] 0/65 jobs done · running PROCURE 60 s, ACCEPT 60 s
+[run_gates] 0/65 jobs done · running PROCURE 90 s, ACCEPT 90 s
+[run_gates] 0/65 jobs done · running PROCURE 120 s, ACCEPT 120 s
+[run_gates] 0/65 jobs done · running PROCURE 150 s, ACCEPT 150 s
+[run_gates] 1/65 jobs done · running ACCEPT 180 s, CANDIDATES 25 s
+[run_gates] 2/65 jobs done · running ACCEPT 210 s, FREIGHT 2 s
+[run_gates] 2/65 jobs done · running ACCEPT 240 s, FREIGHT 32 s
+[run_gates] 2/65 jobs done · running ACCEPT 270 s, FREIGHT 62 s
+[run_gates] 3/65 jobs done · running ACCEPT 300 s, FLEX/0 7 s
+[run_gates] 3/65 jobs done · running ACCEPT 330 s, FLEX/0 37 s
+[run_gates] 3/65 jobs done · running ACCEPT 360 s, FLEX/0 67 s
+[run_gates] 4/65 jobs done · running FLEX/0 97 s, FLEX/1 28 s
+[run_gates] 4/65 jobs done · running FLEX/0 127 s, FLEX/1 58 s
+[run_gates] 4/65 jobs done · running FLEX/0 157 s, FLEX/1 88 s
+[run_gates] 6/65 jobs done · running FLEX/2 23 s, TANKBAYS 5 s
+[run_gates] 6/65 jobs done · running FLEX/2 53 s, TANKBAYS 35 s
+[run_gates] 8/65 jobs done · running FLEX/2 83 s, GPSFACE 23 s
+[run_gates] 8/65 jobs done · running FLEX/2 114 s, GPSFACE 53 s
+[run_gates] 8/65 jobs done · running FLEX/2 144 s, GPSFACE 83 s
+[run_gates] 9/65 jobs done · running GPSFACE 113 s, HULL 19 s
+[run_gates] 10/65 jobs done · running GPSFACE 143 s, FLOATS 8 s
+[run_gates] 11/65 jobs done · running GPSFACE 173 s, POD 14 s
+[run_gates] 11/65 jobs done · running GPSFACE 203 s, POD 44 s
+[run_gates] 11/65 jobs done · running GPSFACE 233 s, POD 74 s
+[run_gates] 11/65 jobs done · running GPSFACE 263 s, POD 104 s
+[run_gates] 12/65 jobs done · running GPSFACE 293 s, TUTORWALK 15 s
+[run_gates] 15/65 jobs done · running PETRELTRIM 15 s, ENGTORQUE 2 s
+[run_gates] 15/65 jobs done · running PETRELTRIM 45 s, ENGTORQUE 32 s
+[run_gates] 17/65 jobs done · running STAGES 16 s, FLOATSCLASSIC 12 s
+[run_gates] 19/65 jobs done · running STAGES 46 s, HEADING 13 s
+[run_gates] 22/65 jobs done · running STAGES 76 s, PODEDITOR 14 s
+[run_gates] 27/65 jobs done · running STAGES 106 s, NAMES 11 s
+[run_gates] 27/65 jobs done · running STAGES 136 s, NAMES 41 s
+=== ROCKDARK ===
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== IMPHOLD ===
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+GATE IMPHOLD: PASS
+=== LIFE ===
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== WIPLINE ===
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== PETRELTRIM ===
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+[run_gates] 42/65 jobs done · running CONTRACTS 20 s, ECON 5 s
+[run_gates] 50/65 jobs done · running DERELICT 5 s, ENERGY 4 s
+[run_gates] 52/65 jobs done · running TANKMOUNT 30 s, RPM 4 s
+[run_gates] 54/65 jobs done · running TANKMOUNT 60 s, DASH 21 s
+[run_gates] 54/65 jobs done · running TANKMOUNT 90 s, DASH 51 s
+[run_gates] 56/65 jobs done · running TANKMOUNT 120 s, WORLD 16 s
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+[run_gates] 61/65 jobs done · running TANKMOUNT 150 s, PLANEFICHE 8 s
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== WINGSTRUCT ===
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+=== STOREDRAW ===
+  ok   without the residents in the context, the inside one is refused (the defect: its resident never filled)
+  ok   app.js hands the residents to FLEET_STAND (fleetCtx inside: fleetInside)
+GATE STOREDRAW: PASS
+=== ACCEPT ===
+  (the flights: 334 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (118 s)
+GATE POD: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (14 s)
+GATE PODEDITOR: PASS
+[run_gates] 63/65 jobs done · running TANKMOUNT 180 s
+[run_gates] 63/65 jobs done · running TANKMOUNT 210 s
+[run_gates] 63/65 jobs done · running TANKMOUNT 240 s
+[run_gates] 63/65 jobs done · running TANKMOUNT 270 s
+[run_gates] 64/65 jobs done · running DMGPOD 1 s
+[run_gates] 64/65 jobs done · running DMGPOD 31 s
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 35.4 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (39 s)
+GATE DMGPOD: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== PERFBENCH ===
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== PROJECTS ===
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== STORYPACK ===
+ok   1 a pack with rules { jobs: none } validates  ()
+  ok   1 a pack with no rules validates
+  ok   1 an unknown value is refused  (rules.jobs is generated | none, got "some")
+  ok   1 an unknown rule is refused  (rules.lottery is not a rule (jobs, shady, unflyable))
+  ok   1 rules that are not an object are refused  (rules is not an object)
+  ok   1 the rules are three: jobs, shady, unflyable
+  ok   2 before any pack is in use: no rules
+  ok   2 the built-in pack in use states no rules  ()
+  ok   2 the built-in pack in use: the board of 8 steps is the tables', to the id
+  ok   2 ...and every step of it holds drawn jobs (today's board)  (20 offers at the start)
+  ok   2 ...and a drawn shady job from its second refresh on (the positive control of 3)
+  ok   2 two seeds give two boards: the drawn jobs differ (the control of 3)
+  ok   3 the gate's pack in use: 7 missions, none held, its rules live  ( [])
+  ok   3 no drawn job and no drawn shady job at any step of the walk  (9 steps)
+  ok   3 ...a walk long enough to pass the shady job's second refresh  (8 done)
+  ok   3 three seeds, one board: the walk is the same at every step
+  ok   3 ...and the same career at the end
+  ok   3 at the start: every contract at once (any order) and the project's first step  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   3 below the floor the Trust's loan job still stands (a fixed errand, not a draw)  (loan:field:1)
+  ok   3 shady: true keeps the drawn shady job without the drawn jobs (the rule is its own)  (g.rep,g.p1,shady:1)
+  ok   3 shady: false alone drops only the shady job  (15 drawn)
+  ok   3 a 900 kg carry no validated design can fly is held off the board (today's rule)  (g.a,g.rep,g.p1,g.c)
+  ok   3 unflyable: offer puts it on the board (the player builds the plane)  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   4 at the start both are offered
+  ok   4 done: neither is offered (one other contract since)
+  ok   4 two other contracts later the repeating one is back, the other never
+  ok   4 ...and not while it is accepted
+  ok   4 done a second time: away again
+  ok   5 a new career: the track at 0
+  ok   5 a tick before the step's mission is done moves nothing
+  ok   5 step 1 done: the track at 1, an unlock event names it  ([{"k":"site","id":"gate.site","state":1,"project":"P"},{"k":"unlock","unlock":"observatory:1","project":"P","step":"s1"},{"k":"step","project":"P","step":"s1"}])
+  ok   5 ...and its site at its state
+  ok   5 the composition's key changed; the reveal between the two is this unlock, at its strip  (clients:0,community:0,field:0,heritage:0,home:0,lumber:0,minedock:0,observatory:1,resort:0,survey:0)
+  ok   5 step 2's mission done: its works start, the track still at 1
+  ok   5 the works ready: the track at 2
+  ok   5 a track already there is not moved again (no second reveal); the project done
+  ok   5 no career = the sandbox: every track at its max (the final stage)
+  ok   5 a track that does not exist: refused  (project P step s1: track is <track>:<1..max> (76_stages), got "nowhere:1")
+  ok   5 a track past its max: refused  (project P step s3: track is <track>:<1..max> (76_stages), got "observatory:9")
+  ok   5 a track going down along the steps: refused  (project P step s2: track observatory:1 does not go up)
+  ok   6 a career with a machine shop starts at segment 1
+  ok   6 step 1 gives nothing
+  ok   6 step 2 done: it gives tech:2 - the segment open, an event names it  ([{"k":"gives","what":"tech:2","from":"P:s2"}])
+  ok   6 step 3's mission is on offer and accepted  ()
+  ok   6 the mission flown to its end: its done gives kit:metal  (["sub","stage","gives","done"])
+  ok   6 the project done: its own ability last; each kept once, in the order given  (tech:2,kit:metal,heavy)
+  ok   6 a later tick gives nothing twice
+  ok   6 a segment, a kit or a word that does not exist: refused  (project P step s2: no machine shop segment 7; project P step s2: no hangar kit nope; project P step s2: an ability is a word or <kind>:<id>, got "Not A Word")
+  ok   6 ...the same for what a mission's done gives  (g.p3: gives - no hangar kit nope)
+  ok   8 a pack with a client of its own validates  ()
+  ok   8 validating does not touch the live table
+  ok   8 in use: the client stands in the providers table with its mission, no job table  ([])
+  ok   8 its mission is on the board
+  ok   8 a mission of the client with no client of its own is its person's
+  ok   8 the map's record lists it: its name, its colour, its person  ({"id":"gateclub","name":"Gate club","short":"Club","colour":"#336699","home":"HOME","line":"A client the pack brings.","rep":0,"track":0,"client":{"id":"stig",")
+  ok   8 flown to its end: the reputation earned is the client's  ({"rep":0.5,"arc":0})
+  ok   8 another pack in use: the client left with its pack
+  ok   8 the built-in pack back: the game's five providers, nothing else
+  ok   8 a client named like a provider of the game: refused  (client field: a provider of the game already (72_contract_data.js); g.club: no provider gateclub)
+  ok   8 a client on a field that does not exist: refused  (client gateclub: field w99 is not a field)
+  ok   8 a client on a track that does not exist: refused  (client gateclub: no track nowhere)
+  ok   8 a client whose person is nobody: refused  (client gateclub: its person nobody is not in the people table)
+  ok   8 a client with no short name: refused  (client gatetwo: text key prov.gatetwo.short does not resolve; g.club: no provider gateclub)
+  ok   8 a mission of a client the pack does not declare: refused  (g.club: no provider gateclub; g.club: rep {provider, gain >= 0})
+  ok   9 the story pack validates  ()
+  ok   9 the file is as the mission editor saves it: opened and saved untouched, not a byte moves (nothing the editor does not know is lost)
+  ok   9 its rule: NO DRAWN JOB (the user 13 Nov: "no generated jobs at all")  ({"jobs":"none","shady":false,"unflyable":"offer"})
+  ok   9 in use: every mission installed, none held  ( 91/91 [])
+  ok   9 CONTRACTS IN ANY ORDER: every chapter of every campaign is any-order (no arc)
+  ok   9 ...so no provider holds an arc
+  ok   9 every mission is a contract of one chapter or a step of one project, never both, never neither  ()
+  ok   9 every project has a step; every step has a mission and a SITE that is an aerodrome of the island  (10 projects: hangar:3 heritage:2 mine:4 harbour:2 lumber:3 skyline:3 observatory:6 home:7 community:8 club:2)
+  ok   9 the tutorial's one job is a mission of the pack
+  ok   10 the walk completes EVERY mission of the pack  (99 done in 113 days)
+  ok   10 ...and every project  ()
+  ok   10 no drawn job at any step of it  (113 steps)
+  ok   10 three seeds, one career: the same board at every step, the same document at the end
+  ok   10 at the end the board holds the regular work (the missions that repeat)  (field.round,mine.tour,lumber.run,resort.guests,club.stol,club.spot,club.pylons,club.regular)
+  ok   10 ...and the delivered orders' follow-ups (the client coming back: one per order, GQ26)  (8 follow-ups)
+  ok   11 every step of every project is reached, in its order: its missions on the board only while the project stands at it  (40 steps)
+  ok   11 a project that requires another opens only once that one is done
+  ok   12 every track a project builds ends at its max: the story's end = the sandbox's final state there  (field 3/3 heritage 2/2 minedock 4/4 lumber 3/3 resort 3/3 observatory 3/3 home 6/6 community 7/7 clients 2/2)
+  note 12 tracks the story does not finish (no project builds them to the end): none - at the story's end EVERY track stands at its max
+  ok   12 every step with a world stage unlocked it exactly once  (33 unlocks)
+  ok   12 every kit the start takes out of a hangar is GIVEN by the story's end (nothing is bought, so nothing may stay lost)  (taken: metal,wood | given: kit:metal,tech:2,tech:3,kit:wood,hangar:home)
+  FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+  ok   13 every scored mission (a lap, a STOL line, a course) is one the runtime runs  (5 scored, 4 of them repeat)
+  ok   14 the Aero Club: six events - a STOL landing, a spot landing, a timed lap, a regularity lap, a three-leg course, a timed gathering  (club.stol=stol:landing club.spot=stol:spot club.pylons=lap club.regular=regularity club.breakfast=flight club.tour=course)
+  ok   14 four of them repeat (one other contract between two tries); the two of the club house project are flown once
+  ok   14 the runtime runs every one; a scored event needs the commercial certificate
+  ok   14 three carry a fixed ghost (the rival's result, the same for every player)  (club.stol,club.pylons,club.tour)
+  ok   15 before the pack is adopted: the hangars as a career has them today (every kit)
+  ok   15 adopted: both hangars start without the metal shop and the wood shop (the bench stays)  (HOME: starts without metal, wood | w1: starts without metal, wood)
+  ok   15 ...so the hangar earns neither verb yet  (park,handwork,composite,avionics,paperwork,store,handling,warm,heavy)
+  ok   15 adopting again changes nothing (the very same document)
+  ok   15 the old hangar restored: the metal shop stands in both hangars, the verb earned, segment 2 open - given, not bought  (park,bench,metal,store,handling,office,comfort,curio,wip)
+  ok   15 ...in the kits' own order
+  ok   15 the new cabin built: the wood shop stands in both  (park,bench,wood,metal,store,handling,comfort,curio,wip)
+  ok   15 the ledger: the home works paid, no kit bought
+  ok   15 a career begun on the built-in pack: the mission the story pack does not hold is dropped and said; the one it holds and an accepted drawn job (kept as offered) stay  (HOME: starts without metal, wood | no longer on any board: field.03)
+  ok   15 the adopted career, its pack in use: a board
+  ok   15 ...another pack in use (its own could not load): NO board for it - never another pack's missions, never a drawn job; a career that adopted none is as before
+  ok   15 a start that takes the bare shed, names no kit or says something else: refused  (start.money is not known (sheds); start.sheds.HOME: the bare shed stays; start.sheds.HOME: no hangar kit laser)
+  ok   16 a new career: home open at its first step; the observatory locked behind the old hangar  (hangar:open heritage:open mine:open harbour:locked lumber:locked skyline:open observatory:locked home:open community:open club:open)
+  ok   16 the first step's missions done: its works run, their end said  ({"id":"strip","state":"works","missions":[{"id":"home.01","done":true},{"id":"home.02","done":true}],"works":{"days":2,"cost":1500},"ready":172900,"track":"home:1","gives":[],"site":"w1"})
+  ok   16 the works done: the next step current - its world stage, what it gives and its site on the record
+  ok   17 build.js names the pack a player's career reads, and the file is there  (story)
+  ok   17 the welcome menu's career: the loader names the story pack and fetches it beside the core  ({"id":"story","text":"{\"pack\":1}","fetched":"src/missions/story.json","core":true})
+  ok   17 the dev career (?career=1) and the map page: no pack - the gates' fixtures keep the built-in tables  ([{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true}])
+  ok   17 the sandbox: nothing asked for at all  ({"text":null,"fetched":"","core":false})
+  ok   17 ?pack=<id> still wins (and ?pack=draft fetches nothing: the editor's draft)  ([{"id":"demo_p1","text":"{\"pack\":1}","fetched":"src/missions/demo_p1.json","core":true},{"id":"draft","text":null,"fetched":"","core":true}])
+  ok   17 dev.html: the same rule (a player's career the story pack, the dev career none, the sandbox nothing), the boot's own value kept  ([{"id":"story","fetched":"src/missions/story.json","boot":"renderer"},{"id":null,"fetched":"","boot":"renderer"},{"fetched":"","boot":"renderer"}])
+  ok   17 app.js takes the loader's pack only outside the dev career
+  ok   17 ...keeps its text for a start with no network, and reads it back then
+  ok   17 the career adopts its pack at the load (a player's career only)
+  ok   17 the projects meet the clock at a flight's end, at the load and on a wait; a step's world stage is noted for the next composition
+  ok   18 the start menu has a "Mission editor" row that opens the editor (a light page: the game is left, not loaded)
+  ok   18 the editor has a way back to the game
+  ok   18 ...opens the story pack with one button
+  ok   18 ...and tries the pack being written in the game, on the TEST career (never a player's own)
+  ok   18 the game reads the editor's draft as the editor keeps it ({ file, pack }): before this ?pack=draft was handed a wrapper, never a pack
+  ok   18 ...and that draft, unwrapped the same way, is a pack the game puts in use  ()
+  ok   18 the editor edits the pack's rules
+  ok   18 the editor edits its clients
+  ok   18 the editor edits its projects
+  ok   18 the editor edits a project's steps
+  ok   18 the editor edits what a career starts without
+  ok   18 the editor edits a mission that comes back
+  ok   18 the editor edits what is given
+  ok   18 the story pack's title is a text key the editor can show and edit
+  ok   7 the board draws jobs in one place, behind the rule
+  ok   7 the shady job is offered in one place, behind the rule
+  ok   7 the built-in pack back in use: today's board again (the rules are the pack's, not a switch left on)
+132 checks, 1 failed
+GATE STORYPACK: FAIL
+(exit code 1)
+=== TUTORWALK ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== MISSIONPROPS ===
+MISSIONPROPS: 84 checks · air-race pylon 2028/406 · air-race pylon, hit 1656/360 · air-race pylon, blue 2028/406 · balloon column 2610/866 · balloon column, hit 2242/762 · ring 1464/384 · ring, tethered 1648/472 · ring, hit 1464/384 · marker flag 1894/610 · photo target 10/10 · tie-down spot 1178/386 · site, planned 138/90 · site, building 490/254 · weather station (built) 1320/582
+GATE MISSIONPROPS: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 144 s
+GATE STAGES: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== TUTORLOCK ===
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== NAMES ===
+  selftest: 28 of 28 as they must be
+(42.3 s)
+GATE NAMES: PASS
+=== ROUTES ===
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== ECON ===
+154 checks
+GATE ECON: PASS
+=== PRICE ===
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== TANKMOUNT ===
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+=== TANKBAYS ===
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0236
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0236 vs -0.0236
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.82e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+15/17 checks
+GATE ENGTORQUE: FAIL (2)
+(exit code 1)
+=== HEADING ===
+HEADING: 0 failure(s), 22 s
+GATE HEADING: PASS
+=== PANEL ===
+GATE PANEL: PASS
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== ELEC ===
+GATE ELEC: PASS
+=== GPSFACE ===
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 1084 ms (1.08 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 575 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+=== SETTLE ===
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 467 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+=== FLEX ===
+--- shard 0/3 (163.9 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (112.7 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (154.5 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+
+──────── summary ────────
+ROCKDARK  PASS     3.4 s
+IMPHOLD   PASS     0.0 s
+LIFE      PASS     0.2 s
+FLOATS    PASS    24.9 s
+WIPLINE   PASS     6.2 s
+HULL      PASS    40.6 s
+FLOATSCLASSIC PASS    21.7 s
+PETRELTRIM PASS    63.9 s
+FLOATLETTERS PASS     0.1 s
+PLANEFICHE PASS    13.7 s
+WINGSTRUCT PASS     7.2 s
+PLAYER    PASS     0.4 s
+GAMEPREM  PASS    14.8 s
+WS156     PASS     0.2 s
+STORAGE   PASS     1.5 s
+STOREDRAW PASS     0.4 s
+ACCEPT    PASS   362.5 s
+POD       PASS   118.2 s
+PODEDITOR PASS    14.5 s
+DMGPOD    PASS    39.5 s
+CONTRACTS PASS    29.1 s
+MISSIONS  PASS     6.6 s
+PERFBENCH PASS     0.7 s
+PROJECTS  PASS     0.4 s
+STORYPACK FAIL    13.8 s
+TUTORWALK PASS    30.0 s
+MISSIONPROPS PASS     0.5 s
+MISSIONLIVE PASS     0.6 s
+STAGES    PASS   144.2 s
+STORY     PASS     3.1 s
+TUTORLOCK PASS     0.5 s
+CANDIDATES PASS    52.9 s
+CERTGATES PASS    18.8 s
+NAMES     PASS    42.4 s
+ROUTES    PASS     0.5 s
+TECH      PASS     1.4 s
+ECON      PASS    25.4 s
+PRICE     PASS    15.8 s
+WEARTAB   PASS     3.5 s
+WEARPRICE PASS     0.7 s
+PROCURE   PASS   155.2 s
+SNAPSHOTS PASS     0.1 s
+FREIGHT   PASS    85.0 s
+PILOTS    PASS     0.4 s
+NODUMMY   PASS     0.3 s
+HANGAR    PASS     1.2 s
+DERELICT  PASS     5.1 s
+ENERGYBASE PASS     0.3 s
+ENERGY    PASS    30.3 s
+TANKMOUNT PASS   298.5 s
+TANKBAYS  PASS    36.4 s
+RPM       PASS    11.7 s
+ENGTORQUE FAIL    46.1 s
+HEADING   PASS    22.5 s
+PANEL     PASS     1.5 s
+DASH      PASS    62.8 s
+ELEC      PASS     2.1 s
+GPSFACE   PASS   302.1 s
+WORLD     PASS    21.8 s
+HYDRO     PASS     5.6 s
+SETTLE    PASS     5.5 s
+AERO      PASS     5.2 s
+FLEX      PASS   163.9 s  [3 shards]
+total           2388.4 s
+wall            1419.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+##### G17 exit 1 (2026-12-24T06:28:08Z)

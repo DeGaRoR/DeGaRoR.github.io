@@ -344,69 +344,69 @@ PAVEMENT PASS
 MICRO FAIL | FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
 RWYTREES PASS [5 shards: PASS,PASS,PASS,PASS,PASS]
 COVERBOOT PASS
-ROCKDARK (not run yet)
-IMPHOLD (not run yet)
-LIFE (not run yet)
-FLOATS (not run yet)
-WIPLINE (not run yet)
-HULL (not run yet)
-FLOATSCLASSIC (not run yet)
-PETRELTRIM (not run yet)
-FLOATLETTERS (not run yet)
-PLANEFICHE (not run yet)
-WINGSTRUCT (not run yet)
-PLAYER (not run yet)
-GAMEPREM (not run yet)
-WS156 (not run yet)
-STORAGE (not run yet)
-STOREDRAW (not run yet)
-ACCEPT (not run yet)
-POD (not run yet)
-PODEDITOR (not run yet)
-DMGPOD (not run yet)
-CONTRACTS (not run yet)
-MISSIONS (not run yet)
-PERFBENCH (not run yet)
-PROJECTS (not run yet)
-STORYPACK (not run yet)
-TUTORWALK (not run yet)
-MISSIONPROPS (not run yet)
-MISSIONLIVE (not run yet)
-STAGES (not run yet)
-STORY (not run yet)
-TUTORLOCK (not run yet)
-CANDIDATES (not run yet)
-CERTGATES (not run yet)
-NAMES (not run yet)
-ROUTES (not run yet)
-TECH (not run yet)
-ECON (not run yet)
-PRICE (not run yet)
-WEARTAB (not run yet)
-WEARPRICE (not run yet)
-PROCURE (not run yet)
-SNAPSHOTS (not run yet)
-FREIGHT (not run yet)
-PILOTS (not run yet)
-NODUMMY (not run yet)
-HANGAR (not run yet)
-DERELICT (not run yet)
-ENERGYBASE (not run yet)
-ENERGY (not run yet)
-TANKMOUNT (not run yet)
-TANKBAYS (not run yet)
-RPM (not run yet)
-ENGTORQUE (not run yet)
-HEADING (not run yet)
-PANEL (not run yet)
-DASH (not run yet)
-ELEC (not run yet)
-GPSFACE (not run yet)
-WORLD (not run yet)
-HYDRO (not run yet)
-SETTLE (not run yet)
-AERO (not run yet)
-FLEX (not run yet)
+ROCKDARK PASS
+IMPHOLD PASS
+LIFE PASS
+FLOATS PASS
+WIPLINE PASS
+HULL PASS
+FLOATSCLASSIC PASS
+PETRELTRIM PASS
+FLOATLETTERS PASS
+PLANEFICHE PASS
+WINGSTRUCT PASS
+PLAYER PASS
+GAMEPREM PASS
+WS156 PASS
+STORAGE PASS
+STOREDRAW PASS
+ACCEPT PASS
+POD PASS
+PODEDITOR PASS
+DMGPOD PASS
+CONTRACTS PASS
+MISSIONS PASS
+PERFBENCH PASS
+PROJECTS PASS
+STORYPACK FAIL | FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+TUTORWALK PASS
+MISSIONPROPS PASS
+MISSIONLIVE PASS
+STAGES PASS
+STORY PASS
+TUTORLOCK PASS
+CANDIDATES PASS
+CERTGATES PASS
+NAMES PASS
+ROUTES PASS
+TECH PASS
+ECON PASS
+PRICE PASS
+WEARTAB PASS
+WEARPRICE PASS
+PROCURE PASS
+SNAPSHOTS PASS
+FREIGHT PASS
+PILOTS PASS
+NODUMMY PASS
+HANGAR PASS
+DERELICT PASS
+ENERGYBASE PASS
+ENERGY PASS
+TANKMOUNT PASS
+TANKBAYS PASS
+RPM PASS
+ENGTORQUE FAIL | FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590 (+1 more FAIL rows in G17.log)
+HEADING PASS
+PANEL PASS
+DASH PASS
+ELEC PASS
+GPSFACE PASS
+WORLD PASS
+HYDRO PASS
+SETTLE PASS
+AERO PASS
+FLEX PASS [3 shards: PASS,PASS,PASS]
 LOAD (not run yet)
 WINGFLEX (not run yet)
 LINKFLEX (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 305 / FAIL 35 / NO VERDICT 3 / SKIPPED 38 / not run yet 75 of 456
+totals: PASS 366 / FAIL 37 / NO VERDICT 3 / SKIPPED 38 / not run yet 12 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -700,3 +700,10 @@ totals: PASS 305 / FAIL 35 / NO VERDICT 3 / SKIPPED 38 / not run yet 75 of 456
 --- MICRO: FAIL
    GATE MICRO: FAIL
     FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+--- STORYPACK: FAIL
+   GATE STORYPACK: FAIL
+      FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+--- ENGTORQUE: FAIL
+   GATE ENGTORQUE: FAIL (2)
+    FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+    FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
