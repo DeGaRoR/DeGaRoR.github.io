@@ -410,9 +410,12 @@ FRAMECOST              FAIL       B16   GATE FRAMECOST: FAIL (15)
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 CABINFAR               PASS       B16   GATE CABINFAR: PASS
 GAUGECULL              PASS       B16   GATE GAUGECULL: PASS
-ROUNDTRIP              FAIL       B16   GATE ROUNDTRIP: FAIL (2)
-      FAIL cub: the page booted and made its five trips  (exit null: )
-      FAIL cessna: the page booted and made its five trips  (exit null: )
+ROUNDTRIP              FAIL       B16   GATE ROUNDTRIP: FAIL (2)  [first run FAIL (B16); rerun alone --jobs=1: FAIL]
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 HOUSEWORKER            PASS       B16   GATE HOUSEWORKER: PASS
 PAVEXACT               PASS       B16   GATE PAVEXACT: PASS
 STRIPWORKER            FAIL       B17   GATE STRIPWORKER: FAIL
