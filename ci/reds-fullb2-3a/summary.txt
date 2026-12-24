@@ -1,19 +1,19 @@
-PARTIAL (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 2/14 done)
+PARTIAL (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 3/14 done)
 
-CUTFOLD PENDING (not run yet)
-REFLOCK PENDING (not run yet)
-HISTORY PENDING (not run yet)
-SCENES PENDING (not run yet)
-LOADS PENDING (not run yet)
-LIFE PENDING (not run yet)
-TUTORLOCK PENDING (not run yet)
-PERFBENCH PENDING (not run yet)
-REF PENDING (not run yet)
-STARTER PENDING (not run yet)
-ASSETBUDGET PENDING (not run yet)
-PROPFIT PENDING (not run yet)
-REALREFS PENDING (not run yet)
-ELEC PENDING (not run yet)
+CUTFOLD PASS
+REFLOCK PASS
+HISTORY PASS
+SCENES PASS
+LOADS PASS
+LIFE PASS
+TUTORLOCK PASS
+PERFBENCH PASS
+REF PASS
+STARTER PASS
+ASSETBUDGET PASS
+PROPFIT PASS
+REALREFS PASS
+ELEC PASS
 NAV PENDING (not run yet)
 FITMANUAL PENDING (not run yet)
 BLUEPRINT PENDING (not run yet)
@@ -52,3 +52,10 @@ FLOATSCLASSIC-WATER PENDING (not run yet)
 PILOTMATRIX PENDING (not run yet)
 
 == DERIVED (5 of 46, an aeroplane a process)
+    FAIL 1 the game menu's row "Benchmark"
+      FAIL 1 the resume disarms first (a reload in the run starts nothing)
+      FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+      FAIL 2 until.stoppedAt: STOPPED on that strip
+      FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+      FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+      FAIL 6 cold AND warm: a second launch with the cache kept
