@@ -2398,10 +2398,20 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
+      // LINEUP-SHORT (World, WS-541 zones: w17 / w24 given stands with a taxiOut; w18 red on master): ...AND EVERY SHORT STRIP, BY HOLD'S
+      // OWN TEST. PILOT-UNIFY backtracks a taildragger under 300 m from the hold whose take-off does not fit ahead (0.85 of the sheet's
+      // run + the reserve over the strip left) with 20 m or more to gain - the skip handed it the hold where the stand's route meets
+      // the strip, and HOLD went straight back to TAXI ('straight onto the hold' and 'roll inside 8 s' red). The pose takes HOLD's
+      // condition to the letter (an altiport's top always, with 8 m; not in deep snow when the run fits - A0-SKIS), so the skip lands
+      // where the taxi ends
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
-          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
+          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2, left = from.len - behind;
+          const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
+          const cS = world && world.surface ? world.surface(q[0], q[1]) : -1;
+          const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
+          if ((fitTO > left || (from.altiport && !deepS)) && behind - spot >= (from.altiport ? 8 : 20))
+            return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
