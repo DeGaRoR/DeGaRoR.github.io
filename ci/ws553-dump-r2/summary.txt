@@ -1,0 +1,13 @@
+DONE ws553-dump, re-run from flyDiy/ with the card paths relative to flyDiy/ - the first run from the repo root doubled flyDiy/flyDiy and threw ENOENT: exit 0, 4 json + 4 svg
+
+ref 47e347e2fa85368f668c22a2cdef81b067ffe432 (claude/ws553-dash-editor), its committed build (master 8dec759d6 built files, current), no build. From the repo root, as sent. A probe: nothing judged.
+
+  total 84
+  -rw-r--r-- 1 root root  8970 Dec 24 06:20 cessna172r_2026-11-08.json
+  -rw-r--r-- 1 root root  7633 Dec 24 06:20 cessna172r_2026-11-08.svg
+  -rw-r--r-- 1 root root  8749 Dec 24 06:21 cessna_stol_2026-12-07.json
+  -rw-r--r-- 1 root root  6633 Dec 24 06:21 cessna_stol_2026-12-07.svg
+  -rw-r--r-- 1 root root  6092 Dec 24 06:20 cub_2026-09-20_corrected.json
+  -rw-r--r-- 1 root root  5481 Dec 24 06:20 cub_2026-09-20_corrected.svg
+  -rw-r--r-- 1 root root 13749 Dec 24 06:21 dc3_2026-10.json
+  -rw-r--r-- 1 root root  9536 Dec 24 06:21 dc3_2026-10.svg
