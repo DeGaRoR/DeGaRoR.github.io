@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-24T00:41:07Z (UTC)
+- state: busy
+- updated: 2026-12-24T00:53:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 00:41Z livery-bisect-1b FINISHED (helper)
+- running job: livery-diag-1 (from * Livery for A0 Assist; livery_diag_1.sh @ 27167db99, A master 9bc7a13a5 / B c4a7fe190)
+- last progress: 00:53Z livery-diag-1 started
 - queue: empty
 
 ## Finished jobs
