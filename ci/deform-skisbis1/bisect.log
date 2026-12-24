@@ -14,3 +14,22 @@ running 'bash' '/tmp/claude-0/s/227682572163/scratchpad/dsb/bstep.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [982eae392c13e506ce66bbae9a8fb927e3d20289] brutus-1: merge planes-thrplate-1 (0685954b4)
 running 'bash' '/tmp/claude-0/s/227682572163/scratchpad/dsb/bstep.sh'
+b184d86b29ad2797eb1c18cf0de523e32ecc1788 is the first bad commit
+commit b184d86b29ad2797eb1c18cf0de523e32ecc1788
+Merge: 982eae392 d2924de53
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 23 21:00:02 2026 +0100
+
+    brutus-1: merge planes-genfuel-4 (d2924de53)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md                              |  8 +++
+ flyDiy/tools/_cage_ui.js                        |  5 +-
+ flyDiy/tools/_genfuel_check.js                  | 79 +++++++++++++++++++++++++
+ flyDiy/tools/_load_build.js                     |  2 +-
+ flyDiy/tools/fixtures/test_copies/pc6_skis.json |  2 +-
+ flyDiy/tools/run_gates.js                       |  1 +
+ 6 files changed, 94 insertions(+), 3 deletions(-)
+ create mode 100644 flyDiy/tools/_genfuel_check.js
+bisect found first bad commit

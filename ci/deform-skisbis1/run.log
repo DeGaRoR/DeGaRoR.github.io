@@ -3,3 +3,4 @@ BAD end exit 1
 GOOD end exit 0
 Bisecting: 36 revisions left to test after this (roughly 5 steps)
 [7dd1884f51e266209919b456008fdf895a4e1f32] brutus-1: merge newcards-7 (bb30bf083, Livery WS-517 Dart 40 row 124 etc.; media indexes unioned by Livery; replaces newcards-4/5/6)
+first bad: b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)

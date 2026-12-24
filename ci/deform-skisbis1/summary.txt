@@ -1,4 +1,4 @@
-RUNNING deform-skisbis1: 8 points in
+RUNNING deform-skisbis1: 8 points in, first bad b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)
 range: claude/a0-brutus-1 first-parent 9bc7a13a5 (master, GOOD) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (BAD), 73 merges; each point checkout -f, HEAD checked, built (never committed); node tools/_skis_ardent.js --case skis_powder --legs to --trace; BAD = a break before lift-off (first yield in TAXI/ROLL, or not off with breaks); GOOD = off, 0 breaks. The tool prints the tail clearance AT THE FIRST YIELD and the damage reason; it does not print the broken member's class or the least tail clearance over the run (those are not in its record), so the rows give what it has. FUEL_L = the temporary hook in tools/_tour_lib.js gameHost (never committed; out/<sha>_fuel<L>.hook.txt says it was placed)
 
 === per point ===
@@ -20,3 +20,4 @@ BAD end exit 1
 GOOD end exit 0
 Bisecting: 36 revisions left to test after this (roughly 5 steps)
 [7dd1884f51e266209919b456008fdf895a4e1f32] brutus-1: merge newcards-7 (bb30bf083, Livery WS-517 Dart 40 row 124 etc.; media indexes unioned by Livery; replaces newcards-4/5/6)
+first bad: b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)
