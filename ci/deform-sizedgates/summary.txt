@@ -1,4 +1,4 @@
-RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 58 gate sections printed, last progress "[run_gates] 461/512 jobs done · running DMGDETERMINISM 163 s"
+RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 58 gate sections printed, last progress "[run_gates] 463/512 jobs done · running DMGNOSE 333 s"
 
 F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip); build_F.log exit 0
 
