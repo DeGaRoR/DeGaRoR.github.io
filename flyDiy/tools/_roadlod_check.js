@@ -400,6 +400,10 @@ R.cull.mode = MODE0;
 //                   new wedge exactly; still again for settleF + 2 ticks: settled again on the new view, again the zero cut's order
 //   11d THE CARD    the stub renderer of 10 (three's uploads, the shadow): after the settle every draw reads what was sent (no stale index)
 //   11e THE SWITCH  ?roadsettle=0 / sessionStorage flydiy.roadsettle=0 -> off at the load; off: no third region (hc 0), never settled
+//   11f THE GUARD   settled, the camera whipped 180 deg with no compose: that draw falls back to the uncut layout (counted in cull.fb, the
+//                   range at L.layBase), and after it the settled range is back (Perf's review 3)
+//   11g ONE SOURCE  L.far, L.full and L.ch are written by roadLodBuild alone, once (if (!L.far)): no path rewrites what a settled region
+//                   was packed from (a rebuilt road is a new geometry, a new L) (Perf's review 1)
 { const C = R.cull, MODE5 = C.mode, EV5 = R.every, D2R = Math.PI / 180; C.mode = 'zero'; R.every = 0;
   const g5 = P.merge(THREE, [mk([[-3000, -200], [-1500, -60], [0, 60], [1500, 220], [3000, 300]], 5), mk([[0, -3000], [80, -1000], [-40, 1000], [0, 3000]], 7)].map(q => ({ geo: q, order: 0 })), null)[0].geo;
   const M5 = new THREE.Mesh(g5, new THREE.MeshBasicMaterial()), L5 = P.roadLod(THREE, g5, M5), cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000);
@@ -444,6 +448,16 @@ R.cull.mode = MODE0;
     const st1 = C.settled; put(0, 30, 0, 45); tick(); for (let i = 0; i < C.settleF + 2; i++) tick();
     const offOk = LO.hc === 0 && !LO.cpt && gO.drawRange.start === 0; C.settle = true;
     verdict(a === false && b === false && c === true && offOk, '11e. the switch: ?roadsettle=0 -> ' + a + ', sessionStorage flydiy.roadsettle=0 -> ' + b + ', neither -> ' + c + '; off: no third region (hc ' + LO.hc + '), drawn at ' + gO.drawRange.start); }
+  // 11f
+  { put(0, 30, 0, 60); tick(); for (let i = 0; i < C.settleF + 2; i++) tick(); const cb = L5.cb, cw = L5.cw, set0 = L5.cpt && g5.drawRange.start === cb, fb0 = C.fb;
+    put(0, 30, 0, 240); M5.onBeforeRender(null, null, cam, g5, M5.material, null); const inS = g5.drawRange.start, inN = g5.drawRange.count, inI = g5.index; M5.onAfterRender(null, null, cam, g5, M5.material, null);
+    verdict(set0 && C.fb === fb0 + 1 && inI === L5.lay && inS === L5.layBase && inS === L5.lb && inN === L5.layW && g5.drawRange.start === cb && g5.drawRange.count === cw && g5.index === L5.attr,
+      '11f. settled (' + cb + ', ' + cw + '), whipped 180 deg with no compose: the draw fell back (cull.fb ' + fb0 + ' -> ' + C.fb + ', range at ' + inS + ' = layBase, ' + inN + ' = layW), the settled range back after it'); }
+  // 11g
+  { const ps = fs.readFileSync(path.join(ROOT, 'src/viewer/pavement.js'), 'utf8'), wr = k => (ps.match(new RegExp('\\bL\\.' + k + '\\s*=[^=]', 'g')) || []).length;
+    const b = ps.indexOf('function roadLodBuild('), e = ps.indexOf('\n  }\n', b), body = ps.slice(b, e);
+    const inB = /L\.full = I; L\.far = Uint32Array\.from\(far\); L\.ch = ch;/.test(body), once = /if \(!L\.far\) roadLodBuild\(L\);/.test(ps) && (ps.match(/roadLodBuild\(L\);/g) || []).length === 1;
+    verdict(inB && once && wr('far') === 1 && wr('full') === 1 && wr('ch') === 1, '11g. L.far / L.full / L.ch written ' + wr('far') + ' / ' + wr('full') + ' / ' + wr('ch') + ' time(s), all in roadLodBuild, called once per road (if (!L.far))'); }
   C.mode = MODE5; R.every = EV5; }
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
