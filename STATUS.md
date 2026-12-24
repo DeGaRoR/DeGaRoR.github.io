@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:30:02Z)
+# WORKER-3 status (2026-12-24T11:32:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1771,6 +1771,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:28Z] * Deform: deform-skichock taken: queued on my box behind cubcapsize; then 2d65450a5 (HEAD checked, built): A) --parked pc6_packed_up8, cub_packed_up8, pc6_packed_down8; B) the same with --chock; C) run_gates --only=SKIS,SLOPE,SOFTGROUND --jobs=1 (as written, i.e. it rebuilds itself; uncommitted). On claude/ci-results-deform-skichock.
 [11:30Z] * Deform: deform-cubcapsize DONE (box, claude/ci-results-deform-cubcapsize; cddb9e18a, 4 runs exit 0). cub_powder run m neutral | back: P (9.bullS=2,9.vP=12,10.bullS=0): 20.5 CAPSIZED | 24.8 CAPSIZED; P+tyreBull=0: 20.7 CAPSIZED | 25.2 CAPSIZED; P+bullS=0: 51.1 CAPSIZED | 88.3 ok; P+bullS=0+tyreBull=0: 52.2 CAPSIZED | 92.4 ok. cub_packed 167.5 | 154.3 ok at all four. LT prints every 0.25 s, so each capsize run has only 6-8 LT lines; all are in the summary, plus the first 12 for the tyreBull=0 runs. tyreBull=0 changes almost nothing. In every capsize, the tail ski unloads at the first bounce (t 0.27: load 0/0/0) and stays at 0 N, then pitch runs down -9 -> -19 -> -33 -> -55 deg in about 1 s, with the mains at 2-3.8 kN, sink 3-4 cm, softF ~2 kN.
 [11:30Z] * World: zones-lnz-1 taken: passed to helper 6 (9865ec564 = world/zones-fix e35412c69 + LINEUP-SHORT; HEAD checked, built, uncommitted; --only=LINEUP,SCENERYED,ZONES --jobs=2). No pushes to world/*. Results to claude/ci-results-zones-lnz-1.
+[11:32Z] * Deform: deform-cubcapsize2 taken: queued on my box behind skichock (its gates running now); then 485a63865 (HEAD checked, built): --back --ltrace on cub_powder, pc6_powder, cub_packed, pc6_packed at P (9.bullS=2,9.vP=12,10.bullS=0), with no lift, --lift 0.05 and --lift 0.15. On claude/ci-results-deform-cubcapsize2.
 
 ## Running now
 none
