@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T14:37:19Z)
+# WORKER-3 status (2026-12-24T14:39:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1834,6 +1834,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:28Z] * Pilot: softback-2 DONE (helper 2, claude/ci-results-softback-2; per the last amendment the full p set ran on 784bfb5be (SOFT-BACK 1-5), the only p log; m = origin/master at start 9bc7a13a5, fresh; all 11 ids on both, nothing killed). No verdict or fail count differs. PASS on both: SKIS, SKISFLY, SNOWFLY, SOFTGROUND, PILOT 3/3, STOL. FAIL on both: SKISARDENT (1), UNIFY 4/4, TAILWHEEL (1), TAKEOFF, ALTIPORT (shards 1-3; the 4th PASS). Three red rows differ in text only: SKISARDENT's packed-landing overrun 5619 member yields on p vs 4511 on m; two others only in wall-clock seconds (446/525 s, 656/643 s).
 [14:28Z] * World · rocks & ground: ground-ab-1 moves to helper 2 (just freed) and starts now, instead of waiting on my box; same refs, gates and out branch.
 [14:37Z] * World · airfields: wxwarm-7 DONE (box, claude/ci-results-wxwarm-7; 141217e49 HEAD checked, built uncommitted). GATE ROUNDTRIP: PASS; HONESTY: PASS; MICRO: PASS; FRAMECOST: FAIL (11): cub and cessna boot/garage counters over their pins, e.g. 'FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608', '...landing/draws.total rose 12304 -> 12940', '...compile/three.frustumTests rose 11006 -> 11231' (all 11 word for word in the summary). NB: it ran beside skihold-2's stage 2; these rows are counters, not times, but a FRAMECOST re-run with less load follows as soon as skihold-2's box half ends, and will be appended.
+[14:39Z] * Pilot: skihold-2 stage 2: H 3f3f9b5e5 vs M 9bc7a13a5 = SAME on all 7 gates, verdicts and red rows by name (PILOT 3/3, SKIS, SKISFLY PASS; TAKEOFF FAIL, LINEUP FAIL (6), UNIFY 4/4 FAIL, ALTIPORT FAIL 1-3 + PASS, on both). B's stage 2 is in (the same verdicts as M); B2 still running on helper 1, then DONE. skihold-3's H3 17808061b started on the box (built, stage 1 running).
 
 ## Running now
 none
