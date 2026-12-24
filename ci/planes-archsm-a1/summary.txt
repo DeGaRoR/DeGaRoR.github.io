@@ -1,4 +1,4 @@
-RUNNING planes-archsm-a1: ARCHETYPES P 48b207c45 PASS/PASS/FAIL (4)/PASS | B 5d54c002d (pending); P selftest FAIL (1) 
+DONE planes-archsm-a1: ARCHETYPES P 48b207c45 PASS/PASS/FAIL (4)/PASS | B 5d54c002d PASS/PASS/FAIL (3)/PASS; P selftest FAIL (1) - P-only FAIL = the new margin row on the Archaeopteryx-alike (SM -13.2 % MAC, worst -23.7 % full cabin · full fuel); its other 3 reds (Caravan-alike circuit null + full stop FINAL at 700 s; Archaeopteryx-alike rejected-takeoff) are on B too. No WARN line on P (Tiger Moth-alike 5.8 %, worst corner -0.0 %). The P selftest is FAIL (1): 'selftest MISSED a declared span the clamp bites' ('a rule cannot be broken - that check is inert'); its margin cases are all caught/held. Probe: the one winner >= +5 % drawn is C wgDx 0 (SM +9.48 %, worst +2.52 %), but it flies to the same rejected-takeoff ('the nose will not come up at 14.7 m/s') as the base; the battery vessels (A) and the 12 V battery (B) never reach 0 %; D: 40.1 kg in the nose for +5 %.
 P = claude/planes-archsm-1 48b207c45e0cd1c33335d4f24a7d265e2e135c58, B = claude/a0-brutus-1 5d54c002d240e0e056835ab45b85cb220428d638; each a fresh detached worktree, HEAD checked, node tools/build.js (not committed). From flyDiy/ on P: node tools/_arch_check.js --selftest; the probe written in from 0b13c690b (never committed, removed before the gate) and node tools/_scratch_archfix.js --fly; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES. On B: the same run_gates line. Logs whole: p_selftest.log, p_archfix.log, p_gates.log, b_gates.log, builds, run.log.
 
 == P selftest (node tools/_arch_check.js --selftest), whole:
@@ -138,17 +138,17 @@ FLIGHTS (the gate's circuit, 900 s bound for a glider role):
 
 == ARCHETYPES P vs B, per shard (own GATE lines):
   P: PASS | PASS | FAIL (4) | PASS
-  B: 
+  B: PASS | PASS | FAIL (3) | PASS
 
-== FAIL lines on P only (4):
-  FAIL   Caravan-alike: the circuit completes — null
-  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+== FAIL lines on P only (1):
   FAIL   Archaeopteryx-alike: the static margin at the drawn loading is not negative — SM -13.2 % MAC; worst corner -23.7 % (full cabin · full fuel)
-  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 
 == FAIL lines on B only (0):
 
-== FAIL lines on both (0):
+== FAIL lines on both (3):
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 
 == every WARN line on P:
   (none)
