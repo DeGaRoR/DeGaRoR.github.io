@@ -371,6 +371,10 @@ if (!process.argv.includes('--selftest')) {
       console.log('           ARCH_SM: designBake SM ' + f3(sh && sh.staticMargin) + ' cgX ' + f3(sh && sh.cgX) + ' | flown spec SM ' + f3(gs && gs.staticMargin) + ' cgX ' + f3(gs && gs.cgX) +
         ' | wings.0.xLE ' + f3(spec.wings && spec.wings[0] && spec.wings[0].xLE) + ' / ' + f3(game && game.wings && game.wings[0] && game.wings[0].xLE) +
         ' | engines x ' + (spec.engines || []).map(e => f3(e && e.x)).join(',') + ' / ' + ((game && game.engines) || []).map(e => f3(e && e.x)).join(','));
+      // (Planes 24 Dec) the CG against the wheels at each loading corner, designBake's spec and the flown one (_geargap.js)
+      try { const GG = require(path.join(T, '_geargap.js'));
+        for (const [lb, sp] of [['designBake', spec], ['flown', game]]) if (sp) for (const rr of GG.rows(sp)) console.log('         ' + GG.line(lb, rr)); }
+      catch (e) { console.log('           ARCH_SM gear: threw ' + e.message); }
     }
     checkFlight(a.name, r, maxS);
     // G3914: half tanks hid the radial's take-off: at full tanks its tail is lighter, G3800's wheel broke out on the step to full power and it gave up in ROLL
