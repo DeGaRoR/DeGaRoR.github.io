@@ -1,4 +1,4 @@
-RUNNING t2-joint: batch 3 of 3 since 2026-12-24T12:22:04Z
+DONE t2-joint on 2bedc5ec0: 3 commands run (exit codes below)
 G1 exit 0: python3 /workspace/worker6/scripts/cook_snap.py snap /workspace/worker6/t2-joint-files/pre_cook_snap.json; cd flyDiy && node tools/premises_cook.js --island jolene > /workspace/worker6/t2-joint-files/premises_cook.log 2>&1; echo "COOK premises_cook exit $?"; node tools/fleet_spots.js --cook > /workspace/worker6/t2-joint-files/fleet_spots.log 2>&1; echo "COOK fleet_spots exit $?"
    COOK premises_cook exit 0
    COOK fleet_spots exit 0
@@ -11,4 +11,4 @@ G3 exit 0: cd flyDiy && echo "RUN start $(date -u +%FT%TZ) HEAD $(git rev-parse 
    RUN start 2026-12-24T12:22:08Z HEAD 2bedc5ec08305c8d73f847fde19502746a7acdf9
    RUN exit 1 end 2026-12-24T13:43:30Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(COOK|BUILD2|RUN ))
-files: ./ (15 files, from /workspace/worker6/t2-joint-files)
+files: ./ (16 files, from /workspace/worker6/t2-joint-files)
