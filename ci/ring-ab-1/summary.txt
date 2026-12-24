@@ -1,8 +1,10 @@
-ring-ab-1: arms done 2 of 6 (order D E A C F B); values word for word from rows.jsonl; "-" = absent in the row
+ring-ab-1: arms done 3 of 6 (order D E A C F B); values word for word from rows.jsonl; "-" = absent in the row
 arm | query | garageS | worldS | steps.ring | steps.settle | ring (secs fields) | ring.ticks | fill.trees / mode
 D | gfx=laptop | 149.697 | 0.64 | - | - | null | - | 171479 / flat
 E | gfx=laptop | 139.682 | 0.648 | - | - | null | - | 171479 / undefined
+A | gfx=laptop | 132.303 | 0.746 | - | - | {"ticks":28,"ms":1051.99} | 28 | 171479 / flat
 
-steps keys per arm: D:[]  E:[]
+steps keys per arm: D:[]  E:[]  A:[]
 ring per arm (compact): D:null
   E:null
+  A:{"ticks":28,"ms":1051.9900000229627,"max":40.16000000087661,"bud":0}
