@@ -1,4 +1,4 @@
-DONE  36 PASS / 7 FAIL / 0 NO VERDICT (43 gates)
+DONE (B01-B05 here; B06, B07 also run by WORKER-7 on claude/ci-results-planes-t1b-gates, B-side; WORKER-7 asked 7e at 09:54Z/10:57Z to leave them, but those messages reached 7e only at 11:43Z, after its own B06/B07 had finished - its B06.log/B07.log are kept here as a second run on the same SHA)  36 PASS / 7 FAIL / 0 NO VERDICT (43 gates)
 JOB planes-t1b-gates-B on 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
