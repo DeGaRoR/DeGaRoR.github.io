@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 22:14Z
+# WORKER-2 status, 2026-12-24 22:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1039,6 +1039,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:00 check: labw-gates-1 BR: SIMWORKER-EDGES PASS (43 min alone: 20:59-21:42); SIMWORKER-PLACE running; 14 of 21 branch verdicts. No OOM kill. Queue after: pavfast-g1 > beta-bake-1 > labw MA lines > retire-b-1 > retire-a-1 > deform-fleetcut2 > wingfence-g6 > g8
 - 22:04 pavfast-g1 DROPPED at * World · airfields' word (WORKER-3 runs it; it never started here). NEW reds-fullb2-5b (* A0 REDS with A0's go: Brutus-2's count, half of list 5 on 3d854a84c, ~2.5 h) starts after labw-gates-1's current branch line (~22:55), one lane, in this container; A0's call: every other queued job (beta-bake-1, labw's base side, retire-b/a, deform-fleetcut2, wingfence-g6/g8) waits till morning. Each task runs the next line(s); push after every line; RUNNING pushed at its start
 - 22:14 gliders-phA DONE (HELPER-D, e84caf6a2 on claude/ci-results-gliders-phA): at 88761dc5a 7 PASS / 4 FAIL / 0 NO VERDICT; FAIL APSMOOTH, ARCHETYPES, TOW, PILOTMATRIX (6 regressed); PASS ULTRALIGHT, GLIDE, WINCH, SAILPLANE, ENGINELESS, WATERTANK, SOAR; no rerun; lines 55 / 14 / 10 min. gliders-phB (4d0145d13) line 1 running on HELPER-D
+- 22:16 beta-bake-1, retire-b-1, retire-a-1 WITHDRAWN for good at * Garage's word (A0's order, FINAL: they run on the owner's box tonight); none ever started here, nothing pushed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
