@@ -74,11 +74,11 @@ ENGINELESS PASS
 WATERTANK PASS
 FLIGHTQ FAIL | FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
 SAILPLANE PASS
-PROFILE (not run yet)
-DESTTO (not run yet)
-FINALCLEAR (not run yet)
-ROUTE (not run yet)
-VEHICLE (not run yet)
+PROFILE PASS
+DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+FINALCLEAR PASS
+ROUTE FAIL [3 shards: PASS,FAIL,FAIL] | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s (+2 more FAIL rows in G5.log)
+VEHICLE PASS
 TRAILER (not run yet)
 STABILATOR (not run yet)
 WINCH (not run yet)
@@ -462,7 +462,7 @@ AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (mea
 SCENEDETAIL SKIPPED SKIPPED-TIMING (_scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 68 / FAIL 7 / NO VERDICT 0 / SKIPPED 38 / not run yet 349 of 462
+totals: PASS 71 / FAIL 9 / NO VERDICT 0 / SKIPPED 38 / not run yet 344 of 462
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -521,6 +521,18 @@ totals: PASS 68 / FAIL 7 / NO VERDICT 0 / SKIPPED 38 / not run yet 349 of 462
 --- FLIGHTQ: FAIL
    GATE FLIGHTQ: FAIL (1)
       FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+--- DESTTO: FAIL
+   shard 0: GATE DESTTO: PASS
+   shard 1: GATE DESTTO: FAIL
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+   shard 2: GATE DESTTO: PASS
+--- ROUTE: FAIL
+   shard 0: GATE ROUTE: PASS
+   shard 1: GATE ROUTE: FAIL
+      FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+   shard 2: GATE ROUTE: FAIL
+      FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+      FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 
 == RADIALDIV: its last 60 lines (of 26), verbatim, from G2.log:
 
@@ -798,4 +810,82 @@ GATE TAILWHEEL: FAIL (1)
   ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
   ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
 GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+
+== DESTTO: its last 60 lines (of 19), verbatim, from G5.log:
+
+--- shard 0/3 (621.3 s) ---
+  air:metal: ok (180 s) [shard 0/3]
+DESTTO: 0 failure(s), 621 s [shard 0/3]
+GATE DESTTO: PASS
+--- shard 1/3 (1600.4 s) ---
+ltd:metal: ok (1072 s) [shard 1/3]
+  ltd:jodel: ok (357 s) [shard 1/3]
+  store:cub: 1 failed (171 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1600 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (602.2 s) ---
+  ltd:twinFloats: ok (249 s) [shard 2/3]
+DESTTO: 0 failure(s), 602 s [shard 2/3]
+GATE DESTTO: PASS
+
+== ROUTE: its last 60 lines (of 55), verbatim, from G5.log:
+
+--- shard 0/3 (379.5 s) ---
+  persona:student: ok (109 s) [shard 0/3]
+ROUTE: 0 failure(s), 379 s [shard 0/3]
+GATE ROUTE: PASS
+--- shard 1/3 (375.0 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (151 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (115 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (108 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 375 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (273.9 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (163 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (111 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 274 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
 (exit code 1)
