@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 350 PASS / 44 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 396 of 481 gates, 36 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 362 PASS / 44 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 408 of 481 gates, 37 of 44 batches
 
-COUNTS: PASS 350, FAIL 44, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 362, FAIL 44, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -685,6 +685,18 @@ AFB0220                PASS       B36   GATE AFB0220: PASS
 RWYTREES               PASS       B36   shard 0/5: GATE RWYTREES: PASS | shard 1/5: GATE RWYTREES: PASS | shard 2/5: GATE RWYTREES: PASS | shard 3/5: GATE RWYTREES: PASS | shard 4/5: GATE RWYTREES: PASS
 COVERBOOT              PASS       B36   GATE COVERBOOT: PASS
 ROCKMAP                PASS       B36   GATE ROCKMAP: PASS
+ROCKDARK               PASS       B37   GATE ROCKDARK: PASS
+IMPHOLD                PASS       B37   GATE IMPHOLD: PASS
+LIFE                   PASS       B37   GATE LIFE: PASS
+FLOATS                 PASS       B37   GATE FLOATS: PASS
+WIPLINE                PASS       B37   GATE WIPLINE: PASS
+HULL                   PASS       B37   GATE HULL: PASS
+FLOATSCLASSIC          PASS       B37   GATE FLOATSCLASSIC: PASS
+PETRELTRIM             PASS       B37   GATE PETRELTRIM: PASS
+FLOATLETTERS           PASS       B37   GATE FLOATLETTERS: PASS
+PLANEFICHE             PASS       B37   GATE PLANEFICHE: PASS
+PHYSPAGES              PASS       B37   GATE PHYSPAGES: PASS
+WINGSTRUCT             PASS       B37   GATE WINGSTRUCT: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
