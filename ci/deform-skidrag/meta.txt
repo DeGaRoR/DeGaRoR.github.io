@@ -1,0 +1,4 @@
+job: deform-skidrag
+sha: 387d8d2203cc1a740ed935563ab863b29c61bcaf
+tree: 387d8d2203cc1a740ed935563ab863b29c61bcaf (claude/deform-skidrag-probe = master + tools/_skidrag_probe.js)
+out: claude/ci-results-deform-skidrag (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
