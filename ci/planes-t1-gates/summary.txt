@@ -1,4 +1,4 @@
-RUNNING planes-t1-gates: 83 gates selected (81 run + DMGGLASS, LIVERYFRAME SKIPPED-BROWSER) + ARCHETYPES --selftest + DESIGN --selftest, on each side; P on WORKER-7f (claude/ci-results-planes-t1-gates-P), B on WORKER-7e (claude/ci-results-planes-t1-gates-B), both since ~02:2xZ; WORKER-7 writes the combined summary here when both are done.
+RUNNING planes-t1-gates: P PASS 45 / FAIL 10 / pending-or-no-verdict 26; B PASS 19 / FAIL 4 / pending-or-no-verdict 58; 2 SKIPPED-BROWSER (DMGGLASS, LIVERYFRAME); verdicts differ on 34 gate(s) 
 P = 22eac83fcc7cb575103a73cd5c08d740e198dda9 (claude/planes-retire-t1), B = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master, its parent); each built (node tools/build.js, not committed); batches of ~12: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batch> (run_gates_long.js = the 1800 s default per-job cap raised to 10800 s, uncommitted).
 SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as text, 506 rows; git diff --name-only B P = 69 files, diff_B_P.txt):
   - the gate's file is in the diff; - its file requires tools/_bake_joined.js or tools/pilot_trace.js, directly or through a tools library (the require chain followed); - COMMITHYGIENE.
@@ -6,4 +6,155 @@ SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as tex
   - withheld: DMGGLASS (playwright), LIVERYFRAME (plane_shot.js) = SKIPPED-BROWSER. ALTIPORT's only browser hit is a comment (tour_real): run.
   - 17 diff files are not a gate's file (tools libs and probes: _test_planes.js, _bake_joined.js, pilot_trace.js, _stol_samebits.js, quickshot.js, tank_*.js, ...): covered through the gates that require them.
 
-gates: SUBSTEP STOL FLIGHTSCRIPT PILOTCANFLY STRIPSURF TAXICLEAR TOUR ALTIPORT GLIDE UNIFY CESSNAVREF PLAN LINEUP SLOPE SPAWNSEAT SIMWORKER-START TAILWHEEL LEAVES MONOWHEEL HUB NACELLE LIGHTWING RODROW ULTRALIGHT ENGINELESS WATERTANK FLIGHTQ SAILPLANE PROFILE DRIVE-TRIP TOW TRAILER WINCH DEFAULT WEIGHT DRAG SKISARDENT BATTPLACE DMGSETTLE DMGLOOK DMGGLASS ROLLANIM PLANELISTS CONTACT TERRAINMATCH LIVERYFRAME HANDLE PILLAR FRAMES INTERIORCUT BUGBATCH COMMITHYGIENE NACLAG GEOPARITY WINGROWS DESIGNCHECK DESIGNSIM PROPCLEAR SPECFIX AIDS COOL RETRACT DESIGN NEWPLANE NEWPLANE-BUILDS ARCHETYPES WIRES HITBOX RWYTREES PETRELTRIM PHYSPAGES STORESPOT POD TUTORWALK TUTORFLY MISSIONFEAS STAGES TUTORLOCK TANKMOUNT DASH GPSFACE SOAR WINGFLEX 
+
+== verdict table (own GATE lines; per shard joined by /):  P | B
+  SUBSTEP            PASS                         | PASS
+  STOL               PASS                         | PASS
+  FLIGHTSCRIPT       PASS                         | PASS
+  PILOTCANFLY        PASS                         | PASS
+  STRIPSURF          PASS                         | PASS
+  TAXICLEAR          FAIL (9)/FAIL (1)/FAIL (1)/PASS | FAIL (9)/FAIL (1)/FAIL (1)/PASS
+  TOUR               (pending / none)             | FAIL (1)/FAIL (3)/PASS/PASS   <- differs
+  ALTIPORT           (pending / none)             | (pending / none)
+  GLIDE              PASS/PASS/PASS/PASS          | PASS/PASS/PASS/PASS
+  UNIFY              (pending / none)             | (pending / none)
+  CESSNAVREF         PASS/PASS                    | PASS/PASS
+  PLAN               PASS                         | PASS
+  LINEUP             FAIL (6)                     | FAIL (6)
+  SLOPE              PASS                         | PASS
+  SPAWNSEAT          PASS                         | PASS
+  SIMWORKER-START    PASS                         | PASS
+  TAILWHEEL          FAIL (1)                     | FAIL (1)
+  LEAVES             PASS                         | PASS
+  MONOWHEEL          PASS                         | PASS
+  HUB                PASS                         | PASS
+  NACELLE            PASS                         | PASS
+  LIGHTWING          PASS                         | PASS
+  RODROW             PASS                         | PASS
+  ULTRALIGHT         PASS                         | PASS
+  ENGINELESS         PASS                         | PASS
+  WATERTANK          PASS                         | (pending / none)   <- differs
+  FLIGHTQ            FAIL (1)                     | (pending / none)   <- differs
+  SAILPLANE          PASS                         | (pending / none)   <- differs
+  PROFILE            PASS                         | (pending / none)   <- differs
+  DRIVE-TRIP         PASS                         | (pending / none)   <- differs
+  TOW                FAIL/PASS/PASS               | (pending / none)   <- differs
+  TRAILER            PASS                         | (pending / none)   <- differs
+  WINCH              PASS                         | (pending / none)   <- differs
+  DEFAULT            PASS                         | (pending / none)   <- differs
+  WEIGHT             PASS                         | (pending / none)   <- differs
+  DRAG               PASS                         | (pending / none)   <- differs
+  SKISARDENT         FAIL (1)                     | (pending / none)   <- differs
+  BATTPLACE          PASS                         | (pending / none)   <- differs
+  DMGSETTLE          FAIL                         | (pending / none)   <- differs
+  DMGLOOK            PASS                         | (pending / none)   <- differs
+  DMGGLASS           SKIPPED-BROWSER              | SKIPPED-BROWSER
+  ROLLANIM           PASS                         | (pending / none)   <- differs
+  PLANELISTS         PASS                         | (pending / none)   <- differs
+  CONTACT            FAIL                         | (pending / none)   <- differs
+  TERRAINMATCH       FAIL                         | (pending / none)   <- differs
+  LIVERYFRAME        SKIPPED-BROWSER              | SKIPPED-BROWSER
+  HANDLE             PASS                         | (pending / none)   <- differs
+  PILLAR             PASS                         | (pending / none)   <- differs
+  FRAMES             PASS                         | (pending / none)   <- differs
+  INTERIORCUT        PASS                         | (pending / none)   <- differs
+  BUGBATCH           PASS                         | (pending / none)   <- differs
+  COMMITHYGIENE      PASS                         | (pending / none)   <- differs
+  NACLAG             PASS                         | (pending / none)   <- differs
+  GEOPARITY          PASS                         | (pending / none)   <- differs
+  WINGROWS           PASS                         | (pending / none)   <- differs
+  DESIGNCHECK        FAIL                         | (pending / none)   <- differs
+  DESIGNSIM          PASS                         | (pending / none)   <- differs
+  PROPCLEAR          PASS                         | (pending / none)   <- differs
+  SPECFIX            PASS                         | (pending / none)   <- differs
+  AIDS               PASS                         | (pending / none)   <- differs
+  COOL               (pending / none)             | (pending / none)
+  RETRACT            (pending / none)             | (pending / none)
+  DESIGN             (pending / none)             | (pending / none)
+  NEWPLANE           (pending / none)             | (pending / none)
+  NEWPLANE-BUILDS    (pending / none)             | (pending / none)
+  ARCHETYPES         (pending / none)             | (pending / none)
+  WIRES              (pending / none)             | (pending / none)
+  HITBOX             (pending / none)             | (pending / none)
+  RWYTREES           (pending / none)             | (pending / none)
+  PETRELTRIM         (pending / none)             | (pending / none)
+  PHYSPAGES          (pending / none)             | (pending / none)
+  STORESPOT          (pending / none)             | (pending / none)
+  POD                (pending / none)             | (pending / none)
+  TUTORWALK          (pending / none)             | (pending / none)
+  TUTORFLY           (pending / none)             | (pending / none)
+  MISSIONFEAS        (pending / none)             | (pending / none)
+  STAGES             (pending / none)             | (pending / none)
+  TUTORLOCK          (pending / none)             | (pending / none)
+  TANKMOUNT          (pending / none)             | (pending / none)
+  DASH               (pending / none)             | (pending / none)
+  GPSFACE            (pending / none)             | (pending / none)
+  SOAR               (pending / none)             | (pending / none)
+  WINGFLEX           (pending / none)             | (pending / none)
+
+== FAIL / WARN / REGRESSED lines found on one side only
+  B only  TOUR: FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  B only  TOUR: FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; yield: 51 member(s) yielded (first: {"beam":131,"cls":"fus","t":915.3049381909682}); break: 1 member(s) broke; prop-strike: the propeller struck (ground, t 915.3); dent
+  B only  TOUR: FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+  B only  TOUR: FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+  P only  FLIGHTQ: FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+  P only  TOW: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+  P only  SKISARDENT: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  P only  DMGSETTLE: FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  P only  DMGSETTLE: FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  P only  CONTACT: FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  P only  CONTACT: FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  P only  CONTACT: FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  P only  CONTACT: FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  P only  CONTACT: FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  P only  CONTACT: FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  P only  CONTACT: FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  P only  TERRAINMATCH: FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  P only  TERRAINMATCH: FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  P only  TERRAINMATCH: FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+  P only  TERRAINMATCH: FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  P only  TERRAINMATCH: FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  P only  TERRAINMATCH: FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  P only  TERRAINMATCH: FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  P only  TERRAINMATCH: FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  P only  TERRAINMATCH: FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  P only  TERRAINMATCH: FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  P only  TERRAINMATCH: FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  P only  TERRAINMATCH: FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  P only  TERRAINMATCH: FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  P only  TERRAINMATCH: FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  P only  TERRAINMATCH: FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  P only  DESIGNCHECK: FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  P only  DESIGNCHECK: mosquito_2: WARN pitch.sm=0.128 pitch.Vh=0.405 pitch.short=0.58 ctl.elevator=0.182 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.52(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.88
+  P only  DESIGNCHECK: ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+  P only  DESIGNCHECK: ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+  P only  DESIGNCHECK: ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+
+== gates PASS on both: do the printed figures differ? (logs diffed after stripping timings, dates, pids, paths)
+  SUBSTEP: identical (3 lines)
+  STOL: identical (3 lines)
+  FLIGHTSCRIPT: identical (3 lines)
+  PILOTCANFLY: identical (3 lines)
+  STRIPSURF: identical (2 lines)
+  GLIDE: identical (16 lines)
+  CESSNAVREF: identical (8 lines)
+  PLAN: identical (3 lines)
+  SLOPE: DIFFERS (2 lines, "-" = B, "+" = P):
+     -## EXIT CODE 1 at <DATE>
+     +rc=1 end <DATE>
+  SPAWNSEAT: identical (2 lines)
+  SIMWORKER-START: identical (2 lines)
+  LEAVES: identical (1 lines)
+  MONOWHEEL: identical (3 lines)
+  HUB: identical (3 lines)
+  NACELLE: identical (3 lines)
+  LIGHTWING: identical (3 lines)
+  RODROW: identical (3 lines)
+  ULTRALIGHT: identical (3 lines)
+  ENGINELESS: DIFFERS (2 lines, "-" = B, "+" = P):
+     -## EXIT CODE 1 at <DATE>
+     +rc=1 end <DATE>
+
+== selftests (P | B):
+  ARCHETYPES --selftest: P FAIL (1) [selftest MISSED  a declared span the clamp bites; FAIL   a rule cannot be broken — that check is inert] | B (not yet)
+  DESIGN --selftest: P no GATE line | B (not yet)
