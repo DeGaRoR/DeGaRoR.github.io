@@ -10,3 +10,5 @@ line 04 start 16:40:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 04 exit 1 17:10:46Z
 line 05 start 17:10:49Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
 line 05 exit 1 17:20:53Z
+line 06 start 17:20:56Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
+line 06 exit 0 17:37:09Z
