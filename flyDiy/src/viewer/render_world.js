@@ -9086,6 +9086,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // house worker's results are kept as every rebake's sources, ~212 MB on gamer: what is never built is never held
   const PREM_BOOT = BUD && BUD.townBoot > 0 ? BUD.townBoot : 4000;
   const premRenderer = () => renderer, premCamera = () => camera;   // the far town's bake links its programs off the frame (G593)
+  // TOWN-FOLD 1 (HLOD-RT): ...keyed for the target the world draws into (app.js's aa, as worldCompile's compilePass), not the
+  // canvas bound between frames; undefined (no resolve, or ?hlodrt=0) leaves the bound target, as before
+  const HLOD_RT = !(typeof location !== 'undefined' && /[?&]hlodrt=0(?:&|$)/.test(location.search || ''));
+  const premTarget = () => { const A = HLOD_RT && typeof window !== 'undefined' ? window.FLYDIY_AA : null; return A && typeof A.target === 'function' ? A.target() : undefined; };
   if (world.premises && world.premises.rec && window.RENDER_PREMISES) {
     try {
       // the patch wears the ring it lies in, chunk by chunk (patchGrounds, G527): the inner ring's material (its
@@ -9112,7 +9116,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // camera, which is where the player actually is (the CG is the aeroplane)
         eye: () => camera.position,
         focalPx: () => ((renderer && renderer.domElement && renderer.domElement.height) || 1080) / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)),   // a metre at a metre, in pixels (the houses' detail cull)
-        renderer: premRenderer, camera: premCamera,
+        renderer: premRenderer, camera: premCamera, target: premTarget,
         // G2063 (TOWN-GEO): with the town on, its patch and roads wait (render_premises GEO) until the eye nears it - geoTick
         defer: townGeoDefer(), geoReach: geoQ('reach'),
         tierU: TIER_U.patch,   // G2115: the patch under the contact tier sinks by it
@@ -10383,7 +10387,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     premisesStart() { if (premisesR || !world.premises || !window.RENDER_PREMISES) return premisesR;
       premisesR = window.RENDER_PREMISES.make(THREE, scene, world, world.premises.rec || null, { game: true, pool: premisesTreePool, editing: () => !!(window.PREMISES_HOST_OPEN), shedDims: () => shedDims,
         ...patchGrounds(),
-        site: { siteRunway, sitePattern, sitePatternIssues, patternPath }, eye: () => camera.position, renderer: premRenderer, camera: premCamera, tierU: TIER_U.patch,
+        site: { siteRunway, sitePattern, sitePatternIssues, patternPath }, eye: () => camera.position, renderer: premRenderer, camera: premCamera, target: premTarget, tierU: TIER_U.patch,
         focalPx: () => ((renderer && renderer.domElement && renderer.domElement.height) || 1080) / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)) });
       return premisesR; },
            setShedDims: d => setShedDims(d),
