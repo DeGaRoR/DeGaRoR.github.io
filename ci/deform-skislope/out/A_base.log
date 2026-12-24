@@ -1,0 +1,434 @@
+[run_gates] 0/13 jobs done · running SKISARDENT 30 s, SKISFLY 30 s
+[run_gates] 0/13 jobs done · running SKISARDENT 60 s, SKISFLY 60 s
+[run_gates] 0/13 jobs done · running SKISARDENT 90 s, SKISFLY 90 s
+[run_gates] 0/13 jobs done · running SKISARDENT 120 s, SKISFLY 120 s
+[run_gates] 0/13 jobs done · running SKISARDENT 150 s, SKISFLY 150 s
+[run_gates] 0/13 jobs done · running SKISARDENT 180 s, SKISFLY 180 s
+[run_gates] 0/13 jobs done · running SKISARDENT 210 s, SKISFLY 210 s
+[run_gates] 0/13 jobs done · running SKISARDENT 240 s, SKISFLY 240 s
+[run_gates] 0/13 jobs done · running SKISARDENT 270 s, SKISFLY 270 s
+[run_gates] 0/13 jobs done · running SKISARDENT 300 s, SKISFLY 300 s
+[run_gates] 0/13 jobs done · running SKISARDENT 330 s, SKISFLY 330 s
+[run_gates] 0/13 jobs done · running SKISARDENT 360 s, SKISFLY 360 s
+[run_gates] 0/13 jobs done · running SKISARDENT 390 s, SKISFLY 390 s
+[run_gates] 0/13 jobs done · running SKISARDENT 420 s, SKISFLY 420 s
+[run_gates] 0/13 jobs done · running SKISARDENT 450 s, SKISFLY 450 s
+[run_gates] 0/13 jobs done · running SKISARDENT 480 s, SKISFLY 480 s
+[run_gates] 0/13 jobs done · running SKISARDENT 510 s, SKISFLY 510 s
+[run_gates] 0/13 jobs done · running SKISARDENT 541 s, SKISFLY 541 s
+[run_gates] 0/13 jobs done · running SKISARDENT 571 s, SKISFLY 571 s
+[run_gates] 0/13 jobs done · running SKISARDENT 601 s, SKISFLY 601 s
+[run_gates] 1/13 jobs done · running SKISARDENT 631 s, TOW/0 1 s
+[run_gates] 1/13 jobs done · running SKISARDENT 661 s, TOW/0 31 s
+[run_gates] 1/13 jobs done · running SKISARDENT 691 s, TOW/0 61 s
+[run_gates] 1/13 jobs done · running SKISARDENT 721 s, TOW/0 91 s
+[run_gates] 1/13 jobs done · running SKISARDENT 751 s, TOW/0 121 s
+[run_gates] 1/13 jobs done · running SKISARDENT 781 s, TOW/0 151 s
+[run_gates] 1/13 jobs done · running SKISARDENT 811 s, TOW/0 181 s
+[run_gates] 1/13 jobs done · running SKISARDENT 841 s, TOW/0 211 s
+[run_gates] 1/13 jobs done · running SKISARDENT 871 s, TOW/0 241 s
+[run_gates] 1/13 jobs done · running SKISARDENT 901 s, TOW/0 271 s
+[run_gates] 1/13 jobs done · running SKISARDENT 931 s, TOW/0 301 s
+[run_gates] 1/13 jobs done · running SKISARDENT 961 s, TOW/0 331 s
+[run_gates] 1/13 jobs done · running SKISARDENT 991 s, TOW/0 361 s
+[run_gates] 1/13 jobs done · running SKISARDENT 1021 s, TOW/0 391 s
+[run_gates] 1/13 jobs done · running SKISARDENT 1051 s, TOW/0 421 s
+[run_gates] 1/13 jobs done · running SKISARDENT 1081 s, TOW/0 451 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1111 s, TOW/1 9 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1141 s, TOW/1 39 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1171 s, TOW/1 69 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1201 s, TOW/1 99 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1231 s, TOW/1 129 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1261 s, TOW/1 159 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1291 s, TOW/1 189 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1321 s, TOW/1 219 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1351 s, TOW/1 249 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1381 s, TOW/1 279 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1411 s, TOW/1 309 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1441 s, TOW/1 339 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1471 s, TOW/1 369 s
+[run_gates] 2/13 jobs done · running SKISARDENT 1501 s, TOW/1 399 s
+[run_gates] 4/13 jobs done · running TOW/2 25 s, SNOWFLY 17 s
+[run_gates] 4/13 jobs done · running TOW/2 55 s, SNOWFLY 47 s
+[run_gates] 4/13 jobs done · running TOW/2 85 s, SNOWFLY 77 s
+[run_gates] 4/13 jobs done · running TOW/2 115 s, SNOWFLY 107 s
+[run_gates] 4/13 jobs done · running TOW/2 145 s, SNOWFLY 137 s
+[run_gates] 4/13 jobs done · running TOW/2 175 s, SNOWFLY 167 s
+[run_gates] 4/13 jobs done · running TOW/2 205 s, SNOWFLY 197 s
+[run_gates] 4/13 jobs done · running TOW/2 235 s, SNOWFLY 227 s
+[run_gates] 4/13 jobs done · running TOW/2 265 s, SNOWFLY 257 s
+[run_gates] 4/13 jobs done · running TOW/2 295 s, SNOWFLY 287 s
+[run_gates] 4/13 jobs done · running TOW/2 325 s, SNOWFLY 317 s
+[run_gates] 4/13 jobs done · running TOW/2 355 s, SNOWFLY 347 s
+[run_gates] 4/13 jobs done · running TOW/2 385 s, SNOWFLY 377 s
+[run_gates] 4/13 jobs done · running TOW/2 415 s, SNOWFLY 407 s
+[run_gates] 4/13 jobs done · running TOW/2 445 s, SNOWFLY 437 s
+[run_gates] 5/13 jobs done · running TOW/2 475 s, SKIS 19 s
+[run_gates] 5/13 jobs done · running TOW/2 505 s, SKIS 49 s
+[run_gates] 5/13 jobs done · running TOW/2 535 s, SKIS 79 s
+[run_gates] 5/13 jobs done · running TOW/2 565 s, SKIS 109 s
+[run_gates] 5/13 jobs done · running TOW/2 595 s, SKIS 139 s
+[run_gates] 6/13 jobs done · running TOW/2 625 s, SOFTGROUND 0 s
+[run_gates] 7/13 jobs done · running SOFTGROUND 30 s, ROUGHWHEEL 15 s
+[run_gates] 7/13 jobs done · running SOFTGROUND 60 s, ROUGHWHEEL 45 s
+[run_gates] 7/13 jobs done · running SOFTGROUND 90 s, ROUGHWHEEL 75 s
+=== SOFTGROUND ===
+(97 s)
+GATE SOFTGROUND: PASS
+[run_gates] 9/13 jobs done · running SLOPE 27 s, MICRO 23 s
+[run_gates] 9/13 jobs done · running SLOPE 57 s, MICRO 53 s
+[run_gates] 9/13 jobs done · running SLOPE 87 s, MICRO 83 s
+[run_gates] 9/13 jobs done · running SLOPE 117 s, MICRO 113 s
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski (rows 1-3 on its ground without the micro), grass Crr 0.05; steep station s -13.150000000000006 grade 11.22 %, mild station s -64.85 grade 2.92 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 11.22 %, mild 2.92 %
+  ok   1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.463 m/s2, the law 0.461 (0.3 %), 27.9 m in 10 s
+  ok   2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.629 m/s2, the law -1.629 (0.0 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -3.28 m/s
+  ok   3 parked on 2.9 % (under Crr), no brake: it stays - 0.08 cm in 2-10 s (0.00 cm in 6-10 s)
+  ok   1b the free roll on the real strip (its micro): it rolls, the bumps cost 0.001-0.006 of Crr on top (measured 0.0038) - Crr paid 0.0538 (grass 0.05, bumps +0.0038), 27.1 m in 10 s, the station 11.39 %
+  ok   2b pushed uphill on the real strip: the bumps cost 0.001-0.006 of Crr on top (measured 0.0042), it rolls back - Crr paid 0.0542 (bumps +0.0042), vAlong at 8 s -3.15 m/s
+  ok   3b parked on the real strip at 3.0 % (under Crr), no brake: it settles (6-10 s under 2 cm; measured 0.87 cm, 3.22 cm in 2-10 s) - 0.87 cm in 6-10 s (3.22 cm in 2-10 s: the settle into the bumps)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.42 cm in 2-10 s (0.12 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.33 cm across the wheels in 2-10 s (rolled -3.68 cm along them, 3.91 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+11 checks, 0 failed
+GATE SLOPE: PASS
+=== TOW ===
+--- shard 0/3 (472.2 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 5.170 ms without the line, 11.233 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (412.4 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 878 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (640.8 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 909 m in (395 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1307 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== SKIS ===
+1 ABSENT IS AS TODAY (the core before the skis, to the bit)
+  ok   builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+  ok   builds/cub_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+  ok   builds/jodel_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: def 2338b1dd0e7f, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: no ski key, no parts.ski
+  ok   bugReports/cessnaFloatsWOrks.json: def d007f378c201, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+  ok   bugReports/cessnaFloatsWOrks.json: no ski key, no parts.ski
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c9a9cf687e9, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: def ca02248bb6d2, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: no ski key, no parts.ski
+  ok   builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+  ok   builds/candidates/carbon_cub_ss.json: no ski key, no parts.ski
+2 THE SPEC: where a ski can be, its bounds, the latent rows
+  ok   a taildragger keeps its plain ski
+  ok   floats: the ski key dropped
+  ok   a merge's null: no key
+  ok   an unknown kind is plain, the bounds hold (L 6 / W 0.08 / ped kept, prot and drop are not a plain ski's): {"kind":"plain","L":6,"W":0.08,"ped":0.3,"third":{"L":0.2}}
+  ok   a wheel-ski: drop and cycle bounded, prot kept, no pedestal row
+  ok   normalising a normalised ski changes nothing
+  ok   the join's nulls drop: {"kind":"plain","L":1.7,"W":0.3}
+  ok   a ski wears no spat (the drawn skis have none)
+  ok   genStolCageOff: the ski rows at "no skis" and the preview are absent (s1R)
+  ok   a ski build keeps its rows, never its preview (gearSki,skiL,s1R)
+  ok   the cage saves no ski row at its default (CAGE_DEFAULT_ABSENT) and never the preview (cageToSpec)
+3 MASS, PRICE AND DRAG PAID
+  ok   plain < penetration < wheel-ski: 13.9 / 18.9 / 29.1 kg, $3890 / 7598 / 17851, CdA 0.114 / 0.131 / 0.173 m2
+  ok   a plain ski replaces its wheel: gear 40.0 kg -> 34.2 (two 9.3 kg tundras off, two 5.6 kg skis on, the tail ski)
+  ok   a wheel-through ski adds to its wheel: gear 59.4 kg
+  ok   the price paid: gear $3848 -> plain $4952, wheel-ski $21732
+  ok   the flown CdA: 0.7814 -> plain 0.6603 (the tundras' drag off) / penetration 0.9120 / wheel-ski 0.9546 m2
+  ok   the aeroplane: 562.1 kg -> plain 555.7, wheel-ski 595.2
+  ok   the PC-6's wheel-ski kit: 145.8 kg (the references: 100-150 kg), $56736
+  ok   an unsized ski is the SS2300 scaled to bear its share at 8000 Pa: 1.21 x 0.275 m, 0.312 m2 bearing, for ~553 kg
+4 WHAT IS DRAWN FLIES (the game's load door: the editor draws, the join measures)
+  ok   the Carbon Cub: the SS2300 as drawn, a wheel-ski - its tyre through the cutout ({"kind":"retract","L":2.007,"W":0.457,"tip":0.09,"at":0.585,"inc":3,"skin":0.051,"skinL":0.025,"beam":0.57,"notchAt":0.49,"mat":null,"ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.6,"W":0.17,"tip":0.027,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the Carbon Cub: the tyre (0.74 x 0.34 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 39 % of the length, the tyre 0.266 m off the shell's centreline)
+  ok   the PC-6: the tyre (0.69 x 0.29 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 44 % of the length, the tyre 0.275 m off the shell's centreline)
+  ok   the SS2300 weighs its 27 lb with rigging on its own outline (0.930 m2 of skins, fixed beside its wheel); as the Cub's wheel-ski (its slide and jack, the cutout grown for the 31" tyre: 0.889 m2) 15.43 kg a ski
+  ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the flown ski is the drawn one (length, toe)
+  ok   the drawn ski is a flown part (the join's edSki parts, app.js's ski rigs on the solver's pitch and selector)
+5 THE AREA SETS THE PRESSURE (a powder layer over HOME)
+  ok   the sinkage falls as the ski grows: 0.6 x 0.12 m 29.6 cm, 1.1 x 0.2 m 18.7 cm, 1.7 x 0.305 m 11.9 cm
+  ok   a well-sized ski sinks 11.9 cm (< 12), the 0.6 x 0.12 m ski 29.6 (the layer: 30 cm)
+  ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)
+  ok   ...on 0.6 x 0.12 m skis it never leaves (ABORT at 8.0 s, 1.3 m moved)
+6 NO WHEEL BRAKES ON STRAIGHT SKIS
+  ok   a straight-ski slide-out on packed snow: 60.6 m with the brake held as without - to the bit
+  ok   a wheel-ski with its skis up keeps its wheel brakes: 59.1 m rolled free, 7.1 braked
+7 THE WHEEL-SKI'S SELECTOR
+  ok   unset, the selector follows the surface: skis up on grass, down on powder
+  ok   the drawn ski rides it: -0.090 m up on grass, 0.000 down
+  ok   the pilot lowers them on the grass: down in 15.02 s (the kit's 15 s cycle)
+  ok   ...and the axles rise onto them: +6.0 cm (the ski's 6 cm below the tyre)
+8 THE BELLY POD ON THE CARBON CUB, END TO END (the garage's ventral cargo pod: spec.pod)
+  ok   the pod survives the game's load door and resolves: 2.10 m, 116 L, rated 65 kg, from 1.07 to 3.17 m aft of the firewall
+  ok   mass and balance: the shell 9.77 kg ($2912), 562.1 -> 574.4 kg, CG 20.0 -> 21.7 % MAC, static margin 0.232
+  ok   the pod full (65 kg): CG 30.5 % MAC, static margin 0.147
+  ok   the drag: axial CdA 0.7814 -> 0.8037 m2 (the pod 0.0220), the range -0.0 %
+  ok   the garage's readout: no red, clearances [["level",0.67],["threePoint",0.29]]
+  ok   the freight: without the pod 6 of 8 placed, with it 7 (flat0, flat1 in the pod, 24 of 65 kg)
+  ok   ...strapped onto the pod's own four nodes (2: a pod torn off takes its freight with it)
+  ok   the pod and the skis together: no red ([["level",0.67],["threePoint",0.29]])
+9 ONE SOFT GROUND - SNOW-MUD'S (its SURFACE codes, GROUND_SOFT, GROUND_SKI_MU; no second version)
+  ok   no second soft ground: world.soft and SOFT_GROUND are gone, the skis call SNOW-MUD's groundSinkPlate / groundSinkWheel
+  ok   with no fresh layer the rut is SNOW-MUD's plate law: 7.86 cm, between groundSinkPlate's 7.09 at rest (2.49 kN on 0.86 m2) and 9.10 at the settle's peak (3.72 kN)
+  ok   SNOW-MUD's row drives it: its powder 4 x softer, the ski 24.27 cm deep (n 1.6: x 2.38 expected)
+  ok   the skis write SNOW-MUD's readouts: out.softZ 10.1 cm = the deepest ski's 10.1 (the frame's substeps against its end; the dust's plough reads it)
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+10 THE WHEEL-SKIS ANSWER THE PLAYER (the cycle by the kit's size, the cell that says it, the air clean)
+  ok   the cycle by the kit's size: the Carbon Cub's wheel-skis in 4.13 s (3.5-6), the PC-6's 15 s (unchanged)
+  ok   the join writes no fixed 15 s cycle into gear.ski (the kit's own, 29c_ski cycle)
+  ok   in the air the skis carry nothing: skiLoad [0,0,0], skiSink [0,0,0]
+  ok   ...and the main skis hang at the rigged incidence (3.0 deg): 3.0, 3.0 deg
+  ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
+  ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
+GATE SKIS: PASS
+=== SKISFLY ===
+the Carbon Cub on straight skis, off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.3 x=0 skis=1.00
+  t=   9.7 LIFTOFF   V=19.8 alt=1.5 x=-82 skis=1.00
+  t=  15.1 CLIMB     V=27.2 alt=17.3 x=-217 skis=1.00
+  t=  38.6 CROSSWIND V=27.5 alt=184.3 x=-852 skis=1.00
+  t=  68.8 DOWNWIND  V=27.5 alt=305.3 x=-1091 skis=1.00
+  t= 154.1 BASE      V=26.8 alt=200.9 x=1107 skis=1.00
+  t= 189.6 FINAL     V=23.8 alt=136.9 x=1294 skis=1.00
+  t= 258.9 FLARE     V=20.7 alt=8.7 x=-44 skis=1.00
+  t= 266.9 ROLLOUT   V=17.1 alt=1.5 x=-189 skis=1.00
+  t= 277.2 STOPPED   V=0.4 alt=1.3 x=-281 skis=1.00
+  touchdown 0.73 m/s, deepest ski 16.7 cm, brake asked 0.30, crashed false
+  ok   the Carbon Cub: a circuit on skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis down), off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.4 x=0 skis=1.00
+  t=   7.0 LIFTOFF   V=28.2 alt=1.6 x=-83 skis=1.00
+  t=  11.3 CLIMB     V=39.3 alt=20.5 x=-236 skis=1.00
+  t=  23.6 CROSSWIND V=41.0 alt=184.4 x=-706 skis=1.00
+  t=  65.1 DOWNWIND  V=33.1 alt=307.0 x=-1245 skis=1.00
+  t= 149.7 BASE      V=32.8 alt=222.0 x=1407 skis=1.00
+  t= 193.2 FINAL     V=29.1 alt=125.8 x=1694 skis=1.00
+  t= 266.8 FLARE     V=25.4 alt=7.5 x=-34 skis=1.00
+  t= 272.0 ROLLOUT   V=22.7 alt=1.6 x=-156 skis=1.00
+  t= 287.8 STOPPED   V=0.4 alt=1.4 x=-351 skis=1.00
+  touchdown 0.45 m/s, deepest ski 19.1 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis up: on its wheels), off and onto the grass
+  t=   0.0 ROLL      V=0.0 alt=1.5 x=0 skis=0.00
+  t=   6.3 LIFTOFF   V=28.1 alt=1.6 x=-78 skis=0.00
+  t=  10.7 CLIMB     V=39.2 alt=20.5 x=-232 skis=0.00
+  t=  23.0 CROSSWIND V=41.0 alt=184.5 x=-702 skis=0.00
+  t=  64.4 DOWNWIND  V=33.1 alt=307.0 x=-1240 skis=0.00
+  t= 148.8 BASE      V=32.8 alt=222.1 x=1408 skis=0.00
+  t= 192.4 FINAL     V=29.1 alt=125.9 x=1694 skis=0.00
+  t= 265.9 FLARE     V=25.4 alt=7.6 x=-34 skis=0.00
+  t= 270.4 ROLLOUT   V=22.6 alt=1.6 x=-139 skis=0.00
+  t= 291.4 STOPPED   V=0.4 alt=1.5 x=-389 skis=0.00
+  touchdown 1.27 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":1411}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.3,"holdSlide":14.5,"to15m":272,"stripLeftAtLiftoff":119,"wallS":523}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4511,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1437}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":134.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":805}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+[run_gates] 12/13 jobs done · running SKISEL 1 s
+[run_gates] 12/13 jobs done · running SKISEL 31 s
+[run_gates] 12/13 jobs done · running SKISEL 62 s
+[run_gates] 12/13 jobs done · running SKISEL 92 s
+[run_gates] 12/13 jobs done · running SKISEL 122 s
+[run_gates] 12/13 jobs done · running SKISEL 152 s
+[run_gates] 12/13 jobs done · running SKISEL 182 s
+[run_gates] 12/13 jobs done · running SKISEL 212 s
+[run_gates] 12/13 jobs done · running SKISEL 242 s
+[run_gates] 12/13 jobs done · running SKISEL 272 s
+[run_gates] 12/13 jobs done · running SKISEL 302 s
+[run_gates] 12/13 jobs done · running SKISEL 332 s
+[run_gates] 12/13 jobs done · running SKISEL 362 s
+[run_gates] 12/13 jobs done · running SKISEL 392 s
+[run_gates] 12/13 jobs done · running SKISEL 422 s
+[run_gates] 12/13 jobs done · running SKISEL 452 s
+[run_gates] 12/13 jobs done · running SKISEL 482 s
+[run_gates] 12/13 jobs done · running SKISEL 512 s
+[run_gates] 12/13 jobs done · running SKISEL 542 s
+[run_gates] 12/13 jobs done · running SKISEL 572 s
+[run_gates] 12/13 jobs done · running SKISEL 602 s
+[run_gates] 12/13 jobs done · running SKISEL 632 s
+[run_gates] 12/13 jobs done · running SKISEL 662 s
+[run_gates] 12/13 jobs done · running SKISEL 692 s
+[run_gates] 12/13 jobs done · running SKISEL 722 s
+[run_gates] 12/13 jobs done · running SKISEL 752 s
+[run_gates] 12/13 jobs done · running SKISEL 782 s
+[run_gates] 12/13 jobs done · running SKISEL 812 s
+[run_gates] 12/13 jobs done · running SKISEL 842 s
+[run_gates] 12/13 jobs done · running SKISEL 872 s
+[run_gates] 12/13 jobs done · running SKISEL 902 s
+[run_gates] 12/13 jobs done · running SKISEL 932 s
+[run_gates] 12/13 jobs done · running SKISEL 962 s
+[run_gates] 12/13 jobs done · running SKISEL 992 s
+[run_gates] 12/13 jobs done · running SKISEL 1022 s
+[run_gates] 12/13 jobs done · running SKISEL 1052 s
+[run_gates] 12/13 jobs done · running SKISEL 1082 s
+[run_gates] 12/13 jobs done · running SKISEL 1112 s
+=== SKISEL ===
+FAIL SIMW: the page ran - child simw exit null SIGKILL
+  ok   INLINE: 1 the garage's wheel-skis reach the flight (parts.ski retract, ctl.ski) - {"manual":true,"kind":"retract","time":4,"ctlHasSki":true,"pos0":0,"simw":false}
+  ok   INLINE: 1 they stand up on HOME's hard ground (the surface's rule) - out.ski 0
+  ok   INLINE: 2 the key (Digit0) DOWN - out.ski 0 -> 1 (the hand 1)
+  ok   INLINE: 2 the key (Digit0) UP - out.ski 1 -> 0 (the hand 0)
+  ok   INLINE: 3 the cockpit's selector DOWN - out.ski 0 -> 1 (the hand 1)
+  ok   INLINE: 3 the cockpit's selector UP - out.ski 1 -> 0 (the hand 0)
+  ok   INLINE: 2-3 four presses made
+  ok   INLINE: 5 the drawn main skis move DOWN by the travel (key) - drawn [-0.083,-0.083] solver [-0.09,-0.09]
+  ok   INLINE: 5 the drawn main skis move UP by the travel (key) - drawn [0.092,0.092] solver [0.09,0.09]
+  ok   INLINE: 5 the drawn main skis move DOWN by the travel (selector) - drawn [-0.091,-0.092] solver [-0.09,-0.09]
+  ok   INLINE: 5 the drawn main skis move UP by the travel (selector) - drawn [0.092,0.092] solver [0.09,0.09]
+  ok   INLINE: 4 no page error, no worker error
+  ok   SIMW+AP: 1 the garage's wheel-skis reach the flight (parts.ski retract, ctl.ski) - {"manual":false,"kind":"retract","time":4,"ctlHasSki":true,"pos0":0,"simw":true}
+  ok   SIMW+AP: 1 they stand up on HOME's hard ground (the surface's rule) - out.ski 0
+  ok   SIMW+AP: 1 the flight runs in the physics worker
+  ok   SIMW+AP: 2 the key (Digit0) DOWN - out.ski 0 -> 1 (the hand 1)
+  ok   SIMW+AP: 2 the key (Digit0) UP - out.ski 1 -> 0 (the hand 0)
+  ok   SIMW+AP: 3 the cockpit's selector DOWN - out.ski 0 -> 1 (the hand 1)
+  ok   SIMW+AP: 3 the cockpit's selector UP - out.ski 1 -> 0 (the hand 0)
+  ok   SIMW+AP: 2-3 four presses made
+  ok   SIMW+AP: 5 the drawn main skis move DOWN by the travel (key) - drawn [-0.092,-0.075] solver [-0.09,-0.09]
+  ok   SIMW+AP: 5 the drawn main skis move UP by the travel (key) - drawn [0.098,0.078] solver [0.09,0.09]
+  ok   SIMW+AP: 5 the drawn main skis move DOWN by the travel (selector) - drawn [-0.101,-0.077] solver [-0.09,-0.09]
+  ok   SIMW+AP: 5 the drawn main skis move UP by the travel (selector) - drawn [0.106,0.078] solver [0.09,0.09]
+  ok   SIMW+AP: 4 no page error, no worker error
+GATE SKISEL: FAIL (1)
+(exit code 1)
+=== SNOWMUDFX ===
+FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 75 us, p99 3286 us, 315 instances
+  (1 s)
+GATE SNOWMUDFX: FAIL (1)
+(exit code 1)
+=== SNOWFLY ===
+ON WHEELS. The pilot's circuit from HOME (take-off roll, outcome) | the no-pilot full-power run (to 0.9 Vs, or the speed it is held at)
+  aeroplane               grass               packed snow (8)         powder (9)                  wet snow (10)
+  Piper Cub (list:1)       105 m flies         102 m flies            REJECTED                    REJECTED
+                          64 m                61 m                    STUCK 0.2/14.7 m/s          STUCK 0.3/14.7 m/s
+  Cessna 172 (list:50)     296 m flies         282 m flies            REJECTED                    REJECTED
+                          188 m               177 m                   STUCK 0.3/23.8 m/s          STUCK 3.1/23.8 m/s
+  PC-6 (drafting, wheels)   96 m flies          95 m flies            REJECTED                    REJECTED
+                          50 m                49 m                    STUCK 17.3/21.4 m/s         STUCK 15.4/21.4 m/s
+  THE LAW at a main's load, 15 m/s: the tyre (compaction + bulldozing) against a ski of its class (sliding + plough), N; the static thrust's share a main
+  Piper Cub (list:1)      powder tyre 2110 (30 cm) / ski 303 (9 cm)   wet tyre 2464 (15 cm) / ski 226 (2 cm)   thrust 607
+  Cessna 172 (list:50)    powder tyre 2129 (30 cm) / ski 657 (10 cm)   wet tyre 2486 (15 cm) / ski 500 (3 cm)   thrust 1099
+  PC-6 (drafting, wheels) powder tyre 3309 (30 cm) / ski 1087 (14 cm)   wet tyre 3864 (15 cm) / ski 812 (4 cm)   thrust 4382
+  FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
+  (448 s)
+GATE SNOWFLY: PASS
+=== ROUGHWHEEL ===
+the Cub (list:1), its main wheels changed; one of the strip's stones under each main 6 m ahead, from rest at a fixed
+  throttle: the share of its speed a wheel keeps over the stone, and the CG's peak vertical acceleration there (m/s^2)
+  stone, throttle         0.15 m standard           0.22 m standard (built)   0.30 m standard           0.36 m tundra             
+  15 cm, 0.3              STOPPED                   keeps 39 %, jolt 7.3      keeps 52 %, jolt 5.3      keeps 69 %, jolt 3.5      
+  20 cm, 0.4              keeps 39 %, jolt 11.7     keeps 57 %, jolt 13.3     keeps 67 %, jolt 9.2      keeps 78 %, jolt 8.2      
+  15 cm, 0.3 OLD LAW      keeps 82 %, jolt 9.1      keeps 78 %, jolt 10.0     keeps 73 %, jolt 11.7     keeps 72 %, jolt 11.3     
+  a 10 m/s taxi over a row of 15 cm stones: the CG's peak vertical acceleration and the gear's peak strain
+    0.15 m standard           16.6 m/s^2, 9.86 %
+    0.22 m standard (built)   17.1 m/s^2, 9.36 %
+    0.30 m standard           18.2 m/s^2, 8.30 %
+    0.36 m tundra             13.6 m/s^2, 8.50 %
+  the strip's own field (STRIP_MICRO chaos 0.8, seed 9), a 10 m/s taxi of 380 m:
+    0.15 m standard           41 s, jolt 8.6 m/s^2, gear 6.98 %; the cams read the ground 49.0 times a frame, the solver 8841 us a frame
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 9609 us a frame
+  (77 s)
+GATE ROUGHWHEEL: PASS
+=== MICRO ===
+the saves read: AFB (39), AFB (41)
+PASS Jolene as shipped is bumpy at the user's marks (the saves) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+PASS Jolene with every strip's micro taken out publishes none (0)
+PASS chaos 0 is off whatever the other knobs say: 0 of 3000 points moved, 0 published
+PASS deterministic: two fields of one record agree bit for bit (0 differ)
+PASS 0 outside the strip's box (0 of the outside points not 0)
+PASS on the last half metre inside an edge only the crown (0 at the edge itself): 0 points carry bumps
+PASS never over its ceiling 1.182 m (0 over, 10874 inside)
+PASS ISO 8608 roughness: chaos 0.4 sd 1.41 cm (class C 0.5-2), 0.8 sd 5.62 cm (class E 2.5-7)
+PASS potholes: 30 on 400 m (expected ~31), 24 in the wheel lanes, 0 reaching the edge taper or the ends
+PASS the bumpy strip is published (1)
+PASS terrainH on w7 = the shipped ground + STRIP_MICRO.at + the stones' bodies to 13.3 mm (the raster's lattice; 303 points, bumps to 25.6 cm)
+PASS off the strip's box nothing moved (0 points)
+PASS the analytic path: the premises' terrainAt carries the field exactly (3.6e-15 m)
+PASS the ground's ceiling holds over the bumps: 0 of 400 rectangles have a point above groundMaxRect
+PASS the stones grow with chaos: the widest 27 cm at 0.2 (cap 28), 54 cm at 0.8
+PASS the clear band and the end pads: 5529 stones reach within 3 m of the centreline or into a pad (70 m on a 600 m strip, 41 m on 250 m), the tallest 6.0 cm proud (cap 6.0 cm); outside, up to 19.8 cm
+PASS the stones on w7 at chaos 0.8: 579, 14-54 cm across, whole inside the strip, none in a rut (0 not)
+PASS the wheels feel them: terrainH = the ground + the stone's body to 0.6 mm at 45 points on stones (bodies to 6.0 cm)
+PASS the drawn ground (terrainH - stoneH) carries none of them: 0.6 mm (0 where stoneH is not the field's)
+PASS the ground's ceiling holds over the stones (0 under)
+PASS no puddle with puddles 0 (0) or a dry soil (0)
+PASS puddles 1, wet 0.9: water in 1095 of 30000 points, never deeper than its hole (0)
+PASS none on a 5 % strip (0)
+  taxi chaos 0: 380 m, vertical accel rms 0.00 m/s2 (peak 0.0), airborne 0.00 s, roll 0.2 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.4: 380 m, vertical accel rms 0.92 m/s2 (peak 6.0), airborne 0.00 s, roll 2.0 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.8: 380 m, vertical accel rms 2.12 m/s2 (peak 7.2), airborne 0.00 s, roll 4.7 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 1: 380 m, vertical accel rms 2.73 m/s2 (peak 16.2), airborne 0.00 s, roll 5.8 deg, under-ground frames 0, breaks 0, yields 0
+PASS the Cub taxies 300 m+ over every chaos upright, undamaged, never under the ground
+  taxi through a row of stones: 380 m, vertical accel peak 17.4 m/s2 (the flat's 0.0), roll 0.2 deg, under 0, breaks 0, yields 0
+PASS the Cub through a row of 40 cm stones: upright, undamaged, never under, the jolt felt (17.4 against 0.0 m/s2 flat)
+PASS the bumps are felt and grow with chaos: rms 0.00 < 0.92 < 2.12 < 2.73 m/s2
+  the ribbon over w7 at chaos 0.8 (1020 x 9 m): rows as before 17719 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm; refined to 0.3 m 176865 vertices, p50 0.3 p99 1.9 max 3.3 mm
+PASS the drawn ribbon is the wheels' ground: p99 1.9 mm (< 10), max 3.3 mm (< 40: a rut's wall between two rows), 176865 vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)
+  rung x2 (0.60 m x 10 cm): 50431 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+  rung x4 (0.75 m x 20 cm): 31349 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+PASS the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 6.3 (< 90) max 9.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 31349 > the plain form 17719 (every rung refined)
+PASS 144 hazards over 4 chaos x 4 strips x 6 seeds: inside 0.3 m of the centreline to 0.5 m of the edge on ONE side, clear of the ends, the other half untouched
+PASS how many: none at chaos 0.1, at most 1 at 0.3, 3 at 0.9 where they fit (000000000000000000000000 / 111111111111111111111111 / 222222222222222222222222 / 333333333333333333333333)
+PASS a hazard's hole holds water when the soil is wet (17 of the holes tried, no potholes on)
+PASS the shader's holes, hazards and relief are the field's, line for line (37 GLSL lines, 28 JS lines), on the field's v (the ribbon's flipped)
+PASS the ribbon's (u, v) is the field's (u, -v) at 60 vertices of w7 (0 off by more than 1 cm)
+PASS the detail rung: full is the shader's text byte for byte, low cuts pvTread, pvBand, pvRuts2, pvHoles, min those and pvWays, nothing else moves (the table's text 25830 / 21465 / 19681 characters), three program keys - on low / min the wheels feel what is not drawn
+PASS exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (1 / 1 texts without the switches), 5 program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none
+PASS pav-pass (USER 23 Dec): on by default, reading each pass from its two texels (no hash in the loop), its own key, nothing else moved, the old path unchanged, the CPU hashes the shader formula
+PASS pav-zero: off by default with no line; ?pavzero=1 discards an exact-0 alpha right where it is set (both paths, never under a debug view), its own key, nothing else moved, the blend normal and straight
+PASS pav-ceil: never in the default text; ?pavceil=1 sends every grass pixel out at the exit (both paths), its own key, nothing else moved
+PASS the strip inspector carries the bumps: the bumpiness and every knob row (crown, ruts, rut, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed) through PG.microSet
+PASS w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor's setter move the ground under the wheels (41.9 cm at most over 60 points of its lanes)
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: PASS
+
+──────── summary ────────
+SOFTGROUND PASS    97.6 s
+SLOPE     PASS   131.5 s
+TOW       FAIL   640.8 s  [3 shards]
+SKIS      PASS   169.2 s
+SKISFLY   PASS   629.9 s
+SKISARDENT FAIL  1506.4 s
+SKISEL    FAIL  1116.0 s
+SNOWMUDFX FAIL     1.0 s
+SNOWFLY   PASS   448.1 s
+ROUGHWHEEL PASS    77.5 s
+MICRO     PASS   141.3 s
+total           4959.3 s
+wall            3486.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+exit 1

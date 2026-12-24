@@ -1,0 +1,13 @@
+SKIROLL {"case":"pc6_packed","grade":0,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":323.1,"t":35.4,"aMean":0.777,"muEff":0.079,"bands":[{"from":22.4,"to":17.9,"a":1.137},{"from":17.9,"to":11.2,"a":0.802},{"from":11.2,"to":4.5,"a":0.511}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":5.4}
+SKIROLL {"case":"pc6_packed_up8","grade":0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":66.5,"t":10.2,"aMean":3.774,"muEff":0.385,"bands":[{"from":22.4,"to":17.9,"a":536.249},{"from":17.9,"to":11.2,"a":1.568},{"from":11.2,"to":4.5,"a":1.294}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":10.4}
+SKIROLL {"case":"pc6_packed_up8_parked","grade":0.08,"slid60s":796.76,"Vend":16.2}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| pc6_packed | 1460 | 22.41 | 323.1 | 35.4 | 0.777 (0.079) | 0.04 | 22.4->17.9: 1.137; 17.9->11.2: 0.802; 11.2->4.5: 0.511 | 0.5 | false |
+| pc6_packed_up8 | 1460 | 22.41 | 66.5 | 10.2 | 3.774 (0.385) | 0.04 | 22.4->17.9: 536.249; 17.9->11.2: 1.568; 11.2->4.5: 1.294 | 0.5 | false |
+
+| parked | grade | slid in 60 s m | V at the end m/s |
+|---|---|---|---|
+| pc6_packed_up8_parked | 0.08 | 796.76 | 16.2 |
+exit 0

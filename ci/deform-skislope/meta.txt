@@ -1,0 +1,1 @@
+job deform-skislope. FIX 6292b0b9f8ef7c1494b2a6976065f85cdf8ac898 (/workspace/wt/tk), BASE origin/master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (/workspace/wt/fc); both built, uncommitted. Probe: a691b56ee flyDiy/tools/_skiroll_probe.js, copied untracked into both trees.
