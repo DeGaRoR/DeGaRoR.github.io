@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-24T09:38:11Z (UTC)
+- state: busy
+- updated: 2026-12-24T10:00:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 09:38Z livery-defmap-2 FINISHED
+- running job: wxwarm-2 (from * World · airfields for A0 / Assist; claude/wx-warm-2 eb5aa1321, ROUNDTRIP + FRAMECOST)
+- last progress: 10:00Z wxwarm-2 started
 - queue: empty
 
 ## Finished jobs
