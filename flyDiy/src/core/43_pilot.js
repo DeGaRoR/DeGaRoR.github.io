@@ -4022,7 +4022,13 @@ function makePilot(sim, def, world, opts) {
       const fr = ap.route && ap.route.from;
       let want = null;
       if (ph === 'DEPART' || ph === 'TAXI' || ph === 'STOP' || ph === 'LINEUP') want = 0;
-      else if ((ph === 'HOLD' || ph === 'ROLL' || ph === 'LIFTOFF') && fr && Number.isFinite(fr.x)) want = skiOn(fr.x, fr.z);
+      // SKI-HOLD (skis-4, 24 Dec: the PC-6 at Ardent's packed hold, 5 m off the centreline, lowered its skis, waited the cycle,
+      // was not lined up - LINEUP, on its wheels: the skis up - HOLD: down again ... four times in 150 s, never rolled): AT THE
+      // HOLD THE SKIS COME DOWN ONLY FOR THE ROLL - once the hold has judged the line-up and the run good (ap.skiHold, set by
+      // the HOLD and kept till the aeroplane leaves the hold for a line-up or a taxi); before that it holds on its wheels
+      if (ph === 'DEPART' || ph === 'TAXI' || ph === 'STOP' || ph === 'LINEUP') ap.skiHold = false;
+      else if (((ph === 'HOLD' && ap.skiHold) || ph === 'ROLL' || ph === 'LIFTOFF') && fr && Number.isFinite(fr.x)) want = skiOn(fr.x, fr.z);
+      else if (ph === 'HOLD') want = 0;
       else if (ph === 'GLIDE' && agl < 150) want = skiOn(cg[0], cg[2]);
       else if (to && Number.isFinite(to.x) && (ph === 'DOWNWIND' || ph === 'BASE' || ph === 'FINAL' || ph === 'CROSSWIND' ||
                ph === 'FLARE' || (ph === 'INBOUND' && Math.hypot(to.x - cg[0], to.z - cg[2]) < 6000))) want = skiOn(to.x, to.z);
@@ -4690,11 +4696,21 @@ function makePilot(sim, def, world, opts) {
           }
           // SKIS-PC6-2: a wheel-ski rolls only with its skis where the hold set them (the kit's ~15 s cycle: the selector's
           // own position, out.ski) - none: the line as it was
+          // SKI-HOLD: the roll is judged on the wheels; judged good, the skis come down (the selector, next step) and the hold
+          // waits out their cycle - lined up when they started, it rolls when they are set even if the soles let it slew a
+          // little (no brakes on skis): still on the strip, within 18 deg (0.95), the run still ahead
+          const rollOK = (lined || (holdN >= 2 && onStrip && alig > 0.95)) && left >= need;
+          if (SKISEL && rollOK) ap.skiHold = true;
+          if (SKISEL && ap.skiHold) {   // (the selector writes the choice on the next step: until then, wait)
+            const fr2 = ap.route.from, cW = world && world.surface ? world.surface(fr2.x, fr2.z) : -1;
+            const wantS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cW] && GROUND_SOFT[cW].skis ? 1 : 0;
+            if (sim.ctl.ski !== wantS) { setStatus('holding: lined up - the wheel-skis ' + (wantS ? 'coming down for the snow' : 'going up for the wheels'), []); break; }
+          }
           if (SKISEL && sim.ctl.ski != null && Math.abs((sim.out.ski != null ? sim.out.ski : sim.ctl.ski) - sim.ctl.ski) > 0.02) {
             setStatus('holding: the wheel-skis ' + (sim.ctl.ski ? 'coming down for the snow' : 'going up for the wheels'), []);
             break;
           }
-          if ((lined || (holdN >= 2 && onStrip && alig > 0.95)) && left >= need) {
+          if (rollOK || (SKISEL && ap.skiHold && onStrip && alig > 0.95 && left >= need)) {
             go('ROLL'); ap.t = Math.max(ap.t, 1);
             ap.trackHold = true; thrRoll = GP.cap; thRest = null; rollS0 = null;
           } else if (holdN < 2 && onStrip && left >= need) {
