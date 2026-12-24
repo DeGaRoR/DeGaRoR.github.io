@@ -1,0 +1,13 @@
+livery-bisect-1 run by a helper of [CLOUD] WORKER-8 (job livery-bisect-1b)
+script: jobs/livery_bisect_1.sh at bcb9120d5476079048ca3296f0411d26f5b84cec (unedited)
+UTC start: 2026-12-24T00:08:37Z
+UTC end:   2026-12-24T00:36:44Z
+nproc: 4
+node -v: v22.24.0
+script exit: completed (summary opens with DONE)
+commands (from the repo root /workspace/DeGaRoR.github.io):
+  git fetch --unshallow origin
+  git fetch origin master claude/a0-brutus-1 claude/livery-jobs
+  git show bcb9120d5476079048ca3296f0411d26f5b84cec:jobs/livery_bisect_1.sh > /tmp/livery_bisect_1.sh
+  nohup bash /tmp/livery_bisect_1.sh > /tmp/lb_out.txt 2>&1 &
+results pushed after each step to claude/ci-results-livery-bisect-1b (separate index, commit-tree chain from 9bc7a13a5, plain push)
