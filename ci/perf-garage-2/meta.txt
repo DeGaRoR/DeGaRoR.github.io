@@ -1,0 +1,21 @@
+JOB perf-garage-2 (job file perf-garage-2.txt at edb3052b092817edfb24d502717c45f9895dc78a)
+CARD sha ce2a24693f2b1a44876d7d5e5dc598d02c101c62 - worktree HEAD check: ce2a24693f2b1a44876d7d5e5dc598d02c101c62
+BASE sha ca43f895e6323c8bd39e0456fd24f9b6adeb0863 - worktree HEAD check: ca43f895e6323c8bd39e0456fd24f9b6adeb0863
+UTC start: Thu Dec 24 11:41:10 UTC 2026
+UTC end:   Thu Dec 24 16:23:10 UTC 2026
+nproc: 4
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          13           0           2          15
+Swap:              0           0           0
+node -v: v22.24.0
+dmesg "killed process": none found
+Worktrees: git worktree add --detach /workspace/wk/card <CARD>; git worktree add --detach /workspace/wk/base <BASE>; logs in /workspace/wk/logs (outside both). Sides run one after the other.
+Commands, per side, from <worktree>/flyDiy:
+  node tools/build.js > build_<side>.log 2>&1
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,GARAGEFIRST,GARAGEBUGS,EDBUGS,POSEHIDDEN,ROOMMERGE,COMMITHYGIENE > <side>_node.log 2>&1
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,ROUNDTRIP,INSTANT,INSTANTREL,GARAGEBUGS-PAGE,GARAGETAPS,SHEDSHADOW,HANGARVIEW,UISMOKE,UISMOKE-PHONE,PHONETAP,PHONEBENCH,PLANETHUMB > <side>_browser.log 2>&1
+Reruns (alone, nothing else running):
+  card: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL > card_rerun_INSTANTREL.log 2>&1
+  base: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL > base_rerun_INSTANTREL.log 2>&1
+Order: card build, card node, card browser, card INSTANTREL rerun, base build, base node, base browser, base INSTANTREL rerun.

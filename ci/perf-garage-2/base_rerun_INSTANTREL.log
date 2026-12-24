@@ -1,0 +1,51 @@
+=== INSTANTREL ===
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  wgSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (26.2 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (25.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (19.7 s)
+  s1X          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (23.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the sit turned under the crew)  (24.9 s)
+  seatH        previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (36.9 s)
+  gearPos      the wheels moved 44.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (23.2 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (22.7 s)
+  gm1Ang       (no visible slider)
+  wall dc3: 583 s (boot 281 s; slowest rows seatH 37 s, wgSpan 26 s, wgChord 26 s)
+  == petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (62.5 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (27.1 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (21.3 s)
+  s1X          (no visible slider)
+  s1Z          previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (25.1 s)
+  seatH        previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (23.5 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (22.8 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1018/1018  same  (noise 5)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (19.9 s)
+  gm1Ang       (no visible slider)
+  wall petrel: 750 s (boot 434 s; slowest rows wgSpan 62 s, wgChord 27 s, s1Z 25 s)
+  == cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.1 s)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.3 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.6 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.0 s)
+  s1Z          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the sit turned under the crew)  (16.8 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (15.1 s)
+  gearPos      (no visible slider)
+  gearRetFrac  (no visible slider)
+  gm1Ang       (no visible slider)
+  wall cub: 463 s (boot 349 s; slowest rows s1Z 17 s, seatH 15 s, wgSpan 12 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+
+──────── summary ────────
+INSTANTREL PASS  1796.2 s
+total           1796.2 s
+
+BATTERY: PASS
+run_gates exit 0
