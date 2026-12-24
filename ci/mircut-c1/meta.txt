@@ -1,0 +1,2 @@
+sha: dbed00621e3e053886050bb93243025ef85cd83e
+census form: --census <car> (separate argument), e.g. node tools/_framecost_check.js --census cub; CUT_OUT=<abs>/ci/mircut-c1/<car>.jsonl FRAMECOST_PROBE=tools/_mircut_census.js; 25-min timeout each; run alone on the machine
