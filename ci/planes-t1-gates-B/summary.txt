@@ -1,4 +1,4 @@
-RUNNING  so far: 28 PASS / 8 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
+RUNNING  so far: 29 PASS / 9 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
 JOB planes-t1-gates-B on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -192,8 +192,9 @@ ALTIPORT: shard 0/4 GATE ALTIPORT: FAIL (1); shard 1/4 GATE ALTIPORT: FAIL (2); 
         FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1099,"breaks":49,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
         FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
         FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
-SKISARDENT: (running - B07)
-BATTPLACE: (running - B07)
+SKISARDENT: GATE SKISARDENT: FAIL (1)   [FAIL, B07]
+        FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+BATTPLACE: GATE BATTPLACE: PASS   [PASS, B07]
 DMGSETTLE: (running - B07)
 DMGLOOK: (running - B07)
 ROLLANIM: (running - B07)
