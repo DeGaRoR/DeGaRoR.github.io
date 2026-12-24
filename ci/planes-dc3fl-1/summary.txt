@@ -1,1 +1,108 @@
-RUNNING since 2026-12-24T14:12:05Z
+DONE planes-dc3fl-1 (helper 8): facts, no verdict. A = df5e50ba9 (lifts off), B = 6f3555491 (brutus-1: merge planes-cabin-1-2).
+The probe (probe_dc3fl.js, probe only) builds the DC-3 exactly as the check's WATER block does (that block is byte-identical on A and B). B's mass (13129.1 kg) matches the 13129 kg the gate printed in B_gates.log.
+
+== 1. SIDE BY SIDE (number | A | B | source; '<- differs' marks a change)
+spec.cabin: every key IDENTICAL on A and B (baggage, seating side4, pilots 2, halfW 1.00610, h 2.62650, len 8.904, noseGap 0.72, 23 seats, seatsX, seatsKg, panel, pilot, canopy, glazedM2 3.595: full list in cmp.txt).
+tail.hX | 15.884 | 15.884 | spec.tail.hX (stab station)
+tail.vX | 14.873 | 14.873 | spec.tail.vX (fin station)
+tail.Sh | 18.662 | 18.662 | spec.tail.Sh
+gen.plant.lh | 10.667 | 10.59 | def.params.gen.plant.lh (tail arm)   <- differs
+fuselage.len | null | null | spec.fuselage.len
+gen.drag.L | 17.456 | 17.456 | def.params.gen.drag.L (body length)
+mass.nodes | 13057.6 | 13129.1 | sum def.nodes[].m (what waterRun prints)   <- differs
+gen.mass | 13057.6 | 13129.1 | def.params.gen.mass   <- differs
+designGross | 14691.6 | 14784.2 | def.parts.designGross   <- differs
+cg.nodes.x | 4.628 | 4.705 | C.defCG(def)[0]   <- differs
+cg.nodes.y | 0.041 | 0.053 | C.defCG(def)[1] (height)   <- differs
+stabTrim | -0.0035 | 0.00344 | def.params.stabTrim   <- differs
+float.P.x | 5.27 | 5.345 | def.parts.floats[0].P.x   <- differs
+float.P.xs | 7.334 | 7.334 | def.parts.floats[0].P.xs (step from bow)
+float.P.L | 12.8 | 12.8 | def.parts.floats[0].P.L
+float.P.y | -3.023 | -3.025 | def.parts.floats[0].P.y   <- differs
+float.P.track | 2.6 | 2.6 | def.parts.floats[0].P.track
+sh.mass | 13057.6 | 13129.1 | C.genShakedown(def).mass   <- differs
+sh.cgX | 4.628 | 4.705 | genShakedown.cgX   <- differs
+sh.npX | 5.202 | 5.209 | genShakedown.npX   <- differs
+sh.staticMargin | 0.157 | 0.1379 | genShakedown.staticMargin   <- differs
+sh.cBar | 3.655 | 3.655 | genShakedown.cBar
+sh.cgEmptyX | 4.755 | 4.854 | genShakedown.cgEmptyX   <- differs
+sh.empty | 9957.482 | 10028.942 | genShakedown.empty   <- differs
+aids.cg.x | 4.628 | 4.705 | genDesignAids.cg[0] (design frame)   <- differs
+aids.cg.y | 0.041 | 0.053 | genDesignAids.cg[1]   <- differs
+aids.npX | 5.202 | 5.209 | genDesignAids.npX   <- differs
+aids.floats.stepX | 5.27 | 5.345 | genDesignAids.floats.stepX (step keel node)   <- differs
+aids.floats.keelY | -3.023 | -3.025 | genDesignAids.floats.keelY   <- differs
+aids.floats.stepX-cgX | 0.642 | 0.641 | stepX - aids.cg.x   <- differs
+aids.floats.ang | 11.84 | 11.76 | genDesignAids.floats.ang (deg, + = step aft of CG)   <- differs
+aids.floats.want | [8,16,12] | [8,16,12] | genDesignAids.floats.want (GEN_AIDS.stepDeg)
+aids.floats.moveX | 0.011 | 0.017 | genDesignAids.floats.moveX   <- differs
+aids.floats.bowX | -2.064 | -1.989 | genDesignAids.floats.bowX   <- differs
+aids.floats.reserve | 2.032 | 2.02 | genDesignAids.floats.reserve   <- differs
+aids.tails.Vh | 0.598 | 0.598 | genDesignAids.tails.Vh
+aids.stab.x | 15.295 | 15.295 | genDesignAids.lift[stab].x
+aids.row.step | pass: 11.84 the step is 0.64 m aft of the CG (11.84 deg) | pass: 11.76 the step is 0.64 m aft of the CG (11.76 deg) | genDesignAids rows aid.step   <- differs
+counts | nodes 167 beams 712 strips 37 | nodes 167 beams 712 strips 37 | def
+
+== 2. THE HYDROPLANE RUN (the gate's waterRun; same pilot, same sea lane; traced every 1 s: A_trace.tsv, B_trace.tsv)
+Each run was made twice (before and after adding the pilot-report fields to the probe), with identical results.
+The float's per-tick 'wet' (s.hydro.floats[i].wet) is the planing signal; 'lam' is an array of 4 zeros on both sides and says nothing.
+ON THE STEP (the hump): on both sides, wet falls from ~20-23 to ~2-3 per float between t 15 and 20 s, at about 29.6 kt, with pitch peaking at 15.2 deg at t 20 s (A 15.21, B 15.14). Up to t 20 the two runs are within 0.2 kt and 0.3 deg of each other.
+AFTER THE HUMP (mean acceleration from the 1-s trace):
+  A 20-30 s: 29.65 -> 35.11 kt, mean accel 0.281 m/s2, pitch 15.21 -> 11.99
+  A 30-40 s: 35.11 -> 49.36 kt, mean accel 0.733 m/s2, pitch 11.99 -> 8.70
+  A 40-50 s: 49.36 -> 68.52 kt, mean accel 0.986 m/s2, pitch 8.70 -> 7.34
+  B 20-30 s: 29.54 -> 33.06 kt, mean accel 0.181 m/s2, pitch 15.14 -> 12.96
+  B 30-40 s: 33.06 -> 42.78 kt, mean accel 0.500 m/s2, pitch 12.96 -> 10.18
+  B's pitch runs 0.7-1.8 deg above A's from t 25 s on (t 35: A 10.58, B 11.90; t 42: A 8.14, B 9.85). Thrust is the same on both (32951 N at full throttle; A's falls off only from t 40 s, as its speed grows). The elevator stays at the same 0.02 from t 23 s on both.
+TOP SPEED / PITCH THERE: A 81.2 kt (41.78 m/s) at t 57.1 s (the run's end, 3 s after lift-off), pitch 10.03 deg. B 46.8 kt (24.09 m/s) at t 42.62 s, pitch 9.71 deg.
+LIFT-OFF: A at 54.08 s, 39.23 m/s (76.3 kt), 1023 m (the pilot's phase is LIFTOFF from t 53.6 s; VRot 37.2 m/s). B: none.
+WHY B'S RUN ENDS: the pilot rejects the take-off at t 42.6 s, verdict 'rejected-takeoff': "will not reach Vr: 0.76 m/s^2 needs 534 m more, 869 m left" (VRot 37.3 m/s; it was at 24.07 m/s). The gate's loop then breaks on ap.phase === 'ABORT'. The run never reaches 75 s.
+
+== 3. DIFFERING LEAVES, spec.* and def.params.* (76 in all; full list in leaves_all.txt; node/beam/strip counts 167/712/37 on both)
+  spec.gear.floats.y: -3.0228 -> -3.02482
+  spec.gear.floats.x: 5.26997 -> 5.34548
+  params.prop.Tstatic: 16172.2 -> 16195.9
+  params.prop.kV2: 1.11676 -> 1.12532
+  params.stabTrim: -0.00349674 -> 0.00343981
+  params.fusCdA.0: 2.53566 -> 2.57193
+  params.fusCdA.1: 13.9197 -> 14.375
+  params.fusCdA.2: 13.9197 -> 14.375
+  params.fusCdAAft.1: 2.79867 -> 3.54777
+  params.fusCdAAft.2: 2.79867 -> 3.54777
+  params.bodyMunk.vol: 55.218 -> 59.44
+  params.ap.VRot: 37.2 -> 37.3
+  params.ap.VClimbMin: 49.7 -> 49.8
+  params.ap.VClimb: 51.9 -> 52.1
+  params.ap.VCruise: 68.2 -> 67.8
+  params.ap.VAppr: 48.6667 -> 48.8097
+  params.ap.VApprShort: 42.5606 -> 42.6174
+  params.ap.VTailUp: 29.7 -> 29.8
+  params.ap.VBrakeOn: 28.2 -> 28.3
+  params.ap.TORun: 637 -> 647
+  params.ap.rollD: 0.662 -> 0.666
+  params.ap.flareRate: 0.102 -> 0.103
+  params.ap.slew: 0.834 -> 0.798
+  params.ap.thrCruise: 0.682479 -> 0.681927
+  params.ap.thrAppr: 0.383 -> 0.387
+  params.ap._mass: 13057.6 -> 13129.1
+  params.ap.rollP: 1.195 -> 1.191
+  params.ap.pitchP: 0.912 -> 0.872
+  params.ap.pitchD: 1.326 -> 1.324
+  params.ap._plant.M: 13057.6 -> 13129.1
+  params.ap._plant.Ixx: 185513 -> 186185
+  params.ap._plant.Iyy: 179618 -> 183778
+  params.ap._plant.Lda: 1616340 -> 1597430
+  params.ap._plant.Lp: -965457 -> -959794
+  params.ap._plant.lh: 10.6668 -> 10.59
+  params.ap._plant.Mde: 855183 -> 839097
+  params.ap._plant.Mq: -287834 -> -282041
+  params.ap.VTurn: 58.4 -> 58.3
+  params.ap.thrFloor: 0.059 -> 0.06
+  params.ap.vsFloor: -0.084 -> -0.085
+  ... and the rest in leaves_all.txt.
+  The largest relative moves among these: params.fusCdAAft.1/.2 2.79867 -> 3.54777 (+27 %); params.bodyMunk.vol and gen.drag.vol 55.218 -> 59.44 (+7.6 %); gen.drag.swet 108.234 -> 113.952 (+5.3 %); gen.drag.body 0.62142 -> 0.654251 (+5.3 %); fusCdA.1/.2 13.9197 -> 14.375 (+3.3 %); mass +71.5 kg (empty 9957.5 -> 10028.9 kg); stabTrim -0.00350 -> +0.00344 (the sign changes); plant.Iyy +2.3 %; tail arm lh 10.667 -> 10.590.
+
+== 4. B GATES (B_gates.log; exit 1)
+GATE FLOATSCLASSIC: PASS
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+GATE FLOATSCLASSIC-WATER: FAIL

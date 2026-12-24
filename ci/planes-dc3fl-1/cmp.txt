@@ -1,0 +1,105 @@
+number | A | B | source
+cabin.baggage | 40 | 40 | spec.cabin
+cabin.seating | side4 | side4 | spec.cabin
+cabin.glazing | glass | glass | spec.cabin
+cabin.pilots | 2 | 2 | spec.cabin
+cabin.pax | 0 | 0 | spec.cabin
+cabin.halfW | 1.0060981277536192 | 1.0060981277536192 | spec.cabin
+cabin.h | 2.626498887000386 | 2.626498887000386 | spec.cabin
+cabin.len | 8.904 | 8.904 | spec.cabin
+cabin.noseGap | 0.7199999999999993 | 0.7199999999999993 | spec.cabin
+cabin.seatX | 0 | 0 | spec.cabin
+cabin.seatY | 0.1 | 0.1 | spec.cabin
+cabin.seatPitch | 0.86 | 0.86 | spec.cabin
+cabin.seatsX | [0.4699999999999995,0.4699999999999995,2.661999999999999,2.661999999999999,2.661999999999999,3.757999999999999,3.757999999999999,3.757999999999999,4.853999999999999,4.853999999999999,4.853999999999999,5.949999999999999,5.949999999999999,5.949999999999999,7.045999999999999,7.045999999999999,7.045999999999999,8.142,8.142,8.142,9.238,9.238,9.238] | [0.4699999999999995,0.4699999999999995,2.661999999999999,2.661999999999999,2.661999999999999,3.757999999999999,3.757999999999999,3.757999999999999,4.853999999999999,4.853999999999999,4.853999999999999,5.949999999999999,5.949999999999999,5.949999999999999,7.045999999999999,7.045999999999999,7.045999999999999,8.142,8.142,8.142,9.238,9.238,9.238] | spec.cabin
+cabin.seats | 23 | 23 | spec.cabin
+cabin.occupied | [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] | [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] | spec.cabin
+cabin.panel | {"on":true,"depth":0.27,"inset":0.06,"wrap":0.5} | {"on":true,"depth":0.27,"inset":0.06,"wrap":0.5} | spec.cabin
+cabin.pilot | {"show":true,"stature":1.75,"lean":17,"thigh":-9,"shank":10,"armDown":40,"fore":6,"head":-11,"armIn":26,"ankle":40,"toeOut":7,"hipOut":0,"kneeOut":3} | {"show":true,"stature":1.75,"lean":17,"thigh":-9,"shank":10,"armDown":40,"fore":6,"head":-11,"armIn":26,"ankle":40,"toeOut":7,"hipOut":0,"kneeOut":3} | spec.cabin
+cabin.canopy | {"height":0,"sill":0.3,"skew":0.42,"bubble":0.7,"lid":1,"width":1,"x0":null,"x1":null,"reach":null,"joint":"square","jointRun":3,"facet":false,"sun":0,"sunStart":0.38,"sides":false,"sideTop":0.34,"sideDepth":0.5,"sideReach":1,"sideGap":0.1,"wsAngle":null,"wsCurve":1,"style":"screen"} | {"height":0,"sill":0.3,"skew":0.42,"bubble":0.7,"lid":1,"width":1,"x0":null,"x1":null,"reach":null,"joint":"square","jointRun":3,"facet":false,"sun":0,"sunStart":0.38,"sides":false,"sideTop":0.34,"sideDepth":0.5,"sideReach":1,"sideGap":0.1,"wsAngle":null,"wsCurve":1,"style":"screen"} | spec.cabin
+cabin.glazingMat | acrylic | acrylic | spec.cabin
+cabin.glazedM2 | 3.595 | 3.595 | spec.cabin
+cabin.seatsKg | [20,20,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18] | [20,20,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18] | spec.cabin
+tail.hX | 15.884 | 15.884 | spec.tail.hX (stab station)
+tail.vX | 14.873 | 14.873 | spec.tail.vX (fin station)
+tail.Sh | 18.662 | 18.662 | spec.tail.Sh
+gen.plant.lh | 10.667 | 10.59 | def.params.gen.plant.lh (tail arm)   <- differs
+fuselage.len | null | null | spec.fuselage.len
+gen.drag.L | 17.456 | 17.456 | def.params.gen.drag.L (body length)
+mass.nodes | 13057.6 | 13129.1 | sum def.nodes[].m (what waterRun prints)   <- differs
+gen.mass | 13057.6 | 13129.1 | def.params.gen.mass   <- differs
+designGross | 14691.6 | 14784.2 | def.parts.designGross   <- differs
+cg.nodes.x | 4.628 | 4.705 | C.defCG(def)[0]   <- differs
+cg.nodes.y | 0.041 | 0.053 | C.defCG(def)[1] (height)   <- differs
+stabTrim | -0.0035 | 0.00344 | def.params.stabTrim   <- differs
+float.P.x | 5.27 | 5.345 | def.parts.floats[0].P.x   <- differs
+float.P.xs | 7.334 | 7.334 | def.parts.floats[0].P.xs (step from bow)
+float.P.L | 12.8 | 12.8 | def.parts.floats[0].P.L
+float.P.y | -3.023 | -3.025 | def.parts.floats[0].P.y   <- differs
+float.P.track | 2.6 | 2.6 | def.parts.floats[0].P.track
+sh.mass | 13057.6 | 13129.1 | C.genShakedown(def).mass   <- differs
+sh.cgX | 4.628 | 4.705 | genShakedown.cgX   <- differs
+sh.npX | 5.202 | 5.209 | genShakedown.npX   <- differs
+sh.staticMargin | 0.157 | 0.1379 | genShakedown.staticMargin   <- differs
+sh.cBar | 3.655 | 3.655 | genShakedown.cBar
+sh.cgEmptyX | 4.755 | 4.854 | genShakedown.cgEmptyX   <- differs
+sh.empty | 9957.482 | 10028.942 | genShakedown.empty   <- differs
+aids.cg.x | 4.628 | 4.705 | genDesignAids.cg[0] (design frame)   <- differs
+aids.cg.y | 0.041 | 0.053 | genDesignAids.cg[1]   <- differs
+aids.npX | 5.202 | 5.209 | genDesignAids.npX   <- differs
+aids.floats.stepX | 5.27 | 5.345 | genDesignAids.floats.stepX (step keel node)   <- differs
+aids.floats.keelY | -3.023 | -3.025 | genDesignAids.floats.keelY   <- differs
+aids.floats.stepX-cgX | 0.642 | 0.641 | stepX - aids.cg.x   <- differs
+aids.floats.ang | 11.84 | 11.76 | genDesignAids.floats.ang (deg, + = step aft of CG)   <- differs
+aids.floats.want | [8,16,12] | [8,16,12] | genDesignAids.floats.want (GEN_AIDS.stepDeg)
+aids.floats.moveX | 0.011 | 0.017 | genDesignAids.floats.moveX   <- differs
+aids.floats.bowX | -2.064 | -1.989 | genDesignAids.floats.bowX   <- differs
+aids.floats.reserve | 2.032 | 2.02 | genDesignAids.floats.reserve   <- differs
+aids.tails.Vh | 0.598 | 0.598 | genDesignAids.tails.Vh
+aids.stab.x | 15.295 | 15.295 | genDesignAids.lift[stab].x
+aids.row.step | pass: 11.84 the step is 0.64 m aft of the CG (11.84 deg) | pass: 11.76 the step is 0.64 m aft of the CG (11.76 deg) | genDesignAids rows aid.step   <- differs
+counts | nodes 167 beams 712 strips 37 | nodes 167 beams 712 strips 37 | def
+run A {"bad":false,"endT":57.1,"endPhase":"LIFTOFF","lift":{"t":54.08,"V_ms":39.23,"V_kt":76.3,"dist":1023},"Vmax_ms":41.78,"Vmax_kt":81.2,"Vmax_t":57.1,"Vmax_pitch":10.03,"propWet":0,"hydroWetKeys":["rec","F","ctx","out","mNode","side","lam","h","wet","wrDown"]}
+run B {"bad":false,"endT":42.62,"endPhase":"ABORT","lift":null,"Vmax_ms":24.09,"Vmax_kt":46.8,"Vmax_t":42.62,"Vmax_pitch":9.71,"propWet":0,"hydroWetKeys":["rec","F","ctx","out","mNode","side","lam","h","wet","wrDown"]}
+DIFFERING LEAVES (spec.* and def.params.*): 76 in all; arrays over 24 items are compared by length + hash
+  spec.gear.floats.y: -3.0228 -> -3.02482
+  spec.gear.floats.x: 5.26997 -> 5.34548
+  params.prop.Tstatic: 16172.2 -> 16195.9
+  params.prop.kV2: 1.11676 -> 1.12532
+  params.stabTrim: -0.00349674 -> 0.00343981
+  params.fusCdA.0: 2.53566 -> 2.57193
+  params.fusCdA.1: 13.9197 -> 14.375
+  params.fusCdA.2: 13.9197 -> 14.375
+  params.fusCdAAft.1: 2.79867 -> 3.54777
+  params.fusCdAAft.2: 2.79867 -> 3.54777
+  params.bodyMunk.vol: 55.218 -> 59.44
+  params.ap.VRot: 37.2 -> 37.3
+  params.ap.VClimbMin: 49.7 -> 49.8
+  params.ap.VClimb: 51.9 -> 52.1
+  params.ap.VCruise: 68.2 -> 67.8
+  params.ap.VAppr: 48.6667 -> 48.8097
+  params.ap.VApprShort: 42.5606 -> 42.6174
+  params.ap.VTailUp: 29.7 -> 29.8
+  params.ap.VBrakeOn: 28.2 -> 28.3
+  params.ap.TORun: 637 -> 647
+  params.ap.rollD: 0.662 -> 0.666
+  params.ap.flareRate: 0.102 -> 0.103
+  params.ap.slew: 0.834 -> 0.798
+  params.ap.thrCruise: 0.682479 -> 0.681927
+  params.ap.thrAppr: 0.383 -> 0.387
+  params.ap._mass: 13057.6 -> 13129.1
+  params.ap.rollP: 1.195 -> 1.191
+  params.ap.pitchP: 0.912 -> 0.872
+  params.ap.pitchD: 1.326 -> 1.324
+  params.ap._plant.M: 13057.6 -> 13129.1
+  params.ap._plant.Ixx: 185513 -> 186185
+  params.ap._plant.Iyy: 179618 -> 183778
+  params.ap._plant.Lda: 1616340 -> 1597430
+  params.ap._plant.Lp: -965457 -> -959794
+  params.ap._plant.lh: 10.6668 -> 10.59
+  params.ap._plant.Mde: 855183 -> 839097
+  params.ap._plant.Mq: -287834 -> -282041
+  params.ap.VTurn: 58.4 -> 58.3
+  params.ap.thrFloor: 0.059 -> 0.06
+  params.ap.vsFloor: -0.084 -> -0.085
+  ... and 36 more (all in leaves_all.txt)

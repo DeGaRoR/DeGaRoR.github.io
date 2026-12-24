@@ -1,0 +1,6 @@
+job planes-dc3fl-1 (runner WORKER-4 HELPER 8); claim pushed 33a508a9c
+A df5e50ba969b87d2500f7e4d505e6557bae449c3 rev-parse df5e50ba969b87d2500f7e4d505e6557bae449c3; B 6f35554915a9ba88fa7156eb83de3ab207616972 rev-parse 6f35554915a9ba88fa7156eb83de3ab207616972; is-shallow false
+builds: (flyDiy/) node tools/build.js in each, exit 0 both (never committed)
+probe: node --max-old-space-size=4096 probe_dc3fl.js side <wt>/flyDiy/tools <X>.json <X>_trace.tsv (A and B); node probe_dc3fl.js cmp A.json B.json > cmp.txt
+B_gates | (flyDiy/) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=FLOATSCLASSIC,FLOATSCLASSIC-WATER | exit 1 | 2026-12-24T14:13:13Z | 2026-12-24T14:17:24Z
+start 2026-12-24T14:12:05Z, end 2026-12-24T14:19:28Z; nproc 4; node v22.24.0
