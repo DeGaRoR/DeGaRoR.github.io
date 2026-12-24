@@ -1,0 +1,87 @@
+DONE - step 1 (--fastoff): GATE DIAG: FAIL (1 row(s) differ); step 2 (--afmemo0): GATE DIAG: FAIL (1 row(s) differ); step 3 (--nokeep): GATE DIAG: PASS
+JOB ws554b-g4 (from * Planes · fleet fixes). ref 4e81e849d89038f2c8a67582c09e975efbde898c (claude/planes-ws554b-2), HEAD checked; built in my tree only (build 4559ab7f37b7, never committed); each step run alone from flyDiy/tools; nproc 4, node v22.24.0
+
+=== STEP 1: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --nopose --specdiff --fastoff
+    2026-12-23T23:50:57Z -> 2026-12-23T23:55:50Z exit 1
+--- GATE line:
+GATE DIAG: FAIL (1 row(s) differ)
+--- the switch's own line:
+  RELEASE_FAST_OFF on both ways (--fastoff)
+--- the boot spec line:
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+--- from the gearRetFrac row line down to the 'wall' line, word for word:
+  gearRetFrac  previews 4/4 (deformed 0)  objects 1181/1181  DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (18.1 s)
+     @844 short: Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@97: 0.98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 3343:15021:-5321.08068:-21286.10058:140674427:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@97: 0.98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 3585:14730:-5314.09194:-21253.65071:137041699:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     @845 short: Mesh # edWellNac # true # 0 # 0,0,1,0,0.14132,0.98 ..@107: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 1561:3900:-1948.56681:-7793.68091:21763820:aCav,normal,position: # MeshPhysicalMaterial||b6bcc3|000000|1|false|2|true|true
+     long:  Mesh # edWellNac # true # 0 # 0,0,1,0,0.14132,0.98 ..@107: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 1585:3960:-1326.34992:-5303.92694:22406941:aCav,normal,position: # MeshPhysicalMaterial||b6bcc3|000000|1|false|2|true|true
+     @857 short: Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@98: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,-2.61,1 # 3351:15045:-5307.88416:-21220.37217:141154130:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@98: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,-2.61,1 # 3495:14748:-5427.65014:-21697.69682:137485885:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     SPEC DIFFERS at 13 path(s):
+     spec.gear.retract.lift.mains: short 1.0038  long 1.2243
+     spec.gear.wells.0.x.0: short 2.548  long 2.378
+     spec.gear.wells.0.x.1: short 3.742  long 3.663
+     spec.gear.wells.0.lv.1: short 0.033  long 0.118
+     spec.gear.wells.0.span.0: short 0.159  long 0.179
+     spec.gear.wells.0.span.1: short 0.199  long 0.213
+     spec.gear.wells.0.wingL: short 30.598  long 98.056
+     spec.gear.wells.1.x.0: short 2.548  long 2.378
+     spec.gear.wells.1.x.1: short 3.742  long 3.663
+     spec.gear.wells.1.lv.1: short 0.033  long 0.118
+     spec.gear.wells.1.span.0: short 0.159  long 0.179
+     spec.gear.wells.1.span.1: short 0.199  long 0.213
+     spec.gear.wells.1.wingL: short 30.598  long 98.056
+     footwell, crew: short {"xHalf":1.25,"yLip":-4.618,"zTop":0.147,"zFloor":-0.454}  long {"xHalf":1.25,"yLip":-4.618,"zTop":0.147,"zFloor":-0.454}
+   writes, short:
+     -4.618/0.147/-0.454  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+     -4.618/0.147/-0.454  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -4.618/0.147/-0.454  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+
+=== STEP 2: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --nopose --specdiff --afmemo0
+    2026-12-23T23:55:50Z -> 2026-12-24T00:00:32Z exit 1
+--- GATE line:
+GATE DIAG: FAIL (1 row(s) differ)
+--- the switch's own line:
+  the airframe memo off on both ways (--afmemo0)
+--- the boot spec line:
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+--- from the gearRetFrac row line down to the 'wall' line, word for word:
+  gearRetFrac  previews 4/4 (deformed 0)  objects 1181/1181  DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (19.6 s)
+     @844 short: Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@97: 0.98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 3343:15021:-5321.08068:-21286.10058:140674427:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@97: 0.98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 3585:14730:-5314.09194:-21253.65071:137041699:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     @845 short: Mesh # edWellNac # true # 0 # 0,0,1,0,0.14132,0.98 ..@107: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 1561:3900:-1948.56681:-7793.68091:21763820:aCav,normal,position: # MeshPhysicalMaterial||b6bcc3|000000|1|false|2|true|true
+     long:  Mesh # edWellNac # true # 0 # 0,0,1,0,0.14132,0.98 ..@107: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,2.61,1 # 1585:3960:-1326.34992:-5303.92694:22406941:aCav,normal,position: # MeshPhysicalMaterial||b6bcc3|000000|1|false|2|true|true
+     @857 short: Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@98: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,-2.61,1 # 3351:15045:-5307.88416:-21220.37217:141154130:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0,- ..@98: .98996,0,0,-0.98996,0.14132,0,0,-2.67963,2.67503,-2.61,1 # 3495:14748:-5427.65014:-21697.69682:137485885:aCav,normal,position: # MeshPhysicalMaterial||a52129|000000|1|false|2|true|
+     SPEC DIFFERS at 13 path(s):
+     spec.gear.retract.lift.mains: short 1.0038  long 1.2243
+     spec.gear.wells.0.x.0: short 2.548  long 2.378
+     spec.gear.wells.0.x.1: short 3.742  long 3.663
+     spec.gear.wells.0.lv.1: short 0.033  long 0.118
+     spec.gear.wells.0.span.0: short 0.159  long 0.179
+     spec.gear.wells.0.span.1: short 0.199  long 0.213
+     spec.gear.wells.0.wingL: short 30.598  long 98.056
+     spec.gear.wells.1.x.0: short 2.548  long 2.378
+     spec.gear.wells.1.x.1: short 3.742  long 3.663
+     spec.gear.wells.1.lv.1: short 0.033  long 0.118
+     spec.gear.wells.1.span.0: short 0.159  long 0.179
+     spec.gear.wells.1.span.1: short 0.199  long 0.213
+     spec.gear.wells.1.wingL: short 30.598  long 98.056
+     footwell, crew: short {"xHalf":1.25,"yLip":-4.618,"zTop":0.147,"zFloor":-0.454}  long {"xHalf":1.25,"yLip":-4.618,"zTop":0.147,"zFloor":-0.454}
+   writes, short:
+     -4.618/0.147/-0.454  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+     -4.618/0.147/-0.454  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -4.618/0.147/-0.454  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+
+=== STEP 3: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --nopose --specdiff --nokeep
+    2026-12-24T00:00:32Z -> 2026-12-24T00:05:28Z exit 0
+--- GATE line:
+GATE DIAG: PASS
+--- the switch's own line:
+  sheetKeep off on both ways (--nokeep)
+--- the boot spec line:
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+--- from the gearRetFrac row line down to the 'wall' line, word for word:
+  gearRetFrac  previews 1/4 (deformed 0)  objects 1181/1181  same  (noise 3)  [the cage did not move]  release: whole (the sheet moved)  (32.0 s)

@@ -1,0 +1,8 @@
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  pose/hold off (--nopose): every tick builds as on master
+  sheetKeep off on both ways (--nokeep)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  gearRetFrac  previews 1/4 (deformed 0)  objects 1181/1181  same  (noise 3)  [the cage did not move]  release: whole (the sheet moved)  (32.0 s)
+  wall dc3: 296 s (boot 251 s; slowest rows gearRetFrac 32 s)
+  every drag ended on the plain build's aeroplane
+GATE DIAG: PASS
