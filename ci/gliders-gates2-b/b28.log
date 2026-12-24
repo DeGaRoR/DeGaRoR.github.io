@@ -1,0 +1,918 @@
+[run_gates] 0/29 jobs done · running WALKSKIP 30 s
+[run_gates] 0/29 jobs done · running WALKSKIP 60 s
+[run_gates] 0/29 jobs done · running WALKSKIP 90 s
+[run_gates] 0/29 jobs done · running WALKSKIP 120 s
+[run_gates] 0/29 jobs done · running WALKSKIP 150 s
+[run_gates] 0/29 jobs done · running WALKSKIP 180 s
+[run_gates] 0/29 jobs done · running WALKSKIP 210 s
+[run_gates] 0/29 jobs done · running WALKSKIP 240 s
+[run_gates] 0/29 jobs done · running WALKSKIP 270 s
+[run_gates] 0/29 jobs done · running WALKSKIP 300 s
+[run_gates] 0/29 jobs done · running WALKSKIP 330 s
+[run_gates] 0/29 jobs done · running WALKSKIP 360 s
+[run_gates] 0/29 jobs done · running WALKSKIP 390 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 6 s, INSTANTREL/1 6 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 36 s, INSTANTREL/1 36 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 66 s, INSTANTREL/1 66 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 96 s, INSTANTREL/1 96 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 126 s, INSTANTREL/1 126 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 156 s, INSTANTREL/1 156 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 186 s, INSTANTREL/1 186 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 216 s, INSTANTREL/1 216 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 247 s, INSTANTREL/1 247 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 277 s, INSTANTREL/1 277 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 307 s, INSTANTREL/1 307 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 337 s, INSTANTREL/1 337 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 367 s, INSTANTREL/1 367 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 397 s, INSTANTREL/1 397 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 427 s, INSTANTREL/1 427 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 457 s, INSTANTREL/1 457 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 487 s, INSTANTREL/1 487 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 517 s, INSTANTREL/1 517 s
+[run_gates] 1/29 jobs done · running INSTANTREL/0 547 s, INSTANTREL/1 547 s
+[run_gates] 2/29 jobs done · running INSTANTREL/1 577 s, INSTANTREL/2 13 s
+[run_gates] 2/29 jobs done · running INSTANTREL/1 607 s, INSTANTREL/2 43 s
+[run_gates] 2/29 jobs done · running INSTANTREL/1 637 s, INSTANTREL/2 73 s
+[run_gates] 2/29 jobs done · running INSTANTREL/1 667 s, INSTANTREL/2 103 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 133 s, POSEHIDDEN 26 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 163 s, POSEHIDDEN 56 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 193 s, POSEHIDDEN 86 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 223 s, POSEHIDDEN 116 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 253 s, POSEHIDDEN 146 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 283 s, POSEHIDDEN 176 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 313 s, POSEHIDDEN 206 s
+[run_gates] 3/29 jobs done · running INSTANTREL/2 343 s, POSEHIDDEN 236 s
+=== INSTANTREL ===
+--- shard 0/3 (564.2 s) ---
+== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (28.8 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (26.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (21.2 s)
+  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (25.8 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (23.2 s)
+  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (26.9 s)
+  wall dc3: 564 s (boot 331 s; slowest rows wgSpan 29 s, seatH 27 s, wgChord 27 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (671.1 s) ---
+== petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (63.8 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (26.8 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (23.1 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (25.3 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (26.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (24.9 s)
+  wall petrel: 671 s (boot 377 s; slowest rows wgSpan 64 s, wgChord 27 s, s1Z 27 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (351.5 s) ---
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.6 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.3 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.6 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (9.4 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (11.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (12.2 s)
+  wall cub: 351 s (boot 254 s; slowest rows seatH 12 s, wgSpan 12 s, s1Z 11 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+[run_gates] 4/29 jobs done · running POSEHIDDEN 266 s, SHEDSHADOW 21 s
+[run_gates] 4/29 jobs done · running POSEHIDDEN 296 s, SHEDSHADOW 51 s
+[run_gates] 4/29 jobs done · running POSEHIDDEN 326 s, SHEDSHADOW 81 s
+[run_gates] 4/29 jobs done · running POSEHIDDEN 356 s, SHEDSHADOW 112 s
+[run_gates] 4/29 jobs done · running POSEHIDDEN 386 s, SHEDSHADOW 142 s
+[run_gates] 4/29 jobs done · running POSEHIDDEN 416 s, SHEDSHADOW 172 s
+[run_gates] 4/29 jobs done · running POSEHIDDEN 446 s, SHEDSHADOW 202 s
+[run_gates] 5/29 jobs done · running POSEHIDDEN 476 s, ROOMMERGE 15 s
+[run_gates] 5/29 jobs done · running POSEHIDDEN 506 s, ROOMMERGE 45 s
+[run_gates] 5/29 jobs done · running POSEHIDDEN 536 s, ROOMMERGE 75 s
+[run_gates] 5/29 jobs done · running POSEHIDDEN 566 s, ROOMMERGE 105 s
+[run_gates] 5/29 jobs done · running POSEHIDDEN 596 s, ROOMMERGE 135 s
+[run_gates] 5/29 jobs done · running POSEHIDDEN 626 s, ROOMMERGE 165 s
+[run_gates] 5/29 jobs done · running POSEHIDDEN 656 s, ROOMMERGE 195 s
+[run_gates] 6/29 jobs done · running POSEHIDDEN 686 s, DERIVED/0 2 s
+[run_gates] 7/29 jobs done · running DERIVED/0 32 s, DERIVED/1 12 s
+[run_gates] 7/29 jobs done · running DERIVED/0 62 s, DERIVED/1 42 s
+[run_gates] 7/29 jobs done · running DERIVED/0 92 s, DERIVED/1 72 s
+[run_gates] 7/29 jobs done · running DERIVED/0 122 s, DERIVED/1 102 s
+[run_gates] 7/29 jobs done · running DERIVED/0 152 s, DERIVED/1 132 s
+[run_gates] 7/29 jobs done · running DERIVED/0 182 s, DERIVED/1 162 s
+[run_gates] 7/29 jobs done · running DERIVED/0 212 s, DERIVED/1 192 s
+[run_gates] 7/29 jobs done · running DERIVED/0 242 s, DERIVED/1 222 s
+[run_gates] 7/29 jobs done · running DERIVED/0 272 s, DERIVED/1 252 s
+[run_gates] 7/29 jobs done · running DERIVED/0 302 s, DERIVED/1 282 s
+[run_gates] 7/29 jobs done · running DERIVED/0 332 s, DERIVED/1 312 s
+[run_gates] 7/29 jobs done · running DERIVED/0 362 s, DERIVED/1 342 s
+[run_gates] 7/29 jobs done · running DERIVED/0 393 s, DERIVED/1 372 s
+[run_gates] 7/29 jobs done · running DERIVED/0 423 s, DERIVED/1 402 s
+[run_gates] 7/29 jobs done · running DERIVED/0 453 s, DERIVED/1 432 s
+[run_gates] 7/29 jobs done · running DERIVED/0 483 s, DERIVED/1 462 s
+[run_gates] 7/29 jobs done · running DERIVED/0 513 s, DERIVED/1 492 s
+[run_gates] 7/29 jobs done · running DERIVED/0 543 s, DERIVED/1 522 s
+[run_gates] 7/29 jobs done · running DERIVED/0 573 s, DERIVED/1 552 s
+[run_gates] 7/29 jobs done · running DERIVED/0 603 s, DERIVED/1 582 s
+[run_gates] 7/29 jobs done · running DERIVED/0 633 s, DERIVED/1 612 s
+[run_gates] 7/29 jobs done · running DERIVED/0 663 s, DERIVED/1 642 s
+[run_gates] 7/29 jobs done · running DERIVED/0 693 s, DERIVED/1 672 s
+[run_gates] 7/29 jobs done · running DERIVED/0 723 s, DERIVED/1 702 s
+[run_gates] 7/29 jobs done · running DERIVED/0 753 s, DERIVED/1 732 s
+[run_gates] 7/29 jobs done · running DERIVED/0 783 s, DERIVED/1 762 s
+[run_gates] 7/29 jobs done · running DERIVED/0 813 s, DERIVED/1 792 s
+[run_gates] 7/29 jobs done · running DERIVED/0 843 s, DERIVED/1 822 s
+[run_gates] 7/29 jobs done · running DERIVED/0 873 s, DERIVED/1 852 s
+[run_gates] 7/29 jobs done · running DERIVED/0 903 s, DERIVED/1 882 s
+[run_gates] 7/29 jobs done · running DERIVED/0 933 s, DERIVED/1 913 s
+[run_gates] 8/29 jobs done · running DERIVED/0 963 s, DERIVED/2 26 s
+[run_gates] 8/29 jobs done · running DERIVED/0 993 s, DERIVED/2 56 s
+[run_gates] 8/29 jobs done · running DERIVED/0 1023 s, DERIVED/2 86 s
+[run_gates] 9/29 jobs done · running DERIVED/2 116 s, DERIVED/3 12 s
+[run_gates] 9/29 jobs done · running DERIVED/2 146 s, DERIVED/3 42 s
+[run_gates] 9/29 jobs done · running DERIVED/2 176 s, DERIVED/3 72 s
+[run_gates] 9/29 jobs done · running DERIVED/2 206 s, DERIVED/3 102 s
+[run_gates] 9/29 jobs done · running DERIVED/2 236 s, DERIVED/3 132 s
+[run_gates] 9/29 jobs done · running DERIVED/2 266 s, DERIVED/3 162 s
+[run_gates] 9/29 jobs done · running DERIVED/2 296 s, DERIVED/3 192 s
+[run_gates] 9/29 jobs done · running DERIVED/2 326 s, DERIVED/3 222 s
+[run_gates] 9/29 jobs done · running DERIVED/2 356 s, DERIVED/3 253 s
+[run_gates] 9/29 jobs done · running DERIVED/2 386 s, DERIVED/3 283 s
+[run_gates] 9/29 jobs done · running DERIVED/2 416 s, DERIVED/3 313 s
+[run_gates] 9/29 jobs done · running DERIVED/2 446 s, DERIVED/3 343 s
+[run_gates] 9/29 jobs done · running DERIVED/2 476 s, DERIVED/3 373 s
+[run_gates] 9/29 jobs done · running DERIVED/2 506 s, DERIVED/3 403 s
+[run_gates] 9/29 jobs done · running DERIVED/2 536 s, DERIVED/3 433 s
+[run_gates] 9/29 jobs done · running DERIVED/2 566 s, DERIVED/3 463 s
+[run_gates] 9/29 jobs done · running DERIVED/2 596 s, DERIVED/3 493 s
+[run_gates] 9/29 jobs done · running DERIVED/2 626 s, DERIVED/3 523 s
+[run_gates] 9/29 jobs done · running DERIVED/2 656 s, DERIVED/3 553 s
+[run_gates] 9/29 jobs done · running DERIVED/2 686 s, DERIVED/3 583 s
+[run_gates] 9/29 jobs done · running DERIVED/2 716 s, DERIVED/3 613 s
+[run_gates] 9/29 jobs done · running DERIVED/2 746 s, DERIVED/3 643 s
+[run_gates] 9/29 jobs done · running DERIVED/2 776 s, DERIVED/3 673 s
+[run_gates] 9/29 jobs done · running DERIVED/2 806 s, DERIVED/3 703 s
+[run_gates] 9/29 jobs done · running DERIVED/2 836 s, DERIVED/3 733 s
+[run_gates] 9/29 jobs done · running DERIVED/2 866 s, DERIVED/3 763 s
+[run_gates] 9/29 jobs done · running DERIVED/2 896 s, DERIVED/3 793 s
+[run_gates] 9/29 jobs done · running DERIVED/2 926 s, DERIVED/3 823 s
+[run_gates] 9/29 jobs done · running DERIVED/2 956 s, DERIVED/3 853 s
+[run_gates] 10/29 jobs done · running DERIVED/2 986 s, DERIVED/4 21 s
+[run_gates] 10/29 jobs done · running DERIVED/2 1016 s, DERIVED/4 51 s
+[run_gates] 10/29 jobs done · running DERIVED/2 1046 s, DERIVED/4 81 s
+[run_gates] 11/29 jobs done · running DERIVED/4 111 s, DERIVED/5 9 s
+[run_gates] 11/29 jobs done · running DERIVED/4 141 s, DERIVED/5 39 s
+[run_gates] 11/29 jobs done · running DERIVED/4 171 s, DERIVED/5 69 s
+[run_gates] 11/29 jobs done · running DERIVED/4 201 s, DERIVED/5 99 s
+[run_gates] 11/29 jobs done · running DERIVED/4 231 s, DERIVED/5 129 s
+[run_gates] 11/29 jobs done · running DERIVED/4 261 s, DERIVED/5 159 s
+[run_gates] 11/29 jobs done · running DERIVED/4 291 s, DERIVED/5 189 s
+[run_gates] 11/29 jobs done · running DERIVED/4 321 s, DERIVED/5 219 s
+[run_gates] 11/29 jobs done · running DERIVED/4 351 s, DERIVED/5 249 s
+[run_gates] 11/29 jobs done · running DERIVED/4 381 s, DERIVED/5 279 s
+[run_gates] 11/29 jobs done · running DERIVED/4 411 s, DERIVED/5 309 s
+[run_gates] 11/29 jobs done · running DERIVED/4 441 s, DERIVED/5 340 s
+[run_gates] 11/29 jobs done · running DERIVED/4 471 s, DERIVED/5 370 s
+[run_gates] 11/29 jobs done · running DERIVED/4 501 s, DERIVED/5 400 s
+[run_gates] 11/29 jobs done · running DERIVED/4 531 s, DERIVED/5 430 s
+[run_gates] 11/29 jobs done · running DERIVED/4 561 s, DERIVED/5 460 s
+[run_gates] 11/29 jobs done · running DERIVED/4 591 s, DERIVED/5 490 s
+[run_gates] 11/29 jobs done · running DERIVED/4 621 s, DERIVED/5 520 s
+[run_gates] 11/29 jobs done · running DERIVED/4 651 s, DERIVED/5 550 s
+[run_gates] 11/29 jobs done · running DERIVED/4 681 s, DERIVED/5 580 s
+[run_gates] 11/29 jobs done · running DERIVED/4 711 s, DERIVED/5 610 s
+[run_gates] 11/29 jobs done · running DERIVED/4 741 s, DERIVED/5 640 s
+[run_gates] 11/29 jobs done · running DERIVED/4 771 s, DERIVED/5 670 s
+[run_gates] 11/29 jobs done · running DERIVED/4 801 s, DERIVED/5 700 s
+[run_gates] 11/29 jobs done · running DERIVED/4 831 s, DERIVED/5 730 s
+[run_gates] 11/29 jobs done · running DERIVED/4 861 s, DERIVED/5 760 s
+[run_gates] 11/29 jobs done · running DERIVED/4 891 s, DERIVED/5 790 s
+[run_gates] 11/29 jobs done · running DERIVED/4 921 s, DERIVED/5 820 s
+[run_gates] 11/29 jobs done · running DERIVED/4 951 s, DERIVED/5 850 s
+[run_gates] 11/29 jobs done · running DERIVED/4 981 s, DERIVED/5 880 s
+[run_gates] 12/29 jobs done · running DERIVED/4 1011 s, DERIVED/6 4 s
+[run_gates] 12/29 jobs done · running DERIVED/4 1041 s, DERIVED/6 34 s
+[run_gates] 12/29 jobs done · running DERIVED/4 1072 s, DERIVED/6 64 s
+[run_gates] 13/29 jobs done · running DERIVED/6 94 s, DERIVED/7 11 s
+[run_gates] 13/29 jobs done · running DERIVED/6 124 s, DERIVED/7 41 s
+[run_gates] 13/29 jobs done · running DERIVED/6 154 s, DERIVED/7 71 s
+[run_gates] 13/29 jobs done · running DERIVED/6 184 s, DERIVED/7 101 s
+[run_gates] 13/29 jobs done · running DERIVED/6 214 s, DERIVED/7 131 s
+[run_gates] 13/29 jobs done · running DERIVED/6 244 s, DERIVED/7 161 s
+[run_gates] 13/29 jobs done · running DERIVED/6 274 s, DERIVED/7 191 s
+[run_gates] 13/29 jobs done · running DERIVED/6 304 s, DERIVED/7 221 s
+[run_gates] 13/29 jobs done · running DERIVED/6 334 s, DERIVED/7 251 s
+[run_gates] 13/29 jobs done · running DERIVED/6 364 s, DERIVED/7 281 s
+[run_gates] 13/29 jobs done · running DERIVED/6 394 s, DERIVED/7 311 s
+[run_gates] 13/29 jobs done · running DERIVED/6 424 s, DERIVED/7 341 s
+[run_gates] 13/29 jobs done · running DERIVED/6 454 s, DERIVED/7 371 s
+[run_gates] 13/29 jobs done · running DERIVED/6 484 s, DERIVED/7 401 s
+[run_gates] 13/29 jobs done · running DERIVED/6 514 s, DERIVED/7 431 s
+[run_gates] 13/29 jobs done · running DERIVED/6 544 s, DERIVED/7 461 s
+[run_gates] 13/29 jobs done · running DERIVED/6 574 s, DERIVED/7 491 s
+[run_gates] 13/29 jobs done · running DERIVED/6 604 s, DERIVED/7 521 s
+[run_gates] 13/29 jobs done · running DERIVED/6 634 s, DERIVED/7 551 s
+[run_gates] 13/29 jobs done · running DERIVED/6 664 s, DERIVED/7 581 s
+[run_gates] 13/29 jobs done · running DERIVED/6 694 s, DERIVED/7 611 s
+[run_gates] 14/29 jobs done · running DERIVED/6 724 s, DERIVED/8 6 s
+[run_gates] 14/29 jobs done · running DERIVED/6 754 s, DERIVED/8 36 s
+[run_gates] 14/29 jobs done · running DERIVED/6 785 s, DERIVED/8 66 s
+[run_gates] 14/29 jobs done · running DERIVED/6 815 s, DERIVED/8 96 s
+[run_gates] 14/29 jobs done · running DERIVED/6 845 s, DERIVED/8 126 s
+[run_gates] 14/29 jobs done · running DERIVED/6 875 s, DERIVED/8 156 s
+[run_gates] 14/29 jobs done · running DERIVED/6 905 s, DERIVED/8 186 s
+[run_gates] 14/29 jobs done · running DERIVED/6 935 s, DERIVED/8 216 s
+[run_gates] 14/29 jobs done · running DERIVED/6 965 s, DERIVED/8 246 s
+[run_gates] 14/29 jobs done · running DERIVED/6 995 s, DERIVED/8 276 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1025 s, DERIVED/8 306 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1055 s, DERIVED/8 336 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1085 s, DERIVED/8 366 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1115 s, DERIVED/8 396 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1145 s, DERIVED/8 427 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1175 s, DERIVED/8 457 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1205 s, DERIVED/8 487 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1235 s, DERIVED/8 517 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1265 s, DERIVED/8 547 s
+[run_gates] 14/29 jobs done · running DERIVED/6 1295 s, DERIVED/8 577 s
+[run_gates] 15/29 jobs done · running DERIVED/8 607 s, DERIVED/9 21 s
+[run_gates] 15/29 jobs done · running DERIVED/8 637 s, DERIVED/9 51 s
+[run_gates] 15/29 jobs done · running DERIVED/8 667 s, DERIVED/9 81 s
+[run_gates] 15/29 jobs done · running DERIVED/8 697 s, DERIVED/9 111 s
+[run_gates] 15/29 jobs done · running DERIVED/8 727 s, DERIVED/9 141 s
+[run_gates] 15/29 jobs done · running DERIVED/8 757 s, DERIVED/9 172 s
+[run_gates] 15/29 jobs done · running DERIVED/8 787 s, DERIVED/9 202 s
+[run_gates] 15/29 jobs done · running DERIVED/8 817 s, DERIVED/9 232 s
+[run_gates] 15/29 jobs done · running DERIVED/8 847 s, DERIVED/9 262 s
+[run_gates] 15/29 jobs done · running DERIVED/8 877 s, DERIVED/9 292 s
+[run_gates] 15/29 jobs done · running DERIVED/8 907 s, DERIVED/9 322 s
+[run_gates] 15/29 jobs done · running DERIVED/8 937 s, DERIVED/9 352 s
+[run_gates] 15/29 jobs done · running DERIVED/8 967 s, DERIVED/9 382 s
+[run_gates] 15/29 jobs done · running DERIVED/8 997 s, DERIVED/9 412 s
+[run_gates] 15/29 jobs done · running DERIVED/8 1027 s, DERIVED/9 442 s
+[run_gates] 15/29 jobs done · running DERIVED/8 1057 s, DERIVED/9 472 s
+[run_gates] 15/29 jobs done · running DERIVED/8 1087 s, DERIVED/9 502 s
+[run_gates] 15/29 jobs done · running DERIVED/8 1117 s, DERIVED/9 532 s
+[run_gates] 15/29 jobs done · running DERIVED/8 1147 s, DERIVED/9 562 s
+[run_gates] 15/29 jobs done · running DERIVED/8 1177 s, DERIVED/9 592 s
+[run_gates] 15/29 jobs done · running DERIVED/8 1207 s, DERIVED/9 622 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1237 s, DERIVED/10 28 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1267 s, DERIVED/10 58 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1297 s, DERIVED/10 88 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1327 s, DERIVED/10 118 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1357 s, DERIVED/10 148 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1387 s, DERIVED/10 178 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1417 s, DERIVED/10 208 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1447 s, DERIVED/10 238 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1477 s, DERIVED/10 268 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1507 s, DERIVED/10 298 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1538 s, DERIVED/10 328 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1568 s, DERIVED/10 358 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1598 s, DERIVED/10 388 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1628 s, DERIVED/10 418 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1658 s, DERIVED/10 448 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1688 s, DERIVED/10 479 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1718 s, DERIVED/10 509 s
+[run_gates] 16/29 jobs done · running DERIVED/8 1748 s, DERIVED/10 539 s
+[run_gates] 17/29 jobs done · running DERIVED/10 569 s, DERIVED/11 0 s
+[run_gates] 18/29 jobs done · running DERIVED/11 30 s, DERIVED/12 20 s
+[run_gates] 18/29 jobs done · running DERIVED/11 60 s, DERIVED/12 50 s
+[run_gates] 18/29 jobs done · running DERIVED/11 90 s, DERIVED/12 80 s
+[run_gates] 18/29 jobs done · running DERIVED/11 120 s, DERIVED/12 110 s
+[run_gates] 18/29 jobs done · running DERIVED/11 150 s, DERIVED/12 140 s
+[run_gates] 18/29 jobs done · running DERIVED/11 180 s, DERIVED/12 170 s
+[run_gates] 18/29 jobs done · running DERIVED/11 210 s, DERIVED/12 200 s
+[run_gates] 18/29 jobs done · running DERIVED/11 240 s, DERIVED/12 230 s
+[run_gates] 18/29 jobs done · running DERIVED/11 270 s, DERIVED/12 260 s
+[run_gates] 18/29 jobs done · running DERIVED/11 300 s, DERIVED/12 290 s
+[run_gates] 18/29 jobs done · running DERIVED/11 330 s, DERIVED/12 320 s
+[run_gates] 18/29 jobs done · running DERIVED/11 360 s, DERIVED/12 350 s
+[run_gates] 18/29 jobs done · running DERIVED/11 390 s, DERIVED/12 380 s
+[run_gates] 18/29 jobs done · running DERIVED/11 420 s, DERIVED/12 410 s
+[run_gates] 18/29 jobs done · running DERIVED/11 451 s, DERIVED/12 440 s
+[run_gates] 18/29 jobs done · running DERIVED/11 481 s, DERIVED/12 470 s
+[run_gates] 18/29 jobs done · running DERIVED/11 511 s, DERIVED/12 500 s
+[run_gates] 18/29 jobs done · running DERIVED/11 541 s, DERIVED/12 530 s
+[run_gates] 18/29 jobs done · running DERIVED/11 571 s, DERIVED/12 560 s
+[run_gates] 18/29 jobs done · running DERIVED/11 601 s, DERIVED/12 590 s
+[run_gates] 18/29 jobs done · running DERIVED/11 631 s, DERIVED/12 620 s
+[run_gates] 18/29 jobs done · running DERIVED/11 661 s, DERIVED/12 650 s
+[run_gates] 19/29 jobs done · running DERIVED/12 680 s, DERIVED/13 19 s
+[run_gates] 19/29 jobs done · running DERIVED/12 710 s, DERIVED/13 49 s
+[run_gates] 19/29 jobs done · running DERIVED/12 740 s, DERIVED/13 79 s
+[run_gates] 19/29 jobs done · running DERIVED/12 770 s, DERIVED/13 109 s
+[run_gates] 19/29 jobs done · running DERIVED/12 800 s, DERIVED/13 139 s
+[run_gates] 20/29 jobs done · running DERIVED/13 169 s, DERIVED/14 13 s
+[run_gates] 20/29 jobs done · running DERIVED/13 200 s, DERIVED/14 43 s
+[run_gates] 20/29 jobs done · running DERIVED/13 230 s, DERIVED/14 73 s
+[run_gates] 20/29 jobs done · running DERIVED/13 260 s, DERIVED/14 103 s
+[run_gates] 20/29 jobs done · running DERIVED/13 290 s, DERIVED/14 133 s
+[run_gates] 20/29 jobs done · running DERIVED/13 320 s, DERIVED/14 163 s
+[run_gates] 20/29 jobs done · running DERIVED/13 350 s, DERIVED/14 193 s
+[run_gates] 20/29 jobs done · running DERIVED/13 380 s, DERIVED/14 223 s
+[run_gates] 20/29 jobs done · running DERIVED/13 410 s, DERIVED/14 253 s
+[run_gates] 20/29 jobs done · running DERIVED/13 440 s, DERIVED/14 283 s
+[run_gates] 20/29 jobs done · running DERIVED/13 470 s, DERIVED/14 313 s
+[run_gates] 20/29 jobs done · running DERIVED/13 500 s, DERIVED/14 343 s
+[run_gates] 20/29 jobs done · running DERIVED/13 530 s, DERIVED/14 373 s
+[run_gates] 20/29 jobs done · running DERIVED/13 560 s, DERIVED/14 403 s
+[run_gates] 20/29 jobs done · running DERIVED/13 590 s, DERIVED/14 433 s
+[run_gates] 21/29 jobs done · running DERIVED/14 463 s, DERIVED/15 25 s
+[run_gates] 21/29 jobs done · running DERIVED/14 493 s, DERIVED/15 55 s
+[run_gates] 21/29 jobs done · running DERIVED/14 523 s, DERIVED/15 85 s
+[run_gates] 21/29 jobs done · running DERIVED/14 553 s, DERIVED/15 115 s
+[run_gates] 21/29 jobs done · running DERIVED/14 583 s, DERIVED/15 145 s
+[run_gates] 21/29 jobs done · running DERIVED/14 613 s, DERIVED/15 175 s
+[run_gates] 21/29 jobs done · running DERIVED/14 644 s, DERIVED/15 205 s
+[run_gates] 21/29 jobs done · running DERIVED/14 674 s, DERIVED/15 235 s
+[run_gates] 21/29 jobs done · running DERIVED/14 704 s, DERIVED/15 265 s
+[run_gates] 21/29 jobs done · running DERIVED/14 734 s, DERIVED/15 295 s
+[run_gates] 21/29 jobs done · running DERIVED/14 764 s, DERIVED/15 325 s
+[run_gates] 21/29 jobs done · running DERIVED/14 794 s, DERIVED/15 355 s
+[run_gates] 21/29 jobs done · running DERIVED/14 824 s, DERIVED/15 386 s
+[run_gates] 21/29 jobs done · running DERIVED/14 854 s, DERIVED/15 416 s
+[run_gates] 21/29 jobs done · running DERIVED/14 884 s, DERIVED/15 446 s
+[run_gates] 21/29 jobs done · running DERIVED/14 914 s, DERIVED/15 476 s
+[run_gates] 21/29 jobs done · running DERIVED/14 944 s, DERIVED/15 506 s
+[run_gates] 21/29 jobs done · running DERIVED/14 974 s, DERIVED/15 536 s
+[run_gates] 22/29 jobs done · running DERIVED/15 566 s, DERIVED/16 21 s
+[run_gates] 22/29 jobs done · running DERIVED/15 596 s, DERIVED/16 51 s
+[run_gates] 22/29 jobs done · running DERIVED/15 626 s, DERIVED/16 81 s
+[run_gates] 22/29 jobs done · running DERIVED/15 656 s, DERIVED/16 111 s
+[run_gates] 23/29 jobs done · running DERIVED/16 141 s, DERIVED/17 20 s
+[run_gates] 23/29 jobs done · running DERIVED/16 171 s, DERIVED/17 50 s
+[run_gates] 23/29 jobs done · running DERIVED/16 201 s, DERIVED/17 80 s
+[run_gates] 23/29 jobs done · running DERIVED/16 231 s, DERIVED/17 110 s
+[run_gates] 23/29 jobs done · running DERIVED/16 261 s, DERIVED/17 140 s
+[run_gates] 23/29 jobs done · running DERIVED/16 291 s, DERIVED/17 170 s
+[run_gates] 23/29 jobs done · running DERIVED/16 321 s, DERIVED/17 200 s
+[run_gates] 23/29 jobs done · running DERIVED/16 351 s, DERIVED/17 230 s
+[run_gates] 23/29 jobs done · running DERIVED/16 381 s, DERIVED/17 260 s
+[run_gates] 23/29 jobs done · running DERIVED/16 411 s, DERIVED/17 290 s
+[run_gates] 23/29 jobs done · running DERIVED/16 441 s, DERIVED/17 320 s
+[run_gates] 23/29 jobs done · running DERIVED/16 471 s, DERIVED/17 350 s
+[run_gates] 23/29 jobs done · running DERIVED/16 501 s, DERIVED/17 380 s
+[run_gates] 23/29 jobs done · running DERIVED/16 531 s, DERIVED/17 410 s
+[run_gates] 23/29 jobs done · running DERIVED/16 561 s, DERIVED/17 440 s
+[run_gates] 23/29 jobs done · running DERIVED/16 591 s, DERIVED/17 470 s
+[run_gates] 24/29 jobs done · running DERIVED/17 500 s, PANELGEAR 25 s
+[run_gates] 24/29 jobs done · running DERIVED/17 530 s, PANELGEAR 55 s
+[run_gates] 27/29 jobs done · running DERIVED/17 560 s, HINGE 18 s
+[run_gates] 27/29 jobs done · running DERIVED/17 590 s, HINGE 48 s
+[run_gates] 28/29 jobs done · running DERIVED/17 620 s
+[run_gates] 28/29 jobs done · running DERIVED/17 650 s
+[run_gates] 28/29 jobs done · running DERIVED/17 680 s
+[run_gates] 28/29 jobs done · running DERIVED/17 710 s
+[run_gates] 28/29 jobs done · running DERIVED/17 740 s
+[run_gates] 28/29 jobs done · running DERIVED/17 770 s
+[run_gates] 28/29 jobs done · running DERIVED/17 801 s
+[run_gates] 28/29 jobs done · running DERIVED/17 831 s
+[run_gates] 28/29 jobs done · running DERIVED/17 861 s
+[run_gates] 28/29 jobs done · running DERIVED/17 891 s
+[run_gates] 28/29 jobs done · running DERIVED/17 921 s
+[run_gates] 28/29 jobs done · running DERIVED/17 951 s
+=== DERIVED ===
+--- shard 0/18 (1040.9 s) ---
+GATE DERIVED [shard 0/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (279 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:1 Piper Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:13 STOL Cub  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (291 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:13 STOL Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:107 Chinook STOL  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 337/337  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 23       objects 337/337  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 337/337  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 337/337  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 337/337  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (470 s, peak memory 4.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:107 Chinook STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 0/18: 3 of 42 heavy jobs
+--- shard 1/18 (917.0 s) ---
+GATE DERIVED [shard 1/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:2 Jodel D112  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (285 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:2 Jodel D112: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:17 ugly bi  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (325 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:17 ugly bi: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:108 Garage Touring Prototype  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (306 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:108 Garage Touring Prototype: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 1/18: 3 of 42 heavy jobs
+--- shard 2/18 (1067.3 s) ---
+GATE DERIVED [shard 2/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:8 Chinook  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 444/444  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 24.2     objects 444/444  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 444/444  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 444/444  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 444/444  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (461 s, peak memory 4.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:8 Chinook: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:18 mosquito  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (311 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:18 mosquito: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:109 PA-28 Cherokee  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (294 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:109 PA-28 Cherokee: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 2/18: 3 of 42 heavy jobs
+--- shard 3/18 (862.6 s) ---
+GATE DERIVED [shard 3/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:9 Stearman-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (309 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:9 Stearman-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:21 pusherLight  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (283 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:21 pusherLight: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:110 Pipistrel Starter  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (270 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:110 Pipistrel Starter: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 3/18: 3 of 42 heavy jobs
+--- shard 4/18 (1091.0 s) ---
+GATE DERIVED [shard 4/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:10 Tiger Moth-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (291 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:10 Tiger Moth-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:22 twinBoomFail  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (287 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:22 twinBoomFail: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:111 Risen  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     the stand   objects 753/753  same  layers that read every row: on [], off []
+     s1X        -> 0        objects 725/725  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 747/747  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 747/747  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (512 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:111 Risen: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 4/18: 3 of 42 heavy jobs
+--- shard 5/18 (906.3 s) ---
+GATE DERIVED [shard 5/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:11 Camel-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (298 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:11 Camel-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:23 B-ITES  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (301 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:23 B-ITES: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:113 Cessna STOL  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (306 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:113 Cessna STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 5/18: 3 of 42 heavy jobs
+--- shard 6/18 (1303.7 s) ---
+GATE DERIVED [shard 6/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:12 DC-3-alike  derived reads on: s1X
+     called in one plain build: derived 2, over 12
+     the stand   objects 1181/1181  same  layers that read every row: on [], off [crew]
+     s1X        -> 0        objects 1146/1146  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 33.3     objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1181/1181  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (980 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:12 DC-3-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:27 Ultralight twin on floats  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (323 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:27 Ultralight twin on floats: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 6/18: 2 of 42 heavy jobs
+--- shard 7/18 (635.0 s) ---
+GATE DERIVED [shard 7/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:25 PA-18 on floats  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (342 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:25 PA-18 on floats: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:24 Pawnee  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (293 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:24 Pawnee: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 7/18: 2 of 42 heavy jobs
+--- shard 8/18 (1777.6 s) ---
+GATE DERIVED [shard 8/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:41 Super Petrel LS  derived reads on: s1X
+     called in one plain build: derived 2, over 1
+     (settled: NOT the same after 6 builds)
+     the stand   objects 1027/1027  same  (noise 2)  layers that read every row: on [access], off [wing access]
+     s1X        -> 0        objects 1006/1006  same  (noise 2)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 20       objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on whole (the wing moved under its engines), off whole (the wing moved under its engines)
+     stSpan     -> 2.1      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off whole (the wing moved under its engines)
+     seatH      -> 1.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1490 s, peak memory 5.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:41 Super Petrel LS: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:38 sailPlane  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (287 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:38 sailPlane: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 8/18: 2 of 42 heavy jobs
+--- shard 9/18 (623.8 s) ---
+GATE DERIVED [shard 9/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:53 Ruckus Solo 103  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (300 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:53 Ruckus Solo 103: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:85 Archaeopteryx-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (323 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:85 Archaeopteryx-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 9/18: 2 of 42 heavy jobs
+--- shard 10/18 (578.9 s) ---
+GATE DERIVED [shard 10/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:54 Ruckus Back-Country  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (264 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:54 Ruckus Back-Country: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:57 PC-6 Turbo Porter  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (315 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:57 PC-6 Turbo Porter: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 10/18: 2 of 42 heavy jobs
+--- shard 11/18 (671.3 s) ---
+GATE DERIVED [shard 11/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:47 Carbon Cub SS  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (296 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:47 Carbon Cub SS: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (375 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:58 PC-6 on Wiplines: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 11/18: 2 of 42 heavy jobs
+--- shard 12/18 (817.5 s) ---
+GATE DERIVED [shard 12/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:50 Cessna 172  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (315 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:50 Cessna 172: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:97 LS4-alike  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     the stand   objects 554/554  same  layers that read every row: on [gear], off [gear]
+     s1X        -> 2        objects 579/579  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 579/579  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (502 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 2 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 4
+  list:97 LS4-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 12/18: 2 of 42 heavy jobs
+--- shard 13/18 (594.8 s) ---
+GATE DERIVED [shard 13/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:61 Electric trainer  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (296 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:61 Electric trainer: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:102 Beaver  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (298 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:102 Beaver: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 13/18: 2 of 42 heavy jobs
+--- shard 14/18 (983.0 s) ---
+GATE DERIVED [shard 14/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:4 Cessna 172 floats (career)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (378 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:4 Cessna 172 floats (career): ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:103 Christen Eagle  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 651/651  same  layers that read every row: on [], off [wing]
+     wgSpan     -> 19.2     objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     stSpan     -> 2.1      objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     s1X        -> 3.2      objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     seatH      -> 1.2      objects 651/651  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (604 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:103 Christen Eagle: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 14/18: 2 of 42 heavy jobs
+--- shard 15/18 (665.9 s) ---
+GATE DERIVED [shard 15/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:7 Rufus  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (311 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:7 Rufus: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:104 Lazair  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (354 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:104 Lazair: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 15/18: 2 of 42 heavy jobs
+--- shard 16/18 (596.8 s) ---
+GATE DERIVED [shard 16/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:26 Client Cub  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (320 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:26 Client Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:105 Mini-Max  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (276 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:105 Mini-Max: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 16/18: 2 of 42 heavy jobs
+--- shard 17/18 (971.3 s) ---
+GATE DERIVED [shard 17/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (394 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:106 Spitfire (WIP)  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+     s1X        -> 0        objects 750/750  same  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (577 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:106 Spitfire (WIP): ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 17/18: 2 of 42 heavy jobs
+=== PANELGEAR ===
+2000 dashes: 1788 placed, 212 with no place; 0 differ; the search 52900 ms plain, 5665 ms now
+GATE PANELGEAR: PASS
+=== SHEDSHADOW ===
+PASS the page has SHED_SHADOW
+  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+  PASS 1 at rest: the shed's casters baked, the movers live  [baked 644, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+  PASS 2 release frees depth references while keeping copy shader materials
+  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 470/532/267/529/520/646]
+  PASS 2 the cache on again bakes within 60 frames
+  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 2 returning to the cache reuses every copy material instead of relinking
+  PASS 3 a shed prop to move  [prop:jerrycan]
+  PASS 3 before: the prop is in the static depth
+  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 3 still again, the prop is in the static depth (joined)
+  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+  PASS 4 the hidden prop is drawn into no map  [0 draws]
+  PASS 4 shown again: it draws live at once  [6 live draws]
+  PASS 4 ...and joins the static depth
+  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 5 the shed's lamps cast  [5 spot lights]
+  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+  PASS 6 the day moved 2 s: the key's pose and static depth kept  [light bakes 1 -> 1]
+  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+  PASS 7 off: the full pass every frame, the static depths released  [4256 shadow draws, 0 copies, held false]
+  PASS 9 the shed hands its room (its group)
+  PASS 9 the shed hands its window glass
+  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+  PASS 9 the glass pass: what no pane shows left out of the transmission target  [649 -> 33 draws (skipped 616, 19 panes, why "")]
+  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [649 draws (was 33), 0 behind, why ""]
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [803 vs 4131 draws (19 %)]
+GATE SHEDSHADOW: PASS
+=== ROOMMERGE ===
+PASS the garage has its room
+  PASS 1 the shell merged  [{"sources":715,"meshes":16,"kept":78}]
+  PASS 2 THE SAME TRIANGLES: the merged room == its sources (oriented, world space, material, casts, order)  [843401 vs 843401 tris, 0 unmatched ]
+  PASS 3 the garage frame: at least 300 fewer draws outside the shadow maps  [1108 -> 781]
+  PASS 3 the shadow cache bakes the merged shell (fewer, bigger casters; no more live)  [baked 1343 -> 644, live 3 -> 3]
+  PASS 4 every dressable part's material is still worn by a visible mesh  [14 parts]
+  PASS 5 off and on again: the same soup  [0 unmatched]
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== HANGARVIEW ===
+PASS 1 THE FACES PAIR: the lookup's face and NDC are the capture camera's own (a turned shed)  [4000 directions, worst 5.88e-15, off-face 0]
+  PASS 2 THE DISTANCE: the resolve inverts three's reversed depth and the logarithmic buffer  [worst relative: reversed 2.22e-16, log 5.68e-16]
+  PASS 3a the boot captures after the warm draw and the stand's grass (under the screen)
+  PASS 3b the view's programs are linked before the reveal
+  PASS 3c a return's recapture is deferred, a face a shed frame
+  PASS 3d the capture keeps the craft's lights in the world (its meshes hidden)
+  PASS 3e hangar.js outdoorsShow: the outdoors' span off, the walls' polish stays; the live sky kept behind the view (HANGAR-VIEW C)
+  PASS 3f the build manifest carries hangar_view.js after hangar.js
+  PASS 3g the world hands its eased exposure (the capture is lit as the world shows it)
+  PASS 3h potato / laptop / retro at 768, none on a software renderer
+  PASS 3i the capture is drawn as the world frame is (the linear split: radiance, decoded in the room under the exposure ratio; else display-space)
+  PASS 3j the world is updated and drawn from the capture eye (hvC: the centre, or the doorway with ?hvc=door - the main camera there, put back after every face)
+  PASS 3k the shed frames never capture while the boot does (one set, six faces)
+  PASS 3l the capture target's mode is kept in the view (capLin), never on a target's userData (three r186 has none: the boot's first face threw)
+  PASS 3m the view is OFF by default, on only with ?hview=1 (HANGAR-OUTDOORS, 17 Nov: the user)
+  PASS 3n the room bakes the clouds' noise itself (the world's draw is its only other baker), and re-shoots its probe when done (GARAGE-CLOUDS)
+  PASS 3o no control byte in the view's sources, and ?hvc=door's test is a word boundary (HVC-DOOR: a backspace byte never matched)
+  PASS 3p the plot's ground pad goes with the room's outdoors while the world's view stands in (the Shed's brown band past the door)
+  PASS 3q a live-sky capture hides the world's sky dome too: the capture's sky stays transparent and the room's live clouds show through the door
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 4d jolene_cabin: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [w1: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_cabin: the same measure sees the uncut shadow over the floor  [396 m2 at the least]
+  PASS 4e jolene_cabin: no part of the apron's near picture over the room's floor, all of it kept outdoors  [w1 ground:near:w1: 108 -> 0.000 m2 over the floor of 1560]
+  PASS 4e CONTROL jolene_cabin: the same measure sees the cooked picture over the floor  [108 m2]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 4d jolene_home: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [HOME: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %; HOME.2: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_home: the same measure sees the uncut shadow over the floor  [750 m2 at the least]
+  PASS 4e jolene_home: no part of the apron's near picture over the room's floor, all of it kept outdoors  [HOME ground:near:HOME: 180 -> 0.000 m2 over the floor of 2340; HOME ground:near:HOME.2: 0 -> 0.000 m2 over the floor of 2770; HOME.2 ground:near:HOME: 0 -> 0.000 m2 over the floor of 2340; HOME.2 ground:near:HOME.2: 292 -> 0.000 m2 over the floor of 2770]
+  PASS 4e CONTROL jolene_home: the same measure sees the cooked picture over the floor  [292 m2]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5o the sheet the page draws is that shape, cut to the same floor the ground is held under (shadowShape, roomFloor)
+  PASS 5p the page cuts every decal of the scene by the room's floor (cutFloor)
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+=== WALKSKIP ===
+GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   1a  ?mwfix=1 turns the switch on
+  ok   1b  the garage: 2419 objects drawn from, stops 0
+  ok   2  HOME: 252 stops, 6494 objects under them, 3034 visited of 10346, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10357 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":461}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":461}
+  ok   3c  on again: 252 stops, 6494 objects under them, 3086 visited of 10398, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 252 stops, 6509 objects under them, 3823 visited of 11164, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 252 stops, 6509 objects under them, 3511 visited of 10810, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 24 frames
+  ok   5c  after: 252 stops, 6510 objects under them, 3504 visited of 10811, wrong 0, elsewhere 0
+  ok   6  a wing torn off (26 breaks): wrong or stray stops on any frame 0; after 252 stops, 6510 objects under them, 3478 visited of 10785, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2435 objects drawn from, stops 0
+  ok   7c  out again: 252 stops, 6510 objects under them, 3464 visited of 10771, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 252 stops, 6510 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+=== POSEHIDDEN ===
+(reference: the hidden model posed every frame; the game: skipped)
+  PASS 1 the flown model stands hidden behind the cage in the garage  [hidden true / true]
+  PASS 1 the idle garage uploads no more than before (buffer bytes over 120 frames)  [2.29 MB -> 2.29 MB]
+  PASS 2 shown for a call: the reference skin within the pose thresholds (positions 1 mm, normals 0.01)  [max position diff 0.00e+0 m, normal 1.88e-3]
+  PASS 3 rolled out: the same skin on the stand, frame for frame (10 frames)  [6fd88a69eb736658 (574 arrays)]
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
+=== HINGE ===
+DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  6 wings, every control surface hung and clear
+GATE HINGE: PASS
+
+──────── summary ────────
+INSTANTREL PASS   671.1 s  [3 shards]
+DERIVED   PASS  1777.6 s  [18 shards]
+PANELGEAR PASS    58.7 s
+SHEDSHADOW PASS   216.4 s
+ROOMMERGE PASS   223.2 s
+HANGARVIEW PASS     0.1 s
+GARAGEVIEW PASS     7.9 s
+WALKSKIP  PASS   414.1 s
+POSEHIDDEN PASS   704.8 s
+HINGE     PASS    57.4 s
+total           4131.3 s
+wall            10079.8 s  (jobs 2)
+
+BATTERY: PASS
