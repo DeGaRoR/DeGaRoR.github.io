@@ -1,0 +1,28 @@
+PART gliders-phA at ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1: 1 PASS / 3 FAIL / 0 NO VERDICT
+ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1: fetched by full SHA, HEAD checked, node tools/build.js in flyDiy in a throwaway worktree, never committed. Nothing edited.
+run: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=<ids> > run_<line>.log (timeout 6600 each, under the 2 h cap; lines: L1: APSMOOTH,ARCHETYPES,ULTRALIGHT,TOW). run.log = the line logs in order, whole. A gate with no GATE line or exit code null rerun alone at --jobs=1 > rerun_<G>.log.
+ids missing on this ref (dropped): none
+
+GATE line(s) per gate or shard, then every FAIL row word for word (a section read up to the next "=== X ===" header; run_gates' timing table left out):
+  APSMOOTH     FAIL  [line L1]
+      GATE APSMOOTH: FAIL
+      FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+      FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+      FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+      FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
+  ARCHETYPES   FAIL  [line L1]
+      GATE ARCHETYPES: PASS
+      GATE ARCHETYPES: PASS
+      GATE ARCHETYPES: FAIL (3)
+      GATE ARCHETYPES: PASS
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ULTRALIGHT   PASS  [line L1]
+      GATE ULTRALIGHT: PASS
+  TOW          FAIL  [line L1]
+      GATE TOW: FAIL
+      GATE TOW: PASS
+      GATE TOW: PASS
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+      FAIL PERF     the glider's frame 4.235 ms without the line, 6.924 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)

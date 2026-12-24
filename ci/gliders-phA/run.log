@@ -1,0 +1,495 @@
+===== gliders-phA 2026-12-24T20:53:40Z: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=APSMOOTH,ARCHETYPES,ULTRALIGHT,TOW
+[run_gates] 0/9 jobs done · running APSMOOTH 30 s
+[run_gates] 0/9 jobs done · running APSMOOTH 60 s
+[run_gates] 0/9 jobs done · running APSMOOTH 90 s
+[run_gates] 0/9 jobs done · running APSMOOTH 120 s
+[run_gates] 0/9 jobs done · running APSMOOTH 150 s
+[run_gates] 0/9 jobs done · running APSMOOTH 180 s
+[run_gates] 0/9 jobs done · running APSMOOTH 210 s
+[run_gates] 0/9 jobs done · running APSMOOTH 240 s
+[run_gates] 0/9 jobs done · running APSMOOTH 270 s
+[run_gates] 0/9 jobs done · running APSMOOTH 300 s
+[run_gates] 0/9 jobs done · running APSMOOTH 330 s
+[run_gates] 0/9 jobs done · running APSMOOTH 360 s
+[run_gates] 0/9 jobs done · running APSMOOTH 390 s
+[run_gates] 0/9 jobs done · running APSMOOTH 420 s
+[run_gates] 0/9 jobs done · running APSMOOTH 450 s
+[run_gates] 0/9 jobs done · running APSMOOTH 480 s
+[run_gates] 0/9 jobs done · running APSMOOTH 510 s
+[run_gates] 0/9 jobs done · running APSMOOTH 541 s
+[run_gates] 0/9 jobs done · running APSMOOTH 571 s
+[run_gates] 0/9 jobs done · running APSMOOTH 601 s
+[run_gates] 0/9 jobs done · running APSMOOTH 631 s
+[run_gates] 0/9 jobs done · running APSMOOTH 661 s
+[run_gates] 0/9 jobs done · running APSMOOTH 691 s
+[run_gates] 0/9 jobs done · running APSMOOTH 721 s
+[run_gates] 0/9 jobs done · running APSMOOTH 751 s
+[run_gates] 0/9 jobs done · running APSMOOTH 781 s
+[run_gates] 0/9 jobs done · running APSMOOTH 811 s
+[run_gates] 0/9 jobs done · running APSMOOTH 841 s
+[run_gates] 0/9 jobs done · running APSMOOTH 871 s
+[run_gates] 0/9 jobs done · running APSMOOTH 901 s
+[run_gates] 0/9 jobs done · running APSMOOTH 931 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 1 s, ULTRALIGHT 1 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 31 s, ULTRALIGHT 31 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 61 s, ULTRALIGHT 61 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 91 s, ULTRALIGHT 91 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 121 s, ULTRALIGHT 121 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 151 s, ULTRALIGHT 151 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 181 s, ULTRALIGHT 181 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 211 s, ULTRALIGHT 211 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 241 s, ULTRALIGHT 241 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 271 s, ULTRALIGHT 271 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 301 s, ULTRALIGHT 301 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 331 s, ULTRALIGHT 331 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 361 s, ULTRALIGHT 361 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 392 s, ULTRALIGHT 392 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 422 s, ULTRALIGHT 422 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 452 s, ULTRALIGHT 452 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 482 s, ULTRALIGHT 482 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 512 s, ULTRALIGHT 512 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 542 s, ULTRALIGHT 542 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 572 s, ULTRALIGHT 572 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 602 s, ULTRALIGHT 602 s
+[run_gates] 1/9 jobs done · running ARCHETYPES/2 632 s, ULTRALIGHT 632 s
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it; the standard taildragger monowheel retracts too, built full weight (WS-558: {"time":3,"act":"manual"}, ul false)
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+[run_gates] 2/9 jobs done · running ARCHETYPES/2 662 s, ARCHETYPES/3 15 s
+[run_gates] 2/9 jobs done · running ARCHETYPES/2 692 s, ARCHETYPES/3 45 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 75 s, ARCHETYPES/0 5 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 105 s, ARCHETYPES/0 35 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 135 s, ARCHETYPES/0 65 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 165 s, ARCHETYPES/0 95 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 195 s, ARCHETYPES/0 125 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 225 s, ARCHETYPES/0 155 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 255 s, ARCHETYPES/0 185 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 285 s, ARCHETYPES/0 215 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 316 s, ARCHETYPES/0 245 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 346 s, ARCHETYPES/0 275 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 376 s, ARCHETYPES/0 305 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 406 s, ARCHETYPES/0 335 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 436 s, ARCHETYPES/0 365 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 466 s, ARCHETYPES/0 395 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 496 s, ARCHETYPES/0 425 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 526 s, ARCHETYPES/0 455 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 556 s, ARCHETYPES/0 485 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 586 s, ARCHETYPES/0 515 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 616 s, ARCHETYPES/0 545 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 646 s, ARCHETYPES/0 575 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 676 s, ARCHETYPES/0 605 s
+[run_gates] 3/9 jobs done · running ARCHETYPES/3 706 s, ARCHETYPES/0 635 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 736 s, ARCHETYPES/1 21 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 766 s, ARCHETYPES/1 51 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 796 s, ARCHETYPES/1 81 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 826 s, ARCHETYPES/1 111 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 856 s, ARCHETYPES/1 141 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 886 s, ARCHETYPES/1 171 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 916 s, ARCHETYPES/1 201 s
+[run_gates] 4/9 jobs done · running ARCHETYPES/3 946 s, ARCHETYPES/1 231 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 261 s, TOW/2 7 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 291 s, TOW/2 37 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 321 s, TOW/2 67 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 351 s, TOW/2 97 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 381 s, TOW/2 127 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 411 s, TOW/2 157 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 441 s, TOW/2 187 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 472 s, TOW/2 217 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 502 s, TOW/2 247 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 532 s, TOW/2 277 s
+[run_gates] 5/9 jobs done · running ARCHETYPES/1 562 s, TOW/2 307 s
+[run_gates] 6/9 jobs done · running TOW/2 337 s, TOW/1 15 s
+[run_gates] 6/9 jobs done · running TOW/2 367 s, TOW/1 45 s
+[run_gates] 6/9 jobs done · running TOW/2 397 s, TOW/1 75 s
+[run_gates] 6/9 jobs done · running TOW/2 427 s, TOW/1 106 s
+[run_gates] 6/9 jobs done · running TOW/2 457 s, TOW/1 136 s
+[run_gates] 7/9 jobs done · running TOW/1 166 s, TOW/0 25 s
+[run_gates] 7/9 jobs done · running TOW/1 196 s, TOW/0 55 s
+[run_gates] 7/9 jobs done · running TOW/1 226 s, TOW/0 86 s
+[run_gates] 7/9 jobs done · running TOW/1 256 s, TOW/0 116 s
+[run_gates] 8/9 jobs done · running TOW/0 146 s
+[run_gates] 8/9 jobs done · running TOW/0 176 s
+[run_gates] 8/9 jobs done · running TOW/0 206 s
+[run_gates] 8/9 jobs done · running TOW/0 236 s
+[run_gates] 8/9 jobs done · running TOW/0 266 s
+=== TOW ===
+--- shard 0/3 (293.6 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 302 m up at 25.3 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+FAIL PERF     the glider's frame 4.235 ms without the line, 6.924 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (276.6 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.6: burn 358 m, downwind 191 m, base 103 m, final 67 m; landed on the runway, 870 m in (356 past the aim), 0.8 m off the centreline, sink 0.55 m/s, 1071 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (461.5 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 16.7: burn 347 m, downwind 116 m, base 73 m, final 60 m; landed on the runway, 942 m in (428 past the aim), 0.0 m off the centreline, sink 0.39 m/s, 1294 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== ARCHETYPES ===
+--- shard 0/4 (644.0 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Cub-alike: flies the DRAWN tail
+  ok     Cub-alike: clamp did not bite the declared span
+  ok     Cub-alike: clamp did not bite the declared chord
+  ok     Cub-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 158.0/180 · Vs 16.0/13 · climbGrad 0.1/0.12
+  ok     Cub-alike: no NaN in flight
+  ok     Cub-alike: the circuit completes
+  ok     Cub-alike: full stop inside 700 s
+  Camel-alike: flies the DRAWN tail
+  ok     Camel-alike: clamp did not bite the declared span
+  ok     Camel-alike: clamp did not bite the declared chord
+  ok     Camel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 43.3/50 · LD 7.3/12 · TORun 198.0/420
+  ok     Camel-alike: no NaN in flight
+  ok     Camel-alike: the circuit completes
+  ok     Camel-alike: full stop inside 700 s
+  C172-alike: flies the DRAWN tail
+  ok     C172-alike: clamp did not bite the declared span
+  ok     C172-alike: clamp did not bite the declared chord
+  ok     C172-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 8.8/12 · TORun 309.0/420
+  ok     C172-alike: no NaN in flight
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: full stop inside 700 s
+  SKIP   Spitfire-alike (WIP) — WIP: the Spitfire is half-matched (tools/REF_MATCH.md section 10) and not flown
+  SKIP   Boat-tail roadster (car, WIP) — WIP: a car (CAR-1) - it drives on the ground vehicle's physics (tools/car_sheet.js), it does not fly
+  Savannah-alike: flies the DRAWN tail
+  ok     Savannah-alike: clamp did not bite the declared span
+  ok     Savannah-alike: clamp did not bite the declared chord
+  ok     Savannah-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 168.0/180 · Vs 18.6/13 · climbGrad 0.2/0.12
+  ok     Savannah-alike: no NaN in flight
+  ok     Savannah-alike: the circuit completes
+  ok     Savannah-alike: full stop inside 700 s
+  Motorglider: flies the DRAWN tail
+  ok     Motorglider: clamp did not bite the declared span
+  ok     Motorglider: clamp did not bite the declared chord
+  ok     Motorglider: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 10.5/22 · Vs 15.3/16 · wingLoad 23.6/34
+  ok     Motorglider: no NaN in flight
+  ok     Motorglider: the circuit completes
+  ok     Motorglider: full stop inside 900 s
+  V-tail tourer: flies the DRAWN tail
+  ok     V-tail tourer: clamp did not bite the declared span
+  ok     V-tail tourer: clamp did not bite the declared chord
+  ok     V-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.8/50 · LD 8.0/12 · TORun 104.0/420
+  ok     V-tail tourer: no NaN in flight
+  ok     V-tail tourer: the circuit completes
+  ok     V-tail tourer: full stop inside 700 s
+  DA62-alike: flies the DRAWN tail
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+  ok     DA62-alike: no NaN in flight
+  ok     DA62-alike: the circuit completes
+  ok     DA62-alike: full stop inside 700 s
+  Push-pull starter: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Push-pull starter: clamp did not bite the declared span
+  ok     Push-pull starter: clamp did not bite the declared chord
+  ok     Push-pull starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.0/50 · LD 6.5/12 · TORun 103.0/420
+  ok     Push-pull starter: no NaN in flight
+  ok     Push-pull starter: the circuit completes
+  ok     Push-pull starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 0/4: 8 of 32 heavy jobs
+--- shard 1/4 (576.2 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Air Camper-alike: flies the DRAWN tail
+  ok     Air Camper-alike: clamp did not bite the declared span
+  ok     Air Camper-alike: clamp did not bite the declared chord
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 37.7/50 · LD 7.5/12 · TORun 237.0/420
+  ok     Air Camper-alike: no NaN in flight
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: full stop inside 700 s
+  aerobatic biplane: flies the DRAWN tail
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.6/50 · LD 5.2/12 · TORun 206.0/420
+  ok     aerobatic biplane: no NaN in flight
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: full stop inside 700 s
+  Chinook-alike: flies the DRAWN tail
+  ok     Chinook-alike: clamp did not bite the declared span
+  ok     Chinook-alike: clamp did not bite the declared chord
+  ok     Chinook-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.7/15 · TORun 169.0/300 · staticMargin 0.1/0.15
+  ok     Chinook-alike: no NaN in flight
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: full stop inside 700 s
+  Single-seat ultralight: flies the DRAWN tail
+  ok     Single-seat ultralight: clamp did not bite the declared span
+  ok     Single-seat ultralight: clamp did not bite the declared chord
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 16.3/15 · TORun 135.0/300 · staticMargin 0.2/0.15
+  ok     Single-seat ultralight: no NaN in flight
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: full stop inside 700 s
+  Radial tourer: flies the DRAWN tail
+  ok     Radial tourer: clamp did not bite the declared span
+  ok     Radial tourer: clamp did not bite the declared chord
+  ok     Radial tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 46.9/50 · LD 10.1/12 · TORun 147.0/420
+  ok     Radial tourer: no NaN in flight
+  ok     Radial tourer: the circuit completes
+  ok     Radial tourer: full stop inside 700 s
+  ok     Radial tourer at full tanks: no NaN in flight
+  ok     Radial tourer at full tanks: the circuit completes
+  ok     Radial tourer at full tanks: full stop inside 700 s
+  Whittaker-alike: flies the DRAWN tail
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+  ok     Whittaker-alike: no NaN in flight
+  ok     Whittaker-alike: the circuit completes
+  ok     Whittaker-alike: full stop inside 700 s
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+  Trimotor: flies the DRAWN tail
+  ok     Trimotor: clamp did not bite the declared span
+  ok     Trimotor: clamp did not bite the declared chord
+  ok     Trimotor: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 50.0/50 · LD 7.8/12 · TORun 88.0/420
+  ok     Trimotor: no NaN in flight
+  ok     Trimotor: the circuit completes
+  ok     Trimotor: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 1/4: 8 of 32 heavy jobs
+--- shard 2/4 (717.2 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 320.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (969.5 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.6/50 · LD 9.5/12 · TORun 147.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.1/50 · LD 7.9/12 · TORun 109.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+           the game birth (no engine): winch-launched on HOME, released at 31 s (the top of the launch (the back-release: the line 70° up))
+  ok     LS4-alike: no NaN in flight
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.9 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.5 deg
+  ok   jodel club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.4 deg (tail-up -> lift-off) | air 15 s   2.5 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+  ok   c172 expert        roll   3.6 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.7 deg (whole roll) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.8 deg (whole roll) | air 15 s   2.8 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+  ok   rufus expert       roll   0.4 deg (tail-up -> lift-off) | air 15 s   3.5 deg
+  ok   rufus club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   4.4 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.1 deg (KNOWN: the persona air weave)
+  ok   rufus level        HOME,w3: completed, h rms 1.35 m (peak 4.12), hands da/dr/de 14.43/4.12/0.41 /min, touch 1.21 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 4.12 m (<= 10)
+  ok   mosquito expert    roll   0.9 deg (tail-up -> lift-off) | air 15 s   2.1 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   2.1 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.1 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.22 m, hands da/dr/de 5.83/4.66/2.33 /min, go-arounds 0, touch 1.1 Vs (never judged)
+  failures:
+    cub level: hands 19.2/min
+    jodel level: h rms 50.13
+    c172 level: hands 42.75/min
+    mosquito level: hands 93.16/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+
+──────── summary ────────
+ULTRALIGHT PASS   646.5 s
+TOW       FAIL   461.5 s  [3 shards]
+ARCHETYPES FAIL   969.5 s  [4 shards]
+APSMOOTH  FAIL   959.8 s
+total           3037.3 s
+wall            3330.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T21:49:11Z

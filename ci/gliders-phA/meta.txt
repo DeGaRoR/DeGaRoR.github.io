@@ -1,0 +1,6 @@
+WRONG HEAD 497118745d5f415bd374390d1e85d3a39899316f - not run
+88761dc5ad6603124e130cdbaa07d5c7babbafe1 checked out (HEAD verified), build exit 0 2026-12-24T20:53:40Z
+unknown-id check (line L1 ids): run_gates: unknown gate id(s) in --only: ZZ-NO-SUCH-GATE
+ids missing (line L1): none
+line L1 start 2026-12-24T20:53:40Z: --jobs=2 --only=APSMOOTH,ARCHETYPES,ULTRALIGHT,TOW
+line L1 end ===== EXIT 1 2026-12-24T21:49:11Z; to rerun alone: none
