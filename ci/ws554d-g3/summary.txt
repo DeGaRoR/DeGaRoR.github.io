@@ -316,4 +316,6 @@ STEP 3 DERIVED (closed as it stands, at the peer's ask: no re-runs):
 - shard 10/18 GATE DERIVED: FAIL = list:126 Baron; shard 12/18 GATE DERIVED: FAIL = list:58 PC-6 on Wiplines -> both are BASE TOO (g1 step 3 on 1c53c0eea), not counted as reds.
 - shards 6/18 and 8/18 CUT at 1800 s (ETIMEDOUT, no GATE line) = NO VERDICT, as on g1. Inside shard 6, before the cut, one aeroplane printed "FAIL list:27 Ultralight twin on floats" (settled: NOT the same after 6 builds; the stand DIFFER 3 (noise 3) (spec noise); engNacAt -> 0.15/0.42/0.59 DIFFER 460/134/591 (spec noise); 4 failures). On g1 (fa4d979a7) shard 6 was cut before reaching list:27, so there is no comparison for it; it was NOT re-run on 72aa4cc9f or the base.
 - COMMITHYGIENE PASS (0 findings).
+
+CORRECTION (PRECISE): PRECISE is a BROWSER gate - _precise_check.js spawns tools/plane_shot.js, which starts headless Chrome (that was the refused redirector.gvt1.com connection). It should have been SKIPPED-BROWSER under this lane's node-only rule; my pre-check grepped only the gate file, not the tools it spawns. The three PRECISE runs above (step 3 and steps 6/7) ran AGAINST THAT RULE and are NOT a cloud verdict: PRECISE = SKIPPED-BROWSER (needs a PC session). The rest of g3 stands.
 DONE ws554d-g3
