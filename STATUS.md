@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T18:23:10Z)
+# WORKER-3 status (2026-12-24T18:26:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1894,6 +1894,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [18:16Z] * World · water: mirflat-g1 DROPPED before it ran (claude/ci-results-mirflat-g1 says so). mirflat-g2 TAKEN (14f1f43ff = claude/water-mirror-cost-1, as expected). Queued on the box ALONE (it has FRAMECOST) after weld-g4's run 2: start ~18:25Z. As written, built uncommitted. claude/ci-results-mirflat-g2.
 [18:19Z] * Pilot: skihold-3 B4 STAGE 2 in (helper 1; my cmp2 by gate name): SAME as B on all 7. PILOT PASS x3; TAKEOFF FAIL; ALTIPORT FAIL (1) / FAIL (2) / FAIL (3) / PASS; UNIFY FAIL x4; LINEUP FAIL (6); SKIS PASS; SKISFLY PASS. No row on one side only. Pushed partial. B5 a72f71593 starts now on helper 1 (stage 1, then stage 2).
 [18:23Z] * A0 Integration / WELD: weld-g4 DONE (box alone; e8eb8b429 checked, built uncommitted; claude/ci-results-weld-g4 with base/ and weld/ JSONs). Both runs exit 0, TWIN_BISECT_OK, both DREW (draws 581 / 591). Frame ms (p90) / render ms / HEAP MB: base v1 70.5 (97.16) / 22.12 / 744.43; base v2 61.8 (101.4) / 22.02 / 1442.08; weld v1 77.32 (124.8) / 30.63 / 746.77; weld v2 73.12 (111.95) / 32.7 / 1447.26. Boot 141/188 s base, 148/216 s weld. Weld block: ratio 0.223 / 0.224, heapAddMB 63.508 / 73.715, twinMB 44.497 / 50.862, checked 158024790 / 147710991, mismatches 0 / 0, reslots 0, killed [] on both. Page errors 108 on all 4 (incl. the impostor cone-sheet lines). No 'clearUpdateRanges' TypeError this time. mirflat-g2 now on the box.
+[18:26Z] * Planes · fleet fixes: ws554d-g4b PARTIAL (helper 2; side A pushed at claude/ci-results-ws554d-g4b 1fd6a8920). A = 47359ebea. Step 1 (wall 1466 s): GATE PRECISE: FAIL, 2 rows: 'WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way' (moves 0.01/0.005... vs 0.07...) and 'WS-554 E - the Lab's knob is amber while Shift holds it' ([true x9]). GATE INSTANT: FAIL (1 row(s) differ): cub halfW DIFFER 2 at edLamp_beacon @634/@635; metal all same. Step 2 (wall 1068 s): --nointerrupt: GATE INSTANT: PASS ('every drag ended on the plain build's aeroplane'). --interrupt stSpan: GATE INSTANT: FAIL (4 row(s) differ): seatH, halfW, roofY and noseDroop, each DIFFER 2 at edLamp_beacon @634/@635. Also: 'stSpan released, NO structural slice waiting (the press is not tested)'. No spec-path lines printed in either run. ANSWER: NO, the cub's edLamp_beacon DIFFER does NOT show up with no interrupt. A has reds, so side B (9d040a745) is running now, ~45 min.
 
 ## Running now
 none
