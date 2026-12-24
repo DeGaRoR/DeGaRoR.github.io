@@ -1331,7 +1331,14 @@ function genWingInto(def, out) {
           // wing's chord fraction drew the D-skin's edge as a dark band top to foot at ~20 % chord. Held at one value the
           // band went and the face sparkled (no gradient for the shader's footprint). So it runs, front to back, over
           // 0.30-0.60 of the chord: aft of any D-skin edge, clear of both spars' integer rails, and still a gradient
-          const V = (q, dz, x) => skin.v(P3(q, dz), 0.30 + 0.30 * Math.max(0, Math.min(1, x / 0.75)), genUVPanel(spanV(zf)), inf);
+          // ...AND ITS PAINT IS LAID ON ITS SIDE, NOT FROM ABOVE (24 Dec, the user: "are they properly mapped on the sides?
+          // There's a stray line, suggesting top mapping"): the wing's surface field is (span, chord), the same all the way up a
+          // plate standing at one station - a projection from above, every vertical line on the face one point of the wing.
+          // Each fence vertex reports its HEIGHT up the plate (metres over the unsunk skin, 0 at and under the foot), and the
+          // wing layer lays the plate's field out on its side: along the chord, and up it
+          const hOf = q => Math.max(0, q[1] - E.up(Math.max(0.0005, Math.min(1, q[0])))[1]) * c;
+          const V = (q, dz, x) => { if (out.fenceH) out.fenceH.push(hOf(q));
+            return skin.v(P3(q, dz), 0.30 + 0.30 * Math.max(0, Math.min(1, x / 0.75)), genUVPanel(spanV(zf)), inf); };
           // EVERY TRIANGLE WOUND BY WHERE IT FACES, not by the side's flag: its normal as drawn against the way out (the
           // face's side off the midplane, a rim's outward normal in the section) - no mirror or fold can turn one in
           const S3 = genV3.sub, faces = (pa, pb, pc, out) => genV3.dot(genV3.cross(S3(pb, pa), S3(pc, pa)), out) >= 0;
@@ -1575,8 +1582,8 @@ function genWing(def) {
   const skin = genMesh(), canopy = genMesh(), pitot = genMesh(),
         liftstrut = genMesh(), cabane = genMesh(), interplane = genMesh(),
         wire = genMesh(), longeron = genMesh();               // G274
-  const CTRL_MESH = [], stolV = [], fenceV = [];
-  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV, fenceV });
+  const CTRL_MESH = [], stolV = [], fenceV = [], fenceH = [];
+  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV, fenceV, fenceH });
   // G185: THE SECOND PLANE, into its own meshes — plane 0's groups are the
   // groups they always were, so a monoplane's payload is byte-identical
   const skin2 = genMesh(), canopy2 = genMesh();
@@ -1617,7 +1624,8 @@ function genWing(def) {
     v: 5, generated: true, wingOnly: true,
     // G2829: the first plane's skin vertex ranges [from, to) that are STOL devices (the slat, the cuff, the VGs, the
     // fences, the endplates) - the wing layer's own livery section; absent on a wing without them
-    ...(stolV.length ? { stol: fenceV.length ? { skin: stolV, fence: fenceV } : { skin: stolV } } : {}),
+    // (fenceH: each fence vertex's height up its plate, in the ranges' order - the wing layer's side field for the plate)
+    ...(stolV.length ? { stol: fenceV.length ? { skin: stolV, fence: fenceV, fenceH } : { skin: stolV } } : {}),
     linTex: ['bump', 'mr'],
     cover: ['skin', 'canopy'].concat(groups.skin2 ? ['skin2', 'canopy2'] : [], moving.map(m => m.group)),
     groups, moving,

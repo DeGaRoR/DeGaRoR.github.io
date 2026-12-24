@@ -2014,6 +2014,17 @@ const wingPost = ctx => {
   const sparF = PT.sparFront != null ? PT.sparFront : 0.15;
   const sparR = PT.sparRear != null ? PT.sparRear : 0.65;
   const sparSpan = Math.max(1e-4, sparR - sparF);
+  // A FENCE'S FIELD IS LAID ON ITS SIDE (24 Dec, the user on the fences: "are they properly mapped on the sides? There's a
+  // stray line, suggesting top mapping"). The wing's field is (span, chord), and a plate standing at one station has one
+  // span all the way up: every vertical line on its face read ONE point of the wing - a projection from above, a paint
+  // edge or a structure line drawn top to foot. genWing reports each fence vertex's height up its plate (pay.stol.fenceH,
+  // in the ranges' order), so the plate's x runs UP it from its station (the span it stands at, plus the height) and its
+  // y along its own chord; its rib index sits mid-bay (no rib drawn across a plate), its rail as its chord coordinate
+  // makes it (0.30-0.60 of the chord, clear of both spars)
+  const FEN = (pay && pay.stol && pay.stol.fence && pay.stol.fenceH) ? { R: pay.stol.fence, H: pay.stol.fenceH } : null;
+  const fenceH = i => { if (!FEN) return null; let off = 0;
+    for (const [a, b] of FEN.R) { if (i >= a && i < b) { const h = FEN.H[off + i - a]; return h == null ? null : h; } off += b - a; }
+    return null; };
   const wingField = g => {
     if (!g.uv) return null;
     return (i, cl) => {
@@ -2021,6 +2032,11 @@ const wingPost = ctx => {
       const zb = toBody([g.pos[i*3], g.pos[i*3+1], g.pos[i*3+2]])[2];
       const az = Math.abs(zb);
       const chord = PT.chordAt ? PT.chordAt(az) : 1;
+      const fh = g === pay.groups.skin ? fenceH(i) : null;
+      if (fh != null) {
+        let k = 0; while (k < ribZ.length && ribZ[k] < az) k++;
+        return [az - zRoot + fh, cf * chord, k + 0.5, (cf - sparF) / sparSpan];
+      }
       // THE CENTRE SECTION HAS ITS OWN SPAN COORDINATE (G214, the user: "the
       // central part is not correctly mapped"). It is ONE loft bay between
       // the two root rows, and both rows sit at |z| = zRoot — so a field
