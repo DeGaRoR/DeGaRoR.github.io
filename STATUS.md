@@ -1,14 +1,13 @@
-2026-12-24T16:11:49Z
-RUNNING: reds-fch-3 since 16:01Z (* A0 REDS; 4011e0c53) in a pause of reds-fullbr-3b (paused after line 11 of 25); then reds-fch-4 (e4a666e51; the correction came after fch-3 had started, so both run, as told); then 3b resumes | DONE since: reds-pc6ab-1 bf7461491, reds-fch-2 d9e0ea58f, reds-fch-1 3c861cc92, reds-pre-4 3c0b7f9a2, reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291 | ON HELPERS: perf-garage-2 then 2b (A0 Assist); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-fch-3 (here, in the pause) / 2 reds-fch-4 (here, same pause) / 3 reds-fullbr-3b (resumes at line 12) / 4 reds-d58bis-1 (low priority, between the lists) / 5 reds-fullbr-4b / 6 perf-garage-2 + 2b (helper) / 7 gliders-gates1m (helper)
+2026-12-24T16:28:31Z
+RUNNING: reds-fch-4 since 16:26Z (* A0 REDS; e4a666e51; FRAMECOST, COVER, ROUNDTRIP; ~25 min) | CHANGE OF PLAN (* A0 REDS, A0's go): reds-fullbr-3b STOPPED at the owner's word after line 11 of 25 (pushed 69d6e16a6: 70 PASS / 5 FAIL / 0 NO VERDICT so far); reds-fullbr-4b DROPPED (never started) | DONE since: reds-fch-3 c2032e99c, reds-pc6ab-1 bf7461491, reds-fch-2 d9e0ea58f, reds-fch-1 3c861cc92, reds-pre-4 3c0b7f9a2 | ON HELPERS: perf-garage-2 then 2b (A0 Assist); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-fch-4 (here) / 2 reds-fulltip-3 (here, 88761dc5a, no build, ~5 h, one lane) / 3 reds-d58bis-1 (here, after fulltip-3, low priority) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 188; every result is on its claude/ci-results-<id> branch)
-- heat-impact-4 DONE (here; 9e55308ee built): heat_impact exit 0, PASS->FAIL 45 of 120, second section with the cures
+(last 36 of 189; every result is on its claude/ci-results-<id> branch)
 - reds-jp5-3 DONE (here; 8dec759d6): page exit 0; float x 1.292256 repeats; jp5-2 vs jp5-3 differ only in 'at'
 - gliders-drive1 DONE (here; 0e8dcc854 built): self x4 throw at t 0 (landRep tdInfo null); ENGID PASS; ENGINEDIALS FAIL 3; JOIN PASS on rerun alone; ENGPAGE no such id
 - gliders-prop1 DONE (here; eaa11ccb5 built): glider_prop NO BLADE MESH x4; self throw at t 0 x4; PROP D 0.95 with cw_propD 1.17
@@ -44,3 +43,4 @@ reds-pre-4
 reds-fch-1
 reds-fch-2
 reds-pc6ab-1
+reds-fch-3
