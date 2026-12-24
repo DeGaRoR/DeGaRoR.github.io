@@ -4603,6 +4603,42 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // whole sheet as before
     const SHEET_RED = 64;
     let SHEET_RT = null, SHEET_Q = null;
+    // LADDER-3 (PERF-LEAD 24 Dec): THE READ-BACK'S PIXEL BUFFER IS KEPT. three's readRenderTargetPixelsAsync makes a pixel-pack
+    // buffer for every call (createBuffer + bufferData 64 KB STREAM_READ, deleted after the read: GATE FRAMECOST's 65536 bytes a
+    // sheet, first bakes and retries alike). The same read here - the same framebuffer, readPixels into a buffer, a fence polled
+    // every 4 ms, getBufferSubData - from a small pool: a buffer goes back once read (four kept, the rest of a batch's deleted),
+    // so a retry or a later sheet allocates nothing. The bytes read are three's to the byte. ?rqwait=0: three's call, as before
+    const RQ_WAIT = !(typeof location !== 'undefined' && /[?&]rqwait=0(?:&|$)/.test(location.search || ''));
+    const PBO = { free: [], keep: 4, made: 0, reused: 0, gl: null };
+    function readPooled(rt, w, h, px) {
+      const gl = renderer.getContext && renderer.getContext(), pr = renderer.properties && renderer.properties.get(rt);
+      const fb = pr && pr.__webglFramebuffer;
+      if (!RQ_WAIT || !gl || !fb || typeof gl.fenceSync !== 'function' || !renderer.state || (gl.isContextLost && gl.isContextLost()))
+        return renderer.readRenderTargetPixelsAsync(rt, 0, 0, w, h, px);
+      if (PBO.gl !== gl) { PBO.gl = gl; PBO.free = []; }   // a new context: the old buffers are not its own
+      renderer.state.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      let b = PBO.free.pop();
+      if (b) { PBO.reused++; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); }
+      else { PBO.made++; b = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.bufferData(gl.PIXEL_PACK_BUFFER, px.byteLength, gl.STREAM_READ); }
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.FLOAT, 0);
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      const cur = renderer.getRenderTarget(), cp = cur ? renderer.properties.get(cur) : null;
+      renderer.state.bindFramebuffer(gl.FRAMEBUFFER, cp ? cp.__webglFramebuffer : null);
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      return new Promise((res, rej) => {
+        const probe = () => {
+          const r = gl.clientWaitSync(sync, gl.SYNC_FLUSH_COMMANDS_BIT, 0);
+          if (r === gl.WAIT_FAILED) { gl.deleteSync(sync); gl.deleteBuffer(b); rej(new Error('clientWaitSync failed')); return; }
+          if (r === gl.TIMEOUT_EXPIRED) { setTimeout(probe, 4); return; }
+          gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+          gl.deleteSync(sync);
+          if (PBO.gl === gl && PBO.free.length < PBO.keep) PBO.free.push(b); else gl.deleteBuffer(b);
+          res(px);
+        };
+        setTimeout(probe, 4);
+      });
+    }
     const sheetRedOk = N => N % SHEET_RED === 0 && N / SHEET_RED <= 32 && !!(renderer.extensions && renderer.extensions.has && renderer.extensions.has('EXT_color_buffer_float'));
     function sheetCheckAsync(rt, N) {
       if (!sheetRedOk(N)) {
@@ -4635,7 +4671,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.render(SHEET_Q.sc, SHEET_Q.cam);
       renderer.setRenderTarget(pRT); renderer.setViewport(pVP); renderer.setScissorTest(pST);
       const px = new Float32Array(R * R * 4);   // queued here, in the command stream: the next sheet into the shared target is not read
-      return Promise.resolve(renderer.readRenderTargetPixelsAsync(SHEET_RT, 0, 0, R, R, px)).then(() => sheetRedStat(px, R, N));
+      return Promise.resolve(readPooled(SHEET_RT, R, R, px)).then(() => sheetRedStat(px, R, N));
     }
     function sheetRedStat(px, R, N) {
       let n = 0, sum = 0;
@@ -4765,14 +4801,19 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // WS-171 (the user 3 Dec: 'never those polygonal trees, ever'): A LAYER IS HELD HIDDEN until its read-back says the sheet is
     // good (imp_hold.js) - the merged meshes through the table's diameter (0: the quad collapses), the one-layer materials through
     // one shared uLayer a layer (-1: the shaders' own collapse). No program changes: hold and release are uniform / table writes
-    IMPA.RQ = []; IMPA.rqOn = false;   // the due retries, one re-bake a frame (below: later)
-    IMPA.rqNext = () => {
-      if (IMPA.rqOn || !IMPA.RQ.length) return; IMPA.rqOn = true;
-      (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : f => setTimeout(f, 16))(() => {
-        IMPA.rqOn = false; const fn = IMPA.RQ.shift();
-        try { if (fn) fn(); } catch (e) { console.warn('impostor bake retry:', e && e.message); }
-        IMPA.rqNext(); });
-    };
+    // the due retries, one re-bake a frame (below: later), held while the loading screen is up (LADDER-3, imp_hold.js queue:
+    // window.BOOT's own state - 'loading' its steps, 'landing' its last pieces; the setup screen's 'waiting' is a finished
+    // load and does not hold). ?rqwait=0: LADDER-2's queue exactly (no hold)
+    IMPA.Q = (typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD).queue({
+      raf: f => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : g => setTimeout(g, 16))(f),
+      hold: RQ_WAIT ? () => { const B = typeof window !== 'undefined' ? window.BOOT : null; return !!(B && (B.state === 'loading' || B.state === 'landing')); } : null,
+      warn: e => console.warn('impostor bake retry:', e && e.message),
+      now: () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) });
+    IMPA.RQ = IMPA.Q.RQ; IMPA.rqNext = IMPA.Q.next;
+    // the counters for a browser run (window.FLYDIY_IMPA.rqStats(), the latest world's): queued, ran, waits (frames deferred under
+    // the screen), lastMs / maxMs / sumMs (a re-bake's main-thread ms), the hold's state; the read-back buffers made and reused
+    IMPA.rqStats = () => Object.assign(IMPA.Q.stat(), { hold: RQ_WAIT, pboMade: PBO.made, pboReused: PBO.reused, pboKept: PBO.free.length });
+    if (typeof window !== 'undefined') window.FLYDIY_IMPA = { rqStats: IMPA.rqStats, holdStats: () => IMPA.H.stat() };
     IMPA.H = (typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD).make({
       sheetOf: l => IMPA.sheetOf(l),
       apply: (l, shown, diam) => { if (!IMPA.tbl || diam === null) return; IMPA.tbl.image.data[l * 4 + 1] = shown ? diam : 0; IMPA.tbl.needsUpdate = true; },
@@ -4780,7 +4821,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // together retry together - each timer at its own 2 / 4 / 8 / 16 s, but all of them in one task: 5344 ortho renders in
       // one frame of the shed (the stack: drawAll < bakeImpostorAtlasNow < imp_hold's retry). A due retry now joins a queue
       // drained ONE re-bake a frame (~90 renders), so a batch of bad sheets is spread over as many frames, never one freeze.
-      later: (fn, ms) => setTimeout(() => { IMPA.RQ.push(fn); IMPA.rqNext(); }, ms),
+      later: (fn, ms) => setTimeout(() => IMPA.Q.push(fn), ms),
       log: (kind, text) => { console.warn('impostor bake: ' + text);
         try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event(kind, null, text); } catch (e) {} },
       retryOn: () => !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false) });
