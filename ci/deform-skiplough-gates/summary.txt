@@ -1,0 +1,36 @@
+PARTIAL (B running) | A fix 8 PASS / 2 FAIL, base 9 PASS / 1 FAIL | B FIX-only reds: not yet (B-fix here, B-base on helper 6d)
+deform-skiplough-gates (* Deform). FIX = claude/deform-skiplough-wip2 f57a00a72 ; BASE = master 9bc7a13a5. Both built by tools/build.js (not committed).
+Part A on 044452ac9 (* Deform's later FIX) runs as a second section after this run (A-fix2).
+
+== PART A: each gate alone, --jobs=1 --verbose (ci/deform-skiplough-gates/A-fix and A-base; SNOWMUDFX SKIPPED-TIMING: its row E is a wall-clock p99)
+gate        FIX f57a00a72   BASE 9bc7a13a5
+SKIS        FAIL (1)        PASS            <- FIX-only
+SKISFLY     PASS            PASS            (numbers change: on snow)
+SKISEL      PASS            PASS            log identical
+SKISARDENT  FAIL (2)        FAIL (1)        <- one FIX-only row
+SNOWFLY     PASS            PASS            log identical
+SOFTGROUND  PASS            PASS            log identical
+MUDFLY      PASS            PASS            log identical
+MUDLADDER   PASS            PASS            log identical
+SLOPE       PASS            PASS            log identical
+ROUGHWHEEL  PASS            PASS            physics rows identical; only 'the solver N us a frame' and the wall seconds differ (clock)
+SNOWMUDFX   SKIPPED-TIMING  SKIPPED-TIMING
+
+== PART A: every FIX-only FAIL row, word for word (FIX first, then BASE)
+SKIS:
+  FIX : FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
+  BASE: ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)
+SKISARDENT:
+  FIX : FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  BASE: ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  (FIX's own packed take-off record: "firstYield":{"t":72.78,"ph":"LINEUP","V":14.95,...},"damage":{"yields":8893,"breaks":33,"over":true,"reason":"brok... ;
+   BASE's: "firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,...},"roll":49,"vLiftoff":28,"tRoll":93.2)
+  red on both, numbers changed: PACKED, LANDING ... the overrun into the bank: FIX 1530 member yields / BASE 4511 member yields, no break - REPORTED: run null m, null m left
+
+== PART A: changed numbers in rows that pass on both (all on snow)
+SKISFLY, the Carbon Cub on straight skis, powder: LIFTOFF FIX t=36.0 V=19.6 x=-232 / BASE t=9.7 V=19.8 x=-82; STOPPED FIX t=303.1 x=-219 / BASE t=277.2 x=-281; brake asked 0.26 / 0.30
+SKISFLY, the PC-6 on wheel-skis, powder: LIFTOFF FIX t=8.8 V=28.0 x=-112 / BASE t=7.0 V=28.2 x=-83; STOPPED FIX x=-243 / BASE x=-351
+SKISARDENT, POWDER, LANDING uphill: run FIX 63 m, 38 m left / BASE 89 m, 35 m left; rut 19.4 / 19.3 cm
+SKISARDENT, POWDER, TAKE-OFF downhill: off in FIX 82 m (101 m left) / BASE 63 m (119 m left); lift-off point 277 / 272 m
+
+== OFF SNOW (part A): bit-identical in every gate log above (SOFTGROUND, MUDFLY, MUDLADDER, SLOPE, ROUGHWHEEL's physics rows, SNOWFLY's grass rows), apart from wall-clock seconds.

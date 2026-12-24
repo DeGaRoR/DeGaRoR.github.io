@@ -1,0 +1,296 @@
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 30 s, STOL 30 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 60 s, STOL 60 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 90 s, STOL 90 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 120 s, STOL 120 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 150 s, STOL 150 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 180 s, STOL 180 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 210 s, STOL 210 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 240 s, STOL 240 s
+[run_gates] 0/50 jobs done · running FLIGHTSCRIPT 270 s, STOL 270 s
+[run_gates] 1/50 jobs done · running FLIGHTSCRIPT 300 s, GEN/0 9 s
+[run_gates] 1/50 jobs done · running FLIGHTSCRIPT 330 s, GEN/0 39 s
+[run_gates] 1/50 jobs done · running FLIGHTSCRIPT 360 s, GEN/0 69 s
+[run_gates] 1/50 jobs done · running FLIGHTSCRIPT 390 s, GEN/0 99 s
+[run_gates] 1/50 jobs done · running FLIGHTSCRIPT 420 s, GEN/0 129 s
+[run_gates] 1/50 jobs done · running FLIGHTSCRIPT 450 s, GEN/0 159 s
+[run_gates] 1/50 jobs done · running FLIGHTSCRIPT 480 s, GEN/0 189 s
+[run_gates] 3/50 jobs done · running GEN/1 24 s, GEN/2 11 s
+[run_gates] 3/50 jobs done · running GEN/1 54 s, GEN/2 41 s
+[run_gates] 3/50 jobs done · running GEN/1 85 s, GEN/2 71 s
+[run_gates] 3/50 jobs done · running GEN/1 115 s, GEN/2 101 s
+[run_gates] 3/50 jobs done · running GEN/1 145 s, GEN/2 131 s
+[run_gates] 4/50 jobs done · running GEN/2 161 s, GEN/3 1 s
+[run_gates] 5/50 jobs done · running GEN/3 31 s, MIXLEAD 13 s
+[run_gates] 6/50 jobs done · running GEN/3 61 s, INPUT 19 s
+[run_gates] 7/50 jobs done · running GEN/3 91 s, AUDIO 2 s
+[run_gates] 7/50 jobs done · running GEN/3 121 s, AUDIO 32 s
+[run_gates] 7/50 jobs done · running GEN/3 151 s, AUDIO 62 s
+[run_gates] 8/50 jobs done · running AUDIO 92 s, BEAMSIMD 17 s
+[run_gates] 8/50 jobs done · running AUDIO 122 s, BEAMSIMD 47 s
+[run_gates] 8/50 jobs done · running AUDIO 152 s, BEAMSIMD 77 s
+[run_gates] 8/50 jobs done · running AUDIO 182 s, BEAMSIMD 107 s
+[run_gates] 9/50 jobs done · running BEAMSIMD 137 s, CLOCKBAKE 15 s
+[run_gates] 9/50 jobs done · running BEAMSIMD 167 s, CLOCKBAKE 45 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":48}
+=== INPUT ===
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+224/224 checks
+GATE INPUT: PASS
+[run_gates] 31/50 jobs done · running CLOCKBAKE 75 s, ATMOS 1 s
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.70
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (sound: running, NO WORKLET (not a secure page (https or localhost needed)), engine voice silent (no AudioWorklet: not a secure page (https or localhost needed)), 0 songs, 2 setting changes, 0 radio breaks | at the start: running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight off, while loading on, in the garage off, mute unfocused on, headset off; in the world | at the save:  running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight on, while loading on, in the garage off, mute unfocused on, headset off; in the world | 1.2 s  set music 60 % -> 30 % in the world (panel) | 0.1 s  sound started)
+PASS SND-LOG: wired - the recorder's header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel's settings say so; both log readers print the sound
+GATE FLIGHTREC: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+[run_gates] 36/50 jobs done · running CLOCKBAKE 105 s, BOOMBOX 0 s
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+[run_gates] 41/50 jobs done · running CLOCKBAKE 135 s, CLOUD 24 s
+[run_gates] 41/50 jobs done · running CLOCKBAKE 165 s, CLOUD 54 s
+[run_gates] 41/50 jobs done · running CLOCKBAKE 196 s, CLOUD 84 s
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== WEATHERPLAN ===
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 6.6 s
+GATE WEATHERPLAN: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+[run_gates] 46/50 jobs done · running CLOUD 114 s, GE 5 s
+[run_gates] 46/50 jobs done · running CLOUD 144 s, GE 35 s
+[run_gates] 46/50 jobs done · running CLOUD 174 s, GE 65 s
+[run_gates] 46/50 jobs done · running CLOUD 204 s, GE 95 s
+[run_gates] 46/50 jobs done · running CLOUD 234 s, GE 125 s
+[run_gates] 46/50 jobs done · running CLOUD 264 s, GE 155 s
+[run_gates] 46/50 jobs done · running CLOUD 294 s, GE 185 s
+[run_gates] 49/50 jobs done · running CLOUD 324 s
+[run_gates] 49/50 jobs done · running CLOUD 354 s
+[run_gates] 49/50 jobs done · running CLOUD 384 s
+[run_gates] 49/50 jobs done · running CLOUD 414 s
+[run_gates] 49/50 jobs done · running CLOUD 444 s
+[run_gates] 49/50 jobs done · running CLOUD 474 s
+[run_gates] 49/50 jobs done · running CLOUD 504 s
+[run_gates] 49/50 jobs done · running CLOUD 534 s
+[run_gates] 49/50 jobs done · running CLOUD 564 s
+[run_gates] 49/50 jobs done · running CLOUD 594 s
+[run_gates] 49/50 jobs done · running CLOUD 624 s
+[run_gates] 49/50 jobs done · running CLOUD 654 s
+[run_gates] 49/50 jobs done · running CLOUD 685 s
+[run_gates] 49/50 jobs done · running CLOUD 715 s
+[run_gates] 49/50 jobs done · running CLOUD 745 s
+[run_gates] 49/50 jobs done · running CLOUD 775 s
+[run_gates] 49/50 jobs done · running CLOUD 805 s
+[run_gates] 49/50 jobs done · running CLOUD 835 s
+[run_gates] 49/50 jobs done · running CLOUD 865 s
+[run_gates] 49/50 jobs done · running CLOUD 895 s
+[run_gates] 49/50 jobs done · running CLOUD 925 s
+[run_gates] 49/50 jobs done · running CLOUD 955 s
+[run_gates] 49/50 jobs done · running CLOUD 985 s
+[run_gates] 49/50 jobs done · running CLOUD 1015 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== FLIGHTSCRIPT ===
+  ok   5 a sample a second, each with its phase, height and speed  (669 samples for 669.5 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== GEN ===
+--- shard 0/4 (195.0 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (173.7 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 2/4 (178.8 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 3/4 (163.7 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+NIGHTVISIBILITY PASS     0.1 s
+NIGHTEXPOSURE PASS     0.0 s
+INTROSCENE PASS     0.0 s
+INTROSTATE PASS     0.0 s
+PACKINPUTS PASS     0.0 s
+HULLWARM  PASS     0.0 s
+COOKWAIT  PASS     0.0 s
+FLIGHTEVIDENCE PASS     0.1 s
+WINDRASTER PASS     0.0 s
+GROUNDQUERY PASS     2.1 s
+PLOTQUERY PASS     2.9 s
+PATCHBOUNDS PASS     0.8 s
+PACECADENCE PASS     0.3 s
+EVENWAIT  PASS     0.1 s
+STEADY20  PASS     0.1 s
+SCENERYLIGHTS PASS     0.0 s
+AA        PASS     0.0 s
+POSTFX    PASS     0.2 s
+INPUT     PASS    47.4 s
+ATMOS     PASS     1.5 s
+HYPOT     PASS     0.9 s
+BEAMSIMD  PASS   172.3 s
+SUBSTEP   PASS    26.8 s
+PACE      PASS     0.2 s
+FLIGHTREC PASS     1.4 s
+AUDIO     PASS   196.4 s
+BOOMBOX   PASS     0.7 s
+MIXLEAD   PASS    23.7 s
+DAY       PASS     1.4 s
+CLOCK     PASS    10.2 s
+CLOCKBAKE PASS   212.4 s
+WEATHERPLAN PASS     6.8 s
+FOG       PASS     0.1 s
+ATMO      PASS     1.4 s
+FMIST     PASS     2.9 s
+CLOUD     PASS  1034.7 s
+CLOUDGHOST PASS     0.2 s
+FARSLOTS  PASS     7.9 s
+RAIN      PASS     0.2 s
+SWAY      PASS     0.1 s
+GE        PASS   194.5 s
+FLAPS     PASS     2.4 s
+STOL      PASS   291.0 s
+STRESS    PASS     9.6 s
+FLIGHTSCRIPT PASS   499.0 s
+GEN       PASS   195.0 s  [4 shards]
+total           2947.8 s
+wall            2091.5 s  (jobs 2)
+
+BATTERY: PASS
