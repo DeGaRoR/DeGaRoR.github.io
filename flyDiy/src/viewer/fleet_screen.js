@@ -124,10 +124,9 @@
     const out = [];
     for (const p of lists || []) {
       const fk = bakedOf(listKey(p), p.n);
-      // a SHAPE row (list:55 Spitfire: a design card, no file) is greyed with its reason: the shape door left with the archetypes
-      // (the user 24 Dec: 'only new plane, or pick a plane from the default list'); it stays listed (PLANE LIST: ONLY ADD)
-      let why = p.shape ? 'No card yet - a shape only, not openable' : null;
-      // WS-498: a row whose file rides another branch (the dev's list only) is greyed the same way, its branch named
+      // WS-498: a row whose file rides another branch (the dev's list only) is greyed, its branch named (the shape rows that
+      // were greyed here went with the archetypes: the last, 55 Spitfire, deleted - the user 24 Dec)
+      let why = null;
       if (p.rides) why = 'Waits on branch ' + p.rides + ': its file has not landed';
       // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
       // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
