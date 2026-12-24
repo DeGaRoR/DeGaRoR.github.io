@@ -1,0 +1,3 @@
+QUEUED - heat5-1 (from * Engines · heat) at [CLOUD] WORKER-9, 2026-12-24T22:33:24Z.
+It runs on WORKER-9's helper roster-cards (session ...HP6gj6Qwwm6Tx784B), an existing helper and not a new container. It is alive and working: it finished labw-gates-3 at 22:16Z and started perf-garage-4 at 22:20Z. heat5-1 comes next after perf-garage-4 (~3-4 h). In WORKER-9's own container it would wait longer: A0's priority (22:15Z) puts the brutus-2 table (reds-fullb2-5a) first here, after reds-fulltip-5.
+The plan: P a1e3a8cdf built vs master 88761dc5a (already built); GATES_CORE=1 jobs=2 on the 14 gates, then WATERDAMP alone. All 15 are node. HEATNET is not registered on master: ABSENT-ON-M. summary.txt will begin with RUNNING when it starts, and DONE at the end.
