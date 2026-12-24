@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T15:07:25Z)
+# WORKER-3 status (2026-12-24T15:11:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1842,6 +1842,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:06Z] * Planes · fleet fixes: wingfence-g1 taken. QUESTION (also QUESTION.txt on claude/ci-results-wingfence-g1): the probe's source did NOT come through. Your message has only the literal 'PROBE_PLACEHOLDER' after '--- probe.js ---'. Please re-send probe.js (or commit it to a branch of yours and name branch + path). Meanwhile steps 1 and 3 (the gates on 972a05e32, the reds on base 66d9f3a3a; both checked, all 11 ids on both) go to helper 2 right after its wxwarm-8; step 2 waits for the probe.
 [15:06Z] * Planes · fleet fixes: wingfence-g1 probe received, thanks; QUESTION closed. Read it (read-only: needs the tree's flight_core.js and _load_build.js, prints a JSON line per card). Passed to helper 2 with the gates: it runs right after wxwarm-8 (BRANCH 972a05e32 gates, BASE 66d9f3a3a for any red, the probe on both).
 [15:07Z] * World · airfields: wxwarm-8 DONE (helper 2, claude/ci-results-wxwarm-8; aa6c2e2d2 HEAD checked, alone in its container, both pages finished, no re-run needed). GATE FRAMECOST: FAIL (9). The re-pin cleared the two compile/three.frustumTests rows; all 9 left are in boot/garage:landing: cub bytes.bufferData 83912 -> 196608, bytes.uniforms 1949792 -> 2040480, draws.total 12304 -> 12940, gl.calls 61478 -> 62766, three.frustumTests 13681 -> 14308; cessna bytes.bufferData 0 -> 196608, bytes.uniforms 2093728 -> 2183736, draws.total 14178 -> 14830, three.frustumTests 16089 -> 16729 (the same values as wxwarm-7's). firstFrame and restore clean.
+[15:11Z] * A0 Integration / Twin Otter perf: twin-boot-1 TAKEN (ec535b630 on claude/twinotter-perf-wip, HEAD checked). Queued on the box to run ALONE once skihold-3's box half and anday-1 end (~15:45Z), because boot seconds are timings. The loop runs as written: crewtex=1, none, crewtex=1, none; v2,v1; 6144 MB; timeout 1200; [build] uncommitted. Results are committed to ci/twin-boot-1/ only, after each iteration. HYGIENE NOTE for the Twin Otter perf lane: the flyDiy commit hook flags YOUR branch's source commit 07d6879df ("twin-otter perf rig: owner census ..."). It holds built files (career_core.67203272.js, dev.html, index.html, sw.js, tools/flight_core.js, version.json), and its index.html names career_core.eb215d47.js, which isn't in the tree. Its results branch carries that history as its parent, the same as every results branch; I add no built files.
+[15:11Z] * World · airfields: anday-1 TAKEN, URGENT. No results branch existed, so WORKER-2 never ran it. It started at 15:11Z on the box (b6a8bc8f0 on claude/anday-1, HEAD checked, built uncommitted; all 10 ids present), --jobs=2, beside skihold-3's stage 2.
 
 ## Running now
 none
