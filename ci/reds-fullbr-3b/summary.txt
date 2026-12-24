@@ -70,7 +70,14 @@ line 06 (rc 0): STABILATOR PROCURE RODROW JOIN ENGINELESS
   RODROW             PASS: GATE RODROW: PASS
   JOIN               PASS: GATE JOIN: PASS
   ENGINELESS         PASS: GATE ENGINELESS: PASS
-line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
+line 07 (rc 1): PAGERIG CARDS GARAGERES LAZY TREEHIT CTXRESTORE ROCKMAP
+  PAGERIG            PASS: GATE PAGERIG: PASS
+  CARDS              FAIL: GATE CARDS: FAIL
+  GARAGERES          PASS: GATE GARAGERES: PASS
+  LAZY               FAIL: GATE LAZY: FAIL (1)
+  TREEHIT            PASS: GATE TREEHIT: PASS
+  CTXRESTORE         PASS: GATE CTXRESTORE: PASS
+  ROCKMAP            PASS: GATE ROCKMAP: PASS
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
 line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
@@ -86,5 +93,9 @@ line 19 NOT RUN YET: for n in 8 41 7 21 56 103 109 125; do echo "## DERIVED list
 line 20 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC,HANDBOOK,TANKTAIL   # registered since 22 Dec
 
 FAIL rows, word for word (per gate):
+-- CARDS
+  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+-- LAZY
+    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 61 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 66 / FAIL 2 / NO VERDICT 0
