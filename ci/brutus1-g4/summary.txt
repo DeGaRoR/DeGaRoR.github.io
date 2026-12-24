@@ -1,12 +1,11 @@
-IN PROGRESS brutus1-g4: card so far 74/5/0 (P/F/NV by gate), NEW rows 0 so far (none)
+DONE brutus1-g4: card 74/5/0, NEW rows 8 (CARDDRAG, HOUSEWORKER, MEDIA, PARTS)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
 
 ### HOUSEWORKER
   card:   HOUSEWORKER FAIL
-  master: (not run yet)
-  (master not run yet)
+  master: HOUSEWORKER PASS
   -- NEW (card only): 3 --
     card:   FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
     card:   FAIL warm: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
@@ -16,8 +15,7 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
 
 ### MEDIA
   card:   MEDIA FAIL
-  master: (not run yet)
-  (master not run yet)
+  master: MEDIA PASS
   -- NEW (card only): 2 --
     card:   FAIL index.html grew 0.50 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
     card:   FAIL index.html names career_core.98c7191e.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
@@ -26,8 +24,7 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
 
 ### PARTS
   card:   PARTS FAIL
-  master: (not run yet)
-  (master not run yet)
+  master: PARTS PASS
   -- NEW (card only): 2 --
     card:   FAIL rows the editor renders that no part claims (they would vanish from the part tree) — s1_agIn s1_agOut s1_agBend s1_agTilt s2_agIn s2_agOut s2_agBend s2_agTilt
     card:   FAIL selecting the root does not show every row the editor renders — 1752 vs 1760
@@ -36,8 +33,7 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
 
 ### GAMEPREM
   card:   GAMEPREM FAIL
-  master: (not run yet)
-  (master not run yet)
+  master: GAMEPREM PASS
   -- NEW (card only): 0 --
   -- same (card and master): 0 --
   -- only on master: 0 --
@@ -45,8 +41,7 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
 
 ### CARDDRAG
   card:   CARDDRAG FAIL
-  master: (not run yet)
-  (master not run yet)
+  master: CARDDRAG PASS
   -- NEW (card only): 1 --
     card:   FAIL C the card-like #gImpNote is draggable (card_drag.js CARDS) or allow-listed with its reason
   -- same (card and master): 0 --
@@ -166,3 +161,5 @@ CARD REDS HOUSEWORKER,MEDIA,PARTS,GAMEPREM,CARDDRAG
 MASTER HEAD checked 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
 LONGCOPY master exit=0
 MASTER START 2026-12-24T00:08:38Z
+MASTER END exit=0 2026-12-24T00:25:02Z
+END 2026-12-24T00:25:02Z
