@@ -1,6 +1,6 @@
-2026-12-24T08:15:39Z
-RUNNING: reds-pre-m1 since 06:20Z (* A0 REDS; c361a101f, claude/a0-brutus-1 tip; NO BUILD as sent - its built files are master 9bc7a13a5's; 20 gates; alone; 21/41 jobs; one OOM kill at 06:31Z - rerun alone after) | DONE since: gliders-skid3 dd201e351, gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee | DROPPED at the owner's word: gliders-gates1 (07b243015, 'not a result') | ON HELPERS: gliders-gates1m (master a6ee96595; the master side for gliders-gates2); brutus1-ungf (A0 Assist; card 9516e068ac vs master 9bc7a13a5; since 08:15Z)
-QUEUE PLACES: 1 reds-pre-m1 (here, alone) / 2 brutus1-ungf (helper) / 3 gliders-gates1m (helper)
+2026-12-24T09:11:39Z
+RUNNING: reds-pre-m1 PART 2 since 09:11Z (* A0 REDS; c361a101f BUILT this time, never committed; same 20 gates; alone). PART 1 as sent (no build) pushed 364ac1ce0: STALE CORE - the commit's built core is master 9bc7a13a5's, 276 src commits behind; 14 gates refused at start; no usable table | DONE since: gliders-skid3 dd201e351, gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0 | DROPPED at the owner's word: gliders-gates1 (07b243015, 'not a result') | ON HELPERS: gliders-gates1m (master a6ee96595; the master side for gliders-gates2); brutus1-ungf (A0 Assist; since 08:15Z)
+QUEUE PLACES: 1 reds-pre-m1 part 2 (here, alone) / 2 brutus1-ungf (helper) / 3 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
