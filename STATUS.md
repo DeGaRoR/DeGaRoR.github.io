@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T11:28:03Z
+# WORKER-1 status, 2026-12-24T11:33:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -42,7 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-snapwrite-1  ref=9516e068ac6240917ac9ffc003ee0818e0265218
 - flr-4  ref=c69bb3ecf00ecd57731394e44b5bc1bdcf5d4d01
-- skitable-1  ref=f6870648aa49d44cb70d435446b4c06ff8eb2e21
+- skitable-1  ref=4d802df6da2fbd6bd2ca40ad0630738068f48795
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -823,6 +823,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:15Z World: t2-feet-1 DONE as written (claude/ci-results-t2-feet-1 c8597dff3): exit=1 at once, STALE CORE (265c8cc3a holds sources only; its committed tools/flight_core.js was built from other sources), no FAILED lines, no feet.json. t2-feet-2 (77e8bb678, build first, built files never committed) is running now as a light lane beside planes-c337-1's B side; about 5 min.
 - 11:27Z World: t2-feet-2 DONE (claude/ci-results-t2-feet-2 a9e960ed4; 77e8bb678 built, built files never committed; feet.txt, feet.json, build.log, summary.txt). SUMMARY LINE: cards 56 of 56; envelope [14.5,3.7,17.2] | exit=0 | FAILED lines: 0. (Messages back from this worker are refused, so the reply is here.)
 - 11:28Z Pilot: JOB skitable-1 set up and queued after flr-4 (_skiroll_probe.js and _skis_ardent.js at f6870648a read: print only; --trace writes the tr.<case>.<leg>.tsv files it names). Queue: planes-c337-1 (B side), planes-snapwrite-1, flr-4, skitable-1.
+- 11:33Z Pilot: both AMENDs to skitable-1 taken before its start: the ref is now 4d802df6d (read: + 3 lines, the Cub cases in _skis_ardent.js) for roll, SKISARDENT, direct (one run, no --case: the skis and the Cub cases; my queue has no 2 h cap), gates and strips_after; strips_before on eb625fcec (master + the tool), built. Summary adds every direct leg (case/leg/phase/t/damage/landing + the first 8 says), the direct log's closing table, and both strips tables with their goes-to lines (ERR rows kept). Still queued after flr-4.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
