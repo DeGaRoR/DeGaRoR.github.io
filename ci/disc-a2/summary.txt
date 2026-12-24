@@ -1,0 +1,14 @@
+DONE disc-a2: AFB0220 PASS; MUDLADDER PASS; exits build 0, gates 0
+disc-a2 (* World airfields, via WORKER-2): verdicts from each gate's own GATE lines only; no gate or baseline edited; see meta.txt
+
+== exit codes
+  step build: exit 0  (2026-12-24T12:23:58Z .. 2026-12-24T12:24:02Z)  bash -c node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-a2/build.log 2>&1
+  step gates: exit 0  (2026-12-24T12:24:02Z .. 2026-12-24T12:29:40Z)  bash -c timeout 6000 node tools/run_gates.js --only=AFB0220,MUDLADDER --jobs=2 --verbose > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-a2/gates.log 2>&1
+
+== AFB0220: PASS
+  GATE line: GATE AFB0220: PASS
+  FAIL rows (0), word for word:
+
+== MUDLADDER: PASS
+  GATE line: GATE MUDLADDER: PASS
+  FAIL rows (0), word for word:

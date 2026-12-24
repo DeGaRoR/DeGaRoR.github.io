@@ -1,0 +1,5 @@
+job: disc-a2 (* World airfields, via WORKER-2). Ref 7c2452c6ecefb746373e5130cdc785b8290cabfe fetched by full SHA into /workspace/wt, HEAD checked; commands run from flyDiy/ as given (run_gates.js with --verbose added so the rows print); build outputs never committed; machine nproc 4.
+HEAD checked: 7c2452c6ecefb746373e5130cdc785b8290cabfe (status: 0 changes)
+step build: exit 0  (2026-12-24T12:23:58Z .. 2026-12-24T12:24:02Z)  bash -c node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-a2/build.log 2>&1
+step gates: exit 0  (2026-12-24T12:24:02Z .. 2026-12-24T12:29:40Z)  bash -c timeout 6000 node tools/run_gates.js --only=AFB0220,MUDLADDER --jobs=2 --verbose > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-a2/gates.log 2>&1
+after: worktree restored; status: 
