@@ -1,0 +1,44 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the rule tail — 
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.027 cgX 1.117 | flown spec SM -0.122 cgX 1.404 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.339,-0.339
+           designBake | half tanks as loaded     | tricycle m 1028 | cgX 1.230 mainX 1.630 twX -0.203 | cg-mains -0.400 tw-cg -1.432 twShare 0.218 | noseOver -13.8 tipBack 13.8
+           designBake | solo · full fuel         | tricycle m 1074 | cgX 1.183 mainX 1.564 twX -0.199 | cg-mains -0.381 tw-cg -1.382 twShare 0.216 | noseOver -13.2 tipBack 13.2
+           designBake | solo · reserves          | tricycle m 1000 | cgX 1.280 mainX 1.579 twX -0.183 | cg-mains -0.299 tw-cg -1.463 twShare 0.170 | noseOver -10.4 tipBack 10.4
+           designBake | full cabin · full fuel   | tricycle m 1154 | cgX 1.203 mainX 1.567 twX -0.198 | cg-mains -0.363 tw-cg -1.401 twShare 0.206 | noseOver -13.1 tipBack 13.1
+           designBake | full cabin · reserves    | tricycle m 1080 | cgX 1.293 mainX 1.579 twX -0.184 | cg-mains -0.286 tw-cg -1.477 twShare 0.162 | noseOver -10.4 tipBack 10.4
+           flown | half tanks as loaded     | tricycle m 1340 | cgX 1.446 mainX 1.838 twX -0.218 | cg-mains -0.392 tw-cg -1.664 twShare 0.191 | noseOver -15.5 tipBack 15.5
+           flown | solo · full fuel         | tricycle m 1360 | cgX 1.422 mainX 1.805 twX -0.217 | cg-mains -0.383 tw-cg -1.639 twShare 0.190 | noseOver -15.2 tipBack 15.2
+           flown | solo · reserves          | tricycle m 1326 | cgX 1.464 mainX 1.805 twX -0.217 | cg-mains -0.340 tw-cg -1.681 twShare 0.168 | noseOver -13.6 tipBack 13.6
+           flown | full cabin · full fuel   | tricycle m 2080 | cgX 1.851 mainX 1.717 twX -0.291 | cg-mains 0.134 tw-cg -2.142 twShare -0.067 | noseOver 7.1 tipBack -7.1 | NOT ON ITS WHEELS
+           flown | full cabin · reserves    | tricycle m 2046 | cgX 1.894 mainX 1.716 twX -0.287 | cg-mains 0.178 tw-cg -2.181 twShare -0.089 | noseOver 9.5 tipBack -9.5 | NOT ON ITS WHEELS
+  ok     Twin bush hauler: no NaN in flight
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  ok     Twin bush hauler: full stop inside 700 s
+           9.4 s  rotate-pull  the nose will not come up at 26.1 m/s on the stop - full back stick
+           17.3 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 25.7 m/s until clear
+           243.2 s  go-around  unstabilised approach at 95 m: 81 m off the centreline (attempt 1)
+           413.8 s  go-around  unstabilised approach at 96 m: 89 m off the centreline (attempt 2)
+           583.4 s  committed-unstable  unstabilised (90 m off the centreline) but committed - landing it
+           588 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           588.3 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           588.6 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+           588.7 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+           588.9 s  flap-limited  the elevator cannot hold flap 0.81 — landing on 0.56
+           589.2 s  flap-limited  the elevator cannot hold flap 0.75 — landing on 0.50
+           589.5 s  flap-limited  the elevator cannot hold flap 0.68 — landing on 0.43
+           589.7 s  vref-raised  the elevator cannot hold 23.6 m/s at this power — flying the approach faster
+           589.9 s  flap-limited  the elevator cannot hold flap 0.62 — landing on 0.37
+           590.2 s  flap-limited  the elevator cannot hold flap 0.56 — landing on 0.31
+           590.3 s  wings-level  the rudder eased off: the aileron on its stop against 67 deg of bank (20 deg of sideslip)
+           590.5 s  flap-limited  the elevator cannot hold flap 0.49 — landing on 0.25
+           590.9 s  capsized  on its back in ROLLOUT at 9.1 m/s (bank -156 deg)
+           593 s  out-of-energy  the engine seized at t=593 s — engines stopped
+           596.4 s  off-the-strip  touched -1120 m in, stopped -2212 m past the end of 1100 m (154 m off the centreline)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

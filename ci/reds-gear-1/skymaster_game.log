@@ -1,0 +1,25 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.294 cgX 1.158 | flown spec SM 0.144 cgX 1.307 | wings.0.xLE ? / 0.968 | engines x ?,? / -0.985,2.558
+           designBake | half tanks as loaded     | tricycle m 841 | cgX 1.210 mainX 1.606 twX -0.191 | cg-mains -0.396 tw-cg -1.401 twShare 0.221 | noseOver -16.0 tipBack 16.0
+           designBake | solo · full fuel         | tricycle m 874 | cgX 1.223 mainX 1.625 twX -0.192 | cg-mains -0.402 tw-cg -1.415 twShare 0.221 | noseOver -16.0 tipBack 16.0
+           designBake | solo · reserves          | tricycle m 819 | cgX 1.198 mainX 1.623 twX -0.193 | cg-mains -0.426 tw-cg -1.391 twShare 0.234 | noseOver -17.3 tipBack 17.3
+           designBake | full cabin · full fuel   | tricycle m 954 | cgX 1.243 mainX 1.626 twX -0.191 | cg-mains -0.382 tw-cg -1.435 twShare 0.210 | noseOver -15.7 tipBack 15.7
+           designBake | full cabin · reserves    | tricycle m 899 | cgX 1.221 mainX 1.624 twX -0.193 | cg-mains -0.403 tw-cg -1.414 twShare 0.222 | noseOver -17.0 tipBack 17.0
+           flown | half tanks as loaded     | tricycle m 1015 | cgX 1.360 mainX 0.809 twX -0.044 | cg-mains 0.551 tw-cg -1.404 twShare -0.646 | noseOver 27.2 tipBack -27.2 | NOT ON ITS WHEELS
+           flown | solo · full fuel         | tricycle m 1048 | cgX 1.371 mainX 0.807 twX -0.045 | cg-mains 0.563 tw-cg -1.416 twShare -0.661 | noseOver 27.3 tipBack -27.3 | NOT ON ITS WHEELS
+           flown | solo · reserves          | tricycle m 993 | cgX 1.355 mainX 0.813 twX -0.040 | cg-mains 0.542 tw-cg -1.395 twShare -0.636 | noseOver 27.1 tipBack -27.1 | NOT ON ITS WHEELS
+           flown | full cabin · full fuel   | tricycle m 1288 | cgX 1.319 mainX 0.823 twX -0.036 | cg-mains 0.496 tw-cg -1.354 twShare -0.577 | noseOver 27.0 tipBack -27.0 | NOT ON ITS WHEELS
+           flown | full cabin · reserves    | tricycle m 1233 | cgX 1.313 mainX 0.837 twX -0.022 | cg-mains 0.476 tw-cg -1.335 twShare -0.555 | noseOver 26.8 tipBack -26.8 | NOT ON ITS WHEELS
+  ok     Skymaster-alike: no NaN in flight
+  FAIL   Skymaster-alike: the circuit completes — null
+  FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+           241.4 s  go-around  floating with 405 m left (attempt 1)
+           490.7 s  go-around  floating with 409 m left (attempt 2)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)
