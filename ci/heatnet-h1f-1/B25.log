@@ -1,0 +1,6 @@
+### B25 2026-12-24T02:45:39Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=PANELGEAR,SHEDSHADOW,ROOMMERGE,HANGARVIEW,GARAGEVIEW,WALKSKIP,POSEHIDDEN,HINGE,CLIP,WINGSPLIT,CAGEFIT,FRAMES
+[run_gates] 0/12 jobs done · running WALKSKIP 30 s
+[run_gates] 0/12 jobs done · running WALKSKIP 60 s
+[run_gates] 0/12 jobs done · running WALKSKIP 90 s
+[run_gates] 0/12 jobs done · running WALKSKIP 120 s
+[run_gates] 0/12 jobs done · running WALKSKIP 150 s
