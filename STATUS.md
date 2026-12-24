@@ -1,6 +1,6 @@
-2026-12-24T03:11:49Z
-RUNNING: cards-a4 rerun since 03:01Z (WORKER-5's decision; 123b8cd79 built; DERIVED alone, then OPENORDER alone, --jobs=2; ~3 h; it yields again to any A0 REDS FRAMECOST job) | DONE since: gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8 | ON HELPERS: gliders-gates1 (300aaca18); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 2 gliders-skid2 (here, right after 1) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
+2026-12-24T05:00:46Z
+RUNNING: cards-a4 rerun since 03:01Z (WORKER-5's decision; 123b8cd79 built; alone): DERIVED done - 17 PASS, 1 FAIL (shard 0/18: Spitfire (WIP), list:106, differs between the two modes), pushed 04b8f5cfa under ci/cards-a4/rerun/; OPENORDER alone since 05:00Z | DONE since: gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155 | ON HELPERS: gliders-gates1 (300aaca18; 64/569 jobs at 03:53Z); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 cards-a4 rerun OPENORDER (here, alone) / 2 gliders-skid2 (here, right after 1) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
