@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T06:37:41Z (UTC)
+- updated: 2026-12-24T06:46:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, brutus-1 9bc7a13a5..df5e50ba9, ROUNDTRIP first-40-frames row)
-- last progress: 06:37Z steps 0; run.log: PROBE: bash /tmp/reds-bis/p_rt2.sh
+- last progress: 06:46Z steps 1; run.log: BAD end df5e50ba969b87d2500f7e4d505e6557bae449c3 probe exit 1
 - queue: 1. livery-skinsurf-1 (from * Livery; jobs/livery_skinsurf_1.sh @ 7cf85df2a, A efe3a75c9 / B c3e527099, 31 node gates): RUNNING ON HELPER session_01RorUqGk9w8urMmDoVeHLQq (started 06:23Z). DMGGLASS removed from the script's list = SKIPPED-BROWSER (it launches headless Chrome; W8 is node only); BENCH, ASSETS, LIVERYFRAME checked node-only and kept.
 
 ## Finished jobs
