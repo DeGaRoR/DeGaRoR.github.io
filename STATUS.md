@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T01:35:17Z (UTC)
+- updated: 2026-12-24T01:37:10Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, IDLE since 01:35Z: nothing running, queue empty. Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -21,6 +21,12 @@
 
 - For "* Planes · fleet fixes", from the roster-cards helper (more jobs sent to it directly):
   - ws554b-g3 DONE on f97af3b3 -> claude/ci-results-ws554b-g3 (016571cc3). Both steps (--nopose; with the hold) 'GATE DIAG: FAIL (1 row(s) differ)': gearRetFrac DIFFER 48, 'AS A MULTISET: 51 object(s) only the short way holds, 51 only the long way; the resolved spec DIFFERS'. 'SPEC DIFFERS at 13 path(s)', the same in both: spec.gear.retract.lift.mains (short 1.0038 vs long 1.2243), and wells 0/1 x.0/x.1, lv.1, span.0/span.1, wingL (short 30.598 vs long 98.056). The short way writes from republishCrew (_cage_ui.js:5159), the long way from footwellSet (_cage_crew.js:3499).
+  - ws554b-g5 DONE on fa712a150 (build 8b33697f19a8) -> claude/ci-results-ws554b-g5 (794704420). The fix does NOT clear the DC-3 gearRetFrac difference:
+    - DIAG (--nopose --specdiff): 'GATE DIAG: FAIL (1 row(s) differ)', gearRetFrac DIFFER 48, the same spec f97d38500836abce vs 4b77c1f054050da2 and the same 13 paths as g3/g4. The cowl table is ok.
+    - DIAG gearRetFrac,gm1Ang: FAIL, the same; gm1Ang '(no visible slider)'.
+    - INSTANTREL (jobs=2): shard 0/3 FAIL (dc3 gearRetFrac DIFFER 48); shards 1/3 and 2/3 PASS.
+    - INSTANT: FAIL (4 rows: halfW, roofY, noseDroop, dashBack, each DIFFER 311, noise 324).
+    - GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, UISMOKE, GARAGEBUGS, COMMITHYGIENE PASS. DMGGEAR FAIL, its 6 rows word for word master 8dec759d6's (pre-existing).
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
