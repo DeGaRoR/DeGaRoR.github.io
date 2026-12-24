@@ -1279,8 +1279,10 @@ const WATER = (() => {
     // every visible node: it now also lists the OUTERMOST things three would draw (a mesh, points, a line, a sprite on the mirror's layers; a light, an LOD, a group
     // with its own renderOrder: whole), and the capture's render walks that list in place of the scene's tree (mirrorRender: scene.children swapped for the
     // draw). The groups, the culled things and every hidden subtree are no longer walked twice; three draws the same objects with the same keys in the same
-    // order (its sort ends on the objects' own ids). Only under MATRIX ONCE (the scene's matrix walk off). flatE: the list's length. ?mirflat=1, off by default
-    flat: false, flatE: 0, flatN: 0,
+    // order (its sort ends on the objects' own ids). Only under MATRIX ONCE (the scene's matrix walk off). flatE: the list's length. ON BY DEFAULT (A0, 24 Dec: the node page's
+    // same-frame proof drew the capture draw for draw identical both ways, 12 of 12 frames on two pages; the 1060's A/B took 0.9-1.45 ms off each rolling capture,
+    // the cull's own cost unchanged): no look change. ?mirflat=0 = before
+    flat: true, flatE: 0, flatN: 0,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1297,7 +1299,7 @@ const WATER = (() => {
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
-    MIR.flat = /[?&]mirflat=1(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
+    MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }

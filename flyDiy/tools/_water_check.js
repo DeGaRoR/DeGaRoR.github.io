@@ -332,7 +332,7 @@ console.log('\n3. THE LAWS');
         const iK = mp4.indexOf('if (live && mirrorEveryKeep(pos, turnOf, waterY)) {'), iP = mp4.indexOf('if (part && halves && part.n === calls0 - 1)');
         verdict(M.everyN === 1 && parked1 === 30 && parked2 === 15 && parked3 === 10 && kept3 === 20 && rolling3 === 10 && jump === false && turn === false && iK > 0 && iP > iK && /if \(part\) \{ part\.n = calls0; MIR\.part = part; \}/.test(mp4),
           `mirror every N: 30 frames parked capture ${parked1} / ${parked2} / ${parked3} times at N = 1 / 2 / 3 (${kept3} kept), ${rolling3} rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 1 by default (the user tried N3 in flight, 23 Dec: "quite noticeable"; ?mirrorevery=3 = that try)`); }
-      // MIRROR FLAT LIST (WS-575, 24 Dec; Perf Lead's probe v2: three's walk of the scene and its sort ~5 ms of each capture's 11-12): ?mirflat=1, off by default.
+      // MIRROR FLAT LIST (WS-575, 24 Dec; Perf Lead's probe v2: three's walk of the scene and its sort ~5 ms of each capture's 11-12): ON by default since the 1060's A/B (A0, 24 Dec), ?mirflat=0 = before.
       // The cull's walk visits what traverseVisible visits, in its order, and lists the outermost things three starts a draw at - a mesh on the mirror's layers
       // once the cull had its say (a culled one is no entry: its children are), a light, an LOD, a group with its own renderOrder, each whole; the capture's draw
       // walks that list (scene.children swapped, back in the finally; an add during the draw kept). The node page's ABBA proof: tools/_mirflat_probe.js (scratch)
@@ -346,12 +346,12 @@ console.log('\n3. THE LAWS');
         const tv = []; (function walk(o) { if (o.visible === false) return; tv.push(o.n); for (const c of o.children) walk(c); })(N('scene', {}, [G0]));
         const kids = scene.children, L2 = W.mirrorFlatList(scene, () => {}, 1), n0 = L2.length; scene.children = L2; const z = N('z', { isMesh: true }); z.parent = scene; L2.push(z); W.mirrorUnflat(scene, kids, n0);
         const backOk = scene.children === kids && kids.includes(z) && kids.includes(G0);
-        verdict(M.flat === false && /MIR\.flat = \/\[\?&\]mirflat=1\(\?:&\|\$\)\/\.test\(S\);/.test(w)
+        verdict(M.flat === true && /MIR\.flat = !\/\[\?&\]mirflat=0\(\?:&\|\$\)\/\.test\(S\);/.test(w)
           && seen.join() === tv.join() && list.join() === 'm1,G1,m5,Lt,LOD,m9' && backOk
           && /if \(MIR\.flat && MIR\.matOnce\) MIR\.flatE = mirrorFlatList\(scene, visit, mc\.layers\)\.length;/.test(cu) && /else scene\.traverseVisible\(visit\);/.test(cu)
           && /const kids = once && MIR\.flat && MIR_FL\.length \? scene\.children : null, n0 = MIR_FL\.length; if \(kids\) \{ scene\.children = MIR_FL; MIR\.flatN\+\+; \}/.test(mp5)
           && /try \{ renderer\.render\(scene, mc\); \} finally \{ if \(kids\) mirrorUnflat\(scene, kids, n0\);/.test(mp5),
-          'mirror flat list: off by default (?mirflat=1); the walk visits what traverseVisible visits (' + seen.length + ' nodes, same order) and lists ' + list.join(' ') + ' (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)'); }
+          'mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (' + seen.length + ' nodes, same order) and lists ' + list.join(' ') + ' (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)'); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
