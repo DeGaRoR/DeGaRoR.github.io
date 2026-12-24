@@ -1298,7 +1298,7 @@ function genWingInto(def, out) {
       // plate's edge). The foot's rim is inside the wing and is not drawn. Only the mesh moved: the stations
       // (genStolFences), the mass and price (61_gen_frame K.fence) and the drag (62_gen_aero) read none of this
       if (ST && ST.fences) {
-        const CTk = CTL;
+        const CTk = CTL, fenceV0 = skin.pos.length / 3;
         for (const zf of genStolFences(ST, semiK, PP.zRoot, aStart, CTk.aileron.span)) {
           if (zf < zIn || zf > zOut) continue;
           const F = fr3(zf), H = (GEN_STOL.fence.h || 0.12), n = 12, inf = F.infl(0.3), c = F.f.chord;
@@ -1337,6 +1337,9 @@ function genWingInto(def, out) {
           for (let i = 0; i + 1 < loop.length; i++) rim(loop[i], loop[i + 1]);
           rim([foot[n], xs[n]], [top[n], xs[n]]);   // the trailing edge, foot to top
         }
+        // (the fences' own vertex range, reported beside the STOL devices': the wing layer leaves them out of its surface
+        // probes - a fence places no nacelle, no pylon, no strut fitting)
+        if (out.fenceV && skin.pos.length / 3 > fenceV0) out.fenceV.push([fenceV0, skin.pos.length / 3]);
       }
       // THE ENDPLATE: a flat plate at the tip, `plate` tip chords tall
       // (55 % above / 45 % below the chord line) and long (from 5 % ahead of
@@ -1548,8 +1551,8 @@ function genWing(def) {
   const skin = genMesh(), canopy = genMesh(), pitot = genMesh(),
         liftstrut = genMesh(), cabane = genMesh(), interplane = genMesh(),
         wire = genMesh(), longeron = genMesh();               // G274
-  const CTRL_MESH = [], stolV = [];
-  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV });
+  const CTRL_MESH = [], stolV = [], fenceV = [];
+  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV, fenceV });
   // G185: THE SECOND PLANE, into its own meshes — plane 0's groups are the
   // groups they always were, so a monoplane's payload is byte-identical
   const skin2 = genMesh(), canopy2 = genMesh();
@@ -1590,7 +1593,7 @@ function genWing(def) {
     v: 5, generated: true, wingOnly: true,
     // G2829: the first plane's skin vertex ranges [from, to) that are STOL devices (the slat, the cuff, the VGs, the
     // fences, the endplates) - the wing layer's own livery section; absent on a wing without them
-    ...(stolV.length ? { stol: { skin: stolV } } : {}),
+    ...(stolV.length ? { stol: fenceV.length ? { skin: stolV, fence: fenceV } : { skin: stolV } } : {}),
     linTex: ['bump', 'mr'],
     cover: ['skin', 'canopy'].concat(groups.skin2 ? ['skin2', 'canopy2'] : [], moving.map(m => m.group)),
     groups, moving,

@@ -2594,9 +2594,20 @@ const wingPost = ctx => {
   if (gs.skin) {
     const parts = pickParts(gs.skin, wingVert(gs.skin), toCage, skinClass,
                             wingField(gs.skin), new Set(['main', 'centre', 'tip', 'stol']));
+    // WING FENCES (the user, 24 Dec: "proper geometry"): THE FENCES ARE DRAWN, NOT PROBED. The surface probes (overAt,
+    // underAt, leAt, the box) place the nacelles, the pylons and the fittings on the wing; a fence standing on the skin is
+    // no part of that surface - the closed plate moved the Twin Otter v2's nacelles 1.7 mm (the spec's engines[].x). The
+    // stol class is probed again without the fence ranges genWing reports (pay.stol.fence); a wing without fences, as before
+    const FENR = (pay && pay.stol && pay.stol.fence) || null;
+    const inFence = i => { for (const [a, b] of FENR) if (i >= a && i < b) return true; return false; };
     for (const cl of ['main', 'centre', 'tip', 'stol']) {
       const pr = add(parts, cl, wingMat(cl));
-      if (pr) { faces += pr.geo.index.count / 3; skinProbe.push(pr.geo); }
+      if (!pr) continue;
+      faces += pr.geo.index.count / 3;
+      if (cl === 'stol' && FENR) {
+        const keepW = wingVert(gs.skin), p2 = pickParts(gs.skin, i => keepW(i) && !inFence(i), toCage, skinClass, wingField(gs.skin), new Set(['stol']));
+        if (p2 && p2.stol) skinProbe.push(p2.stol.geo);
+      } else skinProbe.push(pr.geo);
     }
     // THE CAPS (A7): the root face of a cut centre is a BOLTED PLATE - the
     // wing skin's own finish on a triplanar material (no field to smear), a
