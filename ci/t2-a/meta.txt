@@ -3,3 +3,7 @@ ref 2b9035f356335f514c8f78b77257e4c10ce0bebb (claude/garage-retire-t2; base clau
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T11:17:49Z
 NOTE: Garage's run_gates line on each side, with --verbose added (full output for passing gates too, so each gate's FULL log can be cut out of the run log into gates/<side>/<ID>.log). CARDS is NOT run: SKIPPED-BROWSER (_cards_check.js lays the cards out in headless Chrome; this worker is node only). Side switch: git checkout -f to the base (drops only this disposable worktree's built files), then build.
+S1-fetch: 2026-12-24T11:17:54Z -> 2026-12-24T11:19:05Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 2b9035f356335f514c8f78b77257e4c10ce0bebb && (git worktree remove --force /workspace/wt-t2-a 2>/dev/null; git worktree add -q --detach /workspace/wt-t2-a 2b9035f356335f514c8f78b77257e4c10ce0bebb)
+S2-head: 2026-12-24T11:19:05Z -> 2026-12-24T11:19:05Z exit 0: test "$(git rev-parse HEAD)" = "2b9035f356335f514c8f78b77257e4c10ce0bebb" && echo "HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb, checked
+S3-build: 2026-12-24T11:19:05Z -> 2026-12-24T11:19:07Z exit 0: node flyDiy/tools/build.js
