@@ -8,3 +8,4 @@ S2-head: 2026-12-24T00:35:31Z -> 2026-12-24T00:35:31Z exit 0: test "$(git rev-pa
 HEAD 0db2cf568321e733035c326a8ae0773708584e8c, checked
 S3-build: 2026-12-24T00:35:31Z -> 2026-12-24T00:35:33Z exit 0: node flyDiy/tools/build.js
 G1: 2026-12-24T00:35:42Z -> 2026-12-24T02:43:04Z exit 1: cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOTMATRIX,APSMOOTH,WS109,TOUR,ROUTE,FLIGHTQ,ALTIPORT,DESIGNSIM
+end 2026-12-24T02:43:09Z
