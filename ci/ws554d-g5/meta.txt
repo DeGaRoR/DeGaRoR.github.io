@@ -3,3 +3,6 @@ sha: 3cbf1317b58d28204fc922368a6b0e9ef8430471
 ref: claude/ci-input-ws554d-g5 (D1 9d040a745 + tools/_instant_check_diag.js only; read: no writes)
 box, alone, after skihold-3 H6 stage 1; worktree /workspace/wt-weld-g1; build uncommitted
 out: claude/ci-results-ws554d-g5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+HEAD 3cbf1317b58d28204fc922368a6b0e9ef8430471 checked 19:29:22
+build exit 0 19:29:26
+R1 --slice0 exit 1 wall 464 s 19:37:10

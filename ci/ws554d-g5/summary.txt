@@ -1,3 +1,17 @@
-QUEUED on the box after skihold-3 H6 stage 1 (~19:35Z).
+ws554d-g5 (3cbf1317b = D1 9d040a745 + tools/_instant_check_diag.js; HEAD checked, built uncommitted; box alone). PARTIAL
 
-DONE ws554d-g5 NOT YET
+######## R1 --slice0 exit 1 wall 464 s 19:37:10
+  DIAG --slice0: no release slicing at all
+  interrupt: stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off
+  interrupt: not judged beyond the hold - stSpan's release left no structural slice
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+GATE INSTANT: FAIL (4 row(s) differ)
+
+(partial: more runs to come)
