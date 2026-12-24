@@ -1,0 +1,82 @@
+DONE stone-walk-1: b f48c56ea4 9 PASS / 1 FAIL / 0 NO VERDICT, m c361a101f 9 PASS / 1 FAIL / 0 NO VERDICT (10 gates each); NEW red on b: none; FRAMECOST FAIL (19) on both, the same 19 metrics
+
+b = f48c56ea474ef649204c659aa791ed80e2ba199b (claude/stone-walk-1, STONE-WALK; render_world.js +8) - WORKER-4, built, not committed
+m = c361a101f40f192c15f08f699682815e434c046b (claude/a0-brutus-1 tip, b's parent) - helper 9, logs copied from claude/ci-results-stone-walk-1-m 6fc4af694
+Each side: 9 gates --jobs=2 (MATLIB ROCKDARK ROCKS ROCKMAP COVER WORLDRENDER MATONCE BOOT COMMITHYGIENE), then FRAMECOST alone --jobs=1.
+Both FRAMECOST runs printed their GATE line (b ~5 min, m 513.6 s), so no uncapped rerun. No kernel kills on either side during the job.
+
+1. GATES BY NAME        b | m
+  BOOT           PASS         | PASS
+  COMMITHYGIENE  PASS         | PASS
+  COVER          PASS         | PASS
+  FRAMECOST      FAIL (19)    | FAIL (19)
+  MATLIB         PASS         | PASS
+  MATONCE        PASS         | PASS
+  ROCKDARK       PASS         | PASS
+  ROCKMAP        PASS         | PASS
+  ROCKS          PASS         | PASS
+  WORLDRENDER    PASS         | PASS
+
+2. FAILING ROWS (the 9 gates): b: none | m: none
+
+   ROCKMAP row 5, wall-clock, read only, not a verdict:
+   b: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.98 ms (max 5.8), total 1583 ms, instances 66428]
+   m: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.48 ms (max 9.4), total 2398 ms, instances 66428]
+
+3. FRAMECOST rows side by side (metric: baseline -> b | m); 19 FAIL rows on b, 19 on m; only on b: 0, only on m: 0
+  cub boot/garage:compile/bytes.uniforms           b 990844 -> 1024952      | m 990844 -> 1024952      [same]
+  cub boot/garage:compile/draws.total              b 6367 -> 6636           | m 6367 -> 6636           [same]
+  cub boot/garage:compile/three.frustumTests       b 11006 -> 11231         | m 11006 -> 11231         [same]
+  cub boot/garage:landing/bytes.bufferData         b 83912 -> 196608        | m 83912 -> 196608        [same]
+  cub boot/garage:landing/bytes.uniforms           b 1949792 -> 2040480     | m 1949792 -> 2040480     [same]
+  cub boot/garage:landing/draws.total              b 12304 -> 12940         | m 12304 -> 12940         [same]
+  cub boot/garage:landing/gl.calls                 b 61478 -> 62766         | m 61478 -> 62766         [same]
+  cub boot/garage:landing/three.frustumTests       b 13681 -> 14308         | m 13681 -> 14308         [same]
+  cub stand/world.grHeight                         b 2 -> 2066.5            | m 2 -> 2066.5            [same]
+  cub stand/world.terrainH                         b 137.5 -> 3375          | m 137.5 -> 3375          [same]
+  cessna boot/garage:compile/bytes.uniforms        b 990844 -> 1023700      | m 990844 -> 1023700      [same]
+  cessna boot/garage:compile/draws.total           b 6367 -> 6634           | m 6367 -> 6634           [same]
+  cessna boot/garage:compile/three.frustumTests    b 11006 -> 11231         | m 11006 -> 11231         [same]
+  cessna boot/garage:landing/bytes.bufferData      b 0 -> 196608            | m 0 -> 196608            [same]
+  cessna boot/garage:landing/bytes.uniforms        b 2093728 -> 2183736     | m 2093728 -> 2183736     [same]
+  cessna boot/garage:landing/draws.total           b 14178 -> 14830         | m 14178 -> 14830         [same]
+  cessna boot/garage:landing/three.frustumTests    b 16089 -> 16729         | m 16089 -> 16729         [same]
+  cessna stand/world.grHeight                      b 0 -> 2856.5            | m 0 -> 2856.5            [same]
+  cessna stand/world.terrainH                      b 137.5 -> 247           | m 137.5 -> 247           [same]
+
+   FRAMECOST FAIL rows on b, word for word:
+   FAIL cub stand/world.grHeight rose 2 -> 2066.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cub stand/world.terrainH rose 137.5 -> 3375 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+   FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+   FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+   FAIL cessna stand/world.grHeight rose 0 -> 2856.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cessna stand/world.terrainH rose 137.5 -> 247 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+   FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+   FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+   on m: the same 19 rows, word for word in m_framecost.log
+
+4. FRAMECOST measured counters that DIFFER between b and m (baseline | b | m; n=1 the cub's table, n=2 the cessna's), 12 of 379:
+  cub    stand/three.updateMatrixWorld              base    10269.5 | b     9546.5 down   | m    12471.5 ALLOW
+  cub    taxi/three.updateMatrixWorld               base    10349.5 | b       9658 down   | m      12583 ALLOW
+  cub    boot/garage:craft/three.updateMatrixWorld  base      64151 | b      38608 down   | m      50308 down
+  cub    boot/garage:frames/three.updateMatrixWorld base     220745 | b     127977 down   | m     168927 down
+  cub    boot/garage:spec/three.updateMatrixWorld   base     181334 | b     109460 down   | m     141635 down
+  cub    boot/rollout:click/three.updateMatrixWorld base    1916297 | b    2007424 ALLOW  | m    2013274 ALLOW
+  cessna stand/three.updateMatrixWorld              base    10851.5 | b    10122.5 down   | m    13047.5 ALLOW
+  cessna taxi/three.updateMatrixWorld               base    10930.5 | b    10209.5 down   | m    13134.5 ALLOW
+  cessna boot/garage:craft/three.updateMatrixWorld  base      66034 | b      41551 down   | m      53251 down
+  cessna boot/garage:frames/three.updateMatrixWorld base     222899 | b     130073 down   | m     171023 down
+  cessna boot/garage:spec/three.updateMatrixWorld   base     201771 | b     125206 down   | m     160306 down
+  cessna boot/rollout:click/three.updateMatrixWorld base    2524962 | b    2553968 ALLOW  | m    2559818 ALLOW
+  (Read from the per-counter tables in b_framecost.log / m_framecost.log; these are measurements, not verdicts.)

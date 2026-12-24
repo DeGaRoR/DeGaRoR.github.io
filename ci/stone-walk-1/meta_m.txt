@@ -1,0 +1,48 @@
+job: stone-walk-1-m (m side of stone-walk-1)   helper 9   out: claude/ci-results-stone-walk-1-m (claim 45676b77a "CLAIMED by helper 9 2026-12-24T06:44:36Z", from origin/master)
+m = c361a101f40f192c15f08f699682815e434c046b (claude/a0-brutus-1 tip)   git rev-parse HEAD: c361a101f40f192c15f08f699682815e434c046b   is-shallow-repository: false
+tree: a fresh full-history clone (git clone --filter=blob:none), checked out detached at m. Build never committed. Run detached, alone.
+UTC and exits:
+  build start 2026-12-24T06:46:44Z
+  build end 2026-12-24T06:46:47Z exit 0
+  gates start 2026-12-24T06:46:47Z
+  gates end 2026-12-24T06:58:39Z exit 0
+  framecost start 2026-12-24T06:58:39Z
+  framecost end 2026-12-24T07:07:13Z exit 1
+commands (from flyDiy/):
+  node tools/build.js > ../ci/stone-walk-1/m_build.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MATLIB,ROCKDARK,ROCKS,ROCKMAP,COVER,WORLDRENDER,MATONCE,BOOT,COMMITHYGIENE > ../ci/stone-walk-1/m_gates.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST > ../ci/stone-walk-1/m_framecost.log 2>&1
+FRAMECOST printed its GATE line (513.6 s), so no uncapped rerun was needed (no run_gates_long.js was made). CHROME not set; no gate reported it missing.
+dmesg kills during the job (new dmesg lines matching "killed process|out of memory", diff before/after): none
+nproc: 4   node -v: v22.24.0
+GATE lines:
+  GATE BOOT: PASS
+  GATE WORLDRENDER: PASS
+  GATE COVER: PASS
+  GATE MATONCE: PASS
+  GATE MATLIB: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE ROCKS: PASS
+  GATE ROCKMAP: PASS
+  GATE ROCKDARK: PASS
+  GATE FRAMECOST: FAIL (19)
+FRAMECOST FAIL rows, word for word:
+  FAIL cub stand/world.grHeight rose 2 -> 2066.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/world.terrainH rose 137.5 -> 3375 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna stand/world.grHeight rose 0 -> 2856.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.terrainH rose 137.5 -> 247 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
