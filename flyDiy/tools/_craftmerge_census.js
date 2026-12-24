@@ -31,9 +31,11 @@ const BUILDS = { cub: null, cessna: 'builds/cessna172r_2026-11-08.json' };
   for (const [o, was] of objs) { if (was) o.onBeforeRender = was; else delete o.onBeforeRender; }
   let main = 0, rt = 0;
   for (const [o, d] of drawn) { const i = idx.get(o); if (i != null && out[i]) out[i].dr = [d.main / 4, d.rt / 4]; main += d.main / 4; rt += d.rt / 4; }
-  let cf = null; try { cf = W.CABIN_FAR && W.CABIN_FAR.stats ? W.CABIN_FAR.stats() : null; } catch (e) { cf = String(e); }
+  let cf = null; try { cf = W.CABIN_FAR && W.CABIN_FAR.stats ? W.CABIN_FAR.stats(m) : null; } catch (e) { cf = String(e); }
   let cam = null; try { const c = W.FLIGHT_PROBE.camera(); const p = c.position, q = m.grp.getWorldPosition(new c.position.constructor()); cam = { d: +p.distanceTo(q).toFixed(1), mode: W.FLIGHT_PROBE.camMode ? W.FLIGHT_PROBE.camMode() : null }; } catch (e) { cam = String(e); }
   const gfx = W.GFX && W.GFX.get ? W.GFX.get().preset : null;
-  process.stdout.write(JSON.stringify({ build: BUILD, n: out.length, rigs: (m.rigs || []).length, drawnMain: main, drawnRt: rt, cabinFar: cf, cam, gfx, list: out }));
+  // v3: the aeroplane's damage at the stand after a plain roll-out (no rig placing): the crash verdict and the structure
+  let dmg = null; try { const FPx = W.FLIGHT_PROBE; const S = FPx.structural ? FPx.structural() : null; dmg = { damage: FPx.damage ? FPx.damage() : null, structural: S && typeof S === 'object' ? JSON.parse(JSON.stringify(S, (k, v) => (v && v.length > 40 ? v.length : v))) : S }; } catch (e) { dmg = String(e); }
+  process.stdout.write(JSON.stringify({ build: BUILD, n: out.length, rigs: (m.rigs || []).length, drawnMain: main, drawnRt: rt, cabinFar: cf, dmg, cam, gfx, list: out }));
   process.exit(0);
 })().catch(e => { console.error(e && e.stack || e); process.exit(1); });
