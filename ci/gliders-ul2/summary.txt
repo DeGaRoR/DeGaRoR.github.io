@@ -1,0 +1,21 @@
+DONE gliders-ul2: ref ed9c9c1c8, exit 0, GATE ULTRALIGHT: PASS
+
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.6 kg against the standard monowheel's 5.9
+  ok   B the Archaeopteryx empty 80.9 kg (L7 118.7)
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.5 cm
+  ok   C the wing's destroy bench: BROKE AT 6.08 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (2024 yields: the poles take a set - a repair, not a wreck)
+  ok   D without the mast (the wing on the poles) parked 10 s: 89958 yields, 0 broken, the wing sinks 3.9 cm (on the mast 1.5)
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+  ok   G gearRetract writes gear.retract on the ultralight monowheel ({"time":3,"act":"manual"}) and on the standard taildragger monowheel ({"time":3,"act":"manual"}): the lever, no choice (WS-558: any monowheel); none without it
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G the standard monowheel's kit billed the same (WS-558): +2.15 kg on the gear's row (GEN_RULES.ulGear.retractKg 2, the rest its members sized by the weight; 1.95..2.50)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS

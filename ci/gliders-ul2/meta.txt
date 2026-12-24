@@ -1,0 +1,8 @@
+job: gliders-ul2 (from * Game)   helper 9   out: claude/ci-results-gliders-ul2 (claim 2026-12-24T17:05:42Z, from origin/master)
+ref ed9c9c1c8398fe2c6f780f724cd583c9c4307bfe   git rev-parse HEAD: ed9c9c1c8398fe2c6f780f724cd583c9c4307bfe   is-shallow: false
+a detached worktree of a fresh full-history clone (git clone --filter=blob:none). Build never committed. Run detached, alone. CHROME=/opt/pw-browsers/chromium exported.
+from the worktree's top:
+  node flyDiy/tools/build.js > build.log 2>&1      2026-12-24T17:09:46Z -> 2026-12-24T17:09:49Z, exit 0
+  node --max-old-space-size=4096 flyDiy/tools/_ultralight_check.js > run.log 2>&1      2026-12-24T17:09:49Z -> 2026-12-24T17:20:08Z, exit 0
+dmesg kills during the job: none
+nproc: 4   node -v: v22.24.0
