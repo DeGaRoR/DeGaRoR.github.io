@@ -1,7 +1,7 @@
-C: 52 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 6; NO VERDICT: 0
-gates red on FIX: TOW
-gates red on BASE: TOW SNOWMUDFX
-NO VERDICT: none
+C: 121 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 13; NO VERDICT: 1
+gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW
+gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW SNOWMUDFX
+NO VERDICT: PHONETRIP (fix PASS, base NO VERDICT (KILLED, 0 s))
 
 FIX-ONLY RED ROWS (word for word):
 
@@ -26,9 +26,39 @@ DIFFERING LINES (base -, fix +; timings masked):
   == MIXLEAD (1)
     -  info idleChase       e+p -38.6 LUFS (<t>), airframe null (<t>) / null (<t>), ambience -47.2 | master peak -23.4 dBFS, GR max 0 dB
     +  info idleChase       e+p -38.6 LUFS (<t>), airframe null (<t>) / null (<t>), ambience -47.8 | master peak -23.5 dBFS, GR max 0 dB
+  == PILOTACT (1)
+    -PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1798126161413.js
+    +PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1798126215788.js
+  == VEHICLE (1)
+    -ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (296e0f0e76d814d3) - the aeroplane's core is not touched
+    +ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (fb98199f4d82a98f) - the aeroplane's core is not touched
   == TOW (1)
     -FAIL PERF     the glider's frame <t> without the line, <t> with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car <t> (GATE DRIVE-TRIP)
     +ok   PERF     the glider's frame <t> without the line, <t> with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car <t> (GATE DRIVE-TRIP)
+  == BIPLANE (1)
+    -  ok   a biplane builds in under 3x the stock (floored at <t>)  (2.74x)
+    +  ok   a biplane builds in under 3x the stock (floored at <t>)  (2.14x)
+  == PHONETRIP (2)
+    -(exit code null)
+    +PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+    +GATE PHONETRIP: PASS
+  == TESTFIELD (1)
+    -  ok   the test field is made in < <t> (12)
+    +  ok   the test field is made in < <t> (4)
+  == HWCOV (2)
+    -   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-24T17:29:01.072Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandCol
+    -   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-24T17:29:01.071Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5
+    +   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-24T17:29:28.068Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandCol
+    +   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-24T17:29:28.067Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5
+  == WORLDRENDER (4)
+    -the ring planted: 163 frames, 58 fill chunks entered the scene, 0 of them not whole
+    +the ring planted: 166 frames, 58 fill chunks entered the scene, 0 of them not whole
+    -S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 200 frames to rebuild, swaps 104 of 104 parts
+    -S3 the eye 6 km from the aircraft: its cell ready after 9 frames
+    +S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 180 frames to rebuild, swaps 104 of 104 parts
+    +S3 the eye 6 km from the aircraft: its cell ready after 14 frames
+    -S4 60 m/s for 4 km: nearest unready chunk 3355 m (dense band 2500 m), near parts' worst wait 12 frames / <t>, parts 60, urgent false
+    +S4 60 m/s for 4 km: nearest unready chunk 3352 m (dense band 2500 m), near parts' worst wait 10 frames / <t>, parts 60, urgent false
   == SNOWMUDFX (4)
     -FAIL E the cost on powder: the frame's simulation p99 under <t> (node), the batch within the pools - median <t>, p99 <t>, 315 instances
     -  (<t>)
@@ -83,78 +113,78 @@ GE                 fix PASS                         base PASS                   
 FLAPS              fix PASS                         base PASS                         differ 0
 STOL               fix PASS                         base PASS                         differ 0
 STRESS             fix PASS                         base PASS                         differ 0
-GEN                NOT RUN YET
-PILOT              NOT RUN YET
-PILOTCANFLY        NOT RUN YET
-NAV                NOT RUN YET
-STRIPSURF          NOT RUN YET
+GEN                fix PASS / PASS / PASS / PASS    base PASS / PASS / PASS / PASS    differ 0
+PILOT              fix PASS / PASS / PASS           base PASS / PASS / PASS           differ 0
+PILOTCANFLY        fix PASS                         base PASS                         differ 0
+NAV                fix PASS                         base PASS                         differ 0
+STRIPSURF          fix PASS                         base PASS                         differ 0
 SOFTGROUND         fix PASS                         base PASS                         differ 0
-TAKEOFF            NOT RUN YET
-RADIALDIV          NOT RUN YET
-PILOTACT           NOT RUN YET
-TAXICLEAR          NOT RUN YET
-ALTIPORT           NOT RUN YET
-GLIDE              NOT RUN YET
-UNIFY              NOT RUN YET
-PLAN               NOT RUN YET
-LINEUP             NOT RUN YET
+TAKEOFF            fix FAIL                         base FAIL                         differ 0
+RADIALDIV          fix FAIL (3)                     base FAIL (3)                     differ 0
+PILOTACT           fix PASS                         base PASS                         differ 1
+TAXICLEAR          fix FAIL (9) / FAIL (1) / FAIL ( base FAIL (9) / FAIL (1) / FAIL ( differ 0
+ALTIPORT           fix FAIL (1) / FAIL (2) / FAIL ( base FAIL (1) / FAIL (2) / FAIL ( differ 0
+GLIDE              fix PASS / PASS / PASS / PASS    base PASS / PASS / PASS / PASS    differ 0
+UNIFY              fix FAIL / FAIL / FAIL / FAIL    base FAIL / FAIL / FAIL / FAIL    differ 0
+PLAN               fix PASS                         base PASS                         differ 0
+LINEUP             fix FAIL (6)                     base FAIL (6)                     differ 0
 SLOPE              fix PASS                         base PASS                         differ 0
-SPAWNSEAT          NOT RUN YET
-ONEWAYLAND         NOT RUN YET
-TAILWHEEL          NOT RUN YET
-LEAVES             NOT RUN YET
-MONOWHEEL          NOT RUN YET
-HUB                NOT RUN YET
-NACELLE            NOT RUN YET
-LIGHTWING          NOT RUN YET
-RODROW             NOT RUN YET
-ULTRALIGHT         NOT RUN YET
-ENGINELESS         NOT RUN YET
-WATERTANK          NOT RUN YET
-FLIGHTQ            NOT RUN YET
-SAILPLANE          NOT RUN YET
-PROFILE            NOT RUN YET
-DESTTO             NOT RUN YET
-FINALCLEAR         NOT RUN YET
-ROUTE              NOT RUN YET
-VEHICLE            NOT RUN YET
+SPAWNSEAT          fix PASS                         base PASS                         differ 0
+ONEWAYLAND         fix PASS                         base PASS                         differ 0
+TAILWHEEL          fix FAIL (1)                     base FAIL (1)                     differ 0
+LEAVES             fix PASS                         base PASS                         differ 0
+MONOWHEEL          fix PASS                         base PASS                         differ 0
+HUB                fix PASS                         base PASS                         differ 0
+NACELLE            fix PASS                         base PASS                         differ 0
+LIGHTWING          fix PASS                         base PASS                         differ 0
+RODROW             fix PASS                         base PASS                         differ 0
+ULTRALIGHT         fix PASS                         base PASS                         differ 0
+ENGINELESS         fix PASS                         base PASS                         differ 0
+WATERTANK          fix PASS                         base PASS                         differ 0
+FLIGHTQ            fix FAIL (1)                     base FAIL (1)                     differ 0
+SAILPLANE          fix PASS                         base PASS                         differ 0
+PROFILE            fix PASS                         base PASS                         differ 0
+DESTTO             fix PASS / FAIL / PASS           base PASS / FAIL / PASS           differ 0
+FINALCLEAR         fix PASS                         base PASS                         differ 0
+ROUTE              fix PASS / FAIL / FAIL           base PASS / FAIL / FAIL           differ 0
+VEHICLE            fix PASS                         base PASS                         differ 1
 TOW                fix FAIL / PASS / PASS           base FAIL / PASS / PASS           differ 1
-TRAILER            NOT RUN YET
-STABILATOR         NOT RUN YET
-WINCH              NOT RUN YET
-DEFAULT            NOT RUN YET
-HONEST             NOT RUN YET
-WEIGHT             NOT RUN YET
-DRAG               NOT RUN YET
-BIPLANE            NOT RUN YET
-MASS               NOT RUN YET
-TREE               NOT RUN YET
-SKIN               NOT RUN YET
-UISMOKE            NOT RUN YET
-CTXRESTORE         NOT RUN YET
-GLLOSS             NOT RUN YET
-PHONEFX            NOT RUN YET
-PHONEBENCH         NOT RUN YET
-PHONETRIP          NOT RUN YET
-PHONELAND          NOT RUN YET
-TESTFIELD          NOT RUN YET
-BOOT               NOT RUN YET
-MAPBAKE            NOT RUN YET
-HWCOV              NOT RUN YET
-WORLDRENDER        NOT RUN YET
-PROPS              NOT RUN YET
-LOADS              NOT RUN YET
-TOTEM              NOT RUN YET
-SCENERY            NOT RUN YET
-CARS               NOT RUN YET
-NAVAID             NOT RUN YET
-ANIMALS            NOT RUN YET
-ANIMOTION          NOT RUN YET
-CHARS              NOT RUN YET
-CABIN              NOT RUN YET
-SEATS              NOT RUN YET
-TREES              NOT RUN YET
-TREEHIT            NOT RUN YET
+TRAILER            fix PASS                         base PASS                         differ 0
+STABILATOR         fix PASS                         base PASS                         differ 0
+WINCH              fix PASS                         base PASS                         differ 0
+DEFAULT            fix PASS                         base PASS                         differ 0
+HONEST             fix PASS                         base PASS                         differ 0
+WEIGHT             fix PASS                         base PASS                         differ 0
+DRAG               fix PASS                         base PASS                         differ 0
+BIPLANE            fix PASS                         base PASS                         differ 1
+MASS               fix PASS                         base PASS                         differ 0
+TREE               fix PASS                         base PASS                         differ 0
+SKIN               fix PASS                         base PASS                         differ 0
+UISMOKE            fix PASS                         base PASS                         differ 0
+CTXRESTORE         fix PASS                         base PASS                         differ 0
+GLLOSS             fix PASS                         base PASS                         differ 0
+PHONEFX            fix PASS                         base PASS                         differ 0
+PHONEBENCH         fix PASS                         base PASS                         differ 0
+PHONETRIP          fix PASS                         base NO VERDICT (KILLED, 0 s)     differ 2
+PHONELAND          fix PASS                         base PASS                         differ 0
+TESTFIELD          fix PASS                         base PASS                         differ 1
+BOOT               fix PASS                         base PASS                         differ 0
+MAPBAKE            fix PASS                         base PASS                         differ 0
+HWCOV              fix PASS                         base PASS                         differ 2
+WORLDRENDER        fix PASS                         base PASS                         differ 4
+PROPS              fix PASS                         base PASS                         differ 0
+LOADS              fix PASS                         base PASS                         differ 0
+TOTEM              fix PASS                         base PASS                         differ 0
+SCENERY            fix PASS                         base PASS                         differ 0
+CARS               fix PASS                         base PASS                         differ 0
+NAVAID             fix PASS                         base PASS                         differ 0
+ANIMALS            fix PASS                         base PASS                         differ 0
+ANIMOTION          fix PASS                         base PASS                         differ 0
+CHARS              fix PASS                         base PASS                         differ 0
+CABIN              fix PASS                         base PASS                         differ 0
+SEATS              fix PASS                         base PASS                         differ 0
+TREES              fix PASS                         base PASS                         differ 0
+TREEHIT            fix PASS                         base PASS                         differ 0
 TREECRASH          NOT RUN YET
 DMGMEMBERS         NOT RUN YET
 DMGCERT            NOT RUN YET
