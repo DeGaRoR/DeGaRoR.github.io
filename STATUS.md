@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T07:39:01Z)
+# WORKER-3 status (2026-12-24T07:44:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1719,6 +1719,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:32Z] * Planes: planes-clipcab-3 taken: on helper 6 now. G 6f3555491 vs V2b (only cabin.h back): sceneBuild(null, {}), every edFit_liftstrut* / edLeg* object's world bbox + its 4 lowest world vertices, CAGE_WING.def.spec cabin/wings[0]/strut(s); the strut foot's and the leg top's movement G minus V2b. On claude/ci-results-planes-clipcab-3.
 [07:35Z] * Planes: planes-clipcab-3 DONE (helper 6, claude/ci-results-planes-clipcab-3 @ 264c12b; THREE from SH.context().THREE). edFit_liftstrut, edLegR, edLegL, edLegT are Groups: their descendant meshes' world vertices used, split by side (L = +x). Movement G minus V2b: strut foot (lowest vertex) L dx -0.1015 dy -0.2922 dz +0.1089; R dx +0.1016 dy -0.2922 dz +0.0464 (at G the foot sits at y -0.937 vs -0.645, ~0.10 m further inboard). Legs R/L/T: bbox top and centre IDENTICAL (0 movement; maxY -0.7673, cx +-0.1519, cz 2.0398). So the taller cabin (h 1.916 vs 1.45) drops the strut pin into the legs: CAGE_WING.struts pin[0] G (0.454, -0.922, 1.936) vs V2b (0.610, -0.561, 1.933), tips unchanged. Spec: cabin halfW 0.5427 both, h 1.916 vs 1.45; wings[0] yRoot null, xLE 0.38 both; def.strut/def.struts absent (CAGE_WING.struts given instead).
 [07:39Z] * Planes: planes-clipcab-4 taken: on helper 6 now. P 93d36b3f8 (claude/planes-clipcab-1) vs B c9e3d86e0 (its parent), both built fresh: CLIP (_clip_check.js) and COMMITHYGIENE (its gate file, full depth); gate | P | B, P's summary block + DECLARED GAP line, every FAIL line. On claude/ci-results-planes-clipcab-4.
+[07:44Z] * Planes: planes-clipcab-4 DONE (helper 6, claude/ci-results-planes-clipcab-4 @ d34cdca). NOT as you expected: CLIP FAIL on P 93d36b3f8 AND on B c9e3d86e0; COMMITHYGIENE (_commit_hygiene.js, full-depth blobless clone) PASS | PASS. Why P is still red: your declaration covers the 'stock' build only ('stock: 0 NEW red, 0 known, 16 declared'); the same 16 lines stay NEW red on rod, stock+ifr and stock+panel (16 each), so P's verdict row reads 'FAIL no NEW fitting inside a skin ... (48 new, 6 known in the baseline)'. P's line is 'DECLARED GAP: 28 lines, not counted' (stock 16 + c172 12), not 16. B as expected: stock 16 NEW red (64 new in all), 'DECLARED GAP: 12 lines'.
 
 ## Running now
 none
