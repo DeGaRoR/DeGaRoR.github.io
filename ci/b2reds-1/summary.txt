@@ -1,4 +1,4 @@
-PART 1 DONE b2reds-1: R 3/8/0, BASE 3/8/0 (P/F/NV, 11 gates); verdicts differing: none; PILOTMATRIX R not run / BASE not run; final_probe not run
+PART 1 DONE b2reds-1: R 3/8/0, BASE 3/8/0 (P/F/NV, 11 gates); verdicts differing: none; PILOTMATRIX R not run / BASE FAIL; final_probe not run
 b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09 vs BASE 3456d75dfa3e7c6987a6fc70384617450e12619c. Verdicts from each gate's own "GATE NAME: verdict" lines only; a section is read whole, from its === header to the next (a "GATE NAME - title" line does not end it); timing-table rows left out; run_gates prints a check's row only when it fails, so "differs" = FAIL rows on one side only.
 
 == meta (exit codes, HEAD checks, skips, reruns)
@@ -40,6 +40,8 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
   bat: same built tree ffb0187ded838dfe4cb01e74b093dcb97bfccc09
   R batch 3: ROUTE,SLOPE,TAXICLEAR (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 0.92 1.05 1.47 5/156 17311
   R batch 3 step gates: exit 1  (2026-12-24T21:30:01Z .. 2026-12-24T21:58:38Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUTE,SLOPE,TAXICLEAR > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_b3.log 2>&1
+  base2: same built tree 3456d75dfa3e7c6987a6fc70384617450e12619c
+  base2 step pilotmatrix: exit 1  (2026-12-24T22:31:45Z .. 2026-12-24T22:42:19Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=PILOTMATRIX > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_pm.log 2>&1
 
 == 11 gates: GATE lines, R | BASE
   WS109        PASS [in batch R_b1.log; first run: no GATE line]: PASS / PASS / PASS / PASS  |  PASS [in batch BASE_b1.log; first run: no GATE line]: PASS / PASS / PASS / PASS
@@ -77,7 +79,7 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
       (no difference: the same FAIL rows word for word on both)
 
 == PILOTMATRIX (--jobs=1): GATE lines, R | BASE
-  PILOTMATRIX  not run  |  not run
+  PILOTMATRIX  not run  |  FAIL: FAIL (6 regressed)
 
 == FAIL rows identical on both sides (for reference)
   ALTIPORT     FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))

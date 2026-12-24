@@ -37,3 +37,5 @@ R batch 2 step gates: exit 1  (2026-12-24T20:49:14Z .. 2026-12-24T21:29:52Z)  ti
 bat: same built tree ffb0187ded838dfe4cb01e74b093dcb97bfccc09
 R batch 3: ROUTE,SLOPE,TAXICLEAR (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 0.92 1.05 1.47 5/156 17311
 R batch 3 step gates: exit 1  (2026-12-24T21:30:01Z .. 2026-12-24T21:58:38Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUTE,SLOPE,TAXICLEAR > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_b3.log 2>&1
+base2: same built tree 3456d75dfa3e7c6987a6fc70384617450e12619c
+base2 step pilotmatrix: exit 1  (2026-12-24T22:31:45Z .. 2026-12-24T22:42:19Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=PILOTMATRIX > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_pm.log 2>&1
