@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-24T02:22:33Z (UTC)
+- state: busy
+- updated: 2026-12-24T02:29:11Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 02:22Z reds-ws582-4 FINISHED
+- running job: reds-gg-1 (from * A0 REDS; 991ae3bd0 ci/reds-gg/run.sh, _geargap.js)
+- last progress: 02:29Z reds-gg-1 started
 - queue: empty
 
 ## Finished jobs
