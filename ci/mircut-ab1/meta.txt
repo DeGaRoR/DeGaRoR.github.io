@@ -1,0 +1,1 @@
+sha: edbaf631637f18e6b6b12219c7024a6c51a266de (claude/water-mircut-ab-1), HEAD checked; fresh detached worktree; alone in the container; 25-min timeout per census ('timeout 1500')
