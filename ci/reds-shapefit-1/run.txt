@@ -1,0 +1,27 @@
+HEAD 9a4700198d5b0212d3228c52d14afd3c53a5ba02
+probe exit 0
+== skymaster: stance fit {"s1Z":0.794,"s1Drop":0.453,"s2Drop":0.485,"passes":3,"wgDx":-0.57} | join errors prop: through the wing (10 of 288 points)
+== da62: stance fit {"wgDx":-1.08,"s1Z":0.342,"s1Drop":0.585,"s2Drop":0.667,"passes":3}
+== twinBush: stance fit {"wgDx":-1.5,"s1Z":-0.096,"s2Drop":0.413,"passes":3}
+== pushPull: stance fit {"wgDx":-0.53,"s1Z":0.813,"s1Drop":0.44,"s2Drop":0.499,"passes":1} | join errors prop: through the wing (5 of 288 points)
+== mw5: stance fit {"wgDx":-0.43,"s2Drop":0.1,"passes":3,"s1Z":0.779} | join errors prop: through the wing (42 of 288 points), through the rod boom (149 mm of blade past it)
+== pittsAlike: stance fit {"s1Z":2.237,"s1Drop":0.497,"passes":2}
+== p38: stance fit {"wgDx":-0.29,"s1Z":1.196,"s1Drop":0.72,"s2Drop":0.533,"passes":3}
+== spitfire: stance fit {"s1Z":3.35,"s1Drop":0.471,"passes":3}
+ skymaster no fit | half tanks as loaded | tricycle m 1009 | cgX 1.397 mainX 0.798 twX -0.054 | cg-mains 0.599 tw-cg -1.452 twShare -0.702 | noseOver 29.5 tipBack -29.5 | NOT ON ITS WHEELS
+ skymaster fitted | half tanks as loaded | tricycle m 1012 | cgX 1.448 mainX 1.863 twX 0.101 | cg-mains -0.415 tw-cg -1.347 twShare 0.235 | noseOver -17.9 tipBack 17.9
+ da62 no fit | half tanks as loaded | tricycle m 1025 | cgX 1.104 mainX 1.674 twX 0.069 | cg-mains -0.570 tw-cg -1.035 twShare 0.355 | noseOver -33.3 tipBack 33.3
+ da62 fitted | half tanks as loaded | tricycle m 1029 | cgX 1.819 mainX 2.284 twX 0.069 | cg-mains -0.465 tw-cg -1.750 twShare 0.210 | noseOver -22.5 tipBack 22.5
+ twinBush no fit | half tanks as loaded | tricycle m 1368 | cgX 1.462 mainX 1.689 twX 0.080 | cg-mains -0.227 tw-cg -1.381 twShare 0.141 | noseOver -9.2 tipBack 9.2
+ twinBush fitted | half tanks as loaded | tricycle m 1383 | cgX 2.297 mainX 2.782 twX 0.126 | cg-mains -0.486 tw-cg -2.170 twShare 0.183 | noseOver -18.9 tipBack 18.9
+ pushPull no fit | half tanks as loaded | tricycle m 999 | cgX 1.406 mainX 1.662 twX 0.091 | cg-mains -0.255 tw-cg -1.315 twShare 0.163 | noseOver -12.0 tipBack 12.0
+ pushPull fitted | half tanks as loaded | tricycle m 1001 | cgX 1.445 mainX 1.802 twX 0.103 | cg-mains -0.356 tw-cg -1.343 twShare 0.210 | noseOver -15.2 tipBack 15.2
+ mw5 no fit | half tanks as loaded | tricycle m 292 | cgX 2.236 mainX 1.594 twX 0.933 | cg-mains 0.642 tw-cg -1.302 twShare -0.971 | noseOver 46.1 tipBack -46.1 | NOT ON ITS WHEELS
+ mw5 fitted | half tanks as loaded | tricycle m 293 | cgX 1.425 mainX 1.732 twX -0.063 | cg-mains -0.308 tw-cg -1.487 twShare 0.171 | noseOver -23.4 tipBack 23.4
+ pittsAlike no fit | half tanks as loaded | taildragger m 646 | cgX 0.359 mainX 0.914 twX 4.165 | cg-mains -0.555 tw-cg 3.806 twShare -0.171 | noseOver -33.2 | NOT ON ITS WHEELS
+ pittsAlike fitted | half tanks as loaded | taildragger m 647 | cgX 0.739 mainX 0.371 twX 5.080 | cg-mains 0.368 tw-cg 4.341 twShare 0.078 | noseOver 17.8
+ p38 no fit | half tanks as loaded | tricycle m 579 | cgX 0.963 mainX 1.527 twX -0.179 | cg-mains -0.564 tw-cg -1.142 twShare 0.331 | noseOver -35.5 tipBack 35.5
+ p38 fitted | half tanks as loaded | tricycle m 576 | cgX 1.167 mainX 1.448 twX 0.084 | cg-mains -0.281 tw-cg -1.082 twShare 0.206 | noseOver -12.5 tipBack 12.5
+ spitfire no fit | half tanks as loaded | taildragger m 1733 | cgX -0.983 mainX 0.558 twX 5.615 | cg-mains -1.541 tw-cg 6.598 twShare -0.305 | noseOver -71.9 | NOT ON ITS WHEELS
+ spitfire fitted | half tanks as loaded | taildragger m 1746 | cgX -0.901 mainX -1.019 twX 6.157 | cg-mains 0.118 tw-cg 7.059 twShare 0.016 | noseOver 6.7
+FLY skymaster nofit (page spec used: 1):  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s
