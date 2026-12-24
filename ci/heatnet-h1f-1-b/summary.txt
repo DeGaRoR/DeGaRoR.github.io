@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 78 PASS / 6 FAIL / 0 NO VERDICT / 97 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 89 PASS / 7 FAIL / 0 NO VERDICT / 85 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -87,18 +87,18 @@ per gate:
   B35 GFXLOOK: PASS
   B35 MUDFLY: PASS
   B35 SNOWFLY: PASS
-  B36 WHEELSIZE: PENDING
-  B36 ROUGHWHEEL: PENDING
-  B36 MUDLADDER: PENDING
-  B36 WATERDAMP: PENDING
-  B36 WETFX: PENDING
-  B36 WETFX-PAGE: PENDING
-  B36 PAVEMENT: PENDING
-  B36 MICRO: PENDING
-  B36 AFB0220: PENDING
-  B36 RWYTREES: PENDING
-  B36 COVERBOOT: PENDING
-  B36 ROCKMAP: PENDING
+  B36 WHEELSIZE: PASS
+  B36 ROUGHWHEEL: PASS
+  B36 MUDLADDER: PASS
+  B36 WATERDAMP: PASS
+  B36 WETFX: PASS
+  B36 WETFX-PAGE: PASS
+  B36 PAVEMENT: PASS
+  B36 MICRO: FAIL
+  B36 AFB0220: PASS
+  B36 RWYTREES: PASS
+  B36 COVERBOOT: PASS
+  B36 ROCKMAP: PASS
   B37 ROCKDARK: PENDING
   B37 IMPHOLD: PENDING
   B37 LIFE: PENDING
@@ -217,6 +217,8 @@ FAIL lines per failing gate (first 6 each):
      REGRESSED cub:HOME:x4: verdict warn -> false
   -- OBSTACLE (B34):
      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  -- MICRO (B36):
+     FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24
 
 progress:
 B29 START 2026-12-23T21:32:24Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
@@ -239,4 +241,6 @@ B34 START 2026-12-24T04:39:33Z BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARK
 B34 END 2026-12-24T04:50:02Z rc=0
 B35 START 2026-12-24T04:50:05Z DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,MUDFLY,SNOWFLY
 B35 END 2026-12-24T04:56:15Z rc=0
+B36 START 2026-12-24T04:56:17Z WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,WETFX-PAGE,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP
+B36 END 2026-12-24T05:53:33Z rc=0
 
