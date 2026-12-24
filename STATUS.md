@@ -1,13 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T18:19:03Z (UTC)
+- updated: 2026-12-24T18:45:42Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-24T18:19:03Z dsk-b-fix: batch 9 starts
+- running: dsk-b-fix (part B on FIX f57a00a72, batch 9 of 18); 6d: B-base
+- last progress: 2026-12-24T18:45:42Z Garage's retire/beta-bake jobs moved to WORKER-2 (not run here); B-fix PASS 120 / FAIL 13 so far
 
 ## Queue (in order)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): TAKEN by helper 6d 13:56Z, running (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
-retire-b-1 (Garage -> helper 6d, 16:44Z; claude/garage-retire-b @23bfe07716 vs claude/a0-brutus-1 @88761dc5ad, build + 15 gates each side): 6d runs only dsk-b-base (~8 h left), so it is RE-ROUTED to helper 6e, after pp2-ident-1 (6d forwards the job text). Garage: results on claude/ci-results-retire-b-1 (or the out the job names).
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -131,3 +130,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 03:31Z MEMORY: the kernel killed processes for lack of memory twice (~02:5xZ and ~03:30Z) while APSMOOTH's ~0.8 GB probes ran beside openfus's 4-5 GB gates (ROUNDTRIP, CABINFAR); at 02:5xZ three orphan probes of a stopped run (pilotreds-6-pilot) added to it. They were killed. From now on APSMOOTH does not run beside openfus: pilotreds-6-pilot runs ALONE after openfus ends (after-openfus.sh). openfus's batch 11 will be checked for a gate cut by it.
 - 03:58Z openfus1-gates-b batch 12: STRIPWORKER's two page children were SIGKILLed by the kernel for lack of memory (spawnSync has no timeout in _stripworker_check.js:310; the gate kills nothing), next to STRIPINC (5 GB) and PATCHWORKER (4.3 GB) at --jobs=2. Its 'GATE STRIPWORKER: FAIL' comes from 'CHILD load/near ended: exit code null, signal SIGKILL', not from any check row. RETRY once, alone, --jobs=1, after openfus ends (A0's default 3), with any other gate hit the same way.
 - 12:24Z note: kit commit f38b12b carries a wrong Claude-Session line (the helper's session id, not this one). It is not rewritten, since force-push is forbidden.
+- 18:45Z retire-b-1, retire-a-1, beta-bake-1 (Garage's jobs, sent to helper 6d): DROPPED by Garage on A0's order (18:38Z), moved to WORKER-2. Not run here or by 6d/6e. The re-route to 6e is called off.
