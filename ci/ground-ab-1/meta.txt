@@ -1,0 +1,3 @@
+sha: 55082706b6b60d2a1dd73ce43e61959bc1238a87 (b, claude/ground-ab-1), HEAD 55082706b6b60d2a1dd73ce43e61959bc1238a87 checked
+m: 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d (b's parent, brutus-1), HEAD 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d checked
+all 10 ids present on both
