@@ -1,0 +1,14 @@
+job: b2reds-1 (* Pilot, A0's proof for a Brutus-2 ready, via WORKER-2). BASE 3456d75dfa3e7c6987a6fc70384617450e12619c (brutus-1 tip) in /workspace/wt, R ffb0187ded838dfe4cb01e74b093dcb97bfccc09 (BASE + d3839bda0 TAXICLEAR re-pin + ffb0187de W4 slope-roll park fix) in /workspace/wtfix; each fetched by full SHA, HEAD checked, built with node tools/build.js in flyDiy/ (never committed); one side at a time. The commands' ../ci/b2reds-1/ outputs are written straight into the out dir under the same names.
+base: HEAD checked 3456d75dfa3e7c6987a6fc70384617450e12619c (status after checkout: 0 changes)
+base step build: exit 0  (2026-12-24T16:02:48Z .. 2026-12-24T16:02:52Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_build.log 2>&1
+base: gates start, nproc 4, loadavg 0.26 0.96 1.32 1/155 13072
+base step gates: exit 124  (2026-12-24T16:02:52Z .. 2026-12-24T17:47:52Z)  timeout 6300 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,ALTIPORT,UNIFY,SLOPE,SKISFLY,ROUTE,DESTTO,TAXICLEAR,TAILWHEEL,RADIALDIV,TAKEOFF > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_gates.log 2>&1
+base: WS109 NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: ALTIPORT NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: UNIFY NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: SLOPE NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: SKISFLY NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: ROUTE NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: DESTTO NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: TAXICLEAR NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+base: TAILWHEEL NEEDS a rerun (no GATE line / exit code null / OOM in its section)
