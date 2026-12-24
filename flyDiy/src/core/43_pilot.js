@@ -3189,7 +3189,16 @@ function makePilot(sim, def, world, opts) {
         //  bush and A3: sink 0.73-0.87 -> 1.63-1.80 m/s, five PILOTMATRIX cells. The hold-off over the ground is the elevator's
         //  and the cushion's together; the HOVER it was for sat at 4-6 m. So the sink clause only from 2 m up: under that the
         //  cushion stays the one every landing had, and only a real rise takes it off)
-        const rising = vcg[1] > 0.15 || (aglG > 2 && flDbg && Number.isFinite(flDbg.vsC) && vcg[1] > flDbg.vsC + 0.3);
+        // FLARE-RISE 4 (the Pilot's reds: cub:HOME:calm:bush went true -> warn on FLARE-RISE 3 alone, sink 1.24 -> 1.57 m/s, aim
+        // 33 -> -2 m): "SLOWER THAN ASKED" IS READ AGAINST THE HOLD-OFF'S OWN ASK, NOT THE SLOW ARRIVAL'S FLOOR. Under 1.15 Vs0 the
+        // ask carries G970's 1.0 m/s floor, and that floor is already the answer to a float on the assist (its own words above).
+        // Read against it, every slow cushioned hold-off looked like the hover: the bush Cub at 2.50 m, sinking 0.47 of the 1.00
+        // asked (0.68 of it the law's, h / flTau), lost its cushion (0.32 -> 0.09), the sink rebuilt to 1.97 m/s, the assist wound
+        // back to 0.40 in the last metre and it touched short at 1.57. Against the law's ask without the floor (vsE): 1.09 m/s,
+        // aim 3; hamfist's balloon at 2.25 m (an ask of 0.98, all the law's) still takes it off at once (0.32 m/s, as FLARE-RISE
+        // 3); and the Push-pull starter's hover at 4-6 m (an ask of 1.3-2.0, the law's) still lands (STOPPED 266 s)
+        const slowSink = aglG > 2 && flDbg && Number.isFinite(flDbg.vsE) && vcg[1] > flDbg.vsE + 0.3;
+        const rising = vcg[1] > 0.15 || slowSink;
         pAsst = clamp(pAsst + (rising ? -1.0 : sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
         if (pAsst > 0) c.thr = clamp(c.thr + pAsst, 0, 1);
       } else pAsst = 0;
@@ -6068,7 +6077,8 @@ function makePilot(sim, def, world, opts) {
           // WS-109 (ws109-final-2, 2 Dec): ...AND ON A HIGH THRUST LINE THE HOLD-OFF ASKS 0.1 LESS (flareSinkHT): nothing floats it,
           // so the ask is the touch plus the hand's lag - the Chinook touched at 0.94 (Expert) and 1.05 m/s (the Student, who flares
           // late by design) against the user's "well under 1 m/s"
-          const sinkF = Math.max((A.flareSink ?? (highThrust ? (A.flareSinkHT ?? 0.25) : 0.35)) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1),
+          const sinkF0 = (A.flareSink ?? (highThrust ? (A.flareSinkHT ?? 0.25) : 0.35)) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1);
+          const sinkF = Math.max(sinkF0,
                                  !highThrust && V < (A.flareFloorK ?? 1.15) * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : vr / 0.99) ? 1.0 : 0);
           // WS-109: ...BUT NOT ON A HIGH THRUST LINE. The floor is the power's (the float G970 measured was a float on the assist's
           // 0.40); a high thrust line has no assist (the cap 0, below), so nothing floats it - and the 1.0 asked of a sink flown at
@@ -6097,6 +6107,8 @@ function makePilot(sim, def, world, opts) {
           const hFl = upF ? Math.min(aglG, aglG - (groundH(cg[0] + ux * 0.75 * Vh, cg[2] + uz * 0.75 * Vh) - gH0)) : hLine;
           const vsC = upF ? Math.max(ap.flVs0 ?? -9, -Math.max(A.altiSink ?? 0.8, Math.max(0, hFl) / (A.altiTau ?? 2.0)) + gAh * Vh)   // (never more sink than it arrived with: armed early, over lower ground)
                           :-Math.max(sinkF, Math.max(0, hFl) / flTau) + altG * Vh;
+          // FLARE-RISE 4: the ask without the slow arrival's 1.0 floor (sinkF, above), for the assist's hover test
+          const vsE = upF ? vsC : -Math.max(sinkF0, Math.max(0, hFl) / flTau) + altG * Vh;
           const ev = vsC - flVsF;
           // the elevator has no more to give: stop winding the demand up
           const deSat = SV.aDe > ((ap.stolFld || ap.feelFld) ? (A.deStol ?? 0.70) : (A.deFlare ?? 0.70)) - 0.05;   // STOL-PILOT + G2813 + the FEEL ARRIVAL (PILOT-UNIFY): the stick's whole travel is the flare's
@@ -6156,7 +6168,7 @@ function makePilot(sim, def, world, opts) {
           // (gain 4: 1.37 m/s calm, 1.65 breeze; 10: 1.24 / 1.60. Fired whenever the nose was slow to close the gap it pulled the
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
-          flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
+          flDbg = { vsC, vsE, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
           if (altG > 0) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: 0.10, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
             // G3079 (FLOATS-FIX; PERSONA-2 G2462's law, alone): ON THE WATER THE FLARE IS FLOWN ON POWER (FAA-H-8083-23, the
