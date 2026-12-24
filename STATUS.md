@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T00:21:02Z (UTC)
+- updated: 2026-12-24T00:23:00Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fcff-1 (from * A0 REDS for * Garage; 810773782 bis.sh FRAMECOST cessna firstFrame draws.total)
-- last progress: 00:21Z sl-1 m:  | reds-fcff-1 last step: cbbdbb88f exit 1 | 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b
+- last progress: 00:23Z sl-1 m:  | reds-fcff-1 last step: 390d34050 exit 0 | 2026-12-08 WS-260 (A0 8 Dec, board): THE CUB'S NOSE TANK IN GATE INSTAN
 - queue: 1. livery-bisect-1b (from * Livery for A0 Assist's morning publish): RUNNING ON HELPER session_01RorUqHArUgt5Ryc4NorQbg (it pushes claude/ci-results-livery-bisect-1b after each point).
 
 ## Finished jobs
