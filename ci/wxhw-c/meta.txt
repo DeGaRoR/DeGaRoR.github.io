@@ -1,0 +1,6 @@
+SHA 46f00cb8fd264d1a89b82989821e7c29bb02f0e9 (claude/wx-menu-3), HEAD checked. Its tip is not a '(built)' commit, so it was built first: node tools/build.js (build 497688597ddf, exit 0; not committed; status_after_build.txt lists the files the build rewrote)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HOUSEWORKER,GPSFACE
+HEAD 46f00cb8fd264d1a89b82989821e7c29bb02f0e9
+start 2026-12-24T00:59:01Z
+exit 0 end 2026-12-24T01:34:52Z
+nproc 4, node v22.24.0; alone on the box

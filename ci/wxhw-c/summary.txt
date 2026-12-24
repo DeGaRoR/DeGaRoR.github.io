@@ -1,0 +1,5 @@
+DONE - wxhw-c (from * World · airfields, WS-549), 46f00cb8f (claude/wx-menu-3), build 497688597ddf: 2 PASS, 0 FAIL, 0 NO VERDICT.
+Each gate's own GATE line:
+  GATE HOUSEWORKER: PASS
+  GATE GPSFACE: PASS
+No FAIL rows. (On wxre-c, d08f48b61, both were red: HOUSEWORKER FAIL (3) and GPSFACE 'E G2812 ... 32.31 / 0.31 bytes'.)
