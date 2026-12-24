@@ -1,3 +1,7 @@
 start 2026-12-24T03:12:45Z HEAD f01d96d56df1ea7020ceb321cd204b51e2e2c33f
 PROBE: bash /tmp/reds-bis/p_pm2.sh
 BAD end 30bc6dbc9c454b9a806e1f44de43fb22984d394e probe exit 1
+GOOD candidate f1cb81f9e50613b172ed1f3b4072be8f40c36945 probe exit 0
+== stage 1: first-parent f1cb81f9e50613b172ed1f3b4072be8f40c36945..30bc6dbc9c454b9a806e1f44de43fb22984d394e
+Bisecting: 389 revisions left to test after this (roughly 9 steps)
+[905e1dcca66d24df815469e26921c755f2fe2069] HOTFIX 58 (built)

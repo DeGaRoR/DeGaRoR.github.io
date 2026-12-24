@@ -1,1 +1,2 @@
 30bc6dbc9 exit 1 | 2026-12-23 hp-test-3b + lab + rufus + freight + pod + sweepguard + twinBush (built): index.html, dev.html, sw.js, versio
+f1cb81f9e exit 0 | 2026-11-15 train L40d: merge origin/claude/ready/real-canon
