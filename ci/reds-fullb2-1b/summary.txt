@@ -25,13 +25,13 @@ CLIP PASS
 WEIGHT PASS
 MATLIB PASS
 ENGDRAWN PASS
-GE (not run yet)
-AUDIO (not run yet)
-DMGHULL (not run yet)
-PILOTACT (not run yet)
-WIPLINE (not run yet)
-FLEX (not run yet)
-DMGINST (not run yet)
+GE PASS
+AUDIO PASS
+DMGHULL PASS
+PILOTACT PASS
+WIPLINE PASS
+FLEX PASS [3 shards: PASS,PASS,PASS]
+DMGINST PASS
 LINEUP (not run yet)
 DMGSCAR (not run yet)
 RADIALDIV (not run yet)
@@ -60,7 +60,7 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 24 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 / not run yet 30 of 60
+totals: PASS 31 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 / not run yet 23 of 60
 
 == every FAIL / NO VERDICT row, word for word:
 --- MEDIA: FAIL
