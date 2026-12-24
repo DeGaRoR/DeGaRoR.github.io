@@ -1,0 +1,6 @@
+ref: rtback-1
+sha: 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+cmd: node flyDiy/tools/build.js; cd flyDiy && node tools/_roundtrip_check.js --json rt.json
+start: 2026-12-24T22:40:45Z
+end: 2026-12-24T23:01:52Z
+node: v22.24.0
