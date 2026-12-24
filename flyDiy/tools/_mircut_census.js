@@ -11,6 +11,7 @@ module.exports = async (W, P, FP) => {
   const WT = W.WATER, M = WT.mirror;
   let R = null, SC = null, rec = null, tR = 0, nR = 0;
   const top = o => { let p = o, t = null; while (p && p.parent) { t = p; p = p.parent; } return t && t !== o ? (t.name || t.type) : '(top)'; };
+  const lab = o => { const m = Array.isArray(o.material) ? o.material[0] : o.material, g = o.geometry; return '{' + (m ? (m.type + ':' + (m.name || '') + (m.userData && Object.keys(m.userData).length ? ':ud=' + Object.keys(m.userData).slice(0, 3).join(',') : '')) : '-') + ' g=' + (g ? (g.name || Object.keys(g.attributes).filter(k => !/^(position|normal|uv)$/.test(k)).slice(0, 4).join(',')) : '-') + (Object.keys(o.userData).length ? ' ud=' + Object.keys(o.userData).slice(0, 4).join(',') : '') + (o.renderOrder ? ' ro=' + o.renderOrder : '') + '}'; };
   const stem = o => String(o.name || o.type).replace(/[:#].*$/, '').replace(/[-_ ]?\d+$/, '').slice(0, 40) || o.type;
   const orig = WT.mirrorRender;
   WT.mirrorRender = function (THREE, renderer, scene) {
@@ -21,7 +22,7 @@ module.exports = async (W, P, FP) => {
         if (rec && M.capturing) {
           const idx = geometry.index, n = group ? group.count : Math.min(geometry.drawRange.count, idx ? idx.count : (geometry.attributes.position ? geometry.attributes.position.count : 0));
           const inst = object.isInstancedMesh ? object.count : (geometry.isInstancedBufferGeometry ? geometry.instanceCount : 1);
-          const k = top(object) + ' / ' + stem(object), r = rec[k] || (rec[k] = { d: 0, t: 0, i: 0, inst: 0, ex: object.name || object.type });
+          const tp = top(object), k = tp + ' / ' + stem(object) + (tp === '(top)' && !object.name ? ' ' + lab(object) : ''), r = rec[k] || (rec[k] = { d: 0, t: 0, i: 0, inst: 0, ex: object.name || object.type });
           r.d++; r.t += (object.isMesh ? n / 3 : n) * inst; r.i += inst; if (inst > 1) r.inst++;
         }
         return rbd.apply(this, arguments);
@@ -53,7 +54,7 @@ module.exports = async (W, P, FP) => {
   for (let rep = 0; rep < 3; rep++) for (const px of [1.5, 3, 6, 10, 20]) { M.smallPx = px; await frame(); const g = []; for (let i = 0; i < 4; i++) g.push(await frame()); const z = sizes[px] || (sizes[px] = { d: [], t: [], ms: [], small: [] }); g.forEach(f => { const s = sum(f); z.d.push(s.d); z.t.push(s.t); z.ms.push(f.ms); z.small.push(f.culled[3]); }); }
   M.smallPx = s0;
   const bySize = Object.fromEntries(Object.entries(sizes).map(([px, z]) => [px, { d: med(z.d), t: Math.round(med(z.t)), ms: +med(z.ms).toFixed(2), small: med(z.small) }]));
-  const res = { craft: FP && FP.craft, tot, tops: Object.entries(tops).sort((a, b) => b[1].d - a[1].d), classes: classes.slice(0, 60), nClasses: classes.length, bySize };
+  const res = { craft: FP && FP.craft, tot, tops: Object.entries(tops).sort((a, b) => b[1].d - a[1].d), classes: classes.slice(0, 90), nClasses: classes.length, bySize };
   say(JSON.stringify({ tot, bySize, tops: res.tops.slice(0, 12) }));
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
   process.exit(0);
