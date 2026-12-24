@@ -18,7 +18,21 @@ line 01 (rc 0): CUTFOLD REFLOCK HISTORY SCENES LOADS LIFE TUTORLOCK PERFBENCH RE
   PROPFIT            PASS: GATE PROPFIT: PASS
   REALREFS           PASS: GATE REALREFS: PASS
   ELEC               PASS: GATE ELEC: PASS
-line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTRO
+line 02 (rc 0): EDBUGS BUGPILL SKINMAT TIPROW FARSLOTS FIT DRYHULL DRAFTING SPITFIX IDLEPROP NAMES WORLD INTROSTATE EVENWAIT
+  EDBUGS             PASS: GATE EDBUGS: PASS
+  BUGPILL            PASS: GATE BUGPILL: PASS
+  SKINMAT            PASS: GATE SKINMAT: PASS
+  TIPROW             PASS: GATE TIPROW: PASS
+  FARSLOTS           PASS: GATE FARSLOTS: PASS
+  FIT                PASS: GATE FIT: PASS
+  DRYHULL            PASS: GATE DRYHULL: PASS
+  DRAFTING           PASS: GATE DRAFTING: PASS
+  SPITFIX            PASS: GATE SPITFIX: PASS
+  IDLEPROP           PASS: GATE IDLEPROP: PASS
+  NAMES              PASS: GATE NAMES: PASS
+  WORLD              PASS: GATE WORLD: PASS
+  INTROSTATE         PASS: GATE INTROSTATE: PASS
+  EVENWAIT           PASS: GATE EVENWAIT: PASS
 line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SA
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PI
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
@@ -42,4 +56,4 @@ line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 14 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 28 / FAIL 0 / NO VERDICT 0
