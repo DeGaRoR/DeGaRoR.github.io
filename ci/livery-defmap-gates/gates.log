@@ -403,3 +403,11 @@
 [run_gates] 68/510 jobs done · running WS109/3 475 s, ACCEPT 345 s
 [run_gates] 69/510 jobs done · running ACCEPT 375 s, CANDIDATES 4 s
 [run_gates] 69/510 jobs done · running ACCEPT 406 s, CANDIDATES 34 s
+[run_gates] 70/510 jobs done · running CANDIDATES 64 s, FREIGHT 25 s
+[run_gates] 71/510 jobs done · running FREIGHT 55 s, FLEX/0 27 s
+[run_gates] 71/510 jobs done · running FREIGHT 85 s, FLEX/0 57 s
+[run_gates] 72/510 jobs done · running FLEX/0 87 s, FLEX/1 12 s
+[run_gates] 72/510 jobs done · running FLEX/0 117 s, FLEX/1 42 s
+[run_gates] 72/510 jobs done · running FLEX/0 147 s, FLEX/1 72 s
+[run_gates] 72/510 jobs done · running FLEX/0 177 s, FLEX/1 102 s
+[run_gates] 74/510 jobs done · running FLEX/2 12 s, LINEUP 4 s
