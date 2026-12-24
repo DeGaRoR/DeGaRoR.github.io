@@ -7,3 +7,113 @@ G2 exit 0: cd flyDiy && echo "RUN 2 settle2 start $(date -u +%FT%TZ) $(date +%s)
    RUN 2 settle2 exit 1 end 2026-12-24T02:32:19Z 1798079539
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
 files: ./ (10 files, from /workspace/worker6/settle-b-files)
+
+==== GARAGE SUMMARY (settle-b on a1b056900) ====
+LOAD WARNING: stone-core-a (run_gates --jobs=2, a long node battery for World) ran in the same container during both steps, so the millisecond costs carry its load. No OOM kill happened during settle-b (dmesg count unchanged at 3, all earlier).
+RUN 1 cost start 2026-12-24T01:19:04Z 1798075144
+RUN 1 cost exit 0 end 2026-12-24T01:23:17Z 1798075397
+RUN 2 settle2 start 2026-12-24T01:23:26Z 1798075406
+RUN 2 settle2 exit 1 end 2026-12-24T02:32:19Z 1798079539
+exit codes: (1) _settle_cost.js exit 0 (253 s); (2) BAKE_SETTLE=1 run_gates exit 1 (4133 s)
+
+-- cost.txt in full --
+cub	load 1002	bake1 3687	bake2 2109
+pietenpol	load 999	bake1 5189	bake2 2599
+tigermoth	load 1210	bake1 3604	bake2 2203
+stearman	load 927	bake1 2494	bake2 1557
+camel	load 1040	bake1 3605	bake2 2197
+pittsAlike	load 934	bake1 4675	bake2 2602
+sesqui	load 1278	bake1 5438	bake2 2642
+jodel	load 994	bake1 3417	bake2 1601
+c172	load 990	bake1 3960	bake2 2203
+chinook	load 926	bake1 2080	bake2 1214
+caravan	load 1043	bake1 5473	bake2 2820
+rv	load 1079	bake1 3339	bake2 1849
+spitfire	load 938	bake1 4048	bake2 2113
+roadster	load 959	bake1 2796	bake2 1635
+savannah	load 1060	bake1 4516	bake2 2117
+ul1	load 1019	bake1 4352	bake2 1979
+floatplane	load 1025	bake1 4598	bake2 2655
+pusherPod	load 935	bake1 3210	bake2 1763
+motorglider	load 1072	bake1 2885	bake2 1773
+radial	load 1000	bake1 4281	bake2 2248
+etrainer	load 1120	bake1 3957	bake2 2243
+ttail	load 1062	bake1 4253	bake2 2205
+vtail	load 1042	bake1 4145	bake2 2382
+mw5	load 1040	bake1 3742	bake2 1741
+archaeopteryx	load 1134	bake1 3592	bake2 2502
+ls4	load 1037	bake1 2340	bake2 1464
+da62	load 1006	bake1 4371	bake2 3336
+twinBush	load 910	bake1 5291	bake2 3421
+skymaster	load 936	bake1 4379	bake2 2560
+p38	load 989	bake1 4368	bake2 2991
+pushPull	load 1295	bake1 4254	bake2 1998
+trimotor	load 1004	bake1 4921	bake2 2791
+fourEngine	load 988	bake1 5659	bake2 3364
+beaver	load 983	bake1 5408	bake2 2675
+
+-- every SETTLE-COUNT line of settle2.log --
+SETTLE-COUNT bakes 1 extra builds 1 first ms 5137 extra ms 2374
+SETTLE-COUNT bakes 1 extra builds 1 first ms 3684 extra ms 1939
+SETTLE-COUNT bakes 1 extra builds 1 first ms 5895 extra ms 3056
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 1 extra builds 1 first ms 4391 extra ms 3183
+SETTLE-COUNT bakes 1 extra builds 1 first ms 5133 extra ms 3393
+SETTLE-COUNT bakes 1 extra builds 1 first ms 3437 extra ms 1669
+SETTLE-COUNT bakes 11 extra builds 11 first ms 29390 extra ms 18868
+SETTLE-COUNT bakes 6 extra builds 6 first ms 22348 extra ms 14193
+SETTLE-COUNT bakes 3 extra builds 3 first ms 11860 extra ms 8603
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 17 extra builds 19 first ms 43637 extra ms 39806
+SETTLE-COUNT bakes 13 extra builds 14 first ms 26913 extra ms 23555
+SETTLE-COUNT bakes 2 extra builds 2 first ms 6105 extra ms 3657
+SETTLE-COUNT bakes 47 extra builds 48 first ms 94184 extra ms 86192
+SETTLE-COUNT bakes 14 extra builds 15 first ms 25949 extra ms 21582
+SETTLE-COUNT bakes 5 extra builds 5 first ms 31921 extra ms 21522
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 1 extra builds 1 first ms 4117 extra ms 2546
+SETTLE-COUNT bakes 1 extra builds 1 first ms 4863 extra ms 2345
+SETTLE-COUNT bakes 5 extra builds 6 first ms 18958 extra ms 15635
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 6 extra builds 6 first ms 20378 extra ms 18478
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+SETTLE-COUNT bakes 0 extra builds 0 first ms 0 extra ms 0
+
+-- settle2.log GATE lines that are not PASS (gate-own) --
+GATE LINEUP: FAIL (6)
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: FAIL
+GATE DESIGNCHECK: FAIL
+GATE JOINPARITY: 2 FAIL
+(GPSFACE PASS this time; "GATE NACLAG (G2880): ..." is a check note, not a verdict)
+
+-- every FAIL row word for word --
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  FAIL   savannah -> da62: the second card's wing-mounted units were placed again in its own build - placed again [], readers ["cowl","eng"]
+  FAIL   jodel -> twinBush: the second card's wing-mounted units were placed again in its own build - placed again [], readers ["cowl","eng"]
+  FAIL   da62 -> p38: the second card's wing-mounted units were placed again in its own build - placed again [], readers ["cowl","eng"]
+  FAIL   CAUGHT: CAGE_WING_EARLY.publish stood down, the DA62-alike after the Savannah-alike stands on the old wing (the lag reproduced) - NOT CAUGHT: no difference
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
