@@ -1,1 +1,2 @@
 b exit 1
+m exit 1
