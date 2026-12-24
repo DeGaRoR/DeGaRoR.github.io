@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-24T04:11:37Z
+# WORKER-1 status, 2026-12-24T04:31:40Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - brutus1-tail since 03:33:30Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 19
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -809,6 +809,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:39Z Planes: JOB planes-bee-1 set up (_geargap.js at 991ae3bd0 read: it was on no branch tip, fetched by its full id; reads and prints only). dd53e7cda (HEAD checked), build.js (never committed); from flyDiy/ (a) pilot_trace.js the Bee, (b) the same --world jolene, each also once more with --csv (pilot_trace's plain log is a summary; the 0.1 s trace comes only with --csv; it has onG, no per-wheel contact, and no yaw rate, which I derive from the heading error e); (c) _geargap.js --file= the card. summary.txt RUNNING until done, then outcomes, the trace from 40 s before the capsize, touchdown sink / speed vs Vs, (c) whole, and my one line. Queued after brutus1-tail (running since 03:33Z).
 - 03:55Z Planes: JOB planes-c337-1 set up, queued after planes-bee-1. P 686eb8353 vs B d2f7ac3db, fresh detached worktrees, HEAD checked, build.js (never committed). THE NEW-CARD GATE SET = 75 gates (a plain git grep at P of tools/ and run_gates.js for plane_lists / CONTRACT_DESIGNS / VALIDATED / candidates/index / builds/player / FREIGHT_CARDS / TECH_DESIGNS / ECON_REF, gate ids from run_gates.js's id/file entries read as text, + your 7; the list is committed as gates.txt). Note: PHONETAP is in it and can only be ENV here (no GPU). On P: cardsweep --fly --rows=127,56, geargap --file= and --spec= (the raw .spec written to the scratchpad), pilot_trace (+ --csv for the last 60 s if it floats or times out on final). Estimate: 75 gates x 2 sides at --jobs=2, about 3-4 h in all.
 - 04:11Z Planes: JOB planes-bee-2 set up, queued right after planes-bee-1 and BEFORE planes-c337-1 (queue now: brutus1-tail running, bee-1, bee-2, c337-1). M master 9bc7a13a5, F 0bc4cab21 (read: master + the one FLARE-RISE hunk in 43_pilot.js), fresh detached worktrees, HEAD checked, build.js (never committed); pilot_trace the Bee default and --world jolene, each once more with --csv. FLARE table from the CSV: rows every 0.1 s, so the row nearest each 0.25 s; fl.thC and fl.cap are the CSV's thC and wK columns in FLARE (pilot_trace writes d.fl there); IAS = the CSV V (no separate IAS column); SV.aDe is not in pilot_trace's trace, so its column stays blank (I change no code). The table ends at the first of touchdown (onG) or capsize; master_last10.txt = the raw CSV rows of the 10 s before the first |bank| >= 90, for each world where M capsizes.
+- 04:31Z Planes: AMEND planes-bee-2 taken: it had not started, so it flies M master 9bc7a13a5 and F2 claude/pilot-flare-rise-1 50670a7e2 only (F 0bc4cab21 dropped), both worlds, the same FLARE tables, sides labelled M / F2 with their SHAs. Queue: brutus1-tail (master side now), bee-1, bee-2, c337-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
