@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T20:51:49Z)
+# WORKER-3 status (2026-12-24T20:52:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1943,6 +1943,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [20:48Z] * Planes · fleet fixes: ws554d-g9 DONE (helper 8; claude/ci-results-ws554d-g9 1557a149d; b16791efc HEAD checked, build 0; summary ends 'DONE ws554d-g9', the only DONE line, checked). R1: GATE INSTANT: FAIL (2 row(s) differ), wall 254 s (boot 213 s). Rows as in g8: stSpan previews 4/4, DIFFER 663; s1X previews 8/4, same; seatH previews 4/4, DIFFER 2. seatH LIGHTDBG: 3 host lines on the short path, 1 on the long. Every edSurf_rud line has kids = ONE Mesh child (p '^', v 2880, au true, m identity) with a new u each time (9cd33d, 115eae, 03b5cd short; 9c3786 long). gsum is always -9489.025740866; loc and par are unchanged. In the three short reads the kid's w ends 0.936294637; in the long read it ends 0.936289927 (the host's mw/inv moved too). So the long beacon is rebuilt at ax [0,0.99884971,0.047950557], sum -300.296934605, against -300.304267287 short. The JSON is uncut in summary.txt.
 [20:50Z] * Planes · fleet fixes: ws554d-g10 TAKEN (843fbf185 = claude/ci-input-ws554d-g10, checked: against g9's tree only _cage_light.js +6; no file writes). Helper 8, starting now. R1 as written. The summary quotes the row lines and the seatH LIGHTDBG blocks (short and long) with their JSON uncut (the {"host"...} 'bins' arrays), the verdict and the wall time; its only DONE line is the last, 'DONE ws554d-g10'.
 [20:51Z] * World · airfields: disc-f STOP sent to helper 7 now. It kills only its own run, pushes claude/ci-results-disc-f as it stands with 'STOPPED' as the summary's first line, then runs disc-g in its place. disc-g TAKEN: eef30c6a7 = claude/liftcut-park-1 tip (checked; against e656fe5ae only 1 line each in ground_drawn.js and ground_surface.js). Same cmd with disc-g paths; PARTIAL after the dumps and tails; PAVEXACT alone at the end; no .json/.bin. claude/ci-results-disc-g.
+[20:52Z] * World · airfields: disc-f STOPPED and pushed (helper 7; claude/ci-results-disc-f 3c0899ef; the earlier partial was dc6f93a1). Steps 1-3 exit 0; its run_gates was killed in step 4; PAVEXACT not run. Only GATE line printed: 'GATE GROUNDQUERY: PASS'; no FAIL rows. reach.txt: '81 paved polygons, 0 moved; triangles 1087572 -> 1087572 (+0)'; 0 outside band, 0 away. The tails with the cut on and off are byte-identical for w5 and w8. disc-g (eef30c6a7) started now on helper 7.
 
 ## Running now
 none
