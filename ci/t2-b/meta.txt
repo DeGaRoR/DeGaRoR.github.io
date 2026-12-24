@@ -3,3 +3,7 @@ ref 2b9035f356335f514c8f78b77257e4c10ce0bebb (claude/garage-retire-t2; base clau
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T11:44:05Z
 NOTE: The FRAMECOST file run raw (not via run_gates). It counts GL calls on a fake GL with a virtual clock (its own header), so it is not a wall-clock timing run. Side switch: git checkout -f to the base, then build.
+S1-fetch: 2026-12-24T11:44:09Z -> 2026-12-24T11:44:23Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 2b9035f356335f514c8f78b77257e4c10ce0bebb && (git worktree remove --force /workspace/wt-t2-b 2>/dev/null; git worktree add -q --detach /workspace/wt-t2-b 2b9035f356335f514c8f78b77257e4c10ce0bebb)
+S2-head: 2026-12-24T11:44:23Z -> 2026-12-24T11:44:23Z exit 0: test "$(git rev-parse HEAD)" = "2b9035f356335f514c8f78b77257e4c10ce0bebb" && echo "HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb, checked
+S3-build: 2026-12-24T11:44:23Z -> 2026-12-24T11:44:26Z exit 0: node flyDiy/tools/build.js
