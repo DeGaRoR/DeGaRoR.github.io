@@ -277,54 +277,54 @@ POSEBACK PASS
 APHONEST PASS
 WS087 PASS
 WS109 PASS [4 shards: PASS,PASS,PASS,PASS]
-GEAR (not run yet)
-BRAKEDRAW (not run yet)
-RETRACT (not run yet)
-HOUSE (not run yet)
-LODS (not run yet)
-VILLAGE (not run yet)
-BAY (not run yet)
-BEACON (not run yet)
-PARTS (not run yet)
-ENGUNITS (not run yet)
-SHOULDER (not run yet)
-DESIGN (not run yet)
-SPITFIX (not run yet)
-NEWPLANE (not run yet)
-FLEET (not run yet)
-STARTCHOOSER (not run yet)
-VIEW (not run yet)
-STRUT (not run yet)
-STRUTOPT (not run yet)
-WIRES (not run yet)
-PROPFIT (not run yet)
-IDLEPROP (not run yet)
-DRAGROWS (not run yet)
-REF (not run yet)
-BLUEPRINT (not run yet)
-REFBLOCK (not run yet)
-SITE (not run yet)
-HONESTY (not run yet)
-BLDLIGHT (not run yet)
-PARKING (not run yet)
-FENCES (not run yet)
-ROCKS (not run yet)
-WATERRAMP (not run yet)
-PIERS (not run yet)
-SCENERYED (not run yet)
-PATCHFAR (not run yet)
-GROUNDBOX (not run yet)
-PREMRASTER (not run yet)
-PREMCOOK (not run yet)
-COOKRETRY (not run yet)
-TARR (not run yet)
-BC7 (not run yet)
-TOWNKIT (not run yet)
-KITHOST (not run yet)
-CITYHOST (not run yet)
-METKIT (not run yet)
-CITYCOOK (not run yet)
-PARKED (not run yet)
+GEAR PASS
+BRAKEDRAW PASS
+RETRACT PASS
+HOUSE PASS
+LODS PASS
+VILLAGE PASS
+BAY PASS
+BEACON PASS
+PARTS PASS
+ENGUNITS PASS
+SHOULDER PASS
+DESIGN PASS
+SPITFIX PASS
+NEWPLANE PASS
+FLEET PASS
+STARTCHOOSER PASS
+VIEW PASS
+STRUT PASS
+STRUTOPT PASS
+WIRES PASS
+PROPFIT PASS
+IDLEPROP PASS
+DRAGROWS PASS
+REF PASS
+BLUEPRINT PASS
+REFBLOCK PASS
+SITE PASS
+HONESTY PASS
+BLDLIGHT PASS
+PARKING PASS
+FENCES PASS
+ROCKS PASS
+WATERRAMP PASS
+PIERS PASS
+SCENERYED FAIL | (no FAIL-shaped row; see G15.log)
+PATCHFAR PASS
+GROUNDBOX PASS
+PREMRASTER FAIL | FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+PREMCOOK FAIL | FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+COOKRETRY PASS
+TARR PASS
+BC7 PASS
+TOWNKIT PASS
+KITHOST PASS
+CITYHOST PASS
+METKIT PASS
+CITYCOOK PASS
+PARKED PASS
 FLOWNBAKE (not run yet)
 OBSTACLE (not run yet)
 HITBOX (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 243 / FAIL 30 / NO VERDICT 3 / SKIPPED 38 / not run yet 142 of 456
+totals: PASS 288 / FAIL 33 / NO VERDICT 3 / SKIPPED 38 / not run yet 94 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -679,3 +679,18 @@ totals: PASS 243 / FAIL 30 / NO VERDICT 3 / SKIPPED 38 / not run yet 142 of 456
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+--- SCENERYED: FAIL
+   GATE SCENERYED: FAIL (1)
+    (no FAIL-shaped row; the last lines:)
+           16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+           20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 99 ms, with the town 2720 ms; load 124, select 7, roadDrag 100, areaDrag 98, siteDrag 95, objectDrag 0, traffic 92, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+           22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (4.8 s)
+        ! 20b ...and with Metlakatla put back under 2500 ms (2720 ms, 442 plots; 3.95 s before G3081 on the flight world)
+      GATE SCENERYED: FAIL (1)
+      (exit code 1)
+--- PREMRASTER: FAIL
+   GATE PREMRASTER: FAIL
+    FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+--- PREMCOOK: FAIL
+   GATE PREMCOOK: FAIL
+      FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
