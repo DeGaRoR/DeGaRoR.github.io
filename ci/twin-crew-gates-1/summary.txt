@@ -1,0 +1,83 @@
+DONE twin-crew-gates-1: BRANCH 11 PASS / 1 FAIL (FRAMECOST) / 0 NO VERDICT; BASE the same; FRAMECOST is BASE TOO with identical FAIL rows
+sha: 10ef3b1b992e61447b81f87ab08a2f2d1d607b93 (branch, claude/twinotter-crew-cand), HEAD 10ef3b1b992e61447b81f87ab08a2f2d1d607b93 checked
+base: 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18, HEAD 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18 checked (checkout -f in the same worktree)
+Run alone in the container. BRANCH: run_gates as written (it built first). BASE: checkout -f in the same worktree, HEAD checked, tools/build.js, then the same run_gates line. No page died (no exit code null), so no re-run.
+
+== GATE lines, BRANCH
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE PHONEFX: PASS
+  GATE PHONEBENCH: PASS
+  GATE BOOT: PASS
+  GATE CHARS: PASS
+  GATE FRAMECOST: FAIL (9)
+  GATE KTX2: PASS
+  GATE JOIN: PASS
+  GATE JOINPARITY: PASS
+  GATE CREWLOAD: PASS
+  GATE CREWSEATS: PASS
+  GATE ENERGY: PASS
+== GATE lines, BASE
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE PHONEFX: PASS
+  GATE PHONEBENCH: PASS
+  GATE BOOT: PASS
+  GATE CHARS: PASS
+  GATE FRAMECOST: FAIL (9)
+  GATE KTX2: PASS
+  GATE JOIN: PASS
+  GATE JOINPARITY: PASS
+  GATE CREWLOAD: PASS
+  GATE CREWSEATS: PASS
+  GATE ENERGY: PASS
+
+== run_gates summary table, BRANCH (word for word)
+──────── summary ────────
+UISMOKE-PHONEFLY PASS    65.7 s
+PHONEFX   PASS   115.5 s
+PHONEBENCH PASS     2.2 s
+BOOT      PASS     0.1 s
+CHARS     PASS     0.5 s
+FRAMECOST FAIL   364.3 s
+KTX2      PASS   105.7 s
+JOIN      PASS   433.1 s
+JOINPARITY PASS   269.1 s
+CREWLOAD  PASS    32.9 s
+CREWSEATS PASS    66.8 s
+ENERGY    PASS    36.4 s
+total           1492.3 s
+wall            1054.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+== run_gates summary table, BASE (word for word)
+──────── summary ────────
+UISMOKE-PHONEFLY PASS    94.2 s
+PHONEFX   PASS   157.2 s
+PHONEBENCH PASS     2.1 s
+BOOT      PASS     0.1 s
+CHARS     PASS     0.7 s
+FRAMECOST FAIL   417.0 s
+KTX2      PASS   112.8 s
+JOIN      PASS   489.6 s
+JOINPARITY PASS   264.1 s
+CREWLOAD  PASS    33.2 s
+CREWSEATS PASS    71.8 s
+ENERGY    PASS    37.1 s
+total           1679.9 s
+wall            1048.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+== Red on BRANCH
+FRAMECOST: BASE TOO (GATE FRAMECOST: FAIL (9) on both; all 9 FAIL rows identical word for word, no branch-only row). The rows:
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+TWINCREWGATES1 DONE
