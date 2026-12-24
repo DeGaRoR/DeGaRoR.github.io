@@ -45,3 +45,6 @@ APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up
     mosquito level: hands 73.03/min
 GATE APSMOOTH: FAIL
 (exit code 1)
+
+== NOTE by WORKER-6 (read from the logs by hand): the verdict is the gate's own 'GATE APSMOOTH: FAIL' line.
+Its 'rufus level' row reads 'NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -'. Those are empty numbers. While this retry ran beside openfus (03:2x-03:30Z), the kernel killed at least one process in this machine for lack of memory, so that row may come from a killed probe. That cannot be proven from here. The other four FAIL rows (cub, jodel, c172 and mosquito level) carry real measurements, so the FAIL stands without the rufus row.
