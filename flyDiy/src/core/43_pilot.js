@@ -4260,6 +4260,11 @@ function makePilot(sim, def, world, opts) {
             if (!G.abk && glideKind === 'glider' && fLDG > 0) {
               const hCl = 2 + Math.max(0, dAim - floatD) / G.E;
               G.flB = G.flB ? h > hCl - 2 : h > hCl + 3;
+              // GLIDER-NOBRAKE 2 (gliders-sl2: the flap never came out - the final from 53 m was never 3 m over the clean glide, the
+              // excess was all in the float: 361 m in on w23's 378 m). ON A FIELD UNDER 700 m THE BRAKELESS GLIDER'S FINAL IS FLOWN ON
+              // THE LANDING FLAP WHOLE, as its pilot sets it for a short field: the steeper glide and the shorter float are what it has
+              if ((G.len || 1e9) < 700) G.flB = true;
+              G.hOver = Math.max(G.hOver ?? -1e9, h - hCl);
               if (G.flB) { flap = fLDG; if (!G.flSaid) { G.flSaid = true; say('glider-flap', 'high on the final with no airbrakes (' + Math.round(h - hCl) + ' m over the glide) - the landing flap as the brake'); } }
             }
             // GLIDER-AIRBRAKE: THE AIRBRAKES FLY THE PATH ON THE FINAL. The height over what a clean glide to the aim asks (2 m
@@ -4289,6 +4294,7 @@ function makePilot(sim, def, world, opts) {
           if (G.abk) { if (G.stage !== 'final') G.ab = clamp(G.ab - 0.6 * dt, 0, 1); sim.ctl.airbrake = G.ab; }
           ap.report.glider = { field: G.name, way: G.way, side: G.side > 0 ? 'left' : 'right', W: Math.round(G.W), E: +G.E.toFixed(1), Em: +G.Em.toFixed(1), stages: G.log };
           if (G.abk) { ap.report.glider.aim = Math.round(G.sAim - G.sThr); ap.report.glider.abMax = +G.abMax.toFixed(2); }
+          else if (glideKind === 'glider') { ap.report.glider.aim = Math.round(G.sAim - G.sThr); ap.report.glider.fLDG = +fLDG.toFixed(2); ap.report.glider.flap = !!G.flB; if (G.hOver != null) ap.report.glider.hOver = Math.round(G.hOver); }   // (GLIDER-NOBRAKE 2: the brakeless glider's aim, its landing flap and how far over the clean glide its final came)
           setStatus('glider circuit at ' + G.name + ': ' + G.stage, [
             cond('height over the aim', Math.round(h), Math.round(need(Math.hypot(G.sAim - sN, cN))), h > 0, 'm'),
             cond('airspeed', V, ias, Math.abs(V - ias) < 2, 'm/s')]);
