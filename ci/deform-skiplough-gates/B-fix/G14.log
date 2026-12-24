@@ -1,0 +1,454 @@
+[run_gates] 0/52 jobs done · running COOL 30 s, CREWSEATS 30 s
+[run_gates] 1/52 jobs done · running COOL 60 s, CREWSYM 3 s
+[run_gates] 2/52 jobs done · running COOL 90 s, WS109/0 8 s
+[run_gates] 3/52 jobs done · running WS109/0 38 s, WS109/1 17 s
+[run_gates] 3/52 jobs done · running WS109/0 68 s, WS109/1 48 s
+[run_gates] 3/52 jobs done · running WS109/0 98 s, WS109/1 78 s
+[run_gates] 3/52 jobs done · running WS109/0 128 s, WS109/1 108 s
+[run_gates] 3/52 jobs done · running WS109/0 158 s, WS109/1 138 s
+[run_gates] 3/52 jobs done · running WS109/0 188 s, WS109/1 168 s
+[run_gates] 3/52 jobs done · running WS109/0 218 s, WS109/1 198 s
+[run_gates] 3/52 jobs done · running WS109/0 248 s, WS109/1 228 s
+[run_gates] 4/52 jobs done · running WS109/1 258 s, WS109/2 17 s
+[run_gates] 4/52 jobs done · running WS109/1 288 s, WS109/2 47 s
+[run_gates] 4/52 jobs done · running WS109/1 318 s, WS109/2 77 s
+[run_gates] 4/52 jobs done · running WS109/1 348 s, WS109/2 107 s
+[run_gates] 4/52 jobs done · running WS109/1 378 s, WS109/2 137 s
+[run_gates] 4/52 jobs done · running WS109/1 408 s, WS109/2 167 s
+[run_gates] 4/52 jobs done · running WS109/1 438 s, WS109/2 197 s
+[run_gates] 4/52 jobs done · running WS109/1 468 s, WS109/2 227 s
+[run_gates] 4/52 jobs done · running WS109/1 498 s, WS109/2 257 s
+[run_gates] 4/52 jobs done · running WS109/1 528 s, WS109/2 287 s
+[run_gates] 4/52 jobs done · running WS109/1 558 s, WS109/2 317 s
+[run_gates] 4/52 jobs done · running WS109/1 588 s, WS109/2 347 s
+[run_gates] 4/52 jobs done · running WS109/1 618 s, WS109/2 377 s
+[run_gates] 4/52 jobs done · running WS109/1 648 s, WS109/2 407 s
+[run_gates] 4/52 jobs done · running WS109/1 678 s, WS109/2 437 s
+[run_gates] 4/52 jobs done · running WS109/1 708 s, WS109/2 467 s
+[run_gates] 5/52 jobs done · running WS109/2 498 s, WS109/3 29 s
+[run_gates] 5/52 jobs done · running WS109/2 528 s, WS109/3 59 s
+[run_gates] 6/52 jobs done · running WS109/3 89 s, PROPCLEAR 0 s
+[run_gates] 6/52 jobs done · running WS109/3 119 s, PROPCLEAR 30 s
+[run_gates] 6/52 jobs done · running WS109/3 149 s, PROPCLEAR 60 s
+[run_gates] 6/52 jobs done · running WS109/3 179 s, PROPCLEAR 90 s
+[run_gates] 6/52 jobs done · running WS109/3 209 s, PROPCLEAR 120 s
+[run_gates] 6/52 jobs done · running WS109/3 239 s, PROPCLEAR 151 s
+[run_gates] 6/52 jobs done · running WS109/3 269 s, PROPCLEAR 181 s
+[run_gates] 6/52 jobs done · running WS109/3 299 s, PROPCLEAR 211 s
+[run_gates] 6/52 jobs done · running WS109/3 329 s, PROPCLEAR 241 s
+[run_gates] 6/52 jobs done · running WS109/3 359 s, PROPCLEAR 271 s
+[run_gates] 7/52 jobs done · running PROPCLEAR 301 s, SHEDSHADOW 16 s
+[run_gates] 7/52 jobs done · running PROPCLEAR 331 s, SHEDSHADOW 46 s
+[run_gates] 7/52 jobs done · running PROPCLEAR 361 s, SHEDSHADOW 76 s
+[run_gates] 7/52 jobs done · running PROPCLEAR 391 s, SHEDSHADOW 106 s
+[run_gates] 7/52 jobs done · running PROPCLEAR 421 s, SHEDSHADOW 136 s
+[run_gates] 8/52 jobs done · running SHEDSHADOW 166 s, ROOMMERGE 11 s
+[run_gates] 8/52 jobs done · running SHEDSHADOW 196 s, ROOMMERGE 41 s
+[run_gates] 9/52 jobs done · running ROOMMERGE 71 s, DESIGNCHECK 21 s
+[run_gates] 9/52 jobs done · running ROOMMERGE 101 s, DESIGNCHECK 51 s
+[run_gates] 9/52 jobs done · running ROOMMERGE 131 s, DESIGNCHECK 81 s
+[run_gates] 9/52 jobs done · running ROOMMERGE 161 s, DESIGNCHECK 111 s
+[run_gates] 9/52 jobs done · running ROOMMERGE 191 s, DESIGNCHECK 141 s
+[run_gates] 11/52 jobs done · running PANELGEAR 15 s, BENCH 15 s
+=== PANELGEAR ===
+2000 dashes: 1788 placed, 212 with no place; 0 differ; the search 35166 ms plain, 4602 ms now
+GATE PANELGEAR: PASS
+=== SHEDSHADOW ===
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [803 vs 4131 draws (19 %)]
+GATE SHEDSHADOW: PASS
+=== ROOMMERGE ===
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+[run_gates] 13/52 jobs done · running SPECFIX 7 s, SIMWORKER 5 s
+[run_gates] 13/52 jobs done · running SPECFIX 37 s, SIMWORKER 35 s
+[run_gates] 13/52 jobs done · running SPECFIX 67 s, SIMWORKER 65 s
+[run_gates] 14/52 jobs done · running SPECFIX 97 s, BUGBATCH 13 s
+[run_gates] 14/52 jobs done · running SPECFIX 127 s, BUGBATCH 43 s
+[run_gates] 17/52 jobs done · running JOINPARITY 18 s, AIDS 2 s
+[run_gates] 17/52 jobs done · running JOINPARITY 48 s, AIDS 32 s
+[run_gates] 17/52 jobs done · running JOINPARITY 78 s, AIDS 62 s
+=== HANGARVIEW ===
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+[run_gates] 19/52 jobs done · running JOINPARITY 108 s, INTERIORCUT 27 s
+[run_gates] 22/52 jobs done · running JOINPARITY 138 s, GEOPARITY 10 s
+[run_gates] 22/52 jobs done · running JOINPARITY 168 s, GEOPARITY 40 s
+=== GARAGEVIEW ===
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+[run_gates] 25/52 jobs done · running WINGROWS 20 s, DRAFTING 13 s
+[run_gates] 27/52 jobs done · running HINGE 27 s, CLIP 20 s
+[run_gates] 31/52 jobs done · running HINGE 57 s, KNIFE 6 s
+=== HINGE ===
+DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  6 wings, every control surface hung and clear
+GATE HINGE: PASS
+=== CLIP ===
+  wall 31746 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== WINGSPLIT ===
+13 wings frozen, 8 groups each, 30914 skin vertices
+GATE WINGSPLIT: PASS
+=== CAGEFIT ===
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== FRAMES ===
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+=== KNIFE ===
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== INTERIORCUT ===
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== BUGBATCH ===
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== DRAFTING ===
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+[run_gates] 36/52 jobs done · running ENGMESH 23 s, JOIN 8 s
+[run_gates] 40/52 jobs done · running JOIN 38 s, FLOATKIT 11 s
+[run_gates] 46/52 jobs done · running JOIN 68 s
+[run_gates] 46/52 jobs done · running JOIN 98 s
+[run_gates] 46/52 jobs done · running JOIN 128 s
+[run_gates] 46/52 jobs done · running JOIN 158 s
+[run_gates] 47/52 jobs done · running APHONEST 8 s
+[run_gates] 47/52 jobs done · running APHONEST 38 s
+[run_gates] 47/52 jobs done · running APHONEST 68 s
+[run_gates] 47/52 jobs done · running APHONEST 98 s
+[run_gates] 47/52 jobs done · running APHONEST 128 s
+[run_gates] 47/52 jobs done · running APHONEST 158 s
+[run_gates] 47/52 jobs done · running APHONEST 188 s
+[run_gates] 47/52 jobs done · running APHONEST 218 s
+[run_gates] 47/52 jobs done · running APHONEST 248 s
+[run_gates] 47/52 jobs done · running APHONEST 278 s
+[run_gates] 47/52 jobs done · running APHONEST 308 s
+[run_gates] 48/52 jobs done · running WS087 22 s
+[run_gates] 48/52 jobs done · running WS087 52 s
+[run_gates] 48/52 jobs done · running WS087 82 s
+[run_gates] 48/52 jobs done · running WS087 112 s
+[run_gates] 48/52 jobs done · running WS087 142 s
+[run_gates] 48/52 jobs done · running WS087 172 s
+[run_gates] 48/52 jobs done · running WS087 202 s
+[run_gates] 48/52 jobs done · running WS087 232 s
+[run_gates] 48/52 jobs done · running WS087 262 s
+[run_gates] 48/52 jobs done · running WS087 292 s
+[run_gates] 49/52 jobs done · running NACLAG 6 s
+[run_gates] 49/52 jobs done · running NACLAG 36 s
+[run_gates] 49/52 jobs done · running NACLAG 66 s
+[run_gates] 50/52 jobs done · running POSEBACK 15 s
+[run_gates] 50/52 jobs done · running POSEBACK 45 s
+[run_gates] 51/52 jobs done · running QSPARITY 9 s
+=== QSPARITY ===
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== QSCUT ===
+  ok   the section line: 4550 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+=== WORKBENCH ===
+20 workbench row(s), 6 skill(s)
+GATE WORKBENCH: PASS
+=== COMMITHYGIENE ===
+note: 4 commit(s) since origin/master (merge-base 9bc7a13a5)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== QUADWIN ===
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+=== FIN ===
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== NACLAG ===
+
+all checks pass (81 s)
+GATE NACLAG: PASS
+=== ENGMESH ===
+LOD far                   5442    5608    9938    104     13   0.14   0.93
+
+GATE ENGMESH: PASS
+=== JOIN ===
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+=== GEOPARITY ===
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== WINGROWS ===
+
+WINGROWS: 30/30 ok
+GATE WINGROWS: PASS
+=== TIPROW ===
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.195 pitch.Vh=0.455 pitch.short=0.44 ctl.elevator=0.164 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.142 roll.clb=-0.061 roll.spiral=36.85 yaw.dutch=0.182 roll.mode=0.1 ctl.aileron=0.242 ctl.rudder=22.31
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.128 pitch.Vh=0.405 pitch.short=0.58 ctl.elevator=0.182 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.52(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.88
+           mosquito_3: PASS pitch.sm=0.26 pitch.Vh=0.593 pitch.short=0.57 ctl.elevator=0.293 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.13 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.33
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.08 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.13 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 618 rad/s)
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 38.2 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== PROPCLEAR ===
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== SPECFIX ===
+  (tail guard: 45.7 s)
+
+GATE SPECFIX: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 941.445/941.445 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21968, y -0.45508 / page -0.45508 (within 5 mm)
+PASS twin floatplane  node = page: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 941.445/941.445 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+PASS no tool flies a validated build raw (111 declared doors)
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 575.519/575.519 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+== 7. the page's CG handshake whatever the worker's timing (WS-552) ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 3 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: 2 FAIL
+(exit code 1)
+=== CREWSEATS ===
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (57 s)
+GATE CREWSEATS: PASS
+=== CREWSYM ===
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== ENGINE ===
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGID ===
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== BENCHREPORT ===
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== CGBAND ===
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+=== AIDS ===
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== SIMWORKER ===
+
+52 checks, 0 failed, 81.8 s
+GATE SIMWORKER: PASS
+=== POSEBACK ===
+  ok   the inline pair: drawn at 0.8, then asked 0.3 on the same pair -> 0.8 (held 1); a new pair at 0.3 -> 1.3
+  (64.9 s, 35 runs on 3 threads)
+GATE POSEBACK: PASS
+=== APHONEST ===
+  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+  (316 s, 7336 MB)
+GATE APHONEST: PASS
+=== WS087 ===
+  ok   3 the restarted flight proceeds: the aeroplane leaves its stand (5 m)  (5 m, TAXI)
+  ok     no page error
+GATE WS087: PASS
+=== WS109 ===
+--- shard 0/4 (260.7 s) ---
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+--- shard 1/4 (709.0 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (557.2 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (373.6 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+
+──────── summary ────────
+PANELGEAR PASS    39.9 s
+SHEDSHADOW PASS   205.1 s
+ROOMMERGE PASS   206.6 s
+HANGARVIEW PASS     0.1 s
+GARAGEVIEW PASS     7.7 s
+HINGE     PASS    60.8 s
+CLIP      PASS    33.1 s
+WINGSPLIT PASS     1.2 s
+CAGEFIT   PASS     0.1 s
+FRAMES    PASS     9.9 s
+KNIFE     PASS    13.3 s
+INTERIORCUT PASS    29.8 s
+BUGBATCH  PASS    51.6 s
+DRAFTING  PASS    16.1 s
+QSPARITY  PASS    19.0 s
+QSCUT     PASS    14.8 s
+WORKBENCH PASS     0.0 s
+COMMITHYGIENE PASS     0.8 s
+QUADWIN   PASS     1.4 s
+FIN       PASS    17.2 s
+COWL      PASS     0.4 s
+NACLAG    PASS    81.4 s
+ENGMESH   PASS    39.9 s
+JOIN      PASS   180.3 s
+GEOPARITY PASS    49.1 s
+WINGROWS  PASS    29.5 s
+TIPROW    PASS     3.7 s
+DESIGNCHECK FAIL   156.3 s
+PROPCLEAR PASS   439.7 s
+SPECFIX   PASS   155.9 s
+JOINPARITY FAIL   177.8 s
+CREWSEATS PASS    57.2 s
+CREWSYM   PASS    25.3 s
+ENGINE    PASS     0.7 s
+ENGID     PASS     0.1 s
+ENGINEDIALS PASS     0.3 s
+STARTER   PASS     1.2 s
+FLOATKIT  PASS    34.0 s
+SAVE      PASS     1.1 s
+BENCH     PASS    37.3 s
+BENCHREPORT PASS     0.1 s
+CGBAND    PASS     2.0 s
+AIDS      PASS    64.8 s
+COOL      PASS   102.6 s
+SIMWORKER PASS    82.1 s
+POSEBACK  PASS    65.3 s
+APHONEST  PASS   316.1 s
+WS087     PASS   316.2 s
+WS109     PASS   709.0 s  [4 shards]
+total           3857.9 s
+wall            2982.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
