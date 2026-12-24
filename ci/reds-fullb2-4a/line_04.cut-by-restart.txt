@@ -1,0 +1,10 @@
+[run_gates] 0/4 jobs done · running LIGHTWING 30 s, GPSFACE 30 s
+[run_gates] 0/4 jobs done · running LIGHTWING 60 s, GPSFACE 60 s
+[run_gates] 0/4 jobs done · running LIGHTWING 90 s, GPSFACE 90 s
+[run_gates] 0/4 jobs done · running LIGHTWING 120 s, GPSFACE 120 s
+[run_gates] 0/4 jobs done · running LIGHTWING 150 s, GPSFACE 150 s
+[run_gates] 0/4 jobs done · running LIGHTWING 180 s, GPSFACE 180 s
+[run_gates] 0/4 jobs done · running LIGHTWING 210 s, GPSFACE 210 s
+[run_gates] 1/4 jobs done · running GPSFACE 240 s, BEAMSIMD 7 s
+[run_gates] 1/4 jobs done · running GPSFACE 270 s, BEAMSIMD 37 s
+[run_gates] 1/4 jobs done · running GPSFACE 300 s, BEAMSIMD 67 s
