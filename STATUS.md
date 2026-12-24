@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T22:30:46Z (UTC)
+- updated: 2026-12-24T22:31:02Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-24T22:30:46Z dsk-b-fix: batch 15 starts
+- running: reds-fullb2-1b (* A0 REDS, priority; alone)
+- last progress: 2026-12-24T22:31:02Z reds-fullb2-1b starts; dsk-b-fix paused after batch 14
 
 ## Queue (in order)
 PRIORITY (A0's go, 22:1xZ): reds-fullb2-1b (* A0 REDS; 3d854a84c, the 14 lines of fullb2/reds-fullb2-1b.txt, ~2.5 h; out claude/ci-results-reds-fullb2-1b) starts as soon as dsk-b-fix finishes batch 14 (it is PAUSED there, then resumes from batch 15). Alone in this container. A0: 'your other jobs wait till morning', so the deform jobs resume at 06:00Z unless A0 says otherwise.
