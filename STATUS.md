@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T14:05:38Z (UTC)
+- updated: 2026-12-24T14:17:51Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (perf-garage-3 here; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -37,7 +37,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- disc-d (from * World · airfields; 1fcd5a890 built; _liftcut_pts.js x3 off/on; a node probe): HERE since 14:05Z, beside perf-garage-3's INSTANT retry. out: claude/ci-results-disc-d
+- disc-e (from * World · airfields; 644b09348 built; _liftcut_delta dump/cmp, terrain_match gamer, 8 gates; PREMISES SKIPPED-TIMING - its 9c is an 8 s wall-clock check): HERE since 14:17Z. out: claude/ci-results-disc-e
 - perf-garage-3 [card: 10 PASS; PROGRAMS FAIL (1), FRAMECOST FAIL (17), ROUNDTRIP FAIL (6); INSTANT NO VERDICT (OOM-killed, exit code null after the cub) -> retry alone since 14:03Z; then base ca43f895e6: PROGRAMS, FRAMECOST, ROUNDTRIP (+INSTANT if red)] (from * A0 Assist for * Garage · phone UI; card 708bc9aee8 built): LANDING, goes first. Part A DECLINED (plane_shot.js = headless Chrome). Part B: 14 node gates; GARAGEBUGS-PAGE, GARAGETAPS, PHONETAP SKIPPED-BROWSER; base ca43f895e6 for card reds. HERE since 12:40Z. out: claude/ci-results-perf-garage-3
 - deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F PAUSED after batch 02 for perf-garage-3 (resumes after); started 12:31Z; M STARTED on baron-1 12:41Z -> claude/ci-results-deform-sizedgates2-m. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
@@ -47,6 +47,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- disc-d (from * World · airfields; 1fcd5a890 built; HERE 14:05-14:16Z): DONE, exit 0, pts.txt whole (136 lines, 6 blocks: a41/a28/a22 cut OFF then ON). out: claude/ci-results-disc-d
 - reds-fullbr-4 (from * A0 REDS): CANCELLED by * A0 REDS before it started (both messages arrived together); nothing run. A note is on claude/ci-results-reds-fullbr-4.
 - planes-skisbis-2 (from * Planes; 6 points x 5 builds, each built; HERE 11:34-11:50Z): DONE. cub, jodel, carbon_cub_ss move their def only at b1bf1f6a8 (ws553-dash-a-3; 1 leaf each: spec.systems.layoutV absent -> 2). metal and floats move def+sheet+steps at 6f3555491 (planes-cabin-1-2). 7dd1884f5 = master, b1bf1f6a8 = df5e50ba9 and 6f3555491 = the tip, for all five. out: claude/ci-results-planes-skisbis-2
 - planes-skisbis-1 (from * Planes; brutus tip ca43f895e built; HERE 10:56-11:35Z): DONE.
