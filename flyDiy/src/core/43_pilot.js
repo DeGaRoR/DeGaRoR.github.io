@@ -799,7 +799,10 @@ function makePilot(sim, def, world, opts) {
         if (!(G > 0.03)) G = 0;
       }
       const sc = to.x != null && typeof world.surface === 'function' ? world.surface(to.x, to.z) : -1;
-      const onSki = !!(def && def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl)
+      // (ALTI-UPRUN 5: a PLAIN ski - no tyre under it, no brake at all - slides on its sole too; a wheel-through ski's tyre
+      //  still brakes, so it keeps the braked stop)
+      const skK = def && def.parts && def.parts.ski ? def.parts.ski.kind : null;
+      const onSki = (skK === 'plain' || (skK === 'retract' && !!sim.ctl && 'ski' in sim.ctl))
         && typeof GROUND_SOFT !== 'undefined' && !!GROUND_SOFT[sc] && !!GROUND_SOFT[sc].skis;
       const muSki = onSki && typeof GROUND_SKI_MU !== 'undefined' && GROUND_SKI_MU[sc] ? GROUND_SKI_MU[sc][0] : null;
       const aStop = muSki != null ? 9.81 * muSki : (roll > 0 ? Vtd * Vtd / (2 * roll) : 0);
