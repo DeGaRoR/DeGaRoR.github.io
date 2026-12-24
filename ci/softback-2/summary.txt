@@ -1,0 +1,5 @@
+RUNNING softback-2
+p = 784bfb5be065229de5a364207afda03bc7983bee (claude/pilot-softback-1, SOFT-BACK 1-5; the last amendment: the full p set runs here, no p3/p4/p5 needed), HEAD 784bfb5be065229de5a364207afda03bc7983bee checked
+m = origin/master at start = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (fresh run, not reused), HEAD checked
+all 11 ids present on both sides
+side p done 13:02:57
