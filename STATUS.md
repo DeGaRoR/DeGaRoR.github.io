@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T01:31:14Z (UTC)
+- updated: 2026-12-24T01:40:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-ws582-4 (from * A0 REDS; 4262ee989 run6.sh, 28 _arch_check runs)
-- last progress: 01:31Z reds-ws582-4 started
+- last progress: 01:40Z 4/28 done; last: da62 eng:  FAIL DA62-alike: the circuit completes — capsized |  ok DA62-alike:
 - queue: empty
 
 ## Finished jobs
