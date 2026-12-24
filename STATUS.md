@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T14:20:12Z
+2026-12-24T14:23:02Z
 RUNNING: skichain-1 z since 14:18Z (Pilot: ski chain step 2, third ref z 2e829027c)
-QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: free / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/; then wxwarm-4 dropped as superseded; then wxwarm-6 (World airfields: 1ecd0440e HONESTY,MICRO --jobs=2, built); then TREESHEETS A (and B if cut) uncapped for ws547-5 / 6 helper 23: reds-pre-1-built shard reruns alone (OPENORDER 0/4 OOM, DERIVED 6/18 + 8/18 cut), ~1 h; WORKER-4 copies to claude/ci-results-reds-pre-2 (partial pushed) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
+QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: free / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 A TREESHEETS uncapped rerun (5417de930) / 6 helper 23: reds-pre-1-built shard reruns alone (OPENORDER 0/4 OOM, DERIVED 6/18 + 8/18 cut), ~1 h; WORKER-4 copies to claude/ci-results-reds-pre-2 (partial pushed) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- planes-pc6f-flap-1 ended 07:16Z on WORKER-4 (see ci/planes-pc6f-flap-1)
 - planes-pc6f-flap-1 DONE (WORKER-4 07:09-07:16Z; read on the branch ee3282af4): first bad merge 6f3555491 'brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a ...)'; parent df5e50ba9 (probed: flaps.ldg 0.00, landsFlapless true, VsFlap 26.46, LDGrun 329.6) -> bad 0.70 / false / 23.44 / 277.3; touched 60_gen_spec.js +28/-, _cage_join.js, _join_check, _specfix_check, _stol_check, stol_baseline, realband_baseline; 8 probes, all builds exit 0
 - planes-camelm-1 (* Planes ~07:19Z): bisect first-parent 9bc7a13a5..df5e50ba9 (43), BAD = FAIL line naming camelm in _realband_check.js --selftest --jobs=2; card builds/candidates/camel_2026-10.json (real_refs.js camelm), its fuel/energy blocks identical on both ends; WORKER-4 since 07:20Z
 - planes-camelm-1 ended 08:00Z on WORKER-4 (see ci/planes-camelm-1)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - wxwarm-5 DONE (helper 20, efcf66840): f1d8edc79 END 1: FRAMECOST FAIL (11), ROUNDTRIP PASS, MICRO PASS; the 11 rows are all among stone-park-1 m's 17 (brutus 6a2fe4595); fcmaster-1 running 14:12Z
 - fcmaster-1 DONE (helper 20, ab7eec109): master 9bc7a13a5 FRAMECOST FAIL (15), END 1. vs wxwarm-5's 11: red on both 9 by name (values differ), only on wxwarm-5: cub+cessna compile/three.frustumTests (11006 -> 11231), only on master: 6 (firstFrame draws/frustum x2 planes, cessna landing gl.calls, cessna restore updateMatrixWorld)
 - planes-dc3fl-1 DONE (helper 8, c4710e11b): DC-3 on EDO 78-28000 A df5e50ba9 vs B 6f3555491: cabin keys, tail hX/vX/Sh, body L identical; tail arm 10.667 -> 10.590; mass 13057.6 -> 13129.1; CG x 4.628 -> 4.705; SM 0.157 -> 0.138; step-CG 0.642 / 0.641; fusCdAAft 2.799 -> 3.548 (+27 %), body vol +7.6 %, swet/drag.body +5.3 %. Traces same to 20 s (on the step ~29.6 kt), then B accelerates slower (20-30 s 0.281 vs 0.181 m/s2), A lifts off 54.08 s 76.3 kt, B top 46.8 kt, pilot rejects at 42.6 s. B: FLOATSCLASSIC PASS, -WATER FAIL (NO lift-off in 75 s)
+- wxwarm-6 DONE (helper 20, 285eb5c89): 1ecd0440e HONESTY PASS, MICRO PASS, END 0
