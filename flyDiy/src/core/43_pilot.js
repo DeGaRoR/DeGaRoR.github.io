@@ -4038,11 +4038,15 @@ function makePilot(sim, def, world, opts) {
         const vbg = Math.max(A.VAppr || 18, (SH && SH.Vbg > 0) ? SH.Vbg : 0) || 20;
         const tec = { vs: -tSinkIdle, alt: null, gs: null, vsUp: null, vsDn: null, ias: vbg, deadThr: true };
         // WATER BALLAST (GLIDERS WS-524; the user, 23 Dec: "launch full, the autopilot dumps water before landing, like the
-        // real thing"; A0: a local circuit dumps before the downwind): on the glide in - the circuit or a forced landing -
-        // the valve opens, and shuts once the tanks are empty (a 4 cm outlet ~1.7 kg/s: the LS4's in the circuit's first
-        // minute). Its own rule, before the circuit's stages: nothing of the airbrake below reads the mass. A build without
-        // water has no dump key (30_solver WDEF): nothing runs
-        if ('dump' in c && sim.water) {
+        // real thing"; A0: a local circuit dumps before the downwind): once the LANDING IS BEGUN the valve opens, and shuts
+        // once the tanks are empty (a 4 cm outlet ~1.7 kg/s: the LS4's in about a minute). Begun: a forced landing (no
+        // circuit: a field glided to, or straight ahead), or the circuit past its way to the high key, or that way within
+        // 3 km of the field - so a local circuit dumps from the release, and a glide to a far field keeps its ballast until
+        // it is near (* Pilot's review: GLIDE starts with gcirc already set, a cross-country leg's too). Its own rule, before
+        // the circuit's stages: nothing of the airbrake below reads the mass. A build without water has no dump key
+        // (30_solver WDEF): nothing runs
+        const landingBegun = !gcirc || gcirc.stage !== 'key' || !glideTo || Math.hypot(glideTo.x - cg[0], glideTo.z - cg[2]) < 3000;
+        if ('dump' in c && sim.water && landingBegun) {
           if (sim.water.kg > 0.05) { if (!c.dump) { c.dump = 1; say('water-dump', 'dumping the water ballast (' + Math.round(sim.water.kg) + ' kg) before the landing'); } }
           else if (c.dump) { c.dump = 0; say('water-dump', 'the water ballast is gone - the valve shut'); }
         }
