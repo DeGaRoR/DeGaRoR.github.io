@@ -1,4 +1,4 @@
-RUNNING  so far: 10 PASS / 1 FAIL / 0 NO VERDICT (43 gates)
+RUNNING  so far: 15 PASS / 2 FAIL / 0 NO VERDICT (43 gates)
 JOB planes-t1b-gates-B on 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -26,12 +26,14 @@ LIGHTWING: GATE LIGHTWING: PASS   [PASS, B01]
 GLIDE: shard 0/4 GATE GLIDE: PASS; shard 1/4 GATE GLIDE: PASS; shard 2/4 GATE GLIDE: PASS; shard 3/4 GATE GLIDE: PASS   [PASS, B02]
       ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 87 m; landed on the runway 83 m in (64 past the aim), 6.5 m off the centreline, sink 2.69 m/s, 85 m left (forced-landing); 0 members broken
       ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 196 m, final 149 m; landed on the runway 108 m in (89 past the aim), 9.2 m off the centreline, sink 1.59 m/s, 55 m left (forced-landing); 0 members broken
-RODROW: (running - B03)
-ULTRALIGHT: (running - B03)
-ENGINELESS: (running - B03)
-WATERTANK: (running - B03)
-SAILPLANE: (running - B03)
-TOW: (running - B03)
+RODROW: GATE RODROW: PASS   [PASS, B03]
+ULTRALIGHT: GATE ULTRALIGHT: PASS   [PASS, B03]
+ENGINELESS: GATE ENGINELESS: PASS   [PASS, B03]
+WATERTANK: GATE WATERTANK: PASS   [PASS, B03]
+SAILPLANE: GATE SAILPLANE: PASS   [PASS, B03]
+TOW: shard 0/3 GATE TOW: FAIL; shard 1/3 GATE TOW: PASS; shard 2/3 GATE TOW: PASS   [FAIL, B03]
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+      FAIL PERF     the glider's frame 4.674 ms without the line, 9.083 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 TRAILER: (running - B03)
 WINCH: (running - B03)
 DEFAULT: (running - B03)
