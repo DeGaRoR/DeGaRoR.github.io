@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 03:08Z
+# WORKER-2 status, 2026-12-24 03:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -879,6 +879,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:32 zones-full-1 master side: line 1's first try ran no line (my lines file held bare gate lists, exit 127); its alone reruns stand: APSMOOTH FAIL and DMGSETTLE FAIL on master too (also red on master). ARCHETYPES and DESTTO were cut alone (unsharded at --jobs=1): redone with DMGWALL as line 1 (lines file fixed). brutus1-g5: L03 all PASS (27 of 87 in: 22 P / 5 F), L04 running
 - 02:34 brutus1-g1 (HELPER-A): card L01-L05 in, 38 P / 6 F / 0 NV (TOW, DESTTO, BETA, STOL, PROGRAMS, SHADOWSKY); L06 running. HELPER-D (zones-full-1-d at L20, 156 P / 14 F / 0 NV) is too far off, so HELPER-A runs all of L06-L10, then the master side, then DONE. brutus1-g5 here: L04 all PASS (36 of 87: 31 P / 5 F), L05 running
 - 03:08 OOM check: cgroup kills at 00:13:31 (chrome) and 00:29:57 (node), during brutus1-g5 L01 + zones DERIVED 5-8. DERIVED 5-8 all exit 0 PASS; brutus1-g5 IMPSHARE (page call over 150 s) goes to its alone reruns as a possible victim. brutus1-g5 L05-L07 in: 63 of 87, 54 P / 9 F (L06 NODUMMY; L07 SKIS (3), FRAMECOST (23, box-only), DMGPAGEW real rows), L08 next
+- 03:16 brutus1-g5 card done: 87 of 87, PASS 77 / FAIL 10 / NV 0 (IMPSHARE, DMGCLUSTERS, ENGUNITS (3), ROUNDTRIP (4), FLIGHTQ (1), NODUMMY, SKIS (3), FRAMECOST (23, box-only), DMGPAGEW, TANKTAIL). Now: IMPSHARE alone (possible OOM victim), card DERIVED by shard (0-3 first), then the reds on master 9bc7a13a5 in the side lane
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -887,6 +888,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| brutus1-g5/L10 | 03:15 | end |  |
+| brutus1-g5/L09 | 03:15 | end |  |
+| brutus1-g5/L08 | 03:13 | end |  |
 | brutus1-g5/L07 | 03:07 | end |  |
 | brutus1-g5/L06 | 02:47 | end |  |
 | brutus1-g5/L05 | 02:46 | end |  |
