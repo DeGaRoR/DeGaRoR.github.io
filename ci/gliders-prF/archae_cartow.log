@@ -1,0 +1,24 @@
+BUILD /tmp/claude-0/s/571582303081/scratchpad/archae_master.json (in place of builds/archaeopteryx_2026-11-10.json)
+SPEC engines [{"type":"eppg_direct_130","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"sense":1}] prop {"D":0.95,"blades":2,"material":"carbon","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 31 engModel undefined cw_propD 0.95
+DEF powerplant eppg_direct_130 spec.prop {"pitch":"standard","pitchUsed":"standard","D":0.95,"powerW":12000}
+CERT attached, limit 3.80 g, ult 5.70 g, 38278 ms
+PROP standard D 0.95 P 12.0 kW: Tstatic 331 N, kV2 0.0568 V1 85.8; T at 10 / 15 / 20.8 m/s 326 / 319 / 307 N; launch wheel none
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae /tmp/claude-0/s/571582303081/scratchpad/archae_master.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 3
+REST lowest node 132 at 0.100 m above the ground; wheels on ground 2; pitch -8.0 deg
+  12.5 LIFT-OFF 16.6 m/s, 71 m from the start
+  51.6 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 2.62 kN
+  53.6 PHASE GLIDE agl 373 V 17.7 water 5.0 kg (dumping 1.67 kg/s)
+ 458.7 PHASE FLARE agl 3 V 14.5 water 0.5 kg
+ 463.4 PHASE ROLLOUT agl 1 V 13.7 water 0.5 kg
+ 471.3 PHASE STOPPED agl 0 V 0.4 water 0.5 kg
+AOA PEAK on the line: 57% of the stall AoA at t 12.5 s, agl 1 m, V 16.6 m/s (1.45 Vs), pitch 2 deg, line 0.47 kN
+END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 13.0 m, across -0.1 m (half-width 7.5)
+LINEPEAK ground 0.73 kN (0.45 W) at t 4.1 s, V 0.3 m/s, h 0.5 m; the line -0.4 deg under the forward axis, -1.6 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.69 kN (0.42 W) at t 15.2 s, V 19.3 m/s, h 9.9 m; the line 20.8 deg under the forward axis, 0.0 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  2.62 kN (1.61 W) at t 51.6 s, V 23.4 m/s, h 363.5 m; the line 76.8 deg under the forward axis, -0.0 deg to the right, -65.0 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 372 m up — gliding to Jolene AFB 02/20, 1060 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":84.6,"code":"glider-circuit","note":"burn at 304 m over the aim"},{"t":279.2,"code":"glider-circuit","note":"downwind at 114 m over the aim"},{"t":330.5,"code":"glider-circuit","note":"base at 68 m over the aim"},{"t":343.5,"code":"glider-circuit","note":"final at 56 m over the aim"}]
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":220,"E":15.3,"Em":17,"stages":[{"t":84.6,"stage":"burn","h":304},{"t":279.2,"stage":"downwind","h":114},{"t":330.5,"stage":"base","h":68},{"t":343.5,"stage":"final","h":56}]}
