@@ -12,6 +12,16 @@
 //                 program's active uniforms and attributes read off the linked GLSL (the preprocessor run on the
 //                 source three hands over), so three builds its uniform tables and uploads what it would upload on
 //                 a driver. Without a recorder a program has no uniforms and no attributes (GATE PROGRAMS' context).
+//   opts.sheetStats  (with a recorder; GATE FRAMECOST, the user 24 Dec via A0, REDS) THE IMPOSTOR SHEETS READ BACK AS A REAL
+//                 GPU READS THEM: { cover, mean, plantEmpty: [n, ...] }. This context draws nothing, so every async read-back
+//                 returned zeros and the forest bake's verdict (render_world.js sheetCheckAsync, imp_hold.js) judged EVERY
+//                 sheet EMPTY and baked it again, up to 4 times (LADDER-2's retries, one a frame) - work no browser does
+//                 (54 of 54 sheets GOOD at try 0 in a 3080 and a 1060 flight log, tools/perf/imp_sheet_stats.json). With
+//                 this option the read of the bake's sheet REDUCE (the fragment shader that counts a K x K block's drawn
+//                 texels; it is told by its source, below) answers { cover, mean } exactly as sheetRedStat sums them; the
+//                 n-th such read (0 first) listed in plantEmpty answers zeros - the planted EMPTY sheet, so the retry path
+//                 still runs and is counted. Every other read-back is left as before (zeros). makeGL's `sheet` counts the
+//                 reads: { reads, answered, planted }.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -151,6 +161,16 @@ function makeGL(opts) {
   // G1532: THE FEEDBACK TRACKER (with a recorder only) - the draw framebuffer's attached textures, the units' bound textures,
   // the current program's sampler units (uniform1i / 1iv; GL's default unit 0 when never set)
   const FB = { draw: null, read: null, att: new Map(), unit: 0, units: [], prog: null, su: new Map() };
+  // opts.sheetStats (the header): the last program drawn into each framebuffer, the pixel-pack buffer bound, what each
+  // pack buffer was read from (the sheet reduce or not, and its block size uK), the counts
+  const SS = rec && opts.sheetStats ? { cover: +opts.sheetStats.cover, mean: +opts.sheetStats.mean, plant: new Set(opts.sheetStats.plantEmpty || []),
+    last: new Map(), pack: null, src: new Map(), isRed: new Map(), reads: 0, answered: 0, planted: 0 } : null;
+  // the bake's sheet reduce, told by its fragment source (render_world.js sheetCheckAsync): an int block size uK, a texelFetch of
+  // uSrc and the drawn-texel test (alpha byte >= 128). A rewrite of that shader that drops these words answers nothing (reads
+  // counted, answered 0: GATE FRAMECOST's sheet row turns red)
+  const RED_FS = /uniform int uK;[\s\S]*texelFetch\(uSrc[\s\S]*< 128\.0/;
+  const isReduce = p => { if (!SS || !p) return false; if (SS.isRed.has(p)) return SS.isRed.get(p);
+    const fsSh = (PR.get(p) || []).find(s => s.type !== k('VERTEX_SHADER')), v = !!fsSh && RED_FS.test(SH.get(fsSh) || ''); SS.isRed.set(p, v); return v; };
   const SAMP = { 35678: 'TEXTURE_2D', 35682: 'TEXTURE_2D', 36298: 'TEXTURE_2D', 36306: 'TEXTURE_2D', 35679: 'TEXTURE_3D', 36299: 'TEXTURE_3D', 36307: 'TEXTURE_3D',
     35680: 'TEXTURE_CUBE_MAP', 36293: 'TEXTURE_CUBE_MAP', 36300: 'TEXTURE_CUBE_MAP', 36308: 'TEXTURE_CUBE_MAP',
     36289: 'TEXTURE_2D_ARRAY', 36292: 'TEXTURE_2D_ARRAY', 36303: 'TEXTURE_2D_ARRAY', 36311: 'TEXTURE_2D_ARRAY' };
@@ -184,8 +204,22 @@ function makeGL(opts) {
     getUniformLocation: (p, name) => rec && REF.has(p) ? { p: p.id, name } : null,
     getAttribLocation: (p, name) => { const r = rec && REF.get(p); const a = r && r.attrs.find(x => x.name === name); return a ? a.loc : -1; },
     isContextLost: () => false, getError: () => 0, getUniformBlockIndex: () => 0,
-    readPixels: (x, y, w, h, f, t, buf) => { if (rec) rec.count('readPixels'); if (buf && buf.fill) buf.fill(0); },
+    readPixels: (x, y, w, h, f, t, buf) => { if (rec) rec.count('readPixels'); if (buf && buf.fill) buf.fill(0);
+      if (SS && typeof buf === 'number' && SS.pack) { const p = SS.last.get(FB.read) || null;   // a read into a pack buffer: what it reads
+        SS.src.set(SS.pack, isReduce(p) ? { K: +FB.su.get(p.id + '|uK') || 1 } : null); } },
   };
+  if (SS) Object.assign(fns, {
+    bindBuffer: (t, b) => { if (N.get(t) === 'PIXEL_PACK_BUFFER') SS.pack = b || null; },
+    // the pack buffer's copy to the page (three's readRenderTargetPixelsAsync after its fence): the reduce's texels answer the
+    // recorded stats - each of the R x R texels n = cover x K x K drawn texels and s = n x mean x 3 byte sum, so sheetRedStat
+    // gives back { cover, mean } (its n / (N x N) with N = R x K) - unless this is a planted read (zeros: EMPTY)
+    getBufferSubData: (t, off, dst) => { if (N.get(t) !== 'PIXEL_PACK_BUFFER' || !SS.pack) return; const s = SS.src.get(SS.pack); if (!s) return;
+      const i = SS.reads++; if (SS.plant.has(i)) { SS.planted++; if (dst && dst.fill) dst.fill(0); return; }
+      if (!(dst instanceof Float32Array)) return;   // the reduce is a float target; any other copy is not the sheet's
+      const n = SS.cover * s.K * s.K, sum = n * SS.mean * 3;
+      for (let j = 0; j + 3 < dst.length; j += 4) { dst[j] = n; dst[j + 1] = sum; dst[j + 2] = 0; dst[j + 3] = 1; }
+      SS.answered++; },
+  });
   if (rec) Object.assign(fns, {
     bindFramebuffer: (t, fb) => { const n = N.get(t); if (n !== 'READ_FRAMEBUFFER') FB.draw = fb || null; if (n !== 'DRAW_FRAMEBUFFER') FB.read = fb || null; },
     framebufferTexture2D: (t, att, tt, tex) => attach(t, att, tex),
@@ -199,7 +233,7 @@ function makeGL(opts) {
   });
   const wrapped = new Map();
   const wrap = (p, f) => { let w = wrapped.get(p); if (w) return w;
-    w = rec ? (DRAWS.has(p) ? (...a) => { rec.draw(p, a); feedbackCheck(p); return f && f(...a); }
+    w = rec ? (DRAWS.has(p) ? (...a) => { rec.draw(p, a); feedbackCheck(p); if (SS && FB.prog) SS.last.set(FB.draw, FB.prog); return f && f(...a); }
       : p === 'useProgram' ? (prog) => { rec.count(p); FB.prog = prog || null; if (prog) rec.progUsed.add(prog.id); }
       : (...a) => { const b = byteCount(p, a); rec.count(p, b); if (rec.onUni && UNI.test(p)) rec.onUni(p, b, a[0]); return f ? f(...a) : undefined; }) : (f || (() => undefined));
     wrapped.set(p, w); return w; };
@@ -215,7 +249,7 @@ function makeGL(opts) {
     return wrap(p, null);
   } });
   if (rec) { rec.contexts++; rec.TRI = k('TRIANGLES'); }
-  return { gl, WebGL2RenderingContext, canvas };
+  return { gl, WebGL2RenderingContext, canvas, sheet: SS };
 }
 
 // ---- the real three on a fake WebGL2 ------------------------------------------------------------

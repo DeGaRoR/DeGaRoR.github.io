@@ -40,6 +40,8 @@
 //   await P.until(fn, maxMs)   run the page's clock until fn() is true (or maxMs of virtual time)
 //   await P.frames(n)          run n animation frames
 //   P.errors                   the page's uncaught errors and console.error lines
+//   opts.sheetStats: { cover, mean, plantEmpty }  the recording GL answers the forest bake's sheet reads with a real GPU's stats
+//                              (tools/_fake_gl.js; GATE FRAMECOST); P.sheet its counts { reads, answered, planted } (the last WebGL2 context's)
 //   opts.fakeBake: true        (G2350) the flown bake made FAKE (window.FLYDIY_TEST_FAKE_BAKE): its folds, views and hybrid
 //                              as the game's, its atlas a 1x1 zero texel - a gate that must see the folds (DMGUPLOAD)
 //   opts.c2d = 'digest'        (G2220) the 2D canvases keep a digest of what they hold (tools/_c2d_digest.js)
@@ -366,13 +368,14 @@ async function openPage(opts) {
     };
     return new Proxy(state, { get: (t, k) => k === 'canvas' ? cv : k in fns ? fns[k] : k in t ? t[k] : (typeof k === 'string' ? () => {} : undefined), set: (t, k, v) => { t[k] = v; return true; } });
   };
-  let GLClass = null;
+  let GLClass = null, sheetState = null;
   const makeCanvasContext = (cv, kind, attrs) => {
     // G2220: opts.c2d 'digest' - a 2D context that keeps what each canvas holds (tools/_c2d_digest.js; GATE PARKED 11's atlas)
     if (kind === '2d') return opts.c2d === 'digest' ? require('./_c2d_digest.js').make(cv, io) : make2D(cv);
     if (kind === 'webgl2' || kind === 'webgl' || kind === 'experimental-webgl') {
       if (kind !== 'webgl2') return null;
-      const G = makeGL({ rec, links: glLinks, canvas: cv, WebGL2RenderingContext: GLClass, extraExts: opts.gpuFormats === 'none' ? [] : DESKTOP_TC });
+      const G = makeGL({ rec, links: glLinks, canvas: cv, WebGL2RenderingContext: GLClass, extraExts: opts.gpuFormats === 'none' ? [] : DESKTOP_TC, sheetStats: opts.sheetStats });
+      if (G.sheet) sheetState = G.sheet;
       // (opts.glWrap: a gate's own view of the context - GATE DMGUPLOAD's shadow of every buffer upload; the recording GL is
       // a Proxy without a set trap, so a method cannot be replaced on it from the page)
       return opts.glWrap ? opts.glWrap(G.gl) : G.gl;
@@ -510,6 +513,7 @@ async function openPage(opts) {
   const flush = () => new Promise(r => setImmediate(r));
   let frameHook = null;
   const P = {
+    get sheet() { return sheetState; },
     win, ctx, rec, errors, logs, fetched, clock, glLinks, document, ran, scriptMs, io,
     get frameNo() { return frameNo; },
     onFrame(f) { frameHook = f; },
