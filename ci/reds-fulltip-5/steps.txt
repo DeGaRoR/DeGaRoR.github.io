@@ -6,3 +6,5 @@ line 02 start 16:35:27Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 02 exit 0 16:36:32Z
 line 03 start 16:36:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,BIOME,LAWN,FIN,FLOATKIT,HUB,HULLOVER,CITYHOST,DMGLOOK,GEOPARITY,LIVERY10
 line 03 exit 0 16:40:29Z
+line 04 start 16:40:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CANDIDATES,DMGTYRE,DMGDAMP,PREMRASTER,ROLLSND
+line 04 exit 1 17:10:46Z

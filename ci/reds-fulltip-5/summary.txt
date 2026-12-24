@@ -1,4 +1,4 @@
-IN PROGRESS (4 of 20 lines done) - PASS 41 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+IN PROGRESS (5 of 20 lines done) - PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -44,3 +44,19 @@ DMGLOOK          PASS
 GEOPARITY        PASS
 LIVERY10         PASS
 BENCHTIME        SKIPPED-TIMING (a performance.now() limit: "performance.now() - t0 < 6")
+MAPBAKE          PASS
+GREENGRASS       PASS
+NACELLE          PASS
+SCENERYED        PASS
+ONEWAYLAND       PASS
+HOTHIGH          PASS
+NEWPLANE-BUILDS  PASS
+WILGAGEAR        PASS
+DMGPLOUGH        PASS
+CANDIDATES       PASS
+DMGTYRE          FAIL   | GATE DMGTYRE: FAIL (5)
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+DMGDAMP          FAIL   | GATE DMGDAMP: FAIL (4)
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+PREMRASTER       PASS
+ROLLSND          PASS
