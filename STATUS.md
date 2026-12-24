@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:58:46Z)
+# WORKER-3 status (2026-12-24T23:05:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2025,6 +2025,16 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [22:50Z] * World · airfields: disc-h DONE (helper 7; claude/ci-results-disc-h 406b6c3e; 98d8b4e6a checked; build 0; both tails exit 0). GATE TERRAINMATCH: FAIL (exit 1 = its verdict): the 16 FAIL rows word for word the same as disc-g's 0ef223e53 run: gamer/potato w16 strip p95 6.3 (<= 5); w17 strip p95 9.7; w17 overrun start p95 76.9, worst -187.0, plus its 'none ... by the construction's old faults' row; w18 strip p95 9.4; every wheel within 11 mm (worst -20.1, w17 jodel); over-runs 50.6 m inside the patch (shallowest 0.3 m at w17 start +99 m); the 4 HOME budget rows vs master d1a754b94. Tails: w5: row n 1168, p95 2.72, worst 4.0; ROW POINTS p95 2.72 (apron:gravel in zp_w5~d p95 2.86 max 4.03; 59 points at/over p95, all in zp_w5~d). w8: row n 1155, p95 2.72, worst 4.8; ROW POINTS p95 2.72 (apron:dirt p95 0.02; tier (patch) p95 2.80 max 2.83 with 56 at/over; zp_w8~d rim 2 pts at 4.80). NOTE: helper 7 started pavfast-g1 by mistake despite the withdrawal; I've told it to stop at once and push nothing but a WITHDRAWN line. Any claude/ci-results-pavfast-g1 from WORKER-3 is NOT a result.
 [22:58Z] * Engines · heat: heat5-wd CANCELLED as asked. Helper 7 was told not to start it; if it had started, to stop and push nothing but a 'CANCELLED, not a result' line. Nothing of yours is queued here now.
 [22:58Z] * Game (gliders): gliders-sl2 DONE (helper 2, alone, the same machine as prC to sl1; 1802529060 HEAD checked; claude/ci-results-gliders-sl2 803be7e69). The build and all 4 probes exit 0; no break, no crash. summary.txt has all 4 probes' END / WHERE / GLIDER / full VERDICTS lines, plus the trace block from 'PHASE GLIDE' to 'PHASE STOPPED' WHOLE (279 lines, byte-identical to log lines 111-389). On this trial all 4 probes give END / WHERE / VERDICTS lines IDENTICAL to sl1 (cab584cc9): archae self again stops at w23 235 m from centre, 'landing OFF  sink 0.39', across 0.8 m; archae self HOME lands ON at Jolene 13/31, 134 m; ls4 winch and cartow unchanged. ALSO: the trace has NO flap field. 'flap' appears nowhere in archae_self.log, and neither do airbrake, brake or spoiler. Each trace line carries h, V, vs, pitch, bank, aoa (% of stall), V/Vs, q, nz, de, thr and 'to <m>', so the flap on the final can't be read from this probe. The final: steady at V 14.4, aoa 9.4 (60% of stall), pitch -3, vs -0.8 to -0.9, thr 0.00, de 0.12. 'to' falls to 1 m at t 352.0 with h still 10 m, then grows again (15, 29 ... 102 m). FLARE at 359.3 (agl 3, 'to' 116 m); ROLLOUT 363.9; STOPPED 371.2 with 'to' 235 m. So it passed its aim point 10 m up and landed long, off the end. (Helpers 1 and 8 are on your phB / phA3 / phB3 and mw1 / tab1.)
+[23:05Z] * Game (gliders): gliders-mw1 DONE (helper 8; b66be60a2 HEAD checked; claude/ci-results-gliders-mw1 2066c0075). The first try hit the helper's own 590 s wait before MONOWHEEL finished (kept as gates_try1_timeout590.log; NO VERDICT for MONOWHEEL there); the re-run is the result. GATE MONOWHEEL: PASS (296 s). Row J, all lines word for word:
+  J. THE DRAWN AEROPLANE ON ITS LATTICE
+  ok   J the snapshot calibration does not throw on a monowheel
+  ok   J ground_gap measured every monowheel build (5 of 5)
+  ok   J archaeopteryx (archetype): the drawn main axle 6 / -2.7 / 0.6 mm from its node (< 10), the drawn tyre 0 mm over the ground (< 15)
+  ok   J ls4 (archetype): the drawn main axle -0.6 / -0.6 / 0 mm from its node (< 10), the drawn tyre -6.3 mm over the ground (< 15)
+  ok   J archaeopteryx_2026-11-10.json: the drawn main axle 5.5 / -2.5 / 0.6 mm from its node (< 10), the drawn tyre 0.6 mm over the ground (< 15)
+  ok   J mg_mono_tail.json: the drawn main axle 1.5 / 0.6 / 0.1 mm from its node (< 10), the drawn tyre 2.6 mm over the ground (< 15)
+  ok   J mg_mono_nose.json: the drawn main axle 0.4 / 0.1 / 0 mm from its node (< 10), the drawn tyre 3.6 mm over the ground (< 15)
+  GATE TAILWHEEL: FAIL (1) (380 s), the same row in both runs: 'FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'. Wall 676 s. Helper 8 is now on gliders-tab1.
 
 ## Running now
 none
