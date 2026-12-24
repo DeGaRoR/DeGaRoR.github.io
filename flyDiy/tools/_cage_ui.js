@@ -1847,6 +1847,14 @@ function sliceRun(S, now) {
 // (WS-554 D: every layer of a release may be a slice now - 14 and the tail; the cap is the chain's length twice)
 function sliceFlush() { const S = SLICE; let k = 0; const cap = 2 * ((window.CAGE_CHAIN && window.CAGE_CHAIN.layers.length) || 16) + 2; while (S && SLICE === S && !S.done && k++ < cap) sliceRun(S, true); }
 function releaseFlushAll() { releaseFlush(); sliceFlush(); }
+// WS-554 D: the slices left, at once, when one of them is a layer others read (not one of R5's detail layers) - a drag
+// starting now must not preview over a half-built aeroplane (buildSteps, the slider's press)
+function sliceFlushHeld() {
+  const S = SLICE, CH = window.CAGE_CHAIN;
+  if (!S || S.done || !CH || !CH.DEFERS) return false;
+  if (!S.left.some(n => !CH.DEFERS.has(n))) return false;
+  sliceFlush(); return true;
+}
 let BUSY_EL = null;
 function busySpin(on) {
   if (typeof document === 'undefined' || !document.createElement) return;
@@ -2598,6 +2606,12 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     floor, ms: +(performance.now() - t0).toFixed(1) };
 }
 function* buildSteps() {
+  // WS-554 D: A DRAG TICK NEVER STANDS ON A HALF-BUILT AEROPLANE. A drag (a pointer, the keys, the quadrant) that starts
+  // while a release's structural layers still wait for their slices finishes them first, in this task (sliceFlushHeld):
+  // the preview runs on the whole aeroplane of the last release, the picture's hold ends with it (CAGE_UI.slicing() false),
+  // and nothing of the earlier release is left to swap in later. R5's detail layers alone keep R5's way (they pause for
+  // the drag and the next release takes them: they feed nothing)
+  if (DRAG_TICK || DRAG_ON) sliceFlushHeld();
   // (ENGUNITS E2: an engine tile was picked over a free list: the list gives way to it)
   if (+P.engFree && window.CAGE_PARTS) window.CAGE_PARTS.unitsReconcile(P);
   // T2.1: a retired row (a preset written against the ring editor, a class
@@ -3501,7 +3515,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     // (PERF-SLIDERS: under a drag budget the press does not measure the stand - 250-414 ms on the user's S20 FE at the
     // first press after a build, whatever the row; the first deform tick measures it itself, as G1443 says it can -
     // and the budget is taken from the frames just drawn, ?dragbudget=auto)
-    rng.addEventListener('pointerdown', () => { releaseFlush(); DRAG_ON = rng; if (budgetMs() > 0) budgetAuto(); else if (standWanted(rng)) standSoon(); });
+    rng.addEventListener('pointerdown', () => { releaseFlush(); sliceFlushHeld(); DRAG_ON = rng; if (budgetMs() > 0) budgetAuto(); else if (standWanted(rng)) standSoon(); });
     rng.addEventListener('change', () => { if (DRAG_ON === rng) DRAG_ON = null; dragSettleLater('release', k); });
     // EDITOR-WINS 1b (the user 6 Dec: "precise controls"): SHIFT = A TENTH OF THE SPEED. A MOUSE drag of the slider is the
     // row's own: the value moves by the pointer's travel (the track's width = the range), x0.1 while Shift is held -
@@ -7043,7 +7057,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, slicing: () => !!(SLICE && !SLICE.done) /* WS-554 D: app.js holds the garage picture */, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, releaseOnly: releaseFlush /* WS-554 D: the release, its slices left (GATE INSTANT's interrupt) */, sliceFlush, slicing: () => !!(SLICE && !SLICE.done) /* WS-554 D: app.js holds the garage picture */, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)
