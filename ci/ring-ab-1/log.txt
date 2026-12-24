@@ -1,0 +1,4 @@
+=== arm D sha c361a101f40f192c15f08f699682815e434c046b query gfx=laptop start 18:37:39
+rev-parse c361a101f40f192c15f08f699682815e434c046b
+arm D ok (exit 0)
+=== arm D end 18:43:34
