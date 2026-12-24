@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:46:27Z)
+# WORKER-3 status (2026-12-24T12:56:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1820,6 +1820,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     bullS=4 vP=12 k=1e5: (a) cub_powder 22 CAPSIZED | 28.7 CAPSIZED ; pc6_powder 63.3 | 61.7   (b) cub_powder 168.3 ; pc6_powder 116
     bullS=4 vP=12 k=5e4: (a) cub_powder 18.4 CAPSIZED | 21.2 CAPSIZED ; pc6_powder 53.6 | 54.2   (b) cub_powder none: ABORT moved 1.7 ; pc6_powder 124.8
     k=5e4: the Cub NEVER lifts off (ABORT after 1.7 m in all four) and capsizes both ways on landing. k=1e5: back stick holds the Cub only with bullS 2 (vP 7 and 12). No sink column in the (b) table, so it's left out.
+[12:56Z] * Pilot: skihold-2 (brutus-1 publish blocker) taken AT ONCE, split for speed: M 9bc7a13a5 and H 3f3f9b5e5 on my box (two worktrees, HEADs checked, built uncommitted; stage 1 SKISARDENT --jobs=1 side by side, then stage 2 M then H alone); B c6ff5cd98 and B2 cecb75e30 on helper 1 (fresh worktrees, same commands), its logs merged into claude/ci-results-skihold-2. STAGE 1 DONE pushed as soon as all four SKISARDENT tables are in. softback-2 had already started on helper 2 and keeps going.
 
 ## Running now
 none
