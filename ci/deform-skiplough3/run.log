@@ -1,0 +1,16 @@
+HEAD 8467bd114d222780094eb6994133f487a9a1ea72
+build exit 0
+to_1.log [9.bullS=1] exit 0 10:47:01
+to_2.log [9.bullS=2] exit 0 10:47:30
+to_3.log [9.bullS=3] exit 0 10:47:59
+to_4.log [9.bullS=4] exit 0 10:48:31
+to_5.log [9.bullS=2,9.vP=20] exit 0 10:49:01
+to_6.log [9.bullS=3,9.vP=20] exit 0 10:49:35
+to_7.log [9.bullS=4,9.vP=20] exit 0 10:50:16
+to_8.log [9.bullS=6,9.vP=20] exit 0 10:51:04
+wet_1.log [10.bullS=0] exit 0 10:51:17
+wet_2.log [10.bullS=2] exit 0 10:51:30
+land_1.log [9.bullS=0,10.bullS=0] exit 0 10:52:27
+land_2.log [9.bullS=2,9.vP=20] exit 0 10:53:21
+land_3.log [9.bullS=3,9.vP=20] exit 0 10:54:11
+land_4.log [9.bullS=4,9.vP=20] exit 0 10:54:59

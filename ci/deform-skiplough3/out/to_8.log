@@ -1,0 +1,20 @@
+--set 9.bullS=6,9.vP=20
+SET GROUND_SOFT[9].bullS = 6
+SET GROUND_SOFT[9].vP = 20
+SKIROLL {"case":"pc6_powder_to","surf":"powder","ski":1,"mass":1460,"to":{"d":null,"moved":66.6,"t":9.3,"ph":"ABORT"},"sheetTORun":89,"muTable":[0.12,0.24],"says":["rejected-takeoff: will not reach Vr: 0.31 m/s^2 needs 603 m more, 1005 m left"],"drag":[{"band":"0-5","V":3.2,"a":3.3,"loadPct":75,"soleN":1285,"soleG":0.09,"ploughN":1872,"ploughG":0.131,"sinkCm":12.1},{"band":"5-10","V":8.4,"a":1.18,"loadPct":66,"soleN":1132,"soleG":0.079,"ploughN":5623,"ploughG":0.393,"sinkCm":6.5},{"band":"10-15","V":10.2,"a":0.11,"loadPct":65,"soleN":1112,"soleG":0.078,"ploughN":7186,"ploughG":0.502,"sinkCm":5.1}]}
+  DRAG pc6_powder (mass 1460 kg, mu 0.12)
+    0-5     V 3.2 a 3.3 m/s2 | skis carry 75 % | sole 1285 N (0.09 g) | plough 1872 N (0.131 g) | sink 12.1 cm
+    5-10    V 8.4 a 1.18 m/s2 | skis carry 66 % | sole 1132 N (0.079 g) | plough 5623 N (0.393 g) | sink 6.5 cm
+    10-15   V 10.2 a 0.11 m/s2 | skis carry 65 % | sole 1112 N (0.078 g) | plough 7186 N (0.502 g) | sink 5.1 cm
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":608,"to":{"d":null,"ph":"ROLL"},"sheetTORun":88,"muTable":[0.12,0.24],"says":[],"drag":[{"band":"0-5","V":3.6,"a":0.03,"loadPct":71,"soleN":507,"soleG":0.085,"ploughN":1027,"ploughG":0.172,"sinkCm":6.9},{"band":"5-10","V":5.1,"a":0.01,"loadPct":68,"soleN":488,"soleG":0.082,"ploughN":1536,"ploughG":0.257,"sinkCm":5.5}]}
+  DRAG cub_powder (mass 608 kg, mu 0.12)
+    0-5     V 3.6 a 0.03 m/s2 | skis carry 71 % | sole 507 N (0.085 g) | plough 1027 N (0.172 g) | sink 6.9 cm
+    5-10    V 5.1 a 0.01 m/s2 | skis carry 68 % | sole 488 N (0.082 g) | plough 1536 N (0.257 g) | sink 5.5 cm
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| pc6_powder_to | 1460 | none: ABORT moved 66.6 | 9.3 | - | 89 | 0.12 | rejected-takeoff: will not reach Vr: 0.31 m/s^2 needs 603 m more, 1005 m left |
+| cub_powder_to | 608 | none: ROLL moved - | - | - | 88 | 0.12 |  |

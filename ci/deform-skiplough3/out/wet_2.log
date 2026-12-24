@@ -1,0 +1,17 @@
+--set 10.bullS=2
+SET GROUND_SOFT[10].bullS = 2
+SKIROLL {"case":"pc6_wet_to","surf":"wet","ski":1,"mass":1460,"to":{"d":80,"t":6.8,"V":27.5},"sheetTORun":89,"muTable":[0.1,0.2],"says":[],"drag":[{"band":"0-5","V":3.2,"a":3.98,"loadPct":75,"soleN":1080,"soleG":0.075,"ploughN":695,"ploughG":0.049,"sinkCm":7.2},{"band":"5-10","V":7.5,"a":4.61,"loadPct":64,"soleN":921,"soleG":0.064,"ploughN":800,"ploughG":0.056,"sinkCm":4.6},{"band":"10-15","V":12.5,"a":4.73,"loadPct":50,"soleN":718,"soleG":0.05,"ploughN":591,"ploughG":0.041,"sinkCm":1.3},{"band":"15-20","V":17.5,"a":4.83,"loadPct":32,"soleN":454,"soleG":0.032,"ploughN":396,"ploughG":0.028,"sinkCm":0.3},{"band":"20-25","V":22.5,"a":4.85,"loadPct":12,"soleN":168,"soleG":0.012,"ploughN":168,"ploughG":0.012,"sinkCm":0},{"band":"25-99","V":26.3,"a":4.6,"loadPct":0,"soleN":4,"soleG":0,"ploughN":8,"ploughG":0.001,"sinkCm":0}]}
+  DRAG pc6_wet (mass 1460 kg, mu 0.1)
+    0-5     V 3.2 a 3.98 m/s2 | skis carry 75 % | sole 1080 N (0.075 g) | plough 695 N (0.049 g) | sink 7.2 cm
+    5-10    V 7.5 a 4.61 m/s2 | skis carry 64 % | sole 921 N (0.064 g) | plough 800 N (0.056 g) | sink 4.6 cm
+    10-15   V 12.5 a 4.73 m/s2 | skis carry 50 % | sole 718 N (0.05 g) | plough 591 N (0.041 g) | sink 1.3 cm
+    15-20   V 17.5 a 4.83 m/s2 | skis carry 32 % | sole 454 N (0.032 g) | plough 396 N (0.028 g) | sink 0.3 cm
+    20-25   V 22.5 a 4.85 m/s2 | skis carry 12 % | sole 168 N (0.012 g) | plough 168 N (0.012 g) | sink 0 cm
+    25-99   V 26.3 a 4.6 m/s2 | skis carry 0 % | sole 4 N (0 g) | plough 8 N (0.001 g) | sink 0 cm
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| pc6_wet_to | 1460 | 80 | 6.8 | 27.5 | 89 | 0.1 |  |
