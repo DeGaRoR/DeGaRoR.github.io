@@ -112,10 +112,10 @@ DERIVED list:23 PASS  | GATE DERIVED: PASS
 DERIVED list:57 PASS  | GATE DERIVED: PASS
 DERIVED list:105 PASS  | GATE DERIVED: PASS
 DERIVED list:111 PASS  | GATE DERIVED: PASS
-CARDFUZZ pending (line 17)
-FETCHQUIET pending (line 17)
-LABEND pending (line 17)
-WORKSHOP pending (line 17)
+CARDFUZZ NOT RUN (dropped: A0 REDS change of plan)
+FETCHQUIET NOT RUN (dropped: A0 REDS change of plan)
+LABEND NOT RUN (dropped: A0 REDS change of plan)
+WORKSHOP NOT RUN (dropped: A0 REDS change of plan)
 
 SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/README.txt):
   CITYHOST SKIPPED-BROWSER
@@ -127,3 +127,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   PILOTPAGE SKIPPED-BROWSER
 
 counts so far: PASS 75 / FAIL 8 / NO VERDICT 0 / SKIPPED 7
+STOPPED after line 16: the rest DROPPED by A0 REDS (c6ff5cd98 obsolete, the brutus-1 tip moved). What is above stands.

@@ -20,3 +20,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
     16	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
     17	for n in 10 54 6 23 57 105 111; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 7 of 46; a row per aeroplane in summary.txt
     18	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,FETCHQUIET,LABEND,WORKSHOP   # registered since 22 Dec
+STOPPED 2026-12-24T16:31:09Z after line 16 (DERIVED). A0 REDS, with A0's go: c6ff5cd98 is obsolete; line 17 (CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP) and the retries were dropped, not run. reds-fullbr-1b dropped, never started.
