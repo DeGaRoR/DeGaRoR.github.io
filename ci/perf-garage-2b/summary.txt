@@ -1,0 +1,13 @@
+DONE
+JOB perf-garage-2b - CARD 0a9cfd25dbf4141282461eab217851f02dfd7389 (claude/perf-garage-2), built OK (build.log: "build exit 0").
+  MATONCE        GATE MATONCE: PASS
+  PROGRAMS       GATE PROGRAMS: FAIL (1)
+  COMMITHYGIENE  GATE COMMITHYGIENE: PASS   (0 finding(s))
+Counts: 2 PASS / 1 FAIL / 0 NO VERDICT. No gate id unknown; no spawn error, no timeout.
+
+FAIL rows (word for word):
+PROGRAMS
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  -> the same row, word for word, is on perf-garage-2's BASE side (ca43f895e6, ci/perf-garage-2/base_node.log line 23, "GATE PROGRAMS: FAIL (1)"); PROGRAMS was run there in the node battery. Also the same on perf-garage-2's card ce2a24693f.
+MATONCE: the row that was NEW on ce2a24693f ("FAIL 2d the release follows the main pass") is ok here; MATONCE PASS, as on base.
+Timing (container timing, cloud container, not the test box): PROGRAMS 5.3 s, MATONCE 0.1 s, COMMITHYGIENE 8.8 s.

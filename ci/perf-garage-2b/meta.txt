@@ -1,0 +1,14 @@
+JOB perf-garage-2b (job file perf-garage-2b.txt at f38487d21e3116418ddb5f1f0f9c5488fcb0d0da)
+CARD sha 0a9cfd25dbf4141282461eab217851f02dfd7389 - worktree HEAD check: 0a9cfd25dbf4141282461eab217851f02dfd7389
+UTC start: Thu Dec 24 16:24:39 UTC 2026
+UTC end:   Thu Dec 24 16:25:26 UTC 2026
+nproc: 4
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           6           0           9          15
+Swap:              0           0           0
+node -v: v22.24.0
+Worktree: git worktree add --detach /workspace/wk/card2b <CARD>; logs in /workspace/wk/logs2b (outside it).
+Commands, from /workspace/wk/card2b/flyDiy:
+  node tools/build.js > build.log 2>&1
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,COMMITHYGIENE > card.log 2>&1
