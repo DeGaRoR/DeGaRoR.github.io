@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T02:47:53Z (UTC)
+- updated: 2026-12-24T02:48:46Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; resumed, batch 11 of 18) + side lane: stallg-g1-apsmooth (retry, uncapped)
-- last progress: 2026-12-24T02:47:53Z stallg-g1 DONE (6 red; APSMOOTH CUT at 1800 s -> retry alone uncapped running); pilotreds-6-pilot (APSMOOTH) re-queued uncapped
+- running: stallg-g1-apsmooth (* Pilot (stallg-g1's retry: APSMOOTH was CUT at run_gates' 1800 s per-gate limit, NO VERDICT); ref 0db2cf568)
+- last progress: 2026-12-24T02:48:46Z stallg-g1-apsmooth: ready, gates next
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
