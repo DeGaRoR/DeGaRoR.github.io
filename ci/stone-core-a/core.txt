@@ -1,4 +1,4 @@
-core.txt (partial, 2026-12-24T02:22:16Z): verdicts so far, from each gate's own GATE line; FAILROW lines word for word
+core.txt (partial, 2026-12-24T03:22:19Z): verdicts so far, from each gate's own GATE line; FAILROW lines word for word
 VERDICT COVERIDLE PASS  (G1.log)
 VERDICT NIGHTVISIBILITY PASS  (G1.log)
 VERDICT NIGHTEXPOSURE PASS  (G1.log)
