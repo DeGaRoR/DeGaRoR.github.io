@@ -1,0 +1,8 @@
+# JOB brutus1-unthr: brutus-1 with planes-thrplate-1 reverted (A0 24 Dec 10:15), card vs master BY ROW, for A0 Assist. Run from flyDiy/. Out: claude/ci-results-brutus1-unthr (commit ci/brutus1-unthr only; never a build or a source file). ~45-60 min.
+# CARD = claude/a0-brutus-1 9801f47611; MASTER = 9bc7a13a5c.
+git fetch -q origin claude/a0-brutus-1 && git checkout -q -f 9801f47611 && test "$(git rev-parse --short=10 HEAD)" = "9801f47611" && echo "HEAD card checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/brutus1-unthr; node tools/build.js > ci/brutus1-unthr/build_card.log 2>&1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=REALBAND,CREWLOAD,COCKPITCTL,PARTS,JOINPARITY,ENERGY,ENGCONFIG,COMMITHYGIENE > ci/brutus1-unthr/card.log 2>&1
+git checkout -q -f -- src tools builds index.html dev.html sw.js version.json 2>/dev/null
+# MASTER side: the card's red gates only, at 9bc7a13a5c (checkout -f + HEAD check), --no-build --jobs=2 --verbose, into ci/brutus1-unthr/master.log.
+# summary.txt: card P/F per gate; each card FAIL row word for word marked NEW or same; REALBAND's camelm row (litres, empty kg) on both sides.
