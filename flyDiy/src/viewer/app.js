@@ -25491,6 +25491,7 @@
       try { if (aa && aa.warmList) lists.push(aa.warmList()); } catch (e) {}
       try { if (typeof POST_FX !== 'undefined' && POST_FX.warmList) lists.push(POST_FX.warmList()); } catch (e) {}
       try { if (typeof CLOUDS !== 'undefined' && CLOUDS.warmList) lists.push(CLOUDS.warmList()); } catch (e) {}
+      try { if (window.SKY_GLARE && SKY_GLARE.warmList) lists.push(SKY_GLARE.warmList()); } catch (e) {}   // WX-WARM: the sun's glare quads (the canvas)
       try { if (inWorld && window.WATER && WATER.warmList) lists.push(WATER.warmList(THREE, renderer)); } catch (e) {}   // G2090: the interaction field's step + derive (a landplane's first wet contact links nothing)
       for (const g of PROG_WARM.passes(THREE, lists)) jobs.push(pass(g.helper, g.target === null ? null : PLAIN_RT()).catch(e => console.warn('pass compile:', e && e.message)));
     }

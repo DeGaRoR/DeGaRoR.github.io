@@ -571,7 +571,14 @@ const ALLOW = [
   // master 8dec759d6, both sides of this gate: every other boot/garage row equal (firstFrame 4180 / 4840 draws, landing 13189 / 15169
   // draws on BOTH - those reds are master's own) and the garage landing's GL calls LOWER (68405 -> 63431 Cub, 77141 -> 71200
   // Cessna); roll-out 1's restore (116 GL calls) and landing (90 draws, 1162 GL calls) fall to 0
-  { key: 'boot/garage:hangars/gl.calls', build: '*', upTo: 260, why: 'the side hangars at their stages, run by the boot - moved from roll-out 1\'s restore step (its landing gl.calls fall by more); PERF-LEAD yes 22 Dec', g: 'ROUNDTRIP' }
+  { key: 'boot/garage:hangars/gl.calls', build: '*', upTo: 260, why: 'the side hangars at their stages, run by the boot - moved from roll-out 1\'s restore step (its landing gl.calls fall by more); PERF-LEAD yes 22 Dec', g: 'ROUNDTRIP' },
+  // WS-549 (brutus-1, 24 Dec, A0 Assist's go: * World airfields' wx-warm ready): the rows REDS bisected to wx-menu-1 (ca8a19153), red on the bare
+  // brutus-1 tip ca43f895e6 (W8 wxbase-3) and on the pre-warm (wxwarm-3) to the count: cub/cessna stand/world.terrainH 137.5->149.5; cub garage:compile bytes.uniforms 990844->1024952, draws.total 6367->6636; cessna 990844->1023700, 6367->6634. (FRAMECOST's garage:landing rows are master's own red - not re-pinned here)
+  { key: 'stand/world.terrainH', build: '*', rise: 12, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/bytes.uniforms', build: 'cub', rise: 34108, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/bytes.uniforms', build: 'cessna', rise: 32856, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/draws.total', build: 'cub', rise: 269, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/draws.total', build: 'cessna', rise: 267, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------
