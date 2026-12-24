@@ -1,0 +1,4 @@
+RUNNING pilotreds-6-pilot
+APSMOOTH (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 1
