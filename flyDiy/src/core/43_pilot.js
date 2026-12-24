@@ -2513,7 +2513,7 @@ function makePilot(sim, def, world, opts) {
     if (ap.trackHold) {
       const L = ap.phase === 'ROLL' || ap.phase === 'ROLLOUT' || ap.phase === 'ABORT' ? (A.lookRoll ?? 25)
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
-              : (ap.phase === 'LINEUP' && (trike || (SKISEL && ap.stopAfterLineup && deepAt(cg[0], cg[2]))) && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
+              : (ap.phase === 'LINEUP' && (trike || (SKISEL && ap.stopAfterLineup)) && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
               : lookC;
       const fx = ap.dirX * L, fz = -sCr;
@@ -4515,9 +4515,16 @@ function makePilot(sim, def, world, opts) {
         // centreline in the pivot and walked back to it at 2.4 m/s on a 20 m look - downhill, 18 m of the flat top gone and
         // the hold 29.5 m down. On an altiport the walk is 1.2 m/s on a 10 m look (ap's altiLook): every metre there is the
         // flat run before the slope
-        const altiM = (trikeMerge || skiMerge) && !!ap.route.from.altiport;
+        // SKI-HOLD 7 (skihold-3's H6/B6: the backtrack straight from the hold, 41 deg off, turned off the strip's edge and down the
+        // side slope - SKI-HOLD 6 withdrawn): a wheel-ski's line-up from the HOLD walks on the short strip's look on EVERY snow
+        // (SKI-HOLD 3: brutus's packed take-off off in 52 m, master's rows the same); only the test it stops on depends on the
+        // snow - lined up as HOLD wants it in deep snow, where the HOLD rolls from where it stops (SKI-HOLD 4: brutus's powder),
+        // within half the width - 1.5 m elsewhere, where the backtrack's pivot lines it up (SKI-HOLD 5: the tight test crept
+        // 48 m down the packed slope; the merge at the usual pace and look, SKI-HOLD 5, ran 143 m down it)
+        const skiWalk = skiMerge || skiEdge;
+        const altiM = (trikeMerge || skiWalk) && !!ap.route.from.altiport;
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
-                                        gsp: alig > 0.5 && !trikeMerge && !skiMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
+                                        gsp: alig > 0.5 && !trikeMerge && !skiWalk && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
         setStatus('lining up on the centreline', [
           cond('off centre', Math.abs(sCr), 8, Math.abs(sCr) < 8, 'm'),
@@ -4644,13 +4651,7 @@ function makePilot(sim, def, world, opts) {
           // 300 m, a taildragger at an altiport's hold with 8 m or more of strip behind it to gain backtracks to the upper end
           // whatever its run needs (lineupPose, the skip, places it there too). A tricycle cannot turn toward a point behind it
           // on a strip this narrow (TAXI's pivot is a taildragger's): its hold stays the graph's - OWED
-          // SKI-HOLD 6 (skihold-3's B5: brutus's packed take-off never rolled in 150 s): A WHEEL-SKI AT AN ALTIPORT'S HOLD TAKES
-          // THE BACKTRACK STRAIGHT AWAY, lined up or not. The backtrack follows anyway on a firm or packed top (the rule below)
-          // and its pivot at the end lines it up; the line-up first (41 deg off, 3.8 m off the 12 m strip) merged along the
-          // strip at the usual pace and stopped 143 m down it, the backtrack took 50 s back up and the skis' cycle met the
-          // cut. Within the strip's half-width + 3 m, on its wheels (TAXI turns it on the spot)
-          const skiBack = SKISEL && !!ap.route.from.altiport && Math.abs(sCr) <= half + 3;
-          if (!trike && !ap.holdBack && ((onStrip && alig > 0.95) || skiBack) && isFinite(RgMin) && !sim.hydro &&
+          if (!trike && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro &&
               (ap.route.from.len || 1100) < 300 && ap.takeoffDir) {
             const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
