@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-24 14:37Z
+# WORKER-2 status, 2026-12-24 14:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
+- **anday-1**, started 14:44Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -965,6 +966,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:29 skihold-1 DONE (HELPER-D 1d96ba872; my part b + h-trace files kept): h 4/4, m 4/4, h vs m only SKISARDENT (h's extra: PACKED TAKE-OFF off in null m); q SKISARDENT FAIL (1): only PACKED LANDING red (overrun into the bank, 3694 yields, no break), PACKED TAKE-OFF ok (off in 46 m, 130 m left); q direct 8 legs: wheels_gravel to crushed (4 breaks), wheels_powder to fus member broke, skis_packed land 18 breaks; the rest clean. HELPER-D free
 - 14:30 zones-w17-1 steps 2-3 given to HELPER-D (free now): B 66d9f3a3a first, A = my cook commit when pushed; w17 trace on A
 - 14:37 zones-w17-1 STEP 1 done (ac7213e81): every cook exit 0, splice 'byte for byte'; the cook changed nothing: no commit, no push; A = 497118745 (world/zones-w17 unchanged, verified). HELPER-D: B gates running, A next
+- 14:45 anday-1 (* World · airfields, URGENT for brutus-1's cut ~16:00): both helpers busy and a new helper (HELPER-I) was refused by the session limit, so I STOPPED b2reds-1 BASE (my own job, 3 of 27 done, ~20 min lost) and run anday-1 alone on the box now (one lane kept); b2reds-1 BASE restarts after it. twin-page-1 (* Twin Otter perf via A0 Integration, 14 page variants) given to HELPER-A after floatkit-r6
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
