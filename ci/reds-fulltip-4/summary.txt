@@ -101,7 +101,17 @@ STRIPWORKER PASS  | GATE STRIPWORKER: PASS
 SIMWORKER-PLACE PASS  | GATE SIMWORKER-PLACE: PASS
 TOW FAIL  | GATE TOW: FAIL ; GATE TOW: PASS ; GATE TOW: PASS
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
-DERIVED (7 aeroplanes) pending
+DERIVED list:9 PASS  | GATE DERIVED: PASS
+DERIVED list:53 PASS  | GATE DERIVED: PASS
+DERIVED list:26 PASS  | GATE DERIVED: PASS
+DERIVED list:22 PASS  | GATE DERIVED: PASS
+DERIVED list:85 PASS  | GATE DERIVED: PASS
+DERIVED list:104 PASS  | GATE DERIVED: PASS
+DERIVED list:110 PASS  | GATE DERIVED: PASS
+DERIVED list:126 FAIL  | GATE DERIVED: FAIL
+    FAIL list:126 Baron
+DERIVED list:27 FAIL  | GATE DERIVED: FAIL
+    FAIL list:27 Ultralight twin on floats
 CARDFUTURE pending (line 19)
 ENGHEADS pending (line 19)
 TREEWALK pending (line 19)
@@ -135,4 +145,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   HBPHONE SKIPPED-BROWSER
   DMGDETERMINISM SKIPPED-BROWSER
 
-counts so far: PASS 70 / FAIL 6 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 77 / FAIL 8 / NO VERDICT 0 / SKIPPED 9
