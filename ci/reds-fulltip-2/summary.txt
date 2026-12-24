@@ -2,7 +2,7 @@ reds-fulltip-2 (WORKER-8): ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, list fu
 SKIPPED-BROWSER (WORKER-8 is node only): PRECISE, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST (plane_shot.js / page_rig.js / own Chrome).
 
 line 1: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
-line 2: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYP
+line 2: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,LIVERYSTROKE
 line 3: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWM
 line 4: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
 line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,DMGSKIN,INPUT,EN
@@ -22,5 +22,19 @@ line 18: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbos
 line 19: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 
 Per gate (its own GATE line; FAIL rows word for word under it):
+  GATE NIGHTVISIBILITY: PASS
+  GATE PACKINPUTS: PASS
+  GATE TOTEM: PASS
+  GATE HANGARVIEW: PASS
+  GATE PACE: PASS
+  GATE LIVERYTEXT: PASS
+  GATE PACECADENCE: PASS
+  GATE ROUTES: PASS
+  GATE PATCHBOUNDS: PASS
+  GATE HYPOT: PASS
+  GATE BOOMBOX: PASS
+  GATE FADES: PASS
+  GATE DAY: PASS
+  GATE LIVERYSTROKE: PASS
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
