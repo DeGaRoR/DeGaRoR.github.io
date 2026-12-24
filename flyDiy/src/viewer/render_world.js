@@ -8040,7 +8040,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (world.buildReads) world.buildReads(1);
         try { return edgeD.warm(w.ti, w.tj, until); } finally { if (world.buildReads) world.buildReads(-1); }
       };
+      // FILL-COST (Perf Lead 24 Dec, the HP load: TREE-FLAT made the same woods cost ~5.7x the walk and 5x the build in node -
+      // walk 290 -> 1 642 ms, build 15 -> 73 ms for 92 builds / 171 479 trees): a walk SEGMENT is one walk() call, and each call
+      // took the biomes' knobs snapshot again (28c BIO.hold: 'the walk's top cost') - 5 segments a row where a row was one call.
+      // The step holds ONE snapshot for all its walk units, taken at its first walk unit and dropped when the step ends (the
+      // editor's live knobs still reach the next step, as they reached the next row). ?fillhold=0 the per-call snapshot again
+      const FILL_HOLD = !(typeof location !== 'undefined' && /[?&]fillhold=0(?:&|$)/.test(location.search || ''));
+      const BIO_STEP = { on: false };
       const fillStep = (eye, budgetMs, cg) => {
+        try { return fillStepRun(eye, budgetMs, cg); } finally { if (BIO_STEP.on) { BIO_STEP.on = false; BIO.hold(false); } }
+      };
+      const fillStepRun = (eye, budgetMs, cg) => {
         cg = cg || eye;
         const t0 = performance.now(), end = t0 + budgetMs;
         const maint = !(tick++ % 12) || (!cur && queue.length);
@@ -8065,6 +8075,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             if (cur.warm) { if (edgeWarm(cur.warm, -Infinity)) cur.warm = null; }   // the cold edge tile a point met: ONE row of its cells a unit
             else {
               const gx1 = HOSTB && !SHAPE.real ? NG : Math.min(NG, cur.gx + FILL.walkSeg), ED = edgeD && edgeD.warm ? edgeD : null;   // (cones refused: the row in one call, counted once)
+              if (FILL_HOLD && !BIO_STEP.on && BIO && BIO.hold && !BIO.held) { BIO.hold(true); BIO_STEP.on = true; }   // FILL-COST: one knobs snapshot a step
               WSEG = { gx0: cur.gx, gx1, st: cur }; if (ED) ED.hold = EDGE_HOLD;
               try { walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, cur.gz + 1, cur.part); cur.gx = gx1; if (gx1 >= NG) { cur.gz++; cur.gx = 0; } }
               catch (e) { if (e !== EDGE_HOLD) throw e; cur.warm = { ti: e.ti, tj: e.tj }; }   // cur.gx: the point that met it (walkRows)
