@@ -968,7 +968,7 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
       const w = f(sd, yT + dy, zT + dz);
       if (w != null && Math.abs(w) > 0.02) m = Math.min(m, Math.abs(w));
     }
-    if (isFinite(m) && m - 0.002 < Math.abs(wx)) wx = sd * (m - 0.002);
+    if (isFinite(m) && m - 0.002 < Math.abs(wx)) wx = sd * Math.max(m - 0.002, Math.abs(wx) - 0.008);   // PROBE B: the shift capped at 8 mm
   }
   const inb = wx > 0 ? -1 : 1;               // inboard direction
   const piv = [wx + inb * 0.03, yT - 0.01, zT - 0.04];
