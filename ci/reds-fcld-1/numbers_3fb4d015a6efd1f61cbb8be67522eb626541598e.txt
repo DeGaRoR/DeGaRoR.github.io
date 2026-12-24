@@ -1,0 +1,5 @@
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:landing/gl.calls                        61478      55740 down
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:landing/gl.calls                        69641      63395 down

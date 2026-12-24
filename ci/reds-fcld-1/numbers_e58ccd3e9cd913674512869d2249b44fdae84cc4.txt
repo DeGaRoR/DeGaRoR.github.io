@@ -1,0 +1,15 @@
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:firstFrame/draws.total                   4098       4180 RED
+cub     boot/garage:firstFrame/three.frustumTests            4557       4654 RED
+cub     boot/garage:landing/draws.total                     12304      12540 RED
+cub     boot/garage:landing/gl.calls                        61478      56310 down
+cub     boot/garage:landing/three.frustumTests              13681      13962 RED
+cub     boot/garage:restore/three.updateMatrixWorld           684        703 ALLOW
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:firstFrame/draws.total                   4726       4840 RED
+cessna  boot/garage:firstFrame/three.frustumTests            5363       5489 RED
+cessna  boot/garage:landing/draws.total                     14178      14520 RED
+cessna  boot/garage:landing/gl.calls                        69641      64079 down
+cessna  boot/garage:landing/three.frustumTests              16089      16467 RED
+cessna  boot/garage:restore/three.updateMatrixWorld           944        962 RED

@@ -1,0 +1,7 @@
+HEAD a3f61791f10673bb2238481016e16bbf4de4225b (want a3f61791f10673bb2238481016e16bbf4de4225b)
+start 2026-12-24T02:25:15Z
+nproc 4; node v22.23.5; alone on this machine (WORKER-5 stopped its own cards-a4 rerun for it: FRAMECOST measures frame cost); each step built by run.sh, never committed
+cmd: git fetch origin claude/perf-ladder-3 claude/reds-tmld-m1 && cp ci/reds-fc92/run.sh /tmp/fcg.sh && STEPS="e58ccd3e9cd913674512869d2249b44fdae84cc4 3fb4d015a6efd1f61cbb8be67522eb626541598e" OUT=ci/reds-fcld-1 bash /tmp/fcg.sh
+cmd exit 0
+end 2026-12-24T02:35:57Z
+[Thu Dec 24 00:12:46 2026] Memory cgroup out of memory: Killed process 23098 (node) total-vm:59292404kB, anon-rss:5997804kB, file-rss:34064kB, shmem-rss:0kB, UID:0 pgtables:58552kB oom_score_adj:0

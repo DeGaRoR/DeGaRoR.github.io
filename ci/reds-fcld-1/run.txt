@@ -1,0 +1,44 @@
+== e58ccd3e9cd913674512869d2249b44fdae84cc4 LADDER-3: the impostor bake's retries wait while the loading screen is up; the r
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (9)
+-- the 11 rows + stand terrainH at e58ccd3e9cd913674512869d2249b44fdae84cc4 (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:firstFrame/draws.total                   4098       4180 RED
+cub     boot/garage:firstFrame/three.frustumTests            4557       4654 RED
+cub     boot/garage:landing/draws.total                     12304      12540 RED
+cub     boot/garage:landing/gl.calls                        61478      56310 down
+cub     boot/garage:landing/three.frustumTests              13681      13962 RED
+cub     boot/garage:restore/three.updateMatrixWorld           684        703 ALLOW
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:firstFrame/draws.total                   4726       4840 RED
+cessna  boot/garage:firstFrame/three.frustumTests            5363       5489 RED
+cessna  boot/garage:landing/draws.total                     14178      14520 RED
+cessna  boot/garage:landing/gl.calls                        69641      64079 down
+cessna  boot/garage:landing/three.frustumTests              16089      16467 RED
+cessna  boot/garage:restore/three.updateMatrixWorld           944        962 RED
+== 3fb4d015a6efd1f61cbb8be67522eb626541598e REDS probe (never to land): perf-tailmerge-1 + perf-ladder-3 together, for FRAME
+build exit 0
+FRAMECOST exit 0
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+-- the 11 rows + stand terrainH at 3fb4d015a6efd1f61cbb8be67522eb626541598e (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:landing/gl.calls                        61478      55740 down
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:landing/gl.calls                        69641      63395 down
+-- new at 3fb4d015a6efd1f61cbb8be67522eb626541598e:
+-- gone at 3fb4d015a6efd1f61cbb8be67522eb626541598e:
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+END 0
