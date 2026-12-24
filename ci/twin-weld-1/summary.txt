@@ -1,0 +1,12 @@
+RUNNING twin-weld-1: through v1
+
+HEAD d8e872ec88ed003bc03075ee02524c49d412da61 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed)
+v1: exit 0 16:00:30
+
+-- AIRCRAFT WELD, OWNERS, PAGE and TWIN_BISECT_OK / FAILED lines
+3:PAGE v1 (laptop): frame 63.4 ms (p90 67.38), render 20.19 | draws {"other":581} | tris {"other":6136252} | programs 215 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 143 s, roll-out 1 s, page errors 108
+6:   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):
+44:   AIRCRAFT WELD: verts 1253974, unique by all attributes 363860, by pos+nrm+uv 363750, by pos 277044; tris 518947, geo MB 80.34
+45:   OWNERS TOTAL: draws 581, tris 8621251, geo MB 357.02
+49:PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+51:TWIN_BISECT_OK
