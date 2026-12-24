@@ -1,0 +1,5 @@
+# JOB perf-garage-2b: run AFTER perf-garage-2 ends. Card claude/perf-garage-2 0a9cfd25db (Garage's MATONCE rebase fix). Run from flyDiy/. Out: claude/ci-results-perf-garage-2 (add folder ci/perf-garage-2b; fast-forward on top of perf-garage-2's commit). Minutes.
+git fetch -q origin claude/perf-garage-2 && git checkout -q -f 0a9cfd25db && test "$(git rev-parse --short=10 HEAD)" = "0a9cfd25db" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/perf-garage-2b; node tools/build.js > ci/perf-garage-2b/build.log 2>&1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,COMMITHYGIENE > ci/perf-garage-2b/card.log 2>&1
+# summary.txt: P/F per gate; every FAIL row word for word, and for PROGRAMS whether the same row is on perf-garage-2's BASE side (ca43f895e6).
