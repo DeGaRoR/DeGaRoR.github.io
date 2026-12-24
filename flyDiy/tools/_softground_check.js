@@ -118,9 +118,9 @@ function run(o) {
     check(S && S.k > 0 && S.n > 0 && S.zMax > 0 && S.zMax <= 0.5 && Array.isArray(S.ski) && S.ski[0] > 0 && S.ski[1] > S.ski[0], 'B the layer ' + c + ' (k, n, zMax, a ski pair kinetic < breakout)', JSON.stringify(S));
   }
   for (let c = 0; c < 15; c++) check(c === 4 ? o.GROUND_SKI_MU[c] === null : (Array.isArray(o.GROUND_SKI_MU[c]) && o.GROUND_SKI_MU[c][0] < o.GROUND_SKI_MU[c][1]), 'B the ski\'s friction on ' + c, JSON.stringify(o.GROUND_SKI_MU[c]));
-  // (SKI-MU, A0 24 Dec: packed's kinetic left 4.6's "ideal, -3 C 0.03-0.05" optimum for a rolled strip's 0.08 - between the
-  //  ideal and cold dry (0.10-0.20) bands, at wet's low edge (0.08-0.12); the row was <= 0.05)
-  check(o.GROUND_SKI_MU[8][0] > 0.05 && o.GROUND_SKI_MU[8][0] <= 0.12 && o.GROUND_SKI_MU[8][0] < o.GROUND_SKI_MU[0][0], 'B a ski slides on packed snow (a rolled strip: above 4.6\'s ideal 0.05, at most wet\'s 0.12, SKI-REFERENCES 4.6) and better than on grass');
+  // (SKI-MU, A0 24 Dec: packed's kinetic left 4.6's "ideal, -3 C 0.03-0.05" optimum for its "cold dry, -10 C or colder,
+  //  0.10-0.20" band, the snow the game's winter strips stand for; the row was <= 0.05)
+  check(o.GROUND_SKI_MU[8][0] >= 0.10 && o.GROUND_SKI_MU[8][0] <= 0.20 && o.GROUND_SKI_MU[8][0] < o.GROUND_SKI_MU[0][0], 'B a ski slides on packed snow (cold dry: 0.10-0.20, SKI-REFERENCES 4.6) and better than on grass');
   for (const [nm, len] of o.sideTables) check(len === 15, 'B ' + nm + ' has 15 entries', len);
 
   // C. sinking with pressure (every soft layer)
