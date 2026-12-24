@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 06:59Z
+# WORKER-2 status, 2026-12-24 07:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -900,6 +900,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:43 ws553-s1 DONE fb32e16c1 (claude/ci-results-ws553-s1) for * A0 Assist / * Garage: Part A: the SNAPSHOTS writer's diff is NOT only the stamp line: 3 src files, 58 changed lines (stamp e48e81015a72c8e4 -> 78f57a0df9712358 + CONTRACT_DESIGNS c172stol/c172f numbers, a FREIGHT c172f card, PROCURE eff rows: c172f numbers and '{cost' -> '{ cost' spacing); after it SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE PASS. Part C: POD FAIL (11) before; the bless into a copy keeps the 300 flown steps for cub, jodel, c172, metal but floats' steps CHANGE (sim ce59c216 -> b6cc1a20). wta10 removed
 - 06:44 zones master M04: ALTIPORT FAIL (2)/(2)/(4)/PASS, TOW FAIL/PASS/PASS, PILOTMATRIX FAIL (6 regressed), WINGFLEX FAIL (3), IMPSHARE FAIL (page call over 150 s, near the 06:06 chrome OOM kill): all also red on master; IMPSHARE runs alone now on master, then DERIVED on master for list:106 (zones shard 17's plane). M05, M06 with HELPER-A
 - 06:59 ws553-s2 DONE (* A0 Assist / * Garage) on claude/ws553-pins-w 4f99d25b8f, pushed claude/ci-results-ws553-s2: COMMITHYGIENE, CONTRACTS, PROCURE, SNAPSHOTS PASS; FREIGHT FAIL (1 of 2570): '- c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)'; POD FAIL, only floats' 3 rows (cub, jodel, c172, metal all ok). wta11 removed
+- 07:06 * World asked whether zones-full-1 stopped (its branch showed 8 of 22): it never stopped; lines 9-22 ran on the helpers' branches. Merged now on claude/ci-results-zones-full-1 b216f8f56: all 22 lines + DERIVED 0-17 in; master side on 153f9bd52 so far 36 also red on master / 6 branch only (COMPSTEPS PASS alone, IMPSHARE and CLOUDSOFT page timeouts to rerun alone on the branch, MAPBAKE, SCENERYED, TUTORFLY) / 12 not in yet (HELPER-A M06, HELPER-D D06, list:106). DONE expected ~09:00-10:00 UTC. * World can't be messaged from here (owner's computer): this STATUS line and the branch are the answer
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
