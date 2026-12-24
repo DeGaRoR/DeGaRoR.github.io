@@ -116,10 +116,10 @@
       PREM.host.attach();
       // SCENERY-EDIT-OPEN (A0 24 Dec, the browser proof: the fly camera opened ~2 m off the ground, the discs specks, the rim off the
       // screen): still WASD by default and where the world was, but LOOKING DOWN at where the aeroplane stood, PREM_OPEN_DIST metres
-      // from it, PREM_OPEN_PITCH down, from the flight eye's side (the same framing as the orbit, Tab)
+      // from it, PREM_OPEN_PITCH down, from the flight eye's side (the orbit aimed the same, Tab)
       { const cg = sim.cgPos(), cs = PREM.host.cameras; cs.centreOn(cg[0], cg[2]);
         const yo = Math.atan2(eye0.x - cg[0], eye0.z - cg[2]), y0 = isFinite(yo) && Math.hypot(eye0.x - cg[0], eye0.z - cg[2]) > 0.5 ? yo : undefined;
-        if (cs.frame) cs.frame(PREM_OPEN_DIST, PREM_OPEN_PITCH, y0);
+        if (cs.aim) cs.aim(PREM_OPEN_DIST, PREM_OPEN_PITCH, y0);
         if (cs.flyOk()) {
           const yy = y0 !== undefined ? y0 : 0, gy = world.terrainH(cg[0], cg[2]), h = Math.cos(PREM_OPEN_PITCH) * PREM_OPEN_DIST;
           const ex = cg[0] + h * Math.sin(yy), ez = cg[2] + h * Math.cos(yy), ey = Math.max(gy + Math.sin(PREM_OPEN_PITCH) * PREM_OPEN_DIST, world.terrainH(ex, ez) + 15);
