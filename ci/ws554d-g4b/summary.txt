@@ -1,0 +1,90 @@
+ws554d-g4b: WS-554 D release re-check. A = 47359ebea042ea5b25f6f947ae41d15f990700ca (D1 + ghost), B = 9d040a74597d1bbd7a14fc2e52e5753b5e69bfd6 (D1 alone); both HEADs checked; fresh worktrees; built uncommitted; alone in the container; browser gates --jobs=1
+B was run because A had red in steps 1 and 2.
+
+ANSWER to the sender's question: NO. With NO interrupt (A_noint.log), the cub's edLamp_beacon DIFFER does not show up: every row is 'same', 'every drag ended on the plain build's aeroplane', GATE INSTANT: PASS. It shows up only with --interrupt stSpan (seatH / halfW / roofY / noseDroop, DIFFER 2 each), and on B as well as A.
+
+VERDICTS:
+  A step1: PRECISE FAIL, INSTANT FAIL (1 row: cub halfW)  | B step1: PRECISE PASS, INSTANT FAIL (1 row: cub halfW, the same red rows as A apart from times)
+  A step2: noint PASS, stSpan FAIL (4 rows)               | B step2: noint PASS, stSpan FAIL (4 rows, the same red rows as A apart from times)
+  So the PRECISE FAIL (the Lab's knob, WS-554 E) is A only (D1 + ghost); the INSTANT halfW DIFFER and the stSpan 4-row DIFFER are on B (D1 alone) too.
+
+WALL TIMES (run.log):
+  A build exit 0 wall 3 s
+  A step1 gates exit 1 wall 1466 s 18:08:15
+  A step2a noint exit 0 wall 526 s
+  A step2b stspan exit 1 wall 542 s; step2 total 1068 s 18:26:07
+  B build exit 0 wall 4 s
+  B step1 gates exit 1 wall 1351 s 18:48:56
+  B step2a noint exit 0 wall 479 s
+  B step2b stspan exit 1 wall 493 s; step2 total 972 s 19:05:11
+
+===== A step 1: .log GATE lines and red rows (word for word)
+  FAIL PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.009999999999999998, 0.005000000000000001, 0.009999999999999998, 0.0050000000000000044, 0.009999999999999995, 0.0050000000000000044, 0.009999999999999995 vs 0.07398273736128237)
+  FAIL PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([true,true,true,true,true,true,true,true,true])
+GATE PRECISE: FAIL
+  interrupt: rimW released, its structural slices waiting [crew cowl eng gear float fin stab access light energy hinge pod]; wgSpan pressed: the hold off
+  halfW        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (16.7 s)
+  interrupt: rimW released, its structural slices waiting [crew cowl eng gear float fin stab access light energy hinge pod]; wgSpan pressed: the hold off
+GATE INSTANT: FAIL (1 row(s) differ)
+PRECISE   FAIL   184.0 s
+INSTANT   FAIL  1281.4 s
+BATTERY: FAIL — never deliver red.
+
+-- run_gates summary table (A)
+──────── summary ────────
+PRECISE   FAIL   184.0 s
+INSTANT   FAIL  1281.4 s
+total           1465.4 s
+
+BATTERY: FAIL — never deliver red.
+
+===== A step 2: A_noint.log verdict, interrupt lines and DIFFER lines with what follows (word for word)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+   (spec paths: --specdiff printed no spec-path line in this run; each DIFFER's detail rows are edLamp_beacon @634/@635, short vs long, in the log)
+
+===== A step 2: A_stspan.log verdict, interrupt lines and DIFFER lines with what follows (word for word)
+  interrupt: stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off
+  interrupt: not judged beyond the hold - stSpan's release left no structural slice
+  seatH        previews 4/4 (deformed 0)  objects 686/686  DIFFER 2  (noise 3)  release: whole (the crew moved in the drag)  (11.1 s)
+  halfW        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (14.5 s)
+  roofY        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (11.0 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (11.6 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
+   (spec paths: --specdiff printed no spec-path line in this run; each DIFFER's detail rows are edLamp_beacon @634/@635, short vs long, in the log)
+
+===== B step 1: .log GATE lines and red rows (word for word)
+GATE PRECISE: PASS
+  interrupt: rimW released, its structural slices waiting [crew cowl eng gear float fin stab access light energy hinge pod]; wgSpan pressed: the hold off
+  halfW        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (15.8 s)
+  interrupt: rimW released, its structural slices waiting [crew cowl eng gear float fin stab access light energy hinge pod]; wgSpan pressed: the hold off
+GATE INSTANT: FAIL (1 row(s) differ)
+INSTANT   FAIL  1199.3 s
+BATTERY: FAIL — never deliver red.
+
+-- run_gates summary table (B)
+──────── summary ────────
+PRECISE   PASS   152.0 s
+INSTANT   FAIL  1199.3 s
+total           1351.3 s
+
+BATTERY: FAIL — never deliver red.
+
+===== B step 2: B_noint.log verdict, interrupt lines and DIFFER lines with what follows (word for word)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+   (spec paths: --specdiff printed no spec-path line in this run; each DIFFER's detail rows are edLamp_beacon @634/@635, short vs long, in the log)
+
+===== B step 2: B_stspan.log verdict, interrupt lines and DIFFER lines with what follows (word for word)
+  interrupt: stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off
+  interrupt: not judged beyond the hold - stSpan's release left no structural slice
+  seatH        previews 4/4 (deformed 0)  objects 686/686  DIFFER 2  (noise 3)  release: whole (the crew moved in the drag)  (11.5 s)
+  halfW        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (15.0 s)
+  roofY        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (11.0 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (11.3 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
+   (spec paths: --specdiff printed no spec-path line in this run; each DIFFER's detail rows are edLamp_beacon @634/@635, short vs long, in the log)
+
+DONE ws554d-g4b
