@@ -27,3 +27,6 @@ a_master_DERIVED_s10.log: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, checked
 a_master_DERIVED_s10.log: end 2026-12-24T05:49:22Z, ===== EXIT 0 2026-12-24T05:49:22Z
 a_master_DERIVED_s12.log: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, checked; nproc 4, loadavg 1.78 1.46 1.38 1/152 28947; start 2026-12-24T05:49:22Z
 a_master_DERIVED_s12.log: end 2026-12-24T06:00:13Z, ===== EXIT 0 2026-12-24T06:00:13Z
+NOTE: card and master split the aeroplanes into shards differently. Card s10 = list:54, list:85, list:126 Baron; master s10 = list:54, list:57. Card s12 = list:50, list:58 PC-6 on Wiplines; master s12 = list:50, list:97. So master's same-numbered shards did not run the two aeroplanes that are red on the card (list:126 Baron, list:58 PC-6 on Wiplines).
+/workspace/wt: build outputs restored, untracked removed; status: 
+/workspace/wtfix: build outputs restored, untracked removed; status: 

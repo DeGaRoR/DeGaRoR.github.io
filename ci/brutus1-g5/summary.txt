@@ -1,4 +1,4 @@
-RUNNING brutus1-g5-a: card shards 9 of 9 in, 7/2/0 so far; master side 2 of 2 red/no-verdict shards run; red on master so far: none
+DONE brutus1-g5-a: card DERIVED shards 9-17 7/2/0; red on master: none
 brutus1-g5-a (a share of brutus1-g5, A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); timeout 3000 node tools/_derived_check.js --shard=i/18; P/F/NV = PASS/FAIL/NO VERDICT, from each shard's own GATE DERIVED line only; exit 124 = NO VERDICT
 
 == EACH SHARD (card), its FAIL rows word for word; master for each card red / no-verdict shard
