@@ -6,7 +6,7 @@ C run_gates --only=SKIS,SLOPE,SOFTGROUND --jobs=1 (exit 1):
   GATE SLOPE: PASS
   GATE SKIS: FAIL (1)
   SKIS red row: FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
-  The parent check (SKIS alone on f57a00a72, before SKI-CHOCK) follows after deform-cubcapsize2 on the box; it will be appended here.
+  Parent check, SKIS alone on f57a00a72 (before SKI-CHOCK; HEAD checked): GATE SKIS: FAIL (1), the SAME row 'FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)'. So the red is not SKI-CHOCK's; it is already on the parent. Log out/p_skis.log.
   The roll rows (pc6_packed_up8 etc.) are equal in A and B (66.5 / 40.6 / 75.1 m).
 
 ######## A

@@ -2,3 +2,4 @@ job: deform-skichock
 sha: 2d65450a5b2e57d821998fc29f3c15b762e77a4f
 tree: 2d65450a5b2e57d821998fc29f3c15b762e77a4f (claude/deform-skichock-wip)
 out: claude/ci-results-deform-skichock (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+sha_parent: f57a00a72dd39c6bc598bf44d7f41a776159ae7b (SKIS only)
