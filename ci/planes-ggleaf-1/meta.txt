@@ -1,0 +1,5 @@
+job: planes-ggleaf-1
+ref: dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 (claude/a0-brutus-1)
+sha: dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+tools: flyDiy/tools/_scratch_ggleaf.js from 45c2e66eb, flyDiy/tools/_geargap.js from 991ae3bd0 (both untracked, never committed); side run; 40 min cap
+out: claude/ci-results-planes-ggleaf-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
