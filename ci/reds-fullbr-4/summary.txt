@@ -1,0 +1,1 @@
+CANCELLED, moved to another worker - reds-fullbr-4 (from * A0 REDS). WORKER-9 got the JOB and its CANCEL together and NEVER STARTED it: nothing was fetched, built or run. 2026-12-24T12:29:46Z
