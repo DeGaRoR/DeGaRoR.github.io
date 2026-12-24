@@ -3,3 +3,7 @@ ref a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6 ([build]: build.js once,
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T02:43:17Z
 NOTE: REDUCED: on this same SHA, claude/ci-results-pilotreds-6-all, -all-1, -all-2 and -all-3 (another worker's --all battery) already hold gate-own GATE lines for 16 of the 17 gates asked for. Only APSMOOTH has none there, so only APSMOOTH is run here. Send the full list again if a fresh run of all 17 is still wanted.
+S1-fetch: 2026-12-24T02:43:22Z -> 2026-12-24T02:43:52Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin a31137fd60a10ed54558926c0d57ddea47cd583f && (git worktree remove --force /workspace/wt-pilotreds-6-pilot 2>/dev/null; git worktree add -q --detach /workspace/wt-pilotreds-6-pilot a31137fd60a10ed54558926c0d57ddea47cd583f)
+S2-head: 2026-12-24T02:43:52Z -> 2026-12-24T02:43:52Z exit 0: test "$(git rev-parse HEAD)" = "a31137fd60a10ed54558926c0d57ddea47cd583f" && echo "HEAD a31137fd60a10ed54558926c0d57ddea47cd583f, checked" || { echo WRONG HEAD; exit 9; }
+HEAD a31137fd60a10ed54558926c0d57ddea47cd583f, checked
+S3-build: 2026-12-24T02:43:52Z -> 2026-12-24T02:43:55Z exit 0: node flyDiy/tools/build.js
