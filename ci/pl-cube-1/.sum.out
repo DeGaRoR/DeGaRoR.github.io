@@ -1,0 +1,2 @@
+DONE pl-cube-1: 4 PASS, 1 FAIL, 0 NO VERDICT. ROUNDTRIP FAIL (5)
+ref bdd24a862300e1076d67d611c3927e90f3740702 ("CUBE-LEAN (SKIN-PROGRAMS, Perf Lead 23 Dec): the reflection cube's compile leaves the probe's hidden"). Built here uncommitted (node tools/build.js); built files never committed or pushed.

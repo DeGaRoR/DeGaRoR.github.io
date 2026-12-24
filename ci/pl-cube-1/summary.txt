@@ -1,0 +1,27 @@
+DONE pl-cube-1: 4 PASS, 1 FAIL, 0 NO VERDICT. ROUNDTRIP FAIL (5)
+ref bdd24a862300e1076d67d611c3927e90f3740702 ("CUBE-LEAN (SKIN-PROGRAMS, Perf Lead 23 Dec): the reflection cube's compile leaves the probe's hidden"). Built here uncommitted (node tools/build.js); built files never committed or pushed.
+Command, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=GARAGEFIRST,BOOT,UISMOKE,ROUNDTRIP,COMMITHYGIENE --jobs=2
+Node only: a watcher killed any Chrome/headless process every 15 s (log: watcher lines below, none = never fired).
+PROGRAMS: SKIPPED-BROWSER (not run: its chain loads master_bench.js).
+
+== each gate: verdict and FAIL rows, word for word ==
+GARAGEFIRST    PASS
+BOOT           PASS
+UISMOKE        PASS
+ROUNDTRIP      FAIL (5)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+COMMITHYGIENE  PASS
+
+== the runner's summary ==
+UISMOKE   PASS   212.0 s
+BOOT      PASS     0.1 s
+ROUNDTRIP FAIL  1603.7 s
+GARAGEFIRST PASS     0.2 s
+COMMITHYGIENE PASS     3.5 s
+total           1819.5 s
+wall            1603.7 s  (jobs 2)
+BATTERY: FAIL — never deliver red.

@@ -1,0 +1,10 @@
+JOB pl-cube-1 (WORKER-10 fly helper)
+ref bdd24a862300e1076d67d611c3927e90f3740702
+tree /workspace/wt/c1
+nproc 4; v22.24.0
+
+build bdd24a862300e1076d67d611c3927e90f3740702 start 2026-12-24T11:30:27Z
+build exit 0 2026-12-24T11:30:30Z
+gates start 2026-12-24T11:30:30Z loadavg 2.03 2.64 2.16
+gates end 2026-12-24T11:57:14Z exit 1
+
