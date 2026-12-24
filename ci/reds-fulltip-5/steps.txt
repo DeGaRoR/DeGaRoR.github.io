@@ -16,3 +16,5 @@ line 07 start 17:37:11Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 07 exit 0 17:43:38Z
 line 08 start 17:43:40Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,FLIGHTSCRIPT
 line 08 exit 0 18:27:38Z
+line 09 start 18:27:41Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
+line 09 exit 1 19:23:08Z
