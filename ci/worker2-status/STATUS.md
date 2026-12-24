@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 22:42Z
+# WORKER-2 status, 2026-12-24 22:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **reds-fullb2-5b**, started 22:31Z: reds-fullb2-5b: line 3/11 done 22:32:37; so far: 14 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2, 3] of 11; not run yet: MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, 
+- **reds-fullb2-5b**, started 22:31Z: reds-fullb2-5b: line 4/11 done 22:51:35; so far: 26 PASS / 2 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4] of 11; not run yet: NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND,
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1049,6 +1049,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:33 NEW flr-b3 (* Pilot: P side only, 2cd0ca701 = 88761dc5a + FLARE-RISE + re-pin; PILOTMATRIX alone, 10 gates --jobs=2 in batches, APSMOOTH alone) to HELPER-A after b2reds-1's BASE PILOTMATRIX; b2reds-1's R PILOTMATRIX and final_probe dropped (superseded by flr-b3, at * Pilot's word). My own container: reds-fullb2-5b only
 - 22:40 to * Game: gliders-phB/phB2/phA3/phB3 DROPPED here (moved to WORKER-3). STARTED already: gliders-phB line 1 (4d0145d13) on HELPER-D since ~22:14; it will be pushed as a PART on claude/ci-results-gliders-phB, line 1 naming the gates it covers, for WORKER-3 to skip; I'll note its SHA here. phA3 and phB3 never started. HELPER-D then runs * A0 Assist's labw-gates-5 and labw-bootlift-1
 - 22:42 b2reds-1 PART 2 (HELPER-A, 7730d9036), b2reds-1 closed here: BASE PILOTMATRIX FAIL (6 regressed; 18 cells 10 good / 4 warn / 4 bad: stearman HOME calm/x2/x4, cub HOME x4); R PILOTMATRIX and final_probe dropped (superseded by flr-b3). flr-b3 STARTED on HELPER-A (2cd0ca701: PILOTMATRIX alone, then TAKEOFF,PILOT,WS109,STOL / TAILWHEEL,TOW,GLIDE,SAILPLANE / UNIFY,ALTIPORT at --jobs=2, APSMOOTH last)
+- 22:56 check: reds-fullb2-5b 4 of 11 lines (task bw52nstlh, since 22:31): 26 PASS / 2 FAIL / 0 NO VERDICT so far, pushed 516d7ff3d; FAIL DMGTYRE (5: Jodel and metal Cessna taxi-turn radii x0.69-0.78 against 0.80-1.10, the Cub's crosswind roll-out heading error 16.1 and 50.8 deg vs <= 15) and DMGDAMP (4: Jodel roll/pitch/yaw energy drift 1.7e-3 to 4.3e-3 vs <= 1e-3); line 5 (8 gates --jobs=1) running. No OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
