@@ -14,7 +14,7 @@ all 11 ids present on both
   GATE PARTS: PASS
   GATE DESIGN: PASS
   GATE SNAPSHOTS: PASS
-FAIL lines on BRANCH: 
+FAIL lines on BRANCH: none. (The one line below matches the word FAIL but is JOINPARITY's explanatory note, not a failing row; JOINPARITY passed.)
        (the load chain's files changed since the capture of 2026-12-23T13:39:10.269Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
 
 == Step 3: no red gate in step 1, so nothing was run on BASE (no base_gates.log); no BASE TOO / BRANCH ONLY marks to give.
