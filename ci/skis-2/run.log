@@ -7,3 +7,6 @@ c direct exit 0 07:45:28
 HEAD aa0c979305c5406367cf2a3e5334f2bc5a6f46c1
 build exit 0
 p gates exit 1 09:00:29
+/tmp/claude-0/s/289104190658/scratchpad/skis2.sh: line 8: cd: /workspace/wt-skis-2-m/flyDiy: No such file or directory
+##### m start 09:00:39 (14345 MB free)
+WRONG HEAD m
