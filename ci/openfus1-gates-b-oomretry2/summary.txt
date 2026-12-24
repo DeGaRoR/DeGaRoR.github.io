@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b-oomretry2: batch 2 of 4 since 2026-12-24T07:46:47Z
+RUNNING openfus1-gates-b-oomretry2: batch 3 of 4 since 2026-12-24T08:03:36Z
 CABINFAR PASS
 ROUNDTRIP FAIL | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0) (+4 more FAIL rows in G2.log)
 PATCHWORKER (not run yet)
