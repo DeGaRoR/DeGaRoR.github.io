@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 15:48Z
+# WORKER-2 status, 2026-12-24 15:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **twin-still-1**, started 15:47Z
+- **wingfence-g4**, started 15:49Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -984,6 +984,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:21 twin-pose-gates-1 moved to the NEW tip 9ca7c21f4 (ff of 6a81dc17e, + the link-only pose) before it ran (so branch.log is on 9ca7c21f4; no branch2 needed); NEW twin-posewin-1 (10fcee2d8, --posewin v2,v1) queued after it, before twin-weld-1. Queue: rg-gates-1 (running) > twin-still-1 > twin-pose-gates-1 branch, base > twin-posewin-1 > twin-weld-1 > b2reds-1 BASE, R, PM
 - 15:23 wingfence-g4 (* Planes · fleet fixes: new input 88d9edf18 = the fence tip 537c28495 + the g2 files; spec and probe2 branch vs base, 5 branch gates, the wbox join probe if the spec still differs) queued after twin-still-1 (its step 3 runs gates, so not beside rg-gates-1's FRAMECOST). Note: FLYDIY_JOIN_PROBE's answer comes back as loadBuild(...).probe, so the one-liner is run printing r.probe
 - 15:48 rg-gates-1 DONE (A0 urgent; 4b208aeb2, ls-remote checked; A0 Integration could NOT be messaged: it runs on the owner's computer (elevated_session_untrusted_device) - this STATUS line is the report): 8 PASS (TREEWALK, PACE, WORLDRENDER, COVER, TREE, TREES, SETTLE, ROUNDTRIP), FRAMECOST FAIL (9): cub and cessna boot/garage:landing counters rose (bytes.bufferData to 196608, uniforms +4-5 %, draws.total +5 %, frustumTests +4 %). My first push missed the FAIL rows (the section reader stopped at the gate's title line); fixed and re-pushed. twin-still-1 running
+- 15:49 twin-still-1 DONE (84a5aaf0b): TWIN_BISECT_OK; largest node move frame to frame (mm, p50/p90): v1 ground 5.82/19.4, air 0.82/3.9; v2 ground 2.57/11.26, air 0.34/1.11; cub ground 0.52/3.92, air 0/0.09; cessna ground 0.06/1.7, air 0.02/0.14. wingfence-g4 now running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -992,6 +993,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| twin-still-1 | 15:49 | end | DONE twin-still-1: TWIN_BISECT_OK; HEAD ad30e253f86dab4084177a9867a3e2c5cddd52c3 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); twin_bisect --mode still exit 0 15:49:36; -- the STILL lines; STILL v1: 136 nodes; frames ground 297 / air 1503 / frame-to-frame largest node move (mm) ground p50 5.82 p90 19.4, air p50 0.82 p90 3.9; STILL v2: 114 nodes; frames ground 405 / air 1395 / frame-to-frame largest node move (mm) ground p50 2.57 p90 11.26, air p50 0.34 p90 1.11; STILL cub_2026-09-20_corrected.json: 97 nodes; frames ground 450 / air 1350 / frame-to-frame largest |
 | wingfence-g3 | 15:20 | end | wingfence-g3: the Twin Otter's loadBuild spec, branch vs base: 4 differing path(s); HEAD d5879b096e0a273eef8876db88201afa45d8d002 checked (git rev-parse HEAD in /workspace/wta18); BRANCH build exit 0; br exit 0; BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over (the only source file changed: flyDiy/src/core/63_gen_wing.js ); BASE build exit 0; ba exit 0; -- spec_br.json vs spec_ba.json (every differing path, up to 60: path: br / ba); .engines[0].x: 1.0170318044861983 / 1.0153461823379826; .engines[0].y: 2.0600787400979303 / 2.0598865185252304; .engines[1] |
 | rg-gates-1 | 15:47 | end | DONE rg-gates-1: 8 PASS / 1 FAIL / 0 NO VERDICT (by gate, the last verdict where a gate ran alone again); HEAD 9fe82293e2d5291ce0f910a8bdf2be1d5f828317 checked (git rev-parse HEAD in /workspace/wt); build exit 0 15:17:26 (never committed); -- GATE lines; GATE TREEWALK: PASS; GATE PACE: PASS; GATE WORLDRENDER: PASS; GATE COVER: PASS; GATE TREE: PASS; GATE TREES: PASS; GATE SETTLE: PASS; GATE ROUNDTRIP: PASS; GATE FRAMECOST: FAIL (9); -- FAIL rows, word for word; FRAMECOST |
 | wingfence-g2 | 15:17 | end | wingfence-g2: Twin Otter def br1 vs br2: identical (byte for byte); ba1 vs ba2: identical (byte for byte); br1 vs ba1: .beams[0].A: 0.0007778922758869888 / 0.0007778939697399239; HEAD d5879b096e0a273eef8876db88201afa45d8d002 checked (git rev-parse HEAD in /workspace/wta17); BRANCH build exit 0; br1 exit 0; br2 exit 0 (a new process, the Twin Otter alone); BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over; git diff --stat:  9 files changed, 17972 insertions(+), 12645 deletions(-); (WORKER-2: that count includes the built files the BRANCH build had just rew |
