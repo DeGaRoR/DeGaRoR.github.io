@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T11:29:35Z
+2026-12-24T11:32:14Z
 RUNNING: skichain-1 since 10:10Z (Pilot: ski chain step 2, x mu 0.04 / y mu 0.10)
-QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: deform-snowstands (Deform; _snow_stands.js --all on b77bde733) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/ / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
+QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/ / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- livery-bisect-2-four DONE (WORKER-4; pushed 142cf7cc7, read in summary.txt, exit 0, 02:52-03:07Z, full clone): FIRST RED [four] index 14 b184d86b2 'brutus-1: merge planes-genfuel-4 (d2924de53)'; [tank] index 14 b184d86b2 (same); [cover] index 44 97d4274d0 'brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads ... GATE ENGHEADS + ENGHEADS-PAGE)'. 14 points probed, no failures. WORKER-4 idle
 - reds-fcland-2 run 2 interim (helper 9; read on the branch 9be39ff8d): stage 1 first bad 6f308818a (2026-12-09 world-bench-2: merge master 2d9accb9d, graphics rows); its first parent 25abe88c8 probes good. Stage 2 inside the merge (211 commits, ~7 steps x ~14 min)
 - ws547-5 (helper 20, 03:51Z): DERIVED rerun alone 23:36-03:23Z 'GATE DERIVED: FAIL' (shard 17/18 'FAIL list:106 Spitfire (WIP)', s1X DIFFER 3); all 5 A NO VERDICTs now have verdicts (RADIALDIV FAIL (3), DMGGEAR FAIL, STRIPINC PASS, INSTANT FAIL 4 rows, DERIVED FAIL). B (49 gates, 83 jobs) started 03:23Z on helper 20 itself (my WORKER-4 offer crossed)
 - flr-1 (* Pilot ~04:05Z): A probe 21e1738d8 (build; _shapefit_probe skymaster pushPull + _arch_check 2 cards x nofit/fit, as REDS' run8.sh) + B p 0bc4cab21 (master + FLARE-RISE fix; 14 gates --jobs=2 + APSMOOTH alone uncapped) on WORKER-4 since 04:09Z; B m 9bc7a13a5 -> helper 23 (out claude/ci-results-flr-1-m, merged into flr-1 by WORKER-4). Refs + tools + 15 gate ids checked
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - skichain-1 amended (* Pilot ~11:15Z): + z 2e829027c (x + SKI-HOLD + SOFT-BACK 2-5, mu 0.04), same 3 commands after x and y; summary z beside x; DONE only after z
 - ws547-5 DONE (helper 20, a516772b7, read on the branch): A 5417de930 PASS 410 / FAIL 44 / NV 5 of 459; the 5 NV rerun alone: RADIALDIV FAIL (3), DMGGEAR FAIL, STRIPINC PASS, INSTANT FAIL (4 row(s) differ), DERIVED FAIL (all red on B too). A-only reds (B 5a71de4a3 PASS, B run as --only of A's 49 reds): BETA, BENCHTIME, IMPSHARE, BIOME, SETTLE - all timing/load rows per helper (A in the full battery --jobs=2)
 - deform-snowstands (* Deform ~11:30Z): _snow_stands.js --all on b77bde733 (master + probe), built -> helper 9 (WORKER-4 busy with skichain-1)
+- deform-snowstands DONE (helper 9, defbf1532, read on the branch): exit 0; SNOWSTANDS {"n":10,"over8":[]}; only mt_strip on snow (surface 8): along -0.4 %, across 0.2 %, steepest 0.5 %; steepest overall w20 3.6 % (surface 5)
