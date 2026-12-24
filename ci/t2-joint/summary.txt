@@ -7,6 +7,8 @@ G2 exit 0: git status --short > /workspace/worker6/t2-joint-files/cook_status.tx
    COOKED changed flyDiy/src/viewer/fleet_spots_pack.js
    COOKED files copied: 14
    BUILD2 exit 0
-G3 (not run yet)
+G3 exit 0: cd flyDiy && echo "RUN start $(date -u +%FT%TZ) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --only=DESIGN,DEFAULT,NEWPLANE,PLANELISTS,CANDIDATES,FLEET,DRAFTING,HANDLE,NACLAG,TANKMOUNT,STORY,STORAGE,TECH,SHEETWORKER,NAMES,MEDIA,PLANETHUMB,UISMOKE,INPUT,BOOT,PARTS,COMMITHYGIENE,TAXICLEAR,PARKED,HITBOX,GAMEPREM,RWYTREES,STAGES,LINEUP,PREMCOOK --jobs=2 --verbose > /workspace/worker6/t2-joint-files/gates.log 2>&1; echo "RUN exit $? end $(date -u +%FT%TZ)"
+   RUN start 2026-12-24T12:22:08Z HEAD 2bedc5ec08305c8d73f847fde19502746a7acdf9
+   RUN exit 1 end 2026-12-24T13:43:30Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(COOK|BUILD2|RUN ))
-files: ./ (14 files, from /workspace/worker6/t2-joint-files)
+files: ./ (15 files, from /workspace/worker6/t2-joint-files)
