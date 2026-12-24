@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 5 revisions left to test after this (roughly 3 steps)
 [9cb61420d54f55417102a212c413a66c1fe2afb1] brutus-1: merge ws547-1 (5417de930); 90_node_exports.js export lists unioned
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[d19d345262468df5ea2b6129cbfccc3b42a66dd1] brutus-1: merge r60-smooth-2 (88b4d9a83)
+running 'bash' '/tmp/reds-bis/step.sh'
