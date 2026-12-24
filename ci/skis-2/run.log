@@ -10,3 +10,7 @@ p gates exit 1 09:00:29
 /tmp/claude-0/s/289104190658/scratchpad/skis2.sh: line 8: cd: /workspace/wt-skis-2-m/flyDiy: No such file or directory
 ##### m start 09:00:39 (14345 MB free)
 WRONG HEAD m
+##### m RE-RUN 09:02:03 (first m attempt failed: worktree checkout hit 'No space left on device'; disk freed, 9.5G free)
+HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+build exit 0
+m gates exit 1 10:24:44
