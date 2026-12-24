@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 20:54Z
+# WORKER-2 status, 2026-12-24 20:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **labw-gates-1/BR-line**, started 20:27Z
+- **labw-gates-1/BR-line2**, started 20:59Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1029,6 +1029,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:50 * World: hlodrt-1 DROPPED here (A0 moved it to another runner, same out branch; never ran here). zones-w17-1 DROPPED (A0 ships w17 standless): HELPER-D told to stop its A2 line and push a STOPPED partial. The gliders-ph set (phA, phB, phA3, phB3, all on one machine as * Game asked) moved from my queue to HELPER-D. My queue: labw-gates-1 BR-lines (running) > MA-lines > retire-b-1 > retire-a-1 > beta-bake-1 > deform-fleetcut2 > wingfence-g6
 - 20:51 hlodrt-1 now on HELPER-A (* World sent it there; HELPER-A asked me first, I confirmed): after b2reds-1's R batch 3 and PART 1 push, before its PILOTMATRIX
 - 20:54 zones-w17-1 STOPPED by HELPER-D at 186e34f9b (B complete, A1 complete, A2 cut: TAKEOFF FAIL kept, 6 NO VERDICT (cut); not run: A3, A4, B's RWYTREES rerun, the trace; an empty commit 4eed2f3ee slipped in before it). gliders-phA started on HELPER-D (3 lines: L1 APSMOOTH, ARCHETYPES, ULTRALIGHT, TOW; L2 the 6 glider gates; L3 PILOTMATRIX alone; phB the same split; phA3/phB3 one line each)
+- 20:59 labw-gates-1 BR: 13 of 21 gates have verdicts (PASS STAGES, COMMITHYGIENE, ENERGY, BENCH, BENCHTORN, BENCHREPORT, SHEETWORKER, SIMWORKER, SIMWORKER-START, SIMWORKER-PAGE; FAIL TANKTAIL, BENCHTIME). I stopped the line 2 min into SIMWORKER-EDGES (it needs ~2100 s, the line's per-gate limit was 1900) and restarted it with 3000 s for the SIMWORKER-* gates (lw/line2.sh). Left: SIMWORKER-EDGES, -PLACE, -FLOAT, HOUSEWORKER, STRIPWORKER, PATCHWORKER, DMGPAGEW, LAZY, LABEND. No OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1037,6 +1038,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| labw-gates-1/BR-line | 20:59 | stopped |  |
 | labw-gates-1/BR | 20:26 | end |  |
 | gb-1 | 18:33 | end | DONE gb-1: arms 1-3 ran (exits: EXIT 0 EXIT 0 EXIT 0 ); HEAD 31114ef1a8ee24ead8e152cbdab7ad3d376e054b checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); arm 3: the Twin Otter v2 card = flyDiy/tools/perf/twinotter/v2.json on claude/twinotter-perf-wip at 522d44cca42f1c9869cf23a482281fd74c471d7c (name "Twin Otter v2"; the file twin_bisect.js reads as V2; no file named Twin_Otter_v2 / twin_v2 is on that branch), copied to builds/twin_v2.json (uncommitted); arm 1 exit: ===== EXIT 0 2026-12-24T18:20:41Z; arm 2 exit: ===== EXIT 0 2026-12-24T18:26:14Z; arm 3 exit: ===== EXI |
 | ef2-gates-1/S23 | 18:16 | end |  |
