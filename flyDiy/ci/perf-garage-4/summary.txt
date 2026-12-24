@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T23:38:39Z) - steps run one at a time
+PARTIAL (2026-12-24T23:54:53Z) - steps run one at a time
 JOB perf-garage-4 (from * A0 Assist via WORKER-9, LANDING; no ready pushed), run by WORKER-9's helper.
 CARD claude/perf-garage-2 46f3f1d9303fa199cd70ba808e6f24fc65ee5fa5 (build ee65cb6085aa); BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada); each in its own fresh worktree, HEAD checked, built there only (never committed); one side after the other; nproc 4, node v22.24.0.
 Run 2 used an untracked copy of run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000' (tools/_run_gates_long.js, deleted after), as WORKER-9 asked.
@@ -9,31 +9,33 @@ card step pg_card_node: node tools/run_gates.js --no-build --jobs=2 --verbose --
 card step pg_card_heavy: node tools/_run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST,ROUNDTRIP,INSTANT,SHEDSHADOW,HANGARVIEW,UISMOKE,UISMOKE-PHONE,PHONEBENCH,PLANETHUMB (from pc/flyDiy)
     2026-12-24T22:29:50Z -> 2026-12-24T23:14:56Z exit 1
 card step pg_card_irel: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL (from pc/flyDiy)
-    2026-12-24T23:14:56Z -> running exit 
+    2026-12-24T23:14:56Z -> 2026-12-24T23:39:05Z exit 0
 
-base step pg_base_node: pending
-base step pg_base_heavy: pending
+base step pg_base_node: node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,GARAGEFIRST,GARAGEBUGS,EDBUGS,POSEHIDDEN,ROOMMERGE,COMMITHYGIENE (from pb/flyDiy)
+    2026-12-24T23:39:05Z -> 2026-12-24T23:49:26Z exit 1
+base step pg_base_heavy: node tools/_run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST,ROUNDTRIP,INSTANT,SHEDSHADOW,HANGARVIEW,UISMOKE,UISMOKE-PHONE,PHONEBENCH,PLANETHUMB (from pb/flyDiy)
+    2026-12-24T23:49:26Z -> running exit 
 base step pg_base_irel: pending
 
 gate           | card                                         | base                                        
-MATONCE        | PASS                                         | pending/not in log                          
-PROGRAMS       | FAIL (1)                                     | pending/not in log                          
-GARAGEFIRST    | PASS                                         | pending/not in log                          
-GARAGEBUGS     | PASS                                         | pending/not in log                          
-EDBUGS         | PASS                                         | pending/not in log                          
-POSEHIDDEN     | PASS                                         | pending/not in log                          
-ROOMMERGE      | PASS                                         | pending/not in log                          
-COMMITHYGIENE  | PASS                                         | pending/not in log                          
+MATONCE        | PASS                                         | PASS                                        
+PROGRAMS       | FAIL (1)                                     | FAIL (1)                                    
+GARAGEFIRST    | PASS                                         | PASS                                        
+GARAGEBUGS     | PASS                                         | PASS                                        
+EDBUGS         | PASS                                         | PASS                                        
+POSEHIDDEN     | PASS                                         | PASS                                        
+ROOMMERGE      | PASS                                         | PASS                                        
+COMMITHYGIENE  | PASS                                         | PASS                                        
 FRAMECOST      | FAIL (17)                                    | pending/not in log                          
 ROUNDTRIP      | FAIL (2)                                     | pending/not in log                          
 INSTANT        | PASS                                         | pending/not in log                          
 SHEDSHADOW     | 2 FAIL                                       | pending/not in log                          
 HANGARVIEW     | PASS                                         | pending/not in log                          
-UISMOKE        | PASS                                         | pending/not in log                          
-UISMOKE-PHONE  | PASS                                         | pending/not in log                          
-PHONEBENCH     | PASS                                         | pending/not in log                          
+UISMOKE        | PASS                                         | PASS                                        
+UISMOKE-PHONE  | PASS                                         | PASS                                        
+PHONEBENCH     | PASS                                         | PASS                                        
 PLANETHUMB     | PASS                                         | pending/not in log                          
-INSTANTREL     | pending/not in log                           | pending/not in log                          
+INSTANTREL     | PASS                                         | pending/not in log                          
 GARAGEBUGS-PAGE | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 GARAGETAPS     | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
@@ -63,4 +65,4 @@ PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER
   [SHEDSHADOW]   FAIL 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [638 draws (was 33), 11 behind, why ""]
 
 === every FAIL/red row on base (word for word; DIFFER rows with their @N short:/long: lines):
-  (none)
+  [PROGRAMS]   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
