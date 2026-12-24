@@ -264,4 +264,4 @@ if (!argv.includes('--nowheels')) {
 }
 const jf = arg('--json', null);
 if (jf) fs.writeFileSync(jf, JSON.stringify({ preset: PRESET, tolPx: TOLPX, rows, wheels: WHEELS }, null, 1));
-module.exports = { drawn, drawnUnder, farAt, tierMode, rows, wheels: WHEELS };
+module.exports = { drawn, drawnUnder, farAt, tierMode, rows, wheels: WHEELS, sites, groundH, O };   // (sites, groundH, O: tools/_stand_tail.js, a probe)
