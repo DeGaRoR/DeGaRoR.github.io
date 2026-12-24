@@ -1,0 +1,10 @@
+job: fcmaster-1
+sha: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (git rev-parse HEAD in a fresh detached worktree; is-shallow false)
+start UTC: 2026-12-24T14:12:26Z
+end UTC: 2026-12-24T14:19:14Z
+nproc: 4; memory: 15 GB
+command, from flyDiy/: node tools/build.js > ../ci/fcmaster-1/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose > ../ci/fcmaster-1/run.log 2>&1; echo "END $?" >> ../ci/fcmaster-1/run.log
+build: never committed
+
+dmesg OOM kills during the run:
+(end of kill list; total kill lines in dmesg since boot: 16)
