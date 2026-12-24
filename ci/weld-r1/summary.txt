@@ -1,1 +1,52 @@
-RUNNING weld-r1 (started 20:01:24): CANDIDATE 350555fe5 (built) then BASE 88761dc5a (its committed build), the 15 gates; then the candidate's DMGUPLOAD --weld=1
+DROPPED by A0 weld-r1 (2026-12-24T23:08:46Z): A0 Integration stopped and dropped the job (the change is parked). It had been paused at 22:33Z before its base side, for A0 REDS; the base side never ran. What ran: the CANDIDATE 350555fe5 gates and the weld=1 DMGUPLOAD.
+
+HEADCHECK git rev-parse HEAD = 350555fe539940851f0e5474696f79505b9735cc = the job's ref 350555fe539940851f0e5474696f79505b9735cc
+MASTERFETCH origin/master = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (2026-12-24T20:01:24Z)
+LINE 1/3 start 20:01:24: CANDIDATE claude/weld-cand 350555fe5, HEAD checked, from flyDiy/ build.js (never committed), then from the repo root the job's cmd as written into cand/gates.log. Browser / timing gates skipped: none (no gate in the list opens a browser - WELD, FLOWNBAKE, DMGLOOK say headless and run in node; FRAMECOST COUNTS a frame's work on a recording fake GL, it does not time it)
+HEAD checked
+cand build exit 0
+cand gates exit 1: 21 GATE lines
+LINE 1 exit 1 | memory kills 0
+LINE 2/3 start 22:02:13: CANDIDATE only: node --max-old-space-size=6144 flyDiy/tools/_dmg_upload_check.js --weld=1 --retry=0 into cand/dmgupload_weld1.log
+weld=1 DMGUPLOAD exit 0: GATE DMGUPLOAD: PASS
+LINE 2 exit 0 | memory kills 0
+LINE 3/3 start 22:32:48: BASE claude/a0-brutus-1 88761dc5a (a (built) commit: no build) fresh detached worktree, HEAD checked, the same cmd from its repo root into base/gates.log
+=== PAUSED 2026-12-24T22:32:55Z: A0 REDS (A0's go) - Brutus-2's count first; line 3 (the base side) runs again when this job resumes
+
+# the candidate's verdicts (base column empty: never run):
+# by name: gate | cand 350555fe5 | base 88761dc5a:
+  gate          cand                                          
+  WELD          PASS                                          
+  COMMITHYGIENE PASS                                          
+  FLOWNBAKE     PASS                                          
+  DMGSCUFF      PASS                                          
+  CUTFOLD       PASS                                          
+  DMGSKIN       PASS                                          
+  DMGWRECK      PASS                                          
+  DMGPAGEW      PASS                                          
+  DMGSCAR       FAIL (2 of 111)                               
+  DMGLOOK       PASS                                          
+  FRAMECOST     FAIL (9)                                      
+  FLEX          PASS + PASS + PASS                            
+  TREECRASH     PASS + FAIL + FAIL                            
+  DMGUPLOAD     PASS + PASS + PASS                            
+  DMGCRASHUI    PASS                                          
+
+
+# the candidate's FAIL rows (the cmd has no --verbose: rows only where run_gates shows them):
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 1
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+# the candidate's DMGUPLOAD --weld=1 --retry=0: GATE DMGUPLOAD: PASS
