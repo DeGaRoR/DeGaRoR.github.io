@@ -1,0 +1,12 @@
+### R-STRIPWORKER 2026-12-24T11:10:26Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=STRIPWORKER
+=== STRIPWORKER ===
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+
+──────── summary ────────
+STRIPWORKER PASS   827.3 s
+total            827.3 s
+
+BATTERY: PASS
+### R-STRIPWORKER END 2026-12-24T11:24:13Z rc=0
