@@ -52,3 +52,12 @@ L06 WS156                  PASS
 L06 CANDIDATES             PASS
 L06 NODUMMY                FAIL
 L06 PANEL                  PASS
+L07 BIOME                  PASS
+L07 SKIS                   FAIL (3)
+L07 CARDCORPUS             PASS
+L07 UISMOKE                PASS
+L07 COOKRETRY              PASS
+L07 FRAMECOST              FAIL (23)
+L07 AUDIO                  PASS
+L07 DMGPAGEW               FAIL
+L07 ROUGHWHEEL             PASS
