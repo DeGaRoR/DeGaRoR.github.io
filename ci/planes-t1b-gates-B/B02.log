@@ -13,3 +13,38 @@ $ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --o
 [run_gates] 1/4 jobs done · running GLIDE/1 300 s, GLIDE/2 106 s
 [run_gates] 1/4 jobs done · running GLIDE/1 330 s, GLIDE/2 136 s
 [run_gates] 2/4 jobs done · running GLIDE/2 166 s, GLIDE/3 18 s
+[run_gates] 2/4 jobs done · running GLIDE/2 196 s, GLIDE/3 48 s
+[run_gates] 3/4 jobs done · running GLIDE/3 78 s
+[run_gates] 3/4 jobs done · running GLIDE/3 108 s
+[run_gates] 3/4 jobs done · running GLIDE/3 138 s
+[run_gates] 3/4 jobs done · running GLIDE/3 168 s
+[run_gates] 3/4 jobs done · running GLIDE/3 198 s
+[run_gates] 3/4 jobs done · running GLIDE/3 228 s
+[run_gates] 3/4 jobs done · running GLIDE/3 258 s
+[run_gates] 3/4 jobs done · running GLIDE/3 288 s
+[run_gates] 3/4 jobs done · running GLIDE/3 318 s
+=== GLIDE ===
+--- shard 0/4 (194.3 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.5: burn 264 m, downwind 197 m, base 123 m, final 90 m; landed on the runway 864 m in (350 past the aim), 1.5 m off the centreline, sink 0.52 m/s, 1071 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 87 m; landed on the runway 83 m in (64 past the aim), 6.5 m off the centreline, sink 2.69 m/s, 85 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 1/4 (342.2 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 16.7: burn 357 m, downwind 116 m, base 72 m, final 56 m; landed on the runway 963 m in (449 past the aim), 0.0 m off the centreline, sink 0.39 m/s, 1277 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 196 m, final 149 m; landed on the runway 108 m in (89 past the aim), 9.2 m off the centreline, sink 1.59 m/s, 55 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 2/4 (204.4 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.1: direct 645 m, downwind 125 m, base 58 m, final 31 m; landed on the runway 573 m in (60 past the aim), 12.7 m off the centreline, sink 0.32 m/s, 1394 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1478 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 539 m, downwind 301 m, base 150 m, final 96 m; landed on the runway 116 m in (97 past the aim), 6.8 m off the centreline, sink 1.56 m/s, 67 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 3/4 (345.4 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.7: downwind 203 m, base 115 m, final 82 m; landed on the runway 722 m in (350 past the aim), 0.7 m off the centreline, sink 0.52 m/s, 640 m left (completed)
+ok   ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 9.8: burn 342 m, downwind 148 m, base 98 m, final 80 m; landed on the runway 538 m in (24 past the aim), 5.0 m off the centreline, sink 0.74 m/s, 1510 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+GATE GLIDE: PASS
+
+──────── summary ────────
+GLIDE     PASS   345.4 s  [4 shards]
+total            345.4 s
+wall             687.6 s  (jobs 2)
+
+BATTERY: PASS
+## EXIT CODE 0 at 2026-12-24T09:44:35Z
