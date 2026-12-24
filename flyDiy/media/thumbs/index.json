@@ -1,7 +1,7 @@
 {
  "what": "flydiy-thumbs",
  "v": 1,
- "baked": "2026-12-22",
+ "baked": "2026-12-24",
  "view": "profile/0.9/480x240",
  "thumbs": {
   "list:25": "list_25.webp",
@@ -104,5 +104,155 @@
   "list:125": "list_125.webp",
   "list:126": "list_126.webp",
   "list:124": "list_124.webp"
+ },
+ "from": {
+  "list:102": {
+   "file": "builds/player/beaver_2026-12-04.json",
+   "blob": "cd94c3c76390b4d677fa9fd8ea5e17b8a1494f39"
+  },
+  "list:103": {
+   "file": "builds/player/christen_eagle_2026-12-04.json",
+   "blob": "dc2807daf531af42fb9d9346c090762b0216d56b"
+  },
+  "list:104": {
+   "file": "builds/player/lazair_2026-12-04.json",
+   "blob": "f2e3d2ccf58e226fb20d6084580a802d4f71aac6"
+  },
+  "list:105": {
+   "file": "builds/player/minimax_2026-12-04.json",
+   "blob": "fe79658809de94b9d561269c1f9ceba1c145bcb6"
+  },
+  "list:106": {
+   "file": "builds/player/spitfire_wip_2026-12-04.json",
+   "blob": "4a7a1a420c54a874974c4dece93888a64b951810"
+  },
+  "list:107": {
+   "file": "builds/player/chinook_stol_2026-12-04.json",
+   "blob": "d086f801a365264a47b68aca3a1680e5a4e89e0d"
+  },
+  "list:108": {
+   "file": "builds/player/garage_touring_prototype_2026-12-04.json",
+   "blob": "65f706399d69f83fd096efef70887f29f2c59efc"
+  },
+  "list:109": {
+   "file": "builds/player/pa28_cherokee_2026-12-04.json",
+   "blob": "4bca7ad6a31247c5c864dcbe975e6bd709e1b2f8"
+  },
+  "cand:tigermoth_2026-10.json": {
+   "file": "builds/candidates/tigermoth_2026-10.json",
+   "blob": "93f94849b64e78744c73d62fa5966f78dcffdeac"
+  },
+  "list:110": {
+   "file": "builds/player/pipistrel_starter_2026-12-04.json",
+   "blob": "614df3e95b48840b797804436389c4f63541f75d"
+  },
+  "list:111": {
+   "file": "builds/player/risen_2026-12-04.json",
+   "blob": "5dab6f99214a492d56a2ee6723a34a0a5f66b102"
+  },
+  "list:124": {
+   "file": "builds/player/blue_plane_4_2026-12-20.json",
+   "blob": "aed2c2dec45f8319063230ed9c7312644f505ccc"
+  },
+  "cand:dc3_2026-10.json": {
+   "file": "builds/candidates/dc3_2026-10.json",
+   "blob": "14fa34d9f02beef45548aca6e10bceb9f9a7d9c8"
+  },
+  "cand:stol_cub_showcase.json": {
+   "file": "builds/candidates/stol_cub_showcase.json",
+   "blob": "ca72abf935e1e886a6b226e7f189af076d25af9b"
+  },
+  "cand:ugly_bi.json": {
+   "file": "builds/candidates/ugly_bi.json",
+   "blob": "8692f78723ce193706080f80c85ebabe74fe7f96"
+  },
+  "cand:mosquito.json": {
+   "file": "builds/candidates/mosquito.json",
+   "blob": "40e44a2ce8f9944fb4fc6e7f5bc3a3cc68120445"
+  },
+  "design:cub": {
+   "file": "builds/cub_2026-09-20_corrected.json",
+   "blob": "fb28f5d7d4a23c89189d8f3d24c287e44f941a7b"
+  },
+  "cand:build_v8_pusher_2026-09-11.json": {
+   "file": "builds/candidates/build_v8_pusher_2026-09-11.json",
+   "blob": "6200303acc3d2a7e1ad7f327863386c1d856d7a1"
+  },
+  "cand:flydiy-build (4).json": {
+   "file": "builds/candidates/flydiy-build (4).json",
+   "blob": "ca56fb72194c7d23a78d1a9fd40f9678cf2ad437"
+  },
+  "cand:B-ITES.json": {
+   "file": "builds/candidates/B-ITES.json",
+   "blob": "deda686cf55eb5eb0f12ed768c72c35b9ad54730"
+  },
+  "list:25": {
+   "file": "builds/pa18_floats_2026-10-23.json",
+   "blob": "8807ea5c2707c7f7d350a57a387f27a5e6f83d4e"
+  },
+  "list:26": {
+   "file": "builds/cub_2026-09-20.json",
+   "blob": "65e10a911321139f71fda87ab59e2e746032d40b"
+  },
+  "design:twinf": {
+   "file": "builds/candidates/build_v7_ultralight_2026-09-05_floats.json",
+   "blob": "eb641915706121c493c55c64d483ba2103f6f005"
+  },
+  "design:jodel": {
+   "file": "builds/jodel_2026-09-20_corrected.json",
+   "blob": "731966899e08cbddef379a3f9926db5141916d0d"
+  },
+  "list:41": {
+   "file": "builds/candidates/superpetrel_V4_2.json",
+   "blob": "83050d0702dc11ca1467e7bf37f1358cd4a3179f"
+  },
+  "list:47": {
+   "file": "builds/candidates/carbon_cub_ss.json",
+   "blob": "193406687ddaadc954b2118ed8b0c458e8a1b794"
+  },
+  "list:50": {
+   "file": "builds/cessna172r_2026-11-08.json",
+   "blob": "37a46c668be61c6b39f570b5cfeddf33b9c1be4a"
+  },
+  "list:53": {
+   "file": "builds/candidates/ruckus_std_2026-11-09.json",
+   "blob": "5b1eb136c2244086ba46aba2c56e9e7c23967abb"
+  },
+  "list:54": {
+   "file": "builds/candidates/ruckus_2026-11-09.json",
+   "blob": "ef0545b861de7ce7788b52bed3077926027c4a3f"
+  },
+  "cand:pc6_drafting_2026-11-11.json": {
+   "file": "builds/candidates/pc6_drafting_2026-11-11.json",
+   "blob": "7fec3f5d048b4ff1ee7aedf0f56d8addc100e96d"
+  },
+  "cand:pc6_floats_2026-11-13.json": {
+   "file": "builds/candidates/pc6_floats_2026-11-13.json",
+   "blob": "b68e9023b7f2dca609c0ca78facd5f9de14bcde7"
+  },
+  "list:61": {
+   "file": "builds/candidates/electric_trainer.json",
+   "blob": "e19d39a0413c9cb38b722486a6ee28dad467a760"
+  },
+  "cand:Twin_busher_floats_4b.json": {
+   "file": "builds/candidates/Twin_busher_floats_4b.json",
+   "blob": "e86f2772af510a642ab0f2205f129e83c3ef3cdc"
+  },
+  "list:85": {
+   "file": "builds/archaeopteryx_2026-11-10.json",
+   "blob": "f3924033c6799ea200dde89c101fcb607ea02540"
+  },
+  "list:8": {
+   "file": "builds/player/chinook_modified_2026-12-04.json",
+   "blob": "d18d81dccdf79fb50378a203db41fa8c9d47b070"
+  },
+  "cand:ls4_2026-11.json": {
+   "file": "builds/candidates/ls4_2026-11.json",
+   "blob": "acbac77495d027704836827c3ea3139961e3deb4"
+  },
+  "cand:stearman_2026-10.json": {
+   "file": "builds/candidates/stearman_2026-10.json",
+   "blob": "f40ce10000a3917f0ef0ced6471aaa4ad6e4b211"
+  }
  }
 }
