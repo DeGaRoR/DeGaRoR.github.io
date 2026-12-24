@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:17:11Z)
+# WORKER-3 status (2026-12-24T12:19:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1793,6 +1793,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     toeLift=1.7 bullS=3 vP=15: (a) cub_powder 25.5 CAPSIZED | 44.4 ; pc6_powder 75.3 | 71.6   (b) cub_powder 124.9 ; pc6_powder 104.4
     toeLift=1.7 bullS=4 vP=12: (a) cub_powder 24.7 CAPSIZED | 40.9 ; pc6_powder 72.5 | 69.5   (b) cub_powder 131.6 ; pc6_powder 109.4
     The Cub's neutral landing capsizes in all 8. Back stick holds it at toeLift 1.7 in all four, and at 1.0 only with (2,15).
+[12:19Z] * Deform: deform-toelift3 taken: a side run on my box now, 8a5ccf49f (HEAD checked, built). toeLift 1.7 × (6,12) (8,12) (4,20) (6,20) and 2.7 × (6,12) (8,12) (6,20) (8,20); (a) + (b) as in toelift2, 16 runs. On claude/ci-results-deform-toelift3.
 
 ## Running now
 none
