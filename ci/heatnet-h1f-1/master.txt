@@ -1,0 +1,53 @@
+== card vs master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (committed build, worktree wtm, HEAD checked), every card FAIL gate, same flags (--no-build --jobs=2)
+   row tags: NEW = on the card only; same = same row on master (word for word); same~ = same row, only numbers differ; only on master = red on master, not on the card
+   rows: 0 NEW, 4 same, 0 same~, 0 only on master; gates: same 2 (TAKEOFF RADIALDIV)
+TAKEOFF            gate: same                       card FAIL (B05) | master FAIL (M01) GATE TAKEOFF: FAIL
+      same            FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+RADIALDIV          gate: same                       card FAIL (B05) | master FAIL (M01) GATE RADIALDIV: FAIL (3)
+      same            FAIL mosquito: FLIGHT airborne inside 300 s
+      same            FAIL mosquito_1: FLIGHT airborne inside 300 s
+      same            FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+TAXICLEAR          card FAIL (B05) | master: NOT RUN YET
+TOUR               card FAIL (B06) | master: NOT RUN YET
+ALTIPORT           card FAIL (B06) | master: NOT RUN YET
+UNIFY              card FAIL (B06) | master: NOT RUN YET
+LINEUP             card FAIL (B06) | master: NOT RUN YET
+TAILWHEEL          card FAIL (B06) | master: NOT RUN YET
+FLIGHTQ            card FAIL (B07) | master: NOT RUN YET
+DESTTO             card FAIL (B08) | master: NOT RUN YET
+ROUTE              card FAIL (B08) | master: NOT RUN YET
+TOW                card FAIL (B08) | master: NOT RUN YET
+UISMOKE-PHONEFLY   card FAIL (B09) | master: NOT RUN YET
+BOOTLIFT           card FAIL (B10) | master: NOT RUN YET
+TREECRASH          card FAIL (B11) | master: NOT RUN YET
+DMGGEAR            card FAIL (B12) | master: NOT RUN YET
+SKIS               card FAIL (B12) | master: NOT RUN YET
+SKISARDENT         card FAIL (B12) | master: NOT RUN YET
+DMGCLUSTERS        card FAIL (B13) | master: NOT RUN YET
+DMGSETTLE          card FAIL (B13) | master: NOT RUN YET
+DMGWALL            card FAIL (B14) | master: NOT RUN YET
+DMGDAMP            card FAIL (B14) | master: NOT RUN YET
+DMGTYRE            card FAIL (B14) | master: NOT RUN YET
+DMGSCAR            card FAIL (B15) | master: NOT RUN YET
+FRAMECOST          card FAIL (B16) | master: NOT RUN YET
+ROUNDTRIP          card FAIL (R-ROUNDTRIP) | master: NOT RUN YET
+REALREFS           card FAIL (B18) | master: NOT RUN YET
+CONTACT            card FAIL (B18) | master: NOT RUN YET
+TERRAINMATCH       card FAIL (B18) | master: NOT RUN YET
+INSTANT            card FAIL (B22) | master: NOT RUN YET
+DERIVED            card FAIL (B24) | master: NOT RUN YET
+DESIGNCHECK        card FAIL (B27) | master: NOT RUN YET
+DESIGNSIM          card FAIL (B27) | master: NOT RUN YET
+JOINPARITY         card FAIL (B27) | master: NOT RUN YET
+OPENORDER          card FAIL (B27) | master: NOT RUN YET
+PARTS              card FAIL (B30) | master: NOT RUN YET
+ENGUNITS           card FAIL (B30) | master: NOT RUN YET
+ARCHETYPES         card FAIL (B31) | master: NOT RUN YET
+PILOTMATRIX        card FAIL (B31) | master: NOT RUN YET
+APSMOOTH           card FAIL (B31) | master: NOT RUN YET
+OBSTACLE           card FAIL (B34) | master: NOT RUN YET
+WATERDAMP          card FAIL (B36) | master: NOT RUN YET
+MICRO              card FAIL (B36) | master: NOT RUN YET
+MISSIONFEAS        card FAIL (B39) | master: NOT RUN YET
+WINGFLEX           card FAIL (B43) | master: NOT RUN YET
+ENGCONFIG          card FAIL (B43) | master: NOT RUN YET

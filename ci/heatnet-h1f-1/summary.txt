@@ -410,7 +410,7 @@ FRAMECOST              FAIL       B16   GATE FRAMECOST: FAIL (15)
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 CABINFAR               PASS       B16   GATE CABINFAR: PASS
 GAUGECULL              PASS       B16   GATE GAUGECULL: PASS
-ROUNDTRIP              FAIL       B16   GATE ROUNDTRIP: FAIL (2)  [first run FAIL (B16); rerun alone --jobs=1: FAIL]
+ROUNDTRIP              FAIL       B16   GATE ROUNDTRIP: FAIL (2)  [first run FAIL (B16); rerun alone --jobs=1: FAIL, its line: GATE ROUNDTRIP: FAIL (5)]
       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
       FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
@@ -418,10 +418,10 @@ ROUNDTRIP              FAIL       B16   GATE ROUNDTRIP: FAIL (2)  [first run FAI
       FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 HOUSEWORKER            PASS       B16   GATE HOUSEWORKER: PASS
 PAVEXACT               PASS       B16   GATE PAVEXACT: PASS
-STRIPWORKER            PASS       B17   GATE STRIPWORKER: FAIL  [first run FAIL (B17); rerun alone --jobs=1: PASS]
+STRIPWORKER            PASS       B17   GATE STRIPWORKER: FAIL  [first run FAIL (B17); rerun alone --jobs=1: PASS, its line: GATE STRIPWORKER: PASS]
 ROADLOD                PASS       B17   GATE ROADLOD: PASS
 SMALLFAR               PASS       B17   GATE SMALLFAR: PASS
-STRIPINC               PASS       B17   NO VERDICT (no GATE line)  [first run NO VERDICT (B17); rerun alone --jobs=1: PASS]
+STRIPINC               PASS       B17   NO VERDICT (no GATE line)  [first run NO VERDICT (B17); rerun alone --jobs=1: PASS, its line: GATE STRIPINC: PASS]
 PATCHWORKER            PASS       B17   GATE PATCHWORKER: PASS
 COMPSTEPS              PASS       B17   GATE COMPSTEPS: PASS
 GARAGEFIRST            PASS       B17   GATE GARAGEFIRST: PASS
@@ -651,7 +651,7 @@ KITHOST                PASS       B34   GATE KITHOST: PASS
 CITYHOST               PASS       B34   GATE CITYHOST: PASS
 METKIT                 PASS       B34   GATE METKIT: PASS
 CITYCOOK               PASS       B34   GATE CITYCOOK: PASS
-PARKED                 PASS       B34   NO VERDICT (no GATE line)  [first run NO VERDICT (B34); rerun alone --jobs=1: PASS]
+PARKED                 PASS       B34   NO VERDICT (no GATE line)  [first run NO VERDICT (B34); rerun alone --jobs=1: PASS, its line: GATE PARKED: PASS]
 FLOWNBAKE              PASS       B34   GATE FLOWNBAKE: PASS
 OBSTACLE               FAIL       B34   GATE OBSTACLE: FAIL
       FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
