@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 11:45Z
+# WORKER-2 status, 2026-12-24 11:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -939,6 +939,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:33 zones-fix-3 (* World): cook on world/zones-fix a94352e6d (moved from 491713bdf before I started), commit ONLY the cook/bake outputs (path-checked), COMMITHYGIENE, fast-forward push to world/zones-fix (never force); then a local merge of pilot-lineup-short-1 (never pushed) + 12 gates; queued behind skihold-1 part b (A0 first); out claude/ci-results-zones-fix-3
 - 11:36 check: skihold-1 part b, b side 10 of 17 jobs (PILOT PASS, TAKEOFF FAIL so far); zones-fix-3 queued behind it; lnz-1 (HELPER-A) master still running; skihold-1 h/m/q (HELPER-D) not pushed yet. No OOM since 08:03
 - 11:45 zones-fix-3: base moved again to 7b41bee1c (+ a SCENERYED 15 fix) before anything cooked; relaunched on it, and it now follows any later descendant tip so the cook commit fast-forwards; still queued behind part b
+- 11:49 zones-fix-3 add-on folded in before it started: STEP 2 merges claude/pilot-probe-lineuptrace 694949143 (9dd3c0c0c + _lineup_trace.js, read: writes nothing, no spawns) instead; STEP 3 _lineup_trace.js w17 and w24 (8 s each) on the same tree, traces committed whole to the results branch. Still queued behind skihold-1 part b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
