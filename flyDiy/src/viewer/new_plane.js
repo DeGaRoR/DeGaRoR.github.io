@@ -24,9 +24,10 @@ const NG = () => window.NEW_PLANE_GEN;
 const D = () => window.CAGE_DESIGN;
 const GS = () => window.GARAGE_SPEC;
 // THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default
-// list. Nothing in between."): the start page offers Design a new aeroplane (+ Surprise me, random choices for the same
-// generator) and Pick from the default list (the Fleet's every-plane list). The shed's designs, the candidate pools, the
-// authored recreations, the "-alike" tiles and the door that built a shape row left with the archetypes.
+// list. Nothing in between."): the start page offers two tiles, Design a new aeroplane and Pick from the default list (the
+// Fleet's every-plane list). The shed's designs, the candidate pools, the authored recreations, the "-alike" tiles and the
+// door that built a shape row left with the archetypes; the random-choices tile went too (the user 24 Dec, asked whether
+// it stays: "Remove it" - the generator's randomChoices stays for the gates).
 
 function svgFor(icon) {
   if (!icon) return '<svg viewBox="0 0 64 40" aria-hidden="true"></svg>';
@@ -198,7 +199,6 @@ function renderOffer(body) {
 }
 
 function renderStart(body) {
-  const g = NG();
   if (offer) renderOffer(body);
   let warn = '';
   try { warn = GS().name() ? '' : 'generating replaces the unsaved build on the stand'; } catch (e) {}
@@ -216,8 +216,6 @@ function renderStart(body) {
     row.appendChild(b);
   };
   big('Design a new aeroplane', 'fourteen short choices, then one build', () => { page = 'step'; stepI = 0; render(); }, 'npLit');
-  big('Surprise me', 'a random set of working choices - you see them before anything is built', () => {
-    choices = g.randomChoices((Date.now() ^ (Math.random() * 1e9)) >>> 0); page = 'summary'; render(); });
   body.appendChild(row);
   // THE DEFAULT LIST (the archetypes retired, the user 24 Dec: "It's only new plane, or pick a plane from the default list.
   // Nothing in between."): the second entry opens the Fleet's list of every plane (fleet_screen.js, its 'all' tab: the

@@ -212,8 +212,8 @@ async function flowCheck(np) {
   require('../src/viewer/new_plane.js');
   const UI = W.NEW_PLANE;
   // THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default
-  // list. Nothing in between."): the start page is Design a new aeroplane, Surprise me and Pick from the default list -
-  // nothing else, even when the garage offers candidates, an official pool and plane lists (the doors that used to fill it)
+  // list. Nothing in between."; the random-choices tile asked about: "Remove it"): the start page is two tiles, Design a new
+  // aeroplane and Pick from the default list - nothing else, even when the garage offers candidates, an official pool and plane lists (the doors that used to fill it)
   {
     let fwd = null, opened = 0;
     store.candidates = () => Promise.resolve([{ file: 'c.json', name: 'C', tip: 't' }]);
@@ -225,10 +225,10 @@ async function flowCheck(np) {
     UI.open(); await new Promise(r => setTimeout(r, 0));
     const tiles = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody'));
     const words = tiles.map(b => (/<b>([^<]*)<\/b>/.exec(b.innerHTML) || [])[1] || '?');
-    t(tiles.length === 3 && words.join('|') === 'Design a new aeroplane|Surprise me|Pick from the default list' && tiles[2].dataset.start === 'list',
-      'the start page: Design a new aeroplane, Surprise me, Pick from the default list - nothing else (' + words.join(' | ') + ')');
+    t(tiles.length === 2 && words.join('|') === 'Design a new aeroplane|Pick from the default list' && tiles[1].dataset.start === 'list',
+      'the start page: Design a new aeroplane, Pick from the default list - nothing else, no random-choices tile (' + words.join(' | ') + ')');
     t(!tiles.some(b => /^(cand|arch|list|design):/.test(b.dataset.thumb || '') || b.dataset.real), 'no candidate, official, shape or "-alike" tile on it');
-    tiles[2].click();
+    tiles[1].click();
     t(fwd && fwd.tab === 'all' && !UI.isOpen() && cnt.hold === false && cnt.set === 0 && cnt.bake === 0 && opened === 0,
       'Pick from the default list: the chooser closed, the Fleet opened on every plane (tab all), nothing built or loaded here');
     t(UI.openShape === undefined && UI.shapeWhy === undefined, 'the shape door (openShape / shapeWhy) left with the archetypes');
