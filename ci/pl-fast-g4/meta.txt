@@ -1,5 +1,6 @@
 ref: pl-fast-g4
 sha: 21a528cad14bf48b0c388028c3443fd16a812a1f
 cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,COMMITHYGIENE
-start: (running)
+start: 2026-12-24T04:59:00Z
+end: 2026-12-24T05:57:25Z
 node: v22.24.0
