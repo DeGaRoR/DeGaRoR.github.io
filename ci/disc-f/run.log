@@ -6,3 +6,4 @@ step3 w5 off exit=0
 step3 w8 on exit=0
 step3 w8 off exit=0
 STEP3DONE
+STOPPED by parent (WORKER-3) during step 4: test rigs lacked the park flag; processes killed; step 5 not run

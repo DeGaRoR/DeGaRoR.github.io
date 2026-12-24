@@ -1,0 +1,24 @@
+[run_gates] 0/7 jobs done · running AFB0220 30 s, TERRAINMATCH 30 s
+[run_gates] 0/7 jobs done · running AFB0220 60 s, TERRAINMATCH 60 s
+[run_gates] 0/7 jobs done · running AFB0220 90 s, TERRAINMATCH 90 s
+[run_gates] 0/7 jobs done · running AFB0220 120 s, TERRAINMATCH 120 s
+[run_gates] 0/7 jobs done · running AFB0220 150 s, TERRAINMATCH 150 s
+[run_gates] 0/7 jobs done · running AFB0220 180 s, TERRAINMATCH 180 s
+[run_gates] 0/7 jobs done · running AFB0220 210 s, TERRAINMATCH 210 s
+[run_gates] 0/7 jobs done · running AFB0220 240 s, TERRAINMATCH 240 s
+[run_gates] 0/7 jobs done · running AFB0220 270 s, TERRAINMATCH 270 s
+[run_gates] 0/7 jobs done · running AFB0220 300 s, TERRAINMATCH 300 s
+[run_gates] 0/7 jobs done · running AFB0220 330 s, TERRAINMATCH 330 s
+[run_gates] 1/7 jobs done · running TERRAINMATCH 360 s, MUDLADDER 23 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 390 s, MICRO 3 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 420 s, MICRO 33 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 450 s, MICRO 63 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 480 s, MICRO 93 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 510 s, MICRO 123 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 540 s, MICRO 153 s
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+[run_gates] 5/7 jobs done · running TERRAINMATCH 570 s, PAVEMENT 7 s
+[run_gates] 5/7 jobs done · running TERRAINMATCH 600 s, PAVEMENT 37 s
