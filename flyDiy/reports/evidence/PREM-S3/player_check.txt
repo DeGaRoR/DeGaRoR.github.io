@@ -1,3 +1,0 @@
-37 checks
-GATE PLAYER: PASS
-exit 0
