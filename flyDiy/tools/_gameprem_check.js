@@ -132,7 +132,8 @@ const ok = (c, msg) => { checks++; if (!c) fails.push(msg); return !!c; };
 const J = o => JSON.stringify(o);
 const eq = (a, b) => J(a) === J(b);
 const clone = o => JSON.parse(J(o));
-const FOOT = k => { const d = CORE.GP_PARKED_FOOT[k]; return { half: d[0], fwd: d[1], aft: d[2] }; };
+// the test footprints by name (ARCHETYPES RETIRED, 24 Dec: the footprint set as it stood, frozen in 25_airfield.js FLEET_SPOT_FEET)
+const FOOT = k => { const d = CORE.FLEET_SPOT_FEET[k]; return { half: d[0], fwd: d[1], aft: d[2] }; };
 const site = CORE.siteOf('HOME');
 const fixtures = () => fs.readdirSync(path.join(__dirname, 'fixtures')).filter(f => /^player_.*\.json$/.test(f)).sort()
   .map(f => [f, JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'))]);
@@ -282,7 +283,7 @@ function run(mut) {
   ok(room('field', KITSETS.bare, 'jodel') >= 1, 'a bare field shed takes a Jodel');
   ok(R.hangarDoorWhy({ shell: 'club' }, { half: 5, fwd: 1, aft: 5, h: 6 }).indexOf('height') >= 0, 'a measured height over the door is refused');
   // TODAY'S ROOM HOLDS TODAY'S AEROPLANE, where the garage stands it
-  for (const a of Object.keys(CORE.GP_PARKED_FOOT))
+  for (const a of Object.keys(CORE.FLEET_SPOT_FEET))
     ok(R.hangarRoomFor(D.sheds.HOME, FOOT(a), [], opts) >= 1, 'the default HOME takes a ' + a);
   ok(R.hangarRoomFor(D.sheds.HOME, null, [], opts) >= 1, 'the default HOME takes an unmeasured build (the 12 m default)');
   const lone = R.hangarPark({ shell: 'club', kits: ['park'] }, [{ name: 'c', foot: FOOT('cub') }], opts);

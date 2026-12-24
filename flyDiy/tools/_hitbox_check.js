@@ -177,7 +177,7 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
 (async () => {
   console.log('3. the captures (the page in node)');
   const { openPage } = require(path.join(T, '_page_node.js'));
-  // THE STATIC TRIO (the user 21 Nov: the player's bakes deferred) parks arch:cub/c172/jodel as FROZEN packs by default:
+  // THE STATIC TRIO (the user 21 Nov: the player's bakes deferred) parks list:1/50/2 (the Cub, the C172, the Jodel) as FROZEN packs by default:
   // capture() then hands back the shipped record, not a live capture. These rows check the live capture's shape, so the
   // page runs ?parktrio=0 (the player-derived props, the path a player's own parked aeroplane takes)
   const P = await openPage({ quiet: true, storage: {}, query: 'parktrio=0' });
@@ -185,7 +185,10 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   const THREE = W.THREE, PK = W.PARKED, POB = require('vm').runInContext('OBSTACLES', W);   // a script's const: the page's lexical global
   PK.quiet = true;
-  const KEYS = ['arch:cub', 'arch:c172', 'arch:jodel'];
+  // (ARCHETYPES RETIRED, 24 Dec: the default list's cards, seeded as the page's list door hands them)
+  const KEYS = ['list:1', 'list:50', 'list:2'];
+  const CARD = { 1: 'builds/cub_2026-09-20_corrected.json', 50: 'builds/cessna172r_2026-11-08.json', 2: 'builds/jodel_2026-09-20_corrected.json' };
+  for (const n in CARD) PK.listSpec(+n, JSON.parse(fs.readFileSync(path.join(T, '..', CARD[n]), 'utf8')).spec);
   const PARKS = [];
   for (const key of KEYS) {
     // G1063: the page may hold the key COOKED (the shipped parked cook, no mesh): the checks below need the live

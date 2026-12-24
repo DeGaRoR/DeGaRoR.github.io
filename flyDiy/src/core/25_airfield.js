@@ -749,9 +749,9 @@ const GP_LANE_ROUGH = 1.0;   // STRIP-LANE: a rough strip's backtrack lane, m of
 // of every parked footprint.
 // A FOOTPRINT is the parked aeroplane's plan-view box in its own frame (parked.js: nose +x, right +z,
 // the record's yaw is rotation.y; origin the engine mount): half the span across, the nose (and the
-// propeller) ahead of the origin, the tail behind it, per archetype key - the numbers are designBake's
-// own nodes, rounded UP (GATE TAXICLEAR holds this table against them, so it cannot drift); any other
-// key ('stock:', 'mine:') gets the default, an 12 m-span single. The world's obstacle registry holds
+// propeller) ahead of the origin, the tail behind it, per default-list card ('list:<n>', GP_PARKED_FOOT) - the
+// numbers are the card's own nodes as the game loads it, rounded UP (GATE TAXICLEAR holds the table against them,
+// so it cannot drift); any other key ('stock:', 'mine:') gets the default, an 12 m-span single. The world's obstacle registry holds
 // the real meshes in the browser only; the core plans from these.
 const GP_CLEAR = 1.5, GP_HALF_DEFAULT = 6.0;
 // (ENGINE-CONFIGS-2: the Skymaster-alike's rear pusher, then its wing and booms 0.5 m aft (25 Oct) - 6.16 m: 6.2)
@@ -759,7 +759,10 @@ const GP_CLEAR = 1.5, GP_HALF_DEFAULT = 6.0;
 // 5.93, the Four-engine starter 0.51 / 6.01; all inside the table's envelope, so FLEET_SPOT_FOOT does not move)
 // (the Archaeopteryx to 6.5 (L40c, 15 Nov): its 13 m wing since the weight path - 6.50 m drawn; inside the table's
 // envelope, FLEET_SPOT_FOOT does not move)
-const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail behind it], metres
+// (ARCHETYPES RETIRED, 24 Dec: this was the footprint table, a row per archetype from designBake's nodes. It is FROZEN here as
+//  the set of footprints the tie-down spots were cooked and censused against - fleetSpots' flatness test reads it, GATE
+//  TAXICLEAR 10 the same - so no spot moves; the parked footprints are GP_PARKED_FOOT below, a row per default-list card)
+const FLEET_SPOT_FEET = {   // [half-span, nose + prop ahead of the mount, tail behind it], metres
   cub: [5.4, 1.3, 5.5], pietenpol: [4.4, 0.9, 5.6], tigermoth: [4.5, 0.9, 5.6], stearman: [4.9, 1.0, 5.5], pittsAlike: [3.3, 0.9, 4.4],
   sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [4.9, 0.4, 5.2], caravan: [7.0, 2.1, 6.6],
   rv: [4.9, 0.9, 5.7], savannah: [4.6, 0.9, 5.4], ul1: [4.7, 0.9, 5.4], floatplane: [5.9, 1.2, 5.8], pusherPod: [4.6, 0.6, 5.7],
@@ -770,10 +773,33 @@ const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail b
   camel: [4.3, 0.9, 5.1],      // NEW-SHAPES-1 (the Stearman's tail to 5.5: its re-matched boom, 5.45 m)
   ls4: [7.5, 0.8, 5.1],        // (MASTER-GREEN 23 Nov: the LS4-alike, L40K - its designBake nodes 7.50 / 0.74 / 5.01 m; inside the envelope)
 };
+// THE PARKED FOOTPRINTS (ARCHETYPES RETIRED, 24 Dec): a row per default-list card, 'list:<n>', off the card's own nodes AS THE GAME
+// LOADS IT (tools/parked_feet.js: loadBuild, then buildGen; half-span, nose + 0.3 m of propeller, tail; each rounded UP to
+// 0.1 m). GATE TAXICLEAR 1 holds it against the same numbers, so it cannot drift; any other key ('stock:', 'mine:') gets the
+// default, a 12 m-span single.
+const GP_PARKED_FOOT = {
+  /*FEET*/
+};
 const GP_PARKED_DEFAULT = [6.0, 1.6, 6.6];
+// ARCHETYPES RETIRED (the user 24 Dec 2026: "only new plane, or pick a plane from the default list. Nothing in between"):
+// a parked aeroplane's key is 'list:<n>', a row of the default list (builds/lists/plane_lists.json - rows are only ever
+// added, so n is stable), and the table above is keyed by it. THE LEGACY ALIAS, ON READ ONLY: a record written before
+// (the user's saves keep their 'arch:<k>' keys, never rewritten) reads as the row that IS that aeroplane - the four
+// Jolene parks (cub, c172, jodel, chinook), then each archetype's `alike` row as the list named it on 24 Dec - and any
+// other old key as the Cub's row, with a note. This table is the one place an archetype's name survives in the product.
+const PARKED_KEY_LEGACY = { cub: 1, c172: 50, jodel: 2, chinook: 8,
+  archaeopteryx: 85, camel: 11, floatplane: 27, ls4: 97, stearman: 9, tigermoth: 10 };
+const parkedNoted = {};
+function parkedKey(key) {
+  const m = /^arch:(.+)$/.exec(typeof key === 'string' ? key : '');
+  if (!m) return key;
+  const n = PARKED_KEY_LEGACY[m[1]];
+  if (n) return 'list:' + n;
+  if (!parkedNoted[key] && typeof console !== 'undefined') { parkedNoted[key] = 1; console.log('parked: ' + key + ' (a retired archetype with no list row) stands as list:1, the Piper Cub'); }
+  return 'list:1';
+}
 function parkedFoot(p) {
-  const m = /^arch:(.+)$/.exec((p && p.key) || '');
-  const d = (m && GP_PARKED_FOOT[m[1]]) || GP_PARKED_DEFAULT;
+  const d = GP_PARKED_FOOT[parkedKey((p && p.key) || '')] || GP_PARKED_DEFAULT;
   return { half: d[0], fwd: d[1], aft: d[2] };
 }
 // the signed distance from (x, z) to a parked record's footprint (negative inside), and the way out of it
@@ -1250,11 +1276,10 @@ function stripLandable(gear, aerodromes, from, to) {
 //   opts: { pave: [{ id, poly: [[x, z]...] world, yaw: world, stands }], solid, ground, wet, pattern, taxiHalf, max }
 const FLEET_SPOT = { margin: 3.0, taxiHalf: 5.5, gap: 1.5, rwyClr: 25, rwyNarrow: 8, waterClr: 40, across: 110, standR: 150, endIn: 30, rowGap: 4, rows: 2, flatTol: 0.6, max: 12, step: 0.25,
                      apronR: [22, 34, 46, 58, 70], apronStep: 15 };
-const FLEET_SPOT_FOOT = (() => {
-  let h = GP_PARKED_DEFAULT[0], f = GP_PARKED_DEFAULT[1], a = GP_PARKED_DEFAULT[2];
-  for (const k in GP_PARKED_FOOT) { const d = GP_PARKED_FOOT[k]; h = Math.max(h, d[0]); f = Math.max(f, d[1]); a = Math.max(a, d[2]); }
-  return { half: h, fwd: f, aft: a };
-})();
+// (ARCHETYPES RETIRED, 24 Dec: HELD at the archetype table's envelope as it stood - the Twin busher's half-span 8.0 and
+//  tail 7.1, the Caravan's nose 2.1 - a constant, so no tie-down spot moves; GATE TAXICLEAR holds every default-list card
+//  inside it)
+const FLEET_SPOT_FOOT = { half: 8.0, fwd: 2.1, aft: 7.1 };
 // the signed plan distance from (x, z) to a spot's box (negative inside) - gpParkedDist's frame
 function fleetSpotDist(sp, x, z) {
   const c = CORE_MATH.cos(sp.ry), s = CORE_MATH.sin(sp.ry), dx = x - sp.x, dz = z - sp.z;
@@ -1342,7 +1367,7 @@ function fleetSpots(aero, site, opts) {
     //  the altiport's bumpy grass, a Cub's footprint inside it 0.81 m: GATE TAXICLEAR 10 tests every archetype footprint that fits the spot,
     //  its corners and the mount - so does the cook now, the same points, and a spot it stands is flat for every one of them)
     if (o.ground && !water) { const P = C.concat([[sp.x, sp.z]]);
-      for (const ft of Object.values(GP_PARKED_FOOT).concat([GP_PARKED_DEFAULT])) if (ft[0] <= sp.half + 1e-9 && ft[1] <= sp.fwd + 1e-9 && ft[2] <= sp.aft + 1e-9)
+      for (const ft of Object.values(FLEET_SPOT_FEET).concat([GP_PARKED_DEFAULT])) if (ft[0] <= sp.half + 1e-9 && ft[1] <= sp.fwd + 1e-9 && ft[2] <= sp.aft + 1e-9)
         for (const q of fleetSpotPts({ x: sp.x, z: sp.z, ry: sp.ry, half: ft[0], fwd: ft[1], aft: ft[2] }, 1e9)) P.push(q);
       const h = P.map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
     const pts = fleetSpotPts(sp, F.step, true);
