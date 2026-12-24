@@ -1,0 +1,173 @@
+{
+ "v": "v1",
+ "frameMed": 0.08,
+ "frameP90": 0.17,
+ "renderMed": 0,
+ "draws": {
+  "other": 0
+ },
+ "tris": {
+  "other": 0
+ },
+ "programs": 21,
+ "texUpFrames": 0,
+ "texUpCalls": 0,
+ "texUpMB": 0,
+ "bootS": 32,
+ "rollS": 32,
+ "errors": 0,
+ "simInfo": null,
+ "files": [
+  [
+   "vendor/three.min.js",
+   0.07
+  ],
+  [
+   "tools/_page_dom.js",
+   0.06
+  ],
+  [
+   "src/viewer/phone.js",
+   0.05
+  ],
+  [
+   "tools/perf/twin_bisect.js",
+   0.04
+  ],
+  [
+   "tools/_fake_gl.js",
+   0.03
+  ],
+  [
+   "(v8)",
+   0.01
+  ],
+  [
+   "src/viewer/garage.js",
+   0.01
+  ],
+  [
+   "src/viewer/app.js",
+   0.01
+  ],
+  [
+   "src/viewer/input.js",
+   0.01
+  ],
+  [
+   "node:inspector",
+   0.01
+  ],
+  [
+   "src/core/60_gen_spec.js",
+   0
+  ],
+  [
+   "tools/_page_node.js",
+   0
+  ]
+ ],
+ "fns": [
+  [
+   "updateMatrixWorld three.min.js:3",
+   0.04
+  ],
+  [
+   "sumK twin_bisect.js:130",
+   0.03
+  ],
+  [
+   "placeAll phone.js:179",
+   0.03
+  ],
+  [
+   "snapshot _fake_gl.js:96",
+   0.03
+  ],
+  [
+   "updateWorldMatrix three.min.js:3",
+   0.03
+  ],
+  [
+   "getAttribute _page_dom.js:171",
+   0.02
+  ],
+  [
+   "place phone.js:167",
+   0.02
+  ],
+  [
+   "get _page_dom.js:217",
+   0.02
+  ],
+  [
+   "(garbage collector) (v8):0",
+   0.01
+  ],
+  [
+   "get min _page_dom.js:144",
+   0.01
+  ],
+  [
+   "get garage.js:1863",
+   0.01
+  ],
+  [
+   "loop app.js:24663",
+   0.01
+  ],
+  [
+   "post node:inspector:118",
+   0.01
+  ],
+  [
+   "get value _page_dom.js:148",
+   0.01
+  ],
+  [
+   "(anon) twin_bisect.js:130",
+   0.01
+  ],
+  [
+   "update input.js:880",
+   0.01
+  ],
+  [
+   "sum 60_gen_spec.js:2945",
+   0
+  ],
+  [
+   "pageRun twin_bisect.js:111",
+   0
+  ],
+  [
+   "flush _page_node.js:510",
+   0
+  ],
+  [
+   "curveDefault input.js:305",
+   0
+  ],
+  [
+   "(anon) phone.js:550",
+   0
+  ],
+  [
+   "getElementById _page_dom.js:339",
+   0
+  ],
+  [
+   "get offsetParent _page_dom.js:214",
+   0
+  ],
+  [
+   "multiplyMatrices three.min.js:3",
+   0
+  ],
+  [
+   "fistAt _cage_char.js:474",
+   0
+  ]
+ ],
+ "owners": []
+}

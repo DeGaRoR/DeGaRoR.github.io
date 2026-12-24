@@ -1,0 +1,11 @@
+GROUPS WIN(12) LIVPAT(74) LIVTXT(8) LIVREG(12) LIVSEC(2) COCK(17) PAX(3) WING(14) PROP(3) PIL(2) SHAPE(33)
+  SHAPE = cage.pilotLen cage.tailRoofY cage.tailKeelY cage.wsRun cage.wsBaseBow cage.wsCeilBow cage.crNoseCap cage.botRound cage.noseCrown cage.noseDroop cage.cowlEase cage.cowlBulge cage.boomMidOn cage.boomMidPinch cage.crSillNose cage.ringCowl2W cage.frNoseTopW cage.frWinBotY cage.frWinWaistW cage.frPostBotY cage.frCabBotY cage.frPaxProfile cage.frPaxBulgeH cage.s1Z cage.s2Z cage.noseDome cage.boomMidPinchW cage.noseBotRound cage.noseTopRound fuselage gear controls.elevator controls.rudder
+PAGE v1 (phone profile, [object Object] scale [object Object]): frame 0.08 ms (p90 0.17), render 0 | draws {"other":0} | tris {"other":0} | programs 21 | tex uploads: 0 calls on 0/120 frames, 0 MB | boot 32 s, roll-out 32 s, page errors 0
+   by file (ms a frame): vendor/three.min.js 0.07 | tools/_page_dom.js 0.06 | src/viewer/phone.js 0.05 | tools/perf/twin_bisect.js 0.04 | tools/_fake_gl.js 0.03 | (v8) 0.01 | src/viewer/garage.js 0.01 | src/viewer/app.js 0.01 | src/viewer/input.js 0.01 | node:inspector 0.01 | src/core/60_gen_spec.js 0 | tools/_page_node.js 0
+   by function: 0.04 updateMatrixWorld three.min.js:3 | 0.03 sumK twin_bisect.js:130 | 0.03 placeAll phone.js:179 | 0.03 snapshot _fake_gl.js:96 | 0.03 updateWorldMatrix three.min.js:3 | 0.02 getAttribute _page_dom.js:171 | 0.02 place phone.js:167 | 0.02 get _page_dom.js:217 | 0.01 (garbage collector) (v8):0 | 0.01 get min _page_dom.js:144 | 0.01 get garage.js:1863 | 0.01 loop app.js:24663 | 0.01 post node:inspector:118 | 0.01 get value _page_dom.js:148 | 0.01 (anon) twin_bisect.js:130 | 0.01 update input.js:880 | 0 sum 60_gen_spec.js:2945 | 0 pageRun twin_bisect.js:111 | 0 flush _page_node.js:510 | 0 curveDefault input.js:305 | 0 (anon) phone.js:550 | 0 getElementById _page_dom.js:339 | 0 get offsetParent _page_dom.js:214 | 0 multiplyMatrices three.min.js:3 | 0 fistAt _cage_char.js:474
+   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):
+   OWNERS TOTAL: draws 0, tris 0, geo MB 0
+
+PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+  v1            0.08       0      0        0    21     0
+TWIN_BISECT_OK
