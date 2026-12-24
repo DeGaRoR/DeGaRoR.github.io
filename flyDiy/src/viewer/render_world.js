@@ -8047,7 +8047,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           if (cur.gz < NG) {
             if (!go()) break;
             const t = performance.now();
-            if (cur.warm) { if (edgeWarm(cur.warm, -Infinity)) cur.warm = null; }   // the cold edge tile a point met: ONE row of its cells a unit
+            if (cur.warm) { if (edgeWarm(cur.warm, end)) cur.warm = null; }   // the cold edge tile a point met: its rows to the grant, the clock read every 4 rows (TREE-FLAT-5; was ONE row a unit, two clock reads a row)
             else {
               const gx1 = HOSTB && !SHAPE.real ? NG : Math.min(NG, cur.gx + FILL.walkSeg), ED = edgeD && edgeD.warm ? edgeD : null;   // (cones refused: the row in one call, counted once)
               WSEG = { gx0: cur.gx, gx1, st: cur }; if (ED) ED.hold = EDGE_HOLD;

@@ -167,7 +167,9 @@ const BIOMES = (() => {
           const j = p.j;
           for (let i = 0; i < n; i++) { const k = j * n + i; F[k] = isForest(ox + (i + 0.5) * c, oz + (j + 0.5) * c) ? 1 : 0; Din[k] = F[k] ? BIG : 0; Dout[k] = F[k] ? 0 : BIG; }
           p.j++;
-          if (p.j < n && until !== Infinity && performance.now() > until) return false;
+          // TREE-FLAT-5 (Perf Lead 24 Dec): -Infinity is ONE row (GATE S6e); a finite `until` reads the clock every B.edgeRowsRead rows (4: ~0.5 ms of
+          // cells on the 3080), not after each - a tile was 2 clock reads a row, and the node census' clock moves 10 us a read (FRAMECOST's stand)
+          if (p.j < n && until !== Infinity && (until === -Infinity || (p.j % (B.edgeRowsRead || 4) === 0 && performance.now() > until))) return false;
         }
         return true;
       };
