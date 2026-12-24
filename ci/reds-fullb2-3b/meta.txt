@@ -12,3 +12,5 @@ line 05 start 2026-12-24T22:35:22Z: node tools/run_gates_long.js --no-build --jo
 line 05 exit 1 end 2026-12-24T22:55:23Z kills so far 0
 line 06 start 2026-12-24T22:55:25Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
 line 06 exit 1 end 2026-12-24T23:22:15Z kills so far 0
+line 07 start 2026-12-24T23:22:18Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+line 07 exit 0 end 2026-12-24T23:33:50Z kills so far 0
