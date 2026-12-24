@@ -1,0 +1,169 @@
+DONE brutus1-glider: card PASS 5 / FAIL 9 / NO VERDICT 0 (14 gates); master ran the card's 9 reds: 8 red there too, ULTRALIGHT green on master
+
+CARD   138c25653626eaece7162ec0c30b582e9d3597a3 (claude/a0-brutus-1, built, uncommitted)
+MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built as committed)
+
+== the card's GATE lines (per shard, log order) ==
+GATE STOL: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE TAKEOFF: FAIL
+GATE ALTIPORT: FAIL (1)
+GATE ALTIPORT: FAIL (2)
+GATE ALTIPORT: FAIL (3)
+GATE ALTIPORT: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE UNIFY: FAIL
+GATE UNIFY: FAIL
+GATE UNIFY: FAIL
+GATE UNIFY: FAIL
+GATE TAILWHEEL: FAIL (1)
+GATE ULTRALIGHT: FAIL (1)
+GATE WATERTANK: PASS
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE WS109: PASS
+GATE WS109: PASS
+GATE WS109: PASS
+GATE WS109: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+GATE APSMOOTH: FAIL
+GATE PILOTMATRIX: FAIL (6 regressed)
+
+== master's GATE lines for the card's red gates ==
+GATE TAKEOFF: FAIL
+GATE ALTIPORT: FAIL (1)
+GATE ALTIPORT: FAIL (2)
+GATE ALTIPORT: FAIL (3)
+GATE ALTIPORT: PASS
+GATE UNIFY: FAIL
+GATE UNIFY: FAIL
+GATE UNIFY: FAIL
+GATE UNIFY: FAIL
+GATE TAILWHEEL: FAIL (1)
+GATE ULTRALIGHT: PASS
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (1)
+GATE APSMOOTH: FAIL
+GATE PILOTMATRIX: FAIL (6 regressed)
+
+== TAKEOFF: card FAIL | master FAIL ==
+ NEW (card only): 0
+ same: 1
+     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+ only on master: 0
+
+== ALTIPORT: card FAIL (1)/FAIL (2)/FAIL (3)/PASS | master FAIL (1)/FAIL (2)/FAIL (3)/PASS ==
+ NEW (card only): 7
+     FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))
+     FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+     6 the user's Cub HOME > w11: FAIL HOME > w11            1138 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 335.7 m / 362.6 m, clear 10.6 m (ground) | td sink 0.57 m/s, 13.7 m/s, run 43 m, off -0.2 m | fuel 25.7 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED
+   the metal Cessna: FAIL HOME > tw_ski          772 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 1641.6 m / 810.7 m, clear 18 m (ground) | td sink 2.38 m/s, 32.9 m/s, run 289 m, off 3.8 m | fuel 18.2 L | warnings go-around at 360.7 s; go-around at 549 s | FAULTS off-strip (the landing roll left tw_ski's box); prop-strike (the propeller struck (ground, t 757.1)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+     FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+     FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+     FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
+ same: 1
+     FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+ only on master: 7
+     FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+     FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+     6 the user's Cub HOME > w11: FAIL HOME > w11            1140 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.76 m/s, 13.8 m/s, run 46 m, off -0.4 m | fuel 25.8 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED
+   the metal Cessna: FAIL HOME > tw_ski         1137 s | dep: turned 294.2 deg (U-turn), roll 109.8 m in, lift-off 165.5 m | final 1666.8 m / 824.6 m, clear 18.8 m (ground) | td - | fuel 16.5 L | warnings lineup-timeout at 284.9 s; go-around at 673.3 s; go-around at 889.2 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314})); break (49 member(s) broke); prop-strike (the propeller struck (ground, t 1132.1)); dent (the airframe dented); obstacle (a node inside an obstacle on 3 steps (max 6 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT
+     FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1099,"breaks":49,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+     FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+     FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+
+== UNIFY: card FAIL/FAIL/FAIL/FAIL | master FAIL/FAIL/FAIL/FAIL ==
+ NEW (card only): 1
+   FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+ same: 4
+   FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+   FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+   FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+   FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ only on master: 1
+   FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+
+== TAILWHEEL: card FAIL (1) | master FAIL (1) ==
+ NEW (card only): 1
+     FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+ same: 0
+ only on master: 1
+     FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+
+== ULTRALIGHT: card FAIL (1) | master PASS ==
+ NEW (card only): 1
+     FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+ same: 0
+ only on master: 0
+
+== TOW: card FAIL/PASS/PASS | master FAIL/PASS/PASS ==
+ NEW (card only): 1
+   FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 606 m, burn 449 m, downwind 182 m, base 102 m, final 66 m); landed OFF it 327 m in, 1.4 m off the centreline, -110 m left (completed)
+ same: 0
+ only on master: 2
+   FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+   FAIL PERF     the glider's frame 4.101 ms without the line, 6.512 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+
+== ARCHETYPES: card PASS/PASS/FAIL (3)/PASS | master PASS/PASS/FAIL (3)/FAIL (1) ==
+ NEW (card only): 0
+ same: 3
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+ only on master: 1
+     FAIL   LS4-alike: the circuit completes — capsized
+
+== APSMOOTH: card FAIL | master FAIL ==
+ NEW (card only): 4
+     FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+     FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+     FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+     FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
+ same: 0
+ only on master: 5
+     FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+     FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+     FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+     FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+     FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+
+== PILOTMATRIX: card FAIL (6 regressed) | master FAIL (6 regressed) ==
+ NEW (card only): 0
+ same: 10
+     X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+     X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+     X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+     X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+     REGRESSED cub:HOME:x2: verdict true -> warn
+     REGRESSED cub:HOME:x4: verdict warn -> false
+     REGRESSED cub:HOME:x4: swing 15 -> 27.4
+     REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+     REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+     REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+ only on master: 0
+
+TOTAL rows: NEW 15 / same 19 / only on master 17
+
+== notes ==
+- The only gate red on the card and green on master: ULTRALIGHT, row "FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel".
+- Gate verdicts per shard otherwise match master, except ARCHETYPES shard 3: PASS on the card, FAIL (1) on master (its master-only row is listed under ARCHETYPES).
+- TAILWHEEL: same failing check on both, but the card's row reads "lands (- m/s)" where master's reads "lands (18.19 m/s)": the card's landing speed is missing.
+- Most NEW / only-on-master pairs (ALTIPORT 7/7, APSMOOTH 4/5, TOW, UNIFY 1/1) are the same check with different numbers; the comparison is word for word as asked, with only a trailing "(N s)" dropped.
+- No kill, throw, CUT or missing GATE line on either side, so no retries. Card APSMOOTH 1114.4 s, master 1248.7 s, both inside the 1800 s cut.
+- Built files were never committed or pushed.
+
+BRUTUS1GLIDER DONE
