@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T22:04:03Z
+2026-12-24T22:04:52Z
 RUNNING: reds-fullb2-3b since 22:02Z (* A0 REDS, URGENT, A0's go)
 QUEUE PLACES: 1 WORKER-4: reds-fullb2-3b (* A0 REDS, URGENT, A0's go: 13 lines on brutus-2 3d854a84c, ~2.5 h, alone) since 22:02Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted at 3/36 for the urgent REDS job; branch side done) / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: b3trio-1 (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) / 6 helper 26: phys-stabtie-1 RUNNING since 21:39Z (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) then b3-cook-1 (A0 Assist: cook fleet spots + jolene premises on brutus-3 a3f58d5c2, patch only) / 7 helper 27 (new, start pending for the session limit): deform-sz2core M (4d0145d13 full core --jobs=2, built) / 8 WORKER-4 then: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2) / 9 WORKER-4 then: ws365-b-1 (* World: A 0685269677 vs B 88761dc5a, 7 gates --jobs=1 + HWCOV --selftest on A) / 10 WORKER-4 then: heatfix-wd (* Engines heat: WATERDAMP alone x4 B/M alternating, 3f14612bb vs 30bc6dbc9, needs an idle machine) / 11 WORKER-4 then: regroup-1 (* Garage, per A0: 54 gates, regroup-1 03166b1fa vs brutus-1 88761dc5a, built; ~2.5-3 h a side)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-fullbr-6 progress (helper 9, 15:39Z, 788636e03): lines 1-17 of 20, PASS 75 / FAIL 8 / NV 0; line 18 DERIVED running (list:27, list:58 FAIL so far)
 - twin-pose-gates-1 and twin-posewin-1 (* Twin Otter perf via A0 ~15:45Z): -> helpers 20 and 23 at once, pinned SHAs (both branches have moved since: brutus-1 88761dc5a, perf-wip b1d933eea). Maybe a duplicate of WORKER-2's; the first to land wins
 - 15:57Z: backgrade-1 was never claimed by helper 8 (idle since 14:28Z) -> interrupted and re-sent. Helper 25 had been waiting since 14:05Z on 'steps 1-4 then reds-fullbr-2b?' -> told yes
 - twin-posewin-1 DONE (helper 23, d5ea38158): 10fcee2d8 exit 0, TWIN_BISECT_OK, SwiftShader. PAGE v2 62.52 ms (p90 91.01), v1 91.04 ms (p90 110.84), page errors 108 each. 10 POSEWIN lines; v1 HAND no-link-only 185 frames, v1 HAND posetol=0 0 frames
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 22:00Z helper 23 archived (idle, never took the M brief, no unpushed work); deform-sz2core M given to NEW helper 27 (session_01RorUqEGtntUGX4rek2gs1f), start refused for the limit, pending. regroup-1 (* Garage, 'on A0's order', ~22:00Z): 54 gates (all exist both sides; BETA/GARAGEIDS/PHONETAP/UISMOKE --jobs=1 own run), 03166b1fa vs 88761dc5a; queued on WORKER-4
 - 22:03Z reds-fullb2-3b (* A0 REDS, URGENT with A0's go, ~2.5 h alone): t2-joint-2's base side ABORTED at 3/36 (branch side pushed 15e87b28b, pause noted at 745975693), reds-fullb2-3b started alone on WORKER-4 22:02Z (build exit 0, run_gates_long made); t2-joint-2 base reruns right after
 - flr-b2 DONE (helper 20, b160af71a, checked): F 77c44c164 5/5/0 vs BASE 3456d75df 5/5/0; PILOTMATRIX F FAIL (3 regressed) vs BASE FAIL (6 regressed); APSMOOTH FAIL on both, same 4 rows (cub/jodel/c172/mosquito level), only jodel touch 1.06 vs 1.07 Vs differs; helper 20 -> b3trio-1
+- 22:04Z A0 REDS (Deform agrees): 'pause deform-sz2core after its line, run reds-fullb2-3b first in your own container, one lane'. Already so: reds-fullb2-3b runs alone in WORKER-4's container since 22:02Z (RUNNING line pushed); deform-sz2core isn't on WORKER-4 (F on helper 9's own machine, M on helper 27, pending), so it shares nothing with it and was not paused
