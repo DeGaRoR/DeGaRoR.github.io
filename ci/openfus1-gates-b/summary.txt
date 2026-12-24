@@ -719,3 +719,16 @@ totals: PASS 376 / FAIL 39 / NO VERDICT 3 / SKIPPED 38 of 456
       FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
       FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
       FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+
+== CORRECTED VERDICTS by WORKER-6 (24 Dec 08:3xZ). Each comes from a gate's own GATE line, in this run or in a retry on this same SHA (392d1499e, built once).
+Batches 11-13 ran while the kernel was killing processes in this machine for lack of memory (~02:5x, ~03:30, ~03:57Z). Every batch log was read for gates whose children ended with 'exit null' / 'signal SIGKILL', and each such gate was rerun ONCE, ALONE, one gate per command at --jobs=1 (A0's default 3). The retries are under ci/openfus1-gates-b-oomretry/ and ci/openfus1-gates-b-oomretry2/.
+  STRIPINC     NO VERDICT (killed, no GATE line)          -> retry: GATE STRIPINC: PASS
+  INSTANT      NO VERDICT (killed, no GATE line)          -> retry: GATE INSTANT: FAIL (4 row(s) differ): halfW / roofY / noseDroop / dashBack 'DIFFER 311 (noise 324)'
+  STRIPWORKER  FAIL (both page children SIGKILLed)         -> retry: GATE STRIPWORKER: PASS
+  CABINFAR     FAIL ('off exit null')                      -> retry: GATE CABINFAR: PASS
+  PATCHWORKER  FAIL ('the worker child: exit null')        -> retry: GATE PATCHWORKER: PASS
+  COMPSTEPS    FAIL ('the inline child: exit null')        -> retry: GATE COMPSTEPS: PASS
+  ROUNDTRIP    FAIL ('cub: ... (exit null: )')             -> retry: GATE ROUNDTRIP: FAIL, real rows: 'roll-out 1 after the boot runs NO step and links nothing (ran restore, links 0)', 'roll-out 3 with no change runs NO step and links nothing (ran none, links 1)', 'no background loading in flight: ... (MB 23 / 40 / 0 ...)'
+  JOINPARITY   listed NO VERDICT above by this worker's parser: WRONG. Its own line in G14.log reads 'GATE JOINPARITY: 3 FAIL' (a word order the parser did not read) -> FAIL (3 rows). No rerun needed.
+corrected totals: PASS 381 / FAIL 37 / NO VERDICT 0 / SKIPPED 38 (SKIPPED-BROWSER / SKIPPED-TIMING, listed above) of 456
+corrected red list: the red list on line 1, less STRIPWORKER, CABINFAR, PATCHWORKER and COMPSTEPS, plus INSTANT and JOINPARITY.
