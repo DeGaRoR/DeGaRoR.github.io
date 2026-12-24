@@ -1,1 +1,45 @@
-RUNNING - planes-skisbis-1 (from * Planes), started 11:05:05Z by [CLOUD] WORKER-9
+DONE - planes-skisbis-1 (from * Planes, with its step-3 addition for cessnaFloatsWOrks), run by [CLOUD] WORKER-9.
+
+1. Tree ca43f895e (brutus-1 tip), a fresh detached worktree, HEAD checked, built (not committed). node tools/_skis_check.js:
+    FAIL builds/cub_2026-09-20_corrected.json: def 229dd079f18c, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+    FAIL builds/jodel_2026-09-20_corrected.json: def 3f26a87af3e7, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+    FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def d2a8825d0915, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+    FAIL bugReports/cessnaFloatsWOrks.json: def 794c035fa013, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+    FAIL builds/candidates/carbon_cub_ss.json: def 9d9d6af171c1, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+  GATE SKIS: FAIL (5)
+  node tools/_skis_check.js --bless in that worktree (NOT committed; the worktree's base.json put back after): base_ca43.json; git diff --stat: flyDiy/tools/fixtures/skis/base.json | 18 +++++++++---------
+  Changed records vs the committed file (all 7 records compared; NO other record changes):
+    CHANGED builds/cub_2026-09-20_corrected.json: def "67eaf6303c49" -> "229dd079f18c"
+    CHANGED builds/jodel_2026-09-20_corrected.json: def "9ea24a29c4b0" -> "3f26a87af3e7"
+    CHANGED tools/fixtures/test_copies/cessnaMetal (1).json: def "2338b1dd0e7f" -> "d2a8825d0915"; sh "9e05ebe66589" -> "c33d8615ccd9"; sim "9d2f1c78cee2" -> "b3eee10f3a7a"
+    CHANGED bugReports/cessnaFloatsWOrks.json: def "d007f378c201" -> "794c035fa013"; sh "cf274d3c334c" -> "244a6e8a1bfb"; sim "84d8e4a015f8" -> "7ce539e0067b"
+    CHANGED builds/candidates/carbon_cub_ss.json: def "951fb723ce84" -> "9d9d6af171c1"
+  = as expected: cub, jodel, carbon_cub_ss def only; cessnaMetal (1) and cessnaFloatsWOrks def+sheet+steps. (The gate names the metal copy 'tools/fixtures/test_copies/cessnaMetal (1).json'.)
+
+2. Bisects by hand over brutus-1's 79 first-parent commits 9bc7a13a5..ca43f895e (bisect.log). At every point: git checkout -f, HEAD checked, git clean of flyDiy, node tools/build.js, then tools/dump.js = _skis_bytes.js's exact path and digests. Master gives exactly the committed base (cub def 67eaf6303c49; metal sh 9e05ebe66589; floats sh cf274d3c334c).
+  FIRST BAD [cub.def]: b1bf1f6a8d05f3cac25a79a4e9e0e1033bebaf26 brutus-1: merge ws553-dash-a-3 (343e87c28, Garage phone UI WS-553 Part A rebased; replaces -1/-2)
+    its first parent 7dd1884f51e266209919b456008fdf895a4e1f32: cub.def = 67eaf6303c49; at b1bf1f6a8d05f3cac25a79a4e9e0e1033bebaf26: 229dd079f18c
+  FIRST BAD [metal.sh]: 6f35554915a9ba88fa7156eb83de3ab207616972 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+    its first parent df5e50ba969b87d2500f7e4d505e6557bae449c3: metal.sh = 9e05ebe66589; at 6f35554915a9ba88fa7156eb83de3ab207616972: c33d8615ccd9
+  FIRST BAD [floats.sh]: 6f35554915a9ba88fa7156eb83de3ab207616972 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+    its first parent df5e50ba969b87d2500f7e4d505e6557bae449c3: floats.sh = cf274d3c334c; at 6f35554915a9ba88fa7156eb83de3ab207616972: 244a6e8a1bfb
+  So (a) the Cub's def moves at ws553-dash-a-3, and (b) BOTH Cessnas' sheets (metal and floats) at planes-cabin-1-2: the same merge, so the floats needs no bisect of its own.
+
+3. Key diffs (keydiffs.txt has the 40-line lists; keygroups.txt and spec_nodes.txt the grouping):
+  (a) the Cub's def, 7dd1884f5 -> b1bf1f6a8: 1 differing leaf: .spec.systems.layoutV: (absent) -> 2. (The same at that merge for the jodel and c172, per livery-pod-1.) The Cub's def does not move at planes-cabin-1-2 (0 leaves).
+  (b) cessnaMetal (1) and cessnaFloatsWOrks, df5e50ba9 -> 6f3555491: the CAUSE is the cabin. In .spec: cabin.h 1.45 -> 1.5103, canopy.wsAngle 52.16 -> 53.28, cowl.top 0.2968 -> 0.3405, cowl.atEngine.yHi 0.9964 -> 1.0400. Then prop and _frame (gross, gauges, kScale) follow. 10 nodes move (both planes): the cabin's top S0TL/R 1.1153 -> 1.1617 and S1TL/R 1.45 -> 1.5103, the mount's MNTTL/R 1.0853 -> 1.1254 and MNTBL/R 0.5138 -> 0.4737, and VSNL/R 1.1153 -> 1.1617. Everything else is the knock-on: body volume 6.051 -> 6.182 m3, fusCdA, every beam's k/c, node masses, autopilot gains (1347 leaves on the metal, 1627 on the floats).
+
+  The sheets at master / M^1 / M / tip (sheets.tsv has all the columns). Stance after 300 steps: the mass-weighted CG of the flown nodes, and the pitch as the best rotation in the x-y plane from the rest nodes to the flown ones (WORKER-9's measure, not the game's):
+    == metal (slim shakedown sheet, by name; stance = after the 300 steps, mass-weighted CG of the flown nodes and the best x-y rotation from the rest nodes)
+    point|mass|empty|cgX|cgEmptyX|staticMargin|Vs|VsFlap|TORun|climbRate|climbGrad|VCruise|stabTrim|npX|stance.cgX|stance.cgY|stance.pitchDeg
+    master 9bc7a13a5|877.839|659.839|0.657026|0.654203|0.233527|22.0432|18.8507|142|7.16313|0.232569|49.1|-0.0190042|1.04926|0.6388|1.1719|0.629
+    M^1 df5e50ba9|877.839|659.839|0.657026|0.654203|0.233527|22.0432|18.8507|142|7.16313|0.232569|49.1|-0.0190042|1.04926|0.6388|1.1719|0.629
+    M 6f3555491|878.756|660.756|0.655069|0.651604|0.233718|22.0512|18.8596|143|7.14674|0.232037|49.1|-0.0196166|1.04763|0.6363|1.1775|0.644
+    tip ca43f895e|878.756|660.756|0.655069|0.651604|0.233718|22.0512|18.8596|143|7.14674|0.232037|49.1|-0.0196166|1.04763|0.6363|1.1775|0.644
+    == floats (slim shakedown sheet, by name; stance = after the 300 steps, mass-weighted CG of the flown nodes and the best x-y rotation from the rest nodes)
+    point|mass|empty|cgX|cgEmptyX|staticMargin|Vs|VsFlap|TORun|climbRate|climbGrad|VCruise|stabTrim|npX|stance.cgX|stance.cgY|stance.pitchDeg
+    master 9bc7a13a5|941.445|723.445|0.664502|0.66418|0.306744|24.2307|20.4603|205|6.5811|0.19243|53.2|-0.0467642|1.17972|0.6541|1.6658|1.329
+    M^1 df5e50ba9|941.445|723.445|0.664502|0.66418|0.306744|24.2307|20.4603|205|6.5811|0.19243|53.2|-0.0467642|1.17972|0.6541|1.6658|1.329
+    M 6f3555491|942.537|724.537|0.662747|0.661898|0.306781|24.2409|20.472|206|6.56326|0.191908|53.1|-0.0477088|1.17803|0.6521|1.6711|1.328
+    tip ca43f895e|942.537|724.537|0.662747|0.661898|0.306781|24.2409|20.472|206|6.56326|0.191908|53.1|-0.0477088|1.17803|0.6521|1.6711|1.328
+  In short: the metal is +0.92 kg (empty 659.84 -> 660.76), CG x 0.6570 -> 0.6551, Vs 22.043 -> 22.051, take-off run 142 -> 143 m, climb 7.163 -> 7.147 m/s. The floats is +1.09 kg, CG x 0.6645 -> 0.6627, Vs 24.231 -> 24.241, take-off run 205 -> 206 m, climb 6.581 -> 6.563 m/s. At rest the CG stands 5.6 mm (metal) / 5.3 mm (floats) higher; the pitch moves +0.015 deg / -0.001 deg. M = the tip on every column.

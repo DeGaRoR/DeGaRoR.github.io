@@ -1,0 +1,3 @@
+trees: master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, brutus tip ca43f895e6323c8bd39e0456fd24f9b6adeb0863; one worktree /tmp/claude-0/s/877877209957/scratchpad/w_sb, every point 'git checkout -q -f --detach <sha>' + HEAD check + git clean -fdq flyDiy + node tools/build.js (never committed)
+tools/ holds WORKER-9's scratch scripts (dump.js copies _skis_bytes.js's load/def/sheet/sim path; kd.js / kg.js the key diffs; bis.sh the bisects; jpts.sh the four JSON points). The def/sheet JSON dumps are not committed (~0.2 MB each).
+UTC: started ~10:56Z, ended 11:29:20Z; nproc 4, node v22.24.0; alone on the box
