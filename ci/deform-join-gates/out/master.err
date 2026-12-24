@@ -1,0 +1,35 @@
+[run_gates] 0/7 jobs done · running DMGWALL 30 s
+[run_gates] 0/7 jobs done · running DMGWALL 60 s
+[run_gates] 0/7 jobs done · running DMGWALL 90 s
+[run_gates] 0/7 jobs done · running DMGWALL 120 s
+[run_gates] 0/7 jobs done · running DMGWALL 150 s
+[run_gates] 0/7 jobs done · running DMGWALL 180 s
+[run_gates] 0/7 jobs done · running DMGWALL 210 s
+[run_gates] 0/7 jobs done · running DMGWALL 240 s
+[run_gates] 0/7 jobs done · running DMGWALL 270 s
+[run_gates] 0/7 jobs done · running DMGWALL 300 s
+[run_gates] 0/7 jobs done · running DMGWALL 330 s
+[run_gates] 0/7 jobs done · running DMGWALL 360 s
+[run_gates] 0/7 jobs done · running DMGWALL 390 s
+[run_gates] 0/7 jobs done · running DMGWALL 420 s
+[run_gates] 0/7 jobs done · running DMGWALL 450 s
+[run_gates] 0/7 jobs done · running DMGWALL 480 s
+[run_gates] 0/7 jobs done · running DMGWALL 511 s
+[run_gates] 0/7 jobs done · running DMGWALL 541 s
+[run_gates] 0/7 jobs done · running DMGWALL 571 s
+[run_gates] 0/7 jobs done · running DMGWALL 601 s
+[run_gates] 1/7 jobs done · running DMGSKIN 17 s
+[run_gates] 1/7 jobs done · running DMGSKIN 47 s
+[run_gates] 1/7 jobs done · running DMGSKIN 77 s
+[run_gates] 2/7 jobs done · running JOINPARITY 2 s, CLIP 2 s
+[run_gates] 4/7 jobs done · running JOINPARITY 32 s, JOIN 3 s
+[run_gates] 4/7 jobs done · running JOINPARITY 62 s, JOIN 33 s
+[run_gates] 4/7 jobs done · running JOINPARITY 92 s, JOIN 63 s
+[run_gates] 4/7 jobs done · running JOINPARITY 122 s, JOIN 93 s
+[run_gates] 6/7 jobs done · running JOIN 123 s
+[run_gates] 6/7 jobs done · running JOIN 153 s
+[run_gates] 6/7 jobs done · running JOIN 183 s
+[run_gates] 6/7 jobs done · running JOIN 213 s
+[run_gates] 6/7 jobs done · running JOIN 243 s
+[run_gates] 6/7 jobs done · running JOIN 273 s
+[run_gates] 6/7 jobs done · running JOIN 303 s
