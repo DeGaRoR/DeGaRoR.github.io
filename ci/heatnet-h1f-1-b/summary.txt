@@ -1,20 +1,20 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 0 PASS / 0 FAIL / 0 NO VERDICT / 181 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 12 PASS / 0 FAIL / 0 NO VERDICT / 169 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
 per gate:
-  B29 COOL: PENDING
-  B29 HEATNET: PENDING
-  B29 SIMWORKER: PENDING
-  B29 SHEETWORKER: PENDING
-  B29 POSEBACK: PENDING
-  B29 SIMDIVERGE: PENDING
-  B29 SIMWORKER-PAGE: PENDING
-  B29 APHONEST: PENDING
-  B29 WS087: PENDING
-  B29 WS109: PENDING
-  B29 SIMWORKER-EDGES: PENDING
-  B29 SIMWORKER-PLACE: PENDING
+  B29 COOL: PASS
+  B29 HEATNET: PASS
+  B29 SIMWORKER: PASS
+  B29 SHEETWORKER: PASS
+  B29 POSEBACK: PASS
+  B29 SIMDIVERGE: PASS
+  B29 SIMWORKER-PAGE: PASS
+  B29 APHONEST: PASS
+  B29 WS087: PASS
+  B29 WS109: PASS
+  B29 SIMWORKER-EDGES: PASS
+  B29 SIMWORKER-PLACE: PASS
   B30 SIMWORKER-FLOAT: PENDING
   B30 SKIP-AMPHIB: PENDING
   B30 GEAR: PENDING
@@ -189,4 +189,11 @@ FAIL lines per failing gate (first 6 each):
 
 progress:
 B29 START 2026-12-23T21:32:24Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
+B29 STOPPED 2026-12-23T22:42:24Z by WORKER-7: out of memory beside wxm3 (landing job first); SIMWORKER-PAGE/SIMDIVERGE children OOM-killed; B29 to rerun whole
+B29 RESTART 2026-12-24T00:30:26Z (whole, after wxm3 and wxre3; beside planes-archsm-a1)
+B29 START 2026-12-24T00:30:26Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
+B29 STOPPED 2026-12-24T00:56:47Z by WORKER-7: a landing job (wxdmg-c) lost a child to an OOM kill beside it; heatnet-h1f-1-b runs only when nothing else does
+B29 RESTART 2026-12-24T01:13:29Z (whole; beside archsm B only)
+B29 START 2026-12-24T01:13:29Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
+B29 END 2026-12-24T03:03:39Z rc=0
 
