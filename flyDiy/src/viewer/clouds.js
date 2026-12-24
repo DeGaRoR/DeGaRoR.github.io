@@ -1425,7 +1425,13 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // day's cover was not measured yet (lastCover 0), the list came back empty, and the march linked on the first world
   // frame (0.5-1.4 s at the Jolene reveal, found by rollout_perf's program census). Its key reads no map and no cover.
   // B9 (G1020): and the probe's (tileStat / tileMean read the shadow tile through it: it linked on the first flight frames)
-  function warmList() { if (!ready || S.mode === 'off') return []; skyMats(); probeMats(); histMats(); return [bakeMat, skyMat, shadowMat, marchMat, probeMat, histMat].filter(Boolean).map(m => ({ m, to: 'rt' })); }
+  // WX-WARM (brutus-1 ROUNDTRIP, 24 Dec): + the three composites. They are the WORLD scene's (render_world adds compMesh), but hidden
+  // till the first march (compMesh.visible), so the world's compile (visible objects only) never met them; 'composite over' (its own
+  // vertex, OVER_VERT; drawn when depthSel > 3.5 and upsampled) linked in flight - the third of ROUNDTRIP's first-40-frames links once
+  // the loading's day had its altocumulus (WS-549). They draw where the world pass draws (the canvas, or the resolve's display
+  // target - one key): to null. No lights, no fog in their key (ShaderMaterial), so the pass's helper scene keys them as the world does
+  function warmList() { if (!ready || S.mode === 'off') return []; skyMats(); probeMats(); histMats(); return [bakeMat, skyMat, shadowMat, marchMat, probeMat, histMat].filter(Boolean).map(m => ({ m, to: 'rt' }))
+    .concat([compMat, underMat, overMat].filter(Boolean).map(m => ({ m, to: null }))); }
   // warmDraw(r) (G1998e, HWCOV CLOUD-MRT-WARM): THE MARCH'S FIRST DRAW, under the loading screen. The march writes two
   // targets (outC, outK - the cloud and its key, `rt` count 2), and ANGLE on D3D11 links a program's pixel shader for its
   // FIRST output only: the warm's compile (warmList, into a one-target PLAIN_RT) never builds the two-output variant, and the
