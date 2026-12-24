@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T07:09:14Z
+2026-12-24T07:11:57Z
 RUNNING: planes-pc6f-flap-1 since 07:09Z (Planes URGENT: bisect 63 first-parent merges for the PC-6 floats' flaps.ldg)
-QUEUE PLACES: 1 WORKER-4: idle since 06:55Z (stone-walk-1 b done; out.txt waits for helper 9 m side) / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+QUEUE PLACES: 1 WORKER-4: planes-pc6f-flap-1 (Planes URGENT, bisect 63 first-parent merges 9bc7a13a5..d5a14527c, PC-6 floats flaps.ldg) since 07:09Z; stone-walk-1 out.txt waits for helper 9 / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- helper 9 (22:41Z): my messages 18:00-21:13Z reached it only at 22:40Z (they queue during its turns), so the DMGGEAR duplicate was the delay, not a missed stop; it never claimed reds-fc92-1, heatfix-1/2 or reds-fccf-1. The cross-check commit stays. tg_T, c3_P removed; ca_card, ca_M kept. Free. LESSON: long helper turns delay my messages for hours; claims on origin are the only sure state
 - gamer-medium-1 PARTIAL (helper 23; read on the branch c09f2ef8a): 2987fa673 GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT 2 of 459 (helper's count), 6 OOM kills in meta. Reruns alone: STRIPINC PASS, INSTANT FAIL (4 row(s) differ), CLOUDSOFT PASS (first FAIL was page call >150 s during Chromium OOM kills), TREESHEETS ETIMEDOUT at 1800 s -> told to rerun uncapped. Branch-only reds wait for the master core (462/510)
 - deform-symcut (* Deform ~23:00Z): T claude/deform-glidertrial 720cf39df (contains b89613520) build + SIZECORE + ls4/archae cuts (r0 card args), W claude/deform-sizing-wip b89613520 build + SIZECORE; mirror check + vs r0. Checked refs, card paths, 'two sides built alike' in the check -> helper 9 (free)
 - brutus1-road (* A0 Assist ~23:00Z; file brutus1-road.txt on claude/a0-hp3-jobs 3b6d3df49, read: card 088e2a387 (build) vs master 9bc7a13a5, ROUNDTRIP ROADLOD PAVEMENT MATONCE FRAMECOST COMMITHYGIENE --jobs=1; all ids on both sides) -> helper 19 (free), alone
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-walk-1 b side ended 06:55Z on WORKER-4 (see ci/stone-walk-1)
 - stone-walk-1 b side DONE on WORKER-4 06:43-06:55Z (pushed): f48c56ea4 9 gates all PASS; FRAMECOST --jobs=1 FAIL (19) (no cap hit, no kill); out.txt waits for m (helper 9)
 - ws553-s3 DONE (helper 23; claude/ci-results-ws553-s3): 2719ea57b POD PASS, COMMITHYGIENE PASS, no FAIL rows; pod_show 'pod off'/'no pod' rows of 6 cards all ok. Helper 23 free
+- planes-pc6f-flap-1 (* Planes ~07:05Z, URGENT by ~09:30): probe 431737b67's _scratch_pc6sheet.js on pc6_floats; bisect first-parent 9bc7a13a5..d5a14527c (63), BAD = loaded flaps.ldg > 0; on WORKER-4 since 07:09Z (light)
