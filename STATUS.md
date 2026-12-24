@@ -1,14 +1,13 @@
-2026-12-24T02:25:20Z
-RUNNING: reds-fcld-1 since 02:32Z (* A0 REDS, top priority; a3f61791f; FRAMECOST at e58ccd3e9 (perf-ladder-3), 3fb4d015a (reds-tmld-m1), each built, --jobs=1) ALONE - WORKER-5 stopped its own cards-a4 rerun for it (DERIVED 4 of 18 shards, partial kept); the rerun starts again from the start after gliders-skid1 | DONE since: reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb | ON HELPERS: gliders-gates1 (300aaca18; 35/569 jobs at 01:56Z); gliders-gates1m (master a6ee96595; running)
-QUEUE PLACES: 1 reds-fcld-1 (here, alone) / 2 gliders-skid1 (here) / 3 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper)
+2026-12-24T02:36:55Z
+RUNNING: gliders-skid1 since 02:36Z (USER-ASKED, 0384b534b, 3 flights) | NEXT: cards-a4 rerun (WORKER-5's decision; DERIVED then OPENORDER, alone, from the start) | DONE since: reds-fcld-1 05ba3ff96 (FRAMECOST: perf-ladder-3 FAIL (9); reds-tmld-m1 PASS), reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47 | ON HELPERS: gliders-gates1 (300aaca18); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 gliders-skid1 (here) / 2 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 176; every result is on its claude/ci-results-<id> branch)
-- gliders-still-wip DONE (here; 6450ad288 built): x/centre/nolw = base (wingtip, no break); hands: node 133 SK runs away to 35 m/s, tail beam 581 breaks 4.4 s
+(last 36 of 177; every result is on its claude/ci-results-<id> branch)
 - gliders-aoa1 DONE (here; a1e436f97 built): rest w2 banks 10.7 deg no break; ls4 cartow no break, 'LIFT-OFF' at 29.5 s but h 1 to the end; ls4 winch released 374 m, glide, no break; geardip hook rows
 - gliders-selflw1 NO VERDICT (here; 35a33832b built): pilot_trace w23->w23 rc=124 at 1500 s, empty log; not rerun
 - pilotreds-8-a / pilotreds-8-m: DROPPED by * Pilot · reds (running them in its own container); never started; helper sessions archived 22:54Z
@@ -44,3 +43,4 @@ gliders-size3
 brutus1-ws554
 gliders-size4
 reds-fctm-1
+reds-fcld-1
