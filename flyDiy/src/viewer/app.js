@@ -60,6 +60,7 @@
   // THE WORLD EDITOR (G387): open = the host places the camera and the sim is held; PREM.host is
   // premises_host.js's, PREM.ed the mounted premises_ui.js; the panel is a right-hand column over
   // the flight screen and the view a transparent sheet over the canvas that takes the mouse
+  const PREM_OPEN_DIST = 90, PREM_OPEN_PITCH = 0.9;   // SCENERY-EDIT-OPEN: the editor's first eye - 90 m off, 52 deg down (an apron and its discs)
   const PREM = { open: false, host: null, ed: null, panel: null, view: null, R: null,
     openEditor() {
       if (PREM.open) return;
@@ -77,6 +78,9 @@
       PREM.R = WF0.premisesStart(); if (!PREM.R) return;
       window.PREMISES_HOST_OPEN = true;
       PREM.wasRunning = running; running = false;   // REVIEW 2026-10-04 (B24): the editor holds the flight; close() hands it back
+      // SCENERY-EDIT-OPEN (A0 24 Dec, the browser proof: the aeroplane taxied on the autopilot under the open editor): the pause
+      // menu's whole hold - the world's clocks too (FLYDIY_HELD: traffic, the sea, the trees stand), handed back by close()
+      PREM.wasUser = userPaused; userPaused = true;
       if (!PREM.panel) {
         // THE EDITOR'S CHROME (G398): inside #ui, so it wears the flight screen's own grammar
         // (flight.css section 9: the plate, the rail buttons, the rows, pills, switches and
@@ -108,11 +112,20 @@
       // THE CAMERA WHERE THE WORLD WAS, WASD BY DEFAULT (the user, 24 Oct: "WASD by default; open the world editor with the camera
       // where the world was, not miles away"): the flight's eye kept before the host takes the camera; the orbit's centre on the
       // aeroplane (not the island-wide extent), and the editor opens in FLY seeded from that eye - Tab for the orbit or the map
-      const eye0 = camera.position.clone(), q0 = camera.quaternion.clone();
+      const eye0 = camera.position.clone();
       PREM.host.attach();
-      { const cg = sim.cgPos(); PREM.host.cameras.centreOn(cg[0], cg[2]); }
-      if (PREM.host.cameras.flyOk()) { camera.position.copy(eye0); camera.quaternion.copy(q0); PREM.host.cameras.set('fly'); }
-      else PREM.host.cameras.set(PREM.host.cameras.mode());
+      // SCENERY-EDIT-OPEN (A0 24 Dec, the browser proof: the fly camera opened ~2 m off the ground, the discs specks, the rim off the
+      // screen): still WASD by default and where the world was, but LOOKING DOWN at where the aeroplane stood, PREM_OPEN_DIST metres
+      // from it, PREM_OPEN_PITCH down, from the flight eye's side (the same framing as the orbit, Tab)
+      { const cg = sim.cgPos(), cs = PREM.host.cameras; cs.centreOn(cg[0], cg[2]);
+        const yo = Math.atan2(eye0.x - cg[0], eye0.z - cg[2]), y0 = isFinite(yo) && Math.hypot(eye0.x - cg[0], eye0.z - cg[2]) > 0.5 ? yo : undefined;
+        if (cs.frame) cs.frame(PREM_OPEN_DIST, PREM_OPEN_PITCH, y0);
+        if (cs.flyOk()) {
+          const yy = y0 !== undefined ? y0 : 0, gy = world.terrainH(cg[0], cg[2]), h = Math.cos(PREM_OPEN_PITCH) * PREM_OPEN_DIST;
+          const ex = cg[0] + h * Math.sin(yy), ez = cg[2] + h * Math.cos(yy), ey = Math.max(gy + Math.sin(PREM_OPEN_PITCH) * PREM_OPEN_DIST, world.terrainH(ex, ez) + 15);
+          camera.up.set(0, 1, 0); camera.position.set(ex, ey, ez); camera.lookAt(cg[0], gy, cg[2]); cs.set('fly');
+        } else cs.set('orbit');
+      }
       const els = { chk: document.getElementById('premChk'), plaque: document.getElementById('premPlaque'), strip: document.getElementById('premStrip'), rail: document.getElementById('premRail') };
       const rec0 = world.premises.rec ? PREMISES_GEN.envelope(world.premises.rec.name || null, world.premises.rec) : null;   // BEFORE the mount: the mount's first rebuild recomposes the world with what the editor holds
       PREM.ed = window.PREMISES_UI.mount(PREM.body, {
@@ -173,7 +186,7 @@
       PREM.open = false; window.PREMISES_HOST_OPEN = false;
       // REVIEW 2026-10-04 (B24): close() left `running` false without `userPaused` - the aeroplane held while the sea, the
       // trees and the animals ran on (FLYDIY_HELD false), and the pause button showed the editor's hold as the player's
-      running = PREM.wasRunning !== false;
+      running = PREM.wasRunning !== false; userPaused = running ? false : !!PREM.wasUser;   // (SCENERY-EDIT-OPEN: the world's clocks back as they were)
       $('bPause').textContent = running ? 'Pause' : 'Resume'; $('bPause').classList.toggle('on', !running);
       if (PREM.ed) { PREM.ed.close(); PREM.ed = null; }
       if (PREM.host) { PREM.host.detach(); }
@@ -23266,6 +23279,9 @@
       !!(window.FLEET_SCREEN && window.FLEET_SCREEN.isOpen && window.FLEET_SCREEN.isOpen());   // (FLEET: and the Fleet screen's)
   };
   function gmHold(on) {   // #bPause's own click, said from here
+    // SCENERY-EDIT-OPEN (A0 24 Dec): the menu's 'open the scenery editor' - the menu then closes and let go of ITS hold, under the
+    // editor's (the aeroplane flew on under the open editor); its let-go is the editor's to give at its close
+    if (!on && PREM.open) { PREM.wasRunning = true; PREM.wasUser = false; return; }
     { const DM = driveOn(); if (DM) { DM.paused = !!on; userPaused = !!on; return; } }   // TOW-LAUNCH: the car holds, the aeroplane stays held
     running = !on; userPaused = !!on;
     const b = $('bPause'); if (b) { b.textContent = running ? 'Pause' : 'Run'; b.classList.toggle('on', !running); }
@@ -24776,7 +24792,7 @@
     // SHED (the craft phase's screen, after an edit): the page's sim stands in the room there, the worker's on the stand, so
     // the flight begun was refused ("the worker placed another aeroplane") and begun again on the reveal - a wasted init
     else if (rollHold) { PACE.hold(); if (SIMW && !inGarage) SIMW.warm(); }
-    else if (running && !inGarage) {
+    else if (running && !inGarage && !PREM.open) {   // (SCENERY-EDIT-OPEN: nothing steps under the open editor, whoever set running)
       // A9: 2× steps twice a frame on the test flight; a doubled step that
       // costs more than a frame for half a second drops itself back to 1×
       // G586: THE STEPS THE REAL TIME OWES (PACE.frame), each the solver's own 1/60 s - one at a steady 60,

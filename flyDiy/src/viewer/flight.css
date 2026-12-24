@@ -995,7 +995,11 @@ html.phone #ctlStrip .csNum, html.phone #ctlStrip #csTrimT { display:none; }
    the way back is the header's pill and the WORLD flyout's.
    ========================================================================= */
 body.premOpen #flTop, body.premOpen #flActs, body.premOpen #flRail,
-body.premOpen #flFly { display:none; }
+body.premOpen #flFly, body.premOpen #ctlStrip, body.premOpen #mmp, body.premOpen #telp,
+body.premOpen #arrCard, body.premOpen #flHint { display:none !important; }
+/* (SCENERY-EDIT-OPEN, A0 24 Dec: the browser proof found the route/conditions bar, the readouts and the control strip over the
+   editor's palette - body.fl2 #flTop's display:flex below, the same weight and later, won over the plain display:none; and
+   #ctlStrip, the minimap, the telemetry and the arrival card were never on the list) */
 
 /* the sheet: the editor's mouse surface, up to the panel's margin */
 #ui #premView { position:absolute; left:0; top:0; bottom:0; right:436px;

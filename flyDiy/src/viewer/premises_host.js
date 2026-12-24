@@ -55,6 +55,9 @@ PREMISES_HOST.make = function (o) {
     view: () => ({ yaw, pitch, zoom: ZOOM, mode: camMode, centre: [centre.x, centre.y, centre.z], mapHalf }),
     frame: bb => { const R = o.R(); if (!bb || !R) return; if (camMode === 'fly') { camMode = 'orbit'; if (o.onMode) o.onMode(camMode); }   /* (G2915: framing a feature hands the eye back to the orbit round it) */ const F = R.overlay.frame; const a = F.toWorld((bb.x0 + bb.x1) / 2, (bb.z0 + bb.z1) / 2); centre.set(a[0], world.terrainH(a[0], a[1]), a[1]); const span = Math.max(bb.x1 - bb.x0, bb.z1 - bb.z0, 20); ZOOM = size * 0.55 / (span * 1.3); mapHalf = span * 0.8; saveView(); draw(); },
     centreOn: (x, z) => { centre.set(x, world.terrainH(x, z), z); saveView(); draw(); },
+    // SCENERY-EDIT-OPEN (A0 24 Dec, the browser proof): the orbit framed - `dist` metres from the centre, `p` radians down, the
+    // yaw kept unless given (the editor opens looking down at where the aeroplane stood, the discs in sight)
+    frame: (dist, p, y) => { if (isFinite(dist) && dist > 0) ZOOM = Math.max(0.2, Math.min(80, size * 0.55 / dist)); if (isFinite(p)) pitch = Math.max(0.05, Math.min(1.5, p)); if (isFinite(y)) yaw = y; saveView(); draw(); },
   };
   // the camera placed for a view of the given rect (the page reads the rect; the game's is the window)
   function place(r) {
@@ -151,7 +154,7 @@ PREMISES_HOST.make = function (o) {
     e.preventDefault();
     if (camMode === 'fly' && flyOk()) { o.fly.speed = Math.max(1, Math.min(400, o.fly.speed * Math.pow(1.15, -Math.sign(e.deltaY)))); if (o.onMode) o.onMode(camMode); return; }
     if (camMode === 'map') mapHalf = Math.max(10, Math.min(size * 1.5, mapHalf * (e.deltaY < 0 ? 1 / 1.12 : 1.12)));
-    else ZOOM = Math.max(0.2, Math.min(80, ZOOM * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
+    else ZOOM = Math.max(0.2, Math.min(80, ZOOM * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));   // (SCENERY-EDIT-OPEN: 1.12 a notch was 14 notches from the island to an apron)
     saveView(); draw();
   };
   const onCtx = e => e.preventDefault();
