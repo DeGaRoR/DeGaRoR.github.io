@@ -1,10 +1,11 @@
 livery-bisect-1 RUNNING
 range: master 9bc7a13a5 .. brutus-1 c188bbbbe, 51 first-parent merges (index 0 = the first merge, -1 = master)
-PROCURE   open range (-1 green, 11 red)  -> first red: not yet
-ENGCONFIG open range (-1 green, 11 red)  -> first red: not yet
+PROCURE   open range (-1 green, 5 red)  -> first red: not yet
+ENGCONFIG open range (-1 green, 5 red)  -> first red: not yet
 
 points tested:
 -1 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 PROCURE=0 ENGCONFIG=0 | master 9bc7a13a5
 50 c188bbbbe9d4af2d05ff6ba86d2f4902970b37d8 PROCURE=1 ENGCONFIG=1 | c188bbbbe9 brutus-1: merge planes-ws554ae-1 (ec9a05964, Planes fleet fixes WS-554 A+E: cockpit rows pose on the drag tick, Shift x0.1). _cage_crew.js:
 24 9102a55eab85e2aac6a91c37b20f2e2dc9bbc022 PROCURE=1 ENGCONFIG=1 | 9102a55eab brutus-1: merge planes-ws551-2 (b7660c1a8); 90_node_exports.js: export lists unioned, master's CERT-STRICT block kept
 11 cc2114bc8321ea70ceb42a60b2692e55ceea1a3b PROCURE=1 ENGCONFIG=1 | cc2114bc83 brutus-1: merge a0-drag-same-1 (18c58410a)
+5 0e0f8a80a45e94a92dbdc26789e73e27dc720be8 PROCURE=1 ENGCONFIG=1 | 0e0f8a80a4 brutus-1: merge perf-fetchquiet-1 (065630971)
