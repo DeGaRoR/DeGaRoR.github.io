@@ -1,0 +1,7 @@
+=== tools/fixtures/test_copies/pc6_skis.json
+  raw spec: fuel.litres 492 cabin.h 1.000 cabin.len 0.780 cabin.halfW 0.360 tailArm 5.650 gear {"type":"taildragger","x":0.4780894085236852,"y":-1.0190000000000001,"twX":6.22,"twY":0.01999999999999999,"ski":null}
+  raw full       | settled                  | taildragger m 1086 | cgX 1.055 mainX 0.214 twX 6.056 | cg-mains 0.841 tw-cg 5.001 twShare 0.144 | noseOver 25.1
+  raw 144 L      | settled                  | taildragger m 826 | cgX 1.115 mainX 0.324 twX 6.109 | cg-mains 0.790 tw-cg 4.994 twShare 0.137 | noseOver 25.1
+  loaded spec: fuel.litres 492 cabin.h 1.450 cabin.len 2.371 cabin.halfW 0.633 tailArm 6.500 gear {"type":"taildragger","x":0.07269347961439054,"y":-0.613350747078609,"twX":7.490591834763281,"twY":-0.023535895370104032,"ski":{"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","prot":0.03,"drop":0.06,"third":{"L":0.95,
+  loaded full    | settled                  | taildragger m 1838 | cgX 1.198 mainX -0.007 twX 7.435 | cg-mains 1.204 tw-cg 6.237 twShare 0.162 | noseOver 36.7
+  loaded 144 L   | settled                  | taildragger m 1557 | cgX 1.219 mainX 0.025 twX 7.466 | cg-mains 1.194 tw-cg 6.247 twShare 0.160 | noseOver 38.5
