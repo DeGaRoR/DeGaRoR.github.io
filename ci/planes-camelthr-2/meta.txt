@@ -2,3 +2,14 @@ job planes-camelthr-2 (* Planes); nproc 4; is-shallow false (full-depth clone); 
 P = 968c4dca9cd8f08ca8cae8555ee9e15606ced4d8 (claude/planes-camelthr-2); B = 9516e068ac6240917ac9ffc003ee0818e0265218 (its parent, the brutus tip)
 per side: fresh detached worktree, HEAD checked, node tools/build.js (uncommitted); each gate file run directly from flyDiy/ with the argv its run_gates.js line lists (read as text); each under a 3600 s timeout wrapper
 fleet: git show be6eae4a1:flyDiy/tools/_scratch_fleetfuel.js > tools/_scratch_fleetfuel.js (untracked); node tools/_scratch_fleetfuel.js > fleet_<P|B>.tsv
+P worktree rev-parse 968c4dca9cd8f08ca8cae8555ee9e15606ced4d8 (expected 968c4dca9cd8f08ca8cae8555ee9e15606ced4d8)
+P build exit 0
+P REALBAND: node tools/_realband_check.js  --selftest --jobs=2 -> exit 1, wall 297 s
+P CREWSKIN: node tools/_crewskin_check.js  --selftest -> exit 0, wall 18 s
+P ENERGY: node tools/_energy_check.js  -> exit 0, wall 29 s
+P PROCURE: node tools/_procure_check.js  -> exit 0, wall 153 s
+P CLIP: node tools/_clip_check.js  -> exit 0, wall 35 s
+P ANGLEDLEG: node tools/_angledleg_check.js  -> exit 0, wall 49 s
+P COMMITHYGIENE: node tools/_commit_hygiene.js  -> exit 0, wall 14 s
+P fleetfuel exit 0 (108 lines)
+P git status tracked changes (the build, never committed): 8
