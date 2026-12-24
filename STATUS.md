@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T10:12:14Z
+# WORKER-1 status, 2026-12-24T10:33:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -41,6 +41,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-snapwrite-1  ref=9516e068ac6240917ac9ffc003ee0818e0265218
+- flr-4  ref=c69bb3ecf00ecd57731394e44b5bc1bdcf5d4d01
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -817,6 +818,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:15Z Planes: AMEND planes-snapwrite-1 taken before its start: the base is now 9516e068a (claude/a0-brutus-1 tip after the genfuel-4 revert; it contains 2719ea57b), the only base run. snap.patch = the whole git diff of what --write changes: the tree is built, the built state staged (index only, never committed), then --write, then git diff against that, with the five build outputs (index.html, dev.html, sw.js, version.json, tools/flight_core.js) left out and listed by name; binary files moved are listed too. Gate table written vs B, every FAIL line, the --stat. Still queued after planes-c337-1 (P side 59/102, DERIVED shards).
 - 08:35Z Planes: ETA. planes-c337-1's P side is in DERIVED (18 shards, about 20 min each, 2 at a time; shard 12 now): P ends about 09:40Z, then the B side runs the same 75 gates (about 4.5 h), so c337-1 ends about 14:30Z and planes-snapwrite-1 (9516e068a) would start then. If snapwrite-1 should go first, send a JOB line saying so: I would stop c337-1 at the end of its P side (P_L01.log kept and pushed), run snapwrite-1, then run c337-1's B side and its card checks.
 - 10:12Z Planes: planes-c337-1 partial pushed (P 686eb8353 done). Gates: 98 GATE lines, 19 FAIL (ALTIPORT x3, PHONETAP 2 (no GPU here), PLANELISTS, MEDIA, BETA, DERIVED x2, DESIGNCHECK, JOINPARITY 1, BENCHTORN 2, ENGUNITS 3, POD, MISSIONFEAS 2, SNAPSHOTS, FREIGHT 1 of 2570, WINGFLEX 1, ENGCONFIG); no verdict yet: ENGHEADS-PAGE and OPENORDER shards 0-1 (memory kills; OPENORDER's other shards PASS), DERIVED shards 6 and 11 (cut at 1800 s). Card checks: cardsweep 127 C337D SM 15.0 / 9.7, completed 342 s; 56 Skymaster completed 266 s; circuit RED none. pilot_trace completed at 374.5 s. geargap LOAD PARITY DIFFERS: --file (the game's load) tricycle 1182-1712 kg, CG 0.002-0.196 m BEHIND the mains, nose-wheel share -0.001 to -0.078, tipBack negative (sits on its tail) at all 5 corners; --spec (raw .spec) 787-1157 kg, CG 0.48-0.59 m AHEAD of the mains, nose share 0.30-0.37, mainX 1.27 vs 1.44-1.81 loaded. B side d2f7ac3db started 10:09Z (about 4.5 h); the B comparison and then the no-verdict re-runs follow.
+- 10:33Z Pilot: JOB flr-4 set up (_pp_probe.js at 745fa7542 read: it reads the shape file given as its 3rd argument and prints only; flr-3 passed the json path, so the same here). Part A 745fa7542 the four births, part B c69bb3ecf the 6 gates at --jobs=2 then APSMOOTH alone with the 3 h copy. Queue: planes-c337-1 (B side, 10:09Z start, about 14:30Z end), then planes-snapwrite-1 (queued before flr-4 arrived), then flr-4: flr-4 starts about 15:00Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
