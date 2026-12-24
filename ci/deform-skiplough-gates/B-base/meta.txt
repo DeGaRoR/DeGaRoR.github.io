@@ -3,3 +3,7 @@ ref 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BASE master 9bc7a13a5 ([build]: bu
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T13:52:30Z
 NOTE: Part B as sent: 'node tools/run_gates.js --jobs=2' (the core tier, 462 gates at this ref). This worker refuses browser (16) and timing (22) gates, so it runs the other 424 core gates with an explicit --only list, in GATES order, in batches (pushed after each). GATES_CORE=1 is set: run_gates.js sets it for a core run but not with --only. Built once ([build]), then --no-build; --jobs=2 and --max-old-space-size=4096 as sent. Gates killed for lack of memory are rerun once, alone, at --jobs=1.
+S1-fetch: 2026-12-24T13:52:34Z -> 2026-12-24T13:52:59Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 && (git worktree remove --force /workspace/wt-dsk-b-base 2>/dev/null; git worktree add -q --detach /workspace/wt-dsk-b-base 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44)
+S2-head: 2026-12-24T13:52:59Z -> 2026-12-24T13:52:59Z exit 0: test "$(git rev-parse HEAD)" = "9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" && echo "HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, checked
+S3-build: 2026-12-24T13:52:59Z -> 2026-12-24T13:53:02Z exit 0: node flyDiy/tools/build.js
