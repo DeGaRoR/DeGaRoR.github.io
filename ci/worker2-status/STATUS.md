@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 15:49Z
+# WORKER-2 status, 2026-12-24 15:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -985,6 +985,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:23 wingfence-g4 (* Planes · fleet fixes: new input 88d9edf18 = the fence tip 537c28495 + the g2 files; spec and probe2 branch vs base, 5 branch gates, the wbox join probe if the spec still differs) queued after twin-still-1 (its step 3 runs gates, so not beside rg-gates-1's FRAMECOST). Note: FLYDIY_JOIN_PROBE's answer comes back as loadBuild(...).probe, so the one-liner is run printing r.probe
 - 15:48 rg-gates-1 DONE (A0 urgent; 4b208aeb2, ls-remote checked; A0 Integration could NOT be messaged: it runs on the owner's computer (elevated_session_untrusted_device) - this STATUS line is the report): 8 PASS (TREEWALK, PACE, WORLDRENDER, COVER, TREE, TREES, SETTLE, ROUNDTRIP), FRAMECOST FAIL (9): cub and cessna boot/garage:landing counters rose (bytes.bufferData to 196608, uniforms +4-5 %, draws.total +5 %, frustumTests +4 %). My first push missed the FAIL rows (the section reader stopped at the gate's title line); fixed and re-pushed. twin-still-1 running
 - 15:49 twin-still-1 DONE (84a5aaf0b): TWIN_BISECT_OK; largest node move frame to frame (mm, p50/p90): v1 ground 5.82/19.4, air 0.82/3.9; v2 ground 2.57/11.26, air 0.34/1.11; cub ground 0.52/3.92, air 0/0.09; cessna ground 0.06/1.7, air 0.02/0.14. wingfence-g4 now running
+- 15:52 twin-pose-gates-1 and twin-posewin-1 DROPPED here (A0's call: moved to WORKER-4); neither had started (no output, no START line). Queue: wingfence-g4 (running) > twin-weld-1 > b2reds-1 BASE, R, PM. HELPER-A twin-page-3; HELPER-D zones-w17-1. No OOM since 08:03
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
