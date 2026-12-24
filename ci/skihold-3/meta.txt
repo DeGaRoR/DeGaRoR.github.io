@@ -1,0 +1,5 @@
+sha: 3456d75dfa3e7c6987a6fc70384617450e12619c (B, brutus-1 tip), HEAD checked, fresh worktree
+sha: baabc42f44b27a866a806536b2f4733087667f8c (B3, claude/pilot-skihold3-b2 = B + SKI-HOLD 1+2+3), HEAD checked, fresh worktree
+built in flyDiy/ with node tools/build.js, uncommitted, never pushed
+container: 4 cores, 15 GB, SwiftShader (no GPU); stage 1 B and B3 side by side, stage 2 one at a time
+B3old (8fe0434f7) never started: the amendment case applies
