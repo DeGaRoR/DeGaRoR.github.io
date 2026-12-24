@@ -1,4 +1,4 @@
-RUNNING pilotreds-6-pilot: batch 1 of 1 since 2026-12-24T02:43:59Z
+RUNNING pilotreds-6-pilot
 APSMOOTH (not run yet)
 
 totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 1
