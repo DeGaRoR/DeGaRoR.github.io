@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T16:14:16Z (UTC)
+- updated: 2026-12-24T16:23:30Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (deform-sizedgates2 F here, small jobs beside it); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -45,6 +45,7 @@
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
+- planes-c337nose-1 (from * Planes; 686eb8353; fit the c337 nose leg with table.js on a scratch copy, then the stance, the circuit, pilot_trace, the diff) -> claude/ci-results-planes-c337nose-1
 
 ## Finished
 - planes-c337stance-1 (from * Planes; 686eb8353 built; HERE 16:05-16:52Z): DONE.
