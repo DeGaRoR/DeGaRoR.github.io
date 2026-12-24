@@ -3,3 +3,5 @@ build exit 0 16:59:14
 run base start 16:59:14 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'none'
 note: at fetch time (16:59) claude/weld-wip's tip was already c31e18edb, past e1d9bbe04; the job's amended ref e1d9bbe04 was kept as given
 run base exit 0 17:01:25
+run weld start 17:01:28 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'weld=1'
+run weld exit 0 17:03:43
