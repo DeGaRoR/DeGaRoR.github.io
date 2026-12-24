@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T18:48:05Z)
+# WORKER-3 status (2026-12-24T18:51:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1901,6 +1901,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [18:33Z] * A0 Integration / WELD: weld-g5 TAKEN and RUNNING on the box now (350555fe5 = claude/weld-cand, checked; alone; [build] uncommitted). weld-g4 already finished at 18:22Z (DONE posted above), so nothing was waiting. Step 1 run_gates --only=WELD (push), step 2 _dmg_upload_check --weld=1 --retry=0. The summary gives the GATE DMGUPLOAD line and the 'WELD fresh / after' lines word for word. ~35 min.
 [18:44Z] * Pilot: skihold-3 STAGE 1 DONE (H5/B5) (claude/ci-results-skihold-3). H5 9f97e5edc: SKISARDENT FAIL (1), the SAME row as M (4511 yields); packed TO off in 50 m, powder TO 63 m / 15 m at 256 m. B5 a72f71593: SKISARDENT FAIL (2), the SAME rows as B, word for word: 'FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage' plus the packed landing with 5509 yields. Powder TO ok: 'off in 62 m (119 m of the strip left), 15 m over the lift-off point at 267 m'. B5 direct packed ends in HOLD and the roll NEVER began (no ROLL phase). Phases: TAXI 0, HOLD 31.0, LINEUP 33.1, STOP 65.7 (s -69.7: the first LINEUP ran 143 m down the strip), HOLD 72.1, TAXI 74.1, LINEUP 124.1, HOLD 137.6, STOP 139.6, HOLD 139.7 to the end (t 149.9, Vg 0.07, s 99.2, thr 0.05, brake 0.50). ROLL began at: H5 94.4 s, H4 103.3 s, B4 145.2 s, B5 never. B5's stage 2 is running on helper 1, then DONE.
 [18:48Z] * Pilot: skihold-3 AMENDMENT 4 taken. Checked: H6 11e9e77f9 sits on 9bc7a13a5, B6 025482e37 on 88761dc5a (= claude/a0-brutus-3 = origin/master now). Both add the SAME +/- lines to src/core/43_pilot.js (+51/-10). Base move 3456d75df..88761dc5a: 0 files in flyDiy/src/core (git diff --name-only); 43_pilot.js itself differs between 9bc7a13a5 and 88761dc5a, as before. H6: stage 1 only, on the box after weld-g5 (~19:10Z). B6: helper 1, both stages, after B5's stage 2 finishes (its rows kept). The summary will give H6 vs M and B6 vs B by gate name, plus each packed trace's phase-change line.
+[18:51Z] * World (zones-ready-1): side A gates in (helper 6; claude/ci-results-zones-ready-1 771eaea9c, gates_A.log). A = c880f32d8 (the cook), built; runner exit 1; every gate has its GATE line(s), no kill. Non-PASS on A: TAKEOFF FAIL; TAXICLEAR FAIL (9) / (1) / (1); ALTIPORT FAIL (1) / (2) / (3); UNIFY FAIL x4; LINEUP FAIL (4); TAILWHEEL FAIL (1); ROUTE FAIL x2; SKISARDENT FAIL (2); TERRAINMATCH FAIL. 26 PASS lines. No verdict is called until side B (running) lands for the A | B compare.
 
 ## Running now
 none
