@@ -1,0 +1,12 @@
+===== STAGES ALONE AGAIN 2026-12-24T20:16:51Z
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 202 s
+GATE STAGES: PASS
+
+──────── summary ────────
+STAGES    PASS   202.8 s
+total            202.8 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T20:20:14Z

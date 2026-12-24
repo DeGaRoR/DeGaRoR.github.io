@@ -1,0 +1,16 @@
+BR: HEAD 92415437bc1eb6d6fdf0829cf29a573e123e882a checked (git rev-parse HEAD in /workspace/wt); build exit 0 18:33:31 (never committed)
+BR: BENCHTIME no GATE line, no time left for a rerun alone
+BR: BENCHREPORT no GATE line, no time left for a rerun alone
+BR: SHEETWORKER no GATE line, no time left for a rerun alone
+BR: SIMWORKER no GATE line, no time left for a rerun alone
+BR: SIMWORKER-START no GATE line, no time left for a rerun alone
+BR: SIMWORKER-PAGE no GATE line, no time left for a rerun alone
+BR: SIMWORKER-EDGES no GATE line, no time left for a rerun alone
+BR: SIMWORKER-PLACE no GATE line, no time left for a rerun alone
+BR: SIMWORKER-FLOAT no GATE line, no time left for a rerun alone
+BR: HOUSEWORKER no GATE line, no time left for a rerun alone
+BR: STRIPWORKER no GATE line, no time left for a rerun alone
+BR: PATCHWORKER no GATE line, no time left for a rerun alone
+BR: DMGPAGEW no GATE line, no time left for a rerun alone
+BR: LAZY no GATE line, no time left for a rerun alone
+BR: LABEND no GATE line, no time left for a rerun alone

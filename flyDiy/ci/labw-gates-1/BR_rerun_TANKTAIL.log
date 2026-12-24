@@ -1,0 +1,46 @@
+===== TANKTAIL ALONE AGAIN 2026-12-24T20:20:56Z
+=== TANKTAIL ===
+ok   1a the page made its readouts worker from its own source, and the source runs
+  ok   1b a readouts job answers, no error
+  ok   1c its shakedown is the core's own (genShakedown on buildGen), byte for byte (cgX 0.7421588903070208, mass 459.91753442251854)
+  ok   1d its fill litres are the resolved spec's (50)
+  ok   1e its fill shakedown is the core's own, byte for byte
+  FAIL 1 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  FAIL 2 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  ok   3 src/core/54_decimate.js meshDecimate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/bench_worker.js benchWorkerBody(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js toksvig(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js dilate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js mipSteps(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js wkMain(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packDrawer(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packStack(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packBc7(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/render_world.js ROCK_BIAS(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 tools/_cage_energy.js readoutCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js balanceCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 2; 12 in all)
+  ok   4a the same spec asked twice while out: one post, the second waiting (posted 1)
+  FAIL 4 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  FAIL 5 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  ok   6a the first walk builds the soup (102 of 102 triangles, built 1)
+  ok   6b the same objects: the key holds, as before
+  ok   6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built 1, kept 1)
+  ok   6d ...and the obstacle grid on it stands
+  ok   6e it stands under the new objects' key: the next ask is the key's own hit
+  ok   6f the kept soup IS a fresh walk's: n, sheet, key, every double and every tag, byte for byte
+  ok   6g one vertex moved by a micrometre: walked again (built 3)
+  ok   6h a mesh moved by a nanometre (its matrixWorld): walked again
+  ok   6i the layer frame moved by a nanometre: walked again
+  ok   6j the plane's scale changed: walked again
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: FAIL
+(exit code 1)
+
+──────── summary ────────
+TANKTAIL  FAIL    18.3 s
+total             18.3 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T20:21:14Z

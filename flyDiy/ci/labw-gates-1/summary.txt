@@ -1,0 +1,84 @@
+labw-gates-1: branch 92415437b (claude/ready/lab-workers-1) vs base 2e09b516a (claude/a0-brutus-1)
+
+BR: HEAD 92415437bc1eb6d6fdf0829cf29a573e123e882a checked (git rev-parse HEAD in /workspace/wt); build exit 0 18:33:31 (never committed)
+BR: BENCHTIME no GATE line, no time left for a rerun alone
+BR: BENCHREPORT no GATE line, no time left for a rerun alone
+BR: SHEETWORKER no GATE line, no time left for a rerun alone
+BR: SIMWORKER no GATE line, no time left for a rerun alone
+BR: SIMWORKER-START no GATE line, no time left for a rerun alone
+BR: SIMWORKER-PAGE no GATE line, no time left for a rerun alone
+BR: SIMWORKER-EDGES no GATE line, no time left for a rerun alone
+BR: SIMWORKER-PLACE no GATE line, no time left for a rerun alone
+BR: SIMWORKER-FLOAT no GATE line, no time left for a rerun alone
+BR: HOUSEWORKER no GATE line, no time left for a rerun alone
+BR: STRIPWORKER no GATE line, no time left for a rerun alone
+BR: PATCHWORKER no GATE line, no time left for a rerun alone
+BR: DMGPAGEW no GATE line, no time left for a rerun alone
+BR: LAZY no GATE line, no time left for a rerun alone
+BR: LABEND no GATE line, no time left for a rerun alone
+
+-- gate | branch | base | reds
+STAGES         | PASS       | not run yet | 
+COMMITHYGIENE  | PASS       | not run yet | 
+ENERGY         | PASS       | not run yet | 
+TANKTAIL       | FAIL       | not run yet | (base not run yet)
+BENCH          | PASS       | not run yet | 
+BENCHTORN      | PASS       | not run yet | 
+BENCHTIME      | NO VERDICT | not run yet | 
+BENCHREPORT    | NO VERDICT | not run yet | 
+SHEETWORKER    | NO VERDICT | not run yet | 
+SIMWORKER      | NO VERDICT | not run yet | 
+SIMWORKER-START | NO VERDICT | not run yet | 
+SIMWORKER-PAGE | NO VERDICT | not run yet | 
+SIMWORKER-EDGES | NO VERDICT | not run yet | 
+SIMWORKER-PLACE | NO VERDICT | not run yet | 
+SIMWORKER-FLOAT | NO VERDICT | not run yet | 
+HOUSEWORKER    | NO VERDICT | not run yet | 
+STRIPWORKER    | NO VERDICT | not run yet | 
+PATCHWORKER    | NO VERDICT | not run yet | 
+DMGPAGEW       | NO VERDICT | not run yet | 
+LAZY           | NO VERDICT | not run yet | 
+LABEND         | NO VERDICT | not run yet | 
+
+-- GATE lines, branch
+GATE STAGES: NO VERDICT in the line
+GATE STAGES: PASS  (alone again)
+GATE COMMITHYGIENE: NO VERDICT in the line
+GATE COMMITHYGIENE: PASS  (alone again)
+GATE ENERGY: NO VERDICT in the line
+GATE ENERGY: PASS  (alone again)
+GATE TANKTAIL: NO VERDICT in the line
+GATE TANKTAIL: FAIL  (alone again)
+GATE BENCH: NO VERDICT in the line
+GATE BENCH: PASS  (alone again)
+GATE BENCHTORN: NO VERDICT in the line
+GATE BENCHTORN: PASS  (alone again)
+GATE BENCHTIME: NO VERDICT (no GATE line)
+GATE BENCHREPORT: NO VERDICT (no GATE line)
+GATE SHEETWORKER: NO VERDICT (no GATE line)
+GATE SIMWORKER: NO VERDICT (no GATE line)
+GATE SIMWORKER-START: NO VERDICT (no GATE line)
+GATE SIMWORKER-PAGE: NO VERDICT (no GATE line)
+GATE SIMWORKER-EDGES: NO VERDICT (no GATE line)
+GATE SIMWORKER-PLACE: NO VERDICT (no GATE line)
+GATE SIMWORKER-FLOAT: NO VERDICT (no GATE line)
+GATE HOUSEWORKER: NO VERDICT (no GATE line)
+GATE STRIPWORKER: NO VERDICT (no GATE line)
+GATE PATCHWORKER: NO VERDICT (no GATE line)
+GATE DMGPAGEW: NO VERDICT (no GATE line)
+GATE LAZY: NO VERDICT (no GATE line)
+GATE LABEND: NO VERDICT (no GATE line)
+
+-- GATE lines, base
+(not run yet)
+
+-- FAIL rows on the branch only (word for word)
+TANKTAIL
+    FAIL 1 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+    FAIL 2 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+    FAIL 4 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+    FAIL 5 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+
+-- FAIL rows on the base only
+
+-- FAIL rows on both
