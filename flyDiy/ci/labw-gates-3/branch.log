@@ -216,3 +216,99 @@ GATE BOOTLIFT: FAIL (1)
   1 row(s) differ
 GATE INSTANT: FAIL (1 row(s) differ)
 (exit code 1)
+=== INSTANTREL ===
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  wgSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (24.7 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (24.9 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (21.6 s)
+  s1X          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (23.2 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the sit turned under the crew)  (21.9 s)
+  seatH        previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (30.3 s)
+  gearPos      the wheels moved 44.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (22.5 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (23.3 s)
+  gm1Ang       (no visible slider)
+  wall dc3: 562 s (boot 272 s; slowest rows seatH 30 s, wgChord 25 s, wgSpan 25 s)
+  == petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (65.5 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (23.0 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (21.3 s)
+  s1X          (no visible slider)
+  s1Z          previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (28.2 s)
+  seatH        previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (26.8 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (21.9 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1018/1018  same  (noise 5)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (21.9 s)
+  gm1Ang       (no visible slider)
+  wall petrel: 772 s (boot 442 s; slowest rows wgSpan 65 s, s1Z 28 s, seatH 27 s)
+  == cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.2 s)
+     @104 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @121 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5197:30) < releaseSteps (_cage_ui.js:2577:34) < releaseSteps.next (<anonymous>)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5197:30) < releaseSteps (_cage_ui.js:2577:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.4 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (9.4 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (9.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the sit turned under the crew)  (10.5 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (14.0 s)
+  gearPos      (no visible slider)
+  gearRetFrac  (no visible slider)
+  gm1Ang       (no visible slider)
+  wall cub: 442 s (boot 341 s; slowest rows seatH 14 s, wgSpan 11 s, s1Z 10 s)
+  1 row(s) differ
+GATE INSTANTREL: FAIL (1 row(s) differ)
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 453 commit(s) since origin/master (merge-base a6ee96595)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== CREWSEATS ===
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+  -- N (null): live ["1","2"], ghost [], flown 832521 vertices
+  -- P ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[3]}): live ["1","2j","3j"], ghost ["edSeat4","edCrew2"], flown 813081 vertices
+  -- Q ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[]}): live ["1","2j","3j"], ghost ["edCrew2"], flown 832521 vertices
+  -- E ({"pax":[],"empty":[1],"out":[]}): live ["1"], ghost ["edCrew2"], flown 832521 vertices
+  ok   1 the sandbox: no door, no ghost, no job's occupant, no crewJob row in the payload
+  ok   2a the spec is the build's: every job joins to the very bytes of the sandbox (cert key, masses, the tanks' fit)  (P, Q, E = N)
+  ok   2b the seats' list the join bills (seatsAt: filled, kg) is the build's under every job
+  ok   3a P: seats 1 and 2 hold the job's passengers (live, the passenger role, dressed, on the stand)  ([{"idx":1,"role":"pilot","key":"ch20","job":false,"dressed":true,"inScene":true},{"idx":2,"role":"pax","key":"ch02","job":true,"dressed":true,"inScene":true},{"idx":3,"role":"pax","key":"remy","job":true,"dressed":true,"inScene":true}])
+  ok   3b the build's co-pilot: on the layer in the sandbox; in the ghost (not drawn, not flown) when a job replaces or leaves it  (ghost P ["edSeat4","edCrew2"], E ["edCrew2"])
+  ok   3c the job's two figures are tagged for the tank fit (crewJob), the sandbox's none  (2 / 0 (26 meshes))
+  ok   4 P: seat 3's chair is off the layer and whole in the ghost (the sandbox's on the layer, the same vertices)  ({"P":{"onLayer":0,"inGhost":3375},"N":{"onLayer":3375,"inGhost":0}})
+  ok   5a the flown payload carries the job's passengers (people, job: true) and the door's job (crewJob)  ({"P":[2,3],"Q":[2,3]})
+  ok   5b passengers are never baked: the flown mesh of Q has the sandbox's vertex count exactly (and E, its co-pilot live)  ({"N":832521,"Q":832521,"E":832521})
+  ok   5c the chair taken out is out of the flown mesh (P's vertex count below the sandbox's)  ({"N":832521,"P":813081})
+  ok   6 the stop's door (CAGE_JOIN.livePeople, the job's alone) hands P's two passengers and nothing in the sandbox  ({"P":[{"idx":2,"job":true,"key":"ch02","figM":16},{"idx":3,"job":true,"key":"remy","figM":16}],"N":[]})
+  ok   8a the racer still on the wire: the crew stamps its pilot undressed (edCrew1:-) and a snapshot then flies no pilot (the fault's state)  ({"bodies":"edCrew1:-,edCrew2:ch22","people":["cop:ch22"]})
+  ok   8b the body landed: the stamp changes (so the roll-out's snapshot key changes and it snapshots again) and the snapshot flies the pilot  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   8c the same build again: the same stamp (TANK-LOOP's skip still holds for a crew that did not change)  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   7a the roll-out sets the door NOW, before its trip (the snapshot takes the job's crew)
+  ok   7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)
+  ok   7c fsPeople copies no pilot record (the crew layer's own, after a stop)
+  ok   7d the shed's tick sets the door; the chairs are no longer hidden after the fact
+  ok   7e parked.js: a held parked aeroplane is built with the crew doors down (the build as saved), the player's back after
+  ok   7f the tank fit walks the build's crew (the job's figures skipped, the ghost read) in its points and its key
+  ok   7g the crew layer: the door, the chair built off the layer, the job's passenger forced live
+  ok   7h PILOT-SNAP: the snapshot's key carries the crew's bodies (CAGE_CREW.bodies, each figure and the body it wears)
+  ok   7i PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING and an undressed seat (the stamp's ":-") first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots
+  ok   9a a body that lands in 0.4 s: the copy waits for it (the line spoken while it waits), not to the cap  ({"r":{"waited":403,"timedOut":false},"ph":8,"ms":403})
+  ok   9b a body that never lands: the copy goes at the 3 s cap, no hang  ({"r":{"waited":3018,"timedOut":true},"ph":60,"ms":3018})
+  ok   9c nothing pending: no wait, no line (the step runs as before, in the same task)  ({"r":null,"ph":0,"ms":0})
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (57 s)
+GATE CREWSEATS: PASS

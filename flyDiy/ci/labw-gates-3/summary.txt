@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T20:06:11Z) - sides run one after the other
+PARTIAL (2026-12-24T20:30:00Z) - sides run one after the other
 JOB labw-gates-3 (from * A0 Assist via WORKER-9), run by WORKER-9's helper. BRANCH claude/ready/lab-workers-3 e8a37d976ab271f36f4ba03f912349c94c5ddc6c (build 15ac8f46e274), BASE claude/ready/lab-workers-2 cbb9f096ae8fd752621a4c036185bdca8b1e5bf9 (build 6c50195251d2); each in its own fresh worktree, HEAD checked, built there only (never committed); nproc 4, node v22.24.0
 Command per side, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,BOOT,BOOTLIFT,INSTANT,INSTANTREL,CREWSEATS,PREMCOOK,NODUMMY,STAGES,COMMITHYGIENE,LABEND
 LAZY = SKIPPED-BROWSER (chromium.launch). CREWLOAD = SKIPPED-TIMING (retries timed in real seconds). PRECISE-style check done: no page_rig/plane_shot/playwright/chromium/--headless/google-chrome/puppeteer in the 11 gate files.
@@ -10,12 +10,12 @@ UISMOKE        | GATE UISMOKE: PASS                       | not run yet
 BOOT           | GATE BOOT: PASS                          | not run yet
 BOOTLIFT       | GATE BOOTLIFT: FAIL (1)                  | not run yet
 INSTANT        | GATE INSTANT: FAIL (1 row(s) differ)     | not run yet
-INSTANTREL     | pending                                  | not run yet
-CREWSEATS      | pending                                  | not run yet
+INSTANTREL     | GATE INSTANTREL: FAIL (1 row(s) differ)  | not run yet
+CREWSEATS      | GATE CREWSEATS: PASS                     | not run yet
 PREMCOOK       | pending                                  | not run yet
 NODUMMY        | pending                                  | not run yet
 STAGES         | pending                                  | not run yet
-COMMITHYGIENE  | pending                                  | not run yet
+COMMITHYGIENE  | GATE COMMITHYGIENE: PASS                 | not run yet
 LABEND         | GATE LABEND: the Lab test field, the take-off way from the stand GATE LABEND: PASS  | not run yet
 LAZY           | SKIPPED-BROWSER                          | SKIPPED-BROWSER
 CREWLOAD       | SKIPPED-TIMING                           | SKIPPED-TIMING
@@ -29,6 +29,13 @@ CREWLOAD       | SKIPPED-TIMING                           | SKIPPED-TIMING
      long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
      @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
      long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.2 s)
+     @104 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @121 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
 --- GATE lines on branch:
 GATE UISMOKE: PASS
 GATE LABEND: the Lab test field, the take-off way from the stand
@@ -36,3 +43,7 @@ GATE LABEND: PASS
 GATE BOOT: PASS
 GATE BOOTLIFT: FAIL (1)
 GATE INSTANT: FAIL (1 row(s) differ)
+GATE INSTANTREL: FAIL (1 row(s) differ)
+GATE COMMITHYGIENE: PASS
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+GATE CREWSEATS: PASS
