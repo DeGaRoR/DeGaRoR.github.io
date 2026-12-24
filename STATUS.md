@@ -1,6 +1,6 @@
-2026-12-24T05:42:21Z
-RUNNING: none here - READY for jobs (4 CPUs, 15 GiB). Batteries on helpers (each messages WORKER-5 when done; WORKER-5 then verifies and adds the card-vs-master table) | DONE since: gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18; whole battery, started 22:58Z); gliders-gates1m (master a6ee96595; whole battery, started ~22:00Z)
-QUEUE PLACES: 1 gliders-gates1 (helper) / 2 gliders-gates1m (helper)
+2026-12-24T05:46:13Z
+RUNNING: gliders-skid3 since 05:46Z (USER-ASKED, e59f1122d, 6 flights, ~50 min) | DONE since: gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155 | ON HELPERS: gliders-gates1 (300aaca18; whole battery, started 22:58Z); gliders-gates1m (master a6ee96595; whole battery, started ~22:00Z)
+QUEUE PLACES: 1 gliders-skid3 (here) / 2 gliders-gates1 (helper) / 3 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
