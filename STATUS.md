@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T15:23:03Z
-RUNNING: ring-ab-1 since 15:16Z (A0 Integration / Perf Lead, urgent; skichain-1 z paused)
+2026-12-24T15:34:48Z
+RUNNING: skichain-1 z since (resumed 15:34Z) (Pilot)
 QUEUE PLACES: 1 WORKER-4: ring-ab-1 (A0 Integration / Perf Lead, urgent: _ring_ab.js on arms D E A B C F, alone) since 15:16Z; skichain-1 z PAUSED (SIGSTOP) until it ends / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: free / 6 helper 23: free / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
