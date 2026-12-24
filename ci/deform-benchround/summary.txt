@@ -16,6 +16,7 @@ PER GATE           FIX            BASE
   Outside BENCHTORN, the gates' outputs are identical line for line once the timings are masked.
 
 BENCHTORN notes (one line per card; base vs fix; a changed line shows both):
+        builds/cub_2026-09-20_corrected.json                 HELD; at 5.7 g 0 members past their limits (elastic)
         builds/jodel_2026-09-20_corrected.json               HELD; at 5.7 g 0 members past their limits (elastic)
         builds/cessna172r_2026-11-08.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
         bugReports/cessnaFloatsWOrks.json                    HELD; at 5.7 g 0 members past their limits (elastic)
@@ -46,5 +47,5 @@ CHANGED builds/candidates/stearman_2026-10.json              base: BROKE UP at 4
         builds/candidates/stol_cub_showcase.json             HELD; at 5.7 g 0 members past their limits (elastic)
         tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json HELD; at 5.7 g 0 members past their limits (elastic)
 
-Deform's expectation (only "at X g" moves, each by at most +0.1, no verdict or member change): HOLDS. 2 of 27 lines change: superpetrel_V4_1 5.4 -> 5.5 g, stearman_2026-10 4 -> 4.1 g, the same member and verdict.
+Deform's expectation (only "at X g" moves, each by at most +0.1, no verdict or member change): HOLDS. 2 of 28 lines change (28 cards, as the gate counts): superpetrel_V4_1 5.4 -> 5.5 g, stearman_2026-10 4 -> 4.1 g, the same member and verdict.
 Logs: out/fix.log, out/base.log (full run_gates --verbose), out/torn_base.txt / torn_fix.txt (the BENCHTORN sections).
