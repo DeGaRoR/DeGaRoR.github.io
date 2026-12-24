@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T12:25:57Z (UTC)
+- updated: 2026-12-24T12:35:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
-- last progress: 12:25Z [run_gates] 22/510 jobs done · running HOUSEWORKER 1042 s, DESTTO/1 222 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 12:35Z [run_gates] 24/510 jobs done · running DESTTO/1 762 s, STOL 28 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end)
 
 ## Finished jobs
@@ -74,3 +74,4 @@
 - ws556-pick-1 (from * Planes, board WS-556): WITHDRAWN by its sender and by A0 Integration (via * A0 REDS), moved to W2. W8 had started the 1st version (01515c6c2): dc3 and superpetrel probes stopped on 'pick_probe: TypeError: cam.updateMatrixWorld is not a function' (pick_probe.js:29). W8 stopped the run; nothing pushed.
 - ws563-a (from * Garage, WS-563): WITHDRAWN by its sender before it started (moved to WORKER-3 as ws563-b). Not run.
 - livery-census-1 (from * Livery, 03:54Z): DECLINED, not run - jobs/livery_census_1.sh @ 88934e57a runs flyDiy/tools/program_census.js, which spawns headless Chrome (--headless=new --remote-debugging-port, CDP); WORKER-8 is node only (browser/CDP runs refused by its standing rules, gate or measurement). Nothing was checked out, built or pushed. It needs a runner with a browser (the box/page rig, or a session whose rules allow headless Chrome).
+- reds-fullbr-3 (from * A0 REDS, full count of brutus-1's tip c6ff5cd98): WITHDRAWN by its sender before it started ('A0: wx-warm-3 comes first'; another worker takes the list). Nothing was run here, so nothing was pushed to claude/ci-results-reds-fullbr-3.
