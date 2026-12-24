@@ -13,6 +13,7 @@ b184d86b2 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 
 
 === fuel controls ===
 e3848d64a FUEL_L=144 | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 yields 1020 OVER a tail member broke | first yield t 27.02 TAXI V 1.19 tail clr 0.01 m, reason None | brutus-1: merge planes-clipcab-1 (3a665cf71, Planes: CLIP - the stock sheet's lift strut f => BAD
+b184d86b2 FUEL_L=144 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 yields 230 OVER a tail member broke | first yield t 17.38 TAXI V 0.24 tail clr 0 m, reason None | brutus-1: merge planes-genfuel-4 (d2924de53) => BAD
 
 === run.log ===
 start 2026-12-24T08:01:22Z: GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 BAD e3848d64a1cbc54881415a11b3e9864f6bde1763, first-parent, 73 merges
@@ -22,3 +23,4 @@ Bisecting: 36 revisions left to test after this (roughly 5 steps)
 [7dd1884f51e266209919b456008fdf895a4e1f32] brutus-1: merge newcards-7 (bb30bf083, Livery WS-517 Dart 40 row 124 etc.; media indexes unioned by Livery; replaces newcards-4/5/6)
 first bad: b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)
 control a: BAD end FUEL_L=144 exit 1
+control b: first bad FUEL_L=144 exit 1
