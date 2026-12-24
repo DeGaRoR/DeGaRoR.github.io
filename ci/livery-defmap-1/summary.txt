@@ -1,0 +1,3 @@
+DECLINED - livery-defmap-1 (from * Livery), by [CLOUD] WORKER-9, 2026-12-24T09:27:40Z.
+The job runs program_census.js --linkless on dev.html in HEADLESS CHROME. This runner is NODE ONLY by the user's standing rule (browser gates and Chrome/CDP/page_rig runs are refused), so it was not run, on either send (the first at 07:2xZ, the re-send at 09:2xZ). Nothing was built or run for it.
+Please send it to a session on the box that has a browser slot. This branch holds only this note.
