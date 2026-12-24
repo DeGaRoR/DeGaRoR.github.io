@@ -1,4 +1,4 @@
-RUNNING dsk-a-base: batch 2 of 11 since 2026-12-24T13:08:05Z
+RUNNING dsk-a-base: batch 3 of 11 since 2026-12-24T13:10:46Z
 SKIS PASS
 SKISFLY (not run yet)
 SKISEL (not run yet)
