@@ -60,3 +60,52 @@ start 2026-12-24T02:08:35Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
 [run_gates] 9/18 jobs done · running GLIDE/3 179 s, TAXICLEAR/0 155 s
 [run_gates] 9/18 jobs done · running GLIDE/3 209 s, TAXICLEAR/0 185 s
 [run_gates] 9/18 jobs done · running GLIDE/3 239 s, TAXICLEAR/0 216 s
+[run_gates] 9/18 jobs done · running GLIDE/3 269 s, TAXICLEAR/0 246 s
+[run_gates] 10/18 jobs done · running TAXICLEAR/0 276 s, TAXICLEAR/1 6 s
+[run_gates] 10/18 jobs done · running TAXICLEAR/0 306 s, TAXICLEAR/1 36 s
+[run_gates] 10/18 jobs done · running TAXICLEAR/0 336 s, TAXICLEAR/1 66 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 96 s, TAXICLEAR/2 25 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 126 s, TAXICLEAR/2 55 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 156 s, TAXICLEAR/2 85 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 186 s, TAXICLEAR/2 115 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 216 s, TAXICLEAR/2 145 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 246 s, TAXICLEAR/2 175 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 276 s, TAXICLEAR/2 205 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/1 306 s, TAXICLEAR/2 235 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/2 265 s, TAXICLEAR/3 23 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/2 295 s, TAXICLEAR/3 53 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/2 325 s, TAXICLEAR/3 83 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/2 355 s, TAXICLEAR/3 113 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/3 143 s, SLOPE 27 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/3 173 s, SLOPE 57 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/3 203 s, SLOPE 87 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/3 233 s, SLOPE 117 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/3 264 s, SLOPE 147 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/3 294 s, STRIPSURF 10 s
+[run_gates] 15/18 jobs done · running TAXICLEAR/3 324 s, SUBSTEP 25 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.70
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== FLIGHTSCRIPT ===
+  ok   5 a sample a second, each with its phase, height and speed  (669 samples for 669.5 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+[run_gates] 16/18 jobs done · running TAXICLEAR/3 354 s, PILOTCANFLY 22 s
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (31.3 s)
+GATE PILOTCANFLY: PASS
+=== STRIPSURF ===
+(15.3 s)
+GATE STRIPSURF: PASS
+[run_gates] 17/18 jobs done · running TAXICLEAR/3 384 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/3 414 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/3 444 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/3 474 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/3 504 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/3 534 s
