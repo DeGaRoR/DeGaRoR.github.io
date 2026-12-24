@@ -1366,6 +1366,8 @@ function crewPoints(scene, inv) {
     // the seat): its posed body is the plain mesh under it (G3700,
     // _cage_char.js pickBody), and that is what the tank clears
     if (!o.isMesh || o.isSkinnedMesh || !o.geometry) return;
+    // WS-366: a wall fitting the crew layer tags `tankSkip` (the throttle quadrant's plate) is not the crew's reach
+    for (let q = o; q && q !== crew; q = q.parent) if (q.userData && q.userData.tankSkip) return;
     const pos = o.geometry.getAttribute('position');
     if (!pos) return;
     meshes.push(o); n += pos.count;

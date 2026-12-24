@@ -975,6 +975,7 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   // THE QUADRANT (session 4e): a cast plate on the wall with the lever's
   // arc cut through it, a friction knob on the pivot's outer side
   const KW = window.GEAR_KIT;
+  const nWall0 = g.children.length;   // (WS-366: the wall fitting's meshes, tagged below)
   if (KW) {
     const q = KW.Bag(), slot = KW.Bag(), fr = KW.Bag();
     if (plated) {
@@ -998,6 +999,12 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
     KW.revolve(fr, [wx + inb * 0.011, piv[1], piv[2]], [inb, 0, 0], [[0.006, 0], [0.013, 0.001], [0.0135, 0.004], [0.013, 0.007], [0.006, 0.008]], 32, true);
     q.mesh(g, onFace == null ? M.cast : M.plated); fr.mesh(g, M.ball); ax.mesh(g, M.plated);   // G374
   } else boxAt(g, M.ctrl, [wx, yT, zT], [0.028, 0.13, 0.20]);
+  // WS-366 (A0 24 Dec, the validated Camel): THE QUADRANT IS A WALL FITTING, NOT THE CREW'S REACH. Seated flush under
+  // its whole footprint (above), the plate stands a few mm inboard of where it stood, inside a wall-to-wall tank's
+  // footprint: the energy layer, which fits a tank clear of the crew, read it as the crew's floor and cut the Camel's
+  // nose tank 100 -> 85 L. Its plate, stops, axle and friction wheel are tagged `tankSkip`; the lever (above them, in the
+  // hand's reach) and everything else of the crew stay in the tank's clearance
+  for (let i = nWall0; i < g.children.length; i++) g.children[i].userData.tankSkip = true;
   // the lever runs up and forward from its pivot, at the length the
   // slider asks for (user 2026-08-19)
   const LT = P.thrLen != null ? P.thrLen : 0.16;
