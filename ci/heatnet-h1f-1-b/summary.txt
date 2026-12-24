@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 113 PASS / 7 FAIL / 0 NO VERDICT / 61 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 124 PASS / 8 FAIL / 0 NO VERDICT / 49 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -123,18 +123,18 @@ per gate:
   B38 ACCEPT: PASS
   B38 POD: PASS
   B38 PODEDITOR: PASS
-  B39 DMGPOD: PENDING
-  B39 CONTRACTS: PENDING
-  B39 MISSIONS: PENDING
-  B39 PERFBENCH: PENDING
-  B39 PROJECTS: PENDING
-  B39 STORYPACK: PENDING
-  B39 TUTORWALK: PENDING
-  B39 TUTORFLY: PENDING
-  B39 MISSIONFEAS: PENDING
-  B39 MISSIONPROPS: PENDING
-  B39 MISSIONLIVE: PENDING
-  B39 STAGES: PENDING
+  B39 DMGPOD: PASS
+  B39 CONTRACTS: PASS
+  B39 MISSIONS: PASS
+  B39 PERFBENCH: PASS
+  B39 PROJECTS: PASS
+  B39 STORYPACK: PASS
+  B39 TUTORWALK: PASS
+  B39 TUTORFLY: PASS
+  B39 MISSIONFEAS: FAIL (2)
+  B39 MISSIONPROPS: PASS
+  B39 MISSIONLIVE: PASS
+  B39 STAGES: PASS
   B40 STORY: PENDING
   B40 TUTORLOCK: PENDING
   B40 CANDIDATES: PENDING
@@ -219,6 +219,10 @@ FAIL lines per failing gate (first 6 each):
      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
   -- MICRO (B36):
      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24
+  -- MISSIONFEAS (B39):
+     FAIL 6 cold AND warm: a second launch with the cache kept
+     FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+     FAIL 3d ...and stops on the stand  (913.4 m)
 
 progress:
 B29 START 2026-12-23T21:32:24Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
@@ -247,4 +251,9 @@ B37 START 2026-12-24T05:53:35Z ROCKDARK,IMPHOLD,LIFE,FLOATS,WIPLINE,HULL,FLOATSC
 B37 END 2026-12-24T05:56:03Z rc=0
 B38 START 2026-12-24T05:56:05Z FLOATSCLASSIC-WATER,SEAPLANE,HYDROTRIM,PLAYER,GAMEPREM,WS156,STORAGE,STORESPOT,STOREDRAW,ACCEPT,POD,PODEDITOR
 B38 END 2026-12-24T06:10:07Z rc=0
+B39 START 2026-12-24T06:10:10Z DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,TUTORFLY,MISSIONFEAS,MISSIONPROPS,MISSIONLIVE,STAGES
+B39 STOPPED 2026-12-24T06:18:07Z by WORKER-7 for a landing job (rtfix1, ROUNDTRIP alone); B39 to rerun whole
+B39 RESTART 2026-12-24T06:49:27Z (whole, after rtfix1)
+B39 START 2026-12-24T06:49:27Z DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,TUTORFLY,MISSIONFEAS,MISSIONPROPS,MISSIONLIVE,STAGES
+B39 END 2026-12-24T07:16:54Z rc=0
 

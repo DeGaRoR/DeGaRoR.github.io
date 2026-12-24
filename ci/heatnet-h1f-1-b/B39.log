@@ -1,0 +1,118 @@
+[run_gates] 0/12 jobs done · running TUTORFLY 30 s, MISSIONFEAS 30 s
+[run_gates] 0/12 jobs done · running TUTORFLY 60 s, MISSIONFEAS 60 s
+[run_gates] 0/12 jobs done · running TUTORFLY 90 s, MISSIONFEAS 90 s
+[run_gates] 0/12 jobs done · running TUTORFLY 120 s, MISSIONFEAS 120 s
+[run_gates] 0/12 jobs done · running TUTORFLY 150 s, MISSIONFEAS 150 s
+[run_gates] 0/12 jobs done · running TUTORFLY 180 s, MISSIONFEAS 180 s
+[run_gates] 0/12 jobs done · running TUTORFLY 210 s, MISSIONFEAS 210 s
+[run_gates] 0/12 jobs done · running TUTORFLY 240 s, MISSIONFEAS 240 s
+[run_gates] 0/12 jobs done · running TUTORFLY 270 s, MISSIONFEAS 270 s
+[run_gates] 0/12 jobs done · running TUTORFLY 300 s, MISSIONFEAS 300 s
+[run_gates] 0/12 jobs done · running TUTORFLY 330 s, MISSIONFEAS 330 s
+[run_gates] 2/12 jobs done · running TUTORFLY 360 s, STAGES 1 s
+[run_gates] 2/12 jobs done · running TUTORFLY 390 s, STAGES 31 s
+[run_gates] 2/12 jobs done · running TUTORFLY 420 s, STAGES 61 s
+[run_gates] 2/12 jobs done · running TUTORFLY 450 s, STAGES 91 s
+[run_gates] 2/12 jobs done · running TUTORFLY 480 s, STAGES 121 s
+[run_gates] 5/12 jobs done · running TUTORFLY 510 s, STORYPACK 6 s
+[run_gates] 6/12 jobs done · running TUTORFLY 540 s, CONTRACTS 22 s
+[run_gates] 10/12 jobs done · running TUTORFLY 570 s
+[run_gates] 10/12 jobs done · running TUTORFLY 600 s
+[run_gates] 10/12 jobs done · running TUTORFLY 630 s
+[run_gates] 10/12 jobs done · running TUTORFLY 660 s
+[run_gates] 10/12 jobs done · running TUTORFLY 691 s
+[run_gates] 10/12 jobs done · running TUTORFLY 721 s
+[run_gates] 10/12 jobs done · running TUTORFLY 751 s
+[run_gates] 10/12 jobs done · running TUTORFLY 781 s
+[run_gates] 10/12 jobs done · running TUTORFLY 811 s
+[run_gates] 10/12 jobs done · running TUTORFLY 841 s
+[run_gates] 10/12 jobs done · running TUTORFLY 871 s
+[run_gates] 10/12 jobs done · running TUTORFLY 901 s
+[run_gates] 10/12 jobs done · running TUTORFLY 931 s
+[run_gates] 10/12 jobs done · running TUTORFLY 961 s
+[run_gates] 10/12 jobs done · running TUTORFLY 991 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1021 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1051 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1081 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1111 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1141 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1171 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1201 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1231 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1261 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1291 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1321 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1351 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1381 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1411 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1441 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1471 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1501 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1531 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1561 s
+[run_gates] 10/12 jobs done · running TUTORFLY 1591 s
+[run_gates] 11/12 jobs done · running DMGPOD 17 s
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (43 s)
+GATE DMGPOD: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== PERFBENCH ===
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== PROJECTS ===
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== STORYPACK ===
+133 checks, 0 failed
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE STORYPACK: PASS
+=== TUTORWALK ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== TUTORFLY ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+19 checks, 0 failed
+GATE TUTORFLY: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
+  (351 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== MISSIONPROPS ===
+MISSIONPROPS: 84 checks · air-race pylon 2028/406 · air-race pylon, hit 1656/360 · air-race pylon, blue 2028/406 · balloon column 2610/866 · balloon column, hit 2242/762 · ring 1464/384 · ring, tethered 1648/472 · ring, hit 1464/384 · marker flag 1894/610 · photo target 10/10 · tie-down spot 1178/386 · site, planned 138/90 · site, building 490/254 · weather station (built) 1320/582
+GATE MISSIONPROPS: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 138 s
+GATE STAGES: PASS
+
+──────── summary ────────
+DMGPOD    PASS    42.7 s
+CONTRACTS PASS    30.5 s
+MISSIONS  PASS     6.5 s
+PERFBENCH PASS     0.6 s
+PROJECTS  PASS     0.4 s
+STORYPACK PASS    14.4 s  [1 row PARKED]
+TUTORWALK PASS     8.5 s
+TUTORFLY  PASS  1604.4 s
+MISSIONFEAS FAIL   350.7 s
+MISSIONPROPS PASS     0.5 s
+MISSIONLIVE PASS     0.7 s
+STAGES    PASS   138.1 s
+total           2198.0 s
+wall            1647.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
