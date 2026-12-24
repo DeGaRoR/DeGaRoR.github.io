@@ -11,3 +11,4 @@ G1: 2026-12-24T07:34:25Z -> 2026-12-24T07:46:42Z exit 0: cd flyDiy && GATES_CORE
 G2: 2026-12-24T07:46:51Z -> 2026-12-24T08:03:32Z exit 1: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=ROUNDTRIP
 G3: 2026-12-24T08:03:41Z -> 2026-12-24T08:10:23Z exit 0: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=PATCHWORKER
 G4: 2026-12-24T08:10:32Z -> 2026-12-24T08:17:27Z exit 0: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=COMPSTEPS
+end 2026-12-24T08:17:31Z

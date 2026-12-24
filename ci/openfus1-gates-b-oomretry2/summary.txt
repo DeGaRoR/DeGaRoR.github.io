@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b-oomretry2: batch 4 of 4 since 2026-12-24T08:10:28Z
+DONE openfus1-gates-b-oomretry2 on 392d1499e: PASS 3 / FAIL 1 / NO VERDICT 0 of 4; red: ROUNDTRIP
 CABINFAR PASS
 ROUNDTRIP FAIL | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0) (+4 more FAIL rows in G2.log)
 PATCHWORKER PASS
