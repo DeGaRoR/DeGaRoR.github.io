@@ -1,0 +1,10 @@
+=== COMPSTEPS ===
+4. REPORT (node ms): inline, the one task 7220.7 ms | in steps: 572 steps, 6986 ms in all, the longest 234 ms (a site), 63 over 20 ms, 11 over 50 ms
+   by label (n, sum, longest): a site 153 / 1420 / 234 | the roads 1 / 204 / 204 | the shelves 1 / 167 / 167 | a station 6 / 787 / 154 | the swap 1 / 104 / 104 | a wood 209 / 2953 / 41 | plots 186 / 1267 / 34 | the overlay 1 / 16 / 16 | the built links 7 / 42 / 12 | the renderer (make) 1 / 11 / 11 | the runways 1 / 10 / 10 | the records 1 / 5 / 5 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+
+──────── summary ────────
+COMPSTEPS PASS   414.2 s
+total            414.2 s
+
+BATTERY: PASS
