@@ -6,3 +6,40 @@ ok   1a the loop's 0.1 s tick lays the flight screen out only outside the garage
   ok   2a the floor's rays walk the station's bucket, with the switch back to the full walk and the full-walk check
   ok   2b the fillet's sections walk the station's bucket (wfDraw passes its index), with the switch and the full-walk check
 GATE EDITFAST: PASS
+=== EDITFASTEQ ===
+--- shard 0/4 (613.4 s) ---
+cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 182106, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (613 s)
+GATE EDITFASTEQ [shard 0/4]: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 1/4 (1363.2 s) ---
+dc3     sliders moved 38 of 38 (every 9th of 342, from 0) | rays checked 586500, sections checked 5632 | differing 0  SAME  (1363 s)
+GATE EDITFASTEQ [shard 1/4]: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 2/4 (1061.2 s) ---
+cessna  sliders moved 40 of 40 (every 11th of 431, from 0) | rays checked 190500, sections checked 301 | differing 0  SAME  (1061 s)
+GATE EDITFASTEQ [shard 2/4]: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 3/4 (1029.6 s) ---
+pc6     sliders moved 37 of 37 (every 10th of 370, from 0) | rays checked 352372, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (1029 s)
+GATE EDITFASTEQ [shard 3/4]: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 0)
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+EDITFAST  PASS     0.0 s
+EDITFASTEQ FAIL  1363.2 s  [4 shards]
+COMMITHYGIENE PASS     0.9 s
+total           1364.1 s
+
+BATTERY: FAIL — never deliver red.

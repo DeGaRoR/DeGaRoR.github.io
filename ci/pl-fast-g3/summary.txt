@@ -1,5 +1,58 @@
-pl-fast-g3 INTERIM at 02:55:54 UTC: still running, not a verdict
-== EDITFASTEQ per-plane lines so far ==
-== SHARD lines so far ==
-== GATE lines so far ==
+pl-fast-g3 at a682b75727d7bc03deadec9a54d68aa5ec8d4f80 (rev-parse a682b75727d7bc03deadec9a54d68aa5ec8d4f80); local build 93c7f4dce451, not committed, not pushed; alone on the box; command run exactly as given
+
+== EDITFASTEQ per-plane lines, word for word ==
+cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 182106, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (613 s)
+dc3     sliders moved 38 of 38 (every 9th of 342, from 0) | rays checked 586500, sections checked 5632 | differing 0  SAME  (1363 s)
+cessna  sliders moved 40 of 40 (every 11th of 431, from 0) | rays checked 190500, sections checked 301 | differing 0  SAME  (1061 s)
+pc6     sliders moved 37 of 37 (every 10th of 370, from 0) | rays checked 352372, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (1029 s)
+== SHARD lines ==
+SHARD 0/4: 1 of 4 heavy jobs
+SHARD 1/4: 1 of 4 heavy jobs
+SHARD 2/4: 1 of 4 heavy jobs
+SHARD 3/4: 1 of 4 heavy jobs
+
+ref sha: a682b75727d7bc03deadec9a54d68aa5ec8d4f80
+exit code: 1
+build id: 93c7f4dce451
+
+== GATE lines ==
 GATE EDITFAST: PASS
+GATE COMMITHYGIENE: PASS
+
+== FAIL rows (all gates) ==
+EDITFASTEQ FAIL  1363.2 s  [4 shards]
+BATTERY: FAIL — never deliver red.
+
+== red gate EDITFASTEQ: every row verbatim ==
+--- shard 0/4 (613.4 s) ---
+cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 182106, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (613 s)
+GATE EDITFASTEQ [shard 0/4]: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 1/4 (1363.2 s) ---
+dc3     sliders moved 38 of 38 (every 9th of 342, from 0) | rays checked 586500, sections checked 5632 | differing 0  SAME  (1363 s)
+GATE EDITFASTEQ [shard 1/4]: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 2/4 (1061.2 s) ---
+cessna  sliders moved 40 of 40 (every 11th of 431, from 0) | rays checked 190500, sections checked 301 | differing 0  SAME  (1061 s)
+GATE EDITFASTEQ [shard 2/4]: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 3/4 (1029.6 s) ---
+pc6     sliders moved 37 of 37 (every 10th of 370, from 0) | rays checked 352372, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (1029 s)
+GATE EDITFASTEQ [shard 3/4]: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 0)
+
+== gate time table ==
+──────── summary ────────
+EDITFAST  PASS     0.0 s
+EDITFASTEQ FAIL  1363.2 s  [4 shards]
+COMMITHYGIENE PASS     0.9 s
+total           1364.1 s
+BATTERY: FAIL — never deliver red.
