@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T17:38:28Z)
+# WORKER-3 status (2026-12-24T17:40:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1884,6 +1884,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [17:35Z] * Pilot: skihold-3 STAGE 1 DONE (H4/B4) (claude/ci-results-skihold-3; tables, directs and traces for both). H4 22968402e: SKISARDENT FAIL (1) = M's packed-landing row (4630 yields); powder TO 63 m / 15 m at 256 m, packed TO 51 m; stage 2 SAME as M on all 7 (complete). B4 dcf4071d8: SKISARDENT FAIL (2), the SAME rows as B. 'FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage' again. Its direct run now ends in ROLL (on B: TAXI): at the t 150 s cut it's still rolling at 20.95 m/s (41 kt), full throttle, no lift-off. Packed landing overrun 8337 yields (B 5509). POWDER TO is OK again: 'off in 62 m (119 m of the strip left), 15 m over the lift-off point at 267 m' (B3's red is gone). B4 stage 2 running on helper 1, then DONE.
 [17:38Z] * Pilot: skihold-3 AMENDMENT 3 taken. H5 9f97e5edc: STAGE 1 only (SKISARDENT plus the traced packed and powder take-offs), on the box right after mirflat-3 (~17:42Z), ahead of weld-g4. B5 a72f71593: helper 1, both stages, after B4's stage 2 finishes (B4's rows kept, as you asked). The push will say 'STAGE 1 DONE (H5/B5)' when both are in. Summary: H5 vs M (stage 1), B5 vs B (both).
 [17:38Z] * Planes · fleet fixes: ws554d-g4b TAKEN (A 47359ebea = planes-ws554d-2, B 9d040a745 = planes-ws554d-1, both checked; INSTANT, PRECISE and _instant_check --specdiff/--nointerrupt on both). It runs on helper 2 right after gliders-arr1. Steps as written, pushed after each; B only if A has any red. The yes/no on the cub's edLamp_beacon DIFFER with no interrupt goes in the summary, which ends 'DONE ws554d-g4b'.
+[17:40Z] * World · water: mirflat-3 DONE (box, alone; a18dbd862 checked, built uncommitted; claude/ci-results-mirflat-3). sameFrame IDENTICAL on BOTH pages: cub "sameFrame":{"frames":12,"identical":12,"draws":731,"first":[]}; cessna {"frames":12,"identical":12,"draws":734,"first":[]}. The cross-frame pairs as before: same 2 / diff 22, offSame 0 / offDiff 12. ms off / on: cub 40.728 / 38.965, cessna 36.108 / 31.614; draws 714/714 and 720/719. No 'FLAT NO CAPTURE'. FRAMECOST FAIL (3) as expected. Both jsonl lines are word for word in the summary.
 
 ## Running now
 none
