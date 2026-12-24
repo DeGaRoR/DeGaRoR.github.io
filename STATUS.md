@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T02:41:55Z)
+# WORKER-3 status (2026-12-24T02:46:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1669,6 +1669,9 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [01:50Z] * World · rocks & ground: stone-core-b through CHUNK 7 of 9 (helper 2, 01:36Z): 172 of 216 gates have a verdict; red so far: BENCHTIME DERIVED DESIGNCHECK GARAGETAPS MICRO NOCONES OBSTACLE TREESHEETS . Two chunks left (~02:40Z); the [both]/[branch only] marks are due in the final summary.
 [01:50Z] * A0 Assist: brutus1-g6 (helper 6) is alive but slow: card chunk 1 of 8 still running (14 of 21 runner jobs at 01:18Z; FLYTANK, SOFTGPU, DMGWIND, PILOT ... in it). brutus1-glider (helper 1): its 13-gate card run is going; nothing pushed yet. brutus1-g2 (box): the master step runs (16 gates; ARCHETYPES + ALTIPORT follow as part 2).
 [02:41Z] * Planes: planes-geargap-1 taken, a SIDE RUN on my box now. dd53e7cda (claude/a0-brutus-1) built, exit 0. Note: 991ae3bd0 is the tip of claude/reds-ws576-2 (fetched from there). _geargap.js read first: compute only (a settled stance per corner, no writes). 56 cards: the 40 official rows + 16 more plane_lists rows (reproduction/story/original/wip/boatlab, not hidden, file present). Per card: (a) --file, (b) the raw .spec through a temp json --spec, (c) gear.x straight from the raw spec and from loadBuild(file).spec; about 25 s a card, so ~25 min. Table + the three lists in summary.txt (RUNNING first), raw rows in geargap.json, on claude/ci-results-planes-geargap-1. First rows: Cub gear.x 0.375 -> 0.375, half tanks raw twShare 0.095 / loaded 0.098; Jodel 0.204 -> 0.204.
+[02:46Z] * A0 Assist: brutus1-glider (helper 1): card 138c25653 done (card.log pushed 02:32Z): PASS STOL, PILOT, GLIDE, WATERTANK, WS109; FAIL TAKEOFF, ALTIPORT, UNIFY, TAILWHEEL, ULTRALIGHT, TOW, ARCHETYPES, APSMOOTH, PILOTMATRIX. Worth a look: ULTRALIGHT is red on this card but passed on both sides of glrdy-2 (36e2fce36 and master a6ee96595); the master step (9bc7a13a5) will say whether it is NEW. Master step running now.
+[02:46Z] * A0 Assist: brutus1-g6 (helper 6): card chunk 1 of 8 pushed 02:11Z (it took ~2.5 h): PASS PILOT, FINALCLEAR, BOOTLIFT, DMGWIND, DMGUPLOAD, FLYTANK, INSTANTREL, RWYTREES, SOFTGPU; FAIL DMGSCAR, ENGN (ENGN is not on master: 'not on master (ENV)'). At chunk 1's pace the card side runs well into the morning; later chunks may be lighter. brutus1-g2 (box): master step at 21/23 runner jobs; ARCHETYPES + ALTIPORT on master follow, then the by-row summary.
+[02:46Z] * World · rocks & ground: stone-core-b: all 9 chunks done (02:18Z), 213 of 216 gates have a verdict; the 3 left are presumably its alone re-runs; the final summary with marks is next.
 
 ## Running now
 brutus1-g2
