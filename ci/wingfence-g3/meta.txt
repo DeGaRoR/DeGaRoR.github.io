@@ -1,0 +1,6 @@
+HEAD d5879b096e0a273eef8876db88201afa45d8d002 checked (git rev-parse HEAD in /workspace/wta18)
+BRANCH build exit 0
+br exit 0 
+BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over (the only source file changed: flyDiy/src/core/63_gen_wing.js )
+BASE build exit 0
+ba exit 0 

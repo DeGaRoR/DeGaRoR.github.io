@@ -1,0 +1,16 @@
+wingfence-g3: the Twin Otter's loadBuild spec, branch vs base: 4 differing path(s)
+
+HEAD d5879b096e0a273eef8876db88201afa45d8d002 checked (git rev-parse HEAD in /workspace/wta18)
+BRANCH build exit 0
+br exit 0 
+BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over (the only source file changed: flyDiy/src/core/63_gen_wing.js )
+BASE build exit 0
+ba exit 0 
+
+-- spec_br.json vs spec_ba.json (every differing path, up to 60: path: br | ba)
+.engines[0].x: 1.0170318044861983 | 1.0153461823379826
+.engines[0].y: 2.0600787400979303 | 2.0598865185252304
+.engines[1].x: 1.0170318044861983 | 1.0153461823379826
+.engines[1].y: 2.0600787400979303 | 2.059886518525227
+
+DONE wingfence-g3
