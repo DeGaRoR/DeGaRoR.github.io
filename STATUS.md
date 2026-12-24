@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T07:37:10Z (UTC)
+- updated: 2026-12-24T07:46:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b-oomretry2 (* Garage; CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS alone)
-- last progress: 2026-12-24T07:37:10Z pilotreds-6-pilot DONE: APSMOOTH FAIL (jodel, mosquito level)
+- running: openfus1-gates-b-oomretry2 (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035 | WORKER-6's retry of the gates killed for lack of memory; ref 392d1499e)
+- last progress: 2026-12-24T07:46:45Z openfus1-gates-b-oomretry2: batch 1 done
 
 ## Queue (in order)
 RUNNING ALONE: pilotreds-6-pilot (APSMOOTH, uncapped); then openfus1-gates-b-oomretry2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS alone). openfus1-gates-b DONE 06:50Z; its first retry DONE.
