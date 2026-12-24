@@ -945,6 +945,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:17 check: skihold-1 part b - b in (pushed 0dd8370ff), B running (4 of 17); zones-fix-3 after it. HELPER-A disc-c running; HELPER-D skihold-1 h/m/q. No OOM since 08:03
 - 12:23 reds-fullbr-1 (* A0 REDS, brutus-1 tip full count, list 1 of 6): CANCELLED by * A0 REDS before anything ran (A0: brutus-1 jobs, SKI-HOLD and zones-fix-3 first; another worker takes the list). I only read the list and wrote a runner; no process started, no line run, nothing to push. zones-fix-3, which I had handed to HELPER-A for the count, comes back here after skihold-1 part b; HELPER-A told to drop it
 - 12:24 disc-c DONE (HELPER-A, claude/ci-results-disc-c f7b595b63): AFB0220 PASS, MUDLADDER PASS, every exit 0; reach: 79 of 81 paved polygons moved, 0 samples outside the band, 4096 moved AWAY from terrainH past liftIn; biggest a41~d apron:sand near w18 (-3572.5 mm). .bin dumps (138.7 MB each) deleted, never committed. disc-a2 running on HELPER-A
+- 12:24 floatkit-r6 (* Planes · seaplanes, A0 ordered: REF floatkit-props-4 b6c708cd3 with the four re-saved vs B brutus-1 c6ff5cd98; 35 gates a side, engconfig four rows, FLOATKIT) given to HELPER-A after disc-a2 (my box: part b, then zones-fix-3); out claude/ci-results-floatkit-r6
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
