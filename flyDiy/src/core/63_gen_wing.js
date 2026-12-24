@@ -1326,7 +1326,12 @@ function genWingInto(def, out) {
             if (nx * (q[0] - mid[0]) + ny * (q[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
             return [q[0] - nx * sink, q[1] - ny * sink]; })();
           const P3 = (q, dz) => { const p = F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
-          const V = (q, dz, x) => skin.v(P3(q, dz), Math.max(0, Math.min(1, x)), genUVPanel(spanV(zf)), inf);
+          // THE PLATE'S CHORD COORDINATE IS ITS OWN, NOT THE WING'S (the band, 24 Dec: * Planes on the Cessna STOL's stills): the
+          // skin shader prints the wing's structure off it - the D-skin's aft edge, the spars - so a fence carrying the
+          // wing's chord fraction drew the D-skin's edge as a dark band top to foot at ~20 % chord. Held at one value the
+          // band went and the face sparkled (no gradient for the shader's footprint). So it runs, front to back, over
+          // 0.30-0.60 of the chord: aft of any D-skin edge, clear of both spars' integer rails, and still a gradient
+          const V = (q, dz, x) => skin.v(P3(q, dz), 0.30 + 0.30 * Math.max(0, Math.min(1, x / 0.75)), genUVPanel(spanV(zf)), inf);
           // EVERY TRIANGLE WOUND BY WHERE IT FACES, not by the side's flag: its normal as drawn against the way out (the
           // face's side off the midplane, a rim's outward normal in the section) - no mirror or fold can turn one in
           const S3 = genV3.sub, faces = (pa, pb, pc, out) => genV3.dot(genV3.cross(S3(pb, pa), S3(pc, pa)), out) >= 0;
