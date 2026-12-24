@@ -968,7 +968,12 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
       const w = f(sd, yT + dy, zT + dz);
       if (w != null && Math.abs(w) > 0.02) m = Math.min(m, Math.abs(w));
     }
+    // PROBE (never lands): THR_DEBUG prints the seating's shift; THR_CAP=<mm> caps it
+    const wx0 = wx;
+    let ENV = null; try { ENV = (typeof process !== 'undefined' && process.env) ? process.env : null; } catch (e) { ENV = null; }
     if (isFinite(m) && m - 0.002 < Math.abs(wx)) wx = sd * (m - 0.002);
+    if (ENV && +ENV.THR_CAP > 0) { const cap = +ENV.THR_CAP / 1000; if (Math.abs(wx0) - Math.abs(wx) > cap) wx = sd * (Math.abs(wx0) - cap); }
+    try { if (ENV && ENV.THR_DEBUG) console.error('THRDBG side ' + sd + ' zT ' + (+zT).toFixed(3) + ' yT ' + (+yT).toFixed(3) + ' wx0 ' + (+wx0).toFixed(4) + ' m ' + (isFinite(m) ? m.toFixed(4) : 'inf') + ' wx ' + (+wx).toFixed(4) + ' shift_mm ' + ((Math.abs(wx0) - Math.abs(wx)) * 1000).toFixed(1)); } catch (e) {}
   }
   const inb = wx > 0 ? -1 : 1;               // inboard direction
   const piv = [wx + inb * 0.03, yT - 0.01, zT - 0.04];
