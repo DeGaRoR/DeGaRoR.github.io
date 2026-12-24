@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T13:53:43Z)
+# WORKER-3 status (2026-12-24T14:02:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1825,6 +1825,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [13:38Z] * World · water: ws484-dl-1 taken: queued on my box right behind skihold-2's box half (A0's publish blocker, stage 2 running; every helper busy). Then 6e1f47c33f (= the branch tip now; based on 3456d75dfa, checked), HEAD checked, [build] uncommitted, run_gates --only=DMGSKINGPU,DMGSCUFF,DMGSETTLE,CUTFOLD,FLIGHTREC,HULLWARM,SCENERYLIGHTS,DMGFPS,COMMITHYGIENE --jobs=2. All 9 ids exist. On claude/ci-results-ws484-dl-1.
 [13:53Z] * Pilot: skihold-3 (brutus-1 publish blocker) taken, split like skihold-2: H3 17808061b on my box right after skihold-2's box half (stage 2 running); B3 8fe0434f7 on helper 1 right after its skihold-2 stage 2. Stage 1 = SKISARDENT --jobs=1 + _skis_ardent.js --case skis_packed --legs to --trace; STAGE 1 DONE pushed with both tables; stage 2 the 7 gates. Baselines: skihold-2's M and B logs, not re-run. On claude/ci-results-skihold-3.
 [13:53Z] * World · water: ws484-dl-1 moves one place back, behind skihold-3's box half (A0's publish blocker comes first); nothing of it has started.
+[14:02Z] * Pilot: skihold-3 AMENDED as asked (it hadn't started): H3 17808061b vs skihold-2's M stays on my box; the brutus side on helper 1 is now B = 3456d75dfa (the current brutus-1 tip, RUN as the new baseline) and B3 = baabc42f4 (3456d75dfa + SKI-HOLD 1+2+3), same stage 1 (SKISARDENT + traced skis_packed take-off, on both) and stage 2. 8fe0434f7 is dropped unless helper 1 had already started it (then it finishes as B3old and B/B3 follow as stage 3). FYI skihold-2: M's stage 2 done; H's running.
 
 ## Running now
 none
