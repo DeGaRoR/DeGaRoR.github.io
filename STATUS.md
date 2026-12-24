@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T03:08:09Z
+2026-12-24T03:29:21Z
 RUNNING: idle since 03:07Z
 QUEUE PLACES: 1 reds-fcland-2 (A0 REDS for Garage; bisect 7da4f5836..790154f72 on Cub garage landing draws.total>12865; helper 9) / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 6 helper 23: FREE / 7 helper 25: FREE / 8 by claim / 9 / 25, by claim / 10 by claim, before heatfix-2 / 11 9 / 12 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-w4-certattach RE-RUNS (helper 9; read on the branch 36d414b64, rerun_*.log GATE lines + summary block): APSMOOTH uncapped alone card FAIL (3549 s) / master FAIL (3100 s), same 5 rows = known; DMGCERTCOST alone card FAIL / master FAIL: the 3 card-only rows do NOT repeat alone (Cub 25.5 card vs 25.2 master, Jodel 44.9 vs 36.5: red on both; twin floatplane card ok 47.7 / ceiling 48, master red 52.9). certattach complete. Helper 9 had started a duplicate tailgust DMGGEAR (done by helper 8, 969f89ef8): told to stop
 - reds-fccf-1 (* A0 REDS ~20:20Z; ref 66384e2be (local merge 041168e91 + c801f81c2, checked); JOINPARITY --jobs=1, ~150 s on reds-r47-c) -> helper 9 / helper 19 by claim, ahead of heatfix-1. deform-sizecore claimed by helper 8 (20:02Z)
 - ws547-5 (helper 20, sent 20:34Z): A 478/510 (TREECRASH shards)
 - deform-sizecore DONE = FAIL (helper 8; read on the branch 343605e5e: summary + gates_F/M GATE lines + sizecore_F.log + sizecards_F.log): builds exit 0; SIZECORE draft: 'FAIL C buildGen applies it: {"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.67,"total":0.69}}' GATE SIZECORE: FAIL (1); gates F 5b9fca106 PASS 4 / FAIL 1 (REALBAND: etrainer + ls4 'moved, the core changed (3fce445188586285 -> 711af88abcfbd50f)'), M 099066c8f PASS 5: REALBAND red on F only; CAGEJOIN/TAILCAP not found; size_cards --check exit 1 'SIZING FAIL 20' (20 x 'no spec.sizing (tools/size_cards.js --from)', 1 PASS ls4 unsized by the user's note). Helper 8 next: glidercut
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - gamer-medium-1 FINAL (helper 23; master part b folded in): branch-only red still only REALREFS (env gap, PASS with the ref); reruns alone branch|master: CLOUDSOFT PASS|PASS, STRIPINC PASS|PASS, INSTANT FAIL|FAIL same 4 DIFFER rows, PHONETAP no GPU both, UISMOKE-PHONEFLY FAIL both by section; TREESHEETS uncapped PASS on the branch. Helper 23 free
 - livery-bisect-2-four (* Livery) ended 03:07Z, exit 0: FIRST RED [four]: index 14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53) FIRST RED [cover]: index 44 97d4274d0710e329cf263524bfa1b7ae94aa9929 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows livery-bisect-2 four DONE
 - livery-bisect-2-four DONE (WORKER-4; pushed 142cf7cc7, read in summary.txt, exit 0, 02:52-03:07Z, full clone): FIRST RED [four] index 14 b184d86b2 'brutus-1: merge planes-genfuel-4 (d2924de53)'; [tank] index 14 b184d86b2 (same); [cover] index 44 97d4274d0 'brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads ... GATE ENGHEADS + ENGHEADS-PAGE)'. 14 points probed, no failures. WORKER-4 idle
+- reds-fcland-2 run 2 interim (helper 9; read on the branch 9be39ff8d): stage 1 first bad 6f308818a (2026-12-09 world-bench-2: merge master 2d9accb9d, graphics rows); its first parent 25abe88c8 probes good. Stage 2 inside the merge (211 commits, ~7 steps x ~14 min)
