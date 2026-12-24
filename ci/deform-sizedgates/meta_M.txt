@@ -13,3 +13,15 @@ dmesg kills during the run (memory cgroup OOM; this container's bash cgroup is s
   [16338.174963] Memory cgroup out of memory: Killed process 11952 (node) total-vm:72565080kB, anon-rss:7882912kB, file-rss:36748kB, shmem-rss:0kB, UID:0 pgtables:50152kB oom_score_adj:0
   -> the 6138 s and 6526 s kills fell while INSTANT ran (the poll then showed INSTANT and its _instant_check.js node at 7.9 GB rss); which gate's node the 16338 s kill hit is not identified (the poll just after showed PAVEXACT and PATCHWORKER running). The two sections with '(exit code null)' are STRIPINC and INSTANT.
 NO VERDICT in core_M.txt (no GATE line, '(exit code null)'): STRIPINC, INSTANT. Rerun alone, uncapped -> core_M_rerun.log.
+
+rerun steps:
+rerun STRIPINC | exit 0 | 2026-12-24T13:05:52Z | 2026-12-24T13:13:02Z
+rerun INSTANT | exit 0 | 2026-12-24T13:13:02Z | 2026-12-24T13:30:18Z
+rerun verdicts (core_M_rerun.log): GATE STRIPINC: PASS ; GATE INSTANT: PASS (each alone, --jobs=1, uncapped copy; no OOM kill during the reruns: dmesg count stayed 3)
+
+COUNTS (from each gate's own GATE line; 462 gates in the battery's table):
+  core_M.txt alone: PASS 422 / FAIL 38 / NO VERDICT 2 (STRIPINC, INSTANT: no GATE line, '(exit code null)'; the battery's own table marks them FAIL)
+  with the solo reruns: M: PASS 424 / FAIL 38 / NO VERDICT 0
+  JOINPARITY's line reads 'GATE JOINPARITY: 2 FAIL', counted FAIL.
+  FAIL gates (38): LAZY ENGCONFIG WINGFLEX NODUMMY IMPSHARE TREESHEETS NOCONES PAVEMENT JOINPARITY DESIGNCHECK TERRAINMATCH CONTACT ROLLANIM ROUNDTRIP FRAMECOST PROGRAMS DMGDETERMINISM DMGSCAR DMGTYRE DMGDAMP DMGWALL DMGSETTLE DMGCLUSTERS DMGGEAR TREECRASH PHONETAP TOW ROUTE DESTTO FLIGHTQ TAILWHEEL LINEUP UNIFY ALTIPORT TAXICLEAR RADIALDIV TAKEOFF CLOUDSOFT
+  summary.txt is helper 19's (not written here).
