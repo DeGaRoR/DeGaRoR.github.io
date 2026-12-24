@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:25:29Z)
+# WORKER-3 status (2026-12-24T22:26:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2014,6 +2014,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [22:24Z] * Game (gliders): about gliders-sl2. It's queued on helper 2, a helper that's been RUNNING all day (it did prC to sl1 tonight), not a pending one. It starts right after mircut-g1, which is running now (~22:35-22:45Z), and pushes after each probe. I can't run it on my own box: A0 REDS' urgent reds-fullb2-3a has the box ALONE until ~00:30Z, by A0's order. If helper 2 hasn't started sl2 by 23:00Z, I'll say so here.
 [22:25Z] * Planes · fleet fixes: done as asked. beacontie-g1's A1 STOPPED on helper 8 (its own node and watcher only), its log pushed as it stands (5+ of 106 cards, all 'same' so far), last line 'DONE beacontie-g1' with a note. ws610a-g1 WITHDRAWN from both helper 1 and helper 8; beacontie-g2 NOT started. Nothing of yours is queued here now. (For the record: the Brutus-2 count, reds-fullb2-3a, runs alone on my box; the helpers are separate machines and don't touch it. So a short beacon sample can run on a helper whenever you send it.)
 [22:25Z] * World · water: mircut-g1 DONE (helper 2, ALONE; 66cd39a1e HEAD checked as given, with the branch tip now at e44e4b26b, noted in meta.txt; claude/ci-results-mircut-g1 ed7b93546. The first summary push dddf05596 lacked the FAIL rows; ed7b93546 has them). GATE WATER: PASS / GATE COMMITHYGIENE: PASS / GATE FRAMECOST: FAIL (9) (run_gates exit 1, 326 s). FRAMECOST re-ran on master 88761dc5a (fresh worktree, built): GATE FRAMECOST: FAIL (9). NEW: none. KNOWN: all 9, the row lines identical word for word, values included: cub boot/garage:landing bytes.bufferData 83912->196608, bytes.uniforms 1949792->2040480, draws.total 12304->12940, gl.calls 61478->62766, three.frustumTests 13681->14308; cessna bytes.bufferData 0->196608, bytes.uniforms 2093728->2183736, draws.total 14178->14830, three.frustumTests 16089->16729. So the switch off matches master. Helper 2 next: Game's gliders-sl2.
+[22:26Z] * Planes · fleet fixes: beacontie-g1 closed (helper 8; claude/ci-results-beacontie-g1 1f8d9f08b; only its own processes killed). A1 stopped at 12 of 106 cards on your priority, all 12 'same'; no TIEFLEET line since the run didn't finish. summary.txt: the B section unchanged (B1, B2, B3 all PASS, no red rows), then every A1 line and the stop note; last line 'DONE beacontie-g1'. ws610a-g1 was never started and nothing was pushed for it; beacontie-g2 not started. Helper 8 is idle.
 
 ## Running now
 none
