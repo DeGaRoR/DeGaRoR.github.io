@@ -4,6 +4,7 @@
 // the wing's xLE / place.dx and the first engine's x on each side, the shakedown's circuit verdict, and (--fly) the
 // gate's own circuit flown on the JOINED spec at half tanks - so the list of archetypes the gate turns red, once it flies
 // what players fly, is measured before the change.
+// v2: bakes until two joined bakes in a row agree (WS-563), the bake number printed
 // run from flyDiy/: node tools/_scratch_archsweep.js [--fly] [--only=key,key]
 'use strict';
 const path = require('path'), T = __dirname;
@@ -60,7 +61,9 @@ for (const a of D.ARCHETYPES) {
   sum.n++;
   let p, j, r;
   try { p = meas(pre(a)); } catch (e) { p = { err: e.message }; }
-  try { r = BJ.bakeCard(a.key); j = meas(r.spec); } catch (e) { j = { err: e.message }; r = null; }
+  // WS-563 (Garage, 24 Dec): bakeJoined's first bake is unsettled on some cards - bake until two in a row agree (max 4)
+  let settle = '';
+  try { r = BJ.bakeCard(a.key); let k = 1; for (; k < 4; k++) { const r2 = BJ.bakeCard(a.key); const same = JSON.stringify(r2.spec) === JSON.stringify(r.spec); r = r2; if (same) break; } settle = k === 1 ? '' : ' (settled at bake ' + (k + 1) + ')'; j = meas(r.spec); } catch (e) { j = { err: e.message }; r = null; }
   if (p.err || j.err) { console.log(a.key.padEnd(16), '| ERROR', p.err || '', '|', j.err || ''); sum.err.push(a.key); continue; }
   let fl = '';
   if (FLY) {
@@ -73,7 +76,7 @@ for (const a of D.ARCHETYPES) {
   if (j.sm < 0) sum.joinNeg.push(a.key + ' ' + pc(j.sm)); else if (j.sm < 0.05) sum.joinWarn.push(a.key + ' ' + pc(j.sm));
   console.log(a.key.padEnd(16), '|', pc(p.sm).padStart(6), pc(p.aft).padStart(6), p.circuit ? ' ok ' : ' NO ', f3(p.xLE).padStart(7), f3(p.pdx).padStart(7), f3(p.ex).padStart(7),
     '|', pc(j.sm).padStart(6), pc(j.aft).padStart(6), j.circuit ? ' ok ' : ' NO ', f3(j.xLE).padStart(7), f3(j.pdx).padStart(7), f3(j.ex).padStart(7),
-    '|', pc(j.sm - p.sm).padStart(6), '|', String((r.errors || []).length).padStart(3), (r.errors || []).slice(0, 1).join('').slice(0, 50), '|', fl);
+    '|', pc(j.sm - p.sm).padStart(6), '|', String((r.errors || []).length).padStart(3), (r.errors || []).slice(0, 1).join('').slice(0, 50), '|', fl + settle);
 }
 console.log('\nSUMMARY archetypes', sum.n, '| pre-join negative:', sum.preNeg.join(' ') || 'none');
 console.log('JOINED negative (FAIL under the margin row):', sum.joinNeg.join(', ') || 'none');
