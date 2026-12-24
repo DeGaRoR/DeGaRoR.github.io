@@ -1332,3 +1332,4 @@ wall             991.6 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### line 6 exit 1
+##### line 7: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
