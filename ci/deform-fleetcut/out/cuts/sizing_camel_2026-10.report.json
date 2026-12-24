@@ -1,0 +1,33 @@
+{
+ "card": "builds/candidates/camel_2026-10.json",
+ "of": "d686f930",
+ "rating": "normal",
+ "members": 69,
+ "short": 0,
+ "under": [],
+ "rounds": 2,
+ "kg": {
+  "fittings": 17.16,
+  "tail": 0.09,
+  "wing": 2.35,
+  "fuselage": 0,
+  "total": 19.65
+ },
+ "empty": [
+  557.17,
+  576.81
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 729.17,
+   "x": 0.3999,
+   "z": 0.4939
+  },
+  "after": {
+   "m": 748.81,
+   "x": 0.4093,
+   "z": 0.5012
+  }
+ },
+ "s": 99.185
+}

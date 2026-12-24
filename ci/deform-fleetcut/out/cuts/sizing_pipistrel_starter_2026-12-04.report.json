@@ -1,0 +1,40 @@
+{
+ "card": "builds/player/pipistrel_starter_2026-12-04.json",
+ "of": "afebe12c",
+ "rating": "normal",
+ "members": 23,
+ "short": 1,
+ "under": [
+  [
+   "HB-HF",
+   "tail",
+   1.02,
+   "elevDownD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.09,
+  "tail": 0.07,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0.17
+ },
+ "empty": [
+  276.52,
+  276.69
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 371.52,
+   "x": 0.7408,
+   "z": 0.5052
+  },
+  "after": {
+   "m": 371.69,
+   "x": 0.7418,
+   "z": 0.5054
+  }
+ },
+ "s": 141.914
+}

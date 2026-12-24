@@ -1,0 +1,82 @@
+{
+ "card": "builds/player/chinook_modified_2026-12-04.json",
+ "of": "24c1da6e",
+ "rating": "normal",
+ "members": 41,
+ "short": 14,
+ "under": [
+  [
+   "HR-S6TL",
+   "fittings",
+   1.43,
+   "elevDownDuR"
+  ],
+  [
+   "HR-S6TR",
+   "fittings",
+   1.43,
+   "elevDownDuR"
+  ],
+  [
+   "HR-S6BL",
+   "fittings",
+   1.3,
+   "elevDownDuR"
+  ],
+  [
+   "HR-S6BR",
+   "fittings",
+   1.3,
+   "elevDownDuR"
+  ],
+  [
+   "HB-S6BL",
+   "fittings",
+   1.2,
+   "elevDownDuR"
+  ],
+  [
+   "HB-S6BR",
+   "fittings",
+   1.2,
+   "elevDownDuR"
+  ],
+  [
+   "HTL-S6TL",
+   "fittings",
+   1.16,
+   "elevDownDuR"
+  ],
+  [
+   "HTR-S6TR",
+   "fittings",
+   1.16,
+   "elevDownDuR"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 1.37,
+  "tail": 0.28,
+  "wing": 0.25,
+  "fuselage": 1.77,
+  "total": 3.67
+ },
+ "empty": [
+  188.35,
+  192.02
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 385.71,
+   "x": 1.7773,
+   "z": 0.4898
+  },
+  "after": {
+   "m": 389.38,
+   "x": 1.7875,
+   "z": 0.4915
+  }
+ },
+ "s": 214.562
+}

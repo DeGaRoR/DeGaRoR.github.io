@@ -1,0 +1,82 @@
+{
+ "card": "builds/player/chinook_stol_2026-12-04.json",
+ "of": "576c1390",
+ "rating": "normal",
+ "members": 23,
+ "short": 11,
+ "under": [
+  [
+   "HB-S6TL",
+   "fittings",
+   1.13,
+   "elevDownDuR"
+  ],
+  [
+   "HB-S6TR",
+   "fittings",
+   1.13,
+   "elevDownDuR"
+  ],
+  [
+   "HF-HB",
+   "tail",
+   1.07,
+   "elevDownD"
+  ],
+  [
+   "HF-HB",
+   "tail",
+   1.07,
+   "elevDownD"
+  ],
+  [
+   "HB-HB",
+   "tail",
+   1.05,
+   "elevDownD"
+  ],
+  [
+   "HF-S6TL",
+   "fittings",
+   1.04,
+   "elevUpD"
+  ],
+  [
+   "HF-S6TR",
+   "fittings",
+   1.04,
+   "elevUpD"
+  ],
+  [
+   "HF-TPB",
+   "fittings",
+   1.04,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 1.05,
+  "tail": 0.1,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 1.15
+ },
+ "empty": [
+  220.88,
+  222.03
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 344.72,
+   "x": 1.6915,
+   "z": 0.6304
+  },
+  "after": {
+   "m": 345.87,
+   "x": 1.7007,
+   "z": 0.6304
+  }
+ },
+ "s": 171.355
+}

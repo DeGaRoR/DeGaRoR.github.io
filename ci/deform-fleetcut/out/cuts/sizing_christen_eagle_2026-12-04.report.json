@@ -1,0 +1,33 @@
+{
+ "card": "builds/player/christen_eagle_2026-12-04.json",
+ "of": "e07035b5",
+ "rating": "aerobatic",
+ "members": 23,
+ "short": 0,
+ "under": [],
+ "rounds": 4,
+ "kg": {
+  "fittings": 0.94,
+  "tail": 0.47,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 1.42
+ },
+ "empty": [
+  552.1,
+  553.52
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 716.9,
+   "x": 0.0913,
+   "z": 0.6238
+  },
+  "after": {
+   "m": 718.32,
+   "x": 0.0929,
+   "z": 0.6239
+  }
+ },
+ "s": 159.799
+}

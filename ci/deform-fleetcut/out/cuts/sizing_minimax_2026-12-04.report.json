@@ -1,0 +1,33 @@
+{
+ "card": "builds/player/minimax_2026-12-04.json",
+ "of": "f93cbecb",
+ "rating": "normal",
+ "members": 12,
+ "short": 0,
+ "under": [],
+ "rounds": 1,
+ "kg": {
+  "fittings": 0,
+  "tail": 0,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0
+ },
+ "empty": [
+  188.52,
+  188.52
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 284.36,
+   "x": 0.7193,
+   "z": 0.2983
+  },
+  "after": {
+   "m": 284.36,
+   "x": 0.7193,
+   "z": 0.2983
+  }
+ },
+ "s": 54.698
+}

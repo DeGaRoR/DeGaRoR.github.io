@@ -1,0 +1,4 @@
+64c64
+<   if (re(j) !== txt) throw new Error(f + ': the file does not round-trip through JSON (hand formatting): not written');
+---
+>   if (re(j) !== txt) console.log('PROBE: ' + f + ' does not round-trip through JSON (hand formatting): the real tool refuses it; RE-FORMATTED here (indent ' + ind + ')');

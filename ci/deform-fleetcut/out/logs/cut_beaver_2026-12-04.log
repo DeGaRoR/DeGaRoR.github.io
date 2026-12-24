@@ -1,0 +1,89 @@
+round 0/5 under 166 26 s
+round 1/5 under 46 60 s
+round 2/5 under 36 90 s
+round 3/5 under 17 124 s
+round 4/5 under 9 158 s
+round 5/5 under 8 196 s
+{
+ "card": "builds/player/beaver_2026-12-04.json",
+ "of": "4717210c",
+ "rating": "normal",
+ "members": 168,
+ "short": 8,
+ "under": [
+  [
+   "VX-TPB",
+   "fittings",
+   2.95,
+   "flownRud"
+  ],
+  [
+   "VX-TPB",
+   "fittings",
+   2.95,
+   "flownRud"
+  ],
+  [
+   "VX-TPT",
+   "fittings",
+   1.87,
+   "flownRud"
+  ],
+  [
+   "VX-TPT",
+   "fittings",
+   1.87,
+   "flownRud"
+  ],
+  [
+   "VX-S7TR",
+   "fittings",
+   1.14,
+   "flownRud"
+  ],
+  [
+   "VX-S7TL",
+   "fittings",
+   1.14,
+   "flownRud"
+  ],
+  [
+   "HR-HR",
+   "tail",
+   1.13,
+   "elevDownD"
+  ],
+  [
+   "HB-HB",
+   "tail",
+   1.1,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 5.88,
+  "tail": 8.79,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 14.69
+ },
+ "empty": [
+  1115.42,
+  1130.11
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 1267.82,
+   "x": 1.2574,
+   "z": 0.712
+  },
+  "after": {
+   "m": 1282.51,
+   "x": 1.3121,
+   "z": 0.7137
+  }
+ },
+ "s": 196.21
+}
+exit 0 wall 208 s

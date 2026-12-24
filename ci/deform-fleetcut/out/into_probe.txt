@@ -1,0 +1,24 @@
+sized cub_2026-09-20_corrected                 16 members, +0.79 kg {"fittings":0,"tail":0.03,"wing":0,"fuselage":0.76,"total":0.79} 0 short, of 5e44ddc9
+PROBE: builds/jodel_2026-09-20_corrected.json does not round-trip through JSON (hand formatting): the real tool refuses it; RE-FORMATTED here (indent 0)
+sized jodel_2026-09-20_corrected               14 members, +0.15 kg {"fittings":0,"tail":0.15,"wing":0,"fuselage":0,"total":0.15} 0 short, of 22131394
+sized cessna172r_2026-11-08                    99 members, +6.85 kg {"fittings":3.88,"tail":2.96,"wing":0,"fuselage":0,"total":6.85} 12 short, of 40332225
+sized dc3_2026-10                              101 members, +47.68 kg {"fittings":27.73,"tail":6.28,"wing":12.7,"fuselage":0.94,"total":47.68} 4 short, of fb8ef847
+PROBE: builds/candidates/stearman_2026-10.json does not round-trip through JSON (hand formatting): the real tool refuses it; RE-FORMATTED here (indent 2)
+sized stearman_2026-10                         79 members, +6.64 kg {"fittings":2.38,"tail":1.79,"wing":0,"fuselage":2.46,"total":6.64} 0 short, of 91614fdf
+sized camel_2026-10                            69 members, +19.65 kg {"fittings":17.16,"tail":0.09,"wing":2.35,"fuselage":0,"total":19.65} 0 short, of d686f930
+sized tigermoth_2026-10                        9 members, +0.32 kg {"fittings":0.28,"tail":0.04,"wing":0,"fuselage":0,"total":0.32} 0 short, of ea115de9
+sized archaeopteryx_2026-11-10                 75 members, +1.76 kg {"fittings":0.12,"tail":0.08,"wing":0,"fuselage":1.55,"total":1.76} 8 short, of b883f894
+PROBE: builds/candidates/pc6_drafting_2026-11-11.json does not round-trip through JSON (hand formatting): the real tool refuses it; RE-FORMATTED here (indent 0)
+sized pc6_drafting_2026-11-11                  153 members, +17.72 kg {"fittings":9.36,"tail":7.81,"wing":0.52,"fuselage":0,"total":17.72} 3 short, of be96a1
+sized beaver_2026-12-04                        168 members, +14.69 kg {"fittings":5.88,"tail":8.79,"wing":0,"fuselage":0,"total":14.69} 8 short, of 4717210c
+sized chinook_modified_2026-12-04              41 members, +3.67 kg {"fittings":1.37,"tail":0.28,"wing":0.25,"fuselage":1.77,"total":3.67} 14 short, of 24c1da6e
+sized chinook_stol_2026-12-04                  23 members, +1.15 kg {"fittings":1.05,"tail":0.1,"wing":0,"fuselage":0,"total":1.15} 11 short, of 576c1390
+sized christen_eagle_2026-12-04                23 members, +1.42 kg {"fittings":0.94,"tail":0.47,"wing":0,"fuselage":0,"total":1.42} 0 short, of e07035b5
+sized garage_touring_prototype_2026-12-04      98 members, +11.94 kg {"fittings":10.52,"tail":1.05,"wing":0.17,"fuselage":0.19,"total":11.94} 1 short, of 22264100
+sized lazair_2026-12-04                        10 members, +0.8 kg {"fittings":0.62,"tail":0,"wing":0,"fuselage":0.18,"total":0.8} 2 short, of 94ced01e
+sized minimax_2026-12-04                       12 members, +0 kg {"fittings":0,"tail":0,"wing":0,"fuselage":0,"total":0} 0 short, of f93cbecb
+sized pa28_cherokee_2026-12-04                 66 members, +3.66 kg {"fittings":0.45,"tail":1.26,"wing":1.95,"fuselage":0,"total":3.66} 0 short, of 7118a014
+sized pipistrel_starter_2026-12-04             23 members, +0.17 kg {"fittings":0.09,"tail":0.07,"wing":0,"fuselage":0,"total":0.17} 1 short, of afebe12c
+sized risen_2026-12-04                         15 members, +0.28 kg {"fittings":0.01,"tail":0,"wing":0.27,"fuselage":0,"total":0.28} 2 short, of e99f8cce
+sized spitfire_wip_2026-12-04                  161 members, +32.7 kg {"fittings":3.07,"tail":7.51,"wing":20.79,"fuselage":1.25,"total":32.7} 3 short, of ff063836
+exit 0

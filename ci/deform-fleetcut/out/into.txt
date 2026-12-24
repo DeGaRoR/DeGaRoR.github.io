@@ -1,0 +1,18 @@
+sized cub_2026-09-20_corrected                 16 members, +0.79 kg {"fittings":0,"tail":0.03,"wing":0,"fuselage":0.76,"total":0.79} 0 short, of 5e44ddc9
+/workspace/wt/fc/flyDiy/tools/size_cards.js:64
+  if (re(j) !== txt) throw new Error(f + ': the file does not round-trip through JSON (hand formatting): not written');
+                     ^
+
+Error: builds/jodel_2026-09-20_corrected.json: the file does not round-trip through JSON (hand formatting): not written
+    at readCard (/workspace/wt/fc/flyDiy/tools/size_cards.js:64:28)
+    at Object.<anonymous> (/workspace/wt/fc/flyDiy/tools/size_cards.js:102:23)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+exit 1

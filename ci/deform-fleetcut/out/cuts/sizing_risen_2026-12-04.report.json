@@ -1,0 +1,46 @@
+{
+ "card": "builds/player/risen_2026-12-04.json",
+ "of": "e99f8cce",
+ "rating": "normal",
+ "members": 15,
+ "short": 2,
+ "under": [
+  [
+   "WF-WF",
+   "wing",
+   1.03,
+   "flownElev"
+  ],
+  [
+   "WB-WF",
+   "wing",
+   1.02,
+   "flownElev"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.01,
+  "tail": 0,
+  "wing": 0.27,
+  "fuselage": 0,
+  "total": 0.28
+ },
+ "empty": [
+  287.33,
+  287.61
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 436.33,
+   "x": 0.8349,
+   "z": 0.2537
+  },
+  "after": {
+   "m": 436.61,
+   "x": 0.835,
+   "z": 0.2536
+  }
+ },
+ "s": 186.684
+}

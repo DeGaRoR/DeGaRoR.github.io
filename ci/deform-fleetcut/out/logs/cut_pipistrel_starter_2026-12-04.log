@@ -1,0 +1,47 @@
+round 0/5 under 22 29 s
+round 1/5 under 9 49 s
+round 2/5 under 5 74 s
+round 3/5 under 5 94 s
+round 4/5 under 3 117 s
+round 5/5 under 1 142 s
+{
+ "card": "builds/player/pipistrel_starter_2026-12-04.json",
+ "of": "afebe12c",
+ "rating": "normal",
+ "members": 23,
+ "short": 1,
+ "under": [
+  [
+   "HB-HF",
+   "tail",
+   1.02,
+   "elevDownD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.09,
+  "tail": 0.07,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0.17
+ },
+ "empty": [
+  276.52,
+  276.69
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 371.52,
+   "x": 0.7408,
+   "z": 0.5052
+  },
+  "after": {
+   "m": 371.69,
+   "x": 0.7418,
+   "z": 0.5054
+  }
+ },
+ "s": 141.914
+}
+exit 0 wall 155 s

@@ -1,0 +1,33 @@
+{
+ "card": "builds/player/pa28_cherokee_2026-12-04.json",
+ "of": "7118a014",
+ "rating": "normal",
+ "members": 66,
+ "short": 0,
+ "under": [],
+ "rounds": 4,
+ "kg": {
+  "fittings": 0.45,
+  "tail": 1.26,
+  "wing": 1.95,
+  "fuselage": 0,
+  "total": 3.66
+ },
+ "empty": [
+  611.56,
+  615.21
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 778.36,
+   "x": 0.4419,
+   "z": 0.4646
+  },
+  "after": {
+   "m": 782.01,
+   "x": 0.4503,
+   "z": 0.4642
+  }
+ },
+ "s": 169.64
+}

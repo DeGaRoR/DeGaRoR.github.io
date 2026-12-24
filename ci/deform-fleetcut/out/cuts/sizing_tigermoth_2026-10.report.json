@@ -1,0 +1,33 @@
+{
+ "card": "builds/candidates/tigermoth_2026-10.json",
+ "of": "ea115de9",
+ "rating": "normal",
+ "members": 9,
+ "short": 0,
+ "under": [],
+ "rounds": 3,
+ "kg": {
+  "fittings": 0.28,
+  "tail": 0.04,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0.32
+ },
+ "empty": [
+  524.89,
+  525.21
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 767.53,
+   "x": 0.7838,
+   "z": 0.5549
+  },
+  "after": {
+   "m": 767.85,
+   "x": 0.7839,
+   "z": 0.555
+  }
+ },
+ "s": 124.803
+}

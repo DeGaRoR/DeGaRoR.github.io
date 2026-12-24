@@ -1,1 +1,42 @@
-INTERIM
+DONE deform-fleetcut on 173e62d788 (built, uncommitted): 20 cuts with production defaults (size_cards.js --cut, no --rule/--rounds/--cap), all exit 0, 4 in parallel, DC-3 and Spitfire first.
+Total +172.04 kg over the 20 cards. Mirror check: 0 differing pairs on all 20. SIZING PASS 21 (via the probe --into, see !!). GATE SIZECORE: PASS (run with all 20 cards sized).
+
+!! --into (the real tool) is REFUSED by 3 hand-formatted cards: it throws at the first, so it wrote the Cub only (out/into.txt):
+   builds/jodel_2026-09-20_corrected.json          compact JSON with "m1C":0.0 (JSON.stringify writes 0)
+   builds/candidates/stearman_2026-10.json         1-space indent (the tool re-writes with 2)
+   builds/candidates/pc6_drafting_2026-11-11.json  compact JSON with spaces after ':' and ','
+   To get a verdict, a LOCAL probe copy of size_cards.js (out/probe_into.diff: the one line, throw -> log and re-format; deleted after the run, never committed) did --into on all 20
+   (out/into_probe.txt: 20 "sized" lines, 0 REFUSED, every 'of' matched). The 17 other cards are byte-identical to what the real tool writes (one-line diffs, or added lines on the player cards).
+   Then the real size_cards.js --check -> SIZING PASS 21 (out/check.txt) and the real _size_core_check.js -> GATE SIZECORE: PASS (out/sizecore.txt).
+   out/cards/<repo path>               the 17 cards as the tool writes them
+   out/cards_REFORMATTED/<repo path>   jodel, stearman, pc6 as the probe wrote them: WHOLE-FILE re-format (the stearman diff is 1678+/1573-), NOT byte-faithful. To land those three,
+                                       either re-format the cards first in their own commit, or hand-insert spec.sizing from out/cuts/sizing_<card>.json.
+
+Per card (out/perCard.txt; "tfdef A" = the kg the deform-tfdef probe measured on 04a9abd01e, for comparison; CG x = empty node-mass CG, metres):
+cub_2026-09-20_corrected              16 members | kg fit 0.00 tail 0.03 wing 0.00 fus 0.76 = +0.79 (tfdef A +0.79) | empty 354.90 -> 355.69 | CG x 0.6768 -> 0.6786 (+1.8 mm) | short 0 | rounds 2 | 37 s | mirror: 16 keys, 180 pairs, DIFFER 0
+jodel_2026-09-20_corrected            14 members | kg fit 0.00 tail 0.15 wing 0.00 fus 0.00 = +0.15 (tfdef A +0.16) | empty 343.73 -> 343.89 | CG x 0.4083 -> 0.4093 (+1.0 mm) | short 0 | rounds 3 | 96 s | mirror: 14 keys, 228 pairs, DIFFER 0
+cessna172r_2026-11-08                 99 members | kg fit 3.88 tail 2.96 wing 0.00 fus 0.00 = +6.85 (tfdef A +6.85) | empty 716.84 -> 723.69 | CG x 1.0899 -> 1.1084 (+18.5 mm) | short 12 [HB-HB tail 1.30 elevUpD; VX-S6TL fittings 1.05 flownRud; VX-S6TR fittings 1.05 flownRud ...] | rounds 5 | 186 s | mirror: 99 keys, 224 pairs, DIFFER 0
+dc3_2026-10                          101 members | kg fit 27.73 tail 6.28 wing 12.70 fus 0.94 = +47.68 (tfdef A +47.68) | empty 7417.12 -> 7464.80 | CG x 4.8156 -> 4.8493 (+33.7 mm) | short 4 [VX-TPB fittings 1.58 flownRud; VX-TPB fittings 1.58 flownRud; VX-S9TL fittings 1.19 flownRud ...] | rounds 5 | 198 s | mirror: 101 keys, 283 pairs, DIFFER 0
+stearman_2026-10                      79 members | kg fit 2.38 tail 1.79 wing 0.00 fus 2.46 = +6.64 (tfdef A +6.63) | empty 881.99 -> 888.62 | CG x 0.8995 -> 0.9127 (+13.2 mm) | short 0 | rounds 4 | 137 s | mirror: 79 keys, 331 pairs, DIFFER 0
+camel_2026-10                         69 members | kg fit 17.16 tail 0.09 wing 2.35 fus 0.00 = +19.65 (tfdef A +19.64) | empty 557.17 -> 576.81 | CG x 0.3999 -> 0.4093 (+9.4 mm) | short 0 | rounds 2 | 99 s | mirror: 69 keys, 305 pairs, DIFFER 0
+tigermoth_2026-10                      9 members | kg fit 0.28 tail 0.04 wing 0.00 fus 0.00 = +0.32 (tfdef A +0.32) | empty 524.89 -> 525.21 | CG x 0.7838 -> 0.7839 (+0.1 mm) | short 0 | rounds 3 | 125 s | mirror: 9 keys, 318 pairs, DIFFER 0
+archaeopteryx_2026-11-10              75 members | kg fit 0.12 tail 0.08 wing 0.00 fus 1.55 = +1.76 (tfdef A +1.78) | empty 81.14 -> 82.91 | CG x 1.3181 -> 1.3191 (+1.0 mm) | short 8 [HB-HB tail 1.05 elevUpD; HB-HF tail 1.04 elevUpD; HR-HF tail 1.04 elevDownD ...] | rounds 5 | 356 s | mirror: 75 keys, 322 pairs, DIFFER 0
+pc6_drafting_2026-11-11              153 members | kg fit 9.36 tail 7.81 wing 0.52 fus 0.00 = +17.72 (tfdef A +17.72) | empty 1178.39 -> 1196.11 | CG x 1.1357 -> 1.1760 (+40.3 mm) | short 3 [VX-TPB fittings 1.27 rudRA; VX-TPB fittings 1.27 rudRA; HB-HB tail 1.21 elevUpD] | rounds 5 | 421 s | mirror: 153 keys, 232 pairs, DIFFER 0
+beaver_2026-12-04                    168 members | kg fit 5.88 tail 8.79 wing 0.00 fus 0.00 = +14.69 (tfdef A +14.69) | empty 1115.42 -> 1130.11 | CG x 1.2574 -> 1.3121 (+54.7 mm) | short 8 [VX-TPB fittings 2.95 flownRud; VX-TPB fittings 2.95 flownRud; VX-TPT fittings 1.87 flownRud ...] | rounds 5 | 196 s | mirror: 168 keys, 207 pairs, DIFFER 0
+chinook_modified_2026-12-04           41 members | kg fit 1.37 tail 0.28 wing 0.25 fus 1.77 = +3.67 (tfdef A +3.67) | empty 188.35 -> 192.02 | CG x 1.7773 -> 1.7875 (+10.2 mm) | short 14 [HR-S6TL fittings 1.43 elevDownDuR; HR-S6TR fittings 1.43 elevDownDuR; HR-S6BL fittings 1.30 elevDownDuR ...] | rounds 5 | 215 s | mirror: 41 keys, 187 pairs, DIFFER 0
+chinook_stol_2026-12-04               23 members | kg fit 1.05 tail 0.10 wing 0.00 fus 0.00 = +1.15 (tfdef A +1.15) | empty 220.88 -> 222.03 | CG x 1.6915 -> 1.7007 (+9.2 mm) | short 11 [HB-S6TL fittings 1.13 elevDownDuR; HB-S6TR fittings 1.13 elevDownDuR; HF-HB tail 1.07 elevDownD ...] | rounds 5 | 171 s | mirror: 23 keys, 187 pairs, DIFFER 0
+christen_eagle_2026-12-04             23 members | kg fit 0.94 tail 0.47 wing 0.00 fus 0.00 = +1.42 (tfdef A +1.42) | empty 552.10 -> 553.52 | CG x 0.0913 -> 0.0929 (+1.6 mm) | short 0 | rounds 4 | 160 s | mirror: 23 keys, 297 pairs, DIFFER 0
+garage_touring_prototype_2026-12-04   98 members | kg fit 10.52 tail 1.05 wing 0.17 fus 0.19 = +11.94 (tfdef A +12.12) | empty 517.18 -> 529.11 | CG x 0.6836 -> 0.7484 (+64.8 mm) | short 1 [WB-WB wing 1.02 bench] | rounds 5 | 318 s | mirror: 98 keys, 213 pairs, DIFFER 0
+lazair_2026-12-04                     10 members | kg fit 0.62 tail 0.00 wing 0.00 fus 0.18 = +0.80 (tfdef A +0.81) | empty 181.43 -> 182.24 | CG x 0.8198 -> 0.8229 (+3.1 mm) | short 2 [HTL-S6TL fittings 1.02 flownRud; HTR-S6TR fittings 1.02 flownRud] | rounds 5 | 329 s | mirror: 10 keys, 209 pairs, DIFFER 0
+minimax_2026-12-04                    12 members | kg fit 0.00 tail 0.00 wing 0.00 fus 0.00 = +0.00 (tfdef A +0.00) | empty 188.52 -> 188.52 | CG x 0.7193 -> 0.7193 (+0.0 mm) | short 0 | rounds 1 | 55 s | mirror: 12 keys, 164 pairs, DIFFER 0
+pa28_cherokee_2026-12-04              66 members | kg fit 0.45 tail 1.26 wing 1.95 fus 0.00 = +3.66 (tfdef A +3.65) | empty 611.56 -> 615.21 | CG x 0.4419 -> 0.4503 (+8.4 mm) | short 0 | rounds 4 | 170 s | mirror: 66 keys, 229 pairs, DIFFER 0
+pipistrel_starter_2026-12-04          23 members | kg fit 0.09 tail 0.07 wing 0.00 fus 0.00 = +0.17 (tfdef A +0.16) | empty 276.52 -> 276.69 | CG x 0.7408 -> 0.7418 (+1.0 mm) | short 1 [HB-HF tail 1.02 elevDownD] | rounds 5 | 142 s | mirror: 23 keys, 226 pairs, DIFFER 0
+risen_2026-12-04                      15 members | kg fit 0.01 tail 0.00 wing 0.27 fus 0.00 = +0.28 (tfdef A +0.22) | empty 287.33 -> 287.61 | CG x 0.8349 -> 0.8350 (+0.1 mm) | short 2 [WF-WF wing 1.03 flownElev; WB-WF wing 1.02 flownElev] | rounds 5 | 187 s | mirror: 15 keys, 162 pairs, DIFFER 0
+spitfire_wip_2026-12-04              161 members | kg fit 3.07 tail 7.51 wing 20.79 fus 1.25 = +32.70 (tfdef A +32.58) | empty 1825.30 -> 1858.01 | CG x -0.5494 -> -0.5253 (+24.1 mm) | short 3 [HB-HB tail 1.24 elevUpD; HB-HF tail 1.02 elevUpD; HB-HF tail 1.02 elevUpD] | rounds 5 | 292 s | mirror: 161 keys, 222 pairs, DIFFER 0
+
+Compared with the probe (deform-tfdef A on 04a9abd01e), kg is equal to within 0.02 kg except touring +11.94 vs +12.12, risen +0.28 vs +0.22, spitfire +32.70 vs +32.58 (cut pass carries sym 1).
+The largest CG shifts: touring +64.8 mm, beaver +54.7, pc6 +40.3, dc3 +33.7, spitfire +24.1, c172r +18.5 (all aft; the tail fittings).
+Mirror: each map key vs its mirror pair (C.genCertMirrorAll on the unsized build of the game's spec): 0 pairs differ on every card. The members without a mirror pair are centreline ones
+(HB-HB, HF-HF, HR-HR, WF-WF, ...: out/mirror.txt).
+Files: out/cuts/sizing_<card>.json (+ .report.json), out/logs/cut_<card>.log, out/into.txt (the real --into, refused), out/into_probe.txt, out/probe_into.diff, out/check.txt,
+out/sizecore.txt, out/mirror.txt, out/cards/, out/cards_REFORMATTED/, perCard.txt, runcut.sh, mirror.js, meta.txt.

@@ -1,0 +1,59 @@
+round 0/5 under 145 64 s
+round 1/5 under 47 136 s
+round 2/5 under 37 206 s
+round 3/5 under 20 271 s
+round 4/5 under 13 334 s
+round 5/5 under 3 419 s
+{
+ "card": "builds/candidates/pc6_drafting_2026-11-11.json",
+ "of": "be96a1",
+ "rating": "normal",
+ "members": 153,
+ "short": 3,
+ "under": [
+  [
+   "VX-TPB",
+   "fittings",
+   1.27,
+   "rudRA"
+  ],
+  [
+   "VX-TPB",
+   "fittings",
+   1.27,
+   "rudRA"
+  ],
+  [
+   "HB-HB",
+   "tail",
+   1.21,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 9.36,
+  "tail": 7.81,
+  "wing": 0.52,
+  "fuselage": 0,
+  "total": 17.72
+ },
+ "empty": [
+  1178.39,
+  1196.11
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 1691.99,
+   "x": 1.1357,
+   "z": 0.9236
+  },
+  "after": {
+   "m": 1709.71,
+   "x": 1.176,
+   "z": 0.9243
+  }
+ },
+ "s": 420.654
+}
+exit 0 wall 435 s

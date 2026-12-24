@@ -1,0 +1,47 @@
+round 0/5 under 81 34 s
+round 1/5 under 68 89 s
+round 2/5 under 5 133 s
+round 3/5 under 2 196 s
+round 4/5 under 53 257 s
+round 5/5 under 1 317 s
+{
+ "card": "builds/player/garage_touring_prototype_2026-12-04.json",
+ "of": "22264100",
+ "rating": "normal",
+ "members": 98,
+ "short": 1,
+ "under": [
+  [
+   "WB-WB",
+   "wing",
+   1.02,
+   "bench"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 10.52,
+  "tail": 1.05,
+  "wing": 0.17,
+  "fuselage": 0.19,
+  "total": 11.94
+ },
+ "empty": [
+  517.18,
+  529.11
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 652.3,
+   "x": 0.6836,
+   "z": 0.3918
+  },
+  "after": {
+   "m": 664.23,
+   "x": 0.7484,
+   "z": 0.406
+  }
+ },
+ "s": 317.576
+}
+exit 0 wall 329 s

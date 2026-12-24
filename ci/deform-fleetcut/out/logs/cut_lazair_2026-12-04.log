@@ -1,0 +1,53 @@
+round 0/5 under 6 52 s
+round 1/5 under 6 108 s
+round 2/5 under 4 160 s
+round 3/5 under 6 213 s
+round 4/5 under 6 256 s
+round 5/5 under 2 328 s
+{
+ "card": "builds/player/lazair_2026-12-04.json",
+ "of": "94ced01e",
+ "rating": "light",
+ "members": 10,
+ "short": 2,
+ "under": [
+  [
+   "HTL-S6TL",
+   "fittings",
+   1.02,
+   "flownRud"
+  ],
+  [
+   "HTR-S6TR",
+   "fittings",
+   1.02,
+   "flownRud"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.62,
+  "tail": 0,
+  "wing": 0,
+  "fuselage": 0.18,
+  "total": 0.8
+ },
+ "empty": [
+  181.43,
+  182.24
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 275.83,
+   "x": 0.8198,
+   "z": 0.6772
+  },
+  "after": {
+   "m": 276.64,
+   "x": 0.8229,
+   "z": 0.6761
+  }
+ },
+ "s": 328.734
+}
+exit 0 wall 336 s
