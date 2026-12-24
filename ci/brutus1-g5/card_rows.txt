@@ -43,3 +43,12 @@ L05 CREWSEATS              PASS
 L05 STARTER                PASS
 L05 HOUSE                  PASS
 L05 SHOULDER               PASS
+L06 REF                    PASS
+L06 PARKING                PASS
+L06 BC7                    PASS
+L06 FLOWNBAKE              PASS
+L06 PAVEMENT               PASS
+L06 WS156                  PASS
+L06 CANDIDATES             PASS
+L06 NODUMMY                FAIL
+L06 PANEL                  PASS
