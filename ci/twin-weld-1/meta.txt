@@ -1,3 +1,4 @@
 HEAD d8e872ec88ed003bc03075ee02524c49d412da61 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed)
 v1: exit 0 16:00:30
 v2: exit 0 16:03:35
+v2-WIN: exit 0 16:06:38
