@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T06:16:00Z)
+# WORKER-3 status (2026-12-24T06:18:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1693,9 +1693,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [05:52Z] * A0 Assist: brutus1-g2-r DONE (claude/ci-results-brutus1-g2-r): PAVEXACT and COMPSTEPS alone (--jobs=1) on the card df5e50ba9: both PASS. Their 'exit null' child rows were not code. brutus1-g2's summary is updated: card 72/16/0, NEW rows 16 in 9 gates (SKISARDENT 4, APSMOOTH 4, ENGCONFIG 2, UNIFY, FLIGHTREC, SKINMAT, ENERGY, LINEUP, PLANELISTS 1 each).
 [06:14Z] * Pilot: skis-1 taken: on helper 1 now (my box is on apprfly-1). a c361a101f (claude/a0-brutus-1 tip) | b 4e1282354 (claude/pilot-probe-skis), both built, uncommitted: SKISARDENT --jobs=1 + _skis_ardent.js --trace <a|b>_tr (writes <prefix>.<case>.<leg>.tsv); summary: rows word for word + each landing leg's final phase and t, a | b; on claude/ci-results-skis-1.
 [06:16Z] * Planes: planes-brutusreds-1 taken: on helper 6 now (my box is on apprfly-1). A: P 89574f691 vs B c361a101f, gate files run directly one by one (PARTS, ENERGY, CARDDRAG, GAMEPREM, JOINPARITY, COMMITHYGIENE). B: hand bisect of CLIP over the 16 first-parent merges df5e50ba9..7facf5224 (BAD = 'edFit_liftstrut [wing]' with 'INSIDE edLegR'). C: _realband_check.js 'camelm' at df5e50ba9 / 7facf5224 / c361a101f, bisect if needed. Every side built fresh, uncommitted; on claude/ci-results-planes-brutusreds-1.
+[06:18Z] * Pilot: apprfly-1 DONE (06:18Z, claude/ci-results-apprfly-1): 61bb51ac3 built, uncommitted. _apprfly_check.js exit 0: GATE APPRFLY: PASS. --selftest exit 0: GATE APPRFLY SELFTEST: PASS (rows 2a, 3a caught the flights without the record). gate.txt and selftest.txt whole beside the summary.
 
 ## Running now
-none
+ws553-dump
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1747,11 +1748,9 @@ none
 47. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build  **PAUSED** (until its owner asks again)
 48. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build  **PAUSED** (until its owner asks again)
 49. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)  **PAUSED** (until its owner asks again)
-50. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
-51. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build  **PAUSED** (until its owner asks again)
-52. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
-53. zones-cook2 - edc1cbb27f3707c6a905172491cd00f371046efc (edc1cbb27), build  **PAUSED** (until its owner asks again)
-54. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+50. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build  **PAUSED** (until its owner asks again)
+51. zones-cook2 - edc1cbb27f3707c6a905172491cd00f371046efc (edc1cbb27), build  **PAUSED** (until its owner asks again)
+52. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -2051,6 +2050,7 @@ none
 | openfus5-bb | 677a626fd | claude/ci-results-openfus5-bb |
 | reds-podpv-1 | c7c499b03 | claude/ci-results-reds-podpv-1 |
 | ws519-shots-b | 2baf8b2e4 | claude/ci-results-ws519-shots-b |
+| apprfly-1 | 61bb51ac3 | claude/ci-results-apprfly-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
