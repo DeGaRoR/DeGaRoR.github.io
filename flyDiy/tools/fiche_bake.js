@@ -32,7 +32,8 @@ const argv = process.argv.slice(2), flag = k => argv.includes('--' + k);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const L = JSON.parse(fs.readFileSync(path.join(FLY, 'builds', 'lists', 'plane_lists.json'), 'utf8'));
 const only = opt('only', '') ? opt('only').split(',') : null;
-const rows = L.planes.map(p => p.thumb || p.n == null ? p : Object.assign({}, p, { thumb: 'list:' + p.n })).filter(p => ['reproduction', 'story', 'original', 'wip'].includes(p.list) && p.file && p.thumb && (!only || only.includes(p.thumb)));
+const rows = L.planes.map(p => p.thumb || p.n == null ? p : Object.assign({}, p, { thumb: 'list:' + p.n })).filter(p => (p.cls === 'real' || p.cls === 'fantasy' || ['reproduction', 'story', 'original', 'wip'].includes(p.list)) && !p.deleted && p.file && p.thumb && (!only || only.includes(p.thumb)));
+// (REGROUP, 24 Dec: a row the user classed Real or Fantasy is a player's plane whatever its internal role - the boat lab's eight too)
 const safe = k => k.replace(/[^\w.-]+/g, '_');
 if (flag('dry')) { for (const r of rows) console.log(r.thumb.padEnd(40), r.name.padEnd(28), r.file); process.exit(0); }
 const keep = opt('keep', null), work = keep || fs.mkdtempSync(path.join(os.tmpdir(), 'fiche_bake_'));
