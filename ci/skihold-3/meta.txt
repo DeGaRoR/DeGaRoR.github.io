@@ -9,3 +9,6 @@ H5: 9f97e5edc757102670e82dd57bb45d232892e9d4 (master + SKI-HOLD 1-5) on the box,
 B5: a72f7159382fa10d0b0078fd1d2f589b3d7b155f (3456d75df + SKI-HOLD 1-5) on helper 1, both stages, vs B
 H6: 11e9e77f95662fc3e4bdc4fbf2538575cfcd1b22 (9bc7a13a5 + SKI-HOLD 1-6) box, stage 1 only, vs M (Pilot amendment 4)
 B6: 025482e3765113bb2df8a0f20bc1d3edbccd69aa (88761dc5a + SKI-HOLD 1-6) helper 1, both stages, vs B 3456d75df; 3456d75df..88761dc5a touches 0 files in flyDiy/src/core (git diff --name-only)
+H7: d40d4335b45b366c7c105f261c8d72788ee14aa6 (9bc7a13a5 + SKI-HOLD 1-7) helper 1, stage 1 only, vs M (Pilot amendment 5; box busy with regroup-1)
+B7: 66d282797c3dfad187fb569c6c0615b6c05fab7e (88761dc5a + SKI-HOLD 1-7) helper 1, both stages, vs B
+B6 stage 2: amendment 5 reached helper 1 only after it had finished (8c42560); kept as SUPERSEDED

@@ -1,3 +1,25 @@
+STAGE 1 DONE (H7/B7). B7's stage 2 is running on helper 1, alone; H7 has no stage 2 (as asked). Older rounds below, SUPERSEDED.
+H7 = d40d4335b (stage 1 on helper 1, NOT the box: M ran on the box, so this is a machine difference too; H7 ran side by side with B7's stage 1, as B/B2 did).
+B7 = 66d282797 (helper 1).
+
+H7 vs M (cmp1_H7M.txt): SKISARDENT M FAIL (1) | H7 FAIL (1). Same row in kind, the packed landing's overrun into the bank, no break; yields differ (M 4511, H7 4150):
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4150 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  ok: POWDER landing (27 m in, run 89 m, 35 m left), rut 19.3 cm, POWDER take-off (off in 63 m), PACKED take-off (off in 50 m, 126 m left).
+B7 vs B (cmp1_B7B.txt): SKISARDENT B FAIL (2) | B7 FAIL (1). B's 'FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage' is GONE. The packed LANDING row stays the same in kind (yields B 5509, B7 6073):
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6073 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+
+Direct runs:
+H7 | skis_packed | packed | 1460 | take-off | off | 50 | 55 | 216 | 126 | 0.7 / 0.7 | 0.98 | 0 y / 0 b |
+H7 | skis_powder | powder | 1460 | take-off | off | 63 | 48 | 256 | 118 | 18.9 / 18.9 | 0.98 | 0 y / 0 b |
+B7 | skis_packed | packed | 1472 | take-off | off | 52 | 55 | 219 | 127 | 1 / 1 | 0.98 | 0 y / 0 b |
+B7 | skis_powder | powder | 1472 | take-off | off | 62 | 45 | 267 | 119 | 19.2 / 19.2 | 0.98 | 0 y / 0 b |
+Packed trace phase changes:
+H7: 0.0 TAXI; 32.1 HOLD; 34.1 LINEUP; 41.3 STOP; 41.6 HOLD; 43.7 TAXI; 70.7 LINEUP; 83.7 HOLD; 100.5 ROLL; 106.5 LIFTOFF. Last row: 109.8 LIFTOFF Vg 38.26 s -89.2 off -0.4 ground 1022.53 thr 1.00 brake 0.00 skiSel 1 ski 1.00 yields 0.
+B7: 0.0 TAXI; 31.0 HOLD; 33.1 LINEUP; 71.3 STOP; 72.6 HOLD; 74.6 TAXI; 96.1 LINEUP; 111.5 HOLD; 113.5 LINEUP; 113.9 HOLD; 115.9 LINEUP; 116.3 HOLD; 133.1 ROLL; 139.1 LIFTOFF. Last row: 142.4 LIFTOFF Vg 38.38 s -89.6 off -1.0 ground 1022.47 thr 1.00 brake 0.00 skiSel 1 ski 1.00 skiLoad 0/0/0 yields 0.
+
+B6 (SUPERSEDED by amendment 5): its stage 2 finished before the stop arrived (claude/ci-results-skihold-3b 8c42560); every verdict = B shard for shard.
+
+==========
 STAGE 1 DONE (H6/B6). B6's stage 2 is running on helper 1; H6 has no stage 2 (as asked). Older rounds below, SUPERSEDED.
 H6 11e9e77f9 (box; 9bc7a13a5 + SKI-HOLD 1-6) vs skihold-2 M 9bc7a13a5; B6 025482e37 (helper 1, claude/ci-results-skihold-3b 03bb4d2; 88761dc5a + SKI-HOLD 1-6) vs B 3456d75df. The base move 3456d75df..88761dc5a touches NOTHING in flyDiy/src/core (git diff --name-only: 0 files).
 
