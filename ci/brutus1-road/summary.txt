@@ -1,1 +1,1 @@
-CLAIMED by helper 19 2026-12-24T07:01:35Z
+RUNNING brutus1-road (helper 19): card 088e2a387 done (PASS 4 / FAIL 2 / NO VERDICT 0 of 6: FRAMECOST FAIL (23), ROUNDTRIP FAIL (4)); master 9bc7a13a5 running
