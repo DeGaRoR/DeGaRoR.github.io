@@ -103,7 +103,7 @@ ARCHETYPES FAIL  | GATE ARCHETYPES: PASS ; GATE ARCHETYPES: PASS ; GATE ARCHETYP
     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 WS087 PASS  | GATE WS087: PASS
-RECDIVERGE pending (line 13)
+RECDIVERGE PASS  | GATE RECDIVERGE: PASS
 SKISEL pending (line 14)
 DERIVED (7 aeroplanes) pending
 CARDFUZZ pending (line 17)
@@ -120,4 +120,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   TUTORFLY SKIPPED-BROWSER
   PILOTPAGE SKIPPED-BROWSER
 
-counts so far: PASS 66 / FAIL 8 / NO VERDICT 0 / SKIPPED 7
+counts so far: PASS 67 / FAIL 8 / NO VERDICT 0 / SKIPPED 7
