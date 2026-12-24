@@ -1,6 +1,6 @@
 DONE wxwarm-7: ROUNDTRIP PASS, HONESTY PASS, MICRO PASS, FRAMECOST FAIL (11).
 ref 141217e498ffa004523af0ace0fe858fc43f1529 (claude/wx-warm-7), HEAD checked, built uncommitted; build exit 0; run_gates exit 1.
-LOAD NOTE: run on the box beside skihold-2's H stage 2 (run_gates --jobs=2), 4 cores. FRAMECOST's red rows are draw/byte counters, not times; a FRAMECOST re-run alone follows when the box frees and will be appended.
+LOAD NOTE: run on the box beside skihold-2's H stage 2 (run_gates --jobs=2), 4 cores. FRAMECOST's red rows are draw/byte counters, not times; a FRAMECOST re-run followed (see FRAMECOST RE-RUN below).
 
 == GATE lines
   GATE FRAMECOST: FAIL (11)
@@ -508,3 +508,15 @@ GATE FRAMECOST
   HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
 GATE FRAMECOST: FAIL (11)
 (exit code 1)
+
+== FRAMECOST RE-RUN (14:42-14:48Z, --jobs=1, beside only skihold-3's H3 SKISARDENT; log framecost_rerun.log): GATE FRAMECOST: FAIL (7)
+  cessna: the SAME 5 rows, number for number (compile/frustumTests 11006 -> 11231; landing/bytes.bufferData 0 -> 196608; landing/bytes.uniforms 2093728 -> 2183736; landing/draws.total 14178 -> 14830; landing/frustumTests 16089 -> 16729). So the cessna counters are not load: they reproduce.
+  cub: NO VERDICT in the re-run: its page node was OOM-killed by the memory cgroup (dmesg 'Killed process 8185 (node) ... anon-rss:4963796kB' at ~14:45:46Z, beside SKISARDENT's four parallel legs): 'FAIL cub: the page booted, rolled out and rendered its views  (exit null: )'. The SELF-TEST row 'FAIL SELF-TEST: the injections ran' follows from that. The first run's 6 cub rows stand as the only cub reading.
+  Word for word:
+  FAIL SELF-TEST: the injections ran
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+  FAIL cub: the page booted, rolled out and rendered its views  (exit null: )
