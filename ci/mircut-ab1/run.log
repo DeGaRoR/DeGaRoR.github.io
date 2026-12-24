@@ -1,3 +1,5 @@
 build exit 0
 cessna exit 0
 cessna wall 307 s
+cub exit 0
+cub wall 244 s
