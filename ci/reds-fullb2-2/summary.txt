@@ -64,7 +64,14 @@ line 05 (rc 0): MUDLADDER CONTRACTS PHONEBENCH BUGBATCH MUDDEPOSIT POSEBACK CABI
   SKIS               PASS: GATE SKIS: PASS
   ENGTORQUE          PASS: GATE ENGTORQUE: PASS
   HANDLE             PASS: GATE HANDLE: PASS
-line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
+line 06 (rc 0): UISMOKE-PHONEFLY UISMOKE WATERTANK DMGFALL WINCH MUDFLY AFB0220
+  UISMOKE-PHONEFLY   PASS: GATE UISMOKE-PHONEFLY: PASS
+  UISMOKE            PASS: GATE UISMOKE: PASS
+  WATERTANK          PASS: GATE WATERTANK: PASS
+  DMGFALL            PASS: GATE DMGFALL: PASS
+  WINCH              PASS: GATE WINCH: PASS
+  MUDFLY             PASS: GATE MUDFLY: PASS
+  AFB0220            PASS: GATE AFB0220: PASS
 line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,PRECISE,DMGHEAL,SIMDIVERGE,JOINPARITY,GARAGEBUGS-PAGE
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
 line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
@@ -83,4 +90,4 @@ line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 56 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 63 / FAIL 0 / NO VERDICT 0
