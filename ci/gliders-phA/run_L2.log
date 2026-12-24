@@ -1,0 +1,234 @@
+===== gliders-phA 2026-12-24T21:49:25Z: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=GLIDE,WINCH,SAILPLANE,ENGINELESS,WATERTANK,SOAR
+[run_gates] 0/9 jobs done · running SOAR 30 s, GLIDE/3 30 s
+[run_gates] 0/9 jobs done · running SOAR 60 s, GLIDE/3 60 s
+[run_gates] 0/9 jobs done · running SOAR 90 s, GLIDE/3 90 s
+[run_gates] 0/9 jobs done · running SOAR 120 s, GLIDE/3 120 s
+[run_gates] 0/9 jobs done · running SOAR 150 s, GLIDE/3 150 s
+[run_gates] 0/9 jobs done · running SOAR 180 s, GLIDE/3 180 s
+[run_gates] 0/9 jobs done · running SOAR 210 s, GLIDE/3 210 s
+[run_gates] 0/9 jobs done · running SOAR 240 s, GLIDE/3 240 s
+[run_gates] 0/9 jobs done · running SOAR 270 s, GLIDE/3 270 s
+[run_gates] 2/9 jobs done · running SOAR 300 s, SAILPLANE 5 s
+[run_gates] 3/9 jobs done · running SOAR 330 s, WINCH 3 s
+[run_gates] 3/9 jobs done · running SOAR 360 s, WINCH 33 s
+[run_gates] 3/9 jobs done · running SOAR 390 s, WINCH 64 s
+[run_gates] 3/9 jobs done · running SOAR 420 s, WINCH 94 s
+[run_gates] 3/9 jobs done · running SOAR 450 s, WINCH 124 s
+[run_gates] 3/9 jobs done · running SOAR 480 s, WINCH 154 s
+[run_gates] 4/9 jobs done · running WINCH 184 s, GLIDE/1 5 s
+[run_gates] 4/9 jobs done · running WINCH 214 s, GLIDE/1 35 s
+[run_gates] 5/9 jobs done · running GLIDE/1 65 s, GLIDE/2 2 s
+[run_gates] 5/9 jobs done · running GLIDE/1 95 s, GLIDE/2 32 s
+[run_gates] 5/9 jobs done · running GLIDE/1 125 s, GLIDE/2 62 s
+[run_gates] 5/9 jobs done · running GLIDE/1 155 s, GLIDE/2 92 s
+[run_gates] 5/9 jobs done · running GLIDE/1 185 s, GLIDE/2 122 s
+[run_gates] 5/9 jobs done · running GLIDE/1 215 s, GLIDE/2 152 s
+[run_gates] 7/9 jobs done · running GLIDE/0 26 s, WATERTANK 24 s
+[run_gates] 8/9 jobs done · running GLIDE/0 56 s
+[run_gates] 8/9 jobs done · running GLIDE/0 86 s
+[run_gates] 8/9 jobs done · running GLIDE/0 116 s
+=== GLIDE ===
+--- shard 0/4 (128.1 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.5: burn 264 m, downwind 197 m, base 123 m, final 90 m; landed on the runway 864 m in (350 past the aim), 1.5 m off the centreline, sink 0.52 m/s, 1071 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 87 m; landed on the runway 83 m in (64 past the aim), 6.5 m off the centreline, sink 2.69 m/s, 85 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (219.4 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 16.7: burn 357 m, downwind 116 m, base 72 m, final 56 m; landed on the runway 963 m in (449 past the aim), 0.0 m off the centreline, sink 0.39 m/s, 1277 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 196 m, final 149 m; landed on the runway 108 m in (89 past the aim), 9.2 m off the centreline, sink 1.59 m/s, 55 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (158.1 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.1: direct 645 m, downwind 125 m, base 58 m, final 31 m; landed on the runway 573 m in (60 past the aim), 12.7 m off the centreline, sink 0.32 m/s, 1394 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1478 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 539 m, downwind 301 m, base 150 m, final 96 m; landed on the runway 116 m in (97 past the aim), 6.8 m off the centreline, sink 1.56 m/s, 67 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (271.7 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.7: downwind 203 m, base 115 m, final 82 m; landed on the runway 722 m in (350 past the aim), 0.7 m off the centreline, sink 0.52 m/s, 640 m left (completed)
+ok   ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 9.8: burn 342 m, downwind 148 m, base 98 m, final 80 m; landed on the runway 538 m in (24 past the aim), 5.0 m off the centreline, sink 0.74 m/s, 1510 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+GATE GLIDE: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== ENGINELESS ===
+A. THE ROW
+  ok   A engOn 0 writes one entry flagged none ({"type":"e811_velis","none":true}) and no vessel (0)
+  ok   A with the engine on: no flag, its vessel kept (1)
+  ok   A latent: of the 34 cards only the LS4-alike flies it (none other)
+B. THE BILL
+  ok   B the engine's row 2.6 kg (with the Pipistrel E-811 (certified): 64.6)
+  ok   B no vessel (0.0 kg), no fuel (0.0), a propeller of nothing (0 kg, 0 cr)
+  ok   B the empty mass 127.0 kg against 204.2 with the engine (the motor alone 53)
+  ok   B the bill 22082 cr against 60063 (the motor 31500)
+C. THE AIR
+  ok   C the propeller's thrust at 0 / 15 / 30 / 50 m/s: 0.00 / 0.00 / 0.00 / 0.00 N
+  ok   C the body's drag rows: cooling 0, heads 0, stacks 0 (with the engine: stacks 0.00)
+  ok   C2 standing on the ground for 2 s: no propeller strike (false), no engine seized (false), not damaged (false)
+  ok   C2 an engine that is not there is off and cannot be started (false); with the engine it runs (true)
+D. IT FLIES
+  ok   D dropped at 300 m at 1.5 Vs (19.7 m/s), hands off, 10 s: finite true, the CG at 286.0 m
+E. THE PAGE TAKES IT FOR A GLIDER (WS-057)
+  ok   E the core's genUnpowered read from 60_gen_spec.js: the sailplane true, the motorglider false
+  ok   E the trap: the sailplane's build (engOn 0, the LS4's row) counts 1 engine (the entry kept, flagged none)
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.32 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3932:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1507:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3932:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1507:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== SAILPLANE ===
+A. THE CATEGORY
+  ok   A the row writes the key: normal undefined, strong "sailplane", very light "light"
+  ok   A very light builds lighter than normal
+  ok   A heavier as a sailplane: the wing 40.6 -> 47.3 kg, the fuselage 27.3 -> 30.5, the gear 16.7 -> 16.8 (Nz not on the gear)
+  ok   A the four constructions: normal 3.8, very light 3.0, strong (sailplanes) 5.3, aerobatic 6.0 - the row's order
+  ok   A an unknown category: no key
+  ok   A the certificate flies the category: genCertify's limit genCertLim, the record's ultimate genCertUlt
+B. THE AIRBRAKES
+  ok   B the clamp: {"z0":0.88,"z1":0.92,"h":0.35} (a span of at least 4 %, the plate's height capped)
+  ok   B the strips: 4 carry the brake (0.38 0.77 0.38 0.77), no other strip a key
+  ok   B the boxes 3.4 kg, their own line
+  ok   B the handle only on a build with brakes
+  ok   B full out at 28 m/s: the drag 199.4 -> 588.3 N, the L/D 24.5 -> 8.2
+  ok   B the plates drawn, each sliding up (0.16, 0.16 m)
+  ok   B the blue handle in the cockpit, on the airbrake
+  ok   B the input: 8 out, 7 in (the brackets are the radio's), written only where the handle is
+C. THE LS4-ALIKE
+  ok   C the card: engineless, NACA 2415, sailplane, the tow release cg, airbrakes
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3932:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1507:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3932:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1507:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== WINCH ===
+ok   LAUNCH    the motorglider (motor off, 278 kg; the hook 2 nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13's end: lift-off 3.9 s, 24.3 m/s, 30 m; the climb at 24.0-25.1 m/s (the driver holds 24.7, Vs 15.4); released at 245 m, 41 s, 24.0 m/s, 89 m short of the winch (the top of the launch (the back-release: the line 70° up)); the line 3.14 kN at most (weak link 4.4 kN); the drum 28.7 m/s at most
+ok   RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 51 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 0.9 as the runner lets go at 6 m/s (without: 1.2), 2.2 at most (without: 2.4); lift-off 6.9 s, 33.5 m/s (without: 6.2 s)
+ok   GLIDE     released, 15 s gliding: 23.2-24.7 m/s, bank 0.5 deg at most, 219 m at the end; the drum braked to 0.00 m/s
+ok   RELEASE   the key at 100 m: off at 100.1 m (released by the pilot); the drum 0.00 m/s 6 s on
+ok   WEAK      a 1.5 kN weak link: the weak link broke (1.5 kN) at 1.5 s, 1.1 m up
+ok   CUT       a back-release that does not let go: the winch driver cut the cable (the guillotine: the line 80° up and still on) at 243 m, 43 m short of the winch
+ok   SHORT     600 m of cable: released at 125 m (the top of the launch (the back-release: the line 70° up)), below the 1000 m launch's 245 m
+ok   AUTOPILOT the launch by the autopilot: released at 245 m, the pilot from 43 s: CLIMB -> GLIDE; 40 s on 174 m up at 23.8 m/s
+ok   CIRCUIT   released at 245 m; left-hand at Jolene AFB 13/31: burn 217 m, downwind 175 m, base 111 m, final 78 m; landed on the runway, 0.6 m off the centreline, sink 0.47 m/s, 1035 m left (completed)
+ok   PERF      the glider's frame 3.260 ms without the line, 3.902 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+ok   DRAWS     the permanent winch: 239 meshes (0 with an onBeforeRender) merged into 13 (0), 13 materials of 13, 63672 triangles of 63672; the world box moved 0.000 mm, the fairlead 0.0000 mm; aLoc + aBox carried; the LOD at 0 / 300 / 900 m (far: steel, deck, trim, rubber, body, shadows near only); shown: 50 m 13/-/-, 320 m -/5/-, 920 m -/-/0, 2000 m -/-/0; a second apply a no-op; per draw nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)
+ok   MODULE    winch_mode.js in node: 1000 m of cable to a winch set up at Jolene AFB 13/31's far end; the winch in the scene (239 parts merged into 18 meshes, the club's weathering on 18 of them, the fairlead 999 m from the start), the cable drawn; the launch by the hands: the top of the launch (the back-release: the line 70° up) at 245 m; the plate: "on the winch cable, 1000 m - the winch takes up the slack as you fly (the autopilot flies the launch)" / "on the winch: 2.1 kN, the cable 7° up, reeling 71 km/h (the driver holds 89 km/h) - R to release" / "off the cable: the top of the launch (the back-release: the line 70° up)"; towStop cleared it; a PERMANENT winch 900 m ahead: the cable to it (901 m, 0 built), still standing after the launch
+ok   PLACED    the record's permanent winch (1, the user's: one, at the far end from the usual take-off): xw_winch at (-1164.88, -496.19) yaw -2.2864: station 40 m of 2325 (40 m from the far end), 25.5 m off the centreline, the fairlead 1729 m from the usual line-up (station 1771), facing it 1.000
+ok   PLACED    winchStart from the usual line-up takes xw_winch (1729 m of cable, 0 built); from the other end (the winch behind it) one is set up (1000 m, 1 built) and towStop takes it away (0 left); xw_winch stays
+ok   LONG      the permanent winch's whole cable (1729 m, its length from the usual line-up): lift-off 4.1 s, the climb at 24.0-24.9 m/s, the top of the launch (the back-release: the line 70° up) at 454 m, 69 s; the line 3.14 kN at most (weak link 4.4), the drum 28.0 m/s at most; the pilot CLIMB -> GLIDE
+ok   PLACED    it collides: 84580 triangles in 9 x 18 columns of 0.5 m; a point inside it pushed out yes, 2 m clear of its side clear; its nearest column 24.00 m off the centreline (the paved edge 22.5)
+ok   PLACED    13 materials on a winch, every one a MeshStandardMaterial made by MATLIB (0 with maps in node - the house library's scans are the page's Images, HOUSE_TEX_SETS)
+ok   PLACED    the censuses' box for gen:winch [-1.46, 0, -2.98, 1.19, 4.26, 4.25] holds the built winch [-1.45, -0.00, -2.97 .. 1.18, 4.25, 4.25]
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== SOAR ===
+the motorglider: mass 273 kg, Vs 15.1, Vbg 20.2 m/s, L/D 17.2, sinkBg 1.18 m/s, sinkMin 1.03
+S1. still air
+  ok   the sim stays finite
+  ok   flown sink 1.36 m/s at 20.6 m/s vs the sheet's 1.18 (within 25 %)
+S2. the ridge
+  the face at (8700, -5900) slope 0.247, ground 91 m, the crest 400 m east at 290 m
+  the band at 80 m over the face: (8700, -6050) ground 86 m, 3.98 m/s in the 8 m/s ridge day; the beat flies it at 206 m (2.93 m/s there against 1.18 of sink)
+  ok   both runs stay finite
+  ok   on the ridge the energy height goes 233 -> 259 m over 230 s (26 m, mean vs 0.06, mean updraft 1.51)
+  ok   with the terrain term off it goes 188 -> 66 m (-122 m, mean vs -0.47) and is down at 64 m, the surface under it 119 m (water), on the face's own 86
+  ok   and it is still flying the face (231 m, the ground under it 86)
+S3. the thermal
+  the column at (-5868, -5942) tops at 2071 m, peaks 4.75 m/s; 5.72 m/s where the glider is put in, against 1.03 of sink at Vms
+  circling at 41° and 15.4 m/s: a 27 m radius inside a 128 m core
+  ok   both runs stay finite
+  ok   it stays on the column: never more than 151 m off its axis (the core is 128)
+  ok   in the thermal it climbs 0.53 m/s (the air under it averaging 2.81)
+  ok   with the thermals off the same circle sinks -2.36 m/s - a banked turn's own polar
+  ok   the column is worth 2.89 m/s of climb
+  ok   and it GAINS 66 m in 200 s (899 -> 965) where the same circle without the columns loses 476
+  ok   the netto vario reads the AIR to -0.58 m/s of the field itself on the mean of 169 samples (the instantaneous spread 2.07: a turn's load factor is not on a wings-level polar)
+GATE SOAR: PASS
+
+──────── summary ────────
+GLIDE     PASS   271.7 s  [4 shards]
+ENGINELESS PASS    23.7 s
+WATERTANK PASS    37.5 s
+SAILPLANE PASS    31.4 s
+WINCH     PASS   241.9 s
+SOAR      PASS   505.5 s
+total           1111.7 s
+wall             853.0 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T22:03:38Z
