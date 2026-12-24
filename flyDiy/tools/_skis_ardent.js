@@ -60,6 +60,27 @@ const along = (x, z) => (x - STRIP.x) * Math.cos(STRIP.hdg) + (z - STRIP.z) * Ma
 const across = (x, z) => -(x - STRIP.x) * Math.sin(STRIP.hdg) + (z - STRIP.z) * Math.cos(STRIP.hdg);
 const endG = s => W.terrainH(STRIP.x + Math.cos(STRIP.hdg) * s, STRIP.z + Math.sin(STRIP.hdg) * s);
 
+// THE FUEL A PILOT TAKES FOR THE TRIP (A0 24 Dec, brutus-1 SKISARDENT): since genfuel-4 the card's own 492 L tanks reach the
+// game full (master shaped them to 144 L), and a Porter filled to the brim for a 9 km hop to a 210 m altiport is not how
+// it is flown. Each leg carries a PLANNED load, stated in the gate's line: the block time (5 min of taxi and run-up + the
+// trip at the cruise speed, the distance x 1.6 for the climb, the wind and the circuit - the pilot's own routeBudget
+// factor) and the day-VFR reserve of 30 min, all at 75 % of the engines' full-throttle burn (genEngineThermo), never
+// more than the tanks hold. --fuel card flies the card's litres as written (the before). No bound of the gate moves
+const FUEL_CARD = opt('fuel', 'plan') === 'card';
+function fuelPlan(def, from, to) {
+  const S = def.spec;
+  if (FUEL_CARD || !S || !S.fuel || !(S.fuel.litres > 0) || (S.energy && S.energy.kind === 'battery')) return null;
+  const engs = Array.isArray(S.engines) && S.engines.length ? S.engines : S.engine ? [S.engine] : [];
+  const burnKgH = engs.reduce((a, e) => a + (C.genEngineThermo(e).burnKgH || 0), 0);
+  const sh = typeof C.machineSheet === 'function' ? C.machineSheet(def) : null;
+  const V = (sh && sh.Vcruise) || null;
+  if (!(burnKgH > 0) || !(V > 0)) return null;
+  const kgL = (S.energy && S.energy.kgL > 0) ? S.energy.kgL : 0.72;
+  const d = Math.hypot(to.x - from.x, to.z - from.z);
+  const blockMin = 5 + 1.6 * d / V / 60, resMin = 30;
+  const L = Math.min(S.fuel.litres, Math.ceil(0.75 * burnKgH / kgL * (blockMin + resMin) / 60));
+  return { L, cardL: S.fuel.litres, km: +(d / 1000).toFixed(1), blockMin: +blockMin.toFixed(0), resMin, burnLh: +(0.75 * burnKgH / kgL).toFixed(0) };
+}
 function fly(cs, leg) {
   const code = cs.snow;
   // (the case's snow on the strip and over the summit's snowfield; where the RECORD already lays snow off the strip - the
@@ -71,6 +92,8 @@ function fly(cs, leg) {
         return r >= 8 && !onStrip(x, z) ? r : code; };
   const def = TR.defOf(C, PT, cs.build);
   const from = leg === 'land' ? HOME : STRIP, to = leg === 'land' ? STRIP : HOME;
+  const plan = fuelPlan(def, from, to);
+  if (plan) def.spec = C.genSpecAtFuel(def.spec, plan.L);   // the same airframe, the trip's fuel aboard (64_gen_build: the frame keeps its design tanks)
   const H = TR.gameHost(C, W, def, from, to, { profile: persona, lineup: LINEUP && leg === 'to' });
   const sim = H.sim, out = sim.out, ski = !!(def.parts && def.parts.ski);
   // the contact nodes (the mains, the tail / nose wheel) and their clearance standing (lift-off: every one 10 cm clear)
@@ -78,7 +101,7 @@ function fly(cs, leg) {
   const clr = () => nodes.map(i => sim.p[i * 3 + 1] - W.terrainH(sim.p[i * 3], sim.p[i * 3 + 2]));
   H.queueCmd({ cmd: 'start' });
   const r = { case: cs.name, leg, build: path.basename(cs.build), surface: SNOW_NAMES[code == null ? 6 : code] || String(code),
-              mass: +sim.totalM.toFixed(0), fuelL: sim.fuel ? +sim.fuel.litres.toFixed(0) : null, persona };
+              mass: +sim.totalM.toFixed(0), fuelL: sim.fuel ? +sim.fuel.litres.toFixed(0) : null, fuelPlan: plan, persona };
   let c0 = null, t = 0, ph = null, rollAt = null, offAt = null, screenAt = null, maxSink = 0, maxSoftZ = 0, skiPos = [], vMax = 0;
   let tdAt = null, stopAt = null, lastSay = 0, firstY = null;
   const trace = [];
@@ -173,12 +196,14 @@ if (argv.includes('--gate')) {
   const ok = (c, label) => { console.log((c ? '  ok   ' : '  FAIL ') + label); if (!c) fails++; };
   const facing = standFacing(), fromStand = facing < 60;
   console.log(`  the stand faces the take-off within ${facing.toFixed(1)} deg: the take-offs ${fromStand ? 'FROM THE STAND (taxi, the turn onto the strip, the roll)' : 'from the LINE-UP (the stand needs the pivot: OBSERVATORY-3 turns it)'}`);
-  Promise.all(jobs.map(([c, l]) => new Promise(res => cp.execFile(process.execPath, [__filename, '--case', c, '--legs', l, ...(fromStand ? [] : ['--lineup']), '--persona', persona],
+  Promise.all(jobs.map(([c, l]) => new Promise(res => cp.execFile(process.execPath, [__filename, '--case', c, '--legs', l, ...(fromStand ? [] : ['--lineup']), ...(FUEL_CARD ? ['--fuel', 'card'] : []), '--persona', persona],
     { maxBuffer: 64 << 20, timeout: 2400e3 }, (e, so) => { const line = String(so || '').split('\n').find(x => x.startsWith('ARDENT '));
       res(line ? JSON.parse(line.slice(7)) : { case: c, leg: l, error: (e && e.message) || 'no output' }); })))).then(R => {
     const get = (c, l) => R.find(r => r.case === c && r.leg === l) || {};
     console.log('GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game\'s flight, persona ' + persona);
     for (const r of R) console.log('  ' + JSON.stringify(Object.assign({}, r, { says: undefined })));
+    // the fuel each leg carried (A0 24 Dec: stated in the gate): the plan, or the card's litres with --fuel card
+    for (const r of R) { const p = r.fuelPlan; console.log('  the fuel, ' + r.case + ' ' + r.leg + ': ' + (p ? p.L + ' L planned of the card\'s ' + p.cardL + ' L (' + p.km + ' km: ' + p.blockMin + ' min block + ' + p.resMin + ' min reserve at ' + p.burnLh + ' L/h)' : 'the card\'s ' + r.fuelL + ' L (no plan)') + ', ' + r.mass + ' kg'); }
     const pl = get('skis_powder', 'land'), pt = get('skis_powder', 'to'), kl = get('skis_packed', 'land'), kt = get('skis_packed', 'to');
     const clean = r => r.damage && r.damage.yields === 0 && r.damage.breaks === 0 && !r.damage.over;
     const L = pl.landing || {};
