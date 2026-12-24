@@ -1,0 +1,22 @@
+row	file	name	raw.litres	raw.vessels	raw.vesselL	load.litres	load.vessels	load.vesselL	def.fuelKg	kgL	startL	startFrac	def.mass
+1	builds/cub_2026-09-20_corrected.json	Piper Cub	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+2	builds/jodel_2026-09-20_corrected.json	Jodel D112	45	1	45	50	1	50	36.0	0.720	50	1.000	?
+8	builds/player/chinook_modified_2026-12-04.json	Chinook	38	1	38	38	1	38	27.4	0.720	38	1.000	?
+9	builds/candidates/stearman_2026-10.json	Stearman-alike	174	1	174	174	1	174	125.3	0.720	174	1.000	?
+10	builds/candidates/tigermoth_2026-10.json	Tiger Moth-alike	87	1	87	87	1	87	62.6	0.720	87	1.000	?
+11	builds/candidates/camel_2026-10.json	Camel-alike	136	1	45	93	1	93	67.0	0.720	93	1.000	?
+12	builds/candidates/dc3_2026-10.json	DC-3-alike	4028	2	4028	4028	2	4028	2900.2	0.720	4028	1.000	?
+25	builds/pa18_floats_2026-10-23.json	PA-18 on floats	45	1	136	45	1	136	97.9	0.720	136	1.000	?
+41	builds/candidates/superpetrel_V4_2.json	Super Petrel LS	95	3	95	95	3	95	68.4	0.720	95	1.000	?
+53	builds/candidates/ruckus_std_2026-11-09.json	Ruckus Solo 103	19	1	19	19	1	19	13.7	0.720	19	1.000	?
+54	builds/candidates/ruckus_2026-11-09.json	Ruckus Back-Country	38	2	38	38	2	38	27.4	0.720	38	1.000	?
+47	builds/candidates/carbon_cub_ss.json	Carbon Cub SS	91	1	91	91	1	91	65.5	0.720	91	1.000	?
+50	builds/cessna172r_2026-11-08.json	Cessna 172	212	1	212	212	1	212	152.6	0.720	212	1.000	?
+61	builds/candidates/electric_trainer.json	Electric trainer	0	2	22	0	2	21	0.0	0.720	0	0.000	?
+4	bugReports/cessnaFloatsWOrks.json	Cessna 172 floats (career)	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+7	builds/rufus_2026-10-18_certified.json	Rufus	16	1	16	16	1	16	11.5	0.720	16	1.000	?
+26	builds/cub_2026-09-20.json	Client Cub	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+40	tools/fixtures/test_copies/cessnaMetal (1).json	Test copy: B-CESS, the aluminium C172 (2026-09-26)	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+6	builds/candidates/Twin_busher_floats_4b.json	Twin busher floats 4b	114	1	114	114	1	114	82.1	0.720	114	1.000	?
+13	builds/candidates/stol_cub_showcase.json	STOL Cub	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+17	builds/candidates/ugly_bi.json	ugly bi	123	2	123	123	2	123	88.6	0.720	123	1.000	?
