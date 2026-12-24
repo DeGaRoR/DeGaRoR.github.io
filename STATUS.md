@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T13:51:09Z (UTC)
+- updated: 2026-12-24T14:00:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fcwbis-1 (from * A0 REDS, brutus-1 BLOCKER: bis.sh, FLOATSCLASSIC-WATER DC-3 lift-off) + BESIDE IT livery-defmap-gates candidate battery (1fb6a79f6, --jobs=2)
-- last progress: 13:51Z fcwbis steps 2; battery: [run_gates] 60/510 jobs done · running BOATLAB 145 s, PILLAR 144 s
+- last progress: 14:00Z fcwbis steps 5; battery: [run_gates] 66/510 jobs done · running WS109/1 372 s, WS109/2 83 s
 - queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end)
 
 ## Finished jobs
