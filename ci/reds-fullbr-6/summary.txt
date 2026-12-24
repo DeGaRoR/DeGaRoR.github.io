@@ -106,6 +106,14 @@ GAUGECULL              GATE GAUGECULL: PASS [line 12]
 CABINFAR               GATE CABINFAR: PASS [line 13]
 CLOUD                  GATE CLOUD: PASS [line 14]
 PILOTMATRIX            GATE PILOTMATRIX: FAIL (6 regressed) [line 15]
+    REGRESSED cub:HOME:x2: verdict true -> warn
+    REGRESSED cub:HOME:x4: verdict warn -> false
+    REGRESSED cub:HOME:x4: swing 15 -> 27.4
+    REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+    REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+    ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 4 warn
+    (PILOTMATRIX prints its red rows as REGRESSED, not FAIL: copied word for word from line_15.log)
 DMGDETERMINISM         GATE DMGDETERMINISM: FAIL [line 16]
     FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3986 hAt sin, 43_pilot.js:3986 hAt cos (node tools/_core_math_sites.js --apply)
     FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
