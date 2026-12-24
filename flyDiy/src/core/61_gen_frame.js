@@ -2983,12 +2983,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // the last ring's pair as the old tips did (the lattice's own roll path)
     // (FIN-MOUNT: the tip's wires go up and down the fin, below; its ties to the last ring stay - they are the stab's
     // roll path, G199.5: hung on the fin alone the v7 ultralight's stab rolled 5.4 deg on its mains through the taxi)
-    if (stabOnFin) { stabTips.push([H, sd]); for (const r of ring) B(H, r, 'tail'); continue; }
+    // WS-557 (Deform 23 Dec, A0's go): THE TIP TIES' STIFFNESS ROW (tail.tieK, the stab page's stTieK; ABSENT at 1). These
+    // two members a side are the stab's roll path to the fuselage; on the Archaeopteryx (0.13 kg of stab fittings, the
+    // fleet's 2-4 kg) the stab rocked on them at 9 Hz and the prop wash pumped it into a flutter (W10 deform-archmodes /
+    // ringk: x4 marginal, x10 decays; W10 deform-ringfleet: no other card's tail grows, so no fleet floor). A heavier tube,
+    // honestly: its section, its k and its mass all x tieK. Absent: the members as before, to the bit
+    const TIEK = S.tail.tieK > 1 ? { kMul: S.tail.tieK, aMul: S.tail.tieK, massK: S.tail.tieK } : undefined;
+    if (stabOnFin) { stabTips.push([H, sd]); for (const r of ring) B(H, r, 'tail', undefined, undefined, undefined, TIEK); continue; }
     // (PHYSICS-AUDIT step 2: `ext` - in the wind - only on a wire-braced tailplane, genTailBraced; a cantilever's
     //  wires stand for the spar the lattice does not have: the same members, no drag, nothing to draw)
     B(H, TPT, 'wire', genTailBraced(S), 'wire', null, { tens: true, pre: 5e-4 });
     B(H, TPB, 'wire', genTailBraced(S), 'wire', null, { tens: true, pre: 5e-4 });
-    for (const r of ring) B(H, r, 'tail');
+    for (const r of ring) B(H, r, 'tail', undefined, undefined, undefined, TIEK);
   }
   B(HF.L[0], HF.R[0], 'tail'); B(HR.L[0], HR.R[0], 'tail');   // the carry-through
   B(HB.L[0], HB.R[0], 'tail');
