@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 7 of 10 in; card 54/7/0 so far; card reds on master: 1 of 7; NEW rows so far 2 (BENCHTORN)
+RUNNING brutus1-g1: card lines 8 of 10 in; card 62/8/0 so far; card reds on master: 1 of 8; NEW rows so far 2 (BENCHTORN)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -65,15 +65,15 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   PROPCLEAR            card: GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest / PASS [card_L07.log]  ||  master: -
   BEAMSIMD             card: GATE BEAMSIMD: PASS [card_L07.log]  ||  master: -
   STABILATOR           card: GATE STABILATOR: PASS [card_L07.log]  ||  master: -
-  TRAILER              card: not run yet  ||  master: -
-  POD                  card: not run yet  ||  master: -
-  KTX2                 card: not run yet  ||  master: -
-  PANELGEAR            card: not run yet  ||  master: -
-  PHYSPAGES            card: not run yet  ||  master: -
-  TAILSKIN             card: not run yet  ||  master: -
-  ENGDRAWN             card: not run yet  ||  master: -
-  UISMOKE-PHONE        card: not run yet  ||  master: -
-  TIPROW               card: not run yet  ||  master: -
+  TRAILER              card: GATE TRAILER: PASS [card_L08.log]  ||  master: -
+  POD                  card: GATE POD: FAIL [card_L08.log]  ||  master: not run yet
+  KTX2                 card: GATE KTX2: PASS [card_L08.log]  ||  master: -
+  PANELGEAR            card: GATE PANELGEAR: PASS [card_L08.log]  ||  master: -
+  PHYSPAGES            card: GATE PHYSPAGES: PASS [card_L08.log]  ||  master: -
+  TAILSKIN             card: GATE TAILSKIN: PASS [card_L08.log]  ||  master: -
+  ENGDRAWN             card: GATE ENGDRAWN: PASS [card_L08.log]  ||  master: -
+  UISMOKE-PHONE        card: GATE UISMOKE-PHONE: PASS [card_L08.log]  ||  master: -
+  TIPROW               card: GATE TIPROW: PASS [card_L08.log]  ||  master: -
   FLOATSCLASSIC        card: not run yet  ||  master: -
   ROLLANIM             card: not run yet  ||  master: -
   QSPARITY             card: not run yet  ||  master: -
@@ -110,6 +110,15 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   BENCHTORN: card GATE BENCHTORN: FAIL (2) | master no such gate on master 9bc7a13a5 (not run there)
       NEW (no such gate on master) FAIL tools/fixtures/test_copies/superpetrel_V4_1.json TORN #280 (wing) called torn at 5.4 g where every member is inside its own limit (it carries 42.6 kN of 42.8 kN)
       NEW (no such gate on master) FAIL builds/candidates/stearman_2026-10.json TORN #477 (wire, fitting) called torn at 4 g where every member is inside its own limit (it carries 21.9 kN of 22.0 kN)
+  POD: card GATE POD: FAIL | master not run yet
+      (master not run yet) FAIL cub: pod off, the whole def is the base's bytes (7d2ac616:144517)
+      (master not run yet) FAIL jodel: pod off, the whole def is the base's bytes (80501d88:171286)
+      (master not run yet) FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+      (master not run yet) FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+      (master not run yet) FAIL cub: no pod - the certificate (b71b79dd:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+      (master not run yet) FAIL jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
+      (master not run yet) FAIL c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+      (master not run yet) FAIL metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
 
 == LOGS
   card_L01.log
@@ -119,3 +128,4 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   card_L05.log
   card_L06.log
   card_L07.log
+  card_L08.log
