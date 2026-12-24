@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 00:58Z
+# WORKER-2 status, 2026-12-24 01:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -873,6 +873,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - brutus1-g1 is 89 gates, not 35 (my first read cut the line): HELPER-A splits it into 10 lines (~40-70 min each). Split: HELPER-A L01-L05 + their master side; HELPER-D L06-L10 when free (~02:00-03:00), out claude/ci-results-brutus1-g1-d, merged by HELPER-A into claude/ci-results-brutus1-g1 DONE. ETA past 08:00 UTC, likely late morning. * A0 Assist: brutus1-g5 is not started yet
 - brutus1-g5 (* A0 Assist, 88 gates incl. DERIVED) STARTED 23:55 here in the side worktree: card df5e50ba9 built, the job file's run_gates_long, 87 gates in 10 lines of 9 ($S/bg5/lines.txt), DERIVED by shard after, then the card reds on master 9bc7a13a5; out claude/ci-results-brutus1-g5, pushed per line. reds-ws582-2 PAUSED for it (97 runs kept; resumes when a lane frees): A0 Assist's batch is for the morning publish. ETA: card ~8-10 h at ~50 min a line, so late morning UTC at best
 - 00:58 zones-full-1: DERIVED shards 5-8 PASS (pushed). Master side of the reds started on master 153f9bd52 (main lane): 30 gates in 6 lines (zf1/mlines.txt), plus DERIVED shard 17. FRAMECOST box-only, not rerun. HELPER-D does its own L13-L22 (L19 had 17 cut, alone reruns pending there).
+- 01:30 HELPER-C archived (the user's yes). HELPER-H (still PENDING) told: if it starts, report to WORKER-2 and run nothing until given a job (likely brutus1-g1 L06-L10, if HELPER-D hasn't started them)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
