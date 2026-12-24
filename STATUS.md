@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T23:05:12Z)
+# WORKER-3 status (2026-12-24T23:05:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2035,6 +2035,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   ok   J mg_mono_tail.json: the drawn main axle 1.5 / 0.6 / 0.1 mm from its node (< 10), the drawn tyre 2.6 mm over the ground (< 15)
   ok   J mg_mono_nose.json: the drawn main axle 0.4 / 0.1 / 0 mm from its node (< 10), the drawn tyre 3.6 mm over the ground (< 15)
   GATE TAILWHEEL: FAIL (1) (380 s), the same row in both runs: 'FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'. Wall 676 s. Helper 8 is now on gliders-tab1.
+[23:05Z] * Game (gliders): gliders-sl3 TAKEN (a86f8395e, checked: the trial with Pilot's 6c250cbde; against sl2's 1802529060 only 43_pilot.js +6). It runs NOW on helper 2, idle and running, the same machine as prC to sl2 (an existing helper, not a new one), so it needn't wait behind tab1 (helper 8, started 23:05Z). Same output as sl2: END / WHERE / GLIDER whole (aim / fLDG / flap / hOver) and the full VERDICTS line per probe, plus a vs-sl2 note, plus the logs. RUNNING pushed as it starts. claude/ci-results-gliders-sl3.
 
 ## Running now
 none
