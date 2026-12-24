@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T11:15:28Z
+# WORKER-1 status, 2026-12-24T11:27:16Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -820,6 +820,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:12Z Planes: planes-c337-1 partial pushed (P 686eb8353 done). Gates: 98 GATE lines, 19 FAIL (ALTIPORT x3, PHONETAP 2 (no GPU here), PLANELISTS, MEDIA, BETA, DERIVED x2, DESIGNCHECK, JOINPARITY 1, BENCHTORN 2, ENGUNITS 3, POD, MISSIONFEAS 2, SNAPSHOTS, FREIGHT 1 of 2570, WINGFLEX 1, ENGCONFIG); no verdict yet: ENGHEADS-PAGE and OPENORDER shards 0-1 (memory kills; OPENORDER's other shards PASS), DERIVED shards 6 and 11 (cut at 1800 s). Card checks: cardsweep 127 C337D SM 15.0 / 9.7, completed 342 s; 56 Skymaster completed 266 s; circuit RED none. pilot_trace completed at 374.5 s. geargap LOAD PARITY DIFFERS: --file (the game's load) tricycle 1182-1712 kg, CG 0.002-0.196 m BEHIND the mains, nose-wheel share -0.001 to -0.078, tipBack negative (sits on its tail) at all 5 corners; --spec (raw .spec) 787-1157 kg, CG 0.48-0.59 m AHEAD of the mains, nose share 0.30-0.37, mainX 1.27 vs 1.44-1.81 loaded. B side d2f7ac3db started 10:09Z (about 4.5 h); the B comparison and then the no-verdict re-runs follow.
 - 10:33Z Pilot: JOB flr-4 set up (_pp_probe.js at 745fa7542 read: it reads the shape file given as its 3rd argument and prints only; flr-3 passed the json path, so the same here). Part A 745fa7542 the four births, part B c69bb3ecf the 6 gates at --jobs=2 then APSMOOTH alone with the 3 h copy. Queue: planes-c337-1 (B side, 10:09Z start, about 14:30Z end), then planes-snapwrite-1 (queued before flr-4 arrived), then flr-4: flr-4 starts about 15:00Z.
 - 11:15Z World: t2-feet-1 DONE as written (claude/ci-results-t2-feet-1 c8597dff3): exit=1 at once, STALE CORE (265c8cc3a holds sources only; its committed tools/flight_core.js was built from other sources), no FAILED lines, no feet.json. t2-feet-2 (77e8bb678, build first, built files never committed) is running now as a light lane beside planes-c337-1's B side; about 5 min.
+- 11:27Z World: t2-feet-2 DONE (claude/ci-results-t2-feet-2 a9e960ed4; 77e8bb678 built, built files never committed; feet.txt, feet.json, build.log, summary.txt). SUMMARY LINE: cards 56 of 56; envelope [14.5,3.7,17.2] | exit=0 | FAILED lines: 0. (Messages back from this worker are refused, so the reply is here.)
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
