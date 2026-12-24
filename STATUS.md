@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 09:20Z
+# WORKER-2 status, 2026-12-24 09:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **floatkit-r4**, started 09:20Z
+- **floatkit-r5**, started 09:31Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -925,6 +925,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:17 OOM 08:03:22 killed a node (4.8 GB) while 3 ran: reds-bfc-cp's FRAMECOST probe at 7ae02843d, skis-3 g, deform-skisbis1's GOOD-end point. Checked each: all printed whole results (the bfc probe's cub compile row 6609 matches the uncontended BAD-end run; skis-3 g has all 4 leg JSON lines; the deform point flew to CLIMB). No victim found. flr-3 part B (HELPER-D) at 1 of 3 lines
 - 09:19 floatkit-r3 DONE: REF 31/6, B 32/5; the only gate that differs is ROLLANIM (REF FAIL in its line, PASS alone - load-dependent); FLOATKIT 51/51 ok; reds on both: ARCHETYPES shard, DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS. Box idle now except HELPER-D's flr-3 part B (its own container)
 - 09:20 floatkit-r4 (* Planes · seaplanes): REF engconfig fixtures before / --write / four.diff + leaves (written fixtures put back after, nothing committed), then ROLLANIM alone x3 on REF and x3 on B, one at a time with nothing else on the box; out claude/ci-results-floatkit-r4
+- 09:31 floatkit-r4 DONE 5d30ff9af: four.json one leaf (.spec.cage.fltKitPrevDrop undefined -> 0), as expected; ROLLANIM: THE CHECK 96.1 B/frame on every run both sides (THE ROLL 16.1); the red comes when the bound's 'linkage snap' measures 0.0 (passing runs 96.9-98.0) - REF 1 FAIL of 3 (run_gates), B 0 of 3. floatkit-r5 running (REF 2c3e4fda gates + efx, ROLLANIM 8+8 alternating)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -933,6 +934,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| floatkit-r4 | 09:26 | end | DONE floatkit-r4: four.json leaves + ROLLANIM alone 3 runs a side; FINDING: THE CHECK is 96.1 bytes / frame on EVERY run, both sides (and THE ROLL 16.1). What moves is the BOUND: 64 + "the linkage's snap", measured each run - 98.0 or 96.9 in the passing runs, 0.0 in the one FAILING run (REF run 3, as in r3's line). So ROLLANIM's red is the snap allowance measuring 0.0 on that run, not REF allocating more; B can hit it the same way (its six runs here all measured the snap). run_gates prints a check's row only when it fails, so the passing runs above show "(no G1037 line)"; the six runs of the g |
 | floatkit-r3/REF-FK | 09:18 | end |  |
 | floatkit-r3/REF-7 | 09:17 | end |  |
 | floatkit-r3/REF-6 | 09:08 | end |  |
