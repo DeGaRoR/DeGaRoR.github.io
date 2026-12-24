@@ -1,9 +1,99 @@
-PARTIAL ws554e-g2: steps so far (GATE lines):
--- br_a_INSTANT.log: GATE INSTANT: FAIL (4 row(s) differ); exit 1
--- br_b_INSTANTREL.log:  exit 1
--- br_c_UISMOKE3.log: GATE UISMOKE: PASS;GATE UISMOKE-PHONE: PASS;GATE COMMITHYGIENE: PASS; exit 0
--- br_d_DERIVED.log: GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: FAIL; exit 1
--- ma_DERIVED.log: GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: FAIL; exit 1
--- ma_DERIVED_stopped.log:  
--- ma_INSTANT.log: GATE INSTANT: FAIL (4 row(s) differ); exit 1
--- ma_INSTANTREL.log:  exit 1
+DONE ws554e-g2: INSTANT FAIL / FAIL; INSTANTREL NO VERDICT / NO VERDICT; UISMOKE PASS / not run; UISMOKE-PHONE PASS / not run; COMMITHYGIENE PASS / not run; DERIVED FAIL / FAIL (branch / master 89699ed6c). Branch-only red rows: none
+SKIPPED-BROWSER (not run, as told): PRECISE, GARAGEBUGS, GARAGEBUGS-PAGE. PHONETAP left out by the requester.
+Built files: never committed or pushed. Branch 7578d383c and master 89699ed6c were each built here uncommitted, in separate trees; every gate ran alone, from flyDiy/, as node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=<X>. Node only: no Chrome or headless process appeared (a watcher killed any every 15 s; it never fired).
+ORDER NOTE: master DERIVED was started, then stopped by me 6 min in (20:30Z; its partial log is ma_DERIVED_stopped.log), so the pl-prelink jobs could run first; it ran again after them (ma_DERIVED.log).
+COMMITHYGIENE: the expected "working tree" failure from the uncommitted build did not happen: it PASSED.
+
+gate           | branch 7578d383c                         | master 89699ed6c
+INSTANT        | FAIL (4 row(s) differ)                   | FAIL (4 row(s) differ)
+INSTANTREL     | NO VERDICT (no GATE line; [spawn error] ETIMEDOUT after 1800000 ms) | NO VERDICT (no GATE line; [spawn error] ETIMEDOUT after 1800000 ms)
+UISMOKE        | PASS                                     | not run (branch PASS)
+UISMOKE-PHONE  | PASS                                     | not run (branch PASS)
+COMMITHYGIENE  | PASS                                     | not run (branch PASS)
+DERIVED        | FAIL                                     | FAIL
+
+== BRANCH: every red row, word for word ==
+[INSTANT]
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (14.0 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (13.2 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (13.5 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (14.7 s)
+[DERIVED]
+  FAIL list:106 Spitfire (WIP)
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+
+== BRANCH INSTANT: "posed", "wheels moved" and DIFFER lines ==
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (14.0 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (13.2 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (13.5 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (14.7 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.6 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.3 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (17.4 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (16.5 s)
+
+== BRANCH INSTANTREL: "posed", "wheels moved" and DIFFER lines ==
+  gearPos      the wheels moved 50.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (22.6 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (24.9 s)
+-- NO VERDICT: its last 20 lines --
+  wall dc3: 658 s (boot 375 s; slowest rows wgSpan 31 s, wgChord 30 s, seatH 27 s)
+  == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (76.3 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (27.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (24.1 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (30.2 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (31.2 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (28.9 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (24.9 s)
+  wall petrel: 932 s (boot 548 s; slowest rows wgSpan 76 s, s1Z 31 s, s1X 30 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+INSTANTREL FAIL  1800.3 s
+total           1800.3 s
+
+BATTERY: FAIL — never deliver red.
+exit 1
+
+== MASTER: every red row, word for word ==
+[INSTANT]
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (11.7 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.2 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (13.0 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (14.1 s)
+[DERIVED]
+  FAIL list:106 Spitfire (WIP)
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+
+== MASTER INSTANT: "posed", "wheels moved" and DIFFER lines ==
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (11.7 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.2 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (13.0 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (14.1 s)
+
+== MASTER INSTANTREL: "posed", "wheels moved" and DIFFER lines ==
+-- NO VERDICT: its last 20 lines --
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (24.3 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (28.5 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (26.9 s)
+  wall petrel: 781 s (boot 479 s; slowest rows wgSpan 67 s, s1Z 28 s, seatH 27 s)
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (13.2 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.3 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.6 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (15.1 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (16.3 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+INSTANTREL FAIL  1800.5 s
+total           1800.5 s
+
+BATTERY: FAIL — never deliver red.
+exit 1
