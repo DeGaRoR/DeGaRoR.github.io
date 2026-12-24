@@ -1,3 +1,18 @@
 $ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SKISARDENT,BATTPLACE,DMGSETTLE,DMGLOOK,ROLLANIM,PLANELISTS,CONTACT,TERRAINMATCH,HANDLE,PILLAR,FRAMES
 # HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
 # UTC start 2026-12-24T05:19:21Z
+[run_gates] 1/11 jobs done · running SKISARDENT 30 s, HANDLE 2 s
+[run_gates] 1/11 jobs done · running SKISARDENT 60 s, HANDLE 32 s
+[run_gates] 1/11 jobs done · running SKISARDENT 90 s, HANDLE 62 s
+[run_gates] 1/11 jobs done · running SKISARDENT 120 s, HANDLE 92 s
+[run_gates] 1/11 jobs done · running SKISARDENT 150 s, HANDLE 122 s
+[run_gates] 1/11 jobs done · running SKISARDENT 180 s, HANDLE 152 s
+[run_gates] 1/11 jobs done · running SKISARDENT 210 s, HANDLE 182 s
+[run_gates] 1/11 jobs done · running SKISARDENT 240 s, HANDLE 212 s
+[run_gates] 2/11 jobs done · running SKISARDENT 270 s, PILLAR 0 s
+[run_gates] 2/11 jobs done · running SKISARDENT 300 s, PILLAR 30 s
+[run_gates] 2/11 jobs done · running SKISARDENT 330 s, PILLAR 60 s
+[run_gates] 2/11 jobs done · running SKISARDENT 360 s, PILLAR 90 s
+[run_gates] 2/11 jobs done · running SKISARDENT 390 s, PILLAR 120 s
+[run_gates] 2/11 jobs done · running SKISARDENT 420 s, PILLAR 150 s
+[run_gates] 2/11 jobs done · running SKISARDENT 450 s, PILLAR 180 s
