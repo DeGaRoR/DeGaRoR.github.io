@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T11:45:32Z
+2026-12-24T11:47:00Z
 RUNNING: skichain-1 since 10:10Z (Pilot: ski chain step 2, x mu 0.04 / y mu 0.10)
-QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: deform-snowstands3 (Deform; _snow_stands.js --grid on c472210f7) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/ / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
+QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/ / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-fcland-2 DONE (helper 9; read on the branch 9726fd48a, run.log END 0, full clone 02:01-04:20Z): stage 1 first bad 6f308818a (12-09 world-bench-2: merge master 2d9accb9d); stage 2 first bad 49b2979a0 'LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)', parent 901a031d2 good. Cub garage landing draws.total: good 12540 -> 49b2979a0 12933. A SECOND rise to 13189 lies on first-parent between 37972fc95 (12-16, 12933) and 0611353b4 (12-19, 13189), not bisected (threshold 12865 doesn't split it; ~13061 would). Helper 9 free
 - stone-cull-1 (* World · rocks & ground ~05:30Z, URGENT for brutus-1): b 6888e2e99 (claude/stone-cull-1, STONE-CULL) vs m c361a101f (claude/a0-brutus-1 tip, its parent); neither built -> build both; 10 gates --jobs=2, all ids on both. b -> helper 25 (writes out.txt), m -> helper 9 (claude/ci-results-stone-cull-1-m), in parallel
 - stone-cull-1 PARTIAL b (helper 25; read on the branch 6b12bb0cf): b 6888e2e99 9 PASS / 1 FAIL / 0 NV; PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'; no kills; m side (helper 9) pending
 - flr-1-m PARTIAL (helper 23; master 9bc7a13a5 m_gates.log): PASS 7 / FAIL 7 / NV 0 of 14 (FAIL: TAKEOFF ALTIPORT UNIFY TAILWHEEL TOW ARCHETYPES PILOTMATRIX); APSMOOTH alone running
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-snowstands2 DONE (helper 9, bd78ac0e1, read on the branch): exit 0; SNOWSTANDS {"n":10,"over8":[]}; GRID: only mt_strip has snow: 196 cells (34 packed, 162 powder), 101 past 8 % (51.5 %), steepest 16 % at [9417,-5962,9]; its stand 0.5 %
 - deform-snowstands3 (* Deform ~11:45Z): _snow_stands.js --grid on c472210f7, built -> helper 9
 - skichain-1 x: _skis_ardent.js --trace cut at 3600 s by WORKER-4's own wrapper (exit 124) after 6 of 8 legs (skis_powder missing; ~4400 s serial). y's direct run will hit the same wrapper. skichain-1z.sh now: after y, reruns each side's missing cases alone uncapped (x: skis_powder), then z with the direct run uncapped
+- deform-snowstands3 DONE (helper 9, eb353d0b2): SNOWSTANDS {"n":1,"over8":[]}; mt_strip 196 snow cells, 101 > 8 %, past their own breakout (packed 8, powder 24, wet 20 %): 1 {"8":1}; steepest 16 % on powder
