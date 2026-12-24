@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T01:07:24Z (UTC)
+- updated: 2026-12-24T01:07:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: settle-a (* Garage, for A0 (what a settling headless bake costs); ref 55e686634)
-- last progress: 2026-12-24T01:07:24Z settle-a: DONE
+- running: none
+- last progress: 2026-12-24T01:07:27Z settle-a finished
 
 ## Queue (in order)
 
@@ -29,3 +29,4 @@
 - ws563-h: DONE ws563-h on 17539a3d3: 2 commands run (exit codes below) -> claude/ci-results-ws563-h
 - ws563-i: DONE ws563-i on 6281f90fd: 4 commands run (exit codes below) -> claude/ci-results-ws563-i
 - ws563-j: DONE ws563-j on a008677d1: 1 commands run (exit codes below) -> claude/ci-results-ws563-j
+- settle-a: DONE settle-a on 55e686634: 2 commands run (exit codes below) -> claude/ci-results-settle-a
