@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T22:12:26Z (UTC)
+- updated: 2026-12-24T23:18:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fulltip-1 HERE alone (L18 of 24, DERIVED); NEXT HERE: reds-fullb2-1a (auto-start); SKIPPED-BROWSER: DMGGLASS, FLOATDUP, IMPSHARE, GARAGEBUGS; heatnet-h1f-1 master on 7c
-- last progress: 22:12Z reds-fullb2-1 dropped; 1a queued here
-- queue: 
+- running job: reds-fulltip-1 HERE alone (L18 of 24); NEXT HERE (auto): reds-fullb2-1a, then gliders-twA; heatnet-h1f-1 master on 7c
+- last progress: 23:18Z gliders-twA queued
+- queue: gliders-twA (* Game; a0-physics-1 ba48bc7c0, TAILWHEEL; auto-start after reds-fullb2-1a)
 
 ## With helpers / alongside
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
