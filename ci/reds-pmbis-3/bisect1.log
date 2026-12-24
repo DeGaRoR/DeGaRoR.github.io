@@ -20,3 +20,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 2 revisions left to test after this (roughly 2 steps)
 [cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c] PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[56047b34edd3c7fec344506fdb942d3e6833b6c5] train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
+running 'bash' '/tmp/reds-bis/step.sh'
