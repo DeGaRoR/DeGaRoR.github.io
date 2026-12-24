@@ -1,0 +1,41 @@
+DONE handbook7-g1: branch 21/2/0/1, master 21/1/0/1 (PASS/FAIL/NO VERDICT/SKIPPED; branch 24 gates, master 23: HANDBOOK is branch only)
+
+gate | branch (1807000c6, built here, not committed) | master (8dec759d6, its committed build)
+HANDBOOK | GATE HANDBOOK: PASS | branch only (no such gate on master)
+MEDIA | GATE MEDIA: FAIL | GATE MEDIA: PASS
+LAZY | GATE LAZY: FAIL (1) | GATE LAZY: FAIL (1)
+GFX | GATE GFX: PASS | GATE GFX: PASS
+NAMES | GATE NAMES: PASS | GATE NAMES: PASS
+BOOT | GATE BOOT: PASS | GATE BOOT: PASS
+LOAD | GATE LOAD: PASS | GATE LOAD: PASS
+LOADS | GATE LOADS: PASS | GATE LOADS: PASS
+UISMOKE | GATE UISMOKE: PASS | GATE UISMOKE: PASS
+UISMOKE-PHONE | GATE UISMOKE-PHONE: PASS | GATE UISMOKE-PHONE: PASS
+UISMOKE-PHONEFLY | GATE UISMOKE-PHONEFLY: PASS | GATE UISMOKE-PHONEFLY: PASS
+PHONETAP | SKIPPED (printed "GATE PHONETAP: FAIL (2)"; both rows "page_rig: not on a real GPU", SwiftShader) | SKIPPED (the same: printed "GATE PHONETAP: FAIL (2)", both rows "not on a real GPU")
+PHONETRIP | GATE PHONETRIP: PASS | GATE PHONETRIP: PASS
+PHONEFX | GATE PHONEFX: PASS | GATE PHONEFX: PASS
+PHONELAND | GATE PHONELAND: PASS | GATE PHONELAND: PASS
+PHONEBENCH | GATE PHONEBENCH: PASS | GATE PHONEBENCH: PASS
+GARAGEBUGS | GATE GARAGEBUGS: PASS | GATE GARAGEBUGS: PASS
+GARAGEBUGS-PAGE | GATE GARAGEBUGS-PAGE: PASS | GATE GARAGEBUGS-PAGE: PASS
+GARAGETAPS | GATE GARAGETAPS: PASS | GATE GARAGETAPS: PASS
+PWA | GATE PWA: PASS | GATE PWA: PASS
+UPDATE | GATE UPDATE: PASS | GATE UPDATE: PASS
+COVERBOOT | GATE COVERBOOT: PASS | GATE COVERBOOT: PASS
+BUILT | GATE BUILT: PASS | GATE BUILT: PASS
+COMMITHYGIENE | GATE COMMITHYGIENE: PASS | GATE COMMITHYGIENE: PASS
+
+RED ROWS, word for word, branch vs master:
+ MEDIA - NEW on branch (master: GATE MEDIA: PASS):
+   FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+   (The branch has no built commit, so the chunk this test build wrote, handbook.77c5e16d.js, is untracked in the test worktree. The row is about that. It goes once the owner's (built) commit carries the chunk.)
+ LAZY - same on both (GATE LAZY: FAIL (1) on each):
+   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+ PHONETAP - same on both, the environment (SKIPPED, not counted as FAIL):
+[1.0s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.6s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+ only on master: none.
+
+NO VERDICT: none (every gate printed its GATE line, so nothing was rerun). UISMOKE-PHONEFLY printed its own GATE UISMOKE-PHONEFLY line here.
+Chrome was found without setting CHROME. The only network refusals in the run were Chromium's component updater (redirector.gvt1.com), not a gate.

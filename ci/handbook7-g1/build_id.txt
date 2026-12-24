@@ -1,0 +1,2 @@
+build 20eb99813a5a (version.json {"build":"20eb99813a5a","date":"2026-12-23T23:50:55.941Z"}; build.log "build 20eb99813a5a (509 named inputs)")
+handbook files the build wrote: flyDiy/handbook.77c5e16d.js (184.0 KB) - the only handbook.<h8>.js in flyDiy/ (ls); also career_core.965f04ea.js, route_draw.551be74d.js per build.log
