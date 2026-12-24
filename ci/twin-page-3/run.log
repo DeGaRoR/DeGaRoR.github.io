@@ -41,3 +41,46 @@ PAGE v1 (laptop): frame 101.71 ms (p90 133.99), render 33.7 | draws {"other":580
 PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
   v1          101.71    33.7      0        0   215  2652
 TWIN_BISECT_OK
+GROUPS WIN(12) LIVPAT(74) LIVTXT(8) LIVREG(12) LIVSEC(2) COCK(17) PAX(3) WING(14) PROP(3) PIL(2) SHAPE(33)
+  SHAPE = cage.pilotLen cage.tailRoofY cage.tailKeelY cage.wsRun cage.wsBaseBow cage.wsCeilBow cage.crNoseCap cage.botRound cage.noseCrown cage.noseDroop cage.cowlEase cage.cowlBulge cage.boomMidOn cage.boomMidPinch cage.crSillNose cage.ringCowl2W cage.frNoseTopW cage.frWinBotY cage.frWinWaistW cage.frPostBotY cage.frCabBotY cage.frPaxProfile cage.frPaxBulgeH cage.s1Z cage.s2Z cage.noseDome cage.boomMidPinchW cage.noseBotRound cage.noseTopRound fuselage gear controls.elevator controls.rudder
+PAGE v2 (laptop): frame 78.96 ms (p90 105.25), render 30.01 | draws {"other":591} | tris {"other":6255789} | programs 227 | tex uploads: 2652 calls on 120/120 frames, 3.05 MB | boot 181 s, roll-out 1 s, page errors 108
+   by file (ms a frame): vendor/three.min.js 36.21 | src/core/30_solver.js 11.44 | src/viewer/app.js 5.49 | src/core/20_world.js 5.09 | (v8) 4.18 | src/core/27_premises.js 4.07 | tools/_fake_gl.js 3.72 | src/core/00_registry.js 2.76 | src/viewer/render_world.js 1.32 | src/viewer/atmo.js 0.86 | src/core/19_terrain_codec.js 0.63 | src/core/50_model_codec.js 0.61
+   by function: 6.87 updateMatrixWorld three.min.js:3 | 5.83 substep 30_solver.js:4945 | 5.15 Zh three.min.js:4222 | 4.17 (garbage collector) (v8):0 | 3.23 poseModel app.js:5509 | 2.37 Jd.renderBufferDirect three.min.js:4222 | 2.25 og three.min.js:4222 | 2.23 aeroPass 30_solver.js:3635 | 2.16 terrainH 20_world.js:631 | 1.95 shoulderAt 27_premises.js:4153 | 1.89 giveWay 20_world.js:773 | 1.55 get _fake_gl.js:206 | 1.46 multiplyMatrices three.min.js:3 | 1.43 fpow 00_registry.js:180 | 1.01 wearDelta 27_premises.js:3964 | 0.9 a three.min.js:7 | 0.87 f three.min.js:3825 | 0.81 r three.min.js:4222 | 0.77 sort app.js:243 | 0.75 ef three.min.js:4222 | 0.71 Hu three.min.js:7 | 0.66 setValue three.min.js:4120 | 0.65 a three.min.js:4074 | 0.64 inRunBox 20_world.js:768 | 0.63 yl three.min.js:4222
+   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):
+       29 5006418 3542538 249862   0  0     pavement / runways and aprons / surface  [position3,aPav4,aPavT3,normal3,aPavId1]
+       17 1174673  477451  18841   0  0     pavement / runways and aprons / depth under them  [position3]
+        9  753408  399267      0   0  0     terrain / island ground / outer ring  [position3,normal3,uv2]
+       61  339040  213538    180   0  0     terrain / premises patch / ground  [position3,normal3,uv2,aPav1]
+       16  169564   27307   1316   0  0     pavement / runway lights / fixtures  [position3,normal3,uv2,color3]
+        5  147646  320825  12108   0  2     aircraft / characters / body and clothes  [position3,normal3,uv2,skinIndex4,skinWeight4]
+       31  144524     124    287   0  2     forest / impostors / cards  [position3,normal3,uv2,aLayer1]
+       24   83968  251904  18191   0  2     aircraft / skin / surface (bareAlu) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]
+        1   67010   54852   2107   0  0     aircraft / instrument panel / gauge faces  [position3,normal3,uv2]
+       29   65216  195648  12228   0  2     aircraft / skin / surface (steelTube) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]
+       11   63792   34584   1558   0  0     town / power lines / cable  [position3,normal3]
+        9   63440   38430   1573   0  0     water / buoys / body  [position3,normal3,uv2]
+       30   61269   29797   1459   0  0/2   props / prop library / texture array  [position3,normal3,uv2,uv12,mlRow1,skinIndex4,skinWeight4]
+       18   56234  168702  13180   0  0/2   aircraft / skin / structure (alclad) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]
+       27   55296   29403   1702   0  0     terrain / island ground / fine ring  [position3,normal3,uv2,aCoarse1,aCoarseN3]
+       82   48832   26826   1124   0  0     terrain / island ground / ring (coarse)  [position3,normal3,uv2]
+        6   47097   35656   1808   0  0     terrain / strip stones / stones  [position3,normal3,uv2,aoV1,aRockH1,aRockM1]
+        2   46208  138624   9747   0  0/2   aircraft / skin / cabin liner (bareAlu)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]
+       11   38664    1484     69   0  2     props / prop library / baked record  [position3,normal3,uv2,uv12]
+        8   36296   69140      0   0  0/2   town / houses / texture-array walls  [position3,normal3,uv2,aHouseLit1,aHouseWin3,aSlot1,aHC4,aHouseAO1,aHR1]
+        1   33047   99141   6971   0  1     aircraft / skin / cabin liner (alclad)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]
+        4   31992    8937    446   0  1/0   water / sea / surface  [position3,normal3,uv2,aWater2]
+        2   23668   71004   4992   0  1/2   aircraft / skin / cabin liner (liner)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]
+        2   20785   62355   4334   0  1/2   aircraft / skin / cabin liner (leatherDark)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]
+        1   20584   12307    505   0  2     world / runway kit / windsock fabric  [position3,normal3,uv2]
+        6   19836   59508   3254   0  0     aircraft / landing gear / tyre and rim texture  [position3,uv2,normal3,aCav1,aRest4]
+        2   16902   50706   3169   0  2     aircraft / skin / surface (alclad) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]
+       12   14718   44154   2415   0  2     aircraft / lights / reflector cup and socket  [position3,uv2,normal3,aCav1,aRest4]
+        8   14240   39648   1394   0  2/1/0 aircraft / model / body groups  [position3,uv2,normal3]
+        9   10598   31794   1739   0  2     aircraft / lights / lens  [position3,uv2,normal3,aCav1,aRest4]
+   OWNERS TOTAL: draws 589, tris 8741944, geo MB 372.76
+   BUFFER UPLOADS a frame (median): 74 calls, 4266 KB; attributes updated on the census frame, by owner: aircraft / skin / surface (steelTube) + scuff 2087 KB (22: position) | aircraft / skin / surface (bareAlu) + scuff 631 KB (10: position) | aircraft / skin / surface (alclad) + scuff 594 KB (2: position) | aircraft / model / body groups 417 KB (4: position) | aircraft / skin / structure (alclad) + scuff 301 KB (8: position) | aircraft / lights / reflector cup and socket 63 KB (4: position) | aircraft / skin / surface (rubber) + scuff 56 KB (4: position) | aircraft / lights / lens 55 KB (5: position) | aircraft / skin / surface (trim) + scuff 43 KB (1: position) | aircraft / glass / pane (shader) 4 KB (1: position) | fx / contact shadow / blobs 0 KB (1: aS)
+   errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+
+PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+  v2           78.96   30.01      0        0   227  2652
+TWIN_BISECT_OK
