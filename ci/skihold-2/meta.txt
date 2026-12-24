@@ -1,0 +1,6 @@
+job: skihold-2
+sha: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+M: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master) in wt-skis-2-m
+H: 3f3f9b5e503ff0583e92b3df069da2bb1f957c2a (claude/pilot-skihold-1) in wt-planes-skinose-1
+B: c6ff5cd984a9740ffb00f384d63034bfb78b96f5 and B2: cecb75e30fbf8816fdd1cb879b885c5eb28e53ce on helper 1
+out: claude/ci-results-skihold-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
