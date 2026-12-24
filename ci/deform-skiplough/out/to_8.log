@@ -1,0 +1,25 @@
+--set 9.bullS=0,9.vP=40
+SET GROUND_SOFT[9].bullS = 0
+SET GROUND_SOFT[9].vP = 40
+SKIROLL {"case":"pc6_powder_to","surf":"powder","ski":1,"mass":1460,"to":{"d":83.4,"t":7,"V":28.3},"sheetTORun":89,"muTable":[0.12,0.24],"says":[],"drag":[{"band":"0-5","V":3.1,"a":3.99,"loadPct":73,"soleN":1263,"soleG":0.088,"ploughN":673,"ploughG":0.047,"sinkCm":12},{"band":"5-10","V":7.5,"a":4.72,"loadPct":63,"soleN":1076,"soleG":0.075,"ploughN":441,"ploughG":0.031,"sinkCm":8.8},{"band":"10-15","V":12.5,"a":4.81,"loadPct":49,"soleN":838,"soleG":0.059,"ploughN":326,"ploughG":0.023,"sinkCm":6},{"band":"15-20","V":17.5,"a":4.99,"loadPct":34,"soleN":579,"soleG":0.04,"ploughN":85,"ploughG":0.006,"sinkCm":3.4},{"band":"20-25","V":22.5,"a":4.94,"loadPct":18,"soleN":311,"soleG":0.022,"ploughN":22,"ploughG":0.002,"sinkCm":2.3},{"band":"25-99","V":26.7,"a":4.58,"loadPct":2,"soleN":29,"soleG":0.002,"ploughN":2,"ploughG":0,"sinkCm":0.7}]}
+  DRAG pc6_powder (mass 1460 kg, mu 0.12)
+    0-5     V 3.1 a 3.99 m/s2 | skis carry 73 % | sole 1263 N (0.088 g) | plough 673 N (0.047 g) | sink 12 cm
+    5-10    V 7.5 a 4.72 m/s2 | skis carry 63 % | sole 1076 N (0.075 g) | plough 441 N (0.031 g) | sink 8.8 cm
+    10-15   V 12.5 a 4.81 m/s2 | skis carry 49 % | sole 838 N (0.059 g) | plough 326 N (0.023 g) | sink 6 cm
+    15-20   V 17.5 a 4.99 m/s2 | skis carry 34 % | sole 579 N (0.04 g) | plough 85 N (0.006 g) | sink 3.4 cm
+    20-25   V 22.5 a 4.94 m/s2 | skis carry 18 % | sole 311 N (0.022 g) | plough 22 N (0.002 g) | sink 2.3 cm
+    25-99   V 26.7 a 4.58 m/s2 | skis carry 2 % | sole 29 N (0.002 g) | plough 2 N (0 g) | sink 0.7 cm
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":609,"to":{"d":82.9,"t":9.7,"V":19.8},"sheetTORun":88,"muTable":[0.12,0.24],"says":[],"drag":[{"band":"0-5","V":3,"a":2.3,"loadPct":63,"soleN":451,"soleG":0.075,"ploughN":244,"ploughG":0.041,"sinkCm":8.2},{"band":"5-10","V":7.5,"a":2.52,"loadPct":48,"soleN":347,"soleG":0.058,"ploughN":96,"ploughG":0.016,"sinkCm":4.6},{"band":"10-15","V":12.5,"a":2.43,"loadPct":32,"soleN":227,"soleG":0.038,"ploughN":32,"ploughG":0.005,"sinkCm":3.1},{"band":"15-20","V":17.4,"a":2.28,"loadPct":10,"soleN":74,"soleG":0.012,"ploughN":7,"ploughG":0.001,"sinkCm":1.6}]}
+  DRAG cub_powder (mass 609 kg, mu 0.12)
+    0-5     V 3 a 2.3 m/s2 | skis carry 63 % | sole 451 N (0.075 g) | plough 244 N (0.041 g) | sink 8.2 cm
+    5-10    V 7.5 a 2.52 m/s2 | skis carry 48 % | sole 347 N (0.058 g) | plough 96 N (0.016 g) | sink 4.6 cm
+    10-15   V 12.5 a 2.43 m/s2 | skis carry 32 % | sole 227 N (0.038 g) | plough 32 N (0.005 g) | sink 3.1 cm
+    15-20   V 17.4 a 2.28 m/s2 | skis carry 10 % | sole 74 N (0.012 g) | plough 7 N (0.001 g) | sink 1.6 cm
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| pc6_powder_to | 1460 | 83.4 | 7 | 28.3 | 89 | 0.12 |  |
+| cub_powder_to | 609 | 82.9 | 9.7 | 19.8 | 88 | 0.12 |  |

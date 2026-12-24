@@ -1,0 +1,13 @@
+HEAD 95b60537e6f4b3b0727d1170a69ca5b27ee56ee9
+build exit 0
+to 1 [9.bullS=0] exit 0 10:20:32
+to 2 [9.bullS=1] exit 0 10:21:03
+to 3 [9.bullS=2] exit 0 10:21:41
+to 4 [9.bullS=1,9.vP=12] exit 0 10:22:11
+to 5 [9.bullS=1,9.vP=20] exit 0 10:22:47
+to 6 [9.bullS=0,9.vP=20] exit 0 10:23:07
+to 7 [9.bullS=2,9.vP=20] exit 0 10:23:44
+to 8 [9.bullS=0,9.vP=40] exit 0 10:24:00
+land 1 [9.bullS=0] exit 0 10:24:30
+land 2 [9.bullS=1,9.vP=20] exit 0 10:25:01
+land 3 [9.bullS=2,9.vP=20] exit 0 10:25:31
