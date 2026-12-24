@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b-oomretry: batch 3 of 3 since 2026-12-24T06:59:40Z
+DONE openfus1-gates-b-oomretry on 392d1499e: PASS 2 / FAIL 1 / NO VERDICT 0 of 3; red: INSTANT
 STRIPINC PASS
 STRIPWORKER PASS
 INSTANT FAIL | (no FAIL-shaped row; see G3.log)
