@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T00:16:48Z (UTC)
+- updated: 2026-12-24T00:25:07Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (brutus1-fix1 here; brutus1-g4 on heads-1, overnight). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -28,6 +28,8 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- wxhw-probe2 (from * World · airfields, WS-549, a PROBE; f70831e6e = claude/wx-hw-probe2, built; _hw_diff_probe.js through its own gate copy _hw_probe_gate.js, node only): HERE, right after brutus1-fix1 (chained). out: claude/ci-results-wxhw-probe2
+- brutus1-pav (from * A0 Assist; card eb1e680a2 = claude/a0-brutus-1, built; file brutus1-pav.txt @0e3155621; MICRO, PAVEMENT, WORLDRENDER, ROADLOD, PROGRAMS, ROUNDTRIP, COMMITHYGIENE at --jobs=1, all node (no browser gate in it); card reds then on master 9bc7a13a5): sent 00:3xZ to the roster-cards helper. out: claude/ci-results-brutus1-pav
 - brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:20Z to baron-1, which didn't wake (disconnected), so cancelled there and sent 21:46Z to heads-1. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
