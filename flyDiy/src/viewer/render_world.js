@@ -2020,8 +2020,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const _nS = THREE.Sphere ? new THREE.Sphere() : null;   // (the headless world test's THREE stub has no Sphere)
   const nearWatched = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
   const nearCraftRoot = o => { let c = null; for (let p = o; p; p = p.parent) if (p.userData && p.userData.craft) c = p; return c; };
-  function nearOnAdd(e) { if (e && e.child) nearWatch(e.child); }
-  function nearOnRemove(e) { if (e && e.child && nearReg) e.child.traverse(o => { if (nearReg.has(o)) nearReg.delete(o); }); }
+  // SHFAR (?shfar=move, PERF 24 Dec): a caster joining or leaving the far set (a shed, a parked aeroplane, a pool's prop) moves
+  // FARCAST.n, and the held far map is drawn again (worldUpdate). Only under the switch; the craft's own pieces never count
+  // (the near map's), nor a UI helper. The parent is asked (a removed child's own parent is already null).
+  const FARCAST = { on: false, n: 0 };
+  const farCasterIn = (par, r) => { if (nearCraftRoot(par)) return false; let c = false; r.traverse(o => { if (!c && o.castShadow && !(o.userData && (o.userData.uiLayer || o.userData.craft))) c = true; }); return c; };
+  function nearOnAdd(e) { if (e && e.child) { nearWatch(e.child); if (FARCAST.on && farCasterIn(e.target, e.child)) FARCAST.n++; } }
+  function nearOnRemove(e) { if (e && e.child && nearReg) e.child.traverse(o => { if (nearReg.has(o)) nearReg.delete(o); }); if (e && e.child && FARCAST.on && farCasterIn(e.target, e.child)) FARCAST.n++; }
   function nearWatch(root) {
     const NL = SHADOW_NEAR.NEAR_LAYER, FL = SHADOW_NEAR.FAR_LAYER;
     const craft = nearCraftRoot(root);
@@ -9862,7 +9867,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // drawn, so a map and its lookup never disagree. SHADOW_RATE.every = 1 is the old behaviour.
     if (sun.shadow) {
       sun.shadow.autoUpdate = false;
-      if (resized || !sun.shadow.map || SUNW.dirty || (SUNW.on && (++SHADOW_RATE.n % Math.max(1, SHADOW_RATE.every | 0)) === 0)) sun.shadow.needsUpdate = true;
+      // SHFAR (?shfar=move): drawn only when the snapped target moved, the sun turned, a caster came or went, or the map is
+      // a second old (and on a resize / a missing map / SUNW dirty as always). Its matrix is still taken with the draw.
+      if (SHFAR.on) { if (SHFAR.step(resized ? 'resize' : !sun.shadow.map ? 'nomap' : SUNW.dirty ? 'sunw' : '', SUNW.on, _sT, SUN, FARCAST.n, shadowHalf)) sun.shadow.needsUpdate = true; }
+      else if (resized || !sun.shadow.map || SUNW.dirty || (SUNW.on && (++SHADOW_RATE.n % Math.max(1, SHADOW_RATE.every | 0)) === 0)) sun.shadow.needsUpdate = true;
       SUNW.dirty = false;   // G655: an empty world map ('near' tier) is drawn once
     }
     if (sunNear && sunNear.shadow) { sunNear.shadow.autoUpdate = false; sunNear.shadow.needsUpdate = true; }
@@ -9895,8 +9903,68 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const SHADOW_RATE = { every: (typeof location !== 'undefined' && /[?&]shrate=(\d)(&|$)/.exec(location.search || '') || [])[1] | 0 || 3, n: 0 };   // the big sun map's cadence (worldUpdate, PERF 2026-09-23)
   const groundAt = (x, z) => world.terrainH(x, z);   // G1080: the ground under the drawn aeroplane (shadow_near.js follow)
   // due(): this frame's worldUpdate will redraw the big sun map (asked before it counts; false where no such map is drawn: PLANT-CALM)
-  SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && SHADOW_RATE.every > 1 && (SHADOW_RATE.n + 1) % SHADOW_RATE.every === 0;
+  // (?shfar=move: whether the held map would be drawn now, by last frame's target)
+  SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && (SHFAR.on ? SHFAR.peek(SUNW.on, sun.target.position, SUN, FARCAST.n, shadowHalf) : SHADOW_RATE.every > 1 && (SHADOW_RATE.n + 1) % SHADOW_RATE.every === 0);
   if (typeof window !== 'undefined') window.SHADOW_RATE = SHADOW_RATE;
+  // ---- SHFAR (PERF 24 Dec) BEGIN ----
+  // THE FAR SUN MAP DRAWN WHEN IT MOVES (?shfar=move; default OFF: every SHADOW_RATE.every frames as above). One draw of the
+  // far map is ~3 ms of CPU (three walks the impostor chunks, the rocks, the buildings, the parked aeroplanes); rolling at the
+  // Plateau a draw every frame is 33.9 ms of work, every 3rd 31.2-31.9, every 9th 29.4. What it holds is still, and its
+  // lookup matrix is the one it was drawn with (three takes it in the draw), so a held map stays right for still casters.
+  // Under the switch it is drawn again only when:
+  //   move    the snapped target went more than D from the last draw's (D = K.frac x the half-width, 40 m at 540;
+  //           ?shfard=<m> a fixed D)
+  //   sun     the sun turned more than K.sunDeg (?shfarsun=<deg>; the near map's sunEps idea, shadow_near.js holdSun)
+  //   caster  a caster joined or left the far set (FARCAST.n: the scene watch's childadded / childremoved)
+  //   age     the map is K.ageS old (?shfarage=<s>, 1 s): what moves without telling (an LOD rung, a pool's count)
+  //   resize / nomap / sunw   as always (the caller's force)
+  // The target is snapped to the texels by the caller on every frame, so every draw is snapped. THE IMPOSTOR BAND: the far
+  // depth drops an impostor within uNearB of the EYE (uCam) - the 3-D trees' rungs are the eye's too, so a held map keeps
+  // both as they were at its draw (no double, no hole); a redraw moves that band edge by up to D at once. Centring the band
+  // on the light's target instead would part it from the eye's rungs (double shadows one side, none the other): not done.
+  // FLYDIY_SHFAR = this: { mode, on, draws, frames, lastWhy, by, sinceLastS, stats(reset), K }.
+  function shfarMake(search, clock) {
+    const q = k => { const m = new RegExp('[?&]' + k + '=([^&]*)').exec(search || ''); return m ? m[1] : null; };
+    const num = (k, d) => { const v = parseFloat(q(k)); return isFinite(v) && v > 0 ? v : d; };
+    const now = clock || (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000);
+    const on = q('shfar') === 'move';
+    const F = { on, mode: on ? 'move' : 'rate', K: { frac: 0.075, minM: 8, dM: num('shfard', 0), sunDeg: num('shfarsun', 0.05), ageS: num('shfarage', 1) },
+      has: false, T: [0, 0, 0], S: [0, 1, 0], gen: 0, t: 0, draws: 0, frames: 0, lastWhy: '', by: {} };
+    F.dist = half => F.K.dM > 0 ? F.K.dM : Math.max(F.K.minM, F.K.frac * (half || 0));
+    F.why = (force, sunOn, T, S, gen, half, t) => {
+      if (force) return force;
+      if (!sunOn) return '';
+      if (!F.has) return 'first';
+      const dx = T.x - F.T[0], dy = T.y - F.T[1], dz = T.z - F.T[2], D = F.dist(half);
+      if (dx * dx + dy * dy + dz * dz > D * D) return 'move';
+      const sl = Math.hypot(S.x, S.y, S.z) || 1;
+      if ((S.x * F.S[0] + S.y * F.S[1] + S.z * F.S[2]) / sl < Math.cos(F.K.sunDeg * Math.PI / 180)) return 'sun';
+      if (gen !== F.gen) return 'caster';
+      if (t - F.t >= F.K.ageS) return 'age';
+      return '';
+    };
+    F.step = (force, sunOn, T, S, gen, half) => {
+      const t = now(); F.frames++;
+      const w = F.why(force, sunOn, T, S, gen, half, t);
+      if (!w) return false;
+      const sl = Math.hypot(S.x, S.y, S.z) || 1;
+      F.has = true; F.T[0] = T.x; F.T[1] = T.y; F.T[2] = T.z; F.S[0] = S.x / sl; F.S[1] = S.y / sl; F.S[2] = S.z / sl;
+      F.gen = gen; F.t = t; F.draws++; F.by[w] = (F.by[w] || 0) + 1; F.lastWhy = w;
+      return true;
+    };
+    F.peek = (sunOn, T, S, gen, half) => !!F.why('', sunOn, T, S, gen, half, now());
+    Object.defineProperty(F, 'sinceLastS', { enumerable: true, get: () => F.has ? now() - F.t : Infinity });
+    F.stats = reset => {
+      const o = { mode: F.mode, draws: F.draws, frames: F.frames, perDraw: F.draws ? +(F.frames / F.draws).toFixed(2) : 0, by: Object.assign({}, F.by), lastWhy: F.lastWhy, sinceLastS: F.sinceLastS };
+      if (reset) { F.draws = 0; F.frames = 0; F.by = {}; }
+      return o;
+    };
+    return F;
+  }
+  // ---- SHFAR (PERF 24 Dec) END ----
+  const SHFAR = shfarMake(typeof location !== 'undefined' ? location.search : '');
+  FARCAST.on = SHFAR.on;
+  if (typeof window !== 'undefined') window.FLYDIY_SHFAR = SHFAR;
   const WARM_SUN = C(0xffa652);
   let dayVer = -1, dayEl = NaN, dayAz = NaN;
   // G1352 THE LIGHT EASES (LIGHT-SMOOTH, 2026-10-03; the user: "luminosity adjustments happen all of a sudden, one frame
