@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-24 16:13Z
+# WORKER-2 status, 2026-12-24 16:14Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
+- **twin-posewin-2**, started 16:13Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -991,6 +992,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:01 b2reds-1 moved to HELPER-A (free now; my box has twin-weld-1 then wingfence-g5 ahead of it); my stopped BASE partial (3 of 27, never pushed) is discarded
 - 16:06 twin-weld-1 DONE (080f9be84): v1, v2, v2-WIN all TWIN_BISECT_OK. AIRCRAFT WELD (verts -> unique by all attributes): v1 1253974 -> 363860 (tris 518947, 80.3 MB); v2 1628071 -> 439697 (tris 637300, 96.1 MB); v2-WIN 1581239 -> 439631 (tris 622652, 92.0 MB): welding would cut the aircraft's verts about 3.5x. wingfence-g5 running
 - 16:13 wingfence-g5 DONE (7c43fde32): ANSWER: the branch's engines sit where BASE puts them with NO fence (br vs ba0: x 1.0170318045 vs 1.0170317753, y 2.0600787401 vs 2.0600787692, i.e. within 0.03 um), not where BASE puts them with its fence (1.01535 / 2.05989, the same diff as g3/g4). So BASE's fence moves the nacelles; the branch (which keeps fences out of the probes) matches fence-free BASE. Note the branch's engines value is the same as in g3 and g4, so those branches already placed them fence-free. def br vs ba: still only beams A/c/k; Cessna STOL identical; 6 branch gates all PASS (STOL, FINALCLEAR, CLIP, COMMITHYGIENE, GEOPARITY, JOINPARITY). My box idle
+- 16:14 twin-posewin-2 (* Twin Otter perf via A0 Integration; 44d472cf1 = 10fcee2d8 + 4 commits: GPS repaint skip, the pose read-outs; twin_bisect adds no spawn/exec/writes) running on my box now (box was free)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
