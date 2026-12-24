@@ -1,4 +1,4 @@
-DONE brutus1-g4: card 74/5/0, NEW rows 8 (CARDDRAG, HOUSEWORKER, MEDIA, PARTS)
+DONE brutus1-g4: card 74/5/0, NEW rows 9 (CARDDRAG, GAMEPREM, HOUSEWORKER, MEDIA, PARTS)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
@@ -34,10 +34,11 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
 ### GAMEPREM
   card:   GAMEPREM FAIL
   master: GAMEPREM PASS
-  -- NEW (card only): 0 --
+  -- NEW (card only): 1 --
+    card:   - page: import tells the player document
   -- same (card and master): 0 --
   -- only on master: 0 --
-  (no FAIL row printed on the card: verdict from the GATE line / no GATE line)
+  (this gate prints its red rows as "  - <check>", not FAIL: rows taken from its "  - " lines on both sides)
 
 ### CARDDRAG
   card:   CARDDRAG FAIL
