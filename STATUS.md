@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T20:42:26Z)
+# WORKER-3 status (2026-12-24T20:42:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1939,6 +1939,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   archae cartow is GOOD with master's card (with prC/prE's card it broke a fus member on the tow): 'END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED'. WHERE w2 along 13.0 m, across -0.1 m (half-width 7.5). Released at 364 m with the line 65 deg up; line max 2.62 kN.
   archae self NEVER TOOK OFF with master's card: 'END archae self: phase STOPPED, outcome rejected-takeoff; at w23 (175 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases ABORT>STOPPED'. WHERE w23 along -175.0 m, across -0.1 m (half-width 2.5). VERDICTS [{"t":8,"code":"rejected-takeoff","note":"not accelerating (-0.01 m/s^2 at V=0.0) — thrust is going nowhere"}]. The PROP line reads 'standard D 0.95 P 12.0 kW: Tstatic 331 N', so thrust is computed, yet V stays 0.0. GLIDER null.
   gliders-prG (4d0145d13, 6 probes) started right after, on helper 2.
+[20:42Z] * Planes · fleet fixes: ws554d-g9 TAKEN (b16791efc = claude/ci-input-ws554d-g9, checked: against g8's tree only _cage_light.js +2/-1; no file writes). Helper 8, starting now. R1 as written. The summary quotes the row lines and the seatH LIGHTDBG blocks (short and long) with their JSON uncut (the {"host"...} 'kids' arrays), the verdict and the wall time; its only DONE line is the last, 'DONE ws554d-g9'.
 
 ## Running now
 none
