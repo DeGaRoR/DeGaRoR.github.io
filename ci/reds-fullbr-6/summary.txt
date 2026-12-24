@@ -1,6 +1,6 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 of 20
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 79 / FAIL 8 / NO VERDICT 0
+lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 80 / FAIL 8 / NO VERDICT 0
 
 SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
 LIVERYREACH            GATE LIVERYREACH: PASS [line 3]
@@ -141,3 +141,4 @@ CARDNAME               GATE CARDNAME: PASS [line 19]
 FLYPOSE                GATE FLYPOSE: PASS [line 19]
 MATONCE                GATE MATONCE: PASS [line 19]
 WXMENU                 GATE WXMENU: PASS [line 19]
+ENGHEADS-PAGE          GATE ENGHEADS-PAGE: PASS [line 20]
