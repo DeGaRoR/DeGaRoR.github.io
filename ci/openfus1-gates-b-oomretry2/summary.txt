@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b-oomretry2
+RUNNING openfus1-gates-b-oomretry2: batch 1 of 4 since 2026-12-24T07:34:21Z
 CABINFAR (not run yet)
 ROUNDTRIP (not run yet)
 PATCHWORKER (not run yet)
