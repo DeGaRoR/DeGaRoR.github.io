@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T01:49:32Z (UTC)
+- updated: 2026-12-24T01:58:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-ws582-4 (from * A0 REDS; 4262ee989 run6.sh, 28 _arch_check runs)
-- last progress: 01:49Z 8/28 done; last: twinBush eng:  FAIL Twin bush hauler: the circuit completes — capsized |  ok T
+- last progress: 01:58Z 12/28 done; last: skymaster eng:  ok Skymaster-alike: the circuit completes |  ok Skymaster-alike:
 - queue: empty
 
 ## Finished jobs
