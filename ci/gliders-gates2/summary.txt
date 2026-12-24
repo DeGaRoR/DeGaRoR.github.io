@@ -1,4 +1,4 @@
-IN PROGRESS (7 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (8 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -72,16 +72,16 @@ LINEUP                 FAIL             FAIL jolene w17: no drop and no bounce a
 SLOPE                  PASS
 SPAWNSEAT              PASS
 SIMWORKER-START        PASS
-ONEWAYLAND             PENDING
-TAILWHEEL              PENDING
-LEAVES                 PENDING
-MONOWHEEL              PENDING
-HUB                    PENDING
-NACELLE                PENDING
-LIGHTWING              PENDING
-RODROW                 PENDING
-ULTRALIGHT             PENDING
-ENGINELESS             PENDING
+ONEWAYLAND             PASS
+TAILWHEEL              FAIL             FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+LEAVES                 PASS
+MONOWHEEL              PASS
+HUB                    PASS
+NACELLE                PASS
+LIGHTWING              PASS
+RODROW                 PASS
+ULTRALIGHT             FAIL             FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+ENGINELESS             PASS
 WATERTANK              PENDING
 FLIGHTQ                PENDING
 SAILPLANE              PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 410, PASS: 62, SKIPPED-BROWSER: 23, FAIL: 8, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 400, PASS: 70, SKIPPED-BROWSER: 23, FAIL: 10, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -570,3 +570,7 @@ FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+-- TAILWHEEL --
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+-- ULTRALIGHT --
+  FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
