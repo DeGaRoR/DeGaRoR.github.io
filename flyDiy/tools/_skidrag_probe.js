@@ -121,7 +121,7 @@ function takeoff(name) {
   for (let k = 0; k < 60 * 25; k++) sim.step(1 / 60);
   const ap = C.makePilot(sim, def, W), c0 = sim.cgPos();
   let ph = '', tRoll = null, out = null;
-  const DB = [0, 5, 10, 15, 20, 25, 99].map((v, j, a) => j < a.length - 1 ? { lo: v, hi: a[j + 1], n: 0, a: 0, load: 0, sole: 0, plough: 0, sink: 0, V: 0 } : null).filter(Boolean);
+  const DB = [0, 5, 10, 15, 20, 25, 99].map((v, j, a) => j < a.length - 1 ? { lo: v, hi: a[j + 1], n: 0, a: 0, load: 0, sole: 0, plough: 0, sink: 0, V: 0, pitch: 0, netF: 0, per: null, elev: 0 } : null).filter(Boolean);
   const mg = sim.totalM * 9.81, muK = SURF[cs.surf] != null && C.GROUND_SKI_MU[SURF[cs.surf]] ? C.GROUND_SKI_MU[SURF[cs.surf]][0] : null;
   let vPrev = 0;
   for (let k = 0; k < 60 * 90; k++) {
@@ -130,7 +130,9 @@ function takeoff(name) {
     if (argv.includes('--drag') && tRoll != null) {
       const Vg = Math.hypot(sim.cgVel()[0], sim.cgVel()[2]), a = (Vg - vPrev) * 60, o = sim.out || {};
       const L = o.skiLoad ? o.skiLoad.reduce((x, y) => x + (y || 0), 0) : 0, b = DB.find(q => Vg >= q.lo && Vg < q.hi);
-      if (b) { b.n++; b.V += Vg; b.a += a; b.load += L; b.sole += (muK != null && cs.ski ? muK * L : 0); b.plough += (o.softF || 0); b.sink += (o.skiSink ? Math.max(...o.skiSink) : (o.softZ || 0)); }
+      if (b) { b.n++; b.V += Vg; b.a += a; b.load += L; b.sole += (muK != null && cs.ski ? muK * L : 0); b.plough += (o.softF || 0); b.sink += (o.skiSink ? Math.max(...o.skiSink) : (o.softZ || 0));
+        b.pitch += Number.isFinite(o.pitch) ? o.pitch : 0; b.netF += (o.propFx && Number.isFinite(o.propFx.netF) ? o.propFx.netF : 0); b.elev += (sim.ctl.elev != null ? sim.ctl.elev : (sim.ctl.de || 0));
+        if (o.skiLoad) { if (!b.per) b.per = o.skiLoad.map(() => 0); o.skiLoad.forEach((x, j) => { b.per[j] += (x || 0); }); } }
     }
     vPrev = Math.hypot(sim.cgVel()[0], sim.cgVel()[2]);
     if (tRoll == null && (sim.ctl.thr || 0) > 0.5 && d > 0.5) tRoll = t;
@@ -140,9 +142,10 @@ function takeoff(name) {
   const r = { case: name + '_to', surf: cs.surf, ski: cs.ski, mass: +sim.totalM.toFixed(0), to: out || { d: null, ph }, sheetTORun: (C.machineSheet(def).TORun != null ? +C.machineSheet(def).TORun.toFixed(0) : null),
               muTable: SURF[cs.surf] != null && C.GROUND_SKI_MU[SURF[cs.surf]] ? C.GROUND_SKI_MU[SURF[cs.surf]] : null, says: (ap.report.verdicts || []).slice(0, 4).map(v => v.code + (v.note ? ': ' + v.note.slice(0, 90) : '')) };
   if (argv.includes('--drag')) r.drag = DB.filter(q => q.n).map(q => ({ band: q.lo + '-' + q.hi, V: +(q.V / q.n).toFixed(1), a: +(q.a / q.n).toFixed(2),
-    loadPct: +(100 * q.load / q.n / mg).toFixed(0), soleN: +(q.sole / q.n).toFixed(0), soleG: +(q.sole / q.n / mg).toFixed(3), ploughN: +(q.plough / q.n).toFixed(0), ploughG: +(q.plough / q.n / mg).toFixed(3), sinkCm: +(100 * q.sink / q.n).toFixed(1) }));
+    loadPct: +(100 * q.load / q.n / mg).toFixed(0), soleN: +(q.sole / q.n).toFixed(0), soleG: +(q.sole / q.n / mg).toFixed(3), ploughN: +(q.plough / q.n).toFixed(0), ploughG: +(q.plough / q.n / mg).toFixed(3), sinkCm: +(100 * q.sink / q.n).toFixed(1),
+    pitchDeg: +(57.2958 * q.pitch / q.n).toFixed(1), netFN: +(q.netF / q.n).toFixed(0), elev: +(q.elev / q.n).toFixed(2), perPct: q.per ? q.per.map(x => +(100 * x / q.n / mg).toFixed(0)) : null }));
   console.log('SKIROLL ' + JSON.stringify(r));
-  if (r.drag) { console.log('  DRAG ' + name + ' (mass ' + r.mass + ' kg, mu ' + muK + ')'); for (const q of r.drag) console.log('    ' + q.band.padEnd(7) + ' V ' + q.V + ' a ' + q.a + ' m/s2 | skis carry ' + q.loadPct + ' % | sole ' + q.soleN + ' N (' + q.soleG + ' g) | plough ' + q.ploughN + ' N (' + q.ploughG + ' g) | sink ' + q.sinkCm + ' cm'); }
+  if (r.drag) { console.log('  DRAG ' + name + ' (mass ' + r.mass + ' kg, mu ' + muK + ')'); for (const q of r.drag) console.log('    ' + q.band.padEnd(7) + ' V ' + q.V + ' a ' + q.a + ' m/s2 | skis carry ' + q.loadPct + ' % | sole ' + q.soleN + ' N (' + q.soleG + ' g) | plough ' + q.ploughN + ' N (' + q.ploughG + ' g) | sink ' + q.sinkCm + ' cm | pitch ' + q.pitchDeg + ' deg | elev ' + q.elev + ' | prop netF ' + q.netFN + ' N | per ski % ' + (q.perPct ? q.perPct.join('/') : '-')); }
   return r;
 }
 const R = [], TO = [];
