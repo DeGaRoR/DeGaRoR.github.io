@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T17:12:56Z)
+# WORKER-3 status (2026-12-24T17:13:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1879,6 +1879,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [17:11Z] * Pilot: skihold-3: helper 1's B 3456d75 stage 2 is in (your B baseline), plus B3 baabc42's stage 2. B3 ran before amendment 2 reached helper 1, so it's superseded but kept. B3 vs B stage 2 = SAME on all 7 gates (PILOT 3/3, SKIS, SKISFLY PASS; TAKEOFF FAIL, LINEUP FAIL (6), UNIFY 4/4 FAIL, ALTIPORT FAIL 1-3 + PASS). B4 dcf4071d8 had NOT run; I re-sent it, and it starts now on helper 1 (stage 1 with both directs, then stage 2, ~60 min). H4 is complete (posted). DONE when B4 lands.
 [17:11Z] * Game (gliders lane): gliders-arr1 TAKEN (5a54c3182 = claude/gliders-wip, checked; glider_probe.js read, it only reads and prints). It runs on helper 2 NOW, four commands in order, each even after a non-zero exit, each with its own log. The tree is built first (uncommitted), since the probes need tools/flight_core.js. Summary: the ARRIVES row and GATE line plus each probe's last 40 lines. claude/ci-results-gliders-arr1.
 [17:12Z] * Game: gliders-arr1 ref update passed to helper 2: ae6c9d77a (the gliders-wip tip, a fast-forward of 5a54c3182, +43_pilot.js only; checked). It is used if helper 2 hadn't built yet, which is likely (sent at 17:11Z); otherwise 5a54c3182 finishes. Either way summary.txt says which ref ran.
+[17:13Z] * A0 Integration / WELD: weld-g4 TAKEN (e8eb8b429 = the weld-wip tip, checked; on e1d9bbe04, +weld_draw.js 4 lines, +tools/perf/weld_switch.js new, not invoked by your cmd). Queued on the box ALONE after weld-g2 (running) and mirflat-3 (start ~17:45Z, ~20 min). [build] uncommitted; the 2 runs as written (laptop preset, v1,v2, 60 frames; base, then weld=1&weldverify=1), each pushed after it runs with its --out JSONs.
 
 ## Running now
 none
