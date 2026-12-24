@@ -9622,8 +9622,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (sun.shadow) {
       sun.shadow.autoUpdate = false;
       // SHFAR (?shfar=move): drawn only when the snapped target moved, the sun turned, a caster came or went, or the map is
-      // a second old (and on a resize / a missing map / SUNW dirty as always). Its matrix is still taken with the draw.
-      if (SHFAR.on) { if (SHFAR.step(resized ? 'resize' : !sun.shadow.map ? 'nomap' : SUNW.dirty ? 'sunw' : '', SUNW.on, _sT, SUN, FARCAST.n, shadowHalf)) sun.shadow.needsUpdate = true; }
+      // a second old (and on a resize / a missing map / SUNW dirty as always), never oftener than every SHADOW_RATE.every
+      // frames but for those forced three. Its matrix is still taken with the draw. The target is sun.target.position, NOT
+      // _sT: farRender() above re-uses _sT for the eye's own snapped point (1 frame in 4, or each frame the eye moves 20 m),
+      // and flying that point is 0.5 x agl / tan(sun) from the light's - past D, a draw on every swap (lowHOME 3080: 179
+      // 'move' draws in 358 frames).
+      if (SHFAR.on) { if (SHFAR.step(resized ? 'resize' : !sun.shadow.map ? 'nomap' : SUNW.dirty ? 'sunw' : '', SUNW.on, sun.target.position, SUN, FARCAST.n, shadowHalf, SHADOW_RATE.every)) sun.shadow.needsUpdate = true; }
       else if (resized || !sun.shadow.map || SUNW.dirty || (SUNW.on && (++SHADOW_RATE.n % Math.max(1, SHADOW_RATE.every | 0)) === 0)) sun.shadow.needsUpdate = true;
       SUNW.dirty = false;   // G655: an empty world map ('near' tier) is drawn once
     }
@@ -9658,7 +9662,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const groundAt = (x, z) => world.terrainH(x, z);   // G1080: the ground under the drawn aeroplane (shadow_near.js follow)
   // due(): this frame's worldUpdate will redraw the big sun map (asked before it counts; false where no such map is drawn: PLANT-CALM)
   // (?shfar=move: whether the held map would be drawn now, by last frame's target)
-  SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && (SHFAR.on ? SHFAR.peek(SUNW.on, sun.target.position, SUN, FARCAST.n, shadowHalf) : SHADOW_RATE.every > 1 && (SHADOW_RATE.n + 1) % SHADOW_RATE.every === 0);
+  SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && (SHFAR.on ? SHFAR.peek(SUNW.on, sun.target.position, SUN, FARCAST.n, shadowHalf, SHADOW_RATE.every) : SHADOW_RATE.every > 1 && (SHADOW_RATE.n + 1) % SHADOW_RATE.every === 0);
   if (typeof window !== 'undefined') window.SHADOW_RATE = SHADOW_RATE;
   // ---- SHFAR (PERF 24 Dec) BEGIN ----
   // THE FAR SUN MAP DRAWN WHEN IT MOVES (?shfar=move; default OFF: every SHADOW_RATE.every frames as above). One draw of the
@@ -9672,6 +9676,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   //   caster  a caster joined or left the far set (FARCAST.n: the scene watch's childadded / childremoved)
   //   age     the map is K.ageS old (?shfarage=<s>, 1 s): what moves without telling (an LOD rung, a pool's count)
   //   resize / nomap / sunw   as always (the caller's force)
+  // THE CAP: move / sun / caster / age draw only once `every` frames (SHADOW_RATE.every: 3, ?shrate=N) have passed since the
+  // last draw, so the switch never draws oftener than the default cadence; the forced three (and the first) draw at once.
   // The target is snapped to the texels by the caller on every frame, so every draw is snapped. THE IMPOSTOR BAND: the far
   // depth drops an impostor within uNearB of the EYE (uCam) - the 3-D trees' rungs are the eye's too, so a held map keeps
   // both as they were at its draw (no double, no hole); a redraw moves that band edge by up to D at once. Centring the band
@@ -9683,12 +9689,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const now = clock || (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000);
     const on = q('shfar') === 'move';
     const F = { on, mode: on ? 'move' : 'rate', K: { frac: 0.075, minM: 8, dM: num('shfard', 0), sunDeg: num('shfarsun', 0.05), ageS: num('shfarage', 1) },
-      has: false, T: [0, 0, 0], S: [0, 1, 0], gen: 0, t: 0, draws: 0, frames: 0, lastWhy: '', by: {} };
+      has: false, T: [0, 0, 0], S: [0, 1, 0], gen: 0, t: 0, n: 0, draws: 0, frames: 0, lastWhy: '', by: {} };
     F.dist = half => F.K.dM > 0 ? F.K.dM : Math.max(F.K.minM, F.K.frac * (half || 0));
-    F.why = (force, sunOn, T, S, gen, half, t) => {
+    F.why = (force, sunOn, T, S, gen, half, t, since, every) => {
       if (force) return force;
       if (!sunOn) return '';
       if (!F.has) return 'first';
+      if (since < Math.max(1, every | 0)) return '';   // the cap (F.n: frames since the last draw)
       const dx = T.x - F.T[0], dy = T.y - F.T[1], dz = T.z - F.T[2], D = F.dist(half);
       if (dx * dx + dy * dy + dz * dz > D * D) return 'move';
       const sl = Math.hypot(S.x, S.y, S.z) || 1;
@@ -9697,16 +9704,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (t - F.t >= F.K.ageS) return 'age';
       return '';
     };
-    F.step = (force, sunOn, T, S, gen, half) => {
-      const t = now(); F.frames++;
-      const w = F.why(force, sunOn, T, S, gen, half, t);
+    F.step = (force, sunOn, T, S, gen, half, every) => {
+      const t = now(); F.frames++; F.n++;
+      const w = F.why(force, sunOn, T, S, gen, half, t, F.n, every);
       if (!w) return false;
       const sl = Math.hypot(S.x, S.y, S.z) || 1;
       F.has = true; F.T[0] = T.x; F.T[1] = T.y; F.T[2] = T.z; F.S[0] = S.x / sl; F.S[1] = S.y / sl; F.S[2] = S.z / sl;
-      F.gen = gen; F.t = t; F.draws++; F.by[w] = (F.by[w] || 0) + 1; F.lastWhy = w;
+      F.gen = gen; F.t = t; F.n = 0; F.draws++; F.by[w] = (F.by[w] || 0) + 1; F.lastWhy = w;
       return true;
     };
-    F.peek = (sunOn, T, S, gen, half) => !!F.why('', sunOn, T, S, gen, half, now());
+    F.peek = (sunOn, T, S, gen, half, every) => !!F.why('', sunOn, T, S, gen, half, now(), F.n + 1, every);
     Object.defineProperty(F, 'sinceLastS', { enumerable: true, get: () => F.has ? now() - F.t : Infinity });
     F.stats = reset => {
       const o = { mode: F.mode, draws: F.draws, frames: F.frames, perDraw: F.draws ? +(F.frames / F.draws).toFixed(2) : 0, by: Object.assign({}, F.by), lastWhy: F.lastWhy, sinceLastS: F.sinceLastS };
