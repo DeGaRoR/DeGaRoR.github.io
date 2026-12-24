@@ -1,0 +1,5 @@
+job skiroll-1 (* Pilot, for A0's ski check); nproc 4; is-shallow false; start 2026-12-24T09:40:50Z
+ref 514248299dff6fdc1165a7247931bb7973ad2eb4 (claude/pilot-probe-skiroll = master 9bc7a13a5 + _skiroll_probe.js); worktree rev-parse 514248299dff6fdc1165a7247931bb7973ad2eb4
+build exit 0 (uncommitted)
+cmd (from flyDiy/): node tools/_skiroll_probe.js --back > ../ci/skiroll-1/roll.log 2>&1 (here into /workspace/out-skiroll-1/ci/skiroll-1/roll.log; a 3600 s timeout wrapper)
+probe exit 0 end 2026-12-24T09:43:48Z
