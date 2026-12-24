@@ -1,15 +1,13 @@
-2026-12-24T15:24:46Z
-RUNNING: reds-fullbr-3b since 12:53Z (* A0 REDS full count list 3 on c6ff5cd98; one lane; summary pushed after every line) - PAUSING after its current line (line 11) for reds-fch-2 then reds-pc6ab-1 (~30 min), then resumes | DONE since: reds-fch-1 3c861cc92, reds-pre-4 3c0b7f9a2, reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291 | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist; card side pushed 13:28Z); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-fullbr-3b (here; pause between lines) / 2 reds-fch-2 (in the pause) / 3 reds-pc6ab-1 (in the pause) / 4 reds-fullbr-4b (here, after 3b) / 5 perf-garage-2 + 2b (helper) / 6 gliders-gates1m (helper)
+2026-12-24T16:01:52Z
+RUNNING: reds-fch-3 since 16:01Z (* A0 REDS; 4011e0c53; FRAMECOST, COVER, ROUNDTRIP; ~25 min) in a pause of reds-fullbr-3b (paused after line 11 of 25; resumes after fch-3) | DONE since: reds-pc6ab-1 bf7461491 (plane 58 FAIL before and after, identical), reds-fch-2 d9e0ea58f (FRAMECOST FAIL (8); --update PASS, baseline rewritten), reds-fch-1 3c861cc92, reds-pre-4 3c0b7f9a2, reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291 | ON HELPERS: perf-garage-2 then 2b (A0 Assist); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-fch-3 (here, in the pause) / 2 reds-fullbr-3b (here; resumes at line 12) / 3 reds-fullbr-4b (here, after 3b) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 186; every result is on its claude/ci-results-<id> branch)
-- gliders-fix4 DONE (here; e65e6a2dc built): still --hands NO break; archae cartow lift-off 11.6 s then fus beam 46 breaks at 222 m; archae winch line ~0.1 kN, no motion; ls4 cartow rejected; ls4 winch completed
-- cutout-net-1 DONE (here; 3c9903b1b built): HEATNET/COWL/COOL PASS, 0 FAIL rows; plain.md + table.md (row 1)
+(last 36 of 188; every result is on its claude/ci-results-<id> branch)
 - heat-impact-4 DONE (here; 9e55308ee built): heat_impact exit 0, PASS->FAIL 45 of 120, second section with the cures
 - reds-jp5-3 DONE (here; 8dec759d6): page exit 0; float x 1.292256 repeats; jp5-2 vs jp5-3 differ only in 'at'
 - gliders-drive1 DONE (here; 0e8dcc854 built): self x4 throw at t 0 (landRep tdInfo null); ENGID PASS; ENGINEDIALS FAIL 3; JOIN PASS on rerun alone; ENGPAGE no such id
@@ -44,3 +42,5 @@ reds-pre-m1
 reds-pre-3
 reds-pre-4
 reds-fch-1
+reds-fch-2
+reds-pc6ab-1
