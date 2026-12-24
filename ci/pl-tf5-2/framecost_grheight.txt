@@ -1,0 +1,53 @@
+FRAMECOST 'stand/world.grHeight' rows, cub and cessna (baseline -> now), word for word; card pl-tf5-1 (5ef1e7e26) vs control pl-tf5-2 (c361a101f, an ancestor of the card); both alone on the box, --jobs=1
+(a row that passes prints nothing in a non-verbose run: an empty side means the row did not fail there)
+-- pl-tf5-1:
+  FAIL cub stand/world.grHeight rose 2 -> 4085.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.grHeight rose 0 -> 4086.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+-- pl-tf5-2:
+  FAIL cub stand/world.grHeight rose 2 -> 2066.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.grHeight rose 0 -> 2856.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+
+FRAMECOST: card GATE FRAMECOST
+GATE FRAMECOST: FAIL (19) | control GATE FRAMECOST
+GATE FRAMECOST: FAIL (19)
+
+== FRAMECOST FAIL rows, card, word for word ==
+  FAIL cub stand/world.grHeight rose 2 -> 4085.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/world.terrainH rose 137.5 -> 1519.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna stand/world.grHeight rose 0 -> 4086.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.terrainH rose 137.5 -> 1519.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+== FRAMECOST FAIL rows, control, word for word ==
+  FAIL cub stand/world.grHeight rose 2 -> 2066.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/world.terrainH rose 137.5 -> 3375 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna stand/world.grHeight rose 0 -> 2856.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.terrainH rose 137.5 -> 247 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
