@@ -1,0 +1,15 @@
+pl-tf5-1 vs control pl-tf5-2, row by row (FAIL rows compared with every number masked to #); both alone on this box, --jobs=1
+
+GATE           | card pl-tf5-1              | control pl-tf5-2
+FRAMECOST      | FAIL (19)                  | FAIL (19)
+PACE           | PASS                       | (not in control: new on the card)
+COVER          | PASS                       | (not in control: new on the card)
+TREEWALK       | PASS                       | (not in control: new on the card)
+WORLDRENDER    | PASS                       | (not in control: new on the card)
+COMMITHYGIENE  | PASS                       | (not in control: new on the card)
+
+== FAIL rows on the card only ==
+== FAIL rows on the control only ==
+== FAIL rows on both: 19 ==
+
+card-only FAIL rows: 0
