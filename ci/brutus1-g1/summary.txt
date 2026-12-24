@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 9 of 10 in; card 70/8/0 so far; card reds on master: 1 of 8; NEW rows so far 2 (BENCHTORN)
+RUNNING brutus1-g1: card lines 10 of 10 in; card 76/10/0 so far; card reds on master: 1 of 10; NEW rows so far 2 (BENCHTORN)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -83,14 +83,14 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   HULLOVER             card: GATE HULLOVER: PASS [card_L09.log]  ||  master: -
   STRIPSURF            card: GATE STRIPSURF: PASS [card_L09.log]  ||  master: -
   TUTORLOCK            card: GATE TUTORLOCK: PASS [card_L09.log]  ||  master: -
-  SNOWMUDFX            card: not run yet  ||  master: -
-  DRAFTING             card: not run yet  ||  master: -
-  PWA                  card: not run yet  ||  master: -
-  ROUTES               card: not run yet  ||  master: -
-  REALREFS             card: not run yet  ||  master: -
-  SCENES               card: not run yet  ||  master: -
-  WORKBENCH            card: not run yet  ||  master: -
-  SNAPSHOTS            card: not run yet  ||  master: -
+  SNOWMUDFX            card: GATE SNOWMUDFX: PASS [card_L10.log]  ||  master: -
+  DRAFTING             card: GATE DRAFTING: PASS [card_L10.log]  ||  master: -
+  PWA                  card: GATE PWA: PASS [card_L10.log]  ||  master: -
+  ROUTES               card: GATE ROUTES: PASS [card_L10.log]  ||  master: -
+  REALREFS             card: GATE REALREFS: FAIL [card_L10.log]  ||  master: not run yet
+  SCENES               card: GATE SCENES: PASS [card_L10.log]  ||  master: -
+  WORKBENCH            card: GATE WORKBENCH: PASS [card_L10.log]  ||  master: -
+  SNAPSHOTS            card: GATE SNAPSHOTS: FAIL [card_L10.log]  ||  master: not run yet
 
 == THE CARD vs MASTER TABLE, BY ROW, for each card red (NEW = card only, same = both, only on master)
   TOW: card GATE TOW: FAIL / PASS / PASS | master not run yet
@@ -119,6 +119,10 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
       (master not run yet) FAIL jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
       (master not run yet) FAIL c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
       (master not run yet) FAIL metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+  REALREFS: card GATE REALREFS: FAIL | master not run yet
+      (master not run yet) FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+  SNAPSHOTS: card GATE SNAPSHOTS: FAIL | master not run yet
+      (master not run yet) FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files 78f57a0df9712358 - run node tools/snapshots.js --write
 
 == LOGS
   card_L01.log
@@ -130,3 +134,4 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   card_L07.log
   card_L08.log
   card_L09.log
+  card_L10.log
