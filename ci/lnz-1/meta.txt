@@ -2,3 +2,6 @@ job: lnz-1 (* Pilot, for World's WS-541 zones; via WORKER-2). Refs z 7c72d10ee (
 z: checkout 7c72d10ee20cc360c5dff4b04df1e4e4519d0ab4 (status after checkout: clean); HEAD checked; built (exit 0): syntax OK, build 7f8f6c7ef5cd
 z: start 2026-12-24T09:35:41Z; nproc 4, loadavg 0.15 0.03 0.01 1/153 671: timeout 6000 node  tools/run_gates.js --no-build --jobs=1 --verbose --only=LINEUP
 z: end 2026-12-24T09:41:14Z, ===== EXIT 1 2026-12-24T09:41:14Z
+w: checkout deced1f6b969a998c508fc100df1ab1fa6e511e1 (status after checkout: clean); HEAD checked; built (exit 0): syntax OK, build 22e6b745d252
+w: start 2026-12-24T09:41:51Z; nproc 4, loadavg 0.80 0.70 0.35 1/153 1030: timeout 6000 node  tools/run_gates.js --no-build --jobs=1 --verbose --only=LINEUP
+w: end 2026-12-24T09:47:23Z, ===== EXIT 1 2026-12-24T09:47:23Z

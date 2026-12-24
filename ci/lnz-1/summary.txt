@@ -1,17 +1,23 @@
-RUNNING lnz-1: z LINEUP FAIL; w LINEUP NOT RUN; p NOT RUN; m NOT RUN
+RUNNING lnz-1: z LINEUP FAIL; w LINEUP FAIL; p NOT RUN; m NOT RUN
 lnz-1 (* Pilot, for World WS-541 zones, via WORKER-2): verdicts from each gate's own GATE lines only; no gate or baseline edited; see meta.txt for refs, HEAD checks, builds, skipped ids and reruns
 
 == z (7c72d10ee, w + LINEUP-SHORT) vs w (deced1f6b, World zones, no fix): LINEUP, --jobs=1
   z: LINEUP FAIL  [GATE lines: FAIL (6)]
-  w: NOT RUN yet
+  w: LINEUP FAIL  [GATE lines: FAIL (9)]
   -- the w17 rows, word for word:
      z: FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>LINEUP>FLARE
      z: FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>LINEUP>FLARE
      z: FAIL jolene w17: no drop and no bounce after the first second - 3.15 m/s
+     w: FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+     w: FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
   -- the w18 rows, word for word:
      z: (no row naming w18)
+     w: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+     w: FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
   -- the w24 rows, word for word:
      z: (no row naming w24)
+     w: FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+     w: FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
   -- every FAIL row, word for word:
      z: FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>LINEUP>FLARE
      z: FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>LINEUP>FLARE
@@ -19,6 +25,15 @@ lnz-1 (* Pilot, for World WS-541 zones, via WORKER-2): verdicts from each gate's
      z: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
      z: FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
      z: FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+     w: FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+     w: FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+     w: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+     w: FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+     w: FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+     w: FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+     w: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+     w: FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+     w: FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
 
 == p (9dd3c0c0c, master + LINEUP-SHORT) vs m (9bc7a13a5, master): gate by gate, red rows BY NAME (numbers masked for the match only; rows shown as printed)
   LINEUP      p: NOT RUN yet  |  m: NOT RUN yet
