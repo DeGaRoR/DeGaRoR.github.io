@@ -40,3 +40,4 @@ A killed / OOM / no-verdict gate is retried once alone: same command with --jobs
 2026-12-24T06:34:46Z B08 end rc=1 end 2026-12-24T06:34:27Z
 2026-12-24T06:34:49Z HEAD check 22eac83fcc7cb575103a73cd5c08d740e198dda9 OK
 2026-12-24T06:34:49Z B09 start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ALTIPORT -> B09.log
+2026-12-24T06:53:51Z B09 end rc=1 end 2026-12-24T06:53:36Z
