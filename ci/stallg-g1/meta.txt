@@ -1,0 +1,5 @@
+job stallg-g1 from * Pilot (the autopilot's AoA stall guard; master twin = today's master battery)
+ref 0db2cf568321e733035c326a8ae0773708584e8c (0db2cf568 ([build]: build.js once, local only, never pushed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T00:35:10Z
+NOTE: PILOT and TAKEOFF are SKIPPED-TIMING (node-only worker refuses wall-clock limits) and were taken out of the --only list; nothing else in the command changed. The other 8 gates: no browser launcher, no verdict on a measured time.

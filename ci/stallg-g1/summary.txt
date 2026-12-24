@@ -1,0 +1,13 @@
+RUNNING stallg-g1
+PILOTMATRIX (not run yet)
+APSMOOTH (not run yet)
+WS109 (not run yet)
+TOUR (not run yet)
+ROUTE (not run yet)
+FLIGHTQ (not run yet)
+ALTIPORT (not run yet)
+DESIGNSIM (not run yet)
+PILOT SKIPPED SKIPPED-TIMING (test_pilot.js:697 check(... dtq < 40): the first ap.stol read must take < 40 ms wall-clock)
+TAKEOFF SKIPPED SKIPPED-TIMING (_takeoff_check.js:325 check(cpu < 60, 'measured inside a minute of CPU time'))
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 / not run yet 8 of 10
