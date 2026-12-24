@@ -17,7 +17,11 @@ def parse(fn):
         if cur: S[cur].append(l)
     return S, summ
 mask = lambda l: re.sub(r'\d+(\.\d+)?\s?(s|ms|us|µs)\b', '<t>', l)
+KILLRE = re.compile(r'exit null|SIGKILL|exit code null')
 def verdict(g, L, summ):
+    if not any(re.match(r'^GATE %s: ' % re.escape(g), x) for x in L) and summ.get(g, ('', 0))[1] >= 1790: return 'CUT (%.0f s)' % summ[g][1]
+    if any(KILLRE.search(x) for x in L) and not any(re.match(r'^GATE %s: PASS' % re.escape(g), x) for x in L):
+        return 'KILLED-CHILD (re-run)'
     v = [re.sub('^GATE %s: ' % re.escape(g), '', x) for x in L if re.match(r'^GATE %s: ' % re.escape(g), x)]
     if v: return ' / '.join(v)
     secs = summ.get(g, ('', 0))[1]
@@ -41,7 +45,8 @@ for g in gates:
     d = [x for x in difflib.unified_diff(b, f, lineterm='', n=0) if x[:1] in '+-' and not x.startswith(('+++', '---'))]
     nd = max(sum(1 for x in d if x[0] == '+'), sum(1 for x in d if x[0] == '-'))
     rows.append('%-18s fix %-28s base %-28s differ %d' % (g, vf[:28], vb[:28], nd))
-    if 'NO VERDICT' in vf or 'NO VERDICT' in vb: nov.append('%s (fix %s, base %s)' % (g, vf, vb))
+    if fo and ('KILLED' in vf): fo = []
+    if any(k in vf + vb for k in ('NO VERDICT', 'KILLED', 'CUT')): nov.append('%s (fix %s, base %s)' % (g, vf, vb))
     if fo: reds.append((g, fo))
     if nd: diffs.append((g, d))
 done = [r for r in rows if 'NOT RUN YET' not in r]

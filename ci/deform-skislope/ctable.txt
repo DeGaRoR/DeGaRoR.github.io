@@ -1,7 +1,7 @@
-C: 142 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 14; NO VERDICT: 3
-gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE
-gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE SNOWMUDFX
-NO VERDICT: PHONETRIP (fix PASS, base NO VERDICT (KILLED, 580 s)); DMGGEAR (fix NO VERDICT (CUT, 1800 s), base NO VERDICT (CUT, 1800 s)); DMGWIND (fix NO VERDICT (CUT, 1800 s), base NO VERDICT (CUT, 1800 s))
+C: 187 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 31; NO VERDICT: 13
+gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER
+gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS FRAMECOST HOUSEWORKER SNOWMUDFX
+NO VERDICT: PHONETRIP (fix PASS, base KILLED-CHILD (re-run)); DMGGEAR (fix CUT (1800 s), base CUT (1800 s)); DMGWIND (fix CUT (1800 s), base CUT (1800 s)); DMGPAGEW (fix KILLED-CHILD (re-run), base PASS); FRAMECOST (fix KILLED-CHILD (re-run), base FAIL (15)); CABINFAR (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); GAUGECULL (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); ROUNDTRIP (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PAVEXACT (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPINC (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PATCHWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); COMPSTEPS (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run))
 
 FIX-ONLY RED ROWS (word for word):
 
@@ -72,6 +72,157 @@ DIFFERING LINES (base -, fix +; timings masked):
     +  ok    computed once per build (<t> in node: flight cases 4392.15, bench 50.16, the dynamic ones 24253.58); a second build of the same spec takes it from the cache in <t>
     -  ok    computed once per build (<t> in node: flight cases 11664.88, bench 87.74, the dynamic ones 71095.78); a second build of the same spec takes it from the cache in <t>
     +  ok    computed once per build (<t> in node: flight cases 11782.97, bench 84.57, the dynamic ones 62019.52); a second build of the same spec takes it from the cache in <t>
+  == DMGPAGEW (7)
+    -  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, <t> of sim time; the worker's verdict {"reason":"a fus member broke"}; wall <t>, 7617 MB
+    -  the page: {"br":107,"firstT":1.367,"recs":127,"riding":744264,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+    -  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-44.4,"len":0.037,"rest":0.021,"tri":1594},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tub
+    -  the cut-through at the end: {"recs":50,"copies":11556,"clipped":9954,"meshes":51,"bad":0,"built":59,"refills":613}
+    -  the wreck lying, the last <t> of <t> more: {"frames":120,"rested":118,"why":{"moved":2,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":8.5,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+    -  ok    the worker's breaks on the page, the skin break and the debris ran there
+    -GATE DMGPAGEW: PASS
+    +  FAIL  child exit null SIGKILL
+    +GATE DMGPAGEW: FAIL
+    +(exit code 1)
+  == DMGWALL (1)
+    -  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5283432 -> 0; torn w/o damage base 0 -> 0, w/o strain 1839 -> 976; bind <t>, over 8 0/38050
+    +  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5280619 -> 0; torn w/o damage base 0 -> 0, w/o strain 1839 -> 976; bind <t>, over 8 0/38050
+  == DMGLOOK (4)
+    -PASS cub trunk-2.5 (<t>, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 7 events (measure <t> once); stations {"whole":2,"unparted":2,"station":6}
+    +PASS cub trunk-2.5 (<t>, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 7 events (measure <t> once); stations {"whole":2,"unparted":2,"station":6}
+    -PASS cub noseover (<t>, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 7 events (measure <t> once); stations {"whole":9,"unparted":0,"station":9}
+    +PASS cub noseover (<t>, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 7 events (measure <t> once); stations {"whole":9,"unparted":0,"station":9}
+    -PASS jodel trunk-0 (<t>, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 4 events (measure <t> once); stations {"whole":16,"unparted":6,"station":4}
+    +PASS jodel trunk-0 (<t>, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 4 events (measure <t> once); stations {"whole":16,"unparted":6,"station":4}
+    -PASS metal trunk-0 (<t>, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 19 events (measure <t> once); stations {"whole":34,"unparted":18,"station":39}
+    +PASS metal trunk-0 (<t>, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 19 events (measure <t> once); stations {"whole":34,"unparted":18,"station":39}
+  == DMGSCAR (3)
+    -  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 13.663 / <t> a frame
+    +  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 11.791 / <t> a frame
+    -  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 18.822 / <t> a frame
+    +  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 17.661 / <t> a frame
+    -  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 19.022 / <t> a frame
+    +  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 17.266 / <t> a frame
+  == DMGOCCUPANT (1)
+    -  live true, the mirror's occView true; the bands reached the page at <t>; the card at <t> (over true); verdict "a fus member broke"; 7509 MB
+    +  live true, the mirror's occView true; the bands reached the page at <t>; the card at <t> (over true); verdict "a fus member broke"; 7474 MB
+  == DMGSCUFF (3)
+    -  ok    the pass cut by the frame's time (<t> a tick: 51 ticks) makes the same bytes
+    +  ok    the pass cut by the frame's time (<t> a tick: 42 ticks) makes the same bytes
+    -  ok    the pass cut by the frame's time (<t> a tick: 40 ticks) makes the same bytes
+    +  ok    the pass cut by the frame's time (<t> a tick: 54 ticks) makes the same bytes
+    -  ok    the pass cut by the frame's time (<t> a tick: 47 ticks) makes the same bytes
+    +  ok    the pass cut by the frame's time (<t> a tick: 46 ticks) makes the same bytes
+  == GFX (2)
+    -  ok   New career (none saved): FLYDIY_MODE career, a new id cmy1z4b2g named "your career", listed and the last; no fresh flag
+    +  ok   New career (none saved): FLYDIY_MODE career, a new id cmy1yrmhd named "your career", listed and the last; no fresh flag
+    -  ok   New career over a saved one: a NEW id (cmy1z4b2n), "your career 2", the old document byte for byte (app.js writes the new one)
+    +  ok   New career over a saved one: a NEW id (cmy1yrmhj), "your career 2", the old document byte for byte (app.js writes the new one)
+  == PROGRAMS (1)
+    -  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (<t> a program (62 KB of GLSL, 1.3 ns a char); 2 owner look-ups; warm + 200 frames: on <t>, off <t>, lite <t>)
+    +  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (<t> a program (62 KB of GLSL, 1.7 ns a char); 2 owner look-ups; warm + 200 frames: on <t>, off <t>, lite <t>)
+  == COVER (3)
+    -  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (3 in <t>, {"c":44,"m":44,"l":0,"d":8,"v":9.8,"h":2,"k":1,"w":1,"r":60})
+    +  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in <t>, {"c":44,"m":44,"l":0,"d":8,"v":35.4,"h":2,"k":1,"w":1,"r":60})
+    -  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a <t> budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1293 updates)
+    +  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a <t> budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1319 updates)
+    -  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.7918459999928018})
+    +  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.8695210000005318})
+  == COVERBLOCKS (2)
+    -  ok   2 the memory is steady on the budgets of the game at 40 m/s  (162 MB at first, at most 120)
+    +  ok   2 the memory is steady on the budgets of the game at 40 m/s  (165 MB at first, at most 143)
+    -  ok   5 a block let go frees its own buffers alone  (995 wrappers, 0 with the prototype's)
+    +  ok   5 a block let go frees its own buffers alone  (1010 wrappers, 0 with the prototype's)
+  == LAWN (1)
+    -  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, <t> (the near grass 2.84, the lawn 13.03))
+    +  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, <t> (the near grass 1.58, the lawn 6.81))
+  == FRAMECOST (229)
+    -  ok   cub: the page booted, rolled out and rendered its views  (garage <t>, roll-out <t>, total <t> wall; 490 programs; page errors 180)
+    -       memory after the roll-out (MiB, reported): {"heapUsed":902.3,"arrayBuffers":3378.5,"external":3445.9,"rss":4814}; at the end {"heapUsed":902.1,"arrayBuffers":3384.8,"external":3452.1,"rss":4912.7}
+    -  ok   cub: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 90 of 94 shadow draws a frame, map drawn every frame; fold {"from":79,"to":2,"verts":547842,"skip":{"depth":1,"written":41,"hidden":1,"alone":1}})
+    -       reads (reported): garage 1664 fetches 244.6 MiB, 260 images 55.5 MiB, canvas drawImage 701 / getImageData 645 (663.0 MiB); roll-out 0 fetches 0.0 MiB, 0 images 0.0 MiB, canvas drawImage 7 / getImageData 6 (7.6 MiB)
+    -       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 892 worker messages
+    -       crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+    -  ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4.3 m off)
+    -  info cub stand: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
+    -  info cub taxi: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
+    -  ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+    -  ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+    -  ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+    -  ok   cub: no script, timer or frame of the page threw
+    -  ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+    +  FAIL cub: the page booted, rolled out and rendered its views  (exit null: )
+    -       memory after the roll-out (MiB, reported): {"heapUsed":978.2,"arrayBuffers":3394.9,"external":3462.3,"rss":5055.6}; at the end {"heapUsed":979.1,"arrayBuffers":3401.3,"external":3468.6,"rss":5048.5}
+    +       memory after the roll-out (MiB, reported): {"heapUsed":977.6,"arrayBuffers":3394.9,"external":3462.3,"rss":4928.9}; at the end {"heapUsed":978.6,"arrayBuffers":3401.3,"external":3468.6,"rss":4932.7}
+    -  ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (1 counters: cb.onBeforeRender 4 -> 104)
+    -  ok   SELF-TEST b_uniformPerFrame_x1092 turns the gate red  (3 counters: gl.uniform1f 421 -> 436; gl.uniform3f 225.5 -> 257; gl.uniform4fv 1690 -> 1770)
+    -  ok   SELF-TEST c_matrixAutoUpdate_x15893 turns the gate red  (2 counters: three.updateMatrix 4010 -> 4881)
+    -  ok   SELF-TEST d_foldUndone_x2 turns the gate red  (2 counters: draws 90 -> 202; draws.own 86 -> 202)
+    -  cub · stand · per frame: counter, baseline, now
+    -    stand/bytes.bufferSubData                         19072      15296  down
+    -    stand/bytes.texSubImage2D                        124992      72828  down
+    -    stand/bytes.uniforms                             414928     316766  down
+    -    stand/cb.onAfterRender                                2          2  
+    -    stand/cb.onBeforeRender                               4          4  
+    -    stand/draws.main                                   1034        844  down
+    -    stand/draws.other                                    17         17  
+    -    stand/draws.total                                  1097        884  down
+    -    stand/gl.bindTexture                                745        651  down
+    -    stand/gl.bindVertexArray                           1079        869  down
+    -    stand/gl.bufferSubData                               13         13  
+    -    stand/gl.calls                                   9033.5     7373.5  down
+    -    stand/gl.texSubImage2D                               71         48  down
+    -    stand/gl.uniform1f                                  498        421  down
+    -    stand/gl.uniform1fv                                  24          6  down
+    -    stand/gl.uniform1i                                    2          2  
+    -    stand/gl.uniform2f                                  130        100  down
+    -    stand/gl.uniform3f                                  128      225.5  ALLOW
+    ... 195 more
+  == CABINFAR (2)
+    -FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit null 
+    -FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit null 
+    +FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit 0 
+    +FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0 
+  == GAUGECULL (8)
+    -ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 271 / 271
+    -ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+    -ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 958 / 958 draws; hidden on it 0 (were 30); 5 frames main 981 / 981
+    -ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+    -ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.4178506526946362e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uC | OFF point 2700 the same block
+    -ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+    -   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_t
+    +FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit 0  | off exit null 
+    -GATE GAUGECULL: FAIL (1)
+    +GATE GAUGECULL: FAIL (2)
+  == ROUNDTRIP (18)
+    -  ok   setup: the page booted touched and lifted on Fly
+    -  ok   G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+    -  ok   the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen night weather sound; 98 rows, 70 pills)
+    -  ok   ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+    -  ok   GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel none)
+    -  ok   nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)  (on the panel none; the screen open true; 16 reloading choices, live none)
+    -  ok   the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["night","weather"]},{"k":"graphi
+    -  ok   a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+    -  ok   G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"
+    -  ok   a graphics pick made from the setup screen waits for Apply, then holds (the screen closed)  ({"row":"anti-aliasing","was":"auto","picked":"off","pending":"auto","gfx":"off","closed":true})
+    -  ok   LIVE: a switch flipped on the setup screen shows in the rail  ({"before":{"setup":true,"rail":true},"after":{"setup":false,"rail":false}})
+    -  ok   LIVE: a switch flipped in the rail shows on the setup screen  ({"before":{"setup":false,"rail":false},"after":{"setup":true,"rail":true}})
+    -  ok   touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+    -  ok   a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft worldCompile frames shedCompile; links 142, gl.calls 114710, draws.total 7444, bytes.bufferData 1467316, bytes.bufferSubData 5367220, world.terrainH 411, three.updateMatrixWorld 1123
+    -  ok   after the lift, nothing links (30 frames)  (gl.calls 235915, draws.total 25640, bytes.bufferData 262144, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 82440)
+    -  ok   the setup screen goes with the loading screen
+    -  ok   setup: no script, timer or frame of the page threw
+    +  FAIL setup: the page booted touched and lifted on Fly  (exit null: )
+    +  FAIL G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on undefined)
+    -GATE ROUNDTRIP: FAIL (2)
+    +GATE ROUNDTRIP: FAIL (4)
+  == COMPSTEPS (1)
+    -FAIL the steps child: exit null 
+    +FAIL the inline child: exit null 
+  == GARAGEFIRST (2)
+    -  ok   5 the join fell mid-run, at or after settle  (images upload worldCompile frames craft)
+    +  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+    -  ok   5b it names exactly the steps left, in order  (images upload worldCompile frames craft)
+    +  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
   == SNOWMUDFX (4)
     -FAIL E the cost on powder: the frame's simulation p99 under <t> (node), the batch within the pools - median <t>, p99 <t>, 315 instances
     -  (<t>)
@@ -178,7 +329,7 @@ CTXRESTORE         fix PASS                         base PASS                   
 GLLOSS             fix PASS                         base PASS                         differ 0
 PHONEFX            fix PASS                         base PASS                         differ 0
 PHONEBENCH         fix PASS                         base PASS                         differ 0
-PHONETRIP          fix PASS                         base NO VERDICT (KILLED, 580 s)   differ 2
+PHONETRIP          fix PASS                         base KILLED-CHILD (re-run)        differ 2
 PHONELAND          fix PASS                         base PASS                         differ 0
 TESTFIELD          fix PASS                         base PASS                         differ 1
 BOOT               fix PASS                         base PASS                         differ 0
@@ -201,14 +352,14 @@ TREEHIT            fix PASS                         base PASS                   
 TREECRASH          fix PASS / FAIL / FAIL           base PASS / FAIL / FAIL           differ 0
 DMGMEMBERS         fix PASS                         base PASS                         differ 0
 DMGCERT            fix PASS                         base PASS                         differ 6
-DMGGEAR            fix NO VERDICT (CUT, 1800 s)     base NO VERDICT (CUT, 1800 s)     differ 0
+DMGGEAR            fix CUT (1800 s)                 base CUT (1800 s)                 differ 0
 GEARFALL           fix PASS                         base PASS                         differ 0
 WILGAGEAR          fix PASS                         base PASS                         differ 0
 SKIS               fix PASS                         base PASS                         differ 0
 WORKSHOP           fix PASS                         base PASS                         differ 0
 EXPERIENCE         fix PASS                         base PASS                         differ 0
 CERTPACE           fix PASS                         base PASS                         differ 0
-DMGWIND            fix NO VERDICT (CUT, 1800 s)     base NO VERDICT (CUT, 1800 s)     differ 0
+DMGWIND            fix CUT (1800 s)                 base CUT (1800 s)                 differ 0
 DMGNOSE            fix PASS                         base PASS                         differ 0
 DMGFALL            fix PASS                         base PASS                         differ 0
 DMGCLUSTERS        fix FAIL                         base FAIL                         differ 0
@@ -220,51 +371,51 @@ DMGSETTLE          fix FAIL                         base FAIL                   
 DMGDRIVE           fix PASS                         base PASS                         differ 0
 DMGNOSEOVER        fix PASS                         base PASS                         differ 0
 DMGSKINGPU         fix PASS                         base PASS                         differ 0
-DMGPAGEW           NOT RUN YET
-DMGWRECK           NOT RUN YET
-DMGWALL            NOT RUN YET
-DMGLOOK            NOT RUN YET
-DMGHEAL            NOT RUN YET
-DMGDAMP            NOT RUN YET
-DMGTYRE            NOT RUN YET
-DMGFABRIC          NOT RUN YET
-DMGCOMPOSITE       NOT RUN YET
-DMGSCAR            NOT RUN YET
-DMGOCCUPANT        NOT RUN YET
-DMGSCUFF           NOT RUN YET
-GFX                NOT RUN YET
-BACKGUARD          NOT RUN YET
-PROGRAMS           NOT RUN YET
-CUTFOLD            NOT RUN YET
-COVER              NOT RUN YET
-COVERGROW          NOT RUN YET
-COVERBLOCKS        NOT RUN YET
-WORLDRAIL          NOT RUN YET
-TREEPACKJS         NOT RUN YET
-GRASSSIDES         NOT RUN YET
-GREENGRASS         NOT RUN YET
-LAWN               NOT RUN YET
-FRAMECOST          NOT RUN YET
-CABINFAR           NOT RUN YET
-GAUGECULL          NOT RUN YET
-ROUNDTRIP          NOT RUN YET
-HOUSEWORKER        NOT RUN YET
-PAVEXACT           NOT RUN YET
-STRIPWORKER        NOT RUN YET
-ROADLOD            NOT RUN YET
-MATONCE            NOT RUN YET
-SMALLFAR           NOT RUN YET
-STRIPINC           NOT RUN YET
-PATCHWORKER        NOT RUN YET
-COMPSTEPS          NOT RUN YET
-GARAGEFIRST        NOT RUN YET
-FLYPOSE            NOT RUN YET
-STAND              NOT RUN YET
-ROLLSND            NOT RUN YET
-PWA                NOT RUN YET
-WINGSMITH          NOT RUN YET
-UPDATE             NOT RUN YET
-PLANETHUMB         NOT RUN YET
+DMGPAGEW           fix KILLED-CHILD (re-run)        base PASS                         differ 7
+DMGWRECK           fix PASS                         base PASS                         differ 0
+DMGWALL            fix FAIL                         base FAIL                         differ 1
+DMGLOOK            fix PASS                         base PASS                         differ 4
+DMGHEAL            fix PASS                         base PASS                         differ 0
+DMGDAMP            fix FAIL (4)                     base FAIL (4)                     differ 0
+DMGTYRE            fix FAIL (5)                     base FAIL (5)                     differ 0
+DMGFABRIC          fix PASS                         base PASS                         differ 0
+DMGCOMPOSITE       fix PASS                         base PASS                         differ 0
+DMGSCAR            fix FAIL (2 of 111)              base FAIL (2 of 111)              differ 3
+DMGOCCUPANT        fix PASS                         base PASS                         differ 1
+DMGSCUFF           fix PASS                         base PASS                         differ 3
+GFX                fix PASS                         base PASS                         differ 2
+BACKGUARD          fix PASS                         base PASS                         differ 0
+PROGRAMS           fix FAIL (1)                     base FAIL (1)                     differ 1
+CUTFOLD            fix PASS                         base PASS                         differ 0
+COVER              fix PASS                         base PASS                         differ 3
+COVERGROW          fix PASS                         base PASS                         differ 0
+COVERBLOCKS        fix PASS                         base PASS                         differ 2
+WORLDRAIL          fix PASS                         base PASS                         differ 0
+TREEPACKJS         fix PASS                         base PASS                         differ 0
+GRASSSIDES         fix PASS                         base PASS                         differ 0
+GREENGRASS         fix PASS                         base PASS                         differ 0
+LAWN               fix PASS                         base PASS                         differ 1
+FRAMECOST          fix KILLED-CHILD (re-run)        base FAIL (15)                    differ 229
+CABINFAR           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 2
+GAUGECULL          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 8
+ROUNDTRIP          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 18
+HOUSEWORKER        fix FAIL (4)                     base FAIL (4)                     differ 0
+PAVEXACT           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+STRIPWORKER        fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+ROADLOD            fix PASS                         base PASS                         differ 0
+MATONCE            fix PASS                         base PASS                         differ 0
+SMALLFAR           fix PASS                         base PASS                         differ 0
+STRIPINC           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+PATCHWORKER        fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+COMPSTEPS          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 1
+GARAGEFIRST        fix PASS                         base PASS                         differ 2
+FLYPOSE            fix PASS                         base PASS                         differ 0
+STAND              fix PASS                         base PASS                         differ 0
+ROLLSND            fix PASS                         base PASS                         differ 0
+PWA                fix PASS                         base PASS                         differ 0
+WINGSMITH          fix PASS                         base PASS                         differ 0
+UPDATE             fix PASS                         base PASS                         differ 0
+PLANETHUMB         fix PASS                         base PASS                         differ 0
 PLANELISTS         NOT RUN YET
 BOATLAB            NOT RUN YET
 REALREFS           NOT RUN YET
