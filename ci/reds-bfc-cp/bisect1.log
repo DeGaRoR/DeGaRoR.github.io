@@ -11,3 +11,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 1 step)
 [9102a55eab85e2aac6a91c37b20f2e2dc9bbc022] brutus-1: merge planes-ws551-2 (b7660c1a8); 90_node_exports.js: export lists unioned, master's CERT-STRICT block kept
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[020b98c9964105f72b40954b1755c49cd342d776] brutus-1: merge wx-menu-1 (7ae02843d)
+running 'bash' '/tmp/reds-bis/step.sh'
