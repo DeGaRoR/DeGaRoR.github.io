@@ -17,7 +17,7 @@
 // honours it). Never on SwiftShader (needGpu true).
 'use strict';
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..', '..');
+const ROOT = path.join(__dirname, '..', '..', '..');   // the repo (the cards and page_rig.js are under flyDiy/)
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
 const all = k => argv.reduce((a, x, i) => (x === '--' + k && argv[i + 1] ? a.concat(argv[i + 1]) : a), []);
