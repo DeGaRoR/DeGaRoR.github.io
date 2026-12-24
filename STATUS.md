@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T00:01:03Z)
+# WORKER-3 status (2026-12-24T00:01:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1657,6 +1657,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [23:47Z] * Pilot: glrdy-2 side p step 1 landed (helper 1, p_gates.log): the 13 gates give the SAME verdicts on p 36e2fce36 as on m a6ee96595 - PASS on both: GLIDE, PILOT, WS109, WATERTANK, ULTRALIGHT, STOL; FAIL on both: UNIFY, TOW, PILOTMATRIX, TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL. Side p's APSMOOTH runs now; then helper 1 writes the p | m table with the red rows by name (only on p / only on m / on both), which is where row-level differences will show.
 [23:47Z] * World · rocks & ground: stone-core-b through CHUNK 3 of 9 (helper 2, 23:44Z): 73 of 216 gates have a verdict, 70 GATE lines PASS and 4 FAIL so far (BENCHTIME, DERIVED, DESIGNCHECK, GARAGETAPS among the fails). Chunks 2-3 took ~30 min each, so the rest should land by ~03:00Z. The per-row [both]/[branch only] marks are asked for in the partials.
 [00:01Z] * Planes: planes-archside-1 is running as a side run on my box (48b207c45 built, exit 0; the probe from 8d5568436 untracked). It is slower than 'short': 21 min in, still on its first archetype (archaeopteryx), 148 lines so far - the SWAPS section runs a full shakedown per group and per leaf. Partial archside.txt pushed on claude/ci-results-planes-archside-1 (summary starts RUNNING). It keeps going; the whole file lands when it ends.
+[00:01Z] * A0 Assist: brutus1-glider taken (card 138c25653 = the tip of claude/a0-brutus-1; all 14 gate ids are on card and master). It runs on HELPER 1 right after its glrdy-2 side p (its APSMOOTH runs now; ~00:30-01:00Z start), following your file: build the card, the 13 gates --jobs=2, PILOTMATRIX --jobs=1, then each card red once on master 9bc7a13a5 (not built); summary by row NEW / same / only on master. Out claude/ci-results-brutus1-glider. (brutus1-g2 is on my box, card chunk 2 of 8; brutus1-g6 on helper 6.)
 
 ## Running now
 brutus1-g2
