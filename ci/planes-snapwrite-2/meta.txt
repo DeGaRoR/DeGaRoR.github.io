@@ -1,0 +1,21 @@
+base c6ff5cd984a9740ffb00f384d63034bfb78b96f5; one worktree; build staged with git add -A (never committed) so 'git diff' after the write = the write alone; B = 'git checkout -- .' back to the staged build
+write start 15:34:18Z
+write exit 0 15:41:09Z
+== SNAPSHOTS (P) start 15:41:12Z
+== SNAPSHOTS (P) exit 0 15:41:12Z
+== CONTRACTS (P) start 15:41:12Z
+== CONTRACTS (P) exit 0 15:42:11Z
+== FREIGHT (P) start 15:42:11Z
+== FREIGHT (P) exit 0 15:44:48Z
+== PROCURE (P) start 15:44:48Z
+== PROCURE (P) exit 0 15:44:52Z
+clean (= built c6ff5cd98) restored 15:44:53Z
+== SNAPSHOTS (B) start 15:44:53Z
+== SNAPSHOTS (B) exit 0 15:44:53Z
+== CONTRACTS (B) start 15:44:53Z
+== CONTRACTS (B) exit 0 15:45:55Z
+== FREIGHT (B) start 15:45:55Z
+== FREIGHT (B) exit 1 15:46:30Z
+== PROCURE (B) start 15:46:30Z
+== PROCURE (B) exit 0 15:50:29Z
+nproc 4, node v22.24.0; shared the box with deform-sizedgates2 F batch 03

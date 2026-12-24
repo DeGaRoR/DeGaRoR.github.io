@@ -1,1 +1,45 @@
-RUNNING - planes-snapwrite-2 (from * Planes), by [CLOUD] WORKER-9, started 15:33:25Z
+DONE - planes-snapwrite-2 (from * Planes), by [CLOUD] WORKER-9, 15:34-15:50Z. Base c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (brutus-1 tip): fresh detached worktree, HEAD checked, built, never committed.
+
+From flyDiy/: node tools/snapshots.js --write: exit 0 (write.log). It writes CONTRACT_DESIGNS, FREIGHT_CARDS (cub, jodel, c172, c172stol, c172f, twinf) and 23 PROCURE effects, and prints 'stamped 78f57a0df9712358'. The SNAPSHOTS-OF stamp line does NOT change (it stamps the build files' bytes, which are the same), so the values moved through the core alone.
+
+Gates, run directly from flyDiy/tools (each gate's own file; SNAPSHOTS = snapshots.js --check, its registry argv):
+  gate       | P (write applied, uncommitted) | B (clean c6ff5cd98, built)
+  SNAPSHOTS  | PASS                           | PASS
+  CONTRACTS  | PASS                           | PASS
+  FREIGHT    | PASS                           | FAIL (1 of 2570)
+  PROCURE    | PASS                           | PASS
+  Every FAIL line: B FREIGHT: '  - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)'.
+  (Note: B's FREIGHT says '2570 checks (cards from the measurement cache)', P's says '(cards measured)'. B ran after P, so the cache B read is the measurement P made of the same, unchanged build files: B's c172f card is the pre-write one, and the measurement disagrees with it.)
+
+The patch: snap.patch = the write's source changes only (flyDiy/src, text). git diff --stat of the whole write (it also rebuilds, so the built files move too: index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/index.html, lab/sw.js, and career_core.<hash>.js renamed):
+   flyDiy/career_core.eb215d47.js      | 9482 -----------------------------------
+   flyDiy/dev.html                     |   10 +-
+   flyDiy/index.html                   |    6 +-
+   flyDiy/lab/index.html               |    6 +-
+   flyDiy/lab/sw.js                    |    4 +-
+   flyDiy/src/core/72_contract_data.js |    8 +-
+   flyDiy/src/core/76_freight.js       |    2 +-
+   flyDiy/src/core/76_procure.js       |   46 +-
+   flyDiy/sw.js                        |    4 +-
+   flyDiy/tools/flight_core.js         |   58 +-
+   flyDiy/version.json                 |    2 +-
+   11 files changed, 73 insertions(+), 9555 deletions(-)
+  No binary file moved (0 binaries in git diff --numstat). The full diff including the rebuilt files is snap_full_with_rebuilt_files.patch.txt.
+
+The moved fields, per snapshot record, before -> after (fields.txt):
+  72_contract_data.js [design c172stol] massKg 1132 -> 1123; emptyKg 780 -> 770; toM 168 -> 165
+  72_contract_data.js [design c172stol] cruiseKmh 172 -> 171; rangeKm 747 -> 744; cost 156371 -> 156176
+  72_contract_data.js [design c172f] massKg 1018 -> 1009; emptyKg 800 -> 791; toM 240 -> 235
+  72_contract_data.js [design c172f] cruiseKmh 204 -> 203; cost 202874 -> 202821
+  FREIGHT_CARDS c172f (76_freight.js): 5 leaves moved
+      .mass.base.kg: 887.85 -> 889.296
+      .mass.base.x: 0.838 -> 0.836
+      .mass.cg[0]: 0.838 -> 0.836
+      .mass.cg[1]: 0.951 -> 0.95
+      .mass.mtow: 1166.666 -> 1168.099
+  76_procure.js [eng o320 on c172f] cost -13499 -> -13500; toM 60 -> 59; cruiseKmh -20 -> -21
+  76_procure.js [tank long on c172f] toM 8 -> 9; cruiseKmh 2 -> 1
+  76_procure.js [seats 3 on c172f] cost -1535 -> -1537; toM -9 -> -8; cruiseKmh -1 -> -2
+  76_procure.js [fit basic on c172f] toM -6 -> -5; rangeKm 0 -> -1
+  (19 more line pairs changed only spaces: the writer adds a space inside PE_({ ... }))
+  So every moved number is the floats Cessna (c172f = bugReports/cessnaFloatsWOrks.json) or the STOL Cessna (c172stol = builds/cessna_stol_2026-12-07.json). The cub, jodel, c172 and twinf records don't move (only spacing in PROCURE).

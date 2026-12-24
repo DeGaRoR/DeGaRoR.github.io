@@ -1,0 +1,12 @@
+ flyDiy/career_core.eb215d47.js      | 9482 -----------------------------------
+ flyDiy/dev.html                     |   10 +-
+ flyDiy/index.html                   |    6 +-
+ flyDiy/lab/index.html               |    6 +-
+ flyDiy/lab/sw.js                    |    4 +-
+ flyDiy/src/core/72_contract_data.js |    8 +-
+ flyDiy/src/core/76_freight.js       |    2 +-
+ flyDiy/src/core/76_procure.js       |   46 +-
+ flyDiy/sw.js                        |    4 +-
+ flyDiy/tools/flight_core.js         |   58 +-
+ flyDiy/version.json                 |    2 +-
+ 11 files changed, 73 insertions(+), 9555 deletions(-)

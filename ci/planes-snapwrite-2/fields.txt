@@ -1,0 +1,15 @@
+72_contract_data.js [design c172stol] massKg 1132 -> 1123; emptyKg 780 -> 770; toM 168 -> 165
+72_contract_data.js [design c172stol] cruiseKmh 172 -> 171; rangeKm 747 -> 744; cost 156371 -> 156176
+72_contract_data.js [design c172f] massKg 1018 -> 1009; emptyKg 800 -> 791; toM 240 -> 235
+72_contract_data.js [design c172f] cruiseKmh 204 -> 203; cost 202874 -> 202821
+FREIGHT_CARDS c172f (76_freight.js): 5 leaves moved
+    .mass.base.kg: 887.85 -> 889.296
+    .mass.base.x: 0.838 -> 0.836
+    .mass.cg[0]: 0.838 -> 0.836
+    .mass.cg[1]: 0.951 -> 0.95
+    .mass.mtow: 1166.666 -> 1168.099
+76_procure.js [on c172f] cost -13499 -> -13500; toM 60 -> 59; cruiseKmh -20 -> -21
+76_procure.js [on c172f] toM 8 -> 9; cruiseKmh 2 -> 1
+76_procure.js [on c172f] cost -1535 -> -1537; toM -9 -> -8; cruiseKmh -1 -> -2
+76_procure.js [on c172f] toM -6 -> -5; rangeKm 0 -> -1
+(19 more line pairs changed only spaces: the writer adds a space inside PE_({ ... }))
