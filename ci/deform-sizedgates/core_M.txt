@@ -1,0 +1,15 @@
+[run_gates] 0/513 jobs done · running TREESHEETS 30 s, CLOUDSOFT 30 s
+[run_gates] 0/513 jobs done · running TREESHEETS 60 s, CLOUDSOFT 60 s
+[run_gates] 0/513 jobs done · running TREESHEETS 90 s, CLOUDSOFT 90 s
+[run_gates] 0/513 jobs done · running TREESHEETS 120 s, CLOUDSOFT 120 s
+[run_gates] 0/513 jobs done · running TREESHEETS 150 s, CLOUDSOFT 150 s
+[run_gates] 0/513 jobs done · running TREESHEETS 180 s, CLOUDSOFT 180 s
+[run_gates] 0/513 jobs done · running TREESHEETS 210 s, CLOUDSOFT 210 s
+[run_gates] 0/513 jobs done · running TREESHEETS 240 s, CLOUDSOFT 240 s
+[run_gates] 0/513 jobs done · running TREESHEETS 270 s, CLOUDSOFT 270 s
+[run_gates] 0/513 jobs done · running TREESHEETS 300 s, CLOUDSOFT 300 s
+[run_gates] 1/513 jobs done · running CLOUDSOFT 330 s, INSTANT 15 s
+[run_gates] 1/513 jobs done · running CLOUDSOFT 360 s, INSTANT 45 s
+[run_gates] 1/513 jobs done · running CLOUDSOFT 390 s, INSTANT 75 s
+[run_gates] 1/513 jobs done · running CLOUDSOFT 420 s, INSTANT 105 s
+[run_gates] 1/513 jobs done · running CLOUDSOFT 450 s, INSTANT 135 s
