@@ -1,0 +1,5 @@
+sha: 17808061bc92f97f804c06d9021bb57e5aa77298
+job: skihold-3
+H3: 17808061bc92f97f804c06d9021bb57e5aa77298 (claude/pilot-skihold-1, SKI-HOLD 1+2+3) on the box; baseline skihold-2 M 9bc7a13a5 logs
+B: 3456d75dfa3e7c6987a6fc70384617450e12619c (brutus-1 tip, new baseline, run) and B3: baabc42f44b27a866a806536b2f4733087667f8c (claude/pilot-skihold3-b2) on helper 1 (Pilot amendment; 8fe0434f7 never started)
+out: claude/ci-results-skihold-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

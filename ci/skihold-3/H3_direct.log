@@ -1,0 +1,6 @@
+ARDENT {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":116.3,"maxSkiSinkCm":0.7,"maxSoftZcm":0.7,"skiPos":[0.98],"roll":50,"vLiftoff":28.1,"tRoll":74.5,"holdSlide":27.5,"to15m":216,"stripLeftAtLiftoff":126,"says":["1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot","43.6 backtrack: the run needs 115 m, 167 m ahead of the hold - back along the strip to its end (33 m more): the whole strip","54.2 pivot: the taxi point is behind — turning on the spot","70.7 backtrack: rolling on to the end of the strip (43 m from it) to turn round 9 m from it - the whole strip for the take-off","103.9 committed-takeoff: past the point of stopping at V=13.9 with 182 m left — Vr in 38 m, continuing"],"wallS":255}
+
+mt_strip: 210 x undefined m, ends 1020.0 / 1038.9 m; persona expert
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_packed | packed | 1460 | take-off | off | 50 | 55 | 216 | 126 | 0.7 / 0.7 | 0.98 | 0 y / 0 b |
