@@ -1,0 +1,6 @@
+job: stonereach-fc
+sha: c361a101f40f192c15f08f699682815e434c046b
+b: c361a101f40f192c15f08f699682815e434c046b (claude/a0-brutus-1 tip)
+r: 00d352f2479c615df08b552f863f47eca47b49b8 (claude/probe-stonereach-off)
+order b, r, b; FRAMECOST alone, --jobs=1, nothing beside it
+out: claude/ci-results-stonereach-fc (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
