@@ -1,0 +1,7 @@
+job gliders-weak-b (* Game, ordered by A0); WORKER-4, nproc 4; ref bb2563452083b7ff6c2f14b79a0f0939ebadee3c; worktree rev-parse bb2563452083b7ff6c2f14b79a0f0939ebadee3c; is-shallow false; start 2026-12-24T16:36:19Z
+commands, from the worktree's top: node flyDiy/tools/build.js (never committed); node --max-old-space-size=4096 flyDiy/tools/_tow_check.js --shard=0/3 > run.log 2>&1
+skichain-1 z's trace (pid 31137) PAUSED (SIGSTOP) during gliders-weak-a and -b, so this ran alone on the machine
+build exit 0
+tow_check exit 1 start 2026-12-24T16:36:23Z end 2026-12-24T16:42:59Z
+kernel kills: 0
+tracked changes (the build, never committed): 5
