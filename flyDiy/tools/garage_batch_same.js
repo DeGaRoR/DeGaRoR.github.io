@@ -30,13 +30,18 @@
   // warm: the STILL frames, then until every chunk is merged (BUDGET per render), at most 400 small draws
   aim(views[0]); let warm = 0; for (; warm < 400; warm++) { draw0(small, cam, true); if (warm > B.STILL + 2 && B.deferred === 0) break; }
   const st = B.stats();
+  // THE MATRIX CENSUS (Perf Lead, 24 Dec): the batch merges only meshes of the same world matrix - how the editor's visible
+  // meshes spread over matrices says what that costs (most on one matrix: the gain stays; mostly singles: the per-part groups)
+  const census = (() => { const m = new Map(); root.traverseVisible(o => { if (!o.isMesh || (o.userData && (o.userData.edHi || o.userData.gbMerged))) return;
+    const k = o.matrixWorld.elements.join(','); m.set(k, (m.get(k) || 0) + 1); });
+    const g = [...m.values()].sort((a, b) => b - a); return { meshes: g.reduce((a, b) => a + b, 0), matrices: g.length, top5: g.slice(0, 5), singles: g.filter(x => x === 1).length }; })();
   { const b = new THREE.Box3(); let n = 0; for (const g of B.groups.values()) if (g.mesh) for (const o of g.members) { b.expandByObject(o); n++; }
     if (n) { const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.2, b.getSize(new THREE.Vector3()).length() / 2); views.push(Object.assign({ name: 'close-merged(' + n + ')' }, sph(30, 20, r * 2.2, c))); } }
   const buf = () => new Uint8Array(W * H * 4);
   const shot = on => { const px = buf(); draw0(rt, cam, on); R.readRenderTargetPixels(rt, 0, 0, W, H, px); return px; };
   const cmp = (a, b) => { let n = 0, n2 = 0, mx = 0; for (let i = 0; i < a.length; i += 4) { let dd = 0; for (let c = 0; c < 3; c++) dd = Math.max(dd, Math.abs(a[i + c] - b[i + c])); if (dd) { n++; if (dd > 1) n2++; if (dd > mx) mx = dd; } } return { px: n, beyond1: n2, max: mx }; };
   const lit = a => { let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] > 30) n++; return n; };
-  const out = { stats: st, warm, views: [] };
+  const out = { stats: st, census, warm, views: [] };
   out.shadows = !!(R.shadowMap && R.shadowMap.enabled);
   for (const v of views) { aim(v); const a = shot(true), a2 = shot(true), b = shot(false); out.views.push({ name: v.name, lit: lit(a), floor: cmp(a, a2), batch: cmp(a, b) }); }
   // HIGHLIGHT (Perf Lead): the editor's part highlight hangs its fill ON the layer mesh (editor.js hiBuild: o.add(m), renderOrder
