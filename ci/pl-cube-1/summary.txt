@@ -1,4 +1,5 @@
 DONE pl-cube-1: 4 PASS, 1 FAIL, 0 NO VERDICT. ROUNDTRIP FAIL (5)
+vs the base pl-cube-2: red rows on pl-cube-1 ONLY: NONE (every red row is also on the base, word for word)
 ref bdd24a862300e1076d67d611c3927e90f3740702 ("CUBE-LEAN (SKIN-PROGRAMS, Perf Lead 23 Dec): the reflection cube's compile leaves the probe's hidden"). Built here uncommitted (node tools/build.js); built files never committed or pushed.
 Command, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=GARAGEFIRST,BOOT,UISMOKE,ROUNDTRIP,COMMITHYGIENE --jobs=2
 Node only: a watcher killed any Chrome/headless process every 15 s (log: watcher lines below, none = never fired).
