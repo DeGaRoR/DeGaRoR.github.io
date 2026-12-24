@@ -1,0 +1,34 @@
+brutus1-ws554 RUNNING - card and master sides done; the card's two OOM-killed gates still to rerun alone
+SO FAR: 7 gates PASS on the card (PRECISE, GARAGEBUGS, COCKPITCTL, CREWLOAD, CREWSEATS, DRAGROWS, UISMOKE); no FAIL row anywhere. INSTANT (card): NO VERDICT - the kernel OOM-killed it (node, 6.8 GB) at 00:12:46Z, '(exit code null)', no GATE line; it was run on master as a card gate without a verdict: master PASS. INSTANTREL (card): shards 1/3 and 2/3 PASS, shard 0/3 OOM-killed at the same time ('(exit code null)', 6.0 GB): NO VERDICT for that shard. Cause: memory - gliders-size3's probe ran beside them on this 15 GB machine. Next (A0 default 3): INSTANT, then INSTANTREL, each alone on the card c188bbbbe, nothing else running; then the final summary.
+
+brutus1-ws554 - card c188bbbbe (claude/a0-brutus-1, built here, never committed) vs master 9bc7a13a5 (its own built files, --no-build)
+Each red on the card was run once on master, as the job file says. Gates named by NAME.
+
+GATE lines
+  gate           | card | master
+  INSTANT        | NO VERDICT (no GATE line) [crash marker in its block: NO VERDICT] | PASS
+  INSTANTREL     | PASS; PASS [crash marker in its block: NO VERDICT] | (green on the card: not run on master)
+  PRECISE        | PASS | (green on the card: not run on master)
+  GARAGEBUGS     | PASS | (green on the card: not run on master)
+  COCKPITCTL     | PASS | (green on the card: not run on master)
+  CREWLOAD       | PASS | (green on the card: not run on master)
+  CREWSEATS      | PASS | (green on the card: not run on master)
+  DRAGROWS       | PASS | (green on the card: not run on master)
+  UISMOKE        | PASS | (green on the card: not run on master)
+
+THE TABLE BY ROW (FAIL rows word for word; NEW = on the card only, same = on both, only on master)
+
+meta:
+start 2026-12-24T00:04:20Z
+card end 2026-12-24T00:24:27Z
+card reds: 
+card gates without a GATE line: INSTANT
+master HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (want 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44)
+master run_gates --only=INSTANT exit 0
+end 2026-12-24T00:40:37Z
+nproc 4; node v22.23.5; card built in its own worktree (node tools/build.js from flyDiy/), never committed; master its own built files, --no-build; both from flyDiy/; job file brutus1-ws554.txt (claude/a0-hp3-jobs ccc7ba813). Beside it: gliders-size3 (card side), gliders-size4 (master side).
+HEAD checked
+build exit 0
+card run_gates exit 1
+OOM: [Thu Dec 24 00:12:46 2026] Memory cgroup out of memory: Killed process 22285 (node) total-vm:60126536kB, anon-rss:683012 [Thu Dec 24 00:12:46 2026] Memory cgroup out of memory: Killed process 23098 (node) total-vm:59292404kB, anon-rss:599780 
+
