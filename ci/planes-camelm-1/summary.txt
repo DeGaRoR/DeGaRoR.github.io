@@ -23,3 +23,12 @@ probe index 14 b184d86b2 BAD (GATE REALBAND: FAIL)
 probe index 11 cc2114bc8 GOOD (GATE REALBAND: PASS)
 probe index 12 b0a0c57f1 GOOD (GATE REALBAND: PASS)
 probe index 13 982eae392 BAD (GATE REALBAND: FAIL)
+
+THE CAMELM CARD: real_refs.js (the gate's PLANES table): camelm: { listRow: 11, label: 'Camel-alike, no electrics as built (candidate)', short: 'Camel', file: 'builds/candidates/camel_2026-10.json', ref: 'camel', group: 'biplane' }
+fuel block of flyDiy/builds/candidates/camel_2026-10.json at b0a0c57f1 (raw JSON):
+  "fuel": {"litres": 136, "tank": "nose"}
+  "energy": {"kind": "fuel", "fuel": "avgas100LL", "cell": "lifepo4", "kWh": 0, "vessel": null, "finish": null, "hue": 0, "tint": null, "vessels": [{"bay": "nose", "capacity": 45, "along": null, "lv": null, "rot": 0, "form": "box", "dims": null, "finish": null, "hue": null, "tint": null}]}
+fuel block of flyDiy/builds/candidates/camel_2026-10.json at 982eae392 (raw JSON):
+  "fuel": {"litres": 136, "tank": "nose"}
+  "energy": {"kind": "fuel", "fuel": "avgas100LL", "cell": "lifepo4", "kWh": 0, "vessel": null, "finish": null, "hue": 0, "tint": null, "vessels": [{"bay": "nose", "capacity": 45, "along": null, "lv": null, "rot": 0, "form": "box", "dims": null, "finish": null, "hue": null, "tint": null}]}
+(the card file is unchanged by the bad merge: git diff --stat empty for it)
