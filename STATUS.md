@@ -1,14 +1,13 @@
-2026-12-24T05:24:33Z
-RUNNING: gliders-skid2 since 05:23Z (USER-ASKED, 62897fa6f, 4 flights) | DONE since: cards-a4 rerun 28c89d5f0 (ci/cards-a4/rerun/: DERIVED alone - 17 PASS, 1 FAIL shard 0/18 Spitfire (WIP); OPENORDER alone - shards 1-3 FAIL, the same 6 rows as the first run; shard 0/4 OOM-killed again beside shard 1/4: NO VERDICT after the one retry), gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155 | ON HELPERS: gliders-gates1 (300aaca18); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 gliders-skid2 (here) / 2 gliders-gates1 (helper) / 3 gliders-gates1m (helper)
+2026-12-24T05:42:21Z
+RUNNING: none here - READY for jobs (4 CPUs, 15 GiB). Batteries on helpers (each messages WORKER-5 when done; WORKER-5 then verifies and adds the card-vs-master table) | DONE since: gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18; whole battery, started 22:58Z); gliders-gates1m (master a6ee96595; whole battery, started ~22:00Z)
+QUEUE PLACES: 1 gliders-gates1 (helper) / 2 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 179; every result is on its claude/ci-results-<id> branch)
-- pilotreds-8-a / pilotreds-8-m: DROPPED by * Pilot · reds (running them in its own container); never started; helper sessions archived 22:54Z
+(last 36 of 180; every result is on its claude/ci-results-<id> branch)
 - heat-impact-3 DONE (here; 93d2f67ba built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
 - gliders-fix3 DONE (here; 521198311 built): still --hands: fastest node 5.9 m/s (was 35), tail beam 581 still breaks 4.2 s; archae cartow beam 581 at 6.0 s / winch beam 535 at 5.9 s; ls4 cartow rejected-takeoff (car stopped, released 1 m); ls4 winch released 372 m, COMPLETED
 - cards-a4 DONE (helper cfb81b83f; verified + note 'rows complete; DERIVED/OPENORDER incomplete'): PASS 39 / FAIL 12; rerun DERIVED,OPENORDER alone queued here after pl-aero-g1
@@ -44,3 +43,4 @@ reds-fctm-1
 reds-fcld-1
 gliders-skid1
 cards-a4 rerun
+gliders-skid2
