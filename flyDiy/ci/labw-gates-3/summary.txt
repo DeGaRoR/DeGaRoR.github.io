@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T19:20:34Z) - sides run one after the other
+PARTIAL (2026-12-24T19:44:08Z) - sides run one after the other
 JOB labw-gates-3 (from * A0 Assist via WORKER-9), run by WORKER-9's helper. BRANCH claude/ready/lab-workers-3 e8a37d976ab271f36f4ba03f912349c94c5ddc6c (build 15ac8f46e274), BASE claude/ready/lab-workers-2 cbb9f096ae8fd752621a4c036185bdca8b1e5bf9 (build 6c50195251d2); each in its own fresh worktree, HEAD checked, built there only (never committed); nproc 4, node v22.24.0
 Command per side, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,BOOT,BOOTLIFT,INSTANT,INSTANTREL,CREWSEATS,PREMCOOK,NODUMMY,STAGES,COMMITHYGIENE,LABEND
 LAZY = SKIPPED-BROWSER (chromium.launch). CREWLOAD = SKIPPED-TIMING (retries timed in real seconds). PRECISE-style check done: no page_rig/plane_shot/playwright/chromium/--headless/google-chrome/puppeteer in the 11 gate files.
@@ -8,7 +8,7 @@ base:  -> running/pending exit
 gate           | branch                                   | base
 UISMOKE        | GATE UISMOKE: PASS                       | not run yet
 BOOT           | GATE BOOT: PASS                          | not run yet
-BOOTLIFT       | pending                                  | not run yet
+BOOTLIFT       | GATE BOOTLIFT: FAIL (1)                  | not run yet
 INSTANT        | pending                                  | not run yet
 INSTANTREL     | pending                                  | not run yet
 CREWSEATS      | pending                                  | not run yet
@@ -21,9 +21,10 @@ LAZY           | SKIPPED-BROWSER                          | SKIPPED-BROWSER
 CREWLOAD       | SKIPPED-TIMING                           | SKIPPED-TIMING
 
 === every FAIL row on branch (word for word):
-  (none)
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 --- GATE lines on branch:
 GATE UISMOKE: PASS
 GATE LABEND: the Lab test field, the take-off way from the stand
 GATE LABEND: PASS
 GATE BOOT: PASS
+GATE BOOTLIFT: FAIL (1)
