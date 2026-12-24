@@ -1,0 +1,9 @@
+PART A RE-RUN 15:00:54 (the job's first part A read the shape files from a stale FETCH_HEAD: both came out empty, all four probes ENOENT; their logs are kept as A/first_try/): flr-3's result branch at 97fe2cff29
+shapes copied: 40743 / 40790 bytes
+A HEAD checked
+A build exit 0
+A skymaster_nofit exit 0: 
+A skymaster_fit exit 0: 
+A pushPull_nofit exit 0: 
+A pushPull_fit exit 0: 
+PART A RE-RUN END 15:04:55

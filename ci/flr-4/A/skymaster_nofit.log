@@ -1,0 +1,242 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+PAGE spec
+GEN Vs 27.102849122395185 flaps {"to":0.25,"ldg":0,"rate":0.25,"dCl0":0.95,"dCd0":0.055,"dAStall":0.02,"dCm0":-0.2375} mass 1009.3447923624062 engines 2
+APPR 28.8 {"technique":"normal","Vref":34.5,"Vbase":34.5,"gust":0,"aimIn":155,"flap":0,"len":1100,"surface":0,"runNeed":352,"gs":0.075,"reqGs":0.028,"gsWhy":"type","obst":{"d":550,"h":15.6}}
+128.0 BASE ias 44.3 agl 259.7 vs -3.28 pitch -2.2 thr [0,0] flap 0.00 de 0.05 alpha 4.0 eng ?,? fl 
+128.5 BASE ias 43.8 agl 258.0 vs -3.57 pitch -2.9 thr [0,0] flap 0.00 de 0.05 alpha 3.7 eng ?,? fl 
+129.0 BASE ias 43.5 agl 256.1 vs -4.13 pitch -3.8 thr [0,0] flap 0.00 de 0.05 alpha 3.6 eng ?,? fl 
+129.5 BASE ias 43.2 agl 253.9 vs -4.78 pitch -4.5 thr [0,0] flap 0.00 de 0.05 alpha 3.7 eng ?,? fl 
+130.0 BASE ias 43.0 agl 251.4 vs -5.39 pitch -5.1 thr [0,0] flap 0.00 de 0.06 alpha 3.9 eng ?,? fl 
+130.5 BASE ias 42.9 agl 248.5 vs -5.90 pitch -5.5 thr [0,0] flap 0.00 de 0.07 alpha 4.2 eng ?,? fl 
+131.0 BASE ias 42.8 agl 245.5 vs -6.29 pitch -6.1 thr [0,0] flap 0.00 de 0.08 alpha 4.6 eng ?,? fl 
+131.5 BASE ias 42.7 agl 242.3 vs -6.53 pitch -6.3 thr [0,0] flap 0.00 de 0.09 alpha 4.9 eng ?,? fl 
+132.0 BASE ias 42.7 agl 238.9 vs -6.76 pitch -6.5 thr [0,0] flap 0.00 de 0.10 alpha 4.9 eng ?,? fl 
+132.5 BASE ias 42.6 agl 235.5 vs -6.97 pitch -6.3 thr [0,0] flap 0.00 de 0.11 alpha 5.2 eng ?,? fl 
+133.0 BASE ias 42.6 agl 232.0 vs -6.97 pitch -5.8 thr [0,0] flap 0.00 de 0.12 alpha 5.6 eng ?,? fl 
+133.5 BASE ias 42.6 agl 228.6 vs -6.79 pitch -5.3 thr [0,0] flap 0.00 de 0.14 alpha 5.9 eng ?,? fl 
+134.0 BASE ias 42.5 agl 225.3 vs -6.42 pitch -4.5 thr [0,0] flap 0.00 de 0.15 alpha 6.3 eng ?,? fl 
+134.5 BASE ias 42.3 agl 222.2 vs -5.90 pitch -3.5 thr [0,0] flap 0.00 de 0.16 alpha 6.6 eng ?,? fl 
+135.0 BASE ias 42.1 agl 219.4 vs -5.28 pitch -2.5 thr [0,0] flap 0.00 de 0.16 alpha 6.8 eng ?,? fl 
+135.5 BASE ias 41.8 agl 216.9 vs -4.59 pitch -1.4 thr [0,0] flap 0.00 de 0.17 alpha 7.0 eng ?,? fl 
+136.0 BASE ias 41.4 agl 214.8 vs -3.91 pitch -0.5 thr [0,0] flap 0.00 de 0.17 alpha 7.2 eng ?,? fl 
+136.5 BASE ias 41.0 agl 213.0 vs -3.28 pitch 0.4 thr [0.04,0.04] flap 0.00 de 0.17 alpha 7.2 eng ?,? fl 
+137.0 BASE ias 40.7 agl 211.5 vs -2.68 pitch 1.3 thr [0.15,0.15] flap 0.00 de 0.16 alpha 7.3 eng ?,? fl 
+137.5 BASE ias 40.5 agl 210.3 vs -2.02 pitch 2.2 thr [0.2,0.2] flap 0.00 de 0.15 alpha 7.4 eng ?,? fl 
+138.0 BASE ias 40.4 agl 209.5 vs -1.36 pitch 3.1 thr [0.23,0.23] flap 0.00 de 0.15 alpha 7.4 eng ?,? fl 
+138.5 BASE ias 40.2 agl 209.0 vs -0.71 pitch 3.9 thr [0.26,0.26] flap 0.00 de 0.14 alpha 7.3 eng ?,? fl 
+139.0 BASE ias 40.0 agl 208.8 vs -0.13 pitch 4.6 thr [0.27,0.27] flap 0.00 de 0.13 alpha 7.2 eng ?,? fl 
+139.5 BASE ias 39.7 agl 208.8 vs 0.32 pitch 5.1 thr [0.28,0.28] flap 0.00 de 0.12 alpha 7.0 eng ?,? fl 
+140.0 BASE ias 39.5 agl 209.1 vs 0.61 pitch 5.2 thr [0.28,0.28] flap 0.00 de 0.11 alpha 6.7 eng ?,? fl 
+140.5 BASE ias 39.3 agl 209.4 vs 0.71 pitch 5.2 thr [0.29,0.29] flap 0.00 de 0.10 alpha 6.5 eng ?,? fl 
+141.0 BASE ias 39.1 agl 209.7 vs 0.63 pitch 4.9 thr [0.28,0.28] flap 0.00 de 0.09 alpha 6.2 eng ?,? fl 
+141.5 BASE ias 38.9 agl 210.0 vs 0.39 pitch 4.4 thr [0.28,0.28] flap 0.00 de 0.09 alpha 6.1 eng ?,? fl 
+142.0 BASE ias 38.7 agl 210.1 vs 0.02 pitch 3.8 thr [0.27,0.27] flap 0.00 de 0.08 alpha 5.9 eng ?,? fl 
+142.5 BASE ias 38.6 agl 210.0 vs -0.47 pitch 3.0 thr [0.25,0.25] flap 0.00 de 0.08 alpha 5.8 eng ?,? fl 
+143.0 BASE ias 38.5 agl 209.6 vs -1.06 pitch 2.0 thr [0.24,0.24] flap 0.00 de 0.08 alpha 5.7 eng ?,? fl 
+143.5 BASE ias 38.5 agl 208.9 vs -1.71 pitch 1.0 thr [0.23,0.23] flap 0.00 de 0.08 alpha 5.7 eng ?,? fl 
+144.0 BASE ias 38.6 agl 207.9 vs -2.34 pitch 0.1 thr [0.21,0.21] flap 0.00 de 0.08 alpha 5.8 eng ?,? fl 
+144.5 BASE ias 38.6 agl 206.6 vs -2.89 pitch -0.6 thr [0.2,0.2] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+145.0 BASE ias 38.7 agl 205.0 vs -3.38 pitch -1.4 thr [0.18,0.18] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+145.5 BASE ias 38.9 agl 203.2 vs -3.81 pitch -2.0 thr [0.17,0.17] flap 0.00 de 0.10 alpha 5.9 eng ?,? fl 
+146.0 BASE ias 39.0 agl 201.2 vs -4.15 pitch -2.3 thr [0.16,0.16] flap 0.00 de 0.10 alpha 6.0 eng ?,? fl 
+146.5 BASE ias 39.2 agl 199.1 vs -4.36 pitch -2.2 thr [0.15,0.15] flap 0.00 de 0.10 alpha 6.1 eng ?,? fl 
+147.0 BASE ias 39.3 agl 196.9 vs -4.43 pitch -2.2 thr [0.15,0.15] flap 0.00 de 0.11 alpha 6.1 eng ?,? fl 
+147.5 BASE ias 39.4 agl 194.7 vs -4.41 pitch -2.1 thr [0.15,0.15] flap 0.00 de 0.12 alpha 6.2 eng ?,? fl 
+148.0 BASE ias 39.5 agl 192.5 vs -4.26 pitch -1.7 thr [0.15,0.15] flap 0.00 de 0.12 alpha 6.4 eng ?,? fl 
+148.5 BASE ias 39.6 agl 190.4 vs -3.98 pitch -1.3 thr [0.15,0.15] flap 0.00 de 0.12 alpha 6.4 eng ?,? fl 
+149.0 BASE ias 39.7 agl 188.5 vs -3.70 pitch -0.9 thr [0.16,0.16] flap 0.00 de 0.12 alpha 6.4 eng ?,? fl 
+149.5 BASE ias 39.7 agl 186.7 vs -3.42 pitch -0.5 thr [0.17,0.17] flap 0.00 de 0.12 alpha 6.4 eng ?,? fl 
+150.0 BASE ias 39.7 agl 185.1 vs -3.11 pitch -0.0 thr [0.17,0.17] flap 0.00 de 0.12 alpha 6.4 eng ?,? fl 
+150.5 BASE ias 39.7 agl 183.6 vs -2.82 pitch 0.4 thr [0.18,0.18] flap 0.00 de 0.11 alpha 6.4 eng ?,? fl 
+151.0 BASE ias 39.6 agl 182.3 vs -2.55 pitch 0.7 thr [0.19,0.19] flap 0.00 de 0.11 alpha 6.3 eng ?,? fl 
+151.5 BASE ias 39.6 agl 181.1 vs -2.32 pitch 1.0 thr [0.19,0.19] flap 0.00 de 0.11 alpha 6.3 eng ?,? fl 
+152.0 BASE ias 39.5 agl 180.0 vs -2.13 pitch 1.2 thr [0.2,0.2] flap 0.00 de 0.10 alpha 6.2 eng ?,? fl 
+152.5 BASE ias 39.5 agl 178.9 vs -1.96 pitch 1.4 thr [0.2,0.2] flap 0.00 de 0.10 alpha 6.2 eng ?,? fl 
+153.0 BASE ias 39.4 agl 178.0 vs -1.84 pitch 1.5 thr [0.2,0.2] flap 0.00 de 0.09 alpha 6.1 eng ?,? fl 
+153.5 BASE ias 39.3 agl 177.1 vs -1.78 pitch 1.5 thr [0.2,0.2] flap 0.00 de 0.09 alpha 6.0 eng ?,? fl 
+154.0 BASE ias 39.2 agl 176.2 vs -1.79 pitch 1.4 thr [0.2,0.2] flap 0.00 de 0.09 alpha 5.9 eng ?,? fl 
+154.5 BASE ias 39.2 agl 175.3 vs -1.88 pitch 1.1 thr [0.2,0.2] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+155.0 BASE ias 39.1 agl 174.3 vs -2.03 pitch 0.8 thr [0.2,0.2] flap 0.00 de 0.08 alpha 5.7 eng ?,? fl 
+155.5 BASE ias 39.1 agl 173.2 vs -2.23 pitch 0.5 thr [0.19,0.19] flap 0.00 de 0.08 alpha 5.7 eng ?,? fl 
+156.0 BASE ias 39.1 agl 172.1 vs -2.46 pitch 0.1 thr [0.19,0.19] flap 0.00 de 0.08 alpha 5.7 eng ?,? fl 
+156.5 BASE ias 39.1 agl 170.8 vs -2.69 pitch -0.2 thr [0.18,0.18] flap 0.00 de 0.08 alpha 5.7 eng ?,? fl 
+157.0 BASE ias 39.2 agl 169.4 vs -2.91 pitch -0.5 thr [0.18,0.18] flap 0.00 de 0.08 alpha 5.7 eng ?,? fl 
+157.5 BASE ias 39.2 agl 167.9 vs -3.11 pitch -0.8 thr [0.18,0.18] flap 0.00 de 0.09 alpha 5.7 eng ?,? fl 
+158.0 BASE ias 39.3 agl 166.3 vs -3.27 pitch -1.0 thr [0.17,0.17] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+158.5 BASE ias 39.3 agl 164.6 vs -3.40 pitch -1.1 thr [0.17,0.17] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+159.0 BASE ias 39.4 agl 162.9 vs -3.48 pitch -1.1 thr [0.17,0.17] flap 0.00 de 0.09 alpha 5.9 eng ?,? fl 
+159.5 BASE ias 39.5 agl 161.1 vs -3.52 pitch -1.1 thr [0.16,0.16] flap 0.00 de 0.09 alpha 5.9 eng ?,? fl 
+160.0 BASE ias 39.5 agl 159.4 vs -3.52 pitch -1.1 thr [0.16,0.16] flap 0.00 de 0.09 alpha 6.0 eng ?,? fl 
+160.5 BASE ias 39.6 agl 157.6 vs -3.49 pitch -1.0 thr [0.17,0.17] flap 0.00 de 0.10 alpha 6.0 eng ?,? fl 
+161.0 BASE ias 39.6 agl 155.9 vs -3.42 pitch -0.9 thr [0.17,0.17] flap 0.00 de 0.10 alpha 6.0 eng ?,? fl 
+161.5 BASE ias 39.6 agl 154.2 vs -3.33 pitch -0.7 thr [0.17,0.17] flap 0.00 de 0.10 alpha 6.1 eng ?,? fl 
+162.0 BASE ias 39.7 agl 152.6 vs -3.21 pitch -0.5 thr [0.17,0.17] flap 0.00 de 0.10 alpha 6.1 eng ?,? fl 
+162.5 BASE ias 39.7 agl 151.0 vs -3.09 pitch -0.3 thr [0.17,0.17] flap 0.00 de 0.10 alpha 6.1 eng ?,? fl 
+163.0 BASE ias 39.7 agl 149.5 vs -2.96 pitch -0.1 thr [0.18,0.18] flap 0.00 de 0.10 alpha 6.1 eng ?,? fl 
+163.5 BASE ias 39.7 agl 148.0 vs -2.83 pitch 0.0 thr [0.18,0.18] flap 0.00 de 0.10 alpha 6.1 eng ?,? fl 
+164.0 BASE ias 39.7 agl 146.7 vs -2.71 pitch 0.2 thr [0.18,0.18] flap 0.00 de 0.10 alpha 6.1 eng ?,? fl 
+164.5 BASE ias 39.7 agl 145.3 vs -2.61 pitch 0.3 thr [0.19,0.19] flap 0.00 de 0.09 alpha 6.0 eng ?,? fl 
+165.0 BASE ias 39.6 agl 144.0 vs -2.53 pitch 0.4 thr [0.19,0.19] flap 0.00 de 0.09 alpha 6.0 eng ?,? fl 
+165.5 BASE ias 39.6 agl 142.8 vs -2.46 pitch 0.4 thr [0.19,0.19] flap 0.00 de 0.09 alpha 6.0 eng ?,? fl 
+166.0 BASE ias 39.6 agl 141.6 vs -2.43 pitch 0.5 thr [0.19,0.19] flap 0.00 de 0.09 alpha 5.9 eng ?,? fl 
+166.5 BASE ias 39.5 agl 140.4 vs -2.41 pitch 0.4 thr [0.19,0.19] flap 0.00 de 0.09 alpha 5.9 eng ?,? fl 
+167.0 BASE ias 39.5 agl 139.2 vs -2.42 pitch 0.4 thr [0.19,0.19] flap 0.00 de 0.09 alpha 5.9 eng ?,? fl 
+167.5 BASE ias 39.5 agl 137.9 vs -2.45 pitch 0.3 thr [0.19,0.19] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+168.0 BASE ias 39.5 agl 136.7 vs -2.50 pitch 0.2 thr [0.19,0.19] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+168.5 BASE ias 39.5 agl 135.4 vs -2.56 pitch 0.1 thr [0.19,0.19] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+169.0 BASE ias 39.5 agl 134.1 vs -2.64 pitch 0.0 thr [0.19,0.19] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+169.5 BASE ias 39.5 agl 132.8 vs -2.71 pitch -0.1 thr [0.18,0.18] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+170.0 BASE ias 39.5 agl 131.4 vs -2.79 pitch -0.2 thr [0.18,0.18] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+170.5 BASE ias 39.5 agl 130.0 vs -2.86 pitch -0.3 thr [0.18,0.18] flap 0.00 de 0.09 alpha 5.8 eng ?,? fl 
+171.0 FINAL ias 39.4 agl 128.6 vs -2.98 pitch -0.6 thr [0.03,0.03] flap 0.00 de 0.11 alpha 5.7 eng ?,? fl 
+171.5 FINAL ias 39.1 agl 127.0 vs -3.19 pitch -0.6 thr [0.03,0.03] flap 0.00 de 0.14 alpha 6.1 eng ?,? fl 
+172.0 FINAL ias 38.9 agl 125.4 vs -3.19 pitch 0.1 thr [0.03,0.03] flap 0.00 de 0.15 alpha 6.7 eng ?,? fl 
+172.5 FINAL ias 38.6 agl 123.9 vs -2.97 pitch 0.9 thr [0.03,0.03] flap 0.00 de 0.15 alpha 7.1 eng ?,? fl 
+173.0 FINAL ias 38.3 agl 122.4 vs -2.71 pitch 1.5 thr [0.03,0.03] flap 0.00 de 0.16 alpha 7.3 eng ?,? fl 
+173.5 FINAL ias 37.9 agl 121.1 vs -2.51 pitch 1.9 thr [0.03,0.03] flap 0.00 de 0.17 alpha 7.5 eng ?,? fl 
+174.0 FINAL ias 37.6 agl 119.9 vs -2.34 pitch 1.8 thr [0.03,0.03] flap 0.00 de 0.19 alpha 7.8 eng ?,? fl 
+174.5 FINAL ias 37.2 agl 118.8 vs -2.22 pitch 1.9 thr [0.03,0.03] flap 0.00 de 0.19 alpha 8.1 eng ?,? fl 
+175.0 FINAL ias 36.9 agl 117.7 vs -2.13 pitch 2.2 thr [0.11,0.11] flap 0.00 de 0.19 alpha 8.2 eng ?,? fl 
+175.5 FINAL ias 36.7 agl 116.7 vs -2.01 pitch 2.8 thr [0.16,0.16] flap 0.00 de 0.18 alpha 8.4 eng ?,? fl 
+176.0 FINAL ias 36.6 agl 115.7 vs -1.83 pitch 3.4 thr [0.18,0.18] flap 0.00 de 0.19 alpha 8.5 eng ?,? fl 
+176.5 FINAL ias 36.5 agl 114.8 vs -1.63 pitch 3.9 thr [0.19,0.19] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+177.0 FINAL ias 36.4 agl 114.1 vs -1.40 pitch 4.4 thr [0.2,0.2] flap 0.00 de 0.20 alpha 8.9 eng ?,? fl 
+177.5 FINAL ias 36.3 agl 113.4 vs -1.18 pitch 4.8 thr [0.2,0.2] flap 0.00 de 0.20 alpha 9.0 eng ?,? fl 
+178.0 FINAL ias 36.1 agl 112.9 vs -0.96 pitch 5.2 thr [0.2,0.2] flap 0.00 de 0.20 alpha 9.1 eng ?,? fl 
+178.5 FINAL ias 35.9 agl 112.5 vs -0.73 pitch 5.6 thr [0.21,0.21] flap 0.00 de 0.20 alpha 9.2 eng ?,? fl 
+179.0 FINAL ias 35.7 agl 112.2 vs -0.53 pitch 5.9 thr [0.21,0.21] flap 0.00 de 0.20 alpha 9.2 eng ?,? fl 
+179.5 FINAL ias 35.5 agl 111.9 vs -0.40 pitch 6.0 thr [0.21,0.21] flap 0.00 de 0.19 alpha 9.2 eng ?,? fl 
+180.0 FINAL ias 35.3 agl 111.7 vs -0.34 pitch 6.0 thr [0.21,0.21] flap 0.00 de 0.19 alpha 9.1 eng ?,? fl 
+180.5 FINAL ias 35.1 agl 111.6 vs -0.36 pitch 5.9 thr [0.21,0.21] flap 0.00 de 0.19 alpha 9.1 eng ?,? fl 
+181.0 FINAL ias 34.9 agl 111.4 vs -0.45 pitch 5.7 thr [0.21,0.21] flap 0.00 de 0.18 alpha 9.0 eng ?,? fl 
+181.5 FINAL ias 34.7 agl 111.1 vs -0.63 pitch 5.3 thr [0.2,0.2] flap 0.00 de 0.18 alpha 8.9 eng ?,? fl 
+182.0 FINAL ias 34.6 agl 110.7 vs -0.88 pitch 4.9 thr [0.19,0.19] flap 0.00 de 0.18 alpha 8.8 eng ?,? fl 
+182.5 FINAL ias 34.5 agl 110.2 vs -1.20 pitch 4.3 thr [0.17,0.17] flap 0.00 de 0.18 alpha 8.8 eng ?,? fl 
+183.0 FINAL ias 34.4 agl 109.5 vs -1.58 pitch 3.6 thr [0.17,0.17] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+183.5 FINAL ias 34.3 agl 108.6 vs -1.98 pitch 3.0 thr [0.16,0.16] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+184.0 FINAL ias 34.3 agl 107.5 vs -2.37 pitch 2.4 thr [0.16,0.16] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+184.5 FINAL ias 34.4 agl 106.3 vs -2.70 pitch 2.0 thr [0.15,0.15] flap 0.00 de 0.19 alpha 9.0 eng ?,? fl 
+185.0 FINAL ias 34.4 agl 104.9 vs -2.94 pitch 1.7 thr [0.15,0.15] flap 0.00 de 0.20 alpha 9.1 eng ?,? fl 
+185.5 FINAL ias 34.5 agl 103.3 vs -3.06 pitch 1.8 thr [0.14,0.14] flap 0.00 de 0.20 alpha 9.1 eng ?,? fl 
+186.0 FINAL ias 34.5 agl 101.8 vs -3.03 pitch 1.8 thr [0.14,0.14] flap 0.00 de 0.20 alpha 9.0 eng ?,? fl 
+186.5 FINAL ias 34.6 agl 100.3 vs -2.95 pitch 2.0 thr [0.13,0.13] flap 0.00 de 0.20 alpha 9.1 eng ?,? fl 
+187.0 FINAL ias 34.6 agl 98.9 vs -2.83 pitch 2.3 thr [0.13,0.13] flap 0.00 de 0.20 alpha 9.0 eng ?,? fl 
+187.5 FINAL ias 34.6 agl 97.5 vs -2.71 pitch 2.6 thr [0.13,0.13] flap 0.00 de 0.20 alpha 9.0 eng ?,? fl 
+188.0 FINAL ias 34.6 agl 96.2 vs -2.57 pitch 2.9 thr [0.13,0.13] flap 0.00 de 0.20 alpha 9.1 eng ?,? fl 
+188.5 FINAL ias 34.5 agl 94.9 vs -2.41 pitch 3.2 thr [0.14,0.14] flap 0.00 de 0.19 alpha 9.1 eng ?,? fl 
+189.0 FINAL ias 34.5 agl 93.8 vs -2.27 pitch 3.3 thr [0.14,0.14] flap 0.00 de 0.19 alpha 9.1 eng ?,? fl 
+189.5 FINAL ias 34.5 agl 92.7 vs -2.16 pitch 3.5 thr [0.14,0.14] flap 0.00 de 0.19 alpha 9.1 eng ?,? fl 
+190.0 FINAL ias 34.4 agl 91.6 vs -2.06 pitch 3.6 thr [0.15,0.15] flap 0.00 de 0.19 alpha 9.0 eng ?,? fl 
+190.5 FINAL ias 34.3 agl 90.6 vs -2.01 pitch 3.6 thr [0.15,0.15] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+191.0 FINAL ias 34.3 agl 89.6 vs -1.99 pitch 3.6 thr [0.15,0.15] flap 0.00 de 0.18 alpha 8.9 eng ?,? fl 
+191.5 FINAL ias 34.2 agl 88.6 vs -2.01 pitch 3.5 thr [0.15,0.15] flap 0.00 de 0.18 alpha 8.8 eng ?,? fl 
+192.0 FINAL ias 34.2 agl 87.6 vs -2.07 pitch 3.3 thr [0.15,0.15] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+192.5 FINAL ias 34.2 agl 86.5 vs -2.16 pitch 3.1 thr [0.15,0.15] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+193.0 FINAL ias 34.2 agl 85.4 vs -2.27 pitch 2.9 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+193.5 FINAL ias 34.2 agl 84.2 vs -2.41 pitch 2.6 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+194.0 FINAL ias 34.2 agl 83.0 vs -2.54 pitch 2.4 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+194.5 FINAL ias 34.2 agl 81.7 vs -2.68 pitch 2.2 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+195.0 FINAL ias 34.2 agl 80.3 vs -2.81 pitch 2.0 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+195.5 FINAL ias 34.3 agl 78.9 vs -2.92 pitch 1.8 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+196.0 FINAL ias 34.3 agl 77.4 vs -3.01 pitch 1.7 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+196.5 FINAL ias 34.4 agl 75.9 vs -3.07 pitch 1.7 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+197.0 FINAL ias 34.4 agl 74.3 vs -3.11 pitch 1.6 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+197.5 FINAL ias 34.5 agl 72.8 vs -3.11 pitch 1.7 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+198.0 FINAL ias 34.5 agl 71.2 vs -3.09 pitch 1.8 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+198.5 FINAL ias 34.5 agl 69.7 vs -3.04 pitch 1.9 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+199.0 FINAL ias 34.6 agl 68.2 vs -2.97 pitch 2.0 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+199.5 FINAL ias 34.6 agl 66.7 vs -2.89 pitch 2.2 thr [0.12,0.12] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+200.0 FINAL ias 34.6 agl 65.3 vs -2.79 pitch 2.4 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+200.5 FINAL ias 34.6 agl 63.9 vs -2.70 pitch 2.5 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+201.0 FINAL ias 34.6 agl 62.6 vs -2.60 pitch 2.7 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+201.5 FINAL ias 34.6 agl 61.3 vs -2.51 pitch 2.8 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+202.0 FINAL ias 34.5 agl 60.1 vs -2.44 pitch 2.9 thr [0.14,0.14] flap 0.00 de 0.19 alpha 8.9 eng ?,? fl 
+202.5 FINAL ias 34.5 agl 58.9 vs -2.39 pitch 2.9 thr [0.14,0.14] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+203.0 FINAL ias 34.5 agl 57.7 vs -2.35 pitch 2.9 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.8 eng ?,? fl 
+203.5 FINAL ias 34.5 agl 56.5 vs -2.34 pitch 2.9 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.8 eng ?,? fl 
+204.0 FINAL ias 34.4 agl 55.4 vs -2.34 pitch 2.9 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+204.5 FINAL ias 34.4 agl 54.2 vs -2.37 pitch 2.8 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+205.0 FINAL ias 34.4 agl 53.0 vs -2.41 pitch 2.7 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+205.5 FINAL ias 34.4 agl 51.8 vs -2.46 pitch 2.6 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+206.0 FINAL ias 34.4 agl 50.5 vs -2.52 pitch 2.5 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+206.5 FINAL ias 34.4 agl 49.3 vs -2.58 pitch 2.4 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+207.0 FINAL ias 34.4 agl 48.0 vs -2.65 pitch 2.3 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+207.5 FINAL ias 34.4 agl 46.6 vs -2.71 pitch 2.2 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+208.0 FINAL ias 34.5 agl 45.2 vs -2.76 pitch 2.1 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+208.5 FINAL ias 34.5 agl 43.9 vs -2.80 pitch 2.1 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+209.0 FINAL ias 34.5 agl 42.4 vs -2.83 pitch 2.0 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+209.5 FINAL ias 34.5 agl 41.0 vs -2.84 pitch 2.0 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+210.0 FINAL ias 34.5 agl 39.6 vs -2.84 pitch 2.1 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+210.5 FINAL ias 34.6 agl 38.2 vs -2.83 pitch 2.1 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+211.0 FINAL ias 34.6 agl 36.8 vs -2.80 pitch 2.2 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+211.5 FINAL ias 34.6 agl 35.4 vs -2.77 pitch 2.2 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+212.0 FINAL ias 34.6 agl 34.0 vs -2.73 pitch 2.3 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+212.5 FINAL ias 34.6 agl 32.7 vs -2.68 pitch 2.4 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+213.0 FINAL ias 34.6 agl 31.3 vs -2.64 pitch 2.5 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+213.5 FINAL ias 34.6 agl 30.0 vs -2.59 pitch 2.5 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+214.0 FINAL ias 34.6 agl 28.7 vs -2.55 pitch 2.6 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.8 eng ?,? fl 
+214.5 FINAL ias 34.6 agl 27.5 vs -2.52 pitch 2.6 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+215.0 FINAL ias 34.6 agl 26.2 vs -2.50 pitch 2.6 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+215.5 FINAL ias 34.5 agl 25.0 vs -2.48 pitch 2.6 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+216.0 FINAL ias 34.5 agl 23.7 vs -2.48 pitch 2.6 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+216.5 FINAL ias 34.5 agl 22.5 vs -2.48 pitch 2.6 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+217.0 FINAL ias 34.5 agl 21.2 vs -2.50 pitch 2.6 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+217.5 FINAL ias 34.5 agl 20.0 vs -2.52 pitch 2.5 thr [0.14,0.14] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+218.0 FINAL ias 34.5 agl 18.7 vs -2.54 pitch 2.5 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+218.5 FINAL ias 34.5 agl 17.4 vs -2.57 pitch 2.4 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+219.0 FINAL ias 34.5 agl 16.2 vs -2.60 pitch 2.4 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+219.5 FINAL ias 34.5 agl 14.9 vs -2.63 pitch 2.3 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+220.0 FINAL ias 34.5 agl 13.5 vs -2.65 pitch 2.3 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.6 eng ?,? fl 
+220.5 FINAL ias 34.5 agl 12.2 vs -2.68 pitch 2.2 thr [0.13,0.13] flap 0.00 de 0.18 alpha 8.7 eng ?,? fl 
+221.0 FINAL ias 34.6 agl 10.9 vs -2.70 pitch 2.2 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+221.5 FINAL ias 34.6 agl 9.5 vs -2.71 pitch 2.2 thr [0.13,0.13] flap 0.00 de 0.19 alpha 8.7 eng ?,? fl 
+222.0 FLARE ias 34.3 agl 8.1 vs -2.83 pitch 2.1 thr [0,0] flap 0.00 de 0.28 alpha 8.8 eng ?,? fl {"vsC":-2.336068281588804,"thC":0.16943092380688204,"sinkF":0.35,"cap":0.196}
+222.5 FLARE ias 34.1 agl 6.7 vs -2.75 pitch 3.5 thr [0,0] flap 0.00 de 0.28 alpha 10.1 eng ?,? fl {"vsC":-1.9285903321117934,"thC":0.196,"sinkF":0.35,"cap":0.196}
+223.0 FLARE ias 33.7 agl 5.4 vs -2.28 pitch 4.9 thr [0.02,0.02] flap 0.00 de 0.30 alpha 10.7 eng ?,? fl {"vsC":-1.5653453751841793,"thC":0.196,"sinkF":0.35,"cap":0.196}
+223.5 FLARE ias 33.6 agl 4.4 vs -1.72 pitch 6.2 thr [0.24,0.24] flap 0.00 de 0.30 alpha 11.1 eng ?,? fl {"vsC":-1.2742015351393046,"thC":0.196,"sinkF":0.35,"cap":0.196}
+224.0 FLARE ias 33.6 agl 3.8 vs -0.81 pitch 8.2 thr [0.24,0.24] flap 0.00 de 0.25 alpha 11.5 eng ?,? fl {"vsC":-1.0882978703687223,"thC":0.14232711833900313,"sinkF":0.35,"cap":0.196}
+224.5 FLARE ias 33.0 agl 3.6 vs -0.20 pitch 8.1 thr [0,0] flap 0.00 de 0.28 alpha 10.3 eng ?,? fl {"vsC":-1.026701868794021,"thC":0.11538316842854993,"sinkF":0.35,"cap":0.196}
+225.0 FLARE ias 32.5 agl 3.4 vs -0.39 pitch 6.9 thr [0,0] flap 0.00 de 0.29 alpha 9.6 eng ?,? fl {"vsC":-0.9896880248230445,"thC":0.11538316842854993,"sinkF":0.35,"cap":0.196}
+225.5 FLARE ias 31.9 agl 3.1 vs -0.77 pitch 6.6 thr [0,0] flap 0.00 de 0.28 alpha 10.0 eng ?,? fl {"vsC":-0.9059572043305266,"thC":0.11538316842854993,"sinkF":0.35,"cap":0.196}
+226.0 FLARE ias 31.5 agl 2.7 vs -1.13 pitch 6.2 thr [0,0] flap 0.00 de 0.30 alpha 10.2 eng ?,? fl {"vsC":-0.7696737258928543,"thC":0.12677582765403464,"sinkF":0.35,"cap":0.196}
+226.5 FLARE ias 31.3 agl 2.0 vs -1.44 pitch 6.4 thr [0.23,0.23] flap 0.00 de 0.33 alpha 11.0 eng ?,? fl {"vsC":-0.5805392330290643,"thC":0.196,"sinkF":0.35,"cap":0.196}
+227.0 FLARE ias 31.5 agl 1.4 vs -1.08 pitch 8.3 thr [0.3,0.3] flap 0.00 de 0.30 alpha 12.2 eng ?,? fl {"vsC":-0.39195789944945086,"thC":0.196,"sinkF":0.35,"cap":0.196}
+227.5 FLARE ias 31.6 agl 1.0 vs -0.47 pitch 9.1 thr [0.3,0.3] flap 0.00 de 0.32 alpha 11.8 eng ?,? fl {"vsC":-0.35,"thC":0.196,"sinkF":0.35,"cap":0.196}
+228.0 FLARE ias 31.6 agl 0.9 vs -0.05 pitch 9.2 thr [0.3,0.3] flap 0.00 de 0.28 alpha 11.2 eng ?,? fl {"vsC":-0.35,"thC":0.125920877530424,"sinkF":0.35,"cap":0.196}
+228.5 FLARE ias 31.6 agl 0.9 vs 0.10 pitch 8.8 thr [0.3,0.3] flap 0.00 de 0.28 alpha 10.5 eng ?,? fl {"vsC":-0.35,"thC":0.125920877530424,"sinkF":0.35,"cap":0.196}
+229.0 FLARE ias 31.6 agl 0.9 vs 0.13 pitch 8.8 thr [0.3,0.3] flap 0.00 de 0.27 alpha 10.5 eng ?,? fl {"vsC":-0.35,"thC":0.125920877530424,"sinkF":0.35,"cap":0.196}
+229.5 FLARE ias 31.5 agl 1.0 vs 0.12 pitch 8.7 thr [0.17,0.17] flap 0.00 de 0.27 alpha 10.4 eng ?,? fl {"vsC":-0.35,"thC":0.125920877530424,"sinkF":0.35,"cap":0.196}
+230.0 FLARE ias 31.3 agl 1.0 vs -0.12 pitch 8.0 thr [0.17,0.17] flap 0.00 de 0.28 alpha 10.1 eng ?,? fl {"vsC":-0.35,"thC":0.125920877530424,"sinkF":0.35,"cap":0.196}
+230.5 FLARE ias 31.1 agl 0.9 vs -0.45 pitch 7.5 thr [0.17,0.17] flap 0.00 de 0.28 alpha 10.2 eng ?,? fl {"vsC":-0.35,"thC":0.125920877530424,"sinkF":0.35,"cap":0.196}
+231.0 FLARE ias 31.0 agl 0.6 vs -0.76 pitch 6.9 thr [0.2,0.2] flap 0.00 de 0.31 alpha 10.3 eng ?,? fl {"vsC":-0.35,"thC":0.15780809520940045,"sinkF":0.35,"cap":0.196}
+231.5 FLARE ias 31.1 agl 0.1 vs -0.90 pitch 7.4 thr [0.3,0.3] flap 0.00 de 0.32 alpha 11.0 eng ?,? fl {"vsC":-0.35,"thC":0.196,"sinkF":0.35,"cap":0.196}
+232.0 ROLLOUT ias 30.5 agl 0.1 vs 0.30 pitch 8.8 thr [0,0] flap 0.00 de 0.22 alpha 10.2 eng ?,? fl 
+232.5 ROLLOUT ias 30.0 agl 0.1 vs -0.48 pitch 5.9 thr [0,0] flap 0.00 de 0.26 alpha 8.9 eng ?,? fl 
+233.0 ROLLOUT ias 29.4 agl 0.0 vs -0.24 pitch 7.0 thr [0,0] flap 0.00 de 0.08 alpha 9.3 eng ?,? fl 
+233.5 ROLLOUT ias 28.7 agl 0.0 vs 0.06 pitch 8.1 thr [0,0] flap 0.00 de 0.11 alpha 9.9 eng ?,? fl 
+234.0 ROLLOUT ias 28.1 agl 0.0 vs -0.01 pitch 7.5 thr [0,0] flap 0.00 de 0.11 alpha 9.4 eng ?,? fl 
+234.5 ROLLOUT ias 27.5 agl 0.0 vs -0.01 pitch 8.1 thr [0,0] flap 0.00 de 0.09 alpha 10.1 eng ?,? fl 
+235.0 ROLLOUT ias 27.0 agl 0.0 vs -0.01 pitch 8.0 thr [0,0] flap 0.00 de 0.12 alpha 10.0 eng ?,? fl 
+235.5 ROLLOUT ias 26.4 agl 0.0 vs -0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 10.1 eng ?,? fl 
+236.0 ROLLOUT ias 25.8 agl 0.0 vs -0.00 pitch 8.2 thr [0,0] flap 0.00 de 0.15 alpha 10.2 eng ?,? fl 
+236.5 ROLLOUT ias 25.2 agl 0.0 vs -0.00 pitch 8.2 thr [0,0] flap 0.00 de 0.15 alpha 10.1 eng ?,? fl 
+237.0 ROLLOUT ias 24.5 agl 0.0 vs -0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 10.0 eng ?,? fl 
+237.5 ROLLOUT ias 23.7 agl 0.0 vs -0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 9.9 eng ?,? fl 
+238.0 ROLLOUT ias 22.7 agl 0.0 vs -0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 9.8 eng ?,? fl 
+238.5 ROLLOUT ias 21.5 agl 0.0 vs -0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 9.6 eng ?,? fl 
+239.0 ROLLOUT ias 20.3 agl 0.0 vs -0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 9.5 eng ?,? fl 
+239.5 ROLLOUT ias 19.0 agl 0.0 vs -0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 9.4 eng ?,? fl 
+240.0 ROLLOUT ias 17.7 agl -0.0 vs -0.00 pitch 8.0 thr [0,0] flap 0.00 de 0.15 alpha 9.3 eng ?,? fl 
+240.5 ROLLOUT ias 16.2 agl 0.0 vs 0.00 pitch 8.1 thr [0,0] flap 0.00 de 0.15 alpha 9.1 eng ?,? fl 
+241.0 ROLLOUT ias 14.6 agl 0.0 vs 0.01 pitch 8.2 thr [0,0] flap 0.00 de 0.15 alpha 8.7 eng ?,? fl 
+241.5 ROLLOUT ias 12.7 agl 0.0 vs 0.03 pitch 8.4 thr [0,0] flap 0.00 de 0.15 alpha 7.5 eng ?,? fl 
+242.0 ROLLOUT ias 10.4 agl 0.0 vs 0.08 pitch 8.4 thr [0,0] flap 0.00 de 0.15 alpha 3.4 eng ?,? fl 
+242.5 ROLLOUT ias 8.1 agl 0.0 vs -0.24 pitch 7.5 thr [0,0] flap 0.00 de 0.15 alpha 3.8 eng ?,? fl 
+243.0 ROLLOUT ias 6.1 agl 0.0 vs -0.08 pitch 8.8 thr [0,0] flap 0.00 de 0.15 alpha 9.7 eng ?,? fl 
+243.5 ROLLOUT ias 4.8 agl 0.0 vs 0.06 pitch 8.9 thr [0,0] flap 0.00 de 0.15 alpha 9.3 eng ?,? fl 
+244.0 ROLLOUT ias 3.5 agl 0.0 vs 0.08 pitch 8.4 thr [0,0] flap 0.00 de 0.15 alpha 8.7 eng ?,? fl 
+244.5 ROLLOUT ias 2.3 agl 0.0 vs -0.03 pitch 8.6 thr [0,0] flap 0.00 de 0.15 alpha 12.2 eng ?,? fl 
+245.0 ROLLOUT ias 1.6 agl -0.0 vs -0.07 pitch 8.0 thr [0,0] flap 0.00 de 0.15 alpha 10.9 eng ?,? fl 
+245.5 ROLLOUT ias 0.8 agl 0.0 vs 0.15 pitch 8.3 thr [0,0] flap 0.00 de 0.15 alpha 0.2 eng ?,? fl 
+STOPPED 245.8
+V 245.8 off-the-strip touched 359 m in, stopped -516 m past the end of 1100 m (38 m off the centreline)

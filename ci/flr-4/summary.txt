@@ -1,0 +1,144 @@
+DONE flr-4: part A skymaster_nofit STOPPED 245.8, skymaster_fit STOPPED 254.2, pushPull_nofit STOPPED 261.0, pushPull_fit STOPPED 264.9 ; part B  APSMOOTH FAIL, ARCHETYPES FAIL x2, ARCHETYPES PASS x2, PILOT PASS x3, PILOTMATRIX FAIL, STOL PASS, TAKEOFF FAIL, WS109 PASS x4
+
+flr-4 (Pilot: FLARE-RISE 3 retest). PART A: claude/pilot-probe-flarerise 745fa7542 (probe, never to land), built here (never committed); the four page births as flr-3 part A: node tools/_pp_probe.js skymaster|pushPull 300 <shape_nofit.json|shape_fit.json> (the shape files copied from origin/claude/ci-results-flr-3 ci/flr-3/A/; the probe takes the path as its 3rd argument, as flr-3 did). PART B: claude/pilot-flare-rise-1 c69bb3ecf (master 9bc7a13a5 + FLARE-RISE 1-3), built here (never committed): run_gates --no-build --jobs=2 --verbose (4 GB heap) --only=PILOT,PILOTMATRIX,WS109,STOL,ARCHETYPES,TAKEOFF; APSMOOTH alone with the 3 h long copy (deleted after). No gate or baseline edited. Logs whole: A/*.log, p_gates.log, p_apsmooth.log, the build logs, run.log.
+HEADCHECK git rev-parse HEAD = c69bb3ecf00ecd57731394e44b5bc1bdcf5d4d01 = the job's ref c69bb3ecf00ecd57731394e44b5bc1bdcf5d4d01
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T14:56:25Z)
+LINE 1/3 start 14:56:26: PART A 745fa7542 (claude/pilot-probe-flarerise) fresh detached worktree, HEAD checked, build.js (never committed); shape_fit.json / shape_nofit.json from origin/claude/ci-results-flr-3; tools/_pp_probe.js (read: reads its spec file argv[4], prints only) skymaster / pushPull 300 with each shape file (argv form as flr-3: the json path as the 3rd argument)
+shapes copied: 0 /  bytes
+A HEAD checked
+A build exit 0
+A skymaster_nofit exit 1: 
+A skymaster_fit exit 1: 
+A pushPull_nofit exit 1: 
+A pushPull_fit exit 1: 
+LINE 1 exit 0
+LINE 2/3 start 14:56:51: PART B c69bb3ecf (claude/pilot-flare-rise-1) fresh detached worktree, HEAD checked, build.js (never committed); run_gates --no-build --jobs=2 --verbose --only=PILOT,PILOTMATRIX,WS109,STOL,ARCHETYPES,TAKEOFF (4 GB heap) into p_gates.log
+B HEAD checked
+B build exit 0
+p gates: 14 GATE lines
+LINE 2 exit 1 | memory kills 0
+LINE 3/3 start 15:44:57: APSMOOTH alone, --jobs=1, the 3 h copy run_gates_long.js (job.gate.timeout || 1800_000 -> 10800_000, never committed), into p_apsmooth.log
+long copy exit 0
+APSMOOTH: GATE APSMOOTH: FAIL
+LINE 3 exit 1 | memory kills 0
+
+## PART A RE-RUN (the job's first part A read empty shape files: my error, a stale FETCH_HEAD; first_try/ kept):
+PART A RE-RUN 15:00:54 (the job's first part A read the shape files from a stale FETCH_HEAD: both came out empty, all four probes ENOENT; their logs are kept as A/first_try/): flr-3's result branch at 97fe2cff29
+shapes copied: 40743 / 40790 bytes
+A HEAD checked
+A build exit 0
+A skymaster_nofit exit 0: 
+A skymaster_fit exit 0: 
+A pushPull_nofit exit 0: 
+A pushPull_fit exit 0: 
+PART A RE-RUN END 15:04:55
+
+## PART A, per birth (745fa7542, the re-run):
+  -- skymaster nofit:
+    non-trace lines (verdicts / errors / STOPPED), word for word:
+        ok     the stock 'chinook' is its file, verbatim (cage and build)
+      PAGE spec
+      GEN Vs 27.102849122395185 flaps {"to":0.25,"ldg":0,"rate":0.25,"dCl0":0.95,"dCd0":0.055,"dAStall":0.02,"dCm0":-0.2375} mass 1009.3447923624062 engines 2
+      APPR 28.8 {"technique":"normal","Vref":34.5,"Vbase":34.5,"gust":0,"aimIn":155,"flap":0,"len":1100,"surface":0,"runNeed":352,"gs":0.075,"reqGs":0.028,"gsWhy":"type","obst":{"d":550,"h":15.6}}
+      STOPPED 245.8
+      V 245.8 off-the-strip touched 359 m in, stopped -516 m past the end of 1100 m (38 m off the centreline)
+    phases: BASE FINAL FLARE ROLLOUT; last row: 245.5 ROLLOUT ias 0.8 agl 0.0 vs 0.15 pitch 8.3 thr [0,0] flap 0.00 de 0.15 alpha 0.2 eng ?,? fl 
+    last FLARE row: 231.5 FLARE ias 31.1 agl 0.1 vs -0.90 pitch 7.4 thr [0.3,0.3] flap 0.00 de 0.32 alpha 11.0 eng ?,? fl {"vsC":-0.35,"thC":0.196,"sinkF":0.35,"cap":0.19
+    first ROLLOUT row (the touchdown, 0.5 s rows): 232.0 ROLLOUT ias 30.5 agl 0.1 vs 0.30 pitch 8.8 thr [0,0] flap 0.00 de 0.22 alpha 10.2 eng ?,? fl 
+    touchdown sink 0.30 m/s at ias 30.5 m/s (from that row; the probe prints no landing line)
+  -- skymaster fit:
+    non-trace lines (verdicts / errors / STOPPED), word for word:
+        ok     the stock 'chinook' is its file, verbatim (cage and build)
+      PAGE spec
+      GEN Vs 27.13491356180545 flaps {"to":0.25,"ldg":0,"rate":0.25,"dCl0":0.95,"dCd0":0.055,"dAStall":0.02,"dCm0":-0.2375} mass 1011.7344960577226 engines 2
+      APPR 27.4 {"technique":"normal","Vref":34.6,"Vbase":34.6,"gust":0,"aimIn":155,"flap":0,"len":1100,"surface":0,"runNeed":353,"gs":0.075,"reqGs":0.028,"gsWhy":"type","obst":{"d":550,"h":15.6}}
+      STOPPED 254.2
+    phases: BASE FINAL FLARE ROLLOUT; last row: 254.0 ROLLOUT ias 0.5 agl -0.0 vs -0.00 pitch -1.0 thr [0,0] flap 0.00 de 0.15 alpha 1.3 eng ?,? fl 
+    last FLARE row: 229.0 FLARE ias 31.6 agl 0.1 vs -0.21 pitch 8.0 thr [0.3,0.3] flap 0.00 de 0.30 alpha 10.3 eng ?,? fl {"vsC":-0.35,"thC":0.12797966805915667,"sinkF":0
+    first ROLLOUT row (the touchdown, 0.5 s rows): 229.5 ROLLOUT ias 31.1 agl 0.1 vs -0.15 pitch 5.4 thr [0,0] flap 0.00 de 0.31 alpha 7.6 eng ?,? fl 
+    touchdown sink -0.15 m/s at ias 31.1 m/s (from that row; the probe prints no landing line)
+  -- pushPull nofit:
+    non-trace lines (verdicts / errors / STOPPED), word for word:
+        ok     the stock 'chinook' is its file, verbatim (cage and build)
+      PAGE spec
+      GEN Vs 26.286798249857906 flaps {"to":0.25,"ldg":1,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 999.381622829412 engines 2
+      APPR 27.3 {"technique":"normal","Vref":29,"Vbase":29,"gust":0,"aimIn":155,"flap":1,"len":1100,"surface":0,"runNeed":253,"gs":0.094,"reqGs":0.028,"gsWhy":"type","obst":{"d":550,"h":15.6}}
+      STOPPED 261.0
+    phases: BASE FINAL FLARE ROLLOUT; last row: 260.5 ROLLOUT ias 0.6 agl 0.0 vs 0.00 pitch -1.6 thr [0,0] flap 0.00 de 0.15 alpha 0.7 eng ?,? fl 
+    last FLARE row: 242.0 FLARE ias 25.1 agl 0.1 vs -1.33 pitch 6.9 thr [0.4,0.4] flap 1.00 de 0.26 alpha 12.0 eng ?,? fl {"vsC":-1,"thC":0.199,"sinkF":1,"cap":0.199}
+    first ROLLOUT row (the touchdown, 0.5 s rows): 242.5 ROLLOUT ias 24.4 agl 0.2 vs 0.22 pitch 3.9 thr [0,0] flap 0.90 de 0.15 alpha 5.4 eng ?,? fl 
+    touchdown sink 0.22 m/s at ias 24.4 m/s (from that row; the probe prints no landing line)
+  -- pushPull fit:
+    non-trace lines (verdicts / errors / STOPPED), word for word:
+        ok     the stock 'chinook' is its file, verbatim (cage and build)
+      PAGE spec
+      GEN Vs 26.313476752795626 flaps {"to":0.25,"ldg":0.85,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 1001.4112416809342 engines 2
+      APPR 27.4 {"technique":"normal","Vref":29.6,"Vbase":29.6,"gust":0,"aimIn":155,"flap":0.85,"len":1100,"surface":0,"runNeed":262,"gs":0.089,"reqGs":0.028,"gsWhy":"type","obst":{"d":550,"h":15.6}}
+      STOPPED 264.9
+    phases: BASE FINAL FLARE ROLLOUT; last row: 264.5 ROLLOUT ias 0.6 agl -0.0 vs 0.00 pitch -1.1 thr [0,0] flap 0.00 de 0.15 alpha 1.2 eng ?,? fl 
+    last FLARE row: 245.0 FLARE ias 25.7 agl 0.1 vs -0.58 pitch 7.1 thr [0.4,0.4] flap 0.85 de 0.29 alpha 10.4 eng ?,? fl {"vsC":-1,"thC":0.12021780379602404,"sinkF":1,"c
+    first ROLLOUT row (the touchdown, 0.5 s rows): 245.5 ROLLOUT ias 25.1 agl 0.1 vs -0.20 pitch 2.9 thr [0,0] flap 0.76 de 0.15 alpha 5.3 eng ?,? fl 
+    touchdown sink -0.20 m/s at ias 25.1 m/s (from that row; the probe prints no landing line)
+
+## PART B (c69bb3ecf), each gate's GATE lines:
+  GATE STOL: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE TAKEOFF: FAIL
+  GATE WS109: PASS
+  GATE WS109: PASS
+  GATE WS109: PASS
+  GATE WS109: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: FAIL (3)
+  GATE ARCHETYPES: FAIL (1)
+  GATE PILOTMATRIX: FAIL (4 regressed)
+  GATE APSMOOTH: FAIL
+
+## PILOTMATRIX, every REGRESSED line word for word:
+    REGRESSED cub:HOME:x2: verdict true -> warn
+    REGRESSED cub:HOME:x4: verdict warn -> false
+    REGRESSED cub:HOME:calm:bush: verdict true -> warn
+    REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+
+## APSMOOTH's rows (p_apsmooth.log, the gate's own output):
+  === APSMOOTH ===
+  APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+    ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+    ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+    ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+    FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 
+    ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+    ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+    ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+    FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.
+    ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+    ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+    ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+    FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53
+    ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.2 deg
+    ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   5.0 deg (KNOWN: the persona air weave)
+    ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   7.0 deg (KNOWN: the persona air weave)
+    FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m 
+    ok   mosquito expert    roll   1.1 deg (tail-up -> lift-off) | air 15 s   1.6 deg
+    ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.8 deg (KNOWN: the persona air weave)
+    ok   mosquito student   roll   1.3 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+    FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4
+    INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.43 m, hands da/dr/de 4.74/5.92/2.96 /min, go-arounds 0, touch 1.1 Vs (never judged)
+    failures:
+      cub level: hands 20.54/min
+      jodel level: h rms 50.9
+      c172 level: hands 42.83/min
+      rufus level: hands 55.44/min
+      mosquito level: h rms 24.98
+      mosquito level: hands 85.05/min
+  GATE APSMOOTH: FAIL
+  (exit code 1)
+  
+  ──────── summary ────────
+  APSMOOTH  FAIL  1101.6 s
+  total           1101.6 s
+  
+  BATTERY: FAIL — never deliver red.
