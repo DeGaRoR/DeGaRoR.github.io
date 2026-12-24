@@ -12,3 +12,6 @@ L5: HEAD e3848d64a1cbc54881415a11b3e9864f6bde1763, checked; nproc 4, loadavg 2.2
 L5: end 2026-12-24T09:01:20Z, ===== EXIT 1 2026-12-24T09:01:20Z
 L6: HEAD e3848d64a1cbc54881415a11b3e9864f6bde1763, checked; nproc 4, loadavg 1.87 2.57 2.54 3/159 4173; start 2026-12-24T09:01:30Z
 L6: end 2026-12-24T09:01:39Z, ===== EXIT 1 2026-12-24T09:01:39Z
+L7: HEAD e3848d64a1cbc54881415a11b3e9864f6bde1763, checked; nproc 4, loadavg 1.97 2.56 2.54 3/162 5944; start 2026-12-24T09:01:50Z
+L7: end 2026-12-24T09:10:51Z, ===== EXIT 0 2026-12-24T09:10:51Z
+finish: build outputs restored in /workspace/wt; status: 

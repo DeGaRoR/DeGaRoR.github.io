@@ -1,4 +1,4 @@
-RUNNING floatkit-r3-b: 6 of 7 lines in; so far B PASS 31 / FAIL 5 / NV 0
+DONE floatkit-r3-b: B PASS 32 / FAIL 5 / NV 0
 floatkit-r3-b: ref claude/a0-brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763, built here (never committed); lines L1-L7 from flyDiy/ (lines.txt; rows labelled L01-L07 = B_gates_L1..L7.log)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -38,7 +38,7 @@ L06 CARDS          FAIL
 L06 FLEET          PASS
 L06 BUILD          PASS
 L06 COMMITHYGIENE  PASS
-L07 SIMWORKER-FLOAT not run yet
+L07 SIMWORKER-FLOAT PASS
 
 == B_gates_L1.log: ===== LINE L1 2026-12-24T08:19:28Z: timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATKIT,STARTER,NEWPLANE,NEWPLANE-BUILDS,STARTCHOOSER,ARCHETYPES -> ===== EXIT 1 2026-12-24T08:41:18Z
   ARCHETYPES FAIL rows, word for word:
@@ -59,3 +59,4 @@ L07 SIMWORKER-FLOAT not run yet
 == B_gates_L6.log: ===== LINE L6 2026-12-24T09:01:30Z: timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=CARDS,FLEET,BUILD,COMMITHYGIENE -> ===== EXIT 1 2026-12-24T09:01:39Z
   CARDS FAIL rows, word for word:
       FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+== B_gates_L7.log: ===== LINE L7 2026-12-24T09:01:50Z: timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=1 --only=SIMWORKER-FLOAT -> ===== EXIT 0 2026-12-24T09:10:51Z
