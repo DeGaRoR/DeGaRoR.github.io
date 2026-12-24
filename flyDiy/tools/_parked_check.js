@@ -637,8 +637,8 @@ async function cookRungs() {
       const e = man.keys[k], f = path.join(ROOT, ...String(e.src).split('/'));
       if (!check(/^media\/parked\/[\w.]+\.gz\.bin$/.test(e.src) && fs.existsSync(f), '10 ' + k + ': its file is in media/parked', e.src)) continue;
       let dk = null, why = ''; try { dk = PK.cookDecode(new Uint8Array(zlib.gunzipSync(fs.readFileSync(f)))); } catch (x) { dk = null; why = x && x.message; }
-      // (ARCHETYPES RETIRED: a pack cooked under an archetype's key stands for its list row until the re-cook - the manifest's aka)
-      check(dk && (dk.hdr.key === k || (!!e.aka && dk.hdr.key === e.aka)) && dk.hdr.sig === e.sig && dk.hdr.build === man.build && dk.L.length === 3, '10 ' + k + ': one gzip stream, its header the manifest\'s', dk ? dk.hdr.key + ' ' + dk.hdr.sig : 'no decode: ' + why);
+      // (ARCHETYPES RETIRED: a pack cooked under an archetype's key stands for its list row until the re-cook - 25_ parkedKey)
+      check(dk && (dk.hdr.key === k || CORE.parkedKey(dk.hdr.key) === k) && dk.hdr.sig === e.sig && dk.hdr.build === man.build && dk.L.length === 3, '10 ' + k + ': one gzip stream, its header the manifest\'s', dk ? dk.hdr.key + ' ' + dk.hdr.sig : 'no decode: ' + why);
     }
     const ver = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).build; } catch (x) { return null; } })();
     console.log('  the cook: ' + keys.length + ' keys, cooked on build ' + man.build + (ver && ver !== man.build ? ' - STALE for this build (' + ver + '): the page captures live until tools/parked_cook.js runs' : ' (this build)'));

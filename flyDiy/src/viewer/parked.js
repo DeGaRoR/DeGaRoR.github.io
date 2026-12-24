@@ -132,7 +132,7 @@
   // packs exactly as the published build did, despite the audit build hash.
   const FROZEN_STOCK = STATIC_TRIO || !!(W.location && /[?&]parkstock=1(?:&|$)/.test(W.location.search || ''));
   // THE STATIC TRIO's keys: the default list's Piper Cub, Cessna 172 and Jodel D112 (rows 1, 50, 2; ARCHETYPES RETIRED, 24 Dec -
-  // the packs cooked under the archetypes' keys (cub, c172, jodel) stand for them under the manifest's `aka` until the re-cook)
+  // the packs cooked under the archetypes' keys (cub, c172, jodel) stand for them until the re-cook: a header's old key reads as its row)
   const TRIO_KEYS = ['list:1', 'list:50', 'list:2'];
   const TRIO_NAMES = { 'list:1': 'Piper Cub', 'list:50': 'Cessna 172', 'list:2': 'Jodel D112' };
   // the legacy alias (25_airfield.js parkedKey: an old record's archetype key is its default-list row), on every door a key enters by
@@ -1768,8 +1768,9 @@ self.onmessage = function (e) {
       if (!sig || sig !== e.sig) { COOK.why[key] = 'stale'; log(key, 'the cook is stale (' + e.sig + ', this build ' + sig + '): captured live'); return null; }
       return cookBytes(e.src).then(u8 => {
         const t1 = performance.now(), d = cookDecode(u8);
-        // (`aka`: the key the pack was cooked under - the Cub archetype's for list:1 until the re-cook, ARCHETYPES RETIRED; the manifest names it)
-        if ((d.hdr.key !== key && d.hdr.key !== e.aka) || d.hdr.sig !== sig) { COOK.why[key] = 'stale'; return null; }
+        // (a pack cooked under a retired archetype's key stands for the row that key reads as - the Cub's for list:1 - until the
+        //  re-cook, ARCHETYPES RETIRED)
+        if ((d.hdr.key !== key && canon(d.hdr.key) !== key) || d.hdr.sig !== sig) { COOK.why[key] = 'stale'; return null; }
         const rec = cookRecord(W.THREE, d);
         rec.key = key;
         rec.t = Math.round(performance.now() - t0);
