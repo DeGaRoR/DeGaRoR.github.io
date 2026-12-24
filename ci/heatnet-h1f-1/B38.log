@@ -3,3 +3,26 @@
 [run_gates] 0/12 jobs done · running SEAPLANE 60 s, STORESPOT 60 s
 [run_gates] 0/12 jobs done · running SEAPLANE 90 s, STORESPOT 90 s
 [run_gates] 0/12 jobs done · running SEAPLANE 120 s, STORESPOT 120 s
+[run_gates] 1/12 jobs done · running STORESPOT 150 s, FLOATSCLASSIC-WATER 12 s
+[run_gates] 1/12 jobs done · running STORESPOT 180 s, FLOATSCLASSIC-WATER 42 s
+[run_gates] 1/12 jobs done · running STORESPOT 210 s, FLOATSCLASSIC-WATER 72 s
+[run_gates] 1/12 jobs done · running STORESPOT 240 s, FLOATSCLASSIC-WATER 102 s
+[run_gates] 1/12 jobs done · running STORESPOT 270 s, FLOATSCLASSIC-WATER 132 s
+[run_gates] 1/12 jobs done · running STORESPOT 300 s, FLOATSCLASSIC-WATER 162 s
+=== FLOATSCLASSIC-WATER ===
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.2 s, 21.8 m/s, 214 m
+13/13 checks
+GATE FLOATSCLASSIC-WATER: PASS
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+[run_gates] 2/12 jobs done · running STORESPOT 330 s, ACCEPT 18 s
+[run_gates] 2/12 jobs done · running STORESPOT 360 s, ACCEPT 48 s
+[run_gates] 2/12 jobs done · running STORESPOT 390 s, ACCEPT 78 s
+[run_gates] 2/12 jobs done · running STORESPOT 420 s, ACCEPT 108 s
+[run_gates] 2/12 jobs done · running STORESPOT 450 s, ACCEPT 138 s
+[run_gates] 2/12 jobs done · running STORESPOT 480 s, ACCEPT 168 s
+[run_gates] 2/12 jobs done · running STORESPOT 510 s, ACCEPT 198 s
+[run_gates] 2/12 jobs done · running STORESPOT 540 s, ACCEPT 228 s
+[run_gates] 2/12 jobs done · running STORESPOT 571 s, ACCEPT 258 s
