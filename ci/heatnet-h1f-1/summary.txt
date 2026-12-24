@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 219 PASS / 31 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 251 of 481 gates, 23 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 219 PASS / 32 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 252 of 481 gates, 24 of 44 batches
 
-COUNTS: PASS 219, FAIL 31, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 219, FAIL 32, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -505,6 +505,8 @@ INSTANT                FAIL       B22   GATE INSTANT: FAIL (4 row(s) differ)
       dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.1 s)
       4 row(s) differ
 INSTANTREL             PASS       B23   shard 0/3: GATE INSTANTREL: PASS | shard 1/3: GATE INSTANTREL: PASS | shard 2/3: GATE INSTANTREL: PASS
+DERIVED                FAIL       B24   shard 0/18: GATE DERIVED: PASS | shard 1/18: GATE DERIVED: PASS | shard 2/18: GATE DERIVED: PASS | shard 3/18: GATE DERIVED: PASS | shard 4/18: GATE DERIVED: PASS | shard 5/18: GATE DERIVED: PASS | shard 6/18: GATE DERIVED: PASS | shard 7/18: GATE DERIVED: PASS | shard 8/18: GATE DERIVED: PASS | shard 9/18: GATE DERIVED: PASS | shard 10/18: GATE DERIVED: PASS | shard 11/18: GATE DERIVED: PASS | shard 12/18: GATE DERIVED: PASS | shard 13/18: GATE DERIVED: PASS | shard 14/18: GATE DERIVED: PASS | shard 15/18: GATE DERIVED: PASS | shard 16/18: GATE DERIVED: PASS | shard 17/18: GATE DERIVED: FAIL
+      FAIL list:106 Spitfire (WIP)
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
