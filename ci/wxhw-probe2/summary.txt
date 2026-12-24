@@ -1,0 +1,12 @@
+DONE - wxhw-probe2 (from * World · airfields, WS-549; a PROBE, never a ready), f70831e6e (claude/wx-hw-probe2), build 497688597ddf. node tools/_hw_diff_probe.js exit 0; the whole stdout is probe_stdout.log (754 lines).
+The gate copy inside it (_hw_probe_gate.js, local + cold):
+  FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  GATE HOUSEWORKER: FAIL (1)
+The probe's own lines:
+  PROBE: the gate exited 1
+  PROBE: 38 entries differ
+
+WORKER-9's count from the stdout (not judged by any gate): 38 differing entries, 228 differing parts shown. The material strings that differ, counted over every part:
+      228 only cold:  FSMOKE_U.uSmokeLit=0.541622887908555
+      228 only local: FSMOKE_U.uSmokeLit=0.5412686252532005
+So in every differing part, the ONLY material difference is the uniform FSMOKE_U.uSmokeLit: 0.5412686252532005 (local, ?housew=0) against 0.541622887908555 (cold), the same pair everywhere. (wxhw-probe had found the geometry identical.)

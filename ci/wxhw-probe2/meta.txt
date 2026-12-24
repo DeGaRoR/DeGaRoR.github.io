@@ -1,0 +1,6 @@
+SHA f70831e6e9c5ddd2f590de2944742c567517b9f5 (claude/wx-hw-probe2), HEAD checked; node tools/build.js (build 497688597ddf, exit 0; not committed)
+cmd (in flyDiy/): node tools/build.js && node tools/_hw_diff_probe.js > probe_stdout.log 2>&1   (read first: it spawns tools/_hw_probe_gate.js --only local,cold --keep <tmp>, a node copy of GATE HOUSEWORKER that deletes only its own temp idb; no browser)
+HEAD f70831e6e9c5ddd2f590de2944742c567517b9f5
+start 2026-12-24T00:30:03Z
+exit 0 end 2026-12-24T00:43:28Z
+nproc 4, node v22.24.0; its first minute beside brutus1-fix1's master try (refused at once)
