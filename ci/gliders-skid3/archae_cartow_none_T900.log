@@ -1,0 +1,144 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 43497 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 18.4 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+   0.0   h 1 V 0.0 vs 0.0 pitch -8 bank 0 aoa -142.7 (-911% of stall) V/Vs 0.00 line on 0.00 kN q 0.0 nz 0.99 de 0.00 thr 0.00 to 7516 m
+   0.5   h 0 V 0.0 vs 0.0 pitch -8 bank 0 aoa -172.7 (-1102% of stall) V/Vs 0.00 line on 0.00 kN q 3.8 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   1.0   h 0 V 0.0 vs 0.0 pitch -8 bank -0 aoa -132.8 (-847% of stall) V/Vs 0.00 line on 0.00 kN q 2.9 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   1.5   h 0 V 0.0 vs -0.0 pitch -8 bank -0 aoa 169.8 (1083% of stall) V/Vs 0.00 line on 0.00 kN q 2.4 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   2.0   h 0 V 0.0 vs 0.0 pitch -8 bank -1 aoa -105.4 (-673% of stall) V/Vs 0.00 line on 0.00 kN q 1.0 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   2.5   h 0 V 0.1 vs -0.0 pitch -8 bank -1 aoa 120.5 (769% of stall) V/Vs 0.00 line on 0.00 kN q 1.0 nz 1.00 de 0.00 thr 0.00 to 7516 m
+   3.0   h 0 V 0.0 vs 0.0 pitch -8 bank -1 aoa -117.5 (-749% of stall) V/Vs 0.00 line on 0.00 kN q 0.7 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   3.5   h 0 V 0.0 vs -0.0 pitch -8 bank -0 aoa 110.0 (702% of stall) V/Vs 0.00 line on 0.00 kN q 0.5 nz 1.00 de 0.00 thr 0.00 to 7516 m
+   4.0   h 0 V 0.1 vs 0.0 pitch -8 bank -0 aoa -4.2 (-26% of stall) V/Vs 0.01 line on 0.67 kN q 0.2 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   4.5   h 0 V 1.3 vs -0.0 pitch -8 bank -1 aoa 1.6 (10% of stall) V/Vs 0.11 line on 0.14 kN q -1.0 nz 1.00 de 0.00 thr 0.00 to 7516 m
+   5.0   h 0 V 2.1 vs -0.0 pitch -8 bank -1 aoa 1.4 (9% of stall) V/Vs 0.19 line on 0.42 kN q -0.6 nz 1.01 de 0.00 thr 0.00 to 7517 m
+   5.5   h 0 V 3.4 vs -0.0 pitch -8 bank -1 aoa 1.6 (10% of stall) V/Vs 0.30 line on 0.43 kN q -0.1 nz 1.00 de 0.00 thr 0.00 to 7518 m
+   6.0   h 0 V 4.6 vs -0.0 pitch -8 bank -0 aoa 1.6 (10% of stall) V/Vs 0.40 line on 0.40 kN q -0.0 nz 1.00 de 0.00 thr 0.00 to 7519 m
+   6.5   h 0 V 5.7 vs -0.0 pitch -8 bank -0 aoa 1.7 (11% of stall) V/Vs 0.50 line on 0.40 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7521 m
+   7.0   h 0 V 6.9 vs -0.0 pitch -8 bank -0 aoa 1.8 (11% of stall) V/Vs 0.60 line on 0.41 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7523 m
+   7.5   h 0 V 8.1 vs -0.0 pitch -8 bank -0 aoa 1.8 (12% of stall) V/Vs 0.70 line on 0.41 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7526 m
+   8.0   h 0 V 9.2 vs -0.0 pitch -8 bank -0 aoa 1.9 (12% of stall) V/Vs 0.80 line on 0.42 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7529 m
+   8.5   h 0 V 10.4 vs -0.0 pitch -8 bank -0 aoa 2.0 (12% of stall) V/Vs 0.90 line on 0.42 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7532 m
+   9.0   h 1 V 11.5 vs -0.0 pitch -8 bank -0 aoa 2.0 (13% of stall) V/Vs 1.01 line on 0.43 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7536 m
+   9.5   h 1 V 12.7 vs -0.1 pitch -7 bank -0 aoa 2.1 (13% of stall) V/Vs 1.11 line on 0.43 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7540 m
+  10.0   h 1 V 13.8 vs -0.1 pitch -7 bank -0 aoa 2.2 (14% of stall) V/Vs 1.21 line on 0.44 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7545 m
+  10.5   h 1 V 15.0 vs -0.1 pitch -7 bank -0 aoa 2.3 (14% of stall) V/Vs 1.31 line on 0.45 kN q 0.1 nz 1.00 de 0.00 thr 0.00 to 7550 m
+  11.0   h 1 V 16.1 vs 0.1 pitch -3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.41 line on 0.46 kN q 13.2 nz 1.03 de 0.47 thr 0.00 to 7556 m
+  11.3 LIFT-OFF 16.8 m/s, 60 m from the start
+  11.5   h 1 V 17.2 vs 1.0 pitch 2 bank -0 aoa 8.4 (54% of stall) V/Vs 1.50 line on 0.49 kN q 4.9 nz 1.20 de 0.28 thr 0.00 to 7561 m
+  12.0   h 2 V 17.9 vs 2.0 pitch 4 bank 0 aoa 7.1 (46% of stall) V/Vs 1.56 line on 0.49 kN q 3.2 nz 1.15 de 0.17 thr 0.00 to 7568 m
+  12.5   h 3 V 18.3 vs 2.7 pitch 6 bank -0 aoa 6.5 (41% of stall) V/Vs 1.60 line on 0.49 kN q 2.4 nz 1.09 de 0.10 thr 0.00 to 7574 m
+  13.0   h 4 V 18.6 vs 3.3 pitch 7 bank -0 aoa 6.1 (39% of stall) V/Vs 1.63 line on 0.49 kN q 1.8 nz 1.05 de 0.07 thr 0.00 to 7580 m
+  13.5   h 6 V 18.9 vs 3.6 pitch 8 bank -0 aoa 5.9 (37% of stall) V/Vs 1.65 line on 0.50 kN q 1.6 nz 1.03 de 0.06 thr 0.00 to 7587 m
+  14.0   h 8 V 19.0 vs 4.0 pitch 8 bank -0 aoa 5.7 (37% of stall) V/Vs 1.66 line on 0.52 kN q 1.5 nz 1.02 de 0.06 thr 0.00 to 7594 m
+  14.5   h 10 V 19.1 vs 4.2 pitch 9 bank -0 aoa 5.7 (36% of stall) V/Vs 1.67 line on 0.53 kN q 1.5 nz 1.01 de 0.06 thr 0.00 to 7600 m
+  15.0   h 12 V 19.2 vs 4.5 pitch 10 bank -0 aoa 5.7 (36% of stall) V/Vs 1.68 line on 0.56 kN q 1.5 nz 1.00 de 0.07 thr 0.00 to 7607 m
+  15.5   h 15 V 19.3 vs 4.8 pitch 11 bank -0 aoa 5.7 (36% of stall) V/Vs 1.69 line on 0.58 kN q 1.6 nz 1.00 de 0.08 thr 0.00 to 7613 m
+  16.0   h 17 V 19.4 vs 5.1 pitch 12 bank -0 aoa 5.7 (36% of stall) V/Vs 1.70 line on 0.61 kN q 1.7 nz 1.00 de 0.10 thr 0.00 to 7620 m
+  16.5   h 20 V 19.5 vs 5.4 pitch 12 bank -0 aoa 5.7 (36% of stall) V/Vs 1.70 line on 0.65 kN q 1.8 nz 1.00 de 0.11 thr 0.00 to 7627 m
+  17.0   h 23 V 19.6 vs 5.7 pitch 13 bank -0 aoa 5.7 (36% of stall) V/Vs 1.71 line on 0.68 kN q 1.8 nz 0.99 de 0.13 thr 0.00 to 7633 m
+  17.5   h 26 V 19.8 vs 6.0 pitch 14 bank -0 aoa 5.7 (37% of stall) V/Vs 1.73 line on 0.73 kN q 1.9 nz 0.99 de 0.15 thr 0.00 to 7640 m
+  18.0   h 29 V 19.9 vs 6.4 pitch 15 bank -0 aoa 5.7 (37% of stall) V/Vs 1.74 line on 0.78 kN q 2.0 nz 0.99 de 0.18 thr 0.00 to 7647 m
+  18.5   h 32 V 20.1 vs 6.8 pitch 16 bank -0 aoa 5.8 (37% of stall) V/Vs 1.76 line on 0.83 kN q 2.1 nz 0.99 de 0.19 thr 0.00 to 7653 m
+  19.0   h 36 V 20.3 vs 7.1 pitch 17 bank -0 aoa 5.4 (34% of stall) V/Vs 1.77 line on 0.84 kN q 0.2 nz 0.95 de 0.17 thr 0.00 to 7660 m
+  19.5   h 39 V 20.4 vs 7.3 pitch 17 bank -0 aoa 5.3 (34% of stall) V/Vs 1.78 line on 0.81 kN q 0.5 nz 0.93 de 0.17 thr 0.00 to 7667 m
+  20.0   h 43 V 20.4 vs 7.3 pitch 17 bank -0 aoa 5.2 (33% of stall) V/Vs 1.78 line on 0.82 kN q 0.1 nz 0.92 de 0.17 thr 0.00 to 7674 m
+  20.5   h 47 V 20.4 vs 7.3 pitch 17 bank -0 aoa 5.2 (33% of stall) V/Vs 1.78 line on 0.82 kN q -0.1 nz 0.91 de 0.17 thr 0.00 to 7681 m
+  21.0   h 51 V 20.4 vs 7.3 pitch 17 bank -0 aoa 5.2 (33% of stall) V/Vs 1.78 line on 0.81 kN q -0.1 nz 0.90 de 0.18 thr 0.00 to 7687 m
+  21.5   h 54 V 20.4 vs 7.3 pitch 17 bank -0 aoa 5.2 (33% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.18 thr 0.00 to 7694 m
+  22.0   h 58 V 20.4 vs 7.2 pitch 17 bank -0 aoa 5.2 (33% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.19 thr 0.00 to 7701 m
+  22.5   h 62 V 20.4 vs 7.2 pitch 17 bank -0 aoa 5.3 (34% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.19 thr 0.00 to 7708 m
+  23.0   h 65 V 20.4 vs 7.2 pitch 17 bank -0 aoa 5.3 (34% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.20 thr 0.00 to 7715 m
+  23.5   h 69 V 20.4 vs 7.1 pitch 16 bank -0 aoa 5.3 (34% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.20 thr 0.00 to 7722 m
+  24.0   h 72 V 20.4 vs 7.1 pitch 16 bank -0 aoa 5.4 (34% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.21 thr 0.00 to 7729 m
+  24.5   h 76 V 20.4 vs 7.0 pitch 16 bank -0 aoa 5.4 (34% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.21 thr 0.00 to 7735 m
+  25.0   h 80 V 20.4 vs 7.0 pitch 16 bank -0 aoa 5.4 (35% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.22 thr 0.00 to 7742 m
+  25.5   h 83 V 20.4 vs 6.9 pitch 16 bank -0 aoa 5.4 (35% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.91 de 0.23 thr 0.00 to 7749 m
+  26.0   h 87 V 20.3 vs 6.9 pitch 16 bank -0 aoa 5.5 (35% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.91 de 0.23 thr 0.00 to 7756 m
+  26.5   h 90 V 20.3 vs 6.8 pitch 16 bank -0 aoa 5.5 (35% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.91 de 0.24 thr 0.00 to 7763 m
+  27.0   h 93 V 20.3 vs 6.8 pitch 16 bank -0 aoa 5.5 (35% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.91 de 0.24 thr 0.00 to 7770 m
+  27.5   h 97 V 20.3 vs 6.8 pitch 16 bank -0 aoa 5.6 (35% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.25 thr 0.00 to 7777 m
+  28.0   h 100 V 20.3 vs 6.7 pitch 16 bank -0 aoa 5.6 (36% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.25 thr 0.00 to 7784 m
+  28.5   h 104 V 20.3 vs 6.7 pitch 16 bank -0 aoa 5.6 (36% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.26 thr 0.00 to 7791 m
+  29.0   h 107 V 20.3 vs 6.6 pitch 15 bank -0 aoa 5.6 (36% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.26 thr 0.00 to 7798 m
+  29.5   h 110 V 20.3 vs 6.6 pitch 15 bank -0 aoa 5.7 (36% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.27 thr 0.00 to 7805 m
+  30.0   h 114 V 20.3 vs 6.5 pitch 15 bank -0 aoa 5.7 (36% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.28 thr 0.00 to 7812 m
+  30.5   h 117 V 20.3 vs 6.5 pitch 15 bank -0 aoa 5.7 (36% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.28 thr 0.00 to 7819 m
+  31.0   h 120 V 20.3 vs 6.5 pitch 15 bank -0 aoa 5.7 (37% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.29 thr 0.00 to 7826 m
+  31.5   h 124 V 20.3 vs 6.4 pitch 15 bank -0 aoa 5.8 (37% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.29 thr 0.00 to 7833 m
+  32.0   h 127 V 20.3 vs 6.4 pitch 15 bank -0 aoa 5.8 (37% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.30 thr 0.00 to 7840 m
+  32.5   h 130 V 20.2 vs 6.3 pitch 15 bank -0 aoa 5.8 (37% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.30 thr 0.00 to 7847 m
+  33.0   h 133 V 20.2 vs 6.3 pitch 15 bank -0 aoa 5.9 (37% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.92 de 0.31 thr 0.00 to 7854 m
+  33.5   h 136 V 20.2 vs 6.2 pitch 15 bank -0 aoa 5.9 (38% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.92 de 0.31 thr 0.00 to 7861 m
+  34.0   h 140 V 20.2 vs 6.2 pitch 15 bank -0 aoa 5.9 (38% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.32 thr 0.00 to 7868 m
+  34.5   h 143 V 20.2 vs 6.1 pitch 14 bank -0 aoa 5.9 (38% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.33 thr 0.00 to 7875 m
+  35.0   h 146 V 20.2 vs 6.1 pitch 14 bank -0 aoa 6.0 (38% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.33 thr 0.00 to 7882 m
+  35.5   h 149 V 20.2 vs 6.0 pitch 14 bank -0 aoa 6.0 (38% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.34 thr 0.00 to 7889 m
+  36.0   h 152 V 20.2 vs 6.0 pitch 14 bank -0 aoa 6.0 (38% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.34 thr 0.00 to 7896 m
+  36.5   h 155 V 20.1 vs 6.0 pitch 14 bank -0 aoa 6.1 (39% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.35 thr 0.00 to 7903 m
+  37.0   h 158 V 20.1 vs 5.9 pitch 14 bank -0 aoa 6.1 (39% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.35 thr 0.00 to 7910 m
+  37.5   h 161 V 20.1 vs 5.9 pitch 14 bank -0 aoa 6.1 (39% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.36 thr 0.00 to 7917 m
+  38.0   h 164 V 20.1 vs 5.8 pitch 14 bank -0 aoa 6.1 (39% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.37 thr 0.00 to 7924 m
+  38.5   h 167 V 20.1 vs 5.8 pitch 14 bank -0 aoa 6.2 (39% of stall) V/Vs 1.75 line on 0.81 kN q -0.2 nz 0.92 de 0.37 thr 0.00 to 7931 m
+  39.0   h 170 V 20.1 vs 5.7 pitch 14 bank -0 aoa 6.2 (40% of stall) V/Vs 1.75 line on 0.81 kN q -0.2 nz 0.92 de 0.38 thr 0.00 to 7938 m
+  39.5   h 173 V 20.1 vs 5.7 pitch 14 bank -0 aoa 6.2 (40% of stall) V/Vs 1.75 line on 0.81 kN q -0.2 nz 0.92 de 0.39 thr 0.00 to 7946 m
+  40.0   h 175 V 20.0 vs 5.6 pitch 13 bank -0 aoa 6.2 (40% of stall) V/Vs 1.75 line on 0.81 kN q -0.3 nz 0.92 de 0.40 thr 0.00 to 7953 m
+  40.5   h 178 V 20.0 vs 5.6 pitch 13 bank -0 aoa 6.3 (40% of stall) V/Vs 1.75 line on 0.80 kN q -0.3 nz 0.92 de 0.40 thr 0.00 to 7960 m
+  41.0   h 181 V 20.0 vs 5.5 pitch 13 bank -0 aoa 6.3 (40% of stall) V/Vs 1.75 line on 0.80 kN q -0.3 nz 0.92 de 0.41 thr 0.00 to 7967 m
+  41.5   h 184 V 20.0 vs 5.4 pitch 13 bank -0 aoa 6.3 (40% of stall) V/Vs 1.75 line on 0.80 kN q -0.3 nz 0.92 de 0.42 thr 0.00 to 7974 m
+  42.0   h 187 V 20.0 vs 5.4 pitch 13 bank -0 aoa 6.3 (40% of stall) V/Vs 1.75 line on 0.80 kN q -0.3 nz 0.92 de 0.43 thr 0.00 to 7981 m
+  42.5   h 189 V 20.0 vs 5.3 pitch 13 bank -0 aoa 6.4 (41% of stall) V/Vs 1.74 line on 0.80 kN q -0.3 nz 0.93 de 0.44 thr 0.00 to 7988 m
+  43.0   h 192 V 20.0 vs 5.3 pitch 13 bank -0 aoa 6.4 (41% of stall) V/Vs 1.74 line on 0.80 kN q -0.3 nz 0.93 de 0.45 thr 0.00 to 7995 m
+  43.5   h 195 V 20.0 vs 5.2 pitch 12 bank -0 aoa 6.4 (41% of stall) V/Vs 1.74 line on 0.80 kN q -0.5 nz 0.93 de 0.46 thr 0.00 to 8003 m
+  44.0   h 197 V 20.0 vs 5.1 pitch 12 bank -0 aoa 6.4 (41% of stall) V/Vs 1.75 line on 0.80 kN q -0.4 nz 0.92 de 0.48 thr 0.00 to 8010 m
+  44.5   h 200 V 20.0 vs 5.1 pitch 12 bank -0 aoa 6.5 (41% of stall) V/Vs 1.75 line on 0.80 kN q -0.2 nz 0.93 de 0.48 thr 0.00 to 8017 m
+  45.0   h 202 V 20.0 vs 5.0 pitch 12 bank -0 aoa 6.5 (41% of stall) V/Vs 1.75 line on 0.80 kN q -0.5 nz 0.93 de 0.50 thr 0.00 to 8024 m
+  45.5   h 205 V 20.1 vs 5.0 pitch 12 bank -0 aoa 6.5 (42% of stall) V/Vs 1.75 line on 0.80 kN q -0.1 nz 0.93 de 0.50 thr 0.00 to 8031 m
+  46.0   h 208 V 20.1 vs 4.9 pitch 11 bank -0 aoa 6.5 (42% of stall) V/Vs 1.76 line on 0.81 kN q -1.3 nz 0.93 de 0.53 thr 0.00 to 8039 m
+  46.5   h 210 V 20.1 vs 4.8 pitch 11 bank -0 aoa 6.6 (42% of stall) V/Vs 1.76 line on 0.78 kN q 0.7 nz 0.92 de 0.53 thr 0.00 to 8046 m
+  47.0   h 212 V 20.2 vs 4.8 pitch 11 bank -0 aoa 6.9 (44% of stall) V/Vs 1.76 line on 0.85 kN q -2.1 nz 0.95 de 0.55 thr 0.00 to 8053 m
+  47.5   h 215 V 20.2 vs 4.4 pitch 9 bank -0 aoa 5.9 (38% of stall) V/Vs 1.76 line on 0.67 kN q -2.4 nz 0.83 de 0.70 thr 0.00 to 8060 m
+  48.0   h 217 V 20.2 vs 4.5 pitch 11 bank -0 aoa 7.9 (50% of stall) V/Vs 1.76 line on 0.84 kN q 3.1 nz 1.05 de 0.48 thr 0.00 to 8068 m
+  48.5   h 219 V 20.4 vs 4.4 pitch 8 bank -0 aoa 5.9 (38% of stall) V/Vs 1.78 line on 0.80 kN q -11.9 nz 0.80 de 0.70 thr 0.00 to 8075 m
+  49.0   h 221 V 20.3 vs 3.9 pitch 9 bank -0 aoa 8.9 (57% of stall) V/Vs 1.77 line on 0.67 kN q 12.9 nz 1.01 de 0.45 thr 0.00 to 8083 m
+  49.5   h 224 V 20.6 vs 4.6 pitch 9 bank -0 aoa 6.9 (44% of stall) V/Vs 1.79 line on 0.97 kN q -14.8 nz 0.95 de 0.70 thr 0.00 to 8090 m
+  50.0   h 226 V 20.6 vs 3.5 pitch 7 bank -0 aoa 7.8 (50% of stall) V/Vs 1.80 line on 0.55 kN q 14.7 nz 0.84 de 0.55 thr 0.00 to 8098 m
+        at HOME along -313.3 m, across -0.3 m (half-width 22.5)
+  50.4 BREAK x2 (total 2) agl 227.5 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.44033333379388,"seam":null,"grp":-1,"how":"kink"}
+       first break beam 46 cap tension 6.27 kN, compression 0.35 kN
+       its ends [2,"S0TL",[0,0.52,-0.27],4,"S1BL",[1.1,-0.02,-0.29]] cls fus L 1.225
+  50.4 CRASHED: a fus member broke at 52.45000000046087
+AOA PEAK on the line: 61% of the stall AoA at t 50.4 s, agl 227 m, V 20.7 m/s (1.80 Vs), pitch 10 deg, line 0.95 kN
+END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53054, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -313.3 m, across -0.3 m (half-width 22.5)
+LINEPEAK ground 0.73 kN (0.45 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line -0.0 deg under the forward axis, 1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.53 kN (0.33 W) at t 14.4 s, V 19.1 m/s, h 10.0 m; the line 18.0 deg under the forward axis, 0.0 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  1.01 kN (0.62 W) at t 49.4 s, V 20.5 m/s, h 223.3 m; the line 48.0 deg under the forward axis, 0.0 deg to the right, -34.1 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 2 members
+  Y 46 S0TL-S1BL fus atCap 2357 inYield 144 first cap t 10.68 first yield t 43.30 peak 5.35x cap (-1.867 kN)
+  Y 47 S0TR-S1BR fus atCap 2353 inYield 144 first cap t 10.85 first yield t 43.30 peak 5.27x cap (-1.839 kN)
+WATCH 16 members on SK-W,AXLEC,HTL-VX,HTR-VX
+  W 670 AXLEC-MST gear peak 0.24x cap (-0.128 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 671 AXLEC-MST gear peak 0.35x cap (-0.188 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 672 AXLEC-MST gear peak 0.11x cap (0.399 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 673 AXLEC-MST gear peak 0.07x cap (-0.088 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 674 AXLEC-MST gear peak 0.24x cap (0.154 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 675 AXLEC-MST gear peak 0.30x cap (0.194 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 676 AXLEC-MST gear peak 0.24x cap (0.152 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 677 AXLEC-MST gear peak 0.28x cap (0.182 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 688 SK-WF gear peak 0.18x cap (-0.101 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 689 SK-WR gear peak 0.14x cap (0.099 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 690 SK-WF gear peak 0.02x cap (0.011 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 691 SK-WR gear peak 0.02x cap (-0.020 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 692 SK-WF gear peak 0.18x cap (-0.101 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 693 SK-WR gear peak 0.14x cap (0.099 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 694 SK-WF gear peak 0.02x cap (0.011 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 695 SK-WR gear peak 0.02x cap (-0.020 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null

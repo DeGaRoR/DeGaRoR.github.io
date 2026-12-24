@@ -1,0 +1,102 @@
+== archae_cartow_none_T15 rc=0
+  11.3 LIFT-OFF 16.8 m/s, 60 m from the start
+END archae cartow: phase ROLL, outcome null; at HOME (995 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -995.3 m, across -0.2 m (half-width 22.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 2 members
+  Y 46 S0TL-S1BL fus atCap 230 inYield 0 first cap t 10.68 first yield t -1.00 peak 1.13x cap (-0.395 kN)
+  Y 47 S0TR-S1BR fus atCap 226 inYield 0 first cap t 10.85 first yield t -1.00 peak 1.12x cap (-0.391 kN)
+  W 688 SK-WF gear peak 0.15x cap (-0.083 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 689 SK-WR gear peak 0.11x cap (0.081 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 690 SK-WF gear peak 0.01x cap (0.009 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 691 SK-WR gear peak 0.01x cap (-0.016 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 692 SK-WF gear peak 0.14x cap (-0.079 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 693 SK-WR gear peak 0.11x cap (0.077 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 694 SK-WF gear peak 0.01x cap (0.009 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 695 SK-WR gear peak 0.01x cap (-0.016 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+== archae_cartow_sym_T15 rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 53 of 53
+  11.4 LIFT-OFF 16.9 m/s, 61 m from the start
+END archae cartow: phase ROLL, outcome null; at HOME (995 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -995.1 m, across 0.1 m (half-width 22.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 0 members
+  W 688 SK-WF gear peak 0.15x cap (-0.084 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 689 SK-WR gear peak 0.13x cap (0.082 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 690 SK-WF gear peak 0.01x cap (0.010 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 691 SK-WR gear peak 0.02x cap (-0.016 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 692 SK-WF gear peak 0.15x cap (-0.083 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 693 SK-WR gear peak 0.13x cap (0.082 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 694 SK-WF gear peak 0.01x cap (0.010 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 695 SK-WR gear peak 0.02x cap (-0.016 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+== archae_cartow_none_T900 rc=0
+  11.3 LIFT-OFF 16.8 m/s, 60 m from the start
+  50.4 BREAK x2 (total 2) agl 227.5 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.44033333379388,"seam":null,"grp":-1,"how":"kink"}
+END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53054, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -313.3 m, across -0.3 m (half-width 22.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 2 members
+  Y 46 S0TL-S1BL fus atCap 2357 inYield 144 first cap t 10.68 first yield t 43.30 peak 5.35x cap (-1.867 kN)
+  Y 47 S0TR-S1BR fus atCap 2353 inYield 144 first cap t 10.85 first yield t 43.30 peak 5.27x cap (-1.839 kN)
+  W 688 SK-WF gear peak 0.18x cap (-0.101 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 689 SK-WR gear peak 0.14x cap (0.099 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 690 SK-WF gear peak 0.02x cap (0.011 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 691 SK-WR gear peak 0.02x cap (-0.020 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 692 SK-WF gear peak 0.18x cap (-0.101 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 693 SK-WR gear peak 0.14x cap (0.099 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 694 SK-WF gear peak 0.02x cap (0.011 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 695 SK-WR gear peak 0.02x cap (-0.020 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+== archae_cartow_sym_T900 rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 53 of 53
+  11.4 LIFT-OFF 16.9 m/s, 61 m from the start
+ 110.3 RELEASED 362 m (the top of the launch (the line 65 deg up)), line max 1.12 kN
+END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 13.4 m, across -0.1 m (half-width 7.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 0 members
+  W 688 SK-WF gear peak 0.20x cap (-0.112 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 689 SK-WR gear peak 0.17x cap (0.109 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 690 SK-WF gear peak 0.02x cap (0.012 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 691 SK-WR gear peak 0.02x cap (-0.022 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 692 SK-WF gear peak 0.20x cap (-0.112 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 693 SK-WR gear peak 0.17x cap (0.110 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 694 SK-WF gear peak 0.02x cap (0.012 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 695 SK-WR gear peak 0.02x cap (-0.022 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+== ls4_cartow_none_T900 rc=0
+  28.6 LIFT-OFF 27.4 m/s, 274 m from the start
+  65.8 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 4.43 kN
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (2 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field direct>downwind>base>final; landing ON  sink 0.37; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 1.7 m, across 0.2 m (half-width 2.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 4 members
+  Y 480 AXLEC-S1TL gear atCap 29074 inYield 0 first cap t 21.58 first yield t -1.00 peak 1.75x cap (3.419 kN)
+  Y 481 AXLEC-S1TR gear atCap 29053 inYield 0 first cap t 21.58 first yield t -1.00 peak 1.78x cap (3.473 kN)
+  Y 472 HTL-VX wire atCap 2 inYield 0 first cap t 503.75 first yield t -1.00 peak 1.46x cap (-14.800 kN)
+  Y 474 HTR-VX wire atCap 2 inYield 0 first cap t 500.78 first yield t -1.00 peak 1.22x cap (-12.313 kN)
+  W 492 SK-WF gear peak 0.15x cap (-0.499 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 493 SK-WR gear peak 0.11x cap (0.499 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 494 SK-WF gear peak 0.01x cap (0.024 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 495 SK-WR gear peak 0.03x cap (-0.081 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 496 SK-WF gear peak 0.15x cap (-0.499 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 497 SK-WR gear peak 0.11x cap (0.499 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 498 SK-WF gear peak 0.01x cap (0.024 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 499 SK-WR gear peak 0.03x cap (-0.081 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+== ls4_cartow_sym_T900 rc=0
+SIZEMAP tools/_trial_maps/sym_ls4.json: 48 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 48 of 48
+  29.2 LIFT-OFF 27.8 m/s, 289 m from the start
+  66.0 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 4.34 kN
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (4 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field direct>downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -3.7 m, across 0.1 m (half-width 2.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 3 members
+  Y 481 AXLEC-S1TR gear atCap 29089 inYield 0 first cap t 21.18 first yield t -1.00 peak 1.87x cap (3.675 kN)
+  Y 480 AXLEC-S1TL gear atCap 29083 inYield 0 first cap t 21.18 first yield t -1.00 peak 1.81x cap (3.566 kN)
+  Y 474 HTR-VX wire atCap 1 inYield 0 first cap t 499.88 first yield t -1.00 peak 1.02x cap (-10.364 kN)
+  W 492 SK-WF gear peak 0.10x cap (-0.391 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 493 SK-WR gear peak 0.07x cap (0.392 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 494 SK-WF gear peak 0.01x cap (0.020 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 495 SK-WR gear peak 0.02x cap (-0.064 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 496 SK-WF gear peak 0.10x cap (-0.391 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 497 SK-WR gear peak 0.07x cap (0.392 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 498 SK-WF gear peak 0.11x cap (-0.337 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00
+  W 499 SK-WR gear peak 0.11x cap (-0.300 kN) atCap 0 inYield 0 first cap t -1.00 first yield t -1.00

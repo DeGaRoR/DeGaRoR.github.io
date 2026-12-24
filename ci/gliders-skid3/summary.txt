@@ -1,0 +1,15 @@
+gliders-skid3 DONE - 6 flights, all rc=0 (each flight's whole log beside this file; run.log = the job's own echo/grep output, the YIELDS and 'W ... SK' watch rows included)
+ref e59f1122d44d6a54f836b3c7ffa95e777d8c6702 (claude/gliders-size-trial10), HEAD checked
+
+flight | outcome (END line) | breaks
+  archae_cartow_none_T15     | phase ROLL, outcome null | breaks 0, yields 0, crashed false, gPeak 1.5
+  archae_cartow_sym_T15      | phase ROLL, outcome null | breaks 0, yields 0, crashed false, gPeak 1.5
+  archae_cartow_none_T900    | phase ROLL, outcome null | breaks 2, yields 53054, crashed true (a fus member broke), gPeak 1.5
+  archae_cartow_sym_T900     | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 1.8
+  ls4_cartow_none_T900       | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 1.9
+  ls4_cartow_sym_T900        | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 1.9
+
+BREAK rows (word for word):
+  == archae_cartow_none_T900:   50.4 BREAK x2 (total 2) agl 227.5 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.44033333379388,"seam":null,"grp":-1,"how":"kink"}
+
+The two T15 flights stop at their own --T=15 (outcome null there is the time limit, not a crash). sym_archae 53 of 53, sym_ls4 48 of 48. WORKER-5's note against gliders-skid2 (62897fa6f): archae cartow sym now ends with yields 0 (T15 and T900; it was 1561), none still breaks fus beam 46 at t 50.4.
