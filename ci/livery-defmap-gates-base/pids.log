@@ -4130,3 +4130,355 @@
 22:00:06 23476 173832 /tmp/wt-base/flyDiy/tools/real_check.js carboncubss
 22:00:06 23483 308316 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
 22:00:06 23490 399444 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+22:00:26 23217 48032 _realband_check.js --selftest
+22:00:26 23594 174036 /tmp/wt-base/flyDiy/tools/real_check.js c172v2
+22:00:26 23604 439992 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+22:00:46 23616 41268 _aphonest_check.js 
+22:00:46 23623 1649612 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:01:06 23616 41268 _aphonest_check.js 
+22:01:06 23623 2010072 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:01:26 23616 41268 _aphonest_check.js 
+22:01:26 23623 2390092 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:01:46 23616 41268 _aphonest_check.js 
+22:01:46 23623 2675076 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:02:06 23616 41268 _aphonest_check.js 
+22:02:06 23623 2832696 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:02:26 23616 41268 _aphonest_check.js 
+22:02:26 23623 3363760 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:02:46 23616 41268 _aphonest_check.js 
+22:02:46 23623 3498300 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:03:06 23616 41268 _aphonest_check.js 
+22:03:06 23623 4375640 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:03:26 23616 41268 _aphonest_check.js 
+22:03:26 23623 4780860 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:03:46 23616 41268 _aphonest_check.js 
+22:03:46 23623 4992448 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:04:06 23616 41268 _aphonest_check.js 
+22:04:06 23623 7438988 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:04:26 23616 41268 _aphonest_check.js 
+22:04:26 23623 7716724 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:04:46 23616 41268 _aphonest_check.js 
+22:04:46 23623 7838052 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_aphonest_check.js
+22:05:06 23706 39316 _ws087_check.js 
+22:05:06 23713 1816668 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:05:26 23706 39316 _ws087_check.js 
+22:05:26 23713 2167596 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:05:46 23706 39316 _ws087_check.js 
+22:05:46 23713 2418644 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:06:06 23706 39316 _ws087_check.js 
+22:06:06 23713 2682400 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:06:26 23706 39316 _ws087_check.js 
+22:06:26 23713 2821260 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:06:46 23706 39316 _ws087_check.js 
+22:06:46 23713 3253912 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:07:06 23706 39316 _ws087_check.js 
+22:07:06 23713 3429092 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:07:26 23706 39316 _ws087_check.js 
+22:07:26 23713 4055132 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:07:46 23706 39316 _ws087_check.js 
+22:07:46 23713 4751028 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:08:06 23706 39316 _ws087_check.js 
+22:08:06 23713 4825304 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:08:26 23706 39316 _ws087_check.js 
+22:08:26 23713 5030768 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:08:46 23706 39316 _ws087_check.js 
+22:08:46 23713 5348324 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:09:06 23706 39316 _ws087_check.js 
+22:09:06 23713 5494036 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:09:26 23706 39316 _ws087_check.js 
+22:09:26 23713 5678496 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:09:46 23706 39316 _ws087_check.js 
+22:09:46 23713 5849940 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_ws087_check.js
+22:10:06 23829 42064 _dmg_cert_check.js 
+22:10:06 23838 277468 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:06 23839 240744 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:06 23841 248436 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:26 23829 42064 _dmg_cert_check.js 
+22:10:26 23838 283000 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:26 23839 285492 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:26 23841 241904 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:46 23829 42064 _dmg_cert_check.js 
+22:10:46 23838 328924 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:46 23839 291688 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:10:46 23841 248340 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:06 23829 41296 _dmg_cert_check.js 
+22:11:06 23839 303512 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:06 23841 249492 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:06 23874 219112 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:26 23829 41296 _dmg_cert_check.js 
+22:11:26 23839 297692 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:26 23841 249640 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:26 23874 265248 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:46 23829 41296 _dmg_cert_check.js 
+22:11:46 23839 364292 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:46 23841 264168 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:11:46 23874 360836 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:06 23829 41296 _dmg_cert_check.js 
+22:12:06 23839 366768 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:06 23841 328780 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:06 23874 360328 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:26 23829 41600 _dmg_cert_check.js 
+22:12:26 23841 337216 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:26 23874 362960 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:26 23901 257920 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:46 23829 41816 _dmg_cert_check.js 
+22:12:46 23874 361160 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:46 23901 343824 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:12:46 23915 225564 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:06 23829 41816 _dmg_cert_check.js 
+22:13:06 23874 361160 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:06 23901 346220 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:06 23915 240796 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:26 23829 41816 _dmg_cert_check.js 
+22:13:26 23874 361284 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:26 23901 348996 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:26 23915 263212 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:46 23829 41816 _dmg_cert_check.js 
+22:13:46 23874 361496 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:46 23901 438368 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:13:46 23915 308980 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:06 23829 41816 _dmg_cert_check.js 
+22:14:06 23874 361496 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:06 23901 410808 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:06 23915 284112 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:26 23829 41816 _dmg_cert_check.js 
+22:14:26 23874 361496 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:26 23901 407148 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:26 23915 307092 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:46 23829 41848 _dmg_cert_check.js 
+22:14:46 23874 375976 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:14:46 23915 365396 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:15:06 23829 41848 _dmg_cert_check.js 
+22:15:06 23874 400848 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:15:06 23915 370716 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:15:26 23829 41848 _dmg_cert_check.js 
+22:15:26 23874 410992 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:15:26 23915 375324 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:15:46 23829 41912 _dmg_cert_check.js 
+22:15:46 23915 381060 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:16:06 23829 41912 _dmg_cert_check.js 
+22:16:06 23915 386812 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:16:26 23829 41912 _dmg_cert_check.js 
+22:16:26 23915 403136 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:16:46 23829 41912 _dmg_cert_check.js 
+22:16:46 23915 445992 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:17:06 23829 41912 _dmg_cert_check.js 
+22:17:06 23915 492884 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:17:26 23829 41912 _dmg_cert_check.js 
+22:17:26 23915 474024 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:17:46 23829 41912 _dmg_cert_check.js 
+22:17:46 23915 474164 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:18:06 23829 41912 _dmg_cert_check.js 
+22:18:06 23915 469428 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:18:26 23829 41912 _dmg_cert_check.js 
+22:18:26 23915 469888 /tmp/wt-base/flyDiy/tools/_dmg_cert_check.js --build
+22:18:46 24046 41772 _dmg_skin_check.js 
+22:18:46 24053 307120 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:18:46 24054 271452 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:18:46 24056 277076 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:06 24046 41772 _dmg_skin_check.js 
+22:19:06 24053 409584 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:06 24054 382900 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:06 24056 398980 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:26 24046 41772 _dmg_skin_check.js 
+22:19:26 24053 431216 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:26 24054 460396 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:26 24056 423516 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:46 24046 42496 _dmg_skin_check.js 
+22:19:46 24056 436876 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:46 24090 324528 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:19:46 24098 249100 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:20:06 24046 42544 _dmg_skin_check.js 
+22:20:06 24098 345224 /tmp/wt-base/flyDiy/tools/_dmg_skin_check.js --build
+22:20:26 24116 41700 _dmg_skingpu_check.js 
+22:20:26 24123 279956 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:20:26 24124 313332 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:20:26 24130 363628 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:20:46 24116 41700 _dmg_skingpu_check.js 
+22:20:46 24123 319892 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:20:46 24124 388428 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:20:46 24130 431952 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:21:06 24116 42428 _dmg_skingpu_check.js 
+22:21:06 24123 433868 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:21:06 24156 377496 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:21:06 24164 401320 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:21:26 24116 42508 _dmg_skingpu_check.js 
+22:21:26 24123 442940 /tmp/wt-base/flyDiy/tools/_dmg_skingpu_check.js --build
+22:21:46 24181 425396 _rwytrees_check.js --shard=0/5
+22:22:06 24181 1599724 _rwytrees_check.js --shard=0/5
+22:22:26 24181 1599724 _rwytrees_check.js --shard=0/5
+22:22:46 24181 1599724 _rwytrees_check.js --shard=0/5
+22:23:06 24181 1599756 _rwytrees_check.js --shard=0/5
+22:23:26 24181 1599756 _rwytrees_check.js --shard=0/5
+22:23:46 24181 1599756 _rwytrees_check.js --shard=0/5
+22:24:06 24181 1599756 _rwytrees_check.js --shard=0/5
+22:24:26 24181 1599756 _rwytrees_check.js --shard=0/5
+22:24:46 24181 2908980 _rwytrees_check.js --shard=0/5
+22:25:06 24270 42216 _dmg_integrity_check.js 
+22:25:06 24277 289236 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:25:06 24278 287988 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:25:06 24284 289144 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:25:26 24270 41504 _dmg_integrity_check.js 
+22:25:26 24278 359532 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:25:26 24284 338072 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:25:26 24304 252236 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:25:46 24270 42364 _dmg_integrity_check.js 
+22:25:46 24324 268060 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:26:06 24270 42364 _dmg_integrity_check.js 
+22:26:06 24324 348400 /tmp/wt-base/flyDiy/tools/_dmg_integrity_check.js --build
+22:26:26 24362 40880 _framecost_check.js 
+22:26:26 24369 1319952 --max-old-space-size=6144 --expose-gc
+22:26:26 24370 1361524 --max-old-space-size=6144 --expose-gc
+22:26:46 24362 40880 _framecost_check.js 
+22:26:46 24369 1852876 --max-old-space-size=6144 --expose-gc
+22:26:46 24370 2058260 --max-old-space-size=6144 --expose-gc
+22:27:06 24362 40880 _framecost_check.js 
+22:27:06 24369 2350244 --max-old-space-size=6144 --expose-gc
+22:27:06 24370 2279992 --max-old-space-size=6144 --expose-gc
+22:27:26 24362 40880 _framecost_check.js 
+22:27:26 24369 2818936 --max-old-space-size=6144 --expose-gc
+22:27:26 24370 2456808 --max-old-space-size=6144 --expose-gc
+22:27:47 24362 40880 _framecost_check.js 
+22:27:47 24369 2867036 --max-old-space-size=6144 --expose-gc
+22:27:47 24370 2951000 --max-old-space-size=6144 --expose-gc
+22:28:07 24362 40880 _framecost_check.js 
+22:28:07 24369 3249552 --max-old-space-size=6144 --expose-gc
+22:28:07 24370 2932088 --max-old-space-size=6144 --expose-gc
+22:28:27 24362 40880 _framecost_check.js 
+22:28:27 24369 3332908 --max-old-space-size=6144 --expose-gc
+22:28:27 24370 3267764 --max-old-space-size=6144 --expose-gc
+22:28:47 24362 40880 _framecost_check.js 
+22:28:47 24369 3663036 --max-old-space-size=6144 --expose-gc
+22:28:47 24370 3382896 --max-old-space-size=6144 --expose-gc
+22:29:07 24362 40880 _framecost_check.js 
+22:29:07 24369 4258772 --max-old-space-size=6144 --expose-gc
+22:29:07 24370 3944964 --max-old-space-size=6144 --expose-gc
+22:29:27 24362 40880 _framecost_check.js 
+22:29:27 24369 4439300 --max-old-space-size=6144 --expose-gc
+22:29:27 24370 4339208 --max-old-space-size=6144 --expose-gc
+22:29:47 24362 40880 _framecost_check.js 
+22:29:47 24369 4629528 --max-old-space-size=6144 --expose-gc
+22:29:47 24370 4507120 --max-old-space-size=6144 --expose-gc
+22:30:07 24362 40880 _framecost_check.js 
+22:30:07 24369 4959380 --max-old-space-size=6144 --expose-gc
+22:30:07 24370 4711012 --max-old-space-size=6144 --expose-gc
+22:30:27 24362 40880 _framecost_check.js 
+22:30:27 24369 4985064 --max-old-space-size=6144 --expose-gc
+22:30:27 24370 5051236 --max-old-space-size=6144 --expose-gc
+22:30:47 24362 40880 _framecost_check.js 
+22:30:47 24369 5200668 --max-old-space-size=6144 --expose-gc
+22:30:47 24370 5052152 --max-old-space-size=6144 --expose-gc
+22:31:07 24362 40948 _framecost_check.js 
+22:31:07 24369 5221560 --max-old-space-size=6144 --expose-gc
+22:31:07 24370 5085068 --max-old-space-size=6144 --expose-gc
+22:31:27 24362 40952 _framecost_check.js 
+22:31:27 24369 5222144 --max-old-space-size=6144 --expose-gc
+22:31:27 24370 5287216 --max-old-space-size=6144 --expose-gc
+22:31:47 24362 40968 _framecost_check.js 
+22:31:47 24369 5230736 --max-old-space-size=6144 --expose-gc
+22:31:47 24370 5397868 --max-old-space-size=6144 --expose-gc
+22:32:07 24490 39372 _dmg_page_worker_check.js 
+22:32:07 24497 1586756 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:32:27 24490 39372 _dmg_page_worker_check.js 
+22:32:27 24497 2127932 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:32:47 24490 39372 _dmg_page_worker_check.js 
+22:32:47 24497 2485516 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:33:07 24490 39372 _dmg_page_worker_check.js 
+22:33:07 24497 2733932 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:33:27 24490 39372 _dmg_page_worker_check.js 
+22:33:27 24497 2899924 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:33:47 24490 39372 _dmg_page_worker_check.js 
+22:33:47 24497 3409216 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:34:07 24490 39372 _dmg_page_worker_check.js 
+22:34:07 24497 3544184 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:34:27 24490 39372 _dmg_page_worker_check.js 
+22:34:27 24497 4267408 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:34:47 24490 39372 _dmg_page_worker_check.js 
+22:34:47 24497 4800404 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:35:07 24490 39372 _dmg_page_worker_check.js 
+22:35:07 24497 4975148 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:35:27 24490 39372 _dmg_page_worker_check.js 
+22:35:27 24497 5348920 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:35:47 24490 39372 _dmg_page_worker_check.js 
+22:35:47 24497 7717104 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:36:07 24490 39372 _dmg_page_worker_check.js 
+22:36:07 24497 7870636 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:36:27 24490 39372 _dmg_page_worker_check.js 
+22:36:27 24497 8027188 --max-old-space-size=6000 /tmp/wt-base/flyDiy/tools/_dmg_page_worker_check.js
+22:36:47 24616 43072 _dmg_wreck_check.js 
+22:36:47 24623 257388 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:36:47 24624 310896 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:36:47 24630 278200 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:07 24616 42312 _dmg_wreck_check.js 
+22:37:07 24623 285708 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:07 24624 329480 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:07 24630 307604 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:27 24616 42312 _dmg_wreck_check.js 
+22:37:27 24623 333508 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:27 24624 351912 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:27 24630 347308 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:47 24616 42796 _dmg_wreck_check.js 
+22:37:47 24624 328056 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:47 24630 352920 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:37:47 24660 268048 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:38:07 24616 43092 _dmg_wreck_check.js 
+22:38:07 24660 338124 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:38:07 24672 236976 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:38:27 24616 43124 _dmg_wreck_check.js 
+22:38:27 24672 368912 /tmp/wt-base/flyDiy/tools/_dmg_wreck_check.js --build
+22:38:47 24690 42200 _dmg_members_check.js 
+22:38:47 24697 245056 /tmp/wt-base/flyDiy/tools/_dmg_members_check.js --build
+22:38:47 24698 235960 /tmp/wt-base/flyDiy/tools/_dmg_members_check.js --build
+22:38:47 24702 231232 /tmp/wt-base/flyDiy/tools/_dmg_members_check.js --build
+22:39:07 24690 42412 _dmg_members_check.js 
+22:39:07 24698 256668 /tmp/wt-base/flyDiy/tools/_dmg_members_check.js --build
+22:39:07 24723 207016 /tmp/wt-base/flyDiy/tools/_dmg_members_check.js --build
+22:39:07 24730 227816 /tmp/wt-base/flyDiy/tools/_dmg_members_check.js --build
+22:39:27 24742 40544 _dmg_scuff_check.js 
+22:39:27 24749 226820 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:39:27 24750 231132 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:39:27 24751 212408 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:39:47 24742 40544 _dmg_scuff_check.js 
+22:39:47 24749 312400 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:39:47 24750 311400 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:39:47 24751 344664 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:40:07 24742 40544 _dmg_scuff_check.js 
+22:40:07 24749 431560 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:40:07 24750 405880 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:40:07 24751 422008 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:40:27 24742 40808 _dmg_scuff_check.js 
+22:40:27 24750 459660 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:40:27 24751 437668 /tmp/wt-base/flyDiy/tools/_dmg_scuff_check.js --build
+22:40:47 24790 45652 _naclag_check.js 
+22:40:47 24797 362688 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:40:47 24798 317864 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:40:47 24799 330612 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:40:47 24801 343420 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:07 24790 48132 _naclag_check.js 
+22:41:07 24797 409856 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:07 24799 623264 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:07 24830 295392 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:07 24837 253240 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:27 24790 49128 _naclag_check.js 
+22:41:27 24830 383332 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:27 24837 342020 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:27 24848 418272 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:27 24855 405876 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_naclag_check.js
+22:41:47 24870 525960 _poseback_check.js 
+22:42:07 24870 501268 _poseback_check.js 
+22:42:27 24870 511924 _poseback_check.js 
+22:42:47 24930 85752 _dmg_pod_check.js 
+22:43:07 24930 352156 _dmg_pod_check.js 
+22:43:27 24930 432832 _dmg_pod_check.js 
+22:43:47 24950 93192 _waterdamp_check.js 
+22:43:47 24958 217780 /tmp/wt-base/flyDiy/tools/ditch_osc.js --builds
+22:44:07 24950 269880 _waterdamp_check.js 
+22:44:27 24950 335828 _waterdamp_check.js 
+22:44:47 24950 330400 _waterdamp_check.js 
+22:45:07 24950 349032 _waterdamp_check.js 
+22:45:27 24950 349032 _waterdamp_check.js 
+22:45:47 24950 434636 _waterdamp_check.js 
+22:46:07 25065 213976 _qsparity_check.js 
+22:46:07 25072 371572 /tmp/wt-base/flyDiy/tools/quickshot.js /tmp/wt-base/flyDiy/builds/candidates/pc6_drafting_2026-11-11.json
+22:46:07 25073 354876 /tmp/wt-base/flyDiy/tools/quickshot.js /tmp/wt-base/flyDiy/builds/candidates/pc6_drafting_2026-11-11.json
+22:46:07 25074 0 <defunct> 
