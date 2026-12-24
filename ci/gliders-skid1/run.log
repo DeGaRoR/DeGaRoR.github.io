@@ -1,0 +1,43 @@
+== archae cartow none rc=0
+BEAM 688 133 SK [1.692,1.049,-6.5] - 54 WF [1.242,1.121,-4.43] cls gear mat softShell seam fitting L 2.120 k 682749
+BEAM 689 133 SK [1.692,1.049,-6.5] - 58 WR [1.837,1.115,-4.43] cls gear mat softShell seam fitting L 2.076 k 682749
+BEAM 692 134 SK [1.692,1.049,6.5] - 34 WF [1.242,1.121,4.43] cls gear mat softShell seam fitting L 2.120 k 682749
+BEAM 693 134 SK [1.692,1.049,6.5] - 38 WR [1.837,1.115,4.43] cls gear mat softShell seam fitting L 2.076 k 682749
+  11.5 LIFT-OFF 17.1 m/s, 63 m from the start
+  50.5 BREAK x2 (total 2) agl 227.4 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.47366666712832,"seam":null,"grp":-1,"how":"kink"}
+END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53027, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -312.8 m, across -0.2 m (half-width 22.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 4 members
+  Y 46 S0TL-S1BL fus atCap 2355 inYield 144 peak 5.35x cap (-1.866 kN)
+  Y 47 S0TR-S1BR fus atCap 2357 inYield 143 peak 5.27x cap (-1.839 kN)
+  Y 57 S1BR-S2TR fus atCap 3 inYield 1 peak 1.07x cap (-0.364 kN)
+  Y 56 S1BL-S2TL fus atCap 3 inYield 0 peak 1.04x cap (-0.353 kN)
+== archae cartow sym rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+BEAM 688 133 SK [1.692,1.049,-6.5] - 54 WF [1.242,1.121,-4.43] cls gear mat softShell seam fitting L 2.120 k 688848
+BEAM 689 133 SK [1.692,1.049,-6.5] - 58 WR [1.837,1.115,-4.43] cls gear mat softShell seam fitting L 2.076 k 688848
+BEAM 692 134 SK [1.692,1.049,6.5] - 34 WF [1.242,1.121,4.43] cls gear mat softShell seam fitting L 2.120 k 688848
+BEAM 693 134 SK [1.692,1.049,6.5] - 38 WR [1.837,1.115,4.43] cls gear mat softShell seam fitting L 2.076 k 688848
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 53 of 53
+  11.6 LIFT-OFF 17.2 m/s, 64 m from the start
+ 110.2 RELEASED 362 m (the top of the launch (the line 65 deg up)), line max 1.12 kN
+END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 1561, crashed false, gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 13.2 m, across 0.0 m (half-width 7.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 4 members
+  Y 689 SK-WR gear atCap 29496 inYield 16 peak 3.80x cap (-2.043 kN)
+  Y 688 SK-WF gear atCap 29494 inYield 15 peak 3.23x cap (-1.841 kN)
+  Y 693 SK-WR gear atCap 29485 inYield 11 peak 3.61x cap (-1.944 kN)
+  Y 692 SK-WF gear atCap 29480 inYield 10 peak 3.34x cap (-1.907 kN)
+== ls4 cartow HOME sym rc=0
+SIZEMAP tools/_trial_maps/sym_ls4.json: 48 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 48 of 48
+  29.2 LIFT-OFF 27.8 m/s, 289 m from the start
+  66.4 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 4.34 kN
+END ls4 cartow: phase STOPPED, outcome completed; at HOME (343 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.3; glider Jolene AFB 13/31 burn>downwind>base>final; landing ON  sink 0.73; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 342.6 m, across 0.0 m (half-width 22.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 3 members
+  Y 481 AXLEC-S1TR gear atCap 27209 inYield 0 peak 1.83x cap (3.592 kN)
+  Y 480 AXLEC-S1TL gear atCap 27178 inYield 0 peak 1.83x cap (3.605 kN)
+  Y 472 HTL-VX wire atCap 6 inYield 0 peak 1.16x cap (-11.798 kN)

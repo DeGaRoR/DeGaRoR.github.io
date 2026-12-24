@@ -1,0 +1,7 @@
+HEAD 0384b534bbae78d30c53dde8a9492a461b543bba
+start 2026-12-24T02:36:42Z
+build: build exit 0, never committed; build e7b7a7be7db8
+end 2026-12-24T03:00:38Z
+nproc 4; node v22.23.5; built in a throwaway worktree (node flyDiy/tools/build.js), never committed; run from flyDiy/ at nice 5, alone
+command (as sent):
+export FLYDIY_JOIN_NOCACHE=1; mkdir -p ci/gliders-skid1; W="--watch-tags=SK-W,KEEL,VX-S6T,HTL-VX,HTR-VX,AXLEC"; for R in "archae cartow:none" "archae cartow:sym" "ls4 cartow HOME:sym"; do L=$(echo "$R" | cut -d: -f1); M=$(echo "$R" | cut -d: -f2); P=$(echo $L | cut -d' ' -f1); n=$(echo $L | tr ' ' _)_$M; X=""; [ "$M" = sym ] && X="--sizemap=tools/_trial_maps/sym_$P.json"; B=""; [ "$P" = archae ] && B="--beams=688,689,692,693"; timeout 1500 node tools/glider_probe.js $L --T=900 --trace --dt=5 --yields=12 $W $B $X > ci/gliders-skid1/$n.log 2>&1; echo "== $L $M rc=$?"; grep -E "^BEAM|^SIZEMAP|^END|^WHERE|BREAK|LIFT-OFF|RELEASED|^YIELDS|^  Y " ci/gliders-skid1/$n.log | cut -c1-300; done

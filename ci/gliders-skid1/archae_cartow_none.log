@@ -1,0 +1,97 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+BEAM 688 133 SK [1.692,1.049,-6.5] - 54 WF [1.242,1.121,-4.43] cls gear mat softShell seam fitting L 2.120 k 682749
+BEAM 689 133 SK [1.692,1.049,-6.5] - 58 WR [1.837,1.115,-4.43] cls gear mat softShell seam fitting L 2.076 k 682749
+BEAM 692 134 SK [1.692,1.049,6.5] - 34 WF [1.242,1.121,4.43] cls gear mat softShell seam fitting L 2.120 k 682749
+BEAM 693 134 SK [1.692,1.049,6.5] - 38 WR [1.837,1.115,4.43] cls gear mat softShell seam fitting L 2.076 k 682749
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 44674 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 18.4 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+   0.0   h 1 V 0.0 vs 0.0 pitch -8 bank 0 aoa -142.7 (-911% of stall) V/Vs 0.00 line on 0.00 kN q 0.0 nz 0.99 de 0.00 thr 0.00 to 7516 m
+   5.0   h 0 V 2.1 vs -0.0 pitch -8 bank -1 aoa 1.4 (9% of stall) V/Vs 0.19 line on 0.42 kN q -0.6 nz 1.01 de 0.00 thr 0.00 to 7517 m
+  10.0   h 1 V 13.8 vs -0.1 pitch -7 bank -0 aoa 2.2 (14% of stall) V/Vs 1.21 line on 0.45 kN q 0.3 nz 1.00 de 0.00 thr 0.00 to 7545 m
+  11.5 LIFT-OFF 17.1 m/s, 63 m from the start
+  15.0   h 12 V 19.2 vs 4.5 pitch 10 bank 0 aoa 5.7 (36% of stall) V/Vs 1.68 line on 0.55 kN q 1.4 nz 1.00 de 0.07 thr 0.00 to 7607 m
+  20.0   h 43 V 20.4 vs 7.3 pitch 17 bank -0 aoa 5.2 (33% of stall) V/Vs 1.78 line on 0.82 kN q 0.2 nz 0.92 de 0.17 thr 0.00 to 7674 m
+  25.0   h 79 V 20.4 vs 7.0 pitch 16 bank -0 aoa 5.4 (35% of stall) V/Vs 1.78 line on 0.81 kN q -0.2 nz 0.90 de 0.22 thr 0.00 to 7742 m
+  30.0   h 113 V 20.3 vs 6.5 pitch 15 bank -0 aoa 5.7 (36% of stall) V/Vs 1.77 line on 0.81 kN q -0.2 nz 0.91 de 0.28 thr 0.00 to 7812 m
+  35.0   h 146 V 20.2 vs 6.1 pitch 14 bank -0 aoa 6.0 (38% of stall) V/Vs 1.76 line on 0.81 kN q -0.2 nz 0.92 de 0.33 thr 0.00 to 7882 m
+  40.0   h 175 V 20.0 vs 5.6 pitch 13 bank -0 aoa 6.2 (40% of stall) V/Vs 1.75 line on 0.81 kN q -0.3 nz 0.92 de 0.39 thr 0.00 to 7953 m
+  45.0   h 202 V 20.0 vs 5.0 pitch 12 bank -0 aoa 6.5 (41% of stall) V/Vs 1.75 line on 0.80 kN q -0.5 nz 0.93 de 0.50 thr 0.00 to 8024 m
+  50.0   h 226 V 20.6 vs 3.5 pitch 6 bank -0 aoa 7.3 (47% of stall) V/Vs 1.80 line on 0.53 kN q 11.5 nz 0.80 de 0.63 thr 0.00 to 8098 m
+        at HOME along -312.8 m, across -0.2 m (half-width 22.5)
+  50.5 BREAK x2 (total 2) agl 227.4 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.47366666712832,"seam":null,"grp":-1,"how":"kink"}
+       first break beam 46 cap tension 6.27 kN, compression 0.35 kN
+       its ends [2,"S0TL",[0,0.52,-0.27],4,"S1BL",[1.1,-0.02,-0.29]] cls fus L 1.225
+  50.5 CRASHED: a fus member broke at 52.48333333379531
+AOA PEAK on the line: 73% of the stall AoA at t 11.4 s, agl 1 m, V 17.0 m/s (1.48 Vs), pitch 3 deg, line 0.59 kN
+END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53027, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -312.8 m, across -0.2 m (half-width 22.5)
+LINEPEAK ground 0.73 kN (0.45 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line -0.0 deg under the forward axis, 1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.59 kN (0.36 W) at t 11.5 s, V 17.1 m/s, h 0.6 m; the line 11.1 deg under the forward axis, -0.0 deg to the right, -0.3 deg above the horizon
+LINEPEAK climb  1.01 kN (0.62 W) at t 49.5 s, V 20.5 m/s, h 223.3 m; the line 48.0 deg under the forward axis, 0.0 deg to the right, -34.1 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 4 members
+  Y 46 S0TL-S1BL fus atCap 2355 inYield 144 peak 5.35x cap (-1.866 kN)
+  Y 47 S0TR-S1BR fus atCap 2357 inYield 143 peak 5.27x cap (-1.839 kN)
+  Y 57 S1BR-S2TR fus atCap 3 inYield 1 peak 1.07x cap (-0.364 kN)
+  Y 56 S1BL-S2TL fus atCap 3 inYield 0 peak 1.04x cap (-0.353 kN)
+WATCH 53 members on SK-W,KEEL,VX-S6T,HTL-VX,HTR-VX,AXLEC
+  W 447 KEELL-KEELR fus peak 0.00x cap (0.114 kN) atCap 0 inYield 0
+  W 448 KEELL-S0BL fus peak 0.01x cap (0.195 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.01x cap (0.320 kN) atCap 0 inYield 0
+  W 450 KEELR-S0BR fus peak 0.01x cap (0.195 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.01x cap (0.316 kN) atCap 0 inYield 0
+  W 452 KEELL-S0BR fus peak 0.01x cap (-0.099 kN) atCap 0 inYield 0
+  W 453 KEELR-S0BL fus peak 0.01x cap (-0.125 kN) atCap 0 inYield 0
+  W 454 KEELL-KEELR fus peak 0.02x cap (-0.316 kN) atCap 0 inYield 0
+  W 455 KEELL-S1BL fus peak 0.04x cap (-0.836 kN) atCap 0 inYield 0
+  W 456 KEELL-S1TL fus peak 0.01x cap (-0.251 kN) atCap 0 inYield 0
+  W 457 KEELR-S1BR fus peak 0.05x cap (1.517 kN) atCap 0 inYield 0
+  W 458 KEELR-S1TR fus peak 0.01x cap (-0.258 kN) atCap 0 inYield 0
+  W 459 KEELL-S1BR fus peak 0.02x cap (-0.517 kN) atCap 0 inYield 0
+  W 460 KEELR-S1BL fus peak 0.03x cap (-0.518 kN) atCap 0 inYield 0
+  W 461 KEELL-KEELL fus peak 0.00x cap (0.112 kN) atCap 0 inYield 0
+  W 462 KEELR-KEELR fus peak 0.02x cap (-0.324 kN) atCap 0 inYield 0
+  W 463 KEELR-KEELL fus peak 0.02x cap (-0.477 kN) atCap 0 inYield 0
+  W 464 KEELL-MST fus peak 0.06x cap (-1.216 kN) atCap 0 inYield 0
+  W 465 KEELR-MST fus peak 0.06x cap (-1.340 kN) atCap 0 inYield 0
+  W 466 KEELL-MST fus peak 0.08x cap (-1.443 kN) atCap 0 inYield 0
+  W 467 KEELR-MST fus peak 0.07x cap (-1.328 kN) atCap 0 inYield 0
+  W 468 KEELL-MST fus peak 0.03x cap (-0.626 kN) atCap 0 inYield 0
+  W 469 KEELR-MST fus peak 0.03x cap (-0.633 kN) atCap 0 inYield 0
+  W 470 KEELL-MST fus peak 0.03x cap (-0.536 kN) atCap 0 inYield 0
+  W 471 KEELR-MST fus peak 0.03x cap (-0.522 kN) atCap 0 inYield 0
+  W 472 KEELL-MST fus peak 0.02x cap (0.580 kN) atCap 0 inYield 0
+  W 473 KEELR-MST fus peak 0.02x cap (0.711 kN) atCap 0 inYield 0
+  W 474 KEELL-MST fus peak 0.01x cap (0.404 kN) atCap 0 inYield 0
+  W 475 KEELR-MST fus peak 0.02x cap (0.537 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.05x cap (0.034 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.10x cap (0.061 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.08x cap (0.053 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.06x cap (0.038 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.53x cap (-0.287 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.38x cap (-0.206 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.12x cap (0.419 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.12x cap (0.436 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.26x cap (0.169 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.34x cap (0.219 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.31x cap (0.197 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.36x cap (0.230 kN) atCap 0 inYield 0
+  W 678 TOWH-KEELL fus peak 0.00x cap (0.070 kN) atCap 0 inYield 0
+  W 679 TOWH-KEELR fus peak 0.00x cap (-0.054 kN) atCap 0 inYield 0
+  W 680 TOWH-KEELL fus peak 0.01x cap (-0.133 kN) atCap 0 inYield 0
+  W 681 TOWH-KEELR fus peak 0.01x cap (0.207 kN) atCap 0 inYield 0
+  W 688 SK-WF gear peak 0.85x cap (-0.478 kN) atCap 0 inYield 0
+  W 689 SK-WR gear peak 0.73x cap (-0.523 kN) atCap 0 inYield 0
+  W 690 SK-WF gear peak 0.07x cap (0.046 kN) atCap 0 inYield 0
+  W 691 SK-WR gear peak 0.15x cap (0.094 kN) atCap 0 inYield 0
+  W 692 SK-WF gear peak 0.86x cap (-0.480 kN) atCap 0 inYield 0
+  W 693 SK-WR gear peak 0.73x cap (-0.520 kN) atCap 0 inYield 0
+  W 694 SK-WF gear peak 0.07x cap (-0.075 kN) atCap 0 inYield 0
+  W 695 SK-WR gear peak 0.13x cap (0.081 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null
