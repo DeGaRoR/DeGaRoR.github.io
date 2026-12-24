@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 21:16Z
+# WORKER-2 status, 2026-12-24 21:25Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1032,6 +1032,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:59 labw-gates-1 BR: 13 of 21 gates have verdicts (PASS STAGES, COMMITHYGIENE, ENERGY, BENCH, BENCHTORN, BENCHREPORT, SHEETWORKER, SIMWORKER, SIMWORKER-START, SIMWORKER-PAGE; FAIL TANKTAIL, BENCHTIME). I stopped the line 2 min into SIMWORKER-EDGES (it needs ~2100 s, the line's per-gate limit was 1900) and restarted it with 3000 s for the SIMWORKER-* gates (lw/line2.sh). Left: SIMWORKER-EDGES, -PLACE, -FLOAT, HOUSEWORKER, STRIPWORKER, PATCHWORKER, DMGPAGEW, LAZY, LABEND. No OOM kill
 - 21:05 wingfence-g7 (* Planes · fleet fixes; 4ac061d8a: 7 branch gates, probe2 br vs origin/master 88761dc5a + ci_input, def diffs for both cards, wall times) queued right after wingfence-g6
 - 21:16 wingfence-g7 SKIPPED (never ran: g8 supersedes it, at * Planes' word); wingfence-g8 (beb378cc1: 8 branch gates incl. PARTS, probe2 on 4 cards br vs origin/master 88761dc5a + ci_input, def diffs, wall times) queued in its place after wingfence-g6
+- 21:25 retire-b-1, retire-a-1, beta-bake-1 DROPPED at * Garage's word (A0 moved them to WORKER-7d / 7e); none had started, nothing pushed. Queue: labw-gates-1 BR-line2 (running) > MA lines > deform-fleetcut2 > wingfence-g6 > wingfence-g8
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
