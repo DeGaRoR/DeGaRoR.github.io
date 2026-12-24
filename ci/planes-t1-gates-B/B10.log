@@ -67,3 +67,30 @@ GATE DESIGN: PASS
 GATE NEWPLANE: PASS
 [run_gates] 9/15 jobs done · running NEWPLANE-BUILDS 104 s
 [run_gates] 9/15 jobs done · running NEWPLANE-BUILDS 134 s
+=== NEWPLANE-BUILDS ===
+  ok     random 20811#4: composed and built (eab pushPull electric mid floats, empty 384 kg)
+  11 ok, 0 failed, 150.5 s
+GATE NEWPLANE-BUILDS: PASS
+=== WIRES ===
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+[run_gates] 10/15 jobs done · running RWYTREES/0 13 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 43 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 73 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 104 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 134 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 164 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 194 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 224 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 254 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 284 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 1 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 31 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 61 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 91 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 121 s
