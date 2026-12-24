@@ -1,1 +1,25 @@
-RUNNING since 2026-12-24T07:21:45Z on WORKER-4: bisect of the first-parent merges 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44..df5e50ba9; BAD = any FAIL line naming camelm in REALBAND's gate file
+DONE 2026-12-24T08:00:05Z: first bad merge = 982eae392c13e506ce66bbae9a8fb927e3d20289 brutus-1: merge planes-thrplate-1 (0685954b4)
+parent (first parent) = b0a0c57f1a26c80231058a85b102a3ecbde6f968 brutus-1: merge deform-settle-1 (a2a411551)
+
+camelm lines at the bad merge:
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL camelm moved, the core changed (3fce445188586285 -> a1f00d5e0d921366): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+camelm lines at its parent:
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+
+ends: end GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 -> GOOD (GATE REALBAND: PASS);end BAD df5e50ba9 -> BAD (GATE REALBAND: FAIL);
+
+git diff --stat b0a0c57f1 982eae392 -- flyDiy/src flyDiy/tools
+ flyDiy/tools/_cage_crew.js      |  37 +++++++---
+ flyDiy/tools/_crewskin_check.js | 145 ++++++++++++++++++++++++++++++++++++++++
+ flyDiy/tools/_crewskin_probe.js |  20 ++++++
+ flyDiy/tools/run_gates.js       |   1 +
+ 4 files changed, 195 insertions(+), 8 deletions(-)
+
+probes (index of 43 first-parent commits, oldest = 0):
+probe index 20 453f54181 BAD (GATE REALBAND: FAIL)
+probe index 9 b99c86aa4 GOOD (GATE REALBAND: PASS)
+probe index 14 b184d86b2 BAD (GATE REALBAND: FAIL)
+probe index 11 cc2114bc8 GOOD (GATE REALBAND: PASS)
+probe index 12 b0a0c57f1 GOOD (GATE REALBAND: PASS)
+probe index 13 982eae392 BAD (GATE REALBAND: FAIL)
