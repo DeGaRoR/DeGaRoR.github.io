@@ -1,6 +1,6 @@
 == card vs master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (committed build, worktree wtm, HEAD checked), every card FAIL gate, same flags (--no-build --jobs=2)
    row tags: NEW = on the card only; same = same row on master (word for word); same~ = same row, only numbers or hashes differ; only on master = red on master, not on the card
-   rows: 7 NEW, 195 same, 6 same~, 1 only on master; gates: same 23 (TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE UISMOKE-PHONEFLY BOOTLIFT TREECRASH DMGGEAR SKISARDENT DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR INSTANT); same +only-on-master 1 (TOW); NEW (master PASS) 1 (SKIS)
+   rows: 7 NEW, 196 same, 6 same~, 1 only on master; gates: same 24 (TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE UISMOKE-PHONEFLY BOOTLIFT TREECRASH DMGGEAR SKISARDENT DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR INSTANT DERIVED); same +only-on-master 1 (TOW); NEW (master PASS) 1 (SKIS)
 TAKEOFF            gate: same                       card FAIL (B05) | master FAIL (M01) GATE TAKEOFF: FAIL
       same            FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 RADIALDIV          gate: same                       card FAIL (B05) | master FAIL (M01) GATE RADIALDIV: FAIL (3)
@@ -240,7 +240,8 @@ INSTANT            gate: same                       card FAIL (B22) | master FAI
       same~           noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.8 s)
       same~           dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(
       same            4 row(s) differ
-DERIVED            card FAIL (B24) | master: NOT RUN YET
+DERIVED            gate: same                       card FAIL (B24) | master FAIL (M04) shard 0/18: GATE DERIVED: PASS | shard 1/18: GATE DERIVED: PASS | shard 2/18: GATE DERIVED: PASS | shard 3/18: GATE DERIVED: PASS | shard 4/18: GATE DERIVED: PASS | shard 5/18: GATE DERIVED: PASS | shard 6/18: GATE DERIVED: PASS | shard 7/18: GATE DERIVED: PASS | shard 8/18: GATE DERIVED: PASS | shard 9/18: GATE DERIVED: PASS | shard 10/18: GATE DERIVED: PASS | shard 11/18: GATE DERIVED: PASS | shard 12/18: GATE DERIVED: PASS | shard 13/18: GATE DERIVED: PASS | shard 14/18: GATE DERIVED: PASS | shard 15/18: GATE DERIVED: PASS | shard 16/18: GATE DERIVED: PASS | shard 17/18: GATE DERIVED: FAIL
+      same            shard 17/18: FAIL list:106 Spitfire (WIP)
 DESIGNCHECK        card FAIL (B27) | master: NOT RUN YET
 DESIGNSIM          card FAIL (B27) | master: NOT RUN YET
 JOINPARITY         card FAIL (B27) | master: NOT RUN YET
