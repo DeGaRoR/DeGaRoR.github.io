@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 08:05Z
+# WORKER-2 status, 2026-12-24 08:14Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **skis-3**, started 07:50Z
-- **deform-skisbis1**, started 08:01Z: RUNNING deform-skisbis1: 1 points in; range: claude/a0-brutus-1 first-parent 9bc7a13a5 (master, GOOD) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (BAD), 73 merges; each point checkout -f, HEAD checked, built (never committed); node tools/_skis_ardent.js --case skis_powder --legs to --trace; BAD = a 
+- **deform-skisbis1**, started 08:01Z: RUNNING deform-skisbis1: 6 points in; range: claude/a0-brutus-1 first-parent 9bc7a13a5 (master, GOOD) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (BAD), 73 merges; each point checkout -f, HEAD checked, built (never committed); node tools/_skis_ardent.js --case skis_powder --legs to --trace; BAD = a 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -915,6 +915,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:01 deform-skisbis1 (* Deform, blocks brutus-1's publish): first-parent bisect 9bc7a13a5..e3848d64a (73 merges, ~7 points + 2 ends) of the PC-6 skis powder take-off with _skis_ardent.js, then 3 fuel controls (FUEL_L hook in _tour_lib.js, never committed); throwaway worktree wta14, running beside skis-3; floatkit-r3 waits behind both. out claude/ci-results-deform-skisbis1
 - 08:04 reds-bfc-cp END 0 (d76ec5ca0): stage 1 first bad 020b98c99 'brutus-1: merge wx-menu-1 (7ae02843d)'; stage 2 first bad 7ae02843da4cec53773d00c5a3304f3662f2b40b 'WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD reads the deck rows in the weather menu' (its parent ca8a19153 good). wta12 removed
 - 08:05 reds-bfc-cp CAVEAT pushed (note_worker2.txt): every GOOD step had NO cub compile/draws.total row (THR 'no row' counts good) - the row first appears at 7ae02843d (6609); the cessna compile row was already RED 6607 at the good parent ca8a19153
+- 08:14 deform-skisbis1 scope update from * Deform (no longer blocking; genfuel-4 reverted out of brutus-1): the bisect is past halfway and cheap (~3 min a point), so it finishes; then the three points 982eae392 / b184d86b2 (genfuel-4) / e3848d64a, plain and with FUEL_L (492 / 144 / 144), with a temporary recorder (never committed) of the first broken member's index, class, how and live caps (sim.damageCaps); the force at the break is not exposed by any sim reader - said in the summary
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
