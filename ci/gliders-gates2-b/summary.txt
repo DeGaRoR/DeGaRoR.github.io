@@ -1,5 +1,5 @@
-IN PROGRESS (13 of 14 batches done) — gliders-gates2 part B (batches B25-B38), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c
-COUNTS: 113 PASS, 7 FAIL
+DONE — gliders-gates2 part B (batches B25-B38), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c
+COUNTS: 123 PASS, 7 FAIL
 B25 STICKERFIT PASS
 B25 LIVERYSET PASS
 B25 LIVERYTEXT PASS
@@ -101,7 +101,7 @@ B35 FLEET PASS
 B35 STARTCHOOSER PASS
 B35 NEWPLANE-BUILDS PASS
 B36 ARCHETYPES 4 shards: PASS / PASS / FAIL (3) / FAIL (1)  | first failing line: FAIL   Caravan-alike: the circuit completes — null
-B36 PILOTMATRIX FAIL (6 regressed)
+B36 PILOTMATRIX FAIL (6 regressed)  | first failing line: REGRESSED cub:HOME:x2: verdict true -> warn
 B36 APSMOOTH FAIL  | first failing line: FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
 B36 VIEW PASS
 B36 STRUT PASS
@@ -120,3 +120,13 @@ B37 BLDLIGHT PASS
 B37 PARKING PASS
 B37 FENCES PASS
 B37 ROCKS PASS
+B38 WATERRAMP PASS
+B38 PIERS PASS
+B38 SCENERYED PASS
+B38 PATCHFAR PASS
+B38 GROUNDBOX PASS
+B38 PREMRASTER PASS
+B38 PREMCOOK PASS
+B38 COOKRETRY PASS
+B38 TARR PASS
+B38 BC7 PASS
