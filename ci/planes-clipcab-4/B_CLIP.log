@@ -1,0 +1,97 @@
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 350744 queries — 4486 ms (build 2513, trees 84)
+  FAIL stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+  FAIL stock/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 414829 queries — 3580 ms (build 1927, trees 59)
+  FAIL rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL rod/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL rod/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL rod/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL rod/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+  FAIL rod/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL rod/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL rod/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL rod/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 4298 ms (build 1797, trees 111)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 353275 queries — 3539 ms (build 1851, trees 62)
+  FAIL stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock+ifr/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock+ifr/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock+ifr/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock+ifr/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+  FAIL stock+ifr/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock+ifr/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock+ifr/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock+ifr/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 373397 queries — 3744 ms (build 1997, trees 63)
+  FAIL stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+  FAIL stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+  FAIL stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+  FAIL stock+panel/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock+panel/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock+panel/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+  FAIL stock+panel/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+  FAIL stock+panel/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock+panel/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock+panel/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+  FAIL stock+panel/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4386 ms (build 2594, trees 90)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 16 NEW red, 0 known, 0 declared, worst 19.1 mm
+  rod: 16 NEW red, 0 known, 0 declared, worst 19.1 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 16 NEW red, 4 known, 0 declared, worst 19.1 mm
+  stock+panel: 16 NEW red, 0 known, 0 declared, worst 19.1 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (64 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 24033 ms over 6 builds
+  1/2 checks
+GATE CLIP: FAIL
+(exit code 1) (wall 34 s)
