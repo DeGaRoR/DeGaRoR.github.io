@@ -3535,6 +3535,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     try { if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('flydiy.roadcull') === '0') return false; } catch (e) {}
     return true;
   }
+  // MEASUREMENTS ONLY (WS-579 airfields, 24 Dec; never a look, never a default): ?roadcullmode=compact - Perf's own compact cut (no zeroed
+  // places drawn: the 1.34 M degenerate triangles of w15 rolling gone, the same triangles in the same order); ?roadfar=<m> - a far chunk
+  // further than <m> from the camera is cut too (the far roads' share)
+  try { if (typeof location !== 'undefined') { const mm = /[?&]roadcullmode=(zero|compact)(?:&|$)/.exec(location.search || ''); if (mm) ROADLOD.cull.mode = mm[1];
+    const fm = /[?&]roadfar=([0-9]+)(?:&|$)/.exec(location.search || ''); if (fm) ROADLOD.cull.farMax = +fm[1]; } } catch (e) {}
   const ROADLOD_BY_G = new WeakMap();   // the merged geometry -> its L (underMerged links the under copy to it)
   // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
   // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
@@ -3784,6 +3789,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           c.n = Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z) - c.r < D;
           if (c.n) { n += c.e - c.s; c.o = false; continue; }
           const dx = c.x - ex, dz = c.z - ez, h = Math.hypot(dx, dz); let keep = half >= Math.PI || h <= c.r + C.keepR;
+          if (C.farMax > 0 && h - c.r > C.farMax) keep = false;   // (?roadfar: a measurement)
           if (!keep) { let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; keep = a <= half + Math.asin(Math.min(1, c.r / h)); }
           c.o = !keep; if (keep) k += c.f1 - c.f0; else cut += c.f1 - c.f0;
         }
