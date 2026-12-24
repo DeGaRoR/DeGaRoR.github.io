@@ -69,8 +69,8 @@ const GROUND_V2 = (() => {
   // row (v2C(1)) once a pixel and only where bank > 0 (it was one a slot everywhere: mix(a, b, 0) is a), a derived code's row (12 / 13 / 14)
   // only where its split is over 0 (and its own alone at 1), the near or far triple alone outside the detail band (gV2fb 0 / 1). The
   // arithmetic kept is the same; off, the text is as it was
-  const NOISE = { on: false, K: 8, R: 1024, tex: null, vary: false, P: 64, RV: 512, vtex: null, ms: 0, lazy: false };
-  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); NOISE.vary = /[?&]v2vary=1(&|$)/.test(location.search); NOISE.lazy = /[?&]v2lazy=1(&|$)/.test(location.search); } catch (e) {}
+  const NOISE = { on: false, K: 8, R: 1024, tex: null, vary: false, P: 64, RV: 512, vtex: null, ms: 0, lazy: false, hoist: false };
+  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); NOISE.vary = /[?&]v2vary=1(&|$)/.test(location.search); NOISE.lazy = /[?&]v2lazy=1(&|$)/.test(location.search); NOISE.hoist = /[?&]v2lazy=2(&|$)/.test(location.search); } catch (e) {}
   const BKV = '\n  float bkV(float px, float pz, int P){   // gfVnoise, the lattice wrapped every P cells\n' +
     '    int iu = int(floor(px)), iw = int(floor(pz)); float tu = px - float(iu), tw = pz - float(iw);\n' +
     '    tu = tu * tu * (3.0 - 2.0 * tu); tw = tw * tw * (3.0 - 2.0 * tw);\n' +
@@ -274,6 +274,12 @@ ${patch && NOISE.lazy ? `  vec3 gV2bankC = vec3(0.0);   // (LAZY: the bank's row
     else a = v2C(c);
     if (c != 5 && c != 6 && bank > 0.0) a = mix(a, gV2bankC, bank);
     return a;
+  }` : patch && NOISE.hoist ? `  vec3 gV2bankC = vec3(0.0);   // (HOIST: the bank's row, once a pixel - v2Ground; v2C(1) reads only the pixel's globals)
+  vec3 v2ColOf(int c, float sC, float sO, float sD, float bank){
+    vec3 a = v2C(c);
+    if (c == 6) a = mix(a, v2C(12), sC); else if (c == 8) a = mix(a, v2C(13), sO); else if (c == 7) a = mix(a, v2C(14), sD);
+    if (c != 5 && c != 6) a = mix(a, gV2bankC, bank);
+    return a;
   }` : `  vec3 v2ColOf(int c, float sC, float sO, float sD, float bank){
     vec3 a = v2C(c);
     if (c == 6) a = mix(a, v2C(12), sC); else if (c == 8) a = mix(a, v2C(13), sO); else if (c == 7) a = mix(a, v2C(14), sD);
@@ -372,7 +378,7 @@ ${patch && NOISE.lazy ? `  vec3 gV2bankC = vec3(0.0);   // (LAZY: the bank's row
       int dc = dk >= 0 ? v2DomOf(dk, sC, sO, sD, bank) : 0;
       float per = max(uSMatM[dc].x, 0.5) * 6.0;   // (the splat's period: 2x of the recipe's, sMat)
       gV2n1 = v2MixN(xz, per); gV2n2 = v2MixN(xz + vec2(101.0, -77.0), per * 1.61);
-      gV2sh = ${NOISE.vary ? 'v2Shade' : 'gfShade'}(xz, uSVary[dc].z);${patch && NOISE.lazy ? ' if (bank > 0.0) gV2bankC = v2C(1);' : ''} }   // (no #if inside this block: GATE SPLAT strips it to its first #endif)
+      gV2sh = ${NOISE.vary ? 'v2Shade' : 'gfShade'}(xz, uSVary[dc].z);${patch && NOISE.lazy ? ' if (bank > 0.0) gV2bankC = v2C(1);' : patch && NOISE.hoist ? ' gV2bankC = v2C(1);' : ''} }   // (no #if inside this block: GATE SPLAT strips it to its first #endif)
 #endif
     vec3 col = vec3(0.0); float wt = 0.0, wd = -1.0; int dom = -1;
 #ifdef GS_V2ONECODE
