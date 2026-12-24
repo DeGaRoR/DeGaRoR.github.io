@@ -1,0 +1,69 @@
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+ok   successful CDP response cancels deadline and keeps value
+  ok   CDP rejection preserves failure without pending deadline
+  ok   page exception preserves failure without pending deadline
+  ok   malformed response preserves failure without pending deadline
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.7007300999999994,"onUs":0.7435008000000002,"deltaUs":0.04277070000000083,"off":[0.6342547333333338,0.6705987333333345,0.7007300999999994,0.7093671000000001,0.7565747000000002],"on":[0.6549865333333326,0.7384363333333331,0.7435008000000002,0.8547703666666658,0.8550016333333322]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+NIGHTVISIBILITY PASS     0.1 s
+NIGHTEXPOSURE PASS     0.0 s
+INTROSCENE PASS     0.0 s
+INTROSTATE PASS     0.0 s
+PACKINPUTS PASS     0.0 s
+HULLWARM  PASS     0.0 s
+COOKWAIT  PASS     0.0 s
+FLIGHTEVIDENCE PASS     0.2 s
+WINDRASTER PASS     0.1 s
+SCENEDETAIL PASS     0.4 s
+GROUNDQUERY PASS     1.7 s
+PLOTQUERY PASS     3.9 s
+PATCHBOUNDS PASS     0.6 s
+PACECADENCE PASS     0.4 s
+total              7.4 s
+wall               4.6 s  (jobs 2)
+
+BATTERY: PASS

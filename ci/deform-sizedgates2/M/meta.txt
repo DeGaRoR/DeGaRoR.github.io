@@ -1,0 +1,9 @@
+deform-sizedgates2 side M (baron-1)
+SHA 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master); worktree HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+build: node flyDiy/tools/build.js (uncommitted) -> build 9a046efa875a, rc 0
+batches/skips: ci/deform-sizedgates2/batches.txt + skipped.txt at claude/ci-results-deform-sizedgates2 5455e8eafe7a3c1c8779c157617acda16b0080f5
+runner: untracked copy flyDiy/tools/run_gates_long.js ('job.gate.timeout || 1800_000' -> '10800_000'), deleted after
+per batch (flyDiy/): node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=<JOBS> --verbose --only=<LIST minus ids master lacks (ABSENT-ON-M, from master's run_gates.js registry)> > bNN.log 2>&1
+nproc: 4
+node: v22.24.0
+START 2026-12-24T12:43:00Z
