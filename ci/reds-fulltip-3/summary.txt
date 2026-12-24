@@ -132,7 +132,11 @@ line 20 (rc 0): RAYINDEX STRUTOPT PLAYER ENERGY UISMOKE-PHONE GRASSSIDES ASSETS 
   DRAGROWS           PASS: GATE DRAGROWS: PASS
   IMPHOLD            PASS: GATE IMPHOLD: PASS
   DMGPOD             PASS: GATE DMGPOD: PASS
-line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
+line 21 (rc 1): SNOWFLY LOAD TAKEOFF FLOATSCLASSIC-WATER
+  SNOWFLY            PASS: GATE SNOWFLY: PASS
+  LOAD               PASS: GATE LOAD: PASS
+  TAKEOFF            FAIL: GATE TAKEOFF: FAIL
+  FLOATSCLASSIC-WATER FAIL: GATE FLOATSCLASSIC-WATER: FAIL
 line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
 
 FAIL rows, word for word (per gate):
@@ -162,5 +166,9 @@ FAIL rows, word for word (per gate):
     FAIL 2 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
     FAIL 4 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
     FAIL 5 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+-- TAKEOFF
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+-- FLOATSCLASSIC-WATER
+    FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 102 / FAIL 7 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 104 / FAIL 9 / NO VERDICT 0
