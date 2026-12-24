@@ -2060,8 +2060,9 @@ function patternGate() {
     'Cub flash: one colour, metric, hand-placed, and its three knobs in order (stripe width, bolt length, drop)',
     cfp.k.map(k => k.n).join(' / '));
   check(cfp.pick && cfp.pick.A === 0x141210 && cfp.pick.Clr === 0
-        && Math.abs(cfp.pick.W - 5.2) < 1e-9 && Math.abs(cfp.pick.H - 0.27) < 1e-9,
-    'Cub flash: picked, it arrives black at a Cub\'s size (5.2 m x 0.27 m; the editor applies a pattern\'s pick)');
+        && Math.abs(cfp.pick.W - 5.2) < 1e-9 && Math.abs(cfp.pick.H - 0.27) < 1e-9
+        && cfp.pick.Mode === 0 && Math.abs(cfp.pick.L - 2.6) < 1e-9 && Math.abs(cfp.pick.C + 0.18) < 1e-9,
+    'Cub flash: picked, it arrives black at a Cub\'s size (5.2 m x 0.27 m) and in place (field frame, its front edge on the firewall, under the cabin windows; the editor applies a pattern\'s pick)');
   const FD = { m1Pat: CF, m1W: 5.2, m1H: 0.27 };
   const f0 = run(FD), ff = f0.ops.filter(q => q.op === 'fill');
   check(f0.ops.length === 1 && ff.length === 1 && ff[0].path.length === 7

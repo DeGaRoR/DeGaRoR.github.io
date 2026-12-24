@@ -3091,7 +3091,9 @@ const AERO_KIT = [
   // THE CUB FLASH (the user 24 Dec, the J-3's lightning bolt; aeroCubFlashGeom): one colour, black when picked, at a
   // Cub's size (the cowl's back edge to the tail, 5.2 m; the bolt's height, 0.27 m) - placed and sized like any layer
   { name: 'Cub flash', cn: ['bolt'], asp: 1, fit: 0,
-    pick: { A: 0x141210, Clr: 0, W: 5.2, H: 0.27 },
+    // placed as well as sized (24 Dec, the first stills): the field frame, its front edge on the firewall (L = half its 5.2 m) and
+    // at a Cub's registration height (C -0.18 m, under the cabin windows: higher, the bolt falls on the glass, which takes no paint)
+    pick: { A: 0x141210, Clr: 0, W: 5.2, H: 0.27, Mode: 0, L: 2.6, C: -0.18 },
     help: 'the Piper Cub\u2019s lightning bolt: a thin spear from the cowl, one sharp tooth pointing down, then the ' +
           'stripe to the tail - on both flanks, the spear forward on each. Picked, it comes black at a Cub\u2019s size ' +
           '(5.2 m long); place it just under the windows. Bolt length sets spear and tooth; the stripe\u2019s tail ' +
