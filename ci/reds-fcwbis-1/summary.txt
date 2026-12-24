@@ -1,28 +1,59 @@
-reds-fcwbis-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+reds-fcwbis-1 (WORKER-8): DONE, END 0. brutus-1 BLOCKER bisect, built at every step; probe p_fcw.sh (bad = FLOATSCLASSIC-WATER's row 'DC-3 on EDO 78-28000: the hydroplane run lifts off' FAILs), STEP_CUT 1200.
+BAD c6ff5cd98 probes bad; GOOD df5e50ba9 probes good.
+  stage 1 first bad: 6f35554915a9ba88fa7156eb83de3ab207616972 2026-12-23 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-
+  stage 2 first bad: 8b03a3c5372e88780762ed67fe27e6bd9c1a430f 2026-12-23 CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)
 
-build: none (built files as committed)
-bisect1.log: (no GATE line)  (running)
-bisect2.log: (no GATE line)  (running)
-probe_0c01992e5.log: GATE FLOATSCLASSIC-WATER: PASS  (running)
-probe_16bd96f0b.log: GATE FLOATSCLASSIC-WATER: PASS  (running)
-probe_5f7a51cb3.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_6f3555491.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_8b03a3c53.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_97d4274d0.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_ad46a4256.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_c3e527099.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_c6ff5cd98.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_d280d4197.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_df5e50ba9.log: GATE FLOATSCLASSIC-WATER: PASS  (running)
-run.log: (no GATE line)  (running)
+NOTE (reading, W8): the stage 2 first bad 8b03a3c53 is itself a MERGE, parents b1bf1f6a8 (brutus-1: merge ws553-dash-a-3) and 16bd96f0b (CABIN-1 on brutus-1: merge planes-cabin-1-1). 16bd96f0b probed good (DC-3 lifts off 40.9 s); b1bf1f6a8 is an ancestor of the GOOD end df5e50ba9 (git bisect counts it good; it was not probed itself). So both parents sit on the good side and the red comes with the merge - CABIN-1's branch combined with the batch's newer tip (between them, at the first-parent merge 6f3555491 'merge planes-cabin-1-2'). The first good->bad step on CABIN-1's own line inside the merge is 16bd96f0b (good) -> 8b03a3c53 (bad); d280d4197, after it, is bad too.
 
+Per step: the probe's GATE line and the DC-3 row (every step has its GATE line; no kill text in any probe log):
+  c6ff5cd98 exit 1 | 2026-12-24 brutus-1: merge planes-skisrepin-1 (d75dd6e31, Planes: GATE SKIS's five no-ski records re-blessed, bisected -
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  df5e50ba9 exit 0 | 2026-12-23 brutus-1: merge stone-lod-1 (14d3da637)
+      GATE FLOATSCLASSIC-WATER: PASS | kill:0
+       ok DC-3 on EDO 78-28000: the hydroplane run lifts off - 54.1 s, 39.2 m/s, 1023 m
+  c3e527099 exit 1 | 2026-12-24 brutus-1: merge engconfig-four-1 (cd24ed683, Livery: ENGCONFIG's four re-pinned to its bake on A0's word - he
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  ad46a4256 exit 1 | 2026-12-24 brutus-1: merge a0-brutusfix-1 (d945e46e2, A0: SKINMAT - WS-496's tow knob gets plasticScr; PARTS - the angle
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  5f7a51cb3 exit 1 | 2026-12-23 brutus-1: merge ws553-dash-a-4 (d0967a51b, Garage: STOL's build-join record re-taken for cub/jodel/metal's sy
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  97d4274d0 exit 1 | 2026-12-23 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes,
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  6f3555491 exit 1 | 2026-12-23 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + R
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  0c01992e5 exit 0 | 2026-12-21 CABIN-1 (built): index.html, dev.html, sw.js, version.json, flight_core.js
+      GATE FLOATSCLASSIC-WATER: PASS | kill:0
+       ok DC-3 on EDO 78-28000: the hydroplane run lifts off - 40.9 s, 38.9 m/s, 764 m
+  16bd96f0b exit 0 | 2026-12-23 CABIN-1 on brutus-1: merge planes-cabin-1-1 (5612afd65) onto claude/a0-brutus-1 1201015b9
+      GATE FLOATSCLASSIC-WATER: PASS | kill:0
+       ok DC-3 on EDO 78-28000: the hydroplane run lifts off - 40.9 s, 38.9 m/s, 764 m
+  d280d4197 exit 1 | 2026-12-23 CABIN-1 on brutus-1: GATE STOL's 7 cards + the floats build and GATE REALBAND's pc6 / pc6f / dc3r W&B figures
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  8b03a3c53 exit 1 | 2026-12-23 CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-ca
+      GATE FLOATSCLASSIC-WATER: FAIL | kill:0
+       FAIL DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+Ran on WORKER-8 itself beside the livery-defmap-gates battery (a helper's start was refused for the session limit).
+
+run.log:
+  start 2026-12-24T13:41:33Z HEAD be8b84636b8c7411d5848025a05f16c36dbab8ce
+  PROBE: bash /tmp/reds-bis/p_fcw.sh
+  BAD end c6ff5cd984a9740ffb00f384d63034bfb78b96f5 probe exit 1
+  GOOD candidate df5e50ba969b87d2500f7e4d505e6557bae449c3 probe exit 0
+  == stage 1: first-parent df5e50ba969b87d2500f7e4d505e6557bae449c3..c6ff5cd984a9740ffb00f384d63034bfb78b96f5
+  Bisecting: 18 revisions left to test after this (roughly 4 steps)
+  [c3e5270997a0f2db2ca2e19e244820a2739cc13d] brutus-1: merge engconfig-four-1 (cd24ed683, Livery: ENGCONFIG's four re-pinned to its bake on A0's word - heads-1's eng_coverStyle 4 + genfuel-4's lifted 90 L nose tank, both
+  stage 1 first bad: 6f35554915a9ba88fa7156eb83de3ab207616972 2026-12-23 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by 
+  == stage 2: inside the merge, df5e50ba969b87d2500f7e4d505e6557bae449c3..6f35554915a9ba88fa7156eb83de3ab207616972
+  Bisecting: 9 revisions left to test after this (roughly 3 steps)
+  [0c01992e594be04e81f5999644774acb94a5a7f9] CABIN-1 (built): index.html, dev.html, sw.js, version.json, flight_core.js
+  stage 2 first bad: 8b03a3c5372e88780762ed67fe27e6bd9c1a430f 2026-12-23 CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)
+  done 2026-12-24T14:19:56Z
+  END 0

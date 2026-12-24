@@ -4,3 +4,4 @@ start 2026-12-24T13:41:33Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): git fetch origin claude/a0-brutus-1 ; OUT=ci/reds-fcwbis-1 GOODS="df5e50ba969b87d2500f7e4d505e6557bae449c3" BAD=c6ff5cd984a9740ffb00f384d63034bfb78b96f5 STEP_CUT=1200 PROBE="bash /tmp/reds-bis/p_fcw.sh" bash ci/reds-bis/bis.sh
 W8: run as written in its own worktree /workspace/wt-reds-fcwbis-1 (a helper's start was refused for the session limit, so it ran here, beside the livery-defmap-gates battery at --jobs=2).
+end 2026-12-24T14:20:38Z
