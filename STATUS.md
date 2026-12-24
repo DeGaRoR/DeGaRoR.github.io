@@ -1,6 +1,6 @@
-2026-12-24T06:20:57Z
-RUNNING: reds-pre-m1 since 06:20Z (* A0 REDS; c361a101f, claude/a0-brutus-1 tip; NO BUILD as sent - its built files are master 9bc7a13a5's; 20 gates incl. DERIVED, OPENORDER; alone) | DONE since: gliders-skid3 dd201e351, gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf | ON HELPERS: gliders-gates1 (300aaca18); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-pre-m1 (here, alone) / 2 gliders-gates1 (helper) / 3 gliders-gates1m (helper)
+2026-12-24T06:31:01Z
+RUNNING: reds-pre-m1 since 06:20Z (* A0 REDS; c361a101f, claude/a0-brutus-1 tip; NO BUILD as sent - its built files are master 9bc7a13a5's; 20 gates incl. DERIVED, OPENORDER; alone) | DROPPED at the owner's word: gliders-gates1 (its helper is stopping and pushing its partial log as 'not a result'; the card side now runs on WORKER-9 as gliders-gates2) | DONE since: gliders-skid3 dd201e351, gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96 | ON HELPERS: gliders-gates1m (master a6ee96595; the master side for gliders-gates2)
+QUEUE PLACES: 1 reds-pre-m1 (here, alone) / 2 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
