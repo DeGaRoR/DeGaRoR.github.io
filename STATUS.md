@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T10:58:02Z)
+# WORKER-3 status (2026-12-24T10:58:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1754,6 +1754,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [10:46Z] * Deform: deform-skiplough3 taken: a side run on my box now (cloud), same worktree (checkout -f, HEAD 8467bd114 checked, built). 8 powder take-off sweeps (bullS 1/2/3/4, and 2/3/4/6 with vP=20), 2 wet take-offs (10.bullS=0, 2), 4 landing sets. On claude/ci-results-deform-skiplough3.
 [10:55Z] * Deform: deform-skiplough3 DONE (box, claude/ci-results-deform-skiplough3; logs ci/deform-skiplough3/out/). 8467bd114 built, 14 runs exit 0. Powder lift-off pc6 / cub (ref 78 / 71): bullS=1 83.8 / 202.6; 2 89.9 / 197.1; 3 98.7 / 201.2; 4 109.3 / 291.3; 2,vP=20 124.2 / 354.0; 3,vP=20 218.4 / NO LIFT-OFF (ABORT at 130.2 m); 4,vP=20 NO (ABORT 135.2 m) / NO (ABORT 184.8 m); 6,vP=20 NO (ABORT 66.6 m) / NO (stuck in ROLL). pc6_wet: 10.bullS=0 77.4 m, 10.bullS=2 80.0 m. Landings (pc6_powder / cub_powder / pc6_packed / pc6_wet): 0,0 173.7 / 52.2 CAPSIZED / 323.1 / 193.8; 2,vP20 52.1 / 18.3 CAPSIZED / 323.1 / 169.8; 3,vP20 38.0 / 13.9 CAPSIZED / 323.1 / 169.8; 4,vP20 31.4 / 11.7 CAPSIZED / 323.1 / 169.8. The Cub's powder take-off is ~200 m already at bullS=1-3, and its powder landing still capsizes at every setting.
 [10:58Z] * Deform: deform-skiplough4 taken: a side run on my box now (cloud), same worktree (checkout -f, HEAD 57060dede checked, built; the probe diff adds prints only). cub_powder, cub_packed, pc6_powder --to --drag at 9.bullS=0 / 1 / 2. On claude/ci-results-deform-skiplough4.
+[10:58Z] * Pilot: softback-2 amendment passed to helper 2: p on 8fe2f98b4 (SOFT-BACK 1+2+3) if p hasn't started; else p finishes on 5dc28ba1f and one more p3 run on 8fe2f98b4 (SKIS, SKISFLY, SNOWFLY, SOFTGROUND, TAKEOFF) to p3_gates.log. The summary names each p log's ref.
 
 ## Running now
 none
