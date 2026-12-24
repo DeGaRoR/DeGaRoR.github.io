@@ -1,0 +1,13 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=POD,TUTORWALK,TUTORFLY,MISSIONFEAS,STAGES,TUTORLOCK,TANKMOUNT,DASH,GPSFACE,SOAR,WINGFLEX
+# HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+# UTC start 2026-12-24T07:46:06Z
+[run_gates] 0/11 jobs done · running TUTORFLY 30 s, MISSIONFEAS 30 s
+[run_gates] 0/11 jobs done · running TUTORFLY 60 s, MISSIONFEAS 60 s
+[run_gates] 0/11 jobs done · running TUTORFLY 90 s, MISSIONFEAS 90 s
+[run_gates] 0/11 jobs done · running TUTORFLY 120 s, MISSIONFEAS 120 s
+[run_gates] 0/11 jobs done · running TUTORFLY 150 s, MISSIONFEAS 150 s
+[run_gates] 0/11 jobs done · running TUTORFLY 180 s, MISSIONFEAS 180 s
+[run_gates] 0/11 jobs done · running TUTORFLY 210 s, MISSIONFEAS 210 s
+[run_gates] 0/11 jobs done · running TUTORFLY 240 s, MISSIONFEAS 240 s
+[run_gates] 0/11 jobs done · running TUTORFLY 270 s, MISSIONFEAS 270 s
+[run_gates] 0/11 jobs done · running TUTORFLY 300 s, MISSIONFEAS 300 s

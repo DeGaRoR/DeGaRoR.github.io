@@ -258,15 +258,15 @@ RWYTREES: shard 0/5 GATE RWYTREES: PASS; shard 1/5 GATE RWYTREES: PASS; shard 2/
 PETRELTRIM: GATE PETRELTRIM: PASS   [PASS, B10]
 PHYSPAGES: GATE PHYSPAGES: PASS   [PASS, B10]
 STORESPOT: GATE STORESPOT: PASS   [PASS, B10]
-POD: (not run yet - B11)
-TUTORWALK: (not run yet - B11)
-TUTORFLY: (not run yet - B11)
-MISSIONFEAS: (not run yet - B11)
-STAGES: (not run yet - B11)
-TUTORLOCK: (not run yet - B11)
-TANKMOUNT: (not run yet - B11)
-DASH: (not run yet - B11)
-GPSFACE: (not run yet - B11)
-SOAR: (not run yet - B11)
-WINGFLEX: (not run yet - B11)
+POD: (running - B11)
+TUTORWALK: (running - B11)
+TUTORFLY: (running - B11)
+MISSIONFEAS: (running - B11)
+STAGES: (running - B11)
+TUTORLOCK: (running - B11)
+TANKMOUNT: (running - B11)
+DASH: (running - B11)
+GPSFACE: (running - B11)
+SOAR: (running - B11)
+WINGFLEX: (running - B11)
 
