@@ -3459,9 +3459,12 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // fading over `fade` metres (half in, half out) into what lies under it, composited in priority order
   // THE PAVED POLYGONS (v1.16): a material polygon with a `look` (a pavement class) instead of a set is an
   // apron, a turnaround, a pad - the pavement module draws it, the map never sees it
+  // LIFT-CUT's scope (World + A0, 24 Dec): the pavement a PLANE PARK draws (an area, props.zone.type 'plane_park', with a draw: the zones
+  // parks' r10 discs) carries park: true - the cut re-lays its lattice at liftIn; every other pavement keeps its lattice to the byte
+  const parkDraws = new Set(); for (const a of areasRaw) { const Pz = a && a.props; if (Pz && Pz.zone && Pz.zone.type === 'plane_park' && Pz.draw) for (const q of areaEntries(a)) if (q.layer === 'material') parkDraws.add(q.entry.id); }
   const pavePolys = rec.layers.material.filter(m => m.poly && m.poly.length >= 3 && m.look && RUNWAY_LOOKS[m.look] && RUNWAY_LOOKS[m.look].cls)
-    .map(m => ({ id: m.id, poly: m.poly, bbox: polyBBox(m.poly), look: m.look, band: m.band === undefined ? null : m.band, pav: m.pav || null, yaw: +m.yaw || 0, z: +m.z || 0, stands: m.stands || null, parking: m.parking && typeof m.parking === 'object' ? m.parking : null,
-                 marks: m.marks && MARK_KINDS.indexOf(m.marks.kind) >= 0 ? m.marks : null }));
+    .map(m => Object.assign({ id: m.id, poly: m.poly, bbox: polyBBox(m.poly), look: m.look, band: m.band === undefined ? null : m.band, pav: m.pav || null, yaw: +m.yaw || 0, z: +m.z || 0, stands: m.stands || null, parking: m.parking && typeof m.parking === 'object' ? m.parking : null,
+                 marks: m.marks && MARK_KINDS.indexOf(m.marks.kind) >= 0 ? m.marks : null }, parkDraws.has(m.id) ? { park: true } : {}));
   // (v1.36, G2912) A DOCK'S WATER: for a pavement wearing dock marks, how much of each edge's outside is water - three
   // points 4 m out from the edge, water standing 20 cm over the ground there (areaMarks puts the quay's line on that edge)
   for (const pp of pavePolys) if (pp.marks && pp.marks.kind === 'dock' && world.waterH) {

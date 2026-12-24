@@ -35,7 +35,7 @@ if (mode === 'dump') {
       if (Math.abs(d) < 5e-5) continue; r.moved++;
       if (d > r.up) { r.up = d; r.upAt = [x, z, dE]; } if (d < r.dn) { r.dn = d; r.dnAt = [x, z, dE]; }
       if (dE < L - REACH || dE > L + REACH) r.out++;
-      if (dE >= L && Math.abs(yb - h) > Math.abs(ya - h) + 5e-5) { r.away++; r.awayMax = Math.max(r.awayMax, Math.abs(yb - h) - Math.abs(ya - h)); }
+      if (dE >= L && Math.abs(yb - h) > Math.abs(ya - h) + 5e-5) { r.away++; const e = Math.abs(yb - h) - Math.abs(ya - h); if (e > r.awayMax) { r.awayMax = e; r.awayAt = [x, z, dE, ya - h, yb - h]; } }
     }
     viol += r.out; away += r.away; rows.push(r); oa += m.n * 5;
   }
@@ -47,6 +47,6 @@ if (mode === 'dump') {
   for (const r of big.slice(0, 10)) console.log('    ' + r.name.padEnd(28) + r.kind.padEnd(16) + ' down ' + f(r.dn).padStart(6) + ' ' + at(r.dnAt).padEnd(34) + ' up ' + f(r.up).padStart(5) + ' ' + at(r.upAt).padEnd(34) + ' moved ' + r.moved + (r.out ? ' OUT ' + r.out : '') + (r.away ? ' AWAY ' + r.away + ' max ' + f(r.awayMax) : '') + ' tris ' + r.trisA + '->' + r.trisB + (r.near ? ' near ' + r.near : '') + (r.note ? ' ' + r.note : ''));
   console.log('  02/20 and xw_rough (w2, xw_rough) - every polygon near them:');
   for (const r of rows.filter(r => /(^|,)(w2|xw_rough)(,|$)/.test(r.near))) console.log('    ' + r.name.padEnd(28) + r.kind.padEnd(16) + ' down ' + f(r.dn).padStart(6) + ' up ' + f(r.up).padStart(5) + ' moved ' + r.moved + (r.out ? ' OUT ' + r.out : '') + (r.away ? ' AWAY ' + r.away : '') + ' tris ' + r.trisA + '->' + r.trisB + ' near ' + r.near);
-  console.log('  every polygon (name kind down up moved out away tris):');
-  for (const r of rows) console.log('    ' + [r.name, r.kind, f(r.dn), f(r.up), r.moved, r.out, r.away, r.trisA + '->' + r.trisB, r.near, r.note || ''].join(' | '));
+  console.log('  every polygon (name kind down up moved out away awayMax-mm tris near note | the worst away: x,z dE, drawn-terrainH before -> after mm):');
+  for (const r of rows) console.log('    ' + [r.name, r.kind, f(r.dn), f(r.up), r.moved, r.out, r.away, f(r.awayMax), r.trisA + '->' + r.trisB, r.near, r.note || ''].join(' | ') + (r.awayAt ? ' | ' + r.awayAt[0].toFixed(1) + ',' + r.awayAt[1].toFixed(1) + ' dE ' + r.awayAt[2].toFixed(2) + ' ' + f(r.awayAt[3]) + ' -> ' + f(r.awayAt[4]) : ''));
 } else { console.log('usage: node tools/_liftcut_delta.js dump <file> [off] | cmp <off> <on>'); process.exit(2); }

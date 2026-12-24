@@ -500,11 +500,11 @@ const PAVEMENT = (() => {
   // parks: p95 6-10, worst 25-40). Each triangle the liftIn line crosses is cut along it (a vertex on each crossed side, at the polygon's
   // own distance liftIn, found by bisection; shared by the two triangles of that side): past the line every vertex is at terrainH + 0.
   // Off with ?pavliftcut=0 (an A/B). Strips and roads pin their rows at liftIn already (inPin).
-  // ONLY A SMALL POLYGON (World + A0, 24 Dec): area <= LIFTCUT.maxArea (a plane park's r10 disc is 314 m2). Over the whole island the cut
-  // moved 79 polygons and added 74 k triangles (+6.8 %), and re-triangulating a cell over steep or curved ground moves some samples away
-  // from terrainH as well as onto it; every bigger polygon keeps its lattice to the byte
-  const LIFTCUT = { on: !(typeof location !== 'undefined' && location && /[?&]pavliftcut=0(?:&|$)/.test(location.search || '')), maxArea: 400 };
-  const polyArea = poly => { let s = 0; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) s += (poly[j][0] + poly[i][0]) * (poly[j][1] - poly[i][1]); return Math.abs(s) / 2; };
+  // ONLY A PLANE PARK (World + A0, 24 Dec): o.liftCut - render_premises' polySpec, from the record (a plane_park zone's draw: 27_premises
+  // pavePolys' park). Over the whole island the cut moved 79 polygons and added 74 k triangles (+6.8 %), and re-triangulating a cell over
+  // steep or curved ground moves some samples away from terrainH as well as onto it; an area rule (<= 400 m2) still moved 9 polygons that
+  // are not parks (disc-e): every other polygon keeps its lattice to the byte
+  const LIFTCUT = { on: !(typeof location !== 'undefined' && location && /[?&]pavliftcut=0(?:&|$)/.test(location.search || '')) };
   const REFINE = { tol: 0.005, min: 0.75, roadV: false, poly: true, reuseHeight: !(typeof location !== 'undefined' && /[?&]pavereuse=0(?:&|$)/.test(location.search || '')) };   // roadV stays off; (PERF-WORLDBUILD, 22 Nov) the height reuse is the DEFAULT - the heights the refinement read are the ones the vertices are written with; ?pavereuse=0 reads them again, as before (GATE PAVEXACT: the island byte for byte either way)
   // refineAxis(A, B, H, inside): A, B the two axes' stations (sorted); H(a, b) the ground at a on A's axis, b on B's;
   // inside(a, b) the point is paved. -> A with stations inserted
@@ -938,7 +938,7 @@ const PAVEMENT = (() => {
     const LQ = o.local && o.local.length ? localSplit(o, X, Z, D, quad, sd, (x, z, dE) => (o.heightAt ? o.heightAt(x, z) : 0) + liftOf(o, lift, dE, x, z), n) : null;   // (EASTPOINT: the cells split round a strip)
     if (LQ) { n = LQ.n; nq += LQ.split.size * 3; }
     // LIFT-CUT: the vertices where the liftIn line crosses a kept cell's triangle sides (cells LQ split keep their own)
-    const CUT = LIFTCUT.on && lift > 0 && polyArea(poly) <= LIFTCUT.maxArea && o.sinkD0 !== undefined && o.sinkD0 !== null ? { L: SINK.liftIn, at: new Map(), verts: [] } : null;
+    const CUT = LIFTCUT.on && o.liftCut && lift > 0 && o.sinkD0 !== undefined && o.sinkD0 !== null ? { L: SINK.liftIn, at: new Map(), verts: [] } : null;
     if (CUT) {
       const L = CUT.L, xOf = g => X[Math.floor(g / (nz + 1))], zOf = g => Z[g % (nz + 1)];
       const side = (g0, g1) => { if ((D[g0] >= L) === (D[g1] >= L)) return; const key = g0 < g1 ? g0 * ng + g1 : g1 * ng + g0; if (CUT.at.has(key)) return;
