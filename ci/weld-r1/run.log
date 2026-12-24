@@ -6,3 +6,9 @@ HEAD checked
 cand build exit 0
 cand gates exit 1: 21 GATE lines
 LINE 1 exit 1 | memory kills 0
+pushed candidate gates: $(git -C /workspace/DeGaRoR.github.io ls-remote origin refs/heads/claude/ci-results-weld-r1 | cut -c1-10)
+=== CMD exit=0 2026-12-24T22:02:13Z
+=== CMD 2026-12-24T22:02:13Z: W=$PWD; O=$W/ci/weld-r1; echo "LINE 2/3 start $(date -u +%T): CANDIDATE only: node --max-old-space-size=6144 flyDiy/tools/_dmg_upload_check.js --weld=1 --retry=0 into cand/dmgupload_weld1.log"; K0=$(dmesg | grep -c 'Killed process'); node --max-old-space-size=6144 flyDiy/tools/_dmg_upload_check.js --weld=1 --retry=0 > $O/cand/dmgupload_weld1.log 2>&1; e=$?; echo "weld=1 DMGUPLOAD exit $e: $(grep -E '^GATE DMGUPLOAD' $O/cand/dmgupload_weld1.log | tail -1)"; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; git add -f ci/weld-r1 && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI weld-r1: partial (candidate weld=1 DMGUPLOAD)" -m "$(printf 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RorUqHJT9HpCJSzLwJfpEu')"; bash /tmp/claude-0/s/347597138356/scratchpad/safepush.sh claude/ci-results-weld-r1 >/dev/null 2>&1; echo "pushed candidate weld=1 DMGUPLOAD: \$(git -C /workspace/DeGaRoR.github.io ls-remote origin refs/heads/claude/ci-results-weld-r1 | cut -c1-10)"
+LINE 2/3 start 22:02:13: CANDIDATE only: node --max-old-space-size=6144 flyDiy/tools/_dmg_upload_check.js --weld=1 --retry=0 into cand/dmgupload_weld1.log
+weld=1 DMGUPLOAD exit 0: GATE DMGUPLOAD: PASS
+LINE 2 exit 0 | memory kills 0
