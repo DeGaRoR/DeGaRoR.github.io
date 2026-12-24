@@ -1,0 +1,11 @@
+ flyDiy/career_core.67203272.js      | 9467 -----------------------------------
+ flyDiy/dev.html                     |    8 +-
+ flyDiy/index.html                   |    6 +-
+ flyDiy/lab/index.html               |    6 +-
+ flyDiy/lab/sw.js                    |    4 +-
+ flyDiy/src/core/72_contract_data.js |    8 +-
+ flyDiy/src/core/76_procure.js       |   46 +-
+ flyDiy/sw.js                        |    4 +-
+ flyDiy/tools/flight_core.js         |   56 +-
+ flyDiy/version.json                 |    2 +-
+ 10 files changed, 70 insertions(+), 9537 deletions(-)

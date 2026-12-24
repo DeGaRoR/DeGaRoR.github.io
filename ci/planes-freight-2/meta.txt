@@ -1,0 +1,18 @@
+1: 100f995412e54e8bb9652586b7294516ac3c57e7; 2: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; each a fresh detached worktree, HEAD checked, built, never committed (2: build staged with git add -A, so git diff = the write alone)
+1 gates from flyDiy/tools: FLYDIY_FREIGHT_NOCACHE=1 node --max-old-space-size=4096 <file> (snapshots.js --check for SNAPSHOTS)
+1 HEAD ok 100f995412e54e8bb9652586b7294516ac3c57e7
+1 build exit 0 16:14:45Z
+== FREIGHT start 16:14:45Z
+== FREIGHT exit 0 16:17:22Z
+== SNAPSHOTS start 16:17:22Z
+== SNAPSHOTS exit 0 16:17:22Z
+== CONTRACTS start 16:17:22Z
+== CONTRACTS exit 0 16:18:17Z
+== PROCURE start 16:18:17Z
+== PROCURE exit 0 16:23:25Z
+== COMMITHYGIENE start 16:23:25Z
+== COMMITHYGIENE exit 0 16:23:40Z
+2 HEAD ok 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+2 build exit 0 16:23:44Z
+2 write exit 0 16:33:30Z
+nproc 4, node v22.24.0; beside deform-sizedgates2 F

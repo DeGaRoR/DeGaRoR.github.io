@@ -1,0 +1,5 @@
+72_contract_data.js [design c172stol] massKg 1132 -> 1123; emptyKg 780 -> 770; toM 168 -> 165
+72_contract_data.js [design c172stol] cruiseKmh 172 -> 171; rangeKm 747 -> 744; cost 156371 -> 156176
+72_contract_data.js [design c172f] massKg 1018 -> 1008; emptyKg 800 -> 790; toM 240 -> 236
+72_contract_data.js [design c172f] cruiseKmh 204 -> 203; cost 202874 -> 202718
+(23 more line pairs changed only spaces: the writer adds a space inside PE_({ ... }))

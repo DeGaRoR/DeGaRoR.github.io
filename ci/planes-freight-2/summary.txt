@@ -1,1 +1,25 @@
-RUNNING - planes-freight-2 (from * Planes), by [CLOUD] WORKER-9, started 16:14:13Z
+DONE - planes-freight-2 (from * Planes), by [CLOUD] WORKER-9, 16:13-16:34Z.
+
+1. Tree 100f995412e54e8bb9652586b7294516ac3c57e7 (claude/planes-freightc172f-1): fresh detached worktree, HEAD checked, built (never committed). Each gate's own file, run directly from flyDiy/tools, with FLYDIY_FREIGHT_NOCACHE=1 set for every one. That is _freight_check.js's own switch: it skips the measurement cache and measures afresh. Its log says '(cards measured)'.
+  gate          | verdict
+  FREIGHT       | PASS
+  SNAPSHOTS     | PASS
+  CONTRACTS     | PASS
+  PROCURE       | PASS
+  COMMITHYGIENE | PASS
+  FREIGHT: 2570 checks (cards measured)
+  No FAIL line anywhere.
+
+2. Master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44: fresh worktree, HEAD checked, built; node tools/snapshots.js --write exit 0 (uncommitted). The fields it moves vs master's committed values (master_fields.txt; master_src.patch = the source diff, text only, no binary):
+  72_contract_data.js [design c172stol] massKg 1132 -> 1123; emptyKg 780 -> 770; toM 168 -> 165
+  72_contract_data.js [design c172stol] cruiseKmh 172 -> 171; rangeKm 747 -> 744; cost 156371 -> 156176
+  72_contract_data.js [design c172f] massKg 1018 -> 1008; emptyKg 800 -> 790; toM 240 -> 236
+  72_contract_data.js [design c172f] cruiseKmh 204 -> 203; cost 202874 -> 202718
+  (23 more line pairs changed only spaces: the writer adds a space inside PE_({ ... }))
+
+  So against brutus (planes-snapwrite-2 on c6ff5cd98):
+  - c172stol CONTRACT_DESIGNS moves the SAME on master (massKg 1132->1123, emptyKg 780->770, toM 168->165, cruise 172->171, range 747->744, cost 156371->156176): OLDER than brutus.
+  - c172f CONTRACT_DESIGNS moves on master too, by -10 kg empty (800->790), mass 1018->1008, toM 240->236, cruise 204->203, cost 202874->202718. On brutus it was -9 kg (800->791), mass 1009, toM 235, cost 202821. So the bulk is OLDER than brutus, and brutus adds +1 kg / -1 m / +103 cost on top (the drawn cabin).
+  - FREIGHT_CARDS: NO move on master (76_freight.js untouched). The c172f card move (mass.base 887.85->889.296 etc.) is BRUTUS-ONLY.
+  - PROCURE: NO value move on master (only the writer's spacing). The four c172f PROCURE moves (o320 cost/toM/cruise, long tank toM/cruise, 3 seats cost/toM/cruise, basic fit toM/range) are BRUTUS-ONLY.
+  The rest of master's diff is the rebuild of built files (index.html, dev.html, sw.js, version.json, flight_core.js, lab/, the career_core chunk), not pushed.
