@@ -1,0 +1,39 @@
+RUNNING skis-2: c done, p pending, m pending
+c: 94b8f4cc99133e94dedf49c985d29fbce35a9bf7 (claude/pilot-probe-skis2)
+p: aa0c979305c5406367cf2a3e5334f2bc5a6f46c1 (claude/pilot-alti-uprun-1)
+m: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master)
+Each built in a fresh detached worktree (uncommitted, never pushed). No gate or baseline edited.
+
+== c: SKISARDENT rows word for word (c_skis.log):
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 35 m in at 24.5 m/s, run 129 m, stopped with 46 m left, no damage
+  ok   ...the skis in powder: a 23.4 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  ok   PACKED, TAKE-OFF: off in 90 m (86 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 14940 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+
+== c: each landing leg (from the gate's JSON lines) and its says (from c_skis_direct.log):
+  skis_powder    phase STOPPED t 746.6
+      says: 1.4 pivot: a turn of 95 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 234.5 vx-climb: ground ahead above the aeroplane — climbing at Vx 32.4 m/s until clear
+      says: 249.3 strip-short: 210 m of strip for a 246 m landing run — landing short-field, no margin
+      says: 646.3 slip: high on energy on the short final (+14.2 m at idle) — slipping it down
+  skis_packed    phase ROLLOUT t 754.6
+      says: 1.4 pivot: a turn of 95 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 234.5 vx-climb: ground ahead above the aeroplane — climbing at Vx 32.4 m/s until clear
+      says: 249.3 strip-short: 210 m of strip for a 246 m landing run — landing short-field, no margin
+      says: 646.3 slip: high on energy on the short final (+14.2 m at idle) — slipping it down
+      says: 751.4 capsized: on its back in ROLLOUT at 14.5 m/s (bank 90 deg)
+      says: 753.8 out-of-energy: the engine seized at t=754 s — engines stopped
+
+== p vs m, gate by shard (every GATE verdict line, log order):
+  SKISARDENT  | p: pending                                  | m: pending
+  ALTIPORT    | p: pending                                  | m: pending
+  WS109       | p: pending                                  | m: pending
+  UNIFY       | p: pending                                  | m: pending
+  PILOT       | p: pending                                  | m: pending
+  TAKEOFF     | p: pending                                  | m: pending
+  STOL        | p: pending                                  | m: pending
+  SKIS        | p: pending                                  | m: pending
+  ARCHETYPES  | p: pending                                  | m: pending

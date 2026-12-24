@@ -1,0 +1,6 @@
+job: skis-2
+sha: 94b8f4cc99133e94dedf49c985d29fbce35a9bf7
+c: 94b8f4cc99133e94dedf49c985d29fbce35a9bf7 (claude/pilot-probe-skis2)
+p: aa0c979305c5406367cf2a3e5334f2bc5a6f46c1 (claude/pilot-alti-uprun-1)
+m: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master)
+out: claude/ci-results-skis-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
