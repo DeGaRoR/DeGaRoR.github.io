@@ -1,0 +1,21 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 43036 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 18.4 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+  11.3 LIFT-OFF 16.8 m/s, 60 m from the start
+        at HOME along -324.5 m, across -0.3 m (half-width 22.5)
+  49.8 BREAK x2 (total 2) agl 224.8 V 20.8 gPeak 1.5 first {"beam":46,"cls":"fus","t":51.83550000044047,"seam":null,"grp":-1,"how":"kink"}
+  49.8 CRASHED: a fus member broke at 51.85000000044095
+AOA PEAK on the line: 61% of the stall AoA at t 49.8 s, agl 225 m, V 20.8 m/s (1.81 Vs), pitch 10 deg, line 0.94 kN
+END archae cartow: phase ROLL, outcome null; at HOME (325 m from its centre), surface 5, wet ?; breaks 2, yields 47134, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -324.5 m, across -0.3 m (half-width 22.5)
+LINEPEAK ground 0.73 kN (0.45 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line -0.1 deg under the forward axis, 1.4 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.53 kN (0.33 W) at t 14.4 s, V 19.1 m/s, h 10.0 m; the line 18.0 deg under the forward axis, 0.0 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  1.01 kN (0.62 W) at t 48.8 s, V 20.5 m/s, h 220.4 m; the line 47.8 deg under the forward axis, 0.0 deg to the right, -33.6 deg above the horizon
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null
