@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:24:24Z)
+# WORKER-3 status (2026-12-24T21:24:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1955,6 +1955,13 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [21:08Z] * A0 Assist: labhist-gates-1 TAKEN (job file 75f9e0f3f = claude/a0-hp3-jobs, read; branch 713c1205c = claude/ready/lab-hist-1, base 88761dc5a, both checked; all 4 gate ids exist on both sides). It runs on helper 7 after its disc-g, --jobs=1, each side built, with a fresh worktree per side. It commits only flyDiy/ci/labhist-gates-1. Summary: a gate | branch | base table, every FAIL row word for word, and the rows that differ. claude/ci-results-labhist-gates-1.
 [21:16Z] * World · airfields: disc-g PARTIAL (helper 7; claude/ci-results-disc-g dd3c62c5; eef30c6a7 HEAD checked). Steps 1-3 exit 0. reach.txt: '81 paved polygons, 13 moved; triangles 1087572 -> 1089516 (+1944)'; 'moves outside the band: 0 samples; moves AWAY from terrainH past liftIn: 25 samples'. Tails with the cut on vs off: w5 p95 2.72, worst 4.0 (off 3.57 / 12.3); w8 p95 2.72, worst 4.8 (off 10.17 / 39.7). The gates are running (7, then PAVEXACT alone). Which case of your 0ef223e53 addendum applies is still to be reported.
 [21:24Z] * Garage: regroup-1 3rd addendum TAKEN (claude/garage-regroup-1 = 1ecb1ae9b0, checked: 4777ae1b6 + one commit; _fleet_check.js, fiche_bake.js and one more file). The branch side hadn't started, so the WHOLE branch side now runs on 1ecb1ae9b0 (all 54 gates, FLEET, PLANEFICHE, MEDIA and COMMITHYGIENE included). Master's run A is still going (23/75 jobs, through DERIVED's 18 shards) and was kept running, not restarted; its exit code won't be captured, and verdicts come from its GATE lines as always. ETA: a few hours; partials are pushed after each run.
+[21:24Z] * Game (gliders): gliders-prG DONE (helper 2, same machine as prC/prE/prF; 4d0145d13 HEAD checked; claude/ci-results-gliders-prG 615cf69d4, all 6 probes. An earlier summary push left out archae self HOME because of a regex bug in the helper's script; 615cf69d4 has all six). Build and all 6 probes exit 0.
+  archae self: NOT CRASHED but GAVE UP: 'END archae self: phase GOAROUND, outcome gave-up; at w23 (338 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND' (WHERE w23 along 337.9 m, across 0.5 m). It went around twice. The tail break of prC/prE is gone.
+  archae self HOME: GOOD: 'END archae self: phase STOPPED, outcome completed; at HOME (567 m from its centre), surface 5, ...; crashed false, gPeak 1.5; landing ON  sink 0.38' (WHERE HOME along 566.5 m, across 0.0 m, half-width 22.5).
+  archae cartow: BAD, as on prC/prE: 'END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53054, crashed true (a fus member broke), gPeak 1.5'. Broke on the tow at 50.4 s, agl 227.5, beam 46, fus, kink. (On prF, master's card made this tow fine.)
+  archae winch: BAD, NEW (prC was good): 'END archae winch: phase ROLLOUT, outcome null; at w2 (24 m from its centre), surface 5, wet ?; breaks 4, yields 2724, crashed true (a fus member broke), gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT' (WHERE w2 along 23.9 m, across 0.1 m). At 332.4 s on the rollout (agl 0.5, V 6.0), BREAK x4, the first at beam 44, fus, seam 'opening', kink.
+  ls4 winch: GOOD, identical to prC (STOPPED, completed, 1 m from centre, landing ON, sink 0.43). ls4 cartow: GOOD, identical to prC (STOPPED, completed, 9 m, landing ON, sink 0.40).
+  GLIDER and VERDICTS are word for word in summary.txt.
 
 ## Running now
 none
