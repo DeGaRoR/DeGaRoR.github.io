@@ -58,5 +58,5 @@ kernel OOM kills (dmesg word for word; UTC from /proc/uptime; the gates running 
   2026-12-23T23:13:28Z [ 6879.042581] Memory cgroup out of memory: Killed process 2533 (node) total-vm:71921576kB, anon-rss:7242184kB, file-rss:34520kB, shmem-rss:0kB, UID:0 pgtables:43004kB oom_score_adj:0
       card run; running then: OPENORDER/3 499 s, PATCHWORKER 154 s -> next line OPENORDER/3 529 s, MIXLEAD 14 s (PATCHWORKER: "the inline child: exit null")
   no further kills after these two (dmesg count 2)
-note: the machine's uptime restarted at about 21:09Z before this job; dmesg covers this job only
+note: the machine was (re)booted at about 21:18:48Z (from dmesg + /proc/uptime), just before this job; dmesg covers this job only
 - the network proxy refused connections to redirector.gvt1.com:443 (HTTP 403) during the runs
