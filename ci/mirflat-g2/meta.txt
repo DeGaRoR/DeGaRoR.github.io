@@ -1,0 +1,5 @@
+job: mirflat-g2 (* World · water)
+sha: 14f1f43ff8e4ec0b870306808887def43a163481
+ref: claude/water-mirror-cost-1
+box, ALONE, after weld-g4; worktree /workspace/wt-skis-2-m; build uncommitted
+out: claude/ci-results-mirflat-g2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
