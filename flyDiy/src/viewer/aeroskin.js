@@ -4101,6 +4101,7 @@ function aeroSetDecals(THREE, list) {
 }
 
 const AERO_PARS_VS = `
+uniform float uAeroFlip;    // SKINFLIP: -1 on a back-side skin drawn front-side with its winding reversed, else 1
 attribute vec4 aStruct;
 attribute float aCav;       // G345.5: the baked cavity (aeroweather), 0 where absent
 attribute vec4 aRest;       // G2750: the vertex's REST place (w 2 = present; an unbound attribute reads w 1 - see aeroRestBake)
@@ -4283,6 +4284,7 @@ function aeroFastTex(THREE, gk, G) {
 
 const AERO_PARS_FS = `
 #define AERO_MAXD 22
+uniform float uAeroFlip;
 uniform sampler2D tDetail;
 uniform sampler2D tFast;
 uniform vec4 uG0;   // x framePitch  y stringerPitch  z panelAlong  w panelAround
@@ -5194,11 +5196,15 @@ const AEROSKIN_HOOK = function (shader) {
   shader.vertexShader = aeroSkinnedCraft(shader, shader.vertexShader
     .replace('#include <common>', AERO_PARS_VS + '\n#include <common>')
     .replace('#include <begin_vertex>',
-             '#include <begin_vertex>\n' + AERO_MAIN_VS));
+             '#include <begin_vertex>\n' + AERO_MAIN_VS)
+    // SKINFLIP: the flipped twin's normal, as FLIP_SIDED made it (before normal_vertex and the shadow normal bias read it)
+    .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n  transformedNormal *= uAeroFlip;'));
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <common>',
              AERO_NMAT_FS + AERO_PARS_FS + (W ? W.AERO_WX_PARS_FS : '')
              + '\n#include <common>')
+    // SKINFLIP: the skin's face terms see the face the material was authored for (-1 on a flipped back-side skin)
+    .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  faceDirection *= uAeroFlip;')
     .replace('#include <map_fragment>', AERO_HOLE_FS + AERO_ALBEDO_FS)
     .replace('#include <normal_fragment_maps>',
              AERO_SURFACE_FS + (W ? W.AERO_WX_SURF_FS : ''))
@@ -5959,7 +5965,7 @@ function aeroMaterial(THREE, o) {
   // while the wing and the flown payload are already metric and hand over 1.
   // Pooled on a key that ignored it, whichever asked first won and the other
   // got its neighbour's scale — the tail came out with the wing's, silently.
-  const key = [o.finish, o.tint, 'L' + o.tintLin, o.surf ? 1 : 0, o.exactSide ? 'x' + o.side : (o.side || 0),
+  const key = [o.finish, o.tint, 'L' + o.tintLin, o.surf ? 1 : 0, o.exactSide ? 'x' + o.side : (o.side || 0), o.flip ? 'F' : '',
                o.opacity != null ? o.opacity : 1,
                o.struct ? (o.grm || '') : '', 'w' + (+o.wing || 0),
                o.boxDet ? 'B' + (+o.boxPlane || 0) : '',
@@ -6021,6 +6027,7 @@ function aeroMaterial(THREE, o) {
   // construction; `struct` says this section is skin. Written by
   // aeroGrammarU (G206) so the lab can write it again on a live material.
   Object.assign(U, {
+    uAeroFlip: { value: o.flip ? -1 : 1 },   // SKINFLIP (a plain number: the scuff twin's userData copy keeps it)
     uBoxDet:   { value: o.boxDet ? 1 : 0 },
     uBoxPlane: { value: +o.boxPlane || 0 },
     uDetRot:   { value: o.detRot ? 1 : 0 },
@@ -6096,6 +6103,7 @@ function aeroMaterial(THREE, o) {
   m.userData.aeroU = U;
   m.userData.aeroD = aeroDecUniforms(THREE);
   m.userData.aeroskin = 1;             // the G38 understudy must skip this
+  if (o.flip) m.userData.aeroFlip = 1;   // SKINFLIP: the mesh's winding is reversed at build (app.js skinFlipGeo)
   // what the join needs to rebuild this material on the other side: which
   // finish, and which shader branch. Carried on the MATERIAL because that is
   // what the snapshot walks.

@@ -284,6 +284,7 @@
   //                  the background", which is the real change if the number is worth it.
   // (?lampsfixed=1 is render_premises.js's: the lamp pool's count kept by day.)
   const LABQ = k => typeof location !== 'undefined' && new RegExp('[?&]' + k + '(&|$)').test(location.search || '');
+  const SKINFLIP = LABQ('skinflip=1');   // the back-face flip (SKIN-PROGRAMS, A0 24 Dec): off by default
   // PERF-LEAD LAB (?boot=garagefirst; OFF by default, 23 Nov 2026 - the user's row 3: "world loading time 1 minute, including
   // the background loading (so ideally 1 minute spent in the garage)"): THE GARAGE FIRST, THE WORLD BEHIND IT. The boot runs
   // none of the world's steps (as the phone's garage boot); when its screen is gone the SAME steps (TRIP_STEPS, by their
@@ -3702,6 +3703,14 @@
       c.needsUpdate = true;
       return c;
     };
+    // SKINFLIP (?skinflip=1, A0 24 Dec): a back-side skin drawn front-side - its winding reversed once, on a COPY of the index
+    // (the payload's array is shared by every build of it)
+    const skinFlipGeo = mesh => {
+      const m = mesh.material; if (!SKINFLIP || (FBK && FBK.ab) || !m || !m.userData || !m.userData.aeroFlip || !mesh.geometry.index) return;
+      const a = mesh.geometry.index.array, b = a.slice();
+      for (let i = 0; i + 2 < b.length; i += 3) { b[i + 1] = a[i + 2]; b[i + 2] = a[i + 1]; }
+      mesh.geometry.setIndex(new THREE.BufferAttribute(b, 1));
+    };
     const mkGeo = (g, ownPos) => {
       const fbUv = FBK ? FBK.uv(g) : null;
       // (C4b: a cabin bucket keeps its live geometry - the cockpit view draws it - and carries its atlas uv beside)
@@ -3814,7 +3823,8 @@
               metalK: m.metalK || 0,                  // G215
               ribM: m.ribM, wearK: m.wearK, wearM: m.wearM,
               // LINER-BACK (9 Nov): the group's side (_cage_join.js sd) - a lined skin face its front, the liner its back
-              side: m.sd === 'b' ? THREE.BackSide : m.sd === 'f' ? THREE.FrontSide : THREE.DoubleSide, exactSide: m.sd ? 1 : 0 }));      // G2004: scuffMat - the material itself with the damage layer off
+              side: m.sd === 'b' ? (SKINFLIP ? THREE.FrontSide : THREE.BackSide) : m.sd === 'f' ? THREE.FrontSide : THREE.DoubleSide, exactSide: m.sd ? 1 : 0,
+              flip: SKINFLIP && m.sd === 'b' ? 1 : 0 }));      // G2004: scuffMat - the material itself with the damage layer off
       }
       // ...AND SO ARE THE TANKS AND THE PACKS (2026-09-04, user: "the fuel
       // tank material does not seem to make it in game — red in the editor,
@@ -3963,7 +3973,7 @@
       // happened to begin with those four letters.
       const isProp = name === 'prop' || name === 'proptip' || name === 'spinner';
       if (isProp) geo.translate(-data.hub[0], -data.hub[1], -data.hub[2]);
-      const mesh = new THREE.Mesh(geo, matFor(name));
+      const mesh = new THREE.Mesh(geo, matFor(name)); skinFlipGeo(mesh);
       if (FBK && FBK.ab && FBK.baked(mesh.material)) FBK.made(mesh, matLive(name));   // C4a: the A/B build's live twin
       if (FBK && !FBK.ab && FBK.inner(grpMat(name)) && FBK.uv(dec[name])) inMeshes.push(mesh);
       else if (FBK && FBK.hybrid && FBK.has(grpMat(name)) && FBK.uv(dec[name])) extMeshes.push(mesh);
@@ -4147,7 +4157,7 @@
       for (const pt of data.parts) {
         const pg = new THREE.Group();
         for (const name in pt.groups) {
-          const mesh = new THREE.Mesh(mkGeo(pt.groups[name]), matFor(name));
+          const mesh = new THREE.Mesh(mkGeo(pt.groups[name]), matFor(name)); skinFlipGeo(mesh);
           keyOfMesh.set(mesh, name);                                     // G1860: which bucket (the prop's blades / spinner)
           if (FBK && FBK.ab && FBK.baked(mesh.material)) FBK.made(mesh, matLive(name));   // C4a: the A/B build's live twin
           if (FBK && !FBK.ab && FBK.inner(grpMat(name)) && FBK.uv(pt.groups[name])) inMeshes.push(mesh);
