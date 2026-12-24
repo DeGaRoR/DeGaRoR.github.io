@@ -83,7 +83,7 @@ function run(name, back) {
   if ('ski' in sim.ctl) sim.ctl.ski = cs.ski;
   if (sim.stance) sim.stance();
   for (let k = 0; k < 60 * 25; k++) sim.step(1 / 60);            // the kit's cycle (15 s) and the settle
-  const sh = C.machineSheet(def), Vs0 = sh.Vs0 || sh.Vs, V0 = 1.15 * Vs0;
+  const sh = C.machineSheet(def), Vs0 = sh.Vs0 || sh.Vs, V0 = (+opt('v0f', '1.15')) * Vs0;   // --v0f f: the touchdown speed in Vs0 (a three-point full-stall landing is ~1.0; 1.15 at the three-point attitude balloons)
   const [xA] = sim.axes(), nl = Math.hypot(xA[0], xA[2]) || 1e-9, nose = [-xA[0] / nl, -xA[2] / nl];
   const n = sim.p.length / 3;
   for (let i = 0; i < n; i++) { sim.v[i * 3] += nose[0] * V0; sim.v[i * 3 + 2] += nose[1] * V0; }
