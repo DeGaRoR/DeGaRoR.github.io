@@ -3,3 +3,4 @@ build: exit 0 (tools/flight_core.js (5347.0 KB), index.html (22030.4 KB), dev.ht
 v1 --phone: exit 0 (2026-12-24T14:48:27Z .. 2026-12-24T14:49:32Z) run.log bytes 0..2260
 v2 --phone: exit 0 (2026-12-24T14:49:35Z .. 2026-12-24T14:50:43Z) run.log bytes 2260..4559
 v1: exit 0 (2026-12-24T14:50:47Z .. 2026-12-24T14:55:36Z) run.log bytes 4559..10682
+STOPPED: replaced by twin-page-3 (WORKER-2) after v1. The batch was stopped (its task and the v2 node process, both mine) seconds after v2 began; v2's partial output was removed (run.log cut back to v1's end, byte 10682; ci/twin-page-2/v2 deleted). Not run: v2 v2-WIN v2-LIVPAT v2-LIVTXT v2-LIVREG v2-LIVSEC v2-TYRE v2-COCK v2-PAX v1+WIN v1+LIVPAT.

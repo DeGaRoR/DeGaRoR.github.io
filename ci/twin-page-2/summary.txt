@@ -1,4 +1,4 @@
-RUNNING twin-page-2: 3 ok / 0 FAILED / 0 error or no verdict, of 3 run
+STOPPED twin-page-2: replaced by twin-page-3 after v1
 twin-page-2 (* Twin Otter perf, A0, via A0 Integration and WORKER-2): ref 07d6879df859af009ca79a43605c5e7d44063e44; verdicts are run.log's PAGE lines, OWNERS tables (in run.log; OWNERS TOTAL quoted here) and TWIN_BISECT_OK / FAILED (no GATE line); see meta.txt
 
 v1 --phone  exit 0, TWIN_BISECT_OK | PAGE v1 (phone profile, [object Object] scale [object Object]): frame 0.08 ms (p90 0.17), render 0 | draws {"other":0} | tris {"other":0} | programs 21 | tex uploads: 0 calls on 0/120 frames, 0 MB | boot 32 s, roll-out 32 s, page errors 0 | OWNERS TOTAL: draws 0, tris 0, geo MB 0
