@@ -1,0 +1,10 @@
+job: brutus1-g1 (A0 Assist; via WORKER-2). Job file brutus1-g1.txt on claude/a0-hp3-jobs (5dfa7054f). Out: claude/ci-results-brutus1-g1
+CARD = df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, SOURCES) in /workspace/wt, built here with node tools/build.js (never committed); MASTER = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 in /workspace/wtfix, BUILT: not built here, git status checked clean after checkout
+run_gates_long.js: the job file's node -e line (3 h gate timeout), written in each worktree, never committed, deleted at finish
+the job file's one call of 89 gates split in its order into 10 lines of <= 9 (lines.txt), each its own background task, one at a time, capped at 6600 s: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<line> > card_L<nn>.log; a gate with no GATE line or a cut shard runs once more alone --jobs=1 (card_alone_<GATE>.log); then every card red once on master (master_L<nn>.log)
+gate ids checked: all 89 on the card; TREEWALK, COCKPITCTL, BENCHTORN are not gate ids on master (if red on the card: master side = no such gate)
+card: checkout df5e50ba969b87d2500f7e4d505e6557bae449c3; git status --porcelain after checkout: clean
+card: built: syntax OK, build b340fa917953 (exit in build.log; never committed)
+card: run_gates_long.js written
+card_L01.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 0.30 0.87 1.25 1/155 18731; start 2026-12-23T23:54:35Z
+card_L01.log: end 2026-12-24T01:31:11Z

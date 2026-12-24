@@ -1,0 +1,755 @@
+===== card_L01.log df5e50ba969b87d2500f7e4d505e6557bae449c3 2026-12-23T23:54:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-EDGES,TOW,DESTTO,DMGDRIVE,WS109,TREEWALK,MONOWHEEL,BATTPLACE,BETA
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 30 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 60 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 90 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 120 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 150 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 180 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 210 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 240 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 270 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 300 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 330 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 360 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 390 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 420 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 450 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 480 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 511 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 541 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 571 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 601 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 631 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 661 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 691 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 721 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 751 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 781 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 811 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 841 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 871 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 901 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 931 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 961 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 991 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1021 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1051 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1081 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1111 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1141 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1171 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1201 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1231 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1261 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1291 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1321 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1351 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1381 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1411 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1441 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1471 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1501 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1531 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1561 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1592 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1622 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1652 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1682 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1712 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1742 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1772 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1802 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1832 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1862 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1892 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1922 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1952 s
+[run_gates] 0/16 jobs done · running SIMWORKER-EDGES 1982 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 7 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 37 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 67 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 97 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 127 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 157 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 187 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 217 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 247 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 277 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 307 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 337 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 367 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 397 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 427 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 457 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 487 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 517 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 547 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 577 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 607 s
+[run_gates] 1/16 jobs done · running DMGDRIVE 638 s
+[run_gates] 2/16 jobs done · running TREEWALK 26 s
+[run_gates] 2/16 jobs done · running TREEWALK 56 s
+[run_gates] 2/16 jobs done · running TREEWALK 86 s
+[run_gates] 2/16 jobs done · running TREEWALK 116 s
+[run_gates] 2/16 jobs done · running TREEWALK 146 s
+[run_gates] 2/16 jobs done · running TREEWALK 176 s
+[run_gates] 2/16 jobs done · running TREEWALK 206 s
+[run_gates] 2/16 jobs done · running TREEWALK 237 s
+[run_gates] 2/16 jobs done · running TREEWALK 267 s
+[run_gates] 2/16 jobs done · running TREEWALK 297 s
+[run_gates] 2/16 jobs done · running TREEWALK 327 s
+[run_gates] 2/16 jobs done · running TREEWALK 357 s
+[run_gates] 2/16 jobs done · running TREEWALK 387 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 21 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 51 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 81 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 111 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 141 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 171 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 201 s
+[run_gates] 3/16 jobs done · running MONOWHEEL 232 s
+=== MONOWHEEL ===
+A. THE SPEC
+  ok   A mono kept on a taildragger and a tricycle (true, true), gone on floats and when false
+  ok   A a monowheel keeps its retraction (one kit, WS-558) and drops the trailing link (retract true, oleo)
+  ok   A the tip skid clamps (0.5 -> 0.3, 0.001 -> 0.02) and goes when 0 or not a number
+  ok   A the default (two wheels, no skid) carries neither key: two mains, no skids
+B. THE FRAME
+  ok   B one axle node on the centreline (AXLEC z 0), refs.mains [106], no degenerate member
+  ok   B one wheel billed: the gear 9.6 kg / 5594 (the pair's 16.7 kg / 6757)
+  ok   B two skid shoes, mirrored (1.17,0.822,-6.365)
+  ok   B the shoe at genTipSkidZ's station (6.365 m, 6.365)
+  ok   B the drawn hoop's underside on the shoe's contact (worst 0.4 mm < 5)
+C. THE CERT AND THE DRAG
+  ok   C the ground loads on one main: gSideR gSideL gBrake gTailObs gTailSideR gTailSideL
+  ok   C a monowheel's gear drag counts one wheel (0.0580 m2, the pair's 0.1044)
+D. THE MOTOR GLIDER ON ONE WHEEL AND A TAIL SKID
+  ok   D parked: the wheel, the tail skid and one wingtip skid on the ground (AXLEC TW SK)
+  ok   D the take-off roll: 25.01 m/s in 5.83 s, the heading 8.2 deg (< 15), no crash
+  ok   D HOME's circuit on the autopilot: HOLD@0 ROLL@2 LIFTOFF@7 CLIMB@11 CROSSWIND@26 DOWNWIND@53 BASE@203 FINAL@229 FLARE@354 ROLLOUT@358 STOPPED@391, the touchdown 0.34 m/s
+E. THE NOSE SKID
+  ok   E the tile's Monowheel: a tricycle on one wheel, the nose unit ahead flying the skid's law (twMode 4)
+  ok   E parked on the wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+G. THE FAIRED SKID IS THE BODY GROWN DOWN
+  ok   G one fairing, from the skin (-0.372 m, the keel -0.417) down to just above the shoe's sole (-0.634, the sole -0.649) - no spat
+H. THE BICYCLE WHEEL
+  ok   H the main weighs the bicycle wheel's law: 3.74 kg (the aircraft wheel's 6.31; 16" 1.30 kg)
+  ok   H narrower and cheaper: gear drag 0.0482 m2 (0.0580), gear 4964 (5594)
+  ok   H drawn narrow: the wheel 120 mm across (a 0.20 m wheel)
+I. THE SUNK WHEEL
+  ok   I the mains sunk half (gear.sink 0.5), a square cut through the skin (4 corners), no well (0 well faces)
+  ok   I the drag counts what stands out (0.0177 m2, unsunk 0.0551)
+  ok   I parked on the sunk wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+F. THE EDITOR
+  ok   F the Undercarriage tile reads 'mono' on a centreline main (mono)
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(236 s)
+GATE MONOWHEEL: PASS
+[run_gates] 5/16 jobs done · running BETA 25 s, TOW/0 2 s
+[run_gates] 5/16 jobs done · running BETA 55 s, TOW/0 32 s
+[run_gates] 5/16 jobs done · running BETA 85 s, TOW/0 62 s
+[run_gates] 5/16 jobs done · running BETA 115 s, TOW/0 92 s
+[run_gates] 5/16 jobs done · running BETA 145 s, TOW/0 122 s
+[run_gates] 5/16 jobs done · running BETA 175 s, TOW/0 152 s
+[run_gates] 5/16 jobs done · running BETA 205 s, TOW/0 182 s
+[run_gates] 5/16 jobs done · running BETA 235 s, TOW/0 212 s
+[run_gates] 5/16 jobs done · running BETA 265 s, TOW/0 242 s
+[run_gates] 5/16 jobs done · running BETA 295 s, TOW/0 272 s
+[run_gates] 7/16 jobs done · running TOW/1 30 s, TOW/2 29 s
+[run_gates] 7/16 jobs done · running TOW/1 60 s, TOW/2 59 s
+[run_gates] 7/16 jobs done · running TOW/1 90 s, TOW/2 89 s
+[run_gates] 7/16 jobs done · running TOW/1 120 s, TOW/2 119 s
+[run_gates] 7/16 jobs done · running TOW/1 150 s, TOW/2 149 s
+[run_gates] 8/16 jobs done · running TOW/2 179 s, DESTTO/0 3 s
+[run_gates] 8/16 jobs done · running TOW/2 209 s, DESTTO/0 33 s
+[run_gates] 8/16 jobs done · running TOW/2 239 s, DESTTO/0 63 s
+[run_gates] 8/16 jobs done · running TOW/2 269 s, DESTTO/0 93 s
+[run_gates] 8/16 jobs done · running TOW/2 299 s, DESTTO/0 123 s
+[run_gates] 9/16 jobs done · running DESTTO/0 153 s, DESTTO/1 14 s
+[run_gates] 9/16 jobs done · running DESTTO/0 183 s, DESTTO/1 44 s
+[run_gates] 9/16 jobs done · running DESTTO/0 213 s, DESTTO/1 74 s
+[run_gates] 9/16 jobs done · running DESTTO/0 243 s, DESTTO/1 104 s
+[run_gates] 9/16 jobs done · running DESTTO/0 273 s, DESTTO/1 134 s
+[run_gates] 9/16 jobs done · running DESTTO/0 303 s, DESTTO/1 164 s
+[run_gates] 9/16 jobs done · running DESTTO/0 333 s, DESTTO/1 194 s
+[run_gates] 9/16 jobs done · running DESTTO/0 363 s, DESTTO/1 224 s
+[run_gates] 9/16 jobs done · running DESTTO/0 393 s, DESTTO/1 254 s
+[run_gates] 10/16 jobs done · running DESTTO/1 284 s, DESTTO/2 20 s
+[run_gates] 10/16 jobs done · running DESTTO/1 314 s, DESTTO/2 50 s
+[run_gates] 10/16 jobs done · running DESTTO/1 344 s, DESTTO/2 80 s
+[run_gates] 10/16 jobs done · running DESTTO/1 374 s, DESTTO/2 110 s
+[run_gates] 10/16 jobs done · running DESTTO/1 404 s, DESTTO/2 140 s
+[run_gates] 10/16 jobs done · running DESTTO/1 434 s, DESTTO/2 170 s
+[run_gates] 10/16 jobs done · running DESTTO/1 464 s, DESTTO/2 200 s
+[run_gates] 10/16 jobs done · running DESTTO/1 494 s, DESTTO/2 230 s
+[run_gates] 10/16 jobs done · running DESTTO/1 524 s, DESTTO/2 260 s
+[run_gates] 10/16 jobs done · running DESTTO/1 554 s, DESTTO/2 290 s
+[run_gates] 10/16 jobs done · running DESTTO/1 584 s, DESTTO/2 320 s
+[run_gates] 10/16 jobs done · running DESTTO/1 614 s, DESTTO/2 350 s
+[run_gates] 10/16 jobs done · running DESTTO/1 644 s, DESTTO/2 380 s
+[run_gates] 10/16 jobs done · running DESTTO/1 675 s, DESTTO/2 410 s
+[run_gates] 10/16 jobs done · running DESTTO/1 705 s, DESTTO/2 440 s
+[run_gates] 11/16 jobs done · running DESTTO/1 735 s, WS109/0 10 s
+[run_gates] 11/16 jobs done · running DESTTO/1 765 s, WS109/0 40 s
+[run_gates] 11/16 jobs done · running DESTTO/1 795 s, WS109/0 70 s
+[run_gates] 11/16 jobs done · running DESTTO/1 825 s, WS109/0 100 s
+[run_gates] 11/16 jobs done · running DESTTO/1 855 s, WS109/0 130 s
+[run_gates] 11/16 jobs done · running DESTTO/1 885 s, WS109/0 160 s
+[run_gates] 11/16 jobs done · running DESTTO/1 915 s, WS109/0 190 s
+[run_gates] 11/16 jobs done · running DESTTO/1 945 s, WS109/0 220 s
+[run_gates] 11/16 jobs done · running DESTTO/1 975 s, WS109/0 250 s
+[run_gates] 12/16 jobs done · running DESTTO/1 1005 s, WS109/1 22 s
+[run_gates] 12/16 jobs done · running DESTTO/1 1035 s, WS109/1 52 s
+[run_gates] 12/16 jobs done · running DESTTO/1 1065 s, WS109/1 82 s
+[run_gates] 12/16 jobs done · running DESTTO/1 1095 s, WS109/1 112 s
+[run_gates] 12/16 jobs done · running DESTTO/1 1125 s, WS109/1 142 s
+[run_gates] 12/16 jobs done · running DESTTO/1 1155 s, WS109/1 172 s
+=== DESTTO ===
+--- shard 0/3 (403.6 s) ---
+ltd:cub: ok (225 s) [shard 0/3]
+  air:cub: ok (53 s) [shard 0/3]
+  air:metal: ok (119 s) [shard 0/3]
+DESTTO: 0 failure(s), 403 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1183.7 s) ---
+ltd:metal: ok (747 s) [shard 1/3]
+  ltd:jodel: ok (285 s) [shard 1/3]
+  store:cub: 1 failed (152 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1183 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (460.2 s) ---
+ltd:floats: ok (263 s) [shard 2/3]
+  ltd:twinFloats: ok (197 s) [shard 2/3]
+DESTTO: 0 failure(s), 460 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+=== TOW ===
+--- shard 0/3 (272.1 s) ---
+ok   LAUNCH   the motorglider (engine off, 277 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 11.7 s, 23.2 m/s, 143 m down the runway; released at 363 m, 64 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 3.49 kN at most (weak link 6.0 kN, k 2500 N/m, c 832 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 24.8-33.4 m/s, bank 0.1 deg at most, 355 m at the end
+ok   RELEASE  the key at 100 m: off at 100.0 m (released by the pilot); the car's pull gone, the car at 24.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.4 kN) at 1.6 s, 0.9 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 363 m, the pilot from 66 s: CLIMB -> GLIDE; 40 s after the release 314 m up at 22.4 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.5 (0.0), 0.0 deg (11.7 s at 23.2 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 5.1 at its lowest (0.0 under its base), bank 0.1 deg; to the lift-off: -0.1 (0.1), 0.3 deg (13.5 s at 24.2 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 606 m, burn 449 m, downwind 182 m, base 102 m, final 66 m); landed OFF it 326 m in, 0.3 m off the centreline, -111 m left (completed)
+ok   PERF     the glider's frame 3.805 ms without the line, 5.666 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (177.2 s) ---
+ok   CIRCUIT  motorglider: released at 363 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 409 m out, glide ratio flown 14.1: burn 339 m, downwind 180 m, base 106 m, final 72 m; landed on the runway, 888 m in (374 past the aim), 1.1 m off the centreline, sink 0.54 m/s, 1100 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (315.5 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 16.6: burn 347 m, downwind 117 m, base 75 m, final 59 m; landed on the runway, 968 m in (454 past the aim), 0.1 m off the centreline, sink 0.39 m/s, 1281 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== BATTPLACE ===
+== 1. absent is master, to the bit ==
+  ok    the reference core: this core with the feature taken out
+  ok    Cub: the resolved spec's JSON is the reference's
+  ok    Cub: every node's mass and place, and the CG, to the bit - 97 nodes, 477.7982 kg, CG x 0.667106
+  ok    Cub: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    Cub: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+  ok    C172: the resolved spec's JSON is the reference's
+  ok    C172: every node's mass and place, and the CG, to the bit - 111 nodes, 995.6211 kg, CG x 0.682560
+  ok    C172: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    C172: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+== 2. each row moves the billing as designed (the same airframe) ==
+  ok    Cub: a battery and a harness are billed
+  ok    Cub: the core's rings are the frame's (7 rings) - 0.000 0.990 2.304 2.981 3.658 4.336 5.013 | frame 0.000 0.990 2.304 2.981 3.658 4.336 5.013
+  ok    Cub: every ring station to the bit
+  ok    Cub ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    Cub ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.924, 0.342]
+  ok    Cub mid fuselage, half up, left: placed, the same lattice - ring 2 (behind the seats)
+  ok    Cub mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 2 of 7
+  ok    Cub mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.035 -> 5.475 kg (+2.440, want 2.439)
+  ok    Cub mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 1.33e-15 kg at S2BL
+  ok    Cub mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6973 m (30.2 mm, want 30.2), m_b 7 kg at 2.304 m, M 480.24 kg
+  ok    Cub mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.304, 0.635, -0.225]
+  ok    Cub the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.475, 0.000]
+  ok    Cub the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.891, 0.048]
+  ok    Cub: the unplaced build carries no battAt record
+  ok    C172: a battery and a harness are billed
+  ok    C172: the core's rings are the frame's (7 rings) - 0.000 0.954 1.848 2.824 3.800 4.775 5.751 | frame 0.000 0.954 1.848 2.824 3.800 4.775 5.751
+  ok    C172: every ring station to the bit
+  ok    C172 ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    C172 ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.6826 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 995.62 kg
+  ok    C172 ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    C172 ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 1.78e-15 kg at S0TR
+  ok    C172 ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.6826 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 995.62 kg
+  ok    C172 ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 1.115, 0.453]
+  ok    C172 mid fuselage, half up, left: placed, the same lattice - ring 3 (aft fuselage)
+  ok    C172 mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 3 of 7
+  ok    C172 mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.869 -> 6.858 kg (+2.989, want 2.988)
+  ok    C172 mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 6.66e-16 kg at S0TL
+  ok    C172 mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7003 m (17.7 mm, want 17.7), m_b 7 kg at 2.824 m, M 998.61 kg
+  ok    C172 mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.824, 0.518, -0.234]
+  ok    C172 the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 2.66e-15 kg at S0TR
+  ok    C172 the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7125 m (30.0 mm, want 30.0), m_b 7 kg at 4.775 m, M 1000.67 kg
+  ok    C172 the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.269, 0.000]
+  ok    C172 the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 2.66e-15 kg at S0TR
+  ok    C172 the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7125 m (30.0 mm, want 30.0), m_b 7 kg at 4.775 m, M 1000.67 kg
+  ok    C172 the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.751, 0.076]
+  ok    C172: the unplaced build carries no battAt record
+  REPORT Cub ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub mid fuselage, half up, left: ring 2 (behind the seats, x 2.304 m) CG x 0.6671 -> 0.6973 (30.2 mm); starter feed 1.09 -> 3.40 m, starter cable 1.151 -> 3.590 kg installed; harness 3.035 -> 5.475 kg
+  REPORT Cub the last allowed station (0.85): ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT Cub the last allowed station, high, right: ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT C172 ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6826 -> 0.6826 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6826 -> 0.6826 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 mid fuselage, half up, left: ring 3 (aft fuselage, x 2.824 m) CG x 0.6826 -> 0.7003 (17.7 mm); starter feed 1.30 -> 4.13 m, starter cable 1.373 -> 4.361 kg installed; harness 3.869 -> 6.858 kg
+  REPORT C172 the last allowed station (0.85): ring 5 (aft fuselage, x 4.775 m) CG x 0.6826 -> 0.7125 (30.0 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+  REPORT C172 the last allowed station, high, right: ring 5 (aft fuselage, x 4.775 m) CG x 0.6826 -> 0.7125 (30.0 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+== 3-4. the drawn box is where it is billed, inside its ring (the headless cage, the join re-run) ==
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: billed and drawn, the record read
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: drawn on the billed ring (firewall, ring 0) - 1 case(s) in the scene
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: the drawn battBox's centre is within 2 cm of the billed one (on the firewall's forward face) - across the section 0.0 cm, fore/aft 4.2 cm (half its depth 4.0 cm, aft face -0.3 cm off the station); drawn [-0.042, 0.502, 0.136], billed [0.000, 0.502, 0.136]
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: the box stays inside its ring's section - y 0.418..0.586 in 0.000..1.115, z 0.047..0.225 in +-0.453
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: billed and drawn, the record read
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: drawn on the billed ring (ring, ring 3) - 1 case(s) in the scene
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.824, 0.339, -0.156], billed [2.824, 0.339, -0.156]
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the box stays inside its ring's section - y 0.255..0.423 in 0.071..0.965, z -0.245..-0.067 in +-0.390
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: billed and drawn, the record read
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: drawn on the billed ring (ring, ring 2) - 1 case(s) in the scene
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+=== DMGDRIVE ===
+1. THE BANDS AND THE TIERS (the laws, 33_drive.js)
+  ok    the engine 8.0 % over its maximum for 30 s reaches 'logged' (want 'logged'; dose 0.00) - SB 369: up to 10 % - no action, a logbook entry [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 2 s reaches 'inspect' (want 'inspect'; dose 0.00) - SB 369: 10-20 % - the prop off, the flange's run-out, the valve train [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 0.5 s reaches 'none' (want 'none'; dose 0.00) - the 1 s filter (a frame's tick is not an overspeed: nothing logged, the peak kept) [GAME - no source]
+  ok    the engine 25.0 % over its maximum for 1.5 s reaches 'overhaul' (want 'overhaul'; dose 0.00) - SB 369: past 20 % - the engine overhauled [as recalled - A0 to open]
+  ok    the engine 35.0 % over its maximum for 2 s reaches 'overhaul' (want 'overhaul'; dose 0.20) - the failure dose 0.20 < 0.25 [GAME - no source]
+  ok    the engine 35.0 % over its maximum for 3 s reaches 'failed' (want 'failed'; dose 0.30) - the failure dose 0.30 >= 0.25: a thrown rod / valve [GAME - no source]
+  ok    the engine 50.0 % over its maximum for 1.05 s reaches 'failed' (want 'failed'; dose 0.26) - 50 % over for 1 s [GAME - no source]
+  (Lycoming Service Bulletin No. 369 family (engine inspection after overspeed; current letter not recalled))
+  ok    23.361(c): 4 cylinders -> limit torque = mean x 2 [as recalled - A0 to open]
+  ok    23.361(c): 3 cylinders -> limit torque = mean x 3 [as recalled - A0 to open]
+  ok    23.361(c): 2 cylinders -> limit torque = mean x 4 [as recalled - A0 to open]
+  ok    23.361(c): 6 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): 9 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): a turboprop -> limit torque = mean x 1.25 [as recalled - A0 to open]
+  ok    a strike 2 % into the disc (soft, tip 200 m/s, the blade's 120): brush - tips dressed on the ground (no separation on a soft brush) [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 80 m/s, the blade's 120): bent - a bite of 10 % into the ground at idle: bent [GAME - no source]
+  ok    a strike 30 % into the disc (soft, tip 80 m/s, the blade's 120): stoppage - 30 %: the prop stopped (SB 533's sudden stoppage) [GAME - no source]
+  ok    a strike 10 % into the disc (rigid, tip 80 m/s, the blade's 120): stoppage - a trunk 10 % into the disc stops it [GAME - no source]
+  ok    a strike 20 % into the disc (water, tip 80 m/s, the blade's 120): bent - the water gives: bent at 20 % [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 211 m/s, the blade's 120): separation - a wood tip grazing a trunk at full power breaks off [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 150 m/s, the blade's 200): brush - an alloy tip at 150 m/s only dents [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 211 m/s, the blade's 120): separation - wood into the ground at full power: a blade breaks [GAME - no source]
+  ok    a strike 5 % into the disc (water, tip 150 m/s, the blade's 120): bent - carbon into the water at 150 m/s bends (the water gives: 1.6 x the tip speed) [GAME - no source]
+  ok    a strike 100 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): separation - a wood prop at idle into a trunk: its blades break (the engine stops; the hub stays on its flange) [as recalled - A0 to open]
+  ok    a strike 100 % into the disc (rigid, tip 13 m/s, the blade's 120, eR 0.5): stoppage - a wood prop barely turning (eR 0.5) into a trunk stops whole [as recalled - A0 to open]
+  ok    a strike 3 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): brush - a wood tip grazing a trunk at idle: a brush still (the energy grades past the brush only) [as recalled - A0 to open]
+  ok    a strike 6 % into the disc (hard, tip 80 m/s, the blade's 200): stoppage - an alloy prop 6 % into the paving at idle: stopped (soft ground: bent) [GAME - no source]
+  ok    a strike 3 % into the disc (hard, tip 236 m/s, the blade's 200): brush - a tip grazing the paving: a brush [GAME - no source]
+  ok    a strike 6 % into the disc (hard, tip 236 m/s, the blade's 200): separation - the 172 at full power 6 % into the runway: a blade lost - and it stops (the stop at 4 % on hard ground) [GAME - no source]
+(641 s, 6 builds; damage on, on the certificate)
+Cub:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.17 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.71 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.76 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.72 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.17 m/s, throttle 0.68): 2085 rpm against 2300 (-9.4 %), tip Mach 0.65 -> 'none' - no exceedance
+  ok    VNE idle (52.17 m/s, throttle 0.00): 1298 rpm against 2300 (-43.6 %), tip Mach 0.42 -> 'none' - no exceedance
+  ok    VNE off (52.17 m/s, throttle 0.00): 1133 rpm against 2300 (-50.8 %), tip Mach 0.38 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.08 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.18 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 128 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 212 m/s): a blade breaks off and the prop turns on short of it - 30.73 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 2.28 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 64 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.14 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.14 of its yield, MNTTR-S0TR) and lets go at 7.37 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTBL-S0BL) and lets go at 23.27 x it (MNTBL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTBR-S0BR) and lets go at 23.27 x it (MNTBR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 11.83 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 11.83 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0TL) and lets go at 7.98 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0TR) and lets go at 7.98 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.38, pitch 2.10 rad/s (2.10 x 23.371's) - the mount at 0.14 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2194 rpm, the disc's least clearance 0.24 m
+  ok    a 4.07 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.24 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.16 R), the engine stopped, a teardown owed)
+Jodel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (60.79 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.69 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (74.30 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.70 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (60.79 m/s, throttle 0.69): 2049 rpm against 2300 (-10.9 %), tip Mach 0.62 -> 'none' - no exceedance
+  ok    VNE idle (60.79 m/s, throttle 0.00): 1227 rpm against 2300 (-46.7 %), tip Mach 0.40 -> 'none' - no exceedance
+  ok    VNE off (60.79 m/s, throttle 0.00): 1051 rpm against 2300 (-54.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.03 s in, the strike 0.10 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.16 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.19 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 107 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 122 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 203 m/s): a blade breaks off and the prop turns on short of it - 26.46 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 3.43 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 62 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 0.94 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.12 of its yield, MNTTR-S0TR) and lets go at 8.58 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0TL) and lets go at 24.03 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0TR) and lets go at 24.03 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.52 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.52 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0TL) and lets go at 9.29 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0TR) and lets go at 9.29 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.20, pitch 2.61 rad/s (2.61 x 23.371's) - the mount at 0.13 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2175 rpm, the disc's least clearance 0.19 m
+  ok    a 3.92 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.19 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.17 R), the engine stopped, a teardown owed)
+metal Cessna:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (84.33 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.78 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (103.07 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.80 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (84.33 m/s, throttle 0.70): 2265 rpm against 2450 (-7.6 %), tip Mach 0.73 -> 'none' - no exceedance
+  ok    VNE idle (84.33 m/s, throttle 0.00): 1421 rpm against 2450 (-42.0 %), tip Mach 0.50 -> 'none' - no exceedance
+  ok    VNE off (84.33 m/s, throttle 0.00): 1249 rpm against 2450 (-49.0 %), tip Mach 0.45 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.07 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.17 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.02 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.26 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'stoppage' (tip 136 m/s), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2254 rpm, tip 225 m/s): a blade breaks off and the prop turns on short of it - 60.47 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 8.92 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (686 rpm, tip 68 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 922.71 N m (mean 461.35 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.97 kg m2 at 256.56 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.09 of its yield, MNTTR-S0BR) and lets go at 11.56 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.02 of its yield, MNTTL-S0BL) and lets go at 45.38 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.02 of its yield, MNTTR-S0BR) and lets go at 45.38 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TL) and lets go at 12.56 x it (MNTTR-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TR) and lets go at 12.56 x it (MNTTL-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.27 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.27 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.05, pitch 3.27 rad/s (3.27 x 23.371's) - the mount at 0.15 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2331 rpm, the disc's least clearance 0.22 m
+  ok    a 4.62 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.22 m
+Cessna floats:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (79.14 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.87 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (96.73 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.88 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (79.14 m/s, throttle 0.69): 2328 rpm against 2575 (-9.6 %), tip Mach 0.79 -> 'none' - no exceedance
+  ok    VNE idle (79.14 m/s, throttle 0.00): 1428 rpm against 2575 (-44.6 %), tip Mach 0.52 -> 'none' - no exceedance
+  ok    VNE off (79.14 m/s, throttle 0.00): 1240 rpm against 2575 (-51.9 %), tip Mach 0.47 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc clears the water by 0.36 m - no strike, the engine running
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the Cessna on floats, a trunk grazing the tips at full power (2369 rpm): a blade breaks off, 87.83 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398; opened 2026-10-25 by HYDRO-TRIM G3448]
+  ok    the same graze at idle (721 rpm, tip 78 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 863.15 N m (mean 648.98 x 1 through the reduction x 1.33, 6 cylinders); the prop's I 2.80 kg m2 at 269.65 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, MNTTR-S0BR) and lets go at 6.74 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0BL) and lets go at 24.73 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0BR) and lets go at 24.73 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0BL) and lets go at 7.96 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0BR) and lets go at 7.96 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0TL) and lets go at 9.31 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0TR) and lets go at 9.31 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.42, pitch 1.59 rad/s (1.59 x 23.371's) - the mount at 0.10 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2449 rpm, the disc's least clearance 0.50 m
+  ok    a 4.74 g pull at full power: no strike, no exceedance
+twin floatplane:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.25 m/s, throttle 1.00): 6495 rpm against 6800 (-4.5 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.86 m/s, throttle 1.00): 6500 rpm against 6800 (-4.4 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.25 m/s, throttle 0.55): 5307 rpm against 6800 (-22.0 %), tip Mach 0.63 -> 'none' - no exceedance
+  ok    VNE idle (52.25 m/s, throttle 0.00): 3299 rpm against 6800 (-51.5 %), tip Mach 0.41 -> 'none' - no exceedance
+  ok    VNE off (52.25 m/s, throttle 0.00): 2769 rpm against 6800 (-59.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'bent', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the twin on floats, a trunk grazing the tips at full power (2282 rpm): a blade breaks off, 23.84 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398, opened 2026-10-08]
+  ok    the same graze at idle (695 rpm, tip 69 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (9860 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 739.03 N m (mean 70.52 x 2.62 through the reduction x 4, 2 cylinders); the prop's I 0.76 kg m2 at 259.80 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.25 of its yield, CGE-WF) and lets go at 3.96 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.86, pitch 3.10 rad/s (3.10 x 23.371's) - the mount at 0.40 of its certified yield (MNTR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 6164 rpm, the disc's least clearance 0.40 m
+  ok    a 5.00 g pull at full power: no strike, no exceedance
+Super Petrel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (64.76 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.63 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (79.15 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.65 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (64.76 m/s, throttle 0.68): 5071 rpm against 5800 (-12.6 %), tip Mach 0.56 -> 'none' - no exceedance
+  ok    VNE idle (64.76 m/s, throttle 0.00): 2949 rpm against 5800 (-49.2 %), tip Mach 0.36 -> 'none' - no exceedance
+  ok    VNE off (64.76 m/s, throttle 0.00): 2476 rpm against 5800 (-57.3 %), tip Mach 0.32 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'stoppage', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  ok    a trunk grazing the tips (3 cm) at full power (2196 rpm, tip 184 m/s): a blade breaks off and the prop turns on short of it - 11.87 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 1.34 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (668 rpm, tip 56 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (8410 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 588.12 N m (mean 121.01 x 2.43 through the reduction x 2, 4 cylinders); the prop's I 0.51 kg m2 at 249.95 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, ENGL-WF) and lets go at 6.72 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.03 of its yield, CGE-WF) and lets go at 30.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.03 of its yield, CGE-WF) and lets go at 30.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.07 of its yield, ENGL-S3TL) and lets go at 15.04 x it (ENGL-S3TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.07 of its yield, ENGR-S3TR) and lets go at 15.04 x it (ENGR-S3TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.15 of its yield, ENGL-WF) and lets go at 6.46 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.15 of its yield, ENGR-WF) and lets go at 6.46 x it (ENGR-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.18, pitch 2.77 rad/s (2.77 x 23.371's) - the mount at 0.20 of its certified yield (ENGR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 5477 rpm, the disc's least clearance 0.17 m
+  ok    a 3.66 g pull at full power: no strike, no exceedance
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (40 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (1 design:cub (build 2026-12-23), 2 design:jodel (build 2026-12-23), 8 list:8 (build 2026-12-23), 9 cand:stearman_2026-10.json (build 2026-12-23), 10 cand:tigermoth_2026-10.json (build 2026-12-23), 12 cand:dc3_2026-10.json (build 2026-12-23), 25 list:25 (build 2026-12-23), 41 list:41 (build 2026-12-23), 47 list:47 (build 2026-12-23), 50 list:50 (build 2026-12-23), 53 list:53 (build 2026-12-23), 54 list:54 (build 2026-12-23), 61 list:61 (build 2026-12-23), 85 list:85 (build 2026-12-23), 97 cand:ls4_2026-11.json (build 2026-12-23), 6 cand:Twin_busher_floats_4b.json (build 2026-12-23), 13 cand:stol_cub_showcase.json (build 2026-12-23), 17 cand:ugly_bi.json (build 2026-12-23), 18 cand:mosquito.json (build 2026-12-23), 21 cand:build_v8_pusher_2026-09-11.json (build 2026-12-23), 22 cand:flydiy-build (4).json (build 2026-12-23), 23 cand:B-ITES.json (build 2026-12-23), 27 design:twinf (build 2026-12-23), 26 list:26 (build 2026-12-23), 57 cand:pc6_drafting_2026-11-11.json (build 2026-12-23), 58 cand:pc6_floats_2026-11-13.json (build 2026-12-23), 102 list:102 (build 2026-12-23), 103 list:103 (build 2026-12-23), 104 list:104 (build 2026-12-23), 105 list:105 (build 2026-12-23), 106 list:106 (build 2026-12-23), 107 list:107 (build 2026-12-23), 108 list:108 (build 2026-12-23), 109 list:109 (build 2026-12-23), 110 list:110 (build 2026-12-23), 111 list:111 (build 2026-12-23))
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu is the normal one minus Story (Lab, Sandbox, Settings; USER 23 Dec)  (["lab","sandbox","settings"])
+  ok   BETA: below the minimum the beta warns and greys Sandbox as the normal menu does (the Lab first; USER 23 Dec, WS-574)  (warn true, greyed ["sandbox"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111,123,124,125,126] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111,123,124,125,126])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111,list:123,list:124,list:125,list:126)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: neither the plane list nor the Fleet holds a boat-lab row (plane_lists.json has the nine)  (file [114,115,116,117,118,119,120,121,122], list [], Fleet 0)
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (40 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5323,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["lab","sandbox","story","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip","boatlab"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab's nine as their own
+  ok   the boat lab is rows 114-122, all nine and no other row  ([114,115,116,117,118,119,120,121,122])
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  ok   BETA: the ?beta=0 garage booted and the probe ran
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip","boatlab"], candidates 19)
+GATE BETA: FAIL
+(exit code 1)
+[run_gates] 13/16 jobs done · running WS109/1 202 s, WS109/2 1 s
+[run_gates] 13/16 jobs done · running WS109/1 232 s, WS109/2 31 s
+[run_gates] 13/16 jobs done · running WS109/1 262 s, WS109/2 61 s
+[run_gates] 13/16 jobs done · running WS109/1 292 s, WS109/2 91 s
+[run_gates] 13/16 jobs done · running WS109/1 322 s, WS109/2 121 s
+[run_gates] 13/16 jobs done · running WS109/1 352 s, WS109/2 151 s
+[run_gates] 13/16 jobs done · running WS109/1 382 s, WS109/2 181 s
+[run_gates] 13/16 jobs done · running WS109/1 412 s, WS109/2 211 s
+[run_gates] 13/16 jobs done · running WS109/1 442 s, WS109/2 241 s
+[run_gates] 13/16 jobs done · running WS109/1 472 s, WS109/2 272 s
+[run_gates] 13/16 jobs done · running WS109/1 503 s, WS109/2 302 s
+[run_gates] 13/16 jobs done · running WS109/1 533 s, WS109/2 332 s
+[run_gates] 13/16 jobs done · running WS109/1 563 s, WS109/2 362 s
+[run_gates] 13/16 jobs done · running WS109/1 593 s, WS109/2 392 s
+[run_gates] 13/16 jobs done · running WS109/1 623 s, WS109/2 422 s
+[run_gates] 14/16 jobs done · running WS109/2 452 s, WS109/3 17 s
+[run_gates] 14/16 jobs done · running WS109/2 482 s, WS109/3 47 s
+[run_gates] 15/16 jobs done · running WS109/3 77 s
+[run_gates] 15/16 jobs done · running WS109/3 107 s
+[run_gates] 15/16 jobs done · running WS109/3 137 s
+[run_gates] 15/16 jobs done · running WS109/3 167 s
+[run_gates] 15/16 jobs done · running WS109/3 197 s
+[run_gates] 15/16 jobs done · running WS109/3 227 s
+[run_gates] 15/16 jobs done · running WS109/3 257 s
+[run_gates] 15/16 jobs done · running WS109/3 287 s
+=== WS109 ===
+--- shard 0/4 (257.9 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (107 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (44 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (107 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (11.5s rejected-takeoff: nose-over: 13 deg nose-down on the wheels at V=18.3 — the thrust line is pushing the nose into the ground (a high pu) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (43.8 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (635.5 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (138 s)
+  .. jodel:w4:expert: completed, 0 GA (251 s)
+  .. jodel:w4:student: completed, 0 GA (246 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.8 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":94}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (484.3 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (136 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (178 s)
+  .. jodel:tw_ski:student: completed, 0 GA (170 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":48}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (287.7 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (64 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (224 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  inline the hand: 4.344 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 4.018 m/s, 12.6 m on, 0.41 m off its route
+  simw the hand: 4.344 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 4.018 m/s, 12.6 m on, 0.41 m off its route
+  inline hands off in the air: step 2800 (0 after 2800), LIFTOFF, 2.4 m up, 20.691 m/s -> 17.42 m, 18.379 m/s, then CLIMB
+  simw hands off in the air: step 2800 (0 after 2800), LIFTOFF, 2.4 m up, 20.691 m/s -> 17.42 m, 18.379 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 8662 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-120.08,623.42],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-120.08,623.42],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-120.08,623.42],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-120.08,623.42],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  wall: inline 482 s, simw 446 s; rss 6171 / 8497 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 2252 / 300 / 601 steps; simw 1800 / 2252 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 1126 steps, 1125 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@3152 manualAirOff@3452->CLIMB scenery@3752 sceneryLeft@3752 restart@4052 restarted@4056 shed@4352 rolledOut@4352 diverge@4952 diverged@4953(sim-diverged)
+  inline the hand: 4.12 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.051 m/s, 11.5 m on, 0.14 m off its route
+  simw the hand: 4.12 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.051 m/s, 11.5 m on, 0.14 m off its route
+  inline hands off in the air: step 3152 (352 after 2800), LIFTOFF, 2.09 m up, 29.846 m/s -> 14.96 m, 29.131 m/s, then CLIMB
+  simw hands off in the air: step 3152 (352 after 2800), LIFTOFF, 2.09 m up, 29.846 m/s -> 14.96 m, 29.131 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4953, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3000 seen 2999, wvBad 0, strays 0, the world made in the shed in 8264 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  wall: inline 586 s, simw 491 s; rss 6305 / 8447 MB
+  ok   cessna: 2926 steps and 2923 frames bit-identical across every edge
+GATE SIMWORKER-EDGES: PASS
+=== TREEWALK ===
+ok   1 the same trees round HOME, as shipped and the old way  [24 parts, 184868 trees, 0 differ ]
+ok   2 the same trees after edits (code 6 conifer_steep -> conifer_scrub, a no-trees square, a polygon of conifer_scrub)  [18 parts, 135396 trees, 0 differ ]
+ok   3a a stale point answer (planted) changes the trees  [18 of 18 parts differ]
+ok   3b the edge field reading the wrong tile (planted) changes the trees  [18 of 18 parts differ]
+GATE TREEWALK: PASS
+
+──────── summary ────────
+MONOWHEEL PASS   236.9 s
+DESTTO    FAIL  1183.7 s  [3 shards]
+TOW       FAIL   315.5 s  [3 shards]
+BATTPLACE PASS    22.8 s
+DMGDRIVE  PASS   641.3 s
+BETA      FAIL   295.6 s
+WS109     PASS   635.5 s  [4 shards]
+SIMWORKER-EDGES PASS  2005.0 s
+TREEWALK  PASS   395.4 s
+total           5731.7 s
+wall            5795.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-24T01:31:11Z
