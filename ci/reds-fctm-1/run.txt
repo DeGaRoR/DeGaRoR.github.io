@@ -1,0 +1,73 @@
+== 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js,
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (15)
+-- the 11 rows + stand terrainH at 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:firstFrame/draws.total                   4098       4180 RED
+cub     boot/garage:firstFrame/three.frustumTests            4557       4654 RED
+cub     boot/garage:landing/draws.total                     12304      13189 RED
+cub     boot/garage:landing/gl.calls                        61478      63427 RED
+cub     boot/garage:landing/three.frustumTests              13681      14602 RED
+cub     boot/garage:restore/three.updateMatrixWorld           684        703 ALLOW
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:firstFrame/draws.total                   4726       4840 RED
+cessna  boot/garage:firstFrame/three.frustumTests            5363       5489 RED
+cessna  boot/garage:landing/draws.total                     14178      15169 RED
+cessna  boot/garage:landing/gl.calls                        69641      71196 RED
+cessna  boot/garage:landing/three.frustumTests              16089      17107 RED
+cessna  boot/garage:restore/three.updateMatrixWorld           944        962 RED
+== c2f715414c52bab08d629a8687d4da00cd8cc03b FRAMECOST PROBE C (not to land): probe A + R5's stabiliser split undone
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (10)
+-- the 11 rows + stand terrainH at c2f715414c52bab08d629a8687d4da00cd8cc03b (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:landing/draws.total                     12304      12904 RED
+cub     boot/garage:landing/gl.calls                        61478      62857 RED
+cub     boot/garage:landing/three.frustumTests              13681      14308 RED
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:landing/draws.total                     14178      14827 RED
+cessna  boot/garage:landing/gl.calls                        69641      70512 RED
+cessna  boot/garage:landing/three.frustumTests              16089      16729 RED
+-- new at c2f715414c52bab08d629a8687d4da00cd8cc03b:
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14827
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70512
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 12904
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62857
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+-- gone at c2f715414c52bab08d629a8687d4da00cd8cc03b:
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+== 85de2e05cb3f960afd2de3359127f410e239d00c TAILMERGE (PERF-LEAD 24 Dec, GATE FRAMECOST's R5 draws): the tail's section mesh
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (10)
+-- the 11 rows + stand terrainH at 85de2e05cb3f960afd2de3359127f410e239d00c (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:landing/draws.total                     12304      12904 RED
+cub     boot/garage:landing/gl.calls                        61478      62857 RED
+cub     boot/garage:landing/three.frustumTests              13681      14308 RED
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:landing/draws.total                     14178      14827 RED
+cessna  boot/garage:landing/gl.calls                        69641      70512 RED
+cessna  boot/garage:landing/three.frustumTests              16089      16729 RED
+-- new at 85de2e05cb3f960afd2de3359127f410e239d00c:
+-- gone at 85de2e05cb3f960afd2de3359127f410e239d00c:
+END 0

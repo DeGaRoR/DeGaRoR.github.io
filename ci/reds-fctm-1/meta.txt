@@ -1,0 +1,7 @@
+HEAD a3f61791f10673bb2238481016e16bbf4de4225b (want a3f61791f10673bb2238481016e16bbf4de4225b)
+start 2026-12-24T01:33:28Z
+nproc 4; node v22.23.5; alone on this machine (WORKER-5 held it until the probes and gates beside it were done: FRAMECOST measures frame cost); each step built by run.sh, never committed
+cmd: git fetch origin claude/garage-fc-probe-c claude/perf-tailmerge-1 && cp ci/reds-fc92/run.sh /tmp/fcg.sh && STEPS="9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 c2f715414c52bab08d629a8687d4da00cd8cc03b 85de2e05cb3f960afd2de3359127f410e239d00c" OUT=ci/reds-fctm-1 bash /tmp/fcg.sh
+cmd exit 0
+end 2026-12-24T01:48:22Z
+[Thu Dec 24 00:12:46 2026] Memory cgroup out of memory: Killed process 23098 (node) total-vm:59292404kB, anon-rss:5997804kB, file-rss:34064kB, shmem-rss:0kB, UID:0 pgtables:58552kB oom_score_adj:0

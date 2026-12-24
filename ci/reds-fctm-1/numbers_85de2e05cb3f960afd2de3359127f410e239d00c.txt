@@ -1,0 +1,9 @@
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:landing/draws.total                     12304      12904 RED
+cub     boot/garage:landing/gl.calls                        61478      62857 RED
+cub     boot/garage:landing/three.frustumTests              13681      14308 RED
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:landing/draws.total                     14178      14827 RED
+cessna  boot/garage:landing/gl.calls                        69641      70512 RED
+cessna  boot/garage:landing/three.frustumTests              16089      16729 RED
