@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 6 of 10 in; card 47/6/0 so far; card reds on master: 0 of 6; NEW rows so far 0 (none)
+RUNNING brutus1-g1: card lines 7 of 10 in; card 54/7/0 so far; card reds on master: 1 of 7; NEW rows so far 2 (BENCHTORN)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -56,15 +56,15 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   STORAGE              card: GATE STORAGE: PASS [card_L06.log]  ||  master: -
   MISSIONLIVE          card: GATE MISSIONLIVE: PASS [card_L06.log]  ||  master: -
   HANGAR               card: GATE HANGAR: PASS [card_L06.log]  ||  master: -
-  RPM                  card: not run yet  ||  master: -
-  SETTLE               card: not run yet  ||  master: -
-  DMGCERT              card: not run yet  ||  master: -
-  BENCHTORN            card: not run yet  ||  master: -
-  SOFTGROUND           card: not run yet  ||  master: -
-  HYDROTRIM            card: not run yet  ||  master: -
-  PROPCLEAR            card: not run yet  ||  master: -
-  BEAMSIMD             card: not run yet  ||  master: -
-  STABILATOR           card: not run yet  ||  master: -
+  RPM                  card: GATE RPM: PASS [card_L07.log]  ||  master: -
+  SETTLE               card: GATE SETTLE: PASS [card_L07.log]  ||  master: -
+  DMGCERT              card: GATE DMGCERT: PASS [card_L07.log]  ||  master: -
+  BENCHTORN            card: GATE BENCHTORN: FAIL (2) [card_L07.log]  ||  master: no such gate
+  SOFTGROUND           card: GATE SOFTGROUND: PASS [card_L07.log]  ||  master: -
+  HYDROTRIM            card: GATE HYDROTRIM: PASS [card_L07.log]  ||  master: -
+  PROPCLEAR            card: GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest / PASS [card_L07.log]  ||  master: -
+  BEAMSIMD             card: GATE BEAMSIMD: PASS [card_L07.log]  ||  master: -
+  STABILATOR           card: GATE STABILATOR: PASS [card_L07.log]  ||  master: -
   TRAILER              card: not run yet  ||  master: -
   POD                  card: not run yet  ||  master: -
   KTX2                 card: not run yet  ||  master: -
@@ -107,6 +107,9 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
       (master not run yet) FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
   SHADOWSKY: card GATE SHADOWSKY: FAIL (1) | master not run yet
       (master not run yet) FAIL 4 app: FLYDIY_HELD is the Pause button's
+  BENCHTORN: card GATE BENCHTORN: FAIL (2) | master no such gate on master 9bc7a13a5 (not run there)
+      NEW (no such gate on master) FAIL tools/fixtures/test_copies/superpetrel_V4_1.json TORN #280 (wing) called torn at 5.4 g where every member is inside its own limit (it carries 42.6 kN of 42.8 kN)
+      NEW (no such gate on master) FAIL builds/candidates/stearman_2026-10.json TORN #477 (wire, fitting) called torn at 4 g where every member is inside its own limit (it carries 21.9 kN of 22.0 kN)
 
 == LOGS
   card_L01.log
@@ -115,3 +118,4 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   card_L04.log
   card_L05.log
   card_L06.log
+  card_L07.log
