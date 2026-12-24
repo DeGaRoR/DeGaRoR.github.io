@@ -115,7 +115,7 @@ function meshAt(M, x, z) {
     const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
     const RS = PAV.resolve(pp, rec, L), poly = pp.poly.map(q => O.frame.toWorld(q[0], q[1]));
     indexMesh('pave:' + pp.id, 'apron:' + RS.cls, 2 + (pp.z || 0) * 0.01, PAV.polyGeometry(THREE, { poly, cls: RS.cls, seed: 1, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), heightAt: hB, lift: 0.08, res: 2,
-      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly'), liftAt: PAV.liftOver ? PAV.liftOver(O.pavedAt, pp.id) : null, refine: RS.cls !== 'grass' && nearRunway(pp.poly), local: stripBoxes(pp.poly, RS.cls) }));
+      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly'), liftAt: PAV.liftOver ? PAV.liftOver(O.pavedAt, pp.id) : null, refine: RS.cls !== 'grass' && nearRunway(pp.poly), local: stripBoxes(pp.poly, RS.cls), liftCut: !!pp.park }));   // LIFT-CUT: a plane park only, as render_premises' polySpec
   }
   for (const a of W.aerodromes) {
     if (!a.len || !a.wid || a.kind === 'water') continue;
