@@ -1,0 +1,77 @@
+[run_gates] 0/12 jobs done · running HOTHIGH 30 s, SOAR 30 s
+[run_gates] 0/12 jobs done · running HOTHIGH 60 s, SOAR 60 s
+[run_gates] 0/12 jobs done · running HOTHIGH 90 s, SOAR 90 s
+[run_gates] 1/12 jobs done · running SOAR 120 s, GPSFACE 29 s
+[run_gates] 1/12 jobs done · running SOAR 150 s, GPSFACE 59 s
+[run_gates] 1/12 jobs done · running SOAR 180 s, GPSFACE 89 s
+[run_gates] 1/12 jobs done · running SOAR 210 s, GPSFACE 119 s
+[run_gates] 1/12 jobs done · running SOAR 240 s, GPSFACE 150 s
+[run_gates] 1/12 jobs done · running SOAR 270 s, GPSFACE 180 s
+[run_gates] 1/12 jobs done · running SOAR 300 s, GPSFACE 210 s
+[run_gates] 1/12 jobs done · running SOAR 330 s, GPSFACE 240 s
+[run_gates] 1/12 jobs done · running SOAR 360 s, GPSFACE 270 s
+[run_gates] 1/12 jobs done · running SOAR 390 s, GPSFACE 300 s
+=== HEADING ===
+HEADING: 0 failure(s), 15 s
+GATE HEADING: PASS
+=== PANEL ===
+GATE PANEL: PASS
+[run_gates] 4/12 jobs done · running SOAR 420 s, DASH 0 s
+[run_gates] 4/12 jobs done · running SOAR 450 s, DASH 30 s
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== ELEC ===
+GATE ELEC: PASS
+=== GPSFACE ===
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+[run_gates] 7/12 jobs done · running WORLD 12 s, HYDRO 1 s
+=== WORLD ===
+perf: 1e6 terrainH calls in 891 ms (0.89 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 375 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+=== BIOME ===
+surface perf: 3.0 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 0 failed
+GATE BIOME: PASS
+=== SETTLE ===
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 335 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+=== HOTHIGH ===
+GATE HH-GEN: PASS
+flown and computed at 35 C / 1008.00 hPa; 0 checks failed, 0 circuit(s) failed
+GATE HOTHIGH: PASS
+=== SOAR ===
+  ok   and it GAINS 66 m in 200 s (899 -> 965) where the same circle without the columns loses 476
+  ok   the netto vario reads the AIR to -0.58 m/s of the field itself on the mean of 169 samples (the instantaneous spread 2.03: a turn's load factor is not on a wings-level polar)
+GATE SOAR: PASS
+
+──────── summary ────────
+HEADING   PASS    15.5 s
+PANEL     PASS     0.9 s
+DASH      PASS    58.7 s
+ELEC      PASS     1.9 s
+GPSFACE   PASS   313.2 s
+WORLD     PASS    17.5 s
+HYDRO     PASS     4.4 s
+BIOME     PASS     5.3 s
+SETTLE    PASS     4.6 s
+AERO      PASS     4.6 s
+HOTHIGH   PASS    90.7 s
+SOAR      PASS   466.9 s
+total            984.2 s
+wall             493.2 s  (jobs 2)
+
+BATTERY: PASS

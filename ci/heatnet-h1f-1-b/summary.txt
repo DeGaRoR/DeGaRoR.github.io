@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 148 PASS / 8 FAIL / 0 NO VERDICT / 25 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 160 PASS / 8 FAIL / 0 NO VERDICT / 13 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -159,18 +159,18 @@ per gate:
   B41 TANKBAYS: PASS
   B41 RPM: PASS
   B41 ENGTORQUE: PASS
-  B42 HEADING: PENDING
-  B42 PANEL: PENDING
-  B42 DASH: PENDING
-  B42 ELEC: PENDING
-  B42 GPSFACE: PENDING
-  B42 WORLD: PENDING
-  B42 HYDRO: PENDING
-  B42 BIOME: PENDING
-  B42 SETTLE: PENDING
-  B42 AERO: PENDING
-  B42 HOTHIGH: PENDING
-  B42 SOAR: PENDING
+  B42 HEADING: PASS
+  B42 PANEL: PASS
+  B42 DASH: PASS
+  B42 ELEC: PASS
+  B42 GPSFACE: PASS
+  B42 WORLD: PASS
+  B42 HYDRO: PASS
+  B42 BIOME: PASS
+  B42 SETTLE: PASS
+  B42 AERO: PASS
+  B42 HOTHIGH: PASS
+  B42 SOAR: PASS
   B43 FLEX: PENDING
   B43 LOAD: PENDING
   B43 WINGFLEX: PENDING
@@ -260,4 +260,6 @@ B40 START 2026-12-24T07:16:56Z STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES
 B40 END 2026-12-24T07:19:48Z rc=0
 B41 START 2026-12-24T07:19:51Z SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE
 B41 END 2026-12-24T07:26:38Z rc=0
+B42 START 2026-12-24T07:26:41Z HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,BIOME,SETTLE,AERO,HOTHIGH,SOAR
+B42 END 2026-12-24T07:34:54Z rc=0
 
