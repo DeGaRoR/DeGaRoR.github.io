@@ -1004,7 +1004,10 @@ function makePilot(sim, def, world, opts) {
   // water lane: surface 4 / water, stripAllows' own test); on the surface, the one under the aeroplane (the world's
   // water over its terrain). Every other build - a fixed gear, a land retract - is untouched (AMPHG false)
   const AMPHG = GEAR && !!(def.parts && def.parts.amph);
-  const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);   // SKIS-PC6: a hydraulic wheel-ski
+  const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);
+  // SKI-HOLD 5: deep snow under (x, z) - a GROUND_SOFT row that bulldozes (powder, wet): HOLD takes no backtrack there
+  const deepAt = (x, z) => { if (typeof GROUND_SOFT === 'undefined' || !world || typeof world.surface !== 'function') return false;
+    const r = GROUND_SOFT[world.surface(x, z)]; return !!(r && r.bull); };   // SKIS-PC6: a hydraulic wheel-ski
   // WS-247 REOPENED (the user 15 Dec: "the skis were also never retracting or extending"): the selector last WRITTEN by this
   // pilot - it writes ctl.ski only when its own choice changes (or nobody has chosen: a reset left null), so the player's
   // press under the autopilot (app.js skiKeyUnderAP, the key and the cockpit's selector) holds until the pilot's next decision
@@ -2510,7 +2513,7 @@ function makePilot(sim, def, world, opts) {
     if (ap.trackHold) {
       const L = ap.phase === 'ROLL' || ap.phase === 'ROLLOUT' || ap.phase === 'ABORT' ? (A.lookRoll ?? 25)
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
-              : (ap.phase === 'LINEUP' && (trike || (SKISEL && ap.stopAfterLineup)) && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
+              : (ap.phase === 'LINEUP' && (trike || (SKISEL && ap.stopAfterLineup && deepAt(cg[0], cg[2]))) && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
               : lookC;
       const fx = ap.dirX * L, fz = -sCr;
@@ -4500,7 +4503,13 @@ function makePilot(sim, def, world, opts) {
         // could not roll, lined up again - already aligned, done at once - and replanned; then 11.2 m off. It walks on
         // (2.4 m/s, 1.2 on an altiport, the short strip's look) and stops lined up as HOLD wants it - the tricycle's own test
         // (SKI-HOLD 4: stopped within half the width - 1.5 m, brutus's powder roll ran 2.8 m off and struck: 18 yields)
-        const skiMerge = !trikeMerge && SKISEL && ap.stopAfterLineup;
+        // SKI-HOLD 5 (skihold-3's B4: brutus's packed take-off never lifted off in 150 s): the walk only where the HOLD
+        // will roll from where it stops - deep snow, where it takes no backtrack (A0-SKIS). Elsewhere (packed, an
+        // altiport's top) the backtrack follows and its pivot at the end lines it up; walked there, the PC-6 crept 48 m
+        // down Ardent's slope at 1.2 m/s for 40 s and was committed at 148 s. There it lines up within half the width
+        // - 1.5 m, at the usual pace (SKI-HOLD 3)
+        const skiMerge = !trikeMerge && SKISEL && ap.stopAfterLineup && deepAt(cg[0], cg[2]);
+        const skiEdge = !trikeMerge && !skiMerge && SKISEL && ap.stopAfterLineup;
         // ALTI-LINEUP (SKYLINE-RESORT via A0, 16 Nov: "lines up 30-47 m below the top end"): ON AN ALTIPORT THE MERGE IS WALKED.
         // The C172 on Skyline's 190 x 9 m strip (d48b4501a) set its turn up 6.2 m from the upper end, swung 3.8 m off the
         // centreline in the pivot and walked back to it at 2.4 m/s on a 20 m look - downhill, 18 m of the flat top gone and
@@ -4517,7 +4526,7 @@ function makePilot(sim, def, world, opts) {
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
         if ((trikeMerge || skiMerge) ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
-                       : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
+                       : (alig > 0.988 && Math.abs(sCr) < (skiEdge ? Math.min(8, (ap.route.from.wid || 30) / 2 - 1.5) : 8) && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
         } else if (phaseT > (RgMin > (A.taxiBsRg ?? 13) ? 120 : 60)) { say('lineup-timeout', 'could not line up in ' + Math.round(phaseT) + ' s — stopping to replan'); go('STOP'); }   // (G3480: a big airframe's turn on the spot, 120 s)
