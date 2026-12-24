@@ -1,0 +1,30 @@
+stone-park-2 (* World · rocks & ground): b cdf7ae72284240f5a035fa892fbd4fb58421f2a6 (claude/stone-park-1 tip = 72ec91764 + 'the cell registers before its scene.add', render_world.js 1 line) vs m 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d (brutus-1 tip)
+Run by helper 9 (b: full clone, not shallow, rev-parse checked, build exit 0 uncommitted, 11 gates --jobs=2, no reruns, no dmesg kills). m: the same 11 gates on the same SHA, m_gates.log REUSED from stone-park-1 (a4258be85; byte-identical copy), as World offered. No FRAMECOST (17 = 17 on both sides in stone-park-1). This file written by WORKER-4 from the logs (pushed 93cfc2f3a).
+
+b: 10 PASS / 1 FAIL / 0 NO VERDICT    m: 10 PASS / 1 FAIL / 0 NO VERDICT
+
+== b vs m by gate name (each verdict from the gate's own "GATE <ID>:" line) ==
+gate           b            m            note
+MATLIB         PASS         PASS         same
+ROCKDARK       PASS         PASS         same
+ROCKS          PASS         PASS         same
+ROCKMAP        PASS         PASS         same
+COVER          PASS         PASS         same
+WORLDRENDER    PASS         PASS         same
+MATONCE        PASS         PASS         same
+STRIPINC       PASS         PASS         same
+PROGRAMS       FAIL (1)     FAIL (1)     red on both (known on m)
+BOOT           PASS         PASS         same
+COMMITHYGIENE  PASS         PASS         same
+
+== Failing rows, word for word ==
+-- b --
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+-- m --
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+By row: PROGRAMS row 3 is the same row on both (known on m). NEW on b: none. MATLIB and ROCKDARK, new on b in stone-park-1 (72ec91764), PASS on b now.
+
+== ROCKMAP row 5 (wall-clock), as read ==
+b: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.70 ms (max 2.8), total 1128 ms, instances 66428]
+m: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.76 ms (max 3.8), total 1226 ms, instances 66428]
