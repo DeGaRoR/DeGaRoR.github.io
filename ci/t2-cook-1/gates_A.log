@@ -1,0 +1,347 @@
+[run_gates] 0/9 jobs done · running PARKED 30 s, LINEUP 30 s
+[run_gates] 0/9 jobs done · running PARKED 60 s, LINEUP 60 s
+[run_gates] 0/9 jobs done · running PARKED 90 s, LINEUP 90 s
+[run_gates] 0/9 jobs done · running PARKED 120 s, LINEUP 120 s
+[run_gates] 0/9 jobs done · running PARKED 150 s, LINEUP 150 s
+[run_gates] 0/9 jobs done · running PARKED 180 s, LINEUP 180 s
+[run_gates] 0/9 jobs done · running PARKED 210 s, LINEUP 210 s
+[run_gates] 0/9 jobs done · running PARKED 240 s, LINEUP 240 s
+[run_gates] 0/9 jobs done · running PARKED 270 s, LINEUP 270 s
+[run_gates] 0/9 jobs done · running PARKED 300 s, LINEUP 300 s
+[run_gates] 0/9 jobs done · running PARKED 330 s, LINEUP 330 s
+[run_gates] 0/9 jobs done · running PARKED 360 s, LINEUP 360 s
+[run_gates] 0/9 jobs done · running PARKED 390 s, LINEUP 390 s
+[run_gates] 0/9 jobs done · running PARKED 420 s, LINEUP 420 s
+[run_gates] 1/9 jobs done · running PARKED 450 s, PREMCOOK 3 s
+[run_gates] 1/9 jobs done · running PARKED 480 s, PREMCOOK 33 s
+[run_gates] 1/9 jobs done · running PARKED 510 s, PREMCOOK 63 s
+[run_gates] 1/9 jobs done · running PARKED 540 s, PREMCOOK 93 s
+[run_gates] 1/9 jobs done · running PARKED 571 s, PREMCOOK 123 s
+[run_gates] 1/9 jobs done · running PARKED 601 s, PREMCOOK 153 s
+[run_gates] 2/9 jobs done · running PREMCOOK 183 s, HITBOX 26 s
+[run_gates] 2/9 jobs done · running PREMCOOK 213 s, HITBOX 56 s
+[run_gates] 2/9 jobs done · running PREMCOOK 243 s, HITBOX 86 s
+[run_gates] 2/9 jobs done · running PREMCOOK 273 s, HITBOX 116 s
+[run_gates] 2/9 jobs done · running PREMCOOK 303 s, HITBOX 146 s
+[run_gates] 2/9 jobs done · running PREMCOOK 333 s, HITBOX 176 s
+[run_gates] 2/9 jobs done · running PREMCOOK 363 s, HITBOX 206 s
+[run_gates] 2/9 jobs done · running PREMCOOK 393 s, HITBOX 236 s
+[run_gates] 2/9 jobs done · running PREMCOOK 423 s, HITBOX 266 s
+[run_gates] 2/9 jobs done · running PREMCOOK 453 s, HITBOX 296 s
+[run_gates] 2/9 jobs done · running PREMCOOK 483 s, HITBOX 326 s
+[run_gates] 2/9 jobs done · running PREMCOOK 513 s, HITBOX 356 s
+[run_gates] 3/9 jobs done · running PREMCOOK 543 s, TAXICLEAR/0 6 s
+[run_gates] 3/9 jobs done · running PREMCOOK 574 s, TAXICLEAR/0 36 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 66 s, TAXICLEAR/1 5 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 96 s, TAXICLEAR/1 35 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 126 s, TAXICLEAR/1 65 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 156 s, TAXICLEAR/1 95 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 186 s, TAXICLEAR/1 125 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 216 s, TAXICLEAR/1 155 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 246 s, TAXICLEAR/1 185 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 276 s, TAXICLEAR/1 215 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 306 s, TAXICLEAR/1 245 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 336 s, TAXICLEAR/1 275 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 366 s, TAXICLEAR/2 21 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 396 s, TAXICLEAR/2 51 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 426 s, TAXICLEAR/2 81 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 456 s, TAXICLEAR/2 111 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 486 s, TAXICLEAR/2 141 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 516 s, TAXICLEAR/2 171 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 546 s, TAXICLEAR/2 201 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 577 s, TAXICLEAR/2 231 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 607 s, TAXICLEAR/2 261 s
+[run_gates] 5/9 jobs done · running TAXICLEAR/0 637 s, TAXICLEAR/2 291 s
+[run_gates] 6/9 jobs done · running TAXICLEAR/0 667 s, TAXICLEAR/3 12 s
+[run_gates] 6/9 jobs done · running TAXICLEAR/0 697 s, TAXICLEAR/3 42 s
+[run_gates] 6/9 jobs done · running TAXICLEAR/0 727 s, TAXICLEAR/3 72 s
+[run_gates] 6/9 jobs done · running TAXICLEAR/0 757 s, TAXICLEAR/3 102 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 132 s, STAGES 2 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 162 s, STAGES 32 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 192 s, STAGES 62 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 222 s, STAGES 92 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 252 s, STAGES 122 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 282 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 312 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 343 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 373 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 403 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 433 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 463 s
+[run_gates] 8/9 jobs done · running TAXICLEAR/3 493 s
+=== TAXICLEAR ===
+--- shard 0/4 (785.0 s) ---
+KNOWN list:12 parks on no tie-down spot: 14.5 / 0.3 / 17.2 over 8 / 2.1 / 7.1 (the DC-3-alike: 29 m span, 17.2 m tail)
+  KNOWN list:4 parks on no tie-down spot: 5.5 / 2.5 / 6.3 over 8 / 2.1 / 7.1 (the career C172 on floats: nose 2.5 m (its float bows))
+  KNOWN list:24 parks on no tie-down spot: 4.9 / 2.3 / 3.4 over 8 / 2.1 / 7.1 (the Pawnee: nose 2.3 m)
+  KNOWN list:57 parks on no tie-down spot: 8 / 3 / 7.5 over 8 / 2.1 / 7.1 (the PC-6: nose 3.0 m, tail 7.5 m)
+  KNOWN list:58 parks on no tie-down spot: 8 / 3.7 / 7.5 over 8 / 2.1 / 7.1 (the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m)
+  KNOWN list:102 parks on no tie-down spot: 7.4 / 1.2 / 7.6 over 8 / 2.1 / 7.1 (the Beaver: tail 7.6 m)
+  KNOWN list:106 parks on no tie-down spot: 5.7 / 2.8 / 5.6 over 8 / 2.1 / 7.1 (the Spitfire (WIP): nose 2.8 m)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 52 s
+GATE TAXICLEAR: FAIL (8)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (284.4 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 3.4 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 265 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (308.4 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 128 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (495.0 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 439 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.29 MB; places default 78 cells 299.2 KB, town 107 cells 1067.9 KB (total 135806 KB)
+2. the cook is fresh
+     re-cooked in memory in 394.1 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (4dec2256134b8a19 / 4dec2256134b8a19)
+  ok   default: the placements hash as cooked - 568 things, 6dfbde7032a14c0d / 6dfbde7032a14c0d
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, 23585ec7ddb089d2)
+  ok   town: the record is the one cooked (8a8c46040e44d4dc / 8a8c46040e44d4dc)
+  ok   town: the placements hash as cooked - 1052 things, 9679979898db5dc0 / 9679979898db5dc0
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, d8023805598c60b0)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3351 ms with the cook, 3176 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 113 refused; 776 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.5 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49561 tiles decoded in 2311 ms, 0.047 ms a tile; 0 baked)
+     the lazy raster on the same points: 49561 tiles baked in 80557 ms (1.625 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 6dfbde7032a14c0d / 6dfbde7032a14c0d, 0 cells differ; 23.2 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (5ea690b7af29): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (45 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry a2b0f9878784200f / a2b0f9878784200f, atlas 0df9697df76f24c8 / 0df9697df76f24c8 (35 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20936 / 20936; doctored 6666
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas 8eadcfee6e74491d / 267d656e2e3f7b23
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 75 ms)
+  ok   pietenpol stands a shape  (68 pieces, 43 ms)
+  ok   tigermoth stands a shape  (84 pieces, 79 ms)
+  ok   stearman stands a shape  (102 pieces, 153 ms)
+  ok   camel stands a shape  (112 pieces, 165 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 78 ms)
+  ok   sesqui stands a shape  (104 pieces, 104 ms)
+  ok   jodel stands a shape  (44 pieces, 20 ms)
+  ok   c172 stands a shape  (45 pieces, 31 ms)
+  ok   chinook stands a shape  (61 pieces, 43 ms)
+  ok   caravan stands a shape  (50 pieces, 40 ms)
+  ok   rv stands a shape  (43 pieces, 43 ms)
+  ok   savannah stands a shape  (44 pieces, 26 ms)
+  ok   ul1 stands a shape  (48 pieces, 39 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 61 ms)
+  ok   motorglider stands a shape  (52 pieces, 48 ms)
+  ok   radial stands a shape  (52 pieces, 38 ms)
+  ok   etrainer stands a shape  (57 pieces, 88 ms)
+  ok   ttail stands a shape  (43 pieces, 30 ms)
+  ok   vtail stands a shape  (53 pieces, 65 ms)
+  ok   mw5 stands a shape  (49 pieces, 27 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 36 ms)
+  ok   ls4 stands a shape  (53 pieces, 79 ms)
+  ok   da62 stands a shape  (48 pieces, 33 ms)
+  ok   twinBush stands a shape  (51 pieces, 21 ms)
+  ok   skymaster stands a shape  (54 pieces, 42 ms)
+  ok   p38 stands a shape  (60 pieces, 45 ms)
+  ok   pushPull stands a shape  (56 pieces, 35 ms)
+  ok   trimotor stands a shape  (49 pieces, 35 ms)
+  ok   fourEngine stands a shape  (51 pieces, 35 ms)
+  ok   beaver stands a shape  (45 pieces, 25 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  time each in a fraction of a second  (slowest 165 ms, first calls pay the JIT; 400 ms was the limit)
+3. the captures (the page in node)
+  ok   list:1 captured
+  ok   list:1 stands its spec shape  (63 pieces)
+  --   list:1: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   list:1 a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   list:1 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   list:1 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+  ok   list:1 b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+  ok   list:1 c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+  ok   list:1 c: fuselage within 30.0 cm of the shape  (45504 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+  ok   list:1 c: hardware within 45.0 cm of the shape  (138522 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+  ok   list:1 c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+  ok   list:1 c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+  ok   list:1 c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+  ok   list:1 c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+  time list:1 e: the spec shape against the raster it replaces  (113 ms against 112 ms (walk + 0.5 m raster, 175560 tris); 25.4 KB against 5.4 KB)
+  ok   list:50 captured
+  ok   list:50 stands its spec shape  (47 pieces)
+  --   list:50: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   list:50 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  FAIL list:50 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 5.8 cm)
+  ok   list:50 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (984329 samples, worst 1.7 cm at 1.165,1.906,5.461)
+  ok   list:50 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+  ok   list:50 c: tail within 45.0 cm of the shape  (29196 vertices, worst 20.3 cm at -1.738,1.439,0.000)
+  ok   list:50 c: fuselage within 30.0 cm of the shape  (85644 vertices, worst 10.9 cm at 2.647,1.743,-0.000)
+  ok   list:50 c: hardware within 45.0 cm of the shape  (146700 vertices, worst 20.9 cm at 0.824,1.819,0.000)
+  ok   list:50 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.7 cm at 1.601,0.263,1.199)
+  ok   list:50 c: legs within 35.0 cm of the shape  (48462 vertices, worst 30.9 cm at 1.134,0.305,1.078)
+  ok   list:50 c: struts within 45.0 cm of the shape  (12912 vertices, worst 6.7 cm at 2.414,1.626,-2.271)
+  ok   list:50 c: engine within 20.0 cm of the shape  (124368 vertices, worst 18.9 cm at 4.472,1.313,0.000)
+  time list:50 e: the spec shape against the raster it replaces  (25 ms against 119 ms (walk + 0.5 m raster, 179690 tris); 20.2 KB against 6.9 KB)
+  ok   list:2 captured
+  ok   list:2 stands its spec shape  (45 pieces)
+  --   list:2: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   list:2 a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   list:2 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   list:2 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+  ok   list:2 b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+  ok   list:2 c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+  ok   list:2 c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+  ok   list:2 c: hardware within 45.0 cm of the shape  (145500 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+  ok   list:2 c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+  ok   list:2 c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+  ok   list:2 c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+  time list:2 e: the spec shape against the raster it replaces  (31 ms against 133 ms (walk + 0.5 m raster, 157598 tris); 20.8 KB against 4.3 KB)
+  FAIL stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (none)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (list:1's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into list:1's drawn wing - contact  (8 node-steps)
+81/83 checks
+GATE HITBOX: FAIL
+(exit code 1)
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 148 s
+GATE STAGES: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL   785.0 s  [4 shards]
+LINEUP    FAIL   447.4 s
+PREMCOOK  PASS   598.9 s  [1 row PARKED]
+PARKED    PASS   604.7 s
+HITBOX    FAIL   380.2 s
+STAGES    PASS   148.0 s
+total           2964.2 s
+wall            2134.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

@@ -1,0 +1,35 @@
+top-level places changed: {"record":"01b0ad0f4c80e8a4","hash":"2cbbf5fe89cbd716"} -> {"record":"8a8c46040e44d4dc","hash":"9679979898db5dc0"}
+w2: 12 -> 12 spots, 0 differ
+xw_rough: 0 -> 0 spots, 0 differ
+HOME: 12 -> 12 spots, 0 differ
+w3: 12 -> 12 spots, 0 differ
+SEA: 12 -> 12 spots, 0 differ
+mk_sea: 12 -> 12 spots, 0 differ
+mn_strip: 0 -> 0 spots, 0 differ
+nv_strip: 3 -> 3 spots, 0 differ
+tw_ski: 0 -> 0 spots, 0 differ
+w5: 7 -> 7 spots, 0 differ
+w6: 3 -> 3 spots, 0 differ
+w7: 12 -> 12 spots, 0 differ
+w4: 11 -> 11 spots, 0 differ
+w8: 12 -> 12 spots, 0 differ
+w1: 4 -> 4 spots, 0 differ
+cb_sea: 12 -> 12 spots, 0 differ
+mt_strip: 0 -> 0 spots, 0 differ
+w9: 12 -> 12 spots, 0 differ
+w10: 0 -> 0 spots, 0 differ
+w11: 9 -> 9 spots, 0 differ
+w12: 0 -> 0 spots, 0 differ
+w13: 12 -> 12 spots, 0 differ
+w14: 12 -> 12 spots, 0 differ
+w15: 3 -> 3 spots, 0 differ
+w16: 1 -> 1 spots, 0 differ
+w17: 0 -> 0 spots, 0 differ
+w18: 12 -> 12 spots, 0 differ
+w19: 0 -> 0 spots, 0 differ
+w20: 12 -> 12 spots, 0 differ
+w21: 12 -> 12 spots, 0 differ
+w22: 0 -> 0 spots, 0 differ
+w23: 12 -> 12 spots, 0 differ
+w24: 1 -> 1 spots, 0 differ
+TOTAL spots that differ: 0
