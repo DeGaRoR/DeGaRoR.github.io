@@ -1,4 +1,4 @@
-RUNNING  so far: 45 PASS / 13 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
+RUNNING  so far: 45 PASS / 14 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
 JOB planes-t1-gates-B on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -242,7 +242,11 @@ DESIGNSIM: GATE DESIGNSIM: PASS   [PASS, B08]
 PROPCLEAR: GATE PROPCLEAR: PASS   [PASS, B08]
 SPECFIX: GATE SPECFIX: PASS   [PASS, B08]
 AIDS: GATE AIDS: PASS   [PASS, B08]
-ARCHETYPES: (running - B09)
+ARCHETYPES: shard 0/4 GATE ARCHETYPES: PASS; shard 1/4 GATE ARCHETYPES: PASS; shard 2/4 GATE ARCHETYPES: FAIL (3); shard 3/4 GATE ARCHETYPES: FAIL (1)   [FAIL, B09]
+        FAIL   Caravan-alike: the circuit completes — null
+        FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+        FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+        FAIL   LS4-alike: the circuit completes — capsized
 COOL: (not run yet - B10)
 RETRACT: (not run yet - B10)
 DESIGN: (not run yet - B10)
