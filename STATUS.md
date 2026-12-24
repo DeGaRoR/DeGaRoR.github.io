@@ -1,6 +1,6 @@
-2026-12-24T17:24:56Z
-RUNNING: reds-fulltip-3 since 16:54Z (* A0 REDS full count on the brutus-1 tip 88761dc5a, NO build; 23 lines; one lane, alone; summary pushed after every line) | DONE since: perf-garage-2 + 2b 3fa6ac177 (helper; card 14 PASS / 6 FAIL / 1 NO VERDICT, INSTANTREL; 2b: MATONCE PASS, PROGRAMS FAIL (1) as on base), reds-fch-4 27da40cee (all PASS), reds-fch-3 c2032e99c, reds-pc6ab-1 bf7461491 | STOPPED at the owner's word: reds-fullbr-3b after line 11 (69d6e16a6); DROPPED: reds-fullbr-4b | ON HELPERS: gliders-gates1m (master a6ee96595; main run finished, rerunning 3 NO VERDICT gates)
-QUEUE PLACES: 1 reds-fulltip-3 (here, ~5 h, one lane) / 2 reds-d58bis-1 (here, after fulltip-3, low priority) / 3 gliders-gates1m (helper)
+2026-12-24T18:02:51Z
+RUNNING: reds-fulltip-3 since 16:54Z (* A0 REDS full count on the brutus-1 tip 88761dc5a, NO build; 23 lines; one lane, alone; at line 7; summary pushed after every line) | DONE since: perf-garage-2 + 2b 3fa6ac177 (helper), reds-fch-4 27da40cee (all PASS), reds-fch-3 c2032e99c, reds-pc6ab-1 bf7461491 | STOPPED at the owner's word: reds-fullbr-3b after line 11 (69d6e16a6); DROPPED: reds-fullbr-4b | ON HELPERS: labw-gates-4 (A0 Assist; branch cb742a727 vs base e8a37d976; since 18:02Z; results in ci/labw-gates-4/, the user's ci/<id>/ rule, not flyDiy/ci/); gliders-gates1m (master a6ee96595; rerunning 3 NO VERDICT gates)
+QUEUE PLACES: 1 reds-fulltip-3 (here, one lane) / 2 reds-d58bis-1 (here, after fulltip-3) / 3 labw-gates-4 (helper) / 4 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
