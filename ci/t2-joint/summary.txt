@@ -2,7 +2,11 @@ RUNNING t2-joint: batch 2 of 3 since 2026-12-24T12:21:53Z
 G1 exit 0: python3 /workspace/worker6/scripts/cook_snap.py snap /workspace/worker6/t2-joint-files/pre_cook_snap.json; cd flyDiy && node tools/premises_cook.js --island jolene > /workspace/worker6/t2-joint-files/premises_cook.log 2>&1; echo "COOK premises_cook exit $?"; node tools/fleet_spots.js --cook > /workspace/worker6/t2-joint-files/fleet_spots.log 2>&1; echo "COOK fleet_spots exit $?"
    COOK premises_cook exit 0
    COOK fleet_spots exit 0
-G2 (not run yet)
+G2 exit 0: git status --short > /workspace/worker6/t2-joint-files/cook_status.txt; git diff --stat > /workspace/worker6/t2-joint-files/cook_stat.txt; python3 /workspace/worker6/scripts/cook_snap.py copy /workspace/worker6/t2-joint-files/pre_cook_snap.json /workspace/worker6/t2-joint-files/cook | tee /workspace/worker6/t2-joint-files/cook_copied.txt | tail -3; cd flyDiy && node tools/build.js > /workspace/worker6/t2-joint-files/build2.log 2>&1; echo "BUILD2 exit $?"
+   COOKED changed flyDiy/src/core/premises_packs.json
+   COOKED changed flyDiy/src/viewer/fleet_spots_pack.js
+   COOKED files copied: 14
+   BUILD2 exit 0
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(COOK|BUILD2|RUN ))
-files: ./ (9 files, from /workspace/worker6/t2-joint-files)
+files: ./ (13 files, from /workspace/worker6/t2-joint-files)

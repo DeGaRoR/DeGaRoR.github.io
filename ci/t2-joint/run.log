@@ -19,3 +19,11 @@ COOK premises_cook exit 0
 COOK fleet_spots exit 0
 
 ##### G1 exit 0 (2026-12-24T12:21:48Z)
+
+##### G2 (2026-12-24T12:21:57Z): cd /workspace/wt-t2-joint && git status --short > /workspace/worker6/t2-joint-files/cook_status.txt; git diff --stat > /workspace/worker6/t2-joint-files/cook_stat.txt; python3 /workspace/worker6/scripts/cook_snap.py copy /workspace/worker6/t2-joint-files/pre_cook_snap.json /workspace/worker6/t2-joint-files/cook | tee /workspace/worker6/t2-joint-files/cook_copied.txt | tail -3; cd flyDiy && node tools/build.js > /workspace/worker6/t2-joint-files/build2.log 2>&1; echo "BUILD2 exit $?"
+COOKED changed flyDiy/src/core/premises_packs.json
+COOKED changed flyDiy/src/viewer/fleet_spots_pack.js
+COOKED files copied: 14
+BUILD2 exit 0
+
+##### G2 exit 0 (2026-12-24T12:22:00Z)

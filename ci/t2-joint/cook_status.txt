@@ -1,0 +1,36 @@
+ D flyDiy/career_core.67203272.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ D flyDiy/media/world/jolene/premises/p_2_0.7d26f0e3.bin
+ D flyDiy/media/world/jolene/premises/p_31_0.7f1e2a7c.bin
+ D flyDiy/media/world/jolene/premises/p_4_m36.2c8753ff.bin
+ D flyDiy/media/world/jolene/premises/p_m16_m93.e0657ad2.bin
+ D flyDiy/media/world/jolene/premises/p_m1_2.4329d9a2.bin
+ D flyDiy/media/world/jolene/premises/p_m20_m53.9cf509c1.bin
+ D flyDiy/media/world/jolene/premises/p_m34_m76.4cb03eb4.bin
+ D flyDiy/media/world/jolene/premises/p_m3_m68.a2d47283.bin
+ D flyDiy/media/world/jolene/premises/p_m6_m69.691e0f9d.bin
+ D flyDiy/media/world/jolene/premises/p_m7_m31.f61b14e2.bin
+ D flyDiy/media/world/jolene/premises/t_default.0d296fa2.bin
+ D flyDiy/media/world/jolene/premises/t_town.a84905f5.bin
+ M flyDiy/src/core/premises_packs.json
+ M flyDiy/src/viewer/fleet_spots_pack.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? flyDiy/career_core.eb215d47.js
+?? flyDiy/handbook.77c5e16d.js
+?? flyDiy/media/world/jolene/premises/p_2_0.5666c523.bin
+?? flyDiy/media/world/jolene/premises/p_31_0.b21e8e8f.bin
+?? flyDiy/media/world/jolene/premises/p_4_m36.561970a2.bin
+?? flyDiy/media/world/jolene/premises/p_m16_m93.d1ef663c.bin
+?? flyDiy/media/world/jolene/premises/p_m1_2.a66bb2fc.bin
+?? flyDiy/media/world/jolene/premises/p_m20_m53.21b7e647.bin
+?? flyDiy/media/world/jolene/premises/p_m34_m76.584a8d77.bin
+?? flyDiy/media/world/jolene/premises/p_m3_m68.5dc13d9e.bin
+?? flyDiy/media/world/jolene/premises/p_m6_m69.44cff578.bin
+?? flyDiy/media/world/jolene/premises/p_m7_m31.adf2c386.bin
+?? flyDiy/media/world/jolene/premises/t_default.7a5a50d5.bin
+?? flyDiy/media/world/jolene/premises/t_town.db243e1a.bin

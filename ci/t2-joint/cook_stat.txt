@@ -1,0 +1,23 @@
+ flyDiy/career_core.67203272.js                     |  9467 ---------------
+ flyDiy/dev.html                                    |   268 +-
+ flyDiy/index.html                                  | 11650 ++++++++++++++-----
+ flyDiy/lab/index.html                              | 11650 ++++++++++++++-----
+ flyDiy/lab/sw.js                                   |    19 +-
+ .../media/world/jolene/premises/p_2_0.7d26f0e3.bin |   Bin 201 -> 0 bytes
+ .../world/jolene/premises/p_31_0.7f1e2a7c.bin      |   Bin 572 -> 0 bytes
+ .../world/jolene/premises/p_4_m36.2c8753ff.bin     |   Bin 379 -> 0 bytes
+ .../world/jolene/premises/p_m16_m93.e0657ad2.bin   |   Bin 5302 -> 0 bytes
+ .../world/jolene/premises/p_m1_2.4329d9a2.bin      |   Bin 8642 -> 0 bytes
+ .../world/jolene/premises/p_m20_m53.9cf509c1.bin   |   Bin 3969 -> 0 bytes
+ .../world/jolene/premises/p_m34_m76.4cb03eb4.bin   |   Bin 5635 -> 0 bytes
+ .../world/jolene/premises/p_m3_m68.a2d47283.bin    |   Bin 533 -> 0 bytes
+ .../world/jolene/premises/p_m6_m69.691e0f9d.bin    |   Bin 583 -> 0 bytes
+ .../world/jolene/premises/p_m7_m31.f61b14e2.bin    |   Bin 280 -> 0 bytes
+ .../world/jolene/premises/t_default.0d296fa2.bin   |   Bin 10459 -> 0 bytes
+ .../world/jolene/premises/t_town.a84905f5.bin      |   Bin 37379 -> 0 bytes
+ flyDiy/src/core/premises_packs.json                |   150 +-
+ flyDiy/src/viewer/fleet_spots_pack.js              |     2 +-
+ flyDiy/sw.js                                       |    19 +-
+ flyDiy/tools/flight_core.js                        |  1330 ++-
+ flyDiy/version.json                                |     2 +-
+ 22 files changed, 18265 insertions(+), 16292 deletions(-)
