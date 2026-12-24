@@ -1,0 +1,1323 @@
+{
+ "v": "v2",
+ "frameMed": 73.12,
+ "frameP90": 111.95,
+ "renderMed": 32.7,
+ "draws": {
+  "other": 591
+ },
+ "tris": {
+  "other": 6255691
+ },
+ "programs": 227,
+ "texUpFrames": 60,
+ "texUpCalls": 1326,
+ "texUpMB": 1.53,
+ "bootS": 216,
+ "rollS": 1,
+ "errors": 108,
+ "simInfo": null,
+ "files": [
+  [
+   "vendor/three.min.js",
+   28.16
+  ],
+  [
+   "src/core/30_solver.js",
+   11.09
+  ],
+  [
+   "src/viewer/weld_draw.js",
+   9.74
+  ],
+  [
+   "(v8)",
+   4.97
+  ],
+  [
+   "src/core/20_world.js",
+   3.79
+  ],
+  [
+   "tools/_fake_gl.js",
+   3.51
+  ],
+  [
+   "src/core/27_premises.js",
+   3.02
+  ],
+  [
+   "src/viewer/app.js",
+   2.83
+  ],
+  [
+   "src/core/00_registry.js",
+   2.41
+  ],
+  [
+   "src/core/50_model_codec.js",
+   1.97
+  ],
+  [
+   "src/viewer/render_world.js",
+   1
+  ],
+  [
+   "src/viewer/atmo.js",
+   0.74
+  ]
+ ],
+ "fns": [
+  [
+   "substep 30_solver.js:4945",
+   6.1
+  ],
+  [
+   "updateMatrixWorld three.min.js:3",
+   5.18
+  ],
+  [
+   "(garbage collector) (v8):0",
+   4.95
+  ],
+  [
+   "verify weld_draw.js:98",
+   3.57
+  ],
+  [
+   "Zh three.min.js:4222",
+   3.55
+  ],
+  [
+   "syncGeo weld_draw.js:248",
+   3.02
+  ],
+  [
+   "Jd.renderBufferDirect three.min.js:4222",
+   2.37
+  ],
+  [
+   "terrainH 20_world.js:631",
+   2.08
+  ],
+  [
+   "applySkinDeform 50_model_codec.js:197",
+   1.95
+  ],
+  [
+   "aeroPass 30_solver.js:3635",
+   1.82
+  ],
+  [
+   "get _fake_gl.js:206",
+   1.71
+  ],
+  [
+   "og three.min.js:4222",
+   1.69
+  ],
+  [
+   "fpow 00_registry.js:180",
+   1.45
+  ],
+  [
+   "shoulderAt 27_premises.js:4153",
+   1.25
+  ],
+  [
+   "poseModel app.js:5578",
+   1.16
+  ],
+  [
+   "a three.min.js:4074",
+   1.14
+  ],
+  [
+   "gather weld_draw.js:91",
+   1
+  ],
+  [
+   "multiplyMatrices three.min.js:3",
+   0.98
+  ],
+  [
+   "wearDelta 27_premises.js:3964",
+   0.85
+  ],
+  [
+   "a three.min.js:7",
+   0.76
+  ],
+  [
+   "ef three.min.js:4222",
+   0.65
+  ],
+  [
+   "r three.min.js:4222",
+   0.61
+  ],
+  [
+   "inRunBox 20_world.js:768",
+   0.57
+  ],
+  [
+   "islandSurface 20_world.js:1169",
+   0.54
+  ],
+  [
+   "setValue three.min.js:4120",
+   0.52
+  ]
+ ],
+ "owners": [
+  {
+   "k": "pavement / runways and aprons / surface",
+   "draws": 29,
+   "tris": 5006418,
+   "verts": 3542538,
+   "geoKB": 249862,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,aPav4,aPavT3,normal3,aPavId1",
+   "weld": null
+  },
+  {
+   "k": "pavement / runways and aprons / depth under them",
+   "draws": 17,
+   "tris": 1174673,
+   "verts": 477451,
+   "geoKB": 18841,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3",
+   "weld": null
+  },
+  {
+   "k": "terrain / island ground / outer ring",
+   "draws": 9,
+   "tris": 753408,
+   "verts": 399267,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "terrain / premises patch / ground",
+   "draws": 61,
+   "tris": 339040,
+   "verts": 213538,
+   "geoKB": 180,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2,aPav1",
+   "weld": null
+  },
+  {
+   "k": "pavement / runway lights / fixtures",
+   "draws": 16,
+   "tris": 169564,
+   "verts": 27307,
+   "geoKB": 1316,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2,color3",
+   "weld": null
+  },
+  {
+   "k": "aircraft / characters / body and clothes",
+   "draws": 5,
+   "tris": 147646,
+   "verts": 91147,
+   "geoKB": 4931,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,normal3,uv2,skinIndex4,skinWeight4",
+   "weld": {
+    "all": 85279,
+    "pnu": 85279,
+    "p": 78434
+   }
+  },
+  {
+   "k": "forest / impostors / cards",
+   "draws": 31,
+   "tris": 144524,
+   "verts": 124,
+   "geoKB": 287,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,normal3,uv2,aLayer1",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / surface (bareAlu) + scuff",
+   "draws": 24,
+   "tris": 83968,
+   "verts": 73654,
+   "geoKB": 5828,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 49372,
+    "pnu": 49372,
+    "p": 48572
+   }
+  },
+  {
+   "k": "aircraft / instrument panel / gauge faces",
+   "draws": 1,
+   "tris": 67010,
+   "verts": 54852,
+   "geoKB": 2107,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": {
+    "all": 54852,
+    "pnu": 54852,
+    "p": 34479
+   }
+  },
+  {
+   "k": "aircraft / skin / surface (steelTube) + scuff",
+   "draws": 29,
+   "tris": 65216,
+   "verts": 66416,
+   "geoKB": 4656,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 36527,
+    "pnu": 36527,
+    "p": 35067
+   }
+  },
+  {
+   "k": "town / power lines / cable",
+   "draws": 11,
+   "tris": 63792,
+   "verts": 34584,
+   "geoKB": 1558,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3",
+   "weld": null
+  },
+  {
+   "k": "water / buoys / body",
+   "draws": 9,
+   "tris": 63440,
+   "verts": 38430,
+   "geoKB": 1573,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "props / prop library / texture array",
+   "draws": 31,
+   "tris": 58053,
+   "verts": 29481,
+   "geoKB": 1444,
+   "nonIdx": 0,
+   "side": "0/2",
+   "attrs": "position3,normal3,uv2,uv12,mlRow1,skinIndex4,skinWeight4",
+   "weld": null
+  },
+  {
+   "k": "terrain / island ground / fine ring",
+   "draws": 28,
+   "tris": 57344,
+   "verts": 30492,
+   "geoKB": 1765,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2,aCoarse1,aCoarseN3",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / structure (alclad) + scuff",
+   "draws": 18,
+   "tris": 56234,
+   "verts": 52062,
+   "geoKB": 4523,
+   "nonIdx": 0,
+   "side": "0/2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 33498,
+    "pnu": 33388,
+    "p": 31800
+   }
+  },
+  {
+   "k": "terrain / island ground / ring (coarse)",
+   "draws": 82,
+   "tris": 48832,
+   "verts": 26826,
+   "geoKB": 1124,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "terrain / strip stones / stones",
+   "draws": 6,
+   "tris": 47097,
+   "verts": 35656,
+   "geoKB": 1808,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2,aoV1,aRockH1,aRockM1",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / cabin liner (bareAlu)",
+   "draws": 2,
+   "tris": 46208,
+   "verts": 93016,
+   "geoKB": 6718,
+   "nonIdx": 0,
+   "side": "0/2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 85367,
+    "pnu": 85367,
+    "p": 27306
+   }
+  },
+  {
+   "k": "props / prop library / baked record",
+   "draws": 11,
+   "tris": 38664,
+   "verts": 1484,
+   "geoKB": 69,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,normal3,uv2,uv12",
+   "weld": null
+  },
+  {
+   "k": "town / houses / texture-array walls",
+   "draws": 8,
+   "tris": 36296,
+   "verts": 69140,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0/2",
+   "attrs": "position3,normal3,uv2,aHouseLit1,aHouseWin3,aSlot1,aHC4,aHouseAO1,aHR1",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / cabin liner (alclad)",
+   "draws": 1,
+   "tris": 33047,
+   "verts": 19439,
+   "geoKB": 1678,
+   "nonIdx": 0,
+   "side": "1",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 18000,
+    "pnu": 18000,
+    "p": 17441
+   }
+  },
+  {
+   "k": "water / sea / surface",
+   "draws": 4,
+   "tris": 31992,
+   "verts": 8937,
+   "geoKB": 446,
+   "nonIdx": 0,
+   "side": "1/0",
+   "attrs": "position3,normal3,uv2,aWater2",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / cabin liner (liner)",
+   "draws": 2,
+   "tris": 23668,
+   "verts": 14378,
+   "geoKB": 1232,
+   "nonIdx": 0,
+   "side": "1/2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 12332,
+    "pnu": 12332,
+    "p": 12332
+   }
+  },
+  {
+   "k": "aircraft / skin / cabin liner (leatherDark)",
+   "draws": 2,
+   "tris": 20785,
+   "verts": 14727,
+   "geoKB": 1171,
+   "nonIdx": 0,
+   "side": "1/2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 12681,
+    "pnu": 12681,
+    "p": 12477
+   }
+  },
+  {
+   "k": "world / runway kit / windsock fabric",
+   "draws": 1,
+   "tris": 20584,
+   "verts": 12307,
+   "geoKB": 505,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "aircraft / landing gear / tyre and rim texture",
+   "draws": 6,
+   "tris": 19836,
+   "verts": 16872,
+   "geoKB": 1089,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 10734,
+    "pnu": 10734,
+    "p": 10098
+   }
+  },
+  {
+   "k": "aircraft / skin / surface (alclad) + scuff",
+   "draws": 2,
+   "tris": 16902,
+   "verts": 11730,
+   "geoKB": 885,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 9684,
+    "pnu": 9684,
+    "p": 8736
+   }
+  },
+  {
+   "k": "aircraft / lights / reflector cup and socket",
+   "draws": 12,
+   "tris": 14718,
+   "verts": 20141,
+   "geoKB": 1195,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 7865,
+    "pnu": 7865,
+    "p": 7865
+   }
+  },
+  {
+   "k": "aircraft / model / body groups",
+   "draws": 8,
+   "tris": 14240,
+   "verts": 12214,
+   "geoKB": 537,
+   "nonIdx": 0,
+   "side": "2/1/0",
+   "attrs": "position3,uv2,normal3",
+   "weld": {
+    "all": 7890,
+    "pnu": 7890,
+    "p": 6973
+   }
+  },
+  {
+   "k": "aircraft / lights / lens",
+   "draws": 9,
+   "tris": 10598,
+   "verts": 15002,
+   "geoKB": 886,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 5795,
+    "pnu": 5795,
+    "p": 5429
+   }
+  },
+  {
+   "k": "world / plain lambert / site props and markers",
+   "draws": 1,
+   "tris": 7316,
+   "verts": 7006,
+   "geoKB": 262,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / trams / rope",
+   "draws": 6,
+   "tris": 6912,
+   "verts": 4074,
+   "geoKB": 168,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "scenery / alpine rocks / scatter",
+   "draws": 2,
+   "tris": 6816,
+   "verts": 4666,
+   "geoKB": 204,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2,aoV1",
+   "weld": null
+  },
+  {
+   "k": "town / life / procedural kit",
+   "draws": 1,
+   "tris": 6516,
+   "verts": 19548,
+   "geoKB": 687,
+   "nonIdx": 1,
+   "side": "2",
+   "attrs": "position3,normal3,color3",
+   "weld": null
+  },
+  {
+   "k": "aircraft / propeller / blur disc",
+   "draws": 4,
+   "tris": 4608,
+   "verts": 1358,
+   "geoKB": 56,
+   "nonIdx": 0,
+   "side": "1/0",
+   "attrs": "position3,normal3,uv2",
+   "weld": {
+    "all": 1358,
+    "pnu": 1358,
+    "p": 1358
+   }
+  },
+  {
+   "k": "town / houses / finish slots",
+   "draws": 27,
+   "tris": 4320,
+   "verts": 8496,
+   "geoKB": 479,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3",
+   "weld": null
+  },
+  {
+   "k": "aircraft / glass / pane (shader)",
+   "draws": 4,
+   "tris": 3860,
+   "verts": 11580,
+   "geoKB": 905,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 2687,
+    "pnu": 2687,
+    "p": 2681
+   }
+  },
+  {
+   "k": "aircraft / glass / pane (physical) + scuff",
+   "draws": 4,
+   "tris": 3860,
+   "verts": 6783,
+   "geoKB": 549,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 2691,
+    "pnu": 2691,
+    "p": 2685
+   }
+  },
+  {
+   "k": "town / houses / ground shadow skirt",
+   "draws": 3,
+   "tris": 3260,
+   "verts": 1997,
+   "geoKB": 121,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / surface (trim) + scuff",
+   "draws": 2,
+   "tris": 2924,
+   "verts": 3517,
+   "geoKB": 240,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 1471,
+    "pnu": 1471,
+    "p": 1470
+   }
+  },
+  {
+   "k": "aircraft / fuel tanks and batteries / vessel finish",
+   "draws": 4,
+   "tris": 1980,
+   "verts": 4893,
+   "geoKB": 272,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 1743,
+    "pnu": 1743,
+    "p": 1183
+   }
+  },
+  {
+   "k": "aircraft / skin / surface (rubber) + scuff",
+   "draws": 7,
+   "tris": 1940,
+   "verts": 7516,
+   "geoKB": 463,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 1350,
+    "pnu": 1350,
+    "p": 1350
+   }
+  },
+  {
+   "k": "terrain / strip stones / shade ring",
+   "draws": 4,
+   "tris": 1848,
+   "verts": 2079,
+   "geoKB": 84,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,color4",
+   "weld": null
+  },
+  {
+   "k": "town / life / mast beacon",
+   "draws": 1,
+   "tris": 1760,
+   "verts": 63,
+   "geoKB": 2,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangar shell / coarse openings",
+   "draws": 1,
+   "tris": 1652,
+   "verts": 946,
+   "geoKB": 53,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,normal3,color3",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / cabin liner (panelMetal)",
+   "draws": 1,
+   "tris": 1624,
+   "verts": 2072,
+   "geoKB": 157,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aRest4",
+   "weld": {
+    "all": 1049,
+    "pnu": 1049,
+    "p": 817
+   }
+  },
+  {
+   "k": "sky / atmosphere / dome",
+   "draws": 1,
+   "tris": 1216,
+   "verts": 693,
+   "geoKB": 29,
+   "nonIdx": 0,
+   "side": "1",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell finish slots",
+   "draws": 2,
+   "tris": 856,
+   "verts": 1632,
+   "geoKB": 93,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2,aHR1",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/steelDark)",
+   "draws": 1,
+   "tris": 816,
+   "verts": 1504,
+   "geoKB": 81,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/doorTrim)",
+   "draws": 1,
+   "tris": 588,
+   "verts": 1176,
+   "geoKB": 63,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/wallOut)",
+   "draws": 1,
+   "tris": 288,
+   "verts": 576,
+   "geoKB": 31,
+   "nonIdx": 0,
+   "side": "1",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "aircraft / skin / surface (acrylicEdge) + scuff",
+   "draws": 1,
+   "tris": 288,
+   "verts": 1312,
+   "geoKB": 101,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4",
+   "weld": {
+    "all": 289,
+    "pnu": 289,
+    "p": 289
+   }
+  },
+  {
+   "k": "town / hangars / shell copy (club/steel)",
+   "draws": 1,
+   "tris": 216,
+   "verts": 352,
+   "geoKB": 19,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "garage / shed / door trim",
+   "draws": 1,
+   "tris": 180,
+   "verts": 360,
+   "geoKB": 22,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "garage / timber shed / plank wall",
+   "draws": 1,
+   "tris": 170,
+   "verts": 342,
+   "geoKB": 21,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "garage / shed / steel",
+   "draws": 1,
+   "tris": 144,
+   "verts": 228,
+   "geoKB": 14,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "town / far lod / merged vertex colour",
+   "draws": 1,
+   "tris": 138,
+   "verts": 276,
+   "geoKB": 16,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,color3,aHC4",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (field/wall)",
+   "draws": 1,
+   "tris": 133,
+   "verts": 267,
+   "geoKB": 14,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/door)",
+   "draws": 1,
+   "tris": 108,
+   "verts": 216,
+   "geoKB": 12,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/wall)",
+   "draws": 1,
+   "tris": 85,
+   "verts": 171,
+   "geoKB": 9,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/stem)",
+   "draws": 1,
+   "tris": 84,
+   "verts": 168,
+   "geoKB": 9,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / houses / chimney smoke",
+   "draws": 2,
+   "tris": 72,
+   "verts": 72,
+   "geoKB": 4,
+   "nonIdx": 0,
+   "side": "1/0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / window panes dark",
+   "draws": 2,
+   "tris": 60,
+   "verts": 120,
+   "geoKB": 7,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2,aHR1",
+   "weld": null
+  },
+  {
+   "k": "garage / shed / wood",
+   "draws": 1,
+   "tris": 48,
+   "verts": 96,
+   "geoKB": 6,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "garage / shed / dark steel",
+   "draws": 1,
+   "tris": 48,
+   "verts": 96,
+   "geoKB": 6,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (field/wallBack)",
+   "draws": 1,
+   "tris": 37,
+   "verts": 75,
+   "geoKB": 4,
+   "nonIdx": 0,
+   "side": "2",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/roofIn)",
+   "draws": 1,
+   "tris": 28,
+   "verts": 84,
+   "geoKB": 4,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/roofOut)",
+   "draws": 1,
+   "tris": 28,
+   "verts": 84,
+   "geoKB": 4,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (field/door)",
+   "draws": 1,
+   "tris": 24,
+   "verts": 48,
+   "geoKB": 3,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / car prints / ground shadow",
+   "draws": 2,
+   "tris": 24,
+   "verts": 8,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/skyPanelExt)",
+   "draws": 1,
+   "tris": 16,
+   "verts": 48,
+   "geoKB": 3,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3",
+   "weld": null
+  },
+  {
+   "k": "pavement / runway lights / approach aids",
+   "draws": 1,
+   "tris": 16,
+   "verts": 48,
+   "geoKB": 2,
+   "nonIdx": 1,
+   "side": "0",
+   "attrs": "position3,color3,rwyAx3,rwyAid2",
+   "weld": null
+  },
+  {
+   "k": "town / hangar shell / name board",
+   "draws": 1,
+   "tris": 12,
+   "verts": 24,
+   "geoKB": 1,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (field/roofIn)",
+   "draws": 1,
+   "tris": 12,
+   "verts": 36,
+   "geoKB": 2,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (field/roofOut)",
+   "draws": 1,
+   "tris": 12,
+   "verts": 36,
+   "geoKB": 2,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "garage / timber shed / plank door leaf",
+   "draws": 1,
+   "tris": 12,
+   "verts": 24,
+   "geoKB": 1,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "garage / shed / roof inside",
+   "draws": 1,
+   "tris": 12,
+   "verts": 36,
+   "geoKB": 2,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "garage / shed / roof outside",
+   "draws": 1,
+   "tris": 12,
+   "verts": 36,
+   "geoKB": 2,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "fx / contact shadow / blobs",
+   "draws": 1,
+   "tris": 8,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2,aS4",
+   "weld": null
+  },
+  {
+   "k": "sky / atmosphere / sky-view LUT",
+   "draws": 1,
+   "tris": 2,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "sky / atmosphere / aerial-perspective LUT",
+   "draws": 1,
+   "tris": 2,
+   "verts": 0,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (club/floor)",
+   "draws": 1,
+   "tris": 2,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / hangars / shell copy (field/floor)",
+   "draws": 1,
+   "tris": 2,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "aHouseAO1,aHouseLit1,aHouseWin3,normal3,position3,uv2",
+   "weld": null
+  },
+  {
+   "k": "town / big buildings / sign board",
+   "draws": 1,
+   "tris": 2,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "garage / shed / floor slab",
+   "draws": 1,
+   "tris": 2,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,uv2,aHouseAO1,aHouseLit1,aHouseWin3,normal3,aHR1",
+   "weld": null
+  },
+  {
+   "k": "post / AA resolve / blit",
+   "draws": 1,
+   "tris": 2,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  },
+  {
+   "k": "post / frame catcher / copy",
+   "draws": 1,
+   "tris": 2,
+   "verts": 4,
+   "geoKB": 0,
+   "nonIdx": 0,
+   "side": "0",
+   "attrs": "position3,normal3,uv2",
+   "weld": null
+  }
+ ],
+ "bufCalls": 75,
+ "bufKB": 1525,
+ "updates": [
+  {
+   "k": "aircraft / skin / surface (steelTube) + scuff",
+   "kb": 2087,
+   "n": 22,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / skin / surface (bareAlu) + scuff",
+   "kb": 631,
+   "n": 10,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / skin / surface (alclad) + scuff",
+   "kb": 594,
+   "n": 2,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / model / body groups",
+   "kb": 417,
+   "n": 4,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / skin / structure (alclad) + scuff",
+   "kb": 301,
+   "n": 8,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / lights / reflector cup and socket",
+   "kb": 63,
+   "n": 4,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / skin / surface (rubber) + scuff",
+   "kb": 56,
+   "n": 4,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / lights / lens",
+   "kb": 55,
+   "n": 5,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / skin / surface (trim) + scuff",
+   "kb": 43,
+   "n": 1,
+   "attrs": "position"
+  },
+  {
+   "k": "aircraft / glass / pane (shader)",
+   "kb": 4,
+   "n": 1,
+   "attrs": "position"
+  },
+  {
+   "k": "fx / contact shadow / blobs",
+   "kb": 0,
+   "n": 1,
+   "attrs": "aS"
+  }
+ ],
+ "heapMB": 1447.26,
+ "weld": {
+  "on": true,
+  "attached": true,
+  "damaged": false,
+  "spaces": 222,
+  "soupV": 2348475,
+  "twinV": 527224,
+  "ratio": 0.224,
+  "twinMB": 50.862,
+  "mapMB": 22.853,
+  "heapAddMB": 73.715,
+  "soupMB": 126.498,
+  "weldMs": 2.26,
+  "frames": 365,
+  "copyMsMed": 0.57,
+  "copyMsP95": 0.57,
+  "copyMsMax": 0.57,
+  "verifyMsMed": 0.57,
+  "verifyMsP95": 0.57,
+  "verifyMsMax": 0.57,
+  "copyKBMed": 813.539,
+  "copyKBMax": 813.539,
+  "checked": 147710991,
+  "mismatches": 0,
+  "reslots": 0,
+  "reslotMs": 0,
+  "switchMaxMB": 0,
+  "switchMaxN": 0,
+  "switchedAfterDmg": 0,
+  "switchedMBAfterDmg": 0,
+  "killed": [],
+  "verifyAll": true
+ }
+}

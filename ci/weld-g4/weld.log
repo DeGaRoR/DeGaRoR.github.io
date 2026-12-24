@@ -1,0 +1,101 @@
+GROUPS WIN(12) LIVPAT(74) LIVTXT(8) LIVREG(12) LIVSEC(2) COCK(17) PAX(3) WING(14) PROP(3) PIL(2) SHAPE(33)
+  SHAPE = cage.pilotLen cage.tailRoofY cage.tailKeelY cage.wsRun cage.wsBaseBow cage.wsCeilBow cage.crNoseCap cage.botRound cage.noseCrown cage.noseDroop cage.cowlEase cage.cowlBulge cage.boomMidOn cage.boomMidPinch cage.crSillNose cage.ringCowl2W cage.frNoseTopW cage.frWinBotY cage.frWinWaistW cage.frPostBotY cage.frCabBotY cage.frPaxProfile cage.frPaxBulgeH cage.s1Z cage.s2Z cage.noseDome cage.boomMidPinchW cage.noseBotRound cage.noseTopRound fuselage gear controls.elevator controls.rudder
+   HEAP 746.77 MB (after a GC: run node --expose-gc) | WELD {"on":true,"attached":true,"damaged":false,"spaces":198,"soupV":1950048,"twinV":435307,"ratio":0.223,"twinMB":44.497,"mapMB":19.011,"heapAddMB":63.508,"soupMB":110.618,"weldMs":2.02,"frames":365,"copyMsMed":0.57,"copyMsP95":0.57,"copyMsMax":0.57,"verifyMsMed":0.57,"verifyMsP95":0.57,"verifyMsMax":0.57,"copyKBMed":863.801,"copyKBMax":863.801,"checked":158024790,"mismatches":0,"reslots":0,"reslotMs":0,"switchMaxMB":0,"switchMaxN":0,"switchedAfterDmg":0,"switchedMBAfterDmg":0,"killed":[],"verifyAll":true}
+PAGE v1 (laptop): frame 77.32 ms (p90 124.8), render 30.63 | draws {"other":581} | tris {"other":6136252} | programs 215 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 148 s, roll-out 1 s, page errors 108
+   by file (ms a frame): vendor/three.min.js 26.81 | src/core/30_solver.js 16.71 | src/viewer/weld_draw.js 9.23 | (v8) 4.99 | src/core/20_world.js 4.87 | src/core/27_premises.js 3.91 | tools/_fake_gl.js 2.9 | src/core/00_registry.js 2.83 | src/viewer/app.js 2.65 | src/core/50_model_codec.js 2.02 | src/viewer/render_world.js 0.96 | src/viewer/atmo.js 0.8
+   by function: 8.03 substep 30_solver.js:4945 | 5.13 updateMatrixWorld three.min.js:3 | 4.96 (garbage collector) (v8):0 | 3.88 Zh three.min.js:4222 | 3.73 verify weld_draw.js:98 | 3.41 step 30_solver.js:5324 | 2.58 syncGeo weld_draw.js:248 | 2.2 terrainH 20_world.js:631 | 2 applySkinDeform 50_model_codec.js:197 | 1.99 shoulderAt 27_premises.js:4153 | 1.87 aeroPass 30_solver.js:3635 | 1.77 giveWay 20_world.js:773 | 1.57 fpow 00_registry.js:180 | 1.51 og three.min.js:4222 | 1.5 Jd.renderBufferDirect three.min.js:4222 | 1.19 poseModel app.js:5578 | 1.15 get _fake_gl.js:206 | 1 gather weld_draw.js:91 | 0.99 o three.min.js:3825 | 0.98 wearDelta 27_premises.js:3964 | 0.89 a three.min.js:7 | 0.87 multiplyMatrices three.min.js:3 | 0.59 terrainH 19_terrain_codec.js:218 | 0.58 inRunBox 20_world.js:768 | 0.55 r three.min.js:4222
+   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):
+       29 5006418 3542538 249862   0  0     pavement / runways and aprons / surface  [position3,aPav4,aPavT3,normal3,aPavId1]
+       17 1174673  477451  18841   0  0     pavement / runways and aprons / depth under them  [position3]
+        9  753408  399267      0   0  0     terrain / island ground / outer ring  [position3,normal3,uv2]
+       61  339040  213538    180   0  0     terrain / premises patch / ground  [position3,normal3,uv2,aPav1]
+       16  169564   27307   1316   0  0     pavement / runway lights / fixtures  [position3,normal3,uv2,color3]
+       31  144524     124    287   0  2     forest / impostors / cards  [position3,normal3,uv2,aLayer1]
+        1   69402   41454   1702   0  0     aircraft / instrument panel / gauge faces  [position3,normal3,uv2]  WELD all 41454 / pos+nrm+uv 41454 / pos 31003
+       22   65264   63211   4804   0  2     aircraft / skin / surface (bareAlu) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 41891 / pos+nrm+uv 41891 / pos 41054
+       11   63792   34584   1558   0  0     town / power lines / cable  [position3,normal3]
+        9   63440   38430   1573   0  0     water / buoys / body  [position3,normal3,uv2]
+       29   63024   65139   4555   0  2     aircraft / skin / surface (steelTube) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 35319 / pos+nrm+uv 35319 / pos 34003
+       31   58053   29481   1444   0  0/2   props / prop library / texture array  [position3,normal3,uv2,uv12,mlRow1,skinIndex4,skinWeight4]
+       28   57344   30492   1765   0  0     terrain / island ground / fine ring  [position3,normal3,uv2,aCoarse1,aCoarseN3]
+       18   53660   49955   4336   0  0/2   aircraft / skin / structure (alclad) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 31375 / pos+nrm+uv 31265 / pos 29676
+        1   51416  103828   7497   0  2     aircraft / skin / cabin liner (bareAlu)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 96138 / pos+nrm+uv 96138 / pos 29035
+        1   49867   27488   1795   0  2     aircraft / characters / body and clothes  [position3,normal3,uv2,skinIndex4,skinWeight4]  WELD all 27488 / pos+nrm+uv 27488 / pos 25195
+       82   48832   26826   1124   0  0     terrain / island ground / ring (coarse)  [position3,normal3,uv2]
+        6   47097   35656   1808   0  0     terrain / strip stones / stones  [position3,normal3,uv2,aoV1,aRockH1,aRockM1]
+       11   38664    1484     69   0  2     props / prop library / baked record  [position3,normal3,uv2,uv12]
+        8   36296   69140      0   0  0/2   town / houses / texture-array walls  [position3,normal3,uv2,aHouseLit1,aHouseWin3,aSlot1,aHC4,aHouseAO1,aHR1]
+        4   31992    8937    446   0  1/0   water / sea / surface  [position3,normal3,uv2,aWater2]
+        1   29756   16360   1435   0  1     aircraft / skin / cabin liner (alclad)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 15149 / pos+nrm+uv 15149 / pos 15149
+        2   23460   14272   1223   0  1/2   aircraft / skin / cabin liner (liner)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 12226 / pos+nrm+uv 12226 / pos 12226
+        2   20908   14295   1130   0  1/2   aircraft / skin / cabin liner (leatherDark)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 12249 / pos+nrm+uv 12249 / pos 12249
+        1   20584   12307    505   0  2     world / runway kit / windsock fabric  [position3,normal3,uv2]
+        6   19836   16872   1089   0  0     aircraft / landing gear / tyre and rim texture  [position3,uv2,normal3,aCav1,aRest4]  WELD all 10734 / pos+nrm+uv 10734 / pos 10098
+        2   16902   11728    885   0  2     aircraft / skin / surface (alclad) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 9682 / pos+nrm+uv 9682 / pos 8736
+       12   14718   20141   1195   0  2     aircraft / lights / reflector cup and socket  [position3,uv2,normal3,aCav1,aRest4]  WELD all 7865 / pos+nrm+uv 7865 / pos 7865
+        6   13216   10868    489   0  2/1/0 aircraft / model / body groups  [position3,uv2,normal3]  WELD all 7567 / pos+nrm+uv 7567 / pos 6714
+        9   10598   15002    886   0  2     aircraft / lights / lens  [position3,uv2,normal3,aCav1,aRest4]  WELD all 5795 / pos+nrm+uv 5795 / pos 5429
+        4    4608    1358     56   0  1/0   aircraft / propeller / blur disc  [position3,normal3,uv2]  WELD all 1358 / pos+nrm+uv 1358 / pos 1358
+        4    2664    7992    624   0  0     aircraft / glass / pane (shader)  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 1677 / pos+nrm+uv 1677 / pos 1671
+        4    2664    5773    460   0  2     aircraft / glass / pane (physical) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 1681 / pos+nrm+uv 1681 / pos 1675
+        2    2612    3380    229   0  2     aircraft / skin / surface (trim) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 1334 / pos+nrm+uv 1334 / pos 1334
+        2    2480    3330    224   0  2     aircraft / skin / surface (composite) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 1284 / pos+nrm+uv 1284 / pos 1206
+        7    1940    7516    463   0  2     aircraft / skin / surface (rubber) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 1350 / pos+nrm+uv 1350 / pos 1350
+        1    1624    2072    157   0  2     aircraft / skin / cabin liner (panelMetal)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 1049 / pos+nrm+uv 1049 / pos 817
+        1     992    2016    161   0  2     aircraft / skin / surface (acrylicEdge) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 993 / pos+nrm+uv 993 / pos 993
+   AIRCRAFT WELD: verts 504050, unique by all attributes 365658, by pos+nrm+uv 365548, by pos 278836; tris 521611, geo MB 34.57
+   OWNERS TOTAL: draws 581, tris 8621251, geo MB 311.25
+   BUFFER UPLOADS a frame (median): 75 calls, 1575 KB; attributes updated on the census frame, by owner: aircraft / skin / surface (steelTube) + scuff 2010 KB (22: position) | aircraft / skin / surface (bareAlu) + scuff 975 KB (10: position) | aircraft / skin / surface (alclad) + scuff 594 KB (2: position) | aircraft / model / body groups 417 KB (4: position) | aircraft / skin / structure (alclad) + scuff 321 KB (8: position) | aircraft / lights / reflector cup and socket 63 KB (4: position) | aircraft / skin / surface (rubber) + scuff 56 KB (4: position) | aircraft / lights / lens 55 KB (5: position) | aircraft / skin / surface (trim) + scuff 43 KB (1: position) | aircraft / glass / pane (shader) 4 KB (1: position) | fx / contact shadow / blobs 0 KB (1: aS)
+   errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+   HEAP 1447.26 MB (after a GC: run node --expose-gc) | WELD {"on":true,"attached":true,"damaged":false,"spaces":222,"soupV":2348475,"twinV":527224,"ratio":0.224,"twinMB":50.862,"mapMB":22.853,"heapAddMB":73.715,"soupMB":126.498,"weldMs":2.26,"frames":365,"copyMsMed":0.57,"copyMsP95":0.57,"copyMsMax":0.57,"verifyMsMed":0.57,"verifyMsP95":0.57,"verifyMsMax":0.57,"copyKBMed":813.539,"copyKBMax":813.539,"checked":147710991,"mismatches":0,"reslots":0,"reslotMs":0,"switchMaxMB":0,"switchMaxN":0,"switchedAfterDmg":0,"switchedMBAfterDmg":0,"killed":[],"verifyAll":true}
+PAGE v2 (laptop): frame 73.12 ms (p90 111.95), render 32.7 | draws {"other":591} | tris {"other":6255691} | programs 227 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 216 s, roll-out 1 s, page errors 108
+   by file (ms a frame): vendor/three.min.js 28.16 | src/core/30_solver.js 11.09 | src/viewer/weld_draw.js 9.74 | (v8) 4.97 | src/core/20_world.js 3.79 | tools/_fake_gl.js 3.51 | src/core/27_premises.js 3.02 | src/viewer/app.js 2.83 | src/core/00_registry.js 2.41 | src/core/50_model_codec.js 1.97 | src/viewer/render_world.js 1 | src/viewer/atmo.js 0.74
+   by function: 6.1 substep 30_solver.js:4945 | 5.18 updateMatrixWorld three.min.js:3 | 4.95 (garbage collector) (v8):0 | 3.57 verify weld_draw.js:98 | 3.55 Zh three.min.js:4222 | 3.02 syncGeo weld_draw.js:248 | 2.37 Jd.renderBufferDirect three.min.js:4222 | 2.08 terrainH 20_world.js:631 | 1.95 applySkinDeform 50_model_codec.js:197 | 1.82 aeroPass 30_solver.js:3635 | 1.71 get _fake_gl.js:206 | 1.69 og three.min.js:4222 | 1.45 fpow 00_registry.js:180 | 1.25 shoulderAt 27_premises.js:4153 | 1.16 poseModel app.js:5578 | 1.14 a three.min.js:4074 | 1 gather weld_draw.js:91 | 0.98 multiplyMatrices three.min.js:3 | 0.85 wearDelta 27_premises.js:3964 | 0.76 a three.min.js:7 | 0.65 ef three.min.js:4222 | 0.61 r three.min.js:4222 | 0.57 inRunBox 20_world.js:768 | 0.54 islandSurface 20_world.js:1169 | 0.52 setValue three.min.js:4120
+   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):
+       29 5006418 3542538 249862   0  0     pavement / runways and aprons / surface  [position3,aPav4,aPavT3,normal3,aPavId1]
+       17 1174673  477451  18841   0  0     pavement / runways and aprons / depth under them  [position3]
+        9  753408  399267      0   0  0     terrain / island ground / outer ring  [position3,normal3,uv2]
+       61  339040  213538    180   0  0     terrain / premises patch / ground  [position3,normal3,uv2,aPav1]
+       16  169564   27307   1316   0  0     pavement / runway lights / fixtures  [position3,normal3,uv2,color3]
+        5  147646   91147   4931   0  2     aircraft / characters / body and clothes  [position3,normal3,uv2,skinIndex4,skinWeight4]  WELD all 85279 / pos+nrm+uv 85279 / pos 78434
+       31  144524     124    287   0  2     forest / impostors / cards  [position3,normal3,uv2,aLayer1]
+       24   83968   73654   5828   0  2     aircraft / skin / surface (bareAlu) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 49372 / pos+nrm+uv 49372 / pos 48572
+        1   67010   54852   2107   0  0     aircraft / instrument panel / gauge faces  [position3,normal3,uv2]  WELD all 54852 / pos+nrm+uv 54852 / pos 34479
+       29   65216   66416   4656   0  2     aircraft / skin / surface (steelTube) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 36527 / pos+nrm+uv 36527 / pos 35067
+       11   63792   34584   1558   0  0     town / power lines / cable  [position3,normal3]
+        9   63440   38430   1573   0  0     water / buoys / body  [position3,normal3,uv2]
+       31   58053   29481   1444   0  0/2   props / prop library / texture array  [position3,normal3,uv2,uv12,mlRow1,skinIndex4,skinWeight4]
+       28   57344   30492   1765   0  0     terrain / island ground / fine ring  [position3,normal3,uv2,aCoarse1,aCoarseN3]
+       18   56234   52062   4523   0  0/2   aircraft / skin / structure (alclad) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 33498 / pos+nrm+uv 33388 / pos 31800
+       82   48832   26826   1124   0  0     terrain / island ground / ring (coarse)  [position3,normal3,uv2]
+        6   47097   35656   1808   0  0     terrain / strip stones / stones  [position3,normal3,uv2,aoV1,aRockH1,aRockM1]
+        2   46208   93016   6718   0  0/2   aircraft / skin / cabin liner (bareAlu)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 85367 / pos+nrm+uv 85367 / pos 27306
+       11   38664    1484     69   0  2     props / prop library / baked record  [position3,normal3,uv2,uv12]
+        8   36296   69140      0   0  0/2   town / houses / texture-array walls  [position3,normal3,uv2,aHouseLit1,aHouseWin3,aSlot1,aHC4,aHouseAO1,aHR1]
+        1   33047   19439   1678   0  1     aircraft / skin / cabin liner (alclad)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 18000 / pos+nrm+uv 18000 / pos 17441
+        4   31992    8937    446   0  1/0   water / sea / surface  [position3,normal3,uv2,aWater2]
+        2   23668   14378   1232   0  1/2   aircraft / skin / cabin liner (liner)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 12332 / pos+nrm+uv 12332 / pos 12332
+        2   20785   14727   1171   0  1/2   aircraft / skin / cabin liner (leatherDark)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 12681 / pos+nrm+uv 12681 / pos 12477
+        1   20584   12307    505   0  2     world / runway kit / windsock fabric  [position3,normal3,uv2]
+        6   19836   16872   1089   0  0     aircraft / landing gear / tyre and rim texture  [position3,uv2,normal3,aCav1,aRest4]  WELD all 10734 / pos+nrm+uv 10734 / pos 10098
+        2   16902   11730    885   0  2     aircraft / skin / surface (alclad) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 9684 / pos+nrm+uv 9684 / pos 8736
+       12   14718   20141   1195   0  2     aircraft / lights / reflector cup and socket  [position3,uv2,normal3,aCav1,aRest4]  WELD all 7865 / pos+nrm+uv 7865 / pos 7865
+        8   14240   12214    537   0  2/1/0 aircraft / model / body groups  [position3,uv2,normal3]  WELD all 7890 / pos+nrm+uv 7890 / pos 6973
+        9   10598   15002    886   0  2     aircraft / lights / lens  [position3,uv2,normal3,aCav1,aRest4]  WELD all 5795 / pos+nrm+uv 5795 / pos 5429
+        4    4608    1358     56   0  1/0   aircraft / propeller / blur disc  [position3,normal3,uv2]  WELD all 1358 / pos+nrm+uv 1358 / pos 1358
+        4    3860   11580    905   0  0     aircraft / glass / pane (shader)  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 2687 / pos+nrm+uv 2687 / pos 2681
+        4    3860    6783    549   0  2     aircraft / glass / pane (physical) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 2691 / pos+nrm+uv 2691 / pos 2685
+        2    2924    3517    240   0  2     aircraft / skin / surface (trim) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 1471 / pos+nrm+uv 1471 / pos 1470
+        4    1980    4893    272   0  0     aircraft / fuel tanks and batteries / vessel finish  [position3,uv2,normal3,aCav1,aRest4]  WELD all 1743 / pos+nrm+uv 1743 / pos 1183
+        7    1940    7516    463   0  2     aircraft / skin / surface (rubber) + scuff  [position3,uv2,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 1350 / pos+nrm+uv 1350 / pos 1350
+        1    1624    2072    157   0  2     aircraft / skin / cabin liner (panelMetal)  [position3,uv2,aStruct4,normal3,aCav1,aRest4]  WELD all 1049 / pos+nrm+uv 1049 / pos 817
+        1     288    1312    101   0  2     aircraft / skin / surface (acrylicEdge) + scuff  [position3,uv2,aStruct4,normal3,aCav1,aDmg4,aDmgD4,aRest4]  WELD all 289 / pos+nrm+uv 289 / pos 289
+   AIRCRAFT WELD: verts 594681, unique by all attributes 442514, by pos+nrm+uv 442404, by pos 348842; tris 641160, geo MB 39.24
+   OWNERS TOTAL: draws 592, tris 8740800, geo MB 315.92
+   BUFFER UPLOADS a frame (median): 75 calls, 1525 KB; attributes updated on the census frame, by owner: aircraft / skin / surface (steelTube) + scuff 2087 KB (22: position) | aircraft / skin / surface (bareAlu) + scuff 631 KB (10: position) | aircraft / skin / surface (alclad) + scuff 594 KB (2: position) | aircraft / model / body groups 417 KB (4: position) | aircraft / skin / structure (alclad) + scuff 301 KB (8: position) | aircraft / lights / reflector cup and socket 63 KB (4: position) | aircraft / skin / surface (rubber) + scuff 56 KB (4: position) | aircraft / lights / lens 55 KB (5: position) | aircraft / skin / surface (trim) + scuff 43 KB (1: position) | aircraft / glass / pane (shader) 4 KB (1: position) | fx / contact shadow / blobs 0 KB (1: aS)
+   errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+
+PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+  v1           77.32   30.63      0        0   215  1326
+  v2           73.12    32.7      0        0   227  1326
+TWIN_BISECT_OK
