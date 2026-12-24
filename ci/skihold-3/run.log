@@ -2,3 +2,6 @@ H3 HEAD 17808061bc92f97f804c06d9021bb57e5aa77298
 H3 build exit 0 14:39:39
 H3 stage1 exit 1 GATE SKISARDENT: FAIL (1)  14:57:11
 H3 direct exit 0 15:01:34
+H3 stage2 STOPPED by Pilot's amendment (H3/B3 superseded) 15:32:46; partial log kept as H3_gates.partial.log
+H4 HEAD 22968402ed76599ef2125b71f441c61376f3e4df 15:33:13
+H4 build exit 0 15:33:16

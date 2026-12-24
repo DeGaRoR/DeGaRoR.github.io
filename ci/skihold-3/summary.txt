@@ -1,4 +1,4 @@
-STAGE 1 DONE (stage 2 running: H3 on the box, B then B3 on helper 1). SKISARDENT: H3 FAIL (1) [M FAIL (1)] | B FAIL (2) | B3 FAIL (2).
+STAGE 1 DONE for H3/B3 (SUPERSEDED by Pilot amendment 2: H4 22968402e / B4 dcf4071d8 now running, stage 1 first). H3 stage 2 stopped, partial log kept.
 Refs (HEADs checked, built uncommitted): H3 17808061b (box); baseline for H3 = skihold-2's M 9bc7a13a5 logs; B 3456d75df (brutus-1 tip) and B3 baabc42f4 on helper 1 (claude/ci-results-skihold-3b 200f715, logs copied in). Old B3 8fe0434f7 never run (Pilot's amendment).
 
 -- H3 vs M:

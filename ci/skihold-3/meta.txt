@@ -3,3 +3,5 @@ job: skihold-3
 H3: 17808061bc92f97f804c06d9021bb57e5aa77298 (claude/pilot-skihold-1, SKI-HOLD 1+2+3) on the box; baseline skihold-2 M 9bc7a13a5 logs
 B: 3456d75dfa3e7c6987a6fc70384617450e12619c (brutus-1 tip, new baseline, run) and B3: baabc42f44b27a866a806536b2f4733087667f8c (claude/pilot-skihold3-b2) on helper 1 (Pilot amendment; 8fe0434f7 never started)
 out: claude/ci-results-skihold-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+H4: 22968402ed76599ef2125b71f441c61376f3e4df (claude/pilot-skihold-1, SKI-HOLD 1-4) on the box, vs skihold-2 M logs (Pilot amendment 2; H3 stage 2 stopped at 15:33:37)
+B4: dcf4071d88f5ef459ec5a2be273d3a53025f48d7 (claude/pilot-skihold3-b2) on helper 1, vs B 3456d75df
