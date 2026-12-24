@@ -6,6 +6,7 @@
 //   const TPL = require('./_test_planes.js');
 //   TPL.of(D).TEST_PLANES            the table, built against THAT design API (D = the CAGE_DESIGN instance the caller holds)
 //   TPL.of(D).testPlane(key)         the row of that key, or null
+//   TPL.of(D).keys()                 the rows' keys, in order
 //   TPL.of(D).testInactive(a)        why a row cannot be flown (an inactive option it selects, or its `blocked`), or null
 //   TPL.TEST_PLANES / testPlane / testInactive   the same, bound to require('./_cage_design.js')
 //   in a page or a worker (no require): load this file after _cage_design.js; it publishes window.CAGE_TEST_PLANES
@@ -1480,6 +1481,7 @@ function of(D) {
   return {
     get TEST_PLANES() { return tableOf(D); },
     testPlane: key => tableOf(D).find(a => a.key === key) || null,
+    keys: () => tableOf(D).map(a => a.key),
     // (a mock design API may carry its own: GATE DESIGN's clone answers with the REAL instance's, as it did)
     testInactive: a => (typeof D.testInactive === 'function' ? D.testInactive(a) : inactiveOf(D, a)),
   };

@@ -34,9 +34,12 @@
     fin: 'fin', stab: 'stab', pod: 'body' };
 
   function birth(W, key) {
-    const D = W.CAGE_DESIGN, T = W.CAGE_TEST_PLANES.of(D);   // (tools/_test_planes.js, loaded by dt_manifest OWN)
+    // the test planes are TOOLS ONLY (tools/_test_planes.js, loaded by dt_manifest OWN for the table's worker and node
+    // context); the game inlines this file for its blueprint view, which never births - there it says so
+    if (!W.CAGE_TEST_PLANES) throw new Error('no test planes here: they are tools only (load tools/_test_planes.js)');
+    const D = W.CAGE_DESIGN, T = W.CAGE_TEST_PLANES.of(D);
     const a = T.testPlane(key);
-    if (!a) throw new Error('no archetype ' + key + ' (one of: ' + T.TEST_PLANES.map(x => x.key).join(' ') + ')');
+    if (!a) throw new Error('no archetype ' + key + ' (one of: ' + T.keys().join(' ') + ')');
     return D.designBake(a.sel, a.over);
   }
 
