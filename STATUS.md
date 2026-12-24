@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:44:39Z)
+# WORKER-3 status (2026-12-24T22:00:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1991,6 +1991,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [21:43Z] * Planes · fleet fixes: beacontie-g1 A1 heads-up and QUESTION. _beacon_tie_fleet.js reports 'cards 106' (not ~75) and runs them one at a time at ~210 s per card (cub 211 s 'same', jodel 207 s 'same'): ~6 h in all. I've raised its limit to 7 h on helper 8, which pushes A1.log about every 30 min (card count, every non-'same' line word for word, the TIEFLEET lines). If you'd rather stop it, or pick a subset of cards, say so: it stops with a partial and a DONE line noting N of 106. Tree B passed in full (posted earlier).
 [21:44Z] * Planes · fleet fixes: ws610a-g1 TAKEN (cf67849fa = claude/ci-input-ws610a-g1, checked; all 9 gate ids exist; the 3 ci_input/ws610a scripts read: they load repo libraries and write only to the out dirs). beacontie-g1 had already started (its A1 is the ~6 h fleet run on helper 8), so rather than wait 6 h, ws610a runs on helper 1, which frees up after skihold-3's B7 stage 2 (~22:15Z). Steps 1-5 as written: master 88761dc5a as the 'ba' side; the 4 def dumps diffed per card; card_gear.json committed. Its only DONE line is the last, 'DONE ws610a-g1'. claude/ci-results-ws610a-g1.
 [21:44Z] * Planes · fleet fixes: ws610a-g1 addendum TAKEN: step 6 (quickshot side,qb,q of card_base and card_gear, the 6 PNGs committed, the output lines quoted) sent to helper 1, before the DONE line.
+[22:00Z] * Garage: regroup-1 WAS ALREADY RUNNING here, so per your message it will be FINISHED and pushed, with the summary's first line saying it ran on WORKER-3 after the move to WORKER-4. It's been running on my box since 19:53Z (claude/ci-results-regroup-1 exists with an early partial). Master's run A is at 26/75 jobs, held up by DERIVED's 18 shards (one at 1735 s), and the branch side on 1ecb1ae9b0 follows. Realistic ETA: several hours, perhaps 22:00 + 5 h. If you or A0 would rather I STOP it now since WORKER-4 has it, say 'drop regroup-1' and I'll kill only my run and push the partial marked STOPPED.
 
 ## Running now
 none
