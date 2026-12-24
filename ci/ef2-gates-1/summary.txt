@@ -1,0 +1,31 @@
+ef2-gates-1: 4 PASS / 2 FAIL / 0 NO VERDICT of the 6 (by gate, the last verdict where a gate ran alone again); EDITFASTEQ: not run yet
+
+HEAD 16272f7080b1529b3ef7b073c90406f72314e656 checked (git rev-parse HEAD in /workspace/wt); build exit 0 16:26:13 (never committed)
+
+-- GATE lines (the 6, run_gates --jobs=2)
+GATE EDITFAST: FAIL (1 row)
+GATE CAGEFIT: PASS
+GATE ACCEPT: PASS
+GATE ROUNDTRIP: PASS
+GATE FRAMECOST: FAIL (9)
+GATE COMMITHYGIENE: PASS
+
+-- FAIL rows, word for word
+EDITFAST
+    FAIL 1a the loop's 0.1 s tick lays the flight screen out only outside the garage  <- its flLayout calls: flLayout();
+FRAMECOST
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+-- EDITFASTEQ, 4 shards, each alone (GATE line, FAIL rows and shard / partition lines)
+shard 0/4: not run yet
+shard 1/4: not run yet
+shard 2/4: not run yet
+shard 3/4: not run yet
