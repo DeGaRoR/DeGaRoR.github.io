@@ -1,4 +1,4 @@
-RUNNING hlodrt-1: A(branch) 9/1/0, B(master side) not run (P/F/NV, 10 gates); NEW reds: n/a
+PART DONE hlodrt-1: A(branch) 9/1/0, B(master side) 9/1/0 (P/F/NV, 10 gates); NEW reds: none
 hlodrt-1 (* World via A0, confirmed by WORKER-2): A = claude/world-hlodrt 2a9102e6fd288b042f43abe2c6ebd81bd04e30e4 vs B = claude/a0-brutus-1 88761dc5ad6603124e130cdbaa07d5c7babbafe1. Verdicts from each gate's own "GATE NAME: verdict" lines only; a section is read whole, from its === header to the next; timing-table rows left out; run_gates prints a check's row only when it fails. A red is NEW when A fails and B does not; master's when B fails too.
 
 == meta (exit codes, HEAD checks, skips, reruns)
@@ -6,20 +6,58 @@ hlodrt-1 (* World via A0, confirmed by WORKER-2): A = claude/world-hlodrt 2a9102
   a step build: exit 0  (2026-12-24T21:58:57Z .. 2026-12-24T21:59:01Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-hlodrt-1/A_build.log 2>&1
   a: gates start, nproc 4, loadavg 0.80 1.35 1.71 2/155 17806
   a step gates: exit 1  (2026-12-24T21:59:01Z .. 2026-12-24T22:15:26Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=STAGES,TARR,LODS,PREMISES,COMPSTEPS,FRAMECOST,PIERS,GAMEPREM,CONTRACTS,COMMITHYGIENE > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-hlodrt-1/A_gates.log 2>&1
+  b: HEAD checked 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (status after checkout: 0 changes)
+  b step build: exit 0  (2026-12-24T22:15:42Z .. 2026-12-24T22:15:45Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-hlodrt-1/B_build.log 2>&1
+  b: gates start, nproc 4, loadavg 2.17 2.99 2.64 1/158 19741
+  b step gates: exit 1  (2026-12-24T22:15:45Z .. 2026-12-24T22:31:19Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=STAGES,TARR,LODS,PREMISES,COMPSTEPS,FRAMECOST,PIERS,GAMEPREM,CONTRACTS,COMMITHYGIENE > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-hlodrt-1/B_gates.log 2>&1
 
 == by name: gate | A (branch) | B (master side) | red
+  STAGES         PASS        PASS        
+  TARR           PASS        PASS        
+  LODS           PASS        PASS        
+  PREMISES       PASS        PASS        
+  COMPSTEPS      PASS        PASS        
+  FRAMECOST      FAIL        FAIL        master's
+  PIERS          PASS        PASS        
+  GAMEPREM       PASS        PASS        
+  CONTRACTS      PASS        PASS        
+  COMMITHYGIENE  PASS        PASS        
 
 == 10 gates: GATE lines, A | B
-  STAGES       PASS: PASS  |  not run
-  TARR         PASS: PASS  |  not run
-  LODS         PASS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5 / PASS  |  not run
-  PREMISES     PASS: PASS  |  not run
-  COMPSTEPS    PASS: PASS  |  not run
-  FRAMECOST    FAIL: FAIL (9)  |  not run
-  PIERS        PASS: PASS  |  not run
-  GAMEPREM     PASS: PASS  |  not run
-  CONTRACTS    PASS: PASS  |  not run
-  COMMITHYGIENE PASS: PASS  |  not run
+  STAGES       PASS: PASS  |  PASS: PASS
+  TARR         PASS: PASS  |  PASS: PASS
+  LODS         PASS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5 / PASS  |  PASS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5 / PASS
+  PREMISES     PASS: PASS  |  PASS: PASS
+  COMPSTEPS    PASS: PASS  |  PASS: PASS
+  FRAMECOST    FAIL: FAIL (9)  |  FAIL: FAIL (9)
+  PIERS        PASS: PASS  |  PASS: PASS
+  GAMEPREM     PASS: PASS  |  PASS: PASS
+  CONTRACTS    PASS: PASS  |  PASS: PASS
+  COMMITHYGIENE PASS: PASS  |  PASS: PASS
+
+== 10 gates: rows that differ (FAIL rows on one side only; numbers masked only to pair the same check; rows word for word)
+  STAGES       no FAIL rows on either side
+  TARR         no FAIL rows on either side
+  LODS         no FAIL rows on either side
+  PREMISES     no FAIL rows on either side
+  COMPSTEPS    no FAIL rows on either side
+  FRAMECOST    A FAIL | B FAIL  (FAIL rows: A 9, B 9, identical on both 9)
+      (no difference: the same FAIL rows word for word on both)
+  PIERS        no FAIL rows on either side
+  GAMEPREM     no FAIL rows on either side
+  CONTRACTS    no FAIL rows on either side
+  COMMITHYGIENE no FAIL rows on either side
+
+== FAIL rows identical on both sides
+  FRAMECOST      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FRAMECOST      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FRAMECOST      FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FRAMECOST      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FRAMECOST      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FRAMECOST      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FRAMECOST      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FRAMECOST      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FRAMECOST      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
 
 == FRAMECOST lines naming programs (both sides, word for word)
   A (A_gates.log): 
@@ -27,6 +65,21 @@ hlodrt-1 (* World via A0, confirmed by WORKER-2): A = claude/world-hlodrt 2a9102
       info cub stand: the aeroplane draws 155 main + 0 shadow + 0 other (1 skinned), 104 materials, 14 programs, 288 meshes
       info cub taxi: the aeroplane draws 155 main + 0 shadow + 0 other (1 skinned), 104 materials, 14 programs, 288 meshes
       ok   cessna: the page booted, rolled out and rendered its views  (garage 257.0 s, roll-out 71.8 s, total 349.7 s wall; 434 programs; page errors 144)
+      info cessna stand: the aeroplane draws 160 main + 0 shadow + 0 other (7 skinned), 107 materials, 15 programs, 317 meshes
+      info cessna taxi: the aeroplane draws 160 main + 0 shadow + 0 other (7 skinned), 107 materials, 15 programs, 317 meshes
+      stand/gl.useProgram                                 169      169.5
+      stand/programs                                       96      100.5  ALLOW
+      taxi/gl.useProgram                                168.5      147.5  down
+      taxi/programs                                      80.5       81.5
+      stand/gl.useProgram                               176.5      174.5
+      stand/programs                                     99.5      101.5
+      taxi/gl.useProgram                                175.5      150.5  down
+      taxi/programs                                      84.5       82.5
+  B (B_gates.log): 
+      ok   cub: the page booted, rolled out and rendered its views  (garage 260.6 s, roll-out 64.7 s, total 405.4 s wall; 445 programs; page errors 180)
+      info cub stand: the aeroplane draws 155 main + 0 shadow + 0 other (1 skinned), 104 materials, 14 programs, 288 meshes
+      info cub taxi: the aeroplane draws 155 main + 0 shadow + 0 other (1 skinned), 104 materials, 14 programs, 288 meshes
+      ok   cessna: the page booted, rolled out and rendered its views  (garage 285.3 s, roll-out 96.9 s, total 407.4 s wall; 450 programs; page errors 144)
       info cessna stand: the aeroplane draws 160 main + 0 shadow + 0 other (7 skinned), 107 materials, 15 programs, 317 meshes
       info cessna taxi: the aeroplane draws 160 main + 0 shadow + 0 other (7 skinned), 107 materials, 15 programs, 317 meshes
       stand/gl.useProgram                                 169      169.5
