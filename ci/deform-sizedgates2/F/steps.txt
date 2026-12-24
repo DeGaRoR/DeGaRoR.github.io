@@ -7,3 +7,6 @@ batch 02 finished, loop paused for perf-garage-3 12:49:37Z
 F HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 15:18:45Z
 batch 03 start 15:18:45Z
 batch 03 finished, loop paused for disc-e's PAVEXACT 15:50:15Z
+F HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 16:02:22Z
+batch 04 start 16:02:22Z
+batch 04 INTERRUPTED (killed by WORKER-9 16:34:19Z for a landing job, reds-fulltip-5: one lane, nothing beside it); it re-runs whole on resume
