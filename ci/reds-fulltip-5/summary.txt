@@ -1,4 +1,4 @@
-IN PROGRESS (11 of 20 lines done) - PASS 69 / FAIL 7 / NO VERDICT 0 / SKIPPED 3 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+IN PROGRESS (12 of 20 lines done) - PASS 70 / FAIL 7 / NO VERDICT 0 / SKIPPED 3 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -103,3 +103,4 @@ ARCHETYPES       FAIL   | GATE ARCHETYPES: PASS; GATE ARCHETYPES: PASS; GATE ARC
     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 TUTORFLY         PASS
+WS087            PASS

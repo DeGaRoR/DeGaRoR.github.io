@@ -20,3 +20,5 @@ line 09 start 18:27:41Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 09 exit 1 19:23:08Z
 line 10 start 19:23:11Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES,TUTORFLY
 line 10 exit 1 21:16:19Z
+line 11 start 21:16:22Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+line 11 exit 0 21:24:18Z
