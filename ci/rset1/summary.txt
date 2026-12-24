@@ -1,0 +1,49 @@
+DONE - rset1 (from * World · airfields, WS-579), 80d6e86d5 (claude/pav-prof-1), build 1745690b82da: 0 PASS, 3 FAIL, 0 NO VERDICT.
+ROADLOD     FAIL (5)   FAIL 8k. a 'rollanim' camera over 60 frames: 60 fallbacks, 2437440 triangles (60 x the uncut layout's 40624), versions 1/1/0 -> 2/2/0 (no upload), 0 holes; the main camera counted under road:main (500
+FRAMECOST   FAIL (23)  FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+ROUNDTRIP   FAIL (4)   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+Totals: 0 PASS / 3 FAIL / 0 NO VERDICT; nothing SKIPPED.
+
+ROUNDTRIP: in run.log it was CUT ('[spawn error] ETIMEDOUT after 1800000 ms', the runner's default 30 min). Re-run ALONE (rerun_roundtrip.log) with a runner copy whose only change is that limit raised to 3 h (tools/run_gates_long.js, untracked, deleted after; the gate unedited): 'GATE ROUNDTRIP: FAIL (4)' in 1987.7 s. The verdict above is that re-run's GATE line.
+
+Every FAIL row, word for word:
+-- ROADLOD
+FAIL 8k. a 'rollanim' camera over 60 frames: 60 fallbacks, 2437440 triangles (60 x the uncut layout's 40624), versions 1/1/0 -> 2/2/0 (no upload), 0 holes; the main camera counted under road:main (500 draws)
+FAIL 10b. the roll-out, 40 frames, the main camera still + rollanim's 80 fallback draws: 0 bytes of bufferData, 228960 of bufferSubData, 0 stale draws (want 0 / 0 / 0)
+FAIL 11a. still 32 ticks: settled once (6); drawn at 675576 (= 2 x lb), 22512 triangles = the zero cut's 22512 non-zero ones in its order, 0 zeroed (the zero cut drew 46256)
+FAIL 11c. a 12 deg turn: the zero cut drawn on that tick (start 0, 27376 triangles = the near chunks + the new wedge), then settled again on the new view in its order (27376)
+FAIL 11d. three turns, each settled (0 settles): 0 stale draws, 0 ranged sends, 1 buffer made (the first draw)
+-- FRAMECOST
+  FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4192
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13225
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63336
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4841
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15172
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70999
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+-- ROUNDTRIP (re-run)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
+  FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+-- ROUNDTRIP's roll-out MB rows (re-run):
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 17 / 0 (roll-out 2: the new aeroplane's own))
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 19 / 0 (roll-out 2: the new aeroplane's own))
+
+Note (WORKER-9): ROUNDTRIP's 4 rows are the same text as the 4 card-only rows heads-1 found on brutus-1 eb1e680a2 (brutus1-pav), where master 9bc7a13a5 did not have them. No master side was asked for here.
