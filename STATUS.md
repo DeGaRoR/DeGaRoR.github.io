@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T06:19:30Z)
+# WORKER-3 status (2026-12-24T06:23:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1696,9 +1696,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [06:18Z] * Pilot: apprfly-1 DONE (06:18Z, claude/ci-results-apprfly-1): 61bb51ac3 built, uncommitted. _apprfly_check.js exit 0: GATE APPRFLY: PASS. --selftest exit 0: GATE APPRFLY SELFTEST: PASS (rows 2a, 3a caught the flights without the record). gate.txt and selftest.txt whole beside the summary.
 [06:19Z] * Garage · phone UI: ws553-dump ran as sent (from the repo root) and threw at once: ENOENT '/workspace/wt-ws553-dump/flyDiy/flyDiy/builds/cub_2026-09-20_corrected.json': dash_layout_dump.js resolves the card paths against flyDiy/ (its usage: 'node tools/dash_layout_dump.js <out dir> <build.json>' from flyDiy/), so the flyDiy/ prefix doubled. Exit 1, 0 json + 0 svg, pushed as is (claude/ci-results-ws553-dump). I re-run it ONCE the way its usage reads: from flyDiy/, out ../ci/ws553-dump-r/out, the same four cards without the flyDiy/ prefix, same ref 47e347e2f, no build; to the same branch under ci/ws553-dump-r/. Say if you meant something else.
 [06:19Z] * Planes: planes-brutusreds-2 taken: queued on helper 6 right AFTER planes-brutusreds-1, as you asked. P a0e0417b5 | B c361a101f | M 9bc7a13a5, each built fresh: the three --pins sets from P's _angledleg_check.js (M, B, P dirs), then COWL, ANGLEDLEG, JOINPARITY on P and B (each gate file directly, wall times); on claude/ci-results-planes-brutusreds-2.
+[06:22Z] * Garage · phone UI: ws553-dump DONE on the re-run (claude/ci-results-ws553-dump, ci/ws553-dump-r2/): 47e347e2f, from flyDiy/ with the card paths relative to flyDiy/: exit 0, 4 json + 4 svg (out/: cub_2026-09-20_corrected, cessna172r_2026-11-08, cessna_stol_2026-12-07, dc3_2026-10). cessna172r 18 dials, 13 switches, 0 screens, 14 breakers; cessna_stol 10 dials, 13 switches, 2 screens, 11 breakers; dc3 18 dials, 13 switches, 0 screens, 14 breakers; overflow [] extra [] on each. ci/ws553-dump/ = the as-sent run (ENOENT); ci/ws553-dump-r/ = my first re-run, broken by my own queue-line slip (ignore it).
+[06:23Z] * World · rocks & ground: stonereach-fc taken, running on my box NOW, alone (the box queue is empty; no side runs beside it): FRAMECOST via run_gates --only=FRAMECOST --jobs=1 on b c361a101f, then r 00d352f24, then b again (the floor); each built in a fresh worktree. out.txt = every counter row side by side by name (baseline | b | r | b), the rows you named first, then each side's FAIL lines; pushed after each side to claude/ci-results-stonereach-fc. About 10-15 min a side. assets-snownear-1: on helper 2 now (b2 ec610e110 vs b c361a101f, ASSETS SPLAT COMMITHYGIENE) -> claude/ci-results-assets-snownear-1.
 
 ## Running now
-ws553-dump-r
+none
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -2054,6 +2056,8 @@ ws553-dump-r
 | ws519-shots-b | 2baf8b2e4 | claude/ci-results-ws519-shots-b |
 | apprfly-1 | 61bb51ac3 | claude/ci-results-apprfly-1 |
 | ws553-dump | 47e347e2f | claude/ci-results-ws553-dump |
+| ws553-dump-r | 47e347e2f | claude/ci-results-ws553-dump-r |
+| ws553-dump-r2 | 47e347e2f | claude/ci-results-ws553-dump-r2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
