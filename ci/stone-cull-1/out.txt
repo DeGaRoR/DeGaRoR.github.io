@@ -1,0 +1,23 @@
+PARTIAL stone-cull-1 (m pending): b 6888e2e99 9/1/0, m c361a101f pending (helper 9's logs not on claude/ci-results-stone-cull-1-m yet)
+b = 6888e2e9955bd18f5587fffd5841cea28b8ff759 (claude/stone-cull-1 tip, built here)
+m = c361a101f40f192c15f08f699682815e434c046b (b's parent; run by helper 9)
+
+== b vs m, by gate name (each gate's own GATE line) ==
+MATLIB: b PASS [GATE MATLIB: PASS] | m pending
+ROCKDARK: b PASS [GATE ROCKDARK: PASS] | m pending
+ROCKS: b PASS [GATE ROCKS: PASS] | m pending
+ROCKMAP: b PASS [GATE ROCKMAP: PASS] | m pending
+COVER: b PASS [GATE COVER: PASS] | m pending
+WORLDRENDER: b PASS [GATE WORLDRENDER: PASS] | m pending
+PROGRAMS: b FAIL [GATE PROGRAMS: FAIL (1)] | m pending
+MATONCE: b PASS [GATE MATONCE: PASS] | m pending
+BOOT: b PASS [GATE BOOT: PASS] | m pending
+COMMITHYGIENE: b PASS [GATE COMMITHYGIENE: PASS] | m pending
+
+== every failing row, word for word, labelled ==
+[PROGRAMS]
+  b (m pending): FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+== ROCKMAP row 5: wall-clock, read only, not a verdict ==
+b: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.05 ms (max 6.3), total 1694 ms, instances 66428]   (wall-clock, read only, not a verdict)
+m: pending   (wall-clock, read only, not a verdict)

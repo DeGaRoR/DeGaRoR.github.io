@@ -1,0 +1,30 @@
+job: stone-cull-1, b side (helper 25); m side by helper 9 (claude/ci-results-stone-cull-1-m)
+claim: claude/ci-results-stone-cull-1 59f937c7f "CLAIMED by helper 25", from master 9bc7a13a5
+b = 6888e2e9955bd18f5587fffd5841cea28b8ff759 (claude/stone-cull-1 tip); its parent c361a101f40f192c15f08f699682815e434c046b = m
+checkout: this session's first clone is shallow (git rev-parse --is-shallow-repository = true), so a fresh full blobless clone was made (git clone --filter=blob:none --no-checkout <origin> /workspace/sc-clone), then git worktree add --detach /workspace/wt-sc-b 6888e2e99...; is-shallow false
+  worktree start 2026-12-24T05:36:26Z
+  worktree end 2026-12-24T05:38:28Z rev-parse 6888e2e9955bd18f5587fffd5841cea28b8ff759 is-shallow false
+  build start 2026-12-24T05:38:28Z
+  build exit 0 2026-12-24T05:38:31Z
+  gates start 2026-12-24T05:38:31Z
+  gates exit 1 2026-12-24T05:46:15Z
+  BDONE
+commands, from the worktree's flyDiy/:
+  node tools/build.js > ../ci/stone-cull-1/b_build.log 2>&1      (not committed)
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MATLIB,ROCKDARK,ROCKS,ROCKMAP,COVER,WORLDRENDER,PROGRAMS,MATONCE,BOOT,COMMITHYGIENE > ../ci/stone-cull-1/b_gates.log 2>&1
+  (CHROME not set: the runner found Chrome itself)
+git status --porcelain after:
+   D flyDiy/career_core.67203272.js
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/lab/index.html
+   M flyDiy/lab/sw.js
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  ?? ci/
+  ?? flyDiy/career_core.80d05e70.js
+  ?? flyDiy/handbook.77c5e16d.js
+machine: nproc 4, node -v v22.24.0, 15 GiB RAM, no swap, no real GPU (Chromium is SwiftShader); nothing else ran beside it
+dmesg kills during the b run: none (the only "Killed process" lines in dmesg are from 2026-12-23, before this job: 0 in all)
+no NO VERDICT, so no rerun
