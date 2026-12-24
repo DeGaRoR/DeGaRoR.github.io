@@ -72,7 +72,13 @@ line 06 (rc 0): UISMOKE-PHONEFLY UISMOKE WATERTANK DMGFALL WINCH MUDFLY AFB0220
   WINCH              PASS: GATE WINCH: PASS
   MUDFLY             PASS: GATE MUDFLY: PASS
   AFB0220            PASS: GATE AFB0220: PASS
-line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,PRECISE,DMGHEAL,SIMDIVERGE,JOINPARITY,GARAGEBUGS-PAGE
+line 07 (rc 1): NACLAG PRECISE DMGHEAL SIMDIVERGE JOINPARITY GARAGEBUGS-PAGE
+  NACLAG             PASS: GATE NACLAG: PASS
+  PRECISE            PASS: GATE PRECISE: PASS
+  DMGHEAL            PASS: GATE DMGHEAL: PASS
+  SIMDIVERGE         PASS: GATE SIMDIVERGE: PASS
+  JOINPARITY         FAIL: GATE JOINPARITY: 1 FAIL
+  GARAGEBUGS-PAGE    PASS: GATE GARAGEBUGS-PAGE: PASS
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
 line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
@@ -89,5 +95,7 @@ line 20 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 
 FAIL rows, word for word (per gate):
+-- JOINPARITY
+  FAIL no tool flies a validated build raw: _editfast_eq_check.js
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 63 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 68 / FAIL 1 / NO VERDICT 0
