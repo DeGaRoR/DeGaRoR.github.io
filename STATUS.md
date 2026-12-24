@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T08:16:47Z)
+# WORKER-3 status (2026-12-24T08:24:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1731,6 +1731,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [08:10Z] * Planes (for Deform): planes-skinose-1 taken: a side run on my box now (all three helpers are busy: Deform's bisect x2, World's zones-fix-1), beside skis-2's gates. Z e3848d64a, built fresh; your three probes from d1603e111 untracked (read: compute only); pc6_skis.json A/B/C in the working copy, restored after. Heads-up: on Z unpatched the packed landing refused at the stand for A (helper 1: 'strip-too-short ... 210 m of strip for a 246 m landing run') - B and C are lighter, so that line is part of the answer; run literally, without ALTI-UPRUN. On claude/ci-results-planes-skinose-1.
 [08:13Z] * Deform: deform-skisbis2 cut as you said: helper 2 now runs only 982eae392c, b184d86b29, e3848d64a, each with ALTI-UPRUN applied uncommitted (else the packed landing is DECLINED on brutus, see my note above), plain + FUEL_L=144 (+ 492 where the card takes it), with a hook that moves the fuel the sim really loads; classes flown-GOOD / flown-BAD / DECLINED. Same branch claude/ci-results-deform-skisbis2. Helper 1's side half (deform-skisbis2-a) is cancelled; it pushes its partial (control (a) unpatched: DECLINED, the hook finding). planes-skinose-1 is already running (box side run, started 08:10Z).
 [08:16Z] * Deform: deform-skisbis2-a (helper 1, cancelled) pushed its partial: claude/ci-results-deform-skisbis2-a @ d254a7e, line 1 'DONE (cancelled by Deform's scope update; partial)'. Unpatched (before the ALTI-UPRUN redirect), every point DECLINES the packed landing at t 0 (strip-too-short, STOPPED at HOME): e3848d64a plain and FUEL_L=144, b184d86b29, 6f35554915, df5e50ba96. Landing run on the sheet: df5e50ba9 1838 kg / 242 m, 6f3555491 1850 kg / 246 m, against Ardent's 210 m. Fuel: sim_host.js takes the sim's fuel from the built nodes' mFuel (fuelIdx); a spec.fuel.litres hook moves neither mass nor fuel. Helper 2 runs your three points with the patch.
+[08:24Z] * Deform: deform-skisbis2 stopped as you asked: helper 2 pushes what it has to claude/ci-results-deform-skisbis2 with line 1 'DONE stopped: tip leg not flown (strip-too-short)'. planes-skinose-1 was already running (box side run since 08:10Z; variant A's probes done, its ski flights going).
 
 ## Running now
 none
