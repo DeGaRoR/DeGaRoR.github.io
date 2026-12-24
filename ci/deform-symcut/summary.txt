@@ -1,0 +1,33 @@
+DONE deform-symcut: SIZECORE T PASS / W PASS; cuts ls4 exit 0, archae exit 0
+
+T = claude/deform-glidertrial 720cf39df4c3e475b6e395d943233585a9a247a8 (contains b89613520c); W = claude/deform-sizing-wip b89613520cd19531826396f8941df71da30a20a9.
+SIZECORE (node flyDiy/tools/_size_core_check.js, from the repo root):
+  T (out/sizecore.txt):     "GATE SIZECORE: PASS" | "ok   C the two sides built alike: 180 mirror pairs, 0 differ" | FAIL rows: none
+  W (out/sizecore_wip.txt): "GATE SIZECORE: PASS" | "ok   C the two sides built alike: 180 mirror pairs, 0 differ" | FAIL rows: none
+
+THE CUTS on T (node flyDiy/tools/size_cards.js --cut=<card> --out=ci/deform-symcut/out/sizing_<c>_sym.json; numbers from the .report.json):
+  == ls4 (builds/candidates/ls4_2026-11.json)
+    sym: members 48 | kg {"fittings": 0.49, "tail": 0.16, "wing": 2.78, "fuselage": 0, "total": 3.44} | empty 255.66 -> 259.1 kg | CG before {"m": 505.66, "x": 1.6765, "z": 0.4431} after {"m": 509.1, "x": 1.6805, "z": 0.4438} | short 5, under 5 | rounds 5 | of d0ebf581 rating sailplane | 480.363 s
+    r0:  members 42 | kg {"fittings": 0.55, "tail": 0.15, "wing": 2.52, "fuselage": 0, "total": 3.22} | empty 255.66 -> 258.88 kg | CG before {"m": 505.66, "x": 1.6765, "z": 0.4431} after {"m": 508.88, "x": 1.6807, "z": 0.4438} | short 6, under 6 | rounds 5 | of d0ebf581 rating sailplane
+    r0 -> sym: total kg 3.22 -> 3.44; members 42 -> 48; map keys 42 -> 48; frame signature same
+    under (sym): [["VF-S6TL", "fittings", 1.04, "flown"], ["VF-S6TR", "fittings", 1.04, "flown"], ["VF-TPB", "fittings", 1.03, "elevUpD"], ["WF-WF", "wing", 1.02, "bench"], ["WR-WR", "wing", 1.02, "bench"]]
+  == archae (builds/archaeopteryx_2026-11-10.json)
+    sym: members 53 | kg {"fittings": 0.01, "tail": 0.05, "wing": 0, "fuselage": 1.69, "total": 1.75} | empty 81.21 -> 82.96 kg | CG before {"m": 166.21, "x": 1.3228, "z": 0.3029} after {"m": 167.96, "x": 1.3198, "z": 0.3055} | short 4, under 4 | rounds 5 | of 251d23cf rating normal | 536.785 s
+    r0:  members 52 | kg {"fittings": 0.01, "tail": 0.05, "wing": 0, "fuselage": 1.69, "total": 1.74} | empty 81.21 -> 82.95 kg | CG before {"m": 166.21, "x": 1.3228, "z": 0.3029} after {"m": 167.95, "x": 1.3198, "z": 0.3054} | short 6, under 6 | rounds 5 | of 251d23cf rating normal
+    r0 -> sym: total kg 1.74 -> 1.75; members 52 -> 53; map keys 52 -> 53; frame signature same
+    under (sym): [["HB-HB", "tail", 1.04, "elevUpD"], ["HR-HR", "tail", 1.03, "elevDownD"], ["HB-HF", "tail", 1.03, "elevUpD"], ["HR-HF", "tail", 1.02, "elevDownD"]]
+
+MIRROR CHECK (mirror_check.js, probe only). How keys were matched: map keys are node-index pairs (genSizeKey "a,b"), not named
+left/right, so the card's def was built as size_cards.js builds it (LB.loadBuild(card).spec -> C.buildGen) on T. A node's mirror is the
+node at (x, y, -z) within 1 mm, and a key's mirror key is genSizeKey(mirror(a), mirror(b)). A key that is its own mirror (on the
+centreline) is skipped. Values are compared exactly.
+  sym ls4:    48 map keys; 20 mirror pairs, 0 differ exactly (0 beyond 1e-9 relative); 8 keys on the centreline (own mirror); 0 keys whose mirror is not in the map
+  sym archae: 53 map keys; 25 mirror pairs, 0 differ exactly (0 beyond 1e-9 relative); 3 keys on the centreline (own mirror); 0 keys whose mirror is not in the map
+  => 0 differ on both cards (expected 0).
+  For reference, the r0 maps (claude/ci-results-deform-glidercut ci/deform-glidercut/out/), checked the same way on T's numbering
+  (valid: each r0 report's frame signature "of" equals the sym cut's - d0ebf581 / 251d23cf):
+  r0 ls4:     42 map keys; 15 mirror pairs, 6 differ exactly (6 beyond 1e-9 relative); 8 keys on the centreline (own mirror); 4 keys whose mirror is not in the map
+  r0 archae:  52 map keys; 24 mirror pairs, 9 differ exactly (9 beyond 1e-9 relative); 3 keys on the centreline (own mirror); 1 keys whose mirror is not in the map
+  (the differing pairs are listed in mirror_*_r0.txt: stab HF/HR/HB members and wing WF/WB members, rel 1e-2 .. 1.5e-1)
+
+r0 -> sym: ls4 3.22 -> 3.44 kg, 42 -> 48 members; archae 1.74 -> 1.75 kg, 52 -> 53 members (the per-class kg are above).

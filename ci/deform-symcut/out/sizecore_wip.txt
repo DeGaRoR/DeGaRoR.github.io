@@ -1,0 +1,28 @@
+A. THE RATING LIST
+ok   A the keys in the row's order: normal,light,sailplane,aerobatic,utility,transport
+ok   A the old four keep their g (no saved build moves)
+ok   A utility +4.4 (14 CFR 23.337(a))
+ok   A transport by weight: 1000 kg 3.80, 5000 kg 3.24, 12000 kg 2.76, 30000 kg 2.50, 80000 kg 2.50
+ok   A transport capped at 3.8 (light) and floored at 2.5 (heavy), 14 CFR 25.337(b)
+ok   A transport negative -1.0 g (14 CFR 25.337(c))
+ok   A every label shows its g
+ok   A the garage row is the one list (certCat, 0..5)
+B. THE SIGNATURE CARRIES THE RATING
+ok   B absent = normal
+ok   B the paint, the wear and the build's own keepings leave it alone
+ok   B a design row moves it (the rating row in the spec)
+ok   B the same frame, normal vs utility: 5e44ddc9 / 24de2836
+C. THE PASS (one round, the Cub)
+ok   C a map of 16 members, +0.69 kg, 6 short, 36.0 s
+ok   C every ratio past 1 and under the cap
+ok   C the two sides built alike: 180 mirror pairs, 0 differ
+ok   C its signature is the unsized build's
+ok   C buildGen applies it: {"applied":true,"n":16,"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.67,"total":0.69}}
+ok   C another rating (utility): stale, the unsized build
+ok   C the stale build has the frame's members
+ok   C a repaint keeps it applied
+ok   C the sized build's resolved spec re-fed keeps it applied (its _frame moved with the CG)
+D. THE WIRING
+ok   D the worker runs the core's pass
+ok   D the roll-out waits; SIZE_STATE for the bar
+GATE SIZECORE: PASS

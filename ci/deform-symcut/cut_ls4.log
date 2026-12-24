@@ -1,0 +1,70 @@
+round 0/5 under 39 92 s
+round 1/5 under 20 175 s
+round 2/5 under 10 256 s
+round 3/5 under 7 327 s
+round 4/5 under 5 409 s
+round 5/5 under 5 479 s
+{
+ "card": "builds/candidates/ls4_2026-11.json",
+ "of": "d0ebf581",
+ "rating": "sailplane",
+ "members": 48,
+ "short": 5,
+ "under": [
+  [
+   "VF-S6TL",
+   "fittings",
+   1.04,
+   "flown"
+  ],
+  [
+   "VF-S6TR",
+   "fittings",
+   1.04,
+   "flown"
+  ],
+  [
+   "VF-TPB",
+   "fittings",
+   1.03,
+   "elevUpD"
+  ],
+  [
+   "WF-WF",
+   "wing",
+   1.02,
+   "bench"
+  ],
+  [
+   "WR-WR",
+   "wing",
+   1.02,
+   "bench"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.49,
+  "tail": 0.16,
+  "wing": 2.78,
+  "fuselage": 0,
+  "total": 3.44
+ },
+ "empty": [
+  255.66,
+  259.1
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 505.66,
+   "x": 1.6765,
+   "z": 0.4431
+  },
+  "after": {
+   "m": 509.1,
+   "x": 1.6805,
+   "z": 0.4438
+  }
+ },
+ "s": 480.363
+}

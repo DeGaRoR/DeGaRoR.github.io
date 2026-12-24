@@ -1,0 +1,1 @@
+builds/candidates/ls4_2026-11.json: 48 map keys; 20 mirror pairs, 0 differ exactly (0 beyond 1e-9 relative); 8 keys on the centreline (own mirror); 0 keys whose mirror is not in the map

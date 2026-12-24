@@ -1,0 +1,1 @@
+builds/archaeopteryx_2026-11-10.json: 53 map keys; 25 mirror pairs, 0 differ exactly (0 beyond 1e-9 relative); 3 keys on the centreline (own mirror); 0 keys whose mirror is not in the map

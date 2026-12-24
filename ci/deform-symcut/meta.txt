@@ -1,0 +1,24 @@
+job: deform-symcut (owner * Deform)   out: claude/ci-results-deform-symcut (claim b3d39982b "CLAIMED by helper 9 2026-12-23T23:58:59Z", from origin/master 9bc7a13a5)
+T 720cf39df4c3e475b6e395d943233585a9a247a8 git rev-parse HEAD: 720cf39df4c3e475b6e395d943233585a9a247a8 (git worktree add --detach)
+W b89613520cd19531826396f8941df71da30a20a9 git rev-parse HEAD: b89613520cd19531826396f8941df71da30a20a9 (git worktree add --detach)
+builds never committed. All from the repo root of each worktree, one after another, alone (run.sh). UTC and exit per step:
+  1a start 2026-12-24T00:01:05Z
+  1a end 2026-12-24T00:01:08Z exit 0
+  1b start 2026-12-24T00:01:08Z
+  1b end 2026-12-24T00:02:12Z exit 0
+  2a start 2026-12-24T00:02:12Z
+  2a end 2026-12-24T00:10:37Z exit 0
+  2b start 2026-12-24T00:10:37Z
+  2b end 2026-12-24T00:19:47Z exit 0
+  3a start 2026-12-24T00:19:47Z
+  3a end 2026-12-24T00:19:50Z exit 0
+  3b start 2026-12-24T00:19:50Z
+  3b end 2026-12-24T00:20:49Z exit 0
+  1a node flyDiy/tools/build.js > ci/deform-symcut/build_T.log 2>&1
+  1b node flyDiy/tools/_size_core_check.js > ci/deform-symcut/out/sizecore.txt 2>&1
+  2a node flyDiy/tools/size_cards.js --cut=builds/candidates/ls4_2026-11.json --out=ci/deform-symcut/out/sizing_ls4_sym.json   (stdout+stderr -> cut_ls4.log)
+  2b node flyDiy/tools/size_cards.js --cut=builds/archaeopteryx_2026-11-10.json --out=ci/deform-symcut/out/sizing_archae_sym.json   (-> cut_archae.log)
+  3a node flyDiy/tools/build.js > ci/deform-symcut/build_W.log 2>&1   (in W)
+  3b node flyDiy/tools/_size_core_check.js > ci/deform-symcut/out/sizecore_wip.txt 2>&1   (in W)
+mirror check: from <T>/flyDiy: node mirror_check.js <card> <map.json>   (light, run beside 2b for ls4)
+nproc: 4   node -v: v22.24.0

@@ -1,0 +1,64 @@
+round 0/5 under 50 109 s
+round 1/5 under 26 200 s
+round 2/5 under 16 286 s
+round 3/5 under 11 386 s
+round 4/5 under 6 462 s
+round 5/5 under 4 534 s
+{
+ "card": "builds/archaeopteryx_2026-11-10.json",
+ "of": "251d23cf",
+ "rating": "normal",
+ "members": 53,
+ "short": 4,
+ "under": [
+  [
+   "HB-HB",
+   "tail",
+   1.04,
+   "elevUpD"
+  ],
+  [
+   "HR-HR",
+   "tail",
+   1.03,
+   "elevDownD"
+  ],
+  [
+   "HB-HF",
+   "tail",
+   1.03,
+   "elevUpD"
+  ],
+  [
+   "HR-HF",
+   "tail",
+   1.02,
+   "elevDownD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.01,
+  "tail": 0.05,
+  "wing": 0,
+  "fuselage": 1.69,
+  "total": 1.75
+ },
+ "empty": [
+  81.21,
+  82.96
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 166.21,
+   "x": 1.3228,
+   "z": 0.3029
+  },
+  "after": {
+   "m": 167.96,
+   "x": 1.3198,
+   "z": 0.3055
+  }
+ },
+ "s": 536.785
+}
