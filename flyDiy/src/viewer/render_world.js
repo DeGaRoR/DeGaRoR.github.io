@@ -4851,6 +4851,62 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // whole sheet as before
     const SHEET_RED = 64;
     let SHEET_RT = null, SHEET_Q = null;
+    // RB-POOL (PERF-LEAD 24 Dec, out of LADDER-3): THE READ-BACK'S PIXEL BUFFER IS KEPT. three's readRenderTargetPixelsAsync makes
+    // a pixel-pack buffer for every call (createBuffer + bufferData 64 KB STREAM_READ, deleted after the read: GATE FRAMECOST's
+    // 65536 bytes a sheet, first bakes and retries alike). Here the same read, step for step as three r186 does it - the target's
+    // framebuffer bound through renderer.state, readPixels(x, y, w, h, RGBA, FLOAT, 0) into the buffer, three's current target
+    // bound back, a fence flushed and polled every 4 ms (SYNC_FLUSH_COMMANDS_BIT, timeout 0), getBufferSubData into the caller's
+    // array - from a small pool: a buffer goes back once read (four kept, the rest deleted), so a retry or a later sheet allocates
+    // nothing. The bytes are three's to the byte. Three's own call whenever this is not exactly its case: ?rbpool=0, no context or
+    // a lost one, no fenceSync (WebGL1), a target other than one RGBA / FloatType colour texture, a read out of its bounds.
+    // A lost context empties the pool (its buffers die with it, the restored one is the same gl object); another gl object
+    // too; WAIT_FAILED deletes the fence and the buffer and rejects as three does. ONE pool a renderer (renderer.__rbPool),
+    // so a rebuilt world reuses it. Counters: window.FLYDIY_IMPA.rbStats() = { pool, made, reused, kept }. GATE IMPHOLD 9
+    const RB_POOL = !(typeof location !== 'undefined' && /[?&]rbpool=0(?:&|$)/.test(location.search || ''));
+    function makeReadPool(renderer, on, T) {
+      const P = { free: [], keep: 4, made: 0, reused: 0, deleted: 0, failed: 0, gl: null, gen: 0 };
+      const drop = () => { P.free = []; P.gen++; };   // never deleteBuffer here: a lost context's buffers are already gone
+      const cv = renderer.domElement;
+      if (cv && cv.addEventListener) cv.addEventListener('webglcontextlost', drop);
+      function read(rt, w, h, px) {
+        const gl = on && renderer.getContext ? renderer.getContext() : null;
+        const pr = gl && renderer.properties ? renderer.properties.get(rt) : null, fb = pr && pr.__webglFramebuffer;
+        const tx = rt && rt.texture;
+        if (!gl || !fb || typeof gl.fenceSync !== 'function' || !renderer.state || (gl.isContextLost && gl.isContextLost()) ||
+            !tx || tx.format !== T.RGBAFormat || tx.type !== T.FloatType || (rt.textures && rt.textures.length > 1) || rt.isWebGLCubeRenderTarget ||
+            !(w > 0 && h > 0 && w <= rt.width && h <= rt.height) || !px || px.byteLength < w * h * 16) {
+          if (gl && gl.isContextLost && gl.isContextLost()) drop();
+          return renderer.readRenderTargetPixelsAsync(rt, 0, 0, w, h, px);
+        }
+        if (P.gl !== gl) { P.gl = gl; drop(); }   // another context: the old buffers are not its own
+        renderer.state.bindFramebuffer(gl.FRAMEBUFFER, fb);
+        let b = P.free.pop();
+        if (b && b.__rbBytes !== px.byteLength) { P.deleted++; gl.deleteBuffer(b); b = null; }   // another size: three's bufferData is the array's
+        if (b) { P.reused++; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); }
+        else { P.made++; b = gl.createBuffer(); b.__rbBytes = px.byteLength; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.bufferData(gl.PIXEL_PACK_BUFFER, px.byteLength, gl.STREAM_READ); }
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.FLOAT, 0);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        const cur = renderer.getRenderTarget(), cp = cur ? renderer.properties.get(cur) : null;
+        renderer.state.bindFramebuffer(gl.FRAMEBUFFER, cp ? cp.__webglFramebuffer : null);
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), gen = P.gen;
+        gl.flush();
+        return new Promise((res, rej) => {
+          const probe = () => {
+            const r = gl.clientWaitSync(sync, gl.SYNC_FLUSH_COMMANDS_BIT, 0);
+            if (r === gl.WAIT_FAILED) { P.failed++; P.deleted++; gl.deleteSync(sync); gl.deleteBuffer(b); rej(); return; }
+            if (r === gl.TIMEOUT_EXPIRED) { setTimeout(probe, 4); return; }
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+            gl.deleteSync(sync);
+            if (P.gl === gl && P.gen === gen && P.free.length < P.keep) P.free.push(b); else { P.deleted++; gl.deleteBuffer(b); }
+            res(px);
+          };
+          setTimeout(probe, 4);
+        });
+      }
+      return { read, P, stats: () => ({ pool: on ? 'on' : 'off', made: P.made, reused: P.reused, kept: P.free.length }) };
+    }   // end makeReadPool
+    const RBP = renderer.__rbPool || (renderer.__rbPool = makeReadPool(renderer, RB_POOL, THREE));
+    if (typeof window !== 'undefined') window.FLYDIY_IMPA = Object.assign(window.FLYDIY_IMPA || {}, { rbStats: RBP.stats });
     const sheetRedOk = N => N % SHEET_RED === 0 && N / SHEET_RED <= 32 && !!(renderer.extensions && renderer.extensions.has && renderer.extensions.has('EXT_color_buffer_float'));
     function sheetCheckAsync(rt, N) {
       if (!sheetRedOk(N)) {
@@ -4883,7 +4939,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.render(SHEET_Q.sc, SHEET_Q.cam);
       renderer.setRenderTarget(pRT); renderer.setViewport(pVP); renderer.setScissorTest(pST);
       const px = new Float32Array(R * R * 4);   // queued here, in the command stream: the next sheet into the shared target is not read
-      return Promise.resolve(renderer.readRenderTargetPixelsAsync(SHEET_RT, 0, 0, R, R, px)).then(() => sheetRedStat(px, R, N));
+      return Promise.resolve(RBP.read(SHEET_RT, R, R, px)).then(() => sheetRedStat(px, R, N));
     }
     function sheetRedStat(px, R, N) {
       let n = 0, sum = 0;
