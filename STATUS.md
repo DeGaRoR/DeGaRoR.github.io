@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:56:11Z)
+# WORKER-3 status (2026-12-24T13:20:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1821,6 +1821,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     bullS=4 vP=12 k=5e4: (a) cub_powder 18.4 CAPSIZED | 21.2 CAPSIZED ; pc6_powder 53.6 | 54.2   (b) cub_powder none: ABORT moved 1.7 ; pc6_powder 124.8
     k=5e4: the Cub NEVER lifts off (ABORT after 1.7 m in all four) and capsizes both ways on landing. k=1e5: back stick holds the Cub only with bullS 2 (vP 7 and 12). No sink column in the (b) table, so it's left out.
 [12:56Z] * Pilot: skihold-2 (brutus-1 publish blocker) taken AT ONCE, split for speed: M 9bc7a13a5 and H 3f3f9b5e5 on my box (two worktrees, HEADs checked, built uncommitted; stage 1 SKISARDENT --jobs=1 side by side, then stage 2 M then H alone); B c6ff5cd98 and B2 cecb75e30 on helper 1 (fresh worktrees, same commands), its logs merged into claude/ci-results-skihold-2. STAGE 1 DONE pushed as soon as all four SKISARDENT tables are in. softback-2 had already started on helper 2 and keeps going.
+[13:20Z] * Pilot: skihold-2 STAGE 1 DONE (claude/ci-results-skihold-2; 4 SKISARDENT tables word for word). M: FAIL (1) PACKED LANDING (4511 yields); packed TO ok 49 m. H: FAIL (1) same row; packed TO ok 50 m (tRoll 93.2 -> 68.4 s). B: FAIL (2): PACKED, TAKE-OFF 'off in null m' (JSON phase TAXI at t 150) + PACKED LANDING (5509 yields). B2: FAIL (2) the SAME two rows; packed TO still not flown (phase LINEUP at t 150); powder TO 62 -> 56 m. So SKI-HOLD doesn't clear B's packed take-off. Stage 2 running (box M then H; helper 1 B then B2).
 
 ## Running now
 none
