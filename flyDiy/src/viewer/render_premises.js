@@ -3869,13 +3869,18 @@ function make(THREE, scene, world, rec0, opts) {
   // ---- the handles ----------------------------------------------------------------
   const discGeo = new THREE.CircleGeometry(1, 20); discGeo.rotateX(-Math.PI / 2);
   const discMat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'town / premises editor / handle disc' }, color: 0xffb03a, transparent: true, opacity: 0.9, depthTest: false });  // pre-ok: the premises editor's disc (edit mode, not light)
-  const discMatMid = new THREE.MeshBasicMaterial({ userData: { progOwner: 'town / premises editor / handle disc' }, color: 0xffffff, transparent: true, opacity: 0.45, depthTest: false });  // pre-ok: the premises editor's disc (edit mode, not light)
+  const discMatMid = new THREE.MeshBasicMaterial({ userData: { progOwner: 'town / premises editor / handle disc' }, color: 0xffffff, transparent: true, opacity: 0.7, depthTest: false });  // pre-ok: the premises editor's disc (edit mode, not light)
   // G2890 (SCENERY-ED-1): the CORNER picked (clicked) - white, Del removes it; a spline road's HANDLES - cyan, on a stem
   const discMatSel = MATLIB.make(THREE, 'basic', { color: 0xffffff, transparent: true, opacity: 1, depthTest: false }, 'town / premises editor / handle disc');  // pre-ok: the premises editor's disc (edit mode, not light)
   const discMatTan = MATLIB.make(THREE, 'basic', { color: 0x5fd4e8, transparent: true, opacity: 0.95, depthTest: false }, 'town / premises editor / spline handle');  // pre-ok: the premises editor's handle (edit mode)
   const stemMat = MATLIB.make(THREE, 'line', { color: 0x5fd4e8, transparent: true, opacity: 0.8, depthTest: false }, 'town / premises editor / spline handle stem');
   // G2950 (ROAD-GRAPH): a road's waypoint that is a JUNCTION - green (its roads meet there, a drag carries them all, Alt
   // detaches); a CONNECTION POINT (the junctions layer's `conn`) - magenta; the snap target under the hand - a white ring
+  // (ZONES-EDIT) a ZONE'S SPOT - lime, full size: the browser proof (24 Dec) lost the pale disc on the zone's own white outline
+  const discMatSpot = MATLIB.make(THREE, 'basic', { color: 0xb8ff4a, transparent: true, opacity: 0.95, depthTest: false }, 'town / premises editor / zone spot disc');  // pre-ok: the premises editor's zone spot disc (edit mode)
+  // EVERY DISC'S SIZE ON SCREEN (ZONES-EDIT, A0 24 Dec: "easy to hit by hand at a normal zoom"): a radius of at least HANDLE_PX
+  // pixels (the page passed 6: a 12 px disc, a corner's midpoint 8 px - specks at an airfield's zoom); the pick reaches 1.6x it
+  const HANDLE_PX = 9;
   const discMatJct = MATLIB.make(THREE, 'basic', { color: 0x5ee07a, transparent: true, opacity: 0.95, depthTest: false }, 'town / premises editor / junction disc');  // pre-ok: the premises editor's junction disc (edit mode)
   const discMatConn = MATLIB.make(THREE, 'basic', { color: 0xe07ad8, transparent: true, opacity: 0.95, depthTest: false }, 'town / premises editor / connection disc');  // pre-ok: the premises editor's connection disc (edit mode)
   const discFor = (e, i) => {
@@ -3931,9 +3936,9 @@ function make(THREE, scene, world, rec0, opts) {
     if (!selectedId) return;
     const f = PG.findById(rec, selectedId);
     if (!f) return;
-    // A ZONE'S SPOTS (ZONES-EDIT): a pale disc each ('zs<i>'), dragged where a car or an aeroplane stands - beside its shape's own discs
+    // A ZONE'S SPOTS (ZONES-EDIT): a lime disc each ('zs<i>'), dragged where a car or an aeroplane stands - beside its shape's own discs
     { const Z = f.layer === 'areas' && f.entry.props && f.entry.props.zone, S = Z && Array.isArray(Z.spots) ? Z.spots : [];
-      S.forEach((s, i) => { if (!s || !isFinite(+s.x) || !isFinite(+s.z)) return; const w = O.frame.toWorld(+s.x, +s.z), m = new THREE.Mesh(discGeo, discMatMid);
+      S.forEach((s, i) => { if (!s || !isFinite(+s.x) || !isFinite(+s.z)) return; const w = O.frame.toWorld(+s.x, +s.z), m = new THREE.Mesh(discGeo, discMatSpot);
         m.position.set(w[0], heightAt(w[0], w[1]) + LIFT + 0.05, w[1]); m.renderOrder = 9; m.userData.handle = { id: selectedId, key: 'zs' + i, zspot: true };
         G.handles.add(m); HANDLES.push(m); }); }
     // A ROUND PAD (v1.35): its centre (moves it) and a disc on its rim (its radius) - no corners, the circle is the truth
@@ -4018,6 +4023,7 @@ function make(THREE, scene, world, rec0, opts) {
     }
   }
   function scaleHandles(camera, px) {
+    px = Math.max(+px || 0, HANDLE_PX);
     for (const h of HANDLES) {
       const d = camera.position.distanceTo(h.position);
       const r = camera.isOrthographicCamera ? (camera.top - camera.bottom) / camera.zoom / (camera.userData.viewH || 600) * px

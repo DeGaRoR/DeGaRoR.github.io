@@ -2204,13 +2204,13 @@ function mount(host, ctx) {
       if (mk) rows.check(insp, 'markings (' + mk + ')', () => !!P.marks, v => { if (v && !P.marks) { addProp(id, 'marks'); edP('marks', q => { q.kind = mk; }, 'markings', 'zm'); } else if (!v && P.marks) removeProp(id, 'marks'); });
       if (!a.name) rows.note(insp, 'no name: the menus list it without one - type its name at the top', 'warn');
       // THE SPOTS (ZONES-EDIT, the user via A0 24 Dec: "Ensure I can manually modify using the editor"): where a car or an aeroplane
-      // stands - added here, dragged by their pale discs on the ground, each turned, said car or aeroplane, deleted; none = the zone alone
+      // stands - added here, dragged by their lime discs on the ground, each turned, said car or aeroplane, deleted; none = the zone alone
       const SP = Array.isArray(Z.spots) ? Z.spots : [], dk = PG.zoneSpotKind(Z.type), KW = { car: 'a car', plane: 'an aeroplane' };
-      rows.note(insp, SP.length ? SP.length + ' spot' + (SP.length > 1 ? 's' : '') + ': drag their pale discs on the ground' : 'no spots: the place is its zone alone - add one where a car or an aeroplane stands');
+      rows.note(insp, SP.length ? SP.length + ' spot' + (SP.length > 1 ? 's' : '') + ': drag their lime discs on the ground' : 'no spots: the place is its zone alone - add one where a car or an aeroplane stands');
       const spEd = (i, f, label) => edP('zone', q => { q.spots = (q.spots || []).map((t, j) => (j === i ? f(Object.assign({}, t)) : t)); }, label, 'zs' + i + label);
       SP.forEach((s, i) => {
         rows.select(insp, 'spot ' + (i + 1) + ' is for', PG.PARK_ZONE_SPOT_KINDS.map(k => [k, KW[k] + (k === dk ? ' (its type\'s)' : '')]), () => s.kind || dk, v => spEd(i, t => { if (v === dk) delete t.kind; else t.kind = v; return t; }, 'spot kind'));
-        rows.slider(insp, 'spot ' + (i + 1) + ' turned (°)', -180, 180, 5, () => (+s.yaw || 0) * 180 / Math.PI, v => spEd(i, t => { t.yaw = +(v * Math.PI / 180).toFixed(4); return t; }, 'spot turn'), v => (+v).toFixed(0) + '°');
+        rows.slider(insp, 'spot ' + (i + 1) + ' turned (\u00b0)', -180, 180, 5, () => (+s.yaw || 0) * 180 / Math.PI, v => spEd(i, t => { t.yaw = +(v * Math.PI / 180).toFixed(4); return t; }, 'spot turn'), v => (+v).toFixed(0) + '\u00b0');
         rows.button(insp, 'delete spot ' + (i + 1), () => edP('zone', q => { q.spots = (q.spots || []).filter((t, j) => j !== i); if (!q.spots.length) delete q.spots; }, 'delete spot'));
       });
       rows.button(insp, '+ add a spot', () => edP('zone', q => {

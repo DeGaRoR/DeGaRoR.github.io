@@ -26,7 +26,8 @@
 //     overlay) must give every zone of the record, type by type (O.areas, the key the car reads too), and the same answer again.
 //   6 THE USER EDITS IT AND IT LANDS (ZONES-EDIT, the user via A0 24 Dec: "Ensure I can manually modify using the editor and land"):
 //     the editor module headless places, names, moves, resizes a car park, adds / drags / types / deletes its spots, moves another
-//     (its spot with it), deletes a third; the save is shipped by tools/scenery_ship.js and verified; the shipped record's zones and
+//     (its spot with it), deletes a third; the save (the town put back and an entry's keys reordered, as the page saves) is
+//     shipped by tools/scenery_ship.js and verified; the shipped record's zones and
 //     the car's places read every edit, nothing else ships, the cooks' hash is unchanged (editRoundTrip below).
 // `--selftest`: doctored records, each must go red (an unknown type, a lost hangar, a duplicate name, a field without its
 // zone, a car place without one, a legacy lot, a zone that composes, a cook hash that reads a zone, a spot of no known kind).
@@ -220,7 +221,7 @@ function editRoundTrip() {
   if (!ok(UI && UI.mount, 'the editor module does not mount headless')) return out;
   const ed = UI.mount(new El('div'), { THREE: null, world: flat, R, rows, els: { chk: null, plaque: null, strip: new El('div') }, viewEl: new El('div'), storage: null, fresh: true, camera: () => null, redraw() {} });
   // the island as the game's editor opens it: master, the town cut (app.js prep, PG.TOWN_OFF)
-  const J = PG.unwrap(fs.readFileSync(FIX, 'utf8')).rec, cut = PG.dropPlaces(J, PG.TOWN_OFF.drop, PG.TOWN_OFF.keep).rec;
+  const J = PG.unwrap(fs.readFileSync(FIX, 'utf8')).rec, dropped = PG.dropPlaces(J, PG.TOWN_OFF.drop, PG.TOWN_OFF.keep), cut = dropped.rec;
   ed.load(PG.envelope('master', cut));
   const find = id => PG.findById(ed.record(), id), zone = id => { const f = find(id); return f && f.entry.props && f.entry.props.zone; };
   const press = (id, label) => { BTN[label] = null; ed.select(id); const f = BTN[label]; if (!ok(typeof f === 'function', 'the inspector of ' + id + ' has no "' + label + '"')) return false; f(); return true; };
@@ -257,7 +258,12 @@ function editRoundTrip() {
   // the save, shipped as the landing ships it
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'zones-rt-')), saveF = path.join(tmp, 'save.json'), patchF = path.join(tmp, 'patch.json'), fixF = path.join(tmp, 'island.json');
   try {
-    fs.writeFileSync(saveF, PG.envelope('round-trip', ed.record()));
+    // (saved as the page saves it - the browser proof, 24 Dec: app.js storage G590 puts the places the town switch cut back into every
+    //  save, PG.restorePlaces - and with an entry's keys in another order, as the editor wrote tw_m_terrace back: neither is an edit)
+    const saved = PG.restorePlaces(ed.record(), dropped.cut), rk = (saved.layers.material || []).findIndex(e => e && e.id === 'tw_m_terrace');
+    ok(Object.keys(dropped.cut).length > 0 && rk >= 0, 'the page\'s save shape could not be made (no town cut, or no tw_m_terrace)');
+    if (rk >= 0) { const e0 = saved.layers.material[rk], e1 = {}; for (const k of Object.keys(e0).reverse()) e1[k] = e0[k]; saved.layers.material = saved.layers.material.slice(); saved.layers.material[rk] = e1; }
+    fs.writeFileSync(saveF, PG.envelope('round-trip', saved));
     const ship = args => cp.execFileSync(process.execPath, [path.join(ROOT, 'tools', 'scenery_ship.js'), saveF].concat(args), { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     ship(['--remove', dl.id, '--out', patchF]);
     const P = JSON.parse(fs.readFileSync(patchF, 'utf8'));
