@@ -2560,7 +2560,7 @@ function makePilot(sim, def, world, opts) {
     if (ap.trackHold) {
       const L = ap.phase === 'ROLL' || ap.phase === 'ROLLOUT' || ap.phase === 'ABORT' ? (A.lookRoll ?? 25)
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
-              : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
+              : (ap.phase === 'LINEUP' && (trike || (SKISEL && ap.stopAfterLineup)) && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
               : lookC;
       const fx = ap.dirX * L, fz = -sCr;
@@ -4621,14 +4621,20 @@ function makePilot(sim, def, world, opts) {
           break;
         }
         const trikeMerge = trikePiv && ap.stopAfterLineup;   // G1949: (below)
+        // SKI-HOLD 3 (brutus-1's packed take-off at Ardent): A WHEEL-SKI LINES UP ON ITS WHEELS ONTO THE CENTRELINE, as the
+        // tricycle's merge (G1949). Content within 8 m, its line-up stopped 5.3 m off the 12 m strip, the HOLD (onStrip: 5 m)
+        // could not roll, lined up again - already aligned, done at once - and replanned; then 11.2 m off. It walks on
+        // (2.4 m/s, 1.2 on an altiport, the short strip's look) till within half the width - 1.5 m, where the HOLD rolls
+        const skiMerge = !trikeMerge && SKISEL && ap.stopAfterLineup;
+        const skiTol = Math.min(8, (ap.route.from.wid || 30) / 2 - 1.5);
         // ALTI-LINEUP (SKYLINE-RESORT via A0, 16 Nov: "lines up 30-47 m below the top end"): ON AN ALTIPORT THE MERGE IS WALKED.
         // The C172 on Skyline's 190 x 9 m strip (d48b4501a) set its turn up 6.2 m from the upper end, swung 3.8 m off the
         // centreline in the pivot and walked back to it at 2.4 m/s on a 20 m look - downhill, 18 m of the flat top gone and
         // the hold 29.5 m down. On an altiport the walk is 1.2 m/s on a 10 m look (ap's altiLook): every metre there is the
         // flat run before the slope
-        const altiM = trikeMerge && !!ap.route.from.altiport;
+        const altiM = (trikeMerge || skiMerge) && !!ap.route.from.altiport;
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
-                                        gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
+                                        gsp: alig > 0.5 && !trikeMerge && !skiMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
         setStatus('lining up on the centreline', [
           cond('off centre', Math.abs(sCr), 8, Math.abs(sCr) < 8, 'm'),
@@ -4637,7 +4643,7 @@ function makePilot(sim, def, world, opts) {
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
         if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
-                       : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
+                       : (alig > 0.988 && Math.abs(sCr) < (skiMerge ? skiTol : 8) && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
         } else if (phaseT > (RgMin > (A.taxiBsRg ?? 13) ? 120 : 60)) { say('lineup-timeout', 'could not line up in ' + Math.round(phaseT) + ' s — stopping to replan'); go('STOP'); }   // (G3480: a big airframe's turn on the spot, 120 s)
