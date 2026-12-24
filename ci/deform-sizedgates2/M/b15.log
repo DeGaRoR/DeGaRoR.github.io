@@ -1,0 +1,401 @@
+[run_gates] 0/15 jobs done · running KTX2 30 s, TAILSKIN 30 s
+[run_gates] 0/15 jobs done · running KTX2 60 s, TAILSKIN 60 s
+[run_gates] 1/15 jobs done · running TAILSKIN 90 s, STICKERFIT 26 s
+[run_gates] 1/15 jobs done · running TAILSKIN 120 s, STICKERFIT 56 s
+[run_gates] 1/15 jobs done · running TAILSKIN 150 s, STICKERFIT 86 s
+[run_gates] 3/15 jobs done · running STICKERFIT 116 s, LIVERYSET 18 s
+[run_gates] 4/15 jobs done · running STICKERFIT 146 s, LIVERY10 3 s
+=== GROUNDLIB ===
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+PASS 1 every file the table names is on disk (66 sets)
+PASS 1 every cooked file (57) is one gzip stream of two 512^2 RGBA planes, named by the raw bytes' hash
+PASS 2 splat: every key's two cooked planes are the texels the old code packed in Chrome (22 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 pavement: every key's two cooked planes are the texels the old code packed in Chrome (35 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 lot: every map file is byte for byte the old manifest's (15 maps; bound as plain textures)
+PASS 2 site: every map file is byte for byte the old manifest's (30 maps; bound as plain textures)
+PASS 2 splat: every map file is byte for byte the old manifest's (88 maps; the previews)
+PASS 2 pavement: every map file is byte for byte the old manifest's (140 maps; the bench)
+PASS 3 splat: the same 22 keys, in the same order
+PASS 3 pavement: the same 35 keys, in the same order
+PASS 3 lot: the same 5 keys, in the same order
+PASS 3 site: the same 10 keys, in the same order
+PASS 3 the splat's rows are RECIPE.library's order (a row's index is its layer)
+PASS 3 every set the splat's codes name has a cooked layer (14)
+PASS 3 every set the pavement's classes name has a cooked layer (24)
+PASS 4 every cooked file is what the cook makes from the table's maps now (57 re-cooked in memory)
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 1.8 s
+GATE GROUNDLIB: PASS
+=== KTX2 ===
+PASS 1 the vendor: ktx2_loader.js adds THREE.KTX2Loader; node_modules/three absent: not compared
+PASS 2 the table: 114 KTX2 planes, every cooked set its kN, the pavement's its kA, the splat's its kAl; the views hand each its own
+PASS 3 the names: 114 files, each named by its raw plane + role + basisu 1.16.4
+PASS 4 every file decodes (every level, three@0.186's transcoder in node): 114 files, 34.2 MiB on the wire, 38.0 MiB on the GPU as BC7
+PASS 5 the texels, level 0 vs the raw plane: ktx2-color: rgb median 38.0 / worst 30.6 [grassPv], alpha 33.9 / 29.1 [asphaltPv] dB (floor 25 / 25); ktx2-normal: rgb median 33.0 / worst 26.5 [pebble], alpha 35.1 / 27.8 [dirt] dB (floor 25 / 25); every mean within 1.5 codes
+PASS 6 the mips vs the GPU's own generateMipmap of the raw plane (linear light for kA, stored values for kAl / kN): worst mean 2.56 codes (limit 2.5)
+PASS 7 the page: on by default where it can be; ?ktx2=<families> picks them; ?ktx2=0 / flydiy.ktx2 = 0 / no Worker / no compressed format -> off; GROUND_LIB stacks the layers into one compressed array, lends them on a grow, and takes the raw layers on any failure; the loader lazy
+PASS 9 the twins (camp, cars, pier, props, scenery): 581 (238 ETC1S, 343 UASTC), every map the records read has one, each named by its map's texels + role, each within the bar (worst level 0 25.1 dB [ddd14c86a3ff.jpg]); 95.9 MiB of twins for 52.9 MiB of maps; GPU 1092.2 -> 273.1 MiB (BC7)
+PASS 10 the characters' budget: 15 characters, 35 materials, 58 files (every plane re-cut from its 2048 maps: 1024^2, gloss in N.a, the flat specular a constant) = their names, UASTC (a diffuse ETC1S where it meets the bar), within the bar (worst rgb 36.08 dB [Remy_Shoes_Normal_ng.37eb9d85.ktx2], worst gloss 38.5 dB [Remy_Bottom_Normal_ng.db8e25ce.ktx2], worst skin tile 1.98 codes [Ch27_1002_Diffuse.8eebad5f.ktx2]); GPU 1105.3 -> 76.3 MiB for the six
+     10c the page: 15 materials on the budget set; 24 KTX2 loads (chars); ?ktx2=0 0 loads, every map the 2048 one
+PASS 10 the characters' page: the budget set by default, upgraded in place; ?ktx2=0 = the 2048 maps (the old texture(), no KTX2); a stale row or a failed transcode = the 2048 map; a flat normal = no map; the gloss read only with ?chargloss=1
+SKIP 8 the encoder: no basisu v1.16.4 here (cd flyDiy && npm install) - the files are held by 3-6
+  63.9 s
+GATE KTX2: PASS
+=== BUILD ===
+ok     the shelf published window.GARAGE_SPEC
+  ok     the shelf has an update door
+  ok     the stock spec carries derived nulls (78)
+  ok     the envelope is tagged flydiy-build
+  ok     the envelope stamps the spec version
+  ok     the envelope carries the plaque and the logbook beside the spec
+  ok     ...and NOT inside it — a result is not a design decision
+  ok     every derived null comes back a null, same paths
+  ok     P -> cageToSpec -> cageFromSpec is identity
+  ok     ...and the layer keys ride through, not just the cage ones
+  ok     there are stock designs to check (6)
+  ok     every stock design loads exactly as its preset applied
+  ok     negative: the un-baked preset keys alone do NOT reproduce it
+  ok     the shelf lists all 6 of them
+  ok     the page declares at least one full build
+  ok     cessna 172: the build declares sections, never a cage
+  ok     piper cub: the build declares sections, never a cage
+  ok     jodel D112: the build declares sections, never a cage
+  ok     chinook: the build declares sections, never a cage
+  ok     every declared build is a listed stock design
+  ok     cessna 172: its engine rides through (a65_sensenich74)
+  ok     cessna 172: its wing rides through
+  ok     cessna 172: its paint and registration ride through
+  ok     cessna 172: its finish rides through
+  ok     piper cub: its engine rides through (a65_sensenich74)
+  ok     piper cub: its wing rides through
+  ok     piper cub: its paint and registration ride through
+  ok     piper cub: its finish rides through
+  ok     jodel D112: its engine rides through (a65_sensenich74)
+  ok     jodel D112: its wing rides through
+  ok     jodel D112: its paint and registration ride through
+  ok     jodel D112: its finish rides through
+  ok     chinook: its engine rides through (rotax582_ivo)
+  ok     chinook: its wing rides through
+  ok     chinook: its paint and registration ride through
+  ok     chinook: its finish rides through
+  ok     a partial sectioned file keeps the controls IT carried
+  ok     ...and its propeller
+  ok     ...and its systems
+  ok     ...and its bracing
+  ok     ...and its sectioned name and registration
+  ok     ...and the cage it actually carried
+  ok     a pre-G3 flat spec still lifts into sections
+  ok     ...carrying its name
+  ok     a cage-only file loads as a whole spec, not a fragment
+  ok     ...still carrying its cage
+  ok     ...with the derived fields still null, not frozen
+  ok     the name and registration survive a build
+  ok     ...and the paint you chose
+  ok     ...and the prop, the cowl and the fuel
+  ok     ...and the wing placement, which merges INSIDE the wing the join rewrote
+  ok     while the joined rows land: span is the editor's
+  ok     ...and the measured gear
+  ok     ...and the shape rides along
+  ok     explodeD never reaches the spec
+  ok     ...while a real deviation still does
+  ok     ...and an older file carrying one cannot set it either
+  ok     the unnamed working build saves with no slot name
+  ok     ...and takes the name once you give it one
+  ok     the named slot is written
+  ok     and the shelf lists it
+  ok     saving stamps the logbook stub with a build date
+  ok     the factory finish is null — a spec that says nothing gets the aeroplane its construction implies
+  ok     a spec from before the field normalises to the factory finish
+  ok     a finish rides through normalise verbatim — aeroskin.js owns which names and ranges are real, not this level
+  ok     clampSpec nulls a truthy non-object finish, the way it does the cage
+  ok     ...and leaves a real one alone
+  ok     the join writes the finish onto the build
+  ok     ...and writes the NULL, so paint can be stripped off again
+  ok     ...and says nothing at all when nothing measured it
+  ok     a changed tint is the new one
+  ok     ...and a section whose override was cleared is GONE
+  ok     ...and so is a wear that went back to zero
+  ok     and stripping the aeroplane back to the factory finish sticks
+  ok     applySpec applies the finish on every load, guarded only against a null spec
+  ok     ...and NOT only when the file happens to carry one
+  ok     both halves are published on window.CAGE_UI
+  ok     there are vintage fixtures to load (2)
+  ok     vintage build_flat_pre-v3.json loads and lands on v10
+  ok     vintage build_v7_ultralight_2026-09-05.json loads and lands on v10
+  ok     the fat build_v7_ultralight_2026-09-05.json re-saves without the aeroplane changing
+  ok     and the re-save of build_v7_ultralight_2026-09-05.json carries every row (725 of 725)
+  ok     the default aeroplane bakes to EVERY row it knows (689 keys) — a default that moves cannot move a saved design
+  ok     G3511: the opening rows are absent from a closed build (0 present) and ALL written once one section opens (12 of 12)
+  ok     G3515: the rear-pilot row is absent at 0 and written at 1
+  ok     ...cage rows and layer rows at their values, the view keys out
+  ok     deviating one layer key changes that value and adds no key
+  ok     a slim (older) file still loads: what it names it fixes, what it predates takes the default
+  ok     the migrator table carries exactly v5->v6 (the wing stations), v6->v7 (the energy vessels), v7->v8 (the rod taper), v8->v9 (the boom loft) and v9->v10 (the construction tile)
+  ok     v9->v10: an absent tile on an alloy spec becomes the alloy tile
+  ok     v9->v10: a chosen tile is kept over the spec's material
+  ok     v9->v10: no material at all -> the steel tube tile (the default aeroplane)
+  ok     v9->v10: a save with no cage is left alone
+  ok     v7->v8: a rod save carries its taper into boomLen (2.99 -> 4.45)
+  ok     v7->v8: a lofted taper is left alone
+  ok     v7->v8: twin booms are left alone
+  ok     v7->v8: absent keys read as the cage defaults (4.584)
+  ok     v8->v9: a lofted twin boom's diameter and taper become its four sizes (0.2/0.3 -> 0.1/0.15)
+  ok     v8->v9: a rod twin boom stays round
+  ok     v8->v9: a save without the pair is left alone
+  ok     sense: a counter-rotating pair keeps both hands through resolveSpec
+  ok     sense: absent reads as +1
+  ok     sense: anything but -1 is +1
+  ok     a v3 spec walks 3 then 4, in order
+  ok     ...and lands stamped v10
+  ok     ...and a migrator saw the RAW old shape (its rename took)
+  ok     a current spec walks nothing
+  ok     an old vintage is stamped current even with an empty table
+  ok     a FUTURE spec keeps its claim — this build does not lie about understanding it
+  ok     the plaque setter stores the certificate
+  ok     the certificate rides in the envelope, beside the spec, sheets and all
+  ok     loading hands the certificate to the bench, exactly once
+  ok     ...and only AFTER the loaded spec was applied — the storm is over
+  ok     a build saved without a certificate loads with none
+  ok     G116/G213: naming the surface default out loud changes nothing
+  ok     G213: a saved "wood" wing reads as fabric over wood
+  ok     G116: a carbon wing moves the wing ledger
+  ok     G116: the fuselage and the tail (its own construction named) moved by an order less than the wing (the gauge follows the gross)
+  ok     L2a: a silent tail follows the chosen carbon wing; a named one keeps its own
+  ok     G116: a stiffer (carbon) wing relieves the bracing - it does not grow and falls by at most 10 % of its mass (25.341 -> 23.999 kg)
+  ok     G116: the engines did not move
+  ok     G116: the gear re-rig is an order smaller than the wing change
+  ok     G116: a carbon fin moves the tail ledger
+  ok     G116: ...and the wing's and the fuselage's by an order less (the gauge)
+  ok     G116: an unknown material falls back to the aeroplane's own
+  ok     G116: the price moves the way the material table says
+  ok     G117: the same members exist either way
+  ok     G117: fuselage members move only by the aeroplane-level rescale
+  ok     G117: the wing members split into structure (material) and bracing (aeroplane) and nothing else — 56/8/0
+  ok     G117: the wing k moves by exactly the material table's own ratio
+  ok     G117: the damping follows the same material
+  ok     G117: naming the global changes no member at all
+  ok     writing pax:0 explicitly is the same aeroplane as not writing it
+  ok     pax 9 in a two-seater loads exactly one passenger, not nine (80.8 kg)
+  ok     a passenger weighs 80 kg (80.8)
+  ok     a passenger does not move the CG — the seat rows are collapsing onto one frame again, which is what made a full cabin load like a solo one (moved 102 mm)
+  ok     side4: three passengers weigh 240 kg (242.1)
+  ok     side4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     tandem4: three passengers weigh 240 kg (238.5)
+  ok     tandem4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     measured seat stations change where people sit, not how much they weigh (-0.9 kg)
+  ok     billing the people at their seats instead of the cabin pillars moves the CG FORWARD by their lever: expected 74 mm, got 78 mm — a pillar is not a chair
+  ok     the seat lever is arithmetic the builder can check: expected +92 mm, got +98 mm
+  ok     a malformed seatsX is ignored — the pillar rule stands
+  ok     single still builds with 1 aboard (437.2 kg, cg 0.7124)
+  ok     tandem2 still builds with 2 aboard (540.7 kg, cg 0.8438)
+  ok     side2 still builds with 2 aboard (549.5 kg, cg 0.7331)
+  ok     cabin.seats 6 on a side2 resolves to six seats (6)
+  ok     two filled seats weigh 160 kg wherever they are (161.2 / 161.4)
+  ok     the same two passengers in different seats are a different balance: expected +95 mm, got +97 mm
+  ok     the loading numbers are read off the occupancy list (occupants 3, crew 1, pax 2)
+  ok     the pilot is aboard whatever the list says — a seat 0 in the first place is ignored
+  ok     a list longer than the seats is cut to the seats (6)
+  ok     a malformed occupancy list reads as "the first N seats", never as a jump
+  ok     pilots + pax without a list is the first N seats, exactly as before
+  ok     the logbook counts its flights (built 2026-12-24 · 2 flights · 0.25 h)
+  ok     and ACCRUES them: 294 + 600 s is 0.25 h (built 2026-12-24 · 2 flights · 0.25 h)
+  ok     the arrival's own clock is on its row
+  ok     the landing run rides the row
+  ok     a refused flight is still a row
+  ok     a row from before the clock is still a flight (built 2026-12-24 · 3 flights · 0.25 h)
+  ok     ...and does not poison the total to NaN (built 2026-12-24 · 3 flights · 0.25 h)
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== TAILSKIN ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Chinook (chinook_modified_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Stearman-alike (stearman_2026-10.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Camel-alike (camel_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   DC-3-alike (dc3_2026-10.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Super Petrel LS (superpetrel_V4_2.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Carbon Cub SS (carbon_cub_ss.json): 4 tail skin(s) finSkin:fabricAlu finRud:fabricAlu stabSkin:fabricAlu stabElev:fabricAlu
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Electric trainer (electric_trainer.json): 5 tail skin(s) finSkin:glass finRud:glass finVentral:glass stabSkin:glass stabElev:glass
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Rufus (rufus_2026-10-18_certified.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Client Cub (cub_2026-09-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   STOL Cub (stol_cub_showcase.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   ugly bi (ugly_bi.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   mosquito (mosquito.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   twinBoomFail (flydiy-build (4).json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   B-ITES (B-ITES.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Pawnee (pawnee (1).json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   sailPlane (sailPlane.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 4 tail skin(s) finSkin:dtube finRud:dtube stabSkin:dtube stabElev:dtube
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   LS4-alike (ls4_2026-11.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Beaver (beaver_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Lazair (lazair_2026-12-04.json): 2 tail skin(s) stabSkin:aluFabric stabElev:aluFabric
+  ok   Mini-Max (minimax_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Risen (risen_2026-12-04.json): 2 tail skin(s) stabSkin:carbon stabElev:carbon
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  MEMBER: 42 cards, 171 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== LIVERYREACH ===
+cub: base #ffcd00 -> #2255cc over 59 sections: every section right
+jodel: base #f1ead8 -> #2255cc over 59 sections: every section right
+cessna: base #d2d6da -> #2255cc over 58 sections: every section right
+mosquito: waistband #262626 -> #2255cc, hand band -> #2255cc, hand wing -> #2255cc, rudder -> #2255cc, spinner #383838
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+[run_gates] 10/15 jobs done · running STICKERFIT 176 s, LIVERY 17 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+=== LIVERYFRAME ===
+the Chinook: the old flown frame put the livery up to 4 mm along and 158 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+  the Carbon Cub SS: the old flown frame put the livery up to 5 mm along and 170 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 72 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 2272 fin faces (fin -0.71-1.23 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pawnee (pawnee (1).json): 1872 fin faces (fin -0.38-1.27 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   sailPlane (sailPlane.json): 1872 fin faces (fin -0.05-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver (beaver_2026-12-04.json): 2016 fin faces (fin -0.12-2.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 1360 fin faces (fin -0.06-1.52 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 1872 fin faces (fin -0.06-1.25 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  FIT: 42 cards, 42 with every cell on the fin; FULL: 42 at 120 mm for every count
+GATE STICKERFIT: PASS
+=== LIVERYSET ===
+ok     the donor's livery (the Carbon Cub SS) holds its kit layers and section tints, and neither the paint job nor the wear
+  ok     cub: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     cub: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     cub: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     jodel: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     jodel: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     jodel: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     metal: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     metal: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     metal: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     floats: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     floats: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     floats: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     twin: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     twin: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     twin: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     rufus: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     rufus: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     rufus: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     OPS an old save opens as one "Livery 1", unmodified, and the envelope writes nothing (latent)
+  ok     OPS an edit marks the worn livery modified
+  ok     OPS save-as adds a named livery, worn, unmodified
+  ok     OPS wearing "Livery 1" again gives back the plane's own colours
+  ok     OPS remove: never the worn one, never the last, the other goes
+  ok     OPS the round trip through the envelope is exact (1592 bytes for two liveries)
+  ok     OPS a locked registration's measured width never reads as an edit; an unlocked one does
+  ok     OPS a hand-edited list is cleaned, never a throw
+  ok     SWATCH the Cessna T-RUEX: the white body, the cheat line's red, the lower band's grey (#f4f4f0 #c8102e #8e959e; 16 patterns read)
+  ok     SWATCH every chip follows its livery: the first layer's colour moves the second chip, the next layer's the third, the body tint the first
+  ok     SWATCH no layer on: the global tone, the paint's trim and base - as before
+  ok     SWATCH livery_ui.js draws the card's chips from liverySwatch (never paint.trim / paint.base again)
+  ok     DOOR garage.js: the envelope spreads liveries / livery in only when present; the unwrap hands them back
+  selftest the swap takes the donor's paint job: red (ok)
+  selftest the swap drops the plane's wear: red (ok)
+  selftest the swap drops a section's wear: red (ok)
+  selftest a measured width reads as an edit: red (ok)
+  selftest the key sees the registration: red (ok)
+  selftest the key loses the paint job: red (ok)
+  selftest the card's chips skip the liveries: red (ok)
+  selftest the envelope always writes: red (ok)
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== LIVERYSTROKE ===
+livery stroke: 104 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+=== WEATHER ===
+layers 25, colours 8, substrates 37, benches 37
+GATE WEATHER: PASS
+
+──────── summary ────────
+GROUNDLIB PASS     1.9 s
+KTX2      PASS    64.0 s
+BUILD     PASS     1.4 s
+SKINMAT   PASS     3.6 s
+TAILSKIN  PASS   157.0 s
+LIVERYREACH PASS     0.0 s
+LIVERY    PASS    28.7 s
+LIVERYFRAME PASS    14.9 s
+STICKERFIT PASS   182.6 s
+LIVERYSET PASS    45.9 s
+LIVERYTEXT PASS     0.1 s
+LIVERYSTICKERS PASS     4.7 s
+LIVERYSTROKE PASS     3.6 s
+LIVERY10  PASS     4.8 s
+WEATHER   PASS     8.8 s
+total            522.0 s
+wall             261.5 s  (jobs 2)
+
+BATTERY: PASS
