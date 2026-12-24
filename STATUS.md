@@ -1,20 +1,16 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-24T08:59:33Z (UTC)
+- state: ALIVE, idle-here
+- updated: 2026-12-24T09:05:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1-b master side HERE; planes-t1b-gates (landing) P on 7f / B on 7e; heatnet-h1f-1 on 7c
-- last progress: 08:59Z planes-t1-gates DONE (0 verdicts differ); planes-t1b-gates dispatched
+- running job: planes-t1b-gates (landing) P on 7f / B on 7e; heatnet-h1f-1 first half on 7c (B36, then its master side)
+- last progress: 09:05Z heatnet-h1f-1-b DONE with master side
 - queue: 
 
 ## With helpers / alongside
-- ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
-- ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
-- NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
-- WORKER-7f session_01RorUqFjAsdcDqrL3Qw17i4: free (heatnet-10 DONE 19:15Z)
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
-- heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28 (asked to stop after 28), WORKER-7 batches 29-44 HERE since 21:32Z (out claude/ci-results-heatnet-h1f-1-b); 7c alone ETA was ~19 h. Narrowing = the owner's call (* Engines · heat)
+- heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-36 (went on past 28; asked 07:58Z to stop after B36, then run the master side of 1-28 on 30bc6dbc9); WORKER-7 batches 29-44 DONE 07:54Z + master side DONE 09:04Z (claude/ci-results-heatnet-h1f-1-b: 171 PASS / 10 FAIL; card-only PARTS, ENGUNITS)
 - planes-t1b-gates (* Planes, landing for brutus-1; P fd1af7502 on 7f, B 9516e068a on 7e; 43 gates): since 08:59Z
 
 ## Finished jobs
