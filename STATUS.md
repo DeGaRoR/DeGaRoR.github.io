@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T17:15:19Z
-RUNNING: skichain-1 z since (resumed 17:01Z) (Pilot)
-QUEUE PLACES: 1 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 2 helper 9: gliders-ul2 (* Game: _ultralight_check on ed9c9c1c8, built) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: free / 5 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 6 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+2026-12-24T17:20:00Z
+RUNNING: idle since 17:20Z
+QUEUE PLACES: 1 WORKER-4: idle / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: gliders-ul2 (* Game: _ultralight_check on ed9c9c1c8, built) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: free / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-snowstands3 (* Deform ~11:45Z): _snow_stands.js --grid on c472210f7, built -> helper 9
 - skichain-1 x: _skis_ardent.js --trace cut at 3600 s by WORKER-4's own wrapper (exit 124) after 6 of 8 legs (skis_powder missing; ~4400 s serial). y's direct run will hit the same wrapper. skichain-1z.sh now: after y, reruns each side's missing cases alone uncapped (x: skis_powder), then z with the direct run uncapped
 - deform-snowstands3 DONE (helper 9, eb353d0b2): SNOWSTANDS {"n":1,"over8":[]}; mt_strip 196 snow cells, 101 > 8 %, past their own breakout (packed 8, powder 24, wet 20 %): 1 {"8":1}; steepest 16 % on powder
 - deform-snowstands4 (* Deform ~11:50Z): _snow_stands.js --grid on a55b84b23 (prints PAST BREAKOUT cells) -> helper 9
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pp-gates-1 DONE (WORKER-4, d3cb99f74): 311709ef4 built, PASS 9 / FAIL 1 / NV 0 of 10; BETA FAIL (pictures older than their build files: the same row as on reds-pre-2); z resumed 17:02Z
 - gliders-tow0b, gliders-ul2 (* Game ~17:20Z, ed9c9c1c8) -> helpers 20 and 9 in parallel (WORKER-4 keeps skichain-1 z's last legs running)
 - gliders-tow0b DONE (helper 20, 4985a82f6): ed9c9c1c8 GATE TOW: FAIL, only ALTIPORT red (landed OFF Glider Field 327 m in, -132 m left); WEAK ok (broke 1.2 kN at 31.6 s, 27.3 m up, then flies on); TAKEUP and PERF ok now
+- skichain-1 DONE (WORKER-4, Pilot): x/y/z all 8 Ardent legs; SKISARDENT x FAIL (2), y FAIL (1), z FAIL (2): z same 2 packed rows as x. Legs: skis_packed land x ROLLOUT 16 breaks, y STOPPED run 138, z ROLLOUT 16 breaks; skis_packed to x LINEUP 33 breaks, y LINEUP 0, z STOP 18; the other 6 legs identical on all three
