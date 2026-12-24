@@ -1,0 +1,7 @@
+WATER - stands, floats at gross, taxies, lifts off
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.8 s, 21.9 m/s, 221 m
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.2 s, 21.8 m/s, 214 m
+GATE FLOATSCLASSIC-WATER: FAIL
+FLOATSCLASSIC-WATER FAIL   212.2 s
+BATTERY: FAIL — never deliver red.
