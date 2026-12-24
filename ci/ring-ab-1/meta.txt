@@ -2,3 +2,7 @@ job ring-ab-1 (A0 Integration for * Perf Lead, urgent brutus-1 blocker check); n
 per arm: git worktree add (detached) at the SHA; tools/_ring_ab.js copied from ab4276dfa (untracked, never committed); from flyDiy/: node tools/build.js (uncommitted); node --max-old-space-size=4096 tools/_ring_ab.js '<query>'
 WORKER-4 was running skichain-1 z's _skis_ardent.js --trace (pid 31137, 0.9 GB): it is PAUSED (SIGSTOP) for this whole job so the arms' wall-clock timings run alone on the machine, and resumed (SIGCONT) after
 paused pid 31137 at 2026-12-24T15:16:56Z
+D sha c361a101f40f192c15f08f699682815e434c046b query 'gfx=laptop' worktree rev-parse c361a101f40f192c15f08f699682815e434c046b
+D build exit 0
+D ring exit 0 start 2026-12-24T15:17:21Z end 2026-12-24T15:19:50Z
+D tracked changes (the build, never committed): 8

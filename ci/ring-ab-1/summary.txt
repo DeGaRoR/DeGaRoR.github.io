@@ -1,1 +1,2 @@
-RUNNING since 2026-12-24T15:16:59Z on WORKER-4: arms D, E, A, B, C, F in that order
+RUNNING since start on WORKER-4 (arms in order D, E, A, B, C, F); arms done, one labelled JSON line each, word for word:
+D {"q":"gfx=laptop","garageS":148.32,"worldS":0.51,"steps":{},"ring":null,"fill":{"gens":92,"walkMs":1641.8300000358367,"buildMs":73.46000000160348,"lastMs":4.030000000087966,"maxMs":71.69000000156484,"frameMax":8.160000000178115,"trees":171479,"townMiss":11,"queued":0,"live":64,"busy":false,"mode":"flat","budgetMs":4,"fillMs":0.03,"overMs":0,"maxOverMs":0.3,"unitMs":0.01,"maxUnitMs":0.4,"walkSeg":32},"kinds":[]}
