@@ -1,0 +1,98 @@
+===== anday-1 2026-12-24T14:44:41Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=CLOCK,CLOCKBAKE,WXMENU,HONESTY,FLYTANK,CTXRESTORE,PHONEFX,NIGHTVISIBILITY,CLOUD,MICRO
+[run_gates] 0/10 jobs done · running FLYTANK 30 s, PHONEFX 30 s
+[run_gates] 0/10 jobs done · running FLYTANK 60 s, PHONEFX 60 s
+[run_gates] 0/10 jobs done · running FLYTANK 90 s, PHONEFX 90 s
+[run_gates] 1/10 jobs done · running FLYTANK 120 s, CTXRESTORE 11 s
+[run_gates] 2/10 jobs done · running FLYTANK 150 s, CLOCKBAKE 1 s
+[run_gates] 2/10 jobs done · running FLYTANK 180 s, CLOCKBAKE 31 s
+[run_gates] 2/10 jobs done · running FLYTANK 210 s, CLOCKBAKE 61 s
+[run_gates] 2/10 jobs done · running FLYTANK 240 s, CLOCKBAKE 91 s
+[run_gates] 2/10 jobs done · running FLYTANK 270 s, CLOCKBAKE 121 s
+[run_gates] 2/10 jobs done · running FLYTANK 300 s, CLOCKBAKE 151 s
+[run_gates] 2/10 jobs done · running FLYTANK 330 s, CLOCKBAKE 181 s
+[run_gates] 2/10 jobs done · running FLYTANK 360 s, CLOCKBAKE 211 s
+[run_gates] 2/10 jobs done · running FLYTANK 390 s, CLOCKBAKE 241 s
+[run_gates] 3/10 jobs done · running FLYTANK 420 s, WXMENU 26 s
+[run_gates] 3/10 jobs done · running FLYTANK 450 s, WXMENU 56 s
+[run_gates] 3/10 jobs done · running FLYTANK 480 s, WXMENU 86 s
+[run_gates] 4/10 jobs done · running FLYTANK 510 s, MICRO 12 s
+[run_gates] 4/10 jobs done · running FLYTANK 540 s, MICRO 42 s
+[run_gates] 4/10 jobs done · running FLYTANK 570 s, MICRO 72 s
+[run_gates] 4/10 jobs done · running FLYTANK 600 s, MICRO 102 s
+[run_gates] 5/10 jobs done · running MICRO 132 s, HONESTY 0 s
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+ok   the Cub boots into the garage
+  ok   the garage at rest draws  (824 draws a frame)
+  WAIT dusk (sliced): {"out":"wait:dusk","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5433,"worstBy":{"main":788,"shadow":4247,"other":398},"other":"14 398 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4247 1140 1140 1140 1140 1140 233 233 3156 206 206 206 206 206 206"}
+  WAIT night (sliced): {"out":"wait:night","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5433,"worstBy":{"main":788,"shadow":4247,"other":398},"other":"14 398 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4247 1140 1140 1140 1140 1140 233 233 3156 206 206 206 206 206 206"}
+  WAIT noon (sliced): {"out":"wait:noon","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5433,"worstBy":{"main":788,"shadow":4247,"other":398},"other":"14 398 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4247 1140 1140 1140 1140 1140 233 233 3156 206 206 206 206 206 206"}
+  WAIT dusk (the old one-shot path): {"out":"wait:dusk","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16691,"worstBy":{"main":788,"shadow":14224,"other":1679},"other":"14 1679 14 14 14 14 14 14 14 14 14 14 273 14 14 145","shadow":"22 14224 233 233 233 233 233 233 233 3156 206 206 206 206 206 206"}
+  WAIT night (the old one-shot path): {"out":"wait:night","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16691,"worstBy":{"main":788,"shadow":14224,"other":1679},"other":"273 1679 145 273 145 273 145 273 145 273 145 273 145 273 145 273","shadow":"22 14224 233 233 233 233 233 233 233 3156 206 206 206 206 206 206"}
+  WAIT noon (the old one-shot path): {"out":"wait:noon","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16691,"worstBy":{"main":788,"shadow":14224,"other":1679},"other":"273 1679 14 14 14 14 14 14 14 14 14 14 14 14 14 14","shadow":"22 14224 233 233 233 233 233 233 233 3156 206 206 206 206 206 206"}
+  ok   CONTROL: the old path counts two one-shots per mood-crossing wait (the rebake and the mood) and no job  (2/0 2/0 2/0)
+  ok   WAIT dusk (sliced): the wait is a jump on the ground  (wait:dusk)
+  ok   WAIT dusk (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT dusk (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT dusk (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT dusk (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT dusk (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  ok   WAIT night (sliced): the wait is a jump on the ground  (wait:night)
+  ok   WAIT night (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT night (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT night (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT night (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT night (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  ok   WAIT noon (sliced): the wait is a jump on the ground  (wait:noon)
+  ok   WAIT noon (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT noon (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT noon (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT noon (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== WXMENU ===
+TABLE: 26 presets in 5 groups, 26 rows
+PRESET / ROUND TRIP / RELOAD / JSON: 26 presets; SLIDERS: 556 rows moved
+JSON: clamps and refusals held
+STORY DAY: grey-drizzle shown, kept over a reload, taken over by a slider
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+[run_gates] 8/10 jobs done · running HONESTY 30 s, CLOUD 10 s
+[run_gates] 8/10 jobs done · running HONESTY 60 s, CLOUD 40 s
+[run_gates] 9/10 jobs done · running CLOUD 70 s
+[run_gates] 9/10 jobs done · running CLOUD 100 s
+[run_gates] 9/10 jobs done · running CLOUD 130 s
+[run_gates] 9/10 jobs done · running CLOUD 160 s
+[run_gates] 9/10 jobs done · running CLOUD 190 s
+[run_gates] 9/10 jobs done · running CLOUD 220 s
+[run_gates] 9/10 jobs done · running CLOUD 250 s
+[run_gates] 9/10 jobs done · running CLOUD 280 s
+[run_gates] 9/10 jobs done · running CLOUD 310 s
+[run_gates] 9/10 jobs done · running CLOUD 340 s
+[run_gates] 9/10 jobs done · running CLOUD 370 s
+[run_gates] 9/10 jobs done · running CLOUD 400 s
+[run_gates] 9/10 jobs done · running CLOUD 430 s
+[run_gates] 9/10 jobs done · running CLOUD 460 s
+[run_gates] 9/10 jobs done · running CLOUD 490 s
+[run_gates] 9/10 jobs done · running CLOUD 520 s
+[run_gates] 9/10 jobs done · running CLOUD 550 s
+[run_gates] 9/10 jobs done · running CLOUD 580 s
+[run_gates] 9/10 jobs done · running CLOUD 610 s
+[run_gates] 9/10 jobs done · running CLOUD 641 s
+[run_gates] 9/10 jobs done · running CLOUD 671 s
+[run_gates] 9/10 jobs done · running CLOUD 701 s
+[run_gates] 9/10 jobs done · running CLOUD 731 s
+[run_gates] 9/10 jobs done · running CLOUD 761 s
+[run_gates] 9/10 jobs done · running CLOUD 791 s
+[run_gates] 9/10 jobs done · running CLOUD 821 s
+[run_gates] 9/10 jobs done · running CLOUD 851 s
+[run_gates] 9/10 jobs done · running CLOUD 881 s
+[run_gates] 9/10 jobs done · running CLOUD 911 s
+[run_gates] 9/10 jobs done · running CLOUD 941 s
+[run_gates] 9/10 jobs done · running CLOUD 971 s

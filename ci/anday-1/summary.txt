@@ -1,0 +1,8 @@
+RUNNING anday-1 (partial at 15:11): 9 of 10 run_gates jobs done, CLOUD still running; GATE lines printed so far below (run_gates prints the rest as their batch ends)
+
+HEAD b6a8bc8f08c28e676a81161d496b6605e527675f checked (git rev-parse HEAD in /workspace/wt); build exit 0 14:44:41 (never committed)
+
+GATE NIGHTVISIBILITY: PASS
+GATE CLOCK: PASS
+GATE CLOCKBAKE: PASS
+GATE WXMENU: PASS
