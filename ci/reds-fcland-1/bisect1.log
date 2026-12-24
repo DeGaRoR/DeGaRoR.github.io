@@ -1,0 +1,187 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 90 revisions left to test after this (roughly 7 steps)
+[ae8135964e9f3a7ea5c3f5a2989385e22f075768] PLANE-MAT + ROCK-CLIFF: the graphics menu rows - aircraft detail (auto / full / balanced / simple, Display) and rock texture (cliff / scans, Ground); a change reloads; GFX and SKIN run them
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 44 revisions left to test after this (roughly 6 steps)
+[a0938c032bc56136a919ae8fe3155298e75f101e] hotfix 152 - perf-lead-mist-1 (15962de47): a first visit on potato or retro takes the cloud-pass mist
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 22 revisions left to test after this (roughly 5 steps)
+[83652d1d235197458c772d84d71d078f3c3df55f] COVER-SLIDERS: one density slider per cover kind + the cover distance (the user 9 Dec: "sliders per type")
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 11 revisions left to test after this (roughly 4 steps)
+[fad5ec4e6367ed70948c20082ffe640b5292816f] Merge commit 'da40e2223' into claude/world-bench
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[3e7c6a21ccb99d1b2741e43943014d66ac849137] ground blend: each step says which of the user's TERRAIN STEPs it is (0 plain, 1 quick, 2 quick+ - its first piece, 3 today's look: full / lean far / lean)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[25abe88c8bc009d34c5a317a5ec2b45b23f432c3] ground_cost.js: a free eye has no orbit cam; the ground row's own v2 strip is kept (9 Dec stills turn)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[62530fc553c9032dfa50150b9beca448c8f4c2ef] world-bench-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[6f308818a916780d9a95699e56b7741c97c39f50] world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)
+running 'bash' '/tmp/reds-bis/step.sh'
+6f308818a916780d9a95699e56b7741c97c39f50 is the first bad commit
+commit 6f308818a916780d9a95699e56b7741c97c39f50
+Merge: 25abe88c8b 2d9accb9d7
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 9 17:45:58 2026 +0100
+
+    world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)
+    
+    FRAMECOST's cub garage:restore red on 006bda6e6 was the impostor bake's retry timer (imp_hold -> bakeImpostorAtlasNow,
+    all 908 draws by stack), not the cover's code; ladder-2 on master spreads those retries one a frame. No source change
+    here for it, no gate moved.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md                                 |  134 +
+ flyDiy/builds/rufus_2026-10-18_certified.json      |    2 +-
+ flyDiy/career_core.2a5ef748.js                     | 9443 ++++++++++++++++++++
+ flyDiy/career_core.c0980dd2.js                     | 9439 -------------------
+ flyDiy/dev.html                                    |   87 +-
+ flyDiy/index.html                                  | 4788 +++++++---
+ flyDiy/media/map/jolene_map.0d8fd008.png           |  Bin 716235 -> 0 bytes
+ flyDiy/media/map/jolene_map.e600ed0e.png           |  Bin 0 -> 716245 bytes
+ flyDiy/media/map/jolene_proj.98102a70.json         | 3445 +++++++
+ flyDiy/media/map/jolene_proj.ef71605a.json         | 3445 -------
+ flyDiy/media/parked/arch_c172.15c9d25f.gz.bin      |  Bin 3881321 -> 0 bytes
+ flyDiy/media/parked/arch_c172.eb65b78d.gz.bin      |  Bin 0 -> 3930878 bytes
+ flyDiy/media/parked/arch_chinook.981e260f.gz.bin   |  Bin 3353183 -> 0 bytes
+ flyDiy/media/parked/arch_cub.004962d8.gz.bin       |  Bin 0 -> 3973927 bytes
+ flyDiy/media/parked/arch_cub.96627abe.gz.bin       |  Bin 3968056 -> 0 bytes
+ flyDiy/media/parked/arch_jodel.0ffd134c.gz.bin     |  Bin 0 -> 3608663 bytes
+ flyDiy/media/parked/arch_jodel.70b4511c.gz.bin     |  Bin 3571439 -> 0 bytes
+ .../media/world/jolene/premises/r_0_2.20a977a5.bin |  Bin 0 -> 232754 bytes
+ .../media/world/jolene/premises/r_0_2.30d7527c.bin |  Bin 176316 -> 0 bytes
+ .../media/world/jolene/premises/r_0_3.6c0b98e4.bin |  Bin 0 -> 1220 bytes
+ .../media/world/jolene/premises/r_0_3.bcf46b03.bin |  Bin 1039 -> 0 bytes
+ .../world/jolene/premises/r_m1_2.1a3fff29.bin      |  Bin 230835 -> 0 bytes
+ .../world/jolene/premises/r_m1_2.ea615bee.bin      |  Bin 0 -> 231601 bytes
+ .../world/jolene/premises/r_m1_3.2750055c.bin      |  Bin 21909 -> 0 bytes
+ .../world/jolene/premises/r_m1_3.ce6cfbd6.bin      |  Bin 0 -> 22176 bytes
+ flyDiy/src/core/27_premises.js                     |   23 +-
+ flyDiy/src/core/29_obstacles.js                    |   32 +-
+ flyDiy/src/core/30_solver.js                       |  114 +-
+ flyDiy/src/core/32_hydro.js                        |   23 +-
+ flyDiy/src/core/43_pilot.js                        |    2 +-
+ flyDiy/src/core/60_gen_spec.js                     |  154 +-
+ flyDiy/src/core/61_gen_frame.js                    |   82 +-
+ flyDiy/src/core/62_gen_aero.js                     |    2 +-
+ flyDiy/src/core/79_story.js                        |    6 +-
+ flyDiy/src/core/90_node_exports.js                 |    2 +-
+ flyDiy/src/core/city_packs.json                    |    4 +-
+ flyDiy/src/core/parked_packs.json                  |   41 +-
+ flyDiy/src/core/premises_packs.json                |   68 +-
+ flyDiy/src/viewer/aeroskin.js                      |    9 +-
+ flyDiy/src/viewer/app.js                           |  312 +-
+ flyDiy/src/viewer/boot_cards.js                    |    2 +-
+ flyDiy/src/viewer/dust.js                          |   24 +-
+ flyDiy/src/viewer/fleet_spots_pack.js              |    2 +-
+ flyDiy/src/viewer/fleet_stand.js                   |    7 +-
+ flyDiy/src/viewer/flight_recorder.js               |   10 +-
+ flyDiy/src/viewer/gfx_settings.js                  |  294 +-
+ flyDiy/src/viewer/groundfx_look.js                 |    2 +
+ flyDiy/src/viewer/map_pack.js                      |    2 +-
+ flyDiy/src/viewer/parked.js                        |   64 +-
+ flyDiy/src/viewer/phone.css                        |   16 +
+ flyDiy/src/viewer/phone_bench.js                   |  158 +
+ flyDiy/src/viewer/render_premises.js               |   10 +-
+ flyDiy/src/viewer/render_world.js                  |  139 +-
+ flyDiy/src/viewer/sim_host.js                      |   26 +-
+ flyDiy/src/viewer/sim_link.js                      |    4 +-
+ flyDiy/src/viewer/storage_ui.js                    |    8 +-
+ flyDiy/src/viewer/update_now.js                    |    7 +
+ flyDiy/src/viewer/welcome.js                       |   17 +-
+ flyDiy/sw.js                                       |    4 +-
+ flyDiy/tools/_arch_check.js                        |   14 +
+ flyDiy/tools/_battplace_check.js                   |  239 +
+ flyDiy/tools/_bench_check.js                       |    4 +-
+ flyDiy/tools/_brake_draw_check.js                  |  315 +
+ flyDiy/tools/_cage_crew.js                         |  138 +-
+ flyDiy/tools/_cage_eng.js                          |   90 +
+ flyDiy/tools/_cage_gear.js                         |   64 +-
+ flyDiy/tools/_cage_gen.js                          |   31 +-
+ flyDiy/tools/_cage_join.js                         |    3 +
+ flyDiy/tools/_cage_page5.js                        | 2236 +++--
+ flyDiy/tools/_cage_panel.js                        |   81 +-
+ flyDiy/tools/_cloudghost_check.js                  |   20 +-
+ flyDiy/tools/_dash_check.js                        |   20 +-
+ flyDiy/tools/_derelict_gen.js                      |    4 +-
+ flyDiy/tools/_dmg_fabric_check.js                  |   17 +-
+ flyDiy/tools/_dmg_instruments_check.js             |   16 +-
+ flyDiy/tools/_dmg_wreck_check.js                   |   17 +-
+ flyDiy/tools/_dmgdamp_check.js                     |   19 +-
+ flyDiy/tools/_drive_trip_check.js                  |   35 +-
+ flyDiy/tools/_engconfig_check.js                   |    7 +-
+ flyDiy/tools/_freight_check.js                     |   49 +-
+ flyDiy/tools/_gear_gen.js                          |  314 +-
+ flyDiy/tools/_geoparity_check.js                   |    7 +
+ flyDiy/tools/_gfx_check.js                         |   76 +-
+ flyDiy/tools/_joinparity_check.js                  |   66 +-
+ flyDiy/tools/_lawn_check.js                        |    4 +-
+ flyDiy/tools/_muddeposit_check.js                  |   27 +-
+ flyDiy/tools/_obstacle_check.js                    |   95 +
+ flyDiy/tools/_parked_check.js                      |  116 +-
+ flyDiy/tools/_petrel_trim_check.js                 |    5 +-
+ flyDiy/tools/_phonebench_check.js                  |   89 +
+ flyDiy/tools/_phonefx_check.js                     |    8 +-
+ flyDiy/tools/_phonetap_check.js                    |  342 +
+ flyDiy/tools/_phonetrip_check.js                   |   11 +-
+ flyDiy/tools/_pier_fixture.js                      |   51 +
+ flyDiy/tools/_qscut_check.js                       |    7 +-
+ flyDiy/tools/_scenes_check.js                      |  197 +
+ flyDiy/tools/_storage_check.js                     |    6 +
+ flyDiy/tools/_story_check.js                       |   15 +
+ flyDiy/tools/_tutorlock_check.js                   |    3 +-
+ flyDiy/tools/_waterdamp_check.js                   |   58 +-
+ flyDiy/tools/build.js                              |    1 +
+ flyDiy/tools/fixtures/island_jolene.json           |   63 +-
+ flyDiy/tools/flight_core.js                        |  442 +-
+ flyDiy/tools/frame_dist.js                         |    4 +-
+ flyDiy/tools/large_hangar_store_shot.js            |    5 +-
+ flyDiy/tools/mudfx_shots.js                        |   50 +-
+ flyDiy/tools/parked_cook.js                        |    7 +-
+ flyDiy/tools/perf/bench_read.js                    |  147 +
+ flyDiy/tools/perf/pav_lod_probe.js                 |   33 +
+ flyDiy/tools/perf/pav_lod_smoke.js                 |   66 +
+ flyDiy/tools/retired/README.md                     |   55 +
+ flyDiy/tools/run_gates.js                          |   36 +-
+ flyDiy/tools/test_flex.js                          |    5 +
+ flyDiy/version.json                                |    2 +-
+ 114 files changed, 23305 insertions(+), 14980 deletions(-)
+ create mode 100644 flyDiy/career_core.2a5ef748.js
+ delete mode 100644 flyDiy/career_core.c0980dd2.js
+ delete mode 100644 flyDiy/media/map/jolene_map.0d8fd008.png
+ create mode 100644 flyDiy/media/map/jolene_map.e600ed0e.png
+ create mode 100644 flyDiy/media/map/jolene_proj.98102a70.json
+ delete mode 100644 flyDiy/media/map/jolene_proj.ef71605a.json
+ delete mode 100644 flyDiy/media/parked/arch_c172.15c9d25f.gz.bin
+ create mode 100644 flyDiy/media/parked/arch_c172.eb65b78d.gz.bin
+ delete mode 100644 flyDiy/media/parked/arch_chinook.981e260f.gz.bin
+ create mode 100644 flyDiy/media/parked/arch_cub.004962d8.gz.bin
+ delete mode 100644 flyDiy/media/parked/arch_cub.96627abe.gz.bin
+ create mode 100644 flyDiy/media/parked/arch_jodel.0ffd134c.gz.bin
+ delete mode 100644 flyDiy/media/parked/arch_jodel.70b4511c.gz.bin
+ create mode 100644 flyDiy/media/world/jolene/premises/r_0_2.20a977a5.bin
+ delete mode 100644 flyDiy/media/world/jolene/premises/r_0_2.30d7527c.bin
+ create mode 100644 flyDiy/media/world/jolene/premises/r_0_3.6c0b98e4.bin
+ delete mode 100644 flyDiy/media/world/jolene/premises/r_0_3.bcf46b03.bin
+ delete mode 100644 flyDiy/media/world/jolene/premises/r_m1_2.1a3fff29.bin
+ create mode 100644 flyDiy/media/world/jolene/premises/r_m1_2.ea615bee.bin
+ delete mode 100644 flyDiy/media/world/jolene/premises/r_m1_3.2750055c.bin
+ create mode 100644 flyDiy/media/world/jolene/premises/r_m1_3.ce6cfbd6.bin
+ create mode 100644 flyDiy/src/viewer/phone_bench.js
+ create mode 100644 flyDiy/tools/_battplace_check.js
+ create mode 100644 flyDiy/tools/_brake_draw_check.js
+ create mode 100644 flyDiy/tools/_phonebench_check.js
+ create mode 100644 flyDiy/tools/_phonetap_check.js
+ create mode 100644 flyDiy/tools/_pier_fixture.js
+ create mode 100644 flyDiy/tools/_scenes_check.js
+ create mode 100644 flyDiy/tools/perf/bench_read.js
+ create mode 100644 flyDiy/tools/perf/pav_lod_probe.js
+ create mode 100644 flyDiy/tools/perf/pav_lod_smoke.js
+ create mode 100644 flyDiy/tools/retired/README.md
+bisect found first bad commit

@@ -1,0 +1,10 @@
+job reds-fcland-1
+ref 810773782e9abe83910fa4d0efa37381870a43cc -> 810773782e9abe83910fa4d0efa37381870a43cc
+start 2026-12-24T00:16:42Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-fcland-1
+cmd:
+echo "LINE 1/1 start $(date -u +%T): A0 REDS' command as sent from ref 810773782's root (ci/reds-bis copied to the scratchpad, not /tmp/rb; bis.sh copies itself to /tmp/reds-bis as written): first-parent bisect 7da4f5836 (good) .. 790154f72 (bad), a build + FRAMECOST each step, bad = the Cub's garage landing bytes.bufferData above 0"; RB=/tmp/claude-0/s/347597138356/scratchpad/q/rb_fcland; rm -rf $RB; cp -r ci/reds-bis $RB && export THRS="cub:boot/garage:landing/bytes.bufferData:0" && STEP_CUT=2400 OUT=ci/reds-fcland-1 GOODS="7da4f58361d2d56ef89652f01003b087883bf652" BAD=790154f72e85d7fe1420a704dd7f0cf6c40cad35 THRS="cub:boot/garage:landing/bytes.bufferData:0" PROBE="bash /tmp/reds-bis/p_fcrow.sh" bash $RB/bis.sh; e=$?; git checkout -q --detach 810773782e9abe83910fa4d0efa37381870a43cc; tail -4 ci/reds-fcland-1/run.log | cut -c1-160; echo "LINE 1 exit $e"
+HEADCHECK git rev-parse HEAD = 810773782e9abe83910fa4d0efa37381870a43cc = the job's ref 810773782e9abe83910fa4d0efa37381870a43cc
+end 2026-12-24T01:39:52Z

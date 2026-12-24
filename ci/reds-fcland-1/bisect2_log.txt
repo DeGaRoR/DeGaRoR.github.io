@@ -1,0 +1,20 @@
+# bad: [6f308818a916780d9a95699e56b7741c97c39f50] world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)
+# good: [25abe88c8bc009d34c5a317a5ec2b45b23f432c3] ground_cost.js: a free eye has no orbit cam; the ground row's own v2 strip is kept (9 Dec stills turn)
+git bisect start '6f308818a916780d9a95699e56b7741c97c39f50' '25abe88c8bc009d34c5a317a5ec2b45b23f432c3'
+# good: [79cc576c4d1102491b5033260078c074768b1312] hotfix 133 - garage-phone-2 (the one-tap phone bench, GATE PHONEBENCH)
+git bisect good 79cc576c4d1102491b5033260078c074768b1312
+# good: [6457e14c941366eda90da98db91c2f004a219142] hotfix 138 - chinook-preset-1 (the stock Chinook re-imported + the dash plate fold fix; GATE DASH rows)
+git bisect good 6457e14c941366eda90da98db91c2f004a219142
+# bad: [c5dbb1c98853e4742d09b77c267c2a40a98ed2bb] hotfix 131 + ladder-2 (built)
+git bisect bad c5dbb1c98853e4742d09b77c267c2a40a98ed2bb
+# good: [741d65babfb73d53763c723c557762a1b9c16adb] hotfix 121 - freezec-1 (neutral on the freeze, its flight-log lines, no readback stall; Perf Lead 9 Dec 13:24)
+git bisect good 741d65babfb73d53763c723c557762a1b9c16adb
+# good: [dc2773e2a95b4729c9f3c7debbb13159f62bc121] hotfix 141 - allowables-1 (glass compression allowable 180 -> 300 MPa, sources in the row; GATE LOAD green)
+git bisect good dc2773e2a95b4729c9f3c7debbb13159f62bc121
+# good: [da58265d872bcc1d34c0305fa7a201bf0610d88a] THE LADDER 0-5 + THE GRAPHICS SCREEN (built)
+git bisect good da58265d872bcc1d34c0305fa7a201bf0610d88a
+# good: [901a031d2f73d97eac43aa3dccde132b0934b6d8] hotfix 131 - perf-lead-ladder-1 (THE LADDER 0-5 + the graphics screen, the user's 9 Dec ruling)
+git bisect good 901a031d2f73d97eac43aa3dccde132b0934b6d8
+# bad: [49b2979a01ef4b19c034ee62390e77e7b64dfb37] LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)
+git bisect bad 49b2979a01ef4b19c034ee62390e77e7b64dfb37
+# first bad commit: [49b2979a01ef4b19c034ee62390e77e7b64dfb37] LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)

@@ -1,0 +1,44 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 52 revisions left to test after this (roughly 6 steps)
+[6457e14c941366eda90da98db91c2f004a219142] hotfix 138 - chinook-preset-1 (the stock Chinook re-imported + the dash plate fold fix; GATE DASH rows)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 26 revisions left to test after this (roughly 5 steps)
+[c5dbb1c98853e4742d09b77c267c2a40a98ed2bb] hotfix 131 + ladder-2 (built)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 13 revisions left to test after this (roughly 4 steps)
+[741d65babfb73d53763c723c557762a1b9c16adb] hotfix 121 - freezec-1 (neutral on the freeze, its flight-log lines, no readback stall; Perf Lead 9 Dec 13:24)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[dc2773e2a95b4729c9f3c7debbb13159f62bc121] hotfix 141 - allowables-1 (glass compression allowable 180 -> 300 MPa, sources in the row; GATE LOAD green)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[da58265d872bcc1d34c0305fa7a201bf0610d88a] THE LADDER 0-5 + THE GRAPHICS SCREEN (built)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[901a031d2f73d97eac43aa3dccde132b0934b6d8] hotfix 131 - perf-lead-ladder-1 (THE LADDER 0-5 + the graphics screen, the user's 9 Dec ruling)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[49b2979a01ef4b19c034ee62390e77e7b64dfb37] LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)
+running 'bash' '/tmp/reds-bis/step.sh'
+49b2979a01ef4b19c034ee62390e77e7b64dfb37 is the first bad commit
+commit 49b2979a01ef4b19c034ee62390e77e7b64dfb37
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 9 15:15:56 2026 +0100
+
+    LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)
+    
+    GATE SHEDSHADOW row 8 on 131 counted a frame with 3940 draws (95 % of the full pass); master 826 (20 %).
+    Not the shed cache and not a ladder row: a one-boot probe of each retro change (msaa4, mist land, bloom,
+    rays) reads 822-836 on the settled frame. A stack catcher on the counted frames named it: drawAll <
+    bakeImpostorAtlasNow < imp_hold's retry (later(fn, ms) = setTimeout): sheets baked together that read back
+    EMPTY/BLACK together retry in ONE task - 5344 + 2094 ortho renders in two frames. The ladder only moved
+    the moment into the counted frame. On a weak GPU under load (why retries exist: the 1060 class) the same
+    batch would freeze a played frame. A due retry now joins a queue drained one re-bake a frame (~90 renders).
+    Row 8 unchanged (A0's rule: the cost moves, the gate does not).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    (cherry picked from commit 8fa868703cea3549a43fdaeb86788b2285357b3b)
+
+ flyDiy/src/viewer/render_world.js | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+bisect found first bad commit

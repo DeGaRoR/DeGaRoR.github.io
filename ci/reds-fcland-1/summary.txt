@@ -1,0 +1,75 @@
+DONE reds-fcland-1: stage 1 first bad: 6f308818a916780d9a95699e56b7741c97c39f50 2026-12-09 world-bench-2: merge master 2d9accb9d (the graphi|stage 1 first bad: 6f308818a916780d9a95699e56b7741c97c39f50 2026-12-09 world-bench-2: merge master 2d9accb9d (the graphi|stage 2 first bad: 49b2979a01ef4b19c034ee62390e77e7b64dfb37 2026-12-09 LADDER-2: the impostor bake's retries one a frame|stage 2 first bad: 49b2979a01ef4b19c034ee62390e77e7b64dfb37 2026-12-09 LADDER-2: the impostor bake's retries one a frame|END 0|END 0|END 0|END 0
+
+reds-fcland-1 (A0 REDS for Garage): ref 810773782 (claude/reds-bis, HEAD checked), bis.sh as sent, THRS exported: first-parent bisect on master 7da4f5836 (good) .. 790154f72 (bad), each step built (never committed) + FRAMECOST --jobs=1 (STEP_CUT 2400), bad = cub boot/garage:landing/bytes.bufferData > 0. Logs whole: run.log, steps.txt, probe_<sha>.log, bisect1/2.log, bisect1/2_log.txt.
+HEADCHECK git rev-parse HEAD = 810773782e9abe83910fa4d0efa37381870a43cc = the job's ref 810773782e9abe83910fa4d0efa37381870a43cc
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T00:16:43Z)
+LINE 1/1 start 00:16:43: A0 REDS' command as sent from ref 810773782's root (ci/reds-bis copied to the scratchpad, not /tmp/rb; bis.sh copies itself to /tmp/reds-bis as written): first-parent bisect 7da4f5836 (good) .. 790154f72 (bad), a build + FRAMECOST each step, bad = the Cub's garage landing bytes.bufferData above 0
+LINE 1 exit 0
+
+# run.log's story:
+  start 2026-12-24T00:16:43Z HEAD 810773782e9abe83910fa4d0efa37381870a43cc
+  start 2026-12-24T00:16:43Z HEAD 810773782e9abe83910fa4d0efa37381870a43cc
+  PROBE: bash /tmp/reds-bis/p_fcrow.sh
+  PROBE: bash /tmp/reds-bis/p_fcrow.sh
+  BAD end 790154f72e85d7fe1420a704dd7f0cf6c40cad35 probe exit 1
+  BAD end 790154f72e85d7fe1420a704dd7f0cf6c40cad35 probe exit 1
+  GOOD candidate 7da4f58361d2d56ef89652f01003b087883bf652 probe exit 0
+  GOOD candidate 7da4f58361d2d56ef89652f01003b087883bf652 probe exit 0
+  == stage 1: first-parent 7da4f58361d2d56ef89652f01003b087883bf652..790154f72e85d7fe1420a704dd7f0cf6c40cad35
+  == stage 1: first-parent 7da4f58361d2d56ef89652f01003b087883bf652..790154f72e85d7fe1420a704dd7f0cf6c40cad35
+  stage 1 first bad: 6f308818a916780d9a95699e56b7741c97c39f50 2026-12-09 world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)
+  stage 1 first bad: 6f308818a916780d9a95699e56b7741c97c39f50 2026-12-09 world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)
+  == stage 2: inside the merge, 25abe88c8bc009d34c5a317a5ec2b45b23f432c3..6f308818a916780d9a95699e56b7741c97c39f50
+  == stage 2: inside the merge, 25abe88c8bc009d34c5a317a5ec2b45b23f432c3..6f308818a916780d9a95699e56b7741c97c39f50
+  stage 2 first bad: 49b2979a01ef4b19c034ee62390e77e7b64dfb37 2026-12-09 LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)
+  stage 2 first bad: 49b2979a01ef4b19c034ee62390e77e7b64dfb37 2026-12-09 LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)
+  done 2026-12-24T01:39:52Z
+  done 2026-12-24T01:39:52Z
+  END 0
+  END 0
+  done 2026-12-24T01:39:52Z
+  done 2026-12-24T01:39:52Z
+  END 0
+  END 0
+
+# steps.txt, whole:
+  790154f72 exit 1 | 2026-12-23 reds-3c (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+  7da4f5836 exit 0 | 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
+  37972fc95 exit 1 | 2026-12-16 Merge commit '008d91cf1' into claude/approach-least
+  ae8135964 exit 1 | 2026-12-12 PLANE-MAT + ROCK-CLIFF: the graphics menu rows - aircraft detail (auto / full / balanced / simple, Display) a
+  a0938c032 exit 1 | 2026-12-10 hotfix 152 - perf-lead-mist-1 (15962de47): a first visit on potato or retro takes the cloud-pass mist
+  83652d1d2 exit 0 | 2026-12-09 COVER-SLIDERS: one density slider per cover kind + the cover distance (the user 9 Dec: "sliders per type")
+  fad5ec4e6 exit 1 | 2026-12-09 Merge commit 'da40e2223' into claude/world-bench
+  3e7c6a21c exit 0 | 2026-12-09 ground blend: each step says which of the user's TERRAIN STEPs it is (0 plain, 1 quick, 2 quick+ - its first 
+  25abe88c8 exit 0 | 2026-12-09 ground_cost.js: a free eye has no orbit cam; the ground row's own v2 strip is kept (9 Dec stills turn)
+  62530fc55 exit 1 | 2026-12-09 world-bench-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+  6f308818a exit 1 | 2026-12-09 world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kep
+  79cc576c4 exit 0 | 2026-12-09 hotfix 133 - garage-phone-2 (the one-tap phone bench, GATE PHONEBENCH)
+  6457e14c9 exit 0 | 2026-12-09 hotfix 138 - chinook-preset-1 (the stock Chinook re-imported + the dash plate fold fix; GATE DASH rows)
+  c5dbb1c98 exit 1 | 2026-12-09 hotfix 131 + ladder-2 (built)
+  741d65bab exit 0 | 2026-12-09 hotfix 121 - freezec-1 (neutral on the freeze, its flight-log lines, no readback stall; Perf Lead 9 Dec 13:24
+  dc2773e2a exit 0 | 2026-12-09 hotfix 141 - allowables-1 (glass compression allowable 180 -> 300 MPa, sources in the row; GATE LOAD green)
+  da58265d8 exit 0 | 2026-12-09 THE LADDER 0-5 + THE GRAPHICS SCREEN (built)
+  901a031d2 exit 0 | 2026-12-09 hotfix 131 - perf-lead-ladder-1 (THE LADDER 0-5 + the graphics screen, the user's 9 Dec ruling)
+  49b2979a0 exit 1 | 2026-12-09 LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)
+
+# each step's THR line and the Cub's landing bytes.bufferData row:
+  25abe88c8: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (18)
+  37972fc95: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (16)
+  3e7c6a21c: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (18)
+  49b2979a0: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (21)
+  62530fc55: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (21)
+  6457e14c9: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (14)
+  6f308818a: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (21)
+  741d65bab: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (14)
+  790154f72: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (15)
+  79cc576c4: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (14)
+  7da4f5836: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (13)
+  83652d1d2: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (18)
+  901a031d2: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (16)
+  a0938c032: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (20)
+  ae8135964: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (20)
+  c5dbb1c98: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (21)
+  da58265d8: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (16)
+  dc2773e2a: THR cub boot/garage:landing/bytes.bufferData = 0 <= 0 good | GATE FRAMECOST: FAIL (14)
+  fad5ec4e6: THR cub boot/garage:landing/bytes.bufferData = 196608 > 0 BAD | GATE FRAMECOST: FAIL (21)
