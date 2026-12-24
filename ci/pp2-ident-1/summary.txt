@@ -1,1 +1,13 @@
-RUNNING pp2-ident-1: IDENT step running (detached) since 2026-12-24T16:47:06Z
+RUNNING pp2-ident-1: IDENT done (PHYS2 IDENT: ALL 8 SAME); B gates running since 17:04Z
+
+== IDENT: cd /workspace/wt-pp2-B/flyDiy && node tools/perf/phys2_ident.js /workspace/wt-pp2-A/flyDiy/tools/flight_core.js /workspace/wt-pp2-A/flyDiy/src/viewer/sim_host.js (exit 0), word for word:
+IDENT TRACE cub    2512 chars
+IDENT HOST  cub    A HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475 | B HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475
+IDENT TRACE ls4    1000 chars
+IDENT HOST  ls4    A HASH 1b3a34db phase STOPPED cg 1.722435,0.520147,-0.049461 | B HASH 1b3a34db phase STOPPED cg 1.722435,0.520147,-0.049461
+IDENT TRACE dc3    1014 chars
+IDENT HOST  dc3    A HASH 60883883 phase DOWNWIND cg -1528.607420,306.376163,1800.013658 | B HASH 60883883 phase DOWNWIND cg -1528.607420,306.376163,1800.013658
+IDENT TRACE floats 1352 chars
+IDENT HOST  floats A HASH dfd16e97 phase DOWNWIND cg 1600.468534,306.777923,3106.509344 | B HASH dfd16e97 phase DOWNWIND cg 1600.468534,306.777923,3106.509344
+PHYS2 IDENT: ALL 8 SAME
+exit code: 0
