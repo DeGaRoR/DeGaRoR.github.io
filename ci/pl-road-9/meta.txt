@@ -1,0 +1,10 @@
+JOB pl-road-9 (WORKER-10 fly helper)
+ref 1089e245c2257b7e63033215b81ff72159c70d63
+tree /workspace/wt/r9
+nproc 4; v22.24.0
+
+build 1089e245c2257b7e63033215b81ff72159c70d63 start 2026-12-24T11:12:47Z
+build exit 0 2026-12-24T11:12:50Z
+gates start 2026-12-24T11:12:50Z loadavg 1.82 2.13 1.54
+gates end 2026-12-24T11:30:24Z exit 1
+

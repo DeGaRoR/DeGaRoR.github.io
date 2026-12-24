@@ -1,0 +1,34 @@
+DONE pl-road-9: 3 PASS, 1 FAIL, 0 NO VERDICT. FRAMECOST FAIL (15)
+ref 1089e245c2257b7e63033215b81ff72159c70d63 ("ROAD-CULL: GATE ROADLOD 8a's one red (pl-road-6) was an exact-boundary view, not a hole - 'down 60' "). Built here uncommitted (node tools/build.js); built files never committed or pushed.
+Command, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=ROADLOD,PAVEMENT,PAVEXACT,FRAMECOST --jobs=2
+Node only: a watcher killed any Chrome/headless process every 15 s (log: watcher lines below, none = never fired).
+
+== each gate: verdict and FAIL rows, word for word ==
+ROADLOD        PASS
+PAVEMENT       PASS
+PAVEXACT       PASS
+FRAMECOST      FAIL (15)
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+== the runner's summary ==
+FRAMECOST FAIL   397.7 s
+PAVEXACT  PASS   656.4 s
+ROADLOD   PASS     1.2 s
+PAVEMENT  PASS    36.2 s
+total           1091.5 s
+wall            1054.1 s  (jobs 2)
+BATTERY: FAIL — never deliver red.

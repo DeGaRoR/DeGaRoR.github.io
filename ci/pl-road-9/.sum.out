@@ -1,0 +1,2 @@
+DONE pl-road-9: 3 PASS, 1 FAIL, 0 NO VERDICT. FRAMECOST FAIL (15)
+ref 1089e245c2257b7e63033215b81ff72159c70d63 ("ROAD-CULL: GATE ROADLOD 8a's one red (pl-road-6) was an exact-boundary view, not a hole - 'down 60' "). Built here uncommitted (node tools/build.js); built files never committed or pushed.
