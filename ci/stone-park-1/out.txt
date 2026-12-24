@@ -1,0 +1,165 @@
+stone-park-1 (* World · rocks & ground): b 72ec917643f05f9f02bed4605baada40809ddb6e (claude/stone-park-1, STONE-PARK: render_world.js +37) vs m 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d (claude/a0-brutus-1 tip, b's parent)
+Run by helper 9 (full clone, not shallow, rev-parse checked on both, builds exit 0, uncommitted; 11 gates --jobs=2 then FRAMECOST alone --jobs=1 per side; no reruns, no dmesg kills). Logs: ci/stone-park-1/{b,m}_{build,gates,framecost}.log, meta.txt (pushed a4258be85). This file written by WORKER-4 from those logs.
+
+b: 8 PASS / 4 FAIL / 0 NO VERDICT    m: 10 PASS / 2 FAIL / 0 NO VERDICT
+
+== b vs m by gate name (each verdict from the gate's own "GATE <ID>:" line) ==
+gate           b            m            note
+MATLIB         FAIL (1)     PASS         NEW on b
+ROCKDARK       FAIL         PASS         NEW on b
+ROCKS          PASS         PASS         same
+ROCKMAP        PASS         PASS         same
+COVER          PASS         PASS         same
+WORLDRENDER    PASS         PASS         same
+MATONCE        PASS         PASS         same
+STRIPINC       PASS         PASS         same
+PROGRAMS       FAIL (1)     FAIL (1)     red on both (known on m)
+BOOT           PASS         PASS         same
+COMMITHYGIENE  PASS         PASS         same
+FRAMECOST      FAIL (17)    FAIL (17)    red on both (known on m)
+
+== Failing rows, word for word ==
+-- b (gates log) --
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  FAIL 3 the strip stones lift out of render_world.js  (rockPartsOf / standRocks not found in render_world.js)
+FAILED Error: not found:   const standRocks = (field, o, keep) => {
+    at lift (/tmp/claude-0/s/508612108181/scratchpad/sp_b/flyDiy/tools/_rockdark_check.js:49:101)
+    at stripSide (/tmp/claude-0/s/508612108181/scratchpad/sp_b/flyDiy/tools/_rockdark_check.js:50:103)
+-- m (gates log) --
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+-- ROCKDARK on b: no numbered FAIL row; the gate threw after its row 1. Its lines, word for word: --
+=== ROCKDARK ===
+ok   1 the ground's read of the far stones is the one this gate computes
+  ok   1 a far stone is drawn as the grey mark, not as its picture, and the read knows it  (grey 0.220,0.200,0.175, known 1.000)
+  ok   1 its outline is broken by a noise fixed to the ground
+  ok   1 the ground gets the strength rock_map.js sets  (brightness x0.85, 0.8 of the way)
+  ok   1 a far stone's mark is at most 15 % darker than the ground round it, on any ground  (the most 12.0 % on dark forest)
+  ok   2 a bush's sprite is mixed as before
+FAILED Error: not found:   const standRocks = (field, o, keep) => {
+    at lift (/tmp/claude-0/s/508612108181/scratchpad/sp_b/flyDiy/tools/_rockdark_check.js:49:101)
+    at stripSide (/tmp/claude-0/s/508612108181/scratchpad/sp_b/flyDiy/tools/_rockdark_check.js:50:103)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/claude-0/s/508612108181/scratchpad/sp_b/flyDiy/tools/_rockdark_check.js:98:13
+GATE ROCKDARK: FAIL
+(exit code 1)
+
+──────── summary ────────
+BOOT      PASS     0.1 s
+WORLDRENDER PASS     8.9 s
+PROGRAMS  FAIL     3.5 s
+COVER     PASS    52.2 s
+MATONCE   PASS     0.1 s
+STRIPINC  PASS   326.5 s
+MATLIB    FAIL    37.3 s
+COMMITHYGIENE PASS    71.8 s
+ROCKS     PASS    14.4 s
+ROCKMAP   PASS   262.6 s
+ROCKDARK  FAIL     0.1 s
+total            777.5 s
+wall             589.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+
+By row: PROGRAMS row 3 is the same on both (known on m). MATLIB row 3 and ROCKDARK's throw are on b only: both checks look for the old standRocks / rockPartsOf text in render_world.js, which STONE-PARK changed.
+
+== ROCKMAP row 5 (wall-clock), as read ==
+b: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.80 ms (max 4.5), total 1297 ms, instances 66428]
+m: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.76 ms (max 3.8), total 1226 ms, instances 66428]
+
+== FRAMECOST rows side by side (b | m), 45 rows each; "ONLY ON b" marks a row with no same-named row on m ==
+[same]
+  b: ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+[same]
+  b: ok   S3 source: at most two side sheds, never HOME's twice
+[same]
+  b: ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+[same]
+  b: ok   S3 source: nothing of it runs in the frame loop
+[same]
+  b: ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+[same verdict, text differs]
+  b: ok   cub: the page booted, rolled out and rendered its views  (garage 177.8 s, roll-out 33.4 s, total 254.3 s wall; 447 programs; page errors 180)
+  m: ok   cub: the page booted, rolled out and rendered its views  (garage 176.6 s, roll-out 35.5 s, total 262.2 s wall; 447 programs; page errors 180)
+[same]
+  b: ok   cub: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 90 of 94 shadow draws a frame, map drawn every frame; fold {"from":80,"to":2,"verts":547842,"skip":{"depth":1,"written":41,"hidden":1,"alone":1}})
+[same]
+  b: ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 195.4 m off)
+[same]
+  b: ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+[same]
+  b: ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+[same]
+  b: ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+[same]
+  b: ok   cub: the shed glass's transmission target (three's: drawing-buffer size, 4x, half float, mipmapped) is freed when the flight shows and holds no storage in flight (TRANS-FREE)  ({"seen":1,"freed":1,"px":45000,"err":null,"liveInFlight":false})
+[same]
+  b: ok   cub: no script, timer or frame of the page threw
+[same]
+  b: ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+[same verdict, text differs]
+  b: ok   cessna: the page booted, rolled out and rendered its views  (garage 191.2 s, roll-out 50.3 s, total 256.8 s wall; 452 programs; page errors 144)
+  m: ok   cessna: the page booted, rolled out and rendered its views  (garage 194.0 s, roll-out 52.8 s, total 262.8 s wall; 452 programs; page errors 144)
+[same]
+  b: ok   cessna: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 90 of 94 shadow draws a frame, map drawn every frame; fold {"from":88,"to":3,"verts":866862,"skip":{"depth":1,"written":41,"hidden":1}})
+[same]
+  b: ok   cessna: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 195.7 m off)
+[same]
+  b: ok   cessna: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+[same]
+  b: ok   cessna: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+[same]
+  b: ok   cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+[same]
+  b: ok   cessna: the shed glass's transmission target (three's: drawing-buffer size, 4x, half float, mipmapped) is freed when the flight shows and holds no storage in flight (TRANS-FREE)  ({"seen":1,"freed":1,"px":45000,"err":null,"liveInFlight":false})
+[same]
+  b: ok   cessna: no script, timer or frame of the page threw
+[same]
+  b: ok   cessna: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+[same]
+  b: ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (2 counters: cb.onBeforeRender 6 -> 106)
+[same]
+  b: ok   SELF-TEST b_uniformPerFrame_x1093 turns the gate red  (13 counters: bytes.uniforms 316854 -> 322294; gl.uniform1f 424 -> 436; gl.uniform3f 124 -> 264.5)
+[same]
+  b: ok   SELF-TEST c_matrixAutoUpdate_x18367 turns the gate red  (5 counters: three.updateMatrix 4030 -> 4452)
+[same]
+  b: ok   SELF-TEST d_foldUndone_x2 turns the gate red  (2 counters: draws 90 -> 204; draws.own 86 -> 204)
+[same]
+  b: FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+[same]
+  b: FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+[same]
+  b: FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+[same]
+  b: FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+[same]
+  b: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+[same]
+  b: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+[same]
+  b: FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+[same]
+  b: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+[same]
+  b: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+[same]
+  b: FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+[same]
+  b: FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+[same]
+  b: FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+[same]
+  b: FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+[same]
+  b: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+[same]
+  b: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+[same]
+  b: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+[same]
+  b: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+[same]
+  b: ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+
+FRAMECOST FAIL rows: b 17, m 17; word for word identical: True. NEW on b: none
