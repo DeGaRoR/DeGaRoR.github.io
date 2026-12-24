@@ -2,3 +2,5 @@ F HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 12:31:26Z
 build exit 0 12:31:30Z
 batch 01 start 12:31:30Z
 batch 01 exit 0 12:31:40Z
+batch 02 start 12:31:42Z
+batch 02 finished, loop paused for perf-garage-3 12:49:37Z
