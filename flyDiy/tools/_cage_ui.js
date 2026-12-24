@@ -1843,16 +1843,27 @@ function sliceFlush() { const S = SLICE; let k = 0; while (S && SLICE === S && !
 // at maxMs, the rest flushed in that task). The boot waits for it under its screen and its hold, so the garage opens on the
 // whole aeroplane. Off with the release's slicing (?relslice=0, CAGE_UI.releaseSlice = false): the seed as before.
 let SEED_CUT = false;
-const SEED_INFO = { armed: 0, sliced: '', done: false };   // (GATE INSTANT's seed row reads it: CAGE_UI.seedCutInfo())
+const SEED_INFO = { armed: 0, sliced: '', done: false, waited: 0 };   // (GATE INSTANT's seed row reads it: CAGE_UI.seedCutInfo())
 function armSeedCut() { SEED_CUT = !sliceOff(); if (SEED_CUT) SEED_INFO.armed++; return SEED_CUT; }
-function seedCutRun(maxMs) {
+// LAB-WORKERS 5: warm = { wait: a promise, until: () => a performance.now() deadline } - the seed's assets (the pilot, the panel's
+// kit), which only the crew reads: while it is unsettled and before its deadline, the crew's slice and those it feeds wait, the
+// others run first; none left to run = a short wait (SEED_INFO.waited, ms)
+function seedCutRun(maxMs, warm) {
   const S = SLICE;
   if (!S || !S.seed || S.done) return Promise.resolve(false);
   const t0 = geNow();
+  let settled = !(warm && warm.wait && typeof warm.until === 'function');
+  if (!settled) Promise.resolve(warm.wait).then(() => { settled = true; }, () => { settled = true; });
+  const CH = window.CAGE_CHAIN, held = new Set(['crew'].concat((CH && CH.FEEDS && CH.FEEDS.crew) || []));
   return new Promise(res => {
     const step = () => {
       if (S.done || SLICE !== S) { SEED_INFO.done = true; res(true); return; }
       if (geNow() - t0 > (maxMs || 8000)) { sliceFlush(); SEED_INFO.done = true; res(true); return; }
+      if (!settled && performance.now() < warm.until() && S.left.length && held.has(S.left[0])) {
+        const i = S.left.findIndex(n => !held.has(n));
+        if (i < 0) { SEED_INFO.waited += 50; setTimeout(step, 50); return; }
+        S.left.unshift(S.left.splice(i, 1)[0]);   // (a layer the crew does not feed, ahead of it)
+      }
       sliceRun(S, true);
       setTimeout(step, 0);
     };
