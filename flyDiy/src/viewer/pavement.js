@@ -494,6 +494,13 @@ const PAVEMENT = (() => {
   // game's premises) - the analytic world's strips keep their constant lift and their rows - and on a strip, or a road or a
   // polygon the caller marks (o.refine: render_premises, the aerodromes' own - within REFINE_NEAR of a runway); every
   // pavement refined cost 355 k triangles over Jolene's village roads and harbour aprons, for no wheel
+  // LIFT-CUT (WS-541's parks, 24 Dec): a polygon's lift (G1001: `lift` at the edge -> 0 at SINK.liftIn inside it) lives on its 2 m lattice's
+  // vertices, so a cell reaching across the liftIn line carried the lift of its inner corners past it, where the law draws the pavement at
+  // terrainH: a 10 m disc on flat ground read p95 9.2 mm, worst 24.6 mm at 1.7 m inside its edge (GATE TERRAINMATCH's stands at the zones
+  // parks: p95 6-10, worst 25-40). Each triangle the liftIn line crosses is cut along it (a vertex on each crossed side, at the polygon's
+  // own distance liftIn, found by bisection; shared by the two triangles of that side): past the line every vertex is at terrainH + 0.
+  // Off with ?pavliftcut=0 (an A/B). Strips and roads pin their rows at liftIn already (inPin)
+  const LIFTCUT = !(typeof location !== 'undefined' && location && /[?&]pavliftcut=0(?:&|$)/.test(location.search || ''));
   const REFINE = { tol: 0.005, min: 0.75, roadV: false, poly: true, reuseHeight: !(typeof location !== 'undefined' && /[?&]pavereuse=0(?:&|$)/.test(location.search || '')) };   // roadV stays off; (PERF-WORLDBUILD, 22 Nov) the height reuse is the DEFAULT - the heights the refinement read are the ones the vertices are written with; ?pavereuse=0 reads them again, as before (GATE PAVEXACT: the island byte for byte either way)
   // refineAxis(A, B, H, inside): A, B the two axes' stations (sorted); H(a, b) the ground at a on A's axis, b on B's;
   // inside(a, b) the point is paved. -> A with stations inserted
@@ -926,6 +933,19 @@ const PAVEMENT = (() => {
     let n = 0; for (let g = 0; g < ng; g++) if (id[g] === 0) id[g] = n++;
     const LQ = o.local && o.local.length ? localSplit(o, X, Z, D, quad, sd, (x, z, dE) => (o.heightAt ? o.heightAt(x, z) : 0) + liftOf(o, lift, dE, x, z), n) : null;   // (EASTPOINT: the cells split round a strip)
     if (LQ) { n = LQ.n; nq += LQ.split.size * 3; }
+    // LIFT-CUT: the vertices where the liftIn line crosses a kept cell's triangle sides (cells LQ split keep their own)
+    const CUT = LIFTCUT && lift > 0 && o.sinkD0 !== undefined && o.sinkD0 !== null ? { L: SINK.liftIn, at: new Map(), verts: [] } : null;
+    if (CUT) {
+      const L = CUT.L, xOf = g => X[Math.floor(g / (nz + 1))], zOf = g => Z[g % (nz + 1)];
+      const side = (g0, g1) => { if ((D[g0] >= L) === (D[g1] >= L)) return; const key = g0 < g1 ? g0 * ng + g1 : g1 * ng + g0; if (CUT.at.has(key)) return;
+        const ax = xOf(g0), az = zOf(g0), bx = xOf(g1), bz = zOf(g1); let lo = 0, hi = 1; const fa = D[g0] - L;
+        for (let it = 0; it < 24; it++) { const m = (lo + hi) / 2, f = sd(ax + (bx - ax) * m, az + (bz - az) * m) - L; if ((f >= 0) === (fa >= 0)) lo = m; else hi = m; }
+        const s = (lo + hi) / 2; if (s < 1e-4 || s > 1 - 1e-4) { CUT.at.set(key, -1 - (s < 0.5 ? g0 : g1)); return; }   // (on a corner: that corner)
+        const p = { k: n++, x: ax + (bx - ax) * s, z: az + (bz - az) * s, dE: L }; CUT.at.set(key, p.k); CUT.verts.push(p); };
+      const tri = (g0, g1, g2) => { const s0 = D[g0] >= L, s1 = D[g1] >= L, s2 = D[g2] >= L; if (s0 === s1 && s1 === s2) return 0; side(g0, g1); side(g1, g2); side(g2, g0); return 2; };
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { if (!quad(i, j) || (LQ && LQ.split.has(i * nz + j))) continue; const a = i * (nz + 1) + j, b = a + nz + 1;
+        nq += (tri(a, a + 1, b) + tri(a + 1, b + 1, b)) / 2; }
+    }
     const pos = new Float32Array(n * 3), pav = new Float32Array(n * 4), pk = new Float32Array(n * 4), pt = new Float32Array(n * 3), uv = new Float32Array(n * 2);
     for (let i = 0, g = 0; i <= nx; i++) for (let j = 0; j <= nz; j++, g++) {
       const k = id[g]; if (k < 0) continue;
@@ -946,13 +966,29 @@ const PAVEMENT = (() => {
       pt[k * 3] = c; pt[k * 3 + 1] = 1; pt[k * 3 + 2] = sn;
       uv[k * 2] = u; uv[k * 2 + 1] = v;
     }
+    if (CUT) for (const p of CUT.verts) {   // (LIFT-CUT's vertices: on the liftIn line, the law's lift there - 0 - over heightAt)
+      const k = p.k, dx = p.x - cx, dz = p.z - cz, u = dx * c + dz * sn, v = -dx * sn + dz * c;
+      pos[k * 3] = p.x; pos[k * 3 + 1] = (o.heightAt ? o.heightAt(p.x, p.z) : 0) + liftOf(o, lift, p.dE, p.x, p.z); pos[k * 3 + 2] = p.z;
+      pav[k * 4] = u + halfW; pav[k * 4 + 1] = v; pav[k * 4 + 2] = p.dE; pav[k * 4 + 3] = shW;
+      pk[k * 4] = cls; pk[k * 4 + 1] = seed; pk[k * 4 + 2] = halfW; pk[k * 4 + 3] = halfW;
+      pt[k * 3] = c; pt[k * 3 + 1] = 1; pt[k * 3 + 2] = sn;
+      uv[k * 2] = u; uv[k * 2 + 1] = v;
+    }
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)(nq * 6);
     let q = 0;
+    // LIFT-CUT: a triangle (grid ids g, vertex ids k, in its winding) cut along the liftIn line: the lone corner's triangle, then the other side's quad
+    const ek = (g0, g1) => { const v = CUT.at.get(g0 < g1 ? g0 * ng + g1 : g1 * ng + g0); return v >= 0 ? v : id[-1 - v]; };
+    const tri3 = (a, b, c3) => { idx[q++] = a; idx[q++] = b; idx[q++] = c3; };
+    const triCut = (g0, g1, g2) => { const L = CUT.L, s0 = D[g0] >= L, s1 = D[g1] >= L, s2 = D[g2] >= L;
+      if (s0 === s1 && s1 === s2) { tri3(id[g0], id[g1], id[g2]); return; }
+      const [p, r, w] = s1 === s2 ? [g0, g1, g2] : s0 === s2 ? [g1, g2, g0] : [g2, g0, g1];   // p: the lone corner, the winding kept
+      const e1 = ek(p, r), e2 = ek(w, p); tri3(id[p], e1, e2); tri3(e1, id[r], id[w]); tri3(e1, id[w], e2); };
     const cell = (A, A1, B, B1) => { idx[q++] = A; idx[q++] = A1; idx[q++] = B; idx[q++] = A1; idx[q++] = B1; idx[q++] = B; };
     // x then z is the left-handed order of the strip's u then v: wound the other way so the faces look up
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { if (!quad(i, j)) continue; const a = i * (nz + 1) + j, b = a + nz + 1, A = id[a], A1 = id[a + 1], B = id[b], B1 = id[b + 1];
       const S = LQ && LQ.split.get(i * nz + j);   // S: [the x side's middle at z0, at z1, the z side's at x0, at x1, the centre]
-      if (S) { cell(A, S[2], S[0], S[4]); cell(S[2], A1, S[4], S[1]); cell(S[0], S[4], B, S[3]); cell(S[4], S[1], S[3], B1); } else cell(A, A1, B, B1); }
+      if (S) { cell(A, S[2], S[0], S[4]); cell(S[2], A1, S[4], S[1]); cell(S[0], S[4], B, S[3]); cell(S[4], S[1], S[3], B1); } else if (CUT) { triCut(a, a + 1, b); triCut(a + 1, b + 1, b); } else cell(A, A1, B, B1); }
+    if (q !== idx.length) throw new Error('polyGeometry: ' + q + ' indices for ' + idx.length);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('aPav', new THREE.BufferAttribute(pav, 4));
