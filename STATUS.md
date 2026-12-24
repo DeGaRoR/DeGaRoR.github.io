@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 01:32Z
+# WORKER-2 status, 2026-12-24 01:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -875,6 +875,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:58 zones-full-1: DERIVED shards 5-8 PASS (pushed). Master side of the reds started on master 153f9bd52 (main lane): 30 gates in 6 lines (zf1/mlines.txt), plus DERIVED shard 17. FRAMECOST box-only, not rerun. HELPER-D does its own L13-L22 (L19 had 17 cut, alone reruns pending there).
 - 01:30 HELPER-C archived (the user's yes). HELPER-H (still PENDING) told: if it starts, report to WORKER-2 and run nothing until given a job (likely brutus1-g1 L06-L10, if HELPER-D hasn't started them)
 - 01:32 HELPER-H started, ran nothing, and declines jobs sent by peer message (its brief says a job must come as a fresh session prompt). It holds the freed slot idle. brutus1-g1 L06-L10 stay with HELPER-D (or HELPER-A if D hasn't started them)
+- 01:39 reds-ws582-2 DONE ff79bbb68: part a had ended exit 0 at 23:26 (da62 + twinBush minimal sets + the cross); part b not run (* A0 REDS: archetypes retired); run.txt ends 'END 0 (part b skipped: archetypes retired)'
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -887,7 +888,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | zones-full-1/L08 | 22:39 | end |  |
 | zones-full-1/L07 | 22:09 | end |  |
 | zones-full-1/L06 | 20:47 | end |  |
-| reds-ws582-2 | 23:55 | stopped | RUNNING (partial; a/split.txt as it stands) reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's two split.js calls on d953d9338, master 30bc6dbc9's built files, no build.; Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js's process by 'node -r'; your files untouched) that reads back an _arch_check run already flown for the same card + the same paths put back, so each run is flown once. a/split.txt and b/split.txt are the last, complete replay |
+| reds-ws582-2 | 01:39 | end | DONE reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's split.js part a (da62,twinBush --cross=pushPull,skymaster,mw5,pittsAlike,p38,fourEngine) on d953d9338, master 30bc6dbc9's built files, no build. Part b not run: * A0 REDS dropped it (archetypes retired).; Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js's process by 'node -r'; your files untouched) that reads back an _arch_check run already flown for the same card + the same paths put  |
 | reds-ws582-1/D | 19:43 | end |  |
 | reds-ws582-1/C | 19:06 | end |  |
 | zones-full-1/L05 | 20:10 | end |  |
