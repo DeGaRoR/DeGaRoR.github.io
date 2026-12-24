@@ -1368,6 +1368,7 @@ function crewPoints(scene, inv) {
     if (!o.isMesh || o.isSkinnedMesh || !o.geometry) return;
     // WS-366: a wall fitting the crew layer tags `tankSkip` (the throttle quadrant's plate) is not the crew's reach
     for (let q = o; q && q !== crew; q = q.parent) if (q.userData && q.userData.tankSkip) return;
+    for (let q = o; q && q !== crew; q = q.parent) if (/^edCtl_throttle/.test(q.name || '')) return;   // PROBE C: the levers too
     const pos = o.geometry.getAttribute('position');
     if (!pos) return;
     meshes.push(o); n += pos.count;
