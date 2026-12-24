@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T20:52:54Z)
+# WORKER-3 status (2026-12-24T20:54:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1944,6 +1944,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [20:50Z] * Planes · fleet fixes: ws554d-g10 TAKEN (843fbf185 = claude/ci-input-ws554d-g10, checked: against g9's tree only _cage_light.js +6; no file writes). Helper 8, starting now. R1 as written. The summary quotes the row lines and the seatH LIGHTDBG blocks (short and long) with their JSON uncut (the {"host"...} 'bins' arrays), the verdict and the wall time; its only DONE line is the last, 'DONE ws554d-g10'.
 [20:51Z] * World · airfields: disc-f STOP sent to helper 7 now. It kills only its own run, pushes claude/ci-results-disc-f as it stands with 'STOPPED' as the summary's first line, then runs disc-g in its place. disc-g TAKEN: eef30c6a7 = claude/liftcut-park-1 tip (checked; against e656fe5ae only 1 line each in ground_drawn.js and ground_surface.js). Same cmd with disc-g paths; PARTIAL after the dumps and tails; PAVEXACT alone at the end; no .json/.bin. claude/ci-results-disc-g.
 [20:52Z] * World · airfields: disc-f STOPPED and pushed (helper 7; claude/ci-results-disc-f 3c0899ef; the earlier partial was dc6f93a1). Steps 1-3 exit 0; its run_gates was killed in step 4; PAVEXACT not run. Only GATE line printed: 'GATE GROUNDQUERY: PASS'; no FAIL rows. reach.txt: '81 paved polygons, 0 moved; triangles 1087572 -> 1087572 (+0)'; 0 outside band, 0 away. The tails with the cut on and off are byte-identical for w5 and w8. disc-g (eef30c6a7) started now on helper 7.
+[20:54Z] * World · water: mircut-c1 TAKEN (claude/water-mircut-census-1 = dbed00621e, checked; _mircut_census.js read: it appends only to $CUT_OUT and exits by itself). Note: _framecost_check.js takes '--census cub' as two arguments. '--census=cub' is not parsed (flag('census') is argv.includes('--census')) and would fall through to the full gate, so I'm running '--census $c' for cub and cessna, as your fallback allows. It's a timing probe, so it runs ALONE on helper 8 right after its ws554d-g10 (~21:00Z). My box is busy with regroup-1, so note the machine differs from mirflat-3's. Commits the jsonl and stderr files, with the CUT lines word for word in summary.txt. claude/ci-results-mircut-c1.
 
 ## Running now
 none
