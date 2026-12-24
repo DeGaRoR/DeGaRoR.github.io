@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T15:56:00Z
+2026-12-24T16:11:03Z
 RUNNING: skichain-1 z since (resumed 15:34Z) (Pilot)
-QUEUE PLACES: 1 WORKER-4: skichain-1 z (Pilot), its Ardent trace resumed 15:34Z after ring-ab-1 / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: twin-posewin-1 (Twin Otter perf; 10fcee2d8 twin_bisect.js --posewin, built) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
+QUEUE PLACES: 1 WORKER-4: skichain-1 z (Pilot), its Ardent trace resumed 15:34Z after ring-ab-1 / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: free / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- planes-camelthr-2 DONE (WORKER-4 08:15-09:04Z; on the branch): P 968c4dca9 vs B 9516e068a read the SAME: REALBAND FAIL both (same camelm row, core c3718a886a104c59), CREWSKIN ENERGY PROCURE CLIP ANGLEDLEG COMMITHYGIENE PASS both; diff.tsv 0 rows; Camel loads 85 L (raw 136, vessel 45 -> 85, fuelKg 61.2) on both, NOT 100 L; pins on B: cub 9e384aa7b439 83930e1c2fc0, c172r 61fae3ee70d3 2f48ef863f1c, c172r-retract 9769a935e5cb 6c9ace20333a
 - planes-angpins-1 DONE (WORKER-4 09:29-09:31Z): 9801f4761 ANGLEDLEG PASS, no FAIL lines; pins cub 9e384aa7b439 83930e1c2fc0 / c172r 61fae3ee70d3 2f48ef863f1c / c172r-retract 9769a935e5cb 6c9ace20333a (= 9516e068a's)
 - skiroll-1 (* Pilot ~09:38Z, for A0's ski check): 514248299 (claude/pilot-probe-skiroll = master + _skiroll_probe.js), build + _skiroll_probe.js --back; WORKER-4 since 09:40Z
 - reds-pre-1 main run (helper 25; read on the branch 1b08a4870): END 1, PASS 1 / FAIL 5 / NV 14 of 20. Run with NO build per the job, but the ref's flight_core.js is STALE (body 296e0f0e76d814d3 vs src/core 617659acd0e922f4): 13 gates threw before a GATE line (PLANELISTS BOATLAB TAILSKIN STICKERFIT COCKPITCTL JOIN TIPROW JOINPARITY ENGINEDIALS ENGUNITS MISSIONFEAS CANDIDATES GENFUEL). FAIL: MEDIA (no handbook.<h8>.js), LIVERYFRAME (3, stale core), BETA (pictures), DERIVED (Baron, PC-6 on Wiplines; 2 shards null), PLANEFICHE (fiche_mass.js or the core is not there); PASS PERFBENCH; OPENORDER NV (OOM). Built rerun -> helper 23 (claude/ci-results-reds-pre-1-built); helper 25 skips the 4 h no-build DERIVED rerun
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-fullbr-6 progress (helper 9, 15:39Z, 788636e03): lines 1-17 of 20, PASS 75 / FAIL 8 / NV 0; line 18 DERIVED running (list:27, list:58 FAIL so far)
 - twin-pose-gates-1 and twin-posewin-1 (* Twin Otter perf via A0 ~15:45Z): -> helpers 20 and 23 at once, pinned SHAs (both branches have moved since: brutus-1 88761dc5a, perf-wip b1d933eea). Maybe a duplicate of WORKER-2's; the first to land wins
 - 15:57Z: backgrade-1 was never claimed by helper 8 (idle since 14:28Z) -> interrupted and re-sent. Helper 25 had been waiting since 14:05Z on 'steps 1-4 then reds-fullbr-2b?' -> told yes
+- twin-posewin-1 DONE (helper 23, d5ea38158): 10fcee2d8 exit 0, TWIN_BISECT_OK, SwiftShader. PAGE v2 62.52 ms (p90 91.01), v1 91.04 ms (p90 110.84), page errors 108 each. 10 POSEWIN lines; v1 HAND no-link-only 185 frames, v1 HAND posetol=0 0 frames
