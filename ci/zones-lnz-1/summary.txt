@@ -1,0 +1,1 @@
+RUNNING zones-lnz-1 (helper 6)
