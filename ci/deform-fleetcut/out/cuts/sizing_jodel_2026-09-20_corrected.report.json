@@ -1,0 +1,33 @@
+{
+ "card": "builds/jodel_2026-09-20_corrected.json",
+ "of": "22131394",
+ "rating": "normal",
+ "members": 14,
+ "short": 0,
+ "under": [],
+ "rounds": 3,
+ "kg": {
+  "fittings": 0,
+  "tail": 0.15,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0.15
+ },
+ "empty": [
+  343.73,
+  343.89
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 469.73,
+   "x": 0.4083,
+   "z": 0.2952
+  },
+  "after": {
+   "m": 469.89,
+   "x": 0.4093,
+   "z": 0.2954
+  }
+ },
+ "s": 96.042
+}

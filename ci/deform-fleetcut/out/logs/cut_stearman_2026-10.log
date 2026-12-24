@@ -1,0 +1,39 @@
+round 0/5 under 79 27 s
+round 1/5 under 16 57 s
+round 2/5 under 8 83 s
+round 3/5 under 2 108 s
+round 4/5 under 0 137 s
+{
+ "card": "builds/candidates/stearman_2026-10.json",
+ "of": "91614fdf",
+ "rating": "normal",
+ "members": 79,
+ "short": 0,
+ "under": [],
+ "rounds": 4,
+ "kg": {
+  "fittings": 2.38,
+  "tail": 1.79,
+  "wing": 0,
+  "fuselage": 2.46,
+  "total": 6.64
+ },
+ "empty": [
+  881.99,
+  888.62
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 1207.27,
+   "x": 0.8995,
+   "z": 0.5949
+  },
+  "after": {
+   "m": 1213.9,
+   "x": 0.9127,
+   "z": 0.5951
+  }
+ },
+ "s": 137.382
+}
+exit 0 wall 146 s

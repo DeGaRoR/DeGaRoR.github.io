@@ -1,0 +1,52 @@
+{
+ "card": "builds/player/spitfire_wip_2026-12-04.json",
+ "of": "ff063836",
+ "rating": "aerobatic",
+ "members": 161,
+ "short": 3,
+ "under": [
+  [
+   "HB-HB",
+   "tail",
+   1.24,
+   "elevUpD"
+  ],
+  [
+   "HB-HF",
+   "tail",
+   1.02,
+   "elevUpD"
+  ],
+  [
+   "HB-HF",
+   "tail",
+   1.02,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 3.07,
+  "tail": 7.51,
+  "wing": 20.79,
+  "fuselage": 1.25,
+  "total": 32.7
+ },
+ "empty": [
+  1825.3,
+  1858.01
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 2486.98,
+   "x": -0.5494,
+   "z": 0.4479
+  },
+  "after": {
+   "m": 2519.69,
+   "x": -0.5253,
+   "z": 0.4461
+  }
+ },
+ "s": 292.048
+}

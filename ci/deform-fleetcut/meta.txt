@@ -1,0 +1,1 @@
+job deform-fleetcut. side 173e62d78879cdfe5cad09c00afd9762f23c6daa (origin/claude/deform-sizing-wip, /workspace/wt/fc, built, uncommitted). tools/size_cards.js --cut (production defaults), P=4. node v22.24.0

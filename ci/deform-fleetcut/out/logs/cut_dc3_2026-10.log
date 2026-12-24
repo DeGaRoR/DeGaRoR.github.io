@@ -1,0 +1,65 @@
+round 0/5 under 95 32 s
+round 1/5 under 55 60 s
+round 2/5 under 40 96 s
+round 3/5 under 27 125 s
+round 4/5 under 10 157 s
+round 5/5 under 4 197 s
+{
+ "card": "builds/candidates/dc3_2026-10.json",
+ "of": "fb8ef847",
+ "rating": "normal",
+ "members": 101,
+ "short": 4,
+ "under": [
+  [
+   "VX-TPB",
+   "fittings",
+   1.58,
+   "flownRud"
+  ],
+  [
+   "VX-TPB",
+   "fittings",
+   1.58,
+   "flownRud"
+  ],
+  [
+   "VX-S9TL",
+   "fittings",
+   1.19,
+   "flownRud"
+  ],
+  [
+   "VX-S9TR",
+   "fittings",
+   1.19,
+   "flownRud"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 27.73,
+  "tail": 6.28,
+  "wing": 12.7,
+  "fuselage": 0.94,
+  "total": 47.68
+ },
+ "empty": [
+  7417.12,
+  7464.8
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 9856.32,
+   "x": 4.8156,
+   "z": 0.4102
+  },
+  "after": {
+   "m": 9904,
+   "x": 4.8493,
+   "z": 0.4117
+  }
+ },
+ "s": 197.941
+}
+exit 0 wall 227 s

@@ -1,0 +1,37 @@
+round 0/5 under 16 14 s
+round 1/5 under 6 26 s
+round 2/5 under 0 36 s
+{
+ "card": "builds/cub_2026-09-20_corrected.json",
+ "of": "5e44ddc9",
+ "rating": "normal",
+ "members": 16,
+ "short": 0,
+ "under": [],
+ "rounds": 2,
+ "kg": {
+  "fittings": 0,
+  "tail": 0.03,
+  "wing": 0,
+  "fuselage": 0.76,
+  "total": 0.79
+ },
+ "empty": [
+  354.9,
+  355.69
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 477.3,
+   "x": 0.6768,
+   "z": 0.5844
+  },
+  "after": {
+   "m": 478.09,
+   "x": 0.6786,
+   "z": 0.5839
+  }
+ },
+ "s": 36.669
+}
+exit 0 wall 56 s

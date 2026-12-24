@@ -1,0 +1,38 @@
+round 0/5 under 13 28 s
+round 1/5 under 6 50 s
+round 2/5 under 5 71 s
+round 3/5 under 0 95 s
+{
+ "card": "builds/jodel_2026-09-20_corrected.json",
+ "of": "22131394",
+ "rating": "normal",
+ "members": 14,
+ "short": 0,
+ "under": [],
+ "rounds": 3,
+ "kg": {
+  "fittings": 0,
+  "tail": 0.15,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0.15
+ },
+ "empty": [
+  343.73,
+  343.89
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 469.73,
+   "x": 0.4083,
+   "z": 0.2952
+  },
+  "after": {
+   "m": 469.89,
+   "x": 0.4093,
+   "z": 0.2954
+  }
+ },
+ "s": 96.042
+}
+exit 0 wall 113 s

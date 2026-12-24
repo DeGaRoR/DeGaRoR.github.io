@@ -1,0 +1,82 @@
+{
+ "card": "builds/cessna172r_2026-11-08.json",
+ "of": "40332225",
+ "rating": "normal",
+ "members": 99,
+ "short": 12,
+ "under": [
+  [
+   "HB-HB",
+   "tail",
+   1.3,
+   "elevUpD"
+  ],
+  [
+   "VX-S6TL",
+   "fittings",
+   1.05,
+   "flownRud"
+  ],
+  [
+   "VX-S6TR",
+   "fittings",
+   1.05,
+   "flownRud"
+  ],
+  [
+   "VX-S6TR",
+   "fittings",
+   1.04,
+   "flownRud"
+  ],
+  [
+   "VX-S6TL",
+   "fittings",
+   1.04,
+   "flownRud"
+  ],
+  [
+   "VX-TPB",
+   "fittings",
+   1.03,
+   "flownRud"
+  ],
+  [
+   "VX-TPB",
+   "fittings",
+   1.03,
+   "flownRud"
+  ],
+  [
+   "HB-HF",
+   "tail",
+   1.03,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 3.88,
+  "tail": 2.96,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 6.85
+ },
+ "empty": [
+  716.84,
+  723.69
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 1069.48,
+   "x": 1.0899,
+   "z": 0.6338
+  },
+  "after": {
+   "m": 1076.33,
+   "x": 1.1084,
+   "z": 0.6349
+  }
+ },
+ "s": 186.099
+}

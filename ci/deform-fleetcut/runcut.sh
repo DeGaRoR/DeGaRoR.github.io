@@ -1,0 +1,7 @@
+# deform-fleetcut: from /workspace/wt/fc/flyDiy (173e62d788 built). One process per card, production defaults (no --rule / --rounds / --cap), the long ones first, P=4:
+#   node tools/size_cards.js --cut=<card> --out=out/cuts/sizing_<basename>.json
+cd /workspace/wt/fc/flyDiy; O=/workspace/wt/tm/ci/deform-fleetcut/out
+{ echo builds/candidates/dc3_2026-10.json; echo builds/player/spitfire_wip_2026-12-04.json; node tools/size_cards.js --list >/dev/null;
+  for f in builds/cub_2026-09-20_corrected.json builds/jodel_2026-09-20_corrected.json builds/cessna172r_2026-11-08.json builds/candidates/stearman_2026-10.json builds/candidates/camel_2026-10.json builds/candidates/tigermoth_2026-10.json builds/archaeopteryx_2026-11-10.json builds/candidates/pc6_drafting_2026-11-11.json builds/player/beaver_2026-12-04.json builds/player/chinook_modified_2026-12-04.json builds/player/chinook_stol_2026-12-04.json builds/player/christen_eagle_2026-12-04.json builds/player/garage_touring_prototype_2026-12-04.json builds/player/lazair_2026-12-04.json builds/player/minimax_2026-12-04.json builds/player/pa28_cherokee_2026-12-04.json builds/player/pipistrel_starter_2026-12-04.json builds/player/risen_2026-12-04.json; do echo $f; done; } |
+xargs -P ${P:-4} -I{} bash -c 'f={}; n=$(basename $f .json); s=$(date +%s); node --max-old-space-size=3500 tools/size_cards.js --cut=$f --out='$O'/cuts/sizing_$n.json > '$O'/logs/cut_$n.log 2>&1; echo "exit $? wall $(( $(date +%s) - s )) s" >> '$O'/logs/cut_$n.log'
+echo ALLDONE > $O/ALLDONE
