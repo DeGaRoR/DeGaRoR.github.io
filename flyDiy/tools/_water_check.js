@@ -332,6 +332,14 @@ console.log('\n3. THE LAWS');
         const iK = mp4.indexOf('if (live && mirrorEveryKeep(pos, turnOf, waterY)) {'), iP = mp4.indexOf('if (part && halves && part.n === calls0 - 1)');
         verdict(M.everyN === 1 && parked1 === 30 && parked2 === 15 && parked3 === 10 && kept3 === 20 && rolling3 === 10 && jump === false && turn === false && iK > 0 && iP > iK && /if \(part\) \{ part\.n = calls0; MIR\.part = part; \}/.test(mp4),
           `mirror every N: 30 frames parked capture ${parked1} / ${parked2} / ${parked3} times at N = 1 / 2 / 3 (${kept3} kept), ${rolling3} rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 1 by default (the user tried N3 in flight, 23 Dec: "quite noticeable"; ?mirrorevery=3 = that try)`); }
+      // BLACK SKY (25 Dec; the user saw the sky flicker blue-black in the test windows, black while the camera moved): the capture's sky pass walks the dome at the
+      // MIRRORED eye, and under MATONCE (app.js: one walk a frame, before the capture) the main pass never walks it back - the dome and the cloud quad must be walked
+      // back under their own parents in mirrorRender, right where they are given back
+      { const mp7 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
+        verdict(/if \(skyPar\) \{ const sky = opts\.sky; sky\.position\.set\(0, 0, 0\); skyPar\.add\(sky\); sky\.updateMatrixWorld\(true\); \}/.test(mp7) && /par\.add\(cq\); cq\.updateMatrixWorld\(true\);/.test(mp7)
+          && mp7.indexOf('skyPar.add(sky); sky.updateMatrixWorld(true)') < mp7.indexOf('renderer.render(scene, mc)'),
+          'the mirror gives the sky dome and the cloud quad back WALKED (their matrixWorld under their own parents), before the scene\'s capture and the main pass: no black sky on a frame that captures');
+      }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
