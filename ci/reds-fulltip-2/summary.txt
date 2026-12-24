@@ -6,7 +6,7 @@ line 2: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
 line 3: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION
 line 4: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEADING
 line 5: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,DMGSKIN,INPUT,ENGTORQUE,HANDLE   # SLOPE,SKIS run by Pil
-line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
+line 6: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE,JOINPARITY
 line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEN,MISSIONFEAS,STORESPOT   # GLIDE run by Pilot as JOB fulltip2-p (WORKER-1, same ref)
 line 9: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX   # UNIFY,WS109,APSMOOTH run by Pilot as JOB fulltip2-p (WORKER-1, same ref)
@@ -76,5 +76,12 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE INPUT: PASS
   GATE ENGTORQUE: PASS
   GATE HANDLE: PASS
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE UISMOKE: PASS
+  GATE WATERTANK: PASS
+  GATE DMGFALL: PASS
+  GATE WINCH: PASS
+  GATE MUDFLY: PASS
+  GATE AFB0220: PASS
 
-counts so far: PASS 54 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 61 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
