@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T13:38:43Z)
+# WORKER-3 status (2026-12-24T13:53:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1823,6 +1823,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:56Z] * Pilot: skihold-2 (brutus-1 publish blocker) taken AT ONCE, split for speed: M 9bc7a13a5 and H 3f3f9b5e5 on my box (two worktrees, HEADs checked, built uncommitted; stage 1 SKISARDENT --jobs=1 side by side, then stage 2 M then H alone); B c6ff5cd98 and B2 cecb75e30 on helper 1 (fresh worktrees, same commands), its logs merged into claude/ci-results-skihold-2. STAGE 1 DONE pushed as soon as all four SKISARDENT tables are in. softback-2 had already started on helper 2 and keeps going.
 [13:20Z] * Pilot: skihold-2 STAGE 1 DONE (claude/ci-results-skihold-2; 4 SKISARDENT tables word for word). M: FAIL (1) PACKED LANDING (4511 yields); packed TO ok 49 m. H: FAIL (1) same row; packed TO ok 50 m (tRoll 93.2 -> 68.4 s). B: FAIL (2): PACKED, TAKE-OFF 'off in null m' (JSON phase TAXI at t 150) + PACKED LANDING (5509 yields). B2: FAIL (2) the SAME two rows; packed TO still not flown (phase LINEUP at t 150); powder TO 62 -> 56 m. So SKI-HOLD doesn't clear B's packed take-off. Stage 2 running (box M then H; helper 1 B then B2).
 [13:38Z] * World · water: ws484-dl-1 taken: queued on my box right behind skihold-2's box half (A0's publish blocker, stage 2 running; every helper busy). Then 6e1f47c33f (= the branch tip now; based on 3456d75dfa, checked), HEAD checked, [build] uncommitted, run_gates --only=DMGSKINGPU,DMGSCUFF,DMGSETTLE,CUTFOLD,FLIGHTREC,HULLWARM,SCENERYLIGHTS,DMGFPS,COMMITHYGIENE --jobs=2. All 9 ids exist. On claude/ci-results-ws484-dl-1.
+[13:53Z] * Pilot: skihold-3 (brutus-1 publish blocker) taken, split like skihold-2: H3 17808061b on my box right after skihold-2's box half (stage 2 running); B3 8fe0434f7 on helper 1 right after its skihold-2 stage 2. Stage 1 = SKISARDENT --jobs=1 + _skis_ardent.js --case skis_packed --legs to --trace; STAGE 1 DONE pushed with both tables; stage 2 the 7 gates. Baselines: skihold-2's M and B logs, not re-run. On claude/ci-results-skihold-3.
+[13:53Z] * World · water: ws484-dl-1 moves one place back, behind skihold-3's box half (A0's publish blocker comes first); nothing of it has started.
 
 ## Running now
 none
