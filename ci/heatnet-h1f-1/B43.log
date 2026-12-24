@@ -1,0 +1,2 @@
+### B43 2026-12-24T10:24:34Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=FLEX,LOAD,WINGFLEX,LINKFLEX,MOUNT,ENGCONFIG,ENGDRAWN,AUDIOENG,OBSTFRAME,SCENES,STRIPGROUND,GENPAIRS
+[run_gates] 0/14 jobs done · running WINGFLEX 30 s, LINKFLEX 30 s
