@@ -50,7 +50,8 @@ const names = pick === 'all' ? Object.keys(CASES) : pick.split(',');
 
 const TW = TR.tourWorld(C, IN, fs);
 const W = TW.W, A = id => W.aerodromes.find(q => q.id === id);
-const STRIP = A('mt_strip'), HOME = A('HOME');
+// --strip <id> (PROBE, Deform 24 Dec: a game-flown landing on a FLAT strip): another strip than mt_strip, its whole length snowed
+const STRIP_ID = opt('strip', 'mt_strip'), STRIP = A(STRIP_ID), HOME = A('HOME');
 // (no mt_strip: OBSERVATORY-SITE is not on this tree - the gate CANNOT RUN here: the runner's SKIP (train 31: shown as
 //  SKIP, never as a PASS); flown by hand it is an error)
 if (!STRIP) {
@@ -70,7 +71,7 @@ function fly(cs, leg) {
   const onStrip = (x, z) => Math.abs(along(x, z)) <= STRIP.len / 2 + 10 && Math.abs(across(x, z)) <= (STRIP.wid || 12) / 2 + 3;
   W.surface = code == null || code === 'record' ? surf0
     : (x, z) => { const r = surf0(x, z);
-        if (!(Math.hypot(x - STRIP.x, z - STRIP.z) < SNOW_R && W.terrainH(x, z) > SNOW_ALT)) return r;
+        if (!(Math.hypot(x - STRIP.x, z - STRIP.z) < SNOW_R && (STRIP_ID !== 'mt_strip' || W.terrainH(x, z) > SNOW_ALT))) return r;
         return r >= 8 && !onStrip(x, z) ? r : code; };
   const def = TR.defOf(C, PT, cs.build);
   const from = leg === 'land' ? HOME : STRIP, to = leg === 'land' ? STRIP : HOME;
@@ -86,7 +87,7 @@ function fly(cs, leg) {
   let tdAt = null, stopAt = null, lastSay = 0, firstY = null;
   const trace = [];
   const says = [];
-  const tMax = leg === 'land' ? 1500 : 150;
+  const tMax = +opt('tmax', leg === 'land' ? 1500 : 150);
   for (let k = 0; k < tMax * 60; k++) {
     H.step(); t += 1 / 60;
     const ap = H.ap; ph = ap.phase;

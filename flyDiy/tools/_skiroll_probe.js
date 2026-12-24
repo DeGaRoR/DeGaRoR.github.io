@@ -114,9 +114,13 @@ function takeoff(name) {
   for (let k = 0; k < 60 * 25; k++) sim.step(1 / 60);
   const ap = C.makePilot(sim, def, W), c0 = sim.cgPos();
   let ph = '', tRoll = null, out = null;
+  const trT = argv.includes('--totrace') ? [] : null, saidN = { n: 0 };   // --totrace (PROBE, Deform 24 Dec): 1 s rows of the take-off
   for (let k = 0; k < 60 * 90; k++) {
     ap.update(1 / 60); sim.step(1 / 60); const t = k / 60; ph = ap.phase;
     const c = sim.cgPos(), d = Math.hypot(c[0] - c0[0], c[2] - c0[2]);
+    if (trT) { const vs = ap.report.verdicts || []; while (saidN.n < vs.length) { const v = vs[saidN.n++]; trT.push('  say ' + t.toFixed(1) + ' ' + v.code + (v.note ? ': ' + v.note.slice(0, 140) : '')); }
+      if (k % 60 === 0) { const xA = sim.axes()[0], nl = Math.hypot(xA[0], xA[1], xA[2]) || 1, vv = sim.cgVel(), gH = W.terrainH(c[0], c[2]);
+        trT.push([t.toFixed(0), ph, Math.hypot(vv[0], vv[2]).toFixed(2), (Math.asin(-xA[1] / nl) * 57.3).toFixed(1), (sim.ctl.de || 0).toFixed(2), (sim.ctl.thr || 0).toFixed(2), d.toFixed(1), (c[1] - gH).toFixed(2), vv[1].toFixed(2)].join(' | ')); } }
     if (tRoll == null && (sim.ctl.thr || 0) > 0.5 && d > 0.5) tRoll = t;
     if (ph === 'LIFTOFF' || ph === 'CLIMB') { out = { d: +d.toFixed(1), t: +t.toFixed(1), V: +Math.hypot(sim.cgVel()[0], sim.cgVel()[2]).toFixed(1) }; break; }
     if (ph === 'ABORT' || ph === 'STOPPED') { out = { d: null, moved: +d.toFixed(1), t: +t.toFixed(1), ph }; break; }
@@ -124,6 +128,7 @@ function takeoff(name) {
   const r = { case: name + '_to', surf: cs.surf, ski: cs.ski, mass: +sim.totalM.toFixed(0), to: out || { d: null, ph }, sheetTORun: (C.machineSheet(def).TORun != null ? +C.machineSheet(def).TORun.toFixed(0) : null),
               muTable: SURF[cs.surf] != null && C.GROUND_SKI_MU[SURF[cs.surf]] ? C.GROUND_SKI_MU[SURF[cs.surf]] : null, says: (ap.report.verdicts || []).slice(0, 4).map(v => v.code + (v.note ? ': ' + v.note.slice(0, 90) : '')) };
   console.log('SKIROLL ' + JSON.stringify(r));
+  if (trT) console.log('TOTRACE ' + name + '_to (t | phase | Vg | pitch deg | de | thr | run m | cg-ground | vy)\n' + trT.join('\n'));
   return r;
 }
 const R = [], TO = [];
