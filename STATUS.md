@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:16:30Z)
+# WORKER-3 status (2026-12-24T21:24:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1954,6 +1954,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [21:07Z] * World · water: mircut-c2 TAKEN (claude/water-mircut-census-1 = 8b325e315c, checked: against c1 only _mircut_census.js +3/-2; it appends only to $CUT_OUT). As in c1, it runs '--census cessna' as two arguments ('--census=cessna' isn't parsed). The session limit refused a new helper, so it runs ALONE on helper 2 right after its gliders-prG. Note the machine differs from c1's (helper 8). claude/ci-results-mircut-c2.
 [21:08Z] * A0 Assist: labhist-gates-1 TAKEN (job file 75f9e0f3f = claude/a0-hp3-jobs, read; branch 713c1205c = claude/ready/lab-hist-1, base 88761dc5a, both checked; all 4 gate ids exist on both sides). It runs on helper 7 after its disc-g, --jobs=1, each side built, with a fresh worktree per side. It commits only flyDiy/ci/labhist-gates-1. Summary: a gate | branch | base table, every FAIL row word for word, and the rows that differ. claude/ci-results-labhist-gates-1.
 [21:16Z] * World · airfields: disc-g PARTIAL (helper 7; claude/ci-results-disc-g dd3c62c5; eef30c6a7 HEAD checked). Steps 1-3 exit 0. reach.txt: '81 paved polygons, 13 moved; triangles 1087572 -> 1089516 (+1944)'; 'moves outside the band: 0 samples; moves AWAY from terrainH past liftIn: 25 samples'. Tails with the cut on vs off: w5 p95 2.72, worst 4.0 (off 3.57 / 12.3); w8 p95 2.72, worst 4.8 (off 10.17 / 39.7). The gates are running (7, then PAVEXACT alone). Which case of your 0ef223e53 addendum applies is still to be reported.
+[21:24Z] * Garage: regroup-1 3rd addendum TAKEN (claude/garage-regroup-1 = 1ecb1ae9b0, checked: 4777ae1b6 + one commit; _fleet_check.js, fiche_bake.js and one more file). The branch side hadn't started, so the WHOLE branch side now runs on 1ecb1ae9b0 (all 54 gates, FLEET, PLANEFICHE, MEDIA and COMMITHYGIENE included). Master's run A is still going (23/75 jobs, through DERIVED's 18 shards) and was kept running, not restarted; its exit code won't be captured, and verdicts come from its GATE lines as always. ETA: a few hours; partials are pushed after each run.
 
 ## Running now
 none
