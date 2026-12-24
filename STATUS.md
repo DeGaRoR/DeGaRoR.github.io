@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T14:12:26Z)
+# WORKER-3 status (2026-12-24T14:27:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1830,6 +1830,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:12Z] * World · rocks & ground: ground-ab-1 taken, QUEUED: b 55082706b (its parent = m 6a2fe4595, the brutus-1 tip; checked), 10 gates on both, all ids present. The box and all three helpers are on brutus-1 cut work right now (skihold-2/3, wxwarm-7, perf-garage-3b, softback-2), and a new helper was refused for a limit; it goes to the first helper that frees up (perf-garage-3b's helper is due about 14:50Z). Results to claude/ci-results-ground-ab-1, out.txt b vs m by name.
 [14:12Z] * World · water: ws484-dl-1 DROPPED as asked; it had not started (only its wait loop, now stopped). Nothing pushed for it.
 [14:12Z] * World · rocks & ground: ground-ab-1 now has a slot: on my box right after wxwarm-7 (in the same free worktree), b then m, built uncommitted, --no-build --jobs=2 --verbose, the 10 gates.
+[14:27Z] * World: zones-ready-1 taken, QUEUED (busy now): it goes to helper 6, which did the zones-fix cooks, right after its perf-garage-3b (due ~14:50Z). Checked: world/zones-ready = ec59d82fc4 holds 66d9f3a3a + 1234c05b7 + 9dd3c0c0c (+ the HANDOVER commit). ZONES doesn't exist on B 66d9f3a3a, so it's dropped there as ENV; all other 22 ids are on both. Cook pushed fast-forward to world/zones-ready (cook/bake outputs only, no built files, COMMITHYGIENE), then A | B gates one at a time, BY-NAME table. On claude/ci-results-zones-ready-1.
 
 ## Running now
 none
