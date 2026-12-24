@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-24 09:17Z
+# WORKER-2 status, 2026-12-24 09:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **floatkit-r3/REF-FK**, started 09:17Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -923,6 +922,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:58 floatkit-r3: REF L1-L3 in (main lane), B L1-L4 in (HELPER-A, merged): no gate differs so far (ARCHETYPES shard FAIL (3), DESIGNCHECK, ENGCONFIG red on both)
 - 09:11 floatkit-r3-b DONE (HELPER-A 2846786b1): B PASS 32 / FAIL 5 (ARCHETYPES shard (3), DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS), SIMWORKER-FLOAT PASS; merged. REF: L7, _floatkit_check, ROLLANIM alone to come. HELPER-A free
 - 09:17 OOM 08:03:22 killed a node (4.8 GB) while 3 ran: reds-bfc-cp's FRAMECOST probe at 7ae02843d, skis-3 g, deform-skisbis1's GOOD-end point. Checked each: all printed whole results (the bfc probe's cub compile row 6609 matches the uncontended BAD-end run; skis-3 g has all 4 leg JSON lines; the deform point flew to CLIMB). No victim found. flr-3 part B (HELPER-D) at 1 of 3 lines
+- 09:19 floatkit-r3 DONE: REF 31/6, B 32/5; the only gate that differs is ROLLANIM (REF FAIL in its line, PASS alone - load-dependent); FLOATKIT 51/51 ok; reds on both: ARCHETYPES shard, DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS. Box idle now except HELPER-D's flr-3 part B (its own container)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -931,6 +931,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| floatkit-r3/REF-FK | 09:18 | end |  |
 | floatkit-r3/REF-7 | 09:17 | end |  |
 | floatkit-r3/REF-6 | 09:08 | end |  |
 | floatkit-r3/REF-5 | 09:08 | end |  |
