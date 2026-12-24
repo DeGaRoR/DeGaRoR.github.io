@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 09:44Z
+# WORKER-2 status, 2026-12-24 09:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **floatkit-r5**, started 09:31Z: RUNNING floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 0 of 4, B 1 of 4; REF claude/floatkit-props-3 2c3e4fda04b26bf3b0b28ead5ce6b920caf62586 (wt) | B brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763 (wtfix); both built (never committed); ROLLA
+- **floatkit-r5**, started 09:31Z: RUNNING floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 0 of 6, B 2 of 6; REF claude/floatkit-props-3 2c3e4fda04b26bf3b0b28ead5ce6b920caf62586 (wt) | B brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763 (wtfix); both built (never committed); ROLLA
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -928,6 +928,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:31 floatkit-r4 DONE 5d30ff9af: four.json one leaf (.spec.cage.fltKitPrevDrop undefined -> 0), as expected; ROLLANIM: THE CHECK 96.1 B/frame on every run both sides (THE ROLL 16.1); the red comes when the bound's 'linkage snap' measures 0.0 (passing runs 96.9-98.0) - REF 1 FAIL of 3 (run_gates), B 0 of 3. floatkit-r5 running (REF 2c3e4fda gates + efx, ROLLANIM 8+8 alternating)
 - 09:34 lnz-1 (* Pilot, LINEUP z/w + 8 gates p/m) given to HELPER-A (my box is held for floatkit-r5's isolated ROLLANIM runs); out claude/ci-results-lnz-1
 - 09:44 deform-skimu (* Deform): 9 snow/ski gates on FIX 30f531b21 (packed snow ski mu x2) vs BASE 9bc7a13a5, queued to start when floatkit-r5 ends (it wants the box alone), one lane at a time; out claude/ci-results-deform-skimu
+- 09:48 deform-skimu: FIX changed to 2880d66038 (packed 0.10/0.20) before anything ran; relaunched, still queued behind floatkit-r5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
