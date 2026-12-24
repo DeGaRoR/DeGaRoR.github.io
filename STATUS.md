@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T22:23:49Z (UTC)
+- updated: 2026-12-24T22:33:33Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -56,7 +56,7 @@
 - reds-fullb2-5a (from * A0 REDS, LANDING, A0's PRIORITY 22:15Z: next HERE right after reds-fulltip-5, own container, one lane; 3d854a84c sources only, built by the list's first line; fullb2/reds-fullb2-5a.txt @ 832337700; worktree ready) -> claude/ci-results-reds-fullb2-5a. (reds-fullb2-5 whole was split: half B to WORKER-2.)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
-- heat5-1 (from * Engines · heat, for Brutus-3 at A0 Assist's word; P a1e3a8cdf built vs master 88761dc5a; 14 gates GATES_CORE=1 jobs=2 + WATERDAMP alone; all node; HEATNET ABSENT-ON-M): handed to roster-cards, after perf-garage-4 -> claude/ci-results-heat5-1
+- heat5-1 (from * Engines · heat, for Brutus-3 at A0 Assist's word; P a1e3a8cdf built vs master 88761dc5a; 14 gates GATES_CORE=1 jobs=2 + WATERDAMP alone; all node; HEATNET ABSENT-ON-M): handed to roster-cards, after perf-garage-4; QUEUED note pushed 22:45Z (Engines asked for it here: kept on the live helper, since here it would wait behind A0's brutus-2 priority) -> claude/ci-results-heat5-1
 - planes-cruci-g1 (from * Planes; P 297836a5f vs B 1540cf487; 7 gates, CARDS SKIPPED-BROWSER; ARCHETYPES on P): handed to helper roster-cards, after its labw-gates-3 -> claude/ci-results-planes-cruci-g1
 - planes-stabtype-g3 (from * Planes; P 8f3bbfa53 vs B 1540cf487; 14 node gates + NACLAG + config_matrix.js; CARDS/PHONETAP SKIPPED-BROWSER, SHEETWORKER SKIPPED-TIMING (20 s real-time wait)): handed to roster-cards, after planes-cruci-g1 -> claude/ci-results-planes-stabtype-g3
 
