@@ -1,2 +1,3 @@
 df5e50ba9 exit 1 | 2026-12-23 brutus-1: merge stone-lod-1 (14d3da637)
 9bc7a13a5 exit 0 | 2026-12-23 floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+453f54181 exit 0 | 2026-12-23 brutus-1: merge deform-benchtorn-1 (011e7bda9)
