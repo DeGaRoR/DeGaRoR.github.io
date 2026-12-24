@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T17:33:37Z (UTC)
+- updated: 2026-12-24T17:43:23Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -33,6 +33,7 @@
   - ws554d-g3 PARTIAL 2 -> claude/ci-results-ws554d-g3 at 9cb72d64a: INSTANTREL (jobs=2) PASS 3/3. INSTANT alone on 72aa4cc9f: FAIL (6), the same 6 as 4d485e735 (interrupt 'hold STILL ON - RED' cub+metal; cub seatH/halfW/roofY/noseDroop DIFFER 2 at edLamp_beacon) = IN D1 TOO. On base 1c53c0eea: INSTANT PASS, but its _instant_check.js has no interrupt check (not judgeable there); g1's fa4d979a7 PASS too, so the 4 cub DIFFER rows first appear at 72aa4cc9f. Step 3 started 13:40Z (DERIVED ~5 h; PRECISE to be SKIPPED-BROWSER).
   - ws554d-g3 PARTIAL 3 -> claude/ci-results-ws554d-g3 at bb13ef59e: UISMOKE, UISMOKE-PHONE, FLYPOSE, GARAGEBUGS PASS. !! PRECISE was RUN by roster-cards in spite of WORKER-9's two notes (12:30Z, 13:44Z): it starts headless Chrome (plane_shot.js), which this lane's rules forbid. Its rows are reported as a helper's browser run, NOT a cloud node verdict: on 4d485e735 FAIL 2 rows twice ('WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way', moves alternate 0.01/0.005; 'WS-554 E - the Lab's knob is amber while Shift holds it', all 9 values true); on 72aa4cc9f PASS. A PC session should confirm. roster-cards has been told not to run browser gates again. DERIVED and COMMITHYGIENE running.
   - ws554d-g4 QUEUED on roster-cards (ref 47359ebea, build 11eaad734269): steps 1-3 after g3's DERIVED (~2.5 h of ~5 done at 15:14Z); step 4 (on 9d040a745) only if step 1 has an INSTANT red. g3 then closes as it stands, with DERIVED as it comes out and no re-runs.
+  - ws554d-g4 DROPPED (never started; nothing pushed to claude/ci-results-ws554d-g4). g3's DERIVED still running (~4 h in at 17:43Z); g3 closes DONE when it ends.
   - ws554b3-g1 DONE on 1c53c0eea (build 1d84ed0fca43) -> claude/ci-results-ws554b3-g1 (4da847303): DIAG dc3 gearRetFrac --specdiff PASS ('same (noise 3)', 1249 objects); INSTANTREL (jobs=2) 3/3 PASS; INSTANT, GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, GARAGEBUGS, COMMITHYGIENE PASS. JOINPARITY 1 FAIL 'no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js', the same row word for word on the base c361a101f (base, not branch-only).
   - ws554b-g6 DONE on aaf921ff3 (build d818d1613457) -> claude/ci-results-ws554b-g6 (50419ffef): THE FIX WORKS, all green. DIAG gearRetFrac --nopose --specdiff 'GATE DIAG: PASS' (gearRetFrac 'same (noise 3)', the cowl table ok); INSTANTREL (jobs=2) 3/3 shards PASS; GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, GARAGEBUGS, COMMITHYGIENE PASS. No red rows. (The helper's first partial push carried master's tree by mistake; a follow-up commit, not a force-push, left only ci/ws554b-g6/.)
   - ws554b-g5 DONE on fa712a150 (build 8b33697f19a8) -> claude/ci-results-ws554b-g5 (794704420). The fix does NOT clear the DC-3 gearRetFrac difference:
@@ -50,7 +51,8 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- labw-gates-3 (from * A0 Assist, LANDING: next after reds-fulltip-5; ready/lab-workers-3 e8a37d976a vs ready/lab-workers-2 cbb9f096ae, each built; 11 node gates at --jobs=1; LAZY SKIPPED-BROWSER (chromium.launch), CREWLOAD SKIPPED-TIMING (real-time retries over 9 s); ~1.5 h a side, too long to slot between two REDS lines; no helper free) -> claude/ci-results-labw-gates-3
+- gliders-gates2 B39-B51 (nine63-d never started them): HERE after reds-fulltip-5, unless nine63-d wakes first -> claude/ci-results-gliders-gates2-c
+- labw-gates-3 (from * A0 Assist, LANDING: handed at 17:45Z to helper roster-cards, starting when its ws554d-g3 DERIVED ends, ~1 h; ready/lab-workers-3 e8a37d976a vs ready/lab-workers-2 cbb9f096ae, each built; 11 node gates at --jobs=1; LAZY SKIPPED-BROWSER (chromium.launch), CREWLOAD SKIPPED-TIMING (real-time retries over 9 s); ~1.5 h a side, too long to slot between two REDS lines; no helper free) -> claude/ci-results-labw-gates-3
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - planes-c337nose-1 (from * Planes; 686eb8353; fit the c337 nose leg with table.js on a scratch copy, then the stance, the circuit, pilot_trace, the diff) -> claude/ci-results-planes-c337nose-1
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
