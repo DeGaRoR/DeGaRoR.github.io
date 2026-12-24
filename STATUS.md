@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 14:48Z
+# WORKER-2 status, 2026-12-24 14:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -970,6 +970,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:46 floatkit-r6 (HELPER-A): B's gates identical to REF (30/5/0, same GATE lines and FAIL rows); B engconfig running. twin-page-1 queued on HELPER-A (note: v2-LIVPAT/TXT/REG/SEC throw 'group? LIV...', an error not a FAILED line)
 - 14:47 twin-page-2 (07d6879df: owner census, --phone, LIV* groups) REPLACES twin-page-1, which never started: given to HELPER-A after floatkit-r6; out claude/ci-results-twin-page-2
 - 14:48 floatkit-r6 DONE (HELPER-A 6eaff53b2): four's leaves exactly fltKitPrevDrop undefined -> 0 (pushpull/trimotor also rewritten by --write: leaves recorded, restored); REF 30/5/0 = B 30/5/0, identical GATE lines, no FAIL row on one side only (red on both: ARCHETYPES, DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS); four_rows.diff EMPTY (11 ok rows each side); FLOATKIT 51/51 PASS. HELPER-A now on twin-page-2
+- 14:52 floatkit-r7 (* Planes · seaplanes, a short confirm on 025e51fdf = r6's REF + the r6 four file + a comment): COMMITHYGIENE + FLOATKIT, efx, cmp the four vs r6's; queued right after anday-1 (short), then b2reds-1 BASE restarts
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
