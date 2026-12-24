@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:55:51Z)
+# WORKER-3 status (2026-12-24T12:03:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1780,6 +1780,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:48Z] * Pilot: softback-1 DONE (helper 2, claude/ci-results-softback-1; all 9 ids on both, nothing killed). p 1ac62633d and m 9bc7a13a5 have the same verdicts: PASS SKIS, SKISFLY, SNOWFLY, SOFTGROUND, PILOT (3/3 shards), STOL; FAIL SKISARDENT (1), UNIFY (4/4 shards), TAILWHEEL (1) on both. Red rows by name: UNIFY's 5 (tw_ski STRIP/TAIL) and TAILWHEEL's 'I down & out' identical number for number; SKISARDENT one same-check-other-detail row: 'PACKED, LANDING ... past its end, the overrun into the bank: 5619 member yields' on p vs 4511 on m. No row only on one side. SKISARDENT and SKISFLY rows word for word in the summary. softback-2 next on helper 2.
 [11:52Z] * Deform: deform-cubcapsize3 DONE (box, claude/ci-results-deform-cubcapsize3; d6959453c, 6 runs exit 0; --lift 0.15). Run m cub_powder neutral | back ; pc6_powder neutral | back: pick F1.0: 23.4 C | 31.7 C ; 68.6 | 66.0. F1.05: 24.5 C | 33.3 C ; 75.2 | 73.0. F1.15: 27.8 C | 42.1 C ; 90.0 | 91.0. Plough off F1.0: 78.0 | 72.0 ; 134.3 | 123.9. F1.05: 85.2 | 78.4 ; 148.6 | 136.0. F1.15: 99.0 | 91.6 ; 179.1 | 161.3. Plough off: no capsize at any F; with the pick the Cub capsizes at every F, slower touchdown or not. All cub_powder_back LT lines in the summary.
 [11:55Z] * Deform: deform-toelift taken: a side run on my box now, 8a5ccf49f (HEAD checked, built). For toeLift 0, 0.5, 1.0, 1.7: (a) --back landings cub_powder, pc6_powder, cub_packed (--lift 0.15 --v0f 1.0) and (b) --to --back take-offs cub_powder, pc6_powder, all at P. On claude/ci-results-deform-toelift.
+[12:03Z] * Deform: deform-toelift DONE (box, claude/ci-results-deform-toelift; 8a5ccf49f, 8 runs exit 0). (a) landings --lift 0.15 --v0f 1.0, neutral | back, cub_powder ; pc6_powder ; cub_packed — (b) lift-off cub_powder ; pc6_powder: toeLift 0: 23.4 C | 31.7 C ; 68.6 | 66.0 ; 140.7 | 132.9 — 165.3 ; 118.2. 0.5: 24.9 C | 39.4 C ; 73.7 | 70.5 ; same — 136.7 ; 107.4. 1.0: 26.3 C | 46.1 OK ; 78.8 | 75.0 ; same — 121.9 ; 101.7. 1.7: 28.8 C | 50.2 OK ; 85.9 | 81.3 ; same — 110.3 ; 96.6. toeLift >= 1.0 saves the Cub's back-stick powder landing (neutral still capsizes) and cuts both take-offs; cub_packed unmoved.
 
 ## Running now
 none
