@@ -1,4 +1,4 @@
-RUNNING pilotreds-6-pilot: batch 2 of 2 since 2026-12-24T07:15:18Z
+DONE pilotreds-6-pilot on a31137fd6: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH
 APSMOOTH FAIL | FAIL jodel level        HOME,HOME: completed, h rms 51.65 m (peak 121.94), hands da/dr/de 2.39/2.39/1.2 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.57 s (worst 57.99 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged) (+1 more FAIL rows in G2.log)
 
 totals: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 1
