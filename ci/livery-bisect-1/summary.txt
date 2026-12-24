@@ -1,0 +1,6 @@
+livery-bisect-1 RUNNING (checking the two ends)
+range: master 9bc7a13a5 .. brutus-1 c188bbbbe, 51 first-parent merges (index 0 = the first merge, -1 = master)
+PROCURE   open range (-1 green, 50 red)  -> first red: not yet
+ENGCONFIG open range (-1 green, 50 red)  -> first red: not yet
+
+points tested:
