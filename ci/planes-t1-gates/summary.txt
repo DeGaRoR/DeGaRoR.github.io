@@ -1,4 +1,9 @@
-RUNNING planes-t1-gates: P PASS 65 / FAIL 15 / pending-or-no-verdict 1; B PASS 52 / FAIL 14 / pending-or-no-verdict 15; 2 SKIPPED-BROWSER (DMGGLASS, LIVERYFRAME); verdicts differ on 16 gate(s) (P on WORKER-7f, B on WORKER-7e; refreshed 07:09Z; both still running their last gates)
+DONE planes-t1-gates: P PASS 65 / FAIL 16 / pending-or-no-verdict 0; B PASS 65 / FAIL 16 / pending-or-no-verdict 0; 2 SKIPPED-BROWSER (DMGGLASS, LIVERYFRAME); verdicts differ on 0 gate(s) - the card changes no verdict.
+
+READING (WORKER-7): P and B give the SAME verdict on all 81 gates run (65 PASS / 16 FAIL each), and every FAIL/WARN/REGRESSED line is found on both sides (none on one side only).
+Of the 65 gates PASS on both, every printed figure is the same after stripping timings, dates, pids, paths and whitespace; the one differing line is COMMITHYGIENE's own note of the merge-base (B is master itself: 0 commits; P counts 88 against the 30bc6dbc9 it found in its clone), not a figure.
+Selftests: ARCHETYPES --selftest FAIL (1) on both, the same two lines; DESIGN --selftest throws on both (no verdict either side). The 16 reds therefore stand on master 9bc7a13a5 too (known by row).
+Logs: P on claude/ci-results-planes-t1-gates-P (WORKER-7f), B on claude/ci-results-planes-t1-gates-B (WORKER-7e); this file reads only their GATE lines and logs.
 P = 22eac83fcc7cb575103a73cd5c08d740e198dda9 (claude/planes-retire-t1), B = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master, its parent); each built (node tools/build.js, not committed); batches of ~12: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batch> (run_gates_long.js = the 1800 s default per-job cap raised to 10800 s, uncommitted).
 SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as text, 506 rows; git diff --name-only B P = 69 files, diff_B_P.txt):
   - the gate's file is in the diff; - its file requires tools/_bake_joined.js or tools/pilot_trace.js, directly or through a tools library (the require chain followed); - COMMITHYGIENE.
@@ -73,33 +78,26 @@ SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as tex
   DESIGN             PASS                         | PASS
   NEWPLANE           PASS                         | PASS
   NEWPLANE-BUILDS    PASS                         | PASS
-  ARCHETYPES         (pending / none)             | PASS/PASS/FAIL (3)/FAIL (1)   <- differs
+  ARCHETYPES         PASS/PASS/FAIL (3)/FAIL (1)  | PASS/PASS/FAIL (3)/FAIL (1)
   WIRES              PASS                         | PASS
   HITBOX             PASS                         | PASS
-  RWYTREES           PASS/PASS/PASS/PASS/PASS     | (pending / none)   <- differs
-  PETRELTRIM         PASS                         | (pending / none)   <- differs
-  PHYSPAGES          PASS                         | (pending / none)   <- differs
-  STORESPOT          PASS                         | (pending / none)   <- differs
-  POD                PASS                         | (pending / none)   <- differs
-  TUTORWALK          PASS                         | (pending / none)   <- differs
-  TUTORFLY           PASS                         | (pending / none)   <- differs
-  MISSIONFEAS        FAIL (2)                     | (pending / none)   <- differs
-  STAGES             PASS                         | (pending / none)   <- differs
-  TUTORLOCK          PASS                         | (pending / none)   <- differs
-  TANKMOUNT          PASS                         | (pending / none)   <- differs
-  DASH               PASS                         | (pending / none)   <- differs
-  GPSFACE            PASS                         | (pending / none)   <- differs
-  SOAR               PASS                         | (pending / none)   <- differs
-  WINGFLEX           FAIL (1)                     | (pending / none)   <- differs
+  RWYTREES           PASS/PASS/PASS/PASS/PASS     | PASS/PASS/PASS/PASS/PASS
+  PETRELTRIM         PASS                         | PASS
+  PHYSPAGES          PASS                         | PASS
+  STORESPOT          PASS                         | PASS
+  POD                PASS                         | PASS
+  TUTORWALK          PASS                         | PASS
+  TUTORFLY           PASS                         | PASS
+  MISSIONFEAS        FAIL (2)                     | FAIL (2)
+  STAGES             PASS                         | PASS
+  TUTORLOCK          PASS                         | PASS
+  TANKMOUNT          PASS                         | PASS
+  DASH               PASS                         | PASS
+  GPSFACE            PASS                         | PASS
+  SOAR               PASS                         | PASS
+  WINGFLEX           FAIL (1)                     | FAIL (1)
 
 == FAIL / WARN / REGRESSED lines found on one side only
-  B only  ARCHETYPES: FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-  B only  ARCHETYPES: FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
-  B only  ARCHETYPES: FAIL   Caravan-alike: the circuit completes — null
-  B only  ARCHETYPES: FAIL   LS4-alike: the circuit completes — capsized
-  P only  MISSIONFEAS: FAIL 3d ...and stops on the stand  (913.4 m)
-  P only  MISSIONFEAS: FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
-  P only  WINGFLEX: FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
 == gates PASS on both: do the printed figures differ? (logs diffed after stripping timings, dates, pids, paths)
   SUBSTEP: identical (3 lines)
@@ -110,9 +108,7 @@ SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as tex
   GLIDE: identical (16 lines)
   CESSNAVREF: identical (8 lines)
   PLAN: identical (3 lines)
-  SLOPE: DIFFERS (2 lines, "-" = B, "+" = P):
-     -## EXIT CODE 1 at <DATE>
-     +rc=1 end <DATE>
+  SLOPE: identical (18 lines)
   SPAWNSEAT: identical (2 lines)
   SIMWORKER-START: identical (2 lines)
   LEAVES: identical (1 lines)
@@ -122,9 +118,7 @@ SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as tex
   LIGHTWING: identical (3 lines)
   RODROW: identical (3 lines)
   ULTRALIGHT: identical (3 lines)
-  ENGINELESS: DIFFERS (2 lines, "-" = B, "+" = P):
-     -## EXIT CODE 1 at <DATE>
-     +rc=1 end <DATE>
+  ENGINELESS: identical (18 lines)
   WATERTANK: identical (3 lines)
   SAILPLANE: identical (3 lines)
   PROFILE: identical (3 lines)
@@ -133,24 +127,14 @@ SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as tex
   WINCH: identical (3 lines)
   DEFAULT: identical (1 lines)
   WEIGHT: identical (3 lines)
-  DRAG: DIFFERS (4 lines, "-" = B, "+" = P):
-     -DRIVE-TRIP PASS   <T>
-     +DRIVE-TRIP PASS    <T>
-     -## EXIT CODE 1 at <DATE>
-     +rc=1 end <DATE>
+  DRAG: identical (18 lines)
   BATTPLACE: identical (3 lines)
   DMGLOOK: identical (3 lines)
   ROLLANIM: identical (3 lines)
   PLANELISTS: identical (3 lines)
   HANDLE: identical (2 lines)
   PILLAR: identical (3 lines)
-  FRAMES: DIFFERS (6 lines, "-" = B, "+" = P):
-     -SKISARDENT FAIL  <T>
-     +SKISARDENT FAIL   <T>
-     -DMGSETTLE FAIL    <T>
-     +DMGSETTLE FAIL   <T>
-     -## EXIT CODE 1 at <DATE>
-     +rc=1 end <DATE>
+  FRAMES: identical (18 lines)
   INTERIORCUT: identical (3 lines)
   BUGBATCH: identical (3 lines)
   COMMITHYGIENE: DIFFERS (2 lines, "-" = B, "+" = P):
@@ -162,11 +146,7 @@ SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as tex
   DESIGNSIM: identical (2 lines)
   PROPCLEAR: identical (3 lines)
   SPECFIX: identical (2 lines)
-  AIDS: DIFFERS (4 lines, "-" = B, "+" = P):
-     -DESIGNSIM PASS    <T>
-     +DESIGNSIM PASS   <T>
-     -## EXIT CODE 1 at <DATE>
-     +rc=1 end <DATE>
+  AIDS: identical (18 lines)
   COOL: identical (3 lines)
   RETRACT: identical (3 lines)
   DESIGN: identical (3 lines)
@@ -174,7 +154,20 @@ SELECTION (gates_selected.tsv: id, file, why; from run_gates.js on P read as tex
   NEWPLANE-BUILDS: identical (3 lines)
   WIRES: identical (3 lines)
   HITBOX: identical (3 lines)
+  RWYTREES: identical (17 lines)
+  PETRELTRIM: identical (3 lines)
+  PHYSPAGES: identical (3 lines)
+  STORESPOT: identical (17 lines)
+  POD: identical (3 lines)
+  TUTORWALK: identical (3 lines)
+  TUTORFLY: identical (3 lines)
+  STAGES: identical (3 lines)
+  TUTORLOCK: identical (3 lines)
+  TANKMOUNT: identical (3 lines)
+  DASH: identical (3 lines)
+  GPSFACE: identical (3 lines)
+  SOAR: identical (3 lines)
 
 == selftests (P | B):
-  ARCHETYPES --selftest: P FAIL (1) [selftest MISSED  a declared span the clamp bites; FAIL   a rule cannot be broken — that check is inert] | B (not yet)
-  DESIGN --selftest: P no GATE line | B (not yet)
+  ARCHETYPES --selftest: P FAIL (1) [selftest MISSED  a declared span the clamp bites; FAIL   a rule cannot be broken — that check is inert] | B FAIL (1) [selftest MISSED  a declared span the clamp bites; FAIL   a rule cannot be broken — that check is inert]
+  DESIGN --selftest: P NO VERDICT (THROW: "TypeError: Cannot set properties of undefined (setting 'writes')" after "selftest caught duplicate row key") | B NO VERDICT (the same THROW, same line) - identical on both, so not from the card
