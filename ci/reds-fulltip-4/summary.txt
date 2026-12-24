@@ -99,7 +99,8 @@ SKIP-AMPHIB PASS  | GATE SKIP-AMPHIB: PASS
 HOUSEWORKER PASS  | GATE HOUSEWORKER: PASS
 STRIPWORKER PASS  | GATE STRIPWORKER: PASS
 SIMWORKER-PLACE PASS  | GATE SIMWORKER-PLACE: PASS
-TOW pending (line 17)
+TOW FAIL  | GATE TOW: FAIL ; GATE TOW: PASS ; GATE TOW: PASS
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
 DERIVED (7 aeroplanes) pending
 CARDFUTURE pending (line 19)
 ENGHEADS pending (line 19)
@@ -134,4 +135,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   HBPHONE SKIPPED-BROWSER
   DMGDETERMINISM SKIPPED-BROWSER
 
-counts so far: PASS 70 / FAIL 5 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 70 / FAIL 6 / NO VERDICT 0 / SKIPPED 9
