@@ -1,0 +1,1213 @@
+===== L20 2026-12-24T01:59:34Z: cd flyDiy && timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=COVERIDLE,GROUNDQUERY,FMIST,ROUTE,BOOT,WILGAGEAR,DMGCERTCOST,DMGWIND,DMGINTEGRITY,DMGFABRIC,CUTFOLD,FADES,SURF,BETA,PANELGEAR,COMMITHYGIENE,COOL,PARTS,SCENERYED,HULLOVER,TUTORFLY,STAGES,TUTORLOCK,BIOME,HOTHIGH
+[run_gates] 0/27 jobs done · running TUTORFLY 30 s, BETA 30 s
+[run_gates] 0/27 jobs done · running TUTORFLY 60 s, BETA 60 s
+[run_gates] 0/27 jobs done · running TUTORFLY 90 s, BETA 90 s
+[run_gates] 0/27 jobs done · running TUTORFLY 120 s, BETA 120 s
+[run_gates] 0/27 jobs done · running TUTORFLY 150 s, BETA 150 s
+[run_gates] 0/27 jobs done · running TUTORFLY 180 s, BETA 180 s
+[run_gates] 0/27 jobs done · running TUTORFLY 210 s, BETA 210 s
+[run_gates] 0/27 jobs done · running TUTORFLY 240 s, BETA 240 s
+[run_gates] 0/27 jobs done · running TUTORFLY 270 s, BETA 270 s
+[run_gates] 0/27 jobs done · running TUTORFLY 300 s, BETA 300 s
+[run_gates] 1/27 jobs done · running TUTORFLY 330 s, COOL 19 s
+[run_gates] 1/27 jobs done · running TUTORFLY 360 s, COOL 49 s
+[run_gates] 2/27 jobs done · running TUTORFLY 390 s, HOTHIGH 2 s
+[run_gates] 2/27 jobs done · running TUTORFLY 420 s, HOTHIGH 32 s
+[run_gates] 2/27 jobs done · running TUTORFLY 450 s, HOTHIGH 62 s
+[run_gates] 3/27 jobs done · running TUTORFLY 480 s, WILGAGEAR 17 s
+[run_gates] 3/27 jobs done · running TUTORFLY 510 s, WILGAGEAR 47 s
+[run_gates] 3/27 jobs done · running TUTORFLY 540 s, WILGAGEAR 77 s
+[run_gates] 3/27 jobs done · running TUTORFLY 570 s, WILGAGEAR 107 s
+[run_gates] 3/27 jobs done · running TUTORFLY 601 s, WILGAGEAR 137 s
+[run_gates] 4/27 jobs done · running TUTORFLY 631 s, PANELGEAR 12 s
+[run_gates] 5/27 jobs done · running TUTORFLY 661 s, ROUTE/0 8 s
+[run_gates] 5/27 jobs done · running TUTORFLY 691 s, ROUTE/0 38 s
+[run_gates] 5/27 jobs done · running TUTORFLY 721 s, ROUTE/0 68 s
+[run_gates] 5/27 jobs done · running TUTORFLY 751 s, ROUTE/0 98 s
+[run_gates] 5/27 jobs done · running TUTORFLY 781 s, ROUTE/0 129 s
+[run_gates] 5/27 jobs done · running TUTORFLY 811 s, ROUTE/0 159 s
+[run_gates] 5/27 jobs done · running TUTORFLY 841 s, ROUTE/0 189 s
+[run_gates] 5/27 jobs done · running TUTORFLY 871 s, ROUTE/0 219 s
+[run_gates] 5/27 jobs done · running TUTORFLY 901 s, ROUTE/0 249 s
+[run_gates] 5/27 jobs done · running TUTORFLY 931 s, ROUTE/0 279 s
+[run_gates] 6/27 jobs done · running TUTORFLY 961 s, ROUTE/1 11 s
+[run_gates] 6/27 jobs done · running TUTORFLY 991 s, ROUTE/1 41 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1021 s, ROUTE/1 71 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1051 s, ROUTE/1 101 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1081 s, ROUTE/1 131 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1111 s, ROUTE/1 161 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1141 s, ROUTE/1 191 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1171 s, ROUTE/1 221 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1201 s, ROUTE/1 251 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1231 s, ROUTE/1 281 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1261 s, ROUTE/1 311 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1291 s, ROUTE/1 341 s
+[run_gates] 6/27 jobs done · running TUTORFLY 1321 s, ROUTE/1 371 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1351 s, ROUTE/2 6 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1381 s, ROUTE/2 36 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1411 s, ROUTE/2 66 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1441 s, ROUTE/2 96 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1471 s, ROUTE/2 126 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1501 s, ROUTE/2 156 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1531 s, ROUTE/2 186 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1561 s, ROUTE/2 216 s
+[run_gates] 7/27 jobs done · running TUTORFLY 1591 s, ROUTE/2 246 s
+[run_gates] 8/27 jobs done · running TUTORFLY 1621 s, STAGES 17 s
+[run_gates] 8/27 jobs done · running TUTORFLY 1651 s, STAGES 47 s
+[run_gates] 8/27 jobs done · running TUTORFLY 1681 s, STAGES 77 s
+[run_gates] 8/27 jobs done · running TUTORFLY 1711 s, STAGES 107 s
+[run_gates] 8/27 jobs done · running TUTORFLY 1742 s, STAGES 137 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 1002 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== ROUTE ===
+--- shard 0/3 (297.8 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:cub: ok (88 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest: ok (98 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 174, +3.9 m
+  fly:cub/student: WP2 165 m of 258, -5.9 m
+  fly:cub/student: WP3 33 m of 150, -0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.8 m
+  fly:cub/student: WP5 0 m of 150, +1.7 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.17 m/s past); route 80-632 s, min 151 m agl, reversals 52.5/45.6
+  persona:student: ok (98 s) [shard 0/3]
+ROUTE: 0 failure(s), 297 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (395.5 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (160 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (132 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (103 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 395 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (258.7 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (149 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (110 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 258 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== BOOT ===
+ok: BOOT defined, first picture on, a phase set: reading the scripts
+  ok: three steps in order, the throwing one logged and skipped, state landing
+  ok: required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  ok: second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  ok: img() dedupes a shared Image, a broken one lands as failed
+  ok: the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  ok: the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  ok: the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+  ok: a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+  ok: a first visit on a weak machine weighs every step by the measured table (first light 26 % of the bar, the w gave it 5 %; the cold compile + first light 90 %, the w 72 %)
+  ok: a step timed in another list of its set weighs that time (ring 4321 ms)
+  ok: the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  ok: the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+GATE BOOT: PASS
+[stderr]
+boot: test - never landed: the forest 1/3
+boot: hard timeout
+boot: hard timeout
+=== WILGAGEAR ===
+1. the geometry as researched (GEN_RULES.lever: the Wilga 80 off the Aerofly FS4 model, held to the TCDS)
+  ok    the arm 0.400 m, extended 62 deg below level, full stroke 12 deg (the study §2.2-§3)
+  ok    the wheel travels 270.0 mm on 115.0 mm of strut (the study: 270 / 115 mm)
+  ok    the stroke rises through the whole travel and the linkage toggles 91.5 deg into the swing, 41.5 deg past full stroke (30 at least)
+  ok    the motion ratio falls 0.69 -> 0.29 (the strut sees the wheel's load over it)
+  ok    the host's frame stands the pivot, the horn and the strut's eye on the reference's points (7.9e-17 m)
+  ok    the host stands on the Wilga's 2.83 m track and 500 mm tyres
+2. the static deflection at gross
+  ok    L: at 1009 kg the wheel stands 69.4 mm up from full extension (the study: 70.0 mm +-10), the strut 49.1 mm in
+  ok    R: at 1009 kg the wheel stands 69.9 mm up from full extension (the study: 70.0 mm +-10), the strut 49.3 mm in
+  ok    the charge: 17.3 bar extended, 53.9 bar static on its 45 mm piston (a light oleo's 40-120), stage 2 at 120 bar
+  ok    it stands on its three wheels
+3. a FAR 23.725-style limit drop (the 23.473(d) limit sink 2.53 m/s on this host - the Wilga's own 2.73), no wing lift
+  ok    absorbed without bottoming: the strut 109.2 mm of its 115.0 mm (95 %), its force 38.7 kN at most
+  ok    the reserve drop (1.2 x, 23.727): it bottoms on the steel stop (618 / 635 substeps held) and stands again on its gear, the strut back to 49.1 mm, the arm whole
+4. no pogo after a firm landing (1.5 m/s at 0.8 Vs)
+  ok    the wheels stay on the ground (the longest lift 0 ms, 150 at most)
+  ok    no pogo: after one compression and one rebound the strut turns round 0 times past 1 s (2 at most) and in the last 1.5 s it follows the wing's unloading to 0.3 mm (under 1)
+5. the wheel's path is the trailing arc
+  ok    the axle stays on its circle about the pivot: the arm 0.481 m to 0.0 mm
+  ok    as it rises it moves AFT (trailing: 24 of 24 rising samples)
+  ok    the axle stands where the kinematics put it for the strut's stroke (58 samples, 0.6 mm at worst)
+6. a broken leg drops (damage on, the certificate stamped)
+  ok    each leg is one breakable part (gearL:gear 9, gearR:gear 9, tw:gear 6), no group issue
+  ok    rolling at 15 m/s nothing breaks
+  ok    one joint member let go (AXLEPIL-S0BL): the leg's part comes off, "the landing gear broke"
+  ok    and DROPS: the left tip 2.330 -> -0.002 m (on the ground), the leg 1.690 m away from its fitting
+7. the drawn leg = the physics leg (the game's load chain: the garage draws, the join measures)
+  ok    the Cub with the mains' leg set to the trailing link: the join writes suspension 'lever' and the drawn leg (0 layer errors)
+  ok    the frame stands its pivot, horn and strut eye on the drawn points (6.1e-17 m)
+  ok    the garage turns the drop red when the tyre meets the body at full stroke (a 0.35 m half track: "at full stroke the tyre meets the body (a longer leg, or less swing)") and not on the Cub's own track
+  ok    through a limit drop (72 frames, the strut to 252.8 mm) the drawn arm and horn sit on the physics nodes to 0.4 mm
+7b. the fairing (the user: "an elegant fairing ... that hides a bit of this huge mechanics"; "only a fairing for the leg, not the wheel"; "the little proper cuts so the wheel articulation can move freely")
+  ok    the Cub, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 232 cut edges, 65 screws, chord 0.219 -> 0.661 m; plain root)
+  ok    the Cub, tapered: through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 9.0 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 214 cut edges, 80 screws, tube r 0.114 m; plain root)
+  ok    the Cub, trailing (the default): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 248 cut edges, 67 screws, chord 0.214 -> 0.657 m; plain root)
+  ok    the Wilga-class host, tapered: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: and the boot still hides the strut's cylinder at rest, above its floor, from either side, ahead and behind (100 % of 122 points; below the floor - its foot and gaiter, bare as on the Wilga - 0 of 338 show)
+  ok    the host, flared: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 1, 184 cut edges, 91 screws, chord 0.990 -> 0.215 m; plain root)
+  ok    the host, flared: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 10.4 mm (the arm at 0.25 of the stroke)
+  ok    the host, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 79 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing (the default): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting low (50 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 220 cut edges, 66 screws, tube r 0.103 m; plain root)
+  ok    the host, trailing, fitting low (50 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.4 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting high (110 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 202 cut edges, 85 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing, fitting high (110 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.5 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, the short strut (v1: mount 0.13): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 160 cut edges, 86 screws, tube r 0.109 m; plain root)
+  ok    the host, trailing, the short strut (v1: mount 0.13): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.1 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, the mount half-way (0.40): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 85 screws, tube r 0.108 m; plain root)
+  ok    the host, trailing, the mount half-way (0.40): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.7 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 194 cut edges, 86 screws, tube r 0.101 m; root fitted to the skin on 36/36 columns, strip 39 columns, 50 rivets)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 204 cut edges, 105 screws, tube r 0.114 m; root fitted to the skin on 36/36 columns, strip 39 columns, 76 rivets)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the ground: at full stroke on a tyre flat to 0.6 R, level or 10 deg nose-down, every boot stays 78.9 mm or more above it (the least: the host, trailing, fitting low (50 deg))
+  ok    the boot is cached on its inputs and replayed: a second build draws the same 2233 vertices, to the bit
+  ok    clampSpec: a trailing link asking for a spat flies with none, its leg fairing kept (none / fair)
+7c. the strut's mount up the leg (lvTop, a share of the leg - the user: "how far on the leg does the shock mount ... definitely V2"): the default 0.72, the photographs' long strut, and the slider's range
+  ok    the default (0.72): 1.250 m eye to eye, 268.7 mm of stroke, 7.4 / 24.1 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.19 g at the CG
+  ok    mount 0.13: 0.501 m eye to eye, 123.1 mm of stroke, 16.9 / 52.8 bar; stands 68.1 mm deflected (70 +-10); the limit drop (2.53 m/s) on 91 % of its stroke, no bottoming, 4.57 g at the CG
+  ok    mount 0.40: 0.820 m eye to eye, 237.5 mm of stroke, 8.5 / 27.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 89 % of its stroke, no bottoming, 3.22 g at the CG
+  ok    mount 0.85: 1.430 m eye to eye, 273.6 mm of stroke, 7.2 / 23.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.18 g at the CG
+  ok    the long strut lands softer: 3.19 g against the short strut's 4.57 (its leverage near constant over the stroke; the wheel's 270 mm stays the energy budget)
+  ok    the default: a firm landing (1.5 m/s at 0.8 Vs) does not bounce - 0.00 s off the ground at most
+8. nothing else moved
+  ok    a build without the leg carries no lever key, node or member (its bit-identity: GATE BUILD / JOINPARITY and the study's §8)
+  ok    and its solver runs no oleo pass
+59 ok, 0 failed
+GATE WILGAGEAR: PASS
+[run_gates] 18/27 jobs done · running STAGES 167 s, PARTS 1 s
+[run_gates] 21/27 jobs done · running SCENERYED 22 s, COMMITHYGIENE 2 s
+[run_gates] 22/27 jobs done · running SCENERYED 52 s
+[run_gates] 23/27 jobs done · running DMGWIND 15 s
+[run_gates] 23/27 jobs done · running DMGWIND 45 s
+[run_gates] 23/27 jobs done · running DMGWIND 75 s
+[run_gates] 23/27 jobs done · running DMGWIND 105 s
+[run_gates] 23/27 jobs done · running DMGWIND 135 s
+[run_gates] 23/27 jobs done · running DMGWIND 165 s
+[run_gates] 23/27 jobs done · running DMGWIND 195 s
+[run_gates] 23/27 jobs done · running DMGWIND 225 s
+[run_gates] 23/27 jobs done · running DMGWIND 255 s
+[run_gates] 23/27 jobs done · running DMGWIND 285 s
+[run_gates] 23/27 jobs done · running DMGWIND 315 s
+[run_gates] 23/27 jobs done · running DMGWIND 345 s
+[run_gates] 23/27 jobs done · running DMGWIND 375 s
+[run_gates] 23/27 jobs done · running DMGWIND 405 s
+[run_gates] 23/27 jobs done · running DMGWIND 435 s
+[run_gates] 23/27 jobs done · running DMGWIND 465 s
+[run_gates] 23/27 jobs done · running DMGWIND 495 s
+[run_gates] 23/27 jobs done · running DMGWIND 525 s
+[run_gates] 23/27 jobs done · running DMGWIND 555 s
+[run_gates] 23/27 jobs done · running DMGWIND 585 s
+[run_gates] 23/27 jobs done · running DMGWIND 615 s
+[run_gates] 23/27 jobs done · running DMGWIND 645 s
+[run_gates] 23/27 jobs done · running DMGWIND 675 s
+[run_gates] 23/27 jobs done · running DMGWIND 705 s
+[run_gates] 24/27 jobs done · running DMGFABRIC 7 s
+[run_gates] 24/27 jobs done · running DMGFABRIC 37 s
+[run_gates] 24/27 jobs done · running DMGFABRIC 67 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 4 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 34 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 64 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 94 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 124 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 154 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 184 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 214 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 244 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 274 s
+[run_gates] 25/27 jobs done · running DMGCERTCOST 304 s
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  ok   1. 11.2 s in node (ceiling 18 s; the uncut 9.9 s; the target ~5 s: 6.2 s over) - static 1.0, settle 1.1, drop 0.5, dropLevel 0.3, dropOne 0.2, drop473 0.3, taxiRough 6.2, ground 0.2, flown 0.5, flownElev 0.4, flownRud 0.2, flownElevF 0.4
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.0043 % (S3BL-S4TL), compression 0.0270 % (HTL-HF)
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  ok   1. 20.7 s in node (ceiling 32 s; the uncut 24.5 s; the target ~5 s: 15.7 s over) - static 1.5, settle 2.3, drop 0.8, dropLevel 0.6, dropOne 0.6, drop473 0.4, taxiRough 11.7, ground 0.3, flown 0.6, flownElev 0.7, flownRud 0.5, flownElevF 0.6
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.1772 % (VF-VF), compression 0.0591 % (VR-VR)
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  ok   1. 18.5 s in node (ceiling 30 s; the uncut 23.8 s; the target ~5 s: 13.5 s over) - static 1.5, settle 2.4, drop 0.8, dropNoseUp 0.7, dropOne 0.6, drop473 0.7, taxiRough 8.8, ground 0.3, flown 0.6, flownElev 0.8, flownRud 0.4, flownElevF 0.8
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.0227 % (HTL-TPB), compression 0.2544 % (VR-VF)
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  ok   1. 30.5 s in node (ceiling 42 s; the uncut 63.0 s; the target ~5 s: 25.5 s over) - static 1.2, settle 4.6, drop 2.1, bow 1.3, dropStep 1.7, dropOne 1.6, dropDriftR 2.0, dropDriftL 2.3, drop473 1.6, wWeave 5.2, ground 0.7, flown 1.3, flownElev 2.0, flownRud 1.3, flownElevF 1.6
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.0057 % (S6TL-TPB), compression 0.0077 % (S4BL-S5BL)
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 20.2 s in node (ceiling 48 s; the uncut 33.3 s; the target ~5 s: 15.2 s over) - static 2.7, settle 3.4, drop 1.8, bow 0.8, dropStep 1.2, dropOne 1.4, dropDriftR 1.1, dropDriftL 1.2, drop473 1.0, wWeave 3.1, ground 0.3, flown 0.6, flownElev 0.8, flownRud 0.3, flownElevF 0.6
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.2168 % (FIN-VR), compression 0.2227 % (VF-VR)
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  ok   1. 59.1 s in node (ceiling 70 s; the uncut 100.8 s; the target ~5 s: 54.1 s over) - static 8.8, settle 7.0, drop 3.9, bow 2.3, dropStep 3.2, dropOne 2.5, dropDriftR 2.6, dropDriftL 3.3, drop473 2.8, wWeave 9.6, ground 3.1, flown 3.3, flownElev 2.8, flownRud 1.5, flownElevF 2.5
+  ok   2. the envelope against the uncut (computed): tension 0.1023 % (VF-VR), compression 0.0017 % (S6BL-S6TR)
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 3.1 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 9.7 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 1.4e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 6.2 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: PASS
+=== DMGWIND ===
+(728 s; on the certificate, damage on)
+1. THE PAGE'S STAGING: settled 2 s in the wind, 3 m/s, the throttle shut, a trunk 6 m ahead (49 winds a build)
+  the user's Cub:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    the user's Cub: no mount member breaks in any wind to 5 m/s (25 of 49 runs gated, 49 met the trunk at 1.70-2.52 m/s; the mount's worst 0.19 of its limit)
+  --    REPORT the user's Cub at 7.5 and 10 m/s: 0 of 24 winds break the mount
+  --    REPORT the user's Cub: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  Jodel:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    Jodel: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 1.94-2.42 m/s; the mount's worst 0.18 of its limit)
+  --    REPORT Jodel: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  metal Cessna:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    metal Cessna: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 2.26-2.36 m/s; the mount's worst 0.15 of its limit)
+  --    REPORT metal Cessna: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+2. THE PAGE'S OWN WIND on the Cub (5.48 m/s from 112 deg off the nose; the gust field 1 m over the CG at t = 2 s: -1.91, -0.11, 5.06)
+  ok    steady, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 0.5, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 1, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    steady, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 0.5, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 1, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+3. THE FLOATPLANES on the water, 10 s at 3 m/s in the wind
+  ok    Cessna floats: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    twin floatplane: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    the per-substep reader (sim.onSubstep, damagePush) changes nothing: 633b300bda96 / 633b300bda96 (13500 substeps read)
+REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as on the page)
+  --    REPORT the user's Cub: 0 of 49 winds break the mount (met at 2.58-3.18 m/s)
+  --    REPORT Jodel: 0 of 49 winds break the mount (met at 2.75-3.11 m/s)
+  --    REPORT metal Cessna: 0 of 49 winds break the mount (met at 3.01-3.09 m/s)
+  --    REPORT the Cub, no wind, started at 3 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  12/12 checks
+GATE DMGWIND: PASS
+[run_gates] 26/27 jobs done · running DMGINTEGRITY 28 s
+[run_gates] 26/27 jobs done · running DMGINTEGRITY 58 s
+[run_gates] 26/27 jobs done · running DMGINTEGRITY 88 s
+=== DMGINTEGRITY ===
+(108 s, 6 builds + the V-tail Cub)
+Cub:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 35 frames with a new break, no live strip on two pieces; 89 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (a fus member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 7 frames with a new break, no live strip on two pieces; 12 broken, 2 strips dropped (the old rule: 2), 0 split; CRASHED (a wing member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 3 frames with a new break, no live strip on two pieces; 15 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a fus member broke)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 404 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.16 (HELD), a flown pull to 4.20 g 1.16, FAR 23.473's drop 1.16
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters CGE 0.34 m into bay 0, MNTBL 0.32 m into bay 0, MNTBR 0.32 m into bay 0, ENGR 0.30 m into bay 0, MNTTL 0.25 m into bay 0, ENGL 0.24 m into bay 0, MNTTR 0.21 m into bay 0; with them none (15 broken, CRASHED, finite)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 404 beams / 97 nodes, 28 strips): 22.7 us
+Jodel:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 5 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a fus member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces; 17 broken, 0 strips dropped (the old rule: 2), 0 split; CRASHED (a tail member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces; 30 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (an impact of 9 g)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 502 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.13 (HELD), a flown pull to 4.09 g 1.13, FAR 23.473's drop 1.13
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTTR 0.40 m into bay 0, MNTBR 0.39 m into bay 0, MNTTL 0.33 m into bay 0, MNTBL 0.27 m into bay 0, CGE 0.24 m into bay 0, ENGL 0.23 m into bay 1, ENGL 0.22 m into bay 0, ENGR 0.15 m into bay 0, MNTTL 0.15 m into bay 1; with them none (30 broken, CRASHED, finite)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 502 beams / 115 nodes, 28 strips): 30.2 us
+metal Cessna:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 33 strips live, none on two pieces
+  ok    92 members a strip holds, each broken alone (no group): 192 of the 192 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (32 / 32 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 19 frames with a new break, no live strip on two pieces; 105 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 8 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 5), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 13 frames with a new break, no live strip on two pieces; 46 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 495 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.08 (HELD — over yield), a flown pull to 4.99 g 1.08, FAR 23.473's drop 1.08
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTBL 0.24 m into bay 0, MNTBR 0.24 m into bay 0, ENGL 0.21 m into bay 0, ENGL 0.19 m into bay 4 (off its mount), MNTTL 0.15 m into bay 0, ENGR 0.13 m into bay 0, MNTBL 0.12 m into bay 4 (off its mount), CGE 0.11 m into bay 5 (off its mount), CGE 0.07 m into bay 0, MNTTL 0.07 m into bay 4 (off its mount), CGE 0.06 m into bay 4 (off its mount); with them none (46 broken, CRASHED, finite)
+  REPORT  the probe elsewhere, with them (not a limiter's: a detached part or a folded panel, §8.2): tw:TW 0.12 m bay 5 off @0.30; wing0L:WF 0.08 m bay 4 off @1.50; stab:HB 0.06 m bay 5 @1.43
+4. the cost
+  REPORT  a break event (12 members, the union-find over 495 beams / 117 nodes, 33 strips): 33.2 us
+Cessna floats:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 27 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 160 of the 160 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a severe float nose-in (150 km/h, 10 m/s, 60 deg): after each of the 10 frames with a new break, no live strip on two pieces; 94 broken, 1 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 543 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.12 (HELD), a flown pull to 4.92 g 1.11, FAR 23.473's drop 1.11
+4. the cost
+  REPORT  a break event (12 members, the union-find over 543 beams / 134 nodes, 27 strips): 29.0 us
+twin floatplane:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, engL:mount 0/0, engR:mount 0/0, stab:attach 0/0, fin:attach 0/0, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a severe float nose-in (150 km/h, 10 m/s, 60 deg): after each of the 11 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 2), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 500 members either way (the limiters are no members)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 500 beams / 123 nodes, 28 strips): 20.4 us
+Super Petrel:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 42 strips live, none on two pieces
+  ok    114 members a strip holds, each broken alone (no group): 242 of the 242 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 14 groups broken alone: no strip on two pieces, no break-up (wing0R:root 0/1, wing0L:root 0/1, wing1R:root 0/1, wing1L:root 0/1, wing1L:interplane 0/0, wing1R:interplane 0/0, eng:mount 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0, wing1L:strut 0/0, wing1R:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (40 / 40 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 18 frames with a new break, no live strip on two pieces; 339 broken, 1 strips dropped (the old rule: 14), 0 split; CRASHED (a gear member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 18 frames with a new break, no live strip on two pieces; 115 broken, 1 strips dropped (the old rule: 16), 0 split; CRASHED (a fus member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 9 frames with a new break, no live strip on two pieces; 58 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a wing member broke)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 51 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (19 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 845 members either way (the limiters are no members)
+4. the cost
+  REPORT  a break event (22 members, the union-find over 845 beams / 184 nodes, 42 strips): 50.1 us
+The V-tail Cub (its tail strips read the body axes: the SPLIT path):
+  ok    stab:attach + tw:gear broken: 2 tail strips split onto the core (they kept 75 %, 75 % of their weight; renormalised to 1.000, 1.000), 2 dropped (50 %, 50 % on the core: under 70 %); none on two pieces
+Broke up (the flight over at once): metal Cessna, a trunk at 30 m/s, the centreline: at 1.29 s (TPB); metal Cessna, a trunk at 30 m/s, the wing 2.5 m out: at 1.43 s (TPB); metal Cessna, a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): at 0.12 s (TPB); Cessna floats, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.15 s (TPB); twin floatplane, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.13 s (TPB)
+  64/64 checks
+GATE DMGINTEGRITY: PASS
+=== DMGFABRIC ===
+(93 s)
+1. the panels
+  ok    cub: 41 covered panels, 50.42 m2, all fabric ({"fabric":41})
+  ok    jodel: 41 covered panels, 45.32 m2, all fabric ({"fabric":41})
+  ok    metal: 44 covered panels, 58 m2, all sheet ({"sheet":44})
+  ok    floats: 40 covered panels, 60.53 m2, all sheet ({"sheet":40})
+  ok    twinFloats: 16 covered panels, 43.2 m2, all fabric ({"fabric":16})
+2. none when intact
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 2 ties made (fabric), 0 torn (0 at birth), first 0.0598 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 3/4; the covering took 0.49 kJ
+  ok    cub trunk25: the covering is tied across the parting (2 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (20656 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 5.98 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (3aae5ab217cc 3aae5ab217cc 3aae5ab217cc 3aae5ab217cc)
+  cub trunk0: 2 ties made (fabric), 0 torn (0 at birth), first 0.0584 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 11/12 12/13 12/13 12/13; the covering took 0.51 kJ
+  ok    cub trunk0: the covering is tied across the parting (2 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (20962 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 7.48 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 5 ties made (fabric), 5 torn (5 at birth), first 0.0893 s after contact, the tears at [0.0893,0.0893,0.0893,0.0893,0.0893]; held / pieces at 0.5 / 1 / 2 / 4 s: 4/4 4/4 4/4 4/4; the covering took 0.00 kJ
+  ok    jodel trunk25: the covering is tied across the parting (5 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33077 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 28.44 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 15 ties made (sheet 15), 11 torn (9 at birth), first 0.0814 s after contact, the tears at [0.0814,0.0814,0.1268,0.1268,0.1268,0.1268,0.1268,0.1367,0.1367,0.1394,0.1873]; held / pieces at 0.5 / 1 / 2 / 4 s: 8/10 8/10 8/10 8/10; the covering took 6.29 kJ
+  ok    metal trunk0: the covering is tied across the parting (15 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (37816 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 15.00 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.00 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  ok    cub t25: damage OFF - the base's bits (edf1b40a2b4e), no tie store
+  ok    cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (6bac9423cb69)
+  ok    cub t25: damage OFF - the ties on or disabled fly the same bits on this core (edf1b40a2b4e / edf1b40a2b4e)
+    cub t25, damage ON: 2 ties made - the run is its own (82403947c9df, the base 6bac9423cb69)
+  ok    cub t0: damage OFF - the base's bits (746f4266876a), no tie store
+  ok    cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5e2498b7046e)
+  ok    cub t0: damage OFF - the ties on or disabled fly the same bits on this core (746f4266876a / 746f4266876a)
+  ok    cub t0: damage ON, no covered panel parted - the ties on or disabled fly the same bits on this core (5e2498b7046e / 5e2498b7046e)
+  ok    cub t0: damage ON, no covered panel parted - the base's bits (5e2498b7046e)
+  ok    metal t25: damage OFF - the base's bits (89590b42ae30), no tie store
+  ok    metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7d416245bada)
+  ok    metal t25: damage OFF - the ties on or disabled fly the same bits on this core (89590b42ae30 / 89590b42ae30)
+    metal t25, damage ON: 4 ties made - the run is its own (027951967439, the base 7d416245bada)
+  ok    metal t0: damage OFF - the base's bits (601d02d202ed), no tie store
+  ok    metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (b094394c649b)
+  ok    metal t0: damage OFF - the ties on or disabled fly the same bits on this core (601d02d202ed / 601d02d202ed)
+    metal t0, damage ON: 4 ties made - the run is its own (21c2f123b81b, the base b094394c649b)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (65 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (61 payloads, 0 off)
+  ok    a tear is a payload of its own (4)
+  53/53 checks
+GATE DMGFABRIC: PASS
+=== CUTFOLD ===
+GATE CUTFOLD
+  ok   the cut block found in app.js
+  ok   the switch is ON by default, ?cutfold=0 off, through LABQ (read once, node-safe)
+  ok   buildModel folds its group after the scuff's copies and the bake's (before the kept meshes park), and again after the crew, before the model is handed out
+  ok   the prelink's wing structure folded before its first link
+  ok   OFF the old copy's hook and recipe untouched
+  ok   OFF ?cutfold=0 reads off
+  ok   OFF brkCutFold folds nothing, the hook untouched
+  ok   OFF the copy's key is the source's + |cut4102  ( <lights_physical_fragment>'); }|cut4102)
+  ok   OFF the copy's text is the base's with the old cut, byte for byte; no fold anywhere
+  ok   OFF CONTROL: base + cut copy link two programs  (2 links)
+  ok   ON the switch is on by default
+  ok   ON the skin and a hookless material folded (2), their keys end |cutfold4102  (2 / nclude <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON the fold sits LAST in the own chain, where the copy put the cut
+  ok   ON a second fold is no fold
+  ok   ON the copy's hook IS the base's (own hook and ATMO's served wrapper: the same objects)
+  ok   ON the copy's cache key equals the base's  (SkinK;\n#include <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON one copy per material; the copy alone says cutOn4102; the skin's uniforms by reference
+  ok   ON base and copy write byte-identical vertex and fragment text
+  ok   ON uCutOn 0 on the base, 1 on the copy; the skin's own uniforms on both
+  ok   ON base + cut copy link ONE program (the copy finds the base's)  (1 links)
+  ok   GUARD the jag and the discard behind cutOn4102 (uCutOn and vCut.y), first thing in main
+  ok   GUARD outside its two guarded blocks main runs no jag, no noise, no discard, no torn edge  (2 blocks)
+  ok   ON a scuffed material: the copy's key equals the base's asleep and awake, and flips with it
+  ok   ON the scuff's awake twin folded: its key is the awake base's (the lab's background pass)
+  ok   ON a ShaderMaterial and a material with its own key keep the old copy (|cut4102)
+GATE CUTFOLD: PASS
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (46..183)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (28..127)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (19..87)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (69..208)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (43..144)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (29..99)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.083)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (311771 / 310379)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (1295 1424 1512)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  ok   4 planted in the open: every block instance carries aBorn = its birth  (16 meshes, 7872 instances)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== SURF ===
+GATE SURF: PASS
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+  ok   BETA: every beta row's pictures are current (baked after its build file's last change)  (36 rows)
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu is the normal one minus Story (Lab, Sandbox, Settings; USER 23 Dec)  (["lab","sandbox","settings"])
+  ok   BETA: below the minimum the beta warns and greys Sandbox as the normal menu does (the Lab first; USER 23 Dec, WS-574)  (warn true, greyed ["sandbox"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: neither the plane list nor the Fleet holds a boat-lab row (plane_lists.json has the nine)  (file [114,115,116,117,118,119,120,121,122], list [], Fleet 0)
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (36 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5319,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["lab","sandbox","story","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip","boatlab"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab's nine as their own
+  ok   the boat lab is rows 114-122, all nine and no other row  ([114,115,116,117,118,119,120,121,122])
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  ok   BETA: the ?beta=0 garage booted and the probe ran
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip","boatlab"], candidates 19)
+GATE BETA: PASS
+=== PANELGEAR ===
+2000 dashes: 1788 placed, 212 with no place; 0 differ; the search 29444 ms plain, 3719 ms now
+GATE PANELGEAR: PASS
+=== COMMITHYGIENE ===
+note: 19 commit(s) since origin/master (merge-base 30bc6dbc9)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COOL ===
+FACING (genCoolOpen on a hand-made resolved spec)
+  ok     a tractor: the face and the scoop in (0.06), the cone, the exit and the gills out (0.06 / 0.054)
+  ok     a pusher (its cowl turned round): the cone, the lowered bottom and the gills face the flight, the face and the scoop are its way out (0.054 / 0.06)
+  ok     a pusher with its scoop turned round: the scoop faces the flight (0.064)
+  ok     a push-pull: the nose as a tractor (0.06), the rear engine through its own turned scoop and the turned shell, at its unit's size (0.033)
+  ok     a tractor with its scoop turned round: it faces aft (0.05)
+  ok     no cowl: bare
+  ok     no measurement: legacy
+  ok     no outlet drawn: the outlet is sized for you
+  ok     a tractor's gills alone: still sized for you (they add, 0.004 m2 out), they never become the only way out
+CALIBRATION (the reference-fitted cowls, the hot-day climb)
+  ok     list:1 Cub: 2.08 x the air at 38 C (band 1.5-3), in 0.063 m2 (needs 0.023, 0.027 to the pass line), the row pass
+  ok     list:50 V2-172: 1.99 x the air at 38 C (band 1.5-3), in 0.093 m2 (needs 0.037, 0.044 to the pass line), the row pass
+  ok     list:2 Jodel: 2.85 x the air at 38 C (band 1.5-3.2), in 0.18 m2 (needs 0.021, 0.024 to the pass line), the row pass
+  ok     list:41 Super Petrel: its nacelle inlet faces the air and is counted (0.038 m2, 1.47 x)
+  ok     list:41 Super Petrel as the user drew it (its inlet 0.42 of the nacelle): the hot climb passes (1.51)
+THE SERIES (the inlet, the engine's passages, the outlet)
+  ok     a tiny inlet runs at its best velocity ratio (0.8 of 0.8)
+  ok     a huge inlet stops at the engine's passages (3 x, limit engine)
+  ok     more inlet, more air, never less (0.7 < 1.3 < 2.08 < 2.66 < 2.9)
+THE HEADS (measured against the drawn cowl; a bare engine's figure)
+  ok     the old Client Cub (fixture cool_heads_out_cub): its heads poke through the drawn skin (0.046 m2), counted, the row passes (2.79)
+  ok     list:1 Cub: its cowl covers its heads (0 of 0.157 m2 out)
+  ok     list:7 Rufus (no cowl): its own figure, 2.36 x on 0.097 m2 of cylinders in the wind
+  ok     list:10 Tiger Moth-alike: its cylinders inside its drawn cowl (0 out; the generator's loft said 0.099) - 0.17 x
+THE SUCTION (a pusher's prop on its outlet, in flight)
+  ok     list:41 Super Petrel: the air through its nacelle at 1.19 x the climb speed
+  ok     suck 0: the flight speed exactly, and the ground's own inflow law either way
+  ok     a tractor: untouched
+THE PUSHER (list:6 Twin busher floats 4b, from its old drawing by the remedy's own steps)
+         the old drawing    0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.01) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the old drawing: the margin does not fall (0)
+         the scoop turned   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the scoop turned: the margin does not fall (0)
+         + sized (buried)   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + sized (buried): the margin does not fall (0)
+         + out of the skin  0.08 x  → the inlet is big enough but the air cannot leave: give it about 0.086 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + out of the skin: the margin does not fall (0.08)
+         + a way out (the face) 1.19 x  
+  ok     + a way out (the face): the margin does not fall (1.19)
+  ok     the old drawing: it fails, and says why and what to draw
+  ok     the remedy followed: the hot climb passes (1.19)
+THE BURIED SCOOP
+  ok     a turned, sized scoop drawn inside the deep cowl measures nothing open (0) and the row says why
+  ok     list:6 as saved now is the last step: it passes (1.19)
+DRAG (the momentum figure)
+  ok     Cub: 0.011 m2 by momentum against 0.009 per kW
+  ok     V2-172: 0.018 m2 by momentum against 0.021 per kW
+  ok     Jodel: 0.01 m2 by momentum against 0.009 per kW
+  ok     a starved engine pays the drag of the air it needs (0.017 m2), not none
+  ok     a Merlin-class engine: per kW 0.323 m2 against 0.047 by momentum (the law it replaces, x6.95)
+CERTIFICATE (the ruled rows, the proposed door, the fingerprint)
+  ok     a proposed fail: a warning on both certificates (warn / warn)
+  ok     a ruled commercial fail still fails the commercial one
+  ok     the measured block does not move the major fingerprint (R3)
+  ok     the bench's old f2 body leaves it out too
+  ok     the tiers: climb safe, ground commercial
+  ok     both rows are ruled (the user, 12 Nov): no longer proposed
+  ok     the Twin busher's old drawing: the hot climb now withholds the airworthiness certificate (fail)
+THE BIRTH (_cage_design designCoolBirth: an archetype born with the openings its engine needs)
+  ok     cub: its front already holds it - left as its card draws it (the rule never shrinks, never adds)
+  ok     floatplane (wing nacelles): a chin scoop into the air on each nacelle (0.182 x 0.148)
+  ok     an inlet, not a disc: 0.432 m long for 0.148 high, its section held over 0.33 of it
+  ok     tigermoth (a narrow inline): a proper front opening, a tall slot (0.121 x 0.266), no scoop added
+  ok     skymaster (push-pull): the nose's front opened, the rear engine's own scoop turned into the air
+  ok     spitfire (liquid, wing radiators): the radiators take the air (0.524 x 0.3)
+  ok     caravan (turbine): the oil cooler's scoop stands out of the skin
+THE PUSH-PULL (every engine on the body judged; the rear one through its own turned scoop)
+  ok     two engines judged, the rear one a pusher (2.71 / 2.43)
+  ok     the rear cowl is the nose cowl turned round, its scoop turned on its own
+  ok     the rear engine's scoop faces the flight (the cowl's front openings aft, the scoop fwd)
+  ok     the row: the worst engine passes (2.23)
+THE WING RADIATORS (ENGINE-COOLING 5: the user 3 Dec, the Spitfire - "huge already and still short")
+  ok     genRadMouth is the drawn mouth: 0.058 m2 against the mesh's 0.057 (radW 0.42 x radH 0.24 m)
+  ok     a pair, in the wing's metres - no planeScale (0.116 m2; the old law counted 0.09)
+  ok     a light aeroplane's Vy is its autopilot's climb (the Cub: 22.81 against 22.5 m/s)
+  ok     the Spitfire WIP climbs for its cooling at 59.83 m/s, not the autopilot's 37.4
+  ok     the Merlin cools at its climb rating (0.8 of take-off: 431 kW) to its coolant's 125 C (dT 47.85)
+  ok     the Spitfire WIP on its drawn 0.42 x 0.24 m radiators: the hot climb passes (1.28)
+  ok     shrunk to 0.2 x 0.12 m it fails, and the remedy names the radiators in their rows: grow the wing radiators: each main mouth about 0.049 m2 (now 0.015) - the duct about 0.38 m wide x 0.23 m deep (radW x radH, now 0.2 x 0.12); or open their exit flaps
+THE SCOOP (turned round)
+  ok     the mouth moves to the firewall end (0.715 → 0.449)
+  ok     the skin faces out both ways (1 / 0.98)
+  ok     absent = 0: the scoop as it always was, bit for bit
+  ok     on top: above the spine (0.459 against the chin's -0.243, spine 0.148)
+  ok     on top: the skin faces out (0.98)
+  ok     on top: its mouth is measured open (0.017 m2; the chin 0.017)
+  ok     scoopTop absent = 0: the chin scoop, bit for bit
+THE NEEDLE (the oil temperature now, display only)
+  ok     list:1 Cub: cruise 55 C, a 38 C climb 90 C, under the red line 118
+  ok     list:6 Twin busher's old drawing, a 38 C climb: 168 C, at or over the red line
+  ok     list:6 as saved now, the same climb: 102 C, under it
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 95 ms; 25000 cover / surface / tree samples 111 ms (the walk 12312 ms); the drag's edit 77 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 69 ms, traffic changed 43 ms, a point dragged 30 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 26 ms (editor + the composition a rebuild runs); road keys 34 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, zp_w2, zc_w2, zp_xw_rough, zc_xw_rough, zp_HOME, zc_HOME, zp_w3, zc_w3, zp_SEA, zp_mk_sea, zp_mn_strip, zc_mn_strip, zp_nv_strip, zc_nv_strip, zp_tw_ski, zc_tw_ski, zp_w5, zc_w5, zp_w6, zc_w6, zp_w7, zc_w7, zp_w4, zc_w4, zp_w8, zc_w8, zp_w1, zc_w1, zp_cb_sea, zp_mt_strip, zp_w9, zc_w9, zp_w10, zp_w11, zc_w11, zp_w12, zc_w12, zp_w13, zp_w14, zc_w14, zp_w15, zc_w15, zp_w16, zc_w16, zp_w17, zp_w18, zp_w19, zp_w20, zp_w21, zc_w21, zp_w22, zp_w23, zc_w23, zp_w24, zc_w24, zh_HOME, zh_HOME_2, zh_w1, zc_mk_hall, zc_mk_cafe_als, zc_mk_store_acc, zc_mk_mp_west, zc_mk_coffee, zc_mk_mw_cannery, zc_mk_harbormaster, zc_tw_s_valley, zc_s7, zc_mk_minimart, zc_mk_gas, zc_mk_social, zc_s_vor_ann, zc_s11, zc_s29, zc_s30, zc_hy_s_upper, zc_hy_s_bayside, zc_s44, zc_s47, zc_s50, zc_s49, zc_ws131_ramp, zc_s77, zc_z_village, zc_s42, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3760 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 176 ms, with the town 3760 ms; load 175, select 7, roadDrag 139, areaDrag 134, siteDrag 127, objectDrag 0, traffic 119, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.9 s)
+  ! 15 the shipped record is the save entry by entry (held back: mk_c_east, mk_ma_bayside_0, mk_ma_bayside_1, mk_r_airport, mk_r_walden, mk_tt_cut2, mk_y_bw_bayside, mk_y_gas, tw_g_launch, tw_g_ridge, tw_p_launch, tw_p_lookout, tw_p_ridge, tw_y_launch, tw_y_park) — runways w2 differs; runways xw_rough differs; runways w5 differs; runways w6 differs; runways w7 differs; runways w8 differs
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+=== HULLOVER ===
+PASS the new rule is the page's own
+PASS dry land in a lake's box, the pilot's seat, level and nose up: the old rule draws the aeroplane again every frame, the new one does not
+PASS and from the chase view, the weight at 0
+PASS wherever the water shows the aeroplane it is drawn: 3157 of 40000 random scenes, 0 lost
+PASS drawn, it is the old rule's picture: the same camera, rectangle and weight (11902 scenes)
+PASS no drawn water: never (0 of 6630); in all 28815 draws under the old rule, 11902 now
+PASS the eye 30 m over a lake looking down, the aeroplane behind and above: in the picture in 1 of 3 pitches, drawn there with the old rule's camera
+PASS the aeroplane and its mirror image wholly behind the eye: the whole frame under the old rule, nothing now
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+=== TUTORFLY ===
+FAIL 0 the run ended well  (T6's job, flown: infeasible - never took off on w3 > HOME (116 s on the ground: HOLD>LINEUP>STOP>HOLD>ROLL>ABORT) - the page ended it as a stop and the career counted it (a step judged on stop.aero alone))
+  FAIL 1 the eight beats, in order  (T0,T1,T2,T3,T4,T5)
+  FAIL 1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | )
+  FAIL 1 the end is the checkpoint: 17 July, 12 000, the one seed  ({})
+  FAIL 1 ...the same state as "New career, no tutorial"
+  FAIL 1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([null,null,null])
+  FAIL 2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  FAIL 2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},null])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  FAIL 3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:never took off on w3 > HOME (116 s on the ground: HOLD>LINEUP>STOP>HOLD>ROLL>ABORT) - the page ended it as a stop and the career counted it (a step judged on stop.aero alone))
+  FAIL 3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   3 T1_move: boarded, started, TAXIED, took off, flew, landed and stopped (1153 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on HOME)
+  ok   3 T4_delivery: boarded, started, TAXIED, took off, flew, landed and stopped (1182 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on w6)
+  FAIL 3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (undefined s flown)  ()
+  FAIL 3 the one job flown with its load: feasible, 3 flights, 1311 s  (HOME > w3              583 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              116 s  stop w3 (already loaded) | aboard 40 kg + 0 pax | 3059.3 m from the stand | abort || w3 > HOME              612 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the s)
+  FAIL 3 the tutorial's time in the air and on the taxiways  (undefined s)
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  FAIL 4 after the tutorial: the board is the pack's, nothing drawn, projects open
+  FAIL 4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without  | has )
+19 checks, 15 failed
+GATE TUTORFLY: FAIL
+(exit code 1)
+=== STAGES ===
+GATE STAGES
+  FAIL 2 [every track at 0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [every track at 0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [every track at 0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [every track at 0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [every track at 0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [field:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [field:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [field:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [field:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [field:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [field:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [field:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [field:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [field:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [field:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [field:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [field:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [minedock:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [minedock:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [minedock:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [minedock:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [minedock:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [minedock:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [minedock:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [minedock:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [minedock:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [minedock:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [minedock:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [minedock:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:3] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [minedock:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [minedock:3] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [minedock:3] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [minedock:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [resort:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [resort:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [resort:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [resort:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [resort:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [resort:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [resort:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [resort:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [resort:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [resort:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [resort:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [resort:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [survey:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [survey:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [survey:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [survey:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [survey:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [survey:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [survey:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [survey:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [survey:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [survey:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [survey:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [survey:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [clients:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [clients:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [clients:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [clients:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [clients:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [clients:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [clients:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [clients:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [clients:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [clients:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [observatory:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [observatory:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [observatory:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [observatory:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [observatory:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [observatory:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [observatory:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [observatory:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [observatory:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [observatory:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [observatory:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [observatory:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [home:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [home:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [home:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [home:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [home:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [home:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [home:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [home:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [home:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [home:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [home:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [home:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:3] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [home:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [home:3] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [home:3] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [home:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:4] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [home:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [home:4] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [home:4] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [home:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:5] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [home:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [home:5] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [home:5] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [home:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [community:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [community:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [community:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [community:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [community:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [community:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [community:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [community:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [community:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [community:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [community:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [community:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:3] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [community:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [community:3] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [community:3] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [community:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:4] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [community:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [community:4] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [community:4] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [community:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:5] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [community:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [community:5] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [community:5] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [community:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:6] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [community:6] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [community:6] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [community:6] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [community:6] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [heritage:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [heritage:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [heritage:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [heritage:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [heritage:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [heritage:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [heritage:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [heritage:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [heritage:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [heritage:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [lumber:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [lumber:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [lumber:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [lumber:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [lumber:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [lumber:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [lumber:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [lumber:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+  FAIL 2 [lumber:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 2 [lumber:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+  FAIL 2 [lumber:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+  FAIL 3 [lumber:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  37 stage values composed and censused (21312 rows) in 189 s
+GATE STAGES: FAIL (185)
+(exit code 1)
+=== TUTORLOCK ===
+ok   0 the checkpoint's fixed values: the one job, the wallet, day 3 08:00 AKDT, the world seed
+  ok   1 the checkpoint applies to a story career
+  ok   1 the story is open, every beat done
+  ok   1 the one job done (Tools from the hill)  ([{"id":"field.02","at":0,"pay":1800}])
+  ok   1 its provider's reputation and arc, no other
+  ok   1 the wallet, the day and the seed fixed  (12000 {"date":"2026-07-17","utc":57600})
+  ok   1 the starter alone in the fleet (the client's Cub went back)
+  ok   1 no pilots, no routes
+  ok   1 the wallet's difference is one ledger line
+  ok   2 two tutorials played differently give the same checkpoint (but what is the player's own)
+  ok   2 a checkpoint of a checkpoint is itself
+  ok   3 Skip at New career = the checkpoint a flown tutorial reaches
+  ok   4 the differences: one step per changed setting, the name skipped  ([{"path":"gear.suspension","from":"bungee","to":"oleo"},{"path":"wings.0.span","from":10.7,"to":11.2}])
+  ok   4 each step checked on the live spec: none done on the start, all on the target
+  ok   4 a file against itself: no step
+  ok   5 the lock's pieces in 79_story.js
+  ok   6 the welcome offers "New career, no tutorial" (the skip flag set)
+  ok   6 a skipped career is born on the checkpoint (storySkip), without the opening
+  ok   6 the menu offers "Skip the tutorial" in the garage while on the rails: two presses, then the checkpoint
+  ok   7 the builds' rows and files are TUTORIAL-CUBS' (5 upgrade rows, 4 float rows)  (5+4)
+  ok   7 T3: every row open on its start file, done on its target  (false,false,false,false,false / true,true,true,true,true)
+  ok   7 T3: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 T7: every row open on its start file, done on its target  (false,false,false,false / true,true,true,true)
+  ok   7 T7: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 the client's Cub arrives as file 1 exactly (only the slot name, which the diff skips)
+  ok   7 the tutor: one waiting step per row (T3 5, T7 4); T3's goal is the build, certified
+  ok   7 at T3 the parts are handed in; the list open on file 1, ticked on file 2
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== BIOME ===
+surface %: GRASS=14.5 FF=20.2 WATER=53.7 ROCK=9.5 SCREE=0.9 SAND=1.1
+species mix: 2463,4718,8380,7359,1766 (10%,19%,34%,30%,7%)
+clustering: 4296 close pairs, 44% same-species
+riparian: 2602/1003 near vs 1054/2012 grass band — ratio 4.95
+surface perf: 2.9 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 0 failed
+GATE BIOME: PASS
+=== HOTHIGH ===
+--- 1. the solver reports its own air ---
+  ok   Tyl Strip exists, 103 m up
+  ok   sigma 0.9216 matches the model at 104 m (0.9216)
+  ok   the hot day is thinner than the datum
+  ok   rho is the datum times sigma
+  ok   easK is sqrt(sigma)
+  ok   density altitude 843 m is above the strip's 103 m
+  ok   the piston makes 91.1% of its rated power
+  ok   a 103 m strip on a standard day is sigma 0.9900 — small, and real
+  ok   and the engine notices
+--- 2. the take-off run, flown ---
+  GEN: 296 m standard -> 352 m hot (DA 845 m, sigma 0.921), ratio 1.190
+  ok   GEN take-off run grows: 1.190 in [1.03, 1.6]
+  ok   GEN unstick EAS is unchanged: 0.994 in [0.94, 1.06]
+  ok   GEN unstick TAS is higher: 1.030 in [1.01, 1.12]
+  ok   GEN TAS 95 > EAS 91 km/h in thin air
+--- 3. electric against piston, in the same thin air ---
+  turbine  ISA 154 m / 4.44 m/s  ->  DA 1614 m: 198 m / 4.10 m/s on 100% power  (x1.286)
+  ok   the turbine custom row reached the solver
+  ok   on the piston's own propeller (1.73 m against 1.73 m)
+  ok   flat-rated: still 100% power at DA 1614 m (sigma 0.854)
+  ok   the turbine loses less field length than the piston (x1.286 against x1.480)
+  ok   at sea level the difference is the kerosene, the installation and the gauge's response: +2.76 kg for 50 L (the fuel +4.00, the install -1.58)
+  ok   and the heavier fuel costs a few metres of sea-level run, no more (152 -> 154 m)
+  ok   above the flat band the turbine lapses with its core: 78% at 5 000 m (sigma 0.601)
+  piston   ISA 152 m / 4.45 m/s  ->  DA 1614 m: 225 m / 3.53 m/s on 83% power  (x1.480), service ceiling 6718 m
+  electric ISA 135 m / 3.99 m/s  ->  DA 1614 m: 172 m / 3.68 m/s on 100% power  (x1.274), service ceiling 6214 m
+  ok   both builds really got the engine they asked for (rotax912_warp / emrax228_3blade)
+  ok   and the solver read the declared aspiration off each
+  ok   the piston is down to 83% power up there
+  ok   the motor is not
+  ok   electric loses less field length (x1.274 against x1.480)
+  ok   and the piston really does lose some
+  ok   piston ISA take-off run is a number
+  ok   piston service ceiling is inside the model
+  ok   piston absolute ceiling is at or above the service ceiling
+  ok   electric ISA take-off run is a number
+  ok   electric service ceiling is inside the model
+  ok   electric absolute ceiling is at or above the service ceiling
+--- 4. a whole circuit, off a hot strip, in sheared wind ---
+t=   0.0 -> ROLL V=2.6 alt=104.5 x=-1895 z=0.9
+t=  18.6 -> LIFTOFF V=25.2 alt=104.6 x=-2156 z=-0.3
+t=  29.8 -> CLIMB V=26.5 alt=128.0 x=-2476 z=1.5
+t=  89.0 -> CROSSWIND V=26.9 alt=287.5 x=-4245 z=-0.5
+t= 124.8 -> DOWNWIND V=26.3 alt=370.7 x=-4755 z=-764.4
+t= 124.8 -> BASE V=26.3 alt=370.7 x=-4756 z=-764.9
+t= 179.3 -> FINAL V=24.0 alt=259.7 x=-4654 z=-194.1
+t= 324.9 -> FLARE V=21.0 alt=109.7 x=-2241 z=0.1
+t= 329.9 -> ROLLOUT V=20.4 alt=104.6 x=-2154 z=-0.1
+t= 342.9 -> STOPPED V=2.9 alt=104.5 x=-2056 z=-0.2
+TOUCHDOWN: sink=1.17 m/s x=-493 z=-0.1 V=74 km/h
+STOP: x=-2056 z=8789.6 rolloutPitchMin=7.9 strain ch=0.7% gr=10%
+WING (hot afternoon, ~100 m gravel strip, wind sheared off a 10 m reference): flap 2.9..3.2 deg | chatter 0.6 deg/s
+air: sigma 0.922 · DA 843 m · power 91%
+wind over the strip: 2.78 m/s at 2 m agl, 3.49 at 10, 4.94 at 120
+GATE HH-GEN: PASS
+flown and computed at 35 C / 1008.00 hPa; 0 checks failed, 0 circuit(s) failed
+GATE HOTHIGH: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.1 s
+GROUNDQUERY PASS     2.6 s
+FMIST     PASS     3.7 s
+ROUTE     FAIL   395.5 s  [3 shards]
+BOOT      PASS     0.1 s
+WILGAGEAR PASS   155.4 s
+DMGCERTCOST PASS   306.3 s
+DMGWIND   PASS   728.5 s
+DMGINTEGRITY PASS   108.3 s
+DMGFABRIC PASS    92.8 s
+CUTFOLD   PASS     0.1 s
+FADES     PASS     0.6 s
+SURF      PASS     0.8 s
+BETA      PASS   311.8 s
+PANELGEAR PASS    33.3 s
+COMMITHYGIENE PASS     3.6 s
+COOL      PASS    76.7 s
+PARTS     PASS     8.8 s
+SCENERYED FAIL    67.8 s
+HULLOVER  PASS     1.2 s
+TUTORFLY  FAIL  1760.6 s
+STAGES    FAIL   189.8 s
+TUTORLOCK PASS     0.6 s
+BIOME     PASS     5.3 s
+HOTHIGH   PASS    75.0 s
+total           4329.3 s
+wall            3082.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T02:50:57Z
