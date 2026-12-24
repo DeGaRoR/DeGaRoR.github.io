@@ -1,0 +1,5 @@
+job: wxwarm-7
+sha: 141217e498ffa004523af0ace0fe858fc43f1529
+ref: claude/wx-warm-7
+load: run beside skihold-2 H stage 2 (run_gates --jobs=2) on a 4-core box; a FRAMECOST red is re-run alone
+out: claude/ci-results-wxwarm-7 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
