@@ -1,4 +1,4 @@
-RUNNING planes-archsweep-1 (48b207c45): 8 archetype lines so far at 00:57Z; sweep.txt so far:
+RUNNING planes-archsweep-1 (48b207c45): 15 archetype lines so far at 01:02Z; sweep.txt so far:
 
 key              | PRE  SM  worst  circ  xLE     pdx     engX    | JOINED SM worst circ  xLE     pdx     engX    | dSM   | joined errs | fly(joined)
 cub              |   17.5    3.1  ok    0.285   0.000  -0.892 |   17.5    3.1  ok    0.285   0.000  -0.892 |    0.0 |   0  | completed 359 s
@@ -9,3 +9,10 @@ camel            |   17.3    7.0  ok        -  -0.400       - |    0.2   -3.8  o
 pittsAlike       |    7.1   -4.5  ok        -  -0.400       - |   18.2   14.3  ok    0.135   0.000  -0.985 |   11.1 |   0  | RED rejected-takeoff STOPPED 5 s rejected-takeoff nose-over: 32 deg nose-down on the wheels at V=0.0 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
 sesqui           |    8.1    6.4  ok        -       -       - |    9.1    4.9  ok    0.490   0.000  -0.899 |    1.0 |   0  | completed 384 s
 jodel            |    2.8    1.8  ok   -0.012   0.000  -0.986 |    3.0    2.0  ok   -0.012   0.000  -0.986 |    0.2 |   0  | completed 365 s
+c172             |   19.4   12.3  ok    0.154   0.000  -1.102 |   19.3   12.2  ok    0.154   0.000  -1.102 |   -0.1 |   0  | completed 347 s
+chinook          |    7.9    2.3  ok    1.294   0.000   2.608 |    8.1    2.5  ok    1.294   0.000   2.608 |    0.2 |   0  | completed 367 s
+caravan          |   13.5   11.9  ok        -  -0.100       - |   -0.3  -69.8  ok    0.323   0.000  -1.958 |  -13.8 |   0  | RED rejected-takeoff STOPPED 8 s rejected-takeoff not accelerating (0.00 m/s^2 at V=0.0) — thrust is going nowhere
+rv               |   17.1   11.8  ok        -       -       - |   19.2    9.4  ok    0.475   0.000  -0.985 |    2.2 |   0  | completed 338 s
+spitfire         | SKIP WIP: the Spitfire is half-matched (tools/REF_MATCH.md section 10) and not flown
+roadster         | SKIP WIP: a car (CAR-1) - it drives on the ground vehicle's physics (tools/car_sheet.js), it does not fly
+savannah         |   11.0    5.8  ok        -       -       - |   12.5    7.6  ok    0.490   0.000  -0.870 |    1.4 |   0  | completed 330 s
