@@ -1,0 +1,59 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=DESIGN,NEWPLANE,NEWPLANE-BUILDS,WIRES,HITBOX,TANKMOUNT,DASH,WINGFLEX,JOINPARITY,COMMITHYGIENE
+start 2026-12-24T10:07:39Z HEAD fd1af7502cf651051f9069f0218d74db209d7205
+[run_gates] 0/10 jobs done · running WINGFLEX 30 s, HITBOX 30 s
+[run_gates] 0/10 jobs done · running WINGFLEX 60 s, HITBOX 60 s
+[run_gates] 0/10 jobs done · running WINGFLEX 90 s, HITBOX 90 s
+[run_gates] 0/10 jobs done · running WINGFLEX 120 s, HITBOX 120 s
+[run_gates] 0/10 jobs done · running WINGFLEX 150 s, HITBOX 150 s
+[run_gates] 0/10 jobs done · running WINGFLEX 180 s, HITBOX 180 s
+[run_gates] 0/10 jobs done · running WINGFLEX 210 s, HITBOX 210 s
+[run_gates] 0/10 jobs done · running WINGFLEX 240 s, HITBOX 240 s
+[run_gates] 0/10 jobs done · running WINGFLEX 270 s, HITBOX 270 s
+[run_gates] 0/10 jobs done · running WINGFLEX 300 s, HITBOX 300 s
+[run_gates] 0/10 jobs done · running WINGFLEX 330 s, HITBOX 330 s
+[run_gates] 0/10 jobs done · running WINGFLEX 360 s, HITBOX 360 s
+[run_gates] 0/10 jobs done · running WINGFLEX 390 s, HITBOX 390 s
+[run_gates] 0/10 jobs done · running WINGFLEX 420 s, HITBOX 420 s
+[run_gates] 2/10 jobs done · running JOINPARITY 28 s, DESIGN 1 s
+[run_gates] 3/10 jobs done · running JOINPARITY 58 s, NEWPLANE 14 s
+[run_gates] 3/10 jobs done · running JOINPARITY 88 s, NEWPLANE 44 s
+[run_gates] 4/10 jobs done · running JOINPARITY 118 s, NEWPLANE-BUILDS 4 s
+[run_gates] 4/10 jobs done · running JOINPARITY 148 s, NEWPLANE-BUILDS 34 s
+[run_gates] 4/10 jobs done · running JOINPARITY 178 s, NEWPLANE-BUILDS 64 s
+[run_gates] 5/10 jobs done · running NEWPLANE-BUILDS 94 s, TANKMOUNT 29 s
+[run_gates] 5/10 jobs done · running NEWPLANE-BUILDS 124 s, TANKMOUNT 59 s
+[run_gates] 6/10 jobs done · running TANKMOUNT 89 s, DASH 7 s
+[run_gates] 6/10 jobs done · running TANKMOUNT 119 s, DASH 37 s
+[run_gates] 6/10 jobs done · running TANKMOUNT 149 s, DASH 67 s
+[run_gates] 6/10 jobs done · running TANKMOUNT 179 s, DASH 97 s
+=== COMMITHYGIENE ===
+note: 503 commit(s) since origin/master (merge-base 30bc6dbc9)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== JOINPARITY ===
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== NEWPLANE ===
+  ok     random 20811#4: composed and built (eab pushPull electric mid floats, empty 384 kg)
+  71 ok, 0 failed, 69.5 s
+GATE NEWPLANE: PASS
+=== NEWPLANE-BUILDS ===
+  ok     random 20811#4: composed and built (eab pushPull electric mid floats, empty 384 kg)
+  11 ok, 0 failed, 147.1 s
+GATE NEWPLANE-BUILDS: PASS
+=== WIRES ===
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+[run_gates] 9/10 jobs done · running TANKMOUNT 209 s
+[run_gates] 9/10 jobs done · running TANKMOUNT 239 s
+[run_gates] 9/10 jobs done · running TANKMOUNT 269 s
