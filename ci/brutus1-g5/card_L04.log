@@ -1,0 +1,390 @@
+===== CARD LINE 4/10 2026-12-24T02:28:33Z: run_gates_long --only=TREE,LOADS,CHARS,DMGCERTCOST,CUTFOLD,TREEPACKJS,SMALLFAR,STAND,LOOKS
+[run_gates] 0/9 jobs done · running DMGCERTCOST 30 s
+[run_gates] 0/9 jobs done · running DMGCERTCOST 60 s
+[run_gates] 0/9 jobs done · running DMGCERTCOST 90 s
+[run_gates] 0/9 jobs done · running DMGCERTCOST 120 s
+[run_gates] 0/9 jobs done · running DMGCERTCOST 150 s
+[run_gates] 0/9 jobs done · running DMGCERTCOST 180 s
+[run_gates] 0/9 jobs done · running DMGCERTCOST 210 s
+[run_gates] 0/9 jobs done · running DMGCERTCOST 240 s
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+=== LOADS ===
+in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
+  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
+GATE LOADS: PASS
+=== CHARS ===
+PASS 0 the table reads (tools/chars_table.py through python)
+PASS 0 src/chars/crowd_pack.json is baked (python tools/char_prep.py)
+PASS 1 the cast in table order: ch22, elizabeth, james, martha, leonard, david, adam, jody, kate, pete
+PASS 1 ch22: reuses the crew's manifest ch22_char.js
+PASS 1 elizabeth: its manifest media/chars/elizabeth.b98259f7.json is on disk
+PASS 1 james: its manifest media/chars/james.be11fc43.json is on disk
+PASS 1 martha: its manifest media/chars/martha.82baf12d.json is on disk
+PASS 1 leonard: its manifest media/chars/leonard.5ae347bb.json is on disk
+PASS 1 david: its manifest media/chars/david.3628450d.json is on disk
+PASS 1 adam: its manifest media/chars/adam.67a9f56a.json is on disk
+PASS 1 jody: its manifest media/chars/jody.626857c5.json is on disk
+PASS 1 kate: its manifest media/chars/kate.ec3f11ad.json is on disk
+PASS 1 pete: its manifest media/chars/pete.5c18bb9e.json is on disk
+PASS 1 the clips: briefcase, happy, idle, lookabout, pacing, phone, sad, swat, texting, walk
+PASS 1 role walk: walk
+PASS 1 role idle: idle
+PASS 1 role queue: lookabout, texting, phone, briefcase, happy, sad, swat
+PASS 1 role sit: sitidle
+PASS 1 role pace: pacing
+PASS 2 ch22: the geometry's as-is bytes hash to its name (ch22.b61d157a.gz.bin)
+PASS 2 ch22: decodeChar reads every mesh inside its slice
+PASS 2 ch22: 65 joints, 34164 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 ch22: its KTX2 budget row (chars_ktx2.js)
+PASS 2 elizabeth: the manifest's bytes hash to its name (elizabeth.b98259f7.json)
+PASS 2 elizabeth: the geometry's as-is bytes hash to its name (elizabeth.0165a6f9.gz.bin)
+PASS 2 elizabeth: decodeChar reads every mesh inside its slice
+PASS 2 elizabeth: 65 joints, 35999 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 elizabeth: 48229 triangles as its manifest says (48229)
+PASS 2 elizabeth: its KTX2 budget row (crowd_pack.json)
+PASS 2 james: the manifest's bytes hash to its name (james.be11fc43.json)
+PASS 2 james: the geometry's as-is bytes hash to its name (james.f257e26f.gz.bin)
+PASS 2 james: decodeChar reads every mesh inside its slice
+PASS 2 james: 65 joints, 30257 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 james: 53878 triangles as its manifest says (53878)
+PASS 2 james: its KTX2 budget row (crowd_pack.json)
+PASS 2 martha: the manifest's bytes hash to its name (martha.82baf12d.json)
+PASS 2 martha: the geometry's as-is bytes hash to its name (martha.dc30bb8a.gz.bin)
+PASS 2 martha: decodeChar reads every mesh inside its slice
+PASS 2 martha: 65 joints, 30469 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 martha: 49678 triangles as its manifest says (49678)
+PASS 2 martha: its KTX2 budget row (crowd_pack.json)
+PASS 2 leonard: the manifest's bytes hash to its name (leonard.5ae347bb.json)
+PASS 2 leonard: the geometry's as-is bytes hash to its name (leonard.3c1bf16b.gz.bin)
+PASS 2 leonard: decodeChar reads every mesh inside its slice
+PASS 2 leonard: 65 joints, 33097 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 leonard: 50266 triangles as its manifest says (50266)
+PASS 2 leonard: its KTX2 budget row (crowd_pack.json)
+PASS 2 david: the manifest's bytes hash to its name (david.3628450d.json)
+PASS 2 david: the geometry's as-is bytes hash to its name (david.3c5c100a.gz.bin)
+PASS 2 david: decodeChar reads every mesh inside its slice
+PASS 2 david: 65 joints, 36725 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 david: 47869 triangles as its manifest says (47869)
+PASS 2 david: its KTX2 budget row (crowd_pack.json)
+PASS 2 adam: the manifest's bytes hash to its name (adam.67a9f56a.json)
+PASS 2 adam: the geometry's as-is bytes hash to its name (adam.ba4e229b.gz.bin)
+PASS 2 adam: decodeChar reads every mesh inside its slice
+PASS 2 adam: 65 joints, 35787 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 adam: 56258 triangles as its manifest says (56258)
+PASS 2 adam: its KTX2 budget row (crowd_pack.json)
+PASS 2 jody: the manifest's bytes hash to its name (jody.626857c5.json)
+PASS 2 jody: the geometry's as-is bytes hash to its name (jody.7ba57380.gz.bin)
+PASS 2 jody: decodeChar reads every mesh inside its slice
+PASS 2 jody: 65 joints, 30397 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 jody: 52126 triangles as its manifest says (52126)
+PASS 2 jody: its KTX2 budget row (crowd_pack.json)
+PASS 2 kate: the manifest's bytes hash to its name (kate.ec3f11ad.json)
+PASS 2 kate: the geometry's as-is bytes hash to its name (kate.24d9bb72.gz.bin)
+PASS 2 kate: decodeChar reads every mesh inside its slice
+PASS 2 kate: 65 joints, 36391 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 kate: 59192 triangles as its manifest says (59192)
+PASS 2 kate: its KTX2 budget row (crowd_pack.json)
+PASS 2 pete: the manifest's bytes hash to its name (pete.5c18bb9e.json)
+PASS 2 pete: the geometry's as-is bytes hash to its name (pete.df301a4c.gz.bin)
+PASS 2 pete: decodeChar reads every mesh inside its slice
+PASS 2 pete: 65 joints, 32933 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 pete: 53738 triangles as its manifest says (53738)
+PASS 2 pete: its KTX2 budget row (crowd_pack.json)
+PASS 3 clip walk: its bytes hash to its name (anim_walk.806e68c2.gz.bin)
+PASS 3 clip walk: 33 frames x 65 joints @ 30 fps (1.07 s), 0 quaternions off unit
+PASS 3 clip walk: drives the body (15 joints)
+PASS 3 clip walk: root travel 1.6656 m/s, 33 bob samples
+PASS 3 clip walk: a walk's travel is a walking pace (1.6656 m/s; 0 = in place, the default speed)
+PASS 3 clip idle: its bytes hash to its name (anim_idle.a2589f51.gz.bin)
+PASS 3 clip idle: 133 frames x 65 joints @ 15 fps (8.80 s), 0 quaternions off unit
+PASS 3 clip idle: drives the body (15 joints)
+PASS 3 clip idle: root travel 0 m/s, 133 bob samples
+PASS 3 clip lookabout: its bytes hash to its name (anim_lookabout.99151fa0.gz.bin)
+PASS 3 clip lookabout: 97 frames x 65 joints @ 15 fps (6.40 s), 0 quaternions off unit
+PASS 3 clip lookabout: drives the body (15 joints)
+PASS 3 clip lookabout: root travel 0 m/s, 97 bob samples
+PASS 3 clip texting: its bytes hash to its name (anim_texting.19af0612.gz.bin)
+PASS 3 clip texting: 355 frames x 65 joints @ 15 fps (23.60 s), 0 quaternions off unit
+PASS 3 clip texting: drives the body (15 joints)
+PASS 3 clip texting: root travel 0 m/s, 355 bob samples
+PASS 3 clip phone: its bytes hash to its name (anim_phone.e831593b.gz.bin)
+PASS 3 clip phone: 448 frames x 65 joints @ 12 fps (37.25 s), 0 quaternions off unit
+PASS 3 clip phone: drives the body (15 joints)
+PASS 3 clip phone: root travel 0 m/s, 448 bob samples
+PASS 3 clip briefcase: its bytes hash to its name (anim_briefcase.879101a9.gz.bin)
+PASS 3 clip briefcase: 210 frames x 65 joints @ 15 fps (13.93 s), 0 quaternions off unit
+PASS 3 clip briefcase: drives the body (15 joints)
+PASS 3 clip briefcase: root travel 0.0001 m/s, 210 bob samples
+PASS 3 clip happy: its bytes hash to its name (anim_happy.1f3ba78d.gz.bin)
+PASS 3 clip happy: 46 frames x 65 joints @ 15 fps (3.00 s), 0 quaternions off unit
+PASS 3 clip happy: drives the body (15 joints)
+PASS 3 clip happy: root travel 0 m/s, 46 bob samples
+PASS 3 clip sad: its bytes hash to its name (anim_sad.d18f007c.gz.bin)
+PASS 3 clip sad: 43 frames x 65 joints @ 15 fps (2.80 s), 0 quaternions off unit
+PASS 3 clip sad: drives the body (15 joints)
+PASS 3 clip sad: root travel 0 m/s, 43 bob samples
+PASS 3 clip swat: its bytes hash to its name (anim_swat.54f6cba1.gz.bin)
+PASS 3 clip swat: 101 frames x 65 joints @ 15 fps (6.67 s), 0 quaternions off unit
+PASS 3 clip swat: drives the body (15 joints)
+PASS 3 clip swat: root travel 0.4502 m/s, 101 bob samples
+PASS 3 clip pacing: its bytes hash to its name (anim_pacing.fc845f9c.gz.bin)
+PASS 3 clip pacing: 142 frames x 65 joints @ 15 fps (9.40 s), 0 quaternions off unit
+PASS 3 clip pacing: drives the body (15 joints)
+PASS 3 clip pacing: root travel 0.0824 m/s, 142 bob samples
+PASS 3 clip pacing: a pace's drift 142 samples, reach 1.28 m (<= 1.5), the loop closes to 0.00 m (<= 0.3)
+PASS 4 straight 30 m: all 4 board (31.1 s)
+PASS 4 straight 30 m: in seat order (1,2,3,4)
+PASS 4 straight 30 m: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 straight 30 m: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 straight 30 m: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 straight 30 m: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 bent: out of a door, round a wing: all 4 board (32.9 s)
+PASS 4 bent: out of a door, round a wing: in seat order (1,2,3,4)
+PASS 4 bent: out of a door, round a wing: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 bent: out of a door, round a wing: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 bent: out of a door, round a wing: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 bent: out of a door, round a wing: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 route from aft (the hangar behind): 5 points, ends at the door with the queue's line square to it, closest to the fuselage 4.67 m, faces the door
+PASS 4 route from forward (the propeller side): 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from abeam, far out: 4 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 route from aft, the far side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 3.53 m, faces the door
+PASS 4 route from abeam, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the door side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 a path shorter than the queue: everyone boards, none closer than the spacing (closest 0.900 m)
+PASS 4 the line (four standing): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (four standing): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 31.9 s), closest 0.900 m, 0 passings
+PASS 4 the line (a pacer at the back): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (a pacer at the back): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 33.4 s), closest 0.900 m, 0 passings
+PASS 4 the line is seeded: the same job draws the same line, another job another
+PASS 5 w 0: the seated figure hidden, its own material kept
+PASS 5 w 0.4: the twin draws it, uFade 0.4, the cutout kept
+PASS 5 the twin: its own program key, the original's uniforms by reference (not a JSON copy)
+PASS 5 the twin's hook runs the original's first, then the dissolve
+PASS 5 w 1: the seated figure is its OWN material again (the crew layer's occupant untouched)
+PASS 5 a walker's twin: outdoors (uInside 0), the seated material still indoors
+PASS 6 ch22: 4.59 MiB on the wire (<= 6.1)
+PASS 6 ch22: 54961 triangles (<= 60000)
+PASS 6 elizabeth: 3.24 MiB on the wire (<= 6.1)
+PASS 6 elizabeth: 48229 triangles (<= 60000)
+PASS 6 james: 4.44 MiB on the wire (<= 6.1)
+PASS 6 james: 53878 triangles (<= 60000)
+PASS 6 martha: 3.84 MiB on the wire (<= 6.1)
+PASS 6 martha: 49678 triangles (<= 60000)
+PASS 6 leonard: 3.52 MiB on the wire (<= 6.1)
+PASS 6 leonard: 50266 triangles (<= 60000)
+PASS 6 david: 2.68 MiB on the wire (<= 6.1)
+PASS 6 david: 47869 triangles (<= 60000)
+PASS 6 adam: 6.01 MiB on the wire (<= 6.1)
+PASS 6 adam: 56258 triangles (<= 60000)
+PASS 6 jody: 4.19 MiB on the wire (<= 6.1)
+PASS 6 jody: 52126 triangles (<= 60000)
+PASS 6 kate: 4.38 MiB on the wire (<= 6.1)
+PASS 6 kate: 59192 triangles (<= 60000)
+PASS 6 pete: 4.47 MiB on the wire (<= 6.1)
+PASS 6 pete: 53738 triangles (<= 60000)
+PASS 6 the cast: 41.36 MiB on the wire (<= 42)
+PASS 6 clip walk: 27 KiB (<= 400)
+PASS 6 clip idle: 108 KiB (<= 400)
+PASS 6 clip lookabout: 90 KiB (<= 400)
+PASS 6 clip texting: 327 KiB (<= 400)
+PASS 6 clip phone: 334 KiB (<= 400)
+PASS 6 clip briefcase: 152 KiB (<= 400)
+PASS 6 clip happy: 42 KiB (<= 400)
+PASS 6 clip sad: 24 KiB (<= 400)
+PASS 6 clip swat: 86 KiB (<= 400)
+PASS 6 clip pacing: 95 KiB (<= 400)
+PASS 7 crowd.js is a MANIFEST.lazy file (build.js)
+PASS 7 index.html inlines no crowd code and names no cast manifest
+PASS 7 no cast member has a boot manifest (src/chars/<key>_char.js)
+PASS 8 _cage_char.js declares BODY_K
+PASS 8 ch42 stands 1.78 m (1.6-1.9)
+PASS 8 ch02 stands 1.74 m (1.6-1.9)
+PASS 8 remy stands 1.75 m (1.6-1.9)
+PASS 8 ch22 stands 1.73 m (1.6-1.9)
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  ok   1. 8.4 s in node (ceiling 18 s; the uncut 9.6 s; the target ~5 s: 3.5 s over) - static 1.1, settle 1.1, drop 0.3, dropLevel 0.2, dropOne 0.2, drop473 0.2, taxiRough 3.8, ground 0.2, flown 0.4, flownElev 0.4, flownRud 0.2, flownElevF 0.3
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.0043 % (S3BL-S4TL), compression 0.0270 % (HTL-HF)
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  ok   1. 15.2 s in node (ceiling 32 s; the uncut 19.8 s; the target ~5 s: 10.2 s over) - static 1.4, settle 2.0, drop 0.7, dropLevel 0.5, dropOne 0.5, drop473 0.4, taxiRough 7.2, ground 0.2, flown 0.6, flownElev 0.7, flownRud 0.4, flownElevF 0.7
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.1772 % (VF-VF), compression 0.0591 % (VR-VR)
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  ok   1. 16.4 s in node (ceiling 30 s; the uncut 22.5 s; the target ~5 s: 11.4 s over) - static 1.1, settle 2.0, drop 0.7, dropNoseUp 0.5, dropOne 0.5, drop473 0.5, taxiRough 8.2, ground 0.3, flown 0.6, flownElev 0.8, flownRud 0.4, flownElevF 0.8
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.0227 % (HTL-TPB), compression 0.2544 % (VR-VF)
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  ok   1. 27.8 s in node (ceiling 42 s; the uncut 45.9 s; the target ~5 s: 22.8 s over) - static 1.2, settle 4.5, drop 2.1, bow 1.3, dropStep 1.6, dropOne 1.6, dropDriftR 1.7, dropDriftL 1.7, drop473 1.7, wWeave 4.8, ground 0.4, flown 1.2, flownElev 1.5, flownRud 0.9, flownElevF 1.5
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.0057 % (S6TL-TPB), compression 0.0077 % (S4BL-S5BL)
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 17.0 s in node (ceiling 48 s; the uncut 26.4 s; the target ~5 s: 12.0 s over) - static 2.2, settle 2.9, drop 1.3, bow 0.7, dropStep 1.0, dropOne 0.9, dropDriftR 1.0, dropDriftL 0.9, drop473 0.9, wWeave 2.8, ground 0.2, flown 0.6, flownElev 0.6, flownRud 0.3, flownElevF 0.6
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): tension 0.2168 % (FIN-VR), compression 0.2227 % (VF-VR)
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  ok   1. 46.0 s in node (ceiling 70 s; the uncut 73.2 s; the target ~5 s: 41.0 s over) - static 7.2, settle 5.8, drop 2.8, bow 1.7, dropStep 2.5, dropOne 2.5, dropDriftR 2.6, dropDriftL 2.7, drop473 2.4, wWeave 7.0, ground 2.3, flown 1.8, flownElev 1.9, flownRud 1.0, flownElevF 1.9
+  ok   2. the envelope against the uncut (computed): tension 0.1023 % (VF-VR), compression 0.0017 % (S6BL-S6TR)
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 3.0 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 8.9 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 1.4e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 4.1 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: PASS
+=== CUTFOLD ===
+GATE CUTFOLD
+  ok   the cut block found in app.js
+  ok   the switch is ON by default, ?cutfold=0 off, through LABQ (read once, node-safe)
+  ok   buildModel folds its group after the scuff's copies and the bake's (before the kept meshes park), and again after the crew, before the model is handed out
+  ok   the prelink's wing structure folded before its first link
+  ok   OFF the old copy's hook and recipe untouched
+  ok   OFF ?cutfold=0 reads off
+  ok   OFF brkCutFold folds nothing, the hook untouched
+  ok   OFF the copy's key is the source's + |cut4102  ( <lights_physical_fragment>'); }|cut4102)
+  ok   OFF the copy's text is the base's with the old cut, byte for byte; no fold anywhere
+  ok   OFF CONTROL: base + cut copy link two programs  (2 links)
+  ok   ON the switch is on by default
+  ok   ON the skin and a hookless material folded (2), their keys end |cutfold4102  (2 / nclude <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON the fold sits LAST in the own chain, where the copy put the cut
+  ok   ON a second fold is no fold
+  ok   ON the copy's hook IS the base's (own hook and ATMO's served wrapper: the same objects)
+  ok   ON the copy's cache key equals the base's  (SkinK;\n#include <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON one copy per material; the copy alone says cutOn4102; the skin's uniforms by reference
+  ok   ON base and copy write byte-identical vertex and fragment text
+  ok   ON uCutOn 0 on the base, 1 on the copy; the skin's own uniforms on both
+  ok   ON base + cut copy link ONE program (the copy finds the base's)  (1 links)
+  ok   GUARD the jag and the discard behind cutOn4102 (uCutOn and vCut.y), first thing in main
+  ok   GUARD outside its two guarded blocks main runs no jag, no noise, no discard, no torn edge  (2 blocks)
+  ok   ON a scuffed material: the copy's key equals the base's asleep and awake, and flips with it
+  ok   ON the scuff's awake twin folded: its key is the awake base's (the lab's background pass)
+  ok   ON a ShaderMaterial and a material with its own key keep the old copy (|cut4102)
+GATE CUTFOLD: PASS
+=== TREEPACKJS ===
+GATE TREEPACKJS - the page's tree pack is the json's
+  ok   src/viewer/trees_pack.js is what tools/tree_pack_js.py writes from src/core/trees_pack.json (fix: python tools/tree_pack_js.py)  (trees_pack.js matches trees_pack.json)
+GATE TREEPACKJS: PASS
+=== SMALLFAR ===
+GATE SMALLFAR
+  ok   the block stands in render_premises.js
+  ok   1. the rail is drawn near, to 1512 m, and gone past it (its whole run would still be 112 px)
+  ok   1. each run of a rail as guardrail.js builds it carries its beam (0.312, 0.312 m)
+  ok   2. a 1 m box is drawn to 734 m; a 10 cm one to 600 m, never less
+  ok   3. an eye trembling at the limit changes nothing (0 changes in 60); the box is back at 612 m
+  ok   5. the layer is emptied and comes back as it was (5 -> 0 -> 5), visible untouched
+  ok   4. a view eight times narrower has the four groups back in one tick; the animals are never asked
+  ok   5. an instanced mesh (its things stand anywhere) is left alone
+  ok   6. the dial off, ?smallfar=0 and the editor draw everything
+  ok   7. the surroundings' tick calls it, every 7th frame
+GATE SMALLFAR: PASS
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+[run_gates] 8/9 jobs done · running LOOKS 3 s
+=== LOOKS ===
+GATE LOOKS
+  ok   1 the border laws found in render_premises.js (PATCH_TUCK .. buildPatch)
+  ok   1 the patch's vertices tuck by patchDepth and PATCH_TUCK
+  ok   1 the rings' groundSink is the premises' ringSink
+  ok   1 a point ON the patch's edge is 0 deep, low side and high side  (0 / 0)
+  ok   1 depth is the distance to the nearest unbuilt chunk (a chunk with no unbuilt neighbour: the extent's)  (10, 54)
+  ok   1 outside the patch: 0
+  ok   1 the ring sinks 0 at the edge and within ring0, the full sink past ring1  (ring0 4 ring1 28 sink 4)
+  ok   1 the ring's sink never decreases inward
+  ok   1 the drawn ground dips at most 0.55 m across a border (the old laws: 3.85 m)  (0.51 m)
+  ok   1 the walk sees the old trench (a check of the check)  (3.85 m)
+  ok   2 the lake field and the sea rule found in render_world.js (lakeR, lakeTexels .. isSea)
+  ok   2 the ground (and the water, the same texture) read the drawn lakes' field
+  ok   2 a lake the premises filled draws no quad
+  ok   2 Jolene composed with its premises (island_node)
+  (page: lakes: 72 field texels the composed ground fills, not drawn as water)
+  ok   2 the field is made in the scene's build time  (409 ms)
+  ok   2 the pond beside 02/20 (241, 599) is a lake of the island  (level 28.65)
+  ok   2 02/20's pond: no more water on 02/20 than the user accepted (rev 28: 9 texels on the strip, 28 left of the pond - the user's ruling, 14 Oct)  (texels left 25, on 02/20 (+2 m) 0)
+  ok   2 no lake is left to the sea without the sea under it  (0 left to the sea)
+  ok   2 the lens on the way to East Point (10000, -9050) is a lake with its quad  (level 2.67)
+  ok   2 a natural lake keeps its field  (480 of 480)
+  ok   2 the physics' field is untouched (the renderer's is a copy)  (72 texels erased in the copy)
+  ok   3 the near patch and the far plane cut each other by ONE test on the still plane
+  ok   3 the patch's waves fade to the coast (the vertex reads the coast field)
+  ok   3 the far plane's grid found in render_world.js
+  ok   3 the far plane's cells within 35 km of its middle are 1 km at most  (1000 m)
+  ok   3 it reaches 200 km every way on under 20 k vertices  (7921 vertices)
+  ok   3 every triangle faces up
+  ok   3 a river segment within 20 m of the coast is not drawn
+  ok   3 a river segment running into a drawn lake is not drawn (no ribbon hangs over a lake)
+  ok   4 the pavement library found in pavement.js
+  ok   4 the splat ground's arrays come from the cooked layers (GROUND_LIB.pack) - no canvas in splat_ground.js
+  ok   4 no canvas in the pavement library either
+  ok   4 a library with a failed layer file calls back (it never did: every later pavement kept stale arrays)
+  ok   4 the failed layer is the set's mean colour (sRGB) over a flat normal; the landed one its cooked planes  (124,89,63,7,9)
+  ok   4 the failure is said on the console
+  ok   5 the cover ring refuses the drawn water (wetBy: the drawn lakes' field and waterDrawY; the first ring at 0.3 m, the grass field at lakeMargin by a lake)
+GATE LOOKS: PASS
+
+──────── summary ────────
+TREE      PASS     5.7 s
+LOADS     PASS     1.3 s
+CHARS     PASS     2.5 s
+DMGCERTCOST PASS   262.7 s
+CUTFOLD   PASS     0.2 s
+TREEPACKJS PASS     0.1 s
+SMALLFAR  PASS     0.1 s
+STAND     PASS     0.1 s
+LOOKS     PASS     7.9 s
+total            280.6 s
+wall             275.0 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T02:33:08Z (124 = cut at 6300 s)

@@ -1,4 +1,4 @@
-RUNNING brutus1-g5: card PASS 22 / FAIL 5 / NO VERDICT 0 so far (27 of 87 gates in; DERIVED by shard and the master side after)
+RUNNING brutus1-g5: card PASS 31 / FAIL 5 / NO VERDICT 0 so far (36 of 87 gates in; DERIVED by shard and the master side after)
 card claude/a0-brutus-1 df5e50ba9 built here (never committed), run_gates_long from the job file, 10 lines of 9 (lines.txt) --jobs=2; master 9bc7a13a5 (built) for the card reds after
 
 L01 DMGHULL                PASS
@@ -28,3 +28,12 @@ L03 CLIMATE                PASS
 L03 CLOUD                  PASS
 L03 STRESS                 PASS
 L03 HUB                    PASS
+L04 TREE                   PASS
+L04 LOADS                  PASS
+L04 CHARS                  PASS
+L04 DMGCERTCOST            PASS
+L04 CUTFOLD                PASS
+L04 TREEPACKJS             PASS
+L04 SMALLFAR               PASS
+L04 STAND                  PASS
+L04 LOOKS                  PASS

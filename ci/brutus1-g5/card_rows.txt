@@ -25,3 +25,12 @@ L03 CLIMATE                PASS
 L03 CLOUD                  PASS
 L03 STRESS                 PASS
 L03 HUB                    PASS
+L04 TREE                   PASS
+L04 LOADS                  PASS
+L04 CHARS                  PASS
+L04 DMGCERTCOST            PASS
+L04 CUTFOLD                PASS
+L04 TREEPACKJS             PASS
+L04 SMALLFAR               PASS
+L04 STAND                  PASS
+L04 LOOKS                  PASS
