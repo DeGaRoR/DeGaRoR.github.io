@@ -1854,7 +1854,10 @@ function makeSim(def, world) {
   // nothing - skiGround is not called there, and its last contact stayed: out.skiLoad held the ground's load all the flight,
   // and c.on kept the drawn ski lying along the slope instead of on its check cable. Readouts and the drawing only
   function skiAir(c) { c.fnS = c.fnT = 0; c.load = 0; c.on = 0; c.z = 0; }
-  function skiGround(c, i, i3, gy, dt) {
+  // SKI-SLOPE (24 Dec): the sole's contact on a slope - see skiGround's push below (skiNrm: SNV holds this node's normal)
+  let skiNrm = false;
+  function skiGround(c, i, i3, gy, dt, cam) {
+    skiNrm = false;
     const sc = world && world.surface ? world.surface(p[i3], p[i3+2]) : -1;
     const SO = sc >= SOFT_MIN ? GROUND_SOFT[sc] : undefined, SX = SO !== undefined && SO.skis ? SO : undefined;   // (SX: the row's ski fields)
     skiSoft = SO !== undefined;
@@ -1896,7 +1899,15 @@ function makeSim(def, world) {
     c.z = zMax;
     const Fs = FS + FT;
     if (!(Fs > 0)) { c.fnS = c.fnT = 0; c.load = 0; c.on = 0; return 0; }
-    let Fn = Fs - CGn[i] * v[i3+1];
+    // SKI-SLOPE (24 Dec, Pilot's Ardent puzzle: 0.96 m/s^2 flown up a 7 % grade where sole + air + the grade give ~1.6): THE
+    // SOLE PUSHES ALONG THE GROUND'S NORMAL, as the wheels have since TOW-LAUNCH (12 Nov). It pushed straight up with its
+    // friction in the horizontal plane, so its vertical spring paid for every climb and a slope never pulled a ski plane
+    // downhill (nor held one parked: it had no tilt to hold). The normal is the wheel pass's own read (gndNormal: the
+    // forward difference, cached a frame); exactly flat ground keeps the old lines, bit for bit
+    let snx = 0, sny = 1, snz = 0;
+    if (world && world.terrainH) { gndNormal(i, i3, cam, world.terrainH); snx = SNV[0]; sny = SNV[1]; snz = SNV[2]; skiNrm = true; }
+    const flat = sny === 1;
+    let Fn = Fs - CGn[i] * (flat ? v[i3+1] : v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // (the damper on the normal velocity)
     if (Fn < 0) Fn = 0;
     // (an element that does not touch carries exactly nothing: Fn - Fn FS / FS can be an ulp over zero, and a straight
     // ski's tyre share must be none - else the wheel pass brakes it)
@@ -1904,11 +1915,24 @@ function makeSim(def, world) {
     c.fnS = fS; c.fnT = fT; c.load = Fn; c.on = 1;
     if (!(fS > 0) && !(Rp > 0)) return fT;
     if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * fS;
+    if (flat) {
     f[i3+1] += fS;
     cIy += fS * dt;
+    } else {
+      f[i3] += fS * snx; f[i3+1] += fS * sny; f[i3+2] += fS * snz;
+      cIx += fS * snx * dt; cIy += fS * sny * dt; cIz += fS * snz * dt;
+    }
+    // SKI-SLOPE: the heading laid into the tangent plane, the lateral t x n (the wheel pass's TOW-LAUNCH basis)
+    let tx = hx, ty = 0, tz = hz, ux = lx, uy = 0, uz = lz, vr = vr_, vq = vl;
+    if (!flat) {
+      const hn = hx * snx + hz * snz; tx = hx - hn * snx; ty = -hn * sny; tz = hz - hn * snz;
+      const tL = Math.sqrt(tx * tx + ty * ty + tz * tz) || 1e-9; tx /= tL; ty /= tL; tz /= tL;
+      ux = ty * snz - tz * sny; uy = tz * snx - tx * snz; uz = tx * sny - ty * snx;
+      vr = v[i3] * tx + v[i3+1] * ty + v[i3+2] * tz; vq = v[i3] * ux + v[i3+1] * uy + v[i3+2] * uz;
+    }
     // along: the sole sliding (GROUND_SKI_MU: its breakout under 0.3 m/s; no brake reaches it) and the plough of every
     // sunk element
-    const avr = Math.abs(vr_), MU = (sc >= 0 && GROUND_SKI_MU[sc]) || (sc === 4 ? SKI_WATER_MU : GROUND_SKI_MU[0]);
+    const avr = Math.abs(vr), MU = (sc >= 0 && GROUND_SKI_MU[sc]) || (sc === 4 ? SKI_WATER_MU : GROUND_SKI_MU[0]);
     let mS = MU[0];
     if (SKI.alu && SX !== undefined && mS < SKI_ALU_MU[0]) mS = SKI_ALU_MU[0];
     if (avr < 0.3) { const m0 = SKI.alu && SX !== undefined ? SKI_ALU_MU[1] : MU[1]; if (m0 > mS) mS = m0; }
@@ -1918,10 +1942,23 @@ function makeSim(def, world) {
     const lS = SX !== undefined ? SX.lat : (SKI_LAT[sc] != null ? SKI_LAT[sc] : SKI_LAT[0]);
     // (its side force builds with the slip angle - the runners and edges as a keel, SKI_RULES.cn per radian - up to the
     // Coulomb limit: the tyre's own law, G1844, with a ski's slope; a bang-bang edge gave no yaw damping on a take-off)
-    let kL = lS * fS / Math.max(Math.abs(vl), 0.15, avr * lS / SKI_RULES.cn) + 0.5 * Rp / Math.max(avr, 0.3);
+    let kL = lS * fS / Math.max(Math.abs(vq), 0.15, avr * lS / SKI_RULES.cn) + 0.5 * Rp / Math.max(avr, 0.3);
     if (kL > m[i] / dt) kL = m[i] / dt;
-    f[i3]   -= kR*vr_*hx + kL*vl*lx;
-    f[i3+2] -= kR*vr_*hz + kL*vl*lz;
+    if (flat) {
+    f[i3]   -= kR*vr*hx + kL*vq*lx;
+    f[i3+2] -= kR*vr*hz + kL*vq*lz;
+    } else {
+      // SKI-SLOPE: THE HOLD (the wheels' TOW-LAUNCH hold, at a ski's breakout): under 0.3 m/s the sole holds the tilt's
+      // pull - the tangential force the node carries - up to its Coulomb limit (the breakout mu, the edges' across); the
+      // creep damper alone would walk a parked ski plane downhill. Parked on a grade under the breakout it stays; over it, it slides
+      let Fr = -kR * vr, Fl = -kL * vq;
+      if (avr < 0.3) {
+        const lr = mS * fS, ll = lS * fS;
+        const ft = f[i3] * tx + f[i3+1] * ty + f[i3+2] * tz, fq = f[i3] * ux + f[i3+1] * uy + f[i3+2] * uz;
+        Fr = Math.max(-lr, Math.min(lr, Fr - ft)); Fl = Math.max(-ll, Math.min(ll, Fl - fq));
+      }
+      f[i3] += Fr * tx + Fl * ux; f[i3+1] += Fr * ty + Fl * uy; f[i3+2] += Fr * tz + Fl * uz;
+    }
     return fT;
   }
 
@@ -2287,6 +2324,30 @@ function makeSim(def, world) {
   const GROUND_SLOPE_D = 0.25, GROUND_SLOPE_RE2 = (GROUND_SLOPE_D / 2) * (GROUND_SLOPE_D / 2);
   const snCx = new Float64Array(n), snCz = new Float64Array(n), snCn = new Float64Array(n * 3), snCf = new Int32Array(n).fill(-1);
   let snFrame = 0;
+  // SKI-SLOPE (24 Dec): the contact's terrain normal, read once here for the wheel pass and the ski sole alike (the wheel
+  // pass's TOW-LAUNCH / SLOPE-FIX / rough-cam read moved verbatim, its cache as it was) -> SNV = (snx, sny, snz); (0, 1, 0) flat
+  const SNV = new Float64Array(3);
+  function gndNormal(i, i3, cam, gH) {
+    let snx = 0, sny = 1, snz = 0;
+        const cdx = p[i3] - snCx[i], cdz = p[i3+2] - snCz[i];
+        if (snCf[i] !== snFrame || cdx * cdx + cdz * cdz > GROUND_SLOPE_RE2) {   // the frame's first contact, or the node ran on
+          let sgx, sgz;
+          if (cam) {
+            const g0 = gH(p[i3], p[i3+2]);
+            sgx = (gH(p[i3] + GROUND_SLOPE_D, p[i3+2]) - g0) / GROUND_SLOPE_D; sgz = (gH(p[i3], p[i3+2] + GROUND_SLOPE_D) - g0) / GROUND_SLOPE_D;
+          } else {
+            let fx = -xAft[0], fz = -xAft[2]; const fl = Math.hypot(fx, fz);   // SLOPE-FIX: the aeroplane's horizontal forward (a vertical nose: world x)
+            if (fl > 1e-6) { fx /= fl; fz /= fl; } else { fx = 1; fz = 0; }
+            const px = p[i3], pz = p[i3+2], D2 = 2 * GROUND_SLOPE_D;
+            const gF = (gH(px + fx * GROUND_SLOPE_D, pz + fz * GROUND_SLOPE_D) - gH(px - fx * GROUND_SLOPE_D, pz - fz * GROUND_SLOPE_D)) / D2;
+            const gR = (gH(px - fz * GROUND_SLOPE_D, pz + fx * GROUND_SLOPE_D) - gH(px + fz * GROUND_SLOPE_D, pz - fx * GROUND_SLOPE_D)) / D2;   // right = (-fz, fx)
+            sgx = gF * fx - gR * fz; sgz = gF * fz + gR * fx;
+          }
+          if (sgx !== 0 || sgz !== 0) { sny = 1 / Math.sqrt(sgx * sgx + sgz * sgz + 1); snx = -sgx * sny; snz = -sgz * sny; }
+          snCf[i] = snFrame; snCx[i] = p[i3]; snCz[i] = p[i3+2]; snCn[i3] = snx; snCn[i3+1] = sny; snCn[i3+2] = snz;
+        } else { snx = snCn[i3]; sny = snCn[i3+1]; snz = snCn[i3+2]; }
+    SNV[0] = snx; SNV[1] = sny; SNV[2] = snz;
+  }
   let coneOn = !(typeof process !== 'undefined' && process.env && process.env.FLYDIY_EXACT_GROUND === '1');
   let coneLive = false, coneS2 = 0;
   const gcx = new Float64Array(n), gcz = new Float64Array(n), gcy = new Float64Array(n);
@@ -4971,7 +5032,7 @@ function makeSim(def, world) {
       }
       // SKIS: a ski node's elements meet the ground by their own law; what comes back is the tyre's share for the wheel pass
       let FnT = null;
-      if (SKI !== null && SKI.of[i] >= 0) { FnT = skiGround(SKI.C[SKI.of[i]], i, i3, gy, dt); if (!(FnT > 0)) continue; }
+      if (SKI !== null && SKI.of[i] >= 0) { FnT = skiGround(SKI.C[SKI.of[i]], i, i3, gy, dt, cam); if (!(FnT > 0)) continue; }
       else skiSoft = false;
       const pen = FnT !== null ? 1 : gy + (GR !== null && GW[i] ? rC[i] - GR.lift * GH[i] : rC[i]) - p[i3+1];   // RETRACT-1: the plane rises with the wheel
       if (pen > -0.03) gTouch = true;                // AEROSTEP-GROUND: on the ground this frame (wheelsOnGround's 3 cm)
@@ -4979,33 +5040,11 @@ function makeSim(def, world) {
       if (NOSE_G[i]) noseGnd |= NOSE_G[i];           // G1470: the nose on the ground - the prop has struck it (LAZAIR-TWIN: whose)
       // TOW-LAUNCH: the terrain's normal (n = (-gx, 1, -gz)/|.|); exactly flat -> the old lines, bit for bit
       let snx = 0, sny = 1, snz = 0;
-      if (gH && FnT === null) {   // (a ski node: its own law, master's - SKIS)
-        const cdx = p[i3] - snCx[i], cdz = p[i3+2] - snCz[i];
-        if (snCf[i] !== snFrame || cdx * cdx + cdz * cdz > GROUND_SLOPE_RE2) {   // the frame's first contact, or the node ran on
-          let sgx, sgz;
-          if (cam) {
-            // (MASTER-GREEN 23 Nov, GATE ROUGHWHEEL; GREEN-5 28 Nov) ON THE ROUGH GROUND'S TANDEM CAM gy is the cams' mean over
-            // the footprint, not the ground under the node, so the difference reads terrainH there; the stone's push on a
-            // slope (the tangent branch below) is measured against this read. SLOPE-FIX's centred read on the cam made the
-            // two count the stone twice - the 0.15 m wheel STOPPED at the 20 cm stone it must cross (ROUGHWHEEL B); with
-            // this read ROUGHWHEEL, SLOPE (row 1 -1.3 %) and MICRO pass. Off the cam: SLOPE-FIX's read, unchanged
-            const g0 = gH(p[i3], p[i3+2]);
-            sgx = (gH(p[i3] + GROUND_SLOPE_D, p[i3+2]) - g0) / GROUND_SLOPE_D; sgz = (gH(p[i3], p[i3+2] + GROUND_SLOPE_D) - g0) / GROUND_SLOPE_D;
-          } else {
-            let fx = -xAft[0], fz = -xAft[2]; const fl = Math.hypot(fx, fz);   // SLOPE-FIX: the aeroplane's horizontal forward (a vertical nose: world x)
-            if (fl > 1e-6) { fx /= fl; fz /= fl; } else { fx = 1; fz = 0; }
-            const px = p[i3], pz = p[i3+2], D2 = 2 * GROUND_SLOPE_D;
-            const gF = (gH(px + fx * GROUND_SLOPE_D, pz + fz * GROUND_SLOPE_D) - gH(px - fx * GROUND_SLOPE_D, pz - fz * GROUND_SLOPE_D)) / D2;
-            const gR = (gH(px - fz * GROUND_SLOPE_D, pz + fx * GROUND_SLOPE_D) - gH(px + fz * GROUND_SLOPE_D, pz - fx * GROUND_SLOPE_D)) / D2;   // right = (-fz, fx)
-            sgx = gF * fx - gR * fz; sgz = gF * fz + gR * fx;
-          }
-          if (sgx !== 0 || sgz !== 0) { sny = 1 / Math.sqrt(sgx * sgx + sgz * sgz + 1); snx = -sgx * sny; snz = -sgz * sny; }
-          snCf[i] = snFrame; snCx[i] = p[i3]; snCz[i] = p[i3+2]; snCn[i3] = snx; snCn[i3+1] = sny; snCn[i3+2] = snz;
-        } else { snx = snCn[i3]; sny = snCn[i3+1]; snz = snCn[i3+2]; }
-      }
+      if (gH && FnT === null) { gndNormal(i, i3, cam, gH); snx = SNV[0]; sny = SNV[1]; snz = SNV[2]; }
+      else if (FnT !== null && skiNrm) { snx = SNV[0]; sny = SNV[1]; snz = SNV[2]; }   // SKI-SLOPE: a wheel-ski's tyre share on its sole's normal
       const flat = sny === 1;
       let Fn = FnT !== null ? FnT : KGn[i] * pen - CGn[i] * v[i3+1];
-      if (!flat) Fn = KGn[i] * pen - CGn[i] * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity
+      if (!flat && FnT === null) Fn = KGn[i] * pen - CGn[i] * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity (a ski's tyre share comes damped)
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
 
       if (Fn < 0) Fn = 0;
