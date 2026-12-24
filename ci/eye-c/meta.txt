@@ -3,3 +3,7 @@ ref 8e39889f6b46f7334f1e5fe540421526154ad162 (claude/garage-cockpit-eye; built h
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T09:36:53Z
 NOTE: Raw tool runs, not gate verdicts; PERF rows are wall-clock on a shared cloud container and are ignored.
+S1-fetch: 2026-12-24T09:36:57Z -> 2026-12-24T09:37:11Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 8e39889f6b46f7334f1e5fe540421526154ad162 && (git worktree remove --force /workspace/wt-eye-c 2>/dev/null; git worktree add -q --detach /workspace/wt-eye-c 8e39889f6b46f7334f1e5fe540421526154ad162)
+S2-head: 2026-12-24T09:37:11Z -> 2026-12-24T09:37:11Z exit 0: test "$(git rev-parse HEAD)" = "8e39889f6b46f7334f1e5fe540421526154ad162" && echo "HEAD 8e39889f6b46f7334f1e5fe540421526154ad162, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 8e39889f6b46f7334f1e5fe540421526154ad162, checked
+S3-build: 2026-12-24T09:37:11Z -> 2026-12-24T09:37:14Z exit 0: node flyDiy/tools/build.js
