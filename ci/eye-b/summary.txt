@@ -1,6 +1,6 @@
-RUNNING eye-b
+RUNNING eye-b: batch 1 of 3 since 2026-12-24T08:48:39Z
 G1 (not run yet)
 G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(SIDE |EXIT |BASE ))
-files: ./ (3 files, from /workspace/worker6/eye-b-files)
+files: ./ (6 files, from /workspace/worker6/eye-b-files)
