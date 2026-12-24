@@ -1,0 +1,184 @@
+DONE brutus1-tail: card PASS 9 / red 6 (CLIP, PARTS, DMGSCAR, ROLLANIM, ARCHETYPES, FRAMECOST); master run on the card reds only
+
+brutus1-tail (A0 Assist: perf-tailmerge-1 on the brutus-1 batch, card vs master by row): job file claude/a0-hp3-jobs 006556eae:brutus1-tail.txt, run as written from flyDiy/. CARD 7facf5224 built here (never committed); MASTER 9bc7a13a5 as committed (--no-build), only the card reds. Logs whole: card.log (FRAMECOST appended, --jobs=1), master.log, card_ARCHETYPES_alone.log / master_ARCHETYPES_alone.log if ARCHETYPES needed the 3 h copy, build.log, run.log.
+HEADCHECK git rev-parse HEAD = 7facf5224aa320f205dcedd0ef153294cf488045 = the job's ref 7facf5224aa320f205dcedd0ef153294cf488045
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T03:33:43Z)
+=== CMD 2026-12-24T03:33:43Z: W=$PWD; O=$W/ci/brutus1-tail; mkdir -p $O; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): CARD 7facf5224 (claude/a0-brutus-1, sources), from flyDiy/, the job file's commands as written (claude/a0-hp3-jobs 006556eae:brutus1-tail.txt), its output dir taken as the repo root's ci/brutus1-tail (the one committed)"; test "$(git rev-parse HEAD)" = "7facf5224aa320f205dcedd0ef153294cf488045" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; node tools/build.js > $O/build.log 2>&1; echo "card build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=FIN,HINGE,CLIP,PARTS,SKIN,SKINMAT,LIVERY,LIVERYSET,DMGLOOK,DMGSCAR,ROLLANIM,JOIN,SAVE,ARCHETYPES > $O/card.log 2>&1; e=$?; node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST >> $O/card.log 2>&1; grep -E "^GATE [A-Z0-9_-]+: " $O/card.log | cut -c1-80; L=$O/card.log; if ! grep -qE "^GATE ARCHETYPES(\s[^:]*)?: (PASS|FAIL)" $L || grep -qE "^GATE ARCHETYPES(\s[^:]*)?: *(CUT|TIMEOUT)|ARCHETYPES.*(timed out|TIMEOUT|CUT)" $L; then echo "card ARCHETYPES: CUT / no verdict - once more ALONE --jobs=1 with the 3 h copy run_gates_long.js (job.gate.timeout || 1800_000 -> 10800_000, never committed) into card_ARCHETYPES_alone.log"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES > $O/card_ARCHETYPES_alone.log 2>&1; echo "card ARCHETYPES alone exit $?: $(grep -E '^GATE ARCHETYPES' $O/card_ARCHETYPES_alone.log | cut -c1-40 | paste -sd' ')"; rm -f tools/run_gates_long.js; fi; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+LINE 1/2 start 03:33:43: CARD 7facf5224 (claude/a0-brutus-1, sources), from flyDiy/, the job file's commands as written (claude/a0-hp3-jobs 006556eae:brutus1-tail.txt), its output dir taken as the repo root's ci/brutus1-tail (the one committed)
+HEAD checked
+card build exit 0
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+LINE 1 exit 1 | memory kills 0
+=== CMD 2026-12-24T04:14:19Z: O=$PWD/ci/brutus1-tail; R=$(python3 /tmp/claude-0/s/347597138356/scratchpad/q/bt_cmp.py $O FIN,HINGE,CLIP,PARTS,SKIN,SKINMAT,LIVERY,LIVERYSET,DMGLOOK,DMGSCAR,ROLLANIM,JOIN,SAVE,ARCHETYPES,FRAMECOST | head -1 | grep -oE '\(([A-Z0-9_, -]+)\)' | tr -d '() '); [ "$R" = none ] && R=; echo "LINE 2/2 start $(date -u +%T): MASTER 9bc7a13a5 (built, --no-build) in its own worktree, HEAD checked, each card red once: ${R:-none, master not run} (master.log; FRAMECOST --jobs=1 as on the card)"; if [ -n "$R" ]; then git worktree add -q --detach /workspace/wt-bt-m 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 && cd /workspace/wt-bt-m/flyDiy && { test "$(git rev-parse HEAD)" = "9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" && echo "master HEAD checked" || echo "master WRONG HEAD"; K0=$(dmesg | grep -c 'Killed process'); R2=$(echo ,$R, | sed 's/,FRAMECOST,/,/; s/^,//; s/,$//'); [ -n "$R2" ] && node tools/run_gates.js --no-build --jobs=2 --verbose --only=$R2 > $O/master.log 2>&1; e=$?; case ",$R," in *,FRAMECOST,*) node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST >> $O/master.log 2>&1;; esac; grep -E "^GATE [A-Z0-9_-]+: " $O/master.log | cut -c1-80; L=$O/master.log; case ",$R," in *,ARCHETYPES,*) if ! grep -qE "^GATE ARCHETYPES(\s[^:]*)?: (PASS|FAIL)" $L || grep -qE "^GATE ARCHETYPES(\s[^:]*)?: *(CUT|TIMEOUT)|ARCHETYPES.*(timed out|TIMEOUT|CUT)" $L; then echo "master ARCHETYPES: CUT / no verdict - once more ALONE with the 3 h copy"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES > $O/master_ARCHETYPES_alone.log 2>&1; echo "master ARCHETYPES alone exit $?: $(grep -E '^GATE ARCHETYPES' $O/master_ARCHETYPES_alone.log | cut -c1-40 | paste -sd' ')"; rm -f tools/run_gates_long.js; fi;; esac; }; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-bt-m; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; else echo "LINE 2 exit 0 | no card red"; fi
+LINE 2/2 start 04:14:19: MASTER 9bc7a13a5 (built, --no-build) in its own worktree, HEAD checked, each card red once: CLIP,PARTS,DMGSCAR,ROLLANIM,ARCHETYPES,FRAMECOST (master.log; FRAMECOST --jobs=1 as on the card)
+master HEAD checked
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (1)
+LINE 2 exit 1 | memory kills 0
+
+
+# GATE lines, card 7facf5224 (built here, never committed):
+  GATE FIN: PASS
+  GATE HINGE: PASS
+  GATE CLIP: FAIL
+  GATE PARTS: FAIL
+  GATE SKIN: PASS
+  GATE SKINMAT: PASS
+  GATE LIVERY: PASS
+  GATE LIVERYSET: PASS
+  GATE DMGLOOK: PASS
+  GATE DMGSCAR: FAIL (2 of 111)
+  GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+  GATE JOIN: PASS
+  GATE SAVE: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: FAIL (3)
+  GATE ARCHETYPES: PASS
+  GATE FRAMECOST: FAIL (17)
+
+# GATE lines, master 9bc7a13a5 (built, --no-build), the card reds only:
+  GATE CLIP: PASS
+  GATE PARTS: PASS
+  GATE DMGSCAR: FAIL (2 of 111)
+  GATE ROLLANIM: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: FAIL (3)
+  GATE ARCHETYPES: FAIL (1)
+  GATE FRAMECOST: FAIL (15)
+
+# by gate: card vs master:
+  gate         card                                     master                                  
+  FIN          PASS                                     (not run: PASS on card)                 
+  HINGE        PASS                                     (not run: PASS on card)                 
+  CLIP         FAIL                                     PASS                                    
+  PARTS        FAIL                                     PASS                                    
+  SKIN         PASS                                     (not run: PASS on card)                 
+  SKINMAT      PASS                                     (not run: PASS on card)                 
+  LIVERY       PASS                                     (not run: PASS on card)                 
+  LIVERYSET    PASS                                     (not run: PASS on card)                 
+  DMGLOOK      PASS                                     (not run: PASS on card)                 
+  DMGSCAR      FAIL (2 of 111)                          FAIL (2 of 111)                         
+  ROLLANIM     FAIL (1 of 941: G1115 no allocation a fr PASS                                    
+  JOIN         PASS                                     (not run: PASS on card)                 
+  SAVE         PASS                                     (not run: PASS on card)                 
+  ARCHETYPES   PASS + PASS + FAIL (3) + PASS            PASS + PASS + FAIL (3) + FAIL (1)       
+  FRAMECOST    FAIL (17)                                FAIL (15)                               
+
+# the table BY ROW, each red row word for word (NEW = on the card, not on master; same = on both; only on master), times in s / ms ignored for matching:
+  CLIP (card 65 red rows, master 0):
+    NEW           FAIL stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL stock/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+    NEW           FAIL stock/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+    NEW           FAIL rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL rod/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL rod/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL rod/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL rod/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+    NEW           FAIL rod/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL rod/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL rod/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL rod/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+    NEW           FAIL stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL stock+ifr/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock+ifr/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock+ifr/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock+ifr/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+    NEW           FAIL stock+ifr/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock+ifr/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock+ifr/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock+ifr/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+    NEW           FAIL stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+    NEW           FAIL stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83)
+    NEW           FAIL stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not
+    NEW           FAIL stock+panel/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock+panel/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock+panel/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83)
+    NEW           FAIL stock+panel/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays
+    NEW           FAIL stock+panel/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock+panel/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock+panel/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82)
+    NEW           FAIL stock+panel/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays
+    NEW           FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (64 new, 6 known in the baseline)
+  PARTS (card 2 red rows, master 0):
+    NEW           FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cw_scoop2On cw_scoop2Rev cw_scoop2Z cw_scoop2Y cw_scoop2Depth cw_scoop2Len cw_scoop2W cw_scoop2H cw_scoop2Hold cw_scoop2TaperH cw_scoop2TaperW cw_scoop2Sq cw_scoop2Ap cw_scoop2Follow cw_scoop2Rake cw_scoop2LipH cw_scoop2LipDepth cw_scoop2Duct
+    NEW           FAIL selecting the root does not show every row the editor renders — 1766 vs 1784
+  DMGSCAR (card 2 red rows, master 2):
+    same          FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    same          FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ROLLANIM (card 1 red rows, master 0):
+    NEW           FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+  ARCHETYPES (card 3 red rows, master 4):
+    same          FAIL   Caravan-alike: the circuit completes — null
+    same          FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    same          FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    only master   FAIL   LS4-alike: the circuit completes — capsized
+  FRAMECOST (card 17 red rows, master 15):
+    NEW           FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    NEW           FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+    NEW           FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+    NEW           FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+    NEW           FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+    NEW           FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+    NEW           FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+    NEW           FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+    NEW           FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    NEW           FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+    NEW           FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+    NEW           FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+    NEW           FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+    NEW           FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+    NEW           FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+    same          FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    same          FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    only master   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    only master   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    only master   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+    only master   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    only master   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+    only master   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    only master   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    only master   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    only master   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+    only master   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    only master   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+    only master   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    only master   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962

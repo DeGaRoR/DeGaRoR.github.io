@@ -1,0 +1,42 @@
+HEADCHECK git rev-parse HEAD = 7facf5224aa320f205dcedd0ef153294cf488045 = the job's ref 7facf5224aa320f205dcedd0ef153294cf488045
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T03:33:43Z)
+=== CMD 2026-12-24T03:33:43Z: W=$PWD; O=$W/ci/brutus1-tail; mkdir -p $O; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): CARD 7facf5224 (claude/a0-brutus-1, sources), from flyDiy/, the job file's commands as written (claude/a0-hp3-jobs 006556eae:brutus1-tail.txt), its output dir taken as the repo root's ci/brutus1-tail (the one committed)"; test "$(git rev-parse HEAD)" = "7facf5224aa320f205dcedd0ef153294cf488045" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; node tools/build.js > $O/build.log 2>&1; echo "card build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=FIN,HINGE,CLIP,PARTS,SKIN,SKINMAT,LIVERY,LIVERYSET,DMGLOOK,DMGSCAR,ROLLANIM,JOIN,SAVE,ARCHETYPES > $O/card.log 2>&1; e=$?; node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST >> $O/card.log 2>&1; grep -E "^GATE [A-Z0-9_-]+: " $O/card.log | cut -c1-80; L=$O/card.log; if ! grep -qE "^GATE ARCHETYPES(\s[^:]*)?: (PASS|FAIL)" $L || grep -qE "^GATE ARCHETYPES(\s[^:]*)?: *(CUT|TIMEOUT)|ARCHETYPES.*(timed out|TIMEOUT|CUT)" $L; then echo "card ARCHETYPES: CUT / no verdict - once more ALONE --jobs=1 with the 3 h copy run_gates_long.js (job.gate.timeout || 1800_000 -> 10800_000, never committed) into card_ARCHETYPES_alone.log"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES > $O/card_ARCHETYPES_alone.log 2>&1; echo "card ARCHETYPES alone exit $?: $(grep -E '^GATE ARCHETYPES' $O/card_ARCHETYPES_alone.log | cut -c1-40 | paste -sd' ')"; rm -f tools/run_gates_long.js; fi; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+LINE 1/2 start 03:33:43: CARD 7facf5224 (claude/a0-brutus-1, sources), from flyDiy/, the job file's commands as written (claude/a0-hp3-jobs 006556eae:brutus1-tail.txt), its output dir taken as the repo root's ci/brutus1-tail (the one committed)
+HEAD checked
+card build exit 0
+GATE SKIN: PASS
+GATE DMGLOOK: PASS
+GATE DMGSCAR: FAIL (2 of 111)
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and fi
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1
+GATE SKINMAT: PASS
+GATE LIVERY: PASS
+GATE LIVERYSET: PASS
+GATE HINGE: PASS
+GATE CLIP: FAIL
+GATE FIN: PASS
+GATE JOIN: PASS
+GATE SAVE: PASS
+GATE PARTS: FAIL
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+GATE FRAMECOST: FAIL (17)
+LINE 1 exit 1 | memory kills 0
+=== CMD exit=0 2026-12-24T04:14:19Z
+=== CMD 2026-12-24T04:14:19Z: O=$PWD/ci/brutus1-tail; R=$(python3 /tmp/claude-0/s/347597138356/scratchpad/q/bt_cmp.py $O FIN,HINGE,CLIP,PARTS,SKIN,SKINMAT,LIVERY,LIVERYSET,DMGLOOK,DMGSCAR,ROLLANIM,JOIN,SAVE,ARCHETYPES,FRAMECOST | head -1 | grep -oE '\(([A-Z0-9_, -]+)\)' | tr -d '() '); [ "$R" = none ] && R=; echo "LINE 2/2 start $(date -u +%T): MASTER 9bc7a13a5 (built, --no-build) in its own worktree, HEAD checked, each card red once: ${R:-none, master not run} (master.log; FRAMECOST --jobs=1 as on the card)"; if [ -n "$R" ]; then git worktree add -q --detach /workspace/wt-bt-m 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 && cd /workspace/wt-bt-m/flyDiy && { test "$(git rev-parse HEAD)" = "9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" && echo "master HEAD checked" || echo "master WRONG HEAD"; K0=$(dmesg | grep -c 'Killed process'); R2=$(echo ,$R, | sed 's/,FRAMECOST,/,/; s/^,//; s/,$//'); [ -n "$R2" ] && node tools/run_gates.js --no-build --jobs=2 --verbose --only=$R2 > $O/master.log 2>&1; e=$?; case ",$R," in *,FRAMECOST,*) node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST >> $O/master.log 2>&1;; esac; grep -E "^GATE [A-Z0-9_-]+: " $O/master.log | cut -c1-80; L=$O/master.log; case ",$R," in *,ARCHETYPES,*) if ! grep -qE "^GATE ARCHETYPES(\s[^:]*)?: (PASS|FAIL)" $L || grep -qE "^GATE ARCHETYPES(\s[^:]*)?: *(CUT|TIMEOUT)|ARCHETYPES.*(timed out|TIMEOUT|CUT)" $L; then echo "master ARCHETYPES: CUT / no verdict - once more ALONE with the 3 h copy"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES > $O/master_ARCHETYPES_alone.log 2>&1; echo "master ARCHETYPES alone exit $?: $(grep -E '^GATE ARCHETYPES' $O/master_ARCHETYPES_alone.log | cut -c1-40 | paste -sd' ')"; rm -f tools/run_gates_long.js; fi;; esac; }; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-bt-m; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; else echo "LINE 2 exit 0 | no card red"; fi
+LINE 2/2 start 04:14:19: MASTER 9bc7a13a5 (built, --no-build) in its own worktree, HEAD checked, each card red once: CLIP,PARTS,DMGSCAR,ROLLANIM,ARCHETYPES,FRAMECOST (master.log; FRAMECOST --jobs=1 as on the card)
+master HEAD checked
+GATE DMGSCAR: FAIL (2 of 111)
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and fi
+GATE ROLLANIM: PASS
+GATE CLIP: PASS
+GATE PARTS: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (1)
+GATE FRAMECOST: FAIL (15)
+LINE 2 exit 1 | memory kills 0
+=== CMD exit=0 2026-12-24T04:46:45Z
