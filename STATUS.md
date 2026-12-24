@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 12:13Z
+# WORKER-2 status, 2026-12-24 12:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -942,6 +942,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:49 zones-fix-3 add-on folded in before it started: STEP 2 merges claude/pilot-probe-lineuptrace 694949143 (9dd3c0c0c + _lineup_trace.js, read: writes nothing, no spawns) instead; STEP 3 _lineup_trace.js w17 and w24 (8 s each) on the same tree, traces committed whole to the results branch. Still queued behind skihold-1 part b
 - 11:52 lnz-1 DONE (HELPER-A, claude/ci-results-lnz-1 e4d666968): z vs w: the fix clears w18 and w24; w17 still red (now HOLD>LINEUP>FLARE, a new 3.15 m/s drop row). p vs m: only LINEUP differs - the fix clears w18's hold/roll rows but adds 'gear at rest height +12.0 cm' on w18; w17 0.39 m/s on both; UNIFY, ALTIPORT, SKISARDENT, TAKEOFF, TAILWHEEL, ROUTE identical reds on both (pre-existing). HELPER-A free
 - 12:13 disc-c and disc-a2 (* World · airfields: _liftcut_delta dumps + cmp, AFB0220 + MUDLADDER) given to HELPER-A (free; my box runs skihold-1 part b, then zones-fix-3); outs claude/ci-results-disc-c / -disc-a2
+- 12:17 check: skihold-1 part b - b in (pushed 0dd8370ff), B running (4 of 17); zones-fix-3 after it. HELPER-A disc-c running; HELPER-D skihold-1 h/m/q. No OOM since 08:03
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
