@@ -27,3 +27,18 @@ GATE SIMWORKER-FLOAT: PASS
 [run_gates] 2/12 jobs done · running ENGUNITS 88 s, RETRACT 39 s
 [run_gates] 2/12 jobs done · running ENGUNITS 118 s, RETRACT 69 s
 [run_gates] 2/12 jobs done · running ENGUNITS 148 s, RETRACT 99 s
+[run_gates] 2/12 jobs done · running ENGUNITS 178 s, RETRACT 129 s
+[run_gates] 2/12 jobs done · running ENGUNITS 208 s, RETRACT 159 s
+[run_gates] 2/12 jobs done · running ENGUNITS 238 s, RETRACT 189 s
+[run_gates] 2/12 jobs done · running ENGUNITS 268 s, RETRACT 219 s
+[run_gates] 2/12 jobs done · running ENGUNITS 298 s, RETRACT 249 s
+[run_gates] 2/12 jobs done · running ENGUNITS 328 s, RETRACT 279 s
+[run_gates] 2/12 jobs done · running ENGUNITS 358 s, RETRACT 309 s
+[run_gates] 2/12 jobs done · running ENGUNITS 388 s, RETRACT 339 s
+[run_gates] 3/12 jobs done · running RETRACT 369 s, VILLAGE 11 s
+[run_gates] 3/12 jobs done · running RETRACT 399 s, VILLAGE 41 s
+[run_gates] 3/12 jobs done · running RETRACT 429 s, VILLAGE 71 s
+[run_gates] 5/12 jobs done · running RETRACT 459 s, HOUSE 15 s
+[run_gates] 6/12 jobs done · running RETRACT 489 s, LODS 12 s
+[run_gates] 6/12 jobs done · running RETRACT 519 s, LODS 42 s
+[run_gates] 10/12 jobs done · running RETRACT 549 s
