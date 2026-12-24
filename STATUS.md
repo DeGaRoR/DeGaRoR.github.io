@@ -1,6 +1,6 @@
-2026-12-24T13:30:58Z
-RUNNING: reds-fullbr-3b since 12:53Z (* A0 REDS full count list 3 on c6ff5cd98; one lane, alone; summary pushed after every line; resumed 13:30Z at line 6 of 25) | DONE since: reds-pre-4 3c0b7f9a2 (PLANELISTS PASS, JOINPARITY PASS), reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291, brutus1-ungf abe23cd23 (helper) | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-fullbr-3b (here, one lane) / 2 reds-fullbr-4b (here, after 3b) / 3 perf-garage-2 + 2b (helper) / 4 gliders-gates1m (helper)
+2026-12-24T14:30:26Z
+RUNNING: reds-fullbr-3b since 12:53Z (* A0 REDS full count list 3 on c6ff5cd98; one lane; summary pushed after every line) - PAUSING after its current line (line 9, TREECRASH) for reds-fch-1 (11d46f63f, ~20 min), then resumes | DONE since: reds-pre-4 3c0b7f9a2, reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291, brutus1-ungf abe23cd23 (helper) | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-fullbr-3b (here; pause between lines) / 2 reds-fch-1 (here, in the pause) / 3 reds-fullbr-4b (here, after 3b) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
