@@ -1,0 +1,8 @@
+##### A build (2026-12-24T16:36:51Z): cd /workspace/wt-pp2-A/flyDiy && node tools/build.js
+tools/flight_core.js (5347.0 KB), index.html (22033.0 KB), dev.html (156.3 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 38bb8e18b82c (513 named inputs), 4135 ms
+##### A build exit 0 (2026-12-24T16:36:55Z)
+##### B build (2026-12-24T16:36:55Z): cd /workspace/wt-pp2-B/flyDiy && node tools/build.js
+tools/flight_core.js (5348.2 KB), index.html (22038.0 KB), dev.html (156.3 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 226693fc7bff (513 named inputs), 4067 ms
+##### B build exit 0 (2026-12-24T16:36:59Z)
+##### IDENT (2026-12-24T16:37:30Z): cd /workspace/wt-pp2-B/flyDiy && node tools/perf/phys2_ident.js /workspace/wt-pp2-A/flyDiy/tools/flight_core.js /workspace/wt-pp2-A/flyDiy/src/viewer/sim_host.js
+##### IDENT rerun detached (2026-12-24T16:46:47Z) [the first, in-turn run was stopped by me after 2 lines at 9 min, to run detached]: cd /workspace/wt-pp2-B/flyDiy && node tools/perf/phys2_ident.js /workspace/wt-pp2-A/flyDiy/tools/flight_core.js /workspace/wt-pp2-A/flyDiy/src/viewer/sim_host.js

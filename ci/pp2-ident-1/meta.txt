@@ -1,0 +1,9 @@
+job pp2-ident-1 (from A0 Integration for * Perf Lead, via WORKER-6); worker WORKER-6e, nproc 4, node v22.24.0, 15 GiB RAM
+start 2026-12-24T16:35:21Z (UTC)
+A = 88761dc5ad6603124e130cdbaa07d5c7babbafe1: HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1, checked (worktree /workspace/wt-pp2-A)
+B = c4040323cdc6258ffc3e93647f2df5177560bc5e (claude/perf-phys2-2): HEAD c4040323cdc6258ffc3e93647f2df5177560bc5e, checked (worktree /workspace/wt-pp2-B)
+build A: cd flyDiy && node tools/build.js -> exit 0, build 38bb8e18b82c (513 named inputs), uncommitted, never pushed
+build B: cd flyDiy && node tools/build.js -> exit 0, build 226693fc7bff (513 named inputs), uncommitted, never pushed
+SKIPPED before running (checked each of the 7 gates' files for a browser launch and for a verdict on measured time):
+  ACCEPT  SKIPPED-TIMING: tools/_accept_check.js:213-216 - process.hrtime.bigint() around 20 passes, then ok(ms < 50, 'every static kind on six builds: ... ms a pass'): a verdict on measured wall-clock time
+  the other 6: no browser launch (no puppeteer / playwright / chrome / CDP / page_rig; ROUNDTRIP and FRAMECOST run the page in node via tools/_page_node.js on its VIRTUAL clock; their children are node scripts) and no verdict on measured time (ROUNDTRIP's Date.now() is only printed as '  wall ... s'; FRAMECOST's tGarage/tRoll only go into the census JSON's 'wall' field; FRAMECOST judges counts that are exact on the virtual clock)
