@@ -1,6 +1,6 @@
-2026-12-24T01:54:39Z
-RUNNING: cards-a4 rerun since 01:48Z (WORKER-5's decision; 123b8cd79 built; DERIVED alone, then OPENORDER alone, --jobs=2; nothing beside it: its shards hold 5-6 GB each and the kernel OOM-killed one beside a probe at 22:00Z) | DONE since: reds-fctm-1 c2aec39cf (FRAMECOST: master FAIL (15); probe C FAIL (10); tailmerge FAIL (10), rows identical to probe C), gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
-QUEUE PLACES: 1 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 2 gliders-skid1 (here, right after 1) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
+2026-12-24T02:25:20Z
+RUNNING: reds-fcld-1 since 02:32Z (* A0 REDS, top priority; a3f61791f; FRAMECOST at e58ccd3e9 (perf-ladder-3), 3fb4d015a (reds-tmld-m1), each built, --jobs=1) ALONE - WORKER-5 stopped its own cards-a4 rerun for it (DERIVED 4 of 18 shards, partial kept); the rerun starts again from the start after gliders-skid1 | DONE since: reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb | ON HELPERS: gliders-gates1 (300aaca18; 35/569 jobs at 01:56Z); gliders-gates1m (master a6ee96595; running)
+QUEUE PLACES: 1 reds-fcld-1 (here, alone) / 2 gliders-skid1 (here) / 3 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
