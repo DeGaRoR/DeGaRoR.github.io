@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 20:50Z
+# WORKER-2 status, 2026-12-24 20:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1027,6 +1027,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:27 labw-gates-1 BR: the whole 21-gate run was cut at 6200 s with 3 of 21 jobs done, and those 3 verdicts were lost (run_gates prints a batch only at its end). Alone reruns got 6: STAGES, COMMITHYGIENE, ENERGY, BENCH, BENCHTORN PASS; TANKTAIL FAIL (pushed 45cc7ca6d). The 15 left (the SIMWORKER-* gates take ~30 min each here) now run one gate at a time, each alone, in as many 2 h tasks as needed; the base side the same way after. This job will take several hours more
 - 20:31 NEW deform-fleetcut2 (* Deform, A0's PHYSICS order; 9b2a3586f: 21 size_cards cuts two at a time, --into=cut, --list, the changed cards copied, nothing committed) and wingfence-g6 (* Planes · fleet fixes; d272ac4a8 vs 66d9f3a3a + ci_input: spec, probe2 both cards, 9 branch gates + STOL's fence lines) queued on my box: deform after beta-bake-1 (A0's jobs first), wingfence-g6 last after hlodrt-1. HELPER-K was tried for both and refused by the session limit (pending, not messaged)
 - 20:50 * World: hlodrt-1 DROPPED here (A0 moved it to another runner, same out branch; never ran here). zones-w17-1 DROPPED (A0 ships w17 standless): HELPER-D told to stop its A2 line and push a STOPPED partial. The gliders-ph set (phA, phB, phA3, phB3, all on one machine as * Game asked) moved from my queue to HELPER-D. My queue: labw-gates-1 BR-lines (running) > MA-lines > retire-b-1 > retire-a-1 > beta-bake-1 > deform-fleetcut2 > wingfence-g6
+- 20:51 hlodrt-1 now on HELPER-A (* World sent it there; HELPER-A asked me first, I confirmed): after b2reds-1's R batch 3 and PART 1 push, before its PILOTMATRIX
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
