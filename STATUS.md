@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 07:39Z
+# WORKER-2 status, 2026-12-24 07:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -907,6 +907,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:26 zones-full-1-ma DONE (HELPER-A) 158c2c4db: master PASS 2 / FAIL 8: UNIFY (all 4), ENGCONFIG (7), BOOTLIFT (1), DMGDAMP (4), DMGTYRE (5), CONTACT (7), DESIGNSIM (2), RADIALDIV (3) also red on master; CLOUDSOFT PASS, WS109 PASS (branch-only: shard 0 FAIL (1) on the branch). HELPER-A now: zones-full-1-ab (IMPSHARE, CLOUDSOFT alone on the branch c383342fa), then brutus1-g5-am (ROUNDTRIP, DMGPAGEW alone on master 9bc7a13a5); so my main lane drops those reruns and the side lane drops brutus master lines 2-3
 - 07:32 skis-3 (* Pilot, ~30 min: SKISARDENT on 4 refs f/g/h/m + f direct) queued: starts in a throwaway worktree (wta13) as soon as the urgent bisect prints its stage 1 result; out claude/ci-results-skis-3
 - 07:39 check: reds-bfc-cp 5 probes in (bad df5e50ba9 exit 1, good 9bc7a13a5 exit 0; 453f54181 good, 50c9b395a bad, 9cb61420d bad), ~2-3 steps to stage 1. HELPER-D -dm 3 P / 14 F (D06 running); flr-3 part B not started yet (only A/ on the branch). No OOM since 06:06
+- 07:50 zones-full-1-dm DONE (HELPER-D) 92f1150a7: 18 also red on master / 5 branch only (MAPBAKE, SCENERYED, TUTORFLY, STAGES (185), AFB0220 (3 of 40)). zones-full-1 merged 0ac9a36fd: master side 54 of 54 in: 45 also red on master / 9 branch only (COMPSTEPS (PASS alone), IMPSHARE + CLOUDSOFT (page timeouts; alone on the branch with HELPER-A), WS109, MAPBAKE, SCENERYED, TUTORFLY, STAGES, AFB0220). DONE once HELPER-A's zones-full-1-ab is in. HELPER-D now on flr-3 part B
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
