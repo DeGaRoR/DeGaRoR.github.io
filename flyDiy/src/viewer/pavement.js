@@ -95,7 +95,20 @@ const PAVEMENT = (() => {
   // PAV-HASH (WS-579, 24 Dec, a MEASUREMENT): ?pavhash=h - pvHash / pvHash2 without the sine (the Hoskins 'hash without sine': fract,
   // dot, fract), the same statistics, another random layout. What the ~250 sines a strip pixel takes cost on the 1060. Not a look: the
   // CPU mirrors (tHash, passH: the PAV-PASS mask) still hold the sine, so the passes' mask does not match the drawn tracks under it
-  const PAV_HASH = typeof location !== 'undefined' && /[?&]pavhash=h(?:&|$)/.test(location.search || '');
+  // ?pavhash=t (A0): pvNoise from a TABLE - a 1024 x 1024 R8 tile of random bytes, wrapped, one bilinear read at the smoothstepped
+  // corner weights in place of 4 sine hashes (the same value noise, its corners from the table: another layout, period 1024 cells);
+  // th: both. pvHash / pvHash2 called directly (the passes, the patches, the stones) keep the sine under t
+  const HASH_M = typeof location !== 'undefined' && /[?&]pavhash=(h|t|th)(?:&|$)/.exec(location.search || '');
+  const PAV_HASH = !!(HASH_M && HASH_M[1] !== 't'), PAV_HASHT = !!(HASH_M && HASH_M[1] !== 'h');
+  let HASHT_U = null;
+  const hashTex = THREE => {
+    if (HASHT_U) return HASHT_U;
+    const N = 1024, d = new Uint8Array(N * N); let s = 0x9e3779b9;
+    for (let i = 0; i < d.length; i++) { s = (s + 0x6d2b79f5) | 0; let z = Math.imul(s ^ (s >>> 15), 1 | s); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; d[i] = ((z ^ (z >>> 14)) >>> 0) & 255; }
+    const tx = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+    tx.minFilter = tx.magFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.generateMipmaps = false; tx.flipY = false; tx.name = 'pavement:hash'; tx.needsUpdate = true;
+    return (HASHT_U = { value: tx });
+  };
   const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
   // PAV-MASK (WS-579, 23 Dec; ON BY DEFAULT since the 1060 A/B (A0 24 Dec: exact, cheap) - w15 taxi ~0.9 ms, low ~1.4 ms, the strip's
   // pixels as two control loads differ; ?pavmask=0 is the A/B, the shipped text byte for byte). The 1060 split the passes' loop at w15 (gc1060, GPU ms): ~2 ms, all of it the
@@ -2418,10 +2431,15 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (GLSL.map.split(EX[0]).length !== 2) throw new Error('PAV-PROF: exit ' + PROF_N + ' moved');
     GLSL.map = GLSL.map.replace(EX[0], '    if (' + (PROF_ROAD ? 'road && !isPoly' : 'grassy') + ' && uPavDbg < 0.5 && (' + EX[1] + ') > -1e30) discard;   // PAV-PROF ' + (PROF_ROAD ? 'r' : '') + PROF_N + '\n' + EX[0]);
   }
-  if (PAV_HASH) {   // PAV-HASH: the two hashes swapped in the common block
+  if (PAV_HASHT) {   // PAV-HASH t: the value noise read from the table
+    const n0 = 'float pvNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(pvHash(i), pvHash(i + vec2(1.0, 0.0)), f.x), mix(pvHash(i + vec2(0.0, 1.0)), pvHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n';
+    if (GLSL.common.split(n0).length !== 2) throw new Error('PAV-HASH t: pvNoise moved');
+    GLSL.common = GLSL.common.replace(n0, 'uniform highp sampler2D uPvHashT;\nfloat pvNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return textureLod(uPvHashT, (i + f + 0.5) / 1024.0, 0.0).r; }   // PAV-HASH t\n');
+  }
+  if (PAV_HASH || PAV_HASHT) {   // PAV-HASH: the two hashes swapped in the common block
     const h1 = 'float pvHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n', h2 = 'vec2 pvHash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }\n';
     if (GLSL.common.split(h1).length !== 2 || GLSL.common.split(h2).length !== 2) throw new Error('PAV-HASH: the hashes moved');
-    GLSL.common = GLSL.common.replace(h1, 'float pvHash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }   // PAV-HASH\n')
+    if (PAV_HASH) GLSL.common = GLSL.common.replace(h1, 'float pvHash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }   // PAV-HASH\n')
       .replace(h2, 'vec2 pvHash2(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.xx + p3.yz) * p3.zy); }   // PAV-HASH\n');
   }
   if (PAV_FOLD) {   // PAV-FOLD: the functions after pvFbm, then each call on uvS / q / q2 at a fixed scale handed its footprint
@@ -2958,8 +2976,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.name = 'pavement';
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
+    if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (PAV_HASH ? ':hash' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3240,8 +3259,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (o.keep) setKeep(m, o.keep);
       return tableMat(THREE);
     }
+    if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (PAV_HASH ? ':hash' : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
