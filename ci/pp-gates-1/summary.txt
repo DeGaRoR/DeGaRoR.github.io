@@ -1,1 +1,29 @@
-RUNNING since 2026-12-24T16:55:02Z on WORKER-4
+DONE pp-gates-1 (WORKER-4): 311709ef494fdfe030ebb6f2985ffe36ca924b81 (claude/perf-presetpick-wip), built, run_gates exit 1: PASS 9 / FAIL 1 / NO VERDICT 0 of 10
+Verdicts only from each gate's own GATE line. Ran alone on WORKER-4 (skichain-1 z's trace paused), 0 kernel kills.
+
+GFX: PASS
+BETA: FAIL
+BACKGUARD: PASS
+EXPERIENCE: PASS
+HWCOV: PASS
+STORY: PASS
+WINGSMITH: PASS
+GLLOSS: PASS
+UPDATE: PASS
+COMMITHYGIENE: PASS
+
+FAIL rows of the failing gates, word for word:
+[BETA] FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (1 design:cub (build 2026-12-23), 2 design:jodel (build 2026-12-23), 8 list:8 (build 2026-12-23), 9 cand:stearman_2026-10.json (build 2026-12-23), 10 cand:tigermoth_2026-10.json (build 2026-12-23), 12 cand:dc3_2026-10.json (build 2026-12-23), 25 list:25 (build 2026-12-23), 41 list:41 (build 2026-12-23), 47 list:47 (build 2026-12-23), 50 list:50 (build 2026-12-23), 53 list:53 (build 2026-12-23), 54 list:54 (build 2026-12-23), 61 list:61 (build 2026-12-23), 85 list:85 (build 2026-12-23), 97 cand:ls4_2026-11.json (build 2026-12-23), 6 cand:Twin_busher_floats_4b.json (build 2026-12-23), 13 cand:stol_cub_showcase.json (build 2026-12-23), 17 cand:ugly_bi.json (build 2026-12-23), 18 cand:mosquito.json (build 2026-12-23), 21 cand:build_v8_pusher_2026-09-11.json (build 2026-12-23), 22 cand:flydiy-build (4).json (build 2026-12-23), 23 cand:B-ITES.json (build 2026-12-23), 27 design:twinf (build 2026-12-23), 26 list:26 (build 2026-12-23), 57 cand:pc6_drafting_2026-11-11.json (build 2026-12-23), 58 cand:pc6_floats_2026-11-13.json (build 2026-12-23), 102 list:102 (build 2026-12-23), 103 list:103 (build 2026-12-23), 104 list:104 (build 2026-12-23), 105 list:105 (build 2026-12-23), 106 list:106 (build 2026-12-23), 107 list:107 (build 2026-12-23), 108 list:108 (build 2026-12-23), 109 list:109 (build 2026-12-23), 110 list:110 (build 2026-12-23), 111 list:111 (build 2026-12-23), 124 list:124 (build 2026-12-23))
+
+run_gates summary table, as printed:
+GLLOSS    PASS     0.1 s
+HWCOV     PASS     0.1 s
+EXPERIENCE PASS     0.1 s
+GFX       PASS     0.9 s
+BACKGUARD PASS     0.1 s
+WINGSMITH PASS     0.5 s
+UPDATE    PASS     0.2 s
+BETA      FAIL   332.0 s
+COMMITHYGIENE PASS    14.2 s
+STORY     PASS     4.0 s
+BATTERY: FAIL — never deliver red.

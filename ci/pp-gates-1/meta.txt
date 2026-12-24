@@ -1,3 +1,6 @@
 job pp-gates-1 (A0 Integration for * Perf Lead); WORKER-4, nproc 4; ref 311709ef494fdfe030ebb6f2985ffe36ca924b81 (claude/perf-presetpick-wip); worktree rev-parse 311709ef494fdfe030ebb6f2985ffe36ca924b81; is-shallow false; start 2026-12-24T16:55:02Z
 commands (the job's own), from flyDiy/: node tools/build.js > build.log (never committed); node tools/run_gates.js --only=GFX,BETA,BACKGUARD,EXPERIENCE,HWCOV,STORY,WINGSMITH,GLLOSS,UPDATE,COMMITHYGIENE --jobs=2 > run.log 2>&1 (no --no-build: run_gates' own build step runs too)
 skichain-1 z's trace (pid 31137) PAUSED (SIGSTOP) during this job, so it ran alone on the machine
+build exit 0
+run_gates exit 1 start 2026-12-24T16:55:08Z end 2026-12-24T17:00:44Z
+kernel kills: 0
