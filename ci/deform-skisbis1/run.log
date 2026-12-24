@@ -1,3 +1,5 @@
 start 2026-12-24T08:01:22Z: GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 BAD e3848d64a1cbc54881415a11b3e9864f6bde1763, first-parent, 73 merges
 BAD end exit 1
 GOOD end exit 0
+Bisecting: 36 revisions left to test after this (roughly 5 steps)
+[7dd1884f51e266209919b456008fdf895a4e1f32] brutus-1: merge newcards-7 (bb30bf083, Livery WS-517 Dart 40 row 124 etc.; media indexes unioned by Livery; replaces newcards-4/5/6)
