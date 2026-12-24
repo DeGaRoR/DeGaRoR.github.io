@@ -25,6 +25,7 @@
 // run_gates shards it (--shard=i/N); one row by hand: ONLY=<row id> node tools/_unify_check.js
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname, ROOT = path.join(T, '..');
 const PT = require(path.join(T, 'pilot_trace.js')); PT.loadPanel();
 const C = require(path.join(T, 'flight_core.js'));
@@ -151,7 +152,7 @@ function fly(def, sim, from, to, T, profile, fail) {
 const onRwy = (R, sinkMax) => !R.bad && R.L && R.L.onStrip && Math.abs(R.L.offCentre) < 20 && R.L.stopLeft > 0 && R.broken === 0 && R.L.sink < (sinkMax || 3);
 const glideLine = R => (R.G ? R.G.field + ' (' + R.G.side + '-hand)' : 'no circuit') + '; ' + (R.L ? (R.L.onStrip ? 'on the runway' : 'OFF it') + ' ' + f(Math.abs(R.L.offCentre)) + ' m off, sink ' + f(R.L.sink, 2) : 'NO LANDING') +
   ', ' + R.out + (R.said ? ' - "' + R.said + '"' : '') + (R.broken ? ', ' + R.broken + ' broken' : '');
-const archDef = key => { const A = DS.ARCHETYPES.find(x => x.key === key); return C.buildGen(DS.designBake(A.sel, A.over)); };
+const archDef = key => { const A = TPL.of(DS).TEST_PLANES.find(x => x.key === key); return C.buildGen(DS.designBake(A.sel, A.over)); };
 const H = AD('HOME');
 
 // ---- GLIDE: the rating decides ----

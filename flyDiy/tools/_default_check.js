@@ -16,6 +16,7 @@
 //   node tools/_default_check.js     -> "GATE DEFAULT: PASS|FAIL"
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const BJ = require(path.join(T, '_bake_joined.js'));
@@ -53,7 +54,7 @@ if (i0 > 0 && i1 > i0) {
   };
   const b = run({ CAGE_DESIGN: D, GARAGE_SPEC: { set: s => { b.__set = s; } } });
   const got = b.__f();
-  const card = D.ARCHETYPES.find(a => a.key === 'cub');
+  const card = TPL.of(D).TEST_PLANES.find(a => a.key === 'cub');
   const want = C.genNormaliseSpec(D.designBake(card.sel, card.over));
   check(got && got.cage && Object.keys(got.cage).length > 0, 'the default carries a cage (the boot adopts it and seeds the editor)');
   check(JSON.stringify(got) === JSON.stringify(want), 'the default is the Cub card exactly as the birth flow bakes it');

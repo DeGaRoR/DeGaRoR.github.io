@@ -43,6 +43,7 @@
 // ============================================================
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const fs = require('fs');
 const T = __dirname;
 
@@ -78,9 +79,9 @@ function specOf(key, drawnTail) {
   }
   // G630: 'stock' = the garage's default build (GEN_DEFAULT, what GATE PILOT flies)
   if (key === 'stock') return { spec: JSON.parse(JSON.stringify(coreOf().GEN_DEFAULT)), name: 'stock build', tail: 'stock' };
-  const a = D.ARCHETYPES.find(x => x.key === key);
-  if (!a) throw new Error('no such archetype: ' + key + '\n  keys: ' + D.ARCHETYPES.map(x => x.key).join(' '));
-  const inactive = D.archInactive(a);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
+  if (!a) throw new Error('no such archetype: ' + key + '\n  keys: ' + TPL.of(D).TEST_PLANES.map(x => x.key).join(' '));
+  const inactive = TPL.of(D).testInactive(a);
   if (inactive) throw new Error('archetype ' + key + ' is inactive: ' + inactive);
   const spec = D.designBake(a.sel, a.over);
   let tail = 'rule';

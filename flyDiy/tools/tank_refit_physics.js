@@ -18,6 +18,7 @@
 //   node tools/tank_refit_physics.js --in refit.json [--json out.json]
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
@@ -42,7 +43,7 @@ for (const t of table) {
   const moved = t.vessels.filter(v => v.new && v.how !== 'kept');
   const none = t.vessels.filter(v => v.how === 'none');
   if (!moved.length && !none.length) { rows.push({ key: t.key, how: 'kept' }); continue; }
-  const card = D.ARCHETYPES.find(a => a.key === t.key);
+  const card = TPL.of(D).TEST_PLANES.find(a => a.key === t.key);
   // BEFORE: the card without the refit (its over.tanks taken out - what the
   // flight gates flew until now); AFTER: the card as it stands (STOCK_TANKS)
   const over0 = Object.assign({}, card.over || {}); delete over0.tanks;

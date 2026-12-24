@@ -36,6 +36,7 @@
 //   node tools/_hitbox_check.js --pure     -> 1 and 2 only (seconds)
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const PT = require(path.join(T, 'pilot_trace.js'));
 PT.loadPanel();
@@ -153,8 +154,8 @@ function frameDrawn(spec) {
 console.log('2. every archetype from its spec');
 {
   let nA = 0, worst = 0, tMax = 0, wk = '';
-  for (const a of D.ARCHETYPES) {
-    if (D.archInactive(a)) continue;
+  for (const a of TPL.of(D).TEST_PLANES) {
+    if (TPL.of(D).testInactive(a)) continue;
     const spec = D.designBake(a.sel, a.over), F = frameDrawn(spec);
     if (F.S.gear && F.S.gear.type === 'floats') { console.log('  --   ' + a.key + ': floats (no mains: the mesh raster stands it)'); continue; }
     const t0 = process.hrtime.bigint(), S = OB.aircraftShape(spec, F.drawn), t = ms(t0);

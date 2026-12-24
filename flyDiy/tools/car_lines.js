@@ -10,6 +10,7 @@
 // Garage frame, metres: x right, y up, z forward.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : null; };
 const KEY = opt('key'), FILE = opt('build');
@@ -21,7 +22,7 @@ if (FILE) {   // CAR-3: a saved build (the C172 base of the utility car), its ca
   spec = JSON.parse(require('fs').readFileSync(FILE, 'utf8')).spec;
   Object.assign(spec.cage, JSON.parse(opt('over') || '{}'));
 } else {
-  const a = D.ARCHETYPES.find(x => x.key === KEY); if (!a) { console.error('no card ' + KEY); process.exit(2); }
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === KEY); if (!a) { console.error('no card ' + KEY); process.exit(2); }
   const o = JSON.parse(JSON.stringify(a.over || {})); o.cage = Object.assign({}, o.cage, JSON.parse(opt('over') || '{}'));
   spec = D.designBake(a.sel, o);
 }

@@ -13,6 +13,7 @@
 //   node tools/_bugbatch_check.js [--only ws008,ws047] [--verbose]
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const ROOT = path.resolve(__dirname, '..');
 const BJ = require('./_bake_joined.js'), LB = require('./_load_build.js');
 const { D } = BJ.loadPanel();
@@ -27,7 +28,7 @@ function specOfFile(rel) {
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
 }
 function specOfArch(key) {
-  const a = D.ARCHETYPES.find(x => x.key === key); if (!a) throw new Error('no archetype ' + key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key); if (!a) throw new Error('no archetype ' + key);
   const s0 = D.designBake(a.sel, a.over);
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
 }

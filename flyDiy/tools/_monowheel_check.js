@@ -34,6 +34,7 @@
 //    drag counts the share outside, and it parks on the sunk wheel, the nose skid and one wingtip skid.
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { spawn } = require('child_process');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const BJ = require(path.join(T, '_bake_joined.js')), LB = require(path.join(T, '_load_build.js'));
@@ -47,7 +48,7 @@ const { D } = BJ.loadPanel();
 // a card born as the shed births it (designBake + the load door), the Undercarriage tile's Monowheel laid on, and any
 // cage rows over it - the resolved, joined spec
 function born(key, cage, sel) {
-  const A = D.ARCHETYPES.find(x => x.key === key);
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const over = { cage: Object.assign({}, A.over && A.over.cage, cage || {}), spec: Object.assign({}, A.over && A.over.spec) };
   const s0 = D.designBake(Object.assign({}, A.sel, sel || {}), over);
   const r = LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 });

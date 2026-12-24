@@ -35,6 +35,7 @@
 // No field moved without one of these. GATE ENGCONFIG's 3 quad flight rows are not the files' (claude/ready/reds-quad-2-1).
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const BJ = require('./_bake_joined.js');
 const LB = require('./_load_build.js');
@@ -47,7 +48,7 @@ const FIX = {
 const ENGCFG_FILES = { pushpull: 'build_v10_engcfg_pushpull_2026-10-22.json', trimotor: 'build_v10_engcfg_trimotor_2026-10-22.json', four: 'build_v10_engcfg_four_2026-10-22.json' };   // (CANON-CLEAN: test copies, by name)
 const fileOf = k => path.join(T, 'fixtures', 'test_copies', ENGCFG_FILES[k]);
 function bake(k) {
-  const F = FIX[k], a = D.ARCHETYPES.find(q => q.key === F.card);
+  const F = FIX[k], a = TPL.of(D).TEST_PLANES.find(q => q.key === F.card);
   const r = BJ.bakeJoined(D.designBake(a.sel, a.over));
   // ...and then what the GAME holds once it has loaded that (tools/_load_build.js: the load door, the join, the
   // energy layer's tank write-back), until it no longer moves: the file is the game's own fixpoint, so opening it in

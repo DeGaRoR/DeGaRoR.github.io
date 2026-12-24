@@ -30,6 +30,7 @@
 // ============================================================
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const fs = require('fs');
 const T = __dirname;
 const argv = process.argv.slice(2);
@@ -81,8 +82,8 @@ if (preset !== 'calm') {
 
 const buildPath = arg('build', null), archKey = arg('arch', null);
 const spec = buildPath ? (j => j.spec || j)(JSON.parse(fs.readFileSync(buildPath, 'utf8')))
-  : archKey ? (() => { const D = require(path.join(T, '_cage_design.js')); const a = D.ARCHETYPES.find(x => x.key === archKey);
-      if (!a) throw new Error('no archetype ' + archKey + ': ' + D.ARCHETYPES.map(x => x.key).join(' ')); return D.designBake(a.sel, a.over); })()
+  : archKey ? (() => { const D = require(path.join(T, '_cage_design.js')); const a = TPL.of(D).TEST_PLANES.find(x => x.key === archKey);
+      if (!a) throw new Error('no archetype ' + archKey + ': ' + TPL.of(D).TEST_PLANES.map(x => x.key).join(' ')); return D.designBake(a.sel, a.over); })()
   : JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'test_copies', 'build_v9_stock_2026-09-15.json'), 'utf8')).spec;
 const def = C.buildGen(C.genMigrateSpec ? C.genMigrateSpec(spec) : spec);
 // --subcap N (an EXPERIMENT, not the game): every beam that asks more than N substeps has its spring

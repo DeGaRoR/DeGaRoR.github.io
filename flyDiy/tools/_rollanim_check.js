@@ -33,6 +33,7 @@
 //   node tools/_rollanim_check.js --page     -> the page itself, ?rollanim=solo (by hand: ~3 min, ~3.6 GB)
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 if (typeof global.gc !== 'function') {       // G1037 needs a gc(): re-run under --expose-gc
   const r = require('child_process').spawnSync(process.execPath, ['--expose-gc', __filename, ...process.argv.slice(2)], { stdio: 'inherit' });
   process.exit(r.status == null ? 1 : r.status);
@@ -276,7 +277,7 @@ async function pageCheck() {
     if (fails.length) { console.log('GATE ROLLANIM --page: FAIL (' + fails.join('; ') + ')'); process.exit(1); }
     console.log('GATE ROLLANIM --page: PASS'); process.exit(0);
   }
-  const archs = D.ARCHETYPES.filter(a => !D.archInactive(a));
+  const archs = TPL.of(D).TEST_PLANES.filter(a => !TPL.of(D).testInactive(a));
   console.log('GATE ROLLANIM: ' + archs.length + ' archetypes, the club shed; the eye planned in the works and field sheds too');
   let floatsSeen = 0, rolled = 0, worstBad = { club: 0, works: 0, field: 0 }, planned = { works: 0, field: 0 };
   const Ls = [], Ts = [];

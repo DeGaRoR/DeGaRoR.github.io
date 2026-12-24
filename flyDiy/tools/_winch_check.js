@@ -29,6 +29,7 @@
 // node tools/_winch_check.js [--only=LAUNCH,...]
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const ROOT = path.join(__dirname, '..');
 { const T = __dirname, src = fs.readFileSync(path.join(__dirname, 'arch_fly.js'), 'utf8');
   eval(src.slice(src.indexOf('function loadPanel()'), src.indexOf('loadPanel();')).replace(/__dirname/g, JSON.stringify(__dirname)).replace('function loadPanel()', 'global.loadPanel = function ()')); global.loadPanel(); }
@@ -42,7 +43,7 @@ const f = (x, n = 1) => (x == null || !isFinite(x)) ? '-' : (+x).toFixed(n);
 
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8') });
 const aH = W.aerodromes.find(a => a.id === 'HOME');
-const A = DS.ARCHETYPES.find(x => x.key === 'motorglider');
+const A = TPL.of(DS).TEST_PLANES.find(x => x.key === 'motorglider');
 const DEF0 = C.buildGen(DS.designBake(A.sel, A.over));
 // runway 13's end and its direction (the runway's own record: the centreline from the end the glider lines up at)
 const ux = Math.cos(aH.hdg), uz = Math.sin(aH.hdg);
@@ -51,7 +52,7 @@ const P0 = { x: aH.x - ux * (aH.len / 2 - 60), z: aH.z - uz * (aH.len / 2 - 60) 
 // one launch: o = { L (m of cable), relDeg, weak, releaseAt (m), T (s), pilot, after (s after the release), noLine }
 function launch(o) {
   o = Object.assign({ L: 1000, T: 150, after: 15 }, o || {});
-  const def = o.key ? C.buildGen(DS.designBake(DS.ARCHETYPES.find(x => x.key === o.key).sel, DS.ARCHETYPES.find(x => x.key === o.key).over)) : DEF0, sim = C.makeSim(def, W); sim.reset(0);
+  const def = o.key ? C.buildGen(DS.designBake(TPL.of(DS).TEST_PLANES.find(x => x.key === o.key).sel, TPL.of(DS).TEST_PLANES.find(x => x.key === o.key).over)) : DEF0, sim = C.makeSim(def, W); sim.reset(0);
   let hdg = Math.atan2(dz, dx);
   C.placeAtLineup(sim, aH, { x: P0.x, z: P0.z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60);
   let xA = sim.axes()[0];

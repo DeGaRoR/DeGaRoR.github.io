@@ -16,6 +16,7 @@
 //                                                   the pilot's circuit, against the real aeroplane
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname, ROOT = path.join(T, '..');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
@@ -45,7 +46,7 @@ const FIX = k => path.join(T, 'fixtures', k + (REAL[k] && REAL[k].wip ? '_wip' :
 function birth(key) {
   const BJ = require('./_bake_joined.js');
   const { D } = BJ.loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const spec = D.designBake(a.sel, a.over);
   spec.cage = Object.assign({}, spec.cage, REAL[key].wip ? {} : FLY, JSON.parse(opt('over', '{}')));   // (the WIP single-seater: nobody aboard to add)
   return { v: spec.v, birth: 1, name: a.name.replace('-alike', '') + (key === 'spitfire' ? '' : key === 'camel' ? ' (round body, open cockpit)' : ' (round body, open cockpits)'),
