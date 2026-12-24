@@ -1,0 +1,12 @@
+### R-PARKED 2026-12-24T11:30:55Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=PARKED
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387284 tris under the Cub, 376718 under the metal Cessna; geometry df33e09f7eab87f9 / a04d7ca30bb71d5b, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+
+──────── summary ────────
+PARKED    PASS   535.4 s
+total            535.4 s
+
+BATTERY: PASS
+### R-PARKED END 2026-12-24T11:39:50Z rc=0
