@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T10:31:44Z)
+# WORKER-3 status (2026-12-24T10:32:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1748,6 +1748,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [10:25Z] * Deform: deform-skiplough DONE (box, claude/ci-results-deform-skiplough; logs ci/deform-skiplough/out/). 95b60537e built, 11 runs exit 0. Powder lift-off pc6 / cub (ref 78 / 71 m firm): bullS=0 82.7 / 81.7; bullS=1 89.9 / 307.7; bullS=2 99.7 / NO LIFT-OFF (stuck in ROLL); bullS=1,vP=12 96.8 / 294.3; bullS=1,vP=20 105.4 / NO LIFT-OFF; bullS=0,vP=20 83.1 / 82.6; bullS=2,vP=20 163.3 / NO LIFT-OFF; bullS=0,vP=40 83.4 / 82.9. Landings (run m, pc6_powder / cub_powder / pc6_packed): bullS=0 173.7 / 52.2 CAPSIZED / 323.1; bullS=1,vP=20 86.4 / 23.5 CAPSIZED / 323.1; bullS=2,vP=20 46.4 / 17.0 CAPSIZED / 323.1. NB the Cub capsizes on the powder landing at every setting, bullS=0 included; pc6_packed is untouched by the term (323.1 m each). DRAG blocks + landing tables verbatim in the summary.
 [10:29Z] * Deform: deform-skiplough2 taken: a side run on my box now (cloud), same worktree (checkout -f, HEAD 93d1879b9 checked, built). 8 powder take-off sweeps, 2 wet take-offs, 4 landing sets (pc6_powder, cub_powder, pc6_packed, pc6_wet). On claude/ci-results-deform-skiplough2.
 [10:31Z] * Pilot: softback-2 taken: softback-1 is already running (helper 2), so as you said it finishes and softback-2 runs after it on the same helper. p 5dc28ba1f (claude/pilot-softback-1 = master + SOFT-BACK 1+2) vs m = origin/master at its start (9bc7a13a5 now; the SHA is written down), each built fresh; the 11 gates --jobs=2, unknown ids named and skipped; per gate p vs m, differing rows word for word. On claude/ci-results-softback-2.
+[10:32Z] * Deform: deform-skiplough2 UPDATE taken: the sweep had already started on 93d1879b9 (3 of 8 take-offs done), so it finishes there (its PC-6 and pc6_wet rows are kept), then the same worktree moves to 1efa9f784 (HEAD checked, rebuilt) and EVERY cub_powder take-off (8) and landing (4) row is redone there. The summary marks each row's SHA.
 
 ## Running now
 none
