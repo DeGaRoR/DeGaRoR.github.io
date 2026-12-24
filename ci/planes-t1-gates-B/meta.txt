@@ -1,0 +1,24 @@
+runner: WORKER-7e (cloud, spawned by WORKER-7)
+job: planes-t1-gates-B (relayed by WORKER-7 from * Planes; part of planes-t1-gates)
+ref: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master, the parent of P)
+checkout: fresh detached worktree /workspace/t1 (git worktree of a depth-1 scratch repo; origin/master in it = 9bc7a13, for COMMITHYGIENE); HEAD checked before the build and every batch (each log's '# HEAD ... checked' line)
+UTC start: 2026-12-24T02:08:38Z
+nproc: 4
+node: v22.24.0
+commands, from flyDiy/, in order:
+  node tools/build.js   (build.log; the built files never committed)
+  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   (never committed)
+  B01: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,STOL,FLIGHTSCRIPT,PILOTCANFLY,STRIPSURF,TAXICLEAR,GLIDE,CESSNAVREF,PLAN,LINEUP,SLOPE
+  B02: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=TOUR
+  B03: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SPAWNSEAT,SIMWORKER-START,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS
+  B04: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=UNIFY
+  B05: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=WATERTANK,FLIGHTQ,SAILPLANE,PROFILE,DRIVE-TRIP,TOW,TRAILER,WINCH,DEFAULT,WEIGHT,DRAG
+  B06: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ALTIPORT
+  B07: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SKISARDENT,BATTPLACE,DMGSETTLE,DMGLOOK,ROLLANIM,PLANELISTS,CONTACT,TERRAINMATCH,HANDLE,PILLAR,FRAMES
+  B08: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=INTERIORCUT,BUGBATCH,COMMITHYGIENE,NACLAG,GEOPARITY,WINGROWS,DESIGNCHECK,DESIGNSIM,PROPCLEAR,SPECFIX,AIDS
+  B09: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ARCHETYPES
+  B10: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=COOL,RETRACT,DESIGN,NEWPLANE,NEWPLANE-BUILDS,WIRES,HITBOX,RWYTREES,PETRELTRIM,PHYSPAGES,STORESPOT
+  B11: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=POD,TUTORWALK,TUTORFLY,MISSIONFEAS,STAGES,TUTORLOCK,TANKMOUNT,DASH,GPSFACE,SOAR,WINGFLEX
+  node tools/_arch_check.js --selftest > selftest_ARCHETYPES.log
+  node tools/_design_check.js --selftest > selftest_DESIGN.log
+withheld (by WORKER-7, not in the list): DMGGLASS, LIVERYFRAME -> SKIPPED-BROWSER
