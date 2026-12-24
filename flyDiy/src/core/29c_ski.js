@@ -49,15 +49,22 @@
 if (typeof GROUND_SOFT !== 'undefined') {
   const fresh = (c, F) => GROUND_SOFT[c].k > F.k ? { fresh: F } : {};
   Object.assign(GROUND_SOFT[8],  { skis: 1, vP: 12, lat: 0.35, plough: 0.6 });                                                  // packed (rolled: no fresh snow)
-  Object.assign(GROUND_SOFT[9],  { skis: 1, vP: 7,  lat: 0.30, plough: 1.0, bullS: 1 }, fresh(9,  { k: 2.0e5, n: 1.5, z: 0.25 }));   // powder (dry, cold: deep and light)
-  Object.assign(GROUND_SOFT[10], { skis: 1, vP: 6,  lat: 0.35, plough: 1.4, bullS: 1 }, fresh(10, { k: 4.0e5, n: 1.2, z: 0.12 }));   // wet ("worse than mud or even beach sand")
+  Object.assign(GROUND_SOFT[9],  { skis: 1, vP: 12, lat: 0.30, plough: 1.0, bullS: 2 }, fresh(9,  { k: 2.0e5, n: 1.5, z: 0.25 }));   // powder (dry, cold: deep and light) - SKI-PLOUGH: vP 7 -> 12, bullS 2
+  Object.assign(GROUND_SOFT[10], { skis: 1, vP: 6,  lat: 0.35, plough: 1.4 }, fresh(10, { k: 4.0e5, n: 1.2, z: 0.12 }));   // wet ("worse than mud or even beach sand")
 // SKI-PLOUGH (A0 24 Dec; the take-off off powder was nearly free - the PC-6 83 m vs 78 m off grass wheels, the Cub 82 vs 71 off
 // packed): bullS - a SUNK SOLE DRIVES THE SNOW AHEAD OF ITS TOE: the dynamic half of SNOW-MUD's wheel bulldozing on the deep rows
 // (their `bull`: rho v^2, the snow's bulk brought to the ski's speed; never their sig, the strength at the face, which the
 // compaction plough already pays under an upturned toe) over the sole's width x its rut, x bullS. The compaction plough alone (w k z^(n+1)/(n+1) x (1/(n+1) +
 // plough)) fades with the speed's stiffening AND the wing's unloading, so by 10 m/s the snow cost the sole ~0.01 g (probe
 // _skidrag_probe.js, W3 deform-skidrag); SKI-REFERENCES 4.1: "Deep snow. Ploughing and compaction drag dominates over sliding
-// friction ... resistance proportional to ski frontal area times sinkage". The rows without `bull` (packed, the muds) carry none
+// friction ... resistance proportional to ski frontal area times sinkage". The rows without `bull` (packed, the muds) carry none.
+// THE PICK (W3 deform-skiplough7, on Pilot's SOFT-BACK 2-5 soft departure; lift-off off powder vs firm ground, PC-6 78 m / Carbon
+// Cub 71 m): bullS 0 / vP 7 (the old law) 84 / 88 m; bullS 2 / vP 7 101 / 120; bullS 2 / vP 12 118 / 165 (x1.5 / x2.3); 2 / 15
+// 128 / 201; 2.5 / 15 152 / the Cub stuck. Target: the rule of thumb's 2-3x the normal distance in powder (Airwork, safepilots.org:
+// "add 10 percent, but wet or powder snow may require two to three times"), a rule for light aeroplanes - the turboprop PC-6 under
+// it, the 180 hp Cub in it; vP 12 keeps the Cub a step off the cliff (2.5 / 15 pins it). vP 12: the soft layer stiffens a
+// ski at speed more slowly - in powder a ski planes late. WET is left as it was (no bullS): its take-off moved 77 -> 80 m with
+// it, so wet's own 2-3x is an open item, not this pick
 }
 // a ski's side grip on the codes with no `lat` (GROUND_SURF's classes 0 grass .. 7 sand; 11 / 12 mud) [EST] - (GROUND_SURF's classes 0 grass .. 7 sand; 11 / 12 mud) [EST]
 const SKI_LAT = { 0: 0.45, 1: 0.55, 2: 0.50, 3: 0.50, 4: 0.10, 5: 0.50, 6: 0.50, 7: 0.50, 11: 0.45, 12: 0.40 };
