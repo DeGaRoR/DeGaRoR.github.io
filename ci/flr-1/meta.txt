@@ -1,0 +1,16 @@
+job flr-1 (* Pilot); nproc 4; is-shallow false
+PART A ref 21e1738d8fa46163722964802088fd18d2299b11; worktree rev-parse 21e1738d8fa46163722964802088fd18d2299b11; start 2026-12-24T04:09:12Z
+A build exit 0
+A commands (from flyDiy/, O=/workspace/out-flr-1/ci/flr-1/A; a 3600 s / 1800 s timeout wrapper added by WORKER-4 so nothing hangs):
+  node --max-old-space-size=3072 tools/_shapefit_probe.js $O skymaster pushPull > $O/probe.txt
+A probe exit 0
+  env ARCH_ALLGAME=1 ARCH_PAGE=$O/shape_nofit.json node tools/_arch_check.js --only=skymaster > $O/skymaster_nofit.log
+A arch skymaster nofit exit 0
+  env ARCH_ALLGAME=1 ARCH_PAGE=$O/shape_fit.json node tools/_arch_check.js --only=skymaster > $O/skymaster_fit.log
+A arch skymaster fit exit 0
+  env ARCH_ALLGAME=1 ARCH_PAGE=$O/shape_nofit.json node tools/_arch_check.js --only=pushPull > $O/pushPull_nofit.log
+A arch pushPull nofit exit 0
+  env ARCH_ALLGAME=1 ARCH_PAGE=$O/shape_fit.json node tools/_arch_check.js --only=pushPull > $O/pushPull_fit.log
+A arch pushPull fit exit 1
+A git status tracked changes (the build, never committed): 7
+A end 2026-12-24T04:15:51Z
