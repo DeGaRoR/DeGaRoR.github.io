@@ -2,6 +2,7 @@ DONE pl-matonce-1: 7 PASS, 0 FAIL, 1 NO VERDICT. MATONCE NO VERDICT (no GATE lin
 ref b1bedc762b982e5a61ad8c65a8832ecb0e549c66 ("MATONCE: the world's matrices walked once a frame (WS-575 probe follow-up)"). Built here uncommitted (node tools/build.js); built files never committed or pushed.
 Command, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=MATONCE,UISMOKE,UISMOKE-PHONE,BOOT,WATER,COMMITHYGIENE,GARAGEFIRST,PHONETRIP --jobs=2
 Node only: a watcher killed any Chrome/headless process every 15 s (log: watcher lines below, none = never fired).
+MATONCE = NO VERDICT (missing GATE line), by the rule "verdicts only from each gate's own GATE line". Reason: tools/_matonce_check.js:100 prints "MATONCE: PASS" WITHOUT the "GATE " prefix (console.log(bad ? 'MATONCE: ' + bad + ' FAIL' : 'MATONCE: PASS')), and run_gates.js:1857 wants /^GATE MATONCE: PASS$/m, so the runner books it FAIL in 0.1 s and the battery reads "BATTERY: FAIL". The check itself exited 0 with all of its rows "ok" (1a-1l, 2a-2h, 3a-3c; none FAIL) and its last line is "MATONCE: PASS". The fix is one word in the check (print "GATE MATONCE: ..."); I did not touch it (no gate edits).
 
 == each gate: verdict and FAIL rows, word for word ==
 MATONCE        NO VERDICT (no GATE line)
