@@ -1,0 +1,20 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,STOL,FLIGHTSCRIPT,PILOTCANFLY,STRIPSURF,TAXICLEAR,GLIDE,CESSNAVREF,PLAN,LINEUP,SLOPE
+# HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+# UTC start 2026-12-24T02:08:43Z
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 30 s, STOL 30 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 60 s, STOL 60 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 90 s, STOL 90 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 120 s, STOL 120 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 150 s, STOL 150 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 180 s, STOL 180 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 210 s, STOL 210 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 240 s, STOL 240 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 270 s, STOL 270 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 300 s, STOL 300 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 330 s, STOL 330 s
+[run_gates] 0/18 jobs done · running FLIGHTSCRIPT 360 s, STOL 360 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 390 s, PLAN 24 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 420 s, PLAN 54 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 450 s, PLAN 84 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 480 s, PLAN 114 s
+[run_gates] 1/18 jobs done · running FLIGHTSCRIPT 510 s, PLAN 144 s
