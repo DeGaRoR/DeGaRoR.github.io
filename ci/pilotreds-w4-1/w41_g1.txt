@@ -1,0 +1,106 @@
+=== ALTIPORT ===
+--- shard 0/4 (1169.2 s) ---
+the user's Cub: ok   HOME > tw_ski          711 s | dep: turned 146.3 deg, roll 108.9 m in, lift-off 94.6 m | final 1537.7 m / 779 m, clear 13.6 m (ground) | td sink 1.28 m/s, 13.4 m/s, run 7 m, off -0.5 m | fuel 26.7 L (523 s)
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 828.2 m MSL, 1537.7 m out (119.3 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1072 s | dep: turned 146.3 deg, roll 108.9 m in, lift-off 94.6 m | final 338.8 m / 408.3 m, clear 44 m (ground) | td sink -1.16 m/s, 14.7 m/s, run 0 m, off -0.8 m | fuel 26 L (646 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (1112.0 s) ---
+doctored: ok   HOME > tw_ski          709 s | dep: turned 146.3 deg, roll 108.9 m in, lift-off 94.6 m | final 1537.5 m / 705.8 m, clear 13.8 m (ground) | td sink 1.3 m/s, 13.5 m/s, run 7 m, off -0.5 m | fuel 26.7 L (536 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1112 s | dep: turned 146.3 deg, roll 108.9 m in, lift-off 94.6 m | final 335.6 m / 361.8 m, clear 10.4 m (ground) | td sink 1.16 m/s, 14 m/s, run 48 m, off -0.4 m | fuel 25.8 L | FAULTS yield (193 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.8563062906255})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 2 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (575 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 193 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.8563062906255}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (802.2 s) ---
+the metal Cessna: FAIL HOME > tw_ski          995 s | dep: turned 144.3 deg, roll 109.9 m in, lift-off 169.6 m | final 1678 m / 824.4 m, clear 18.1 m (ground) | td - | fuel 16.9 L | warnings go-around at 530.3 s; go-around at 746.1 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759})); break (26 member(s) broke); prop-strike (the propeller struck (ground, t 990.3)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (802 s)
+    verdicts rotate-pull: the nose will not come up at 27.6 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | go-around: unstabilised approach at 58 m: 18 m off the centreline (attempt 1) | go-around: unstabilised approach at 12 m: high 6 m on the slope (attempt 2) | committed-unstable: unstabilised (high 6 m on the slope) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1127,"breaks":26,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1678 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (3)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (191.9 s) ---
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 309.9 m; the law 493 m (flat 580 m): measured ratio 0.534 vs altiK 0.85
+  ([shard 3/4])
+GATE ALTIPORT: PASS
+=== UNIFY ===
+--- shard 0/4 (1229.8 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.6,"need":292,"needShort":245,"room":175,"grade":0.067}
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (634.9 s) ---
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.36, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: PASS
+--- shard 2/4 (341.2 s) ---
+ok   STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: PASS
+--- shard 3/4 (431.2 s) ---
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: PASS
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski, grass Crr 0.05; steep station s -13.150000000000006 grade 11.39 %, mild station s 68.15 grade 2.98 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 11.39 %, mild 2.98 %
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -3.15 m/s
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.42 cm in 2-10 s (0.12 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.33 cm across the wheels in 2-10 s (rolled -3.68 cm along them, 3.91 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+8 checks, 3 failed
+GATE SLOPE: FAIL (3)
+(exit code 1)
+=== SKISFLY ===
+  touchdown 1.28 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+=== WS109 ===
+--- shard 0/4 (489.3 s) ---
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+--- shard 1/4 (1325.9 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (969.3 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (636.2 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+
+──────── summary ────────
+ALTIPORT  FAIL  1169.2 s  [4 shards]
+UNIFY     FAIL  1229.8 s  [4 shards]
+SLOPE     FAIL    97.4 s
+SKISFLY   PASS   431.7 s
+WS109     PASS  1325.9 s  [4 shards]
+total           4254.0 s
+wall            2669.3 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.

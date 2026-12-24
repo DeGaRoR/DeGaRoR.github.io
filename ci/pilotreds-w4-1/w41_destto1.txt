@@ -1,0 +1,6 @@
+  ltd:metal: ok (1041 s) [shard 1/3]
+  ltd:jodel: ok (463 s) [shard 1/3]
+  store:cub: ok (204 s) [shard 1/3]
+DESTTO: 0 failure(s), 1707 s [shard 1/3]
+GATE DESTTO: PASS
+SHARD 1/3: 3 of 8 heavy jobs
