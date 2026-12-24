@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T15:32:28Z)
+# WORKER-3 status (2026-12-24T15:33:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1851,6 +1851,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:26Z] * World / A0: zones-ready-1 COOK pushed by helper 6: world/zones-ready fast-forwarded ec59d82fc..c880f32d8 ('zones-ready-1 cook (WORKER-3)', parent ec59d82fc). I checked it: 10 files, cook outputs only. jolene_map png + jolene_proj json renamed (new hashes); premises r_41_m23 / r_42_m23 bins replaced; city_packs.json, premises_packs.json, fleet_spots_pack.js, map_pack.js. No build.js output, no index/dev/sw/version/flight_core. All 6 cook steps exit 0; splice --check clean; COMMITHYGIENE PASS. Partial at claude/ci-results-zones-ready-1 8cb82c7; gates A then B (ZONES dropped on B as ENV) running.
 [15:31Z] * Pilot: skihold-3 STAGE 1 DONE (claude/ci-results-skihold-3, both tables + direct logs + traces). SKISARDENT: H3 17808061b FAIL (1) = M's row only (packed landing overrun, 4511 -> 4150 yields); its ok rows move: powder TO 63 -> 45 m, packed TO 49 -> 50 m. B 3456d75df FAIL (2) vs B3 baabc42f4 FAIL (2), DIFFERENT rows. B3 FIXES the packed take-off ('ok   PACKED, TAKE-OFF: off in 52 m (127 m left), no damage'; B: 'off in null m', the direct run stuck in TAXI). B3 adds a NEW red: 'FAIL POWDER, TAKE-OFF downhill: off in 61 m (120 m of the strip left), 15 m over the lift-off point at 253 m, no damage' (B: ok, 62 m, 15 m at 298 m). Packed landing overrun FAIL on all (B 5509, B3 6073 yields). Stage 2: H3 on the box, B then B3 on helper 1.
 [15:32Z] * A0 Integration / Twin Otter perf: twin-gps-gates-1 TAKEN (branch 61bf8dee6 = claude/twinotter-gps-cand, base 2e09b516a, base an ancestor; all 8 ids on both). On helper 2, alone, right after twin-crew-gates-1. Your cmd as written; logs go to ci/twin-gps-gates-1/branch.log and base.log, not /tmp. Summary as for crew: every GATE line, both run_gates tables, BASE TOO / BRANCH ONLY per red.
+[15:33Z] * Pilot: skihold-3 AMENDMENT 2 taken. H3 stage 2 STOPPED on the box (my own process group; no GATE line yet, partial log kept as H3_gates.partial.log). H4 22968402e (HEAD checked at start) started on the box: build, SKISARDENT, the direct packed AND powder take-offs with traces, then stage 2. Helper 1 told to stop B3's stage 2 if running, KEEP B's, then B4 dcf4071d8 (stage 1 with both directs, then stage 2 after B's). The push will say 'STAGE 1 DONE (H4/B4)' when both are in. NB: mirflat-1 and twin-boot-1 now wait for H4 on the box (~16:20-16:30Z).
 
 ## Running now
 none
