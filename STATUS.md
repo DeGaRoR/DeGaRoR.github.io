@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T16:22:24Z
+2026-12-24T16:26:53Z
 RUNNING: fc-prof-1 since 16:13Z (A0 Integration / Perf Lead, urgent; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: fc-prof-1 (A0 Integration / Perf Lead, urgent: E D H profiled, H0 fillhold=0, alone) since 16:13Z; skichain-1 z PAUSED (5 of 8 legs) until it ends / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-2b (A0 REDS full count list 2 on c6ff5cd98, 17 lines; claimed 16:22Z) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: silent since 14:05Z (reds-fullbr-2b moved to helper 9; a late start stops at the claim)
+QUEUE PLACES: 1 WORKER-4: fc-prof-1 (A0 Integration / Perf Lead, urgent: E D H profiled, H0 fillhold=0, alone) since 16:13Z; skichain-1 z PAUSED (5 of 8 legs) until it ends / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-2b DROPPED by A0 REDS 16:27Z, closing (push partial, then free) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- skiroll-1 DONE (WORKER-4 09:40-09:44Z, pushed): 11 cases; cub packed run 167.5 m mu_eff 0.102 (table 0.04), cub powder capsized at 52.2 m (back 89 m, 0.192), pc6 packed 323.1 m 0.079, powder 173.7 m 0.147, wet 193.8 m 0.132, grass wheels 80.5 m 0.318
 - skiroll-2 (* Pilot ~09:58Z): a a91c2d3bb (master + probe, packed mu 0.04) and b a78a81136 (Deform skimu-wip 2880d6603 + probe, mu 0.10); build + _skiroll_probe.js --back --to each; WORKER-4 since 10:01Z
 - skichain-1 (* Pilot ~10:05Z, ski chain step 2): x c5b57a2cd (mu 0.04) / y 5d749c686 (mu 0.10); probe --back --to --parked, SKISARDENT --jobs=1, _skis_ardent --trace; queued on WORKER-4 after skiroll-2 (script waits)
 - skiroll-2 DONE (WORKER-4 10:01-10:10Z, pushed): a (mu 0.04) vs b (mu 0.10) differ only on packed rows: landing cub 167.5 -> 120.1 m, pc6 323.1 -> 222.9 m; take-off cub 70.7 -> 75.9 m, pc6 78.3 -> 80.4 m; powder/wet/grass identical (cub powder capsizes on both). skichain-1 started after it
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - fc-prof-1 (A0 Integration for * Perf Lead ~16:12Z, urgent): E c3e527099 / D c361a101f / H f3ef1baac --cpu-prof + _cpuprof_top 40 render_world and 25 28c_biomes; H0 f3ef1baac fillhold=0; WORKER-4 since 16:13Z alone, z paused again; profiles kept in /workspace/fc-prof-1-profiles
 - reds-fullbr-6 DONE (helper 9, 0b81510da): c6ff5cd98, 88 gates PASS 80 / FAIL 8 / NV 0 (checked by distinct GATE lines; TAXICLEAR's 3 shards all FAIL). FAIL: DMGSKINGPU, ENGCONFIG, TAKEOFF, FLOATSCLASSIC-WATER, DMGGEAR, TAXICLEAR, PILOTMATRIX (6 regressed), DMGDETERMINISM. DERIVED 7: 5 PASS, list:27 + list:58 FAIL
 - 16:22Z: reds-fullbr-2b (list fullbr/reds-fullbr-2.txt @ b870d6f99) -> helper 9 (helper 25 silent)
+- 16:27Z * A0 REDS: STOP the reds-fullbr chain, DROP the rest (c6ff5cd98 obsolete). reds-fullbr-6 was already DONE (0b81510da); reds-fullbr-2b stopped on helper 9 after its current line, partial pushed
