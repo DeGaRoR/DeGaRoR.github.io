@@ -271,6 +271,7 @@ function houseWorkerBody(G, port) {
             const a = O.pavedAt ? O.pavedAt(x, z, m.sideR1) : null; if (a) put(q1, k, a);
             if (q2) { const b = O.pavedAt(x, z); if (b) put(q2, k, b); }
           } }
+        if (m.RES === 2) latKeep(m, cs, g, per, q1.idx);   // (WS-336: kept for the roads' borders, below)
         const P1 = pack(q1), P2 = q2 ? pack(q2) : null, tr = [g.buffer, P1.idx.buffer, P1.d.buffer, P1.dPre.buffer, P1.halfW.buffer].concat(P2 ? [P2.idx.buffer, P2.d.buffer, P2.dPre.buffer, P2.halfW.buffer] : []);
         const ms = now() - t0; st.patchMs = (st.patchMs || 0) + ms; st.patchChunks = (st.patchChunks || 0) + cs.length; st.bytes += sizeOf(tr);
         send({ cmd: 'patchf', epoch: m.epoch, seq: m.seq, b0, n: cs.length, g, q1: P1, q2: P2, ms }, tr);
@@ -300,6 +301,16 @@ function houseWorkerBody(G, port) {
   // the closures are made here - the road's polyline (PREMISES_GEN.polyRoad), the frame's toWorld, the ground's build read,
   // the lift over another pavement (j.lift) and, for a road, the keep-off-the-strips factor: the page's own stripKeep, by
   // its source text (m.keepSrc, self-contained over O and PG). Built by pavement.js's builders, posted as pavPack's arrays.
+  // (WS-336) THE PATCH'S GROUND, KEPT FOR THE ROADS: a road's border is laid over the patch's 2 m lattice (pavement.js sideOver),
+  // and this worker has just read those very heights for the patch (its queue takes the patch first) - kept a chunk at a time
+  // with a pavement in it, until the roads asked are built, for this composition and this wear alone; a vertex not here is read
+  // as before
+  const LAT = { key: null, n: 0, m: new Map() };
+  const latKeyOf = wear => st.epoch + '|' + JSON.stringify(wear || null);
+  function latKeep(m, cs, g, per, hit) { const key = latKeyOf(m.wear); if (LAT.key !== key || LAT.n !== m.n) { LAT.key = key; LAT.n = m.n; LAT.m.clear(); } const on = new Uint8Array(cs.length); for (const k of hit) on[Math.floor(k / per)] = 1;
+    for (let c = 0; c < cs.length; c++) if (on[c]) LAT.m.set(cs[c][0] * 65536 + cs[c][1], g.slice(c * per, (c + 1) * per)); }
+  function latAt(wear) { if (LAT.key !== latKeyOf(wear) || !LAT.m.size) return null; const n = LAT.n;
+    return (i, j) => { const ci = Math.floor(i / n), cj = Math.floor(j / n), a = LAT.m.get(ci * 65536 + cj); return a ? a[(j - cj * n) * (n + 1) + i - ci * n] : undefined; }; }
   let keepFn = null, keepSrc = null, keepO = null;
   function pave(m) {
     const PAV = G.PAVEMENT, PG = G.PREMISES_GEN, W = st.world;
@@ -315,19 +326,21 @@ function houseWorkerBody(G, port) {
         if (j.kind === 'road') {
           const rd = O.roads.find(r => r.id === j.id); if (!rd) throw new Error('no road ' + j.id);
           if (keepSrc !== m.keepSrc || keepO !== O) { keepFn = (new Function('O', 'PG', m.keepSrc))(O, PG); keepSrc = m.keepSrc; keepO = O; }
-          g = PAV.roadGeometry(G.THREE, Object.assign({}, j.o, { road: PG.polyRoad(rd.pts, rd.w), toWorld: (x, z) => O.frame.toWorld(x, z), heightAt: hB, shoulderK: keepFn, liftAt }));
+          g = PAV.roadGeometry(G.THREE, Object.assign({}, j.o, { road: PG.polyRoad(rd.pts, rd.w), toWorld: (x, z) => O.frame.toWorld(x, z), heightAt: hB, shoulderK: keepFn, liftAt, latticeAt: latAt(m.wear) }));
         } else {
           const pp = (O.pavePolys || []).find(p => p.id === j.id); if (!pp) throw new Error('no polygon ' + j.id);
           g = PAV.polyGeometry(G.THREE, Object.assign({}, j.o, { poly: pp.poly.map(q => O.frame.toWorld(q[0], q[1])), heightAt: hB, liftAt }));
         }
-        const p = PAV.pavPack(g), ms = now() - t0;
+        // (WS-369) m.side: the border laid later - only the heights and the normals go back (pavement.js sidePack)
+        const p = m.side && PAV.sidePack ? PAV.sidePack(g) : PAV.pavPack(g), ms = now() - t0;
         st.paveMs = (st.paveMs || 0) + ms; st.paves = (st.paves || 0) + 1; st.bytes += sizeOf(p.tr);
-        send({ cmd: 'pavef', epoch: m.epoch, seq: j.seq, r: p.r, ms }, p.tr);
+        send(m.side ? { cmd: 'pavef', epoch: m.epoch, seq: j.seq, side: p.r, ms } : { cmd: 'pavef', epoch: m.epoch, seq: j.seq, r: p.r, ms }, p.tr);
       } catch (e) { port.post({ cmd: 'pavef', epoch: m.epoch, seq: j.seq, miss: 'error: ' + (e && e.message) }); }
       finally { if (W.setWearScales) W.setWearScales(null); }
     };
     // (a unit a job: the queue below picks the next by what the page reads first)
-    return Promise.all(m.jobs.map(j => unit(PRI.pave, () => one(j)))).then(() => {
+    return Promise.all(m.jobs.map(j => unit(m.side ? PRI.side : PRI.pave, () => one(j)))).then(() => {
+    LAT.key = null; LAT.m.clear();   // (the roads are built: their heights go)
     port.post({ cmd: 'stats', stats: { built: st.built, hits: st.hits, misses: st.misses, genMs: Math.round(st.genMs), initMs: Math.round(st.initMs), composeMs: Math.round(st.composeMs), cache: !!st.db,
       mb: +(st.bytes / 1048576).toFixed(1), moved: st.moved, kept: st.kept, tallies: st.tallies || 0, strips: st.strips || 0, stripMs: Math.round(st.stripMs || 0), patchChunks: st.patchChunks || 0, patchMs: Math.round(st.patchMs || 0),
       paves: st.paves || 0, paveMs: Math.round(st.paveMs || 0) } });
@@ -350,7 +363,7 @@ function houseWorkerBody(G, port) {
   // epoch's units then answer 'stale', as they would to a newer composition). Every answer is the bytes it was. m.fifo
   // (?hworder=fifo): units in arrival order, for the A/B. The returned promise is the harness's (tools/_page_node.js acks a
   // message when every unit of it has run), a browser ignores it.
-  const PRI = { first: 0, patch: 1, matmap: 2, pave: 3, strips: 4, jobs: 5, late: 6 };
+  const PRI = { first: 0, patch: 1, matmap: 2, pave: 3, strips: 4, jobs: 5, late: 6, side: 7 };   // (side: WS-369, the roads' border once the player flies - after everything)
   const UQ = []; let uOrd = 0, pumping = false;
   const breath = (() => {   // a macrotask with no timer clamp: the port's pending messages are delivered before it
     if (typeof MessageChannel === 'undefined') return () => new Promise(r => setTimeout(r, 0));

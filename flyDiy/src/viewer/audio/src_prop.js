@@ -52,7 +52,9 @@
     const prop = def.params && def.params.prop;
     for (let i = 0; i < Math.min(MAX, P.nE); i++) {
       let cfg;
-      try { cfg = PS.propSoundConfig(spec, i, undefined, prop); } catch (e) { console.warn('flyDiy audio: prop ' + i + ' has no voice', e); continue; }
+      // (PROPELLER n: an engine with its own propeller sings with its own disc - def.params.props[i], 64_gen_build)
+      const pI = (def.params && def.params.props && def.params.props[i]) || prop;
+      try { cfg = PS.propSoundConfig(spec, i, undefined, pI); } catch (e) { console.warn('flyDiy audio: prop ' + i + ' has no voice', e); continue; }
       const running = (+P.running[i] || 0) > 0, rpm = +P.rpm[i] || 0;
       let drv = null;
       if (cfg.driver === 'turbine' || cfg.driver === 'electric') {

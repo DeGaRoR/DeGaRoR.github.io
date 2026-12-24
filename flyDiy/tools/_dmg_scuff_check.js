@@ -270,6 +270,14 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
   yes(/const SCUFF = data\.cage \? scuffFor[\s\S]*?scuff: scuffAt,/.test(app) && /const scuffAt = SCUFF \? scuffAttach\(/.test(app), 'the attributes are attached only with the layer on (scuffAttach behind SCUFF)');
   yes(/\.then\(\(\) => scuffPrelink\(inW\)\)/.test(app) && /function scuffPrelink\(inW\) \{\n\s+const at = model && model\.scuff;\n\s+if \(!at \|\| !at\.W/.test(app) && /at\.W\.awake = at\.any; S\.wakeSet\(at\.W\);/.test(app),
       'the roll-out links the awake programs (compileCraftLinks -> scuffPrelink, nothing with the layer off); the block wakes with the first damage drawn');
+  // WS-484: a settings change in flight re-keys the craft's programs; the settings screen re-links the damage's awake ones too
+  // (the scuff's again, the crash's afresh unless one is still running) - the first scuff after a shadows change linked the glass pane in flight
+  { const ss = (app.match(/function settleScreen\(what\) \{[\s\S]*?\n  \}\n/) || [''])[0], dr = (app.match(/function damageRekey\(\) \{[\s\S]*?\n  \}\n/) || [''])[0];
+    yes(/\.then\(\(\) => garage \? null : rungPrelink\(\)\)[^\n]*\n\s+\.then\(\(\) => garage \? null : damageRekey\(\)\)/.test(ss)
+      && /const running = model\.crashPre && model\.crashPre\.job && !model\.crashPre\.done \? model\.crashPre\.job : null;/.test(dr)
+      && /return Promise\.resolve\(running\)\.catch\(\(\) => \{\}\)\.then\(\(\) => \{ model\.crashPre = null; return damageLinks\(craftInWorldNow\); \}\);/.test(dr)
+      && /function damageLinks\(inW\) \{\n\s+return Promise\.resolve\(\)\.then\(\(\) => scuffPrelink\(inW\)\)\n\s+\.then\(\(\) => crashPrelink\(inW\)\);\n  \}/.test(app),
+      "WS-484: the settings screen in flight re-links the damage's awake programs after the rungs (a running crash prelink waited for, then the roll-out's own path again: damageLinks = scuffPrelink, crashPrelink afresh) - no awake program keyed for the old settings"); }
   const fb = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'flown_bake.js'), 'utf8');
   yes(/const re = m\.userData && m\.userData\.scuffRe;\n\s+b = m\.userData && m\.userData\.flownBaked \? copyMat\(m, re \? re\(FB_BAND_HOOK\) : FB_BAND_HOOK/.test(fb), 'flown_bake.js: the baked band keeps a wrapper only a damage material carries (scuffRe)');
   const sol = fs.readFileSync(path.join(ROOT, 'src', 'core', '30_solver.js'), 'utf8');

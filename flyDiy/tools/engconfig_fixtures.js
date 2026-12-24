@@ -33,8 +33,18 @@
 //   the outfit's drawn/ctl and the lamp census off the card: G2809 billed as drawn 4a5581e8d (25 Oct, re-landed a18ba17c2)
 //   the last 1e-7 m of the tails and nacelles: the fin taper's and the nacelle step's own rounding
 // No field moved without one of these. GATE ENGCONFIG's 3 quad flight rows are not the files' (claude/ready/reds-quad-2-1).
+//
+// REBAKED 24 Dec 2026 (* Livery, A0's re-bake word via A0 Assist), RE-BAKED AGAIN the same day on brutus-1 9516e068a after
+// planes-genfuel-4 was reverted out of brutus-1 (to PHYSICS, A0): THE FOUR ONLY - the push-pull and the trimotor are not
+// rewritten here (they differ from their files on master 9bc7a13a5 too). Bake: W8 livery-four-2 (caches off, forced checkout,
+// built; claude/ci-results-livery-four-2), the four's file whole. Against the file before both re-bakes, one field moved:
+//   eng_coverStyle 4 (added): heads-1 (brutus-1 97d4274d0; Livery) - the Rotax 912 preset's own cylinder cover plate, written
+//     into the card by applyEngPreset as WIDTH-1's cylK is; drawing only (no src/core file reads it; GATE ENGID 11c)
+// The nose tank is back to the energy layer's own 60 L deck auto-fit (genfuel-4's lifted 90 L box left with its merge).
+// No other field of the four moved.
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const BJ = require('./_bake_joined.js');
 const LB = require('./_load_build.js');
@@ -47,7 +57,7 @@ const FIX = {
 const ENGCFG_FILES = { pushpull: 'build_v10_engcfg_pushpull_2026-10-22.json', trimotor: 'build_v10_engcfg_trimotor_2026-10-22.json', four: 'build_v10_engcfg_four_2026-10-22.json' };   // (CANON-CLEAN: test copies, by name)
 const fileOf = k => path.join(T, 'fixtures', 'test_copies', ENGCFG_FILES[k]);
 function bake(k) {
-  const F = FIX[k], a = D.ARCHETYPES.find(q => q.key === F.card);
+  const F = FIX[k], a = TPL.of(D).TEST_PLANES.find(q => q.key === F.card);
   const r = BJ.bakeJoined(D.designBake(a.sel, a.over));
   // ...and then what the GAME holds once it has loaded that (tools/_load_build.js: the load door, the join, the
   // energy layer's tank write-back), until it no longer moves: the file is the game's own fixpoint, so opening it in

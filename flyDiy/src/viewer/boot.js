@@ -33,6 +33,7 @@
 //   sub(frac)                G640: the current step's own progress (0..1, only ever
 //                            raises it) - the shader compile's linked/seen count
 //   card(dir)                G640: the carousel one card on (+1) or back (-1)
+//   onShow(set, opt) / onHide()  BUILDERS-HANDBOOK-1: set by handbook/boot_hb.js, called as a screen comes up and lifts
 //   hold() / go(lift)        B8 (G1025): THE SETUP SCREEN'S HOLD. hold() - the player
 //                            touched an option on the loading screen: the load
 //                            finishes and the overlay WAITS (state 'waiting', the
@@ -682,6 +683,8 @@
   const upCls = on => { try { if (HAS_UI && doc.documentElement && doc.documentElement.classList) doc.documentElement.classList.toggle('fdBoot', !!on); } catch (e) {} underSync(on); };
   function hide() {
     rec('gone'); const b = $('boot'); B.state = 'gone'; B._hold = false; shaders(null); upCls(false);
+    // BUILDERS-HANDBOOK-1: the handbook's chapter leaves with the screen (handbook/boot_hb.js), nothing animates under the game
+    if (typeof B.onHide === 'function') { try { B.onHide(); } catch (e) {} }
     if (HAS_UI) { const t = now(); setBar(shown(t), 1, 250, t); text('bootPct', '100 %'); }
     // the roll-out's first picture, fetched now that the page is idle: its world step holds the main thread
     // for seconds, and a picture asked for under it would land after it - an empty background meanwhile
@@ -709,6 +712,8 @@
     text('bootWhy', '');
     rec('show', { set: B.set });
     deal((opt && opt.deck) || B.set);
+    // BUILDERS-HANDBOOK-1: a chapter of the handbook for this screen (handbook/boot_hb.js; not the settings screen's)
+    if (typeof B.onShow === 'function') { try { B.onShow(B.set, opt); } catch (e) {} }
     startTick();
     if (opt && opt.steps) run(opt.steps, opt);
   }

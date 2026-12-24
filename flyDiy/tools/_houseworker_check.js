@@ -144,6 +144,16 @@ async function child(mode, idbDir, outFile) {
   // of its load, so cold / warm / partial differed from local there). So the gate gives the ticks a flight's first frames would
   await P.until(() => { if (airPending().length) R.tick(0); return !airPending().length; }, 120000);
   out.airWait = { pending: airPending(), ms: Math.round(W.performance.now() - airT0) };
+  // THE LIGHT AT ONE INSTANT FOR EVERY CHILD (WS-549, 24 Dec; A0: 'read both builds at the SAME virtual time ... over excluding those
+  // fields'): the day's hand (render_premises LAMPS.update) writes every finish's clock-driven uniforms each frame - the panes (x on),
+  // the fixtures, the chimney smoke (uSmokeLit: the exposure's inverse^1.35) - and each child reaches this line at its own virtual
+  // time. At the old boot day (17:00) the exposure sat under 0.92 and the smoke at 1 in every child; at the weather menu's showcase
+  // evening (20:30) it moves, and cold / warm / partial differed from local in uSmokeLit alone (0.54163 vs 0.54127, 8 entries: wxhw-
+  // probe2). So every child hands the page's own update ONE fixed state (the eye at the origin, the lamps' level 0, exposure 2) before
+  // the digest: a finish the worker built and registered with the hand reads what local's reads; one it failed to register keeps its
+  // build value and still parts - a night material bug stays caught (nothing is left out of the digest)
+  if (R.lamps && R.lamps.update && W.THREE) R.lamps.update(new W.THREE.Vector3(0, 0, 0), 0, 2);
+  out.lampsFixed = !!(R.lamps && R.lamps.update && W.THREE);
   const DET = !!process.env.HOUSEWORKER_DETAIL;
   for (const [id, h] of R.houses) out.entries[id] = { d: DET ? digestEntry(W, h, true).d : digestEntry(W, h), parts: DET ? digestEntry(W, h, true).parts : undefined, kind: h.plot && h.plot.isItem ? 'item' : h.plot && h.plot.isFence ? 'fence' : h.plot && h.plot.isObject ? 'object' : h.plot && h.plot.isPark ? 'park' : 'house', failed: !!h.failed };
   out.queued = R.stats.queued;
@@ -208,6 +218,7 @@ function verdict(res, ok) {
   const L = res.local;
   const thrown = C => (C.thrown || []);
   for (const m of ['local', 'cold', 'warm', 'partial']) if (res[m]) ok(!thrown(res[m]).length, m + ': no script, timer or frame of the page threw' + (thrown(res[m]).length ? ' (' + thrown(res[m]).length + ': ' + String(thrown(res[m])[0]).slice(0, 160) + ')' : ''));
+  for (const m of ['local', 'cold', 'warm', 'partial']) if (res[m]) ok(res[m].lampsFixed === true, m + ': the day\'s hand set to the one fixed state before the digest (WS-549: every child read at one light)');
   if (L) {
     const t = sumCalls(L.calls, /:town$/);
     console.log('  local: the town step\'s generation on the page\'s thread ' + JSON.stringify(t));

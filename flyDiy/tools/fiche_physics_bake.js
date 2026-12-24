@@ -6,6 +6,9 @@
 // The pictures' frames are not baked: the page fits them on its own pictures (fitFrame).
 //   node tools/fiche_physics_bake.js [--only <key,key>] [--jobs N] [--dry] [--prune] [--dedupe]   (a full bake prunes the fiches gone from the index; --prune alone only prunes;
 //   every bake then dedupes - a page byte-identical to an earlier fiche's is that fiche's, by the index's physicsAt; --dedupe alone only dedupes)
+//   node tools/fiche_physics_bake.js --perf [--only <key,key>]   (WS-547: only the Performance page's data, 66d genPerfCharts, written into
+//   each fiche's own physics.json as its `perf` - the rest of the page as baked; the same load door, the same build; seconds a plane, not
+//   the bench to destruction's minutes. A full bake writes it too: genFichePages carries it)
 'use strict';
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const T = __dirname, FLY = path.join(T, '..'), OUT = path.join(FLY, 'media', 'fiches');
@@ -65,6 +68,22 @@ function dedupe() {
   }
   fs.writeFileSync(IP, JSON.stringify(J, null, 1) + '\n');
   return moved;
+}
+if (argv.includes('--perf')) {
+  const C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_load_build.js'));
+  let n = 0, bad = 0;
+  for (const r of rows) {
+    const f = path.join(OUT, r.dir, 'physics.json');
+    if (!fs.existsSync(f)) { console.log(r.thumb.padEnd(40), 'no own physics.json (a pointer, or never baked): skipped'); continue; }
+    try { const t0 = Date.now(), D = JSON.parse(fs.readFileSync(f, 'utf8')), P = C.genPerfCharts(C.buildGen(LB.loadBuild(r.file).spec));
+      D.perf = P; fs.writeFileSync(f, JSON.stringify(D)); n++;
+      const M = P.marks || {};
+      console.log(r.dir.padEnd(36), P.kind.padEnd(8), P.kind === 'powered' ? 'Vy ' + (M.Vy * 3.6).toFixed(0) + ' km/h ' + (M.roc || 0).toFixed(1) + ' m/s, top ' + (M.Vmax ? (M.Vmax * 3.6).toFixed(0) : '-') + ' km/h'
+        : 'L/D ' + (M.LD || 0).toFixed(1), ((Date.now() - t0) / 1000).toFixed(1) + ' s');
+    } catch (e) { bad++; console.log(r.dir.padEnd(36), 'FAILED: ' + e.message); }
+  }
+  dedupe();
+  console.log('fiche_physics_bake --perf: ' + n + ' written, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
 }
 if (argv.includes('--prune')) { prune(); process.exit(0); }
 if (argv.includes('--dedupe')) { dedupe(); process.exit(0); }

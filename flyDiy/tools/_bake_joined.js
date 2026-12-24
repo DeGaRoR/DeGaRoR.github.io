@@ -28,6 +28,7 @@
 // flies the spec should print them — the bench files each as a failed test.
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const vm = require('vm');
 const T = __dirname;
@@ -80,11 +81,14 @@ function joinIn(W) {
   JOIN_IN = W;
 }
 
-function bakeJoined(spec0) {
+function bakeJoined(spec0, opt) {
   const SH = require(path.join(T, '_scene_headless.js'));
   const t0 = Date.now();
   const spec = JSON.parse(JSON.stringify(spec0));
-  const r = SH.sceneBuild(spec, { garage: spec });
+  // (WS-563: a card bake is a LOAD - the page's load door first, so what was baked before in this process changes
+  // nothing: no engine-preset starter fires on the difference from the previous card; opt.slider keeps the old door,
+  // a second build as a slider drag, for the gate that shows what the load door changes)
+  const r = SH.sceneBuild(spec, { garage: spec, load: !(opt && opt.slider) });
   const W = r.W;
   // THE PAGE'S MOUNT HIERARCHY (measured, 2026-09-15): the join's edMount()
   // walks up from the wing group to the group whose GRANDPARENT is the
@@ -114,7 +118,7 @@ function bakeJoined(spec0) {
 
 function bakeCard(key) {
   const { D } = loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   if (!a) return null;
   const spec0 = D.designBake(a.sel, a.over);
   return Object.assign({ key, name: a.name }, bakeJoined(spec0));

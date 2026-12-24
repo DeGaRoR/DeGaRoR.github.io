@@ -264,6 +264,13 @@
   //                  keyed their materials too: 22 skin programs of ~206 KB linked for the cube, 2 ever drawn
   //                  (PERF-TRACE, 22 Nov). With the flag a compile for the cube leaves the probe's hidden subjects out
   //                  (not while the "craft in probe" light test is on, which draws them there).
+  //                  CUBE-LEAN, THE DEFAULT (Perf Lead, SKIN-PROGRAMS, 23 Dec; ?cubelean=0 the old way): the 3080 census
+  //                  (3b, medium) still found them - 22 skin programs at garage/compile + 2 at the first frame, 3.4 MB of
+  //                  fragment source, keyed for the room's lights alone (1 point / 5 spot: the subjects' lamps are hidden
+  //                  with them) - every one from compileSliced under probeCompileDress, the cube pass. compileSliced walks
+  //                  sc.traverse, not traverseVisible, so the dress's hidden subjects were compiled for a cube that never
+  //                  draws them (and cubePlainSwap, a visible walk, never swapped them). Nothing drawn changes; the
+  //                  trip's program binaries lose ~3.4 MB of source against Chrome's 6 MB in-memory program cache.
   //   ?garagewarm=1  FREEZE A (PERF-LEAD's GPU trace, 8 Dec: the first garage frame, 2.27 s, was ONE D3DCompile of 2285 ms - a
   //                  pixel shader's draw-time variant, built by ANGLE at the program's first draw into the frame's target;
   //                  "ready" covers the link, not that). With the flag the boot's compile step ends, under its screen, with a
@@ -305,7 +312,7 @@
   const LAB = { gf: LABQ('boot=garagefirst') || GF_DEFAULT, gfS: { armed: false, running: false, done: false, fast: false, joining: false, warm: !LABQ('gfwarm=0'), bufWarm: !LABQ('gfbuf=0'), cloudEarly: !LABQ('gfcloud=late'), step: null, log: [], passed: {}, waits: {}, t0: 0, ms: 0, revealAt: 0,
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
     coverK: GFN('coverbudget', 0), coverSet: null,   // (?coverbudget=K: see labCoverBudget)
-    noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: LABQ('cubelean=1'), cubeSkipped: 0, lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
+    noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: !LABQ('cubelean=0'), cubeSkipped: 0, lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
     groundFirst: LABQ('groundfirst=1'), ground: { at: {}, n: 0, keys: [], keysCompile: null, same: null, err: null }, paveFirst: LABQ('pavefirst=1'), pave: { handed: false, at: 0, readyAt: 0, sig: null, sigCompile: null, err: null },
     lateBg: LABQ('latelinks=bg'), bg: { armed: false, revealed: false, revealAt: 0, running: false, done: false, xrayRun: false, startedAt: 0, xrayMs: 0, ms: 0, xrayLinks: 0, scuffLinks: 0, twins: 0, noTwin: 0, err: null } };
   if (LAB.noLogs && renderer.debug) renderer.debug.checkShaderErrors = false;
@@ -392,7 +399,7 @@
         nav: (typeof navigator !== 'undefined') ? navigator : null })
     : null;
   if (typeof window !== 'undefined') window.FLYDIY_INPUT = INP;
-  let manual = false, inpEv = null;
+  let manual = false, inpEv = null, drvTakeArmed = false;   // (PLAYER DRIVING: the car's takeover, armed once the controls are let go)
   const glareDir = new THREE.Vector3(0, 1, 0);      // SKY S7: the light's direction handed to the flare
   // LOOK-GLINT (13 Nov, water.js GLINT): the share of the sun seen from the water that carries its glitter path. The path's centre is
   // where the mirrored eye's line to the sun meets the water - D = (eye height over the water) / tan(sun elevation) out along the sun's
@@ -1136,6 +1143,7 @@
           else if (LAB.groundFirst && (lab === 'ring lod' || lab === 'far terrain' || lab === 'water')) groundFirstHand(lab); } } while (!r.done && !window.FLYDIY_WORLD_WAIT && performance.now() - t0 < SL); }
         catch (e) { console.error('world build:', e); window.FLYDIY_WORLD_ASYNC = false; window.FLYDIY_WORLD_WAIT = null; res(); return; }
         worst = Math.max(worst, performance.now() - t0);
+        wsliceLog('world', performance.now() - t0, { lab: String(lab || '(the last)').slice(0, 80), n });   // WSLICE (WS-380)
         if (gfLive()) { const G = LAB.gfS, ms = performance.now() - t0; G.slices++; if (ms > G.worstSlice) { G.worstSlice = Math.round(ms); G.worstLab = lab; }   // (the longest slice behind the live garage, and its label)
           // ...and every slice over 50 ms by the label it ended on [count, ms in all, the longest]: the garage's freezes, named for PERF-WORLDBUILD
           if (ms > 50) { const L = G.long || (G.long = {}), k = lab || '(the last)', e = L[k] || (L[k] = [0, 0, 0]); e[0]++; e[1] += Math.round(ms); if (ms > e[2]) e[2] = Math.round(ms);
@@ -2227,6 +2235,25 @@
   // disposing a prop mesh's geometry would take out every future instance of
   // that prop as well. props.js marks them; everything else is the room's own
   // and is disposed here, or a few slider drags leak a shed each.
+  // TRANS-FREE (PERF-LEAD 15 Dec, A0's GO for Dylan): THE SHED GLASS'S TARGET IS NOT THE FLIGHT'S. three r186 draws a transmissive material
+  // (the shed's window glass, transmission 0.90 - hangar.js) through its own TRANSMISSION target: the drawing buffer's size, half float,
+  // mipmapped, max(4, ...) samples - kept in the scene's render state for the whole session. The 5120 x 1440 gamer log (15 Dec) held it
+  // live in flight: 225 MB (4x colour) + 84 MB (4x depth) + 79 MB (the mipmapped texture), ~390 MB (~110 MB at 1080p). Freed when the
+  // flight shows (the roll-out's reveal), through the glass's own uniform (its texture's .renderTarget); three allocates it again the
+  // next time the glass draws (setRenderTarget re-inits a disposed target), so the shed looks the same. FLYDIY_TRANSFREE: the count
+  function freeShedTransmission() {
+    const R = (typeof window !== 'undefined' && (window.FLYDIY_TRANSFREE || (window.FLYDIY_TRANSFREE = { seen: 0, freed: 0, px: 0 }))) || { seen: 0, freed: 0, px: 0 };
+    const glassRT = () => { const g = hangar && hangar.mats && hangar.mats.glass, P = renderer && renderer.properties; if (!g || !P) return null;
+      const u = P.get(g).uniforms, t = u && u.transmissionSamplerMap && u.transmissionSamplerMap.value; return t && t.renderTarget && t.renderTarget.isRenderTarget ? t.renderTarget : null; };
+    // live(): the target holds GL storage now (a probe's word: false in flight after the reveal, true again once the shed glass draws)
+    if (!R.live) R.live = () => { try { const rt = glassRT(); return !!(rt && renderer.properties.get(rt).__webglFramebuffer !== undefined); } catch (e) { return null; } };
+    try {
+      const P = renderer && renderer.properties, rt = glassRT();
+      if (!P) return R;
+      if (rt) { R.seen++; if (P.get(rt).__webglFramebuffer !== undefined) { R.px = rt.width * rt.height; rt.dispose(); R.freed++; } }
+    } catch (e) { R.err = String(e && e.message || e); }
+    return R;
+  }
   function disposeHangar() {
     if (!hangar) return;
     if (hangar.disposeGroundShadow) hangar.disposeGroundShadow();
@@ -3494,6 +3521,22 @@
     if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, skip: Object.assign({}, skip) };
     return out;
   }
+  // THE FOLD'S BUFFERS AT THE HAND-OVER (ROUNDTRIP, A0 REDS 23 Dec: "no background loading in flight" red since PLANE-FOLD A, the first 40
+  // frames of roll-out 1 uploading 7 -> 20 MB, ?planefold=0 the dial): the fold is made at the roll-out, after the crumb rule, and its first
+  // shadow draw sent its whole buffers (the casters' positions copied, the bone indices and weights, the index) in the flight's first frames -
+  // a hitch a player meets too. So the fold is drawn ONCE right where it is made, inside rollOutStand, under the roll-out's screen (the
+  // trip's 'world' phase follows before the reveal; without a screen, the frame before the reveal): warmDrawSliced's ONLY path - a
+  // stand-in of each fold by prototype, one triangle into the frame's target, a first draw uploads the object's whole buffers and its bone
+  // texture. Its programs are already linked (shadowFoldProto, with the craft). Once per fold: a model keeps its fold across trips.
+  function shadowFoldUp(out) {
+    if (!out || !out.folds || !out.folds.length || out.up) return;
+    out.up = 'pending';
+    const t0 = performance.now();
+    const done = n => { out.up = n; out.upMs = +(performance.now() - t0).toFixed(1); if (typeof window !== 'undefined' && window.FLYDIY_SHADOW_FOLD) { window.FLYDIY_SHADOW_FOLD.up = n; window.FLYDIY_SHADOW_FOLD.upMs = out.upMs; } };
+    // (into the frame's own target, as hybridWarm draws: a plain target's output keys another program, a link the roll-out must not make -
+    // ROUNDTRIP's "roll-out 1 links nothing"; the fold's material writes no colour and no depth, so nothing lands in the picture)
+    Promise.resolve(warmDrawSliced(scene, aa && aa.target ? aa.target() : null, null, out.folds.slice(), null)).then(done, e => { out.up = 'failed'; console.warn('plane fold: the buffers up front', e && e.message); });
+  }
   // curDef is only read on the GARAGE path: the generated payload is a function
   // of the very fiche the sim is running, so it must be that object and not a
   // second call to the builder.
@@ -4539,10 +4582,16 @@
           // unseen pad each (the switches' idiom, cockpit.js padSwitches)
           // G364: ...and the throttle (key 'thr'): its lever is big enough
           // to be its own pad, in every ctlThr mode
-          const mp = /^edCtl_(flap|brake|fuel|trim|throttle)(#|$)/.exec(pt.ctl.name || '');
+          // WS-493: ...and a multi-engine build's levers 2..4 (edCtl_throttle2..4, keys thr2..thr4: each its own engine's)
+          // and the sailplane's blue handle (edCtl_airbrake) - drawn and moving since, never a pick (the study's census:
+          // 14 cards with a lever the hand could not take, the LS4-alike's handle). Big enough to be their own pads
+          // WS-496: ...and the options' own pull knobs (the water rudders, the tailwheel lock, the dump, the gear's emergency
+          // extension, the tow release: keys wrud / twlock / dump / gearEmg / tow, the knob's pad as the brake's)
+          const mp = /^edCtl_(flap|brake|fuel|trim|throttle([2-4])?|airbrake|wrud|twlock|dump|gearEmg|tow)(#|$)/.exec(pt.ctl.name || '');
           if (mp) {
-            picks.push({ obj: pg, key: mp[1] === 'throttle' ? 'thr' : mp[1] });
-            if (mp[1] !== 'throttle') {
+            const big = mp[1].lastIndexOf('throttle', 0) === 0 || mp[1] === 'airbrake';
+            picks.push({ obj: pg, key: mp[1] === 'throttle' ? 'thr' : mp[2] ? 'thr' + mp[2] : mp[1] });
+            if (!big) {
               const pad = new THREE.Mesh(new THREE.SphereGeometry(mp[1] === 'flap' ? 0.05 : 0.035, 8, 6),
                 (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad'));  // pre-ok: colorWrite false
               pad.userData.pickPad = 1;
@@ -4836,7 +4885,7 @@
         // applySkinVis
         cover: data.cover || null,
         nodeBody: new Float32Array(curDef.nodes.length * 3),
-        surfaces: data.surfaces, link: makeLinkage(LINK_TAU) });
+        surfaces: data.surfaces, link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });
       if (texs.paint) m.texImg = texs.paint.image;
       return m;
     }
@@ -5115,6 +5164,19 @@
     // G1121: the kept live meshes (the cabin's; the hybrid's exterior) out of the graph until they are drawn
     for (const F of [fold, foldIn, foldEye]) if (F && F.park) F.park();
     wreckBuild.folds = [fold, foldIn, foldEye].filter(F => F && F.live);   // (DMG-D4b: the hybrid's folds - GATE DMGUPLOAD reads their members' visibility)
+    // WS-493: THE STATIC CONTROLS THE HAND TAKES (the join's ctlSpots: the hand brake lever, drawn into the cabin's own
+    // bags) - an unseen pad at each grip, answered by the ray and never drawn (the G318 pads' idiom); key 'hbrake'
+    for (const sp of (Array.isArray(data.ctlSpots) ? data.ctlSpots : [])) {
+      if (!sp || !Array.isArray(sp.p) || !THREE.SphereGeometry) continue;
+      const pad = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6),
+        (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad'));  // pre-ok: colorWrite false
+      pad.position.set(sp.p[0], sp.p[1], sp.p[2]);
+      pad.userData.pickPad = 1;
+      pad.visible = false;
+      pad.name = 'edSpot_' + sp.key;
+      grp.add(pad);
+      picks.push({ obj: pad, key: String(sp.key) });
+    }
     const people = buildPeople(data, grp, ctlMoves);   // live crew
     if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the crash's cut folded into every material's own program, before its first compile (the crew too)
     // G357: THE CAPTURE'S MAP, AND ITS INVERSE. The snapshot stores every
@@ -5175,7 +5237,7 @@
                         gearSwingRig,                                  // RETRACT-1
                         gearMechRig,                                   // RETRACT GM3
                         surfaces: data.surfaces,
-                        link: makeLinkage(LINK_TAU) });  // visual linkage lag (SKIN-PROC)
+                        link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });  // visual linkage lag (SKIN-PROC)
     // G266.1: THE TAIL GAP — the drawn stab (the snapshot's tailRef, in the
     // vertex frame) against the frame's stab nodes, both in the rest body
     // frame: what poseModel draws minus what the solver flies. Posted on
@@ -7149,7 +7211,8 @@
     }
     // (G1856: the wall goes with its covering - asked only when a covering triangle went since the last time)
     if (K.inhL && K.inhSt.done) { let gone = 0; for (const E of K.inhL) if (E.cv.indexOf(SB.INH.cover) >= 0) gone += E.R.removed;
-      if (gone !== K.inhGone) { K.inhGone = gone; for (const E of K.inhL) if (E.on && SB.wallFollow(E, K.inhL)) brkIdx(E.R); } }
+      if (gone !== K.inhGone) { K.inhGone = gone; for (const E of K.inhL) if (E.on && SB.wallFollow(E, K.inhL)) brkIdx(E.R); }
+      for (const E of K.inhL) if (E.on && SB.wallFold(E, K.inhL, K.NF, evd)) brkIdx(E.R); }   // (DMGWALL: the wall goes where its covering folds across a parting)
     if (GP) { BRK.ms.gpu = Math.max(BRK.ms.gpu || 0, BRK.ms.lastGpu = GP.frame(X));
       BRK.liveAt = BRK.liveAt && BRK.liveAt.length === sim.p.length ? (BRK.liveAt.set(sim.p), BRK.liveAt) : Float64Array.from(sim.p); }   // (the check: the nodes the GPU drew)
     BRK.vB = evLeft ? -2 : D.vB; BRK.posed = true; BRK.gpuOn = window.FLYDIY_SKINGPU !== false;   // (G3022 v3: events left - no rest skip next frame)
@@ -8109,6 +8172,24 @@
     CP.job = shaderProgress(job.then(done, e => { done(); console.warn('crash prelink:', e && e.message); })
       .then(() => { CP.wallMs = Math.round(performance.now() - t0); CP.programs = prog0 != null && renderer.info.programs ? renderer.info.programs.length - prog0 : null; CP.done = true; }), 'world', 60000, 'crash');
     return CP.job;
+  }
+  // WS-484 (22 Dec, the coast descent of WS-395's rig): a settings change in flight re-keys the craft's lit programs (shadows on/off),
+  // and the settings screen relinked only their ASLEEP programs. The scuff's awake twins and the crash's own programs (scuffPrelink /
+  // crashPrelink, linked at the roll-out; the crash's ONCE a model) kept the old settings' keys, so the first scuff after a shadows
+  // change linked one in flight: the glass pane (aeroskin:scuff, 'aircraft / glass / pane (physical) + scuff') 0.41 s. Under the
+  // settings screen now: the scuff's again, and the crash's afresh. A crash prelink still running (the seconds after the roll-out) was
+  // started under the OLD settings: it is waited for, then both run again (* Deform, 22 Dec). FLYDIY_CRASH_PRELINK = false stays off
+  function damageRekey() {
+    if (!model || !craft || model.gen) return null;
+    const running = model.crashPre && model.crashPre.job && !model.crashPre.done ? model.crashPre.job : null;
+    return Promise.resolve(running).catch(() => {}).then(() => { model.crashPre = null; return damageLinks(craftInWorldNow); });
+  }
+  // THE DAMAGE'S ONE PRELINK PATH (ROW 14 + WS-484, 24 Dec, DMGSKINGPU): the scuff's awake programs, then the crash's own (their keys
+  // follow its awake source). The roll-out runs it (compileCraftLinks); the settings screen in flight runs the SAME path again
+  // (damageRekey, model.crashPre cleared first) - no other site links the crash's programs
+  function damageLinks(inW) {
+    return Promise.resolve().then(() => scuffPrelink(inW))
+      .then(() => crashPrelink(inW));
   }
   // THE RECORDS: the break path's own (brkCageRec - the same record a break would make, off the break list until one
   // comes), only for groups something draws with a pair; ms: the time they may take (Infinity: all of them). The pose
@@ -9883,7 +9964,7 @@
     if (typeof window !== 'undefined') window.FLYDIY_SIM = sim;   // H1: the headless rig reads it
     ap = mkPilot(key);
     // G200: the flap notches and the engine count are the aeroplane's
-    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
+    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, engNum: engNumbers(def.params.engines, def.params.nEngines || 1), engSides: engSideLevers(def.params.engines), twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
     applyRoute();
     nb = sim.beams.length;
     if (lines) { craft.remove(lines); lines.geometry.dispose(); }
@@ -9948,7 +10029,7 @@
         const fromA = typeof aeroById === 'function' && fromId ? aeroById(fromId) : null;
         const pilot = ((model.data && model.data.people) || []).find(p => p.role === 'pilot');
         CK.bind(model, model.data || {}, sim, def.spec || genSpec,
-                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key });
+                { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key, engOrder: engOrder(def.params.engines, def.params.nEngines || 1) });
         // (lever 2, 29 Nov: the aircraft's own lights exist from here - the stand-ins leave the scene it is drawn in NOW; the
         //  garage's frames under garage first do not pass the loop's sync, and the census showed stand-ins AND lights: 5 point, 7 spot)
         try { LSI.m = null; syncLightLayout(garageScene()); syncLightLayout(scene); } catch (e) {}
@@ -10142,7 +10223,11 @@
     // the outside orbit alike — and the left is for what the aeroplane has
     // to say: a switch in the cockpit, a part's figures outside (session
     // 5). A touch is a touch, as before.
-    if (!inGarage && e.pointerType === 'mouse' && e.button !== 2) return;
+    // DRAG-SAME (the user 22 Dec: "let's have the same behaviour in the garage and in the world about rotating with the
+    // left mouse button, instead of the inverted controls"): the LEFT drag turns the view outside the shed too, as it does
+    // on the stand (the right drag still does, for the hands used to it); the left CLICK keeps the cockpit's switches
+    // (a press that does not travel - the cockpit's own listener below, and HEADCAM's look skips a held control)
+    if (!inGarage && e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
     if (e.button === 0) downAt = { x: e.clientX, y: e.clientY, t: Date.now() };
     canvas.setPointerCapture(e.pointerId);
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -11226,7 +11311,8 @@
   // build cannot offer (flEyeWhy says why, exactly as the pill does)
   function flCamNext() {
     if (inGarage || !FL.ready) return;
-    const ks = driveOn() ? ['chase', 'orbit']   // TOW-LAUNCH: driving, the chase and the free orbit (the cockpit is the aeroplane's)
+    const DMn = driveOn();
+    const ks = DMn ? (DMn.eyeLoc && DMn.eyeLoc() ? ['chase', 'cockpit', 'orbit'] : ['chase', 'orbit'])   // TOW-LAUNCH: driving, the chase, the driver's eye (B.1) and the free orbit
       : FL_CAM.map(c => c.k).filter(k => (k !== 'cockpit' || !flEyeWhy()) && (!FL2 || k === 'chase' || k === 'cockpit'));
     flCamMode(ks[(ks.indexOf(cam.mode) + 1) % ks.length]);
     if (flShown.has('camera')) flyOpenSet(flyOpen);
@@ -13136,6 +13222,8 @@
     flying: () => !inGarage && !!ap,
     inHangar: () => { try { const d = playerLoad(); return inGarage && !!d.sheds[d.here] && d.sheds[d.here].base === stTutHome(); } catch (e) { return false; } },
     storeOpen: () => { const e = document.getElementById('hsStore'); return !!e && !e.hidden; },
+    // WS-551 (storage parked, the user 23 Dec): the swap through the Load screen (fleet_screen.js #flWrap)
+    loadOpen: () => { const e = document.getElementById('flWrap'); return !!e && !e.hidden; },
     clientOnStand: s => !!s.planes.client && slotOnStand() === s.planes.client,
     // T6b: a pilot of your own hired (the companion does not count); no hire screen (no career on) - nothing to wait for
     hiredPilot: () => { try { return !window.FLYDIY_HIRE || pilotsHired(playerLoad()).some(id => id !== PILOTS_COMPANION); } catch (e) { return false; } },
@@ -13149,6 +13237,12 @@
     shed: () => ({ allow: '#bHangar2' }),
     // (Storage lives in the name menu: its opener #fbName and the button - #gStore alone was out of reach, g10 27 Oct)
     store: () => ({ allow: '#fbName, #gStore' }),
+    // WS-551 (storage parked): the name menu and its Load; then the client's tile and the Load on it or on its peek (not its
+    // fiche, its more menu or the screen's close)
+    load: () => ({ allow: '#fbName, #gLoad' }),
+    loadClient: s => { const k = '"mine:' + String(s.planes.client || '').replace(/["\\]/g, '\\$&') + '"';
+      return { allow: '#flWrap .flTile[data-k=' + k + '], #flWrap .flPeekActs[data-k=' + k + '] [data-a="load"]',
+               deny: '#flWrap [data-a="fiche"], #flWrap [data-a="more"], #flWrap .flClose' }; },
     storeClient: s => ({ allow: stTutCard(s.planes.client) + ', #hsStore .hsFloor', deny: '#hsStore .hsFly, #hsStore .hsRoute, #hsStore .hsSend' }),
     storeStarter: s => ({ allow: stTutCard(s.planes.starter) + ', #hsStore .hsCol[data-col="inside"]', deny: '#hsStore .hsFly, #hsStore .hsRoute, #hsStore .hsSend, #hsStore .hsWork' }),
     // TUTORIAL v2 a build row: the part tree, the section heads, the Shape tab and the one row are allowed (the 3D view
@@ -15390,9 +15484,12 @@
   function drawPlaque() {
     const box = $('plaque');
     if (!box) return;                              // core-only build
-    const on = plaqueLive && curKey === 'gen' && inGarage;
+    // (B.2: a CAR on the stand shows its own sheet at once - measured off the drawing, no flight test to earn it)
+    const car = curKey === 'gen' && inGarage && carBuild();
+    const on = (plaqueLive || car) && curKey === 'gen' && inGarage;
     box.classList.toggle('on', on);
     if (!on) { pqShown = false; box.classList.remove('stale'); return; }
+    if (car) { box.classList.remove('stale'); drawCarPlaque(); return; }
     let s = null;
     if (shakeDeferred()) {                         // G1302: the numbers come post-idle (G2920: off the page's thread)
       // G2920: the numbers up stay, dimmed and the verdict saying so, until this aeroplane's sheet lands - no blank
@@ -15729,6 +15826,43 @@
       s.propName + ' · ' + s.gearType +
       (s.gearFairing ? ' (' + s.gearFairing + ')' : '') + ' · ' + s.bracing +
       ' — measured on this build, not estimated.';
+  }
+
+  // B.2 (WS-542; the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): THE CAR'S PLAQUE - the car's own
+  // ledger (car_sheet_core carLedger: the build's less the wings, bracing and tail, plus the chassis - the sheet the drive
+  // runs on), its engine through its drive; no wing, speeds, field or circuit verdict. The build underneath is untouched
+  function drawCarPlaque() {
+    const C = window.CAR_SHEET;
+    const v = $('pqVerdict');
+    $('pqName').textContent = (def && def.params && def.params.name) || (genSpec && genSpec.meta && genSpec.meta.name) || '';
+    if (!C || !C.carLedger) {
+      v.className = ''; v.textContent = 'A CAR — measuring it';
+      if (window.FLYDIY_LAZY && !drawCarPlaque.asked) { drawCarPlaque.asked = true;
+        window.FLYDIY_LAZY(['vehicle', 'car_sheet_core']).then(() => { drawCarPlaque.asked = false; drawPlaque(); }, () => { drawCarPlaque.asked = false; }); }
+      const PQ0 = window.PLAQUE.sheet(); PQ0.mount($('pqRows')); $('pqNote').textContent = '';
+      pqShown = true; return;
+    }
+    pqShown = true;
+    const n1 = (x, d) => (x == null || !isFinite(x)) ? '—' : x.toFixed(d);
+    const CL = C.carLedger(def && def.parts && def.parts.ledger, genSpec), EN = C.carEngine(genSpec, window.POWERPLANTS);
+    v.className = 'ok';
+    v.textContent = 'A CAR — it drives, it does not fly: roll out to drive it';
+    const PQ = window.PLAQUE.sheet(), H = PQ.H, R = PQ.R;
+    H('weights');
+    R('empty', n1(CL.empty, 0) + ' kg', '', 'the car as it stands, tanks dry and nobody in it: its parts, plus the chassis');
+    R('payload', n1(CL.payload, 0) + ' kg', '', 'the driver, the passengers, the fuel and the luggage the card carries');
+    R('all-up', n1(CL.total, 0) + ' kg', '', 'what the car weighs on the road, loaded as it stands - the mass the drive runs on');
+    R('chassis', n1(CL.chassisKg, 0) + ' kg');
+    H('drive');
+    R('engine', (EN.name || '—') + ' · ' + n1(EN.powerW / 1000, 0) + ' kW');
+    R('at the wheels', n1(EN.powerW * EN.driveline.eta / 1000, 0) + ' kW · ' + (EN.awd ? 'all four wheels' : 'the rear wheels'), '',
+      'through the gearbox and the axles (' + Math.round(EN.driveline.eta * 100) + ' %): the Car part\u2019s drive row');
+    if (CL.left.length) {
+      H('left out');
+      R('not carried', CL.left.map(r => ({ wings: 'wings', bracing: 'struts & bracing', tail: 'tail' }[r[0]] || r[0]) + ' ' + n1(r[1], 1)).join(', ') + ' kg', 'dim');
+    }
+    PQ.mount($('pqRows'));
+    $('pqNote').textContent = 'A car: its weight is the car sheet\u2019s (the drive runs on it) — measured on this build, not estimated.';
   }
 
   let gInd = null, gLabels = [], gLabelsOld = [], gIndMeshMat = null;
@@ -16125,7 +16259,7 @@
         const low = at(Math.PI);
         const gy = p.ground != null ? low[1] - p.ground : p.water != null ? low[1] - p.water : null;
         if (gy != null) segB(low, [low[0], gy, low[2]], pc);
-        const sd = A.prop.length > 1 ? (p.side < 0 ? 'port ' : p.side > 0 ? 'starboard ' : '') : '';
+        const sd = A.prop.length > 1 ? (p.side < 0 ? 'starboard ' : p.side > 0 ? 'port ' : '') : '';
         label(at(0, p.R + 0.3), sd + 'prop ' + (p.discOver != null ? 'blades meet the other disc' : p.struct != null ? Math.round(p.struct * 100) + ' cm from ' + p.who.replace(/^the /, '') : 'clear of the structure'), pc,
               p.ground != null ? Math.round(p.ground * 100) + ' cm over the ground' : p.water != null ? Math.round(p.water * 100) + ' cm over the water at gross' : '');
       }
@@ -16686,6 +16820,33 @@
   // start like the watched rig; `cb(state)` once with the rig's last state (benchLoadVerdict reads it), or { error }.
   // No worker (file://): the same run on the page, in budgeted slices.
   let quickJob = null;
+  // the bench check's wing line (USER 6 Dec, bench-one-1): the aeroplane as the quick rig builds it (buildGen of the spec),
+  // its sandbag case as static equilibria (66_gen_cert genLoadStatic) - on the page (the tools' sync path, the fallback)
+  function loadStaticCfg() {
+    return { material: (genSpec.fuselage && genSpec.fuselage.material) || undefined,
+             wingMaterial: typeof genSurfKey === 'function' ? genSurfKey(genSpec, 'wing', 0) : undefined };
+  }
+  function loadStaticNow() {
+    if (!genSpec) return { error: 'no aeroplane on the stand' };
+    if (typeof genLoadStatic !== 'function') return { error: 'no static solver in this build' };
+    return genLoadStatic(buildGen(JSON.parse(JSON.stringify(genSpec))), loadStaticCfg());
+  }
+  // WS-513: ...and off it. A plastic wing walks its load in 0.1 g steps (WS-505's continuation: the Baron ~1.8 s), which
+  // froze the page at the bench button; the bench worker (bench_worker.js 'static') computes it on the same spec, the
+  // same cfg and the page's damage switch (FLYDIY_DAMAGE / GEN_DAMAGE_DEFAULT, which the thread does not have). No worker,
+  // a thread that dies or answers nothing: the page computes, as before
+  let loadStaticSeq = 0;
+  function loadStaticOff(cb) {
+    if (!genSpec || typeof genLoadStatic !== 'function') { cb(loadStaticNow()); return; }
+    const BW = window.BENCH_WORKER, spec = JSON.parse(JSON.stringify(genSpec)), cfg = loadStaticCfg();
+    const damage = typeof FLYDIY_DAMAGE === 'boolean' ? FLYDIY_DAMAGE : (typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT === true);
+    let done = false, w = null;
+    const fin = L => { if (done) return; done = true; if (w) { try { w.kill(); } catch (e) {} } cb(L); };
+    const onPage = () => { if (done) return; let L; try { L = loadStaticNow(); } catch (e) { L = { error: e.message }; } fin(L); };
+    try { w = BW && typeof BW.start === 'function' ? BW.start(m => { if (m && m.kind === 'static') { if (m.error || !m.L) onPage(); else fin(m.L); } }, () => onPage(), { versioned: true }) : null; }
+    catch (e) { w = null; }
+    if (!w || !w.post({ kind: 'static', seq: ++loadStaticSeq, spec, cfg, damage })) { if (w) { try { w.kill(); } catch (e) {} } w = null; onPage(); }
+  }
   function startLoadQuick(cb) {
     if (quickJob && quickJob.w) quickJob.w.kill();
     quickJob = null;
@@ -17181,6 +17342,9 @@
     if (brokenRollRefused()) return;                 // WEAR-PRICE: a broken airframe is grounded until repaired
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
+    // WS-552: a floatplane rolled out in its CG handshake's window flies the settled float station (garage.js settleFloatCg)
+    // (window.GARAGE_SPEC read once: a bare GARAGE_SPEC throws where window is not the global - GATE UISMOKE's node page)
+    { const GS = window.GARAGE_SPEC; if (sync && inGarage && GS && GS.settleFloats) GS.settleFloats(); }
     certKick();                        // G1831: the certificate's thread starts with the roll-out
     // G2715 (CREW-SEATS): the job's seats on the crew layer NOW (a rig's load first), so the snapshot below takes them
     if (FREIGHT_PAGE && inGarage) try { fsRigDue(); fsCrewSync(true); } catch (e) { console.warn('flyDiy (crew seats):', e && e.message); }
@@ -17191,7 +17355,7 @@
       if (!G.running && !G.done && G.armed && GF_BOOT) gfRun();   // (24 Nov: Go inside the run's start delay BEGINS it - the old path froze the garage 28 s and never linked the crash's programs)
       if (G.running) { gfJoin(() => rollOut(after, sync)); return; }
       if (!G.done) { G.done = true; G.why = 'Go before the background load began'; } }
-    const reveal = () => { flRevealStart(); if (after) after(); };
+    const reveal = () => { flRevealStart(); freeShedTransmission(); if (after) after(); };   // TRANS-FREE: the shed glass's target, freed as the flight shows
     rollHold = false;   // G690: a screen cut short (a roll-in over it) must not hold the next flight
     if (!screenCan()) {
       if (sync && window.CAGE_UI) syncBuild();
@@ -17309,7 +17473,7 @@
     if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(crumbs); else crumbs();
     // PLANE-FOLD A: the casters left after the crumb rule, folded into a handful of shadow draws (shadowFoldBuild)
     // (read buildModel's own answer, model.fbBuilt - never FLOWN_BAKE.forPayload again: that call empties the bake's folds list, GATE DMGUPLOAD)
-    try { if (model && !model.fbBuilt) shadowFoldBuild(model); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
+    try { if (model && !model.fbBuilt) shadowFoldUp(shadowFoldBuild(model)); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
     setExp(WORLD_EXPOSURE);
     // THE AEROPLANE FLEW OUT STILL REFLECTING THE SHED (user: "the planes look
     // really washed out when they get out of the garage and into the world").
@@ -17462,6 +17626,8 @@
   // that frozen payload (TANK-LOOP's skip keeps holding for a build whose crew did not change)
   const snapKey = k => {
     if (k == null) return k;
+    // FLY-TANK (b): the snapshot in hand froze a nose tank still being shaped, the shaping has landed since: no key, take it again
+    { const ST = window.FLYDIY_SNAP_TANK; if (ST && typeof ST.isStale === 'function' && ST.isStale()) return null; }
     const job = window.FLYDIY_CREW_JOB ? '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : '';
     const bodies = window.CAGE_CREW && typeof window.CAGE_CREW.bodies === 'string' ? '|bodies ' + window.CAGE_CREW.bodies : '';
     return k + job + bodies;
@@ -17704,8 +17870,7 @@
     return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000, 'craft')
       // (?latelinks=1: not at all - a measure; ?latelinks=bg: not under the boot's screen but behind the garage - lateBgArm)
       .then(() => { if (LAB.lateLinks) { LAB.lateSkipped++; return true; } if (LAB.lateBg && !lateBgRevealed()) { LAB.lateSkipped++; lateBgArm(); return true; } return false; })
-      .then(late => late ? null : Promise.resolve().then(() => scuffPrelink(inW))
-        .then(() => crashPrelink(inW)))   // ROW 14: the crash's own programs, after the scuff's (their keys follow its awake source)
+      .then(late => late ? null : damageLinks(inW))   // ROW 14: the scuff's awake programs, then the crash's own (damageLinks)
       .then(() => compileCraftShed());
   }
   // the craft's programs STARTED, not awaited: the one loading's 'spec' fires it (the model it flies is built there); the
@@ -17879,6 +18044,25 @@
   // own lights are not drawn in the scene it stands in. Without the live rule (?lightlayout=0) the group is the compile tasks' one,
   // as before: visible, added for the task and taken out after it
   const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  // MATONCE (PERF-LEAD 23 Dec, WS-575's probe: the scene's matrices walked twice a frame low over the water - the mirror's
+  // capture and the main pass each ran three's scene.updateMatrixWorld(), ~2.5 ms a walk on the 3080's floats circuit; in the
+  // shed the shadow pre-pass walks the room and, with the shadow cache not serving - shadows off, the laptop / phone presets -
+  // the main pass walked it again). ONE WALK A FRAME, at a fixed point: after every writer of the frame (the sim, the pose,
+  // the camera, the visibility contract, the aurora, the hull mask) and BEFORE the mirror's capture; every render of that
+  // scene after it in the frame (the mirror, its halves, the prototype hull capture, the main pass) runs with
+  // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
+  // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
+  // by itself when it is added. ?matonce=0: the renders walk as before.
+  const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
+  if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
+  function matOnceHold(S, walk) {   // walk the scene now (or not: already walked this frame) and hold its renders off the walk
+    if (!MATONCE || !S || S.matrixWorldAutoUpdate !== true) return false;
+    if (walk) { S.updateMatrixWorld(); MAT1.walks++; }
+    MAT1.held = S; MAT1.heldWas = true; S.matrixWorldAutoUpdate = false;
+    return true;
+  }
+  function matOnceRelease() { const S = MAT1.held; if (!S) return; S.matrixWorldAutoUpdate = MAT1.heldWas; MAT1.held = null; }
   function drawnIn(o, S) {
     for (; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
     return false;
@@ -17943,7 +18127,7 @@
     if (LSI.m !== model || ++LSI.n >= 120) { LSI.m = model; LSI.n = 0; LSI.sig = craftLightSig(); }
     const sg = LSI.sig, has = sg && sg !== '0,0';
     const g = lightStandIns(has ? sg : craftLightsWant(), S);
-    if (g.children.length && g.parent !== S) S.add(g);
+    if (g.children.length && g.parent !== S) { S.add(g); if (MAT1.held === S) g.updateMatrixWorld(true); }   // (MATONCE: added after the frame's walk)
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
@@ -18284,18 +18468,51 @@
       setTimeout(tick, 50);
     });
   }
+  // FLY-TANK (23 Dec 2026, the HP's census: the Cub's tank - edVessel_0_* and edFuel_0 - missing from the field page's flown
+  // aeroplane for the whole flight). The energy layer shapes a nose tank 'auto' afresh on every page, SLICED one ~4 ms piece a
+  // frame, and draws nothing of it until the last piece (TANK_NOSE_PENDING); a snapshot taken meanwhile froze an aeroplane
+  // without its tank, and nothing took it again: the shape the energy layer then drew was the one the spec already held, so no
+  // commit and no key moved.
+  //  (a) The field page (PHONE_FLY) shapes it to the end at once while its loading screen is up (nothing there is interactive;
+  //      the garage keeps its slicing): _cage_energy.js noseSliced reads this.
+  //  (b) Every snapshot waits for a pending shaping, TANK_WAIT_CAP_MS at most (the line saying so), like the crew's seat
+  //      above; one taken while it was still pending is STALE (SNAP_TANK.stale), and the snapshot's key (snapKey) reads null
+  //      once the shaping has landed - the next trip (the recheck, Go, the roll-out) takes the snapshot again.
+  //  Off switch (the A/B, GATE FLYTANK's arm of before): ?flytank=0 or sessionStorage 'flydiy.flytank' = '0'.
+  //  window.FLYDIY_TANK_WAIT_MS: a rig's knob for the cap (GATE FLYTANK's stale arm), never set by the game.
+  const FLYTANK_ON = (() => { try { if (/[?&]flytank=0(&|$)/.test(location.search || '')) return false; } catch (e) {}
+    try { return window.sessionStorage.getItem('flydiy.flytank') !== '0'; } catch (e) { return true; } })();
+  const TANK_WAIT_CAP_MS = +window.FLYDIY_TANK_WAIT_MS > 0 ? +window.FLYDIY_TANK_WAIT_MS : 8000;
+  const tankPending = () => { if (!FLYTANK_ON) return false; try { return typeof window.TANK_NOSE_PENDING === 'function' && !!window.TANK_NOSE_PENDING(); } catch (e) { return false; } };
+  const SNAP_TANK = window.FLYDIY_SNAP_TANK = { on: FLYTANK_ON, cap: TANK_WAIT_CAP_MS, stale: false, waits: [], taken: 0, staleTaken: 0, syncNow: 0 };
+  if (typeof window !== 'undefined') window.TANK_SYNC_NOW = () => {
+    if (!FLYTANK_ON || !PHONE_FLY || typeof BOOT === 'undefined' || !BOOT) return false;
+    const up = BOOT.state === 'loading' || BOOT.state === 'landing' || BOOT.state === 'waiting';
+    if (up) SNAP_TANK.syncNow++;
+    return up;
+  };
+  // the snapshot in hand was frozen while a tank was still being shaped, and that shaping has landed since: take it again
+  const snapTankStale = SNAP_TANK.isStale = () => SNAP_TANK.stale && !tankPending();   // (snapKey reads it)
   const TRIP_STEPS = [
     // ---- THE AIRCRAFT: from the shed, the build committed (G680's sync, cut in its three) and its programs
     // G2715 (CREW-SEATS): ...and on the crew the job seats (CAGE_CREW_JOB): a load's passengers are the snapshot's people
-    { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),
+    { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),   // (FLY-TANK (b): snapKey reads null for a stale one = take it again)
       // PILOT-SNAP 2 (A0 21 Dec, for the user): a body still on the wire is waited for, 3 s at most, the line saying so
       fn: () => {
         const go = () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build');
+        // FLY-TANK (b): ...and a tank still being shaped, 8 s at most (then it goes as it is, marked stale: a later trip takes it again)
+        const tank = () => {
+          const w = crewSeatWait(tankPending, f => BOOT.phase('snapshot', 'fitting the fuel tank\u2026', f), TANK_WAIT_CAP_MS);
+          // (a shaping that landed while we waited may have written the tank into the vessel: the export is read again, so the
+          //  snapshot, the bake and the spec of this trip are the aeroplane as it now stands - the layer's own toSpec)
+          return w ? w.then(r => { SNAP_TANK.waits.push(r); if (SNAP_TANK.waits.length > 8) SNAP_TANK.waits.shift();
+            if (!r.timedOut) tripSync = tripExport(); return go(); }) : go();
+        };
         // only a SEAT STILL UNDRESSED (the crew's stamp: 'edCrew1:-') with a character on the wire: CAGE_CREW_PENDING alone stays
         // true through the roll-out for other bodies (the page proof, 21 Dec: 3.4 s waited with the pilot already dressed)
         const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
           f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
-        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return go(); }) : go();
+        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return tank(); }) : tank();
       } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
@@ -18352,11 +18569,15 @@
       let built = 0;
       return new Promise(res => {
         const tick = () => {
+          const t0 = performance.now();
           let r; try { r = WF.premisesPrewarm(cg, { budgetMs: gfSliceMs() }); } catch (e) { console.warn('town:', e && e.message); res(); return; }
+          const tms = performance.now() - t0;
+          if (tms > 250) { let hw = null, slow = null; try { const P = WF.premises, Q = P && P.hw; if (Q) hw = { dead: Q.dead ? 1 : 0, local: Q.local || 0, order: Q.order ? Q.order.length : null, jobs: Q.jobs ? Q.jobs.size : null, errors: Q.errors || 0 }; if (P && P.streamState && P.streamState.slow) slow = P.streamState.slow.slice(-3); } catch (e) {}
+            wsliceLog('town', tms, { built: r && r.built, near: r && r.near, wait: r && r.wait ? 1 : 0, hw, slow }); }   // WSLICE (WS-380)
           built += r.built || 0;
           geoFlush();   // G1230
           BOOT.phase('town', 'building the field ' + built + ' / ' + (built + (r.near || 0)), (built + (r.near || 0)) ? built / (built + (r.near || 0)) : 1);
-          if (r.done) res(); else if (r.wait) workerNap(r.wait).then(() => setTimeout(tick, 0)); else setTimeout(tick, 0);   // G830: the house worker's next answer
+          if (r.done) res(); else if (wguardHold('town', tms, tick)) return; else if (r.wait) workerNap(r.wait).then(() => setTimeout(tick, 0)); else setTimeout(tick, 0);   // G830: the house worker's next answer (WGUARD: a runaway waits for Go)
         };
         tick();
       });
@@ -18387,11 +18608,13 @@
       return new Promise(res => {
         let ticks = 0;
         const tick = () => {
+          const t0 = performance.now();
           let r; try { r = WF.prewarm(cg, { budgetMs: gfSliceMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
+          const tms = performance.now() - t0; wsliceLog('ring', tms, { ticks });   // WSLICE (WS-380)
           geoFlush();   // G1230
           const doneN = (r.base || 0) + (r.fill || 0), want = doneN + (r.queued || 0);
           BOOT.phase('ring', 'growing the forest ' + doneN + ' / ' + Math.max(want, 1), want ? doneN / want : 0);
-          if (r.done || ++ticks > 900) res(); else setTimeout(tick, 0);
+          if (r.done || ++ticks > 900) res(); else if (wguardHold('ring', tms, tick)) return; else setTimeout(tick, 0);   // (WGUARD: a runaway waits for Go)
         };
         tick();
       });
@@ -18551,6 +18774,39 @@
   function gfMark(id) { const G = LAB.gfS; G.passed[id] = true; const w = G.waits[id]; if (w) { delete G.waits[id]; w(); } }
   function gfWait(id) { const G = LAB.gfS; return (G.passed[id] || !G.running) ? Promise.resolve() : new Promise(res => { const w = G.waits[id]; G.waits[id] = () => { if (w) w(); res(); }; }); }
   function gfEvent(ms, d) { try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gf', ms, d); } catch (e) {} }
+  // WSLICE (PERF-LEAD 21 Dec, WS-380): the user's first load of 200 crashed the tab behind the garage. Its log: the 'world' step
+  // ended at 90.7 s, 'town' began at 91.4 s and never ended - its tick (WF.premisesPrewarm, a 40 ms budget) took 0.25 s, then
+  // 1.5-3.5 s a call, growing, while the heap went 2.9 -> 11.9 GB and the house worker answered no more after 107 s; nothing
+  // named the step. A background build's task over 250 ms is written to the flight log: the step, the ms, the heap, and what
+  // the step says of itself (the town: built / near / the worker's queue / the last slow houses)
+  function wsliceLog(step, ms, d) {
+    if (!(ms > 250)) return;
+    try { if (!(window.FLIGHT_REC && window.FLIGHT_REC.event)) return; const pm = typeof performance !== 'undefined' && performance.memory;
+      window.FLIGHT_REC.event('wslice', Math.round(ms), Object.assign({ step, gf: LAB.gfS.step, heapMB: pm ? Math.round(pm.usedJSHeapSize / 1048576) : null, live: gfLive() ? 1 : 0 }, d || {})); } catch (e) {}
+  }
+  // WGUARD (PERF-LEAD 21 Dec, WS-380; A0: a GUARD, NOT THE FIX - the fix waits for the step's name): behind the live garage,
+  // a background step whose tasks run over 1 s three times in a row while the heap has grown over 2 GB since the run began
+  // (a page without performance.memory, Firefox: five in a row) is a runaway - it PAUSES there (the garage stays usable, the
+  // tab is not eaten in the garage) and goes on when Go joins the load, under the roll-out's screen. A healthy cold load
+  // never trips it: its long tasks come one at a time (the 1660 / 3080 cold loads of 21 Dec: one over 1 s each). The
+  // decision is wguardStep's alone (GATE FLIGHTREC reads it on a runaway, a healthy load, a slow machine and a page with no
+  // heap figure); wguardHold parks the step's next task and wguardGo, at Go, sends it on
+  function wguardStep(S, ms, heapMB) {
+    S.run = ms > 1000 ? (S.run || 0) + 1 : 0;
+    if (heapMB == null) return S.run >= 5;
+    if (S.heap0 == null) S.heap0 = heapMB;
+    return S.run >= 3 && heapMB - S.heap0 > 2048;
+  }
+  function wguardHold(step, ms, go) {
+    const G = LAB.gfS; if (!gfLive() || G.wgOff) return false;
+    const S = G.wg || (G.wg = { run: 0, heap0: null, trips: 0 }), pm = typeof performance !== 'undefined' && performance.memory;
+    if (!wguardStep(S, ms, pm ? pm.usedJSHeapSize / 1048576 : null)) return false;
+    S.trips++; S.run = 0; G.wgPaused = step; G.wgResume = go;
+    try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('wguard', Math.round(ms), { step, heapMB: pm ? Math.round(pm.usedJSHeapSize / 1048576) : null, heap0: S.heap0 == null ? null : Math.round(S.heap0), why: 'paused behind the garage until Go' }); } catch (e) {}
+    console.warn('flyDiy: the world\'s ' + step + ' step ran away behind the garage (WS-380) - paused until Go');
+    return true;
+  }
+  function wguardGo() { const G = LAB.gfS, go = G.wgResume; G.wgResume = null; G.wgPaused = null; if (typeof go === 'function') setTimeout(go, 0); }
   // armed as the boot's screen is done with: the run starts gfS.delayMs after the garage is on screen
   // MOBILE-LOOP 3 (the S20, 29 Nov): on a driver WITHOUT KHR_parallel_shader_compile every program link blocks the page, and
   // the world built behind the live garage froze the phone's garage for seconds at a time (its own log: 'world' 10.5 s with
@@ -18625,6 +18881,7 @@
   // (gfS.fast: 40 ms slices, the aeroplane lent to the world, the picture held), and the roll-out goes on when they are in
   function gfJoin(cb) {
     const G = LAB.gfS; G.joining = true; G.fast = true; G.joinAt = performance.now(); G.joinStep = G.step;
+    wguardGo();   // WGUARD (WS-380): a step paused behind the garage goes on now, under the roll-out's screen (gfS.fast: never paused again)
     const left = GF_IDS.filter(id => TRIP_BY[id] && !G.passed[id]);
     const fin = () => { G.joining = false; G.joinMs = Math.round(performance.now() - G.joinAt); holdRender = false; cb(); };
     gfEvent(null, 'Go pressed with ' + left.length + ' step(s) left, at ' + G.step);
@@ -18713,6 +18970,7 @@
     const steps = [
       { id: 'compile', label: 'the new settings', w: 10, fn: () => shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null)
           .then(() => garage ? null : compileDepthVariants(scene, true)).then(() => garage ? null : rungPrelink())   // G730: the parked rungs re-key too
+          .then(() => garage ? null : damageRekey())   // WS-484: the damage's awake programs re-key too
           .catch(e => console.warn('settings compile:', e && e.message)), garage ? 'garage' : 'world', 60000, 'settings') },
       // G879: what joined the scene while it compiled (the settings freeze's two real links: the cover's grass1 and a plain
       // Standard, first keyed on the first frame), linked; then every program's first draw, a slice a task, under the
@@ -19202,7 +19460,7 @@
     // run made 7 builds, 4 whole-spec updates and 4 commits with no hand on anything (SwiftShader); on the phone each turn
     // was a 4.5 s commit and a 1.3 s build, one after another for minutes. A build whose export key (and the crew's job,
     // the snapshot's) is the one this page last applied is standing already: the roll-out skips it the same way (above)
-    if (!x.failed && x.key != null && tripKeys.spec === x.key && tripKeys.snapshot === snapKey(x.key) && !window.FLYDIY_SYNC_ALWAYS)
+    if (!x.failed && x.key != null && tripKeys.spec === x.key && tripKeys.snapshot === snapKey(x.key) && !snapTankStale() && !window.FLYDIY_SYNC_ALWAYS)   // (FLY-TANK: not a tankless one)
       return (window.CAGE_JOIN.errors && window.CAGE_JOIN.errors()) || [];
     yield* syncSnapshotSteps(x);
     return syncApply(x);
@@ -19218,6 +19476,8 @@
       // (see GARAGE_SPEC.preview for the 8.6 deg this cost)
       if (window.CAGE_JOIN.snapshot) {
         const flown = x.flown = window.GARAGE_SPEC.preview ? window.GARAGE_SPEC.preview(x.spec) : x.spec;
+        // FLY-TANK (b): a snapshot frozen while a tank is still being shaped is stale (the shaping draws nothing until it ends)
+        SNAP_TANK.stale = tankPending(); SNAP_TANK.taken++; if (SNAP_TANK.stale) SNAP_TANK.staleTaken++;
         window.CAGE_VISUAL = window.CAGE_JOIN.snapshotSteps ? yield* window.CAGE_JOIN.snapshotSteps(flown) : window.CAGE_JOIN.snapshot(flown);
         // C4a (G870): the baked buckets' rest positions, before any pose writes them (flown_bake.js)
         if (window.FLOWN_BAKE) window.FLOWN_BAKE.note(window.CAGE_VISUAL);
@@ -19497,7 +19757,17 @@
     // the aeroplane's again when it leaves
     window.FLYDIY_DEST_REFILL = () => {
       const s = $('selDest'), DM = driveOn();
-      if (DM) { s.innerHTML = ''; for (const c of DM.choices()) { const o = document.createElement('option'); o.value = c.id; o.textContent = c.label; o.disabled = c.ok === false; s.appendChild(o); } s.value = DM.to || ''; }
+      // (the car's places under their groups - the user 23 Dec: "Categorize the car possible locations" - in the drive mode's order)
+      if (DM) {
+        s.innerHTML = ''; const L = DM.choices(), ord = DM.CAT_ORDER || [], gs = {};
+        for (const c of L) { const g = c.group || ''; (gs[g] = gs[g] || []).push(c); }
+        const keys = Object.keys(gs).sort((a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99));
+        for (const g of keys) {
+          const host = g && keys.length > 1 ? s.appendChild(Object.assign(document.createElement('optgroup'), { label: g })) : s;
+          for (const c of gs[g]) { const o = document.createElement('option'); o.value = c.id; o.textContent = c.label; o.disabled = c.ok === false; host.appendChild(o); }
+        }
+        s.value = DM.to || '';
+      }
       else { fill(s, routeGear(false)); s.value = destId; }
     };
     // G710: a remembered id the world does not have (another island, a strip deleted) is not a route
@@ -19762,7 +20032,7 @@
   $('selCond').onchange = e => {
     const P = window.WEATHER_UI;
     if (!P) return;
-    const p = P.PRESETS.find(x => x.k === e.target.value);
+    const p = (P.CONDS && P.CONDS.find(x => x.k === e.target.value)) || P.PRESETS.find(x => x.k === e.target.value);   // WX-MENU: the scripts' conditions first (wind and air only, as always), else a menu preset (a whole day)
     if (!p) return;
     if (typeof DAY_CLOCK !== 'undefined' && DAY_CLOCK.set) DAY_CLOCK.set(P.dayOf(p, world.day));
     else world.setDay(P.dayOf(p, world.day));
@@ -19924,6 +20194,52 @@
   // Called from hud() (every 0.1 s, 10 Hz); every live mark moves by its transform alone and a text or a class is
   // written only when it changes - no layout, no new render pass. Graphics > interface > controls strip hides it.
   const CS = { el: null, E: null, k: {}, trail: [], ap: null };
+  // ENGUNITS E3: AN ENGINE'S OWN LEVER, one door for the engines menu and the levers on the screen. Read and written LIVE: the
+  // physics worker's snapshot may put another array there. A key's lever is the same lever (INP's), and above four engines,
+  // where the keys move a whole side, one engine moved by itself lets that side's lever go
+  const engN = () => (def && def.params && def.params.nEngines) || 1;
+  const engRecord = () => { if (!Array.isArray(sim.ctl.eng) || sim.ctl.eng.length !== engN()) sim.ctl.eng = Array.from({ length: engN() }, () => ({ on: 1, thr: 1 })); };
+  const engLever = i => (sim.ctl.eng && sim.ctl.eng[i]) || { on: 1, thr: 1 };
+  const engLeverSet = (i, v) => { engRecord(); sim.ctl.eng[i].thr = v;
+    const id = INP && INP.engLeverOf(i);
+    if (id && !INP.onDevice(id)) { if (INP.sideLevers()) INP.engRelease(id); else INP.setAxis(id, v); } };
+  // (model +z is PORT - G209, the wing-tip lights)
+  const engSideName = (i, pre) => { const e = (def.params.engines || [])[i], s = (e && e.side) || 0; return s < 0 ? pre + 'right' : s > 0 ? pre + 'left' : ''; };
+  // THE ENGINES' LEVERS ON THE SCREEN (the user, 15 Dec, E3: "all UI available"): on the controls strip of an aeroplane with
+  // more than one engine, a small lever an engine, from the left. The line is the lever, the fill the power it gives (the
+  // throttle times it). Dragged by the mouse or a finger as the aeroplane flies, the autopilot's too; a double click = full
+  function csEngines(E, c, put) {
+    const n = engN(), on = n > 1 && n <= 20, box = E.eng;
+    if (!box) return;
+    if (box.hidden === on) box.hidden = !on;
+    if (!on) return;
+    if (CS.engDef !== def) {
+      CS.engDef = def; for (const k in CS.k) if (/^eng[FM]/.test(k)) delete CS.k[k]; box.textContent = ''; CS.lev = [];
+      box.classList.toggle('many', n > 6);
+      for (const i of engOrder(def.params.engines, n)) {
+        const d = document.createElement('div'), id = INP && INP.engLeverOf(i), held = !!(id && INP.onDevice(id)), num = engNumbers(def.params.engines, n)[i] + 1;
+        d.className = 'csLev' + (held ? ' held' : ''); d.dataset.eng = i;
+        d.title = 'engine ' + num + engSideName(i, ', ') + (held ? ': its lever is on your controller' : ': drag its lever; a double click puts it back to full');
+        d.innerHTML = '<div class="csBar"><b></b><i class="csMark"></i></div><span class="csLab">' + num + '</span>';
+        const bar = d.firstChild;
+        const to = e => { const r = bar.getBoundingClientRect(); engLeverSet(i, Math.max(0, Math.min(1, Math.round(50 * (r.bottom - e.clientY) / r.height) / 50))); ctlStrip(); };
+        let held1 = false;                             // (a finger a lever: two can move at once)
+        if (!held) {
+          d.onpointerdown = e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); try { d.setPointerCapture(e.pointerId); } catch (x) {} held1 = true; to(e); };
+          d.onpointermove = e => { if (held1) to(e); };
+          d.onpointerup = d.onpointercancel = () => { held1 = false; };
+          d.ondblclick = e => { e.stopPropagation(); engLeverSet(i, 1); ctlStrip(); };
+        }
+        box.appendChild(d); CS.lev.push({ i, fill: bar.children[0], mark: bar.children[1] });
+      }
+    }
+    const th = Math.max(0, Math.min(1, +c.thr || 0));
+    for (const L of CS.lev) {
+      const e = engLever(L.i), v = Math.max(0, Math.min(1, +e.thr || 0));
+      put('engF' + L.i, L.fill, 'scaleY(' + (e.on ? th * v : 0).toFixed(3) + ')');
+      put('engM' + L.i, L.mark, 'translateY(' + (-58 * v).toFixed(1) + 'px)');
+    }
+  }
   function ctlStrip() {
     const el = CS.el || (CS.el = $('ctlStrip'));
     if (!el) return;
@@ -19933,7 +20249,7 @@
     if (!on) { CS.trail.length = 0; return; }
     const E = CS.E || (CS.E = { tag: $('csTag'), trimT: $('csTrimT'), trim: $('csTrim'), dot: $('csDot'), tr: el.querySelectorAll('.csTr'),
       rud: $('csRud'), toeL: $('csToeL'), toeR: $('csToeR'), thr: $('csThr'), thrT: $('csThrT'), flap: $('csFlap'), flapT: $('csFlapT'),
-      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT') });
+      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT'), eng: $('csEng') });
     const c = sim.ctl, o = sim.out || {}, K = CS.k;
     const cl = (v, a, b) => Math.max(a, Math.min(b, +v || 0));
     const put = (key, node, v) => { if (node && K[key] !== v) { K[key] = v; node.style.transform = v; } };
@@ -19963,6 +20279,7 @@
     const th = cl(c.thr, 0, 1);
     put('thr', E.thr, 'scaleY(' + th.toFixed(3) + ')');
     txt('thrT', E.thrT, Math.round(th * 100) + ' %');
+    csEngines(E, c, put);
     const fl = cl(c.flap, 0, 1);
     put('flap', E.flap, 'scaleY(' + fl.toFixed(3) + ')');
     txt('flapT', E.flapT, fl < 0.02 ? 'UP' : fl > 0.98 ? 'FULL' : Math.round(fl * 100) + ' %');
@@ -20630,13 +20947,13 @@
     { k: 'view', label: 'view', head: 'Looking', title: 'Looking: the camera, the instruments, the map, the trace, the screen',
       icon: 'M1.6 9S4.4 4.2 9 4.2 16.4 9 16.4 9 13.6 13.8 9 13.8 1.6 9 1.6 9Z|M9 11.1a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2Z', secs: ['camera', 'instruments', 'map', 'trace', 'screen'] },
     { k: 'sky', label: 'sky & world', head: 'The sky and the world', title: 'The day and the night, the weather and the clouds, the ground',
-      icon: 'M5.4 12.2h7.4a2.7 2.7 0 0 0 .5-5.35 3.7 3.7 0 0 0-7.1-1 3 3 0 0 0-.8 5.9Z|M2.6 15.2h12.8', secs: ['night', 'weather', 'clouds', 'ground'] },
+      icon: 'M5.4 12.2h7.4a2.7 2.7 0 0 0 .5-5.35 3.7 3.7 0 0 0-7.1-1 3 3 0 0 0-.8 5.9Z|M2.6 15.2h12.8', secs: ['weather', 'night', 'ground'] },   // WX-MENU: the weather first; the clouds' look went to DEV
     // G286: GRAPHICS - the menu a PC game has (gfx_settings.js's, both rails host it); G760: in its seven groups
     { k: 'graphics', label: 'graphics', title: 'How much the card draws',
       icon: 'M3 5.2h12|M3 9h12|M3 12.8h12|M6.4 5.2a1.3 1.3 0 1 0 0-.1|M11.2 9a1.3 1.3 0 1 0 0-.1|M7.6 12.8a1.3 1.3 0 1 0 0-.1', secs: [] },
     { k: 'audio', label: 'sound', head: 'The sound', title: 'The sound: the volumes, the headset, the music in flight', icon: 'M2.8 7h2.8l4-3.4v10.8l-4-3.4H2.8Z|M12.4 6.4a3.6 3.6 0 0 1 0 5.2|M14.4 4.4a6.4 6.4 0 0 1 0 9.2', secs: ['sound'] },   // G1600 (audio.js AUDIO.mount)
     { k: 'dev', label: 'dev', dev: true, head: 'The developer’s tools', title: 'The developer’s tools: the scenery editor, the world editor, the test mode without physics, the flight log, the overlays',
-      icon: 'M6.4 5 2.8 9l3.6 4|M11.6 5l3.6 4-3.6 4|M10.2 3.6 7.8 14.4', secs: ['scenery', 'world', 'log', 'overlays'] },
+      icon: 'M6.4 5 2.8 9l3.6 4|M11.6 5l3.6 4-3.6 4|M10.2 3.6 7.8 14.4', secs: ['scenery', 'world', 'log', 'overlays', 'clouds'] },
   ];
   // THE SECTIONS - the old rail's items (their k / label / title kept as they were) and the four G760 added.
   // `head` is the fold's own name where the item's one word no longer says it; `sub` the line under it.
@@ -20659,13 +20976,13 @@
     // G760: THE SCREEN - the interface's own options: the frame rate, the G620 fps meter, the interface off
     { k: 'screen', label: 'screen', title: 'The interface: the frame rate, the fps meter, the screenshot', sub: 'the frame rate, the fps meter, the interface off' },
     // 2026-09-20 (G436.12): THE NIGHT - the day panel over the lights, as the shed's `night`
-    { k: 'night', label: 'night', title: 'The day, and the lights', head: 'time & night', sub: 'the day, the hour, the lights' },
+    { k: 'night', label: 'night', title: 'The night: the moon, the stars, the lights', head: 'night', sub: 'the moon, the stars, the lights' },
     // CLIMATE K2: THE WEATHER - the wind and its direction, the air, the front (weather_ui.js, both rails);
     // G760: the air's live readouts (the old `air` item) head it: what that weather does to the aeroplane now
-    { k: 'weather', label: 'weather', title: 'The wind, the air, the front', sub: 'the air now, the wind, the front' },
+    { k: 'weather', label: 'weather', title: 'The weather and the time: presets, wind, air, clouds, visibility', head: 'weather & time', sub: 'presets, time, wind, air, clouds, visibility' },
     { k: 'air', label: 'air', title: 'The air it is flying in', in: 'weather' },
     // 2026-09-20: THE CLOUDS - the decks, the veil, the look and the cost (clouds_ui.js)
-    { k: 'clouds', label: 'clouds', title: 'The clouds: decks, veil, look', sub: 'the decks, the veil, the look', setup: false },
+    { k: 'clouds', label: 'cloud look', title: 'How the clouds are drawn: the veil, the look, the cost', head: 'cloud look', sub: 'the veil, the look, the cost', setup: false },
     // L6: THE GROUND - what is under you, live; G760: and the map the game boots on (GFX.mountWorld)
     { k: 'ground', label: 'ground', title: 'What is under you: the ground, the biome, the canopy', head: 'ground & map', sub: 'what is under you, the map', setup: false, reload: true },
     // G760: THE TEST MODE WITHOUT PHYSICS - the scenery mode (SCENERY below, ?scenery=1), entered and left here
@@ -20976,7 +21293,7 @@
   // what a section mounts when it is more than its old item's builder
   const FL_SEC_BUILD = {
     route: b => FL_BUILD.slot_route(b),
-    weather: b => { FL_BUILD.air(b); FL_BUILD.weather(b); },
+    weather: b => { FL_BUILD.weather(b); FL_BUILD.air(b); },   // WX-MENU: the menu, then what that weather does to the aeroplane
     sound: b => (window.AUDIO ? window.AUDIO.mount(b, { row: flRow, range: flRange, toggle: flToggle, note: flNote }) : flNote(b, 'This build has no sound.')),   // G1600
   };
   // THE RAIL, for the gates and the rigs: the items and their sections, where an old item lives, open(k) (an
@@ -21351,7 +21668,7 @@
         flRow(body, 'head look');
         flPills(body, [{ label: 'mouse free', value: false }, { label: 'mouse turns the head', value: true }],
                 o => o.value === window.HEAD_CAM.locked(), o => window.HEAD_CAM.lock(o.value));
-        flNote(body, 'L toggles it, Escape frees the mouse; a right-drag turns the head either way.');
+        flNote(body, 'L toggles it, Escape frees the mouse; a drag turns the head either way (left or right button, as on the stand).');
       }
       flRange(body, 'field of view', 28, 84, 1, () => cam.fov,
               v => { cam.fov = v; flSave('Cam', cam); flApplyFov(); },
@@ -21628,26 +21945,23 @@
     },
     engines(body) {
       if (!sim) { flNote(body, 'No aeroplane on the field yet.'); return; }
-      const n = (def && def.params && def.params.nEngines) || 1;
-      if (!sim.ctl.eng || sim.ctl.eng.length !== n)
-        sim.ctl.eng = Array.from({ length: n }, () => ({ on: 1, thr: 1 }));
-      const E = sim.ctl.eng;
-      const sides = (def && def.params && def.params.engines) || [];
-      for (let i = 0; i < n; i++) {
-        const side = (sides[i] && sides[i].side) || 0;
-        const name = n > 1 ? 'engine ' + (i + 1) + (side < 0 ? ' · port' : side > 0 ? ' · starboard' : '')
-                           : 'engine';
+      const n = engN(), E = engLever, lever = engLeverSet;
+      engRecord();
+      // (counted as the garage's list does: engOrder[k] is the engine number k is, num[i] engine i's number)
+      const num = engNumbers(def.params.engines, n);
+      for (const i of engOrder(def.params.engines, n)) {
+        const name = n > 1 ? 'engine ' + (num[i] + 1) + engSideName(i, ' · ') : 'engine';
         const r = flRow(body, name);
         r.style.fontWeight = '600';
         // G441 (A4): the running/cut pills are gone - the KEY on the dash is the
         // switch (the user: "the option for cutting engines is actually the key
         // on the dashboard, so it can disappear from the left menu"); a cut
         // engine still reads as such in the thrust line below
-        const lv = flRange(body, 'lever', 0, 100, 5, () => E[i].thr * 100,
-                v => { E[i].thr = v / 100; }, v => v.toFixed(0) + ' %');
+        const lv = flRange(body, 'lever', 0, 100, 5, () => E(i).thr * 100,
+                v => lever(i, v / 100), v => v.toFixed(0) + ' %');
         // G200: a lever bound to a controller has ONE writer, and it is not
         // this slider — it goes grey and says whose it is
-        if (INP && INP.isBound('eng' + (i + 1))) {
+        if (INP && INP.engLeverOf(i) && INP.onDevice(INP.engLeverOf(i))) {
           lv.classList.add('off');
           const ri = lv.querySelector('input'); if (ri) ri.disabled = true;
           lv.title = 'bound to a controller — see controls';
@@ -21658,7 +21972,7 @@
         live.appendChild(v);
       }
       flPills(body, [{ label: 'sync levers', value: 1 }], () => false,
-              () => { for (const e of E) { e.on = 1; e.thr = 1; } flRender(); });
+              () => { for (let i = 0; i < n; i++) { lever(i, 1); if (sim.ctl.eng[i]) sim.ctl.eng[i].on = 1; } flRender(); });
       flNote(body, 'The levers scale the pilot’s own throttle: the pilot keeps ' +
                    'one throttle and does not know you touched these — cut one ' +
                    'engine of a pair and the good one carries the yaw. Restart ' +
@@ -21695,6 +22009,7 @@
                    'header to put it back.');
     },
     air(body) {
+      flRow(body, 'the aeroplane').classList.add('fsec');
       flLive(body, 'outside air', 'flAirOat');
       flLive(body, 'density altitude', 'flAirDalt');
       flLive(body, 'wind', 'flAirWind');
@@ -21703,8 +22018,6 @@
       // which day it is, is the brief's; this is what it does to the aeroplane
       flLive(body, 'time of day', 'flAirTime');
       if (sim) flAirLive(sim.out);
-      flNote(body, 'Which day it is, is the brief’s. This is what that ' +
-                   'day is doing to the aeroplane right now.');
     },
   };
 
@@ -22043,7 +22356,7 @@
   // flyout, so they tick whether or not the air flyout is the open one - a
   // front walking the clock at 60x shows in them without a click.
   function flWeatherLive() {
-    if (!window.WEATHER_UI || !world || !world.day || !$('wxWind')) return;
+    if (!window.WEATHER_UI || !world || !world.day || (!$('wxWind') && !$('wxNow'))) return;
     const L = window.WEATHER_UI.lines(world.day);
     for (const k of Object.keys(L)) { const el = $(k); if (el) el.textContent = L[k]; }
   }
@@ -22197,10 +22510,12 @@
   const DIM_AXES = ['dimInstrAx', 'dimFloodAx', 'dimPedalAx'];   // HOTAS-2: the dimmers' axes (input.js)
   const HEADCAM_KEYS = new Set(['KeyZ', 'KeyW', 'KeyS', 'KeyQ', 'KeyD', 'KeyR', 'KeyF']);
   // in flight in the cockpit view, or in the shed's interior preset
-  const headCamOn = () => FL.ready && ((!inGarage && cam.mode === 'cockpit' && !!flEyeLoc) ||
+  const headCamOn = () => FL.ready && ((!inGarage && cam.mode === 'cockpit' && (!!flEyeLoc || !!driveOn())) ||   // (B.1: or the driver's)
                                        (inGarage && !!edEye && edSit.visible));
   const HEAD_I = new THREE.Matrix4();
   let HEADCAM_ACTIVE = false;
+  const dmEyeP = new THREE.Vector3(), dmEyeF = new THREE.Vector3();   // B.1: the driver's eye, in the car's frame
+  let dmHidHeads = null;   // (B.1: the seated pilot's meshes hidden while the cockpit view looks out of his eye)
   headCam.enter = () => {                 // back to the pilot's own eye, looking ahead
     headCam.off.set(0, 0, 0); headCam.yaw = 0; headCam.pitch = 0;
     headCam.keys.clear(); headCam.last = performance.now();
@@ -22299,9 +22614,13 @@
     if (headCamOn()) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   window.addEventListener('blur', () => headCam.keys.clear());
+  // DRAG-SAME (the user 22 Dec): the LEFT drag turns the head as it turns the stand's orbit (the right drag still does,
+  // 4c); a left press on a cockpit control is the control's: one turned by the hand (a knob, the key, the throttle, the
+  // trim, the flap, the fuel, the gear: CK.grab) holds the head still while it is held, a switch is thrown by a press
+  // let go in place (the cockpit's listener below) - a press that travels is a look, and the switch stays as it was
   $('c').addEventListener('pointerdown', e => {
-    if (!headCamOn() || e.button !== 2) return;         // the RIGHT button turns the head (4c)
-    headCam.drag = { x: e.clientX, y: e.clientY, moved: 0 };
+    if (!headCamOn() || (e.button !== 0 && e.button !== 2) || headCam.drag) return;
+    headCam.drag = { x: e.clientX, y: e.clientY, moved: 0, id: e.pointerId, need: e.button === 2 ? 2 : 1 };
   });
   // G441 (A4): THE LOOK IS A SWITCH, NOT A SIDE EFFECT. The lock used to be
   // asked for at the end of any right-drag that turned the head, and once
@@ -22336,7 +22655,8 @@
   window.addEventListener('pointermove', e => {
     if (!headCamOn()) return;
     if (document.pointerLockElement === $('c')) { headTurn(e.movementX, e.movementY); return; }
-    if (!headCam.drag || !(e.buttons & 2)) return;
+    if (!headCam.drag || !(e.buttons & headCam.drag.need) || e.pointerId !== headCam.drag.id) return;
+    if (CK && CK.grab) { headCam.drag.x = e.clientX; headCam.drag.y = e.clientY; return; }   // DRAG-SAME: a control is held
     headTurn(e.clientX - headCam.drag.x, e.clientY - headCam.drag.y);
     headCam.drag.moved += Math.abs(e.clientX - headCam.drag.x) + Math.abs(e.clientY - headCam.drag.y);
     headCam.drag.x = e.clientX; headCam.drag.y = e.clientY;
@@ -22385,7 +22705,7 @@
   // the eye is published in the shed's frame and has to be walked into the
   // flying model's; see flyEyeAt().
   function flEyeWhy() {
-    if (PHONE_FLY) return 'No cockpit view in the phone’s test flight.';   // PHONE-LIGHT: its cabin is not drawn
+    if (PHONE_FLY) return 'No cockpit view in ' + ((window.PROFILE && window.PROFILE.EXP && window.PROFILE.EXP.phone) || 'the light experience') + '’s test flight.';   // PHONE-LIGHT: its cabin is not drawn
     if (curKey !== 'gen') return 'The cockpit view is your own build’s.';
     if (!window.CAGE_CREW_EYE)
       return 'No pilot in this build — turn the crew layer on (Cabin fit → fitted)';
@@ -22646,6 +22966,17 @@
       FLOWN_BAKE.hybrid(t, tEye);
     } else if (model && model.fold && model.fold.view) model.fold.view(cam.mode === 'cockpit');
     HEADCAM_ACTIVE = false;
+    if (dmHidHeads && !(cam.mode === 'cockpit' && DMc)) { for (const h of dmHidHeads) h.visible = true; dmHidHeads = null; }
+    if (cam.mode === 'cockpit' && DMc) {   // B.1: driving, the driver's eye (drive_mode.js DM.eyeLoc) - the same head, in the car's frame
+      const L = DMc.eyeLoc && DMc.eyeLoc();
+      if (L) {
+        HEADCAM_ACTIVE = true;
+        flyEye = headCam.update(dmEyeP.fromArray(L.p), dmEyeF.fromArray(L.f), L.M);
+        target.copy(flyEye); setNear(EYE_NEAR);
+        if (L.heads && L.heads.length && !dmHidHeads) { dmHidHeads = L.heads.filter(h => h.visible); for (const h of dmHidHeads) h.visible = false; }
+        return;
+      }
+    }
     if (cam.mode === 'cockpit') {
       const e = flyEyeAt();
       if (e) {
@@ -22749,13 +23080,23 @@
     // a knob or the key is TURNED by the mouse's travel after the press
     // (session 4e); a switch is thrown by the click
     if (CK.dragStart && CK.dragStart(hit, e.clientY)) { e.preventDefault(); return; }
-    if (CK.click(hit, e.button)) e.preventDefault();
+    // DRAG-SAME (the user 22 Dec): a switch is thrown when the press is let go IN PLACE - the left drag looks round the
+    // cockpit now, and a look that happens to start on a switch must not throw it. Under pointer lock (the mouse is the
+    // head, the click works what the head looks at) the press throws it at once, as before
+    if (locked) { if (CK.click(hit, e.button)) e.preventDefault(); return; }
+    ckPend = { hit, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, button: e.button, tol: e.pointerType === 'touch' ? 10 : 5 };   // a finger wobbles more (the stand's tap: 10 px)
+    e.preventDefault();
   });
+  let ckPend = null;                     // DRAG-SAME: the switch pressed, thrown on a release in place
   window.addEventListener('pointermove', e => {
     if (CK && CK.grab && (e.buttons & 1)) CK.dragTo(e.clientY);
+    if (ckPend && e.pointerId === ckPend.id && Math.hypot(e.clientX - ckPend.x, e.clientY - ckPend.y) > ckPend.tol) ckPend = null;   // a look
   });
   window.addEventListener('pointerup', e => {
     if (CK && CK.grab) CK.dragEnd(e.button);
+    const P = ckPend; ckPend = null;
+    if (P && CK && e.pointerId === P.id && !inGarage && cam.mode === 'cockpit' &&
+        Math.hypot(e.clientX - P.x, e.clientY - P.y) <= P.tol && performance.now() - P.t < 800) CK.click(P.hit, P.button);
   });
   $('c').addEventListener('contextmenu', e => {
     if (!inGarage && cam.mode === 'cockpit' && CK) e.preventDefault();
@@ -23347,8 +23688,11 @@
     };
     const photoBegin = () => {
       if (photoOn) return;
-      photoOn = true; photoWas = { mode: cam.mode, fov: cam.fov, held: running, shed: inGarage, shedFov: camera.fov };
-      if (running && !inGarage) gmHold(true);
+      // (WS-532: driving, the photo holds the CAR - the aeroplane's `running` is false the whole drive, so the van drove on
+      //  under the shutter; gmHold holds the drive, photoEnd lets it go as it lets a flight go)
+      const DMp = driveOn(), live = DMp ? !DMp.paused : running;
+      photoOn = true; photoWas = { mode: cam.mode, fov: cam.fov, held: live, shed: inGarage, shedFov: camera.fov };
+      if (live && !inGarage) gmHold(true);
       shotBack.hidden = true; photoIdleArm();
       photoBuild(); pBar.hidden = false;
       if (window.FLYDIY_DRAG) window.FLYDIY_DRAG.register('#photoBar', 'photo', { handle: '.phHead' });
@@ -23398,6 +23742,7 @@
     window.FLYDIY_MENU.add({ k: 'restart', label: 'Restart the flight', when: () => gmFlying(), act: () => { gmOpen(false); restartFlight(); }, before: 'contracts' });   // WS-087
     if (window.DRIVE) window.DRIVE.menu();   // TOW-LAUNCH: the menu's Drive row
     window.FLYDIY_MENU.add({ k: 'camera', label: 'Camera', when: () => !inGarage, page: pg(['camera']), before: 'graphics' });
+    window.FLYDIY_MENU.add({ k: 'engines', label: 'Engines', when: () => !inGarage && !!(def && def.params && def.params.nEngines > 1), page: body => { flShown.add('engines'); FL_BUILD.engines(body); }, before: 'graphics' });   // ENGUNITS E2: a lever per engine, in the player's own menu (no section round it: those open folded)
     window.FLYDIY_MENU.add({ k: 'display', label: 'Display', when: () => !inGarage, page: pg(['instruments', 'map', 'trace', 'screen']), before: 'graphics' });
     window.FLYDIY_MENU.add({ k: 'log', label: 'Export my log', sec: '', when: () => !!(window.FLIGHT_REC && window.FLIGHT_REC.save),
       act: () => { try { window.FLIGHT_REC.save(); } catch (e) { console.warn('flyDiy: the log -', e && e.message); } }, before: 'main' });
@@ -23424,6 +23769,9 @@
     };
     const tick = () => {
       const mmOff = !!($('mmp') || {}).hidden; if (bMm.hidden !== !mmOff) bMm.hidden = !mmOff;   // the button only while the minimap is away (first: STORY-1)
+      // (WS-541: while it drives the chip reads the car's own From -> To each tick - a loop's leg home, a To set off the
+      //  picker, an arrival: flRender writes it only on the player's picks, and the chip kept the first To after a change)
+      { const DMr = driveOn(), rv = $('flRouteV'); if (DMr && rv) { const tr = DMr.trip(); if (rv.textContent !== tr) rv.textContent = tr; } }
       const r = txt('flRouteV'), d = txt('flDayV');
       if (bRoute.lastChild.textContent !== r) bRoute.lastChild.textContent = r;
       const wc = document.querySelector('#pfdRow .rd[data-i="wind"]'), wOut = !!(wc && wc.classList.contains('fl2Clip'));
@@ -23566,6 +23914,7 @@
     apply(spec) { genSpec = spec; LAST_BAL = null; if (typeof carPreload === 'function') carPreload(); $('selAc').value = 'gen'; if (rolledOut) { specPending = true; return; } setAircraft('gen'); enterGarage(); },
     resolved: () => (curKey === 'gen' ? def.spec : null),
     ledger: () => (curKey === 'gen' && def && def.parts ? def.parts.ledger : null),   // G2806: the bill by section
+    isCar: () => carBuild(),   // B.2 (WS-542): a car on the stand - the bench runs no flight test on it, the plaque is the car's
     shake: () => shakeOf(),
     // G439: the garage's field of view, degrees (the camera flyout's slider)
     garageFov: () => garageFov,
@@ -23668,16 +24017,14 @@
     loadQuick: cb => startLoadQuick(cb),
     // USER 6 Dec (bench-one-1): THE WING LOADING, SOLVED - the bench check's line (bench.js benchLines): the aeroplane as the
     // quick rig builds it (buildGen of the spec), its sandbag case as static equilibria (66_gen_cert genLoadStatic), milliseconds
-    loadStatic: () => {
-      if (!genSpec) return { error: 'no aeroplane on the stand' };
-      if (typeof genLoadStatic !== 'function') return { error: 'no static solver in this build' };
-      const d = buildGen(JSON.parse(JSON.stringify(genSpec)));
-      return genLoadStatic(d, { material: (genSpec.fuselage && genSpec.fuselage.material) || undefined,
-                                wingMaterial: typeof genSurfKey === 'function' ? genSurfKey(genSpec, 'wing', 0) : undefined });
-    },
+    loadStatic: () => loadStaticNow(),
+    // WS-513 (A0 22 Dec, the user: big freezes first): THE SAME LINE OFF THE PAGE - asked of the bench worker ('static'),
+    // `cb` once with genLoadStatic's answer; the page computes it as before when there is no worker or it fails
+    loadStaticAsync: cb => loadStaticOff(cb),
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
-    sync: () => syncBuild(),
+    // (WS-552: a floatplane measured in its CG handshake's window is measured on the settled float station)
+    sync: () => { const GS = window.GARAGE_SPEC; if (GS && GS.settleFloats) GS.settleFloats(); return syncBuild(); },
     loadTest: () => startLoadTest(),
     loadTestState: () => loadTestState(),
     endLoadTest: () => endLoadTest(),
@@ -24136,7 +24483,8 @@
   let frAp = null;
   // WS-160b: the hooks handed to the recorder, kept - endFlight raises the 'flight' event itself for an ending the frame's
   // hook never saw running (a divergence in the flight's first frames)
-  let FR_HOOKS = null, CREWL = null;
+  let FR_HOOKS = null, CREWL = null, frDrive = false;
+  const frCg = cg => { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null; return dr ? dr.pos : cg; };   // B.1: driving, the log's place is the car's
   const FR_R2D = 180 / Math.PI;
   let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
@@ -24170,6 +24518,14 @@
         if (c) { R.ail = +c.da; R.elev = +c.de; R.rud = +c.dr; R.thr = +c.thr; R.brake = +c.brake; R.brd = +c.brakeD; R.flap = +c.flap; }
         else { R.ail = R.elev = R.rud = R.thr = R.brake = R.brd = R.flap = NaN; }
       } else { R.hdg = R.pitch = R.bank = R.beta = R.ias = R.wspd = R.wdir = R.ail = R.elev = R.rud = R.thr = R.brake = R.brd = R.flap = NaN; }
+      // B.1 (the user 23 Dec, the car shares the plane's log): DRIVING, the row is the car's - its speed, heading, height over the
+      // ground, the driver's phase ('drive:<phase>'), its hands (thr, brake, steer in the rudder's column); the place comes in
+      // frCg below. A drive's start is a 'flight' event of its own (flight() says which car, from, to)
+      { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null;
+        if (dr) { R.phase = 'drive:' + dr.phase; R.spd = +dr.V; R.vs = NaN; R.hdg = (+dr.hdg * FR_R2D + 450) % 360; R.pitch = R.bank = R.beta = R.ias = NaN;
+          R.thr = +dr.thr; R.brake = +dr.brake; R.rud = +dr.steer; R.ail = R.elev = R.brd = R.flap = NaN; R.agl = dr.pos[1] - groundH(dr.pos[0], dr.pos[2]);
+          if (!frDrive) { frDrive = true; R.newFlight = true; } }
+        else frDrive = false; }
       R.pilot = ap && typeof ap.profile === 'string' ? ap.profile : '';
       R.windSpec = (world && world.day) ? world.day.wind : null;   // the day's declared wind (a reference; the recorder compares it every 64th frame)
       if (ap && ap !== frAp && running && !inGarage) { frAp = ap; R.newFlight = true; }   // a new pilot flying: the 'flight' event
@@ -24196,6 +24552,7 @@
         pilot: { style: A.style || pilotChoice, profile: A.profile || null, persona: personaChoice,
                  custom: personaChoice === 'custom' ? JSON.parse(JSON.stringify(personaCustom)) : undefined, career: !!CAREER_DEV, manual },
         route: { from: fromId || null, to: destId || null, base: baseId || null, spawn: spawnId || null, ap: r ? { from: rid(r.from), to: rid(r.to) } : null },
+        drive: (() => { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null; return dr ? { car: dr.car, from: dr.from, to: dr.to } : null; })(),   // B.1: a drive's start
         day, world: window.FLYDIY_WORLD || null, simw: !!(SIMW && SIMW.live && SIMW.live()),
       };
     },
@@ -24322,6 +24679,7 @@
     if (timed) PACE.evened();
     if (FR) FR.begin(ts, pc);          // G620: the flight recorder's row for this frame
     const fdt = pc.dt, tLoop0 = perfNow();
+    matOnceRelease();   // (MATONCE: never a hold into the frame's writers, whatever the last frame did)
     let physMs = 0, simDt = 0, ran = 0;
     simwRan = -1;                      // G820: -1 = no worker frame this frame (the page's own, or nothing flies)
     if (certJob) certPace();           // WS-453: the certificate held while the flight is behind real time
@@ -24334,9 +24692,26 @@
     // toggle says so, a press gives it back
     // (after a hand-back the takeover is re-armed only once the controls have been let go - a key or a stick still held
     // as the aeroplane is handed back does not take it again: GATE UISMOKE's toe brake, released after setManual(false))
-    if (INP && INP.flown) {
+    // ENGUNITS E2: AN ENGINE'S OWN LEVER UNDER A HAND - the aeroplane gets its levers (they are null, every engine on the main
+    // throttle, until then: only the menu's engines page made them, so the keys did nothing before it was opened once)
+    if (INP && INP.engTouched && manual && !inGarage && sim && def && def.params.nEngines > 1 && INP.engTouched() && !Array.isArray(sim.ctl.eng))
+      sim.ctl.eng = Array.from({ length: def.params.nEngines }, () => ({ on: 1, thr: 1 }));
+    const DMh = driveOn();
+    if (INP && INP.flown && !DMh) {
       if (!INP.flown()) apTakeArmed = true;
       else if (!manual && apTakeArmed && !inGarage && started && FL.ready) setManual(true, 'takeover');
+    }
+    // PLAYER DRIVING (the user 23 Dec: "add mapping to user controls for the car ... with the simple driving model"): driving, the
+    // flight controls are the car's - the throttle lever or the stick forward goes, the brakes or the stick back brake (held at a
+    // stop: reverse), the stick's roll and the pedals steer (drive_mode.js DM.hands, vehicle_drive.js vehHand); a hand on them takes
+    // the car from the driver as it takes the aeroplane from the autopilot (re-armed once let go), the autopilot key gives it back
+    // (CARS, the user 23 Dec: the controls panel's Cars tab - the car's own actions, input.js INP.car(); the plane's keys act not)
+    if (DMh && INP && DMh.hands && INP.car) {
+      const H = INP.car();
+      DMh.hands(H.acc, H.brk, H.steer);
+      if (!H.take) drvTakeArmed = true;
+      else if (!DMh.manual && drvTakeArmed && !DMh.paused) DMh.setManual(true, 'takeover');
+      if (inpEv && inpEv.fired.indexOf('carHand') >= 0) { DMh.setManual(!DMh.manual, 'key'); drvTakeArmed = false; }
     }
     // THE DAY ADVANCES WITH PLAY (SKY S1, ruling aj): one clock, shed and world; a game pause pauses it
     // (G586: in the shed on the frame's own time; in flight it ticks after the solver, on the sim's)
@@ -24344,10 +24719,12 @@
     if (typeof DAY_CLOCK !== 'undefined' && inGarage && !idleNow) DAY_CLOCK.tick(fdt);
     if ((frame & 63) === 0) clockRowsSync(false);   // G2650: the route rows' clock line, to the minute (a string compare)
     if (inpEv && !inGarage && FL.ready && inpEv.fired.length) {
-      if (inpEv.fired.indexOf('apToggle') >= 0) setManual(!manual, 'key');
-      if (inpEv.fired.indexOf('viewNext') >= 0) flCamNext();
-      // G442.3: the dash's bindable steps go to the cockpit, as a click would
-      if (CK && CK.dashAction) for (const id of inpEv.fired) CK.dashAction(id);
+      if (inpEv.fired.indexOf('apToggle') >= 0 && !driveOn()) setManual(!manual, 'key');   // (driving: the car's, above)
+      if (inpEv.fired.indexOf(driveOn() ? 'carView' : 'viewNext') >= 0) flCamNext();   // (CARS: driving, the Cars tab's view key)
+      // WS-496: the tow release as a step (the cockpit's yellow knob, a binding): the page's own R key's act
+      if (inpEv.fired.indexOf('towRelease') >= 0 && typeof towOn === 'function' && towOn()) towOn().towRelease();
+      // G442.3: the dash's bindable steps go to the cockpit, as a click would (CARS: not while driving - the plane's keys act not)
+      if (CK && CK.dashAction && !driveOn()) for (const id of inpEv.fired) CK.dashAction(id);
     }
     // HOTAS-3 (A0 2 Dec: "a real sim syncs to the physical position"): the switches' one sync, once the flight is live - the
     // flaps only on the ground and stopped (never mid-roll-out), the lights and the master anywhere
@@ -24499,7 +24876,9 @@
     // PAUSE BUTTON alone (not the roll-out hold, the settle screen, the editor or the scenery mode, which own their
     // clocks) the world is told the frame lasted nothing - everything visual stands still; render_world reads FLYDIY_HELD.
     if (running) userPaused = false;
-    if (typeof window !== 'undefined') window.FLYDIY_HELD = !inGarage && !running && userPaused;
+    // (the user 23 Dec, the car: "Pause should also pause the vehicle" - a paused DRIVE holds the world's clocks too: its traffic, the sea,
+    //  the trees stand still with the car, as round a paused aeroplane; the aeroplane's own run flag says nothing while it drives)
+    { const DMh = driveOn(); if (typeof window !== 'undefined') window.FLYDIY_HELD = !inGarage && (DMh ? !!DMh.paused : !running && userPaused); }
     if (WF && WF.setLampsPrep && !lampsPrepSet) { lampsPrepSet = true; WF.setLampsPrep(lampsPrep); }   // G1340
     // G3380 (STORY-INTRO): a New career's opening draws the WORLD from the shed - its eye this frame, the world's update on
     // the cabin's point (null: no opening, the shed as always)
@@ -24636,9 +25015,15 @@
     if (hudAcc >= 5.999) {
       hudAcc -= 6; if (hudAcc > 6) hudAcc = 0;
       hud();
-      flLayout();
-      if (panels.map) drawMap();
-      if (panels.trace) drawTel();
+      // GARAGE-LAYOUT (WS-469, the HP 22 Dec): flLayout places the flight's panels (the map, the trace, the rail) from
+      // getBoundingClientRect, and every one of them is display:none in the garage - but the read still forced a layout of the
+      // whole page (16 000 elements with the editor's sheet) ten times a second: ~36 ms each on the HP laptop (HD 620), the
+      // garage's 10 Hz hitch. The flight's panels are placed in flight only; the first tick out of the garage places them.
+      if (!inGarage) {
+        flLayout();
+        if (panels.map) drawMap();
+        if (panels.trace) drawTel();
+      }
     }
     if (FR) FR.lap(FR.S.hud);
     // THE ONLY RENDER TO THE DEFAULT FRAMEBUFFER in the whole viewer, which is
@@ -24688,6 +25073,8 @@
       const cN = sim.cgPos(), spN = def && def.params && def.params.gen && def.params.gen.span > 0 ? def.params.gen.span : 12;
       CLOUDS.S.rpNearAuto = Math.hypot(camera.position.x - cN[0], camera.position.y - cN[1], camera.position.z - cN[2]) + 0.5 * Math.max(12, spN) + 10;
     }
+    matOnceRelease();   // (MATONCE: a hold a throw left behind)
+    if (!inGarage) matOnceHold(scene, true);   // MATONCE: the frame's ONE walk of the world, before the mirror's capture and the main pass
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit
       // 0.6 m over the DEM lake the renderer draws, and a plane mirror 0.6 m off stretches the reflection (the
@@ -24723,6 +25110,9 @@
     if (inShed) hviewTick(); else if (!inGarage) hviewFlight();
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
+    // MATONCE: pre() walked the room (shed_shadow.js); with its shadow cache serving it holds the render off the walk itself,
+    // otherwise (shadows off: the laptop and phone presets) the main pass below would walk it again
+    if (inShed && !studioOn && window.SHED_SHADOW && inGarage && !introAt && matOnceHold(garageScene(), false)) MAT1.shed++;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
     syncLightLayout(inGarage && !introAt ? garageScene() : scene);   // (lever 2: one light layout per scene)
     // MOBILE-LOOP 5 + 6 (the user via A0, 30 Nov: "don't downgrade the garage resolution in any case", then: the desktop too):
@@ -24733,6 +25123,7 @@
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
     // recorder's frame times - and puts nothing on the screen: the Cub's crash read "worst frame 233 ms" while the screen
     // stood still (or showed the page) for 4-9 s (the user, 23 Nov: "the 200 ms quoted before are rubbish, it freezes for
@@ -24784,7 +25175,7 @@
     if (window.AUDIO) AUDIO.update(sim, camera, fdt, def, cam, inGarage, world);   // G1600: the sound's numbers off the newest step (audio.js; nothing before a gesture)
     if (window.BOOMBOX) BOOMBOX.frame(camera, bbProp);   // G1711: the radio's panel follows the radio - nothing while it is closed
     if (FR && !framePresented && FR.notShown) FR.notShown();   // PERF-TRACE 7: rendered, held by the draw guard, NOT on the screen (the row's notShown flag)
-    if (FR) FR.end(true, cg);          // G620: the glare and the rest to `other`; the row written
+    if (FR) FR.end(true, frCg(cg));    // G620 (B.1: the car's place while driving): the glare and the rest to `other`; the row written
     PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran);   // (G820: the worker's steps are not the page's: their cost is not a page step's)   // G586: auto's reading (G612: and the guard's)
     BOOT.frame();     // the loading screen counts frames: it lifts three quiet ones after the last landing
     if (frameWait && --frameWait.n <= 0) { const r = frameWait.res; frameWait = null; r(); }
@@ -25111,6 +25502,7 @@
       try { if (aa && aa.warmList) lists.push(aa.warmList()); } catch (e) {}
       try { if (typeof POST_FX !== 'undefined' && POST_FX.warmList) lists.push(POST_FX.warmList()); } catch (e) {}
       try { if (typeof CLOUDS !== 'undefined' && CLOUDS.warmList) lists.push(CLOUDS.warmList()); } catch (e) {}
+      try { if (window.SKY_GLARE && SKY_GLARE.warmList) lists.push(SKY_GLARE.warmList()); } catch (e) {}   // WX-WARM: the sun's glare quads (the canvas)
       try { if (inWorld && window.WATER && WATER.warmList) lists.push(WATER.warmList(THREE, renderer)); } catch (e) {}   // G2090: the interaction field's step + derive (a landplane's first wet contact links nothing)
       for (const g of PROG_WARM.passes(THREE, lists)) jobs.push(pass(g.helper, g.target === null ? null : PLAIN_RT()).catch(e => console.warn('pass compile:', e && e.message)));
     }
@@ -25233,7 +25625,8 @@
     if (typeof renderer.compile !== 'function' || typeof renderer.compileAsync !== 'function' || typeof PROG_WARM === 'undefined' || !PROG_WARM.standIn)
       return D(() => fogless && PROG_WARM ? PROG_WARM.fogless(lit || sc, () => compilePass(sc, target, lit)) : compilePass(sc, target, lit));
     const reps = [], seen = new Set(), mats = new Set();
-    // (?cubelean=1: what the reflection cube never shows is not compiled for it - the probe's hidden subjects, whole)
+    // (CUBE-LEAN, default since 23 Dec, ?cubelean=0 the old way: what the reflection cube never shows is not compiled for
+    //  it - the probe's hidden subjects, whole; the "craft in probe" test draws them there, so it keeps them)
     let lean = null;
     if (LAB.cubeLean && envRT && target === envRT && !craftInProbe) { lean = new Set(); for (const r of [craft, edSit, refSit, bpSit]) if (r && r.traverse) r.traverse(x => lean.add(x)); }
     D(() => sc.traverse(o => {
@@ -25889,7 +26282,7 @@
       if (startStory()) return [];
       if (startKind() === 'car') {
         await window.FLYDIY_LAZY(CAR_PACK);
-        return window.DRIVE_MODE.placeList(world).map(p => ({ id: 'place:' + p.id, mode: 'place', label: p.name,
+        return window.DRIVE_MODE.placeList(world).map(p => ({ id: 'place:' + p.id, mode: 'place', label: p.name, group: p.cat,
           sub: p.what === 'field' ? 'an aerodrome\'s stand' : p.what === 'town' ? 'the town' : 'a place by the road', ok: true }));
       }
       const gear = routeGear(true);
@@ -25922,7 +26315,7 @@
         // (the user, 13 Nov: a car with no destination - "Surprise me", a reachable place picked at go(); or a loop out to one
         //  and back to the start)
         return [{ id: 'random', label: 'Surprise me - a place its roads reach', ok: any, why: none }, { id: 'LOOP', label: 'A loop out and back here', ok: any, why: none }]
-          .concat(window.DRIVE_MODE.placeList(world).filter(p => p.id !== from).map(p => ({ id: 'place:' + p.id, label: p.name, ok: R.has(p.id), why: R.has(p.id) ? undefined : 'no road from there' })));
+          .concat(window.DRIVE_MODE.placeList(world).filter(p => p.id !== from).map(p => ({ id: 'place:' + p.id, label: p.name, group: p.cat, ok: R.has(p.id), why: R.has(p.id) ? undefined : 'no road from there' })));
       }
       const L = startPlaneFields(routeGear(true), true).map(d => ({ id: d.id, label: d.label, ok: d.ok, why: d.why }));
       return [{ id: 'CIRCUIT', label: 'A circuit, back where it started', ok: true }].concat(L);
@@ -26083,7 +26476,7 @@
       const src = C.carFromGarage(window), def = vehicleDef(src.sheet, src.tune), rig = src.buildRig(THREE, def), wheels = {};
       def.wheels.forEach((w, i) => { wheels[w.id] = rig.wheels[i]; rig.g.remove(rig.wheels[i]); });
       const mesh = rig.g.children[0]; rig.g.remove(mesh);
-      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, name: src.name, liverySpec: genSpec };
+      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, heads: rig.heads || [], name: src.name, liverySpec: genSpec };
     } catch (e) { console.warn('flyDiy: the car on the stand cannot drive -', e && e.message); return null; }
   };
   const DRIVE = { busy: false,

@@ -46,6 +46,25 @@
 // ASSET_FETCH_FRESH(url) is the same fetch and decode with no cache, for the
 // one caller that retries past a cached rejection (tools/_cage_char.js).
 //
+// A SILENT REQUEST FAILS, A SLOW ONE NEVER (WS-566, 23 Dec 2026). A request the network holds open with no answer and no
+// error (a stalled connection, a server that took it and went quiet) pended for the page's life: a character file held
+// the loading screen to its watchdog ('crew' never landed: 30 s of silence or more) and left the pilot undressed for the
+// session, never asked for again (the character's retry follows a failure, never a stall). Now the body is read through
+// its reader and every chunk restarts a clock (the headers count as the first bytes); the request fails when IT has had
+// no bytes for QUIET_MS AND NO REQUEST THROUGH THIS DOOR has had any for QUIET_MS - a live request waits far longer than
+// that for its first byte behind the others (HTTP/1.1's six connections a host, Chrome's HTTP/2 serving streams of one
+// priority in order: a pilot's 1.2 MB behind a few MB of maps on a slow link), and that is a queue, not a stall; a held
+// request fails QUIET_MS after the door went quiet, when the page waits on it alone. Total length never counts: a slow
+// phone fetching a big file is never failed. A hidden page is never judged (its timers are throttled, its radio may
+// sleep). QUIET_MS = 15 s: the longest silence of a live fetch is its start - DNS + TCP + TLS + the request, ~4 round
+// trips = 8 s on Chrome's Slow 3G (400 kbit/s, 2 s RTT), ~10 s with a 3G radio waking - and once it moves a segment
+// lands every ~30 ms at that rate (a character's 1.0-1.3 MB takes ~26 s in all, never seconds silent). A silent request
+// is tried again at once, QUIET_TRIES in all, then REJECTS as any failed fetch ('asset fetch: <url> -> no bytes for 15 s
+// (3 tries)'): every caller's asset-absent path, the character's CHAR_FAIL and its own retry on a clock. An HTTP error is
+// an error at once, as before. The service worker's answers (sw.js: the cache's stored Response, or the network's
+// passed through) are read the same way: a body with a reader is read chunk by chunk, one without is read whole.
+// OFF: ?fetchquiet=0 or sessionStorage 'flydiy.fetchquiet' = '0' (the plain fetch of before). GATE FETCHQUIET.
+//
 // A FLAT MAP IS A NUMBER (G903, AS0b). A baked map whose every channel is a
 // constant (std < 2 at 256 px, the asset census's FLAT_STD) ships as that
 // constant: the material record holds [r, g, b] (0-255, the map's mean)
@@ -82,9 +101,88 @@
   'use strict';
   const BUFS = new Map();   // url -> Promise<Uint8Array>
   const GZ_BIN = /\.gz\.bin$/;
+  // ---- WS-566: the silence clock (above) ----
+  const G = typeof window !== 'undefined' ? window : globalThis;
+  // (window.FLYDIY_FETCHQUIET_MS: a rig's knob, set before this file - GATE FETCHQUIET's node page uses 300 ms, as 15 s of its
+  // page clock is 900 drawn frames; nothing in the game sets it)
+  const QUIET_MS = +G.FLYDIY_FETCHQUIET_MS > 0 ? +G.FLYDIY_FETCHQUIET_MS : 15000, QUIET_TRIES = 3;
+  const qNow = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
+  let quietOn = true;
+  try { if (/[?&]fetchquiet=0(&|$)/.test((G.location && G.location.search) || '')) quietOn = false; } catch (e) {}
+  try { if (G.sessionStorage && G.sessionStorage.getItem('flydiy.fetchquiet') === '0') quietOn = false; } catch (e) {}
+  const QS = { on: quietOn, ms: QUIET_MS, tries: QUIET_TRIES, door: 0, open: 0, silent: 0, retried: 0, failed: 0, whole: 0, read: 0, log: [] };
+  G.FLYDIY_FETCHQUIET = QS;
+  const hidden = () => { try { return typeof document !== 'undefined' && !!document.hidden; } catch (e) { return false; } };
+  // a .gz.bin's one gzip stream, decoded by the platform as the response's body went through it before (G930)
+  const gunzip = raw => new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  // one try: the bytes, or a rejection; err.quiet marks a silence (the only failure tried again)
+  function tryOnce(url) {
+    return new Promise((resolve, reject) => {
+      const AC = typeof AbortController === 'function' ? new AbortController() : null;
+      let last = qNow(), done = false, heard = false, reader = null, timer = 0;
+      QS.open++;
+      const settle = (ok, v) => { if (done) return; done = true; if (!heard) QS.open--; if (timer) clearTimeout(timer); (ok ? resolve : reject)(v); };
+      // the network's part over (every byte read): the clock stops - a .gz.bin's decode after it is no silence
+      const over = () => { if (heard) return; heard = true; QS.open--; if (timer) { clearTimeout(timer); timer = 0; } };
+      const bytes = () => { last = QS.door = qNow(); };
+      const check = () => {
+        timer = 0; if (done || heard) return;
+        const idle = qNow() - Math.max(last, QS.door);
+        if (idle >= QUIET_MS && !hidden()) {
+          QS.silent++;
+          const e = new Error('asset fetch: ' + url + ' -> no bytes for ' + Math.round(QUIET_MS / 1000) + ' s'); e.quiet = true;
+          try { if (AC) AC.abort(); } catch (x) {}
+          try { if (reader) reader.cancel().catch(() => {}); } catch (x) {}
+          settle(false, e); return;
+        }
+        timer = setTimeout(check, Math.max(250, QUIET_MS - Math.max(0, idle)));
+      };
+      timer = setTimeout(check, QUIET_MS);
+      let p;
+      try { p = AC ? fetch(url, { signal: AC.signal }) : fetch(url); } catch (e) { settle(false, e); return; }
+      Promise.resolve(p).then(r => {
+        if (done) return null;
+        bytes();   // the headers: the first bytes
+        if (!r.ok) throw new Error('asset fetch: ' + url + ' -> ' + r.status);
+        const gz = GZ_BIN.test(url);
+        if (gz && typeof DecompressionStream !== 'function')
+          throw new Error('asset fetch: no DecompressionStream here for ' + url);
+        const B = r.body;
+        // no reader (a stub, a body-less answer): read whole, as before
+        if (!B || typeof B.getReader !== 'function') { QS.whole++; return r.arrayBuffer().then(b => { over(); return gz ? gunzip(new Uint8Array(b)) : b; }); }
+        QS.read++;
+        reader = B.getReader();
+        const parts = []; let n = 0;
+        const pump = () => reader.read().then(c => {
+          if (done) return null;
+          if (c.done) {
+            over();
+            let raw;
+            if (parts.length === 1) raw = parts[0];
+            else { raw = new Uint8Array(n); let o = 0; for (const q of parts) { raw.set(q, o); o += q.length; } }
+            return gz ? gunzip(raw) : raw;
+          }
+          const v = c.value;
+          if (v && v.byteLength) { const u = v instanceof Uint8Array ? v : new Uint8Array(v.buffer || v, v.byteOffset || 0, v.byteLength); parts.push(u); n += u.length; bytes(); }
+          return pump();
+        });
+        return pump();
+      }).then(b => { if (b != null) settle(true, b instanceof Uint8Array ? b : new Uint8Array(b)); },
+              e => settle(false, e));
+    });
+  }
   function load(url) {
     if (typeof fetch !== 'function')
       return Promise.reject(new Error('asset fetch: no fetch() here for ' + url));
+    if (QS.on) {
+      const go = k => tryOnce(url).catch(e => {
+        if (!e || !e.quiet) throw e;
+        if (k + 1 < QUIET_TRIES) { QS.retried++; QS.log.push({ url: String(url).slice(-60), try: k + 2 }); if (QS.log.length > 20) QS.log.shift(); return go(k + 1); }
+        QS.failed++;
+        throw new Error(e.message + ' (' + QUIET_TRIES + ' tries)');
+      });
+      return go(0);
+    }
     return fetch(url).then(r => {
       if (!r.ok) throw new Error('asset fetch: ' + url + ' -> ' + r.status);
       if (!GZ_BIN.test(url)) return r.arrayBuffer();
@@ -107,6 +205,15 @@
   }
   if (typeof window !== 'undefined') { window.ASSET_FETCH = assetFetch; window.ASSET_FETCH_FRESH = load; }
 })();
+// MEM_TRIAL(name) - PERF-MEM (19 Dec 2026): THE GRAPHICS-MEMORY SAVINGS. ON for the presets GFX.mem() names (gfx_settings.js MEM_OF:
+// '1 laptop' and '2 retro'), off on the others. ?mem=0 turns them all off (the A/B).
+// ?mem=1 turns them all on, ?mem=albedo,index,tex the named ones (render_world.js: albedo, index; ktx2.js: tex).
+const MEM_TRIAL = (() => {
+  // (asked at the call, never at eval: this file runs before gfx_settings.js, and the preset's choice is that file's, fixed for the load)
+  const m = typeof location !== 'undefined' && /[?&]mem=([a-z0-9,]+)(?:&|$)/.exec(location.search || ''), on = m ? m[1].split(',') : null;
+  return name => { if (on) return on.includes('1') || on.includes(name); const G = typeof window !== 'undefined' && window.GFX; return !!(G && G.mem && G.mem()); };
+})();
+if (typeof window !== 'undefined') window.MEM_TRIAL = MEM_TRIAL;
 // GPU_ONLY_GEO(geometry) - G1200 (MEM-DIET): A GEOMETRY THAT IS ONLY DRAWN GIVES ITS CPU COPY BACK ONCE UPLOADED. Each
 // attribute's (and the index's) array is swapped for an empty one of its type in three's onUploadCallback: the bytes
 // live on the GPU, `count` (a stored property) still draws them, the bounds are computed first (frustum culling and

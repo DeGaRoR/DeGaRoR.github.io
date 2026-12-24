@@ -48,6 +48,7 @@
 // since chantier 0, 2026-09-15.)
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 
 // the panel and the JOINED bake (chantier 1): a card as the game flies it —
@@ -203,7 +204,7 @@ REAL.jodel = REAL.d112;                          // the card is the D.112 (G445.
 const { sweepAt, levelSpeedAt, parasiteFit, ballast } = require(path.join(T, '_perf_probe.js'));
 
 function measure(key) {
-  const a = D.ARCHETYPES.find(x => x.key === key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   if (!a) return null;
   let spec0, joinErrs = [];
   if (birth) spec0 = D.designBake(a.sel, a.over);
@@ -353,7 +354,7 @@ const birth = args.includes('--birth');
 const buildFile = (args.find(x => x.startsWith('--build=')) || '').slice(8);
 const vsKey = (args.find(x => x.startsWith('--vs=')) || '').slice(5);
 const engineKey = (args.find(x => x.startsWith('--engine=')) || '').slice(9);
-const keys = buildFile ? [] : (only.length ? only : Object.keys(REAL)).filter(k => D.ARCHETYPES.some(a => a.key === k));
+const keys = buildFile ? [] : (only.length ? only : Object.keys(REAL)).filter(k => TPL.of(D).TEST_PLANES.some(a => a.key === k));
 const f = (v, d = 0) => v == null || !isFinite(v) ? '—' : (+v).toFixed(d);
 // TAKE-OFF AND LANDING ARE TECHNIQUE (12 Nov, the user: "relax the expected accuracy on takeoff and landing, because indeed
 // it depends a lot on the technique ... plus or minus 10% should be considered a win"): a distance within +-10 % of the

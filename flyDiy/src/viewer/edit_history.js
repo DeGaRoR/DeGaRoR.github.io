@@ -41,9 +41,9 @@
     const tell = () => { try { if (o.changed) o.changed(); } catch (e) {} };
     const fmt = (k, v) => { try { return o.fmt ? o.fmt(k, v) : String(v); } catch (e) { return String(v); } };
     const label = k => { try { return (o.label && o.label(k)) || k; } catch (e) { return k; } };
-    const nameOf = (diffs, group) => (diffs.length === 1 && !group
+    const nameOf = (all, group) => { const some = !group && o.edits ? o.edits(all) : all, diffs = some.length ? some : all; return diffs.length === 1 && !group
       ? label(diffs[0].k) + ' ' + fmt(diffs[0].k, diffs[0].b) + ' → ' + fmt(diffs[0].k, diffs[0].a)
-      : (group || 'Edit') + (diffs.length > 1 ? ' (' + diffs.length + ' rows)' : ' — ' + label(diffs[0].k)));
+      : (group || 'Edit') + (diffs.length > 1 ? ' (' + diffs.length + ' rows)' : ' — ' + label(diffs[0].k)); };
     // the base: the snapshot every later diff is taken against (a load, the first press after a boot)
     H.loaded = () => { snap = null; steps = []; at = 0; tell(); };
     H.base = () => { if (!snap) snap = take(); return !!snap; };
@@ -144,10 +144,15 @@
   const H = makeHistory({
     P: () => { const c = C(); return c && c.P; },
     view: k => k in VK(),
-    label: k => { const m = meta(k); return m && m.label ? m.label : k; },
+    // (the first row moved on one engine writes the engines' list too, as they stood: the step is named by the row alone)
+    edits: ds => { const P = (W.CAGE_UI && W.CAGE_UI.P) || {}; return ds.map(d => { const u = /^eu\d+_(.+)$/.exec(d.k);
+      if (d.k === 'engFree' || (u && d.b === undefined && /^(kind|pair|push)$/.test(u[1]))) return null;
+      return u && d.b === undefined && P[u[1]] !== undefined ? (P[u[1]] === d.a ? null : { k: d.k, b: P[u[1]], a: d.a }) : d; }).filter(Boolean); },
+    // (eu<n>_<row>: engine n's own row, by its number and the row's words)
+    label: k => { const u = /^eu(\d+)_(.+)$/.exec(k), m = meta(u ? u[2] : k), w = m && m.label ? m.label : u ? u[2] : k; return u ? 'Engine ' + u[1] + ': ' + w : w; },
     fmt: (k, v) => {
       if (v === undefined || v === null) return '—';
-      const m = meta(k);
+      const m = meta(k.replace(/^eu\d+_/, ''));
       if (m && Array.isArray(m.names) && typeof v === 'number') { const off = Number.isInteger(m.lo) && m.lo < 0 ? m.lo : 0; const n = m.names[v - off]; if (n != null) return String(n); }
       if (typeof v === 'number') return num(v);
       if (typeof v === 'boolean') return v ? 'on' : 'off';
@@ -186,7 +191,7 @@
   document.addEventListener('pointerdown', arm, true);
   document.addEventListener('keydown', arm, true);
   document.addEventListener('focusin', arm, true);
-  document.addEventListener('change', e => { if (editing() && !ours(e.target)) later(null); }, true);
+  document.addEventListener('change', e => { if (editing() && !ours(e.target)) later((e.target.dataset && e.target.dataset.edit) || null); }, true);
   document.addEventListener('click', e => {
     if (!editing() || ours(e.target)) return;
     const b = e.target && e.target.closest && e.target.closest('button');

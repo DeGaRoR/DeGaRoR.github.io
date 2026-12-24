@@ -28,6 +28,7 @@
 //   node tools/_newplane_check.js --selftest -> the negative proofs (a doctored rule each must go red)
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname, ROOT = path.join(T, '..');
 const T0 = Date.now();
 const SELFTEST = process.argv.includes('--selftest');
@@ -72,7 +73,7 @@ function ruleUnits(np) {
   // every archetype reachable: its choice set, read back, holds no greyed option
   // (an AUTHORED card is drawn by hand to a reference and stays a card; one outside the chooser is printed, not failed)
   const unreach = [], authOut = [];
-  for (const a of D.ARCHETYPES) {
+  for (const a of TPL.of(D).TEST_PLANES) {
     const ch = np.fromArchetype(a), c = np.complete(ch);
     if (c.cleared.length) (np.authored(a) ? authOut : unreach).push(a.key + ':' + c.cleared.map(k => k + '=' + ch[k]).join('/'));
   }
@@ -82,11 +83,11 @@ function ruleUnits(np) {
   const n4 = unreach.filter(u => N4_OUT.has(u.split(':')[0]));
   for (const u of n4) unreach.splice(unreach.indexOf(u), 1);
   if (n4.length) console.log('           N4 - cards whose disc strikes the wing, greyed by the user\'s call: ' + n4.join('; '));
-  t(!unreach.length, 'every non-authored archetype\'s choice set is offered (' + D.ARCHETYPES.filter(a => !np.authored(a)).length + ' cards)', unreach.join('; '));
+  t(!unreach.length, 'every non-authored archetype\'s choice set is offered (' + TPL.of(D).TEST_PLANES.filter(a => !np.authored(a)).length + ' cards)', unreach.join('; '));
   if (authOut.length) console.log('           authored cards outside the chooser (kept as cards): ' + authOut.join('; '));
-  const gen = D.ARCHETYPES.filter(a => !np.authored(a));
+  const gen = TPL.of(D).TEST_PLANES.filter(a => !np.authored(a));
   t(gen.length >= 15, 'the non-authored cards are the generator\'s outputs (' + gen.length + ' cards; authored ' +
-    D.ARCHETYPES.filter(a => np.authored(a)).map(a => a.key).join(', ') + ')');
+    TPL.of(D).TEST_PLANES.filter(a => np.authored(a)).map(a => a.key).join(', ') + ')');
   // CONFIG-MATRIX section 11, as greys
   t(np.why({ engArch: 'pusher', class: 'ulm' }, 'booms', 'lofted'), 'CM: lofted single boom greyed for a pusher');
   t(np.why({ engArch: 'pushPull', class: 'n23' }, 'booms', 'rod'), 'CM: a single rod greyed for a push-pull');

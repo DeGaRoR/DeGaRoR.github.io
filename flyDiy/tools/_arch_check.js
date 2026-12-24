@@ -34,6 +34,7 @@
 // instant after birth.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 
 const T = __dirname;
 
@@ -186,6 +187,47 @@ function fly(spec, maxS) {
   return { report: ap.report, phase: ap.phase, t: tEnd, nan };
 }
 
+// A SAILPLANE IS WINCH-LAUNCHED (REDS 23 Dec; A0's ruling, word for word: "a card whose game birth has no engine flies its
+// game birth (gameSpecFull), winch-launched as the game does; A0 23 Dec, the LS4 row flew a motor-glider that doesn't
+// exist"). designBake alone left the LS4-alike's E-811 ON (engOn 0 is the join's to read: engines none, "none
+// (sailplane)"): 585 kg, L/D 9.3, a 1.64 m propeller - an aeroplane the game never builds, rolled 1.8 km off the strip
+// and capsized; the game's LS4 (481.7 kg full of water, L/D 22.8) cannot leave the ground alone, by design. So such a
+// card flies the birth the other flying gates use (_load_build.js gameSpecFull, GATE GLIDE / WINCH), set at HOME's
+// end and launched on HOME's own length of cable (60 m short of each end) by GATE WINCH's launch (_winch_launch.js, one
+// helper), the game's pilot taking it 2 s after the release (the page's handover) for its circuit back to HOME. The
+// same checks and the same bound as every card; the water stays aboard as the game launches it (full - the user 23 Dec)
+// and the dump before landing is the pilot's (43_pilot.js), not this gate's.
+// TODO (A0 23 Dec): on master's pilot today (no dump, no airbrake) the LS4 lands LONG - touched 691 m in, stopped 424 m past
+// the end of HOME's 1100 m, on the centreline (reds-ls4arch-1): "completed", by the same rule as every card. Once the
+// water dump and the airbrake are on master (glider-airbrake-1, Game / Pilot's glider work), this row REQUIRES ON THE
+// STRIP for the sailplane, as the glider trial branch already lands it at w23.
+const LB = require(path.join(T, '_load_build.js')), WL = require(path.join(T, '_winch_launch.js'));
+const sailplane = s => !!(s && Array.isArray(s.engines) && s.engines.length && s.engines.every(e => e && e.none));
+function flyWinch(spec, maxS) {
+  const world = makeWorld();
+  const def = buildGen(spec);
+  const sim = makeSim(def, world);
+  sim.reset(0);
+  const a = world.aerodromes.find(q => q.id === 'HOME'), ux = Math.cos(+a.hdg || 0), uz = Math.sin(+a.hdg || 0);
+  WL.lineUp(world, sim, def, a, a.x - ux * (a.len / 2 - 60), a.z - uz * (a.len / 2 - 60), ux, uz);
+  const K = WL.rig(world, sim, def, { L: a.len - 120, dx: ux, dz: uz });
+  const ap = makePilot(sim, def, world);
+  ap.setRoute(a, a);
+  const dt = 1 / 60;
+  let tEnd = maxS, nan = false, relT = null;
+  for (let s = 0; s < maxS * 60; s++) {
+    const t = s * dt;
+    WL.drive(K, ap, dt, t, relT);
+    sim.step(dt);
+    if (K.line) K.line.after(dt);
+    if (relT === null && K.line && !K.line.on) relT = t;
+    if (sim.stats().bad) { nan = true; tEnd = t; break; }
+    if (K.handed && ap.phase === 'STOPPED' && ap.t > 5) { tEnd = t; break; }
+  }
+  const launch = relT === null ? 'never released' : 'released at ' + relT.toFixed(0) + ' s (' + K.line.released + ')';
+  return { report: ap.report, phase: K.handed ? ap.phase : 'ON THE LINE', t: tEnd, nan, launch };
+}
+
 // ---------------------------------------------------------------------------
 // the run
 // ---------------------------------------------------------------------------
@@ -199,9 +241,9 @@ if (!process.argv.includes('--selftest')) {
   // so the five-minute biplanes spread); the build/clamp/shakedown of a card
   // ride with its flight. Unsharded, every card flies here as before.
   const SH = require('./_shard.js');
-  for (const a of D.ARCHETYPES) {
+  for (const a of TPL.of(D).TEST_PLANES) {
     if (only && a.key !== only) continue;
-    const reason = D.archInactive(a);
+    const reason = TPL.of(D).testInactive(a);
     if (reason) {
       skipped++;
       if (SH.first) console.log('  SKIP   ' + a.name + ' — ' + reason);
@@ -252,8 +294,17 @@ if (!process.argv.includes('--selftest')) {
     // goes low at 1000; six cards gave up on 2026-09-21). genSpecAtFuel keeps
     // `designL`, so the frame is still the full-tank frame and only the
     // load changes; a battery card is untouched (no litres to halve).
-    const half = spec.fuel && spec.fuel.litres > 0 ? genSpecAtFuel(spec, spec.fuel.litres / 2) : spec;
-    const r = fly(half, maxS);
+    // (a glider's game birth is read for its engines - the sailplane's winch launch above; a card with an engine in the
+    //  game flies designBake's spec from the strip as before)
+    let game = null;
+    if (role && role.value === 'glider') {
+      try { const g0 = D.designBake(a.sel, a.over); game = LB.gameSpecFull({ v: g0.v, birth: 1, spec: g0 }).spec; }
+      catch (e) { check(false, a.name + ': the game birth (gameSpecFull)', e.message); continue; }
+      if (!sailplane(game)) game = null;
+    }
+    const fs0 = game || spec, half = fs0.fuel && fs0.fuel.litres > 0 ? genSpecAtFuel(fs0, fs0.fuel.litres / 2) : fs0;
+    const r = game ? flyWinch(half, maxS) : fly(half, maxS);
+    if (game) console.log('           the game birth (no engine): winch-launched on HOME, ' + r.launch);
     checkFlight(a.name, r, maxS);
     // G3914: half tanks hid the radial's take-off: at full tanks its tail is lighter, G3800's wheel broke out on the step to full power and it gave up in ROLL
     if (a.key === 'radial') checkFlight(a.name + ' at full tanks', fly(spec, maxS), maxS);
@@ -281,7 +332,7 @@ if (process.argv.includes('--selftest')) {
     console.log('  selftest ' + (caught ? 'caught  ' : 'MISSED  ') + name);
     cases.push(caught);
   };
-  const goodSpec = D.designBake(D.ARCHETYPES[0].sel, D.ARCHETYPES[0].over);
+  const goodSpec = D.designBake(TPL.of(D).TEST_PLANES[0].sel, TPL.of(D).TEST_PLANES[0].over);
   // BOTH OF THESE HAD GONE INERT, found 2026-09-08 by running --selftest
   // during TAIL CHANTIER 2 (the battery runs this gate without it, so
   // nothing was red — the checks had simply stopped being able to fail).

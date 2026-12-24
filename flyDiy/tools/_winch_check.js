@@ -29,11 +29,12 @@
 // node tools/_winch_check.js [--only=LAUNCH,...]
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const ROOT = path.join(__dirname, '..');
 { const T = __dirname, src = fs.readFileSync(path.join(__dirname, 'arch_fly.js'), 'utf8');
   eval(src.slice(src.indexOf('function loadPanel()'), src.indexOf('loadPanel();')).replace(/__dirname/g, JSON.stringify(__dirname)).replace('function loadPanel()', 'global.loadPanel = function ()')); global.loadPanel(); }
 const DS = require('./_cage_design.js'), C = require('./flight_core.js'), IN = require('./island_node.js');
-const TW = require(path.join(ROOT, 'src/vehicle/tow.js')), WI = require(path.join(ROOT, 'src/vehicle/winch.js'));
+const TW = require(path.join(ROOT, 'src/vehicle/tow.js')), WI = require(path.join(ROOT, 'src/vehicle/winch.js')), WL = require('./_winch_launch.js');
 const ONLY = ((process.argv.find(a => a.startsWith('--only=')) || '').slice(7)).split(',').filter(Boolean);
 const want = id => !ONLY.length || ONLY.includes(id);
 let fails = 0;
@@ -42,7 +43,7 @@ const f = (x, n = 1) => (x == null || !isFinite(x)) ? '-' : (+x).toFixed(n);
 
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8') });
 const aH = W.aerodromes.find(a => a.id === 'HOME');
-const A = DS.ARCHETYPES.find(x => x.key === 'motorglider');
+const A = TPL.of(DS).TEST_PLANES.find(x => x.key === 'motorglider');
 const DEF0 = C.buildGen(DS.designBake(A.sel, A.over));
 // runway 13's end and its direction (the runway's own record: the centreline from the end the glider lines up at)
 const ux = Math.cos(aH.hdg), uz = Math.sin(aH.hdg);
@@ -51,11 +52,8 @@ const P0 = { x: aH.x - ux * (aH.len / 2 - 60), z: aH.z - uz * (aH.len / 2 - 60) 
 // one launch: o = { L (m of cable), relDeg, weak, releaseAt (m), T (s), pilot, after (s after the release), noLine }
 function launch(o) {
   o = Object.assign({ L: 1000, T: 150, after: 15 }, o || {});
-  const def = o.key ? C.buildGen(DS.designBake(DS.ARCHETYPES.find(x => x.key === o.key).sel, DS.ARCHETYPES.find(x => x.key === o.key).over)) : DEF0, sim = C.makeSim(def, W); sim.reset(0);
-  let hdg = Math.atan2(dz, dx);
-  C.placeAtLineup(sim, aH, { x: P0.x, z: P0.z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60);
-  let xA = sim.axes()[0];
-  if (-xA[0] * dx - xA[2] * dz < 0) { sim.reset(0); hdg += Math.PI; C.placeAtLineup(sim, aH, { x: P0.x, z: P0.z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); xA = sim.axes()[0]; }
+  const def = o.key ? C.buildGen(DS.designBake(TPL.of(DS).TEST_PLANES.find(x => x.key === o.key).sel, TPL.of(DS).TEST_PLANES.find(x => x.key === o.key).over)) : DEF0, sim = C.makeSim(def, W); sim.reset(0);
+  WL.lineUp(W, sim, def, aH, P0.x, P0.z, dx, dz);   // (the launch's set-up is _winch_launch.js's, shared with GATE ARCHETYPES)
   // (o.tip: a glider on ONE wheel let down on its wingtip, as it waits on the grass - the placement stands it level: its
   //  nodes rolled `tip` deg right about the fore-aft axis through the CG, then 2 s to settle onto the tip skid)
   if (o.tip) { const c = sim.cgPos(), ax = sim.axes()[0], n = Math.hypot(ax[0], ax[1], ax[2]), k = [ax[0] / n, ax[1] / n, ax[2] / n], th = o.tip / 57.3, cs = Math.cos(th), sn = Math.sin(th);
@@ -63,20 +61,14 @@ function launch(o) {
       const x = [k[1] * r[2] - k[2] * r[1], k[2] * r[0] - k[0] * r[2], k[0] * r[1] - k[1] * r[0]];
       for (let j = 0; j < 3; j++) { sim.p[i * 3 + j] = c[j] + r[j] * cs + x[j] * sn + k[j] * d * (1 - cs); sim.v[i * 3 + j] = 0; } }
     for (let i = 0; i < 120; i++) sim.step(1 / 60); }
-  sim.setEngine(0, { key: 'off' });
-  const hook = WI.winchHookNodes(sim); let hx = 0, hz = 0; hook.nodes.forEach((i, k) => { hx += sim.p[i * 3] * hook.w[k]; hz += sim.p[i * 3 + 2] * hook.w[k]; });
-  const ax = hx + dx * o.L, az = hz + dz * o.L, anchor = [ax, W.terrainH(ax, az) + WI.WINCH_FAIRLEAD.y, az];
-  const sheet = C.machineSheet(def), Vs = sheet.Vs, vT = Math.max(1.6 * Vs, def.params.ap.VClimb * 1.15);
-  const wn = WI.makeWinch({ anchor });
-  const line = o.noLine ? null : WI.makeWinchLine(sim, wn, { hook, weak: o.weak, relDeg: o.relDeg, vTarget: vT, groundAt: (x, z) => W.terrainH(x, z) });
-  const hands = WI.makeWinchHands(sim, { ground: W.terrainH(hx, hz), vMin: 1.25 * Vs, wingRunner: o.wingRunner });
+  const K = WL.rig(W, sim, def, { L: o.L, dx, dz, weak: o.weak, relDeg: o.relDeg, noLine: o.noLine, wingRunner: o.wingRunner });
+  const { hook, anchor, Vs, vT, wn, line } = K;
   const ap = o.pilot ? C.makePilot(sim, def, W) : null; if (ap) ap.setRoute(aH, aH);
   const R = { mass: sim.totalM, hook: hook.nodes.length, vT, Vs, lift: null, rel: null, relT: null, relH: null, relV: null, relX: null, maxH: 0, bad: false, vdMax: 0, after: [], ms: 0, n: 0, line, wn, vClimb: [], handed: null, runMax: 0, bankG: 0, bank0: null };
   const dt = 1 / 60;
   for (let fr = 0, t = 0; fr < o.T * 60; fr++, t = fr * dt) {
-    if (line) line.before();
-    if (ap && !R.handed && line && !line.on && R.relT !== null && t - R.relT > 2) { R.handed = { t }; ap.reEngage({ phase: 'CLIMB' }); }
-    if (R.handed) ap.update(dt); else { const hr = hands(line, dt); if (hr && hr.runF) R.runMax = Math.max(R.runMax, Math.abs(hr.runF)); }
+    const hr = WL.drive(K, ap, dt, t, R.relT); R.handed = K.handed;
+    if (hr && hr.runF) R.runMax = Math.max(R.runMax, Math.abs(hr.runF));
     if (R.lift === null && sim.wheelsOnGround()) { const b = Math.abs(Math.asin(Math.max(-1, Math.min(1, sim.axes()[2][1])))) * 57.3; if (R.bank0 === null) R.bank0 = b; R.bankG = Math.max(R.bankG, b); if (R.bank6 == null && Math.hypot(...sim.cgVel()) >= 6) R.bank6 = b; }   // (WS-090: the wings on the ground run)
     const a = process.hrtime.bigint(); sim.step(dt); R.ms += Number(process.hrtime.bigint() - a) / 1e6; R.n++;
     if (line) line.after(dt);

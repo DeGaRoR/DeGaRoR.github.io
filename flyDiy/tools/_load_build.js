@@ -90,7 +90,9 @@ function rawOf(x, patch) {
   return j;
 }
 function gameSpecFull(rawIn) {
-  const raw0 = (rawIn && rawIn.spec && typeof rawIn.spec === 'object') ? rawIn.spec : rawIn;
+  // CARD CONTRACT (phase 1): the spec's version, else the envelope's - the game's own reader (66d_card.js cardSpecOf, garage.js
+  // unwrap); a file that wrote only the envelope's v runs its migrators here as in the page
+  const raw0 = (rawIn && rawIn.spec && typeof rawIn.spec === 'object') ? require(path.join(T, 'flight_core.js')).cardSpecOf(rawIn) : rawIn;
   // a BIRTH envelope (`birth`) rides to the child as a marker the child strips before anything reads the spec
   let raw = rawIn && rawIn.birth ? Object.assign({ __birth: 1 }, raw0) : raw0;
   // HULL-B8: a tile's `after` doors by name (designApply's `afters`: the rod's fit, the hull's), opened once before
@@ -99,7 +101,7 @@ function gameSpecFull(rawIn) {
   // (the probe by its CONTENT as well as its path: an edited probe served its old answer from the cache - LINER-BACK,
   // 10 Nov, CABINLAMP's tie fix read the stale 'aluminium')
   const probeSig = process.env.FLYDIY_JOIN_PROBE ? (() => { try { return fs.readFileSync(process.env.FLYDIY_JOIN_PROBE); } catch (e) { return ''; } })() : '';
-  const key = crypto.createHash('sha1').update(chainSig()).update(JSON.stringify(raw)).update(process.env.FLYDIY_JOIN_PROBE || '').update(probeSig).update(process.env.FLYDIY_HEADLESS_MS || '').update(process.env.QV_HIDE || '').update(process.env.FLYDIY_PROBE_SEQ || '').update(process.env.FLYDIY_PROBE_MUT || '').update(process.env.FLYDIY_CREW_JOB_SET || '').digest('hex');
+  const key = crypto.createHash('sha1').update(chainSig()).update(JSON.stringify(raw)).update(process.env.FLYDIY_JOIN_PROBE || '').update(probeSig).update(process.env.FLYDIY_HEADLESS_MS || '').update(process.env.QV_HIDE || '').update(process.env.FLYDIY_PROBE_SEQ || '').update(process.env.FLYDIY_PROBE_MUT || '').update(process.env.FLYDIY_CREW_JOB_SET || '').update(process.env.FLYDIY_LOAD_HANDSHAKE || '').update(process.env.FLYDIY_PROBE_CASE || '').digest('hex');
   const cf = path.join(CACHE_DIR, key + '.json');
   if (process.env.FLYDIY_JOIN_NOCACHE !== '1') {
     try { const c = JSON.parse(fs.readFileSync(cf, 'utf8')); return Object.assign(c, { key, cached: true }); } catch (e) {}
@@ -270,7 +272,9 @@ if (require.main === module && process.argv.includes('--child')) (async () => {
   // 3c. THE CG HANDSHAKE (G396, _cage_energy.js balanceApply): the balance job answers the CG of the aeroplane the
   // sync committed; a floatplane whose CG moved more than 2 cm from the one its step was stood on builds again (the
   // step follows the CG, the CG the step), and the next commit carries it
-  for (let it = 0; it < 8 && +r.P.gearFloats > 0; it++) {
+  // (WS-552: FLYDIY_LOAD_HANDSHAKE=page leaves it to the page's own - the energy layer's balanceAnswer, driven by a
+  // probe with a stand-in worker: tools/_floatcg_race_probe.js, GATE JOINPARITY's worker-timing rows)
+  for (let it = 0; it < 8 && +r.P.gearFloats > 0 && process.env.FLYDIY_LOAD_HANDSHAKE !== 'page'; it++) {
     const prev = W.FLYDIY_CG_MODEL, now = cgModel(), d = Math.hypot(now[0] - prev[0], now[1] - prev[1]);
     if (!(d > 0.02)) break;
     W.FLYDIY_CG_MODEL = now;
@@ -287,7 +291,7 @@ if (require.main === module && process.argv.includes('--child')) (async () => {
   if (process.env.FLYDIY_JOIN_PROBE) W.__rebuild = () => { buildAndJoin(); W.__scene = r.scene; return r.scene; };
   // (TAIL-GUARD, 21 Dec: a probe that changes garage rows writes them through the garage's own store - GARAGE_SPEC.update, genSpecMerge)
   if (process.env.FLYDIY_JOIN_PROBE) W.__store = STORE;
-  if (process.env.FLYDIY_JOIN_PROBE) { W.__scene = r.scene; W.__probeEnv = { QV_HIDE: process.env.QV_HIDE || '', SEQ: process.env.FLYDIY_PROBE_SEQ || '', MUT: process.env.FLYDIY_PROBE_MUT || '' }; try { out.probe = vm.runInContext('(function(){' + fs.readFileSync(process.env.FLYDIY_JOIN_PROBE, 'utf8') + '})()', W); } catch (e) { out.probe = 'ERR ' + e.message; } }
+  if (process.env.FLYDIY_JOIN_PROBE) { W.__scene = r.scene; W.__probeEnv = { QV_HIDE: process.env.QV_HIDE || '', SEQ: process.env.FLYDIY_PROBE_SEQ || '', MUT: process.env.FLYDIY_PROBE_MUT || '', CASE: process.env.FLYDIY_PROBE_CASE || '' }; try { out.probe = vm.runInContext('(function(){' + fs.readFileSync(process.env.FLYDIY_JOIN_PROBE, 'utf8') + '})()', W); } catch (e) { out.probe = 'ERR ' + e.message; } }
   // (exit once the pipe has taken it all: a large probe answer was cut at the pipe's 64 KB by an immediate exit)
   process.stdout.write('\u0001' + JSON.stringify(out), () => process.exit(0));
 })().catch(e => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });

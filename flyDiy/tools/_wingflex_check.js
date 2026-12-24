@@ -47,7 +47,7 @@ const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const LB = require(path.join(T, '_load_build.js'));
 require(path.join(T, 'pilot_trace.js')).loadPanel();           // (the editor's layers: designBake reads CAGE2)
-const D = require(path.join(T, '_cage_design.js'));
+const D = require(path.join(T, '_cage_design.js')); const TPL = require('./_test_planes.js');
 const args = process.argv.slice(2), SELFTEST = args.includes('--selftest'), VERBOSE = args.includes('--verbose');
 const fails = [];
 const check = (ok, label) => { if (!ok || VERBOSE) console.log((ok ? '  ok   ' : '  FAIL ') + label); if (!ok) fails.push(label); };
@@ -204,7 +204,7 @@ function judge(name, spec, def, opt) {
 function cards() {
   const list = [];
   for (const k of Object.keys(LB.VALIDATED)) list.push({ name: LB.VALIDATED[k].label, load: () => LB.loadValidated(k).spec });
-  for (const a of D.ARCHETYPES) { if (D.archInactive(a)) continue; list.push({ name: 'arch ' + a.key, load: () => D.designBake(a.sel, a.over) }); }
+  for (const a of TPL.of(D).TEST_PLANES) { if (TPL.of(D).testInactive(a)) continue; list.push({ name: 'arch ' + a.key, load: () => D.designBake(a.sel, a.over) }); }
   list.push({ name: 'stock', load: () => JSON.parse(JSON.stringify(C.GEN_DEFAULT)) });
   return list;
 }

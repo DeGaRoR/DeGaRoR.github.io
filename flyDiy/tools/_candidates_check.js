@@ -115,11 +115,15 @@ function sourceRows(S) {
   // FLEET (13 Nov): the pool is the Fleet's All planes group 'Candidates: built here, not yet certified', its tiles open it
   need('fleet', /'Candidates: built here, not yet certified'/, "the Fleet's pool group (PLANE-LIST: 'built here, not yet certified')");
   need('fleet', /g\.candidates\(\)\.then\(l => \{ cands = l/, 'the Fleet reads the pool through the garage');
-  need('fleet', /if \(t\.kind === 'cand'\) return loadNow\(\(\) => \(g\.openCandidate \? g\.openCandidate\(t\.c\)/, "the Fleet's pool tiles open the candidate");
+  // RE-PINNED (WS-550, 23 Dec): the load may sit inside fleet_screen.js guarded() - ONE question over unsaved work on the stand
+  // (A0: "losing a build silently is a bug"; GATE FLEET runs the question, Cancel and go on) - the same load, behind the spinner
+  need('fleet', /if \(t\.kind === 'cand'\) return (?:guarded\(t, 'Load', \(\) => )?loadNow\(\(\) => \(g\.openCandidate \? g\.openCandidate\(t\.c\)/, "the Fleet's pool tiles open the candidate");
   need('garage', /what: 'flydiy-fleet'/, 'EXPORT ALL writes one flydiy-fleet file');
   need('garage', /\$\('gExportAll'\)\.addEventListener\('click', exportAllFile\)/, 'the ribbon button is wired');
   need('garage', /candidates, openCandidate: loadCandidate, exportAll: exportAllFile/, 'GARAGE_SPEC carries the pool');
-  need('body', /<button id="gExportAll"/, 'the ribbon carries "export all"');
+  // WS-551 PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"): the menu has
+  // no "export all" button any more, its comment stands in its place (the handler above stays, bound to nothing)
+  need('body', /^(?![\s\S]*<button id="gExportAll")[\s\S]*EXPORT ALL: PARKED \(WS-551/, 'export all PARKED (WS-551): no #gExportAll button in the menu, the parked note in its place');
   need('flow', /dfKindH dfCandH[\s\S]{0,900}?g\.openCandidate\(c\)/, "the new-aeroplane cards list the pool and open it");
   // G3800 (PLANE_THUMB, AIRCRAFT-LOOKS's VIGNETTE): every plane card asks for its picture under the build's own key
   // FLEET (13 Nov): the hangar's rows name their picture (garage.js fleetModel: 'mine:' slot, 'mine:' buy-in), the pool's
@@ -241,7 +245,7 @@ if (SELF) {
   red('a review plane offered', () => { const o = JSON.parse(P.index); o.planes.push({ file: Object.keys(RS.files)[0], name: 'x' }); return reviewRows(RS, JSON.stringify(o)); });
   red('a review plane with no REVIEW.md row', () => reviewRows({ files: RS.files, md: '' }, P.index));
   red('a pool tile without its picture', () => sourceRows(Object.assign({}, S, { fleet: S.fleet.replace("thumb: key", 'thumb: null') })));   // PLANE-LIST: no stock shelf, its break retired
-  red('no export all button', () => sourceRows(Object.assign({}, S, { body: S.body.replace('<button id="gExportAll"', '<button id="gX"') })));
+  red('the export all button back while parked (WS-551)', () => sourceRows(Object.assign({}, S, { body: S.body.replace('<!-- EXPORT ALL: PARKED', '<button id="gExportAll">export all</button><!-- EXPORT ALL: PARKED') })));
 }
 
 for (const b of bad) console.log('  FAIL ' + b);

@@ -35,6 +35,7 @@
 // Exit 1 on any FAIL or a selftest NOT CAUGHT. Internal: --child <k1,k2,...> [--doctor] prints one NACLAG_JSON line a bake.
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const { spawn } = require('child_process');
 const T = __dirname, ROOT = path.join(T, '..');
 const argv = process.argv.slice(2);
@@ -189,7 +190,7 @@ async function pageRow() {
              sm: sh ? sh.staticMargin : null, again: W.CAGE_WING_EARLY ? W.CAGE_WING_EARLY.last : null };
   };
   const load = async key => {     // design_flow.js birthApply's two calls
-    const D = W.CAGE_DESIGN, a = D.ARCHETYPES.find(x => x.key === key);
+    const D = W.CAGE_DESIGN, a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
     const sp = D.designBake(a.sel, a.over);
     if (W.CAGE_COWL_FIT_NEXT) W.CAGE_COWL_FIT_NEXT();
     W.GARAGE_SPEC.set(sp);

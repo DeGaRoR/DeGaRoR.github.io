@@ -419,9 +419,11 @@ function finField(m) {
   };
 }
 
+// TAILMERGE (below, in finMesh): ?tailmerge=0 restores the tail's cut, one mesh per section key
+const TAIL_MERGE = !/(^|[?&])tailmerge=0(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
 function finMesh(m, bySection, sec) {
   const g = new THREE.Group();
-  const byMat = new Map();
+  const byMat = new Map(), byMt = new Map();
   for (const f of m.F) {
     const k = bySection ? f.m : '_plain';
     if (!byMat.has(k)) byMat.set(k, []);
@@ -480,7 +482,37 @@ function finMesh(m, bySection, sec) {
     for (let i = 0; i < nor.length; i += 3) {
       nx += Math.abs(nor[i]); ny += Math.abs(nor[i + 1]);
     }
-    g.add(new THREE.Mesh(geo, tailMat(k, sec, nx >= ny ? 0 : 1)));
+    const mt = tailMat(k, sec, nx >= ny ? 0 : 1);
+    if (!TAIL_MERGE) { g.add(new THREE.Mesh(geo, mt)); continue; }
+    const b = byMt.get(mt);
+    if (b) b.push([k, geo]); else byMt.set(mt, [[k, geo]]);
+  }
+  // TAILMERGE (PERF-LEAD 24 Dec, GATE FRAMECOST): since R5 the tail is cut by section under AEROSKIN as well, and
+  // under AEROSKIN tailMat answers by the caller's livery section and the panel's plane only (never by the cut's key
+  // k), from AEROSKIN's pool - so the cut's meshes wore one or two materials between them and each cost its own draw
+  // (Cub firstFrame +39, landing +117; Cessna +46 / +138). Every section is still built and asked for its material
+  // exactly as before (same order, same plane, same requests on record for the repaint); the meshes that came back
+  // with the SAME material are drawn as one, their attributes laid end to end. The section palette (#mat
+  // 'sections') hands each key its own material, so it stays cut exactly as it was. Which vertices came from which
+  // section is kept on the mesh (userData.tailSecs: [key, first vertex, count]). ?tailmerge=0: the cut, mesh per key.
+  if (TAIL_MERGE) for (const [mt, list] of byMt) {
+    if (list.length === 1) { g.add(new THREE.Mesh(list[0][1], mt)); continue; }
+    const names = ['position', 'aStruct', 'normal'], secs = [];
+    let nV = 0;
+    for (const [k, geo] of list) {
+      const c = geo.attributes.position.count;
+      secs.push([k, nV, c]); nV += c;
+    }
+    const geo = new THREE.BufferGeometry();
+    for (const nm of names) {
+      const sz = list[0][1].attributes[nm].itemSize, arr = new Float32Array(nV * sz);
+      let o = 0;
+      for (const [, gk] of list) { arr.set(gk.attributes[nm].array, o); o += gk.attributes[nm].array.length; gk.dispose(); }
+      geo.setAttribute(nm, new THREE.BufferAttribute(arr, sz));
+    }
+    const mesh = new THREE.Mesh(geo, mt);
+    mesh.userData.tailSecs = secs;
+    g.add(mesh);
   }
   return g;
 }

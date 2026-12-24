@@ -22,6 +22,7 @@
 // 2 ~ 1020 s. No --shard = every row in one process, as before.
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const ROOT = path.join(__dirname, '..');
 // the archetypes' panel (tools/arch_fly.js's loader: the gates and the probes build an archetype card this way)
 { const T = __dirname, src = fs.readFileSync(path.join(__dirname, 'arch_fly.js'), 'utf8');
@@ -39,13 +40,13 @@ const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(__dirna
 const st = C.siteOf('HOME').stand;
 const I = VI.vehIslandFromWorld(W, { siteOf: C.siteOf, fieldName: C.fieldName, town: null, from: [st.x, st.z] });
 const G = Dr.vehRoadGraph(I.spec);
-const A = DS.ARCHETYPES.find(x => x.key === 'motorglider');
+const A = TPL.of(DS).TEST_PLANES.find(x => x.key === 'motorglider');
 // THE GAME'S BUILD (A0 for the Archaeopteryx's owner, 15 Nov): every glider through the game's load door - the card's bake,
 // the join measured (_load_build.js gameSpecFull), the spec migrated - as the game flies it. The raw bake had no mast: the
 // Archaeopteryx's wing sat on the soft pod's poles, and released with the controls frozen it pitched 85 deg up and banked
 // 116 deg in a second (the joined card holds within ~1 deg for 5 s) - GATE GLIDE's root too
 const LB = require('./_load_build.js'), JOINED = {};
-const joinedDef = key => JOINED[key] || (JOINED[key] = (() => { const a = DS.ARCHETYPES.find(x => x.key === key), s0 = DS.designBake(a.sel, a.over);
+const joinedDef = key => JOINED[key] || (JOINED[key] = (() => { const a = TPL.of(DS).TEST_PLANES.find(x => x.key === key), s0 = DS.designBake(a.sel, a.over);
   return C.buildGen(C.genMigrateSpec(LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec)); })());
 const DEF0 = joinedDef('motorglider');
 const aH = W.aerodromes.find(a => a.id === 'HOME');

@@ -246,6 +246,7 @@ const renderer = {
   render() { GLCALLS.render++; },
 };
 let WF;
+let GW;   // HARNESS (TREE-FLAT, Perf Lead 24 Dec): the world handed to the build, held for S6's cost model (no check reads it otherwise)
 // THE PREMISES DOOR (G570). The game's premises block runs INLINE in buildWorldScene and swallows its own
 // throw into a console.warn ("premises: the record did not render") - so G562 read PREM_NEAR in its TDZ (the
 // const stood 300 lines further down, by worldUpdate) and the game drew no house, road, site or parked
@@ -292,6 +293,7 @@ try {
                                src + '\nreturn buildWorldScene;');
   const world = makeWorld();
   world.premises = { rec: {} };   // a record: the block's guard opens (G570)
+  GW = world;
   WF = factory(THREE, global.document, PREM_WINDOW, ...SITE_ARGS.map(k => CORE[k]))
        (scene, world, renderer, camera);
 } catch (e) {
@@ -495,6 +497,18 @@ for (const m of trees.slice(0, 5))
 //  S5 (TREE-PACE-2, A0 15 Dec) the long steps of a slow frame rate are a STANDING aircraft's: at 13-24 fps the step may take more than
 //     FILL.budgetMs while it stands (the camera orbiting included), never while it moves or within a second of its last move - on the page's
 //     clock, faked here (the user's 1660 log: the taxi's step went 4.7 / 12 -> 10.8 / 19 ms when every slow frame had them)
+//     (TREE-FLAT, 24 Dec: TREE-PACE is ?treepace=pace now, no longer the default - S5 runs under TREE_FILL.paceMode('pace'))
+//  S6 (TREE-FLAT, Perf Lead 24 Dec) THE DEFAULT STEP IS FLAT AND A STEP KEEPS ITS GRANT:
+//     a the default is 'flat' or 'pace' (the user's call), on ONE line (TREE_PACE_DEFAULT); ?treepace=0 / =flat flat, =pace / =1 TREE-PACE, anything else the default
+//     b flat: the allowance is FILL.budgetMs at every frame rate, standing or moving; 'pace': TREE-PACE's formula exactly
+//       (min(max(budgetMs, paceMaxMs), budgetMs x max(1, min(250, frame ms) x 0.06)), standing); TREE_FILL.stat()'s books are there
+//     c on a fake clock that walks, makes meshes and writes trees at a cost, no step runs past its grant by more than the unit it ended
+//       on, and no unit is bigger than the cap (FILL.walkSeg points of a row; one mesh + 256 trees of a build), flat and 'pace'
+//     d the woods the ring holds after a whole-ring replant are the same to the byte - every fill impostor's trees, in their order -
+//       unsliced (a grant nothing reaches), flat on the fake clock and 'pace' on the fake clock
+//     e FOREST-EDGE in slices (28c edgeField hold / warm): a cold tile thrown out of a read, built a row of cells a call, gives the
+//       same distances to the bit, from the same ground reads in the same order, as the tile built at once; a half-warmed tile is
+//       finished, not read again, by a reader without a hold
 {
   const TF = PLACE.fill, cam = camera, out = [];
   // the stub's add() sets no parent, so dropPart's `m.parent.remove(m)` never ran here: S1 would hold by construction
@@ -551,7 +565,7 @@ for (const m of trees.slice(0, 5))
     chk((s4.nearMaxFr || 0) <= MAXFR, `S4 a part the eye could see waited ${s4.nearMaxFr} frames (> ${MAXFR})`);
     // S5: 24, 17 and 13 fps on a faked clock - the step's allowance (ringStat().paceMs) standing, taxiing at 6 m/s, flying at 27 m/s, stopped again
     { const real = performance.now, B = WF.ringStat().budgetMs; let vt = real.call(performance) + 1000, ax = x, DT = 42;
-      performance.now = () => vt;
+      performance.now = () => vt; TF.paceMode('pace');
       const run = (sec, v, orbit) => { const a = []; for (let i = 0; i < Math.floor(sec * 1000 / DT); i++) { vt += DT; ax += v * DT / 1000; const w = orbit ? i * 0.1 : 0; frame([ax, y, 0], [ax - 30 * Math.cos(w), y + 8, 30 * Math.sin(w)]); a.push(WF.ringStat().paceMs); } return a; };
       const lo = a => Math.min(...a), hi = a => Math.max(...a), span = a => lo(a) + '-' + hi(a);
       try {
@@ -560,7 +574,112 @@ for (const m of trees.slice(0, 5))
           out.push(`S5 ${(1000 / DT).toFixed(0)} fps, the step's allowance in ms (budget ${B}): standing ${span(still)}, the camera orbiting ${span(orbit)}, taxi 6 m/s ${span(taxi)}, flight 27 m/s ${span(fly)}, the first 0.8 s stopped ${span(stopped)}, after 1.4 s ${span(after)}`);
           chk(lo(still) > 2 * B && lo(orbit) > 2 * B && lo(after) > 2 * B, `S5 a standing aircraft lost the long steps at ${DT} ms a frame (the ring fills slower after a reveal)`);
           chk(hi(taxi) <= B && hi(fly) <= B && hi(stopped) <= B, `S5 a moving aircraft's step may take ${Math.max(hi(taxi), hi(fly), hi(stopped))} ms at ${DT} ms a frame, over the ${B} ms budget`); }
-      } finally { delete performance.now; if (performance.now !== real) performance.now = real; } }
+      } finally { delete performance.now; if (performance.now !== real) performance.now = real; TF.paceMode('flat'); } }
+    // S6 (TREE-FLAT)
+    { const RW = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
+      // a: the one line, and the URL's word
+      const defs = RW.match(/^\s*const TREE_PACE_DEFAULT = '(\w+)';/mg) || [], def = /'(\w+)'/.exec(defs[0] || '');
+      const blk = /\{ const q = typeof location !== 'undefined' && \/\[\?&\]treepace=[^\n]*\n[^\n]*TREE_PACE_DEFAULT; \}/.exec(RW);
+      chk(defs.length === 1 && def && (def[1] === 'flat' || def[1] === 'pace'), 'S6a the default is not ONE line TREE_PACE_DEFAULT = \'flat\' or \'pace\' (' + defs.length + ' lines)');
+      chk(TF.paceMode() === 'flat' && TF.stat().mode === 'flat', 'S6a the fill does not start flat (' + TF.paceMode() + ')');
+      if (blk) {
+        const parse = (search, d) => { const F = {}; new Function('location', 'FILL', 'TREE_PACE_DEFAULT', blk[0])(search === null ? undefined : { search }, F, d); return F.paceMode; };
+        const want = [[null, 'flat'], ['', 'flat'], ['?treepace=0', 'flat'], ['?a=1&treepace=0&b=2', 'flat'], ['?treepace=flat', 'flat'], ['?treepace=pace', 'pace'],
+                      ['?x=2&treepace=1', 'pace'], ['?treepace=spare', 'flat'], ['?treepace=00', 'flat'], ['?mytreepace=pace', 'flat']];
+        const bad = want.filter(([q, m]) => parse(q, 'flat') !== m).map(([q]) => q);
+        const flip = parse('', 'pace') === 'pace' && parse('?treepace=0', 'pace') === 'flat' && parse('?treepace=spare', 'pace') === 'pace';
+        out.push('S6a the default ' + (def && def[1]) + ' (one line); ?treepace= words: ' + want.map(([q, m]) => (q === null ? 'no location' : q || '(none)') + '->' + parse(q, 'flat')).join(', ') + '; the line flipped to pace: ' + flip);
+        chk(!bad.length, 'S6a ?treepace= read wrong for ' + bad.join(' '));
+        chk(flip, 'S6a the one line flipped to \'pace\' does not make pace the default (with ?treepace=0 still flat)');
+      } else chk(false, 'S6a the ?treepace= block is not in render_world.js');
+      // b: the allowance by mode on the fake clock (standing, then taxiing at 6 m/s), and the books
+      const real = performance.now, RS = WF.ringStat(), B = RS.budgetMs, PM = RS.paceMaxMs; let vt = real.call(performance) + 1000, ax = x;
+      performance.now = () => vt;
+      const run = (n, DT, v) => { const a = []; for (let i = 0; i < n; i++) { vt += DT; ax += v * DT / 1000; frame([ax, y, 0], [ax - 30, y + 8, 0]); a.push(WF.ringStat().paceMs); } return a; };
+      const oldK = DT => +Math.min(Math.max(B, PM), B * Math.max(1, Math.min(250, DT) * 0.06)).toFixed(2);
+      try {
+        const rows = [], badB = [];
+        for (const m of ['flat', 'pace']) {
+          TF.paceMode(m);
+          for (const DT of [16, 20, 25, 33, 42, 60, 77, 300]) {
+            run(Math.ceil(1600 / DT), DT, 0); const st = run(6, DT, 0), mv = run(Math.ceil(1500 / DT), DT, 6);
+            const wS = m === 'flat' ? B : oldK(DT);
+            if (st.some(p => p !== wS) || mv.some(p => p !== B)) badB.push(m + ' ' + DT + ' ms: standing ' + st.join('/') + ' (want ' + wS + '), taxi ' + Math.min(...mv) + '-' + Math.max(...mv));
+            rows.push(m + ' ' + DT + ' ms ' + st[0] + '/' + mv[mv.length - 1]);
+          }
+        }
+        out.push('S6b the allowance standing / taxiing (budget ' + B + ', paceMaxMs ' + PM + '): ' + rows.join(', '));
+        chk(!badB.length, 'S6b ' + badB.join('; '));
+        const so = TF.stat(); const keys = ['mode', 'budgetMs', 'fillMs', 'overMs', 'maxOverMs'];
+        chk(keys.every(k => k in so) && so.mode === 'pace' && so.budgetMs > 0, 'S6b TREE_FILL.stat() lacks ' + keys.filter(k => !(k in so)).join(' ') + ' (mode ' + so.mode + ')');
+        TF.paceMode('flat');
+      } finally { delete performance.now; if (performance.now !== real) performance.now = real; TF.paceMode('flat'); }
+      // c + d: the cost model, three whole-ring replants at home
+      const fill = () => scene.children.filter(o => o.isInstancedMesh && o.userData && o.userData.fill && o.geometry && o.geometry.tag === 'plane');
+      const print = () => fill().map(o => o.position.x + ',' + o.position.z + ':' + o.count + ':' + JSON.stringify(o.mats.slice(0, o.count))).sort().join('\n');
+      const IM0 = THREE.InstancedMesh, SM0 = IM0.prototype.setMatrixAt, TH0 = GW.terrainH, PD = Object.getOwnPropertyDescriptor(GW.premises, 'overlay');
+      const K = { walk: 0.012, tree: 0.012, inst: 0.002, mesh: 0.0003 }; let vc = real.call(performance) + 1e6, ctorMax = 0, cost = false;
+      const settle = (DT, lim) => { let f = 0, st; const P = { steps: 0, full: 0, maxOver: 0, maxUnit: 0, badOver: 0 };
+        for (; f < lim; f++) { if (cost) vc += DT; frame([0, 120, 0], [0, 120, 30]); const s = TF.stat(); if (cost) { P.steps++; if (s.fillMs >= s.budgetMs) P.full++; P.maxOver = Math.max(P.maxOver, s.overMs); P.maxUnit = Math.max(P.maxUnit, s.unitMs); if (s.overMs > s.unitMs + 0.002) P.badOver++; }
+          st = TF.stream(); if (f > 24 && !st.queued && !TF.stat().busy) break; }   // (nothing queued, nothing under way: every part the ring wants is built)
+        P.frames = f; P.done = f < lim; return P; };
+      try {
+        TF.paceMode('flat'); const B0 = TF.budget();
+        settle(33, 3000);                                  // the ring at home first
+        const W0 = TF.walkSeg(); TF.walkSeg(1e6); TF.budget(1e9); TF.set(TF.get()); const R0 = settle(33, 20000), F0 = print();   // the old run: whole rows, every unit in one step
+        TF.budget(B0); TF.walkSeg(W0);
+        THREE.InstancedMesh = class extends IM0 { constructor(g, m, n) { super(g, m, n); if (cost) { vc += (n || 0) * K.mesh; ctorMax = Math.max(ctorMax, n || 0); } } };
+        IM0.prototype.setMatrixAt = function (i, m) { if (cost) vc += K.inst; return SM0.call(this, i, m); };
+        GW.terrainH = function (x, z) { if (cost) vc += K.tree; return TH0.call(this, x, z); };
+        Object.defineProperty(GW.premises, 'overlay', { configurable: true, get() { if (cost) vc += K.walk; return PD ? (PD.get ? PD.get.call(this) : PD.value) : undefined; } });
+        performance.now = () => vc; cost = true;
+        const seg = TF.stat().walkSeg, cap = seg * 2 * (K.walk + K.tree);
+        TF.stat(true); TF.set(TF.get()); const R1 = settle(33, 40000), F1 = print();
+        TF.paceMode('pace'); TF.stat(true); TF.set(TF.get()); const R2 = settle(42, 40000), F2 = print();
+        const capB = ctorMax * K.mesh + 256 * 3 * K.inst, CAP = Math.max(cap, capB);
+        out.push('S6c the fake clock (walk ' + K.walk + ' + tree ' + K.tree + ' ms a point, ' + K.inst + ' ms a tree written, ' + K.mesh + ' ms a mesh slot): flat ' + R1.steps + ' steps (' + R1.full + ' at the grant), most past the grant ' + R1.maxOver.toFixed(3) +
+                 ' ms, largest unit ' + R1.maxUnit.toFixed(3) + '; pace ' + R2.steps + ' steps (' + R2.full + ' at the grant), most past ' + R2.maxOver.toFixed(3) + ', largest unit ' + R2.maxUnit.toFixed(3) + ' | the cap ' + CAP.toFixed(3) + ' ms (a ' + seg + '-point segment ' + cap.toFixed(3) + ', a mesh of ' + ctorMax + ' + 256 trees ' + capB.toFixed(3) + ')');
+        chk(R0.done && R1.done && R2.done, 'S6c a replant never settled (unsliced ' + R0.frames + ', flat ' + R1.frames + ', pace ' + R2.frames + ' frames)');
+        chk(R1.full > 20 && R2.full > 20, 'S6c the fake clock never held a step at its grant (flat ' + R1.full + ', pace ' + R2.full + ') - the bound was not exercised');
+        chk(!R1.badOver && !R2.badOver, 'S6c a step ran past its grant by more than the unit it ended on (flat ' + R1.badOver + ', pace ' + R2.badOver + ' steps)');
+        chk(R1.maxUnit <= CAP + 1e-6 && R2.maxUnit <= CAP + 1e-6 && R1.maxOver <= CAP + 1e-6 && R2.maxOver <= CAP + 1e-6, 'S6c a unit or an overshoot past the cap ' + CAP.toFixed(3) + ' ms (units ' + R1.maxUnit.toFixed(3) + ' / ' + R2.maxUnit.toFixed(3) + ', over ' + R1.maxOver.toFixed(3) + ' / ' + R2.maxOver.toFixed(3) + ')');
+        const n0 = F0.split('\n').length;
+        out.push('S6d the woods after a whole-ring replant: ' + n0 + ' fill impostors, ' + F0.length + ' bytes; flat on the fake clock ' + (F1 === F0 ? 'the same' : 'DIFFERENT') + ', pace ' + (F2 === F0 ? 'the same' : 'DIFFERENT'));
+        chk(n0 > 20 && F1 === F0 && F2 === F0, 'S6d the replanted woods differ from the unsliced run (flat ' + (F1 === F0) + ', pace ' + (F2 === F0) + ')');
+      } finally {
+        cost = false; THREE.InstancedMesh = IM0; IM0.prototype.setMatrixAt = SM0; GW.terrainH = TH0;
+        if (PD) Object.defineProperty(GW.premises, 'overlay', PD); else delete GW.premises.overlay;
+        delete performance.now; if (performance.now !== real) performance.now = real; TF.paceMode('flat'); }
+    }
+  }
+  console.log(out.join('\n'));
+}
+// S6e: FOREST-EDGE in slices (the source's own 28c, not the built core)
+{
+  const out = [];
+  const BIOMES = require(path.join(__dirname, '..', 'src', 'core', '28c_biomes.js'));
+  const B = BIOMES.make({ biomes: { map: { 2: 'heath' }, mixes: { heath: { species: {} } } } });
+  const isF = log => (x, z) => { log.push(x, z); return ((Math.floor(x / 37) + Math.floor(z / 23)) & 1) === 0 || Math.hypot(x - 100, z - 50) < 80; };
+  const L1 = [], L2 = [], A = B.edgeField(isF(L1)), C = B.edgeField(isF(L2));
+  if (typeof C.warm !== 'function') chk(false, 'S6e 28c edgeField has no warm() (the tile in slices)');
+  else {
+    const K0 = B.knobs(), M = Math.ceil(K0.edgeMargin / K0.edgeCell), n = Math.round(K0.edgeTile / K0.edgeCell) + 2 * M;
+    const pts = []; for (let z = -260; z < 470; z += 13.7) for (let x = -330; x < 520; x += 11.3) pts.push([x, z]);
+    const va = pts.map(p => A(p[0], p[1]));
+    C.hold = { ti: 0, tj: 0 }; let throws = 0, calls = 0, rowMax = 0, rowMin = 1e9;
+    const vb = pts.map(([px, pz]) => { for (;;) { try { return C(px, pz); } catch (e) { if (e !== C.hold) throw e; throws++;
+      for (let done = false; !done;) { const a = L2.length; done = C.warm(e.ti, e.tj, -Infinity); calls++; const r = (L2.length - a) / 2; rowMax = Math.max(rowMax, r); rowMin = Math.min(rowMin, r); } } } });
+    C.hold = null;
+    const same = va.length === vb.length && va.every((v, i) => Object.is(v, vb[i]));
+    const order = L1.length === L2.length && L1.every((v, i) => v === L2[i]);
+    // a half-warmed tile, read without a hold: finished, its cells read once
+    const L3 = [], D = B.edgeField(isF(L3)), L4 = [], E = B.edgeField(isF(L4));
+    const half = !D.warm(9, 9, -Infinity) && !D.warm(9, 9, -Infinity); const dv = D(9 * K0.edgeTile + 50, 9 * K0.edgeTile + 70), ev = E(9 * K0.edgeTile + 50, 9 * K0.edgeTile + 70);
+    out.push('S6e FOREST-EDGE in slices: ' + pts.length + ' reads, ' + throws + ' cold tiles thrown, ' + calls + ' warm calls of ' + rowMin + '-' + rowMax + ' cells (a row: ' + n + '); the same distances ' + same + ', the same ' + (L1.length / 2) + ' ground reads in order ' + order +
+             '; a half-warmed tile finished by a plain read: ' + (L3.length / 2) + ' reads (a tile ' + n * n + '), the same distance ' + Object.is(dv, ev));
+    chk(throws > 2 && rowMax === n && rowMin === n && calls === throws * n, 'S6e a warm call is not ONE row of cells (' + rowMin + '-' + rowMax + ' of ' + n + ', ' + calls + ' calls for ' + throws + ' tiles)');
+    chk(same && order, 'S6e the tile in slices differs from the tile at once (distances ' + same + ', ground reads ' + order + ')');
+    chk(half && L3.length / 2 === n * n && Object.is(dv, ev), 'S6e a half-warmed tile read without a hold was not finished as one tile (' + (L3.length / 2) + ' reads)');
   }
   console.log(out.join('\n'));
 }

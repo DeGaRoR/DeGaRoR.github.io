@@ -16,13 +16,14 @@
 //   node tools/tank_seed_ab.js [--only cub,caravan] [--json out.json] [--jobs 3]
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const T = __dirname;
 if (!argv.includes('--child')) {
   const { spawn } = require('child_process'); const os = require('os');
-  const keys = opt('only') ? opt('only').split(',') : require(path.join(T, '_bake_joined.js')).loadPanel().D.ARCHETYPES.map(a => a.key);
+  const keys = opt('only') ? opt('only').split(',') : TPL.of(require(path.join(T, '_bake_joined.js')).loadPanel().D).TEST_PLANES.map(a => a.key);
   const out = new Array(keys.length); let next = 0;
   const one = () => new Promise(res => {
     const i = next++; if (i >= keys.length) return res(false);
@@ -48,7 +49,7 @@ const BJ = require(path.join(T, '_bake_joined.js'));
 const { D, C } = BJ.loadPanel();
 const X = SH.context(); const W = X.ctx; SH.stubCanvas(); console.error = () => {};
 const key = opt('only');
-const card = D.ARCHETYPES.find(a => a.key === key);
+const card = TPL.of(D).TEST_PLANES.find(a => a.key === key);
 const birth = C.genNormaliseSpec(D.designBake(card.sel, card.over));
 const E = W.CAGE_ENERGY;
 const lay = seedSpec => {

@@ -632,7 +632,8 @@ window.CAGE_PAGE = {
       ['aeroTipH',  'front height ×', 0.05, 1.20, 0.01, { when: P => +P.aeroNose }],
       ['aeroDroop', 'front droop',   -0.30, 0.60, 0.005, { when: P => +P.aeroNose, dim: 'len' }],
       // NEW-SHAPES-1: the front's own bottom roundness (no default: a build that never set it keeps the shell's)
-      ['aeroRound', 'front roundness (bottom)', 0, 1, 0.01, { when: P => +P.aeroNose }],
+      // (WS-006: absent, the front keeps the shell's own bottom roundness - the row shows that, not NaN)
+      ['aeroRound', 'front roundness (bottom)', 0, 1, 0.01, { when: P => +P.aeroNose, absent: P => Math.max(0, Math.min(1, +P.botRound || 0)) }],
       // THE CAP'S LOFT, moved out of `2 - engine` with it: how many rings the
       // front closes with, how they ease into the last one and how far they
       // bulge on the way. `cowlLoops` runs to 5 now — an aerodynamic nose is
@@ -754,21 +755,25 @@ window.CAGE_PAGE = {
       // second person should be identified as proper sections, and the
       // fuselage openings should be clean"): THE COCKPIT'S OWN OPENING, and the
       // rows every opening shares (each passenger bay opens on its own row).
-      // (The shared rows show for the cockpit and bays 1-3: a 4th bay opened
-      // alone keeps them hidden — GATE PARTS' one-flip sweep cannot reach a
-      // switch that needs four bays AND reads as a discriminator.)
+      // (WS-489: the shared rows show for the cockpit and EVERY bay - a 4th bay opened alone kept them hidden. Bay 4 is
+      // read only once four bays exist, as its own row is: GATE PARTS' one-flip sweep (0..3 from the default
+      // aeroplane) never meets it as a discriminator it cannot reach.)
       ['opening', [
         ['cpOpen',    'open at the top', 0, 1, 1, ['closed', 'open']],
         ['openCut',   'opening cut',    0, 1, 1, ['above the ceiling rail', 'above the waistband'],
-         { when: P => ['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) }],
-        ['openFore',  'decking ahead',  0.00, 0.60, 0.005, { when: P => ['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0), dim: 'len' }],
-        ['openAft',   'decking behind', 0.00, 0.60, 0.005, { when: P => ['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0), dim: 'len' }],
-        ['openRim',   'coaming roll',   0.00, 0.05, 0.001, { when: P => ['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0), dim: 'len' }],
-        ['openScreen','screens',        0, 1, 1, { when: P => ['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) }],
+         { when: P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)) }],
+        ['openFore',  'decking ahead',  0.00, 0.60, 0.005, { when: P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)), dim: 'len' }],
+        ['openAft',   'decking behind', 0.00, 0.60, 0.005, { when: P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)), dim: 'len' }],
+        ['openRim',   'coaming roll',   0.00, 0.05, 0.001, { when: P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)), dim: 'len' }],
+        ['openScreen','screens',        0, 1, 1, { when: P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)) }],
         ['openScreenH', 'screen height', 0.05, 0.50, 0.005,
-         { when: P => (P => ['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0))(P) && +P.openScreen, dim: 'len' }],
+         { when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen, dim: 'len' }],
         ['openScreenRake', 'screen rake', 0, 70, 1,
-         { when: P => (P => ['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0))(P) && +P.openScreen }],
+         { when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen }],
+        // WS-035: the screen's width (a share of the pit's fore arc, centred) and its rounded top; absent = the whole arc,
+        // the straight top
+        ['openScreenW', 'screen width', 0.15, 1.00, 0.01, { absent: 1, when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen }],
+        ['openScreenRound', 'screen top rounding', 0.00, 0.90, 0.01, { absent: 0, when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen }],
       ], 'open'],
       ['doors', [
         ['doorOn',    'pilot door',     0, 1, 1],
@@ -1040,7 +1045,54 @@ window.CAGE_PAGE = {
         ['fselX',     'fuel selector left', -0.60, 0.60, 0.005, { when: P => +P.crewOn }],
         ['fselY',     'fuel selector up',   -0.60, 0.80, 0.005, { when: P => +P.crewOn }],
         ['fselZ',     'fuel selector fwd',  -1.20, 1.20, 0.005, { when: P => +P.crewOn }],
+        // WS-496 (the user 22 Dec: "all options requiring inside controls are modeled ... basic options for moving"): the
+        // options' own pull knobs' places, offsets from where the crew draws them (+x the pilot's left, +y up, +z forward),
+        // each shown only with its option (the crew layer's CAGE_CREW_PULLS) and ABSENT at 0 (no saved build gains a key)
+        ['wrudX', 'water rudders knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['wrudY', 'water rudders knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['wrudZ', 'water rudders knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['twlockX', 'tailwheel lock knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['twlockY', 'tailwheel lock knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['twlockZ', 'tailwheel lock knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['dumpX', 'water dump knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['dumpY', 'water dump knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['dumpZ', 'water dump knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['gearEmgX', 'gear emergency knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['gearEmgY', 'gear emergency knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['gearEmgZ', 'gear emergency knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['towX', 'tow release knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
+        ['towY', 'tow release knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
+        ['towZ', 'tow release knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
         ['consoleOn', 'centre console', 0, 1, 1],
+        // WS-497 (the user 22 Dec: "the central console is useless as it is, require sizing"): its size - fitted to the
+        // cabin (the gap between the seats, 55 % up to the dash's lip, the seat back to the dash) or each set outright
+        // (0 = the fit's / the old box's), and moved fore and aft; the flap lever and the hand brake onto its top. Every
+        // row ABSENT at 0: the old 21 x 26 cm box
+        ['conFit',    'console size', 0, 1, 1, ['as drawn (21 x 26 cm)', 'fitted to the cabin'], { when: P => +P.crewOn && +P.consoleOn, absent: 0 }],
+        ['conW',      'console width',  0, 0.50, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conH',      'console height', 0, 0.70, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conL',      'console length', 0, 1.40, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conZ',      'console fwd',   -0.40, 0.40, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['flapCon',   'flap lever on the console', 0, 1, 1, ['no', 'yes'], { when: P => (P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)))(P) && +P.consoleOn, absent: 0 }],
+        ['hbCon',     'hand brake on the console', 0, 1, 1, ['no', 'yes'], { when: P => (P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P))(P) && +P.consoleOn, absent: 0 }],
+        // WS-497: the controls' other moves and sizes (offsets: +x the pilot's left, +y up, +z forward; a size about the
+        // control's foot), each shown only with its control and ABSENT at its default (0, size 1)
+        ['flapY',     'flap lever up', -0.30, 0.60, 0.005, { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), absent: 0, dim: 'len' }],
+        ['flapS',     'flap lever size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), absent: 1 }],
+        ['trimS',     'trim wheel size', 0.5, 2.0, 0.01, { when: P => +P.crewOn, absent: 1 }],
+        ['parkS',     'parking brake size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && (!window.CAGE_CREW_PARK || window.CAGE_CREW_PARK(P)), absent: 1 }],
+        ['fselS',     'fuel selector size', 0.5, 2.0, 0.01, { when: P => +P.crewOn, absent: 1 }],
+        ['abrX',      'airbrake handle left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrY',      'airbrake handle up',   -0.40, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrZ',      'airbrake handle fwd',  -0.60, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrS',      'airbrake handle size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 1 }],
+        ['hbX',       'hand brake left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['hbY',       'hand brake up',   -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['hbZ',       'hand brake fwd',  -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['gearLX',    'gear selector left', -0.40, 0.40, 0.005, { when: P => +P.crewOn && +P.gearRetract > 0, absent: 0, dim: 'len' }],
+        ['gearLY',    'gear selector up',   -0.30, 0.30, 0.005, { when: P => +P.crewOn && +P.gearRetract > 0, absent: 0, dim: 'len' }],
+        ['skiX',      'ski box left', -0.40, 0.40, 0.005, { when: P => +P.crewOn && Math.round(+P.gearSki || 0) === 3 && !+P.gearRetract && !+P.gearFloats, absent: 0, dim: 'len' }],
+        ['skiY',      'ski box up',   -0.30, 0.30, 0.005, { when: P => +P.crewOn && Math.round(+P.gearSki || 0) === 3 && !+P.gearRetract && !+P.gearFloats, absent: 0, dim: 'len' }],
         // G331: THE FLOOR — cut from the cabin at the sill's height (+ the
         // lift); every seat, pedal and console stands on it
         ['floorOn',   'floor',          0, 1, 1],

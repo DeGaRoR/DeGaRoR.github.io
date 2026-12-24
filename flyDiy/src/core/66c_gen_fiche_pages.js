@@ -20,7 +20,8 @@
 //            (refs.fusDrag / fusDragAft with params.fusCdA / fusCdAAft), the propeller disc (params.prop.D at
 //            refs.engine), the ground contacts
 //
-//   genFichePages(def, { destroy: true|false, load: true|false, propOff }) -> { v, model, load, destroy, drag, elec, tanks }
+//   genFichePages(def, { destroy: true|false, load: true|false, propOff, perf }) -> { v, model, load, destroy, drag, elec, tanks, cooling, perf }
+//            (perf: WS-547, 66d genPerfCharts - the Performance page; perf: false leaves it out)
 //            (propOff: genAidPropOff(CAGE_ENG), the drawn hubs; the model's propeller discs stand there)
 //
 // Heavy parts: the load test steps the sim (seconds), the bench to destruction longer (up to a minute on a strong wing):
@@ -281,5 +282,7 @@ function genFichePages(def, opts) {
   return { v: GEN_FICHE_PAGES_V, model: genFicheModel(def, o),
            load: o.load === false ? null : genFicheLoad(def),
            destroy: o.destroy === false ? null : genFicheDestroy(def, o),
-           drag: genFicheDrag(def), elec: genFicheElec(def), tanks: genFicheTanks(def), cooling: genFicheCooling(def) };
+           drag: genFicheDrag(def), elec: genFicheElec(def), tanks: genFicheTanks(def), cooling: genFicheCooling(def),
+           // WS-547: the performance charts' data (66d genPerfCharts), the Performance page's
+           perf: o.perf === false || typeof genPerfCharts !== 'function' ? null : genPerfCharts(def) };
 }

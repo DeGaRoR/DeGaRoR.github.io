@@ -27,6 +27,8 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
+const SPECDIFF = argv.includes('--specdiff');   // WS-554 B: the resolved spec's differing paths (a DIFFER + spec row)
+const FASTOFF = argv.includes('--fastoff'), NOKEEP = argv.includes('--nokeep');   // WS-554 B diag (below, at the boot)
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', metal: 'builds/cessna172r_2026-11-08.json', jodel: 'builds/jodel_2026-09-20_corrected.json',
   cessna: 'builds/cessna172r_2026-11-08.json', floats: 'bugReports/cessnaFloatsWOrks.json',
@@ -38,7 +40,17 @@ const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', metal: 'builds/ces
 const WANT = opt('builds', 'cub,metal').split(',');
 const SHD = require('./_shard.js');   // PERF-SLIDERS: the builds dealt over the runner's shards (GATE INSTANTREL: three aeroplanes, ~4 / 7 / 13 min)
 // the rows: one or more of each preview kind (a kept sheet's layer rows, the cage's rows, the sheet's detail rows)
-const ROWS = (opt('only', null) ? opt('only').split(',') : ['wgSpan', 'wgChord', 'stSpan', 's1X', 'seatH', 'paxLen', 'halfW', 'roofY', 'noseDroop', 'rimW', 'dashDepth', 'frCabTopW', 'dashBack', 'shoulderT']);
+const ROWS = (opt('only', null) ? opt('only').split(',') : ['wgSpan', 'wgChord', 'stSpan', 's1X', 'seatH', 'paxLen', 'halfW', 'roofY', 'noseDroop', 'rimW', 'dashDepth', 'frCabTopW', 'dashBack', 'shoulderT', 'thrX', 'stickX']);
+// WS-554 A: a POSE row (a cockpit control's place) - every drag tick must pose the control where it stands (no build at all),
+// and the release's aeroplane is the plain build's as for every row (thrX, stickX joined the rows)
+// WS-554 (A0, 23 Dec: "when the user drags the gear going up, the wheels must visibly move during the drag"): on the gear
+// position row the wheels' mean place is read before the pointer goes down and after the fourth tick, before the release:
+// it must have moved (a posed gear, not one frozen until the release)
+const WHEEL_AT = `(() => { const S = window.CAGE_UI_SCENE; if (!S || !window.THREE) return null; S.updateMatrixWorld(true);
+  const v = new THREE.Vector3(), a = [0, 0, 0]; let n = 0;
+  S.traverse(o => { if (/^edWheel/.test(o.name || '') && o.visible) { o.getWorldPosition(v); a[0] += v.x; a[1] += v.y; a[2] += v.z; n++; } });
+  return n ? JSON.stringify([a[0] / n, a[1] / n, a[2] / n, n]) : null; })()`;
+const POSE_ROW = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos|gm[12]Ang|gn[12]Ang|gmTwist|gnTwist|gearRetFrac|gearShort|gearShortNose)$/;
 const log = s => console.log('  ' + s);
 // --settle: the page's ms after the release (the floats' CG handshake - the balance's answer, a rebuild when the CG
 // moved 2 cm - closes over a few seconds of the page's clock; a drag compared before it closes compares two moments)
@@ -82,8 +94,47 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // (commitLater), and that commit puts the aeroplane back on the stand: a way read between the two was read under the
     // tank before, and the next one under this tank. A browser's player never stops there; both ways wait for it alike
     const noseSettled = () => P.until(() => !(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()) && !(W.TANK_COMMIT_PENDING && W.TANK_COMMIT_PENDING()), 60000);
+    const specNow = () => { try { return JSON.parse(JSON.stringify(W.CAGE_JOIN.export())); } catch (e) { return null; } };
     const hash = () => { try { return crypto.createHash('sha1').update(JSON.stringify(W.CAGE_JOIN.export())).digest('hex').slice(0, 16); } catch (e) { return 'ERR ' + e.message; } };
     log('== ' + bk + '  boot spec ' + hash() + '  chain ' + (W.CAGE_CHAIN ? (W.CAGE_CHAIN.ok ? 'ok' : 'NOT OK: ' + W.CAGE_CHAIN.why) + ', ' + W.CAGE_CHAIN.layers.length + ' layers' : 'absent'));
+    // WS-556 (the user, 23 Dec: "wherever you click/select, you select the retractable wheels ... even seem to ignore
+    // elements in front"): THE GARAGE CLICK ANSWERS WHAT IS DRAWN WHERE YOU CLICK. The page's own pick (app.js pickAt) over a
+    // 32 x 18 grid of the garage's view: a click that answers the gear where the ray meets no drawn surface, or where the first
+    // drawn surface is not the gear's, is red. On master the wells' dashed outline (edWellGhost, three's 1 m line threshold,
+    // drawn through the skin) answered 15 + 10 of tools/perf/pick_probe.js's 48 x 28 cells on the DC-3. A card without a
+    // drawn gear part is not judged. (The same page this gate boots: a few hundred rays, no build.)
+    try {
+      const FPR = W.FLIGHT_PROBE, T3 = W.THREE;
+      const cam = FPR && (typeof FPR.camera === 'function' ? FPR.camera() : FPR.camera), G = FPR && FPR.garage && FPR.garage();
+      let stand = null; if (G && G.scene) G.scene.traverse(o => { if (!stand && /^cageLayer:/.test(o.name || '')) stand = o.parent; });
+      const cv = [...D.querySelectorAll('canvas')].map(c => [c, c.getBoundingClientRect()]).find(x => x[1].width > 0);
+      const chainOf = o => { let p = o, name = '', layer = ''; while (p && p !== stand) { const n = p.name || ''; if (/^cageLayer:/.test(n)) layer = n.slice(10); else if (!name && n) name = n; p = p.parent; } return { name, layer }; };
+      const GEARN = /^ed(Leg|Wheel|Strut|Door|Well|Lv|Brace|Act)/, gearObj = o => { const c = chainOf(o); return /gear/i.test(c.layer) || GEARN.test(c.name); };
+      const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+      let gearDrawn = false; if (stand) stand.traverse(o => { if (!gearDrawn && o.isMesh && shown(o) && GEARN.test(o.name || '')) gearDrawn = true; });
+      if (!FPR || !FPR.pickAt || !cam || !stand || !cv || !T3) log('pick: not judged (no garage pick on this page)');
+      else if (!gearDrawn) log('pick: not judged (no drawn gear part)');
+      else {
+        cam.updateMatrixWorld(true); stand.updateMatrixWorld(true);
+        const rc = new T3.Raycaster(), ndc = new T3.Vector2(), r = cv[1], GX = 32, GY = 18;
+        let ans = 0, gear = 0, onEmpty = 0, through = 0; const ex = [];
+        for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
+          ndc.set(-1 + (2 * i + 1) / GX, 1 - (2 * j + 1) / GY);
+          const a = FPR.pickAt(r.left + (ndc.x + 1) / 2 * r.width, r.top + (1 - ndc.y) / 2 * r.height);
+          if (!a || !(a.layer || a.section)) continue;
+          ans++;
+          if (!(a.layer && /gear/i.test(a.layer) || GEARN.test(a.name || ''))) continue;
+          gear++;
+          rc.setFromCamera(ndc, cam);
+          const m = rc.intersectObject(stand, true).filter(h => h.object.isMesh && shown(h.object) && !(h.object.userData && h.object.userData.edHi));
+          if (!m.length) onEmpty++; else if (!gearObj(m[0].object)) through++; else continue;
+          if (ex.length < 3) ex.push('[' + ndc.x.toFixed(2) + ',' + ndc.y.toFixed(2) + '] ' + a.layer + '/' + a.name + ' over ' + (m.length ? chainOf(m[0].object).layer + '/' + chainOf(m[0].object).name : 'nothing'));
+        }
+        const okP = !onEmpty && !through;
+        log('pick: ' + (okP ? 'ok' : 'RED') + ' - ' + GX + 'x' + GY + ' cells, ' + ans + ' answered, the gear ' + gear + ': on empty space ' + onEmpty + ', through a surface in front ' + through + (ex.length ? '  e.g. ' + ex.join('; ') : ''));
+        if (!okP) bad++;
+      }
+    } catch (e) { log('pick: not judged (' + e.message + ')'); }
     // FLOAT-CG (GPS-STALL, 3 Nov): a floatplane's station after the load - GATE JOINPARITY's float row (gear.floats x/y),
     // the CG the step stood on (CAGE_FLOAT.cgM) and the one last published (FLYDIY_CG_MODEL)
     try { const g = (W.CAGE_JOIN.export() || {}).gear, f = g && g.type === 'floats' && g.floats, r5 = v => v == null ? '-' : (+v).toFixed(5);
@@ -100,6 +151,14 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     { let fv = W.CAGE_FLOAT; Object.defineProperty(W, 'CAGE_FLOAT', { configurable: true, get() { return fv; },
       set(x) { fv = x; if (x) cgUsed = { CAGE_DATUM: CGT.CAGE_DATUM.read, FLYDIY_CG_MODEL: CGT.FLYDIY_CG_MODEL.read }; } }); }
     const CGFREE = argv.includes('--cgfree');
+    // --nopose (WS-554 diag): the drag ticks never pose or hold (CAGE_UI.poseOn = false) - a row dragged as master drags it
+    if (argv.includes('--nopose')) { W.CAGE_UI.poseOn = false; log('pose/hold off (--nopose): every tick builds as on master'); }
+    // WS-554 B diag: which of the long way's switches makes the difference - each also on the SHORT way (the drag and its
+    // release): --fastoff RELEASE_FAST_OFF (the memos G1450-G1455 and the airframe memo), --afmemo0 the airframe memo alone,
+    // --nokeep CAGE_UI.sheetKeep = false (the sheet built every time)
+    if (FASTOFF) { W.RELEASE_FAST_OFF = true; log('RELEASE_FAST_OFF on both ways (--fastoff)'); }
+    if (argv.includes('--afmemo0') && W.CAGE_CHAIN && W.CAGE_CHAIN.afMemo) { W.CAGE_CHAIN.afMemo.on = false; log('the airframe memo off on both ways (--afmemo0)'); }
+    if (NOKEEP) { W.CAGE_UI.sheetKeep = false; log('sheetKeep off on both ways (--nokeep)'); }
     const U = W.CAGE_UI, Ev = W.Event, PE = W.PointerEvent || W.Event;
     // PERF-SLIDERS (23 Nov): --budget held|lite - THE DRAG BUDGET's two ways of a tick over the budget (_cage_ui.js BUDGET:
     // a held tick builds nothing, a lite one the row's own layers; the layers owed and the release's build), forced on
@@ -120,13 +179,32 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     if (FL) log('fleet: on ' + W.PARKED.fleetOn() + ', stood ' + (W.FLEET_STAND ? W.FLEET_STAND.state.holders.length : 0) + ', queued ' + FL.stats.queued + ', captures so far ' + FL.stats.captures + ', queue ' + FL.queue.join(' '));
     let dragCaps = 0;
     const tBoot = Date.now() - tB;
+    // WS-554 B + COWL-FRAME (REDS): THE KEPT COWL TABLE FOLLOWS THE LAYERS' FRAME. The shells' root is turned and lifted (a
+    // stand move: the layers' frame moves with it): the table must be the KEPT one (the same object) and agree with a fresh
+    // slice to 1e-9 m at nine stations; put back, the same. A plane without a cowl says so and is not judged
+    { const CT = W.CAGE_COWL_TAB, sh = W.CAGE_COWL_SHELLS;
+      if (!CT || !sh || !sh.length || !CT.table()) log('cowl table: no cowl on this plane (not judged)');
+      else {
+        let root = sh[0]; while (root.parent) root = root.parent;
+        const cmp = (A, B) => { if (!A || !B) return 'missing'; let w = Math.abs(A.z1 - B.z1) + Math.abs(A.z0 - B.z0);
+          for (let i = 0; i <= 8; i++) { const z = A.z0 + (A.z1 - A.z0) * i / 8; w = Math.max(w, Math.abs(A.halfWAt(z) - B.halfWAt(z)), Math.abs(A.heightAt(z) - B.heightAt(z))); }
+          return w; };
+        const t0 = CT.table(), r0 = root.rotation.y, y0 = root.position.y;
+        root.rotation.y = r0 + 0.7; root.position.y = y0 + 0.3; root.updateMatrixWorld(true);
+        const t1 = CT.table(), d1 = cmp(t1, CT.fresh());
+        root.rotation.y = r0; root.position.y = y0; root.updateMatrixWorld(true);
+        const t2 = CT.table(), d2 = cmp(t2, CT.fresh());
+        const good = t1 === t0 && t2 === t0 && typeof d1 === 'number' && d1 < 1e-9 && typeof d2 === 'number' && d2 < 1e-9;
+        if (!good) bad++;
+        log('cowl table: ' + (good ? 'ok' : 'RED') + ' - after a stand move kept ' + (t1 === t0) + ', vs fresh ' + d1 + ' m; put back kept ' + (t2 === t0) + ', vs fresh ' + d2 + ' m (z ' + t0.z0.toFixed(3) + '..' + t0.z1.toFixed(3) + ')');
+      } }
     for (const k of ROWS) {
       const tR = Date.now();
       const el = D.getElementById('p_' + k);
       if (!el || el.type !== 'range' || el.offsetParent === null || el.disabled) { log(k.padEnd(12) + ' (no visible slider)'); continue; }
       const lo = +el.min, hi = +el.max, x0 = +el.value, st = +el.step || 0.001, dir = (hi - x0) > (x0 - lo) ? 1 : -1;
       const d = Math.max(st, (hi - lo) * 0.012);
-      const pv0 = U.preview ? U.preview.n : 0, df0 = U.preview ? U.preview.deform : 0;
+      const pv0 = U.preview ? U.preview.n : 0, df0 = U.preview ? U.preview.deform : 0, ps0 = U.preview ? (U.preview.pose || 0) : 0;
       // G1453 (RELEASE-FAST): THE RELEASE IS THE SETTLE. The pause that settles a drag is held off while the hand is
       // down (the node page's clock moves ~10 us a call, so a build's own calls carried it past 350 ms inside the gap
       // between two ticks and the settle build ran mid-drag); the slider's change and the pointer up are the release.
@@ -138,8 +216,13 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       // never reaches them; a browser's window sees every one of these in its capture phase: the drag is told to it too)
       const winToo = t => { if (FLEETQ) W.dispatchEvent(new PE(t)); };
       FW.length = 0;
+      const wh0 = k === 'gearPos' ? run(WHEEL_AT) : null;
       el.dispatchEvent(new PE('pointerdown', EVO)); winToo('pointerdown');
       for (let i = 1; i <= 4; i++) { el.value = String(Math.min(hi, Math.max(lo, x0 + dir * d * i))); el.dispatchEvent(new Ev('input', EVO)); winToo('input'); await P.until(() => false, 30); }
+      if (k === 'gearPos') { const wh1 = run(WHEEL_AT);
+        const d = wh0 && wh1 ? Math.hypot(...JSON.parse(wh1).slice(0, 3).map((x, i) => x - JSON.parse(wh0)[i])) : null;
+        if (d == null || d < 0.001) { bad++; log(k.padEnd(12) + ' WS-554: the wheels did not move during the drag (' + (d == null ? 'no wheel found' : (d * 1000).toFixed(2) + ' mm') + ')'); }
+        else log(k.padEnd(12) + ' the wheels moved ' + (d * 1000).toFixed(1) + ' mm during the drag (before the release)'); }
       if (FL) await P.until(() => false, 4000);                   // --fleet: the slider HELD STILL past the queue's idle window
       const bg0 = U.budget ? [U.budget.held, U.budget.lites, U.budget.rests] : null;
       if (BREST) await P.until(() => false, 200);                 // --budget-rest: the hand rests (PERF-SLIDERS)
@@ -154,17 +237,20 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
         : relW ? '  release: whole (' + ((U.release.last && U.release.last.whole) || '') + ')' : '  release: none';
       await P.until(() => false, SETTLE);
       await noseSettled();
-      const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0;
+      const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0, poses = U.preview ? (U.preview.pose || 0) - ps0 : 0;
+      if (POSE_ROW.test(k) && poses < 4 && !argv.includes('--nopose')) { bad++; log(k.padEnd(12) + ' WS-554: a pose row built on a drag tick - posed ' + poses + '/4 (' + ((U.preview && U.preview.deformWhy) || '') + ')'); }
       const hA = hash(), A = JSON.parse(run(FP));
+      const sA = SPECDIFF ? specNow() : null;
       const fwA = FW.splice(0), crA = crewFw();
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the
       // tank soup, the soles - off with it: RELEASE_FAST_OFF)
       const long = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; cgPin = CGFREE ? null : cgUsed;
-        try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; cgPin = null; } };
+        try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; cgPin = null; } };
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
       await noseSettled();
       const hB = hash(), B = JSON.parse(run(FP));
+      const sB = SPECDIFF ? specNow() : null;
       const fwB = FW.slice(), crB = crewFw();
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
@@ -178,7 +264,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       }
       const same = !diffs.length && hA === hB;
       if (!same) bad++;
-      log(k.padEnd(12) + ' previews ' + previews + '/4 (deformed ' + deforms + ')  objects ' + A.out.length + '/' + B.out.length + '  ' + (same ? 'same' : 'DIFFER ' + diffs.length + (hA !== hB ? ' + spec ' + hA + ' vs ' + hB : '')) + (noise ? '  (noise ' + noise + ')' : '') + (previews < 4 ? '  [' + (U.preview && U.preview.deformWhy) + ']' : '') + relTxt + '  (' + ((Date.now() - tR) / 1000).toFixed(1) + ' s)');
+      log(k.padEnd(12) + ' previews ' + previews + '/4 (deformed ' + deforms + (poses ? ', posed ' + poses : '') + ')  objects ' + A.out.length + '/' + B.out.length + '  ' + (same ? 'same' : 'DIFFER ' + diffs.length + (hA !== hB ? ' + spec ' + hA + ' vs ' + hB : '')) + (noise ? '  (noise ' + noise + ')' : '') + (previews < 4 ? '  [' + (U.preview && U.preview.deformWhy) + ']' : '') + relTxt + '  (' + ((Date.now() - tR) / 1000).toFixed(1) + ' s)');
       rowT.push([k, Date.now() - tR]);
       for (const i of diffs.slice(0, 3)) { const a = A.out[i] || '(none)', b = B.out[i] || '(none)'; let c = 0; while (c < a.length && a[c] === b[c]) c++;
         log('   @' + i + ' short: ' + a.slice(0, 50) + ' ..@' + c + ': ' + a.slice(Math.max(0, c - 60), c + 120) + '\n     long:  ' + b.slice(0, 50) + ' ..@' + c + ': ' + b.slice(Math.max(0, c - 60), c + 120)); }
@@ -191,6 +277,12 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
         log('   AS A MULTISET: ' + onlyA.length + ' object(s) only the short way holds, ' + onlyB.length + ' only the long way; the resolved spec ' + (hA === hB ? 'the same' : 'DIFFERS'));
         for (const o of onlyA.slice(0, 24)) log('     short only: ' + o.slice(0, 330));
         for (const o of onlyB.slice(0, 24)) log('     long only:  ' + o.slice(0, 330)); }
+      // WS-554 B: --specdiff - WHERE THE RESOLVED SPEC DIFFERS (the join's export, the short way vs the long): each leaf
+      // path whose value is not the same, the first 24, with both values
+      if (!same && SPECDIFF && hA !== hB && sA && sB) { const out = [];
+        const walk = (a, b, p) => { if (out.length >= 24) return; if (a && b && typeof a === 'object' && typeof b === 'object') { for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) walk(a[q], b[q], p + '.' + q); return; }
+          if (JSON.stringify(a) !== JSON.stringify(b)) out.push(p + ': short ' + JSON.stringify(a) + '  long ' + JSON.stringify(b)); };
+        walk(sA, sB, 'spec'); log('   SPEC DIFFERS at ' + out.length + (out.length >= 24 ? '+' : '') + ' path(s):\n     ' + out.map(x => x.slice(0, 300)).join('\n     ')); }
       if (!same && (fwA.length || fwB.length))
         log('   footwell, crew: short ' + crA + '  long ' + crB + '\n   writes, short:\n     ' + fwA.slice(-5).join('\n     ') +
             '\n   writes, long:\n     ' + fwB.slice(-5).join('\n     '));
@@ -232,7 +324,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
           if (U.releaseFlush) U.releaseFlush();
           const sA = await settle(() => cgBuild0());
           const hA = hash(), A = JSON.parse(run(FP));
-          const longU = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; } };
+          const longU = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; } };
           longU();
           const sB = await settle(longU);
           const hB = hash(), B = JSON.parse(run(FP));

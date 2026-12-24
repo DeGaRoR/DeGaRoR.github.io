@@ -1,0 +1,11 @@
+/* handbook_page.css - THE HANDBOOK'S STYLE THAT STAYS IN THE PAGE (HANDBOOK-6, 20 Dec; A0: index.html nearly full).
+   Only what the loading screen shows before handbook.<h8>.js arrives: the 'show lessons' button (hb_loader.js makes it
+   while the lessons are hidden) and its twin 'hide lessons' (the picker's, boot_hb.js), the same place and size.
+   Everything else (the kit, the chapters, the one-line progress) is handbook.css, inside handbook.<h8>.js. */
+#boot :is(#bootHbPick .hbHide, #bootHbShow) { width:auto; height:36px; padding:0 14px; border-radius:18px; cursor:pointer; touch-action:manipulation;
+  font:500 12px/1 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing:.04em; color:#f4efe6; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.18); -webkit-tap-highlight-color:transparent; }
+#bootHbShow { position:absolute; right:32px; bottom:22px; pointer-events:auto; }
+#bootHbShow[hidden] { display:none; }
+@media (max-width:900px) { #bootHbShow { right:16px; bottom:12px; } }
+@media (orientation:landscape) and (max-height:520px) { html.phone #boot[data-fside="r"] #bootHbShow { right:auto; left:calc(16px + env(safe-area-inset-left)); } }

@@ -1090,6 +1090,7 @@
    "acc_grabHandle_lv": 0,
    "acc_tieDownTail_sL": 0,
    "acc_tieDownTail_lv": 0,
+   "eng_coverStyle": 4,
    "cw_scoopFollow": 1,
    "cw_scoopHold": 0.33
   },

@@ -443,8 +443,12 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
     const cpFn = app.slice(app.indexOf('function crashPrelink(inW) {'), app.indexOf('function crashPrelink(inW) {') + 1500);
     const prepPre = app.indexOf('function crashPrelink(inW) {') > 0 && /window\.FLYDIY_SKINGPU !== false && renderer\) SKIN_GPU\.prepare\(renderer\)/.test(cpFn)
       && /\.then\(\(\) => crashPrelink\(inW\)\)/.test(app)
-      && (app.match(/crashPrelink\(/g) || []).length === 2 + (/lateBgScuff\(\)\)\.then\(\(\) => crashPrelink\(craftInWorldNow\)\)/.test(app) ? 1 : 0);   // (its definition, the call in compileCraftLinks, the lab's background pass's)
-    yes(guard && gpuCalls === 1 && inCage && prep === 2 && prepIn && prepPre, 'app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state\'s guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out\'s crash prelink (row 14: once a model, the switch respected) - nowhere else');
+      && (app.match(/crashPrelink\(/g) || []).length === 2 + (/lateBgScuff\(\)\)\.then\(\(\) => crashPrelink\(craftInWorldNow\)\)/.test(app) ? 1 : 0);   // (its definition, the call in damageLinks, the lab's background pass's)
+    // (24 Dec, WS-484 + this row: the roll-out's path is damageLinks - scuffPrelink then crashPrelink - and only compileCraftLinks and the
+    // settings screen's damageRekey run it, the second the SAME path again after a settings change; no third caller)
+    const dlOnly = (app.match(/damageLinks\(/g) || []).length === 3 && /\.then\(late => late \? null : damageLinks\(inW\)\)/.test(app)
+      && /function damageRekey\(\) \{[\s\S]{0,400}return damageLinks\(craftInWorldNow\);/.test(app);
+    yes(guard && gpuCalls === 1 && inCage && prep === 2 && prepIn && prepPre && dlOnly, 'app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state\'s guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out\'s crash prelink (row 14: once a model, the switch respected) - nowhere else');
     const code = t => t.split('\n').map(l => l.replace(/\/\/.*$/, '')).join('\n');   // (the comments say why; the code is checked)
     const g18 = app.slice(app.indexOf('// ---- G1818 (DMG-SKINGPU): THE RIDING ON THE GPU'), app.indexOf('const brkCageOn = () =>'));
     const touch = /onBeforeCompile|customProgramCacheKey|\.material\b|needsUpdate\s*=\s*true[^;]*material|defines/;

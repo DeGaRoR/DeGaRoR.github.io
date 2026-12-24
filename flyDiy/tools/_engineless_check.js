@@ -19,6 +19,7 @@
 // Run: node tools/_engineless_check.js   (one final `GATE ENGINELESS: PASS|FAIL`)
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const BJ = require(path.join(T, '_bake_joined.js')), LB = require(path.join(T, '_load_build.js'));
@@ -28,7 +29,7 @@ const ok = (c, label) => { if (!c) fails.push(label); console.log((c ? '  ok   '
 const { D } = BJ.loadPanel();
 const r1 = v => v == null ? '-' : (+v).toFixed(1), r2 = v => v == null ? '-' : (+v).toFixed(2);
 const born = (key, cage) => {
-  const A = D.ARCHETYPES.find(x => x.key === key);
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const over = { cage: Object.assign({}, A.over && A.over.cage, cage || {}), spec: Object.assign({}, A.over && A.over.spec) };
   const s0 = D.designBake(Object.assign({}, A.sel), over);
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
@@ -41,7 +42,7 @@ const sOn = born('motorglider'), sOff = born('motorglider', { engOn: 0 });
   ok(sOff.engines.length === 1 && e0.none === true && Array.isArray(sOff.energy.vessels) && sOff.energy.vessels.length === 0,
      `A engOn 0 writes one entry flagged none (${JSON.stringify({ type: e0.type, none: e0.none })}) and no vessel (${sOff.energy.vessels.length})`);
   ok(!sOn.engines.some(e => 'none' in e) && sOn.energy.vessels.length > 0, `A with the engine on: no flag, its vessel kept (${sOn.energy.vessels.length})`);
-  const others = D.ARCHETYPES.map(a => { try { return [a.key, born(a.key)]; } catch (e) { return [a.key, null]; } }).filter(([, s]) => s);
+  const others = TPL.of(D).TEST_PLANES.map(a => { try { return [a.key, born(a.key)]; } catch (e) { return [a.key, null]; } }).filter(([, s]) => s);
   // (the LS4-alike, 15 Nov, is the sailplane this was built for: the one card that flies it)
   const leak = others.filter(([k, s]) => s.engines.some(e => e.none) !== (k === 'ls4'));
   ok(others.length > 10 && !leak.length, `A latent: of the ${others.length} cards only the LS4-alike flies it (${leak.map(x => x[0]).join(', ') || 'none other'})`); }

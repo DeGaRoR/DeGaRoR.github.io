@@ -27,6 +27,7 @@
 // ~1 min (the island loaded once, five runs of 8-12 s).
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const PT = require(path.join(T, 'pilot_trace.js'));
 PT.loadPanel();
@@ -60,7 +61,7 @@ const WS = (() => { const j = JSON.parse(RAW); let hit = 0; for (const r of (j.l
   return hit ? IN.islandWorld('jolene', { premises: JSON.stringify(j) }) : null; })();
 if (!WR || !WS) { console.log('GATE SLOPE: FAIL (the island world did not load' + (WR && !WS ? ', or tw_ski has no micro to take off' : '') + ')'); process.exit(1); }
 let W = WS;
-const A = DS.ARCHETYPES.find(x => x.key === 'motorglider');
+const A = TPL.of(DS).TEST_PLANES.find(x => x.key === 'motorglider');
 const def = C.buildGen(DS.designBake(A.sel, A.over));
 const alt = W.aerodromes.find(a => a.id === 'tw_ski');
 const ux = Math.cos(alt.hdg), uz = Math.sin(alt.hdg);

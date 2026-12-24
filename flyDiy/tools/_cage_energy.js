@@ -2466,26 +2466,46 @@ let NOSE_KEY_LAST = null, NOSE_JOB = null;
 window.TANK_NOSE_PENDING = () => !!NOSE_JOB;
 // WS-260b: ...and the write-back a layout asked for and has not made yet (commitLater's 120 ms, a release's commitSoon)
 window.TANK_COMMIT_PENDING = () => !!(laterT || soonT || soonI);
-const noseSliced = () => !window.TANK_AUTO_SYNC && typeof navigator !== 'undefined' && !!navigator.userAgent && navigator.userAgent !== 'node';
+// FLY-TANK: how the shapings ran on this page - at once (in the layout) or sliced, and the last sliced one's frames (GATE FLYTANK)
+const NOSE_STAT = window.TANK_NOSE_STAT = { sync: 0, sliced: 0, syncNow: 0, frames: null, ms: null };
+// FLY-TANK (a): UNDER A LOADING SCREEN THAT NOTHING CAN TOUCH, THE SHAPING RUNS TO THE END AT ONCE. The slicing is for the
+// interactive garage (a frozen phone garage); the page's own `window.TANK_SYNC_NOW()` says when nothing is interactive (app.js:
+// the field page, PHONE_FLY, while its loading screen is up). Sliced there, the tank was neither drawn nor written for the many
+// frames the shaping took on a slow machine, and the field page's snapshot - taken meanwhile - flew the whole flight without the
+// tank's meshes (the HP, 23 Dec: edVessel_0_* and edFuel_0 absent from the capture). `window.TANK_AUTO_SLICED`: a rig's knob, the
+// slicing forced where the user agent is 'node' (GATE FLYTANK's pages), never set by the game.
+const noseSyncNow = () => { try { return typeof window.TANK_SYNC_NOW === 'function' && !!window.TANK_SYNC_NOW(); } catch (e) { return false; } };
+const noseSliced = () => !window.TANK_AUTO_SYNC && !noseSyncNow() &&
+  (!!window.TANK_AUTO_SLICED || (typeof navigator !== 'undefined' && !!navigator.userAgent && navigator.userAgent !== 'node'));
 const noseSchedule = fn => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16));
 function noseAuto(ctx, inv, bay, v, zFw, cache) {
   const g = noseAutoGen(ctx, inv, bay, v, zFw, cache);
   let r = g.next();
   if (r.done) return r.value;                               // cached, or nothing to shape
-  if (!noseSliced()) { while (!r.done) r = g.next(); return r.value; }
+  if (!noseSliced()) {
+    while (!r.done) r = g.next();
+    NOSE_STAT.sync++; if (noseSyncNow()) NOSE_STAT.syncNow++;
+    if (NOSE_JOB && NOSE_JOB.key === NOSE_KEY_LAST) NOSE_JOB = null;   // (FLY-TANK: a sliced job for this same shape is answered now)
+    return r.value;
+  }
   const key = NOSE_KEY_LAST;
   if (NOSE_JOB && NOSE_JOB.key === key) return { pending: true };   // (already on its way: this start is dropped)
   const job = NOSE_JOB = { key, g, r, t0: msNow() };
+  NOSE_STAT.sliced++;
   const tick = () => {
     if (NOSE_JOB !== job) return;                            // a newer body's shaping took over
     const t0 = msNow();
     let st = job.r;
-    try { while (!st.done && msNow() - t0 < 4) st = job.g.next(); }
+    // (a rig's TANK_AUTO_SLICED = n > 1: n pieces a frame, whatever the clock - GATE FLYTANK's pages; the game: 4 ms a frame)
+    const lim = +window.TANK_AUTO_SLICED > 1 ? +window.TANK_AUTO_SLICED : 0;
+    job.frames = (job.frames || 0) + 1;
+    try { let n = 0; while (!st.done && (lim ? n++ < lim : msNow() - t0 < 4)) st = job.g.next(); }
     catch (e) { NOSE_JOB = null; console.error('energy: the nose shaping', e); return; }   // (a throw must not leave this job holding its key: every later start would read pending)
     job.r = st;
     if (!st.done) { noseSchedule(tick); return; }
     NOSE_JOB = null;
     LAST.noseMs = msNow() - job.t0;
+    NOSE_STAT.frames = job.frames; NOSE_STAT.ms = LAST.noseMs;
     try { relayout(); } catch (e) { console.error('energy: the nose shaping', e); }
   };
   noseSchedule(tick);
@@ -3879,7 +3899,7 @@ function balanceCompute(job, core) {
   let cx = 0, cy = 0, mm = 0;
   for (const n of def.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; }
   return { kind: 'balance', cgX: sh.cgX, npX: sh.npX, staticMargin: sh.staticMargin,
-           cBar: sh.cBar, xLEmac: sh.xLEmac, mass: sh.mass, gearX, ms: Date.now() - t0,
+           cBar: sh.cBar, xLEmac: sh.xLEmac, mass: sh.mass, empty: sh.empty, gearX, ms: Date.now() - t0,
            cgMX: mm > 0 ? cx / mm : null, cgMY: mm > 0 ? cy / mm : null };
 }
 // ONE JOB IN FLIGHT (2026-09-11): a job is ~1 s in the worker and boot
@@ -3887,9 +3907,33 @@ function balanceCompute(job, core) {
 // stale answers behind the one that mattered. A request while one is out
 // only marks `balPending`; the answer's arrival posts the newest spec.
 let balSeq = 0, balSeen = 0, balErr = null, balBusy = false, balPending = false, LAST_BAL = null;
-function balanceApply(r) {
+// WS-552 (REDS, GATE JOINPARITY's twin floatplane): THE HANDSHAKE ACTS ON AN ANSWER ABOUT THE AEROPLANE AS IT STANDS.
+// One job in flight means a commit while it is out only marks `balPending` - balSeq does not move, so the answer still
+// in flight passed `r.seq === balSeq` and the float layer was rebuilt on the CG of a spec the page had already left (the
+// boot's aeroplane, or the load's first round). The station the loop then settled on depended on which answer won the
+// race: inside the 2 cm deadband the step can sit 7 cm apart (the floats are 15 % of the mass), so the same build stood
+// its floats at 1.219 or 1.292 m - node (tools/_load_build.js 3c) is deterministic and said 1.219. A floatplane's job now
+// keeps the bytes of the spec it was posted with (`balKey`); an answer about other bytes is stale: it publishes no CG
+// and builds nothing, and the newest spec is posted (the pending job). The posts and listeners still read every answer,
+// as before. Other aeroplanes never read the CG, and pay nothing (no key)
+let balKey = null, balDue = false;   // balDue: a CG rebuild is scheduled and has not run (CAGE_ENERGY.balanceQuiet)
+const balFloats = () => { const UI = window.CAGE_UI, P = UI && UI.P; return !!(P && +P.gearFloats > 0); };
+const balStale = () => {
+  if (!balFloats()) return false;
+  try { return balKey == null || JSON.stringify(window.GARAGE_SPEC.get()) !== balKey; } catch (e) { return true; }
+};
+function balanceApply(r, stale) {
   if (!r || r.gearX == null) return;
   LAST_BAL = r;
+  if (stale) {
+    balPending = true;     // (balanceDone posts the spec as it now stands)
+    for (const fn of (window.BALANCE_LISTENERS || [])) { try { fn(r); } catch (e) {} }
+    return;
+  }
+  // ENGUNITS E3: the header's weights follow every edit (app.js writes them as the flown aeroplane is built, so an engine added left
+  // them standing at the old ones until the next load)
+  for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
+    if (t && r.mass >= 5 && r.empty > 0) { const n = t.replace(/^[\d.]+ k?g all-up/, r.mass.toFixed(0) + ' kg all-up').replace(/[\d.]+ kg empty/, r.empty.toFixed(0) + ' kg empty'); if (n !== t) el.textContent = n; } }
   // G396: THE CG HANDSHAKE, LIVE. Publish the model-frame CG for the float
   // layer; when the floats are on and the CG has moved more than 2 cm from
   // what the step was placed off, build once more — the step follows the
@@ -3909,10 +3953,11 @@ function balanceApply(r) {
     // rebuild for the CG then, G3700 - _cage_float.js CAGE_FLOAT_HELD)
     const held = typeof window.CAGE_FLOAT_HELD === 'function' && window.CAGE_FLOAT_HELD();
     if (moved && !held && P && +P.gearFloats > 0 && typeof UI.build === 'function') {
-      clearTimeout(balanceApply._t);
+      clearTimeout(balanceApply._t); balDue = true;
       // PHONE-EDIT-PERF: never under a held slider (the drag's own release follows), and as a release's build (buildCg)
       const go = () => {
         if (typeof UI.dragging === 'function' && UI.dragging()) { balanceApply._t = setTimeout(go, 250); return; }
+        balDue = false;
         try { UI.buildWhy = 'cg'; (UI.buildCg || UI.build)(); } catch (e) {}
       };
       balanceApply._t = setTimeout(go, 60);
@@ -3933,6 +3978,13 @@ function balanceApply(r) {
 let balOutKey = null;
 const BAL_STAT = { posted: 0, deduped: 0 };
 function balanceSpecKey(s) { try { return JSON.stringify(s); } catch (e) { return null; } }
+// the worker's balance answer (a door of its own for GATE JOINPARITY's timing rows: CAGE_ENERGY.balanceAnswer)
+function balanceAnswer(r) {
+  balSeen++;
+  if (r.error) { balErr = r.error; console.warn('balance job: the worker could not compute —', r.error); }
+  else if (r.seq === balSeq) balanceApply(r, balStale());
+  balanceDone();
+}
 function balanceDone() {
   balBusy = false;
   const answered = balOutKey; balOutKey = null;
@@ -3948,6 +4000,7 @@ function balanceRequest() {
   if (!inGame() || !window.GARAGE_SPEC || !window.GARAGE_SPEC.get) return;
   if (balBusy) { balPending = true; return; }
   const job = { kind: 'balance', spec: window.GARAGE_SPEC.get(), seq: ++balSeq };
+  balKey = balFloats() ? JSON.stringify(job.spec) : null;   // (WS-552: the bytes this answer will be about)
   const w = readoutWorker();
   if (w) { try { balBusy = true; balOutKey = balanceSpecKey(job.spec); BAL_STAT.posted++; w.postMessage(job); return; } catch (e) { balBusy = false; balOutKey = null; } }
   if (typeof buildGen !== 'function' || typeof genShakedown !== 'function') return;
@@ -3991,13 +4044,7 @@ function readoutWorker() {
     const w = new Worker(url, { name: 'garage / readouts / energy and balance' });
     w.onmessage = e => {
       const r = e.data;
-      if (r && r.kind === 'balance') {
-        balSeen++;
-        if (r.error) { balErr = r.error; console.warn('balance job: the worker could not compute —', r.error); }
-        else if (r.seq === balSeq) balanceApply(r);
-        balanceDone();
-        return;
-      }
+      if (r && r.kind === 'balance') { balanceAnswer(r); return; }
       if (!r || r.seq !== readSeq) return;        // an older aeroplane's answer
       if (r.error) {
         console.warn('energy readouts: the worker could not compute, reading on the page instead —', r.error);
@@ -4387,6 +4434,9 @@ function renderPanel() {
       // sensible size for the new kind rather than carrying a number across
       for (const vs of EN.vessels) if (!isWater(vs)) vs.capacity = EN.kind === 'battery' ? 8 : 45;
       renderPanel(); relayout(); commit();
+      // WS-494: the cockpit follows the kind - the crew draws a fuel selector only on a fuel build (it reads the spec the
+      // commit just wrote), so the cage builds once more: a pack's cockpit loses the valve, a tank's gets it back
+      try { if (window.CAGE_UI && window.CAGE_UI.build) window.CAGE_UI.build(); } catch (e) {}
     });
   const meds = EN.kind === 'battery'
     ? Object.keys(C.CELLS || {}).map(k => [k, (C.CELLS[k].name || k)])
@@ -4806,9 +4856,17 @@ window.CAGE_ENERGY = {
   chart: () => LAST_CHART, view: VIEW,
   // the slim balance job's state, for the probe page and the gates
   balance: () => ({ last: LAST_BAL, seq: balSeq, seen: balSeen, err: balErr, hooked: commitHooked,
-                    worker: !!readWorker, workerDead: readWorkerDead, busy: balBusy, pending: balPending,
+                    worker: !!readWorker, workerDead: readWorkerDead, busy: balBusy, pending: balPending, due: balDue,
                     posted: BAL_STAT.posted, deduped: BAL_STAT.deduped }),
+  // WS-552: THE CG HANDSHAKE IS QUIET - no job out, none pending, no CG rebuild scheduled. A capture of the page's spec
+  // (tools/join_parity_page.js) waits for it: a floatplane's step stands on the load's first CG until the answer and its
+  // rebuild land, and on a slow page those come after the spec has sat still for the capture's 4 s
+  balanceQuiet: () => !balBusy && !balPending && !balDue,
   balanceRequest,
+  // WS-552, GATE JOINPARITY's worker-timing rows (node has no Worker): the job's own computation, the answer's door, and
+  // a stand-in worker (any object with postMessage; null puts the page's own fallback back)
+  balanceCompute, balanceAnswer,
+  balanceWorker: w => { readWorker = w || null; readWorkerDead = !w; balBusy = false; balPending = false; balDue = false; balOutKey = null; },
   // the part tree's two doors: the column asks for the panel, a viewport
   // click asks for one vessel of the list
   panel: panelElement,

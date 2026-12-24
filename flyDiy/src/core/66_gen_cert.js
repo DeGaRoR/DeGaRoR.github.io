@@ -313,11 +313,13 @@ function genCertBack(S, f) {
 // toward their rigid fit (linear: they barely turn) and the regularisation; to a micrometre or 40 rounds
 // (bench-one-1: `cap` - optional, Float64Array(nb * 2): each member's tension and compression caps, the force it carries
 //  at most (perfectly plastic past it; its tangent the geometric part alone). Without it, every bit as before)
-function genCertForces(sysOf, F, cap) {
+function genCertForces(sysOf, F, cap, u0) {
   const S = sysOf(null); if (!S) return null;
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
   const u = new Float64Array(n * 3), x = new Float64Array(n * 3), r = new Float64Array(N);
   const out = new Float64Array(B.length), E = new Float64Array(B.length * 4);
+  // (WS-505: u0, a converged answer of a nearby load - the bench's capped continuation walks the load up from it)
+  if (u0) u.set(u0);
   const resid = () => {
     for (let i = 0; i < n * 3; i++) x[i] = P[i] + u[i];
     r.fill(0);
@@ -403,12 +405,12 @@ function genCertForces(sysOf, F, cap) {
     // a step capped at 2 cm a node (the frame's own deflections are centimetres; a larger step is the slack modes'
     // linear guess, never the answer)
     let ym = 0; for (let i = 0; i < N; i++) if (Math.abs(y[i]) > ym) ym = Math.abs(y[i]);
-    if (it > 0 && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
+    if ((it > 0 || u0) && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
     du = 0;
     for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = y[dof[i]]; u[i] += d; if (Math.abs(d) > du) du = Math.abs(d); }
   }
   resid();
-  out.U = i => u[i]; out.iters = it; out.conv = du;
+  out.U = i => u[i]; out.u = u; out.iters = it; out.conv = du;
   return out;
 }
 
@@ -622,34 +624,92 @@ function genLoadStatic(def, cfg) {
         if (oU[bi] > cap[bi * 2] || -oU[bi] > cap[bi * 2 + 1]) any = true;
       });
       let first = null;
+      // WS-505 (22 Dec, the Baron again: past the false tear, "the wing gives way by 3.3 g" - exactly where its first member
+      // reaches its cap, while the rig to destruction, on the certificate's lower limits, yields at 3.30 g and holds 5.96 g):
+      // THE CAPPED ANSWER BY CONTINUATION. A capped solve started from nothing at a load past the first cap does not converge
+      // (the plastic tangent, members chattering at their caps) and its unconverged state was read for a collapse. The load
+      // is walked up instead, each increment warm-started from the last converged answer (the capped member law is a force
+      // of the stretch alone, so any converged answer below is a fair start), the increment grown while the frame is
+      // elastic and kept small once a member sits at its cap (below), halved when one does not
+      // converge; a COLLAPSE is the load no increment down to 0.02 g reaches - no equilibrium (the old rule's "tip past the
+      // bench's cap" read an unconverged state; a converged one is an answer). The converged answers are kept: each load
+      // case starts from the nearest one below it (an elastic answer inside every cap among them)
+      const path = [];
+      const cappedAt = nz => {
+        let st = null;
+        for (const q of path) if (q.g <= nz + 1e-9 && (!st || q.g > st.g)) st = q;
+        if (st && Math.abs(st.g - nz) < 1e-9) return { out: st.out };
+        // (the step: doubled, up to 1 g, while the frame is elastic - no member at its cap: there the answer at a load does not
+        //  depend on the path; at most 0.1 g once a member sits at its cap - there it does: the capped members' FORCES are
+        //  set, but their stretches, which the travel test reads, follow the path; the small steps follow the bags as they go
+        //  on, as the rig does (an adaptive step that grew past the caps tore the Baron at 5.6 g where the 0.1 g walk held it,
+        //  W10 deform-benchtime-baron); halved where an increment does not converge)
+        const nCap = o => { let c = 0; for (let bi = 0; bi < nb; bi++) if (o[bi] >= cap[bi * 2] || -o[bi] >= cap[bi * 2 + 1]) c++; return c; };
+        let g = st ? st.g : 0, u = st ? st.out.u : null, out = st ? st.out : null, h = out && nCap(out) ? 0.1 : 0.5;
+        while (g < nz - 1e-9) {
+          const gn = Math.min(nz, g + h), o = genCertForces(sys, genCertBench(def, gn).F, cap, u);
+          if (o && o.conv < 1e-3) {
+            g = gn; out = o; u = o.u.slice(); path.push({ g, out: Object.assign(o, { u }) });
+            h = nCap(o) ? Math.min(0.1, h * 2) : Math.min(1, h * 2);
+          } else { h *= 0.5; if (h < 0.02) return { collapse: true, at: gn }; }
+        }
+        return out ? { out } : { collapse: true, at: nz };
+      };
+      // WING-WORDS: one load case, capped - null if every member holds, else the first that goes (or the wing's collapse).
+      // On WS-505: the elastic answer first, then the capped answer by continuation (cappedAt), then the member test; the
+      // step loop and the halving between the last load held and the step it broke at both read it
+      const brokenAt = nz => {
+        const bc = genCertBench(def, nz);
+        const el = genCertForces(sys, bc.F);
+        if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) { path.push({ g: nz, out: Object.assign(el, { u: el.u.slice() }) }); return null; }
+        const ca = cappedAt(nz);
+        if (ca.collapse) return { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null };
+        const out = ca.out, x = i => b0.pos[i] + out.U(i);
+        let f = null;
+        DS.beams.forEach((b, bi) => {
+          if (f) return;
+          const k = kT(def.beams[bi]); if (!(k > 0)) return;
+          const L0 = S.Lb[bi] * (1 - (def.beams[bi].pre || 0));
+          const L = Math.hypot(x(b.b * 3) - x(b.a * 3), x(b.b * 3 + 1) - x(b.a * 3 + 1), x(b.b * 3 + 2) - x(b.a * 3 + 2));
+          const e = (L - L0) / L0, Fq = out[bi];
+          if (Fq >= cap[bi * 2] && e > 0) {
+            const ep = e - cap[bi * 2] / (k * L0), travel = (b.etu > 0 && b.fu > b.fy0) ? b.etu : 0;
+            if (ep > travel) f = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'tension', seam: b.seam || null };
+          } else if (-Fq >= cap[bi * 2 + 1] && e < 0) {
+            const ep = -e - cap[bi * 2 + 1] / (k * L0), travel = b.ecu > 0 ? b.ecu : 0;
+            if (ep > travel) f = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'compression', seam: b.seam || null };
+          }
+        });
+        return f;
+      };
       if (any) {
         // the ramp in steps (the plastic path depends on the order members reach their caps): the bags from the limit up
         const steps = [LIM, (LIM + ULT) / 2, ULT];
+        let held = 1;
         for (const nz of steps) {
-          const bc = genCertBench(def, nz), out = genCertForces(sys, bc.F, cap);
-          // (a plastic solve that stops short of its micrometre - members chattering at their caps - is a collapse only when the
-          //  wing has really run away: its tip past the bench's cap of the semispan; otherwise it is yielding and held, as the rig)
-          if (!out) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; }
-          if (!(out.conv < 1e-3)) { const rN = riseOf(out), tipN = 100 * (rN[rN.length - 1] - r0[r0.length - 1]) / res.semi;
-            if (!isFinite(tipN) || tipN > (cfg.tipCap || 15)) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; } }
-          const x = i => b0.pos[i] + out.U(i);
-          DS.beams.forEach((b, bi) => {
-            if (first && first.at <= nz) return;
-            const k = kT(def.beams[bi]); if (!(k > 0)) return;
-            const L0 = S.Lb[bi] * (1 - (def.beams[bi].pre || 0));
-            const L = Math.hypot(x(b.b * 3) - x(b.a * 3), x(b.b * 3 + 1) - x(b.a * 3 + 1), x(b.b * 3 + 2) - x(b.a * 3 + 2));
-            const e = (L - L0) / L0, Fq = out[bi];
-            if (Fq >= cap[bi * 2] && e > 0) {
-              const ep = e - cap[bi * 2] / (k * L0), travel = (b.etu > 0 && b.fu > b.fy0) ? b.etu : 0;
-              if (ep > travel) first = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'tension', seam: b.seam || null };
-            } else if (-Fq >= cap[bi * 2 + 1] && e < 0) {
-              const ep = -e - cap[bi * 2 + 1] / (k * L0), travel = b.ecu > 0 ? b.ecu : 0;
-              if (ep > travel) first = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'compression', seam: b.seam || null };
-            }
-          });
+          first = brokenAt(nz);
           if (first) break;
+          held = nz;
+        }
+        // WING-WORDS (the user, 21 Dec: "it needs to be 1.59 times stronger"): WHERE between the last load it held and the
+        // step it broke at, to 0.1 g - each mid-load walks up from the nearest converged answer below it (WS-505), so the halving changes no verdict;
+        // it only says the g, and the part that went first there (the bench's "broke at 4.2 g, 74 % of the 5.7 g")
+        if (first) {
+          // BENCHTORN (24 Dec): the g said is a load it was SEEN to break at, on the 0.1 g grid. Rounding the halving's hi to
+          // the nearest 0.1 could name a load below the break, where every member holds (the Super Petrel V4_1 "5.4 g" with
+          // #280 at 42.6 of its 42.8 kN there, the Stearman "4 g" with #477 at 21.9 of 22.0) - GATE BENCHTORN's TORN row.
+          // So: the grid's first step at or above the break that breaks, found by halving the 0.1 g steps above the last
+          // load held (each mid-load still walks up from the nearest converged answer below it, WS-505)
+          let kLo = Math.floor(held * 10 + 1e-6), kHi = Math.ceil(first.at * 10 - 1e-6);
+          if (kHi / 10 > first.at + 1e-9) { const f = brokenAt(kHi / 10); if (f) first = f; else kHi = -1; }
+          if (kHi > 0) {
+            while (kHi - kLo > 1) { const km = (kLo + kHi) >> 1, f = brokenAt(km / 10); if (f) { first = f; kHi = km; } else kLo = km; }
+            first.at = kHi / 10;
+          }
+          first.part = genLoadPartName(def, first);
         }
       }
+      res.ult = ULT; res.tipCap = cfg.tipCap || 15;
       if (first) {
         res.verdict = 'BROKE UP'; res.breakAt = first.at; res.breakFirst = first;
         res.why = first.how === 'collapse' ? 'the wing gives way (no equilibrium) by ' + first.at.toFixed(1) + ' g'
@@ -659,6 +719,28 @@ function genLoadStatic(def, cfg) {
   }
   res.ms = now() - t0;
   return res;
+}
+// WING-WORDS (the user, 21 Dec): the part that let go first, in the garage's words - its side and what it is, read off the
+// member's class and its two nodes' tags (an engine's nodes ENG*, CGE, MNT*: its mount; the wing's root box WB inside the
+// cabin's width: the carry-through beam). Null for the wing's collapse (no one member) or a member the rig did not name
+function genLoadPartName(def, first) {
+  if (!first || !(first.bi >= 0) || !def || !def.beams || !def.beams[first.bi]) return null;
+  const b = def.beams[first.bi], A = def.nodes[b.a], B = def.nodes[b.b];
+  if (!A || !B) return null;
+  const zm = 0.5 * (A.p[2] + B.p[2]), side = zm < -0.05 ? 'left ' : zm > 0.05 ? 'right ' : '';
+  const tg = [String(A.tag || ''), String(B.tag || '')], has = re => tg.some(t => re.test(t));
+  const out = Math.abs(zm);
+  if (has(/^(ENG|CGE|MNT)/)) return 'the ' + side + 'engine mount';
+  const cls = first.cls || b.cls || 'chassis';
+  if (cls === 'wing') {
+    if (tg.every(t => t === 'WB') && Math.max(Math.abs(A.p[2]), Math.abs(B.p[2])) < 1.2) return 'the wing\'s carry-through beam';
+    return 'a ' + side + 'wing member ' + out.toFixed(1) + ' m out';
+  }
+  if (cls === 'strut') return 'the ' + side + 'lift strut';
+  if (cls === 'tail') return 'a tail member';
+  if (cls === 'gear') return 'a ' + side + 'landing gear member';
+  if (cls === 'fus') return 'a fuselage tube';
+  return 'a ' + cls + ' member';
 }
 function genCertBench(def, nz) {
   const n = def.nodes.length, wingTag = {};

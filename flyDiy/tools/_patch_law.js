@@ -40,7 +40,9 @@ module.exports = function patchLaw(O, PG, heightAt) {
   // ...under the pavements that refine their rows (render_premises refinedPave, lifted with nearRunway): the town's keep the sink from the line
   const ir = RP.indexOf('  const REFINE_NEAR = '), jr = RP.indexOf('  const pavSeed = ', ir);
   const refinedPave = ir > 0 && jr > ir ? new Function('O', 'PG', RP.slice(ir, jr) + 'return refinedPave;')(O, PG) : () => true;
-  const sink0Of = (x, z) => { const q = O.pavedAt(x, z); return q ? PAV.sinkAt(q.d - (refinedPave(q.id) ? SINK0_IN : 0), PAV.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre, tlOf(q)) : 0; };
+  // (POTHOLE-GROUND) ...and lower under a bumpy strip: the source's own line, over this core's STRIP_MICRO (a source without it: none)
+  const mb = /const bumpySink = (\(q, pavR\) => .+?);\n/.exec(RP), bumpySink = mb ? new Function('PAVEMENT', 'STRIP_MICRO', 'return ' + mb[1])(PAV, require('./flight_core.js').STRIP_MICRO) : () => 0;
+  const sink0Of = (x, z) => { const q = O.pavedAt(x, z); return q ? Math.max(bumpySink(q, pavR), PAV.sinkAt(q.d - (refinedPave(q.id) ? SINK0_IN : 0), PAV.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre, tlOf(q))) : 0; };
   const covers = (x, z) => S.act.act.has(S.act.key(Math.floor(x / 64), Math.floor(z / 64)));
   const vertex = (x, z) => { const r = Math.min(1, S.patchDepth(x, z) / S.PATCH_TUCK.tuckW);
     return heightAt(x, z) - S.dropAt(x, z) * r - S.PATCH_TUCK.tuck * (1 - r) * (1 - r) - sink0Of(x, z); };

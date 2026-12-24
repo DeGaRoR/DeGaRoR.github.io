@@ -130,6 +130,9 @@ const GATES = [
   // WEATHER-SEASON (2026-11-03): the career's weather plan - the pack, the blocks, the 42 days' rules, one source, the
   // season walked, the world's air and wind under it, the forecast, the winter layup (a small gate: ~12 s)
   { id: 'WEATHERPLAN', file: '_weatherplan_check.js', tier: 'core', wall: 15 },
+  // WX-MENU (23 Dec): the weather menu - presets round-trip through the sliders, a slider moves only its own fields and reads
+  // custom, a preset gives its day and hour, a reload gives the same day, export -> import round-trips, a story day taken over
+  { id: 'WXMENU', file: '_wxmenu_check.js', tier: 'core', wall: 120 },
   // DIRT-DUST (2026-11-09): the soil's wetness off the plan's last 96 h (07e_soil_wet.js) - the dust and the strip's puddles read it
   { id: 'SOILWET', file: '_soilwet_check.js', tier: 'core' },
   // SKY S3: the atmosphere's model against its numpy mirror, the calibration, the schedule
@@ -292,6 +295,10 @@ const GATES = [
   // driver's (drawn crossings joined vehicle-side, no scenery edited), facing away at the start, two re-routes behind,
   // three U-turns at a road's end and at junctions (no drawn apron on Jolene), the body on the road; ~20 s
   { id: 'DRIVE-TRIP', file: '_drive_trip_check.js', tier: 'core', wall: 25 },
+  // WS-533 (the user 22 Dec: "there is no awareness of other AI traffic"): the van follows a car ahead (2 s + 6 m), stops for
+  // one standing, ignores the other lane, yields at a junction, squeezes past on a single-track road; the AI traffic follows
+  // and stops for the van (render_premises.js's guest); ~5 s
+  { id: 'DRIVETRAFFIC', file: '_drive_traffic_check.js', tier: 'core', wall: 30 },
   // TOW-LAUNCH phase 3: THE GLIDER AUTO-TOW - the motorglider (engine off) on 400 m of line behind the Conquer down Jolene
   // AFB's 13/31 (src/vehicle/tow.js: the line through sim.onSubstep + sim.impulse, no solver change): lift-off, the climb,
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
@@ -373,11 +380,17 @@ const GATES = [
   // floating cards in portrait and landscape: the bench's in the sheet, the music line and the update pill in the view,
   // none over the tab bar. GARAGETAPS (* Garage) is the other half: every kind of control acts, phone and desktop
   { id: 'PHONETAP', file: '_phonetap_check.js', tier: 'core', wall: 600 },
+  // HANDBOOK-7 (23 Dec): the real phone garage never stays on the loading screen - the handbook's file on time, missing, held
+  // past the loading, throwing, and the lessons hidden; each: the screen lifts, nothing of it over the garage, a real touch reaches it
+  { id: 'HBPHONE', file: '_hbphone_check.js', tier: 'core', wall: 900 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
   // same circuit). Four flights in their own processes
   { id: 'TESTFIELD', file: '_testfield_check.js', tier: 'core', wall: 180 },
+  // LAB-NEAREST-END (A0 22 Dec): on the test field, from the stand, a wind under 1.5 m/s leaves the take-off to the way out -
+  // from the end beside the parking, no backtrack of the 2325 m strip; from 1.5 m/s up into the wind as before. Six rows
+  { id: 'LABEND', file: '_labend_check.js', tier: 'core', wall: 420 },
   // the loading screen's brain alone (LOADING S1): the step chain, the
   // readiness aggregator, the watchdogs, in the harness's synchronous shape
   { id: 'BOOT', file: 'test_boot.js', tier: 'core' },
@@ -685,6 +698,7 @@ const GATES = [
   // build, the end state one refined mesh a strip, unmerged. Two page processes one after the other
   { id: 'STRIPWORKER', file: '_stripworker_check.js', tier: 'core', wall: 480 },
   { id: 'ROADLOD', file: '_roadlod_check.js', tier: 'core' },   // ROAD-FAR-LOD (13 Dec): the merged road's index composed far/near under the far-strip law's three steps (full / coarse 450 m / auto 450 m x the view's factor); node only
+  { id: 'MATONCE', file: '_matonce_check.js', tier: 'core' },   // MATONCE (23 Dec): the world's matrices walked once a frame (the mirror + the main pass; the shed's room after SHED_SHADOW.pre); node only
   { id: 'SMALLFAR', file: '_smallfar_check.js', tier: 'core' },   // SMALL-FAR (20 Dec): a guard rail, a house's trim, a yard's prop too small to be seen is not drawn (its layer, never visible); node only
   { id: 'STRIPINC', file: '_stripinc_check.js', tier: 'core', wall: 300 },   // WS-132: after a scenery edit, the strips stood again one by one = a full repaint, strip by strip; unmerged at load
   // PERF-WORLDBUILD (22 Nov 2026): the premises' patch sampled from the house worker's answers (?patchw=1) is the page's own,
@@ -696,6 +710,12 @@ const GATES = [
   { id: 'COMPSTEPS', file: '_compsteps_check.js', tier: 'core', wall: 300 },
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
+  { id: 'FETCHQUIET', file: '_fetchquiet_check.js', tier: 'core', wall: 600 },   // WS-566 (23 Dec): the asset door fails a silent request (15 s, the door quiet too), never a slow one; 3 tries, then the failure; the service worker's answers and the phone garage's pilot
+  // FLY-TANK (PERF-FLYLOAD, 23 Dec): the flown aeroplane carries its nose tank however slow the machine - the field page
+  // shapes it at once under its screen, every snapshot waits for a pending shaping (a stale one is taken again); the
+  // full game too; the tank identical to the unsliced shaping's; the still pair counts where the tank could be seen
+  { id: 'FLYTANK', file: '_flytank_check.js', tier: 'core', wall: 3600 },
+  { id: 'FLYPOSE', file: '_flypose_check.js', tier: 'core', wall: 600 },   // FLY-POSE (23 Dec): the flight's capture takes the crew's dressed pose, never a moment of the idle clip; the live pilot unchanged; the off switch's captures differ (teeth)
   { id: 'STAND', file: '_stand_check.js', tier: 'core' },   // A1-STAND G600-G604: the shed merged, the near registry, the exterior glass, the ring's keys
   // B10 G1035-G1039: the roll-out shot on the real three and every archetype - out past the door, the wheels at
   // distance / radius, no allocation a frame, the skip, the stand's first frame at the cut; ~40 s
@@ -723,7 +743,7 @@ const GATES = [
   { id: 'PLANELISTS', file: '_planelists_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
   // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
   // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
-  { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 60 },
+  { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 300 },   // (A0-BOATHULL B4: a snapshot per card, each in its own process)
   // REALBAND (REAL-FIGURES made perennial, 12 Nov): the live set of tools/real_refs.js PLANES (the planes the REAL-CHECK
   // report stands behind) still flies its quick band - the airframe at MIN / TYP / MTOW, the shape, the empty mass - against
   // tools/realband_baseline.json. A meant move (physics, a refit) is accepted with `node tools/_realband_check.js --write --reason="..."`,
@@ -850,7 +870,7 @@ const GATES = [
   { id: 'RAYINDEX', file: '_rayindex_check.js', tier: 'core' },
   // G1445 (GARAGE-INSTANT): a drag's previews end on the plain build's aeroplane (the page in node, the Cub and the
   // metal Cessna, twelve rows: a kept sheet's layer rows, the cage's deformed rows, the sheet's detail rows)
-  { id: 'INSTANT', file: '_instant_check.js', tier: 'core', wall: 1200 },   // G2228: measured ALONE 13 Oct 1 078 s (the Cub 404 s: boot 89 + 13 rows ~20 s; the metal 674 s: boot 108 + 13 rows ~36 s) - no slow row, the old 480 was stale
+  { id: 'INSTANT', file: '_instant_check.js', tier: 'core', wall: 1400 },   // WS-554 A: + thrX, stickX (two rows, ~2 x 55 s)   // G2228: measured ALONE 13 Oct 1 078 s (the Cub 404 s: boot 89 + 13 rows ~20 s; the metal 674 s: boot 108 + 13 rows ~36 s) - no slow row, the old 480 was stale
   // PERF-SLIDERS (23 Nov): GATE INSTANT's check where the Cub and the metal Cessna cannot see - a twin with its engines and
   // its retracting gear on the wing (the DC-3-alike: its wing span's release left the engines' layer one build behind)
   // a hull with a pylon engine (the Super Petrel) and the Cub; six rows each, the main gear's station along the fuselage
@@ -865,6 +885,10 @@ const GATES = [
   // PERF-SLIDERS: the dash's gear selector placed by the cheap search (_panel_gen.js placeGear: the plate's outline asked
   // once a column) stands where the plain search put it - 2 000 random dashes, the old function kept in the check
   { id: 'PANELGEAR', file: '_panel_gear_check.js', tier: 'core', wall: 120 },
+  // WS-492 (the user 22 Dec: "all inside controls are clickable, appear when their counterpart is selected only"): the
+  // picks (engines 2-4, the blue handle, the hand brake's grip) fire their actions and move the sim; no fuel selector on a
+  // battery build, no parking brake where no wheel brakes; a full plate's gear selector under it (the Risen, the LS4-alike)
+  { id: 'COCKPITCTL', file: '_cockpit_ctl_check.js', tier: 'core', wall: 600 },
   // G2071 (GARAGE-LAPTOP): the shed's shadow cache (shed_shadow.js) draws what the full pass draws - per light, the bake's
   // casters + the live pass's == the full pass's, each once (at rest, a prop moved, a prop hidden, a lamp moved, the key
   // held by the day's step); retro's shed frame under 40 % of the full pass's draws (the page in node, the Jodel)
@@ -923,6 +947,7 @@ const GATES = [
   { id: 'KNIFE', file: '_knife_check.js', tier: 'core' },     // T2.2: the drawn windows — corpus identity, watertight, shapes, rows, refusal, glazing
   { id: 'INTERIORCUT', file: '_interiorcut_check.js', tier: 'core', wall: 30 },   // WS-084/125 (EDITOR-WINS 8, 30 Nov): the cabin's lining meets every drawn window on its true outline (rays through the skin round the panes find the lining behind; list:50, list:61, list:8) and no headliner slab hangs under the glass (~18 s; --selftest)
   { id: 'BUGBATCH', file: '_bugbatch_check.js', tier: 'core', wall: 60 },   // EDITOR-WINS 9 (30 Nov, the user's bug batch): WS-008 the four open-pit cards draw a dash, at the PILOT's pit (the Tiger Moth's rear one); WS-058 a cabin tank saved as a strut pod bills the box it draws and a taller tank draws taller; WS-047 a half-width row reads the whole width (the Mini-Max: 0.52 m, not 35 cm)
+  { id: 'HANDBOOK', file: '_handbook_check.js', tier: 'core', wall: 40 },   // BUILDERS-HANDBOOK-1 (16 Dec): the loading screen's 30 chapters - build list, ids, titles, legends, pictures named <-> present, plane outlines, the boot hooks, the stylesheet's reach; HANDBOOK-5: its own file in a browser - late, missing, offline, hidden = no request (~25 s; --fit: tools/handbook/hb_fit.js, every chapter at 13 screen sizes)
   { id: 'DRAFTING', file: 'drafting/dt_check.js', tier: 'core', wall: 6 },   // FIT-PROCEDURE: the drafting table's own checks and the PC-6 fitted to its reference (4 s)
   { id: 'QSPARITY', file: '_qsparity_check.js', tier: 'core', weight: 3, wall: 40 },   // QUICKSHOT-ONE 15 Nov: the table and quickshot measure the same PC-6 (frame, every key measurement, the score), --sheet writes the projection; the garage's level 2 and the load door's moves said (~15 s, three quickshot children)
   { id: 'QSCUT', file: '_qscut_check.js', tier: 'core', weight: 1, wall: 20 },   // 16 Nov, the user: "cut views with the pilot and the controls shown": quickshot --cut side on the Cub draws the pilot, seats, controls, panel and the sheet's dash whole, the rest clipped with a section line (~13 s, one quickshot child)
@@ -940,6 +965,8 @@ const GATES = [
   // (8 headless processes, its own pool of 4: weight 4)
   { id: 'NACLAG', file: '_naclag_check.js', tier: 'core', weight: 4, wall: 120 },
   { id: 'ENGMESH', file: '_eng_mesh_check.js', tier: 'core' },// the engine's own health + ledger
+  { id: 'ENGHEADS', file: '_engheads_check.js', argv: ['--selftest', '--no-page'], tier: 'full', timeout: 900_000, wall: 120 },   // the user 21 Dec: the flat engines' cylinder plates, sourced, on their axes, editor rows; the heads' finish row (1-7, A, selftest; heads-3: the page's 8 is ENGHEADS-PAGE)
+  { id: 'ENGHEADS-PAGE', file: '_engheads_check.js', argv: ['--page-only'], tier: 'full', timeout: 2400_000, wall: 600 },   // heads-3 (A0 23 Dec): ENGHEADS's 8 alone - the heads' row in the Finish page and the build written back, two page boots in node (cut at 900 s inside ENGHEADS on a 4-core cloud box)
   { id: 'JOIN', file: '_join_check.js', tier: 'core' },       // editor -> spec -> a buildable aeroplane
   // G2640 DESIGN-TRUST: WHAT FLIES IS WHAT IS DRAWN - every flown aero strip (wing, stab, fin) against the drawn sheet
   // cut at its station, through the page's own join headless: the validated five, the user's mosquito repros (a
@@ -989,6 +1016,7 @@ const GATES = [
   // (untouched preset = the certified row; deviated = modified/custom)
   { id: 'ENGINE', file: '_engcustom_check.js', tier: 'core' },
   { id: 'ENGID', file: '_engid_check.js', tier: 'core' },
+  { id: 'GARAGEIDS', file: '_garageids_check.js', argv: ['--selftest'], tier: 'full', shards: 2, timeout: 2_700_000, wall: 1500 },   // ONE ID, ONE NAME (A0 + the user, 21 Dec; WS-417, WS-447): every garage page, piston + electric: no id twice, no shared section name twice, a heading folds its own section, the engine id on the family flown
   // ENGINE-DIALS (9 Nov): every registry engine a point on the custom engine's dials, to the bit; every official
   // propeller on the cowl page's rows; a custom engine inherits nothing from its fallback key
   { id: 'ENGINEDIALS', file: '_enginedials_check.js', tier: 'core', wall: 3 },
@@ -1000,11 +1028,19 @@ const GATES = [
   // 2026-09-03: what you SAVE is what is on the stand. The shelf's spec was
   // a cache of the editor that only a roll-out refreshed.
   { id: 'SAVE', file: '_save_check.js', tier: 'core' },
+  // THE CARD CONTRACT, phase 1 (A0 22 Dec; flydiy-notes/plans/CARD-CONTRACT-2026-12-22.md): a plane file from somebody else -
+  // every file ever written still loads (CARDCORPUS: the frozen set, append only), a newer file or an unknown part is named
+  // and Save asks (CARDFUTURE), a hostile file costs nothing (CARDFUZZ), an import never writes over a plane here (CARDNAME)
+  { id: 'CARDCORPUS', file: '_cardcorpus_check.js', argv: ['--selftest'], tier: 'core', wall: 240 },
+  { id: 'CARDFUTURE', file: '_cardfuture_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
+  { id: 'CARDFUZZ', file: '_cardfuzz_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
+  { id: 'CARDNAME', file: '_cardname_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
   // G208: the test section explains itself (every plaque row has its
   // explanation, the band bar stays on the bar), keeps its word (the
   // fingerprint ignores paint/finish/meta and nothing else) and wears its
   // stickers (one roundel per test, page 6, the seventh decal slot).
   { id: 'BENCH', file: '_bench_check.js', tier: 'core', wall: 90 },
+  { id: 'BENCHTORN', file: '_benchtorn_check.js', argv: ['--selftest'], tier: 'full', wall: 240 },   // WS-505 (A0 22 Dec): the bench check never tears a member below its own limit (the elastic answer first) - on the user's validated set
   // G3780 CERT-RULE (the user 26 Oct: "Everything should be as fast as the bench check and the altitude check"): no
   // watched test left, and the bench check, the density altitude and the computed wing loading each under a ceiling
   { id: 'BENCHTIME', file: '_benchtime_check.js', tier: 'core', wall: 120 },
@@ -1130,6 +1166,11 @@ const GATES = [
   // ENGUNITS E0 (CONFIG-GENERIC-STUDY v3): the engine units are a list (derived, never written in E0) and every official
   // card's spec is byte-identical to master's with E0's three layers at the base (the game's load chain, A/B)
   { id: 'ENGUNITS', file: '_engunits_check.js', tier: 'core', wall: 900 },
+  // ENGUNITS E1m: every leg of an engine mount the garage draws ends on the structure the flown frame hangs that engine on
+  { id: 'MOUNTMATCH', file: '_mountmatch_check.js', tier: 'core', wall: 600 },
+  // ENGUNITS E3: the cockpit's levers and dials, the lever keys and the engine voices for any number of engines; up to four = the
+  // base's to the bit (the tandem's second lever apart)
+  { id: 'ENGN', file: '_engn_check.js', tier: 'core', wall: 900 },
   // THE SHOULDER (G325): the sill trim closed on every configuration
   { id: 'SHOULDER', file: '_shoulder_check.js', tier: 'core' },
   // THE MACRO ROWS (NEW-AIRCRAFT): the birth flow's declaration — every
@@ -1374,7 +1415,8 @@ const GATES = [
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
   { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, shards: 5, wall: 1200 },   // (AFB39: the whole met the 1 800 s limit on a cloud worker; REDS 19 Dec: shard 0 the core, 1 the pages, 2-4 a circuit each - the core and the pages together took 1 775 s)
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
-  { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
+  { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },
+  { id: 'TREEWALK', file: '_treewalk_check.js', tier: 'core', weight: 4, wall: 1200 },   // TREE-WALK: the fill's walk asks a point once - the same trees, number for number   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'ROCKDARK', file: '_rockdark_check.js', tier: 'core' },   // R1 (19 Dec): a far stone's mark and a strip stone's shade, at most 15 % under the ground round them; the shade fits its stone
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over
@@ -1399,6 +1441,7 @@ const GATES = [
   // catalogue fitted and drawn WYSIWYG, the style through the join (core, ~1 min); the DC-3 on EDO 78-28000s and the
   // PA-18 in the classic style stand, float at gross, taxi and lift off (full, ~6 min)
   { id: 'FLOATSCLASSIC', file: '_floatsclassic_check.js', tier: 'core', wall: 60 },
+  { id: 'ANGLEDLEG', file: '_angledleg_check.js', tier: 'core', wall: 240 },   // WS-482 (22 Dec, the user: "the petrel still has the horizontal part of its angle leg not moving with retract ... a new option in the leg types"): the mains' leg 5 - the Petrel's retracts as one assembly, its sections and angle reach the drawing and the physics, old cards keep their leg
   { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 90 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
   // LOOKS-ROUND2 (the user 4 Nov): a float keeps its paint and takes no letters: the table, the shader, the join, the three doors. ~1 s
   { id: 'FLOATLETTERS', file: '_float_letters_check.js', tier: 'core', wall: 2 },
@@ -1649,6 +1692,10 @@ const GATES = [
   // cockpit's switches reaching them, the face's 4 Hz repaint (no readback, no allocation: a --expose-gc child), the
   // unit and the breakers on the validated dashes, the bay's battery at the fit's size; --selftest. ~30 s.
   { id: 'GPSFACE', file: '_gpsface_check.js', tier: 'core', wall: 160 },
+  // WS-553 PANELRULES: the dash's v2 layout rules on six cards (the GPS first, the controls in low groups, the flaps in
+  // the pilot's reach, the flight group before the pilot and the engine before the passenger, the compass off a tier's
+  // list, two clusters on the DC-3's board, deterministic; layoutV only at 2); --selftest. ~1 min.
+  { id: 'PANELRULES', file: '_panelrules_check.js', tier: 'core', wall: 180 },
   // world contract (appended: keeps the battery log prefix diffable)
   { id: 'WORLD', file: 'test_world.js', tier: 'core' },
   { id: 'HYDRO', file: 'test_hydro.js', tier: 'core' },
@@ -1733,7 +1780,8 @@ const GATES = [
   // boot never requests it, ?career=1 / ?map=1 / ?freight=1 fetch and run it before app.js, an offline career boots from
   // the worker's cache (SKIPPED without Playwright); ~2 s static + ~3-6 min of SwiftShader boots. G3070 (ROUTE-LAZY): the
   // drawn route's drawing (route_draw.<h8>.js) the same - not in the page, the door's first demand fetches it, an armed
-  // route's boot runs it before app.js (and offline from the worker's cache)
+  // route's boot runs it before app.js (and offline from the worker's cache). HANDBOOK-5: the handbook's file
+  // (handbook.<h8>.js) - not in the page, the loader's async tag asks for it once, sw.js keeps it
   { id: 'LAZY', file: '_lazy_check.js', tier: 'core', wall: 360 },
 ];
 

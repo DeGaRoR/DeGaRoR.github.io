@@ -657,8 +657,10 @@ function garageInit(api) {
   // is a perfectly good thing to want to load.
   const unwrap = txt => {
     const o = JSON.parse(txt);
+    // CARD CONTRACT (phase 1): the spec's version, else the envelope's (66d_card.js cardSpecOf - a hand-made file that wrote
+    // only the envelope's v was read as current and skipped its migrators)
     if (o && o.spec && typeof o.spec === 'object')
-      return { name: o.name, spec: o.spec, plaque: o.plaque || null,
+      return { name: o.name, spec: (typeof cardSpecOf === 'function' ? cardSpecOf(o) : o.spec), plaque: o.plaque || null,
                log: o.log || newLog(),
                liveries: o.liveries || null, livery: o.livery || null,   // LIVERY-MANAGER
                ref: (o.ref && typeof o.ref === 'object') ? o.ref : null,   // REF-WIZARD: the reference block (a drafting file's too)
@@ -850,6 +852,9 @@ function garageInit(api) {
     if (p.shape) { const why = window.NEW_PLANE && window.NEW_PLANE.openShape ? window.NEW_PLANE.openShape(p.shape) : 'the chooser is not loaded'; if (why) alert(p.name + ': ' + why); return; }
     if (p.stock) { loadStock(p.stock); return; }
     if (p.gen) { waitOn(p.name).go(() => loadSpec(api.defaults(), '')); return; }
+    // WS-498 (22 Dec, the cockpit census: row 52's floats C172 failed to load in the dev's list): a row whose file RIDES
+    // another branch (`rides`, not landed - the dev's only, never a player's) has no file here; say so, fetch nothing
+    if (p.rides) { alert(p.name + ': its file waits on branch ' + p.rides + ' (not landed yet), so there is nothing to load here.'); return; }
     const w = waitOn(p.name);
     return fetch(p.file.split('/').map(encodeURIComponent).join('/'))
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
@@ -868,6 +873,33 @@ function garageInit(api) {
   let livs = null;
   // REF-WIZARD: the build's reference block (ref_block.js), or null - never the previous plane's
   let refB = null;
+  // CARD CONTRACT (phase 1, C5): the import's note - the report of the file just read (66d_card.js cardRead), shown on the
+  // stand until the next load or its x; impAsk: Save asks once first (a newer file, a part shown as another)
+  let impAsk = null, impEl = null;
+  function importNote(rep, asked, nm) {
+    impAsk = rep && typeof cardNeedsAsk === 'function' && cardNeedsAsk(rep) ? rep : null;
+    const L = rep && typeof cardNote === 'function' ? cardNote(rep).slice() : [];
+    if (rep && asked != null && nm != null && String(asked).trim() !== nm)
+      L.push('Imported as \u201c' + nm + '\u201d' + (/ @/.test(String(asked)) ? ' (a career\u2019s airframe name is not taken over by a file).' : ': a plane of that name is already saved here.'));
+    if (!L.length) { if (impEl) impEl.hidden = true; return; }
+    if (typeof document === 'undefined' || !document.createElement || !document.body) return;
+    if (!impEl) {
+      impEl = document.createElement('div'); impEl.id = 'gImpNote'; impEl.setAttribute && impEl.setAttribute('role', 'status');
+      impEl.setAttribute && impEl.setAttribute('style', 'position:fixed;z-index:8990;top:calc(env(safe-area-inset-top,0px) + 56px);left:50%;transform:translateX(-50%);' +
+        'width:min(560px, calc(100vw - 20px));box-sizing:border-box;padding:10px 40px 10px 14px;background:#f3ead6;color:#2a241c;border:1px solid #c9a43a;' +
+        "border-left:4px solid #c9a43a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:13px/1.45 'IBM Plex Sans',system-ui,sans-serif");
+      document.body.appendChild(impEl);
+    }
+    while (impEl.firstChild) impEl.removeChild(impEl.firstChild);
+    if (impEl.children && impEl.children.length) impEl.children.length = 0;
+    for (const t of L) { const p = document.createElement('div'); p.textContent = t; impEl.appendChild(p); }   // (text, never HTML: the file wrote it)
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.title = 'Close';
+    x.setAttribute && x.setAttribute('style', 'position:absolute;top:4px;right:6px;min-width:32px;min-height:32px;background:none;border:0;color:#6b5f4c;font-size:20px;cursor:pointer');
+    x.addEventListener('click', () => { impEl.hidden = true; });
+    impEl.appendChild(x);
+    impEl.hidden = false;
+    impEl.lines = L;   // (the gates read what it says)
+  }
   const lvOf = g => (g && Array.isArray(g.liveries) && g.liveries.length ? { liveries: g.liveries, livery: g.livery || null } : null);
   // RESTORE THE WORKING BUILD. A reload used to be destructive — the spec lived
   // only in this closure and nothing wrote it anywhere — which is exactly how a
@@ -920,6 +952,16 @@ function garageInit(api) {
   // a build actually called `working` had every later unnamed session silently
   // adopt it as its slot.
   let wipRefused = false;
+  // WS-550 (A0, 23 Dec: opening a fiche that loads the plane onto the stand must not lose unsaved work): the build as it
+  // stood after its last load or save - spec, liveries, reference. GARAGE_SPEC.unsaved() is true for a build changed since,
+  // or a slotless one nothing opens again (the WIP keeps it only until another plane is loaded over it)
+  let cleanAt = null;
+  // (reopen: the build came, untouched, from a source that opens it again - a plane-list row, a candidate, a stock design, a
+  // generated row: with no slot it is still no loss. Those loads, and only those, call loadSpec with no name, no plaque and
+  // no log (a slot, a file, GARAGE_SPEC.set - newLog() - and the chooser's births pass one); loadSpec reads it from its own
+  // arguments. A slotless build restored from the autosave (no loadSpec: cleanAt stays null) is the player's work)
+  let reopen = false;
+  const cleanKey = () => { try { return JSON.stringify([spec, livs || null, refB || null]); } catch (e) { return null; } };
   const writeWip = () => {
     const env = envelope(slotName, spec, plaque, log);
     if (env == null) return;                       // G2630: not finite - the last good autosave stands (jsonFinite said why)
@@ -975,6 +1017,44 @@ function garageInit(api) {
   // itself: the spec as MERGED is the one thing worth computing on.
   const onCommitFns = [];
   function onCommit(fn) { if (typeof fn === 'function') onCommitFns.push(fn); }
+  // WS-552 (A0, 23 Dec): A SAVE OR A FLY IN THE HANDSHAKE'S WINDOW TAKES THE SETTLED STATION. A loaded floatplane stands its
+  // step on the load's second-round CG (loadSpec below), and the energy layer's CG handshake moves it once the worker's
+  // answer lands (_cage_energy.js balanceApply, G396: the twin floatplane's step 7 cm forward, x 1.292 -> 1.220, node's
+  // 3c station). A Save or a roll-out before that answer wrote or flew the first station - and a saved station is HELD
+  // on the next load (G3700), so it stayed wrong until an edit. The handshake's loop runs here at
+  // once: the CG of the spec as the join now reads it (buildGen's nodes, mass-weighted - app.js's and node's own sum)
+  // against the CG the step was stood on (CAGE_FLOAT.cgM); moved past the handshake's 2 cm, the editor builds again on
+  // it - the same rule and the same station, without the wait. A floatplane only, never a held station (a load pays
+  // nothing: only the doors that write or measure the station call it). NOT GATED ON THE HANDSHAKE BEING BUSY: the join
+  // commits ~900 ms after a build, so straight after a load no balance job is out yet and the handshake reads quiet
+  // while the step still stands on the first CG (ci-results-floatcg-race-3: a Save at once settled 0 builds, x 1.292 on
+  // the fix as on master). The loop is its own measure - a settled station costs one buildGen and builds nothing.
+  // settleFloatCg.why: the last call's reason (GATE JOINPARITY's early capture records it)
+  function settleFloatCg() {
+    const E = ed(), UI = window.CAGE_UI, P = UI && UI.P, F = window.CAGE_FLOAT;
+    settleFloatCg.why = 'not a floatplane';
+    if (!E || typeof E.build !== 'function' || !P || !(+P.gearFloats > 0)) return 0;
+    if (typeof buildGen !== 'function') { settleFloatCg.why = 'no buildGen'; return 0; }
+    if (typeof window.CAGE_FLOAT_HELD === 'function' && window.CAGE_FLOAT_HELD()) { settleFloatCg.why = 'held (G3700)'; return 0; }
+    let builds = 0;
+    settleFloatCg.why = 'settled';
+    for (let it = 0; it < 8; it++) {
+      const J = join(); if (!J) { settleFloatCg.why = 'no join'; break; }
+      let cx = 0, cy = 0, mm = 0;
+      try { const d = buildGen(JSON.parse(JSON.stringify(merge(spec, J.export()))));   // (a copy: the merge is shallow, buildGen clamps)
+            for (const n of d.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; } } catch (e) { settleFloatCg.why = 'buildGen: ' + e.message; break; }
+      // (the CG the step was stood on, as balanceApply reads it: the float layer's record, else the one published)
+      const was = (F && F.cgM) || window.FLYDIY_CG_MODEL;
+      if (!(mm > 0) || !was) { settleFloatCg.why = 'no CG to compare'; break; }
+      if (!(Math.hypot(was[0] - cx / mm, was[1] - cy / mm) > 0.02)) break;
+      window.FLYDIY_CG_MODEL = [cx / mm, cy / mm];
+      try { UI.buildWhy = 'cg'; E.build(); builds++; } catch (e) { settleFloatCg.why = 'build: ' + e.message; break; }
+      // (a build that did not stand the step on this CG - a deferred float layer - is not looped on)
+      const now = F && F.cgM;
+      if (now && Math.hypot(now[0] - cx / mm, now[1] - cy / mm) > 1e-6) { settleFloatCg.why = 'the build kept its CG'; break; }
+    }
+    return builds;
+  }
   function commit() {
     if (committing) return false;
     const J = join();
@@ -1010,8 +1090,11 @@ function garageInit(api) {
   // still waiting out its 400 ms was lost - the reload came back on the build before the last edit. The page going
   // hidden (visibilitychange) or away (pagehide, the last event a discarded tab gets) commits what is waiting, now.
   function flushTouch() {
-    if (!touchT) return;
-    if (typeof clearTimeout === 'function') clearTimeout(touchT);
+    // (WS-552: ...and a floatplane hidden in its CG handshake's window - the load's autosave holds the first station, and a
+    // discarded tab restores it HELD: settled here, and committed when that moved the step)
+    let settled = 0; try { settled = settleFloatCg(); } catch (e) {}
+    if (!touchT && !settled) return;
+    if (touchT && typeof clearTimeout === 'function') clearTimeout(touchT);
     touchT = null;
     try { commit(); } catch (e) {}
   }
@@ -1115,6 +1198,8 @@ function garageInit(api) {
   // picker; GARAGE_SPEC.set itself stays synchronous)
   if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
   function loadSpec(s, name, pq, lg, im, lv, rf) {
+    importNote(null);                // CARD CONTRACT: a previous import's note goes with its plane
+    const reopenable = !name && pq == null && lg == null;   // (WS-550: a list / candidate / stock / generated open - above)
     spec = whole(s);
     listedRow = null;                // (RETAKE-PICTURE: a new plane on the stand; openListed sets its row after this)
     slotName = name || '';
@@ -1185,6 +1270,7 @@ function garageInit(api) {
     } catch (e) {}
     if (typeof window.BENCH_RESTORE === 'function') window.BENCH_RESTORE(pq || null);
     renderLog();
+    cleanAt = cleanKey(); reopen = reopenable;   // (WS-550: the build as loaded)
   }
   // ---- THE LOGBOOK, READ AT LAST (G130) ---------------------------------
   // `log.tests` and `log.flights` have been written since G65 and displayed
@@ -1413,6 +1499,7 @@ function garageInit(api) {
     // career's own slot (api.slotKey: tagged ' @<career id>'), the plaque keeping the name typed
     const typed = name;
     if (api.slotKey) name = api.slotKey(name);
+    settleFloatCg();                // WS-552: a floatplane saved in the CG handshake's window takes the settled station
     commit();                       // save what is ON THE STAND, not what flew
     if (!log.built) log.built = new Date().toISOString().slice(0, 10);
     // NAMING IT IS NAMING IT (G65). The shelf's name and the aeroplane's own
@@ -1430,11 +1517,18 @@ function garageInit(api) {
     // the page may refuse it - the wallet short of the price - and then nothing is written. Optional (the sandbox's
     // page answers '' always; the gates boot this file with no such door).
     if (api.canSave) { const why = api.canSave(name, !lsGet(SLOT + name)); if (why) return void alert(why); }
+    // CARD CONTRACT (C5): a plane read from a newer file, or with parts this game lacks, is saved as SHOWN - asked once
+    if (impAsk) {
+      const q = (typeof cardNote === 'function' ? cardNote(impAsk) : []).join('\n');
+      if (typeof confirm === 'function' && !confirm(q + '\n\nSave it as shown here?')) return;
+      impAsk = null;
+    }
     const env = envelope(name, spec, plaque, log);
     if (env == null) return void alert('Could not save - the build holds a number that is not finite (the console names it). The saved copy is unchanged.');
     if (!lsSet(SLOT + name, env))
       return void alert('Could not save — browser storage is full or disabled.');
     slotName = name;
+    cleanAt = cleanKey();   // (WS-550: the build as saved)
     slotsChanged({ saved: name, repainted });
     // the working build now belongs to a slot, and has to say so: that
     // association is what makes a reload come back as unsaved changes TO THIS
@@ -1456,6 +1550,7 @@ function garageInit(api) {
   // export is really buried (under load), and it's not real clear what it
   // exports.") It is a ribbon verb now; the popup keeps the NOUNS.
   function exportFile() {
+    settleFloatCg();                // WS-552: an export in the CG handshake's window takes the settled station
     commit();
     stampKind(spec);
     const name = slotName || 'flydiy-build';
@@ -1494,6 +1589,8 @@ function garageInit(api) {
   // when you push on the little disk there, it should say new or new from ref"): the drafting table, its own light page
   // REF-WIZARD 2 (the user 28 Nov: "the new plane from reference is crap. It expects a json starting file"): the guided
   // flow in the garage (ref_wizard.js); the light page stays for sessions and for a plane file (drafting.html)
+  // PARKED (WS-551, the user 23 Dec: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did
+  // not work well"): body.html has no #gNewRef any more, so this never binds; kept for the day the wizard is un-parked
   if ($('gNewRef')) $('gNewRef').addEventListener('click', () => {
     try { if (window.REF_WIZARD) window.REF_WIZARD.open(); else location.href = 'drafting.html'; } catch (e) {} });
   if ($('gLoad')) $('gLoad').addEventListener('click', () => openFleet('mine'));
@@ -1510,13 +1607,20 @@ function garageInit(api) {
     r.onload = () => w.go(() => {
       try {
         // an EXPORT ALL file holds many builds: it is the pool's input (tools/candidates_add.js), not one aeroplane
-        let o = null; try { o = JSON.parse(String(r.result)); } catch (e) {}
-        if (o && o.what === 'flydiy-fleet' && Array.isArray(o.builds))
-          return void alert('That is an "export all" file of ' + o.builds.length + ' aeroplanes - import opens one build (export one from its slot).');
-        const got = unwrap(String(r.result));
-        loadSpec(got.spec, got.name || String(f.name || 'pasted').replace(/\.json$/i, ''),
-                 got.plaque, got.log, got.images, lvOf(got), got.ref);
-        slotsChanged({ imported: got.name || null });
+        // CARD CONTRACT (phase 1, A0 22 Dec; 66d_card.js): a file from somebody else is read at the ONE door - its size,
+        // its depth, the prototype keys dropped, every value usable, the parts this game lacks named, a trial build - and a
+        // file refused there touches nothing (the stand, the slots, the autosave). The plane takes a slot name of its own:
+        // never a career's tag, never a name already saved (" (2)"), so Save cannot write over another plane unasked.
+        const R = (typeof cardRead === 'function') ? cardRead(String(r.result), { source: 'file', build: true }) : null;
+        if (R && !R.ok) return void alert('That file was not opened: ' + R.report.refused + '.');
+        const got = R ? R.card : unwrap(String(r.result));
+        const asked = got.name || String(f.name || 'pasted').replace(/\.json$/i, '');
+        const nm = (typeof cardImportName === 'function')
+          ? cardImportName(asked, n => !!lsGet(SLOT + (api.slotKey ? api.slotKey(n) : n)))
+          : asked;
+        loadSpec(got.spec, nm, got.plaque, got.log, null, lvOf(got), got.ref);
+        importNote(R ? R.report : null, asked, nm);
+        slotsChanged({ imported: nm });
       } catch (e) { alert('That file is not a ' + ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game') + ' build: ' + e.message); }
     });
     r.readAsText(f);
@@ -1541,7 +1645,66 @@ function garageInit(api) {
       () => { b.disabled = false; say('the picture could not be taken', 4000); });
   });
   if ($('gExport')) $('gExport').addEventListener('click', exportFile);
+  // (EXPORT ALL PARKED, WS-551, the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all":
+  // body.html has no #gExportAll any more, so this binds nothing; exportAllFile stays, GARAGE_SPEC.exportAll with it)
   if ($('gExportAll')) $('gExportAll').addEventListener('click', exportAllFile);
+  // THE FICHE (WS-551, the user 23 Dec: "And add fiche at the bottom"): the fiche of the aeroplane on the stand through the
+  // fiche board's one door, FICHE_BOARD.drawOpen(name) (WS-550, * Planes fleet: a stored fiche opens full screen as it is,
+  // never redrawn; with none, a certified plane on the stand is drawn there and shown; a certificate that no longer holds
+  // is said by the board). The plane is already on the stand: no unsaved-work question. Greyed, its reason in the title:
+  // no save yet (a fiche is kept with a saved plane), or no certificate and no stored fiche; until WS-550 lands (master has
+  // only the small FICHE_BOARD.show) it stays greyed with that reason. Read each time the menu opens (menuOpen)
+  // WS-551-2 (A0, 23 Dec: the grey the user already reported - "On the phone, all my fiches are greyed out"): an OFFICIAL
+  // aeroplane opened untouched from the plane list (listedRow, the row the fiche's ctx and RETAKE-PICTURE already use: only
+  // while the plane on the stand is the one opened) has no save, and its menu Fiche said "Save it first" while the Fleet's
+  // tile showed the game's baked fiche (media/fiches/index.json). It now opens that one (FICHE_BOARD.show(key), the same
+  // door as the tile); changed since it was opened, it is the player's build and the rule above holds. A saved plane whose
+  // certificate no longer holds says so in the Fleet's own words, not "no certificate". (A candidate from the pool is not
+  // a list row: it has no listedRow, and stays greyed until saved, as before.)
+  // ficheMenu is pure (GATE PLANEFICHE runs it on its own): door = drawOpen is there; slot = the save's name; passed = the
+  // bench's certificate holds now; stored = a fiche is kept for that save; plaque = the save carries a certificate;
+  // baked = the key of the game's fiche for the list row on the stand, or null
+  const ficheMenu = o => {
+    if (!o.door) return { off: 'The full-screen fiche lands with WS-550' };
+    if (o.slot) {
+      if (o.passed || o.stored) return { open: 'mine', name: o.slot, title: 'The fiche of ' + o.slot };
+      return { off: o.plaque ? 'Changed since its certificate: certify it again and its fiche is drawn' : 'No airworthiness certificate yet' };
+    }
+    if (o.baked) return { open: 'baked', key: o.baked, title: 'The fiche of this aeroplane' };
+    return { off: 'Save it first: a fiche is kept with a saved plane' };
+  };
+  let bakedIdxP = null, ficheAt = null;
+  const bakedIdx = () => bakedIdxP || (bakedIdxP = (typeof fetch === 'function' ? fetch('media/fiches/index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+    .then(j => (j && j.fiches) || {}, () => { bakedIdxP = null; return {}; }));
+  // the baked fiche's key for the list row on the stand: its own key, or a newer bake that names its row (listRow), as the Fleet's bakedOf
+  const bakedKeyOf = (row, B, FB) => {
+    if (!row || !B || !FB || typeof FB.bakedRec !== 'function') return null;
+    if (FB.bakedRec(row, B)) return row;
+    for (const k in B) if (B[k] && B[k].listRow === row && FB.bakedRec(k, B)) return k;
+    return null;
+  };
+  const ficheRefresh = () => {
+    const b = $('gFiche'); if (!b) return;
+    const FB = window.FICHE_BOARD, PF = window.PLANE_FICHE;
+    const name = slotName, row = listedRow && listedRow.spec === spec ? listedRow.row : null;
+    let passed = false;
+    try { const st = typeof window.BENCH_STATE === 'function' ? window.BENCH_STATE() : null; passed = !!(st && st.passed); } catch (e) {}
+    const base = { door: !!(FB && typeof FB.drawOpen === 'function'), slot: name, passed, stored: false, plaque: !!plaque, baked: null };
+    const put = o => { const r = ficheMenu(Object.assign({}, base, o)); ficheAt = r; b.disabled = !r.open; b.title = r.open ? r.title : r.off; };
+    put({});
+    if (!base.door || passed) return;
+    if (name && PF && typeof PF.get === 'function') {
+      Promise.resolve(PF.get(name)).then(rec => { if (name === slotName && rec) put({ stored: true }); }, () => {});
+    } else if (!name && row) {
+      bakedIdx().then(B => { const k = bakedKeyOf(row, B, FB); if (k && !slotName && listedRow && listedRow.spec === spec && listedRow.row === row) put({ baked: k }); }, () => {});
+    }
+  };
+  if ($('gFiche')) $('gFiche').addEventListener('click', () => {
+    try {
+      const FB = window.FICHE_BOARD, at = ficheAt; if (!FB || !at || !at.open) return;
+      if (at.open === 'mine' && at.name === slotName && typeof FB.drawOpen === 'function') FB.drawOpen(slotName);
+      else if (at.open === 'baked' && !slotName && typeof FB.show === 'function') FB.show(at.key);
+    } catch (e) {} });
   // PHONE IMPORT (the user, 11 Nov, three tries: "nothing happens when clicking on import", Chrome on the phone, the
   // picker never opens). On a touch device IMPORT opens a small card at the top edge with the browser's OWN visible
   // file control (no hidden input, no programmatic click, no type filter - Android files a .json under no MIME) and,
@@ -1598,6 +1761,7 @@ function garageInit(api) {
   const menuOpen = on => {
     if (!shelfEl) return;
     shelfEl.hidden = !on;
+    if (on) { try { ficheRefresh(); } catch (e) {} }   // (WS-551: the fiche entry greyed or not, read as the menu opens)
     if (nameEl && nameEl.classList) nameEl.classList.toggle('open', !!on);
     if (nameEl && nameEl.setAttribute)
       nameEl.setAttribute('aria-expanded', on ? 'true' : 'false');
@@ -1697,6 +1861,12 @@ function garageInit(api) {
   try {
     window.GARAGE_SPEC = {
       get: () => JSON.parse(JSON.stringify(spec)),
+      // WS-550: is there work on the stand a load would lose? (changed since its last load / save, or a slotless build that
+      // no list, candidate or stock design opens again)
+      unsaved: () => (cleanAt == null || cleanKey() !== cleanAt) || (!slotName && !reopen),
+      // WS-552: the floats' CG handshake settled at once (the roll-out calls it; Save does): the builds it took
+      settleFloats: () => { try { return settleFloatCg(); } catch (e) { settleFloatCg.why = 'threw: ' + e.message; return 0; } },
+      settleWhy: () => settleFloatCg.why || null,
       // THE DEFAULT AEROPLANE, for whoever compares a build against it (A9:
       // the bench's fingerprint counts only the cage rows a builder moved).
       // The same merge STOCK bakes a page preset over: the template's own
@@ -1741,7 +1911,7 @@ function garageInit(api) {
       ledger: () => (api.ledger ? api.ledger() : null),
       // a PERSIST door like the other two: the fleet rack and the gates read
       // it, and a stale answer here is the same lie in a smaller room
-      json: () => { commit();
+      json: () => { settleFloatCg(); commit();   // (WS-552: the settled float station)
                     return envelope(slotName || 'build', spec, plaque, log, true); },
       list: slotNames,
       // G2316 (GARAGE-RESIDENTS' swap): a saved build onto the stand - the fleet rack's own door (loadSlot)

@@ -69,7 +69,7 @@ const RP = read('render_premises.js'), RW = read('render_world.js'), WA = read('
 
 // ---- 2. the drawn lakes --------------------------------------------------------------------------------------
 {
-  const blkR = lift(RW, '    const lakeR = (() => {', '    let islandTex = null');
+  const blkR = lift(RW, '    const LAKE_DRY = ', '    let lakeRPre = null;') + lift(RW, '    const lakeR = (() => {', '    let islandTex = null');
   const blkS = lift(RW, '        const lakeTexels = L => {', '        let filled = 0;');
   ok(!!blkR && !!blkS, '2 the lake field and the sea rule found in render_world.js (lakeR, lakeTexels .. isSea)');
   ok(RW.includes("uGPackA: { value: pk4(ISLA.ori1, ISLA.canopy, ISLA.coast, lakeR) }"), '2 the ground (and the water, the same texture) read the drawn lakes\' field');

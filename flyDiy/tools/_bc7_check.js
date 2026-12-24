@@ -13,6 +13,9 @@
 //   6 house_tarr.js's worker source, run as the worker runs it: the colours one buffer a mip, the layers in their order; the
 //     normals and roughness raw, untouched
 //   7 the stack packed again with new maps: only the new ones are compressed, and it is byte for byte the stack packed whole
+//   8 the two-minute timer firing while a pack is in the worker (Perf Lead 21 Dec, joinBc7 threw on a soft Chrome): the join takes
+//     the kept layers counted at the pack's start, so the stack is still whole; the old call (the live map, emptied) throws, the
+//     row's control; and the page's packOff makes that snapshot before the worker and joins with it
 //
 //   node tools/_bc7_check.js
 // Verdict contract: one final `GATE BC7: PASS|FAIL`, exit code to match.
@@ -69,7 +72,17 @@ try {
       let done = 0; const pk = I => { done += I.length; return T.packBc7(P, cat(I), Math.max(1, I.length), bc7Chain); }, keep = new Map(), step = A => { const fr = A.filter(x => !keep.has(x)); return T.joinBc7(A, keep, fr, pk(fr)); };
       const A1 = [im[0], im[1]], A2 = [im[0], im[1], im[2], im[3]], A3 = [im[3], im[0], im[2]], same = (a, A) => { const b = T.packBc7(P, cat(A), A.length, bc7Chain); return a.length === b.length && a.every((l, k) => l.width === b[k].width && Buffer.compare(Buffer.from(l.data), Buffer.from(b[k].data)) === 0); };
       const a1 = same(step(A1), A1), a2 = same(step(A2), A2), a3 = same(step(A3), A3);
-      ok(a1 && a2 && a3 && done === 4, '7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, ' + done + ' layers compressed for ' + im.length + ' maps'); }
+      ok(a1 && a2 && a3 && done === 4, '7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, ' + done + ' layers compressed for ' + im.length + ' maps');
+      { const KEEP = new Map(); step(A1); keep.forEach((v, x) => KEEP.set(x, v));   // KEEP after a first pack of im0, im1
+        const A = [im[1], im[2], im[0]], kept = new Map(); A.forEach(x => { const v = KEEP.get(x); if (v) kept.set(x, v); });
+        const fr = A.filter(x => !kept.has(x)), mips = pk(fr); KEEP.clear();   // the timer fires while the pack is in the worker
+        let j = null, err = ''; try { j = T.joinBc7(A, kept, fr, mips); kept.forEach((v, x) => KEEP.set(x, v)); } catch (e) { err = e.message; }
+        const K2 = new Map(); step(A1); keep.forEach((v, x) => K2.set(x, v)); const fr2 = A.filter(x => !K2.has(x)), m2 = pk(fr2); K2.clear();
+        let old = ''; try { T.joinBc7(A, K2, fr2, m2); } catch (e) { old = e.message; }
+        const src8 = src.slice(src.indexOf('function packOff'), src.indexOf('function packOff') + 12000), iS = src8.indexOf('kept.set(x, v)'), iP = src8.indexOf('w.postMessage'), iJ = src8.indexOf('joinBc7(A, kept, freshA');
+        ok(!!j && !err && same(j, A) && KEEP.size === 3 && /map/.test(old) && iS > 0 && iS < iP && iJ > iP && src8.indexOf('joinBc7(A, KEEP') < 0,
+          '8 the timer fires mid-pack: the stack ' + (j && same(j, A) ? 'whole, byte for byte' : 'WRONG (' + err + ')') + ', ' + KEEP.size + ' layers kept after; the old call on the emptied map: ' + (old || 'no throw (the control did not bite)') +
+          '; packOff snapshots before the worker and joins with it: ' + (iS > 0 && iS < iP && iJ > iP && src8.indexOf('joinBc7(A, KEEP') < 0)); } }
     const run = g.onmessage({ data: { px: 16, bc7: true, A: [[200, 100, 50], [10, 20, 30], [5, 5, 5]], N: [[null, [90, 90, 90]]] } });
     run.then(() => { const m = sent[0] && sent[0][0] || {}, a = m.dA && m.dA.mips, n = m.dN;
       const L = a && read(a[0].data.subarray(256, 512), 16, 16, {}), R = n;

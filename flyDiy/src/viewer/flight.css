@@ -315,6 +315,19 @@ body.rollShot #ctlStrip { display:none !important; }
 #ctlStrip .csCol[hidden] { display:none; }
 #ctlStrip .csBar { position:relative; width:8px; height:60px; border-radius:3px; background:rgba(0,0,0,.3); overflow:hidden; }
 #ctlStrip .csBar b { position:absolute; inset:0; background:var(--cs); transform:scaleY(0); transform-origin:center bottom; }
+/* ENGUNITS E3: the engines' own levers (app.js csEngines): the one part of the strip a hand takes hold of */
+#ctlStrip #csEng { display:flex; gap:2px; align-items:flex-end; pointer-events:auto; align-self:flex-end; }
+#ctlStrip #csEng[hidden] { display:none; }
+#ctlStrip .csLev { display:flex; flex-direction:column; gap:5px; align-items:center; padding:6px 6px 0; margin-top:-6px; cursor:ns-resize; touch-action:none; user-select:none; }
+#ctlStrip .csLev.held { cursor:default; opacity:.6; }
+#ctlStrip .csLev .csBar { width:10px; overflow:visible; }
+#ctlStrip .csLev .csBar b { opacity:.55; border-radius:3px; }
+#ctlStrip .csLev .csMark { position:absolute; left:-4px; right:-4px; bottom:0; height:2px; border-radius:1px; background:var(--cs); box-shadow:0 0 0 1px rgba(0,0,0,.4); }
+#ctlStrip .csLev:not(.held):hover .csMark { height:3px; background:#fff; }
+#ctlStrip .csLev .csLab { letter-spacing:0; font-size:10px; }
+#ctlStrip .many .csLev { padding:6px 3px 0; }
+#ctlStrip .many .csLev .csBar { width:7px; }
+#ctlStrip .many .csLev .csMark { left:-2px; right:-2px; }
 #ctlStrip .csFlapBar b { background:var(--ed-dim); transform-origin:center top; }
 #ctlStrip .csNum { font-size:11px; font-weight:500; white-space:nowrap; }
 #ctlStrip .csLamp { width:10px; height:10px; border-radius:5px; margin:25px 0; background:rgba(0,0,0,.3);
@@ -1196,9 +1209,11 @@ body.fl2.mode-fly #mapEntry { display:none !important; }
 .flCornB svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; }
 body.fl2.mode-fly .flCornB { display:inline-flex; }
 body.fl2 .flCornB[hidden], body.shot .flCornB, body.rollShot .flCornB, body.premOpen .flCornB, body.sceneryMode .flCornB { display:none !important; }
-/* TOW-LAUNCH: driving, the aeroplane's own verbs and notes are off - its bench notice, Skip to line-up (the corner and the
+/* WS-532 (the user 22 Dec: "the UI options of the normal game are not available, like change view, screenshots"): the corner
+   buttons - the map, the view, the photo, the minimap - are the game's and stay while driving (they were in the list below)
+   TOW-LAUNCH: driving, the aeroplane's own verbs and notes are off - its bench notice, Skip to line-up (the corner and the
    verb), Fly the circuit, the arrival card, the telemetry (the drive mode's card, map and picker stay: drive_mode.js) */
-body.driveMode #flNotice, body.driveMode #bSkip, body.driveMode #bGo, body.driveMode .flCornB, body.driveMode #arrCard,
+body.driveMode #flNotice, body.driveMode #bSkip, body.driveMode #bGo, body.driveMode #arrCard,
 body.driveMode #telp { display:none !important; }
 #flMmB { top:18px; right:22px; }
 /* G3648 / G3741 photo mode: nothing on the screen but the camera button - pressed again it takes the picture and the
@@ -1282,3 +1297,26 @@ body:has(#flElec:not([hidden])) #ui #msLive { top:100px; }
 #msArrow svg { width:30px; height:30px; fill:#ffd27a; stroke:rgba(30,27,24,.8); stroke-width:1.2; }
 #msArrow i { font:600 11px/1 'IBM Plex Sans'; font-style:normal; color:var(--ed-ink); background:var(--ed-plate);
   padding:2px 5px; border-radius:4px; }
+
+/* GSEL (gsel.js; the user 23 Dec: "under Firefox, the destination menu rendered horribly, in a default styling"): a .fsel's
+   OPEN LIST, drawn by the game - the garage's panel, its ink, its rows - instead of the browser's (Firefox draws the system's).
+   On the body, over everything: its palette declared here (editor.css keeps it on the workshop's containers) */
+#gsel {
+  --ed-panel:#201d1a; --ed-ink:#f4efe6; --ed-dim:#c0b8ac; --ed-faint:#97907f;
+  --ed-acc:#e6dbc9; --ed-acc-soft:rgba(230,219,201,.14); --ed-btn-bd:rgba(244,239,230,.16);
+  position:fixed; z-index:100000; box-sizing:border-box; max-width:min(440px, calc(100vw - 12px));
+  overflow-y:auto; overscroll-behavior:contain; padding:4px 0;
+  background:var(--ed-panel); color:var(--ed-ink);
+  border:1px solid var(--ed-btn-bd); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.45);
+  font:400 12px/1.25 'IBM Plex Sans', system-ui, sans-serif; letter-spacing:0; text-transform:none;
+  scrollbar-width:thin; scrollbar-color:rgba(244,239,230,.25) transparent; user-select:none; }
+#gsel .gsG { padding:7px 10px 3px; font:600 9.5px/1.2 'IBM Plex Sans', system-ui, sans-serif; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ed-faint); }
+#gsel .gsG:not(:first-child) { margin-top:3px; border-top:1px solid rgba(244,239,230,.07); padding-top:8px; }
+#gsel .gsO { padding:5px 12px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#gsel .gsO.ing { padding-left:18px; }
+#gsel .gsO.hi { background:var(--ed-acc-soft); }
+#gsel .gsO.on { color:var(--ed-acc); font-weight:600; }
+#gsel .gsO.on::before { content:'\2022'; display:inline-block; width:0; margin-left:-9px; margin-right:9px; color:var(--ed-acc); }
+#gsel .gsO.dis { color:var(--ed-faint); cursor:default; }
+#gsel .gsO.dis small { display:block; font-size:10px; color:var(--ed-faint); opacity:.8; white-space:normal; }

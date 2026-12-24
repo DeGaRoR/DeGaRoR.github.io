@@ -26,8 +26,8 @@ for (const [id, S] of Object.entries(strips)) {
     const mat = P.make(THREE, { lib, cls: S.cls, recipe: RS.recipe, band: RS.band, geo: near });
     // render_world's stripLodCoarse, verbatim in its steps
     const g = far, N = near;
-    if (N.attributes.aPavId) { const row = N.attributes.aPavId.getX(0); g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(row), 1)); if (g.attributes.aPavK) g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv'); }
+    if (P.hasRow(N)) { P.tagRow(THREE, g, P.point(N).row(0)); if (g.attributes.aPavK) g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv'); }
     const ka = Object.keys(N.attributes).sort().join(), kb = Object.keys(g.attributes).sort().join();
-    console.log('table part:', !!N.attributes.aPavId, 'row', N.attributes.aPavId && N.attributes.aPavId.getX(0), '| near attrs', ka, '| coarse attrs', kb, '| same', ka === kb && !!N.index === !!g.index, '| material', mat && mat.type);
+    console.log('table part:', P.hasRow(N), 'row', P.hasRow(N) && P.point(N).row(0), '| near attrs', ka, '| coarse attrs', kb, '| same', ka === kb && !!N.index === !!g.index, '| material', mat && mat.type);
   }
 }

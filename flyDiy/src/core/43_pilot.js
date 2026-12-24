@@ -951,7 +951,12 @@ function makePilot(sim, def, world, opts) {
   let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
   let stabPk = 0, stabWhy = null;                              // G2460: this final's longest dwell and its reason (the tolerated, named)
   let starvedSaid = false, glideTo = null, glideHdg = 0;      // G435: the forced landing
-  let gcirc = null, glideKind = null, unpowT = 0, powerT = 0, abUsed = false;   // (abUsed: GLIDERS WS-524, the final held on the airbrakes - ROLLOUT opens them, DEPART stows them)   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
+  let gliderLD = null, gliderVbg = 0;
+  // GLIDER-WATER (A0 via Game, 23 Dec): the mass the card's own speeds (A.VRot, A.VApprShort) and a shakedown's best glide were
+  // measured at - a glider's water ballast dumped, the speeds go as sqrt(m / this)
+  const mGlide0 = sim.totalM > 0 ? sim.totalM : 0;
+  let waterSaid = false, waterOpen = false;   // GLIDER-FIELD: a glider's best L/D measured when the sheet has none (null: not yet)
+  let gcirc = null, glideKind = null, unpowT = 0, powerT = 0;   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
   let finalLevel = null;
@@ -1360,6 +1365,13 @@ function makePilot(sim, def, world, opts) {
   // not the nose - Jolene's calm day was settled by the stand's heading alone (0.12 points: a 0.4 % grade
   // against the nose), which sent the aeroplane on a 1.7 km taxi when 0.9 km went to the other end
   const TAXI_K = 1.0 / 1000;
+  // LAB-NEAREST-END (A0 22 Dec, the Lab's test field, 2325 m): ...AND A BREATH OF AIR IS CALM. The wind is 3 points a m/s of
+  // headwind, so between the two ways 6 x hw: the HP laptop's "calm" day (0.41 m/s from 131 deg) outweighed the 1 point of
+  // a kilometre's taxi, and every Lab flight back-taxied the whole strip to take off from its far end (the flip at hw ~0.37
+  // m/s on 2325 m). Leaving from off the strip, with the ways out measured, a wind under CALM_TO_W (Beaufort 0-1, calm and
+  // light air) is not scored: the way out decides, then the slope and the climb-out as before. Planned once, at DEPART.
+  // From CALM_TO_W up, and every landing, as before to the bit
+  const CALM_TO_W = 1.5;
   // G2080 ENGINE-TORQUE: ON THE WATER THE TORQUE CHOOSES THE CROSSWIND'S SIDE. The propeller's reaction torque heels a
   // floatplane at full power (the Lycoming hand: left float down), and across the wind the downwind float is the one
   // that buries - the water-loop (FAA-H-8083-23: "right aileron control is usually required to offset the effect of
@@ -1395,7 +1407,10 @@ function makePilot(sim, def, world, opts) {
       // 1:15 surface); the cone does not refuse it. The wind on it is the roll's to judge (the go / no-go below)
       let Ms = M;
       if (tko) Ms = Object.assign({}, M, { dir: M.dir.map(D => (D.u[0] * pref[0] + D.u[1] * pref[1]) > 0 && D.reqClimb > 0 ? Object.assign({}, D, { reqClimb: 0 }) : D) });
-      const sc = siteScoreDirections(Ms, w, dirLim(mode || 'land'), pref, typeof a.landHdg === 'number' || tko);
+      const calmTO = mode === 'takeoff' && !!taxiLen && taxiLen.some(L => isFinite(L)) && Math.hypot(w[0], w[1]) < CALM_TO_W
+        && (a.len || 0) >= 2 * runNeeded();   // LAB-NEAREST-END (a strip with room: a short one keeps the breeze's say, the roll's go / no-go never waits on it)
+      const sc = siteScoreDirections(Ms, calmTO ? null : w, dirLim(mode || 'land'), pref, typeof a.landHdg === 'number' || tko);
+      if (calmTO) sc.why = sc.why.map(y => (y ? y + ', ' : '') + 'calm ' + Math.hypot(w[0], w[1]).toFixed(1) + ' m/s');
       // G2080: the torque's side, in the scorer's points (3 a m/s of headwind, G772's scale)
       const tq = M.dir.map(D => 3 * tqBonus(a, D.u, w, mode));
       if (tq[0] || tq[1]) { sc.score = sc.score.map((x, i) => x + tq[i]); sc.k = sc.score[0] >= sc.score[1] ? 0 : 1; }
@@ -1545,7 +1560,9 @@ function makePilot(sim, def, world, opts) {
       // (a field other than the route's To is now where the flight ends: the To follows it - the landing is judged, the
       //  taxi-in planned and the arrival said at the field it lands on, not at one 24 km away)
       if (ap.route && ap.route.to && ap.route.to.id !== a.id) { say('glider-divert', 'landing at ' + (a.name || a.id) + ' instead of ' + (ap.route.to.name || ap.route.to.id)); ap.route.to = a; }
-      const S = sheetOf(), LD = S && S.LDbest > 0 ? S.LDbest : 12;
+      // (GLIDER-AIRBRAKE 2: a glider's own measured polar when the sheet has none - gliderLD, as the field's pick uses - not the 12
+      //  stand-in: the LS4 planned its circuit and its brakes on 12 where it flies 27)
+      const S = sheetOf(), LD = S && S.LDbest > 0 ? S.LDbest : glideKind === 'glider' && gliderLD > 0 ? gliderLD : 12;
       const deg = Math.round(((Math.atan2(LW.u[0], -LW.u[1]) * 180 / Math.PI) + 360) % 360);
       // PILOT-UNIFY (A0 13 Nov, GATE UNIFY EMERG): A SHORT STRIP WITH THE WIND BEHIND IS GLIDED ONTO ITS THRESHOLD. Cannery's
       // into-wind way is blocked (its approach), so the game's day lands it 2.6 m/s downwind on 310 m: the expert touched 113 m
@@ -1555,7 +1572,12 @@ function makePilot(sim, def, world, opts) {
       const tailShort = tailA > 0.5 && !(a.surface === 4) && (a.len < 450 || a.len < 1.6 * runA);
       const sThrA = alongOf(P.F, [a.x, 0, a.z]) - a.len / 2;
       const VapA = Math.max(ap.VAppr || 0, A.VAppr || 0, 18);
-      return { F: P.F, sAim: tailShort ? Math.min(P.sAim, sThrA + 10) : P.sAim, floatK: tailShort ? (VapA + tailA) / VapA : 1, tail: Math.round(tailA * 10) / 10,
+      // (GLIDER-AIRBRAKE, 23 Dec - Game's gliders-gear1: the LS4 floated over the whole of the Glider Field's 378 m - aimed 60 m in,
+      //  a 10 s float allowed at 35 m/s, the airbrakes never touched. A GLIDER WITH AIRBRAKES aims where a glider pilot does on a
+      //  field under 700 m: 15 m in (5 % of the field at most 35 m) - the brakes, not a float, take it there)
+      const abkA = !!(sim.ctl && 'airbrake' in sim.ctl) && glideKind === 'glider';
+      const sAimAb = abkA && a.len < 700 ? sThrA + clamp(0.05 * a.len, 15, 35) : Infinity;
+      return { F: P.F, sAim: Math.min(tailShort ? Math.min(P.sAim, sThrA + 10) : P.sAim, sAimAb), abk: abkA, sThr: sThrA, len: a.len, ab: 0, abMax: 0, floatK: tailShort ? (VapA + tailA) / VapA : 1, tail: Math.round(tailA * 10) / 10,
                side: P.side || 1, W: clamp(0.6 * (P.W || 500), 220, 420), E: 0.6 * LD, LD, stage: 'key', t0: ap.t,
                id: a.id, name: a.name || a.id, way: 'heading ' + deg + ' deg', log: [] };
     } catch (e) { return null; }
@@ -2219,6 +2241,30 @@ function makePilot(sim, def, world, opts) {
     const half = (from.wid || 30) / 2;
     const need = runNeeded();
     const d0 = [snap(CORE_MATH.cos(from.hdg)), snap(CORE_MATH.sin(from.hdg))];
+    // LAB-BACKTRACK (A0 22 Dec, fix 2; the Lab's test field, 2325 m): A LONG STRIP IS NOT BACKTRACKED TO ITS END. The way out to
+    // the far end (routes.out[T] = the way onto the strip, then routes.back[T]: along the lane, the U-turn 27 m from the end,
+    // the hold 110 m in) taxied 2.2 km on the test field before every take-off into an east wind. The lane, the U-turn and the
+    // hold come in TOGETHER (the pattern's own shape, slid along the strip) until the run ahead of the hold is twice the run
+    // this aeroplane needs and at least LB_RUN m - never past the point LB_ROOM m short of the way on, and only when it saves
+    // LB_MIN m or more of the lane (both ways: twice that of taxi). A strip without that room keeps its far end to the bit.
+    // Off the strip only (the way out from the stand); the take-off direction's taxi length (G772) is the way flown
+    const LB_RUN = 800, LB_ROOM = 60, LB_MIN = 200;
+    const shortBack = (T) => {
+      if (!PAT || !PAT.routes || from.altiport) return null;
+      const ids = PAT.routes.out[T], bk = PAT.routes.back[T];
+      if (!ids || !bk || !bk.length) return null;
+      const k0 = ids.indexOf(bk[0]);
+      if (k0 < 1 || ids.slice(k0).join() !== bk.join()) return null;
+      const byId = {}; for (const n of PAT.nodes) byId[n.id] = n;
+      const u = T === 0 ? d0 : [-d0[0], -d0[1]], hN = byId[bk[bk.length - 1]], aN = byId[bk[0]], eN = byId[ids[k0 - 1]];
+      if (!hN || !aN || !eN) return null;
+      const sOf = n => (n.x - from.x) * u[0] + (n.z - from.z) * u[1];   // along the take-off way (its start end at -len / 2)
+      const want = Math.max(2 * need, LB_RUN);
+      const dS = Math.min(from.len / 2 - sOf(hN) - want, sOf(eN) - LB_ROOM - sOf(aN));
+      if (!(dS >= LB_MIN)) return null;
+      const nodes = PAT.nodes.concat(bk.map(id => Object.assign({}, byId[id], { id: '@lb' + id, x: byId[id].x + u[0] * dS, z: byId[id].z + u[1] * dS })));
+      return { nodes, ids: ids.slice(0, k0).concat(bk.map(id => '@lb' + id)), dS };
+    };
     const rx = cg[0] - from.x, rz = cg[2] - from.z;
     const along = rx * d0[0] + rz * d0[1];
     const cross = -rx * d0[1] + rz * d0[0];
@@ -2238,7 +2284,8 @@ function makePilot(sim, def, world, opts) {
       if (!onStrip && PAT && PAT.routes && typeof patternPath === 'function') {
         tl = [0, 1].map(T => { const ids = PAT.routes.out[T] || PAT.routes.back[T];
           if (!ids || !ids.length) return NaN;
-          try { return patternPath(PAT, ids, 2.0, [cg[0], cg[2]]).len; } catch (e) { return NaN; } });
+          const sb = shortBack(T);   // LAB-BACKTRACK: the way it would be flown
+          try { return sb ? patternPath(Object.assign({}, PAT, { nodes: sb.nodes }), sb.ids, 2.0, [cg[0], cg[2]]).len : patternPath(PAT, ids, 2.0, [cg[0], cg[2]]).len; } catch (e) { return NaN; } });
       }
       t = dirAt(from, enough ? nose[0] : -nose[0], enough ? nose[1] : -nose[1], 'takeoff', tl);
     }
@@ -2312,6 +2359,9 @@ function makePilot(sim, def, world, opts) {
     if (PAT && PAT.routes && typeof patternPath === 'function') {
       let ids = null, nodes = PAT.nodes;
       if (!onStrip) ids = PAT.routes.out[T];
+      const sb = !onStrip ? shortBack(T) : null;   // LAB-BACKTRACK: the lane, its U-turn and the hold brought in along a long strip
+      if (!onStrip) ap.backCut = sb ? Math.round(sb.dS) : 0;   // (read by GATE LABEND: the metres the turn-round came in; no verdict - a plan, not an event)
+      if (sb) { ids = sb.ids; nodes = sb.nodes; }
       if (!ids) ids = PAT.routes.back[T];
       if (ids && ids.length) {
         const byId = {}; for (const n of PAT.nodes) byId[n.id] = n;
@@ -2554,6 +2604,15 @@ function makePilot(sim, def, world, opts) {
     // THE SENSING (39b_servos.js): the attitude and rate filters, the bumpless
     // target, the wrapped rates, the slow roll / climb / acceleration filters
     SV.sense(dt, e, eA, tgtH, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
+    // STALL-GUARD (the Archaeopteryx, 23 Dec - Game's gliders-drive2: the self-launch's crosswind turn at 100 m, 1.37 Vs, the nose
+    // raised to hold the climb, the wing at 135 % of its stall AoA, the low wing dropped to -63 deg, a tail brace broke): the servos
+    // see the measured AoA against the clean wing's stall (64_gen_build: gen.aStall, a BODY angle, as out.alpha) - in the air,
+    // over 20 m, outside the flare and the go-around's first seconds (the flare and the rotation ask a high AoA on purpose)
+    { const aSt = def.params.gen && def.params.gen.aStall;
+      const guard = !onG && aSt > 0.03 && sim.out && isFinite(sim.out.alpha) && aglG > 20 && !['FLARE', 'ROLLOUT', 'ROLL', 'LIFTOFF', 'STOPPED', 'TAXI'].includes(ap.phase);
+      SV.aq = guard ? clamp(sim.out.alpha / aSt, -2, 3) : 0; SV.aSt = guard ? aSt : 0;
+      if (guard && SV.aq > 0.95 && !ap.stallSaidT) { ap.stallSaidT = ap.t; say('stall-guard', 'the wing at ' + Math.round(100 * SV.aq) + ' % of its stall angle at ' + V.toFixed(1) + ' m/s - nose down, bank off'); }
+      else if (ap.stallSaidT && ap.t - ap.stallSaidT > 30) ap.stallSaidT = 0; }
     const th = SV.th, ph = SV.ph, q = SV.q, p = SV.p, eR = SV.eR, accF = SV.accF, vsSlow = SV.vsSlow;
     const waterPull = (thTgt) => (A.deWater ?? 0.70) * clamp((thTgt - (th + q * WATER_LEAD)) / WATER_BAND, 0, 1);
 
@@ -3627,6 +3686,9 @@ function makePilot(sim, def, world, opts) {
     // the end), and the Jodel stopped at 30 % with 0.25 of brake. Null when the grade under the wheels is under 3 %
     const topAhead = () => {
       const to = ap.route && ap.route.to;
+      // (GLIDER-AIRBRAKE 2, gliders-ab1: a GLIDER has no power to push up a grade - the LS4 touched on w23's 10 % at 28 m/s, the push
+      //  read its swing as a ground loop and parked it in STOPPED at 26 m/s: it rolls out on its brakes like any landing)
+      if (glideKind === 'glider') return null;
       if (!to || !to.len || !world || typeof world.terrainH !== 'function' || sim.hydro || to.surface === 4 || gGrade < 0.03) return null;
       const ux = ap.dirX * F.ux, uz = ap.dirX * F.uz;
       const rem = (to.x + ux * to.len / 2 - cg[0]) * ux + (to.z + uz * to.len / 2 - cg[2]) * uz;
@@ -3748,7 +3810,11 @@ function makePilot(sim, def, world, opts) {
       const what = glider ? 'gliding (no engine running)' : (why || 'no power');
       const landingPh = ap.phase === 'FLARE' || ap.phase === 'ROLLOUT' || ap.phase === 'STOPPED' || ap.phase === 'ABORT' || ap.phase === 'PUTDOWN';
       if (!landingPh && !BX.on) {
-        const ld = (SH && SH.LDbest > 0) ? SH.LDbest : glider ? 15 : 8;
+        // (GLIDER-FIELD, 23 Dec - Game's gliders-fix5: the LS4 released at 370 m over HOME chose 02/20 and landed off it, the Glider Field
+        //  8.2 km away out of reach on the 15:1 stand-in - its pilot was made without a shakedown, so the sheet had no LDbest. A glider's
+        //  own polar is measured when the sheet has none: genShakedown's best L/D, once)
+        if (glider && !(SH && SH.LDbest > 0) && gliderLD == null) { gliderLD = 0; try { const shk = typeof genShakedown === 'function' ? genShakedown(def) : null; if (shk && shk.LDbest > 0) gliderLD = shk.LDbest; if (shk && shk.VbestLD > 0) gliderVbg = shk.VbestLD; } catch (e) {} }
+        const ld = (SH && SH.LDbest > 0) ? SH.LDbest : glider && gliderLD > 0 ? gliderLD : glider ? 15 : 8;
         const ok = a => a && !(typeof stripAllows === 'function' && !stripAllows(gearK, a).ok);   // G1375: never on the wrong surface
         const cone = (a, k) => Math.hypot(a.x - cg[0], a.z - cg[2]) < k * ld * Math.max(0, cg[1] - (a.elev || 0));
         const to = ap.route && ap.route.to, from = ap.route && ap.route.from;
@@ -4035,21 +4101,24 @@ function makePilot(sim, def, world, opts) {
         // the nose up with no power - the first cut mushed on at 1.01 Vs and
         // 6 m/s of sink. TECS asked for the sheet's idle sink at Vbg puts the
         // speed on the elevator once the (dead) throttle saturates.
-        const vbg = Math.max(A.VAppr || 18, (SH && SH.Vbg > 0) ? SH.Vbg : 0) || 20;
-        const tec = { vs: -tSinkIdle, alt: null, gs: null, vsUp: null, vsDn: null, ias: vbg, deadThr: true };
-        // WATER BALLAST (GLIDERS WS-524; the user, 23 Dec: "launch full, the autopilot dumps water before landing, like the
-        // real thing"; A0: a local circuit dumps before the downwind): once the LANDING IS BEGUN the valve opens, and shuts
-        // once the tanks are empty (a 4 cm outlet ~1.7 kg/s: the LS4's in about a minute). Begun: a forced landing (no
-        // circuit: a field glided to, or straight ahead), or the circuit past its way to the high key, or that way within
-        // 3 km of the field - so a local circuit dumps from the release, and a glide to a far field keeps its ballast until
-        // it is near (* Pilot's review: GLIDE starts with gcirc already set, a cross-country leg's too). Its own rule, before
-        // the circuit's stages: nothing of the airbrake below reads the mass. A build without water has no dump key
-        // (30_solver WDEF): nothing runs
-        const landingBegun = !gcirc || gcirc.stage !== 'key' || !glideTo || Math.hypot(glideTo.x - cg[0], glideTo.z - cg[2]) < 3000;
-        if ('dump' in c && sim.water && landingBegun) {
-          if (sim.water.kg > 0.05) { if (!c.dump) { c.dump = 1; say('water-dump', 'dumping the water ballast (' + Math.round(sim.water.kg) + ' kg) before the landing'); } }
-          else if (c.dump) { c.dump = 0; say('water-dump', 'the water ballast is gone - the valve shut'); }
+        // (GLIDER-FIELD 2, 23 Dec - Game's gliders-p1: the LS4 glided at its approach speed, 33.5 m/s = 1.49 Vs, its best L/D at 28.4: the
+        //  floor A.VAppr is an emergency's (a powered aeroplane's best glide sits under its approach speed only by a little). A GLIDER
+        //  flies its own best glide, measured, to the field - never under 1.2 Vs; the circuit's legs fly their own speeds below)
+        // GLIDER-WATER (A0 via Game, 23 Dec; gliders-wing1: the LS4 flew 268 kg + 80 kg pilot + 170 kg of WATER BALLAST and landed with
+        // it - Vs 22.7 where dry it is ~18.5, and the float carried it over the Glider Field): A GLIDER GOING DOWN TO LAND DUMPS ITS
+        // WATER, as a pilot does before the circuit - the valve opened as the glide to the field begins (long before the downwind),
+        // shut once the tanks are dry. The speeds the circuit flies from the card's own figures follow the mass (sqrt(m / m0))
+        const kMg = glider && mGlide0 > 0 && sim.totalM > 0 ? clamp(Math.sqrt(sim.totalM / mGlide0), 0.6, 1.2) : 1;
+        if (glider && gcirc && sim.ctl && 'dump' in sim.ctl) {
+          const wkg = sim.water ? sim.water.kg : 0;
+          sim.ctl.dump = wkg > 0.5 ? 1 : 0; waterOpen = sim.ctl.dump === 1;
+          if (wkg > 0.5 && !waterSaid) { waterSaid = true; say('water-dump', 'dumping the water ballast for the landing: ' + Math.round(wkg) + ' kg, ' + Math.round(sim.totalM) + ' kg aboard'); }
+          ap.report.water = { kg0: sim.water ? Math.round(sim.water.kg0) : 0, kg: Math.round(wkg), mass: Math.round(sim.totalM), stage: gcirc.stage };
         }
+        const vbgM = (SH && SH.Vbg > 0) ? SH.Vbg : glider && gliderVbg > 0 ? gliderVbg * kMg : 0;
+        const vsG = (SH && SH.Vs > 0) ? SH.Vs : (def.params.gen && def.params.gen.Vs) || 0;
+        const vbg = glider && vbgM > 0 ? Math.max(vbgM, 1.2 * vsG) : Math.max(A.VAppr || 18, vbgM) || 20;
+        const tec = { vs: -tSinkIdle, alt: null, gs: null, vsUp: null, vsDn: null, ias: vbg, deadThr: true };
         if (gcirc) {
           // TOW-LAUNCH: THE GLIDER'S CIRCUIT, flown on energy - no throttle to hold a height, so the PATH is what the height
           // buys: every stage asks whether the height over the aim covers the way still to fly at the circuit's glide
@@ -4064,7 +4133,12 @@ function makePilot(sim, def, world, opts) {
           //   (the flare is FLARE's, from its height, as for any landing)
           const G = gcirc, F = G.F, sN = alongOf(F, cg), cN = leftOf(F, cg);
           const aim = wp(F, G.sAim, 0), h = cg[1] - groundH(aim[0], aim[1]);
-          const Vap = Math.max(ap.VAppr || 0, A.VAppr || 0, 1.25 * ((A.VRot || 18) / 0.99));
+          // (GLIDER-FIELD 3, 23 Dec - gliders-p1: the LS4 flew its final at the card's VAppr, 35.1 m/s = 1.43 Vs - a powered aeroplane's
+          //  margin for an approach flown on power - and with no airbrakes to kill the float touched at 32.4 m/s, rolled 40 s and left 02/20.
+          //  A GLIDER's final is flown at the short-field speed (VApprShort, else 1.25 Vs from VRot), never under 1.2 Vs: the energy the
+          //  flare has to bleed is what the strip pays for. The forced landing of a powered aeroplane as before)
+          const vsF = (A.VRot || 18) / 0.99 * kMg;   // (GLIDER-WATER: the card's figure at the mass flown)
+          const Vap = glideKind === 'glider' ? Math.max(A.VApprShort ? A.VApprShort * kMg : 1.25 * vsF, 1.2 * vsF) : Math.max(ap.VAppr || 0, A.VAppr || 0, 1.25 * vsF);
           // THE TURN ONTO THE FINAL IS BANKED AS THE DOWNWIND'S DISTANCE ASKS (PHYSICS-AUDIT 1d, 23 Nov 2026; GATE GLIDE
           // FAIL300). Half a circle at 26 deg is two radii wide - 460 m for the C172-alike at 33 m/s. Its downwind at Cannery
           // was 330 m out: it swung 113 m through the centreline, flew 480 m more than the plan counted and, with the dead
@@ -4090,7 +4164,10 @@ function makePilot(sim, def, world, opts) {
           //  glide meets the ground - the way the height must cover ends that far short of the aim: 534 m long without it)
           //  - a clean glider's: the float bleeds the approach speed at g/E, so a draggy one floats less: x E/14, the
           //  motorglider's ratio; the C172-alike gliding at 6.5 floated 280 m in the plan and came in 16 m short)
-          const floatD = 10 * Math.max(ap.VAppr || 0, A.VAppr || 0, 18) * clamp(G.E / 14, 0.3, 1) * (G.floatK || 1);
+          const floatD = G.abk ? 3 * Vap * (G.floatK || 1) : 10 * Math.max(ap.VAppr || 0, A.VAppr || 0, 18) * clamp(G.E / 14, 0.3, 1) * (G.floatK || 1);
+          // (GLIDER-AIRBRAKE: the ratio with the handle full out, for the path the brakes can still take down - a quarter of the
+          //  clean polar's best, the LS4's ~27 down to ~7, the sailplane's full-brake approach of 7-8 deg)
+          const Ecl = 0.9 * (G.LD || 12), Efull = Math.max(4, Ecl / 4);
           const need = d => Math.max(0, d - floatD) / G.E + (G.margin || 20);
           const sKey = G.sAim + 0.8 * G.W, cD = G.side * G.W, dMin = 0.8 * G.W + G.W + 2 * Rt;
           const next = st => { if (st !== G.stage) { G.log.push({ t: +ap.t.toFixed(1), stage: st, h: Math.round(h) }); G.stage = st; say('glider-circuit', st + ' at ' + Math.round(h) + ' m over the aim'); } };
@@ -4119,6 +4196,14 @@ function makePilot(sim, def, world, opts) {
             //  motorglider, 100 m for the C172-alike, which left its burn at 898 m over Cannery and arrived 15 m short)
             if (h <= need(dMin + Math.PI * Rt) + 60) next('downwind');
           }
+          // GLIDER-AIRBRAKE 2 (gliders-ab1): A GLIDER ARRIVING FROM BEYOND THE FIELD FLIES A LOW CIRCUIT, NOT A TURN BACK. The LS4's
+          // car-tow arrival came 'direct' from past the far end, crossed the field at 60 m, entered the final flying the wrong way
+          // and turned back onto it at 26 deg with the brakes out - stalled at 26 m and spun in (gear1, without brakes: the same
+          // turn, touched 260 m past the far end). Flying against the landing way near the field, more than 40 m up, it is on its
+          // downwind: the circuit's downwind, base and final from there (a glider's; a powered forced landing as before)
+          const caF = Math.hypot(vcg[0], vcg[2]) > 1 ? (vcg[0] * F.ux + vcg[2] * F.uz) / Math.hypot(vcg[0], vcg[2]) : 1;
+          if ((G.stage === 'direct' || G.stage === 'final') && glideKind === 'glider' && caF < -0.3 && h > 40
+              && Math.abs(cN) < 2 * Rt + 150 && sN < G.sAim + 800 && sN > G.sAim - 600) next('downwind');
           if (G.stage === 'downwind') {
             trk = wp(F, sN - 500, cD);   // (the downwind line, 500 m ahead - the pursuit holds W out)
             // (two radii fit: the square corner's way, as before. They do not: the half circle |cN| wide at the bank that
@@ -4146,42 +4231,51 @@ function makePilot(sim, def, world, opts) {
           // (a final far too high - 100 m over the glide still to fly, 400 m out at least: no airbrakes to lose it - goes
           //  round the circuit again from the key; off Skyline Altiport a direct arrival came over Jolene 156 m high and
           //  rolled 775 m past the end)
-          if (G.stage === 'final' && h > need(G.sAim - sN) + 100 && sN < G.sAim - 400) next('key');
+          if (G.stage === 'final' && sN < G.sAim - 400 && (G.abk ? h > 2 + (G.sAim - sN) / Efull + 60 : h > need(G.sAim - sN) + 100)) next('key');
           if (G.stage === 'final') {
             // (the centreline pursued 3 s ahead, 150 m at the least: 600 m ahead the C172-alike - 30 m/s, a 400 m final -
             //  was still 45 m off it at the touchdown)
-            trk = wp(F, Math.max(sN, G.sAim - 300) + Math.max(150, 3 * V), 0);
-            ias = Vap;
+            // (GLIDER-LINEUP, gliders-ab1: the LS4's winch final touched 14 m off w23's 5 m strip - 150 m ahead the pursuit asked 5 deg
+            //  for 14 m and the height's bank cap let it have 4-6. A glider's final is short and its strip narrow: under 40 m the point
+            //  pursued comes in to 2.5 s ahead (70 m at the least), so the same offset asks twice the heading)
+            //  GLIDER-LINEUP 2 (gliders-ab3: the LS4 dry, 25 m/s - its car-tow final begun 44 m up out of a 27 deg turn, the 150 m point
+            //  asked 8 deg for the offset left and it touched 4.9 m off the 2.5 m half-width): a glider's point is 3 s ahead, 100 m at
+            //  the least, over 40 m, and 2 s / 50 m low down
+            const Lpur = glideKind === 'glider' ? Math.max(100, 3 * V) : Math.max(150, 3 * V), Lpur0 = glideKind === 'glider' ? Math.max(50, 2 * V) : Math.max(70, 2.5 * V);
+            trk = wp(F, Math.max(sN, G.sAim - 300) + (glideKind === 'glider' ? Lpur0 + (Lpur - Lpur0) * clamp(aglG / 40, 0, 1) : Lpur), 0);
+            ias = G.abk ? Vap * (1 + 0.06 * G.ab) : Vap;   // (GLIDER-AIRBRAKE 2: the brakes spoil the lift on their span - the speed a little up with the handle)
             const dAim = G.sAim - sN;
             // (the landing flap once the aim is made WITH it - the glide at 0.6 of the ratio: flown from 60 m whatever the
             //  height, it cut the C172-alike's glide 500 m out and it came down 127 m short; taken only in the last 25 m,
             //  the flare met it and it touched at 3.7 m/s)
             flap = (fLDG > 0 && h > Math.max(0, dAim - floatD) / (0.6 * G.E) + 5) ? fLDG : 0;
-            // THE AIRBRAKES HOLD THE PATH (GLIDERS WS-524, 24 Dec; GATE GLIDE ARRIVES): the final had no way to lose height
-            // but the go-round from the key below - the LS4-alike over Jolene from 360 m floated 468 m past the aim on
-            // master and, its laminar wing flown (WS-558), 604 m past and 295 m off the end. As its pilots fly it: the
-            // handle is the path's servo. The path: a line to the touchdown point at 3/4 of the clean ratio the final
-            // began on (G.Ef: held from there, as the ratio measured with the brakes out falls), so on it the handle rests
-            // near 0.4 - the room to open for a gust or to close for sink; the touchdown point is the aim less the float
-            // the glide flown NOW holds off for (floatD, on G.E: the brakes out cut it). A build without airbrakes has no
-            // handle key (30_solver P_.airbrake): nothing here runs. The handle out is held through the flare (FLARE does
-            // not touch it - closing it balloons a glider) and opened full on the roll-out (ROLLOUT)
-            if ('airbrake' in c) {
-              if (G.Ef == null) G.Ef = G.E;
-              const hPath = Math.max(0, dAim - floatD) / (0.75 * G.Ef) + 3;
-              const want = clamp(0.4 + (h - hPath) / 15, 0, 1);
-              c.airbrake = clamp((c.airbrake || 0) + clamp(want - (c.airbrake || 0), -0.5 * dt, 0.5 * dt), 0, 1);
-              abUsed = true;
+            // GLIDER-AIRBRAKE: THE AIRBRAKES FLY THE PATH ON THE FINAL. The height over what a clean glide to the aim asks (2 m
+            // for the round-out, the flare's 3 s of float) is taken off by the handle: out by the share of what the full brakes
+            // could add over the way left, 0.6 a second each way. In the flare it is HELD (a glider pilot does not move the
+            // handle in the hold-off); on the ground FULL out - it dumps the lift and works the wheel drum (GEN_BRAKES sailplane)
+            if (G.abk) {
+              const dEff = Math.max(0, dAim - floatD), hCl = 2 + dEff / Ecl;
+              const room = Math.max(5, dEff * (1 / Efull - 1 / Ecl));
+              const abT = clamp((h - hCl) / room, 0, 1);
+              G.ab = clamp(G.ab + clamp(abT - G.ab, -0.6 * dt, 0.6 * dt), 0, 1); G.abMax = Math.max(G.abMax, G.ab);
             }
-          } else if (abUsed && 'airbrake' in c && c.airbrake > 0) {
-            // (the go-round from the final to the key: the handle in, slewed; the next final takes its ratio afresh)
-            c.airbrake = Math.max(0, c.airbrake - 0.5 * dt); G.Ef = null;
           }
-          if (trk) engage('TRK', 'TECS', 'TECS', Object.assign(tec, { trk, ias, bank: bkT }));
+          // (GLIDER-FIELD 4, 23 Dec - gliders-p3: the LS4's car-tow arrival came 'direct' onto the final at 65 m, still 100+ m off the
+          //  line, and the pursuit held 9-12 deg of bank down to 3 m - it touched banked 7 deg at 6.2 g where the winch's square circuit
+          //  touched wings level at 1.6 g. On the final the bank is the height's: the circuit's 26 deg from 40 m, a third of it at 13 m,
+          //  ~3 deg in the flare's last metres - the line is met high, and low the wings stay level)
+          // (GLIDER-TURNIN, glrdy-1 GLIDE TOFIRST: the motorglider off Skyline, its low circuit at Jolene from the downwind at
+          //  125 m, began its final at 31 m still ~90 m off the line and square to it - the height's cap gave the 90 deg turn-in
+          //  ~0.35 of a radian and less as it sank, and it touched 103 m off the centreline. The cap is the LINE-UP's: while the
+          //  final's heading is still more than ~30 deg off the landing way, over 15 m, the turn onto it is the circuit's bank)
+          const bkUse = G.stage === 'final' ? (caF < 0.85 && aglG > 15 ? bkT : bkT * clamp(aglG / 40, 0.1, 1)) : bkT;
+          if (trk) engage('TRK', 'TECS', 'TECS', Object.assign(tec, { trk, ias, bank: bkUse }));
           else engage('HDG', 'TECS', 'TECS', Object.assign(tec, { hdg, ias, bank: bkT }));
           flapTgt = flap;
           pubN = 'GLIDER ' + G.stage.toUpperCase(); pubX = aim[0]; pubZ = aim[1];
+          if (G.abk) { if (G.stage !== 'final') G.ab = clamp(G.ab - 0.6 * dt, 0, 1); sim.ctl.airbrake = G.ab; }
           ap.report.glider = { field: G.name, way: G.way, side: G.side > 0 ? 'left' : 'right', W: Math.round(G.W), E: +G.E.toFixed(1), Em: +G.Em.toFixed(1), stages: G.log };
+          if (G.abk) { ap.report.glider.aim = Math.round(G.sAim - G.sThr); ap.report.glider.abMax = +G.abMax.toFixed(2); }
           setStatus('glider circuit at ' + G.name + ': ' + G.stage, [
             cond('height over the aim', Math.round(h), Math.round(need(Math.hypot(G.sAim - sN, cN))), h > 0, 'm'),
             cond('airspeed', V, ias, Math.abs(V - ias) < 2, 'm/s')]);
@@ -4209,8 +4303,6 @@ function makePilot(sim, def, world, opts) {
         // the hand turned off comes back on when the pilot takes over
         if (sim.setEngine && sim.eng)
           for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
-        // (GLIDERS WS-524: the airbrakes a landing left out go in before the next departure)
-        if (abUsed && 'airbrake' in c) { c.airbrake = 0; abUsed = false; }
         let next;
         if (ap.atHold) {
           const H = ap.atHold; ap.atHold = null;
@@ -5108,7 +5200,14 @@ function makePilot(sim, def, world, opts) {
 
       case 'ABORT': {
         SV.IthMaxT = 0.15; SV.IthGain = null;
-        engage('RWY', 'DE', 'SET', { thr: 0, de: trike ? 0.15 : (V > (A.VTailDown ?? A.VTailUp) ? -0.05 : 0.35) });
+        // PILOT-REDS (the Pilot coordinator's order, 22 Dec): A REJECTED TAILDRAGGER IS NOT PULLED WHERE ITS WING CAN STILL FLY IT.
+        // The back stick's test was the landing roll's tail pin, VTailDown - 99 on every flapped taildragger (62_gen_aero: the
+        // PA-18's cure, the tail pinned from the touch of a 1.1 Vs arrival) - so a rejected take-off held 0.35 back at ANY speed:
+        // the twin-boom pusher on its inverted-V tip wheels (TAILWHEEL I 'down & out') rejected at 40.9 m/s, the throttle
+        // closed took the thrust line's nose-down couple away, the 0.35 rotated it into a 42 m zoom, the stall and an 18 m/s
+        // impact. The roll-out's own bound (G381: the stick back only under 1.15 VRot - "full back stick at 1.35 Vs lifted the
+        // cub off for six seconds"): over it the stick is slightly forward and the wheels stay down; under it, as before
+        engage('RWY', 'DE', 'SET', { thr: 0, de: trike ? 0.15 : (V > (A.VTailDown ?? A.VTailUp) || V > 1.15 * (A.VRot || 18) ? -0.05 : 0.35) });
         brakeRamp = Math.min(brakeRamp + A.brakeRampRate * dt, A.brakeMax);
         c.brake = brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
         const left = runwayLeft();
@@ -6232,9 +6331,6 @@ function makePilot(sim, def, world, opts) {
           feelS = { Vtd: Math.max(V, 1), Vmt: (A.feelVmtK ?? 0.6) * Math.max(V, 1), de0, de: de0, b: 0, light: false, lastT: 0 };
         }
         if (feelS) feelS.lastT = phaseT;
-        // (GLIDERS WS-524: a glider that held its final on the airbrakes opens them full on the ground - the lift spoilt,
-        //  the weight on the wheel; the LS4's wheel brake is the handle's end stop. Only once the final used them)
-        if (abUsed && 'airbrake' in c) c.airbrake = Math.min(1, (c.airbrake || 0) + dt);
         if (flatRoll) {
           // G630.1: the slow roll to the level part (see the stop below)
           const dRem = (flatRoll.x - cg[0]) * flatRoll.ux + (flatRoll.z - cg[2]) * flatRoll.uz;
@@ -6523,7 +6619,15 @@ function makePilot(sim, def, world, opts) {
         if (onG > 0) go('ROLLOUT'); else go('CLIMB');
         break;
     }
-    if (!BX.on) { apply(); flapsTo(flapTgt); if (PRA) humanise(dt, onG, aglG); }   // G1943: a profile's hands (the expert's are the servos')
+    if (!BX.on) { apply(); flapsTo(flapTgt); if (PRA) humanise(dt, onG, aglG); }
+    // GLIDER-AIRBRAKE: the handle (a build with airbrakes only) - held through the flare, FULL out on the roll and stopped
+    // (the lift dumped, the wheel drum on the handle's end of travel), in for every other phase
+    if (!BX.on && sim.ctl && 'airbrake' in sim.ctl && ap.phase !== 'GLIDE' && ap.phase !== 'FLARE') {
+      if (ap.phase === 'ROLLOUT' || ap.phase === 'STOPPED') { if (glideKind === 'glider' && onG > 0) sim.ctl.airbrake = 1; }   // (a bounce keeps what it had)
+      else sim.ctl.airbrake = 0;
+    }
+    // GLIDER-WATER: the valve the pilot opened is shut again once the flight is on to anything but the glide down and its landing
+    if (waterOpen && sim.ctl && 'dump' in sim.ctl && !['GLIDE', 'FLARE', 'ROLLOUT', 'STOPPED'].includes(ap.phase)) { sim.ctl.dump = 0; waterOpen = false; }   // G1943: a profile's hands (the expert's are the servos')
     // G1880 (DMG-FLOATTO): THE PORPOISE DAMPED BY BOTH HANDS on a high thrust line's water take-off (39b S.porpoise):
     // the run and the lift-off on floats, until CLIMB; the power's ceiling and the stick's damping over what the laws
     // above set (nothing anywhere else: the base's controls to the bit)

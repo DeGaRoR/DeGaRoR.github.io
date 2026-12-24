@@ -256,9 +256,15 @@ var DAY = (function () {
       // THE PLAN'S OWN WEATHER BEYOND THE SPEC (WEATHER-SEASON): an ADVECTION fog it declares (a layer of saturated
       // marine air, `fog.hold` - it neither needs the island's humidity nor burns off with the lagged sun; study §3.4),
       // the rain (0..1, for the renderer and the forecast; W6 draws it), the night's aurora index (Kp, NIGHT-LOOK's)
+      // WX-MENU (the user 23 Dec: "new sliders for what can't be set today"): the SANDBOX declares the same four on its
+      // own spec - `fogHold` 0..1, `fogWhere` 'low' | 'sea', `rain` 0..1, `auroraKp` 0..9 - laid exactly where the plan's
+      // are; the plan, when it plays, still wins. Absent = 0 / null = the day as it was, bit for bit (GATE DAY, WXMENU).
       const P = d.plan;
-      if (P && P.fogHold > 0) d.mistRho0 = Math.max(d.mistRho0, 0.0025 * P.fogHold);
-      d.rain = P ? P.rain : 0; d.auroraKp = P ? P.kp : 0; d.fogWhere = P ? P.fogWhere : null;
+      const num01 = (v, hi) => (Number.isFinite(+v) && +v > 0 ? clamp(+v, 0, hi) : 0);
+      d.fogHold = P ? (P.fogHold || 0) : num01(e.fogHold, 1);
+      if (d.fogHold > 0) d.mistRho0 = Math.max(d.mistRho0, 0.0025 * d.fogHold);
+      d.rain = P ? P.rain : num01(e.rain, 1); d.auroraKp = P ? P.kp : num01(e.auroraKp, 9);
+      d.fogWhere = P ? P.fogWhere : (d.fogHold > 0 ? (e.fogWhere === 'sea' ? 'sea' : 'low') : null);
       // local time
       const std = geo.tz ? geo.tz.std : 0;
       const dst = geo.tz && geo.tz.dst === 'us' ? usDst(jdn, utc, std) : false;
@@ -323,6 +329,9 @@ var DAY = (function () {
       set, advance,
       spec: () => { const o = {}; for (const k of Object.keys(s).sort()) o[k] = s[k]; return JSON.parse(JSON.stringify(o)); },
       air, get hasAir() { return AIR_KEYS.some(k => e[k] != null) || e.diurnalC > 0 || !!e.storm; },
+      // WX-MENU (23 Dec): the EFFECTIVE spec - the declared one, or the plan's answer laid over it while a story day plays -
+      // what the weather menu's sliders show (a copy: nothing written to it reaches the day)
+      eff: () => JSON.parse(JSON.stringify(e)),
       // K2: the declared weather, for the panel and the URL
       get wind() { return e.wind || null; },
       // WEATHER-SEASON: the plan the declared spec names (null: none) - the derived `plan` is its meta for this instant
@@ -377,6 +386,7 @@ var DAY = (function () {
                      'mistBurn',                                                       // F3c: how much of the layer the morning has taken
                      'mistCalm',                                                       // WEATHER-FIXES F5: how much of it the wind leaves
                      'plan', 'rain', 'auroraKp', 'fogWhere',                           // WEATHER-SEASON: the plan's meta now, and what it brings
+                     'fogHold',                                                        // WX-MENU: the plan's or the sandbox's held fog
                      'offsetH', 'localSeconds', 'localDate', 'local', 'tzLabel']) {
       Object.defineProperty(day, k, { get: () => d[k], enumerable: true });
     }

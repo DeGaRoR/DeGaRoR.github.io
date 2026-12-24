@@ -26,6 +26,7 @@
 // No --help: an unknown flag is ignored.
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
@@ -37,7 +38,7 @@ const T = __dirname;
 if (!argv.includes('--child')) {
   const { spawn } = require('child_process');
   const os = require('os');
-  const keys = ONLY ? ONLY.split(',') : require(path.join(T, '_bake_joined.js')).loadPanel().D.ARCHETYPES.map(a => a.key);
+  const keys = ONLY ? ONLY.split(',') : TPL.of(require(path.join(T, '_bake_joined.js')).loadPanel().D).TEST_PLANES.map(a => a.key);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tankrefit_'));
   const out = new Array(keys.length);
   let next = 0;
@@ -78,7 +79,7 @@ const quiet = console.error; console.error = () => {};     // the panel's atlas 
 const key = ONLY;
 // THE DESIGN'S CAPACITY is the card's (its birth spec: the J-3's 45 L), not
 // what the layer wrote back after shaping a box that never fitted (35)
-const card = D.ARCHETYPES.find(x => x.key === key);
+const card = TPL.of(D).TEST_PLANES.find(x => x.key === key);
 const birth = C.genNormaliseSpec(D.designBake(card.sel, card.over));
 // THE CARD'S OWN TANKS (G1109): the energy layer is loaded here, and on the
 // first build it seeds ITSELF when nothing has (not in the game: no

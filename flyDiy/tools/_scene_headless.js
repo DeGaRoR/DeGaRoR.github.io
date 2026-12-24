@@ -18,7 +18,9 @@
 //              resolved (() => the built spec, the game's GARAGE_SPEC.resolved),
 //              inGame (CAGE_IN_GAME for the build: the layers read the game's spec),
 //              sit ({ y, pitch }: the scene stands on a lifted, pitched parent, as the game's edSit holds it in the room;
-//              absent, it is its own root as before) }
+//              absent, it is its own root as before),
+//              load (WS-563: the build replaces P - the page's load door first, as a file
+//              door does; _bake_joined's card bakes pass it) }
 //
 // The context is built ONCE per process and reused: the layers keep their
 // own module state (group disposal, caches keyed on the airframe object)
@@ -226,6 +228,14 @@ function sceneBuild(spec, opts) {
   W.GARAGE_SPEC = opts.garage ? Object.assign({ get: () => opts.garage }, opts.resolved ? { resolved: opts.resolved, update() {} } : {}) : undefined;
   W.CAGE_IN_GAME = !!opts.inGame;
   W.QS_SEED_ENERGY = !!process.env.QS_VESSELS;   // (proto 17 Nov: the energy layer seeds from the build's own spec)
+  // opts.load (WS-563): this build REPLACES P - a card loaded, not a slider dragged - so the page's load door is said
+  // first, as the editor's every file door does (_cage_ui.js `loaded`, "A LOAD IS NOT A ROW CHANGE"): the layers'
+  // applies-once starters (the engine preset, the cowl for the architecture) record the card's values instead of firing
+  // on the difference from the previous card. Without it a second card in one process wore its engine preset's cowl over
+  // its own rows when the engine changed (the DC-3-alike after the Baron: its NACA cowl's face 0.023 m2 for 0.472)
+  if (opts.load && typeof PAGE.load === 'function') {
+    try { PAGE.load(spec || null); } catch (e) { /* the build still runs; the next row change says what moved */ }
+  }
   const t0 = Date.now();
   // opts.base: the P the build lands ON (G1985: the editor's own DEFAULTS, CAGE_PARAMS + the page's defaults - the
   // page's applySpec assigns cageFromSpec over the P it holds, so a row cageFromSpec does not return keeps that value)

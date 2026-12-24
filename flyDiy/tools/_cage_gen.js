@@ -1324,7 +1324,7 @@ function cageHullLines(P) {
       const sA = H.sta.reduce((a, q) => (q.z < a.z ? q : a), H.sta[0]);
       const FS = (CAGE_UNIT || 1) * (P.planeScale || 1);
       const yW = rA.lv.waist ? rA.lv.waist.y : 0.5 * (rA.lv.roof.y + sA.yk);   // (the face above the gunwale - _cage_cowl)
-      disc = { hubY: 0.5 * (rA.lv.roof.y + yW) + (+P.engY || 0) / FS, R: 0.5 * (+P.cw_propD || 1.8) / FS };
+      disc = { hubY: 0.5 * (rA.lv.roof.y + yW) + (+(+P.engFree > 1 && P.eu1_engY != null ? P.eu1_engY : P.engY) || 0) / FS, R: 0.5 * (+P.cw_propD || 1.8) / FS };
     } catch (e) { disc = null; }
   }
   return cageHullTub(H, P, disc);
@@ -4511,6 +4511,12 @@ function cageBodyZones(S) {
   const MIR = !!(S.config && S.config.mirror);
   const zWs = zOf('wsFront');
   if (zWs != null) push('nose', zWs);
+  // WS-006 (the user's register: "on cut/open fuselages such as the Tiger Moth, the front section is distinct from the
+  // nose. Make it selectable like the nose"): THE ROUND BODY'S FRONT SECTION (G3510: no windscreen fold, so no wsFront
+  // and no nose zone) - the cockpit ring 'ring' forward to the face: the forward decking, the windscreen pair, the cone.
+  // It answered 'cabin', so a click on the Tiger Moth's decking selected the Cabin. Its own zone now, owned by the
+  // Front section part (_cage_parts.js). The mesh is untouched: zones are stations for the pick and the highlight
+  else if (R.aero && !MIR) { const zR = zOf('ring'); if (zR != null) push('front', zR); }
   if (MIR) {
     // THE MIRRORED POD (G18 S2). The ring table STOPS at the arceau: the aft
     // half is the front half reflected about it, so the aft zones are the
@@ -9729,6 +9735,42 @@ function cageFrameTable(P, S, F, A) {
   A.keel.z += dw.botZ;
 }
 
+// WS-009 (the user, 30 Nov + 1 Dec, the Minimax and the Tiger Moth: "the cut-fuselage front section does not respond to
+// the overall reference section, although it should"): A SET FRAME ROW RIDES THE REFERENCE SECTION. A frame row is an
+// absolute height / half-width, null = follow; every aeroplane born from the page's defaults carries a SET windscreen
+// bottom (the ringScrBot -0.015 seed, lifted by cageLiftLegacy), and a fitted card carries set cabin / passenger /
+// boom rows - so moving a reference row left those rings where they stood: the round body's windscreen pair kept its
+// belly while the cockpit ring and the nose dropped with the keel (a step in the forward decking), a fitted cockpit
+// kept its whole section. Now an edit of a reference row moves every SET frame row by what its derived value moved, so
+// the frame keeps its DEVIATION (what it hashes as, bench.js BENCH_FRAME_LEGACY) and the whole section answers. It
+// rewrites rows in the editor's P only: the build reads P as before, so a saved card builds bit-identical. Fore/aft
+// rows (offsets already) and a frame's own keys (aftRoofY, tailHalfW ...: values, not deviations) stand.
+const CAGE_REF_ROWS = ['roofY', 'keelY', 'waistY', 'halfW', 'roofHalfW'];
+function cageRefRide(P, k, v) {
+  if (CAGE_REF_ROWS.indexOf(k) < 0 || P[k] == null || v == null || !isFinite(+v) || !isFinite(+P[k])) { P[k] = v; return P; }
+  let F0 = null, F1 = null;
+  try { F0 = cageSpec(Object.assign({}, P)).frames; } catch (e) { F0 = null; }
+  // THE CHINE UNDER THE KEEL (the Mini-Max, the user's card): floorY is the section's bottom CORNER (the chine, WS-010;
+  // the cabin floor the seats stand on is floorUp). A chine at or below the keel IS the body's bottom (the Mini-Max's
+  // -0.498, the template's own, under a keel of -0.415), so the keel row moved nothing until it passed it; such a
+  // chine now rides the keel's move. A chine above the keel is the section's own shape and stands, as before
+  if (k === 'keelY' && P.floorY != null && isFinite(+P.floorY) && +P.floorY <= +P.keelY + 1e-9) P.floorY = +P.floorY + (+v - +P.keelY);
+  P[k] = v;
+  if (!F0) return P;
+  try { F1 = cageSpec(Object.assign({}, P)).frames; } catch (e) { return P; }
+  for (const fk of CAGE_FRAME_ORDER) {
+    const keys = CAGE_FRAME_KEYS[fk];
+    if (!F0[fk] || !F1[fk]) continue;
+    for (const q in keys) {
+      const pk = keys[q];
+      if (!/^fr/.test(pk) || /Z$/.test(pk) || P[pk] == null || !isFinite(+P[pk])) continue;
+      const dd = +F1[fk].def[q] - +F0[fk].def[q];
+      if (isFinite(dd) && dd !== 0) P[pk] = +P[pk] + dd;
+    }
+  }
+  return P;
+}
+
 // THE LIFT: a P that carries retired rows (a save from before T2.1, a preset
 // written against the ring editor, the pod's aft twins substituted onto the
 // aft half) is converted to the frame rows — the offset lands as an ABSOLUTE
@@ -9935,7 +9977,7 @@ function cageFromSpec(spec) {
     for (const k in c) {
       if (k in CAGE_VIEW_KEYS) continue;          // an older file may carry one
       if (c[k] !== undefined && c[k] !== null) P[k] = c[k];
-      else if (c[k] === null && CAGE_FOLLOW_NULL.has(k)) P[k] = null;   // WS-011: a follow row whose default is a number
+      else if (c[k] === null && (CAGE_FOLLOW_NULL.has(k) || /^eu\d+r?_/.test(k))) P[k] = null;   // (ENGUNITS E1: a unit's own absent row)   // WS-011: a follow row whose default is a number
     }
   // G180 MIGRATIONS, at the one door a saved cage comes through. (1) The
   // TANDEM layout is retired: every bay seats the cockpit's row now, so a
@@ -10058,6 +10100,9 @@ const CAGE_HULL_ROWS = ['hullBeta', 'hullBetaBow', 'hullBetaA', 'hullStepZ', 'hu
 // the stop at 75), and a save writes the row only when it differs, so no saved build gains a key the game hashes
 // (HULL-B26: the tip's own shape - length 0 / drop 0 = the kind's own, fullness 1 = the aerofoil)
 const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube and the spinner's cone, drawn - absent at 1, as every build before them)
+  wrudX: 0, wrudY: 0, wrudZ: 0, twlockX: 0, twlockY: 0, twlockZ: 0, dumpX: 0, dumpY: 0, dumpZ: 0, gearEmgX: 0, gearEmgY: 0, gearEmgZ: 0, towX: 0, towY: 0, towZ: 0,   // (WS-496: the options' pull knobs' places, where the crew puts them)
+  conFit: 0, conW: 0, conH: 0, conL: 0, conZ: 0, flapCon: 0, hbCon: 0, flapY: 0, flapS: 1, trimS: 1, parkS: 1, fselS: 1,
+  abrX: 0, abrY: 0, abrZ: 0, abrS: 1, hbX: 0, hbY: 0, hbZ: 0, gearLX: 0, gearLY: 0, skiX: 0, skiY: 0,   // (WS-497: the controls' moves and sizes, the console's size)
   canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, towLine: 0, s2LaunchWheel: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
   wgTipSkid: 0, wgTipSkidH: 0.10, wgSparCap: 1, wgLaminar: 0,   // (GLIDERS: the root spar caps at the class rule)
     // (TIP-SKID: the wingtip skid, off; its depth)
@@ -10109,7 +10154,8 @@ const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube a
   gearSki: 0, skiL: 0, skiW: 0, skiTip: 0, skiAt: 0.585, skiInc: 3, skiT: 1, skiTL: 0, skiTW: 0, skiSkin: 0.051, skiBeam: 0.57, skiNotchAt: 0.49, skiMat: 0, skiColor: 0, skiHeelW: 1, skiProt: 0.03,
   // WILGA-GEAR: the trailing-link leg's rows, per station (the core's GEN_LEVER_ROW_OFF: the same table)
   ...(() => { const d = { lvArm: 0.4, lvAng: 62, lvComp: 12, lvTop: 0.72, lvReach: 0.45, lvStat: 0.07, lvLegW: 0.09, lvRootAng: 80, lvBoot: 0, lvJoint: 0,
-      twStyle: 0, twPostLen: 0.28, twPostD: 0.07, twGuard: 1, twNode: 0 }, o = {};   // (PC6-TAILWHEEL: + the oleo tailwheel's rows, _gear_page.js)
+      twStyle: 0, twPostLen: 0.28, twPostD: 0.07, twGuard: 1, twNode: 0,   // (PC6-TAILWHEEL: + the oleo tailwheel's rows, _gear_page.js)
+      agIn: 0.4, agOut: 0.45, agBend: 90, agTilt: 0, agSusp: 0 }, o = {};   // (ANGLED-LEG, WS-482: + the angled leg's rows)
     for (const k in d) { o[k] = d[k]; for (const i of [1, 2]) o['s' + i + '_' + k] = d[k]; }   // (the gear page's flat base copy too)
     return o; })() };
 // RETRACT (G3511's rule): THE RETRACTABLE GEAR'S ROWS ARE ABSENT WHILE THE GEAR IS FIXED - a build that never chose
@@ -10453,7 +10499,12 @@ function cageSpec(P) {
     rim: Math.max(0, +P.openRim || 0),
     screen: Math.round(+P.openScreen || 0) ? {
       h: Math.max(0.03, +P.openScreenH || 0.22),
-      rake: Math.max(0, Math.min(70, +P.openScreenRake || 0)) } : 0,
+      rake: Math.max(0, Math.min(70, +P.openScreenRake || 0)),
+      // WS-035 (the user: more windscreen choices for the open pits): the screen's WIDTH, a share of the opening's own
+      // fore arc centred on the pit (1 = the whole arc, as before: a short aero screen at 0.3-0.5), and its ROUNDED
+      // TOP, the corners swept down (0 = the straight top, as before; 0.9 = nearly a half-disc). Absent = today's
+      w: P.openScreenW != null && isFinite(+P.openScreenW) ? Math.max(0.15, Math.min(1, +P.openScreenW)) : 1,
+      round: Math.max(0, Math.min(0.9, +P.openScreenRound || 0)) } : 0,
   } : 0;
 
   S.cabin = { halfW: P.halfW, roofHalfW: P.roofHalfW, roofY: P.roofY,
@@ -10958,15 +11009,33 @@ function cageOpenings(m, S) {
     for (const run of walk(m.openFore)) {
       if (run.length < 3) continue;
       // the base on the decking ahead of the roll, a hair into the skin
-      const base = run.map(i => { const p = V[i], n = nOf(i);
+      let base = run.map(i => { const p = V[i], n = nOf(i);
         return [p[0] - 0.003 * n[0], p[1] - 0.003 * n[1], p[2] + gap - 0.003 * n[2]]; });
+      // WS-035: the screen's width - the arc trimmed to |x| <= w x its half-span, its ends cut where the arc crosses
+      // (w 1: untouched); then each column's height under the rounded top (round 0: every column sc.h, as before)
+      let xe = 0; for (const b of base) xe = Math.max(xe, Math.abs(b[0]));
+      if (sc.w < 1 && xe > 0) {
+        const lim = sc.w * xe, cut = [];
+        for (let k = 0; k < base.length; k++) {
+          const a = base[k], inA = Math.abs(a[0]) <= lim;
+          if (inA) cut.push(a);
+          const b = base[k + 1]; if (!b) break;
+          const inB = Math.abs(b[0]) <= lim;
+          if (inA !== inB) { const xs = (a[0] + b[0] > 0 ? 1 : -1) * lim, t = (xs - a[0]) / ((b[0] - a[0]) || 1e-12);
+            cut.push([xs, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); }
+        }
+        if (cut.length < 2) continue;
+        base = cut; xe = lim;
+      }
+      const hh = base.map(b => { if (!sc.round || !(xe > 0)) return sc.h;
+        const u = Math.min(1, Math.abs(b[0]) / xe); return sc.h * (1 - sc.round * (1 - Math.sqrt(Math.max(0, 1 - u * u)))); });
       const sheet = off => {
         const ids = [];
         for (let r = 0; r <= NR; r++) {
           const t = r / NR, row = [];
-          for (const b of base) {
-            V.push([b[0] + up[0] * sc.h * t - out[0] * off, b[1] + up[1] * sc.h * t - out[1] * off,
-                    b[2] + up[2] * sc.h * t - out[2] * off]);
+          for (let k = 0; k < base.length; k++) { const b = base[k], h = hh[k];
+            V.push([b[0] + up[0] * h * t - out[0] * off, b[1] + up[1] * h * t - out[1] * off,
+                    b[2] + up[2] * h * t - out[2] * off]);
             row.push(V.length - 1);
           }
           ids.push(row);
@@ -12230,7 +12299,7 @@ if (typeof module !== 'undefined')
                      CAGE_OPEN_ROWS, CAGE_ZERO_ABSENT, CAGE_DEFAULT_ABSENT, cageAnyOpen, cageOpenings,
                      CAGE_FRAME_KEYS, CAGE_FRAME_ORDER, CAGE_FRAME_NAMES, CAGE_LEGACY_FRAME,
                      CAGE_PILOT_ROWS, CAGE_PILOT_OLD, CAGE_PILOT_GONE,
-                     cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS,
+                     cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS, CAGE_REF_ROWS, cageRefRide,
                      CAGE_UNIT,
                      buildCage2, cageHullLines, cageHullTable, cageHullFit, cageHullFitAll, cageHullSpec, CAGE_HULL_ROWS, cageResolve, cageNamedZ, cageFirewallZ, cageSpec, cageSubdivide, cageRefitArc, cageSubdivideRegion, cageEyeLevel, cageEyeFacia,
                      cageRims, cageInterior, cageCut, cageGlassSill,
@@ -12243,7 +12312,7 @@ if (typeof window !== 'undefined')
                      CAGE_OPEN_ROWS, CAGE_ZERO_ABSENT, CAGE_DEFAULT_ABSENT, cageAnyOpen, cageOpenings,
                    CAGE_FRAME_KEYS, CAGE_FRAME_ORDER, CAGE_FRAME_NAMES, CAGE_LEGACY_FRAME,
                    CAGE_PILOT_ROWS, CAGE_PILOT_OLD, CAGE_PILOT_GONE,
-                   cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS,
+                   cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS, CAGE_REF_ROWS, cageRefRide,
                    CAGE_UNIT,
                    buildCage2, cageHullLines, cageHullTable, cageHullFit, cageHullFitAll, cageHullSpec, CAGE_HULL_ROWS, cageResolve, cageNamedZ, cageFirewallZ, cageSpec, cageSubdivide, cageRefitArc, cageSubdivideRegion, cageEyeLevel, cageEyeFacia,
                    cageRims, cageInterior, cageCut, cageGlassSill,

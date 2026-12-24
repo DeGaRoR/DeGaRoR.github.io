@@ -320,6 +320,18 @@ console.log('\n3. THE LAWS');
           `the ring: full to ${M.ringD0} m from land and ${M.ringH0} m up, gone by ${M.ringD1} / ${M.ringH1} m (the fades outside the user's numbers); AUTO's, the default (?wrefl=legacy: none)`);
         verdict(W.mirror.ringSky === true && /if \(opts\.sky && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /if \(opts\.clouds && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /const inland = 1 - sstep\(0, lake \? MIR\.lakeIn : MIR\.ringIn, MIR\.waterD\);/.test(mp2) && /const sea = \(1 - sstep\(MIR\.ringH0, MIR\.ringH1, eyeAgl\)\) \* \(1 - sstep\(MIR\.ringD0, MIR\.ringD1, ld\)\);/.test(mp2) && /ringW = lake \? inland : \(bay > 0 \? sea \+ \(1 - sea\) \* bay : sea\) \* inland;/.test(mp2) && W.mirror.ringIn > 0,
           'the ring keeps the sky and the clouds in its capture (MIR.ringSky, G2839 (b): one sky within the ring; false = the probe through alpha 0), weighted by height x distance to land'); }
+      // MIRROR EVERY N (WS-575, the user's question, 23 Dec): the capture every Nth frame, the frames between show the last one. Perf Lead's timing found it never
+      // engaged PARKED on the water: the split capture's parts ran first, a part every frame. The count comes before the parts, which wait; a jump captures at once
+      { const M = W.mirror, mp4 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip(')), sv = {};
+        for (const k of ['everyN', 'everyC', 'everyKept', 'last', 'shown', 'rt']) sv[k] = M[k];
+        const flat = () => 0, run = (n, frames, step) => { M.everyN = n; M.everyC = 0; M.everyKept = 0; M.last = { x: 0, y: 2, z: 0, wy: 0, margin: 0.4 }; M.shown = {}; M.rt = {};
+          let caps = 0; for (let i = 0; i < frames; i++) if (!W.mirrorEveryKeep({ x: i * step, y: 2, z: 0 }, flat, 0)) { caps++; M.last.x = i * step; } return caps; };
+        const parked1 = run(1, 30, 0), parked2 = run(2, 30, 0), parked3 = run(3, 30, 0), kept3 = M.everyKept, rolling3 = run(3, 30, 0.7);
+        M.everyN = 3; M.everyC = 0; M.last = { x: 0, y: 2, z: 0, wy: 0, margin: 0.4 }; const jump = W.mirrorEveryKeep({ x: M.jumpM + 1, y: 2, z: 0 }, flat, 0), turn = W.mirrorEveryKeep({ x: 0, y: 2, z: 0 }, () => 1, 0);
+        for (const k in sv) M[k] = sv[k];
+        const iK = mp4.indexOf('if (live && mirrorEveryKeep(pos, turnOf, waterY)) {'), iP = mp4.indexOf('if (part && halves && part.n === calls0 - 1)');
+        verdict(M.everyN === 1 && parked1 === 30 && parked2 === 15 && parked3 === 10 && kept3 === 20 && rolling3 === 10 && jump === false && turn === false && iK > 0 && iP > iK && /if \(part\) \{ part\.n = calls0; MIR\.part = part; \}/.test(mp4),
+          `mirror every N: 30 frames parked capture ${parked1} / ${parked2} / ${parked3} times at N = 1 / 2 / 3 (${kept3} kept), ${rolling3} rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 1 by default (the user tried N3 in flight, 23 Dec: "quite noticeable"; ?mirrorevery=3 = that try)`); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;

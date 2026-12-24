@@ -5,6 +5,7 @@
 // roll a main wheel spent off the 15 m band (the band's half width less the build's half track).
 'use strict';
 const path = require('path'), fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 require(path.join(T, 'pilot_trace.js')).loadPanel();   // (the cage's globals: an archetype's design bake needs them, as GATE HITBOX loads them)
 const C = require(path.join(T, 'flight_core.js'));
@@ -16,7 +17,7 @@ const d = [Math.cos(a.hdg), Math.sin(a.hdg)], nrm = [-d[1], d[0]];
 const lat = (x, z) => (x - a.x) * nrm[0] + (z - a.z) * nrm[1], alongOf = (x, z) => (x - a.x) * d[0] + (z - a.z) * d[1];
 let build;
 if (which === 'gen') build = () => C.buildGen();
-else { const D = require(path.join(T, '_cage_design.js')), A = D.ARCHETYPES.find(q => q.key === which.replace(/^arch:/, '')); if (!A) throw new Error('no archetype ' + which); build = () => C.buildGen(D.designBake(A.sel, A.over)); }
+else { const D = require(path.join(T, '_cage_design.js')), A = TPL.of(D).TEST_PLANES.find(q => q.key === which.replace(/^arch:/, '')); if (!A) throw new Error('no archetype ' + which); build = () => C.buildGen(D.designBake(A.sel, A.over)); }
 let td = null, latPeak = 0, latMax = 0, offBand = 0, rollN = 0, phases = [];
 const def = build(), sim = C.makeSim(def, W);
 sim.reset(0); C.placeAtAerodrome(sim, a0);

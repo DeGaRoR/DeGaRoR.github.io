@@ -43,7 +43,11 @@ if (!EM || !EP || !CW || !EP.GROUPS) {
 }
 // CABIN-CRAFT, the FIREWALL RULE (_cage_cowl.js engineFaces): a cowled pusher - or a push-pull, whose aft unit is
 // one - stands on the pod's face whatever the block rows say
-const cowledPusherRow = P => (P.cowlOn == null || +P.cowlOn) && [1, 4].includes(Math.round(+P.engMount || 0));
+// (ENGUNITS E1: the push-pull's aft unit in its own look is cowled by its own rows)
+const cowledPusherRow = P => {
+  const m = Math.round(+P.engMount || 0), PT = window.CAGE_PARTS, Q = m === 4 && PT && PT.unitOwns(P, 1) ? PT.unitP(P, 1) : P;
+  return (Q.cowlOn == null || +Q.cowlOn) && [1, 4].includes(m);
+};
 
 // ---- ENGINE-DIALS B (9 Nov, A0's brief: "prop pitch has no control of its own: the Chinook flies the 'auto' pitch,
 // which the editor can't set; the seaplane pitch comes only through the Wipline float kit") ----------------------------
@@ -201,7 +205,16 @@ const INSTALL_ROWS = new Set([
   // round whatever else the builder put there. The electric's `leads` row
   // (phase cables) is the same key and comes back with them.
   'genOn', 'mags', 'leads', 'leadR',
+  // THE CYLINDER PLATES (heads-4, the user 23 Dec: "The cylinder settings should be in the normal menu if possible, not
+  // under the generator and the custom engine"): the rocker cover plate's shape and its five sizes stand under every
+  // catalogue engine. Absent (as every save before them), the engine draws ITS OWN plate - the preset's coverStyle, the
+  // shape's sourced sizes - and the row shows that (COVER_ABSENT below); set, it rides over the preset. Drawing only:
+  // engResolve reads none of them (GATE ENGID 11c), so the engine keeps its certified name. The rest of the cylinder
+  // dress (fins, cylinder reach, the generic rocker's sizes, the pushrods) stays the custom engine's: those rows have
+  // no 'absent = the preset's own' state, so showing them would draw a catalogue engine to whatever a save holds.
+  'coverStyle', 'coverW', 'coverH', 'coverD', 'coverTop', 'coverScrews',
 ]);
+const COVER_KEYS = ['coverStyle', 'coverW', 'coverH', 'coverD', 'coverTop', 'coverScrews'];
 const INSTALL_KEYS = new Set(INSTALL_ROWS);
 for (const [name, rows] of EP.GROUPS)
   if (INSTALL_GROUPS.has(name)) for (const r of rows) INSTALL_KEYS.add(r[0]);
@@ -388,7 +401,23 @@ window.CAGE_ENG_FACTS = (P) => {
     // an engine whose centre of mass moved is a different engine — a longer
     // core, a deeper accessory case — while the fins and covers cannot move it
     && Math.abs((R.cgZ || 0) - (R0.cgZ || 0)) < 0.005;
-  if (isPreset && !ENG_FANTASY.has(psName)) return null;
+  // ENGINE ROWS (21 Dec): a catalogue engine whose gearbox ratio or maximum rpm was moved flies ITS REGISTRY ROW with that
+  // figure replaced - not the model's resolve (a 16 % jump on the R-1830, ENGINE-GAP's lesson) - named "modified <name>".
+  // Neither key moved: null, the registry row flies, to the bit
+  if (isPreset && !ENG_FANTASY.has(psName)) {
+    const c = catRowOf(P), ovG = catGearSet(P), ovM = catRpmSet(P);
+    if (!c || (!ovG && !ovM) || elec || turb) return null;
+    const row = c.row;
+    facts.powerW = row.powerW; facts.mass = row.mass; facts.rpm = row.rpm;
+    facts.gear = ovG || row.gear || 1;
+    facts.torque = facts.powerW / (2 * Math.PI * Math.max(1, facts.rpm) / 60);
+    facts.aspiration = row.aspiration || facts.aspiration;
+    if (row.critAlt > 0) facts.critAlt = row.critAlt; else delete facts.critAlt;
+    if (row.cs) facts.cs = true; else delete facts.cs;
+    if (ovM) facts.rpmMax = ovM; else if (c.drive && c.drive.rpmMax > 0) facts.rpmMax = c.drive.rpmMax; else delete facts.rpmMax;
+    facts.name = `modified ${row.name}`;
+    return facts;
+  }
   // deviated (or fantasy): name the thing by what it now is
   const kW = R.powerW / 1000;
   const sameKind = R0 && R.arch === R0.arch && !ENG_FANTASY.has(psName)
@@ -452,6 +481,37 @@ const engFromName = P => {
   const key = CAGE_JOIN_ENGINES[name];
   return key && POWERPLANTS[key] && POWERPLANTS[key].engine ? name : null;
 };
+// ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"): A
+// CATALOGUE ENGINE'S GEARBOX RATIO AND MAXIMUM RPM are shown at the engine's own (its registry row's gear, its drive
+// table's maximum) and may be moved there: moved, the engine flies its registry row with that one figure replaced,
+// named "modified <name>" (CAGE_ENG_FACTS). The saved keys keep their old meaning - eng_gearRatio 1 and eng_rpmMax 0 are
+// every build's defaults, so on a catalogue engine they mean "the engine's own" (a geared engine cannot be set to
+// exactly 1.000: a direct drive is another engine). catRowOf: the registry row of the catalogue engine picked, or null
+// (the custom engine, a fantasy preset, no row)
+const catRowOf = P => {
+  if (!P || isCustomEng(P)) return null;
+  const name = PRESET_NAMES[Math.max(0, Math.min(PRESET_NAMES.length - 1, Math.round(+P.engPreset || 0)))];
+  if (!name || !EP.PRESETS[name] || ENG_FANTASY.has(name)) return null;
+  if (typeof CAGE_JOIN_ENGINES === 'undefined' || typeof POWERPLANTS === 'undefined') return null;
+  const key = CAGE_JOIN_ENGINES[name], pp = key ? POWERPLANTS[key] : null;
+  if (!pp || !pp.engine) return null;
+  const drive = typeof GEN_DRIVE !== 'undefined' && GEN_DRIVE.eng ? GEN_DRIVE.eng[key] || null : null;
+  return { name, key, row: pp.engine, drive };
+};
+const catGearSet = P => { const g = +P.eng_gearRatio; return isFinite(g) && g >= 1 && Math.abs(g - 1) > 1e-9 ? g : 0; };
+const catRpmSet = P => (+P.eng_rpmMax > 0 ? +P.eng_rpmMax : 0);
+// is the engine's own propeller governed (what a propeller row with no choice of its own follows): the custom engine's
+// cs dial (or the catalogue row it started from), a catalogue engine's registry row, a turbine always
+const engCsOf = P => {
+  if (archOf(P) === 'turbine') return true;
+  if (archOf(P) === 'electric') return false;
+  const c = catRowOf(P);
+  if (c) return !!c.row.cs;
+  if (+P.eng_cs > 0) return true;
+  const from = engFromName(P);
+  return !!(from && POWERPLANTS[CAGE_JOIN_ENGINES[from]].engine.cs);
+};
+if (typeof window !== 'undefined') window.CAGE_ENG_CS = engCsOf;
 // the type a preset belongs to, from its own table row (null for custom)
 const presetArch = name => {
   const pre = EP.PRESETS[name];
@@ -577,6 +637,9 @@ const ROW_WHEN = {
   battOn: P => !bayElec(),
   genOn: P => !bayElec(),
   starter: P => !bayElec(),
+  // (heads-4) a plate is a flat engine's: the boxers, the Rotax 912 family
+  coverStyle: P => archOf(P) === 'flat', coverW: P => archOf(P) === 'flat', coverH: P => archOf(P) === 'flat',
+  coverD: P => archOf(P) === 'flat', coverTop: P => archOf(P) === 'flat', coverScrews: P => archOf(P) === 'flat',
 };
 // what the fit puts in the bay - battery / generator / starter, from the Instruments column's resolved electrics
 // (genSystemsResolve's own parts: GEN_ELEC_PARTS), or null with no panel layer (the rows then stand as they were)
@@ -683,6 +746,24 @@ const engRow = r => {
   return ['eng_' + k, label, m3, a, b];
 };
 const BENCH_SUBS = [];
+// ONE ID A ROW (A0, 21 Dec: two elements with one id let getElementById, a save or a gate read the hidden copy - the
+// electric motor's "reduction ratio" stood under the piston's gearbox ratio as p_eng_gearRatio). A key drawn in more
+// than one engine family's group (rpm, liquid, gearbox, cables, plumbing, tune, build) carries its group's family
+// (opts.fam): the page gives the element id to the copy of the family flown (_cage_ui.js rowIds), and a copy in a group
+// of every family (the mount's plumbing) stands down where a family's own copy shows - one row on screen, one id.
+const FAM_OF = new Map();
+const famOfShow = show => {
+  if (!FAM_OF.has(show)) FAM_OF.set(show, show === EP.isElec ? (P => archOf(P) === 'electric')
+    : show === EP.isTurbine ? (P => archOf(P) === 'turbine')
+    : show === EP.isPiston ? (P => archOf(P) !== 'electric' && archOf(P) !== 'turbine') : null);
+  return FAM_OF.get(show);
+};
+const DUP_SHOWS = {};
+for (const [gn, rows, show] of EP.GROUPS) {
+  if (gn === 'polycount') continue;
+  for (const r of rows) if (!SKIP.has(r[0]) && r[0] !== 'arch') (DUP_SHOWS[r[0]] = DUP_SHOWS[r[0]] || []).push(show);
+}
+for (const k of Object.keys(DUP_SHOWS)) if (DUP_SHOWS[k].length < 2) delete DUP_SHOWS[k];
 for (const g of EP.GROUPS) {
   const [name, rows, show] = g;
   if (name === 'polycount') continue;      // engDetail + screws live in
@@ -714,13 +795,41 @@ for (const g of EP.GROUPS) {
   // the `inherited` rules it captures before it moves the rows out. A group
   // rule would take the installation rows down with the geometry, which is
   // exactly the bug this widening exists to fix.
+  // (ENGINE ROWS, 21 Dec: the engine's governor row is off the page - the propeller's propCs; its saved key still flies)
+  if (name === 'architecture') { const q = items.findIndex(it => it[0] === 'eng_cs'); if (q >= 0) items.splice(q, 1); }
+  // (heads-4) an absent plate row shows the plate the engine draws: its catalogue entry's own, else the latent default
+  // (a function `absent`: _cage_ui.js absentOf)
+  const COVER_ABSENT = {};
+  for (const k of COVER_KEYS) COVER_ABSENT[k] = P => {
+    if (!isCustomEng(P)) {
+      const s = presetSpecOf(PRESET_NAMES[Math.max(0, Math.min(PRESET_NAMES.length - 1, Math.round(P.engPreset)))]);
+      if (s && s[k] != null) return s[k];
+    }
+    return LATENT[k];
+  };
   for (const it of items) {
     const k = it[0].slice(4);                    // the 'eng_' prefix back off
+    // ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"):
+    // the gearbox ratio and the maximum rpm on EVERY piston engine, a catalogue one's at its own (catRowOf); the
+    // governor's row moved to the propeller (propCs) - its saved key still flies a custom engine's (engCsOf, the facts)
+    if (k === 'gearRatio' && name === 'architecture') { it.push({ shown: (P, v) => { const c = catRowOf(P); return c && !(v != null && Math.abs(+v - 1) > 1e-9) ? (c.row.gear || 1) : null; } }); continue; }
+    if (k === 'rpmMax' && name === 'architecture') { it.push({ shown: (P, v) => { const c = catRowOf(P); return c && !(+v > 0) ? ((c.drive && c.drive.rpmMax) || 0) : null; } }); continue; }
     const own = ROW_WHEN[k] || null;
-    if (k in LATENT) { const o = { absent: LATENT[k] }; if (own) o.when = own; it.push(o); if (INSTALL_KEYS.has(k)) continue; }
+    if (k in LATENT) { const o = { absent: COVER_ABSENT[k] || LATENT[k] }; if (own) o.when = own; it.push(o); if (INSTALL_KEYS.has(k)) continue; }
     else if (INSTALL_KEYS.has(k)) { if (own) it.push({ when: own }); continue; }
     it.push(own ? { when: P => own(P) && isCustomEng(P) }
                 : { when: isCustomEng });
+  }
+  for (const it of items) {                       // (ONE ID A ROW, above)
+    const S = DUP_SHOWS[it[0].slice(4)];
+    if (!S) continue;
+    const mine = famOfShow(show), others = S.filter(s => s !== show).map(famOfShow).filter(Boolean);
+    const fam = mine || (P => !others.some(f => f(P)));
+    let o = null;
+    for (const x of it.slice(5)) if (x && typeof x === 'object' && !Array.isArray(x)) o = x;
+    if (!o) { o = {}; it.push(o); }
+    o.fam = fam;
+    if (!mine) { const w = o.when; o.when = w ? (P => w(P) && fam(P)) : fam; }
   }
   BENCH_SUBS.push([name === 'engine' ? 'engine geometry' : name,
                    items, { when }]);
@@ -748,6 +857,8 @@ const ENG_ITEMS = [
        const cur = PRESET_NAMES[Math.round(+P.engPreset || 0)];
        return PRESET_NAMES.map(n => (n !== CUSTOM_ENGINE && presetArch(n) !== archOf(P)) ||
                                     (!lab && SEA_LAB_PRESETS.includes(n) && n !== cur)); } }],
+  // ENGUNITS E2: the free list, a switch no panel draws (_cage_parts.js unitsFree); absent = the engines are engMount's
+  ['engFree', 'engines placed one by one', 0, 2, 1, null, { absent: 0, when: () => false }],
   ['engMount',  'mount', 0, 8, 1,
    ['nose', 'pusher (aft bulkhead)', 'over the wing (high wing)',
     'wing nacelles (twin)', 'nose + pusher (push-pull)',
@@ -759,19 +870,24 @@ const ENG_ITEMS = [
      optHide: P => { let lab = true; try { lab = !window.CAGE_RETRACT_LAB || !!window.CAGE_RETRACT_LAB(); } catch (e) {}
        return [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => i >= 7 && !lab && Math.round(+P.engMount || 0) !== i); } }],
   ['engAim',    'faces', 0, 2, 1, ['as the mount', 'puller', 'pusher'],
-   { when: P => +P.engOn && [2, 3, 5, 6].includes(Math.round(P.engMount)) }],   // (a tandem's aims are its own)
+   { when: P => +P.engOn && !+P.engFree && [2, 3, 5, 6].includes(Math.round(P.engMount)) }],   // (a tandem's aims are its own)
   ['engNacAt',  'nacelle station (semispan)', 0.15, 0.70, 0.01,
-   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) }],
+   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && P.unitKind !== 'pylonBody' }],
   // G2790: the four's outer pair (kept 0.10 of the semispan outboard of
   // the inner one by engineFaces)
   ['engNacAt2', 'outer nacelle station (semispan)', 0.30, 0.90, 0.01,
-   { when: P => +P.engOn && Math.round(P.engMount) === 6 }],
+   { when: P => +P.engOn && (Math.round(P.engMount) === 6 || P.unitCount > 1) }],
   // HULL-B8: the wing nacelles OVER the wing - on its top skin, or lifted on a pylon (_cage_cowl.js engineFaces)
   // (HULL-B30: 'on the rear fuselage' - the Be-103's: each nacelle on a stub pylon from the fuselage's side behind the wing)
   ['engNacOver', 'nacelles', 0, 2, 1, ['through the wing', 'over the wing (on the skin)', 'on the rear fuselage (stub pylons)'],
-   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) }],
+   { optHide: P => [0, 1, 2].map(i => i === 2 && !!P.unitKind),
+     when: P => +P.engOn && (!P.unitKind || P.unitKind === 'wing') && [3, 5, 6].includes(Math.round(P.engMount)) }],
   ['engNacLift', 'nacelle pylon height', 0, 1.0, 0.01,
-   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && +P.engNacOver > 0, dim: 'm' }],
+   { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && +P.engNacOver > 0 && P.unitKind !== 'wing', dim: 'm' }],
+  // ENGUNITS E1m: the mount of an engine bolted to the wing itself - the tubes to the spar the frame hangs it on, or none
+  // drawn (WING-BARE, absent). An engine whose nacelle houses it keeps its plate: the nacelle's firewall
+  ['engSparMount', 'engine mount', 0, 1, 1, ['none drawn', 'tubes to the wing spar'],
+   { absent: 0, when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && !(+P.engNacOver > 0) }],
   ['engRotate',  'rotation (pair)', 0, 2, 1,
    ['same hand', 'counter-rotating, tops inward', 'counter-rotating, tops outward'],
    { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) }],
@@ -795,7 +911,7 @@ const ENG_ITEMS = [
   // HULL-B17: WHERE the over-the-wing pylon stands - on the wing (its centre section, or the cabin roof between the roots)
   // or on the fuselage BEHIND THE CABIN (the Icon's), engPylonAft behind the trailing edge
   ['engPylonAt', 'pylon stands on', 0, 1, 1, ['the wing', 'the fuselage, behind the cabin'],
-   { when: P => +P.engOn && Math.round(P.engMount) === 2 }],
+   { when: P => +P.engOn && !P.unitKind && Math.round(P.engMount) === 2 }],
   // (HULL-B37: negative = forward of the trailing edge, the nacelle into the wing - the Super Petrel's tower)
   ['engPylonAft', 'behind the trailing edge', -1.5, 1.5, 0.01,
    { when: P => +P.engOn && Math.round(P.engMount) === 2 && Math.round(+P.engPylonAt || 0) === 1, dim: 'm' }],
@@ -805,10 +921,20 @@ const ENG_ITEMS = [
   ['engPylonFwd', 'pylon forward of the engine', -0.6, 0.8, 0.01,
    { when: P => +P.engOn && Math.round(P.engMount) === 2 && Math.round(+P.engPylonAt || 0) === 1, dim: 'm' }],
   // HULL-B14: the pylon's FORM - the V legs (to both roots) or one wing-section blade on the centreline (flown so)
+  // ENGUNITS E1 (the user: "in-line push-pull = one nacelle joining both engines and cowls"): the tandem's two cowls as
+  // one body, and how far apart its engines stand. Absent = two nacelles back to back, a hand's gap, as ever
+  ['engJoin', 'the two engines wear', 0, 1, 1, ['a nacelle each', 'one nacelle, joining both'],
+   { absent: 0, when: P => +P.engOn && Math.round(P.engMount) === 7 && +P.cowlOn }],
+  ['engJoinLen', 'nacelle length between the engines', 0.08, 1.5, 0.01, null,
+   { absent: 0.08, dim: 'm', when: P => +P.engOn && Math.round(P.engMount) === 7 && +P.cowlOn && +P.engJoin > 0 }],
   ['engPylonForm', 'pylon form', 0, 1, 1, ['V legs', 'single blade'],
    { when: P => +P.engOn && ([2, 7].includes(Math.round(P.engMount)) || (+P.engNacOver > 0 && +P.engNacLift > 0.02)) }],
   ['engPylonFair', 'pylon', 0, 3, 1, ['bars + cables', 'fairing', 'wing-section fairing', 'blended fairing'],
    { when: P => +P.engOn && ([2, 7].includes(Math.round(P.engMount)) || (+P.engNacOver > 0 && +P.engNacLift > 0.02)) }],
+  // ENGUNITS E1m (the user: "every pylon either simple tubes or the aerodynamic fairing"): the single blade and the rear
+  // fuselage's stubs as bare tubes. The V legs have theirs above (bars + cables); absent = the fairing, as ever
+  ['engPylonTube', 'pylon drawn as', 0, 1, 1, ['an aerodynamic fairing', 'simple tubes'],
+   { absent: 0, when: P => +P.engOn && pylonTubeable(P) }],
   // G250: the label says what the row is — the THRUST LINE. It moves the
   // engine vertically, so the CG line in the room does not move (the user
   // read "the engine stand barely moves the CG" off exactly this slider);
@@ -841,6 +967,13 @@ const ENG_ITEMS = [
   ['propeller', grpItems('g_prop').concat([
     // ENGINE-DIALS B: THE PITCH, a row of its own (see PROP_PITCHES)
     ['propPitch', 'pitch', 0, PROP_PITCHES.length - 1, 1, PROP_PITCH_LABELS],
+    // ENGINE ROWS (the user, 21 Dec: "variable pitch under the propeller items"): A CONSTANT-SPEED PROPELLER, the
+    // propeller's choice (spec prop.governed; Propeller n's its own with the propeller's rows, _cage_parts.js propLook).
+    // No choice made: the row shows what the engine says (engCsOf) and the propeller follows it, as every saved card.
+    // A piston's choice: a turbine's is always governed, an electric's never
+    ['propCs', 'constant-speed propeller (a governor holds the rpm)', 0, 1, 1,
+     { when: P => +P.engOn && +P.propOn && archOf(P) !== 'electric' && archOf(P) !== 'turbine',
+       shown: (P, v) => v == null ? (engCsOf(P) ? 1 : 0) : null }],
   ]), { when: P => +P.engOn && +P.propOn }],
 ];
 const host = (PAGE.groupsOverride || []).find(g => g[0] === '2 · engine');
@@ -870,7 +1003,7 @@ const matCache = {};
 const ENG_SEC = {
   emCase: 'engBlock', emRidge: 'engBlock', emSump: 'engBlock',
   emAcc: 'engBlock', emPad: 'engBlock',
-  emBarrel: 'engJug', emFin: 'engJug', emHead: 'engJug',
+  emBarrel: 'engJug', emFin: 'engJug', emHead: 'engHead', emHeadFin: 'engHead',   // (the heads' own row, 21 Dec)
   emRocker: 'engCover',
   // G156: the braces. `emPuck` stays out — a rubber mount puck is rubber for
   // what it does, and `emFirewall` is the airframe's, not the engine's.
@@ -887,6 +1020,15 @@ const ENG_SEC = {
 //                2  a WING-SECTION fairing (a symmetric 18 % aerofoil, chord fore / aft), the cables hidden.
 // The fairing tapers from the feet's spread to the plate's width; cage metres, the layer's own frame.
 const PYLON_R = 0.021, PYLON_RAIL = 0.016, PYLON_CABLE = 0.0022;
+// ENGUNITS E1m: what the last placement drew as engine mounts (CAGE_ENG.mounts, GATE MOUNTMATCH): { unit, role, a, b }, the
+// layer's own metres; `b` is the airframe's end of a leg or a brace
+let MOUNTS = [], MOUNT_UNIT = 0;
+const mountMember = (role, a, b) => { MOUNTS.push({ unit: MOUNT_UNIT, role, a: a.slice(), b: b.slice() }); };
+// the pylons that can be drawn either way: one blade (over the wing, or under a lifted nacelle), the rear fuselage's stubs
+function pylonTubeable(P) {
+  const m = Math.round(+P.engMount || 0), ov = Math.round(+P.engNacOver || 0), blade = Math.round(+P.engPylonForm || 0) === 1;
+  return ([2, 7].includes(m) && blade) || ([3, 5, 6].includes(m) && (ov === 2 || (ov === 1 && blade && +P.engNacLift > 0.02)));
+}
 // HULL-B16: THE BLENDED FAIRING (engPylonFair 3, the user: "you keep that one because it's great, but another option
 // would be ... an aero-fitted one ... the nuclear power plant chimney shape ... a flat surface at the bottom and a flat
 // surface at the top ... wider at the base"): the fin section held up the height, and a FILLET at each end - a quarter
@@ -1152,7 +1294,8 @@ function pylonHug(bag, jbag, C, o) {
 // - the V legs' mount (engPylonForm 0) or ONE blade (1, drawPylonBlade). `C` the caster (pylonCaster), null = the old
 // flat ends at the feet and the plate
 function drawPylonMount(group, f, P, GK, aft, C) {
-  if (Math.round(+P.engPylonForm || 0) === 1) return drawPylonBlade(group, f, P, GK, aft, C);
+  if (Math.round(+P.engPylonForm || 0) === 1)
+    return +P.engPylonTube > 0 ? drawPylonTubes(group, f, P, GK, aft, C) : drawPylonBlade(group, f, P, GK, aft, C);
   const style = Math.max(0, Math.min(3, Math.round(+P.engPylonFair || 0)));
   const ch = f.chord || 1.4, Lp = Math.max(0.30, 0.42 * ch), ox = f.x || 0;
   // the plate stands UNDER the engine: a pusher's block hangs aft of its face, a tractor's forward of it
@@ -1172,7 +1315,7 @@ function drawPylonMount(group, f, P, GK, aft, C) {
   if (style === 0) {
     GK.tube(bars, top.fL, top.fR, PYLON_RAIL, 10); GK.tube(bars, top.rL, top.rR, PYLON_RAIL, 10);
     GK.tube(bars, top.fL, top.rL, PYLON_RAIL, 10); GK.tube(bars, top.fR, top.rR, PYLON_RAIL, 10);
-    for (const k of ['fL', 'fR', 'rL', 'rR']) GK.tube(bars, top[k], foot[k], PYLON_R, 12);
+    for (const k of ['fL', 'fR', 'rL', 'rR']) { GK.tube(bars, top[k], foot[k], PYLON_R, 12); mountMember('leg', top[k], foot[k]); }
     const mb = bars.mesh(group, matOf('emMount')); if (mb) mb.name = 'engPylon';
     // the bracing cables between the pillars: each side's plane, the front and the rear pairs
     for (const [a, b] of [[top.fL, foot.rL], [top.rL, foot.fL], [top.fR, foot.rR], [top.rR, foot.fR],
@@ -1245,6 +1388,38 @@ function pylonMeshes(group, fair, jb, blendTop) {
   // engine mount on rubber - its joints are the fairing's own skin, not the black puck band
   const j = jb.mesh(group, blendTop && m ? m.material : matOf('emPuck'));
   if (j) j.name = blendTop ? 'engPylon' : 'engPylonJoint';
+}
+// ENGUNITS E1m: THE SINGLE PILLAR AS BARE TUBES - the frame's own members (61_gen_frame, pylonForm 'blade': a narrow root
+// fitting, 0.06 a side, at the front and the rear station; each side's end of the plate tied to all four): four legs, an X in
+// each side's plane, the rails and the root's own frame. Each foot drops onto what stands under it (the caster's rays)
+const PYLON_ROOT = 0.06;                        // 61_gen_frame BLADE_ROOT
+function drawPylonTubes(group, f, P, GK, aft, C) {
+  const ch = f.chord || 1.4, Lp = Math.max(0.30, 0.42 * ch), ox = f.x || 0, xt = 0.06, ft = f.foot;
+  const y0 = f.yc - f.halfH, zc = f.z + (aft ? -1 : 1) * (Lp / 2 - 0.05) + (+f.pylonFwd || 0), zF = zc + Lp / 2, zR = zc - Lp / 2;
+  const yF = ft.yF != null ? ft.yF : ft.y, yR = ft.yR != null ? ft.yR : ft.y;
+  if (y0 < Math.max(ft.y, yF, yR) + 0.03) return;                             // (HULL-B79: in the wing, no pylon)
+  const bag = GK.Bag(), tube = (role, a, b, r) => { GK.tube(bag, a, b, r, 10); mountMember(role, a, b); };
+  const down = (x, z, y) => { const h = C && C.cast([x, y0, z], [0, -1, 0], ['body', 'wing'], 3); return h ? y0 - h.t - 0.005 : y - 0.005; };
+  const S = [-1, 1].map(s => ({ tF: [ox + s * xt, y0, zF], tR: [ox + s * xt, y0, zR],
+    fF: [ox + s * PYLON_ROOT, down(ox + s * PYLON_ROOT, ft.zF, yF), ft.zF], fR: [ox + s * PYLON_ROOT, down(ox + s * PYLON_ROOT, ft.zR, yR), ft.zR] }));
+  for (const q of S) {
+    tube('leg', q.tF, q.fF, PYLON_R); tube('leg', q.tR, q.fR, PYLON_R);
+    tube('brace', q.tF, q.fR, 0.7 * PYLON_R); tube('brace', q.tR, q.fF, 0.7 * PYLON_R);
+    tube('rail', q.tF, q.tR, PYLON_RAIL); tube('rail', q.fF, q.fR, PYLON_RAIL);
+  }
+  for (const k of ['tF', 'tR', 'fF', 'fR']) tube('rail', S[0][k], S[1][k], PYLON_RAIL);
+  const m = bag.mesh(group, matOf('emMount')); if (m) m.name = 'engPylon';
+}
+// ...and a rear-fuselage nacelle's stub: the mount plate's four corners to the body's side, high and low at two stations
+function drawStubTubes(group, f, GK) {
+  const sd = Math.sign(f.x || 1), w = 0.6 * f.halfW, h = 0.55 * f.halfH, z = f.z, F = f.side.feet.map(p => [sd * p[0], p[1], p[2]]);
+  const iT = [f.x - sd * w, f.yc + h, z], iB = [f.x - sd * w, f.yc - h, z], oT = [f.x + sd * w, f.yc + h, z], oB = [f.x + sd * w, f.yc - h, z];
+  const bag = GK.Bag(), tube = (role, a, b, r) => { GK.tube(bag, a, b, r, 10); mountMember(role, a, b); };
+  tube('leg', iT, F[0], PYLON_R); tube('leg', iB, F[1], PYLON_R);             // square to the body at the plate's station
+  tube('leg', oT, F[2], PYLON_R); tube('leg', oB, F[3], PYLON_R);             // ...aft and in: what holds the thrust
+  tube('brace', iT, F[1], 0.7 * PYLON_R); tube('brace', iT, F[2], 0.7 * PYLON_R); tube('brace', iB, F[3], 0.7 * PYLON_R);
+  for (const [a, b] of [[iT, iB], [oT, oB], [iT, oT], [iB, oB]]) tube('rail', a, b, PYLON_RAIL);
+  const m = bag.mesh(group, matOf('emMount')); if (m) m.name = 'engPylon';
 }
 // HULL-B14: THE SINGLE BLADE - one symmetric wing-section post on the mount's centreline, 12 % thick
 // (HULL-B38: a vertical prism under the plate - its chord the mean of the feet's spread and the plate's - hugging what
@@ -1511,6 +1686,9 @@ function applyEngPreset(P, name) {
     }
   P.eng_screws = base.screws ? 1 : 0;
   for (const k of late) P['eng_' + k] = base[k];
+  // (heads-4) the plate rows ride over a catalogue engine now, so a plate the last engine left must not dress the next:
+  // a preset that does not name a plate row takes it back to absent (= the new engine's own plate)
+  for (const k of COVER_KEYS) if (base[k] === undefined) delete P['eng_' + k];
 }
 // THE ONE EXPORT of that mapping (2026-08-31): the birth flow bakes a
 // preset's values into a FRESH cage before cageToSpec (design_flow.js), and
@@ -1568,7 +1746,7 @@ PAGE.post = ctx => {
     const NF = window.CAGE_NOSE, m = Math.round(+P.engMount || 0);
     // (ENGINE-CONFIGS-2: the three's and the four's nacelles stand on the wing too - mounts 5 and 6)
     // (THE HANGING NACELLE: a pusher on the mast's back face stands on the wing's mast too)
-    if (!+P.engOn || !([2, 3, 5, 6, 7].includes(m) || (m === 1 && +P.hangOn)) || !NF || !NF.engineFaces) return null;
+    if (!+P.engOn || !(window.CAGE_PARTS.unitsOnWing(P) || (m === 1 && +P.hangOn)) || !NF || !NF.engineFaces) return null;
     const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
     const faces = NF.engineFaces(ctx.mesh, FS, P);
     // (HULL-B38: the pylon's ends read the wing's skins too - its top and underside under each mount, every plane - so
@@ -1602,6 +1780,21 @@ function rodAxis(P, FS) {
 }
 // the layer's own build; `prev` is the first pass's units when the wing places
 // it again (G2880) - superseded, their propeller check stands down
+// ENGUNITS E2: what a new engine's starting place is worked out from (_cage_parts.js nextStation, kindWhyNot): the wing's
+// semispan, the disc's radius, the body's half-width at the wing, metres; whether there is a wing, and an aft bulkhead
+// (a fin engine is hung on the one centreline fin's own truss, 61_gen_frame: twin booms and a V-tail have none)
+const finForEngine = P => !+P.boomTwin && !(+P.stCant >= 20);
+window.CAGE_UNIT_ENV = P => {
+  const W0 = window.CAGE_WING, W = W0 && W0.planes ? W0.planes[W0.upper] || W0 : W0, AF = window.CAGE_GEAR && window.CAGE_GEAR.AF;
+  let half = 0.55;
+  try { let e = null; for (let k = 0; W && W.leAt && !e && k <= 40; k++) e = W.leAt(0.05 * k);
+    if (e && AF) { const s = AF.surf(Math.min(AF.z1 - 1e-3, Math.max(AF.z0 + 1e-3, e.z)), Math.PI / 2); if (s && isFinite(s[0])) half = Math.abs(s[0]); } } catch (e) {}
+  // (the blades' distance ahead of the mount's face, off the engine drawn now; the booms' outer face)
+  const U = window.CAGE_ENG && window.CAGE_ENG.units && window.CAGE_ENG.units[0], TB = window.CAGE_BOOMS;
+  const len = U && U.propAt && isFinite(U.faceZ) ? Math.abs(U.propAt[2] - U.faceZ) : 0.9;
+  return { len, boom: TB && +P.boomTwin ? TB.x + (TB.r0 || 0.1) : 0, fin: finForEngine(P), semi: (W && W.semi) || 5, R: 0.5 * Math.max(0.2, +P.cw_propD || 1.5), half, wing: !!(W && W.leAt && (P.wingOn == null || +P.wingOn)),
+           aft: !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P))) };
+};
 function engPlace(ctx, prev) {
   const { scene, mesh, P, stat } = ctx;
   if (prev) prev.superseded = true;
@@ -1610,7 +1803,7 @@ function engPlace(ctx, prev) {
   battDispose(); BATT_REC = null;   // WS-252: the last build's battery, wherever it stood
   // OPEN-ORDER (10 Dec): AND THE LAST BUILD'S ENGINE. A build with the engine off returned below with it still standing: the LS4 was
   // refused for the Super Petrel's propeller, and after the Cub it flew with the Cub's engine place in its spec (+2.2 kg, CG 12 mm forward)
-  window.CAGE_ENG = null; window.CAGE_COOL_HEADS = null;
+  window.CAGE_ENG = null; window.CAGE_COOL_HEADS = null; MOUNTS = [];
   if (!P.engOn) return null;
 
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
@@ -1628,15 +1821,20 @@ function engPlace(ctx, prev) {
   // hang the nacelles on" when the count was a table on engMount)
   const PTU = window.CAGE_PARTS;
   const want = PTU && PTU.engineCount ? PTU.engineCount(P) : (({ 3: 2, 4: 2, 5: 3, 6: 4 })[mountK] || 1);
-  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).map(u => (u.src || {}).mount) : [mountK];
+  // (ENGUNITS E2: in a free list every engine's mount rows are its unit's: PK(u), P itself otherwise)
+  const FREE = !!(PTU && PTU.unitsFree && PTU.unitsFree(P)), PKS = [];
+  const PK = u => { const i = (u && u.unit) || 0; return FREE ? PKS[i] || (PKS[i] = PTU.unitP(P, i)) : P; };
+  // (a free list says why for the engines it could not draw, not for its first ones)
+  const srcM = PTU && PTU.engUnitsOf ? PTU.engUnitsOf(P).filter(u => !FREE || !units.some(f => (f.unit || 0) === u.n)).map(u => (u.src || {}).mount) : [mountK];
   const aftFace = !!(+P.rearAperture || (CG2 && CG2.cageAftEngineFace && CG2.cageAftEngineFace(P)));
   const whyLost = srcM.includes(1) && (srcM.length === 1 || !aftFace)
       ? (aftFace ? 'no aft bulkhead face' : 'an aft engine needs the pod to end at the aft bulkhead (Rod & pod, or twin booms)')
     : srcM.includes(2) ? ([0, 3].includes(Math.round(P.wgPos || 0)) ? 'no wing to sit on' : 'the over-the-wing mount needs a HIGH wing (or a parasol)')
     : srcM.includes(3) ? 'no wing to hang the nacelles on'
+    : FREE && srcM.includes(8) && !finForEngine(P) ? 'the engine needs one fin on the centreline'
     : srcM.includes(8) ? 'no fin to stand on'
     : 'no engine face on this body';
-  if (units.length < want) window.CAGE_ENG_LOST = { mount: mountK, want, got: units.length, why: whyLost };
+  if (units.length < want) window.CAGE_ENG_LOST = Object.assign({ mount: mountK, want, got: units.length, why: whyLost }, FREE ? { free: 1 } : {});
   if (!units.length) {
     if (stat) stat.textContent += '  ·  engine: ' + whyLost;
     return null;
@@ -1708,7 +1906,7 @@ function engPlace(ctx, prev) {
   // runs behind it. Group k > 0 names its spinner/prop with a '#k' suffix so
   // the join can spin each one about its own hub.
   const unitOut = [], unitG = [];
-  const spinGeo = (() => {
+  const mkSpinGeo = () => {
     const d2 = Math.max(0.35, Math.min(2, CW.P.detail || 1));
     const NS = Math.max(10, Math.round(16 * d2));
     const SA = Math.max(20, Math.round(40 * d2));
@@ -1780,13 +1978,50 @@ function engPlace(ctx, prev) {
     geo.setIndex(idx);
     geo.computeVertexNormals();
     return geo;
-  })();
+  };
+  const spinGeo = mkSpinGeo();
   const propInfo = P.propOn ? CW.propGeometry() : null;
   const ex = Math.max(0, P.explodeD || 0) * FS;
   // WING-BARE: a nacelle on the wing itself (not a pod housing the engine, not a pylon) - drawn without the bench mount
   const wingBare = u => !!(u && u.kind === 'nacelle' && u.face && !u.face.over && !u.face.podSized);
   let MBare = null;
+  // ENGUNITS E1m: THE WING ENGINE ON ITS SPAR (the parked spar anchor, flydiy-notes/PARKED-WING-SPAR-ANCHOR-2026-12-01.md; its
+  // blocker went with G2880 - the engine is placed again over the wing this build publishes): the bench's own truss, its
+  // four airframe ends the spar's fittings (_cage_cowl.js sparFittings) instead of a plate's corners, turned into the
+  // unit's frame. null when a fitting is not behind the engine (a block slid back over the spar): nothing drawn, as before
+  const sparMesh = u => {
+    const f = u.face, t = (+PK(u).engTilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), q = u.aft ? -1 : 1;
+    const o = [(f.x || 0) + q * ax.x, f.yc + ax.y + (+PK(u).engY || 0), f.z - q * zFw];
+    const L = f.spar.map(p => { const x = p[0] - o[0], y = p[1] - o[1], z = p[2] - o[2]; return [q * x, c * y + s * z, q * (c * z - s * y)]; });
+    // (15 mm: a lug bolted straight to the spar. The Lazair's engines stand 36 mm ahead of theirs)
+    if (L.some(p => p[2] > R.place.zAft - 0.015)) return null;
+    const top = L.slice().sort((a, b) => b[1] - a[1]), pts = [top.slice(0, 2), top.slice(2)].map(r => r.sort((a, b) => a[0] - b[0])).flat();
+    let m; try { m = EM.engMeshBuild(Object.assign({}, spec, { fwOn: 0, fwShape: undefined, mount: 1, mountPts: pts })); } catch (e) { return null; }
+    for (const p of f.spar) mountMember('leg', [o[0], o[1], f.z], p);
+    return m;
+  };
+  // PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): an engine with its own propeller
+  // (_cage_parts.js propOwns, on it or up the engines it copies) draws ITS cone and blades - the cowl tool's rows set from
+  // its own for that unit, the cone and the blade built again, then the aeroplane's put back. Every other unit shares
+  // the one built above, as before
+  const PTP = window.CAGE_PARTS;
+  const propOf = u => {
+    const i = (u && u.look) || 0;
+    if (!i || !PTP || !PTP.propOwns) return 0;
+    for (let q = PTP.wears(P, i); q > 0; q = PTP.wears(P, PTP.copyOf(P, q))) if (PTP.propOwns(P, q)) return q;
+    return 0;
+  };
   units.forEach((u, k) => {
+    let uSpin = spinGeo, uProp = propInfo, propBack = null;
+    { const q = propOf(u);
+      if (q) {
+        const Q = PTP.unitP(P, u.look), was = {}, pc = PCUR;
+        for (const k2 of SPINPROP_KEYS) { was[k2] = CW.P[k2]; if (Q['cw_' + k2] !== undefined && CW.P[k2] !== undefined) CW.P[k2] = Q['cw_' + k2]; }
+        PCUR = Q;
+        uSpin = mkSpinGeo(); uProp = P.propOn ? CW.propGeometry() : null;
+        propBack = () => { for (const k2 of SPINPROP_KEYS) CW.P[k2] = was[k2]; PCUR = pc; };
+      } }
+    try {
     const f = u.face, sfx = k ? '#' + k : '';
     const ug = new THREE.Group();
     // G179.2: NAMED at the source, so the join makes the whole unit ONE
@@ -1800,7 +2035,10 @@ function engPlace(ctx, prev) {
     // a unit whose face is synthetic when the first unit's is not draws
     // its own mount plate, sized to its face
     let MU = M;
-    if (wingBare(u)) {
+    MOUNT_UNIT = k;
+    const onSpar = wingBare(u) && f.spar ? sparMesh(u) : null;
+    if (onSpar) MU = onSpar;
+    else if (wingBare(u)) {
       // WING-BARE (the user 1 Dec, the Lazair: "2 plates meaning nothing, and struts meaning nothing either" - "park the
       // mount. Just remove the visuals for now"): an engine bolted on the wing itself draws NO bench mount - no plate, no
       // mount tubes, no braces, and so nothing on the plate's plane (battery, ECU, services: G32's fwPlane). DRAWING
@@ -1811,14 +2049,14 @@ function engPlace(ctx, prev) {
       if (!MBare) { try { MBare = EM.engMeshBuild(Object.assign({}, spec, { fwOn: 0, mount: 0, mountX: 0, fwShape: undefined })); } catch (e) { MBare = M; } }
       MU = MBare;
     } else if (!!f.synthetic !== !!face.synthetic || !!f.podSized !== !!face.podSized) {
-      try { MU = EM.engMeshBuild(Object.assign({}, spec, { fwOn: f.synthetic ? 1 : 0, fwShape: podOutline(f, P) || undefined,
+      try { MU = EM.engMeshBuild(Object.assign({}, spec, { fwOn: f.synthetic ? 1 : 0, fwShape: podOutline(f, PK(u)) || undefined,
         fwW: Math.max(0.2, Math.min(2.2, 2 * f.halfW)), fwH: Math.max(0.2, Math.min(2.2, 2 * f.halfH)) })); }
       catch (e) { MU = M; }
     }
     const engMesh = meshFrom(MU);
     ug.add(engMesh);
     const ng = new THREE.Group();
-    if (P.spinOn == null || +P.spinOn) ng.add(new THREE.Mesh(spinGeo, propMat('spinner')));   // CAR-1: the cone may be off
+    if (P.spinOn == null || +P.spinOn) ng.add(new THREE.Mesh(uSpin, propMat('spinner')));   // CAR-1: the cone may be off
     ng.position.set(0, k ? 0 : SDY, nOff);   // cone base -> flange + dial (SPIT-SHAFT: on the raised shaft)
     // G55: NAMED for the join's snapshot (G47.2's prescription) — the parts
     // that turn with the propeller carry their identity at the source
@@ -1834,9 +2072,9 @@ function engPlace(ctx, prev) {
       const pm = propMat();
       for (let b0 = 0; b0 < Math.round(CW.P.bladeN); b0++) {
         const b = new THREE.Group();
-        b.add(new THREE.Mesh(propInfo.geom, pm));
-        b.add(new THREE.Mesh(propInfo.root, pm));
-        b.add(new THREE.Mesh(propInfo.tip, pm));
+        b.add(new THREE.Mesh(uProp.geom, pm));
+        b.add(new THREE.Mesh(uProp.root, pm));
+        b.add(new THREE.Mesh(uProp.tip, pm));
         b.rotation.z = b0 / Math.round(CW.P.bladeN) * Math.PI * 2;
         pg.add(b);
       }
@@ -1849,9 +2087,10 @@ function engPlace(ctx, prev) {
     // aeroplane's front. three.js composes the Euler as Rx·Ry, so the same
     // +x rotation dips a nose unit's crank and raises an aft unit's (its y
     // flip is applied first): one sign for both.
-    ug.rotation.x = (+P.engTilt || 0) * Math.PI / 180;
+    const Pk = PK(u);
+    ug.rotation.x = (+Pk.engTilt || 0) * Math.PI / 180;
     ug.position.set((f.x || 0) + (u.aft ? -ax.x : ax.x),
-                    f.yc + ax.y + (P.engY || 0),
+                    f.yc + ax.y + (+Pk.engY || 0),
                     u.aft ? f.z + zFw : f.z - zFw);
     if (ex > 0) {
       ng.position.z += ex * 1.5;
@@ -1869,6 +2108,7 @@ function engPlace(ctx, prev) {
         const sg = Math.sign(p[0]);
         GK.tube(bag, p, [0.25 * sg * xt, yF + (p[1] > yP ? 0.22 : -0.22), zL], PYLON_R, 10);
         GK.tube(bag, p, [0.25 * sg * xt, yF, zM], 0.8 * PYLON_R, 10);
+        if (!+P.cowlOn) { mountMember('leg', p, [0.25 * sg * xt, yF + (p[1] > yP ? 0.22 : -0.22), zL]); mountMember('brace', p, [0.25 * sg * xt, yF, zM]); }
       }
       GK.tube(bag, plate[0], plate[1], PYLON_RAIL, 8); GK.tube(bag, plate[2], plate[3], PYLON_RAIL, 8);
       GK.tube(bag, plate[0], plate[2], PYLON_RAIL, 8); GK.tube(bag, plate[1], plate[3], PYLON_RAIL, 8);
@@ -1885,14 +2125,16 @@ function engPlace(ctx, prev) {
         const pl = new THREE.Mesh(new THREE.BoxGeometry(0.09, h, Math.max(0.25, 0.42 * (f.chord || 1))), matOf('emMount'));
         pl.position.set(f.x || 0, f.yBase + h / 2, f.z + 0.05);
         group.add(pl);
-      } else drawPylonMount(group, f, P, GK, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
+      } else drawPylonMount(group, f, Pk, GK, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
     }
     // HULL-B78: THE CABANE AS A CENTRAL PYLON - drawn by the wing layer now, after the wing it stands under (_cage_wing
     // cabPylonDraw: this layer runs BEFORE the wing's, so CAGE_WING here was the previous build's - missing on a first)
     // HULL-B30: A NACELLE ON THE REAR FUSELAGE stands on a STUB PYLON - a short wing-section blade from the fuselage's
     // side (its root flared into the skin, 18 % thick) to the nacelle's inboard flank (16 %, a small fillet), its chord
     // the nacelle's mount station over 0.85 m; the frame's stub truss (61_gen_frame pylonAt 'body') inside it
-    if (u.kind === 'nacelle' && f.side && window.GEAR_KIT) {
+    if (u.tandemRear && u.kind === 'nacelle') { /* (E2: the pair's one pylon or stub stands under its front engine) */ }
+    else if (u.kind === 'nacelle' && f.side && f.side.feet && window.GEAR_KIT) drawStubTubes(group, f, window.GEAR_KIT);
+    else if (u.kind === 'nacelle' && f.side && window.GEAR_KIT) {
       const GK = window.GEAR_KIT, bag = GK.Bag(), sd = Math.sign(f.x || 1);
       const x0 = sd * (f.side.x - 0.04), x1 = (f.x || 0) - sd * 0.6 * f.halfW, y0 = f.side.y, y1 = f.yc;
       const C0 = 0.95, C1 = 0.75, NR = 10, NS = 24, path = [], rows = [];
@@ -1908,8 +2150,8 @@ function engPlace(ctx, prev) {
     }
     // HULL-B8: a wing nacelle lifted over the wing stands on the same mount, drawn about its own station
     // (HULL-B38: at its own x in the layer's frame - the rays read the wing and the nacelle where they are)
-    if (u.kind === 'nacelle' && f.foot && window.GEAR_KIT)
-      drawPylonMount(group, f, P, window.GEAR_KIT, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
+    if (u.kind === 'nacelle' && f.foot && !u.tandemRear && window.GEAR_KIT)
+      drawPylonMount(group, f, Pk, window.GEAR_KIT, !!u.aft, pylonCaster(ctx, FS, [(f.x || 0) - 1.0, (f.x || 0) + 1.0, f.z - 1.1, f.z + 1.1]));
     // THE EXHAUST EXIT IN THE SCENE'S OWN FRAME (G70). The mesh measured it in
     // the engine's local frame; the group has just been placed on the thrust
     // line, so one localToWorld puts it in the same metric frame the gear
@@ -1945,10 +2187,13 @@ function engPlace(ctx, prev) {
     // tilt (ug.rotation), in the same frame - the aids draw the disc square to it
     let propAxis = null;
     if (pg) { const av = new THREE.Vector3(0, 0, 1).applyQuaternion(ug.quaternion); propAxis = [av.x, av.y, av.z]; }
-    unitOut.push({ kind: u.kind, aft: !!u.aft, exhaustAt, exhaustDir, faceZ: f.z, faceYc: f.yc, propAt, propAxis,
+    unitOut.push({ kind: u.kind, aft: !!u.aft, list: u.unit || 0, eng: u.look || 0,
+                   mountZ: f.aftRoof && f.foot ? 0.5 * (f.foot.zF + f.foot.zR) : f.side ? f.side.z : null,   // (E1m: where a pylon or a stub stands on the body)
+                   exhaustAt, exhaustDir, faceZ: f.z, faceYc: f.yc, propAt, propAxis,
                    at: [ug.position.x, ug.position.y, ug.position.z],
                    prop: pg ? { hub: propHub, R: 0.5 * Math.max(0.2, +CW.P.propD || 1.5), group: pg } : null,
                    propFit: null });
+    } finally { if (propBack) propBack(); }
   });
   scene.add(group);
   const exhaustAt = unitOut[0].exhaustAt;
@@ -2014,6 +2259,19 @@ function engPlace(ctx, prev) {
         const miss = Math.abs(hy - RA.y(u.faceZ - hz)) - R - RA.r;
         if (miss < 0) why.push('through the rod boom (' + Math.round(-1000 * miss) + ' mm of blade past it)');
       }
+      // ENGUNITS E2: engines placed one by one: a disc turning in another's plane within its reach (a list's presets keep
+      // their own stations, checked by their gates)
+      // ...and one turning through a twin boom (its tube from the wing to its tail end)
+      const TB = FREE && +P.boomTwin ? window.CAGE_BOOMS : null;
+      if (TB && hz < TB.zRoot && hz > TB.zTip) {
+        const by = TB.yAx ? TB.yAx(hz) : TB.y, miss = Math.hypot(Math.abs(hx) - TB.x, hy - by) - R - (TB.r0 || 0.1);
+        if (miss < 0) why.push('through the tail boom (' + Math.round(-1000 * miss) + ' mm of blade past it)');
+      }
+      if (FREE) for (const v of unitOut) {
+        if (v === u || !v.prop) continue;
+        const [x2, y2, z2] = v.prop.hub, d = Math.hypot(hx - x2, hy - y2);
+        if (Math.abs(hz - z2) < 0.15 && d < R + v.prop.R) { why.push('through another propeller (' + Math.round(1000 * (R + v.prop.R - d)) + ' mm too close)'); break; }
+      }
       u.propFit = { ok: !why.length, why, R, hub: u.prop.hub, wingHits, bodyHits, n };
       if (why.length) {
         const bad = new THREE.MeshStandardMaterial({ userData: { progOwner: 'editor / propeller fit / clash red' }, color: 0x7a1a12, roughness: 0.6, metalness: 0.1,
@@ -2047,9 +2305,11 @@ function engPlace(ctx, prev) {
         if (short > 1e-3 && !cowledPusherRow(P)) {
           const [k, lo, hi] = mountK === 1 ? ['engY', -0.5, 0.5] : mountK === 4 ? ['engBlockY', -0.6, 0.8] : [null];
           if (k) {
-            const e0 = +P[k] || 0, e1 = Math.max(lo, Math.min(hi, e0 + (below ? 1 : -1) * short));
+            // (in a free list the row is the engine's own: the one on the back)
+            const bk = PTU && PTU.unitsFree && PTU.unitsFree(P) ? PTU.engUnitsOf(P).find(q => q.kind === 'back') : null, kw = bk ? PTU.unitKey(bk.n, k) : k;
+            const e0 = +(P[kw] != null ? P[kw] : P[k]) || 0, e1 = Math.max(lo, Math.min(hi, e0 + (below ? 1 : -1) * short));
             eMove = e1 - e0; left = Math.max(0, short - Math.abs(eMove)); eRow = k;
-            P[k] = Math.round(e1 / 0.005) * 0.005;
+            P[kw] = Math.round(e1 / 0.005) * 0.005;
           }
         }
         if (Math.abs(v - (+P.rodY || 0)) > 1e-6 || eMove) {
@@ -2086,7 +2346,7 @@ function engPlace(ctx, prev) {
                       propFitCheck,                                // G477: the disc's clearance, per unit (the join calls it)
                       get propFit() { return unitOut.map(u => u.propFit); },
                       mount: ['nose', 'pusher', 'wingTop', 'wing'][mountK] || 'nose',
-                      units: unitOut,
+                      units: unitOut, mounts: MOUNTS,             // ENGUNITS E1m: the mount members as drawn
                       spec, quads: M.stats && M.stats.quads };
   if (stat) {
     const head = R.arch === 'electric'

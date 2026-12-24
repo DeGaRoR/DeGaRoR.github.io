@@ -323154,3 +323154,425 @@ GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit
   2.80 %, ls4 6.04 -> 6.00 %), skymaster 2.83 -> 1.83 (its baseline line dropped: CLEARED), pushPull 2.30 -> 1.85;
   every other card line byte-identical; both selftests ok. arch chinook 1.12 % stays red on both sides (WS-332, Deform).
   No band moved; nothing in the game changes.
+
+## ENGUNITS E1 + E1m: EACH ENGINE ITS OWN COWL, AND THE ENGINES BOLTED WHERE THEY ARE DRAWN (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3, but hold 2b and 4" and "the cub, Jodel, Cessna, etc. and all the other official planes should keep working."
+
+- E1: an engine after the first can wear its own cowl or nacelle (Engine 2's panel, "what it wears"): none, a cowl, a closed nacelle, an open one. Flat rows eu<n>_<row>; none of them = Engine 1's cowl, as before. Cooling reads each engine's own openings (62_gen_aero genCoolOpen). Two engines in line on a pylon share one joined nacelle.
+- E1m: the frame hangs an engine where its mount is DRAWN. engines[].mountX (a pylon on the fuselage, the rear stubs): the braces go to the rings round the drawn feet. A wing engine's bolts sit on the spar; a wing engine more than 15 mm ahead of its spar is joined to it by short tubes.
+- New GATE MOUNTMATCH (tools/_mountmatch_check.js): the drawn mount against the frame's nodes. ENGUNITS 4b and 4c: own cowls saved, loaded and built.
+- AGAINST MASTER 87f68efbb (WORKER-5, claude/ci-results-engunits-ab-3-a): the spec, the frame, the cooling and the drawn meshes of all 36 official planes are identical. Of the 13 engine layouts, 11 are; the pylon on the fuselage and the rear stubs change, which is E1m (no official plane has either).
+- THE LAZAIR (the user, 20 Dec: yes to the tubes): its engines stand 36 mm ahead of the wing spar, and its card now draws the short tubes between them (cage.engSparMount 1, off by default). Only the picture changes: mass 275.83 kg, the engines' places and a 60 s flight are the same numbers with and without.
+- GATES: WORKER-4 (claude/ci-results-engunits-ab-3-b, before the Lazair's row) ran 28 card gates: 21 PASS, 7 red with the same 23 FAIL rows as master 87f68efbb, none of them ours (PARTS ENGCONFIG FRAMES JOINPARITY ARCHETYPES GARAGETAPS; PHONETAP needs a real graphics card). On the final sources: see the ready's message.
+- NEXT: E2, "Add engine" (claude/engunits-e2), then the rear engine's own cowl for an in-line pair, then E3, the levers.
+
+## ENGUNITS E2: "ADD ENGINE" (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3". Before this an aeroplane had one layout out of a list of nine; now it has a list of engine units.
+
+- THE GARAGE: "Add engine" at the foot of the engines, and each unit has Duplicate and Remove. A unit is one engine or a pair, on the nose, the wing (its spar, a pylon, under or over it), the fuselage (a pylon, the rear stubs) or the fin, pulling, pushing or both (two in line). Adding one to a listed layout turns it into the same aeroplane written as a list (engFree 1, rows eu<n>_*): nothing moves.
+- A unit that cannot stand (propellers that meet, a place taken) says why in its panel and the aeroplane keeps its last good set.
+- THE SPEC: engUnitsOf(P) is the one reader. layout 'free', engines[].unit; the frame, the balance, the cooling and the cost read the engines, not the layout's name.
+- IN FLIGHT: the flight menu has an Engines page with a lever an engine, live in the air. An engine's lever is a share of the main throttle. An engine key moves it without the menu being opened first.
+- PORT AND STARBOARD: model +z is port (the red light's wing). The engines menu, the disc's label and a check's words had the two sides the other way round.
+- GATE ENGUNITS 5 and 6: units added, duplicated, removed, saved, loaded and built; listed layouts and their written-out twins are the same aeroplane.
+- GATE PARTS: the engine list is opened by a button, not a slider; the gate presses it (unitAdd, unitsClear) and holds it to the panel's own button (a planted fault in --selftest).
+- AGAINST E1 (claude/ready/engunits-2) on WORKER-5, claude/ci-results-engunits-e2-4: 49 of 49 identical, the 36 official planes and 13 engine layouts. Against master 87f68efbb: ENGCONFIG's three saved planes identical.
+- GATES: WORKER-5 ran 26 (claude/ci-results-engunits-e2-3): 22 PASS; PARTS ENGCONFIG FRAMES JOINPARITY are red with master's own rows.
+- NEXT: the rear engine's own cowl and E3, the levers (claude/engunits-e3).
+
+## ENGUNITS E2b-rear + E3: THE REAR ENGINE'S OWN COWL, AND THE LEVERS (* Livery with * Garage, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3", and 20 Dec: "ensure that all the steps are completed, and all UI available."
+
+- THE REAR COWL: the rear engine of a push-pull pair (one pod, two engines) has an entry of its own in the parts list ("the rear one"): the front one's cowl, its own, a closed or open nacelle, or none. Rows eu<n>r_<row>, look index 20 + n (_cage_parts.js REAR); absent = the front one's, as before.
+- ANY NUMBER OF ENGINES (Garage's 9453dc5bd): above four engines the cockpit has one lever a side (thrL, thrR), the keys move a side, the dials have an engine selector, and the sound plays the four nearest engines. Up to four engines nothing is drawn or heard differently. GATE ENGN.
+- ENGINES ARE COUNTED FROM THE LEFT (50_model_codec.js engNumbers). The frame holds a pair right engine first; keys, menu, levers and dials now show the left one with the lower number. Before this, keys 1 and 2 moved a twin's RIGHT engine, and its two levers on the dash and the wall were crossed.
+- LEVERS ON THE SCREEN: with two engines or more the controls strip has a lever an engine (app.js csEngines), dragged by mouse or finger, a double click = full. The menu's sliders and the keys are the same lever (engLeverSet).
+- THE HEADER'S WEIGHTS follow every edit in the garage (balanceApply): they stood still when an engine was added.
+- GATE ENGUNITS 5 reads six old layers under today's join: the join asks for unitsFree before it calls it (in the game both files come from one build: nothing changes there). The gate names the side that broke, and allows E1m's two layouts engines[].mountX and nothing else.
+- AGAINST MASTER 87f68efbb: 20 saved planes of the user's (local copies only) and the repo's 11 player planes are built the same, spec, flown definition, cooling and drawn meshes. GATE ENGUNITS 5: the 36 official planes byte-identical to its base.
+- FLOWN, the user's twin with two pairs added (six engines): on screen each lever slows its own engine and no other, and keys 1 2 / 3 4 move their own side. In node, the same straight flight three ways: the left side at 0.4 swings the nose left 11 to 13 deg in the first second, the right side the same to the right.
+- NOT DONE: E2b (engines of different types) and E4 wait on the user. The rear cowl's row and the levers have not been tried with a finger on a phone.
+
+## ENGINES, THE USER'S FORM (20 Dec): one entry per engine, each with its own cowl and propeller
+
+The user, 20 Dec: "Engines should just be called 1 and 2 and 3, etc, and their mounting point chosen there ... a button to add an engine under the powerplant section ... The duplicates would have sliders saying "identical to engine 1" ... The global presets for engine mounts go at the powerplant level".
+
+- THE LIST (`engFree` 2, tools/_cage_parts.js): one entry per engine, flat keys on P: `eu<n>_kind`, `eu<n>_pair` (absent / 1 the other side of the one before / 2 behind it), `eu<n>_push`, `eu<n>_<UNIT_PLACE row>` on the lead alone, `eu<n>_own` 1 and its cowl rows. No list = derived from `engMount`: every saved aeroplane and every preset, to the bit.
+- ONE NUMBER: Engine n of the tree is lever n, key set n, dial n, sound n. The core still holds the nose engine first; one added after others carries `no` on its entry (50_model_codec.js engNumbers / engOrder), and only then.
+- HEIGHT: `engY` is each engine's own in a list (UNIT_PLACE).
+- A NOSE ENGINE ADDED TO WING ENGINES: the nose gets a flat front (noseFinish 0), and the copy of Engine 1's cowl is FITTED to the body (_cage_cowl.js bodyFit), where the nacelle scaled to the firewall was a tunnel as wide as the fuselage. "Identical" switched off starts from the fitted one.
+- THE NOSE MOUNT BESIDE OTHER ENGINES (61_gen_frame.js, GEN_RULES.mountTubeG): the mount had two tubes, 59.6 and 94.5 mm2, the second for every engine above 120 kg whatever its weight and the mount's length. A 750 kg radial on an airliner's nose put 22 kN on a tube that kinks at 4.1 as it settled on its wheels: "a fus member broke" before the take-off, on the old preset "Three" as well. There is NO weight threshold now: each bearer holds 10 times the engine's weight at its own length (Euler's load and the material's), never less than the tube it had, so a light engine on a short mount keeps its section to the bit.
+  WHY 10: the worst bearer carries 2.7 engine weights as the DC-3 settles on its wheels (measured on the old tubes, node, an elastic probe), so 10 leaves room for a firm landing; at 12 the old push-pull and trimotor fixtures and one saved push-pull got 1 to 3 % more tube, at 10 they keep theirs. Worst bearer at rest, load over limit, on the wide DC-3 nose: 212 kg 2.2 -> under 0.59, 400 kg 3.5 -> 0.75, 848 kg 5.4 -> 0.53 (over 1 = kinked).
+  KNOWN: the DC-3 type with a third engine stands, taxis, takes off and flies; the autopilot had not landed it in 15 minutes (two go-arounds, "the elevator cannot hold the nose"): the third engine moves the balance 0.6 m forward. The aeroplane, not the mount.
+  KNOWN, NOT MINE (A0 opens a WS): on the take-off roll from the line-up, at 33-34 m/s, full power, tail up, its FIN'S ROOT FITTING twists off (root-twist, tail group 6, then 19 members); no propeller touches the ground, the swirl switched off changes nothing, the two-engine plane takes off clean. Before the mount fix the same plane broke its mount standing (0.2 s). Repeat: D:/Dev/_tmp/livery/eng2/n3/skip.js (the game's Skip to line-up, in node).
+  A LONE NOSE ENGINE KEEPS THE OLD MOUNT, heavy or not (those aeroplanes must not move by a bit: A0). If one of them breaks a mount in a hard landing, look here first.
+- NOT IN: an engine type or a propeller per engine (the menu says "same as Engine 1" and why). Wing engines come in pairs.
+- Gates: ENGUNITS (the list, the copies against master, the mount), ENGN, PARTS.
+
+## LIVERY (sharkmouth-1): THE SHARK MOUTH, A KIT PATTERN (* Livery, 21 Dec 2026; the user's spec of 12 Nov, "Shark Mouth Livery")
+- WHAT: AERO_KIT gets 'shark mouth' (aeroskin.js), a standard pattern placed like any other (a cowl, under a radial, a twin's nose). The user's five knobs (length, look direction, opening, length, eye position); a black throat and outline, red gums tapering to the corner and a thin lining, white teeth raked aft (11 up, 10 down, a FIXED seed 1937: the same plane always shows the same teeth), a squinting eye. Colours: the kit's slots A (throat, outline, pupil, lid), B (gums, lining), D (teeth, eye). Picked, it sizes the layer to the P-40's (2.10 m tip to corner, 0.70 m opening); then sized by hand. noMirror: it bites forward on both flanks. Polygons only (GATE SKINMAT's recording context sees it all).
+- THE INDEX RULE (GATE LIVERYSTROKE check 1): saved liveries carry kit patterns BY INDEX, so stroke stays at index 15 and every newer pattern is APPENDED after it (the shark mouth is 16). The check pins the index and the append order; a pattern inserted before stroke goes red (mutant fb7861676, caught on the cloud, job sharkmouth-2m).
+- _cage_ui.js: the pattern's pick hook; test_skinmat.js: the pattern draws, its slots, its seed.
+- NOT DONE: in-game stills on a card turn (none during the card hold).
+
+## MEM-PRESETS: lighter pictures (Perf Lead, 20 Dec 2026)
+The user, via A0: "get Retro and Laptop well under 3 GB of graphics memory". Their yes on the six pairs the same evening; "maybe on the other as well", so Current, Gamer and Ultra wait for a look at 5120x1440.
+- WHAT: five savings behind MEM_TRIAL(name) (assets.js). tex: the pictures of buildings, sheds, floor, trunks, rocks and animals swapped for compressed twins, one card copy a picture (ktx2.js). albedo: the island's baked picture, which the ground's hook paints over, is not sent. index: one index buffer for the terrain's quadrants. levels: an airfield's 2 m ground only where the eye is (render_premises.js NEAR). share: the sharing alone.
+- WHO: GFX.mem(), fixed for the load. The row 'lighter pictures' (litePics, auto / on / off, reloads); auto is MEM_OF: potato (1 laptop) and retro. ?mem=0 turns all off, ?mem=1 or names turn them on, over the row. The flight log's head says it (litePics).
+- MEASURED on the 3080, Retro, 1920x1080, the page's own count off -> on: the stand 3209 -> 2346 MB, after a tour of seven places 3534 -> 2605. nvidia-smi for the whole card at its highest: 5127 / 5091 -> 4448 / 4439 MiB. Frame times the same within what two loads of one kind differ. Laptop and the phone are NOT measured.
+- COLOUR: the user saw "saturation is a little lower". ETC1S keeps one colour a 4x4 block, so a picture can hold its mean and its light and still fade (the grey cliff -17 %, the galvanised sheet -47 %). tools/ktx2_twins.js STRENGTH and GATE KTX2 now refuse an ETC1S twin that loses more than 0.3 of 255 overall or 3 in its worst 32 px square; those are UASTC, the same bytes on the card. Families marked `strength` only: the older ones are live and approved.
+- TRAPS: an A/B page needs ?mem=0 on its 'off' side now (tools/perf/mem_pair.js does it). assets.js and ktx2.js run before gfx_settings.js: the preset is asked at the first picture, never at eval.
+- tools/perf/geom_list.js lists the vertex and index buffers by owner; tools/patch_near_check.js holds the 2 m ground made again equal to the one it replaces.
+
+## WSLICE + WGUARD: THE GARAGE CRASH ON A FIRST LOAD IS LOGGED AND GUARDED, NOT FIXED (21 Dec 2026, Perf Lead; WS-380)
+- The user's first load of 200 (17 Dec, the 3080; seen again in Firefox) crashed the tab in the garage. Its log: the 'world' step ended at 90.7 s, 'town' began at 91.4 s and never ended. Its tick (WF.premisesPrewarm, a 40 ms budget) took 0.25 s, then 1.5-3.5 s a call, growing. The heap went 2.9 -> 11.9 GB; graphics memory stayed flat at 2.5 GB. The house worker sent no reply after 107 s. Nothing named the cause.
+- WSLICE (app.js wsliceLog): any task of the world's, the town's or the forest's tick that takes over 250 ms writes a 'wslice' event to the flight log. It carries the step, the ms and the heap. For the town it also carries built / near, the house worker's queue (dead, local, order, jobs, errors) and the last slow houses.
+- WGUARD (app.js wguardStep / wguardHold / wguardGo) is A GUARD, NOT THE FIX. It acts only behind the live garage. A town or forest step trips it when it runs three tasks over 1 s in a row while the heap has grown over 2 GB since the run began; on a page with no heap figure (Firefox), five in a row. The step then pauses there, logs 'wguard' and goes on when Go joins the load, under the roll-out's screen. A healthy cold load never trips it: its long tasks come one at a time.
+- GATE FLIGHTREC, rows WSLICE and WGUARD: wguardStep is run on the user's runaway, a healthy cold load, a slow machine whose heap holds, and a page with no heap figure. Master's app.js, the heap condition removed, the count never reset and Go not resuming each turn the gate red.
+- The fix comes once a 'wslice' names the step: the repro of 22 Dec, or the next user log. Then remove the guard or keep it, by the fix's own measure.
+
+## ROAD-SIDE LAID LATER: the border rule off the wait, its lift capped (22 Dec 2026, * World, WS-369; on master 8dec759d6)
+
+- THE COST: the road border rule (WS-336: the border raised onto the premises' 2 m lattice, so the drawn ground no longer cuts the roads' uphill side) ran in the house worker's road build, before the first frame: the page waited 3.1 to 4.5 s more for the roads (gamer, C172R, first loads: 15.3 / 13.9 s against 10.8 s with ?roadside=0).
+- THE FIX (A0's three conditions): the first-frame roads are built side:false. Once flying and steady (40 looks x 30 frames, about 20 s; no boot, no map, no world wait, the hardware on), the page asks the worker for the side:true builds at PRI.side 7, the far roads first and the spawn's last. The worker sends back only y, the normals and three xz samples (pavement.js sidePack); the page lays them in at 24,576 vertices a frame (sideApply), into a merged mesh through its pavParts slots (a whole road grid's merged order: the first two stations interleaved, then identity), each road checked first (sideCheck: x, z at three vertices). Counters: window.FLYDIY_SIDEL. ?roadsidelate=0 puts the rule back in the build.
+- THE LIFT, CAPPED: the vertex pass raised the border to the lattice with no cap; over the sea (the true ground the seabed) the coast roads' outer rows climbed 5 to 9 m (mk_r_graveyard 8.9 m, r5 6.6 m, r28 5.6 m; 1,723 vertices over 0.5 m of 3.1 M). Now each pass is capped at SIDE.cap 0.5 m and the two together at SIDE.capAll 1.0 m: a 45 deg bank on the 2 m lattice needs more than 0.5 m (GATE PAVEMENT 1b's bank row went red at 0.5 in all).
+- COST, measured on the box (3080, gamer, C172R): the page's wait 13.2 s against 12.65 s with the border off (+0.5 s, A0's limit 1 s); the swap 78 roads, 2.9 M vertices in 140 frames, the page's own work 0.9 ms a frame at most (23 ms in all), 0 bad, 0 missed, about 15 s from ask to done.
+- GATES: PAVEMENT (new: 1b "beside an 8 m drop no vertex climbs more than SIDE.capAll", 1c "border laid later": a merged mesh's slices and a road's own mesh equal the side-on bytes, another road's answer refused) green on 10914f8f8 (W8 sidecap-3); CONTACT "Jolene road side" CURED (red on master: 13358 of 1473168 > 8301); CONTACT's other rows, TERRAINMATCH, PREMRASTER, PREMCOOK and FRAMECOST's 15 as master's word for word; PATCHBOUNDS, PATCHWORKER, WORLDRENDER, COMMITHYGIENE, BUILT green (sidecap-1/-2; 10914f8f8 differs from 28f412816 only by the cap's constant).
+- PICTURES (box, 17:00): the three biggest-lift coast spots from the road and wide, before the swap and after it: no ridge, no step; the pictures differ only by a few shore bushes (D:/Dev/_tmp/world/ws369/run6).
+
+## JOLENE 02/20 REBUILT IN ITS OWN WORN LOOK (20 Dec 2026, * World · airfields, WS-389; the user, 20 Dec: "2/20 looks great, we can roll this in too")
+
+- For the player: the derelict strip beside Jolene's airfield is one worn concrete runway again, drawn like every other strip, with its stones scattered out to 25 m on both sides and fewer the further out. The pond beside it ends in a soft shore.
+- It was not built in the editor: 130 pavement pieces cut by hand lay over it (crumble 48, core 48, remnant 26, slab 8), and the user asked to rule out their cost. They are gone from the record. The straw-coloured band along the live strip was the crumble pieces, not grass.
+- NO FRAME-RATE GAIN, and none is claimed. Counted in node against master 87f68efbb, main draws a frame: first end 742 to 747 (from the air 339 to 346), middle 681 to 690 (333 to 340), other end 711 to 713 (341 to 344), the stand 1030 to 1031, 13/31 within 1, six other strips the same. Triangles -0.3 to +0.8 M. It is for the looks. Timed in game on 21 Dec (RTX 3080, Gamer 5120 x 1440, 0/1/1/0 against 9e1e85e75, the stand and three views at 02/20): no frame-rate cost; the GPU is 1 to 3 ms cheaper a frame in every view (stand -1.2, final -1.0, low pass -1.9, on the strip -3.1, medians); the CPU's render time within the two base loads' own spread.
+- The stones on the strip's own edges are wanted (the user, 20 Dec: "Keep the visible stones"). They were always felt by the wheels; on the live version the hand-cut pieces hid them.
+- Two new rows for a strip's border stones, in the record (`pav`) and in the world editor: stoneW, how far out they lie, and stoneThin, how they thin out. Absent, every other strip is as it was. Use them, never a wide band: the band is also the mown grass and the shoulder's mesh, and at 25 m it made a shoulder of the mud field next door.
+- POTHOLE-GROUND: the ground under a bumpy strip sits 6 cm lower (pavement.js sinkBumpy, PIT), because potholes and the feet of lumps showed it through the concrete. Points where it shows, all opaque bumpy strips: 231 to 20 on the old layout; on the rebuilt 02/20 alone 68 to 9.
+- THE POND: 13/31's graded side stands 4 to 20 cm above the water inside the lake's own outline, so lake paint lay on dry ground and the water cut it in a saw-tooth. A lake now ends where such raised ground begins (render_world lakeShoreSteps), for every lake on the island. Points of water drawn over dry ground: 471 to 37, this pond 63 to 7. The ground does not move. GATE LAKEBED has the row.
+- KNOWN, left as it is: the flat grey patch on the pond's bank, about (228, 634), is one of 02/20's border stones, read in the game's own scene: coast_land_rocks_04, 6.9 x 7.9 m, 54 cm high, a third in the ground. A border stone's HEIGHT is drawn at random (7 to 75 cm), and this model is 14 times as long as it is high. On the live version that spot was drawn as pond. The pictures the user saw were taken before ROCK-DARK-2, which makes the dark mark round the strips' stones at most 12 % darker than the ground.
+- A change to an AFB strip goes in BOTH ship lists: scenery_ship_afb19.json (tools/afb0220_splice.py writes it) and scenery_ship_afb41.json (by hand), or GATE SCENERYED 15 is red.
+- Not in this one: the same stone fall-off for 02R/20L and 13/31 (its own branch, the user, 20 Dec, on the condition that it costs no frame rate). Timed on 21 Dec: about 1 ms more GPU a frame at 02/20's threshold (+0.8 median, +1.1 p95, +0.6 M triangles), nothing at the taxiway; at 5120 x 1440 the GPU is near its budget, so it stays out unless the user rules otherwise (A0, 21 Dec).
+- With EDGE-EXIT: the 25 m are the stones, meshes of their own. The strip's surface still ends at its 1.5 m band, so the shader's early exit is as it was.
+- Gates: node in the cloud (afb0220-2, WORKER-4), ec535a04f against 9e1e85e75: no red new against the base. FRAMECOST the same 15 rows on both (the garage boot rows). MICRO, TERRAINMATCH, CONTACT, DMGSCAR, SCENERYED, COVERGROW and COVERBLOCKS red on both with the same rows. PAVEXACT's one row on 02/20 alone was a kernel memory kill beside STRIPWORKER; run alone it PASSes. The branch merges with the first cut's candidate (a0-cand4) with conflicts only in the built files.
+
+## WS-279 ROCK HITBOX: ROCKS 0.30 M OR MORE ARE SOLID IN THE ORDINARY GAME (21 Dec 2026, World rocks & ground; second cut)
+- What: a rock standing 0.30 m or more out of the ground is solid in the ordinary game, in both cover rings (cover_ring.js; was the alpine lab's ?alprocks=1, big rocks only). The hit is set in the ring's emit (hitUp 0.30, TREE_HITS.lying), so a rock the player sees is a rock the aeroplane meets.
+- Placement keeps every rock's footprint off the stands (17 m), the ways out (6.5 m) and the paving (the keep-off lists, keepOffList / keepOffNear). Merged with cand7 28eb53644 (a49928e2d): the ring takes cand7's settings (rockTone 0.9, everyNode, shareMs) with hitUp for hitMin; placeRocks takes FAR-PLAN's flat reader.
+- tools/rock_census.js (--strips, --new): beside 14 fields' land, 23,233 rocks of 0.30 m or more, none on a stand, a way out or paving; the nearest tall one to a strip is 2.9 m off w12's edge. tools/rock_contact_cost.js: the solver's step time with rock sets beside the taxi path (0.8 m and 2.5 m past the wingtip, clearing the build's own path, which drifts 9.2 m in 73 m): passes untouched, 3.9 / 6.0 ms a step against 3.7 / 5.5 ms with no rocks.
+- GATE COVER 14b: the low-rock fixture is a 0.2 m model (a 0.4 m one at its largest grow stands 0.41 m out, rightly solid).
+- Gates (rg-rockhit-3, A a49928e2d vs B cand7 28eb53644): 10 PASS; FRAMECOST (15 rows), TREECRASH (2 rows) and COMMITHYGIENE (94d5db388) red the same on both. HITBOX jodel e was red on A only (114 ms against 113, a timing taken with two gates at once; B 30 against 107); HITBOX alone (rg-rockhit-4) PASS on A, jodel e 30 ms against 92 (B 27 against 102). ROCKMAP 5: mean plan 0.80 ms a live cell (B 0.75, cap 1.5).
+
+## TREE-WALK (World · rocks & ground, 20 Dec 2026; A0's forest-filling job, step a of three)
+- WHAT: the fill's walk (render_world.js walkRows) asks one point once. PT keeps the last point's runway clearance, ground class, height and
+  8 m slope while walk() runs (forestHere / openHere / polyGround / codeAt / subAt / the walk read them through aeroAt, groundAtPt, heightAt,
+  slopeAt; outside a walk the world is asked as before). prefOf looks a subject's row up once. The forest edge's tiles (28c_biomes edgeField)
+  stay: oldest quarter out past B.edgeCap = 2048 (~19 MB at the shipped 6 m cell; the store was emptied whole at 512, ~4.7 MB), the last tile
+  at hand. The build copies each matrix straight into its buffers (was four toArray calls).
+- PROOF: node, whole rings, every part's records hashed as doubles: HOME, Plateau and HOME with three edits (a biome code's mix swapped, a
+  'no trees' square, a vegetation polygon by the strip) identical to the bit, 1192 parts, plus 60 parts' built buffers. The walk 25-30 % shorter
+  (HOME 31.9 -> 23.8 s, Plateau 57.7 -> 40.7 s in node). The 1060's log (l2u5, 19 Dec, retro) replayed through the fill, the old code's K for
+  both: after the reveal 186 -> 169 ms of work a second, the ring done at 166 s where it was not done in the 180 s, low flight 38 -> 29 ms/s.
+- GATE TREEWALK (new): 24 parts round HOME and 18 after the same edits, as shipped against the old way (TREE_FILL.walkTest memo false, an edge
+  store of one tile); planted faults (a stale point answer, the wrong edge tile) must change the trees.
+- TRAP: _page_node's performance.now is a virtual clock (10 us a call): STAT.walkMs in a node page counts calls, not time. Time with
+  process.hrtime around the call.
+- NEXT (A0's order): b) the pace follows the frame's spare time with a floor, on top of claude/a0-cand3-src (PLANT-CALM off by default);
+  c) the long rows (rasters baked on first read) and the first build slice split. Scratch: scratchpad proof2.js, rp/ (World's replay, hooked).
+- CORRECTION (same night): the build's straight matrix copy is withdrawn - GATE WORLDRENDER's stand-in InstancedMesh sees only setMatrixAt
+  ("58 fill chunks entered the scene with trees missing from their impostor mesh"); toArray / setMatrixAt are back. The walk's figures stand;
+  a whole part is 12 % shorter, not 17-26; the 1060 replay: after the reveal 186 -> 180 ms/s, the ring done at 177 s; low flight 38 -> 32 ms/s,
+  the longest step 104 -> 39 ms.
+
+## WS-556: THE GARAGE CLICK ANSWERS WHAT IS DRAWN WHERE YOU CLICK (23 Dec 2026, * Planes � fleet fixes; on master 8dec759d6)
+
+- The user, 23 Dec, on the retractable wheels: "wherever you click/select, you select the retractable wheels. Their mouse hit target is far too large, and even seem to ignore elements in front".
+- CAUSE: the wheel wells' dashed outline (edWellGhost, gear layer: LineSegments drawn with the depth test off, the fold fit outline) was in the click's ray. three's Line test takes params.Line.threshold, 1 m by default, so it answered a click up to a metre off it, and its hit distance (the ray's point nearest the line) came before the skin: a click on empty space, on the wing or on the cowl selected the gear.
+- FIX (app.js pickAt, _cage_gear.js): the click answers what is drawn where you click - the first visible Mesh along the ray, the highlight excepted; outline overlays (lines, points) no longer answer a click.
+- PROBE (tools/perf/pick_probe.js, the garage's view in node, 48 x 28 cells, the page's own pickAt), the fix vs master:
+  card | the gear answers on EMPTY space | the gear answers THROUGH a surface in front | cells answered
+  DC-3 | 0 vs 15 | 0 vs 10 | 111 vs 126
+  Super Petrel | 0 vs 32 | 0 vs 16 | 33 vs 65
+  LS4 | 0 vs 13 | 0 vs 4 | 18 vs 31
+  Cub (no wells) | 0 vs 0 | 0 vs 0 | 38 vs 38
+  Every cell master answered beyond the fix's count was empty space claimed by the outline; the fix answers no part on empty space anywhere.
+- GATE ROW (GATE INSTANT's file, so GATE INSTANTREL's DC-3 and Super Petrel carry it): "pick:" right after the boot - the page's pickAt over a 32 x 18 grid; the gear answering on empty space or through a surface in front is red. A card with no drawn gear part says "not judged". It rides the page that gate already boots (a few hundred rays, no build), so it costs no new boot.
+- GATES on the fix (worker, 8e52e7504): UISMOKE, GARAGEBUGS, GEAR, COMMITHYGIENE PASS; BUILT red only on the worker's uncommitted build (readies are sources only).
+
+## PILOT-REDS-2: the hamfist cell re-pinned, the twin-boom fixture's motor pinned, a rejected taildragger kept on its wheels (22 Dec 2026, REDS, for A0)
+
+- GATE PILOTMATRIX, cub:HOME:calm:hamfist NOT RE-PINNED in this ready (A0, 23 Dec: a re-pin that moves a pinned value waits for REDS' bisect of the calm hamfist regression, reds-pmbis-1; the row stays red as on master). The re-pin that was drafted would have moved that cell only, to cadfbfd6b's measured flight - sink 0.82 -> 1.97 m/s, swing 2.6 -> 8.1 deg, V/Vs 1.14, aim -6 m (the cell's `repin` field and _pilotmatrix_check.js's header say why). Bisected on first-parent master: 3cf45760e (9 Nov) 0.82 / 2.6, 56047b34e 0.99 / 3.4, cc0bf3f4c (PHYSICS-AUDIT 1d, the built plan and the seven cards) 2.04 / 8.2, every later master the same. The flare on today's airframe: the round-out balloons +0.2 m/s at 2.2 m, the ask falls to the no-push floor and the nose sags 3.1 -> -3.9 deg on 0.27-0.30 of stick; the touch kicks the nose -2.4 -> -7.8 deg (the swing). A0's (a) first: a sag pull under the floor at flareSagIth 10 took the sink to 1.30 (3 / 6 / 20: 1.60 / 1.39 / 1.18) but fired in the expert's own two-step round-out too (cub calm / A3 / sand to V/Vs 1.04, warn; x4 21.1) and left the swing; with a 1 s time-to-ground guard it left the expert alone and came too late for the hamfist (1.93). Not committed. PILOTACT, PILOTS and WS109 passed with it (the Jodel Student at HOME via final_probe: completed, no flip).
+- GATE TAILWHEEL I 'down & out': tools/tw_probe.js holds the twin-boom fixture's e811_velis at its pre-L40H motor (30 kg, air) in its own process (A0's call). Bisect: 66f09c7e2 lifts off, 6976b6cf0 (train L40H, ELECTRIC-TRAINER: the E-811 as installed, 30 -> 53 kg) does not - the pusher on its inverted-V tip wheels (rest -6.3 deg) rode the elevator's stop from Vr 21.7 to 40.9 m/s on its stance and not even the full 0.70 rotated it. With the pin: lift-off 54 s, 2.26 m/s, roll-out 1.4 deg; the other twin rows fly. The airframe side (every list card with the E-811 or this layout must rotate) is A0's, filed for Planes - fleet.
+- A REJECTED TAILDRAGGER IS NOT PULLED WHERE ITS WING CAN STILL FLY IT (43_pilot ABORT): the back stick's test was the landing roll's tail pin VTailDown, 99 on every flapped taildragger (62_gen_aero, the PA-18's cure), so a rejected take-off held 0.35 back at any speed - the twin-boom rejected at 40.9 m/s, the throttle closed and the 0.35 zoomed it to 42 m, the stall, an 18 m/s impact. Now G381's own roll-out bound: over 1.15 VRot the stick slightly forward. The twin-boom row: ABORT 67 s, STOPPED 90 s, no crash.
+
+- WS-498 (22 Dec, * Planes · fleet fixes; found by the cockpit census WS-492): plane_lists row 52 (Cessna 172 on floats, draft) failed to load in the dev's list. Nothing was missing: the row is a wip with rides: claude/cessna-final, its file builds/cessna172r_floats_2026-11-08.json only ever on that branch (9e01ab57a 8 Nov, 7eb76f134 9 Nov), never landed; GATE PLANELISTS already names a rides row by design (A0 12 Nov) and players never see it (garage.js planeLists !p.rides). Now garage.js openListed refuses a rides row before any fetch (an alert names the branch), and fleet_screen.js greys its tile with the branch named (the shape rows' why: Load disabled). The row and the file are untouched (A0 22 Dec: no 6-week-old draft brought into master). GATE PLANELISTS: two source rows, red on master 8dec759d6, each with a selftest.
+
+## R60 ROUNDED: Pacific's paved lane smoothed at its 41 deg bend (22 Dec 2026, * World, WS-286)
+
+- THE ASK: the user, 22 Dec, "yes, round r60 at Pacific". The ground under r60 followed the lane's sharp corner, a kink across the bend (28.6 %, a 105 mm step); r59 was rounded the same way in b19636a0f (smooth 30).
+- THE CHANGE: one map row, `"smooth": 9` on r60 in tools/fixtures/island_jolene.json and the save fixture scenery_ship_afb39.json (with its fieldPatchesWhy line). The kink is now 15.8 % / 71 mm. No point of the lane moves.
+- THE COOK (on cut 4, which carries afb0220-1's own cook): smooth 9 moves the ground under the bend, so the island's cooks went stale (GATE PREMCOOK, 12 rows on the branch only: 1 place cell of each variant, 4 raster cells). Re-cooked on cut 4 + r60 off the box by WORKER-4 (r60-cook-3) (map_bake, premises_cook --island jolene, town_kit --table, city_cook --island jolene; parked_cook --check: the trio frozen, unchanged): 13 media files, premises_packs.json, city_packs.json, map_pack.js (the new projection's name).
+- GATES (cloud, r60-2 on master; r60-cook / r60-cook-2 cooked on master; r60-cook-3 cooked on cut 4 65ce3a232): every row red on the branch is word for word red on master 8dec759d6 or cut 4 (SCENERYED 20b, MICRO, CONTACT, TERRAINMATCH, PREMRASTER w6, PREMCOOK's analytic row, TAXICLEAR, OBSTACLE); after the cook PREMCOOK's fresh-cook section is all ok (973 raster cells, 0 differ); MAPBAKE, PARKED, TOWNKIT, CITYCOOK, PREMISES, NAMES, PATCHBOUNDS, AFB0220, WORLDRENDER, COMMITHYGIENE PASS.
+- PICTURES: before (master) and after at the bend, from the road, wide and above, on the box in A0's night turn (D:/Dev/_tmp/world/ws369/run7).
+
+## WX-MENU: ONE WEATHER MENU - WHOLE-DAY PRESETS, SLIDERS IN SYNC, STORY DAYS, JSON EXPORT/IMPORT (23 Dec 2026, * World · airfields for A0; branch claude/wx-menu)
+
+- The user, 23 Dec: "The weather menu needs a revamp too. Now it is very confusing, with lot of options seeming to mean the same ... 1. Preset version ... They set all parameters. 2. The fine sliders, which get the original setting from the preset (they stay in sync) ... Clear groups, no more sliders than needed, clear labels and no subtext"; then: keep the moments, add nights, calm days, a proper dawn, covered days, "the perfect golden evening no wind showcase evening, that we will use for loading", keep the story days; "New sliders for what can't be set today"; "add a weather import export in json".
+- src/viewer/weather_ui.js is the ONE weather section on both rails (flight SKY & WORLD > weather & time; the shed's sky > weather & time). ONE VALUES FORMAT (SLIDERS keys) serves the presets, the sliders, export and import: patchOf(values) is the whole declared weather as one DAY.set (plan off); valuesOf(day) reads day.eff() (the plan's spec while a story day plays). A row touched under a story day takes the plan's values over.
+- PRESETS (26, 5 groups) set every field AND the hour (a clock hour or a sun height, day.utcFor). The season's moments are the plan's weather at their hour, printed by tools/wx_presets.js. SHOWCASE EVENING = DAY_CLOCK.GAME_DAY (the first boot's / loading's day) on 06-21: 20:30 (sun 6 deg), no wind, the golden evening's air, ac 0.14 at 4200 m.
+- 07_day.js: fogHold, fogWhere, rain, auroraKp are sandbox fields (absent = as before, bit for bit); day.eff(). day_clock.js saves them, the plan and the visibility (a reload / new world gives the same day: the user's "calm evening resets" report).
+- #selCond (hidden) keeps the scripts' 8 OLD conditions (WEATHER_UI.CONDS: calm, breeze, ridge, thermal, hot, front, gale, showcase), wind and air only as before - perf_bench / flight_script press them. The menu never presses #selCond.
+- Moved out: the day panel's conditions select + sun pills (DAY_UI keeps the career's clock and the time card), the clouds panel's decks + sky presets. CLOUDS_UI is the "cloud look" (veil, look, motion, render, the low deck's base override as a render dial): DEV on the flight rail, the bottom fold of the shed's sky.
+- GATE WXMENU (tools/_wxmenu_check.js, core): TABLE, PRESET, SLIDERS (each live row moved one step: only its value and its spec fields change, it reads custom), ROUND TRIP (climate state), RELOAD, JSON (round trip + clamps + refusals), STORY DAY, GAME DAY (showcase preset = GAME_DAY field for field, hour for hour; #selCond's old keys). HONESTY's showcase rows follow USER 23 Dec; CLIMATE, CLOUD, WEATHERPLAN, UISMOKE read the new layout with the same intent.
+- GAME_DAY changed, so gates and benches that fly the game day move (named in the ready's card-vs-master table).
+
+## WS-551: "NEW FROM REF" PARKED (23 Dec 2026, * Planes, claude/ready/planes-ws551-1)
+
+The user, 23 Dec ~04:10: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did not
+work well".
+
+- The plane menu's "✚ new from ref" button (#gNewRef, body.html) is gone. It was the wizard's only player entry point
+  (the welcome menu's row went on 22 Nov; no phone, lite or tutorial route opens it).
+- PARKED, NOT DELETED: src/viewer/ref_wizard.js stays in the tree and in the build behind one switch,
+  `var REF_WIZARD_PARKED = true;` (open() refuses while it is; window.REF_WIZARD.parked). To bring it back: set it to
+  false, restore the button in body.html (garage.js still holds its handler), and run tools/ref_wizard_rig.js --unparked.
+- What stays: the garage's Reference section (ref_block.js: a reference's figures and blueprints over the plane) and the
+  blueprint view never call the wizard. The drafting table's page (drafting.html) and tools/drafting/ are the sessions'
+  tools, not the player's.
+- GATE REFBLOCK pins the park in three rows (no #gNewRef; the switch on and open() refusing; the only REF_WIZARD.open
+  caller is garage.js's handler on the absent button). Its guide-list rows read the parked file and still hold.
+- THE SAME READY, the user's next words (23 Dec): "Get rid of storage for now (that functionality is dead) and export
+  all" / "And add fiche at the bottom. Put new at first and have icons where appropriate, like for new".
+  - The plane menu reads: new, load, save, save as | import, export | fiche, a glyph before each word (.gIco).
+  - FICHE opens the fiche of the plane on the stand (FICHE_BOARD.drawOpen, WS-550; greyed until that lands). Greyed, its reason in
+    the title, while the plane has none (unsaved, or never certified), read each time the menu opens.
+  - STORAGE PARKED: storage_ui.js `const STORAGE_PARKED = true;` at its top (no button binds, STORAGE_UI.open() refuses).
+    The core's moves and the hangar placement the game uses are untouched. EXPORT ALL PARKED: its button gone,
+    exportAllFile kept.
+  - THE TUTORIAL: 79_story.js `STORY_STORAGE_PARKED` picks T2's steps. While parked, the swap goes through the Load screen
+    (wait loadOpen, allow loadClient: the client's tile and its Load) and the "put it INSIDE" step is out; the storage
+    steps stay word for word behind the switch. GATE STORY drives the parked T2 and runs on to the end; GATE UISMOKE checks
+    the parked panel; GATE CANDIDATES pins the missing export all. To un-park storage: both switches to false, the button
+    back in body.html.
+- WS-551-2 (A0, 23 Dec, the same grey the user reported - "On the phone, all my fiches are greyed out"): the menu's FICHE
+  for an OFFICIAL plane opened untouched from the plane list (no save) opens the game's baked fiche (media/fiches, the
+  Fleet tile's own), through FICHE_BOARD.show. Changed since it was opened, it is the player's build: "Save it first".
+  - The rule is one pure function, garage.js ficheMenu: a saved plane opens its own fiche (certified now, or one kept),
+    never the baked one; a saved plane whose certificate no longer holds reads "Changed since its certificate" (the
+    Fleet's words); greyed until WS-550's drawOpen is there. GATE PLANEFICHE runs ficheMenu on its own (6 cases, 3 breaks).
+  - The list row is listedRow (only while the plane on the stand is the one opened, as the fiche's ctx and the retake
+    use it). A candidate from the pool is not a list row: it stays greyed until saved.
+
+- WS-547 PERFORMANCE PAGE + COOLING REVAMP (* Livery, 23 Dec; the user: "add them to the fiche graphics, do a new page ... Keep these graphs ready, because I plan to reuse them in the garage"): src/core/66d_gen_perf_charts.js genPerfCharts(def) = the data (power required/available and rate of climb vs airspeed at sea level and 2000 m, the engine power vs rpm with its operating points, thrust and drag, the table by height, the ceilings; a glider: its speed polar), read off the sim probe at the design gross like REAL-FIGURES does (tools/_perf_probe.js); genFichePages carries it as `perf`. src/viewer/perf_charts.js PERF_CHARTS = the charts as pure SVG strings (data, box, palette -> svg; no ids, no DOM) for the fiche and later the garage. fiche_physics.js: the new Performance page (desktop + phone) and the Cooling page rebuilt round PERF_CHARTS.cool (the air margin per phase against the pass/warn lines, the oil against its red line). GATE PHYSPAGES: a PERF section holds every row and mark to _perf_probe sweepAt on a fresh sim; its DRAW already covers every page. Baked fiches: node tools/fiche_physics_bake.js --perf adds only `perf` to each physics.json (seconds a plane).
+
+
+## WS-550 - THE FICHE: drawn on its first open where it is missing, and full screen (* Planes · fleet fixes, 23 Dec)
+The user, 23 Dec (via A0): "On the phone, all my fiches are greyed out. Why can't I get them for my planes?" and "And the fiche should be a full screen thing, not a tiny windowed thing".
+- WHY GREY: a fiche is drawn and kept PER DEVICE (plane_fiche.js, IndexedDB), at the airworthiness certificate on that device. A plane built or certified on the PC, or certified before fiches existed, had none on the phone, and fleet_screen.js lit Fiche only with a stored one.
+- THE FIX (no new feature): a certified plane with no fiche here keeps a live Fiche (the tile and the desktop peek). Its open puts the plane on the stand (the Load's own verb), the fleet closes, the board opens at once on "Drawing the fiche of X ...", and FICHE_BOARD.drawOpen runs the ONE draw (drawFor, the award's path, stored) once the stand holds it with its certificate. Greyed only with nothing to draw, saying why: no certificate yet, changed since it, grounded, or away (an away plane's Load would fly from there, so it says so instead). A stored fiche, out of date or not, is shown as it is: its Update stays the player's choice (the user, 7 Nov). Closed before the draw starts: nothing drawn. The certificate not holding on the stand: the board says so.
+- FULL SCREEN: #pfBoard covers the screen on desktop and phone (inset 0, 100dvh), Back first in its header, Escape closes it. The sheet is the same layout at up to 1480 px. On the phone (html.phone) the pages are a sideways strip of tabs, a swipe across the sheet turns the page, and every page gets FICHE_KIT's phone layout in ctx.layout (fiche_kit.js promised it, the board never handed it). No longer a card: card_drag.js leaves #pfBoard (its corner line #pfNote stays one).
+- GATE PLANEFICHE: new rows. The frame and the phone's tabs, swipe and layout by source. A small-DOM run of drawOpen: the board is up at once on its drawing line, it waits while another plane is on the stand, then one draw, stored and shown. A second open does not draw again; closing early draws nothing; a certificate that does not hold says why. The card_drag row now says "not a card" (the user's ruling). Mutation: drawOpen with no draw turns 4 rows red.
+- NO UNSAVED WORK LOST (A0, 23 Dec): the draw needs the plane on the stand (the fiche is the stand's own picture, it cannot be drawn off it), so over unsaved work the Fiche asks first on the tile: "that replaces the changes to X since its last save" (or "the unsaved build on the stand"), with Cancel or Draw now. garage.js GARAGE_SPEC.unsaved(): spec / liveries / reference changed since the last load or save, or a slotless build nothing opens again (restored from the autosave, born in the chooser); a plane-list row, a candidate or a stock design opened untouched is no loss and loads over without a question (GATE PLANELISTS / CANDIDATES press one tile after another). GATE FLEET: rows for the live Fiche, its load and draw, the question over unsaved work, Cancel, Draw now; two selftest breaks (no question; certified greyed) go red.
+- ONE DOOR: FICHE_BOARD.drawOpen(name) is "open this plane's fiche": a stored fiche (current or out of date) is shown as it is, never redrawn by an open (the 7 Nov rule); only a plane with none waits for the stand and draws. GATE PLANEFICHE row: an out-of-date stored fiche opens without a draw. (* Planes' WS-551 garage-menu entry calls it for the plane on the stand.)
+- NO BUILD LOST SILENTLY (A0, 23 Dec: "losing a build silently is a bug"): every load from the Fleet onto the stand (Load, Drive, a list row, a candidate, and the fiche draw) asks ONE question on the tile over unsaved work - fleet_screen.js guarded(): "Loading X replaces the changes to Y since its last save. Save it first, or go on?", Cancel / Load now; the away question carries the same clause (one question). GATE FLEET rows: Load asks, Cancel loads nothing, Load now loads once, a list row asks, the away question says it, nothing unsaved = no question; selftest: the guard removed goes red.
+## ENGINES (enggarage-1): THE GEARBOX ON THE ENGINE, THE GOVERNOR ON EACH PROPELLER (* Livery, 21 Dec 2026)
+
+The user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items".
+
+- THE GEARBOX ROWS ON EVERY PISTON ENGINE: the gearbox ratio and the maximum rpm for 5 minutes now show on a catalogue engine too, at the registry row's own figures (_cage_eng.js catRowOf: the Rufus's Rotax 912 reads 2.27, an IO-360 1.000). Moving one flies the registry row with the change, named "modified <name>" (CAGE_ENG_FACTS); untouched, the row flies as before. Known limit: a geared catalogue engine cannot be set to exactly 1.000 (the row's untouched value).
+- THE GOVERNOR ON EACH PROPELLER: "constant-speed propeller (a governor holds the rpm)" is a row of the propeller (propCs; per propeller with Propeller n's own rows). Spec prop.governed / engines[k].prop.governed -> params.prop.gov / props[k].gov -> genPropGov(eng, pr): the propeller's own word, else the engine's cs as before. The solver's governor (PR_V1, PRX), the drive (33_drive), the idle, the price (a hub per propeller) and the propeller fit follow it. The engine's own cs row is off the page; its saved key still flies a custom engine.
+- Plain labels: 'gearbox (reduction drive)', 'gearbox ratio (engine turns per propeller turn)', 'maximum rpm for 5 minutes (0 = the rated rpm)'.
+- Row 121 (the boat lab's blade-form pylon): listRead keeps a non-free wing pylon's form (engPylonForm 1) when it is read back as a unit, so the unit list draws what the preset drew.
+- GATES: ENGID (b) admits exactly the gearbox ratio and the maximum rpm beside the installation rows, and a new check holds that both show; PARTS (the eng_cs row no longer rendered). 8 of 8 green on the export: ENGID, PARTS, ENGUNITS, JOIN, ENGINE, ENGINEDIALS, SAVE, PROPFIT.
+- PAGE CHECK (RTX 3080, A0's card turn): on the Rufus (Rotax 912) and the Christen Eagle (IO-360) the gearbox ratio and the maximum rpm show at the engine's own values, there is no engine-level governor row, the constant-speed row shows under the propeller; switched on it writes propCs and the spec flies a governed propeller; reloaded, it stays; 0 page errors. Note: the electric motor's own "reduction ratio" row (master) shares the id p_eng_gearRatio, hidden on a piston engine.
+- NOT IN IT: the span floor (now * Planes'), the per-engine type (claude/engtype-wip, next).
+
+### enggarage-2: ONE ID A ROW (A0, 21 Dec, from enggarage-1's page check)
+- THE FAULT (on master too): eight engine keys are drawn in more than one engine family's group (rpm, liquid, geared, gearRatio, leads, plumb, bmepK, massK), every copy with the id 'p_eng_<key>'. getElementById, a gate or a host read the FIRST copy: on a piston engine the electric motor's hidden "reduction ratio" stood in front of the gearbox ratio on screen (enggarage-1's page check read it and failed twice), and on a custom electric engine the plumbing showed twice (the mount's fuel+throttle and the motor's DC pair).
+- THE FIX: _cage_eng.js gives each such copy its group's family (opts.fam); a copy in a group of every family (the mount's plumbing) stands down where a family's own copy shows. _cage_ui.js rowIds (run by syncSliders) gives 'p_' / 'v_' + key to the copy of the family flown, '~n' to the others. CAGE_UI.rowMeta() reads the rows the editor drew. The game's own rows are held by reference (ROWMETA), so nothing it does changes.
+- GATE ENGROWIDS (new, _engrowids_check.js, --selftest): the real page in node (_page_node.js) on a piston aeroplane (the Christen Eagle) and an electric one (the Pipistrel starter): no id held twice in the document, each key drawn twice gives its id to the family flown; the selftest plants a duplicate and must see it caught.
+- ONE NAME A SECTION (the user, 21 Dec, WS-447): the Finish page drew "livery" twice (the whole aeroplane's section and the marking kit's), and a section's fold is keyed on its name, so opening one opened the other. editor.js: the kit's section is "livery layers".
+- GATE GARAGEIDS replaces ENGROWIDS (A0: widen it to every garage page, the whole family): the real page in node on a piston and an electric aeroplane, the four views (shape, finish, design, wear) with every part selected: no id twice in the document, no two shared sections on screen with one name, at the root each heading folds its own section only, the engine keys' ids on the family flown; the selftest plants a duplicate id and a duplicate section and must see both caught.
+- GARAGEIDS SHARDED (22 Dec): its row said wall 300 / timeout 1500 s and it was cut at 1500 s on every cloud line and on the box. Now shards: 2 (one aeroplane a process, tools/_shard.js), timeout 45 min, wall 1500; nothing is walked less. Box run 22 Dec 11:35-12:04 (one token, --jobs=1, A0's slot): GATE GARAGEIDS PASS, 1710 s - piston (Christen Eagle) 216 pages, 284 fold headings; electric (Pipistrel starter) 196 pages, 268 headings; both selftests caught.
+## NEW-CARDS-4: THE USER'S BLUE PLANE, THE BEE AND BARON JOIN THE ROSTER (* Livery, 22 Dec 2026; the user 20-22 Dec)
+- ROWS: 123 Blue Plane (DART20, a twin-boom pusher, Rotax 916), 125 The Bee (D-BEPE, Rotax 915, 6.5 m span) and 126 Baron (W670NR, a light twin, two Rotax 915s on wing mounts), list "original", all three official. The cards are the user's json byte for byte (the Baron less its flight log and blueprint block, which stay private). Row 124 (the DC-3 v3) left this cut: the user's newest DC-3 goes to row 12 in A0's fork ("keep the NC number").
+- THE BARON, AS DRAWN (the user 22 Dec: "Baron as drawn, keep its true certificate"): steel wing, centre section removed. Its CERTIFICATE IS UNDER REVIEW (WS-505): the bench check (genLoadStatic, damage layer on) says BROKE UP at 2.2 g, the left engine mount's tube (CGE-WF) first, but Deform's force probe shows fitting #310 carries only 1.7 kN there (limit 49.5 kN): it looks like a false break in the bench check itself (the capped re-solve / a zero-travel fitting strain); Deform owns the fix (probe deform-capped310-a). The fiche page reads "HELD - over yield, broke at 5.96 g" (the stepped rig, 66c genFicheLoad, no member limits). The card ships as drawn either way. The determinate wing mount (WS-404: the wing first, at 2.6 g) is NOT on this cut - held for the strutted-wing case (the Lazair) and GATE WINGMOUNT.
+- REGISTRATION: the Baron's is the one painted on the user's card (W670NR); its name "Baron" is the lane's default until the user names it.
+- PICTURES: thumbs + heroes (list_123/125/126), fiches + physics (list_126 baked on this tree, A0's GPU slot 22 Dec 08:21: take-off 382 m). Card gates: the cloud roster-cards table (the cards vs the same tree without them).
+## NEW-CARDS-5 (WS-517, 22 Dec): THE USER'S DART 40 JOINS AS ROW 124; ROWS 123 + 124 ARE "DART 20" AND "DART 40"
+- The user (22 Dec 14:10, the second time they asked): "I don't see the red dart 40, only the blue dart 20." Their Blue
+  Plane 4 card (20 Dec) was HELD on 21 Dec on its cooling (the bench then: 0.66 x the air at 38 C, IO-550) and the
+  question never reached them; it sat on claude/newcards3-bp4-local (064cffbd9, now pushed). A0 for the user (22 Dec,
+  "default to all your questions"): AS DRAWN, the user's design untouched; the real fix is the cooling revamp
+  (* Engines · heat, WS-520) and the scoop list (WS-518).
+- The user (22 Dec 14:20): "Blue Plane should be called dart 20 and blue plane 4 dart 40". A name change only: each
+  card's "name" fields, the plane list, GATE PLANELISTS' table keys. File paths and registrations (DART20, DART40)
+  stay; each card is otherwise the user's json byte for byte.
+- Row 124 "Dart 40" (list "original", reg DART40, builds/player/blue_plane_4_2026-12-20.json): the official order
+  123, 124, 125, 126 (only add).
+- ITS COOLING, today's code: cool.climb FAIL 0.66 x the air needed (limit: the outlet, its pusher face round the
+  spinner), cool.taxi WARN 0.69. cool.climb is a SAFE-tier row: the bench reads "FLIES, BUT THE DESIGN FAILS", the
+  airworthiness certificate is WITHHELD and the commercial one fails. It flies. The Dart 20: cool.climb WARN 1.04
+  (certified, with a note).
+- GATE LIVERYSTICKERS: the Dart 40 wears one sticker of its own (vn1), in the table beside the Dart 20 and the Baron
+  (a card-only red, fixed there, nothing re-pinned).
+- PICTURES: thumbs + heroes + fiches + physics for list_123 (its new name) and list_124, on this tree built (A0's GPU
+  slot 22 Dec 14:53): Dart 40 HELD - over yield, breaks at 6.36 g; Dart 20 5.94 g. The built files are newcards-4's
+  byte for byte (b673845fad95: the plane list and the cards are not build inputs).
+
+## WS-579 GRASS STRIPS: THE TRACKS MADE ONCE PER STRIP, PAV-ZERO, PAV-CEIL (23 Dec 2026, * World · airfields; on reds-3c 790154f72)
+
+- The 1060 at Plateau (Retro, MSAA4, 1920x1080, w15 Plateau Wild Strip): the strip cost 19.0 ms of a 55.8 ms frame; 72 % of its pixels end fully
+  see-through (Perf Lead, 23 Dec). MSAA doubles it (9.6 ms with AA off).
+- PAV-PASS, ON BY DEFAULT (USER 23 Dec: "yes reshuffle the grass tracks"): a soft strip's 16 passes' hashes (8 a pass) are made once per strip on
+  the CPU (pavement.js passHashes, pack) and read from 32 more texels of its row; the passes' loop made them per pixel, up to ~128 sin() a pixel.
+  The CPU's sin is not the GPU's, so each grass strip's track layout moved once: the same passes, rules and look, the tracks elsewhere, now the
+  same on every card (it already differed between cards). The 1060 (Perf Lead): on hotfix 4 the strip 19.0 -> 15.7 ms; on reds-3b the frame
+  51.3 -> 49.7 ms (-1.6; noise +-1). ?pavpass=0 is the A/B
+  (the shipped program text, byte for byte); ?pave=old keeps its per-pixel hashes. The wheels feel nothing new (26b reads the lanes' mean only).
+- PAV-ZERO, ?pavzero=1 (OFF): a pixel whose final alpha is exactly 0 is discarded where its alpha is set, before the lights and the blend into
+  every MSAA sample. Exact: the strip blends normally, straight alpha, so a 0 alpha left the target as it was. The 1060 on reds-3b: alone ~0 (the
+  early exit already drops most such pixels), with pavpass 51.3 -> 48.4 ms (-2.9) - kept off until a second A/B says the pair is real.
+- ?pavceil=1 (a measurement, set at load): every grass pixel leaves at the early exit - what is left is the strip's rasterising and the work
+  before the exit, the most an exact mesh trim could save (it decides whether the trim is built). (A live pavtest mode recompiled the program
+  mid-run and stalled the 1060's page out of the world.)
+- GATE MICRO 9d (pav-pass: on by default, ?pavpass=0 the shipped text byte for byte, the loop reads its two texels and makes no hash, own key,
+  the old path unchanged, the CPU hashes = the shader formula) and 9e (pav-zero: off with no line, on one line right after the alpha on both
+  paths, never under a debug view, own key, the blend normal and straight).
+- Stills (3080, the same day, ?pavpass=0 vs 1): xw_rough, w15, w13 at a 300 m final and the threshold - D:/Dev/_tmp/world/airfields/gp (off/, on/).
+
+## WS-552: THE TWIN FLOATPLANE'S FLOAT STATION IS NODE'S ON THE PAGE, WHATEVER THE WORKER'S TIMING (23 Dec 2026, * Planes · seaplanes; on master 790154f72)
+
+- THE FAULT (REDS, GATE JOINPARITY): the page stood the twin floatplane's floats at x 1.292 where node (tools/_load_build.js 3c) says 1.21968 - 7 cm aft, in 2 of 3 cloud captures, on master as on a fix. The float layer stands its step 12 deg aft of FLYDIY_CG_MODEL; a load ends on the second round's CG (1.034 -> station 1.292), and the energy layer's CG handshake (_cage_energy.js balanceApply, G396) rebuilds once the worker's answer (CG 0.963) lands: station 1.21968. Inside the 2 cm deadband two stations are self-consistent (the floats are 15 % of the mass), so which one stood depended on timing.
+- THE CAUSE, three doors: (1) one balance job in flight - an answer about a spec the page had already left passed `r.seq === balSeq` and built on the wrong CG; (2) tools/join_parity_page.js settled on "spec unchanged for 4 s", which on a slow page (110 s a capture) came before the answer and its rebuild; (3) a Save or a Fly in that window wrote or flew the first station, and a saved station is HELD on the next load (G3700) until an edit.
+- THE FIX, 4 rounds on claude/floatcg-race-1: round 1 (2abad8927) - a floatplane's job keeps the bytes of the spec it was posted with (balKey); an answer about other bytes is stale, builds nothing, the newest spec is posted (CAGE_ENERGY.balanceAnswer is the door). Round 2 (6486a90e2) - CAGE_ENERGY.balanceQuiet() (no job out, none pending, no CG rebuild due: balDue); the page capture waits for it. Round 3/3b (5fc44affd, dbe93ab68) - garage.js settleFloatCg: the handshake's loop at once (buildGen CG of the spec as the join reads it vs CAGE_FLOAT.cgM, 2 cm, up to 8 builds), called by every door that writes or measures gear.floats.x: Save/Save As, Fly (app.js rollOut), Export file, GARAGE_SPEC.json(), the bench sync, the tab-hide/discard autosave (flushTouch); GARAGE_SPEC.settleFloats(). Export all writes slots as saved; the phone test flight refuses floats (G3791). Round 4 (cf3f7168a) - settleFloatCg is NOT gated on the handshake being busy: the join commits ~900 ms after a build, so straight after a load no job is out yet and balanceQuiet() reads quiet while the step stands on the first CG (race-3: a Save at once settled 0 builds). GARAGE_SPEC.settleWhy() says why a call built nothing.
+- THE FIXTURE (d69f36f7b, agreed with REDS): tools/fixtures/join_parity_page.json's twinFloats entry ONLY, re-captured on the fix (ci-results-floatcg-race-4 page_1.json), with a new `early` field (a Save at once after the load). n 123/123, nb 500/500, mass 474.573/474.573, station x 1.21968 / y -0.45508 = node's exactly. The twin had moved since the 8 Dec row (474.525 at 2b2a52772): USER-FIXES 09589ee3e, TAPER-SHELL 8aaeb30aa, TAPER-DIAG 2764ea09a (474.573 = master); the float y -0.45884 -> -0.45508 rides that outline. Every other row stays as committed (REDS keeps the metal Cessna rows).
+- GATE JOINPARITY check 7 (new): the worker FAST, SLOW (an older aeroplane's answer after the load: built nothing - FAILS on master's behaviour, the control), and a SAVE at once on the real page (the fixture's `early`) - each the station within 5 mm of node's. node drives the page's handshake with FLYDIY_LOAD_HANDSHAKE=page and a stand-in worker (tools/_floatcg_race_probe.js). On race-4 with the new row: both twin rows of check 1 and all of check 7 PASS; the 2 FAILs left are the metal Cessna's (REDS, on master too). BOATLAB BUILD GARAGEBUGS COMMITHYGIENE CREWLOAD FLOATKIT SIMWORKER ENERGY GPSFACE PASS; INSTANT's 4 rows = master's.
+- LEARNED: a race fix needs a check that runs AT ONCE after the load, not only after it settles; a settle loop is its own measure and says why it did nothing.
+- ROUND 5 (floatcg-race-3, onto master 790154f72): race-2 turned GATE UISMOKE red (ReferenceError: GARAGE_SPEC is not defined at rollOut) - app.js read a bare GARAGE_SPEC after checking window.GARAGE_SPEC, and UISMOKE's node page has no global window. Both app.js doors (rollOut, the bench sync) and the capture's early read take window.GARAGE_SPEC once into a local. A new page-side door reads window.X, never a bare global.
+
+## PLANE-FOLD UP: THE SHADOW FOLD'S BUFFERS GO UP UNDER THE ROLL-OUT'S SCREEN (23 Dec 2026, * Planes)
+- GATE ROUNDTRIP's "no background loading in flight" row was red since PLANE-FOLD A (b65d472a9, hotfix 175; REDS, 23
+  Dec): the fold is built in rollOutStand and its first shadow draw uploaded its whole buffers after the reveal (roll-out
+  1's first 40 frames 7 -> 20 MB; ?planefold=0 the dial).
+- src/viewer/app.js shadowFoldUp: each fold is drawn once by stand-in (warmDrawSliced's only path) right after it is
+  built, into the frame's own target (no new program key), its material writing nothing - the buffers and the bone
+  texture go up before the trip's 'world' phase and the reveal. Once per fold (a model keeps its fold across trips).
+  FLYDIY_SHADOW_FOLD.up / .upMs say what it drew.
+- GATES (REDS reds-foldup-1, W5; p = 15ed4f2a2 on a0-reds-3 = 7169e9bca, m = a0-reds-3 ea6330c02): ROUNDTRIP p PASS /
+  m FAIL (1) - roll-outs 1 / 2 / 3 upload 1 / 17 / 0 MB and 1 / 19 / 0 MB on p (two runs) against 22 / 40 / 0 on m
+  (bound 16; roll-out 2 is the new aeroplane's own). DMGUPLOAD PASS x3 both sides; FRAMECOST the same 15 rows both
+  sides (Garage's hotfix-92 boot rows, being split). No p-only row.
+## CABIN-1: A DRAWN CABIN FLIES AT THE SIZE IT IS DRAWN (21 Dec 2026, * Planes, claude/ready/planes-cabin-1-1)
+
+The user, 21 Dec: the cabin planes come first, "the physics follows the drawing" ("The Beaver needed extension and the
+physics should follow. These are arbitrary limits."), then "Cabin update and rodboat ship ASAP."
+
+- What: limits 1a (claude/planes-limits-1a d0c3b2624, 16 Dec: cabin height 0.75-3.60 m, tail arm 2-26 m, tail surface
+  position 2-27 m, body top line 3.60 m) plus the same rule for the cabin's WIDTH (half width 0.28-1.80 m) and LENGTH
+  (0.60-14.0 m). A value the garage DRAWS (a measured cage) is clamped to the big bounds at any span; a value the
+  generator DERIVES keeps its old bound (clampAuto: half width 0.75, length 2.60, height 1.45, tail arm 6.5, 9 m), so a
+  spec that draws nothing past the old bounds keeps its spec, to the bit. Big planes (span > 18 m) are as before.
+- The garage says it when a drawn cabin or fuselage is cut by an UPPER bound (tools/_cage_join.js cageCabinCuts, an ERRS
+  line). A value under its floor (the Rod boat's 0.26 m cabin length, the twin-boom pusher's 1.85 m tail arm) is cut as on
+  master and not said: GATE BOATLAB caught that a join line there makes the bench refuse two flying cards. The floors are
+  FLOWN-LIMITS' step 2.
+- Who moves (every plane-list card + builds/player + the 34 ARCHETYPES cards read through the load door on master
+  6167a7873): from the width/length, only the two DC-3 study test copies (list 73 half width 0.79 / length 2.68; 74, span
+  exactly 18.0 m, 1.26 / 9.76). From 1a's height and tail arm: the Beaver 102 (height 1.64, tail arm 7.23), the PC-6s
+  (1.51, 7.11), the C172 test copies and arch:c172 (1.51), the Spitfire 106 (1.55), the nine boat-lab cards 114-122
+  (1.49), the Rod boat 119 (1.49 and tail arm 6.74).
+- THE ROD BOAT (119), flown as drawn: its own water circuit (SEA to SEA, calm, the game's flight), branch against master:
+  tail arm 6.742 vs 6.50 m, mass 758.6 vs 754.1 kg, lift-off 47.2 s at 23.4 m/s vs 40.5 s at 24.0 m/s, touchdown -1.21
+  vs -1.13 m/s, stopped 442.5 vs 435.9 s: the same outcome. Its static margin goes 0.86 -> 0.12 %. At lift-off the nose
+  moves 1.35 times master's (26.4 vs 19.6 deg range) and the elevator 1.30 times (0.91 vs 0.70); on 16 Dec (rodhold-2) an
+  ordinary day's lift-off went 48.8 -> 63.2 s and the level nose shake 0.5 -> 1.0 deg. No gate pins any of these. THE
+  PITCH TEST IS OWED: the user flies it by hand, without the autopilot's corrections.
+- The nose gap (1.10 m) is NOT lifted here: about 15 cards draw past it (the Beaver, the Chinooks, the Risen, the
+  Archaeopteryx, the Cessna STOL...); it comes with the hopper, next week, with its own sweep. The span floor (4.5 m) is
+  next week too.
+- Gates on the final branch (42b87e25f, cloud job planes-cabin-1-b1, 22 Dec): STOL (re-pinned for the drawn cabins, with
+  reasons), GEN (4 shards), JOIN, SPECFIX, BOATLAB all PASS; built 17ad0f7f2b99 in its own "(built)" commit.
+
+## ENGINES (heads-1): THE FLAT ENGINES' CYLINDER PLATES, SOURCED, ON THEIR AXES, AS EDITOR ROWS (* Livery, 21 Dec 2026; USER rounds 1-3)
+- THE ASK (the user, via A0): the cylinder heads are "the ones always sticking out" and "the most recognizable parts of the engine": a good outside plate, "as flat as realistic", pro modelling (bevels, quad topology, a wireframe view), colour on its own from the Finish page. Round 2: "the octagonal ones do not line up with the cylinders", the shapes as ENGINE EDITOR rows (no per-engine hard-coding), a Rotax plate, "a tad slimmer". Round 3: "New cylinder heads look good".
+- THE PLATE: _eng_mesh.js COVER_REAL holds four sourced shapes (sources in its comment, graded v/s/d): 1 Lycoming parallel valve (octagon, 6 screws), 2 Lycoming angle valve (trapezoid, 8), 3 Continental IO-550 (long, 8; its orientation unverified), 4 Rotax 912 family (one central screw; Rotax IPC 912/914 + the 912 installation manual). Each is a flange on a box with a draft wall and a beveled face; the face is a quad patch (no centre pole). DRAWN ON THE CYLINDER'S AXIS (the drawings put the Lycoming plates 3.7 in high) and 13 % slimmer than the sourced depth (octagon 43 -> 37 mm). fa / up are the outline's OUTER sizes (the chamfers no longer eat them).
+- THE ROWS: _eng_page.js 'cover plate' (coverStyle 0 generic .. 4 Rotax) and coverW / coverH / coverD / coverTop / coverScrews (0 = the shape's own), all LATENT (absent at their default; LATENT rows must be sliders, a latent drop gets no VALS in _cage_eng.js). The presets pick a shape only: IO-360 / O-320 / O-540 1, IO-720 2, IO-550 3, the four Rotax 4. A catalogue engine draws its PRESET (presetSpecOf replays row-backed keys only): a preset key reaches the drawing only as a row, and a cage override of eng_coverStyle does nothing on a catalogue engine.
+- THE FINISH: AERO_SEC.engHead ('the cylinder heads', under engJug: absent = the heads follow the cylinders, as before); emHead / emHeadFin -> engHead in _cage_eng.js ENG_SEC; the engine part claims the section.
+- PROCURE: applyEngPreset writes a preset's latent keys AFTER the regular rows (width-1-2), so 76_procure.js PROCURE_ENG_DIALS carry eng_coverStyle at the end (io360 / o320 / o540 1, r912 4).
+- GATE ENGHEADS (_engheads_check.js, full tier): the makers' widths (1 %), each plate its shape's box (5 %), every plate on its cylinder's axis (1 mm, every cylinder of the 9 presets), the width row moves the plate, the parts drawn, the plate under PLATE_TRIS 1500 a cylinder (the generic cover was 1436), the finish row (absent / cylinders / heads), a page save + reload; selftest: the row under the crankcase, the generic cover, a plate at the drawing's offset.
+- THE CHEROKEE (left for the user): its cowl kept as drawn (no widening, the user 22:12) - 266 engine verts outside, worst 41 mm at z 3.63, bearing 19 deg (the front plates' lower outer corners). A real IO-360 fits a real Cherokee cowl, so the engine's place in the cowl is the likely fault; no cowl or engine move without the user.
+- heads-3 (A0, 23 Dec): GATE ENGHEADS cut at 900 s on a 4-core cloud box (heads-1's cloud table: two page boots in node). Split, nothing dropped: ENGHEADS = 1-7, A and the selftest (`--selftest --no-page`, 900 s), ENGHEADS-PAGE = 8 alone (`--page-only`, both boots, 40 min); each prints its own GATE line. heads-2's two fixes ride along: the engine part claims the six cover rows (GATE PARTS, heads-1's one card-only red) and 8 finds the heads' row by its key. Lands on the release cut (hp-test-3b), which carries width-1-3: the plates sit on the makers' widths.
+- heads-4 (the user 23 Dec ~01:45: "The cylinder settings should be in the normal menu if possible, not under the generator and the custom engine"): the cylinder plate rows (cover plate + its five sizes) are installation rows now - shown under every catalogue FLAT engine, absent = the engine's own plate (the row shows it: a function `absent`, _cage_ui.js absentOf), set = it rides over the preset; engResolve reads none (GATE ENGID 11 gains the six rows on the catalogue 912). A preset that does not name a plate row takes it back to absent, so the last engine's plate never dresses the next. Fins, cylinder reach, the generic rocker sizes and the pushrods stay the custom engine's (no absent = preset state; showing them would draw a catalogue engine to what a save holds). THE CHEROKEE (list:109) flies the catalogue Lycoming IO-360 (engPreset 2), so it draws the IO-360's own plate (octagon, parallel valve) and the maker's width from the engine itself - the stock card and every saved copy alike, no card edit; its cowl clip is the user's.
+
+## WS-554 A + E: POSE ROWS POSE ON A DRAG TICK, SHIFT = x0.1 ON THE PC (23 Dec 2026, * Planes - fleet fixes; on master 89699ed6c)
+
+- The user, 23 Dec: "some sliders do not directly trigger a big recalculation, and those are the best. They simply size the part, everything recompiled afterwards. Do we have this generally applied as we can?" and "the PC interface needs a precision mode like the lab, holding maj for example when dragging sliders". The census (tools/perf/slider_census.js, the DC-3 in the Lab on the HP) found the cockpit control rows rebuilding the crew layer on every tick (350-680 ms, ~1 fps) and the gear position row rebuilding the crew and the gear (~1.1 s, 6.5 fps).
+- A (_cage_ui.js POSE_KEY / poseTick, _cage_crew.js ctlShift + CAGE_CREW.regrip, _cage_gear.js): a drag tick on stickX/Y/Z, thrX/Y/Z, park*, fsel*, trim* sets the control's group where the row says and re-aims the occupants' grips with the build's own solver; a tick on gearPos poses the units, brace, actuator and doors by the one kinematics the build and the flight use (62c gearMechPose, GM3). Nothing is built on the tick. The release stays the WHOLE build (POSE_DRAG, as after a crew that moved in the drag), so the aeroplane after it is the plain build's. CAGE_UI.poseOn = false turns it off.
+- E (_cage_ui.js, editor.css, phone.js): the PC rows already had Shift = x0.1 (EDITOR-WINS 1b, 6 Dec). New: the knob turns amber while Shift holds it fine (the phone's fine colour), pressed or let go mid-drag too; the Lab on a computer (phone profile, mouse on the knob) gets the same Shift, integrated (no jump). Arrow keys stay one step.
+- GATES: INSTANT + thrX, stickX (a pose row must pose on all four ticks and its release must end on the plain build's scene; wall 1200 -> 1400); INSTANT/INSTANTREL gearPos is a pose row and the wheels must move at least 1 mm during the drag, before the release (A0); PRECISE: Shift pressed and let go mid-drag moves by each move's own share, the cue only while Shift holds, the same on the Lab's knob.
+- Not in this ready: B (the fold's own rows - gearRetFrac, gm*Ang, g*Twist, gearShort* - hold on a tick) waits on REDS' COWL-FRAME; on this base GATE DIAG dc3 gearRetFrac already DIFFERs (48 objects + spec) against a fresh build, before B; that is B's to fix. C (a deformed drag's release as a plan) and D (a release that does not freeze) later.
+## WS-518: SIDE SCOOPS ON THE COWL; THE DART 40 TAKES THE PAIR AND CERTIFIES ON ITS COOLING (22-23 Dec 2026, * Planes)
+- The user, 22 Dec: "Add 2 side inlets to the dart 40 as proof of the new dev and show me", "we need to be able to move
+  them on the side", "control up, down and lateral individually ... separate for the bottom scoop and the lateral
+  ones", "Replace the dart with your middle version, and I'll move the scoops later", "Pair forward is OK"; ~23:15:
+  "Dart 40, you can enlarge the spinner inlet so you get it to certify".
+- THE ROWS (tools/_cowl_rows.js, a new group "Side scoops", g_scoop2): a mirrored pair of the chin scoop turned to the
+  flanks - on, facing (as the chin scoop / the propeller / the firewall), fore / aft (the mouth's station, reaching
+  past the firewall to 1.2), up / down (the mouth's height on the flank, -1 bottom line to +1 top line), in / out (sunk,
+  or proud on a skirt), and its own length, half-width, half-height, held section, tapers, angularity, mouth opening,
+  hug / rake, lip and duct. EVERY ROW ABSENT AT ITS DEFAULT: no saved build gains a key; each shape row shows the chin's
+  value until moved. tools/_cowl_gen.js: buildScoop1 (the chin) is the old buildScoop byte for byte and reads none of
+  the pair's keys; the pair reads only its own key, else the chin's.
+- THE COOLING: coolOpenings counts the pair's open mouths (x 2) - facing as the chin into scoop / scoopAlt, facing the
+  other way into scoopOpp / scoopOppAlt (62_gen_aero genCoolOpen: on a pusher whose chin faces the air, an outlet);
+  _cage_join writes scoopOpp / scoopOppAlt / scoopN into spec.cooling only when present.
+- THE DART 40 (row 124, builds/player/blue_plane_4_2026-12-20.json, the user's asks only): the pair on, facing into the
+  air (the firewall end, this pusher's flight), the approved middle version to the vertex (headless mesh signature and
+  openings MATCH the same card with the pair rows absent); up / down left ABSENT (written as a height the solved angle
+  is 1.6e-9 rad, not 0, and the skin projection's branch at 0 moves a few vertices: to fix for the slider later). The
+  spinner inlet (the pusher's outlet) cw_apW / cw_apH 0.17 -> 0.215 (0.058 -> 0.112 m2); spec.cooling re-measured from
+  the card's rows. cool.climb 0.70 FAIL -> 1.23 PASS, cool.taxi 0.74 WARN -> 1.30 PASS (the outlet still the limit).
+  PLAQUE WITHDRAWN: the card changed, the garage re-certifies on the user's stand. The demo card stays out.
+- GATE COWL: 4 rows - no chin row moves the pair (19 rows), no pair row moves the chin (17), every pair row moves the
+  pair, the pair off draws and counts nothing.
+- GATES (cloud, 23 Dec): planes-ws518-a3 on 8d13e3a57 vs planes-ws518-m1 on master 8dec759d6, both whole after worker
+  restarts: the same 78 verdicts and the same 216 FAIL lines by name - no slice-only red. Stacked on Livery's
+  newcards-5 (row 124 is its card).
+- ON BRUTUS-1 (23 Dec eve, claude/ready/planes-ws518-2): the seven commits replayed onto claude/a0-brutus-1 7dd1884f5 (Livery's
+  newcards-7 carries row 124), sources only. Merged with WS-519 (cw_scoopDepth): the defaults keep scoopDepth: null, the
+  chin's buildScoop1 is brutus-1's buildScoop with its scoopIn (the pair does not follow the line, so no depth of its
+  own); with WS-522 (cut-outs): coolOpenings' rounding and the cut-outs both kept, COWL_API the union; the pair's follow
+  reads go through LP() (the unit-aware rows), as the batch's own.
+
+## HANDBOOK-5 (20 Dec 2026, Builder's handbook): THE LESSONS IN THEIR OWN FILE (index.html back under 7 MiB)
+
+- A0: index.html was 7.03 MiB gzipped with the handbook inline, against GATE MEDIA's 7 (the limit stays). The kit, the 30 chapters and boot_hb.js are now handbook.<h8>.js beside the page (build.js writeHandbook, the route drawing's rules: sw.js HB_KEEP cache-first, swept when superseded; handbookNames beside routeDrawNames). index.html carries hb_loader.js alone (+ handbook.css): an async tag at once, NO request while the lessons are hidden (flydiy.hb.off) until 'show lessons' or the menu's row. boot_hb.js joins a loading screen already up, or does nothing. dev.html keeps its tags.
+- index.html 6.99 MiB gzipped (6.98 with no handbook at all; 9.8 KB of room). The file: 153 KB, 45 KB gzipped.
+- The user's condition ("only if we confirm they don't make the loadings longer"): tools/handbook/hb_loadtime.js, 9 alternated pairs of real sandbox boots (SwiftShader): loading over at a median 81.3 s lessons on, 86.4 s hidden; not longer within the ~10 s noise. hb_cost.js: the file evaluated in 10 ms, a chapter drawn and laid out in ~6 ms. A GPU run on the box: hb_loadtime.js --gpu.
+- GATE HANDBOOK + hb_lazy.js (late, late after the loading, late on settings, missing, offline, hidden = no request); GATE LAZY H1-H4; BUILT, COMMITHYGIENE, NAMES and MEDIA name the file beside route_draw. LAZY's 'the door's first demand fetched route_draw once' row is red on the base e62f40879 too (not this change).
+
+## HANDBOOK-6 (20 Dec 2026, Builder's handbook): HANDBOOK-5 ON A0's BASE, ITS SHEET IN THE FILE
+
+- handbook-5 (3595c43e) merged on claude/a0-prep-next1 (9e1e85e75), HANDOVER as bytes, the built files rebuilt. A0 first asked for handbook.css in the file (<= 3 KiB over a page with no handbook), then withdrew the target (the user's 14 Oct ruling: no page-size work) with 'if you have already moved it and the gates are green, keep it': it was moved and is green, so it stays.
+- handbook.css rides in handbook.<h8>.js, put into the page as <style id="hbStyle"> before its code runs (build.js writeHandbook; a url( in it fails the build). The page keeps handbook_page.css alone: the show / hide button and its placement. dev.html links both. index.html 2.29 KiB gzipped over the same build with no handbook (6.986 MiB, 14 KiB under 7); the file 182 KB, 53 KB gzipped.
+- GATE HANDBOOK new rows: the styles carry handbook_page.css alone, it holds nothing but the button, the sheet goes in ahead of the code; hb_lazy.js L8: with the file missing (404) every element of the loading screen has the rect and computed style of a page with no handbook at all, at 1280x720 and 844x390 phone (the bar's fill, scaled by the clock, reads 'js'). GATE LAZY H1 sees the sheet first in the file, H2 no sheet in index.html.
+- The same gates on both (MEDIA, LAZY, BUILT, NAMES, GFX, BOOT, UISMOKE, UISMOKE-PHONE; HANDBOOK only here): all PASS on handbook-6 and on the base 9e1e85e75 but LAZY's 'the door's first demand fetched route_draw once', red on both (not this change).
+
+## HANDBOOK-7: THE BUILDER'S HANDBOOK BACK ON THE LOADING SCREENS, THE LAB BUILDING-ONLY, GATE HBPHONE (24 Dec 2026, * Planes - fleet fixes; on master 8dec759d6)
+
+- Hotfix 201 (18 Dec) took the handbook off the loading screens after the user's "the phone interface is stuck on it"; hotfix 202 put it back on its work branch. This branch re-applies HANDBOOK-1..6 (the picture first then the chapter, the loading words under the one bar, 'hide lessons' remembered, the lessons in their own file handbook.<h8>.js with its sheet in it).
+- The user, 23 Dec (relayed by A0): "The tuto for the labs should only concern building, not piloting." Every chapter carries a topic ('build' on 01A-08C, 'fly' on 09A-12A); boot_hb.js deals the Lab (FLYDIY_MODE 'garage', the phone always, or the profile's garage boot) the 'build' chapters alone, read at each screen.
+- GATE HBPHONE (new, tools/_hbphone_check.js, after PHONETAP): the real phone garage (page_rig, ?profile=phone, touch) booted once per case - the file on time, missing, held past the loading, throwing, the lessons hidden: the screen lifts, nothing of #boot is topmost on a 5 x 7 grid, a real touch reaches the Finish tab; on time a chapter showed before the lift and the phone got building chapters only; hidden, no request. On this branch PASS, all 5 cases (WORKER-5, hbphone-1); on BUILDERS-HANDBOOK-1's build FAIL (3).
+- GATE HANDBOOK: every chapter has a topic, the piloting theme and 'fly' agree, the hook deals the Lab by the tag.
+- The (built) commit must add handbook.<h8>.js (quote the glob so the superseded chunk's deletion goes in too): GATE MEDIA names it untracked until then.
+## WS-554 B: THE GEAR'S FOLD ROWS HOLD ON A DRAG TICK; THE COWL TABLE KEPT; THE NACELLES READ UNCUT (24 Dec 2026, * Planes - fleet fixes; on brutus-1 c361a101f)
+- The user, 23 Dec (via A0): "try playing with retractable wheels. I think these ones recompute all the time, they make things real heavy". Plan B of WS-554 (A pose, B gear rows on the spot, C deformed release as a plan, D release that does not freeze, E Shift x0.1).
+- HOLD (_cage_ui.js HOLD_KEY): the fold-only rows (gm1Ang/gm2Ang/gn1Ang/gn2Ang, gmTwist/gnTwist, gearRetFrac, gearShort/gearShortNose) hold on a drag tick while the gear is shown down; the release's plan builds them. CAGE_UI.poseOn=false turns pose and hold off.
+- COWL TABLE KEPT (_cage_gear.js cowlMeshes / cowlTable / cowlSlice, window.CAGE_COWL_TAB): the cowl slice (~60 ms a gear build on the DC-3, Lab, HP) is kept while the cowl shells stand. ONE reader gives each mesh, its geometry and the matrix COWL-FRAME builds (product of local matrices under the layers' scene); the key is built from exactly those, the slice applies the same, so a stand move keeps it and a cowl/body move slices again.
+- THE MASTER BUG FOUND ON THE WAY (GATE INSTANTREL / DIAG dc3 gearRetFrac DIFFER, red on master too): nacWellApply (_cage_ui.js) re-cuts the cowl units' nacelle skins IN PLACE with the gear's last wells (userData.wellGeo0 = the uncut geometry). The gear's nacellesOf read o.geometry, the cut skin: a release with no cowl rerun measured old-cut nacelles, the whole build fresh ones (spec.gear.retract.lift.mains 1.0038 vs 1.2243 m, wells.wingL 30.6 vs 98.1 L). Fix: nacellesOf and cowlMeshes read userData.wellGeo0 || geometry, as the doors and nacPts already did.
+- GATE INSTANT diagnostics (no gate change): --specdiff lists the resolved spec's differing leaf paths on a DIFFER + spec row; --fastoff / --afmemo0 / --nokeep switch RELEASE_FAST_OFF, CAGE_CHAIN.afMemo, CAGE_UI.sheetKeep on both ways (all three ruled out for gearRetFrac). --nopose turns A/B off. INSTANT row "cowl table": the kept table vs a fresh slice after a stand move and back (1e-9 m at nine stations). INSTANTREL adds gearRetFrac and gm1Ang. perf/slider_census.js --profile: a CPU profile round each slider's drag and release (self/inclusive top 30).
+- History: the B commits (da5c7bae6 .. aaf921ff3 on claude/planes-ws554b-2, on 7578d383c) re-laid as one commit on brutus-1, whose REDS c801f81c2 cowl-frame is kept (its header comment); B's cowlMeshes uses the same local-matrix chain.
+- Next for WS-554: C (a deformed drag's release as a plan), D (a release that does not freeze), the gearRetFrac fold preview, the remaining pose rows (seatZ, pedalZ, yokeGap, pilElbows), then the DC-3 re-measure on the HP lab.
