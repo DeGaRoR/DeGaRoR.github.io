@@ -1,15 +1,13 @@
 # WORKER-4 status
-2026-12-24T06:55:03Z
+2026-12-24T06:55:50Z
 RUNNING: idle since 06:55Z
-QUEUE PLACES: 1 WORKER-4: stone-walk-1 b side (World rocks; f48c56ea4, 9 gates then FRAMECOST alone), since 06:43Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: ws553-s3 (A0 Assist: POD+COMMITHYGIENE on 2719ea57b) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+QUEUE PLACES: 1 WORKER-4: idle since 06:55Z (stone-walk-1 b done; out.txt waits for helper 9 m side) / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: ws553-s3 (A0 Assist: POD+COMMITHYGIENE on 2719ea57b) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- handbook7-g1 (* Planes · fleet fixes, from A0 Integration, ~22:27Z; supersedes WORKER-3/6f copies): 1807000c6 (build) vs master 8dec759d6, 24 browser gates --jobs=1; checked: all ids on the branch, HANDBOOK absent on master. WORKER-4 is NOT idle (master core 460/510), so -> helper 8 (free), alone
-- ws547-5 side A ended (helper 20; A_run.log on the branch 3fa587863, 'CORE BATTERY: FAIL'): helper's count PASS 409 / FAIL 45 / NO VERDICT 5 (RADIALDIV, DMGGEAR ETIMEDOUT 1800 s; STRIPINC, INSTANT exit null; DERIVED shard 1/18 ETIMEDOUT); raw GATE lines in the log 452 PASS / 53 FAIL (several lines per gate) - the summary will be checked by gate name. Next: the 5 reruns alone, then B on the A reds
 - deform-w4-tailgust DMGGEAR cross-check (helper 9; read on the branch 939fd309c, pushed on top, not forced): uncapped alone T FAIL 3825.5 s / P FAIL 3504.4 s, the same 5 rows as helper 8's = known; confirms. (The duplicate helper 9 was told to stop; kept as a labelled cross-check.) Helper 9 free
 - helper 9 (22:41Z): my messages 18:00-21:13Z reached it only at 22:40Z (they queue during its turns), so the DMGGEAR duplicate was the delay, not a missed stop; it never claimed reds-fc92-1, heatfix-1/2 or reds-fccf-1. The cross-check commit stays. tg_T, c3_P removed; ca_card, ca_M kept. Free. LESSON: long helper turns delay my messages for hours; claims on origin are the only sure state
 - gamer-medium-1 PARTIAL (helper 23; read on the branch c09f2ef8a): 2987fa673 GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT 2 of 459 (helper's count), 6 OOM kills in meta. Reruns alone: STRIPINC PASS, INSTANT FAIL (4 row(s) differ), CLOUDSOFT PASS (first FAIL was page call >150 s during Chromium OOM kills), TREESHEETS ETIMEDOUT at 1800 s -> told to rerun uncapped. Branch-only reds wait for the master core (462/510)
@@ -57,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-reach-1 DONE (helper 19; read on the branch b2318df1a, summary.txt): stones on b602880515 PASS 1 / FAIL 3 / NV 1 (MATLIB FAIL new WS-577 row, ROCKDARK FAIL, CONTACT both); core on 373c4c8ad 413/42/4 vs master dfbb58b97 419/36/4; red on branch only: DMGCERTCOST PATCHWORKER MATLIB BETA BENCHTIME ROCKDARK IMPSHARE BIOME. Helper 19 had not run brutus1-road (no branch on origin): re-sent brutus1-road then deform-sizedgates F
 - deform-ulretract DONE (helper 23; read on the branch 1aa94a86a): FIX 8437f04d4 ULTRALIGHT PASS, COMMITHYGIENE PASS, no FAIL; BASE c361a101f ULTRALIGHT FAIL (1) row G 'none on the standard taildragger monowheel', COMMITHYGIENE PASS. As expected. Helper 23 -> ws553-s3
 - stone-walk-1 b side ended 06:55Z on WORKER-4 (see ci/stone-walk-1)
+- stone-walk-1 b side DONE on WORKER-4 06:43-06:55Z (pushed): f48c56ea4 9 gates all PASS; FRAMECOST --jobs=1 FAIL (19) (no cap hit, no kill); out.txt waits for m (helper 9)
