@@ -33,6 +33,13 @@
 //      0.80 <= R / R_old <= 1.10, the same sense. Why that band: at a taxi steer of 4-11 deg a tyre's slip of ~1 deg
 //      moves the radius 10-20 %, and the rudder in the prop wash now yaws the aeroplane against a finite cornering
 //      stiffness (it could not against a 0.02 m/s Coulomb wall).
+//      THE PROPELLER OFF ON BOTH SIDES (C.PAR.propFx all 0; Deform 25 Dec, REDS' question, A0 no veto): the control's
+//      Coulomb wall cannot yaw under ANY side force, so with the propeller's moments on, this row charged the engine
+//      torque's taxi yaw (in the tyres since the 13 Oct merge a69f31fda, after this row's 5 Oct band) to the tyre law -
+//      an unequal comparison. The row bounds the TYRE law; the torque's yaw at taxi is bounded where it belongs, GATE
+//      ENGTORQUE's TAXI row (the same ready). Measured by REDS' bisection on master 88761dc5a, propeller off: the Jodel
+//      0.889 / 0.889; the 172R 0.769 (rudder 0.2: STILL RED, the slip law's low-speed oversteer on the 172R's track -
+//      Deform's board row, after PHYSICS) / 0.864
 //   node tools/_dmgtyre_check.js [--show] [--json]      -> "GATE DMGTYRE: PASS|FAIL"
 'use strict';
 const path = require('path');
@@ -153,8 +160,10 @@ function taxi(key, dr, params) {
   const d = L.defOf(key, { elastic: true });
   Object.assign(d.params, params);
   const { W, strip } = L.flatWorld(0);
-  const sim = C.makeSim(d, W); sim.reset(0);
-  C.placeAtAerodrome(sim, Object.assign({}, strip, { elev: 0, spawnElev: 0 }));
+  // (the propeller's moments off for both the subject and the control: 30_solver reads PAR.propFx once per sim)
+  const P0 = C.PAR.propFx; C.PAR.propFx = { torque: 0, gyro: 0, pfactor: 0, swirl: 0 };
+  let sim;
+  try { sim = C.makeSim(d, W); sim.reset(0); C.placeAtAerodrome(sim, Object.assign({}, strip, { elev: 0, spawnElev: 0 })); } finally { C.PAR.propFx = P0; }
   for (let f = 0; f < 240; f++) sim.step(1 / 60);
   let I = 0, turn = 0, Vs = 0, h0 = null;
   for (let f = 0; f < 1800; f++) {

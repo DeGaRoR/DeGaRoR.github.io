@@ -18,6 +18,12 @@
 //   TWIN      the same-hand twin (the fixture: both +1) leans and swings; counter-rotating (+1 / -1) the reaction
 //             torques cancel to the N.m and the hands-off swing falls under a fifth of the same-hand one
 //
+//   TAXI      (Deform 25 Dec, the condition of GATE DMGTYRE row 4 flying with the propeller off on both sides): the
+//             propeller's yaw at TAXI, bounded here. The Jodel (a taildragger) and the 172R ('metal', a tricycle) on flat
+//             ground, the throttle on a PI to 3 m/s, the rudder NEUTRAL, 20 s after a 5-s settle: the heading drift
+//             (deg/s, + = LEFT) with the propeller's moments on, less the drift with them off. The Lycoming hand drifts
+//             LEFT, within TAXI_BAND - set by the gate's owner (* Engines · heat) from a real reference, with its source
+//             (DRAFT: null, the row prints its numbers and FAILS until the band is set)
 //   node tools/_engtorque_check.js             -> "GATE ENGTORQUE: PASS|FAIL"
 //   node tools/_engtorque_check.js --selftest  -> a doctored record each way must go red
 'use strict';
@@ -92,6 +98,23 @@ function airRun(key, sense, fx, o) {
   return { yaw: leftOf(f0, fwd(sim)), dv: [v1[0] - v0[0], v1[1] - v0[1], v1[2] - v0[2]], yaw1: leftOf(f0, f1), alpha: sim.out.alpha * 57.2958, sim };
 }
 
+// TAXI: hands on the throttle (a PI to 3 m/s), rudder neutral; the summed heading change over 20 s (+ = LEFT), deg/s
+const TAXI_BAND = null;   // { lo, hi } deg/s of LEFT drift at 3 m/s, propeller on less off - ENGTORQUE's owner sets it, with its source
+const TAXI_KEYS = ['jodel', 'metal'];
+function taxiDrift(key, fx) {
+  const { sim } = simOf(key, [1], fx);
+  for (let i = 0; i < 300; i++) sim.step(1 / 60);
+  let I = 0, f0 = fwd(sim), turned = 0, Vs = 0, n = 0;
+  for (let i = 0; i < 1500; i++) {
+    const v = sim.cgVel(), V = Math.hypot(v[0], v[2]), e = 3 - V;
+    I += e / 60; sim.ctl.thr = Math.max(0, Math.min(1, 0.3 * e + 0.1 * I)); sim.ctl.dr = 0; sim.ctl.brake = 0;
+    sim.step(1 / 60);
+    const f1 = fwd(sim);
+    if (i >= 300) { turned += leftOf(f0, f1); Vs += V; n++; }
+    f0 = f1;
+  }
+  return { rate: turned / 20, V: Vs / n };
+}
 function measure() {
   const R = {};
   // INERT
@@ -130,6 +153,9 @@ function measure() {
   R.twinSameBank = tSame.bank - tOff.bank; R.twinCtrBank = tCtr.bank - tOff.bank;
   R.twinSameSwing = handsOff('twinFloatsLand', [1, 1], ALL); R.twinCtrSwing = handsOff('twinFloatsLand', [1, -1], ALL);
   R.twinOffSwing = handsOff('twinFloatsLand', [1, 1], NONE);
+  // TAXI
+  R.taxi = {};
+  for (const k of TAXI_KEYS) { const on = taxiDrift(k, ALL), off = taxiDrift(k, NONE); R.taxi[k] = { on: on.rate, off: off.rate, d: on.rate - off.rate, V: on.V }; }
   return R;
 }
 // the twin on its wheels (the fixture as the take-off gates fly it; the floats are SEAPLANE's)
@@ -158,6 +184,11 @@ function judge(R) {
   chk(R.twinSameBank < -0.01 && Math.abs(R.twinCtrBank) < 0.2 * Math.abs(R.twinSameBank), 'TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it', `${f(R.twinSameBank)} / ${f(R.twinCtrBank)} deg`);
   chk(Math.abs(R.twinCtrSwing - R.twinOffSwing) < 0.2 * Math.abs(R.twinSameSwing - R.twinOffSwing) && Math.abs(R.twinSameSwing - R.twinOffSwing) > 0.05,
     'TWIN: the counter-rotating swing under a fifth of the same-hand swing', `same ${f(R.twinSameSwing - R.twinOffSwing, 2)} counter ${f(R.twinCtrSwing - R.twinOffSwing, 2)} deg`);
+  for (const k of TAXI_KEYS) { const T = R.taxi[k];
+    chk(Math.abs(T.V - 3) < 0.3, `TAXI ${k}: held at 3 m/s`, `${f(T.V, 2)} m/s`);
+    chk(TAXI_BAND && T.d >= TAXI_BAND.lo && T.d <= TAXI_BAND.hi, `TAXI ${k}: the propeller's drift at 3 m/s, rudder neutral, LEFT within its band` +
+      (TAXI_BAND ? ` (${TAXI_BAND.lo}-${TAXI_BAND.hi} deg/s)` : ' (DRAFT: no band yet - ENGTORQUE\'s owner sets it from a real reference)'),
+      `${f(T.d, 3)} deg/s (on ${f(T.on, 3)}, off ${f(T.off, 3)})`); }
   return out;
 }
 
@@ -176,6 +207,7 @@ if (SELF) {
     ['counter-rotation not cancelling', R2 => { R2.twinCtrTq = 50; }],
     ['the switch leaking', R2 => { R2.inertSwing = 0.5; }],
     ['the torque off its rating', R2 => { R2.Q *= 1.05; }],
+    ['the taxi drift the wrong way', R2 => { for (const k of TAXI_KEYS) R2.taxi[k].d = -Math.abs(R2.taxi[k].d) - 1; }],
   ];
   let caught = 0;
   for (const [name, fn] of doc) { const R2 = JSON.parse(JSON.stringify(R)); fn(R2); const red = judge(R2).some(r => !r.ok); if (red) caught++; console.log(`selftest ${red ? 'caught' : 'MISSED'}: ${name}`); }
