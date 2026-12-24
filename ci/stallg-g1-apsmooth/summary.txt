@@ -1,4 +1,4 @@
-RUNNING stallg-g1-apsmooth: batch 2 of 2 since 2026-12-24T02:48:57Z
+DONE stallg-g1-apsmooth on 0db2cf568: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH
 APSMOOTH FAIL | FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10) (+4 more FAIL rows in G2.log)
 
 totals: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 1
