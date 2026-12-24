@@ -1,0 +1,28 @@
+w2 pad {"level":28.544,"slope":0.00034} leadFlat true standFlat true issues 
+xw_rough pad null leadFlat false standFlat false issues route out[0] leaves the flat ground at (468, 267) | route out[1] leaves the flat ground at (468, 267)
+HOME pad null leadFlat false standFlat true issues 
+w3 pad null leadFlat false standFlat true issues 
+mn_strip pad null leadFlat false standFlat true issues 
+nv_strip pad {"level":21.137,"slope":0} leadFlat false standFlat true issues 
+tw_ski pad null leadFlat false standFlat true issues 
+w5 pad null leadFlat false standFlat true issues 
+w6 pad {"level":133.264,"slope":0} leadFlat false standFlat true issues 
+w7 pad {"level":42.604,"slope":0} leadFlat false standFlat true issues 
+w4 pad null leadFlat false standFlat true issues 
+w8 pad {"level":207.379,"slope":0} leadFlat false standFlat true issues 
+w1 pad null leadFlat false standFlat true issues 
+mt_strip pad null leadFlat false standFlat true issues 
+w9 pad null leadFlat false standFlat true issues 
+w11 pad null leadFlat false standFlat true issues 
+w12 pad {"level":599.336,"slope":0.00667} leadFlat false standFlat true issues 
+w13 pad {"level":671.837,"slope":0} leadFlat false standFlat true issues 
+w14 pad {"level":28.665,"slope":0} leadFlat false standFlat true issues 
+w15 pad {"level":280.215,"slope":0.042} leadFlat false standFlat true issues 
+w16 pad {"level":795.749,"slope":-0.07819} leadFlat false standFlat true issues 
+w17 pad {"level":213.229,"slope":0.32866} leadFlat false standFlat true issues 
+w18 pad {"level":2.594,"slope":0} leadFlat true standFlat true issues 
+w20 pad null leadFlat false standFlat true issues 
+w21 pad null leadFlat false standFlat true issues 
+w23 pad {"level":35.589,"slope":0.06263} leadFlat false standFlat true issues 
+w24 pad {"level":415.272,"slope":0.04045} leadFlat true standFlat true issues 
+(exit code 0)

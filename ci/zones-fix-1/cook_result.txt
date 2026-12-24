@@ -1,0 +1,26 @@
+commit: deced1f6b969a998c508fc100df1ab1fa6e511e1 on world/zones-fix (parent 8bd99648813c1576e1e073cd8924f33c50730283), pushed fast-forward: 8bd996488..deced1f6b HEAD -> world/zones-fix
+
+deced1f6b969a998c508fc100df1ab1fa6e511e1
+zones-fix-1 cook (WORKER-3)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RorUqJBMmfZEBJeLfADtPv
+
+
+ flyDiy/src/core/city_packs.json     |   6 +-
+ flyDiy/src/core/premises_packs.json | 228 ++++++++++++++++++------------------
+ 2 files changed, 117 insertions(+), 117 deletions(-)
+
+--- git status --porcelain after build + premises_cook --island jolene + city_cook (before the commit) ---
+ D flyDiy/career_core.67203272.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/src/core/city_packs.json
+ M flyDiy/src/core/premises_packs.json
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? flyDiy/career_core.eb215d47.js
+?? flyDiy/handbook.77c5e16d.js
