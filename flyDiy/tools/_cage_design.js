@@ -1900,6 +1900,8 @@ const DESIGN_ROWS = [
     // the read-only tag (design_flow.js rowBlock): the deduced type, or nothing on a V
     tag: (P, S) => {
       if (Math.round(P.stMount) === 4 || Math.abs(+P.stCant) >= 20) return null;
+      // A0 (24 Dec): the tail moved since its last measure - no stale name (the fin-tip seat is known at once)
+      if (S && S.stale && Math.round(+P.stMount || 0) !== 2 && !+P.boomTwin) return 'Type updates when you roll out or save';
       const t = empStabType(P, S);
       return EMP_WORD[t] ? EMP_WORD[t] + (t === 't' && Math.round(+P.stMount || 0) === 2
         ? ' (the stab on the fin tip)' : ' (from its position)') : null;

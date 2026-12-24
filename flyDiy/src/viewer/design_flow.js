@@ -66,17 +66,23 @@ const curSpec = () => {
 //   move every card's flown stabH (a physics change, not this step's). So a stab dragged up the fin is re-typed
 //   at the next commit.
 // The stored tail is held (one clone, not one a drag tick) until the spec changes (flydiy:specUpdated, a load).
-let tagTail;
-const tagSpec = () => {
+// A0 (24 Dec): a tag never states a type it no longer knows - the tail's cage rows (st*, fin*, tail*, boom*) are
+// signed when the stored tail is taken; once they differ (a stab dragged, a fin resized) the stored stabH is stale and
+// the row says so (S.stale) until the next commit measures it again.
+let tagTail, tagSig = '';
+const TAG_KEYS = /^(st[A-Z]|fin|tail|boom)/;
+const tagSigOf = P => { let s = ''; for (const k of Object.keys(P).sort()) if (TAG_KEYS.test(k)) s += k + '=' + P[k] + ';'; return s; };
+const tagSpec = P => {
   if (tagTail === undefined) {
     const s = curSpec();
     tagTail = s && s.tail ? { tail: { stabH: s.tail.stabH } } : null;
+    tagSig = tagSigOf(P);
   }
-  return tagTail;
+  return tagTail && tagSigOf(P) !== tagSig ? { tail: { stabH: NaN }, stale: true } : tagTail;
 };
 function tagText(row, P) {
   if (!row.tag || !P) return '';
-  try { return row.tag(P, tagSpec()) || ''; } catch (e) { return ''; }
+  try { return row.tag(P, tagSpec(P)) || ''; } catch (e) { return ''; }
 }
 if (typeof window !== 'undefined' && window.addEventListener) {
   window.addEventListener('flydiy:specUpdated', () => { tagTail = undefined; });
