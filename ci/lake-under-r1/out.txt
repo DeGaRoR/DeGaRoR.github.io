@@ -1,5 +1,22 @@
-RUNNING lake-under-r1
+DONE lake-under-r1: b and m identical verdicts - 9 PASS / 1 FAIL (PROGRAMS) on each side; PROGRAMS's red row is [both]
 b = fcb51b430822527383ffb1af0d683a8dd2983994 (claude/ready/lake-under-1), HEAD fcb51b430822527383ffb1af0d683a8dd2983994 checked
 m = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (origin/master), HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
-side b done 04:34:34
-side m done 04:35:27
+COMMITHYGIENE: full-depth history (master deepened earlier in this session); passed on both sides, no re-run needed.
+Logs beside this file: b.log, m.log (build_b.log, build_m.log; exits: b exit 1 m exit 1 )
+
+gate | b | m
+WATER | GATE WATER: PASS | GATE WATER: PASS
+LAKEBED | GATE LAKEBED: PASS | GATE LAKEBED: PASS
+SPLAT | GATE SPLAT: PASS | GATE SPLAT: PASS
+WORLDRENDER | GATE WORLDRENDER: PASS | GATE WORLDRENDER: PASS
+MIRROWN | GATE MIRROWN: PASS | GATE MIRROWN: PASS
+PROGRAMS | GATE PROGRAMS: FAIL (1) | GATE PROGRAMS: FAIL (1)
+MATONCE | GATE MATONCE: PASS | GATE MATONCE: PASS
+GFX | GATE GFX: PASS | GATE GFX: PASS
+BOOT | GATE BOOT: PASS | GATE BOOT: PASS
+COMMITHYGIENE | GATE COMMITHYGIENE: PASS | GATE COMMITHYGIENE: PASS
+
+Failing rows, word for word:
+-- PROGRAMS
+[both]   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+[both] GATE PROGRAMS: FAIL (1)
