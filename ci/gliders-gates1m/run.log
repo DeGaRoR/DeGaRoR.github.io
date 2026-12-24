@@ -1121,3 +1121,196 @@ tools/flight_core.js (5269.1 KB), index.html (21388.2 KB), dev.html (154.1 KB), 
 [run_gates] 233/569 jobs done · running HONESTY 18 s, CLOCK 10 s
 [run_gates] 236/569 jobs done · running HONESTY 48 s, LIVERYSET 26 s
 [run_gates] 242/569 jobs done · running INTERIORCUT 12 s, DRIVE-TRIP 5 s
+[run_gates] 243/569 jobs done · running DRIVE-TRIP 35 s, CREWLOAD 16 s
+[run_gates] 244/569 jobs done · running DRIVE-TRIP 65 s, CITYCOOK 17 s
+[run_gates] 251/569 jobs done · running DRIVE-TRIP 95 s, QSCUT 2 s
+[run_gates] 255/569 jobs done · running GEOPARITY 25 s, MIRROWN 3 s
+[run_gates] 261/569 jobs done · running STRIPSURF 5 s, VEHICLE 3 s
+[run_gates] 265/569 jobs done · running WINGROWS 20 s, STORYPACK 15 s
+[run_gates] 279/569 jobs done · running NAMES 28 s, STRIPGROUND 4 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.7953956666666665,"onUs":0.8511190999999997,"deltaUs":0.05572343333333318,"off":[0.7353101,0.7491914999999987,0.7953956666666665,0.7975261333333331,0.8315588666666666],"on":[0.7652701666666663,0.8281290666666677,0.8511190999999997,0.8625903333333336,0.9141619000000001]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":48}
+=== INPUT ===
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+224/224 checks
+GATE INPUT: PASS
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 308/569 jobs done · running SUBSTEP 9 s, CLIMATE 5 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.70
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (sound: running, NO WORKLET (not a secure page (https or localhost needed)), engine voice silent (no AudioWorklet: not a secure page (https or localhost needed)), 0 songs, 2 setting changes, 0 radio breaks | at the start: running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight off, while loading on, in the garage off, mute unfocused on, headset off; in the world | at the save:  running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight on, while loading on, in the garage off, mute unfocused on, headset off; in the world | 1.2 s  set music 60 % -> 30 % in the world (panel) | 0.1 s  sound started)
+PASS SND-LOG: wired - the recorder's header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel's settings say so; both log readers print the sound
+GATE FLIGHTREC: PASS
+[run_gates] 315/569 jobs done · running CLOUD 8 s, FARSLOTS 6 s
+[run_gates] 318/569 jobs done · running CLOUD 38 s, GE 28 s
+[run_gates] 318/569 jobs done · running CLOUD 68 s, GE 58 s
+[run_gates] 318/569 jobs done · running CLOUD 98 s, GE 88 s
+[run_gates] 318/569 jobs done · running CLOUD 128 s, GE 118 s
+[run_gates] 318/569 jobs done · running CLOUD 158 s, GE 148 s
+[run_gates] 318/569 jobs done · running CLOUD 188 s, GE 178 s
+[run_gates] 320/569 jobs done · running CLOUD 218 s, STRESS 1 s
+[run_gates] 321/569 jobs done · running CLOUD 248 s, PILOTCANFLY 20 s
+[run_gates] 325/569 jobs done · running CLOUD 278 s, MASS 4 s
+[run_gates] 343/569 jobs done · running CLOUD 308 s, TREES 5 s
+[run_gates] 344/569 jobs done · running CLOUD 338 s, TREEHIT 24 s
+[run_gates] 344/569 jobs done · running CLOUD 368 s, TREEHIT 55 s
+[run_gates] 344/569 jobs done · running CLOUD 398 s, TREEHIT 85 s
+[run_gates] 344/569 jobs done · running CLOUD 428 s, TREEHIT 115 s
+[run_gates] 344/569 jobs done · running CLOUD 458 s, TREEHIT 145 s
+[run_gates] 344/569 jobs done · running CLOUD 488 s, TREEHIT 175 s
+[run_gates] 344/569 jobs done · running CLOUD 518 s, TREEHIT 205 s
+[run_gates] 344/569 jobs done · running CLOUD 548 s, TREEHIT 235 s
+[run_gates] 344/569 jobs done · running CLOUD 578 s, TREEHIT 265 s
+[run_gates] 344/569 jobs done · running CLOUD 608 s, TREEHIT 295 s
+[run_gates] 349/569 jobs done · running CLOUD 638 s, COVER 2 s
+[run_gates] 349/569 jobs done · running CLOUD 668 s, COVER 32 s
+[run_gates] 350/569 jobs done · running CLOUD 698 s, COVERGROW 4 s
+[run_gates] 350/569 jobs done · running CLOUD 728 s, COVERGROW 34 s
+[run_gates] 350/569 jobs done · running CLOUD 758 s, COVERGROW 64 s
+[run_gates] 350/569 jobs done · running CLOUD 788 s, COVERGROW 94 s
+[run_gates] 350/569 jobs done · running CLOUD 818 s, COVERGROW 124 s
+[run_gates] 350/569 jobs done · running CLOUD 848 s, COVERGROW 154 s
+[run_gates] 350/569 jobs done · running CLOUD 878 s, COVERGROW 184 s
+[run_gates] 350/569 jobs done · running CLOUD 908 s, COVERGROW 214 s
+[run_gates] 350/569 jobs done · running CLOUD 938 s, COVERGROW 244 s
+[run_gates] 350/569 jobs done · running CLOUD 968 s, COVERGROW 274 s
+[run_gates] 350/569 jobs done · running CLOUD 998 s, COVERGROW 304 s
+[run_gates] 350/569 jobs done · running CLOUD 1028 s, COVERGROW 334 s
+[run_gates] 350/569 jobs done · running CLOUD 1059 s, COVERGROW 364 s
+[run_gates] 350/569 jobs done · running CLOUD 1089 s, COVERGROW 394 s
+[run_gates] 351/569 jobs done · running COVERGROW 424 s, COVERBLOCKS 7 s
+[run_gates] 351/569 jobs done · running COVERGROW 454 s, COVERBLOCKS 37 s
+[run_gates] 351/569 jobs done · running COVERGROW 484 s, COVERBLOCKS 67 s
+[run_gates] 355/569 jobs done · running COVERBLOCKS 97 s, GREENGRASS 9 s
+[run_gates] 355/569 jobs done · running COVERBLOCKS 127 s, GREENGRASS 39 s
+[run_gates] 356/569 jobs done · running COVERBLOCKS 157 s, LAWN 29 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 187 s, CONTACT 14 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 217 s, CONTACT 44 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 247 s, CONTACT 74 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 277 s, CONTACT 104 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 307 s, CONTACT 134 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 337 s, CONTACT 164 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 368 s, CONTACT 194 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 398 s, CONTACT 224 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 428 s, CONTACT 254 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 458 s, CONTACT 284 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 488 s, CONTACT 314 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 518 s, CONTACT 344 s
+[run_gates] 366/569 jobs done · running COVERBLOCKS 548 s, CONTACT 374 s
+[run_gates] 369/569 jobs done · running COVERBLOCKS 578 s, RWYKIT 13 s
+[run_gates] 377/569 jobs done · running COVERBLOCKS 608 s, SKINMAT 0 s
+[run_gates] 379/569 jobs done · running COVERBLOCKS 638 s, LIVERY 27 s
+[run_gates] 382/569 jobs done · running COVERBLOCKS 668 s, WEATHER 9 s
+[run_gates] 385/569 jobs done · running COVERBLOCKS 698 s, CABINLAMP 20 s
+[run_gates] 387/569 jobs done · running CABINLAMP 50 s, FIT 3 s
+[run_gates] 390/569 jobs done · running CABINLAMP 80 s, HINGE 4 s
+[run_gates] 394/569 jobs done · running HINGE 34 s, FRAMES 3 s
+[run_gates] 399/569 jobs done · running FIN 13 s, ENGMESH 12 s
+[run_gates] 407/569 jobs done · running FLOATKIT 15 s, HOUSE 5 s
+[run_gates] 411/569 jobs done · running LODS 16 s, PARTS 2 s
+[run_gates] 415/569 jobs done · running NEWPLANE 5 s, NEWPLANE-BUILDS 4 s
+[run_gates] 415/569 jobs done · running NEWPLANE 35 s, NEWPLANE-BUILDS 34 s
+[run_gates] 418/569 jobs done · running NEWPLANE-BUILDS 64 s, STRUTOPT 6 s
+[run_gates] 424/569 jobs done · running PREMISES 18 s, BLDLIGHT 4 s
+[run_gates] 427/569 jobs done · running PREMISES 48 s, SCENERYED 14 s
+[run_gates] 427/569 jobs done · running PREMISES 78 s, SCENERYED 44 s
+[run_gates] 433/569 jobs done · running PREMRASTER 22 s, TOWNKIT 15 s
+[run_gates] 434/569 jobs done · running PREMRASTER 52 s, KITHOST 14 s
+[run_gates] 435/569 jobs done · running PREMRASTER 82 s, CITYHOST 16 s
+[run_gates] 436/569 jobs done · running PREMRASTER 112 s, METKIT 22 s
+[run_gates] 438/569 jobs done · running PREMRASTER 142 s, OBSTACLE 9 s
+[run_gates] 438/569 jobs done · running PREMRASTER 172 s, OBSTACLE 39 s
+[run_gates] 438/569 jobs done · running PREMRASTER 202 s, OBSTACLE 69 s
+[run_gates] 439/569 jobs done · running PREMRASTER 232 s, HYDRODYN 6 s
+[run_gates] 439/569 jobs done · running PREMRASTER 262 s, HYDRODYN 36 s
+[run_gates] 442/569 jobs done · running HYDRODYN 66 s, WETFX 5 s
+[run_gates] 443/569 jobs done · running HYDRODYN 96 s, PAVEMENT 10 s
+[run_gates] 451/569 jobs done · running GAMEPREM 8 s, CONTRACTS 5 s
+[run_gates] 457/569 jobs done · running CONTRACTS 35 s, ECON 16 s
+[run_gates] 466/569 jobs done · running ENERGY 7 s, TANKMOUNT 1 s
+[run_gates] 466/569 jobs done · running ENERGY 37 s, TANKMOUNT 31 s
+[run_gates] 469/569 jobs done · running TANKMOUNT 62 s, DASH 9 s
+[run_gates] 469/569 jobs done · running TANKMOUNT 92 s, DASH 39 s
+[run_gates] 469/569 jobs done · running TANKMOUNT 122 s, DASH 69 s
+[run_gates] 471/569 jobs done · running TANKMOUNT 152 s, WORLD 13 s
+[run_gates] 474/569 jobs done · running TANKMOUNT 182 s, SETTLE 3 s
+[run_gates] 491/569 jobs done · running TANKMOUNT 212 s, PLANEFICHE 1 s
+[run_gates] 494/569 jobs done · running TANKMOUNT 242 s
+[run_gates] 494/569 jobs done · running TANKMOUNT 272 s
+[run_gates] 494/569 jobs done · running TANKMOUNT 302 s
+[run_gates] 494/569 jobs done · running TANKMOUNT 332 s
+[run_gates] 494/569 jobs done · running TANKMOUNT 362 s
+[run_gates] 495/569 jobs done · running PILOTPAGE 27 s
+[run_gates] 495/569 jobs done · running PILOTPAGE 57 s
+[run_gates] 495/569 jobs done · running PILOTPAGE 87 s

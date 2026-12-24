@@ -1,31 +1,31 @@
 RUNNING
-COVERIDLE  not run yet
-NIGHTVISIBILITY  not run yet
-NIGHTEXPOSURE  not run yet
-INTROSCENE  not run yet
-INTROSTATE  not run yet
-PACKINPUTS  not run yet
-HULLWARM  not run yet
-COOKWAIT  not run yet
-FLIGHTEVIDENCE  not run yet
-WINDRASTER  not run yet
-SCENEDETAIL  not run yet
-GROUNDQUERY  not run yet
-PLOTQUERY  not run yet
-PATCHBOUNDS  not run yet
-PACECADENCE  not run yet
-EVENWAIT  not run yet
-STEADY20  not run yet
-SCENERYLIGHTS  not run yet
-AA  not run yet
-POSTFX  not run yet
-INPUT  not run yet
-ATMOS  not run yet
-HYPOT  not run yet
-BEAMSIMD  not run yet
-SUBSTEP  not run yet
-PACE  not run yet
-FLIGHTREC  not run yet
+COVERIDLE  GATE COVERIDLE: PASS
+NIGHTVISIBILITY  GATE NIGHTVISIBILITY: PASS
+NIGHTEXPOSURE  GATE NIGHTEXPOSURE: PASS
+INTROSCENE  GATE INTROSCENE: PASS
+INTROSTATE  GATE INTROSTATE: PASS
+PACKINPUTS  GATE PACKINPUTS: PASS
+HULLWARM  GATE HULLWARM: PASS
+COOKWAIT  GATE COOKWAIT: PASS
+FLIGHTEVIDENCE  GATE FLIGHTEVIDENCE: PASS
+WINDRASTER  GATE WINDRASTER: PASS
+SCENEDETAIL  GATE SCENEDETAIL: PASS
+GROUNDQUERY  GATE GROUNDQUERY: PASS
+PLOTQUERY  GATE PLOTQUERY: PASS
+PATCHBOUNDS  GATE PATCHBOUNDS: PASS
+PACECADENCE  GATE PACECADENCE: PASS
+EVENWAIT  GATE EVENWAIT: PASS
+STEADY20  GATE STEADY20: PASS
+SCENERYLIGHTS  GATE SCENERYLIGHTS: PASS
+AA  GATE AA: PASS
+POSTFX  GATE POSTFX: PASS
+INPUT  GATE INPUT: PASS
+ATMOS  GATE ATMOS: PASS
+HYPOT  GATE HYPOT: PASS
+BEAMSIMD  GATE BEAMSIMD: PASS
+SUBSTEP  GATE SUBSTEP: PASS
+PACE  GATE PACE: PASS
+FLIGHTREC  GATE FLIGHTREC: PASS
 RECDIVERGE  not run yet
 AUDIO  not run yet
 BOOMBOX  not run yet
@@ -69,6 +69,7 @@ PLAN  not run yet
 LINEUP  not run yet
 SLOPE  not run yet
 SPAWNSEAT  not run yet
+SIMWORKER-START  not run yet
 ONEWAYLAND  not run yet
 TAILWHEEL  not run yet
 LEAVES  not run yet
@@ -87,6 +88,7 @@ DESTTO  not run yet
 FINALCLEAR  not run yet
 ROUTE  not run yet
 VEHICLE  not run yet
+DRIVE-TRIP  not run yet
 TOW  not run yet
 TRAILER  not run yet
 STABILATOR  not run yet
@@ -100,6 +102,8 @@ MASS  not run yet
 TREE  not run yet
 SKIN  not run yet
 UISMOKE  not run yet
+UISMOKE-PHONE  not run yet
+UISMOKE-PHONEFLY  not run yet
 CTXRESTORE  not run yet
 GLLOSS  not run yet
 PHONEFX  not run yet
@@ -247,6 +251,7 @@ LIGHT  not run yet
 CABINLAMP  not run yet
 EDBUGS  not run yet
 GARAGEBUGS  not run yet
+GARAGEBUGS-PAGE  not run yet
 BETA  not run yet
 HISTORY  not run yet
 PRECISE  not run yet
@@ -315,10 +320,15 @@ SIMWORKER  not run yet
 SHEETWORKER  not run yet
 POSEBACK  not run yet
 SIMDIVERGE  not run yet
+SIMWORKER-PAGE  not run yet
 APHONEST  not run yet
 WS087  not run yet
 WS109  not run yet
 PILOTPAGE  not run yet
+SIMWORKER-EDGES  not run yet
+SIMWORKER-PLACE  not run yet
+SIMWORKER-FLOAT  not run yet
+SKIP-AMPHIB  not run yet
 GEAR  not run yet
 BRAKEDRAW  not run yet
 RETRACT  not run yet
@@ -335,6 +345,7 @@ SPITFIX  not run yet
 NEWPLANE  not run yet
 FLEET  not run yet
 STARTCHOOSER  not run yet
+NEWPLANE-BUILDS  not run yet
 ARCHETYPES  not run yet
 PILOTMATRIX  not run yet
 APSMOOTH  not run yet
@@ -393,6 +404,7 @@ ROUGHWHEEL  not run yet
 MUDLADDER  not run yet
 WATERDAMP  not run yet
 WETFX  not run yet
+WETFX-PAGE  not run yet
 PAVEMENT  not run yet
 MICRO  not run yet
 AFB0220  not run yet
@@ -414,6 +426,7 @@ FLOATLETTERS  not run yet
 PLANEFICHE  not run yet
 PHYSPAGES  not run yet
 WINGSTRUCT  not run yet
+FLOATSCLASSIC-WATER  not run yet
 SEAPLANE  not run yet
 HYDROTRIM  not run yet
 PLAYER  not run yet
@@ -491,5 +504,5 @@ GENPAIRS  not run yet
 BUILT  not run yet
 LAZY  not run yet
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / not run yet 491  (of 491 gates)
+totals: PASS 27 / FAIL 0 / NO VERDICT 0 / not run yet 477  (of 504 gates)
 
