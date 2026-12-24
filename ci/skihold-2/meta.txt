@@ -1,0 +1,4 @@
+sha: c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (B, brutus-1 tip), HEAD checked, fresh worktree
+sha: cecb75e30fbf8816fdd1cb879b885c5eb28e53ce (B2, claude/pilot-skihold2-brutus1), HEAD checked, fresh worktree
+built in flyDiy/ with node tools/build.js, uncommitted, never pushed
+container: 4 cores, 15 GB, SwiftShader (no GPU); stage 1 B and B2 run side by side
