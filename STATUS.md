@@ -1,14 +1,14 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T06:23:24Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.12 6.38 6.34
+- State: ALIVE. Updated: 2026-12-24T08:01:47Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.57 5.81 6.16
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-sizecg (Deform, 01:43Z: _size_cg_probe on b24d2fa982; out claude/ci-results-deform-sizecg), then deform-benchround (Deform, 06:22Z: FIX 61a07f229 vs BASE c361a101f, 6 node gates; BENCHTIME SKIPPED-TIMING, SHEETWORKER SKIPPED-BROWSER), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
-- ALSO RUNNING HERE (03:12Z): reds-pmbis-3 (* A0 REDS: the other 3 Cub HOME rows, f1cb81f9e -> 30bc6dbc9, probe p_pm2.sh, STEP_CUT=3600, ref f01d96d56; beside snow's core; partial pushes every ~20 min).
+- ALSO RUNNING HERE (03:12Z; stage 1 first bad, pushed 08:02Z: cc0bf3f4c, 23 Nov PHYSICS-AUDIT 1d's merge of physics-cards-1c; stage 2 inside it now): reds-pmbis-3 (* A0 REDS: the other 3 Cub HOME rows, f1cb81f9e -> 30bc6dbc9, probe p_pm2.sh, STEP_CUT=3600, ref f01d96d56; beside snow's core; partial pushes every ~20 min).
 - RUNNING HERE (02:59Z, 24 Dec): snow-detail-1 part 3, the core tier on 89a780345: 425 node-only gates in 11 chunks of 40 at --jobs=3, then the heavy ones alone (INSTANT, INSTANTREL, ROUNDTRIP, PARKED, DERIVED, DMGWALL, BOOTLIFT). A push after every chunk to claude/ci-results-snow-detail-1 (core.txt, core_gates.txt).
 - After the bisect: snow-detail-1's part 3, the core tier on 89a780345 (459 gates; node only, in chunks with partial pushes; browser and timing gates SKIPPED), then the rest of the queue.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
