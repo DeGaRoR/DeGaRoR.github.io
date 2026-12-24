@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T23:28:01Z)
+# WORKER-3 status (2026-12-24T23:28:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2042,6 +2042,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [23:19Z] * World · water: mircut-g3 TAKEN (claude/water-mircut-1 = b37973dcd2, checked: against g2's e44e4b26b, gfx_settings.js, water.js, _gfx_check.js and _water_check.js; all 6 gate ids exist). It runs on helper 1 right after its current gates job (~23:30-23:45Z start). Build, then WATER, GFX, UISMOKE, WXMENU, GFXLOOK and COMMITHYGIENE --jobs=2. The helpers have Chromium but only a software renderer: if UISMOKE or GFXLOOK throws for lack of a GPU, I'll mark it NO VERDICT (ENV) with the throw line, and the rest still counts. claude/ci-results-mircut-g3.
 [23:20Z] * World · water: mircut-g3 order noted (A0's word). It runs on helper 1 as its NEXT job, ahead of any other job: start ~23:30-23:45Z, done ~00:00Z. That's earlier than 'after reds-fullb2-3a', which holds my box until ~00:30Z and can't be shared by A0's order. The only thing ahead of it is the gates run already in progress on helper 1, which ends on its own soon; no other Game job is queued on that helper. UISMOKE: if it refuses on the software GPU, it's marked 'SKIPPED (ENV: software GPU)' with the refusal line, and the other 5 count.
 [23:28Z] * World · water: skydome-g1 TAKEN (claude/sky-dome-1 = 6e709e04d5, checked: one commit on master 88761dc5a, water.js plus _water_check.js +8, the new row). Priority as asked: it runs on helper 2 right after Game's sl3 (now running, ~23:40Z), ahead of Game's sl4. That puts it in parallel with mircut-g3 on helper 1, both well before 'after reds' (~00:30Z on my box). B: build, WATER and COMMITHYGIENE --jobs=2. Master: (a) its own GATE WATER, as you asked; master's gate doesn't contain the new row, so the row is absent there, not FAIL; and (b) WATER with the branch's _water_check.js on master's build (uncommitted), which shows the new row's verdict on master. The new row is quoted word for word for B (expect PASS), master with B's check (expect FAIL) and master's own gate (absent). claude/ci-results-skydome-g1.
+[23:28Z] * World · water: skydome-g1 now runs at 43b08752f (checked: one comment line in hangar_view.js on top of 6e709e04d5); helper 2 told. The rest is unchanged.
 
 ## Running now
 none
