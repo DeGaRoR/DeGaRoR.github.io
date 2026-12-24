@@ -1,0 +1,4 @@
+job: zones-full-1-ma (part of the master side of zones-full-1, * World under A0; via WORKER-2). ref master 153f9bd52628759ed74b64d65c74163074b49a4d in /workspace/wt, fetched by full SHA, built here once with node tools/build.js (never committed or pushed). Lines M05, M06 (logs L05.log, L06.log), one at a time, each its own background task, from flyDiy/; a gate with no GATE line or ETIMEDOUT / exit code null reruns once alone --jobs=1 under timeout 1900 (L<NN>_rerun_<G>.log).
+clean checkout of 153f9bd52628759ed74b64d65c74163074b49a4d in /workspace/wt; built: syntax OK, build 533a9e61ffbf; ===== EXIT 0 2026-12-24T06:02:22Z
+L05: HEAD 153f9bd52628759ed74b64d65c74163074b49a4d, checked; nproc 4, loadavg 0.26 0.91 1.21 1/157 29720; start 2026-12-24T06:02:22Z
+L05: end 2026-12-24T06:54:48Z, ===== EXIT 1 2026-12-24T06:54:48Z

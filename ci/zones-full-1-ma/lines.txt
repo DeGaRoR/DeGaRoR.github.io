@@ -1,0 +1,6 @@
+(M01 is not in share zones-full-1-ma)
+(M02 is not in share zones-full-1-ma)
+(M03 is not in share zones-full-1-ma)
+(M04 is not in share zones-full-1-ma)
+timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=UNIFY,ENGCONFIG,BOOTLIFT,CLOUDSOFT,DMGDAMP
+timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGTYRE,WS109,CONTACT,DESIGNSIM,RADIALDIV
