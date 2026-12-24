@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T12:46:45Z) - steps run one at a time
+PARTIAL (2026-12-24T12:46:59Z) - steps run one at a time
 JOB ws554d-g3 (from * Planes · fleet fixes). ref 4d485e735fd98e9e1d5803702e141a76563e9e7d (on 72aa4cc9f; g2 dropped at the peer's ask, g3 covers both; PRECISE added), HEAD checked; built in my tree only (build 8bc1c0310462, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from d3/flyDiy)
@@ -7,6 +7,10 @@ JOB ws554d-g3 (from * Planes · fleet fixes). ref 4d485e735fd98e9e1d5803702e141a
 GATE INSTANT: FAIL (6 row(s) differ)
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   seatH        previews 4/4 (deformed 0)  objects 686/686  DIFFER 2  (noise 3)  release: whole (the crew moved in the drag)  (11.0 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
      footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
    writes, short:
      -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3703:21) < PAGE.post (_cage_crew.js:3753:3) < runLayer (_cage_chain.js:134:23)
@@ -17,6 +21,10 @@ GATE INSTANT: FAIL (6 row(s) differ)
    writes, long:
      -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3703:21) < PAGE.post (_cage_crew.js:3753:3) < runLayer (_cage_chain.js:134:23)
   halfW        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
      footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
    writes, short:
      -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3703:21) < PAGE.post (_cage_crew.js:3753:3) < runLayer (_cage_chain.js:134:23)
@@ -25,6 +33,10 @@ GATE INSTANT: FAIL (6 row(s) differ)
    writes, long:
      -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3703:21) < PAGE.post (_cage_crew.js:3753:3) < runLayer (_cage_chain.js:134:23)
   roofY        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (10.1 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
      footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
    writes, short:
      -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3703:21) < PAGE.post (_cage_crew.js:3753:3) < runLayer (_cage_chain.js:134:23)
@@ -33,6 +45,10 @@ GATE INSTANT: FAIL (6 row(s) differ)
    writes, long:
      -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3703:21) < PAGE.post (_cage_crew.js:3753:3) < runLayer (_cage_chain.js:134:23)
   noseDroop    previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (10.8 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
      footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
    writes, short:
      -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3703:21) < PAGE.post (_cage_crew.js:3753:3) < runLayer (_cage_chain.js:134:23)
@@ -46,7 +62,7 @@ GATE INSTANT: FAIL (6 row(s) differ)
   interrupt: stSpan released, its slices waiting [access light hinge]; wgSpan pressed: the hold STILL ON - RED (a drag over a half-built aeroplane)
   wgSpan       previews 8/4 (deformed 0)  objects 943/943  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (18.3 s)
 --- first diff lines "short only" / "long only":
-  (none)
+  (no line says short only / long only; the first diff lines, @N short: / long:, are under each red row above)
 --- every INSTANT/INSTANTREL row's release: text (all rows;):
 == cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
   wgSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.8 s)
@@ -88,5 +104,5 @@ GATE INSTANT: FAIL (6 row(s) differ)
 --- every "interrupt:" line (word for word) and the row line after it:
   (none)
 --- first diff lines "short only" / "long only":
-  (none)
+  (no line says short only / long only; the first diff lines, @N short: / long:, are under each red row above)
 --- every INSTANT/INSTANTREL row's release: text (all rows;):
