@@ -1,7 +1,7 @@
-livery-bisect-1 RUNNING
+livery-bisect-1 DONE
 range: master 9bc7a13a5 .. brutus-1 c188bbbbe, 51 first-parent merges (index 0 = the first merge, -1 = master)
-PROCURE   open range (-1 green, 2 red)  -> first red: not yet
-ENGCONFIG open range (-1 green, 2 red)  -> first red: not yet
+PROCURE   open range (-1 green, 0 red)  -> first red: c4a7fe190e brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed 
+ENGCONFIG open range (-1 green, 0 red)  -> first red: c4a7fe190e brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed 
 
 points tested:
 -1 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 PROCURE=0 ENGCONFIG=0 | master 9bc7a13a5
@@ -10,3 +10,4 @@ points tested:
 11 cc2114bc8321ea70ceb42a60b2692e55ceea1a3b PROCURE=1 ENGCONFIG=1 | cc2114bc83 brutus-1: merge a0-drag-same-1 (18c58410a)
 5 0e0f8a80a45e94a92dbdc26789e73e27dc720be8 PROCURE=1 ENGCONFIG=1 | 0e0f8a80a4 brutus-1: merge perf-fetchquiet-1 (065630971)
 2 3b6a7fe2b8f76076727a6aa411b65ab5a4c0ce8d PROCURE=1 ENGCONFIG=1 | 3b6a7fe2b8 brutus-1: merge planes-ws556-2 (4783b05d8)
+0 c4a7fe190e72895db5b8b677213d94569e679e9a PROCURE=1 ENGCONFIG=1 | c4a7fe190e brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed 
