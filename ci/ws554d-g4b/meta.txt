@@ -1,0 +1,1 @@
+sha: 47359ebea042ea5b25f6f947ae41d15f990700ca (A, claude/planes-ws554d-2, D1 + ghost); B = 9d040a74597d1bbd7a14fc2e52e5753b5e69bfd6 (claude/planes-ws554d-1, D1 alone), run only if A has red. Fresh worktree each, node only, alone in the container (4 cpu, 15 GB); browser gates --jobs=1
