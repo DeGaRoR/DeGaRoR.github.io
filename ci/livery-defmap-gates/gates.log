@@ -689,3 +689,155 @@
 [run_gates] 180/510 jobs done · running BUGBATCH 79 s, JOINPARITY 61 s
 [run_gates] 184/510 jobs done · running JOINPARITY 91 s, WHEELSIZE 17 s
 [run_gates] 185/510 jobs done · running JOINPARITY 121 s, MICRO 23 s
+[run_gates] 186/510 jobs done · running MICRO 53 s, FLOATSCLASSIC 13 s
+[run_gates] 189/510 jobs done · running MICRO 83 s, HEADING 1 s
+[run_gates] 191/510 jobs done · running MICRO 113 s, ROLLANIM 6 s
+[run_gates] 192/510 jobs done · running ROLLANIM 36 s, AIDS 26 s
+[run_gates] 195/510 jobs done · running MUDDEPOSIT 27 s, MAPBAKE 3 s
+[run_gates] 197/510 jobs done · running MAPBAKE 33 s, HANDBOOK 5 s
+[run_gates] 199/510 jobs done · running HONESTY 29 s, CLOCK 1 s
+[run_gates] 206/510 jobs done · running LIVERYSET 18 s, INTERIORCUT 0 s
+[run_gates] 211/510 jobs done · running DRIVE-TRIP 15 s, CREWLOAD 10 s
+[run_gates] 212/510 jobs done · running DRIVE-TRIP 45 s, CITYCOOK 12 s
+[run_gates] 218/510 jobs done · running DRIVE-TRIP 75 s, QSCUT 4 s
+[run_gates] 219/510 jobs done · running DRIVE-TRIP 105 s, GEOPARITY 25 s
+[run_gates] 222/510 jobs done · running DRIVE-TRIP 135 s, MIRROWN 7 s
+[run_gates] 232/510 jobs done · running WINGROWS 4 s, STORYPACK 1 s
+[run_gates] 245/510 jobs done · running NAMES 18 s, STRIPGROUND 1 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.6368882000000003,"onUs":0.6985006666666663,"deltaUs":0.06161246666666598,"off":[0.6091877000000001,0.6126174000000011,0.6368882000000003,0.6448615333333341,0.6541895999999999],"on":[0.6667612999999998,0.6938855333333331,0.6985006666666663,0.7163967999999997,0.7443880666666668]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":44}
+=== INPUT ===
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+235/235 checks
+GATE INPUT: PASS
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 274/510 jobs done · running SUBSTEP 9 s, CLIMATE 0 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS WGUARD: trips on the runaway (task 7: three over 1 s, heap +2.9 GB), never on a healthy cold load nor on a slow machine whose heap holds, and with no heap figure after five ([6,-1,-1,8], want [6,-1,-1,8])
+PASS WGUARD: only behind the live garage; the town and forest ticks park their next task on a trip (logged as wguard), and Go sends it on under the screen ({"town":true,"ring":true,"hold":true,"go":true})
+GATE FLIGHTREC: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+  ok   the career's weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)
+58 checks, 5.7 s
+GATE WEATHERPLAN: PASS
+=== WXMENU ===
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+=== SOILWET ===
+  ok   a cold hour under 60 ms (1.1 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.3 s
+GATE SOILWET: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+[run_gates] 284/510 jobs done · running CLOUD 12 s, GE 2 s
+[run_gates] 284/510 jobs done · running CLOUD 42 s, GE 32 s
