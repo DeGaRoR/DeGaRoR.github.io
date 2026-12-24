@@ -1,0 +1,6 @@
+ref: pl-tf-1
+sha: fee6add46e75f12d00dc02353c4f095c2a4f6fdb
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=WORLDRENDER,PACE,STEADY20,EVENWAIT,COVER,WORLDRAIL,LAWN,COVERBOOT,PREMISES,ROCKMAP,RWYTREES,FRAMECOST,UISMOKE,COMMITHYGIENE --jobs=1
+start: 2026-12-24T03:04:24Z
+end: 2026-12-24T03:55:39Z
+node: v22.24.0
