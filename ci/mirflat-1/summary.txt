@@ -1,1 +1,63 @@
-QUEUED on the box: runs alone when anday-1 and skihold-3's box half end (before twin-boot-1).
+DONE mirflat-1: the probe ran on BOTH pages (cub and cessna) and wrote its FLAT result, but the mirror CAPTURED NOTHING in either arm: captured off 0 / on 0 over 24 frames each, draws 0/0, ms 0/0, flatE 0. The ABBA 'same 24 / diff 0' only compares two empty sequences.
+ref f6705abc2d14f5f760353f6286d8a4a47fce59c6 (claude/water-flat-probe-1), HEAD checked, built uncommitted (build exit 0); box ALONE 16:46-16:51Z; FRAMECOST_PROBE=tools/_mirflat_probe.js FLAT_OUT=ci/mirflat-1/mirflat.json node --max-old-space-size=4096 tools/_framecost_check.js --census=cub; exit 1.
+
+NOTES
+- Your grep '^FLAT ' matches nothing: the FLAT lines reach the log only inside _framecost_check's row text: 'FAIL cub: the page booted, rolled out and rendered its views  (exit 0: FLAT {...})'. The probe's process.exit(0) ends each page before FRAMECOST's own rows, hence the FAILs: cub, cessna, and SELF-TEST 'the injections ran'. GATE FRAMECOST: FAIL (3) is the harness's verdict, not the probe's.
+- --census=cub still ran TWO pages, cub then cessna; both wrote the same FLAT_OUT, so mirflat.json holds the CESSNA's result (nodes visible 7679). The cub's is in its FLAT line below.
+- No 'Error' or 'threw' lines in the log.
+
+== FLAT lines, word for word (cub, then cessna):
+FLAT {"nodes":{"visible":7584,"drawables":1645},"flatE":0,"captured":{"off":0,"on":0,"frames":24},"draws":{"off":0,"on":0},"calls":{"off":0,"on":0},"ms":{"off":0,"on":0},"pairs":{"same":24,"diff":0,"offSame":12,"offDiff":0},"firstDiff":[],"culled":{"off":[0,0,0,0],"on":[0,0,0,0]}}
+FLAT {"nodes":{"visible":7679,"drawables":1649},"flatE":0,"captured":{"off":0,"on":0,"frames":24},"draws":{"off":0,"on":0},"calls":{"off":0,"on":0},"ms":{"off":0,"on":0},"pairs":{"same":24,"diff":0,"offSame":12,"offDiff":0},"firstDiff":[],"culled":{"off":[0,0,0,0],"on":[0,0,0,0]}}
+
+== mirflat.json (the last writer, cessna):
+{
+ "nodes": {
+  "visible": 7679,
+  "drawables": 1649
+ },
+ "flatE": 0,
+ "captured": {
+  "off": 0,
+  "on": 0,
+  "frames": 24
+ },
+ "draws": {
+  "off": 0,
+  "on": 0
+ },
+ "calls": {
+  "off": 0,
+  "on": 0
+ },
+ "ms": {
+  "off": 0,
+  "on": 0
+ },
+ "pairs": {
+  "same": 24,
+  "diff": 0,
+  "offSame": 12,
+  "offDiff": 0
+ },
+ "firstDiff": [],
+ "culled": {
+  "off": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "on": [
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}
+== the FAIL rows and the GATE line, word for word:
+  FAIL cub: the page booted, rolled out and rendered its views  (exit 0: FLAT {"nodes":{"visible":7584,"drawables":1645},"flatE":0,"captured":{"off":0,"on":0,"frames":24},"draws":{"off":0,"on":0},"calls":{"off":0,"on":0},"ms":{"off":0,"on":0},"pairs":{"same":24,"diff":0,"offSame":12,"offDiff":0},"firstDiff":[],"culled":{"off":[0,0,0,0],"on":[0,0,0,0]}}
+  FAIL cessna: the page booted, rolled out and rendered its views  (exit 0: FLAT {"nodes":{"visible":7679,"drawables":1649},"flatE":0,"captured":{"off":0,"on":0,"frames":24},"draws":{"off":0,"on":0},"calls":{"off":0,"on":0},"ms":{"off":0,"on":0},"pairs":{"same":24,"diff":0,"offSame":12,"offDiff":0},"firstDiff":[],"culled":{"off":[0,0,0,0],"on":[0,0,0,0]}}
+  FAIL SELF-TEST: the injections ran
+GATE FRAMECOST: FAIL (3)
