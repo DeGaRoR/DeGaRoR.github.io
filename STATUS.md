@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T00:01:39Z
+2026-12-24T00:22:12Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
 QUEUE PLACES: 1 reds-fcland-2 (A0 REDS for Garage; bisect 7da4f5836..790154f72 on Cub garage landing draws.total>12865; helper 9 after symcut, helper 8 backup, by claim) / 2 helper 8: handbook7-g1 (Planes; 24 browser gates --jobs=1, 1807000c6 build vs master 8dec759d6) / 3 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 4 helper 19: brutus1-road (A0 Assist; 6 gates card 088e2a387 vs master 9bc7a13a5) / 5 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 6 helper 23: gamer-medium-1 (core done; TREESHEETS uncapped rerun; by-name compare waits for the master core) / 7 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 8 by claim / 9 / 25, by claim / 10 by claim, before heatfix-2 / 11 9 / 12 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws547-5 (helper 20, ~18:00Z): A 458/510; 62 GATE lines; FAIL so far CLOUDSOFT, TAKEOFF (helper's count)
 - reds-fc92-1 STOPPED by WORKER-4 ~17:27Z at step 2/5: the kernel OOM-killed a FRAMECOST census child (4.16 GB) beside stone-master-1's core (FRAMECOST runs two ~4 GB children: not light; my error). Step 1 58785f053: GATE FRAMECOST: FAIL (2) ('cub stand/world.terrainH rose 137.5 -> 140.5', same for cessna). Partial + stop note pushed; whole job re-runs ALONE on helper 25 after heatnet-h1d-1
 - stone-reach-1: MATLIB+ROCKDARK on 9e63cdf76 DROPPED (* World · rocks & ground on A0's word ~17:35Z; moved to WORKER-3) -> helper 19 told; cores keep running (stone-reach-1 on 373c4c8ad, helper 19; gamer-medium-1 on 2987fa673, helper 23), partials as they go
 - deform-w4-tailgust DONE (helper 9; read on the branch 3745f983e, t_run.log/p_run.log GATE lines): T 275d762ee and P 6bd15909f both PASS 12 / FAIL 3 (DMGCERTCOST, REALBAND, REALREFS) / NO VERDICT 1 (DMGGEAR, cut at 1800 s on both); red on T only: none (rows: 2 DMGCERTCOST wall-clock ceilings, per the helper); PC-6 gust cases unconverged, never stamped. DMGGEAR re-run uncapped queued on helper 9. reds-fc92-1 moved helper 25 -> helper 9 (free now)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - brutus1-g3 progress (helper 25, ~23:13Z): card 15/96 jobs after ~1.8 h (TOUR shard alone ~40 min); one OOM kill so far (INSTANT and NOCONES running); partials pushed
 - reds-fcland-2 (* A0 REDS ~23:25Z, for Garage): ref 810773782 bis.sh read (copies itself to /tmp/reds-bis; END n), GOOD 7da4f5836 < BAD 790154f72 (362 commits), probe p_fcrow.sh cub:boot/garage:landing/draws.total:12865, ~9 build+FRAMECOST steps -> helper 9 next after symcut, helper 8 backup after handbook7-g1, by claim; alone
 - ws547-5 (helper 20, 00:01Z; its clock reads ~02:55): A reruns alone: RADIALDIV FAIL (3), DMGGEAR FAIL, STRIPINC PASS, INSTANT FAIL (4 row(s) differ); DERIVED rerun running, then B
+- deform-symcut DONE (helper 9; read on the branch 1f91909f3: SIZECORE lines, report.json, meta): T 720cf39df + W b89613520 GATE SIZECORE: PASS, both 'C the two sides built alike: 180 mirror pairs, 0 differ'. ls4 sym 48 members, kg 0.49/0.16/2.78/0/3.44, short 5 (r0 3.22 kg, 42); archae sym 53, kg 0.01/0.05/0/1.69/1.75, short 4 (r0 1.74, 52); mirror by node position: ls4 20 pairs 0 differ, archae 25 pairs 0 differ (r0: 6+4 unpaired, 9+1). Helper 9 -> reds-fcland-2 by claim
