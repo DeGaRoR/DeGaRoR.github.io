@@ -1,5 +1,16 @@
-RUNNING assets-snownear-1
+DONE assets-snownear-1: b2 and b have the same verdicts - ASSETS FAIL, SPLAT PASS, COMMITHYGIENE PASS on each side
 b2 = ec610e1107fbaff856fb4e7f28a3cac24a6e4b48 (claude/ready/assets-snownear-1), HEAD ec610e1107fbaff856fb4e7f28a3cac24a6e4b48 checked
 b = c361a101f40f192c15f08f699682815e434c046b (claude/a0-brutus-1 tip as given), HEAD c361a101f40f192c15f08f699682815e434c046b checked
-side b2 done 06:31:42
-side b done 06:32:07
+COMMITHYGIENE: run on full-depth history (master and both branches deepened by 500 first; no shallow boundary inside either range; 394/393 non-merge commits since merge-base 9bc7a13a5); it passed on both sides.
+Logs beside this file: b2.log, b.log (build_b2.log, build_b.log; exits: b2 exit 1 b exit 1 )
+
+gate | b2 | b
+ASSETS | GATE ASSETS: FAIL | GATE ASSETS: FAIL
+SPLAT | GATE SPLAT: PASS | GATE SPLAT: PASS
+COMMITHYGIENE | GATE COMMITHYGIENE: PASS | GATE COMMITHYGIENE: PASS
+
+Failing rows, word for word:
+-- ASSETS
+[b only]   FAIL jpgNormal: media/tex/ground has 65 (allowed 64) - a normal map stored as JPEG: media_lib's `normal` role writes WebP
+[both]   FAIL mats: src/viewer/ground_v2.js has 1 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+[both] GATE ASSETS: FAIL
