@@ -1,0 +1,208 @@
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:39509/flyDiy/index.html?gfx=potato
+  .    boot gone after 82 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground fields"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:copy"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Glider Field"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 27 / 147"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"first light 289 / 289"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 102 s so far
+  .    fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+  ok   [potato] 4 the boot and fly(): flying, the AA rendering
+  ok   [potato] 5 the scene target at zero samples with a depth texture (before null, after {"tier":"msaa4","mark":0,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [potato] 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":57,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":70,"err":0,"rebind":0,"dc":1})
+  ok   [potato] 7 no page exception from the load through the frames (0)
+  .    [potato] 575 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:44419/flyDiy/index.html?gfx=potato
+  .    boot gone after 86 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ring heights"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Jolene AFB 02/20"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"first light 153 / 289"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 124 s so far
+  .    fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+  ok   [aaoff] 4 the boot and fly(): flying, the AA rendering
+  .    [aaoff] GFX.set(aa, off): "off"
+  ok   [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched msaa4 -> off live, the page not reloaded (before {"tier":"msaa4","mark":1,"rt":{"samples":0,"depth":true,"w":960,"h":540}}, after {"tier":"off","mark":1,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [aaoff] 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":63,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":76,"err":0,"rebind":0,"dc":1})
+  ok   [aaoff] 7 no page exception from the load through the frames (0)
+  .    [aaoff] 599 s
+GATE CLOUDSOFT: PASS
+=== UISMOKE-PHONEFLY ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 23 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+Error: the phone test flight is not on the test field (flat true)
+    at phoneFlyChecks (/workspace/wt-stone-master-1-rerun/flyDiy/tools/test_ui_smoke.js:584:68)
+    at /workspace/wt-stone-master-1-rerun/flyDiy/tools/test_ui_smoke.js:834:19
+    at Object.<anonymous> (/workspace/wt-stone-master-1-rerun/flyDiy/tools/test_ui_smoke.js:1956:3)
+GATE UISMOKE: FAIL
+(exit code 1)
+=== PHONETAP ===
+[0.6s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.1s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.2s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+PHONETAP {"size":[375,812],"dpr":2,"builds":[{"build":"builds/cessna172r_2026-11-08.json","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"},{"build":"default","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}],"fails":["builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"],"secs":1.2}
+GATE PHONETAP: FAIL (2)
+(exit code 1)
+=== STRIPINC ===
+GATE STRIPINC - build 446ea9efafb6; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 10329 ms; the full repaint 43256 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13462 ms; the full repaint 42903 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.3 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.0 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.9 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (8.7 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.6 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19073:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19073:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.6 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19073:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.5 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.0 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.1 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19073:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.7 s)
+  wall cub: 418 s (boot 223 s; slowest rows dashBack 11 s, seatH 11 s, halfW 11 s)
+  == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+  wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (13.9 s)
+  stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.4 s)
+  s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.0 s)
+  seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.4 s)
+  paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (13.7 s)
+  halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.7 s)
+  roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.4 s)
+  rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.0 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.6 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (16.1 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (13.2 s)
+  wall metal: 622 s (boot 321 s; slowest rows dashBack 16 s, wgSpan 16 s, seatH 15 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
+(exit code 1)
+
+──────── summary ────────
+CLOUDSOFT PASS  1174.1 s
+UISMOKE-PHONEFLY FAIL    56.8 s
+PHONETAP  FAIL     1.2 s
+STRIPINC  PASS   406.7 s
+INSTANT   FAIL  1040.6 s
+total           2679.4 s
+
+BATTERY: FAIL — never deliver red.

@@ -17,3 +17,8 @@ kernel OOM kills during this job (dmesg, word for word):
 [54983.570520] Memory cgroup out of memory: Killed process 20887 (node) total-vm:71609052kB, anon-rss:6929228kB, file-rss:36456kB, shmem-rss:0kB, UID:0 pgtables:40712kB oom_score_adj:0
 [55239.417153] Memory cgroup out of memory: Killed process 21403 (node) total-vm:71642332kB, anon-rss:6945736kB, file-rss:36464kB, shmem-rss:0kB, UID:0 pgtables:40896kB oom_score_adj:0
 git status --porcelain after: 3 entries (never committed)
+part b: gates to re-run alone (no GATE line, or a FAIL whose section shows a killed child/page): CLOUDSOFT,UISMOKE-PHONEFLY,PHONETAP,STRIPINC,INSTANT
+part b worktree rev-parse dfbb58b97c1c997d9e75a4adbf6fccbdf79f2c48
+part b build exit 0
+part b: tools/run_gates_long.js = run_gates.js with the default per-gate timeout 'job.gate.timeout || 1800_000' -> 10800_000 (uncapped for gates with no own timeout)
+part b: re-run alone --jobs=1 --only=CLOUDSOFT,UISMOKE-PHONEFLY,PHONETAP,STRIPINC,INSTANT exit 1, 2026-12-24T02:07:30Z - 2026-12-24T02:52:09Z

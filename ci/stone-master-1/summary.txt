@@ -1,4 +1,4 @@
-DONE stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates); core_master.txt: PASS 418 / FAIL 37 / NO VERDICT 4 (of 459 gates)
+DONE stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates); core_master.txt: PASS 418 / FAIL 37 / NO VERDICT 4 (of 459 gates) ; re-run alone: PASS 2 / FAIL 3 / NO VERDICT 1 (of 6 gates)
 
 == stones_master.txt: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
 STRIPINC               PASS
@@ -1194,3 +1194,28 @@ GATE LAZY: FAIL (1)
    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 -- LAZY
    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+
+== part b: re-run ALONE at --jobs=1 (A0 default 3; the core run's verdicts above stay) ==
+
+== core_master_rerun.log: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
+CLOUDSOFT              PASS
+UISMOKE-PHONEFLY       NO VERDICT
+UISMOKE                FAIL
+PHONETAP               FAIL
+STRIPINC               PASS
+INSTANT                FAIL
+
+== core_master_rerun.log: every GATE line, word for word ==
+GATE CLOUDSOFT: PASS
+(no GATE line for UISMOKE-PHONEFLY)
+GATE UISMOKE: FAIL
+GATE PHONETAP: FAIL (2)
+GATE STRIPINC: PASS
+GATE INSTANT: FAIL (4 row(s) differ)
+
+== core_master_rerun.log: FAIL / DIFFER rows, word for word, per gate ==
+-- INSTANT
+   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.6 s)
+   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.6 s)
+   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.1 s)
