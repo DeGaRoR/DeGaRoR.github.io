@@ -1,0 +1,8 @@
+ref: b89a46f11db73a5221e959673e7a5d1fafc71c61
+UTC start: 2026-12-24T11:32:39Z
+UTC end: 2026-12-24T11:58:50Z
+nproc: 4
+node -v: v22.24.0
+commands (from /tmp/wt-wxwarm-3):
+  cd flyDiy && node tools/build.js > ../ci/wxwarm-3/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=ROUNDTRIP,FRAMECOST --jobs=1 > ../ci/wxwarm-3/gates.log 2>&1; echo "exit $?" > /tmp/wxwarm-3_exit
+exit file (/tmp/wxwarm-3_exit): exit 1

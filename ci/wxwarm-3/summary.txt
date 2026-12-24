@@ -1,0 +1,27 @@
+GATE FRAMECOST: FAIL (17)
+GATE ROUNDTRIP: PASS
+
+FAIL rows of FRAMECOST (17):
+  FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+FAIL rows of ROUNDTRIP (0):
+
+ROUNDTRIP: the "first 40 frames after roll-out 1" line(s) and the more-indented lines under each (none were printed under it in this log; the next lines are the roll-out 2/3 lines at the same indent):
+  the first 40 frames after roll-out 1: gl.calls 372079, draws.total 41449, bytes.bufferData 1282024, bytes.bufferSubData 196930420, world.terrainH 55340, three.updateMatrixWorld 408695
+  the first 40 frames after roll-out 1: gl.calls 379293, draws.total 41277, bytes.bufferData 1367006, bytes.bufferSubData 156470960, world.terrainH 16231, three.updateMatrixWorld 432033
