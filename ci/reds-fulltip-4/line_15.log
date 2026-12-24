@@ -1,0 +1,18 @@
+=== SIMWORKER-PLACE ===
+== cub: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 6.0e-11 m off, end t 4.500 TAXI · wall 347 s, rss 5569 MB
+  simw   paused at t 2.000 (TAXI), placed 6.0e-11 m off, end t 4.500 TAXI · wall 345 s, rss 7668 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cub: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+== cessna: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 5.8e-11 m off, end t 4.500 TAXI · wall 457 s, rss 5524 MB
+  simw   paused at t 2.000 (TAXI), placed 5.8e-11 m off, end t 4.500 TAXI · wall 449 s, rss 7614 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cessna: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+GATE SIMWORKER-PLACE: PASS
+
+──────── summary ────────
+SIMWORKER-PLACE PASS  1597.5 s
+total           1597.5 s
+
+BATTERY: PASS
