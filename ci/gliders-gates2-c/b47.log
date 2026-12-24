@@ -1,0 +1,99 @@
+[run_gates] 0/10 jobs done · running PROCURE 30 s, FREIGHT 30 s
+[run_gates] 0/10 jobs done · running PROCURE 60 s, FREIGHT 60 s
+[run_gates] 0/10 jobs done · running PROCURE 90 s, FREIGHT 90 s
+[run_gates] 1/10 jobs done · running PROCURE 120 s, WEARPRICE 28 s
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+ok   the scan read the code tree (2014 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: FAIL
+(exit code 1)
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: stage 0 lod 0 121092 tris 13 draws | lod 1 12804 / 9 | lod 2 3648 / 5 | stage 1 126564 / 16 | stage 2 103592 / 15
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+
+──────── summary ────────
+WEARTAB   PASS     4.0 s
+WEARPRICE PASS    38.2 s
+PROCURE   PASS   142.0 s
+SNAPSHOTS PASS     0.0 s
+FREIGHT   PASS    92.2 s
+PILOTS    PASS     0.4 s
+NODUMMY   FAIL     0.7 s
+HANGAR    PASS     1.2 s
+DERELICT  PASS     5.6 s
+ENERGYBASE PASS     0.3 s
+total            284.6 s
+wall             142.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
