@@ -1,0 +1,31 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=POD,TUTORWALK,TUTORFLY,MISSIONFEAS,STAGES,TUTORLOCK,TANKMOUNT,DASH,GPSFACE,SOAR,WINGFLEX
+start 2026-12-24T05:25:14Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+[run_gates] 0/11 jobs done · running TUTORFLY 30 s, MISSIONFEAS 30 s
+[run_gates] 0/11 jobs done · running TUTORFLY 60 s, MISSIONFEAS 60 s
+[run_gates] 0/11 jobs done · running TUTORFLY 90 s, MISSIONFEAS 90 s
+[run_gates] 0/11 jobs done · running TUTORFLY 120 s, MISSIONFEAS 120 s
+[run_gates] 0/11 jobs done · running TUTORFLY 150 s, MISSIONFEAS 150 s
+[run_gates] 0/11 jobs done · running TUTORFLY 180 s, MISSIONFEAS 180 s
+[run_gates] 0/11 jobs done · running TUTORFLY 210 s, MISSIONFEAS 210 s
+[run_gates] 0/11 jobs done · running TUTORFLY 240 s, MISSIONFEAS 240 s
+[run_gates] 0/11 jobs done · running TUTORFLY 270 s, MISSIONFEAS 270 s
+[run_gates] 0/11 jobs done · running TUTORFLY 300 s, MISSIONFEAS 300 s
+[run_gates] 0/11 jobs done · running TUTORFLY 330 s, MISSIONFEAS 330 s
+[run_gates] 0/11 jobs done · running TUTORFLY 360 s, MISSIONFEAS 360 s
+[run_gates] 0/11 jobs done · running TUTORFLY 390 s, MISSIONFEAS 390 s
+[run_gates] 1/11 jobs done · running TUTORFLY 420 s, WINGFLEX 0 s
+[run_gates] 1/11 jobs done · running TUTORFLY 450 s, WINGFLEX 30 s
+[run_gates] 1/11 jobs done · running TUTORFLY 480 s, WINGFLEX 60 s
+[run_gates] 1/11 jobs done · running TUTORFLY 510 s, WINGFLEX 90 s
+[run_gates] 1/11 jobs done · running TUTORFLY 540 s, WINGFLEX 120 s
+[run_gates] 1/11 jobs done · running TUTORFLY 570 s, WINGFLEX 150 s
+[run_gates] 1/11 jobs done · running TUTORFLY 601 s, WINGFLEX 180 s
+[run_gates] 1/11 jobs done · running TUTORFLY 631 s, WINGFLEX 211 s
+[run_gates] 1/11 jobs done · running TUTORFLY 661 s, WINGFLEX 241 s
+[run_gates] 1/11 jobs done · running TUTORFLY 691 s, WINGFLEX 271 s
+[run_gates] 1/11 jobs done · running TUTORFLY 721 s, WINGFLEX 301 s
+[run_gates] 1/11 jobs done · running TUTORFLY 751 s, WINGFLEX 331 s
+[run_gates] 1/11 jobs done · running TUTORFLY 781 s, WINGFLEX 361 s
+[run_gates] 2/11 jobs done · running TUTORFLY 811 s, SOAR 19 s
+[run_gates] 2/11 jobs done · running TUTORFLY 841 s, SOAR 49 s
+[run_gates] 2/11 jobs done · running TUTORFLY 871 s, SOAR 79 s
