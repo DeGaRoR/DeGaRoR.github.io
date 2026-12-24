@@ -11,6 +11,8 @@
 //
 //   node tools/_taxiclear_check.js            -> "GATE TAXICLEAR: PASS|FAIL"
 //   node tools/_taxiclear_check.js --show     -> every line, passed ones too
+//   node tools/_taxiclear_check.js --calmutant -> 11's two calibrations fly their 17 Nov poses (before the user's AFB (30)
+//                                               turned the summit): both calibration rows must go red
 //
 // WHAT IT ASSERTS
 //   1 the footprint table (GP_PARKED_FOOT) holds every archetype's own nodes
@@ -402,7 +404,21 @@ if (SHD.take()) {   // heavy job 6 (REDS 14 Dec)
   //  contacts. Re-searched as this row flies it (dBl: taxiPivAll false, every land strip's solids in the world; a 14-34 m
   //  from the top, c -10..-14 toward the station, 3 headings): CAL_C 18 m down, 10 m toward it, nose 0.5 rad further round
   //  (-1.55) - the blind Cub into the station, 17 contacts at t 2 s (6 poses of the search hit; this the strongest that drives)
-  const CAL_B = { x: 328.67, z: -7841.60, hdg: -1.05 }, CAL_C = { x: 334.34, z: -7861.42, hdg: -1.55 };
+  // (PILOT-REDS 23 Dec, the Pilot coordinator's step 3a: THE THIRD TIME. The user's Jolene AFB (30) save, merged by train L40T
+  //  (50b258b96, SCENERY-SHIP-30, 1 Dec), turned the summit site tw_s_summit 10 deg (yaw 0 -> 0.1745) and re-drew tw_ski's
+  //  way out (taxiOut [328.5,-7839.4]... -> [323.2,-7846.5]...). From the 17 Nov poses, the blind pilot's route then ran
+  //  2.09 m clear of a bin beside the pilot hut (11b: driven 1.94 m from tw_s_summit/pilothut on master 28eb53644), and the
+  //  blind Cub stopped 0.01 m short of the station with 0 node contacts (11c). The rows were red from 50b258b96 on (bisected,
+  //  each commit's own core: green at 6c43b5db8, red at 50b258b96). Nothing in the pilot changed. The rows still ask what
+  //  they asked; only the poses moved, re-searched as the rows fly them, in the strip's frame (along from the centre toward
+  //  the top end, across toward the station, the nose off the strip's heading). 11b: along 96-170 m, across -16..16, 6 noses,
+  //  29 poses do both (blind into the station, seeing a turn on the spot); CAL_B the one that drives deepest at the game's
+  //  own heading: 152 m, 5 m toward the station, -2.88 m into it. 11c: 24 poses flown; 7 hit the station (contacts, the wing
+  //  on it); CAL_C the one that drives into it hardest: 144 m, 12 m toward it, nose 0.5 rad round - 55 contacts, not crashed.
+  //  --calmutant flies the 17 Nov poses: both calibration rows go red, as on master (the instrument still sees a lost subject)
+  const CAL_OLD = process.argv.includes('--calmutant');
+  const CAL_B = CAL_OLD ? { x: 328.67, z: -7841.60, hdg: -1.05 } : { x: 340.09, z: -7861.74, hdg: -1.031 };
+  const CAL_C = CAL_OLD ? { x: 334.34, z: -7861.42, hdg: -1.55 } : { x: 329.97, z: -7858.48, hdg: -1.531 };
   if (SHD.take()) {
     const r0 = L.planAt(C, WI, IX, LB[0].def, tw, nv, CAL_B, { blindPilot: true }), r1 = L.planAt(C, WI, IX, LB[0].def, tw, nv, CAL_B);
     check(!r0.turn && r0.drawn.d >= L.MARGIN && r0.driven.d < 0 && /station$/.test(r0.driven.what || ''), '11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn ' + L.MARGIN + ' m clear, driven into the tram station',
