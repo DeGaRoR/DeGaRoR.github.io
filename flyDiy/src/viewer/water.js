@@ -1817,10 +1817,13 @@ const WATER = (() => {
     for (const o of (opts.hide || [])) if (o && o.visible) { o.visible = false; hiddenObj.push(o); }
     const prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate, bg = scene.background;
     renderer.shadowMap.autoUpdate = false; renderer.autoClear = false; scene.background = null; CULLED.length = 0;
-    scene.traverseVisible(o => { if (o.layers.mask && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !now.has(o)) { CULLED.push(o, o.layers.mask); o.layers.mask = 0; } });
+    const vis2 = o => { if (o.layers.mask && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !now.has(o)) { CULLED.push(o, o.layers.mask); o.layers.mask = 0; } };
+    // (MIRROR FLAT LIST, 24 Dec: the parked parts too - the 1060's A/B found the rolling capture 1-1.5 ms quicker and the parked one unchanged, its later parts
+    // walking the whole tree twice; the same walk lists them here, what this part leaves out masked first)
+    const FL2 = MIR.flat && MIR.matOnce ? mirrorFlatList(scene, vis2, mc.layers) : (scene.traverseVisible(vis2), null), kids = FL2 && FL2.length ? scene.children : null, n0 = FL2 ? FL2.length : 0;
     const mw = scene.matrixWorldAutoUpdate; scene.matrixWorldAutoUpdate = false;   // (where things stood when the first half was drawn)
-    MIR.rt.texture.generateMipmaps = !P.rest.length; MIR.rt.scissorTest = P.sc; renderer.setRenderTarget(MIR.rt); MIR.capturing = true;
-    try { renderer.render(scene, mc); } finally { MIR.capturing = false; scene.matrixWorldAutoUpdate = mw; mirrorUncull(); MIR.rt.scissorTest = false; scene.background = bg; renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
+    MIR.rt.texture.generateMipmaps = !P.rest.length; MIR.rt.scissorTest = P.sc; renderer.setRenderTarget(MIR.rt); MIR.capturing = true; if (kids) { scene.children = FL2; MIR.flatN++; }
+    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; MIR.capturing = false; scene.matrixWorldAutoUpdate = mw; mirrorUncull(); MIR.rt.scissorTest = false; scene.background = bg; renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
       for (const m of hidden) m.visible = true; for (const o of hiddenObj) o.visible = true; }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.halves++; MIR.ms = performance.now() - t0; }
   // MIR-CULL (A0, 20 Dec 2026; the Cub's climb-out of HOME at 5120 x 1440: 920 draws and 20 M triangles a capture, 17 ms of submission and 12 ms of
