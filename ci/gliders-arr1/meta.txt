@@ -1,1 +1,2 @@
 sha: 5a54c3182ef38f47547165d4c77caa3cb810a5be (claude/gliders-wip), HEAD 5a54c3182ef38f47547165d4c77caa3cb810a5be checked; throwaway detached worktree; node only, alone in the container
+REF THAT RAN: 5a54c3182ef38f47547165d4c77caa3cb810a5be. The amendment naming ae6c9d77a (only 43_pilot.js, the water dump's timing) arrived at 17:12:56, after the build had started at 17:12; per the amendment the run on 5a54c3182 was let finish. ae6c9d77a was NOT run.
