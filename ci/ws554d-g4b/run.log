@@ -6,3 +6,5 @@ A step2b stspan exit 1 wall 542 s; step2 total 1068 s 18:26:07
 B: 9d040a74597d1bbd7a14fc2e52e5753b5e69bfd6 HEAD checked 18:26:21
 B build exit 0 wall 4 s
 B step1 gates exit 1 wall 1351 s 18:48:56
+B step2a noint exit 0 wall 479 s
+B step2b stspan exit 1 wall 493 s; step2 total 972 s 19:05:11
