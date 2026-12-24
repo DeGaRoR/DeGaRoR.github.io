@@ -343,7 +343,7 @@ console.log('\n3. THE LAWS');
           N('m4', { isMesh: true, layers: off }, [N('m5', { isMesh: true })]), N('O', {}, [N('Lt', { isLight: true }, [N('m6', { isMesh: true })])]), N('LOD', { isLOD: true }, [N('m7', { isMesh: true })]), m8]);
         const scene = N('scene', { isScene: true }, [G0]), seen = [];
         const list = W.mirrorFlatList(scene, o => { seen.push(o.n); if (o === m8) o.layers = off; }, 1).map(o => o.n);   // (the visit culls m8: its child is an entry)
-        const tv = []; (function walk(o) { if (o.visible === false) return; tv.push(o.n); for (const c of o.children) walk(c); })(N('scene', {}, [G0]));
+        const tv = []; (function walk(o) { if (o.visible === false) return; tv.push(o.n); for (const c of o.children) walk(c); })(scene);   // (the scene itself: a second N() round G0 would make it G0's parent)
         const kids = scene.children, L2 = W.mirrorFlatList(scene, () => {}, 1), n0 = L2.length; scene.children = L2; const z = N('z', { isMesh: true }); z.parent = scene; L2.push(z); W.mirrorUnflat(scene, kids, n0);
         const backOk = scene.children === kids && kids.includes(z) && kids.includes(G0);
         verdict(M.flat === true && /MIR\.flat = !\/\[\?&\]mirflat=0\(\?:&\|\$\)\/\.test\(S\);/.test(w)
