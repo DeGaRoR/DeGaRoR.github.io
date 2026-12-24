@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 15:59Z
+# WORKER-2 status, 2026-12-24 16:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **twin-weld-1**, started 15:57Z
+- **twin-weld-1**, started 15:57Z: RUNNING twin-weld-1: through v1; HEAD d8e872ec88ed003bc03075ee02524c49d412da61 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); v1: exit 0 16:00:30; -- AIRCRAFT WELD, OWNERS, PAGE and TWIN_BISECT_OK / FAILED lines; 3:PAGE v1 (laptop): frame 63.4 ms (p90 67.38), render 2
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -988,6 +988,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:52 twin-pose-gates-1 and twin-posewin-1 DROPPED here (A0's call: moved to WORKER-4); neither had started (no output, no START line). Queue: wingfence-g4 (running) > twin-weld-1 > b2reds-1 BASE, R, PM. HELPER-A twin-page-3; HELPER-D zones-w17-1. No OOM since 08:03
 - 15:57 wingfence-g4 DONE (dc839f5ba): the fix 537c28495 did NOT change the result: the Twin Otter's spec still differs br vs ba only in engines[0..1].x/y (the same values as g3, digit for digit; fresh joincache in a cleaned tree, so not a cache hit), def still differs only in beams A/c/k; Cessna STOL identical; branch gates STOL, CLIP, COMMITHYGIENE, GEOPARITY, JOINPARITY all PASS; the wbox join probe returns "null" on both (window.CAGE_WING.wbox absent: the probe asks for the wrong object or it is not exposed). twin-weld-1 running
 - 15:59 wingfence-g5 (* Planes · fleet fixes: BRANCH 99fedb100 = fence tip 495450171 with the fences out of the surface probes; BASE 66d9f3a3a + ci_input copied in; spec br/ba, BASE with fences=0 and wgFence=0 (both present on the card), probe2, 6 branch gates) queued after twin-weld-1, before b2reds-1
+- 16:01 twin-page-3 DONE (HELPER-A 8e6b586a3): 14 of 14 TWIN_BISECT_OK. Stable numbers (frame ms is noisy here: byte-identical LIV* variants span 79-108 ms): v1 579 draws / 8.62 M tris / 215 programs / 357 MB geo; v2 589 / 8.74 M / 227 / 373; v2-PAX 584 / 8.64 M / 221 / 363; v2-SHAPE the only one with fewer tex uploads (2532 calls, 2.32 MB vs 2652, 3.05 MB); LIV* and PROP identical geometry to v2. Every run: 74 buffer uploads a frame (~4.2-4.6 MB), led by the steelTube skin + scuff ~2 MB; 108 page errors on every run. HELPER-A free
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
