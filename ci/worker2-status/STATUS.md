@@ -1010,6 +1010,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:24 check: EDITFASTEQ shard 0/4 PASS (11 min), shard 1/4 running (S01, bh0uqyfly). Queue: S23 > gb-1 > labw-gates-1 BR, MA > gliders-abA, abB > hlodrt-1 BR, MA. HELPER-A b2reds-1; HELPER-D zones-w17-1; HELPER-J pending (refused). No OOM kill; 9 GB free
 - 17:43 ef2-gates-1 PART S01 (aab99bafb): EDITFASTEQ shards 0/4 and 1/4 PASS (36 min together); S23 running
 - 17:49 HELPER-A b2reds-1: BASE's 11-gate line hit its 6300 s cap at 20/27 shards (no crash); verdicts so far TAKEOFF FAIL (turn-around, cub, East Point: never off the strip, 7.5 s, -5.7 m past an end) and RADIALDIV FAIL (2) (mosquito: FLIGHT airborne inside 300 s); the other 9 rerun at --jobs=2 in 3 batches of 3, each its own task (BASE b1 running), then R the same; PART 1 in ~4-5 h
+- 17:49 b2reds-1 BASE partial pushed by HELPER-A at 93c8df9ed (ci/b2reds-1/: the cut log, TAKEOFF and RADIALDIV reds word for word; BASE b1 running)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
