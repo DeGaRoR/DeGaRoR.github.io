@@ -1,1 +1,25 @@
-CLAIMED by helper 23 2026-12-24T15:53:44Z
+DONE twin-posewin-1: exit 0
+
+variant v2 (run.log lines 3-51):
+PAGE v2 (laptop): frame 62.52 ms (p90 91.01), render 21.84 | draws {"other":591} | tris {"other":6255691} | programs 227 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 184 s, roll-out 1 s, page errors 108
+   POSEWIN AP, tolerance on: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 4271 | cam 
+   POSEWIN AP, posetol=0: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 4443 | cam 
+   POSEWIN HAND, tolerance + link-only: frames 300 | skipped 0.24 | link-only 0 | full 0.76 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 3252 | cam 
+   POSEWIN HAND, tolerance, no link-only: frames 300 | skipped 0.92 | link-only 0 | full 0.08 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 348 | cam 
+   POSEWIN HAND, posetol=0: frames 300 | skipped 1 | link-only 0 | full 0 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 32 | cam 
+
+variant v1 (run.log lines 53-101):
+PAGE v1 (laptop): frame 91.04 ms (p90 110.84), render 26.37 | draws {"other":581} | tris {"other":6136252} | programs 215 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 177 s, roll-out 1 s, page errors 108
+   POSEWIN AP, tolerance on: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 4696 | cam 
+   POSEWIN AP, posetol=0: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 4613 | cam 
+   POSEWIN HAND, tolerance + link-only: frames 300 | skipped 0.25 | link-only 0 | full 0.75 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 3419 | cam 
+   POSEWIN HAND, tolerance, no link-only: frames 185 | skipped 0.42 | link-only 0 | full 0.58 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 4702 | cam 
+   POSEWIN HAND, posetol=0: frames 0 | skipped 0 | link-only 0 | full 0 | max skipped px 0 | tol mm 0.3 | buffer KB a frame 5795 | cam 
+
+run.log's last lines:
+PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+  v2           62.52   21.84      0        0   227  1326
+  v1           91.04   26.37      0        0   215  1326
+TWIN_BISECT_OK
+
+note: on v1, 'HAND, tolerance, no link-only' counted 185 frames and 'HAND, posetol=0' 0 frames (of 300), as printed; v2 counted 300 on every POSEWIN line. 'page errors 108' on both PAGE lines, as printed.

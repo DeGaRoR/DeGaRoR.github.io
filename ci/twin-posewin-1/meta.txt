@@ -1,0 +1,10 @@
+job: twin-posewin-1 (Twin Otter perf, A0's go); claimed first (branch did not exist; claim commit from origin/master)
+ref 10fcee2d8ee9058f7389cb9214e3bee910f558ac (pinned; claude/twinotter-perf-wip has moved on), fresh detached worktree, rev-parse 10fcee2d8ee9058f7389cb9214e3bee910f558ac, is-shallow false
+from the worktree's top:
+  1. node flyDiy/tools/build.js > build.log 2>&1   exit 0  UTC 2026-12-24T15:54:05Z -> 2026-12-24T15:54:08Z; not committed
+  2. mkdir -p ci/twin-posewin-1
+  3. timeout 2400 node --max-old-space-size=6144 flyDiy/tools/perf/twin_bisect.js --mode page --frames 60 --preset laptop --variants v2,v1 --posewin --out ci/twin-posewin-1 > ci/twin-posewin-1/run.log 2>&1   exit 0 (not the timeout's 124)  UTC 2026-12-24T15:54:08Z -> 2026-12-24T16:06:39Z
+CHROME not set (the default browser was found)
+dmesg kills: none during the job (0 'Killed process' line(s) since boot, the last at 10:21:44Z, before this job)
+GPU: none on this box (headless Chromium on SwiftShader): frame times are CPU-rendered
+beside: nothing (alone); nproc 4; node v22.24.0
