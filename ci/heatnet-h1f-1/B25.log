@@ -4,3 +4,19 @@
 [run_gates] 0/12 jobs done · running WALKSKIP 90 s
 [run_gates] 0/12 jobs done · running WALKSKIP 120 s
 [run_gates] 0/12 jobs done · running WALKSKIP 150 s
+[run_gates] 0/12 jobs done · running WALKSKIP 180 s
+[run_gates] 0/12 jobs done · running WALKSKIP 210 s
+[run_gates] 0/12 jobs done · running WALKSKIP 240 s
+[run_gates] 0/12 jobs done · running WALKSKIP 270 s
+[run_gates] 0/12 jobs done · running WALKSKIP 300 s
+[run_gates] 1/12 jobs done · running POSEHIDDEN 30 s, SHEDSHADOW 30 s
+[run_gates] 1/12 jobs done · running POSEHIDDEN 60 s, SHEDSHADOW 60 s
+[run_gates] 1/12 jobs done · running POSEHIDDEN 90 s, SHEDSHADOW 90 s
+[run_gates] 1/12 jobs done · running POSEHIDDEN 120 s, SHEDSHADOW 120 s
+[run_gates] 1/12 jobs done · running POSEHIDDEN 150 s, SHEDSHADOW 150 s
+[run_gates] 1/12 jobs done · running POSEHIDDEN 180 s, SHEDSHADOW 180 s
+[run_gates] 2/12 jobs done · running POSEHIDDEN 210 s, ROOMMERGE 11 s
+[run_gates] 2/12 jobs done · running POSEHIDDEN 240 s, ROOMMERGE 41 s
+[run_gates] 2/12 jobs done · running POSEHIDDEN 270 s, ROOMMERGE 71 s
+[run_gates] 2/12 jobs done · running POSEHIDDEN 300 s, ROOMMERGE 101 s
+[run_gates] 2/12 jobs done · running POSEHIDDEN 330 s, ROOMMERGE 131 s
