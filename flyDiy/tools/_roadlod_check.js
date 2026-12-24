@@ -241,7 +241,8 @@ R.cull.mode = MODE0;
   // 8k. A ROLLANIM-LIKE CAMERA (its own camera, 'rollanim', drawn every frame through the roll-out) orbiting for 60 frames beside the main
   // camera standing still: 60 fallbacks counted under 'road:rollanim:fb', each the uncut layout's triangles, and NO index sent - the cut,
   // the uncut layout and the full index keep their versions (an upload is a version change)
-  { put(cam, 0, 30, 0, 90, 0); tick(cam); const ra = new THREE.PerspectiveCamera(50, 16 / 9, 0.5, 20000); ra.name = 'rollanim';
+  // (ROAD-SETTLE: the main camera settles first - settleF + 2 still ticks - so the 60 frames measure the rollanim fallbacks alone; 10b counts the settle's own send)
+  { put(cam, 0, 30, 0, 90, 0); tick(cam); for (let i = 0; i < C.settleF + 2; i++) tick(cam); const ra = new THREE.PerspectiveCamera(50, 16 / 9, 0.5, 20000); ra.name = 'rollanim';
     const v0 = [L.attr.version, L.lay.version, L.fullAttr.version], k = 'road:rollanim:fb', e0 = C.draws[k] ? { n: C.draws[k].n, tris: C.draws[k].tris } : { n: 0, tris: 0 }, s0 = C.laySent, sent0 = R.sent; let holes = 0;
     for (let i = 0; i < 60; i++) { const a = i * 6 * D2R; ra.position.set(50 * Math.sin(a), 32, 50 * Math.cos(a)); ra.lookAt(0, 30, 0); ra.updateMatrixWorld(true); tick(cam); look(cam); holes += look(ra).empty; }
     const e1 = C.draws[k] || { n: 0, tris: 0 }, v1 = [L.attr.version, L.lay.version, L.fullAttr.version];
@@ -375,8 +376,12 @@ R.cull.mode = MODE0;
   const S = short.L, Fs = S.far ? S.far.length : 0, ns = S.ch ? S.ch.reduce((a, c) => a + (c.n ? c.e - c.s : 0), 0) : 0, Ns = S.fullAttr.array.length;
   verdict(cross.L.cut > 0 && S.cut > 0 && Fs + ns > Ns && GL.stale === 0, '10a. the load: ' + (GL.bd / 1e6).toFixed(2) + ' MB made on the card (own indices, the copies, the cut + layout buffers); the short road\'s layout F + n = ' + (Fs + ns) + ' > its N ' + Ns + ' (-5\'s room too small: its own buffer then), both roads cut (' + Math.round(cross.L.cut) + ', ' + Math.round(S.cut) + ' far triangles)');
   // 10b. the roll-out, the main camera still
-  { const bd0 = GL.bd, bsd0 = GL.bsd, st0 = GL.stale, fb0 = C.fb; for (let i = 0; i < 40; i++) frame(i);
-    verdict(GL.bd === bd0 && GL.bsd === bsd0 && GL.stale === st0 && C.fb - fb0 >= 80, '10b. the roll-out, 40 frames, the main camera still + rollanim\'s ' + (C.fb - fb0) + ' fallback draws: ' + (GL.bd - bd0) + ' bytes of bufferData, ' + (GL.bsd - bsd0) + ' of bufferSubData, ' + (GL.stale - st0) + ' stale draws (want 0 / 0 / 0)'); }
+  // (ROAD-SETTLE: the one send a still camera makes - each road's settle, at most once, its packed indices x 4 B by ranged bufferSubData - counted
+  // exactly; nothing else sent, no buffer made)
+  { const bd0 = GL.bd, bsd0 = GL.bsd, st0 = GL.stale, fb0 = C.fb, ns0 = all.map(o => o.L.nSet || 0), ss0 = all.map(o => o.L.setSent || 0); for (let i = 0; i < 40; i++) frame(i);
+    const nS = all.map((o, j) => (o.L.nSet || 0) - ns0[j]), sS = all.reduce((a, o, j) => a + (o.L.setSent || 0) - ss0[j], 0);
+    console.log('  (10b: settles in the 40 frames ' + nS.join('/') + ', ' + sS + ' indices = ' + 4 * sS + ' B)');
+    verdict(GL.bd === bd0 && GL.bsd - bsd0 === 4 * sS && nS.every(n => n <= 1) && GL.stale === st0 && C.fb - fb0 >= 80, '10b. the roll-out, 40 frames, the main camera still + rollanim\'s ' + (C.fb - fb0) + ' fallback draws: ' + (GL.bd - bd0) + ' bytes of bufferData (settles ' + nS.join('/') + ', ' + 4 * sS + ' B of them allowed), ' + (GL.bsd - bsd0) + ' of bufferSubData, ' + (GL.stale - st0) + ' stale draws (want 0 / 0 / 0)'); }
   // 10c. a slow flight
   { const bd0 = GL.bd, bsd0 = GL.bsd, st0 = GL.stale, w0 = R.sent + C.laySent + C.uSent; let idle = 0, idleB = 0, frames = 0, wrote = 0;
     for (let i = 0; i < 240; i++) { put(0.6 * i, 30, 0, 90 + 0.25 * i, 0); const b0 = GL.bsd + GL.bd, s0 = R.sent + C.laySent + C.uSent; frame(i); frames++;
@@ -414,21 +419,21 @@ R.cull.mode = MODE0;
   const zeros = () => { const I = g5.index.array, s0 = g5.drawRange.start; let z = 0; for (let k = s0; k + 2 < s0 + g5.drawRange.count; k += 3) if (!(I[k] || I[k + 1] || I[k + 2])) z++; return z; };
   const eq = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
   // 11a
-  put(0, 30, 0, 90); tick(); const st0 = C.settled, z0 = zeroSeq(), start0 = g5.drawRange.start, cut0 = L5.cut;
+  put(0, 30, 0, 90); tick(); const st0 = L5.nSet || 0, z0 = zeroSeq(), start0 = g5.drawRange.start, cut0 = L5.cut;
   for (let i = 0; i < C.settleF + 2; i++) tick();
   const d1 = drawnSeq();
-  verdict(C.settle === true && start0 === 0 && cut0 > 0 && C.settled === st0 + 1 && L5.cpt === true && g5.drawRange.start === 2 * L5.lb && L5.hc > 0 && g5.drawRange.start + g5.drawRange.count <= g5.index.count
+  verdict(C.settle === true && start0 === 0 && cut0 > 0 && (L5.nSet || 0) === st0 + 1 && L5.cpt === true && g5.drawRange.start === 2 * L5.lb && L5.hc > 0 && g5.drawRange.start + g5.drawRange.count <= g5.index.count
     && eq(d1, z0) && zeros() === 0 && g5.drawRange.count === L5.live * 3 && g5.index === L5.attr && L5.attr.array.length === 2 * L5.lb + L5.hc,
-    '11a. still ' + (C.settleF + 2) + ' ticks: settled once (' + (C.settled - st0) + '); drawn at ' + g5.drawRange.start + ' (= 2 x lb), ' + d1.length + ' triangles = the zero cut\'s ' + z0.length + ' non-zero ones in its order, ' + zeros() + ' zeroed (the zero cut drew ' + L5.w / 3 + ')');
+    '11a. still ' + (C.settleF + 2) + ' ticks: settled once (' + ((L5.nSet || 0) - st0) + '); drawn at ' + g5.drawRange.start + ' (= 2 x lb), ' + d1.length + ' triangles = the zero cut\'s ' + z0.length + ' non-zero ones in its order, ' + zeros() + ' zeroed (the zero cut drew ' + L5.w / 3 + ')');
   // 11b
-  { const s0 = R.sent, st1 = C.settled; for (let i = 0; i < 30; i++) tick();
-    verdict(R.sent === s0 && C.settled === st1 && L5.cpt && eq(drawnSeq(), z0), '11b. 30 more still ticks: no second write (' + (C.settled - st1) + '), ' + (R.sent - s0) + ' indices sent, the settled range kept'); }
+  { const s0 = L5.setSent, st1 = L5.nSet; for (let i = 0; i < 30; i++) tick();
+    verdict(L5.setSent === s0 && L5.nSet === st1 && L5.cpt && eq(drawnSeq(), z0), '11b. 30 more still ticks: no second write (' + (L5.nSet - st1) + '), ' + (L5.setSent - s0) + ' indices sent, the settled range kept'); }
   // 11c
-  { const st1 = C.settled; put(0, 30, 0, 102); tick(); const zs = zeroSeq(), dn = drawnSeq(), at0 = g5.drawRange.start;
+  { const st1 = L5.nSet; put(0, 30, 0, 102); tick(); const zs = zeroSeq(), dn = drawnSeq(), at0 = g5.drawRange.start;
     const want = new Set(); for (const c of L5.ch) { if (c.n) for (let k = c.s; k < c.e; k += 3) want.add(tri(L5.full, k)); else if (!c.o) for (let k = c.f0; k < c.f1; k += 3) want.add(tri(L5.far, k)); }
     const okTurn = at0 === 0 && !L5.cpt && eq(dn, zs) && dn.length === want.size && dn.every(x => want.has(x)) && !eq(zs, z0);
     for (let i = 0; i < C.settleF + 2; i++) tick();
-    verdict(okTurn && C.settled === st1 + 1 && L5.cpt && g5.drawRange.start === 2 * L5.lb && eq(drawnSeq(), zs) && zeros() === 0,
+    verdict(okTurn && L5.nSet === st1 + 1 && L5.cpt && g5.drawRange.start === 2 * L5.lb && eq(drawnSeq(), zs) && zeros() === 0,
       '11c. a 12 deg turn: the zero cut drawn on that tick (start ' + at0 + ', ' + dn.length + ' triangles = the near chunks + the new wedge), then settled again on the new view in its order (' + drawnSeq().length + ')'); }
   // 11d: three's uploads (section 10's stub, rebuilt small): every draw after a settle reads what was sent
   { const sh = new WeakMap(); let stale = 0, bd = 0, bsd = 0;
@@ -437,9 +442,9 @@ R.cull.mode = MODE0;
       else if (d.v < A.version) { const RG = A.updateRanges || []; if (!RG.length) d.s.set(A.array); else for (const q of RG) d.s.set(A.array.subarray(q.start, q.start + q.count), q.start); bsd++; d.v = A.version; if (A.onUploadCallback) A.onUploadCallback(); }
       const s0 = g5.drawRange.start, n = Math.min(g5.drawRange.count, A.count - s0); for (let k = s0; k < s0 + n; k++) if (d.s[k] !== A.array[k]) { stale++; break; }
       M5.onAfterRender(null, null, cam, g5, M5.material, null); };
-    const st1 = C.settled; draw(); let b = 102;
-    for (let r = 0; r < 3; r++) { b += 15; put(10 * r, 30, 0, b); tick(); draw(); for (let i = 0; i < C.settleF + 2; i++) { tick(); draw(); } }
-    verdict(stale === 0 && C.settled - st1 >= 3 && bd === 1, '11d. three turns, each settled (' + (C.settled - st1) + ' settles): ' + stale + ' stale draws, ' + bsd + ' ranged sends, ' + bd + ' buffer made (the first draw)'); }
+    const st1 = L5.nSet; draw(); let b = 102, back = 0;   // (90 deg turns: each changes chunks' states, so each draws the zero cut and settles again)
+    for (let r = 0; r < 3; r++) { b += 90; put(10 * r, 30, 0, b); tick(); if (!L5.cpt && g5.drawRange.start === 0) back++; draw(); for (let i = 0; i < C.settleF + 2; i++) { tick(); draw(); } }
+    verdict(stale === 0 && back === 3 && L5.nSet - st1 === 3 && bsd >= 3 && bd === 1, '11d. three 90 deg turns, each back on the zero cut (' + back + ') and settled again (' + (L5.nSet - st1) + ' settles): ' + stale + ' stale draws, ' + bsd + ' ranged sends, ' + bd + ' buffer made (the first draw)'); }
   // 11e
   { const ps = fs.readFileSync(path.join(ROOT, 'src/viewer/pavement.js'), 'utf8'), vm = require('vm');
     const onOf = ctx => { try { return vm.runInNewContext(ps + '\n;PAVEMENT.ROADLOD.cull.settle', Object.assign({ console, performance }, ctx)); } catch (e) { return 'error: ' + e.message; } };

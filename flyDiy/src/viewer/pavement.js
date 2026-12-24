@@ -3761,7 +3761,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const c of L.ch) if (c.st === 0) { O.set(L.far.subarray(c.f0, c.f1), k); k += c.f1 - c.f0; }
     for (const c of L.ch) if (c.st === 1) { O.set(L.full.subarray(c.s, c.e), k); k += c.e - c.s; }
     if (w > 0) { roadRange(A, Cb, w); A.needsUpdate = true; }
-    ROADLOD.sent += w; C.settled++; C.settleSent += w;
+    ROADLOD.sent += w; C.settled++; C.settleSent += w; L.nSet = (L.nSet || 0) + 1; L.setSent = (L.setSent || 0) + w;   // (the rigs': all roads / this road)
     L.cpt = true; L.cb = Cb; L.cw = w; if (L.g.index === A) L.g.setDrawRange(Cb, w);
     return true;
   }
