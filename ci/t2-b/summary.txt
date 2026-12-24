@@ -14,3 +14,54 @@ G3 exit 0: cd flyDiy && echo "SIDE base HEAD $(git rev-parse HEAD)"; node tools/
    EXIT base census cessna 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(SIDE |EXIT |BASE ))
 files: ./ (16 files, from /workspace/worker6/t2-b-files)
+
+==== GARAGE SUMMARY (t2-b) ====
+FRAMECOST file run raw (fake GL, virtual clock: counts, not wall time). Base built fresh after checkout (build exit 0).
+EXIT branch framecost 1
+EXIT branch census cub 0
+EXIT branch census cessna 0
+EXIT base framecost 1
+EXIT base census cub 0
+EXIT base census cessna 0
+-- framecost_branch.txt: every FAIL line --
+  FAIL cub stand/world.grHeight rose 2 -> 2074 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/world.terrainH rose 137.5 -> 3375 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2045892
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12520
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62137
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14248
+  FAIL cessna stand/world.grHeight rose 0 -> 2856.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.terrainH rose 137.5 -> 247 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+-- framecost_base.txt: every FAIL line --
+  FAIL cub stand/world.grHeight rose 2 -> 2066.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/world.terrainH rose 137.5 -> 3375 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna stand/world.grHeight rose 0 -> 2856.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.terrainH rose 137.5 -> 247 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+READING: 19 FAIL rows on each side with the same keys. They differ only in cub stand/world.grHeight (2074 branch vs 2066.5 base) and cub boot/garage:landing (bytes.uniforms 2045892 vs 2040480, draws.total 12520 vs 12940, gl.calls 62137 vs 62766, three.frustumTests 14248 vs 14308). Every cessna row is identical. Compare the census_*.json pairs for the full counts.
