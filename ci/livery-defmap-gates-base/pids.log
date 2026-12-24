@@ -808,3 +808,532 @@
 15:53:35 7220 524108 _propclear_check.js 
 15:53:35 7267 4706904 _hitbox_check.js 
 15:53:35 7461 310540 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:53:55 7220 502448 _propclear_check.js 
+15:53:55 7267 4779968 _hitbox_check.js 
+15:54:15 7220 487380 _propclear_check.js 
+15:54:15 7267 4956452 _hitbox_check.js 
+15:54:15 7574 275208 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:54:35 7220 536824 _propclear_check.js 
+15:54:35 7267 5552952 _hitbox_check.js 
+15:54:35 7586 456552 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:54:55 7220 497468 _propclear_check.js 
+15:54:55 7267 5738752 _hitbox_check.js 
+15:54:55 7598 535352 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:55:15 7220 506284 _propclear_check.js 
+15:55:15 7267 5709152 _hitbox_check.js 
+15:55:35 7220 472944 _propclear_check.js 
+15:55:35 7267 5737556 _hitbox_check.js 
+15:55:35 7631 179496 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:55:55 7220 484404 _propclear_check.js 
+15:55:55 7267 5792368 _hitbox_check.js 
+15:55:55 7642 352888 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:56:15 7220 510972 _propclear_check.js 
+15:56:15 7267 5792368 _hitbox_check.js 
+15:56:15 7654 504688 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:56:35 7220 477040 _propclear_check.js 
+15:56:35 7267 5792368 _hitbox_check.js 
+15:56:55 7267 5792368 _hitbox_check.js 
+15:56:55 7677 570352 _panelrules_check.js 
+15:57:15 7267 5732164 _hitbox_check.js 
+15:57:15 7677 930888 _panelrules_check.js 
+15:57:35 7267 5732164 _hitbox_check.js 
+15:57:35 7677 1508756 _panelrules_check.js 
+15:57:55 7267 5732164 _hitbox_check.js 
+15:57:55 7701 209952 test_input.js 
+15:58:15 7267 5732164 _hitbox_check.js 
+15:58:15 7701 278260 test_input.js 
+15:58:35 7701 295604 test_input.js 
+15:58:35 7718 41812 audio/_audio_check.js 
+15:58:35 7725 416648 --expose-gc --max-semi-space-size=64
+15:58:55 7701 297712 test_input.js 
+15:58:55 7718 41812 audio/_audio_check.js 
+15:58:55 7725 903168 --expose-gc --max-semi-space-size=64
+15:59:15 7718 41812 audio/_audio_check.js 
+15:59:15 7725 1577908 --expose-gc --max-semi-space-size=64
+15:59:15 7764 247460 test_biplane.js 
+15:59:35 7718 41812 audio/_audio_check.js 
+15:59:35 7725 1587440 --expose-gc --max-semi-space-size=64
+15:59:35 7764 239988 test_biplane.js 
+15:59:55 7718 41812 audio/_audio_check.js 
+15:59:55 7725 1372024 --expose-gc --max-semi-space-size=64
+15:59:55 7764 393548 test_biplane.js 
+16:00:15 7718 41812 audio/_audio_check.js 
+16:00:15 7725 1388500 --expose-gc --max-semi-space-size=64
+16:00:15 7799 133964 _gpsface_check.js 
+16:00:15 7806 132052 --expose-gc --max-semi-space-size=64
+16:00:35 7718 41812 audio/_audio_check.js 
+16:00:35 7725 1397540 --expose-gc --max-semi-space-size=64
+16:00:35 7799 133980 _gpsface_check.js 
+16:00:35 7861 134008 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:00:35 7868 132988 --expose-gc --max-semi-space-size=64
+16:00:55 7718 41812 audio/_audio_check.js 
+16:00:55 7725 1421548 --expose-gc --max-semi-space-size=64
+16:00:55 7799 134004 _gpsface_check.js 
+16:00:55 7881 132052 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:00:55 7888 132284 --expose-gc --max-semi-space-size=64
+16:01:15 7718 41812 audio/_audio_check.js 
+16:01:15 7725 1431316 --expose-gc --max-semi-space-size=64
+16:01:15 7799 134004 _gpsface_check.js 
+16:01:15 7900 134304 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:01:15 7907 128148 --expose-gc --max-semi-space-size=64
+16:01:35 7718 41812 audio/_audio_check.js 
+16:01:35 7725 1408112 --expose-gc --max-semi-space-size=64
+16:01:35 7799 134020 _gpsface_check.js 
+16:01:35 7927 187220 --expose-gc --max-semi-space-size=64
+16:01:35 7934 127776 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:01:35 7941 118396 --expose-gc --max-semi-space-size=64
+16:01:55 7718 41812 audio/_audio_check.js 
+16:01:55 7725 1411948 --expose-gc --max-semi-space-size=64
+16:01:55 7799 134020 _gpsface_check.js 
+16:01:55 7934 305348 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:02:15 7718 41812 audio/_audio_check.js 
+16:02:15 7725 1408000 --expose-gc --max-semi-space-size=64
+16:02:15 7799 134020 _gpsface_check.js 
+16:02:15 7956 133272 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:02:15 7964 137780 --expose-gc --max-semi-space-size=64
+16:02:35 7718 41812 audio/_audio_check.js 
+16:02:35 7725 1407584 --expose-gc --max-semi-space-size=64
+16:02:35 7799 134140 _gpsface_check.js 
+16:02:35 7997 135212 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:02:35 8004 132376 --expose-gc --max-semi-space-size=64
+16:02:55 7799 134140 _gpsface_check.js 
+16:02:55 8039 235592 _beamsimd_check.js 
+16:02:55 8050 133556 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:02:55 8057 121600 --expose-gc --max-semi-space-size=64
+16:03:15 7799 134140 _gpsface_check.js 
+16:03:15 8039 316668 _beamsimd_check.js 
+16:03:15 8050 285880 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:03:35 7799 134180 _gpsface_check.js 
+16:03:35 8039 330384 _beamsimd_check.js 
+16:03:35 8072 133852 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:03:35 8080 132160 --expose-gc --max-semi-space-size=64
+16:03:55 7799 134180 _gpsface_check.js 
+16:03:55 8039 340732 _beamsimd_check.js 
+16:03:55 8095 131404 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:03:55 8102 131496 --expose-gc --max-semi-space-size=64
+16:04:15 7799 134180 _gpsface_check.js 
+16:04:15 8039 349164 _beamsimd_check.js 
+16:04:15 8095 299512 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:04:35 7799 134180 _gpsface_check.js 
+16:04:35 8039 356252 _beamsimd_check.js 
+16:04:35 8118 151252 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:04:55 7799 134180 _gpsface_check.js 
+16:04:55 8039 336020 _beamsimd_check.js 
+16:04:55 8141 128072 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:04:55 8148 132568 --expose-gc --max-semi-space-size=64
+16:05:15 7799 134180 _gpsface_check.js 
+16:05:15 8039 336280 _beamsimd_check.js 
+16:05:15 8160 133960 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:05:15 8167 131040 --expose-gc --max-semi-space-size=64
+16:05:35 7799 134180 _gpsface_check.js 
+16:05:35 8039 336280 _beamsimd_check.js 
+16:05:35 8160 326012 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:05:55 7799 134180 _gpsface_check.js 
+16:05:55 8039 336428 _beamsimd_check.js 
+16:05:55 8183 134844 /tmp/wt-base/flyDiy/tools/_gpsface_check.js --dash
+16:05:55 8190 131808 --expose-gc --max-semi-space-size=64
+16:06:15 8039 336428 _beamsimd_check.js 
+16:06:15 8211 91384 _wilga_gear_check.js 
+16:06:35 8039 336448 _beamsimd_check.js 
+16:06:35 8211 200924 _wilga_gear_check.js 
+16:06:55 8211 255052 _wilga_gear_check.js 
+16:06:55 8227 1510128 _shedshadow_check.js 
+16:07:15 8211 257824 _wilga_gear_check.js 
+16:07:15 8227 2063796 _shedshadow_check.js 
+16:07:15 8239 301556 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+16:07:35 8211 447140 _wilga_gear_check.js 
+16:07:35 8227 2232488 _shedshadow_check.js 
+16:07:55 8211 640420 _wilga_gear_check.js 
+16:07:55 8227 2549924 _shedshadow_check.js 
+16:08:15 8211 843424 _wilga_gear_check.js 
+16:08:15 8227 2705516 _shedshadow_check.js 
+16:08:35 8211 877592 _wilga_gear_check.js 
+16:08:35 8227 2780868 _shedshadow_check.js 
+16:08:55 8211 877592 _wilga_gear_check.js 
+16:08:55 8227 3010808 _shedshadow_check.js 
+16:09:15 8211 869172 _wilga_gear_check.js 
+16:09:15 8227 3432876 _shedshadow_check.js 
+16:09:15 8291 406084 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+16:09:35 8211 869172 _wilga_gear_check.js 
+16:09:35 8227 4219656 _shedshadow_check.js 
+16:09:35 8304 389132 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+16:09:55 8227 4507316 _shedshadow_check.js 
+16:09:55 8317 1328052 _roommerge_check.js 
+16:10:15 8227 4644348 _shedshadow_check.js 
+16:10:15 8317 1985776 _roommerge_check.js 
+16:10:35 8227 4943576 _shedshadow_check.js 
+16:10:35 8317 2134540 _roommerge_check.js 
+16:10:55 8227 5107644 _shedshadow_check.js 
+16:10:55 8317 2418788 _roommerge_check.js 
+16:11:15 8317 2604080 _roommerge_check.js 
+16:11:15 8368 387412 _designcheck_check.js 
+16:11:35 8317 2737156 _roommerge_check.js 
+16:11:35 8368 582296 _designcheck_check.js 
+16:11:55 8317 2973356 _roommerge_check.js 
+16:11:55 8368 665864 _designcheck_check.js 
+16:12:15 8317 3303848 _roommerge_check.js 
+16:12:15 8368 669200 _designcheck_check.js 
+16:12:35 8317 4199132 _roommerge_check.js 
+16:12:35 8368 670784 _designcheck_check.js 
+16:12:55 8317 4511676 _roommerge_check.js 
+16:12:55 8368 666932 _designcheck_check.js 
+16:13:15 8317 4560844 _roommerge_check.js 
+16:13:15 8368 675220 _designcheck_check.js 
+16:13:35 8317 4896108 _roommerge_check.js 
+16:13:35 8368 680036 _designcheck_check.js 
+16:13:55 8317 6355856 _roommerge_check.js 
+16:13:55 8368 697664 _designcheck_check.js 
+16:14:15 8419 230100 _roughwheel_check.js 
+16:14:15 8427 143776 _hull_check.js 
+16:14:15 8434 502724 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+16:14:35 8419 249736 _roughwheel_check.js 
+16:14:35 8427 233004 _hull_check.js 
+16:14:35 8454 492572 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+16:14:55 8419 249808 _roughwheel_check.js 
+16:14:55 8427 281044 _hull_check.js 
+16:15:15 8419 249808 _roughwheel_check.js 
+16:15:15 8470 836288 _trailer_check.js 
+16:15:35 8470 850144 _trailer_check.js 
+16:15:35 8483 246980 _floats_check.js 
+16:15:55 8470 850660 _trailer_check.js 
+16:15:55 8496 41824 _derived_check.js --shard=0/18
+16:15:55 8503 1269724 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:16:15 8470 850764 _trailer_check.js 
+16:16:15 8496 41824 _derived_check.js --shard=0/18
+16:16:15 8503 1992840 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:16:35 8470 863200 _trailer_check.js 
+16:16:35 8496 41824 _derived_check.js --shard=0/18
+16:16:35 8503 2396336 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:16:55 8470 863288 _trailer_check.js 
+16:16:55 8496 41824 _derived_check.js --shard=0/18
+16:16:55 8503 2520952 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:17:15 8470 884276 _trailer_check.js 
+16:17:15 8496 41824 _derived_check.js --shard=0/18
+16:17:15 8503 2689296 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:17:15 8532 204596 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+16:17:35 8470 897128 _trailer_check.js 
+16:17:35 8496 41824 _derived_check.js --shard=0/18
+16:17:35 8503 2984776 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:17:55 8470 897860 _trailer_check.js 
+16:17:55 8496 41824 _derived_check.js --shard=0/18
+16:17:55 8503 2970716 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:18:15 8470 897860 _trailer_check.js 
+16:18:15 8496 41824 _derived_check.js --shard=0/18
+16:18:15 8503 3095920 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:18:35 8470 897860 _trailer_check.js 
+16:18:35 8496 41824 _derived_check.js --shard=0/18
+16:18:35 8503 3486340 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:18:55 8470 959880 _trailer_check.js 
+16:18:55 8496 41824 _derived_check.js --shard=0/18
+16:18:55 8503 3647608 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:19:15 8496 41824 _derived_check.js --shard=0/18
+16:19:15 8503 3662912 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:19:15 8568 41856 _derived_check.js --shard=1/18
+16:19:15 8575 1427696 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:19:36 8496 41824 _derived_check.js --shard=0/18
+16:19:36 8503 4409640 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:19:36 8568 41856 _derived_check.js --shard=1/18
+16:19:36 8575 1952116 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:19:56 8496 41824 _derived_check.js --shard=0/18
+16:19:56 8503 4891796 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:19:56 8568 41856 _derived_check.js --shard=1/18
+16:19:56 8575 2186656 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:20:16 8496 41824 _derived_check.js --shard=0/18
+16:20:16 8503 4956260 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:20:16 8568 41856 _derived_check.js --shard=1/18
+16:20:16 8575 2381952 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:20:36 8496 41824 _derived_check.js --shard=0/18
+16:20:36 8503 5212704 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:20:36 8568 41856 _derived_check.js --shard=1/18
+16:20:36 8575 2443660 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:20:56 8496 41824 _derived_check.js --shard=0/18
+16:20:56 8503 5916592 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:20:56 8568 41856 _derived_check.js --shard=1/18
+16:20:56 8575 2497172 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:21:16 8496 41824 _derived_check.js --shard=0/18
+16:21:16 8503 5919268 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:21:16 8568 41856 _derived_check.js --shard=1/18
+16:21:16 8575 2952008 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:21:36 8496 41824 _derived_check.js --shard=0/18
+16:21:36 8503 5929304 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:21:36 8568 41856 _derived_check.js --shard=1/18
+16:21:36 8575 2889556 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:21:56 8496 41824 _derived_check.js --shard=0/18
+16:21:56 8503 5930104 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:21:56 8568 41856 _derived_check.js --shard=1/18
+16:21:56 8575 2910004 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:22:16 8496 41824 _derived_check.js --shard=0/18
+16:22:16 8503 5929160 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:22:16 8568 41856 _derived_check.js --shard=1/18
+16:22:16 8575 3393736 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:22:36 8496 41824 _derived_check.js --shard=0/18
+16:22:36 8503 5967388 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:22:36 8568 41856 _derived_check.js --shard=1/18
+16:22:36 8575 3518132 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:22:56 8496 41824 _derived_check.js --shard=0/18
+16:22:56 8503 5959392 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:22:56 8568 41856 _derived_check.js --shard=1/18
+16:22:56 8575 3825076 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:23:16 8496 41824 _derived_check.js --shard=0/18
+16:23:16 8503 5945348 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:23:16 8568 41856 _derived_check.js --shard=1/18
+16:23:16 8575 4500468 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:23:36 8496 41824 _derived_check.js --shard=0/18
+16:23:36 8503 5950868 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:23:36 8568 41856 _derived_check.js --shard=1/18
+16:23:36 8575 4747372 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:23:56 8496 41824 _derived_check.js --shard=0/18
+16:23:56 8503 5957100 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:23:56 8568 41856 _derived_check.js --shard=1/18
+16:23:56 8575 5087828 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:24:16 8496 41824 _derived_check.js --shard=0/18
+16:24:16 8503 5974104 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:24:16 8568 41856 _derived_check.js --shard=1/18
+16:24:16 8575 5277348 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:24:36 8496 41824 _derived_check.js --shard=0/18
+16:24:36 8503 5965896 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:24:36 8568 41856 _derived_check.js --shard=1/18
+16:24:36 8575 5496352 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:24:56 8496 41824 _derived_check.js --shard=0/18
+16:24:56 8503 5952800 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:24:56 8568 41856 _derived_check.js --shard=1/18
+16:24:56 8575 5818136 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:25:16 8496 41824 _derived_check.js --shard=0/18
+16:25:16 8503 5953816 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:25:16 8568 41856 _derived_check.js --shard=1/18
+16:25:16 8575 5920508 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:25:36 8496 41824 _derived_check.js --shard=0/18
+16:25:36 8503 5959764 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:25:36 8568 41856 _derived_check.js --shard=1/18
+16:25:36 8575 6034680 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:25:56 8496 41824 _derived_check.js --shard=0/18
+16:25:56 8503 5979344 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:25:56 8568 41856 _derived_check.js --shard=1/18
+16:25:56 8575 6094924 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:26:16 8496 41824 _derived_check.js --shard=0/18
+16:26:16 8503 5982752 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:26:16 8568 41856 _derived_check.js --shard=1/18
+16:26:16 8575 6209196 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:26:36 8496 41824 _derived_check.js --shard=0/18
+16:26:36 8503 5970764 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:26:36 8568 41856 _derived_check.js --shard=1/18
+16:26:36 8575 6287292 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:26:56 8496 41824 _derived_check.js --shard=0/18
+16:26:56 8503 5985796 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:26:56 8568 41856 _derived_check.js --shard=1/18
+16:26:56 8575 6283628 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:27:16 8496 41824 _derived_check.js --shard=0/18
+16:27:16 8503 5952468 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:27:16 8568 41856 _derived_check.js --shard=1/18
+16:27:16 8575 6277464 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:27:36 8496 41824 _derived_check.js --shard=0/18
+16:27:36 8503 5953840 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:27:36 8568 41856 _derived_check.js --shard=1/18
+16:27:36 8575 6268968 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:27:56 8496 41824 _derived_check.js --shard=0/18
+16:27:56 8503 5953540 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:27:56 8568 41856 _derived_check.js --shard=1/18
+16:27:56 8575 6282100 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:28:16 8496 41824 _derived_check.js --shard=0/18
+16:28:16 8503 5968708 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:28:16 8568 41856 _derived_check.js --shard=1/18
+16:28:16 8575 6273116 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:28:36 8496 41824 _derived_check.js --shard=0/18
+16:28:36 8503 5983420 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:28:36 8568 41856 _derived_check.js --shard=1/18
+16:28:36 8575 6280516 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:28:56 8496 41824 _derived_check.js --shard=0/18
+16:28:56 8503 5999504 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:28:56 8568 41856 _derived_check.js --shard=1/18
+16:28:56 8575 6292736 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:29:16 8496 41824 _derived_check.js --shard=0/18
+16:29:16 8503 6016652 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:29:16 8568 41856 _derived_check.js --shard=1/18
+16:29:16 8575 6350804 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:29:36 8496 41824 _derived_check.js --shard=0/18
+16:29:36 8503 5994888 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:29:36 8568 41856 _derived_check.js --shard=1/18
+16:29:36 8575 6352000 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:29:56 8496 41824 _derived_check.js --shard=0/18
+16:29:56 8503 6022384 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:29:56 8568 41856 _derived_check.js --shard=1/18
+16:29:56 8575 6356324 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:30:16 8496 41824 _derived_check.js --shard=0/18
+16:30:16 8503 6007116 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:30:16 8568 41856 _derived_check.js --shard=1/18
+16:30:16 8575 6342436 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:30:36 8496 41824 _derived_check.js --shard=0/18
+16:30:36 8503 6069196 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:30:36 8568 41856 _derived_check.js --shard=1/18
+16:30:36 8575 6345120 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:30:56 8496 41824 _derived_check.js --shard=0/18
+16:30:56 8503 6033364 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:30:56 8568 41856 _derived_check.js --shard=1/18
+16:30:56 8575 6342256 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:31:16 8496 41824 _derived_check.js --shard=0/18
+16:31:16 8503 6030396 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:31:16 8568 41856 _derived_check.js --shard=1/18
+16:31:16 8575 6342212 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:31:36 8496 41824 _derived_check.js --shard=0/18
+16:31:36 8503 6037252 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:31:36 8568 41856 _derived_check.js --shard=1/18
+16:31:36 8575 6347160 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:31:56 8496 41824 _derived_check.js --shard=0/18
+16:31:56 8503 6028276 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:31:56 8568 41856 _derived_check.js --shard=1/18
+16:31:56 8575 6342848 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:32:16 8496 41824 _derived_check.js --shard=0/18
+16:32:16 8503 6028760 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:32:16 8568 41856 _derived_check.js --shard=1/18
+16:32:16 8575 6345424 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:32:36 8496 41824 _derived_check.js --shard=0/18
+16:32:36 8503 6035268 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:32:36 8568 41856 _derived_check.js --shard=1/18
+16:32:36 8575 6342664 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:32:56 8496 41824 _derived_check.js --shard=0/18
+16:32:56 8503 6035340 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:32:56 8568 41856 _derived_check.js --shard=1/18
+16:32:56 8575 6342692 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:33:16 8496 41824 _derived_check.js --shard=0/18
+16:33:16 8503 6065416 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:33:16 8568 41856 _derived_check.js --shard=1/18
+16:33:16 8575 6343168 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:33:36 8496 41824 _derived_check.js --shard=0/18
+16:33:36 8503 6040196 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:33:36 8568 41856 _derived_check.js --shard=1/18
+16:33:36 8575 6346120 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:33:56 8496 41824 _derived_check.js --shard=0/18
+16:33:56 8503 6072612 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:33:56 8568 41856 _derived_check.js --shard=1/18
+16:33:56 8575 6347360 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:34:16 8496 41824 _derived_check.js --shard=0/18
+16:34:16 8503 6054448 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:34:16 8568 41856 _derived_check.js --shard=1/18
+16:34:16 8575 6349116 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:34:36 8496 41824 _derived_check.js --shard=0/18
+16:34:36 8503 6068600 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:34:36 8568 41856 _derived_check.js --shard=1/18
+16:34:36 8575 6349116 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:34:56 8496 41824 _derived_check.js --shard=0/18
+16:34:56 8503 6062048 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:34:56 8568 41856 _derived_check.js --shard=1/18
+16:34:56 8575 6360840 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:35:16 8496 41824 _derived_check.js --shard=0/18
+16:35:16 8503 6073372 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:35:16 8568 41856 _derived_check.js --shard=1/18
+16:35:16 8575 6363264 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:35:36 8496 41824 _derived_check.js --shard=0/18
+16:35:36 8503 6040368 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:35:36 8568 41856 _derived_check.js --shard=1/18
+16:35:36 8575 6363264 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:35:56 8496 41824 _derived_check.js --shard=0/18
+16:35:56 8503 6032392 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:35:56 8568 41856 _derived_check.js --shard=1/18
+16:35:56 8575 6360736 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:36:16 8496 41824 _derived_check.js --shard=0/18
+16:36:16 8503 6059768 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:36:16 8568 41856 _derived_check.js --shard=1/18
+16:36:16 8575 6349292 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:36:36 8496 41824 _derived_check.js --shard=0/18
+16:36:36 8503 6043724 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:36:36 8568 41856 _derived_check.js --shard=1/18
+16:36:36 8575 6349292 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:36:56 8496 41824 _derived_check.js --shard=0/18
+16:36:56 8503 6062344 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:36:56 8568 41856 _derived_check.js --shard=1/18
+16:36:56 8575 6349292 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:37:16 8496 41824 _derived_check.js --shard=0/18
+16:37:16 8503 6035996 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:37:16 8568 41856 _derived_check.js --shard=1/18
+16:37:16 8575 6349108 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:37:36 8496 41824 _derived_check.js --shard=0/18
+16:37:36 8503 6032452 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:37:36 8568 41856 _derived_check.js --shard=1/18
+16:37:36 8575 6350480 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:37:56 8568 41856 _derived_check.js --shard=1/18
+16:37:56 8575 6350092 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:37:56 9065 235560 _pod_check.js 
+16:37:56 9072 179352 /tmp/wt-base/flyDiy/tools/_pod_bytes.js builds/cub_2026-09-20_corrected.json
+16:37:56 9073 189360 /tmp/wt-base/flyDiy/tools/_pod_bytes.js builds/jodel_2026-09-20_corrected.json
+16:37:56 9079 189556 /tmp/wt-base/flyDiy/tools/_pod_bytes.js builds/cessna172r_2026-11-08.json
+16:37:56 9081 190872 /tmp/wt-base/flyDiy/tools/_pod_bytes.js bugReports/cessnaFloatsWOrks.json
+16:38:16 8568 41856 _derived_check.js --shard=1/18
+16:38:16 8575 6361700 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:38:16 9065 306184 _pod_check.js 
+16:38:16 9072 225096 /tmp/wt-base/flyDiy/tools/_pod_bytes.js builds/cub_2026-09-20_corrected.json
+16:38:16 9073 223536 /tmp/wt-base/flyDiy/tools/_pod_bytes.js builds/jodel_2026-09-20_corrected.json
+16:38:16 9079 206324 /tmp/wt-base/flyDiy/tools/_pod_bytes.js builds/cessna172r_2026-11-08.json
+16:38:16 9081 246468 /tmp/wt-base/flyDiy/tools/_pod_bytes.js bugReports/cessnaFloatsWOrks.json
+16:38:36 8568 41856 _derived_check.js --shard=1/18
+16:38:36 8575 6361768 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:38:36 9065 372384 _pod_check.js 
+16:38:36 9072 0 <defunct> 
+16:38:36 9073 0 <defunct> 
+16:38:36 9079 0 <defunct> 
+16:38:36 9081 271832 /tmp/wt-base/flyDiy/tools/_pod_bytes.js bugReports/cessnaFloatsWOrks.json
+16:38:56 8568 41856 _derived_check.js --shard=1/18
+16:38:56 8575 6364080 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:38:56 9065 412920 _pod_check.js 
+16:38:56 9072 0 <defunct> 
+16:38:56 9073 0 <defunct> 
+16:38:56 9079 0 <defunct> 
+16:38:56 9081 0 <defunct> 
+16:39:16 8568 41856 _derived_check.js --shard=1/18
+16:39:16 8575 6351712 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:39:16 9065 400296 _pod_check.js 
+16:39:16 9072 0 <defunct> 
+16:39:16 9073 0 <defunct> 
+16:39:16 9079 0 <defunct> 
+16:39:16 9081 0 <defunct> 
+16:39:36 8568 41856 _derived_check.js --shard=1/18
+16:39:36 8575 6366876 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:39:36 9065 573824 _pod_check.js 
+16:39:36 9072 0 <defunct> 
+16:39:36 9073 0 <defunct> 
+16:39:36 9079 0 <defunct> 
+16:39:36 9081 0 <defunct> 
+16:39:56 8568 41856 _derived_check.js --shard=1/18
+16:39:56 8575 6360072 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:39:56 9065 615308 _pod_check.js 
+16:39:56 9130 271644 /tmp/wt-base/flyDiy/tools/_pod_bytes.js tools/fixtures/build_v7_ultralight_2026-09-05.json
+16:39:56 9136 217532 /tmp/wt-base/flyDiy/tools/_pod_bytes.js builds/cessna172r_2026-11-08.json
+16:40:16 8568 41856 _derived_check.js --shard=1/18
+16:40:16 8575 6365528 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:40:16 9065 490072 _pod_check.js 
+16:40:36 8568 41856 _derived_check.js --shard=1/18
+16:40:36 8575 6355480 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:40:36 9154 294696 _mount_check.js 
+16:40:56 8568 41856 _derived_check.js --shard=1/18
+16:40:56 8575 6350764 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:40:56 9154 336924 _mount_check.js 
+16:41:16 8568 41856 _derived_check.js --shard=1/18
+16:41:16 8575 6359952 --max-old-space-size=6144 /tmp/wt-base/flyDiy/tools/_derived_check.js
+16:41:16 9171 1452068 _clockbake_check.js 
+16:41:36 9171 2029100 _clockbake_check.js 
+16:41:36 9183 377860 _wxmenu_check.js 
+16:41:56 9171 2237324 _clockbake_check.js 
+16:41:56 9183 509552 _wxmenu_check.js 
+16:42:16 9171 2442100 _clockbake_check.js 
+16:42:16 9183 517060 _wxmenu_check.js 
+16:42:36 9171 2606248 _clockbake_check.js 
+16:42:36 9183 526172 _wxmenu_check.js 
+16:42:56 9171 2683776 _clockbake_check.js 
+16:42:56 9183 508140 _wxmenu_check.js 
+16:43:16 9171 3200936 _clockbake_check.js 
+16:43:16 9183 510384 _wxmenu_check.js 
+16:43:36 9171 3273008 _clockbake_check.js 
+16:43:36 9229 176428 _weight_check.js 
+16:43:56 9171 3436420 _clockbake_check.js 
+16:43:56 9229 551712 _weight_check.js 
+16:44:16 9171 4141460 _clockbake_check.js 
+16:44:16 9246 377256 test_ui_smoke.js --phonefly
+16:44:36 9171 4502280 _clockbake_check.js 
+16:44:36 9246 414796 test_ui_smoke.js --phonefly
+16:44:56 9171 4777008 _clockbake_check.js 
+16:44:56 9246 414928 test_ui_smoke.js --phonefly
+16:45:16 9171 4965484 _clockbake_check.js 
+16:45:16 9246 421328 test_ui_smoke.js --phonefly
+16:45:36 9171 5307472 _clockbake_check.js 
+16:45:36 9275 286640 _gear_fall_check.js 
+16:45:56 9275 326892 _gear_fall_check.js 
+16:45:56 9305 142132 _ktx2_check.js 
