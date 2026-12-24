@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T00:35:02Z) - steps run one at a time
+PARTIAL (2026-12-24T00:54:38Z) - steps run one at a time
 JOB ws554b-g5 (from * Planes · fleet fixes). ref fa712a150b9164ac8a64028dca589ef08be0445f (claude/planes-ws554b-2), HEAD checked; built in my tree only (build 8b33697f19a8, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --nopose --specdiff (from flyDiy/tools)
@@ -98,7 +98,47 @@ GATE INSTANTREL: PASS
   gm1Ang       (no visible slider)
 
 === STEP 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from flyDiy)
-    2026-12-24T00:34:40Z -> running exit 
+    2026-12-24T00:34:40Z -> 2026-12-24T00:54:26Z exit 1
+--- GATE line(s):
+GATE INSTANT: FAIL (4 row(s) differ)
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.6 s)
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5159:30) < Object.republish (_cage_ui.js:5164:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.5 s)
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5159:30) < Object.republish (_cage_ui.js:5164:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.2 s)
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5159:30) < Object.republish (_cage_ui.js:5164:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.7 s)
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5159:30) < Object.republish (_cage_ui.js:5164:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+
+=== STEP 5: node tools/run_gates.js --no-build --jobs=1 --verbose --only=GEAR,RETRACT,COWL,PANELGEAR,GEARFALL,DMGGEAR,UISMOKE,GARAGEBUGS,COMMITHYGIENE (from flyDiy)
+    2026-12-24T00:54:26Z -> running exit 
 --- GATE line(s):
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   (none)
