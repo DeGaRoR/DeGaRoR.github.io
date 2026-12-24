@@ -3,7 +3,21 @@ REDS FULL TIP 3 (job reds-fulltip-3) on 88761dc5ad6603124e130cdbaa07d5c7babbafe1
 One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
 
 line 00 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
-line 01 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,
+line 01 (rc 0): CUTFOLD REFLOCK HISTORY SCENES LOADS LIFE TUTORLOCK PERFBENCH REF STARTER ASSETBUDGET PROPFIT REALREFS ELEC
+  CUTFOLD            PASS: GATE CUTFOLD: PASS
+  REFLOCK            PASS: GATE REFLOCK: PASS
+  HISTORY            PASS: GATE HISTORY: PASS
+  SCENES             PASS: GATE SCENES: PASS
+  LOADS              PASS: GATE LOADS: PASS
+  LIFE               PASS: GATE LIFE: PASS
+  TUTORLOCK          PASS: GATE TUTORLOCK: PASS
+  PERFBENCH          PASS: GATE PERFBENCH: PASS
+  REF                PASS: GATE REF: PASS
+  STARTER            PASS: GATE STARTER: PASS
+  ASSETBUDGET        PASS: GATE ASSETBUDGET: PASS
+  PROPFIT            PASS: GATE PROPFIT: PASS
+  REALREFS           PASS: GATE REALREFS: PASS
+  ELEC               PASS: GATE ELEC: PASS
 line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTRO
 line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SA
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PI
@@ -28,4 +42,4 @@ line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 0 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 14 / FAIL 0 / NO VERDICT 0
