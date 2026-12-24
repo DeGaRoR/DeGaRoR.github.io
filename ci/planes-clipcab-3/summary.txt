@@ -1,1 +1,63 @@
-RUNNING planes-clipcab-3 (helper 6)
+DONE planes-clipcab-3 (helper 6)
+G = 6f35554915a9ba88fa7156eb83de3ab207616972 as is; V2b = G with only the 'cabin.h' GEN_FIELDS row back to df5e50ba9's text. Each tree: fresh detached worktree, HEAD checked, built (uncommitted). Untracked _dump3.js run from flyDiy/ (deleted after): const SH = require('./tools/_scene_headless.js'); const S = SH.sceneBuild(null, {});
+THREE: SH.context().THREE (present).
+Found under S.scene: edFit_liftstrut, edLegR, edLegL, edLegT, all four of them Groups, not Meshes. The 4-lowest-vertex ask covers a Mesh, so for each Group I took its descendant meshes' world vertices (positions through each mesh's matrixWorld), all of them and split by the sign of x.
+Sides: edLegL's bbox reaches +0.874 in x, so L = +x and R = -x. Note edLegR's bbox spans x -0.874..+0.570 (and edLegL's -0.570..+0.874): each leg group holds parts that cross the centre line.
+
+=== MOVEMENTS, G minus V2b ===
+STRUT FOOT (lowest world vertex of edFit_liftstrut's meshes, per side of x), G - V2b:
+  x>0 (L side)   G (0.4572, -0.9374, 1.9197)  V2b (0.5587, -0.6451, 1.8108)  ->  dx -0.1015  dy -0.2922  dz 0.1089
+  x<0 (R side)   G (-0.4572, -0.9374, 1.9197)  V2b (-0.5588, -0.6451, 1.8733)  ->  dx 0.1016  dy -0.2922  dz 0.0464
+  strut bbox min y: G -0.9374, V2b -0.6451 (dy -0.2922); bbox max identical within 1e-6
+LEG TOP (edLeg bbox: max y, x/z centre), G - V2b:
+  edLegR  G maxY -0.7673 cx -0.1519 cz 2.0398  V2b maxY -0.7673 cx -0.1519 cz 2.0398  ->  dmaxY 0.0000 dcx 0.0000 dcz 0.0000
+  edLegL  G maxY -0.7673 cx 0.1519 cz 2.0398  V2b maxY -0.7673 cx 0.1519 cz 2.0398  ->  dmaxY 0.0000 dcx 0.0000 dcz 0.0000
+  edLegT  G maxY -0.0573 cx 0.0000 cz -4.2611  V2b maxY -0.0573 cx 0.0000 cz -4.2611  ->  dmaxY 0.0000 dcx 0.0000 dcz 0.0000
+Reading: the legs do not move at all. The strut foot sits 0.292 m LOWER at G (y -0.937 against -0.645) and 0.10 m further inboard; dz is +0.109 on the L side and +0.046 on the R side. G's taller cabin (h 1.916 against 1.45) drops the strut's pin down onto the gear legs.
+The same in window.CAGE_WING.struts (the drawn strut pins, {pin, tip} in cage metres): G pin[0] (0.4539, -0.9217, 1.9357) against V2b pin[0] (0.6096, -0.5606, 1.9326); the tips are unchanged (3.5162, 1.0624, 2.5875).
+
+=== spec (window.CAGE_WING.def.spec) ===
+  G   {"cabin":{"halfW":0.5426861697297498,"h":1.916017764334947},"wings[0]":{"yRoot":null,"xLE":0.38}}
+  V2b {"cabin":{"halfW":0.5426861697297498,"h":1.45},"wings[0]":{"yRoot":null,"xLE":0.38}}
+  (wings[0].yRoot is null on both sides, i.e. not set in the resolved spec.)
+  def.strut, def.struts, def.spec.strut and def.spec.struts are ABSENT on both. Given instead: window.CAGE_WING.struts (cut to 1500 chars):
+  G: [{"pin":[0.453907373038321,-0.9216804144731288,1.935665269875459],"tip":[3.5162111055373315,1.0624248155986384,2.587522961716387]},{"pin":[0.45358088404071495,-0.9213803930322684,1.8184339982891753],"tip":[3.5163866339705465,1.0813637349154708,1.7837457838000028]},{"pin":[-0.4539073730383214,-0.9216804144731285,1.935665269875459],"tip":[-3.5162111055373315,1.0624248155986387,2.587522961716387]},{"pin":[-0.4535808840407156,-0.921380393032268,1.8184339982891753],"tip":[-3.5163866339705465,1.0813637349154708,1.7837457838000028]}]
+  V2b: [{"pin":[0.6095715605577805,-0.560620714499411,1.9326038910284526],"tip":[3.516211105666775,1.0624248507334317,2.5875228971650337]},{"pin":[0.6091040000000001,-0.5597774807995967,1.8152239999999995],"tip":[3.516386612937159,1.0813637110355716,1.7837456426353404]},{"pin":[-0.6095715605577804,-0.5606207144994112,1.9326038910284526],"tip":[-3.516211105666775,1.0624248507334317,2.5875228971650337]},{"pin":[-0.6091040000000001,-0.5597774807995967,1.8152239999999995],"tip":[-3.516386612937159,1.0813637110355716,1.7837456426353404]}]
+
+=== DUMP G / V2b (per object: bbox; lowest 4 descendant vertices, x>0 and x<0) ===
+--- G (errors: [])
+  edFit_liftstrut [Group, 3 meshes, 3840 verts] bbox min [-3.5535,-0.9374,1.7208] max [3.5535,1.1242,2.6508]
+     lowest4 all  [[0.4572,-0.9374,1.9197],[-0.4572,-0.9374,1.9197],[0.4572,-0.9373,1.9287],[-0.4572,-0.9373,1.9287]]
+     lowest4 x>0  [[0.4572,-0.9374,1.9197],[0.4572,-0.9373,1.9287],[0.4572,-0.9373,1.9427],[0.4572,-0.9373,1.9517]]
+     lowest4 x<0  [[-0.4572,-0.9374,1.9197],[-0.4572,-0.9373,1.9287],[-0.4572,-0.9373,1.9427],[-0.4572,-0.9373,1.9517]]
+  edLegR [Group, 5 meshes, 4208 verts] bbox min [-0.874,-1.2982,1.7296] max [0.5701,-0.7673,2.3501]
+     lowest4 all  [[-0.7052,-1.2982,2.1554],[-0.701,-1.2982,2.1554],[-0.7052,-1.2966,2.143],[-0.7052,-1.2966,2.1678]]
+     lowest4 x>0  [[0.0029,-1.0333,2.1716],[0.0044,-1.0329,2.1801],[0.0059,-1.0325,2.1886],[0.0073,-1.0321,2.1971]]
+     lowest4 x<0  [[-0.7052,-1.2982,2.1554],[-0.701,-1.2982,2.1554],[-0.7052,-1.2966,2.143],[-0.7052,-1.2966,2.1678]]
+  edLegL [Group, 5 meshes, 4208 verts] bbox min [-0.5701,-1.2982,1.7296] max [0.874,-0.7673,2.3501]
+     lowest4 all  [[0.7052,-1.2982,2.1554],[0.701,-1.2982,2.1554],[0.7052,-1.2966,2.1678],[0.7052,-1.2966,2.143]]
+     lowest4 x>0  [[0.7052,-1.2982,2.1554],[0.701,-1.2982,2.1554],[0.7052,-1.2966,2.1678],[0.7052,-1.2966,2.143]]
+     lowest4 x<0  [[-0.0019,-1.0333,2.2329],[-0.0037,-1.0329,2.2244],[-0.0054,-1.0325,2.2159],[-0.0072,-1.0321,2.2075]]
+  edLegT [Group, 3 meshes, 1440 verts] bbox min [-0.0529,-0.3675,-4.4991] max [0.0529,-0.0573,-4.023]
+     lowest4 all  [[-0.0178,-0.3675,-4.4702],[-0.0202,-0.3675,-4.4702],[0.018,-0.367,-4.4702],[0.02,-0.367,-4.4702]]
+     lowest4 x>0  [[0.018,-0.367,-4.4702],[0.02,-0.367,-4.4702],[0.019,-0.3656,-4.4702],[0.022,-0.3656,-4.4702]]
+     lowest4 x<0  [[-0.0178,-0.3675,-4.4702],[-0.0202,-0.3675,-4.4702],[-0.019,-0.3659,-4.4702],[-0.023,-0.3659,-4.4702]]
+--- V2b (errors: [])
+  edFit_liftstrut [Group, 3 meshes, 3840 verts] bbox min [-3.5535,-0.6451,1.7208] max [3.5535,1.1242,2.6508]
+     lowest4 all  [[0.5587,-0.6451,1.8108],[0.5588,-0.6451,1.8733],[-0.5588,-0.6451,1.8733],[0.555,-0.6448,1.8108]]
+     lowest4 x>0  [[0.5587,-0.6451,1.8108],[0.5588,-0.6451,1.8733],[0.555,-0.6448,1.8108],[0.5551,-0.6448,1.8732]]
+     lowest4 x<0  [[-0.5588,-0.6451,1.8733],[-0.5551,-0.6448,1.8732],[-0.5587,-0.6448,1.9357],[-0.555,-0.6445,1.9357]]
+  edLegR [Group, 5 meshes, 4208 verts] bbox min [-0.874,-1.2982,1.7296] max [0.5701,-0.7673,2.3501]
+     lowest4 all  [[-0.7052,-1.2982,2.1554],[-0.701,-1.2982,2.1554],[-0.7052,-1.2966,2.143],[-0.7052,-1.2966,2.1678]]
+     lowest4 x>0  [[0.0029,-1.0333,2.1716],[0.0044,-1.0329,2.1801],[0.0059,-1.0325,2.1886],[0.0073,-1.0321,2.1971]]
+     lowest4 x<0  [[-0.7052,-1.2982,2.1554],[-0.701,-1.2982,2.1554],[-0.7052,-1.2966,2.143],[-0.7052,-1.2966,2.1678]]
+  edLegL [Group, 5 meshes, 4208 verts] bbox min [-0.5701,-1.2982,1.7296] max [0.874,-0.7673,2.3501]
+     lowest4 all  [[0.7052,-1.2982,2.1554],[0.701,-1.2982,2.1554],[0.7052,-1.2966,2.1678],[0.7052,-1.2966,2.143]]
+     lowest4 x>0  [[0.7052,-1.2982,2.1554],[0.701,-1.2982,2.1554],[0.7052,-1.2966,2.1678],[0.7052,-1.2966,2.143]]
+     lowest4 x<0  [[-0.0019,-1.0333,2.2329],[-0.0037,-1.0329,2.2244],[-0.0054,-1.0325,2.2159],[-0.0072,-1.0321,2.2075]]
+  edLegT [Group, 3 meshes, 1440 verts] bbox min [-0.0529,-0.3675,-4.4991] max [0.0529,-0.0573,-4.023]
+     lowest4 all  [[-0.0178,-0.3675,-4.4702],[-0.0202,-0.3675,-4.4702],[0.018,-0.367,-4.4702],[0.02,-0.367,-4.4702]]
+     lowest4 x>0  [[0.018,-0.367,-4.4702],[0.02,-0.367,-4.4702],[0.019,-0.3656,-4.4702],[0.022,-0.3656,-4.4702]]
+     lowest4 x<0  [[-0.0178,-0.3675,-4.4702],[-0.0202,-0.3675,-4.4702],[-0.019,-0.3659,-4.4702],[-0.023,-0.3659,-4.4702]]
+
+Files: dump_G.json, dump_V2b.json (whole), G.mk / V2b.mk (HEAD check, build, dump exit), V2b_diff.txt / V2b_diffstat.txt (the one-row edit, never committed).
