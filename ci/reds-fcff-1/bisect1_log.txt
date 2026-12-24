@@ -1,0 +1,7 @@
+# bad: [7da4f58361d2d56ef89652f01003b087883bf652] hotfix 92: merge claude/ready/editor-wins-29
+# good: [58785f0537d8fe886d4c30d72bf21ae9a1afa2cc] hotfix 86-91 (built)
+git bisect start '--first-parent' '7da4f58361d2d56ef89652f01003b087883bf652' '58785f0537d8fe886d4c30d72bf21ae9a1afa2cc'
+# first bad commit: [7da4f58361d2d56ef89652f01003b087883bf652] hotfix 92: merge claude/ready/editor-wins-29
+# good: [58785f0537d8fe886d4c30d72bf21ae9a1afa2cc] hotfix 86-91 (built)
+git bisect good 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc
+# first bad commit: [7da4f58361d2d56ef89652f01003b087883bf652] hotfix 92: merge claude/ready/editor-wins-29

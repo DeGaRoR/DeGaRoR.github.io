@@ -28,3 +28,7 @@ Date:   Tue Dec 8 10:47:02 2026 +0100
  flyDiy/tools/_cage_stab.js     |  5 ++++-
  flyDiy/tools/_instant_check.js | 13 ++++++++++++-
  7 files changed, 91 insertions(+), 9 deletions(-)
+stage 1 first bad: 7da4f58361d2d56ef89652f01003b087883bf652 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
+== stage 2: inside the merge, 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc..7da4f58361d2d56ef89652f01003b087883bf652
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[48f99e90d77d253995faa2358aab6f203904d7ce] EDITOR-WINS -29 WIP (built): index.html, dev.html, sw.js, version.json

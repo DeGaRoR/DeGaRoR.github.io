@@ -1,1 +1,27 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+7da4f58361d2d56ef89652f01003b087883bf652 is the first bad commit
+commit 7da4f58361d2d56ef89652f01003b087883bf652
+Merge: 58785f053 211592aef
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Tue Dec 8 10:47:02 2026 +0100
+
+    hotfix 92: merge claude/ready/editor-wins-29
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    # Conflicts:
+    #       flyDiy/HANDOVER.md
+    #       flyDiy/dev.html
+    #       flyDiy/index.html
+    #       flyDiy/sw.js
+    #       flyDiy/version.json
+
+ flyDiy/HANDOVER.md             | 29 +++++++++++++++++++++++++++++
+ flyDiy/src/viewer/app.js       | 29 ++++++++++++++++++++++++++---
+ flyDiy/tools/_cage_energy.js   | 12 ++++++++++--
+ flyDiy/tools/_cage_fin.js      |  5 ++++-
+ flyDiy/tools/_cage_join.js     |  7 ++++++-
+ flyDiy/tools/_cage_stab.js     |  5 ++++-
+ flyDiy/tools/_instant_check.js | 13 ++++++++++++-
+ 7 files changed, 91 insertions(+), 9 deletions(-)
+bisect found first bad commit
