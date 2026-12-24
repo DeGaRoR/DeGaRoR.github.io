@@ -17,3 +17,8 @@ A end 2026-12-24T04:15:51Z
 PART B p ref 0bc4cab21618fc95ef844a273d9b22a3cbf42ec8; worktree rev-parse 0bc4cab21618fc95ef844a273d9b22a3cbf42ec8; start 2026-12-24T04:16:08Z
 p build exit 0
 p gates exit 1 end 2026-12-24T05:59:56Z
+p APSMOOTH via untracked tools/run_gates_long.js (every 1800_000 -> 10800_000; 5 places), deleted after
+p APSMOOTH exit 1 end 2026-12-24T06:19:24Z
+[54726.218115] Memory cgroup out of memory: Killed process 20320 (node) total-vm:47004524kB, anon-rss:4160420kB, file-rss:33816kB, shmem-rss:0kB, UID:0 pgtables:36220kB oom_score_adj:0
+[54983.570520] Memory cgroup out of memory: Killed process 20887 (node) total-vm:71609052kB, anon-rss:6929228kB, file-rss:36456kB, shmem-rss:0kB, UID:0 pgtables:40712kB oom_score_adj:0
+[55239.417153] Memory cgroup out of memory: Killed process 21403 (node) total-vm:71642332kB, anon-rss:6945736kB, file-rss:36464kB, shmem-rss:0kB, UID:0 pgtables:40896kB oom_score_adj:0
