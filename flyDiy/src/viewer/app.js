@@ -224,6 +224,15 @@
       (typeof location !== 'undefined' && /[?&]keepframe=1(&|$)/.test(location.search || '')) ? { preserveDrawingBuffer: true } : {},
       RZ ? { reversedDepthBuffer: true } : { logarithmicDepthBuffer: true }));
   const TSL_ON = !!renderer.isWebGPURenderer;
+  // WELD (?weld=1, OFF by default; 24 Dec 2026, * WELD lane - weld_draw.js): THE FLOWN AEROPLANE DRAWN WELDED, BIT FOR BIT. Each drawn
+  // aircraft geometry gets a welded twin (its vertices identical in every attribute taken once) that three draws inside renderer.render
+  // only; every line of the game outside a render sees today's geometry. window.FLYDIY_WELD = true / false at any time (the A/B);
+  // ?weldverify=1 checks every copied vertex every frame (the proof). Wrapped here, before any other wrapper captures render.
+  if (typeof window !== 'undefined' && typeof location !== 'undefined') {
+    if (/[?&]weld=1(&|$)/.test(location.search || '')) window.FLYDIY_WELD = true;
+    if (/[?&]weldverify=1(&|$)/.test(location.search || '')) window.FLYDIY_WELD_VERIFY = true;
+  }
+  if (typeof window !== 'undefined' && window.WELD_DRAW && !TSL_ON) window.WELD_DRAW.install(THREE, renderer);
   // SOLID-FIRST (A0, 20 Dec 2026; the user: '30 FPS comfortable at home'): ORDER_NOTE's rule (render_world.js) for everything nobody gave an
   // order. The trees, the cover and the aeroplane say renderOrder -1 (occluders before the ground); the houses, the hangars, the props, the
   // stones and the runway's fixtures stood at the default 0, after it: every ground pixel behind them was shaded first (HOME looking north,
@@ -3500,7 +3509,7 @@
           const s = inGrp(o);
           if (s < 0 && !M.gone && o.parent) { M.gone = true; o.castShadow = true; o.userData.foldCast = false; }   // it left the aeroplane: its own shadow back
           else if (s >= 0 && M.gone) { M.gone = false; o.castShadow = false; o.userData.foldCast = true; }         // back on it (a heal)
-          if (o.geometry !== M.g || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; bm.fill(0, i * 16, i * 16 + 16); continue; }   // its geometry changed: out of the fold for good
+          if ((window.WELD_DRAW ? WELD_DRAW.geoOf(o) : o.geometry) !== M.g || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; bm.fill(0, i * 16, i * 16 + 16); continue; }   // its geometry changed: out of the fold for good
           if (s === 1 && !M.gone) {
             bm4.multiplyMatrices(inv, o.matrixWorld); bm4.toArray(bm, i * 16);
             if (M.pa.version !== M.ver) { M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); posA.addUpdateRange(M.vo * 3, M.n * 3); posA.needsUpdate = true; }
@@ -4316,6 +4325,7 @@
               const rig = { posAttr: pa, lam, idxs, R4, rest0 };
               if (pt.rud) {
                 rig.rud = pt.rud; rig.base = pa.array.slice(); rig.bary = bary; rig.geo = o.geometry;
+                if (window.WELD_DRAW) WELD_DRAW.noWeld(o.geometry);   // (its normals recomputed a frame: never welded)
                 rig.fx = FR.indexOf(rec); rig.ret = 0;
                 // THE SENSES, PROBED (the two floats are mirror builds, so
                 // their hinges point opposite ways): retracting must LIFT the
@@ -9047,7 +9057,7 @@
       const m = new THREE.Mesh(g, (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'std', { color: 0xd8d2c2, roughness: 0.55, metalness: 0.05, flatShading: true, side: THREE.DoubleSide }, 'aircraft / floats / hull panels'));
       m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true;
       m.userData.fx = fx;
-      craft.add(m); floatMeshes.push(m);
+      craft.add(m); floatMeshes.push(m); if (window.WELD_DRAW) WELD_DRAW.noWeld(m.geometry);
     }
   }
   // WATER CONTACT, SEEN (H2, G389; WATER-2026-09-13.md §3.4: "driven by the
@@ -10001,6 +10011,7 @@
       }
     }
     model = buildModel(key, def);
+    if (window.WELD_DRAW) WELD_DRAW.attach(model ? model.grp : null, { damaged: () => { const D = dmgNow(); return !!(D && (D.vB !== 0 || D.vF !== 0 || D.br.length)); } });
     buildFloatMeshes();          // H2: after the model, which says whether the floats are drawn parts
     buildWaterFx();              // H2: the spray and the wakes, per float
     // H2 (G389): THE AEROPLANE'S OWN CG, model frame, design pose — the float
@@ -24928,6 +24939,7 @@
     }
     const sceneSample = FR && FR.sceneDetail && FR.sceneDetail.begin();
     poseModel();
+    if (window.WELD_DRAW) WELD_DRAW.frame();   // (the weld's damage read and cost ring, once a frame)
     if (sceneSample) FR.sceneDetail.lap(0);
     // G1002 (A6-GROUND): the tyres' contact shadows, on this frame's pose (contact_shadow.js)
     if (typeof CONTACT_SHADOW !== 'undefined') contactShadows();
