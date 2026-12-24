@@ -66,8 +66,11 @@ DMGDAMP FAIL  | GATE DMGDAMP: FAIL (4)
     FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
 PREMRASTER PASS  | GATE PREMRASTER: PASS
 ROLLSND PASS  | GATE ROLLSND: PASS
-DESIGNCHECK pending (line 06)
-TANKMOUNT pending (line 06)
+DESIGNCHECK FAIL  | GATE DESIGNCHECK: FAIL
+    VALIDATED - no FAIL row
+    FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    DESIGNCHECK: 31/32 ok, 1 FAIL
+TANKMOUNT PASS  | GATE TANKMOUNT: PASS
 NIGHTEXPOSURE pending (line 07)
 FMIST pending (line 07)
 LIGHT pending (line 07)
@@ -103,4 +106,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   TUTORFLY SKIPPED-BROWSER
   PILOTPAGE SKIPPED-BROWSER
 
-counts so far: PASS 51 / FAIL 3 / NO VERDICT 0 / SKIPPED 7
+counts so far: PASS 52 / FAIL 4 / NO VERDICT 0 / SKIPPED 7
