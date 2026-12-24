@@ -1,1 +1,40 @@
-RUNNING planes-brutusreds-2 (helper 6)
+DONE planes-brutusreds-2 (helper 6)
+Each tree: fresh detached worktree, HEAD checked, node tools/build.js run from flyDiy/ (not committed); all three were kept until step 1 was done. Gate files run directly with node from flyDiy/ (as "node tools/<file>"), one at a time. Verdicts only from GATE lines. No kills, so no re-runs.
+P = a0e0417b532c31bc3e3cf7abff8563da0c03606b, B = c361a101f40f192c15f08f699682815e434c046b, M = master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44.
+
+=== 1. NEW PINS (P's tools/_angledleg_check.js --pins, run from P's flyDiy/) ===
+M (--pins <M's flyDiy>):
+  ['cub', 'ce63164cd629', '83930e1c2fc0'],
+  ['c172r', 'b8d1931e43b6', '2f48ef863f1c'],
+  ['c172r-retract', '1298a6a49630', '6c9ace20333a'],
+B (--pins <B's flyDiy>):
+  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+P (--pins .):
+  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+(B and P give identical pins. M differs in the spec hash only; the gear hashes are the same on all three.)
+
+=== 2. gate | P | B  (verdict, wall time) ===
+COWL        | PASS (59.7 s)    | PASS (1.2 s)
+ANGLEDLEG   | FAIL (27.0 s)    | FAIL (31.9 s)
+JOINPARITY  | PASS (176.2 s)   | 1 FAIL (180.2 s)
+
+ANGLEDLEG on P - the pin rows, got vs pin (expected to fail until step 1's pins are written in):
+  FAIL the cub joins and draws its gear as on master  (spec 9e384aa7b439 (pin d92d1422205a), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  FAIL the c172r joins and draws its gear as on master  (spec 61fae3ee70d3 (pin c2871a28a89f), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  FAIL the c172r-retract joins and draws its gear as on master  (spec 9769a935e5cb (pin 4243cc8915e8), gear 6c9ace20333a (pin 6c9ace20333a))
+  (P's got values match step 1's P pins exactly.)
+ANGLEDLEG on B:
+  FAIL the cub joins and draws its gear as on master  (spec d0649d7756ed (pin d92d1422205a), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  FAIL the c172r joins and draws its gear as on master  (spec 8e47fb840772 (pin c2871a28a89f), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  FAIL the c172r-retract joins and draws its gear as on master  (spec ab9c567c41a5 (pin 4243cc8915e8), gear 6c9ace20333a (pin 6c9ace20333a))
+  (B's own gate reports different spec hashes than P's --pins does against B's tree: d0649d7756ed / 8e47fb840772 / ab9c567c41a5 against 9e384aa7b439 / 61fae3ee70d3 / 9769a935e5cb. B's script reads the cards raw; P's reads them through _load_build.js.)
+JOINPARITY on B:
+  FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+JOINPARITY on P: no FAIL line (GATE JOINPARITY: PASS).
+COWL: no FAIL lines on either side.
+
+Raw logs beside this file: pins_<M|B|P>.log, <P|B>_<GATE>.log (each ends with its exit code and wall time).
