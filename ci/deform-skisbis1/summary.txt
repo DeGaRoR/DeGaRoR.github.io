@@ -84,7 +84,8 @@ e3848d64a | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 
 e3848d64a FUEL_L=144 | mass 1472 kg | fuel 144 L | phase TAXI t 150 | not off | breaks 0 yields 62 | first yield t 54.15 TAXI V 1.18 tail clr 0.02 m, reason None | brutus-1: merge planes-clipcab-1 (3a665cf71, Planes: CLIP - the stock sheet's lift strut f => SKIP
     first break: none
 
-VERDICT: A MERGE'S CHANGE: at the same fuel the result differs across genfuel-4
+VERDICT: FUEL ALONE at genfuel-4: b184d86b2 breaks at the card's 492 L (1838 kg) and is GOOD forced to 144 L (1460 kg, off in 77 m, 0 breaks, 0 yields) - the same tree, only the fuel moved. The parent 982eae392 could NOT be loaded to 492 L: with its card forced to 492 it still flies 144 L / 1460 kg (its sim does not take the card's fuel - the merge brings that), so control (c) says nothing. At the brutus-1 tip e3848d64a, 144 L removes the breaks (0 breaks, 62 yields from t 54 s) but it never leaves TAXI in the 150 s leg (1472 kg): a later change slows or stops the taxi - a separate question.
+THE FIRST BROKEN MEMBER (both BAD points): member 424, class tail, seam fitting, group 6, how tension; brittle (PHY yield = break): FY 15715 N at b184d86b2 / 15827 N at e3848d64a, FC 10035 / 10107 N. The force at the break is not read out by the sim, but for a brittle member the yield IS the break, so it crossed FY = ~15.7-15.8 kN in that substep.
 
 === run.log ===
 start 2026-12-24T08:01:22Z: GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 BAD e3848d64a1cbc54881415a11b3e9864f6bde1763, first-parent, 73 merges
