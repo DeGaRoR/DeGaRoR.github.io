@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T08:09:46Z
-RUNNING: planes-camelthr-1 since 08:05Z (Planes: P 1677ca830 vs B e3848d64a, 6 gates + fleet fuel)
+2026-12-24T08:15:04Z
+RUNNING: planes-camelthr-2 since 08:15Z (Planes: P 968c4dca9 vs B 9516e068a, 7 gates + fleet fuel + pins)
 QUEUE PLACES: 1 WORKER-4: planes-camelthr-1 (Planes: P 1677ca830 vs B e3848d64a, 6 gate files + fleet fuel) since 08:05Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
