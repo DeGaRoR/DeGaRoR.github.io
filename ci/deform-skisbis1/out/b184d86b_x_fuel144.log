@@ -1,0 +1,6 @@
+ARDENT {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":75.9,"maxSkiSinkCm":19.7,"maxSoftZcm":19.7,"skiPos":[1],"roll":77,"vLiftoff":23.9,"tRoll":41.2,"holdSlide":1.8,"to15m":277,"stripLeftAtLiftoff":108,"says":["1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot","62.5 committed-takeoff: past the point of stopping at V=10.6 with 153 m left — Vr in 97 m, continuing"],"wallS":173}
+
+mt_strip: 210 x undefined m, ends 1020.0 / 1038.9 m; persona expert
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_powder | powder | 1460 | take-off | off | 77 | 46 | 277 | 108 | 19.7 / 19.7 | 1 | 0 y / 0 b |

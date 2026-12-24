@@ -4,3 +4,5 @@
     first break: none
 b184d86b2 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 yields 230 OVER a tail member broke | first yield t 17.38 TAXI V 0.24 tail clr 0 m, reason None | brutus-1: merge planes-genfuel-4 (d2924de53) => BAD
     first break: member 424, class tail, how tension, t 17.4 (TAXI, V 0.26 m/s), grp 6 seam fitting; caps at the break: FY (tension) 15715.087568235105 N, FC (compression) 10035.449941671874 N; PHY [yield, break, crush, sigY A] [15715, 15715, 10035, 10035]
+b184d86b2 FUEL_L=144 | mass 1460 kg | fuel 144 L | phase CLIMB t 75.9 | off (roll 77 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-genfuel-4 (d2924de53) => GOOD
+    first break: none
