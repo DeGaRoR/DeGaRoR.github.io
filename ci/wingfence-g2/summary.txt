@@ -1,0 +1,70 @@
+wingfence-g2: Twin Otter def br1 vs br2: identical (byte for byte); ba1 vs ba2: identical (byte for byte); br1 vs ba1: .beams[0].A: 0.0007778922758869888 | 0.0007778939697399239
+
+HEAD d5879b096e0a273eef8876db88201afa45d8d002 checked (git rev-parse HEAD in /workspace/wta17)
+BRANCH build exit 0
+br1 exit 0
+br2 exit 0 (a new process, the Twin Otter alone)
+BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over; git diff --stat:  9 files changed, 17972 insertions(+), 12645 deletions(-)
+BASE build exit 0
+ba1 exit 0
+ba2 exit 0 (a new process, the Twin Otter alone)
+
+-- the probe's output, br1, word for word
+{"card":"Twin_Otter_v2.json","label":"br1","def":"8ca477fc1db7","sh":"7715e5f7d217","mass":3801.1467302384654,"cgX":3.2734205205986684,"Vs":28.82959546608213,"skin":[3034,5712],"stolV":[],"nf":1,"fences":[]}
+{"card":"cessna_stol_2026-12-07.json","label":"br1","def":"4a5fc30278c7","sh":"c472d9fb44eb","mass":1124.4223172162567,"cgX":1.0564166914178739,"Vs":21.273464873396975,"skin":[6004,10520],"stolV":[],"nf":2,"fences":[]}
+{"card":"the_bee_2026-12-21.json","label":"br1","def":"21d6eece45a4","sh":"80cca3628a5a","mass":414.35634464032256,"cgX":0.518902115541492,"Vs":20.90826005293167,"skin":[2022,3642],"stolV":[],"nf":1,"fences":[]}
+
+-- the probe's output, br2, word for word
+{"card":"Twin_Otter_v2.json","label":"br2","def":"8ca477fc1db7","sh":"7715e5f7d217","mass":3801.1467302384654,"cgX":3.2734205205986684,"Vs":28.82959546608213,"skin":[3034,5712],"stolV":[],"nf":1,"fences":[]}
+
+-- the probe's output, ba1, word for word
+{"card":"Twin_Otter_v2.json","label":"ba1","def":"3eb51bab4e94","sh":"818b38938a6e","mass":3801.156514199649,"cgX":3.273245805383704,"Vs":28.829632568611924,"skin":[2914,5652],"stolV":[],"nf":1,"fences":[]}
+{"card":"cessna_stol_2026-12-07.json","label":"ba1","def":"4a5fc30278c7","sh":"c472d9fb44eb","mass":1124.4223172162567,"cgX":1.0564166914178739,"Vs":21.273464873396975,"skin":[5764,10400],"stolV":[],"nf":2,"fences":[]}
+{"card":"the_bee_2026-12-21.json","label":"ba1","def":"21d6eece45a4","sh":"80cca3628a5a","mass":414.35634464032256,"cgX":0.518902115541492,"Vs":20.90826005293167,"skin":[1902,3582],"stolV":[],"nf":1,"fences":[]}
+
+-- the probe's output, ba2, word for word
+{"card":"Twin_Otter_v2.json","label":"ba2","def":"3eb51bab4e94","sh":"818b38938a6e","mass":3801.156514199649,"cgX":3.273245805383704,"Vs":28.829632568611924,"skin":[2914,5652],"stolV":[],"nf":1,"fences":[]}
+
+-- diff br1 vs br2 (Twin Otter; first 30 differing paths: path: br1 | br2)
+identical (byte for byte)
+
+-- diff ba1 vs ba2 (Twin Otter; path: ba1 | ba2)
+identical (byte for byte)
+
+-- diff br1 vs ba1 (Twin Otter; path: br1 | ba1)
+.beams[0].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[0].c: 1823.1497624997212 | 1823.1537512906532
+.beams[0].k: 2917039.619999554 | 2917046.002065045
+.beams[1].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[1].c: 1823.1497624997212 | 1823.1537512906532
+.beams[1].k: 2917039.619999554 | 2917046.002065045
+.beams[2].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[2].c: 1823.1497624997212 | 1823.1537512906532
+.beams[2].k: 2917039.619999554 | 2917046.002065045
+.beams[3].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[3].c: 1823.1497624997212 | 1823.1537512906532
+.beams[3].k: 2917039.619999554 | 2917046.002065045
+.beams[4].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[4].c: 1823.1497624997212 | 1823.1537512906532
+.beams[4].k: 2917039.619999554 | 2917046.002065045
+.beams[5].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[5].c: 1823.1497624997212 | 1823.1537512906532
+.beams[5].k: 2917039.619999554 | 2917046.002065045
+.beams[6].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[6].c: 1823.1497624997212 | 1823.1537512906532
+.beams[6].k: 2917039.619999554 | 2917046.002065045
+.beams[7].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[7].c: 1823.1497624997212 | 1823.1537512906532
+.beams[7].k: 2917039.619999554 | 2917046.002065045
+.beams[8].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[8].c: 1823.1497624997212 | 1823.1537512906532
+.beams[8].k: 2917039.619999554 | 2917046.002065045
+.beams[9].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[9].c: 1823.1497624997212 | 1823.1537512906532
+.beams[9].k: 2917039.619999554 | 2917046.002065045
+
+-- the other cards, br1 vs ba1
+cessna_stol_2026-12-07.json: identical (byte for byte)
+the_bee_2026-12-21.json: identical (byte for byte)
+
+DONE wingfence-g2

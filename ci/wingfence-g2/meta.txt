@@ -1,0 +1,8 @@
+HEAD d5879b096e0a273eef8876db88201afa45d8d002 checked (git rev-parse HEAD in /workspace/wta17)
+BRANCH build exit 0
+br1 exit 0
+br2 exit 0 (a new process, the Twin Otter alone)
+BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over; git diff --stat:  9 files changed, 17972 insertions(+), 12645 deletions(-)
+BASE build exit 0
+ba1 exit 0
+ba2 exit 0 (a new process, the Twin Otter alone)
