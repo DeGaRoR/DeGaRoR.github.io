@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T01:58:40Z (UTC)
+- updated: 2026-12-24T02:07:47Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-ws582-4 (from * A0 REDS; 4262ee989 run6.sh, 28 _arch_check runs)
-- last progress: 01:58Z 12/28 done; last: skymaster eng:  ok Skymaster-alike: the circuit completes |  ok Skymaster-alike:
+- last progress: 02:07Z 18/28 done; last: mw5 all:  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok
 - queue: empty
 
 ## Finished jobs
