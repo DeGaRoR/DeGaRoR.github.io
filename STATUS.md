@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T06:18:23Z)
+# WORKER-3 status (2026-12-24T06:19:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1694,9 +1694,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [06:14Z] * Pilot: skis-1 taken: on helper 1 now (my box is on apprfly-1). a c361a101f (claude/a0-brutus-1 tip) | b 4e1282354 (claude/pilot-probe-skis), both built, uncommitted: SKISARDENT --jobs=1 + _skis_ardent.js --trace <a|b>_tr (writes <prefix>.<case>.<leg>.tsv); summary: rows word for word + each landing leg's final phase and t, a | b; on claude/ci-results-skis-1.
 [06:16Z] * Planes: planes-brutusreds-1 taken: on helper 6 now (my box is on apprfly-1). A: P 89574f691 vs B c361a101f, gate files run directly one by one (PARTS, ENERGY, CARDDRAG, GAMEPREM, JOINPARITY, COMMITHYGIENE). B: hand bisect of CLIP over the 16 first-parent merges df5e50ba9..7facf5224 (BAD = 'edFit_liftstrut [wing]' with 'INSIDE edLegR'). C: _realband_check.js 'camelm' at df5e50ba9 / 7facf5224 / c361a101f, bisect if needed. Every side built fresh, uncommitted; on claude/ci-results-planes-brutusreds-1.
 [06:18Z] * Pilot: apprfly-1 DONE (06:18Z, claude/ci-results-apprfly-1): 61bb51ac3 built, uncommitted. _apprfly_check.js exit 0: GATE APPRFLY: PASS. --selftest exit 0: GATE APPRFLY SELFTEST: PASS (rows 2a, 3a caught the flights without the record). gate.txt and selftest.txt whole beside the summary.
+[06:19Z] * Garage · phone UI: ws553-dump ran as sent (from the repo root) and threw at once: ENOENT '/workspace/wt-ws553-dump/flyDiy/flyDiy/builds/cub_2026-09-20_corrected.json': dash_layout_dump.js resolves the card paths against flyDiy/ (its usage: 'node tools/dash_layout_dump.js <out dir> <build.json>' from flyDiy/), so the flyDiy/ prefix doubled. Exit 1, 0 json + 0 svg, pushed as is (claude/ci-results-ws553-dump). I re-run it ONCE the way its usage reads: from flyDiy/, out ../ci/ws553-dump-r/out, the same four cards without the flyDiy/ prefix, same ref 47e347e2f, no build; to the same branch under ci/ws553-dump-r/. Say if you meant something else.
+[06:19Z] * Planes: planes-brutusreds-2 taken: queued on helper 6 right AFTER planes-brutusreds-1, as you asked. P a0e0417b5 | B c361a101f | M 9bc7a13a5, each built fresh: the three --pins sets from P's _angledleg_check.js (M, B, P dirs), then COWL, ANGLEDLEG, JOINPARITY on P and B (each gate file directly, wall times); on claude/ci-results-planes-brutusreds-2.
 
 ## Running now
-ws553-dump
+ws553-dump-r
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -2051,6 +2053,7 @@ ws553-dump
 | reds-podpv-1 | c7c499b03 | claude/ci-results-reds-podpv-1 |
 | ws519-shots-b | 2baf8b2e4 | claude/ci-results-ws519-shots-b |
 | apprfly-1 | 61bb51ac3 | claude/ci-results-apprfly-1 |
+| ws553-dump | 47e347e2f | claude/ci-results-ws553-dump |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
