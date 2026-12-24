@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 1 of 10 in; card 6/3/0 so far; card reds on master: 0 of 3; NEW rows so far 0 (none)
+RUNNING brutus1-g1: card lines 2 of 10 in; card 14/4/0 so far; card reds on master: 0 of 4; NEW rows so far 0 (none)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -11,15 +11,15 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   MONOWHEEL            card: GATE MONOWHEEL: PASS [card_L01.log]  ||  master: -
   BATTPLACE            card: GATE BATTPLACE: PASS [card_L01.log]  ||  master: -
   BETA                 card: GATE BETA: FAIL [card_L01.log]  ||  master: not run yet
-  SIMWORKER-PLACE      card: not run yet  ||  master: -
-  FLIGHTSCRIPT         card: not run yet  ||  master: -
-  GARAGEBUGS-PAGE      card: not run yet  ||  master: -
-  DMGFABRIC            card: not run yet  ||  master: -
-  COCKPITCTL           card: not run yet  ||  master: -
-  PARKED               card: not run yet  ||  master: -
-  STOL                 card: not run yet  ||  master: -
-  SEAPLANE             card: not run yet  ||  master: -
-  DMGFPS               card: not run yet  ||  master: -
+  SIMWORKER-PLACE      card: GATE SIMWORKER-PLACE: PASS [card_L02.log]  ||  master: -
+  FLIGHTSCRIPT         card: GATE FLIGHTSCRIPT: PASS [card_L02.log]  ||  master: -
+  GARAGEBUGS-PAGE      card: GATE GARAGEBUGS-PAGE: PASS [card_L02.log]  ||  master: -
+  DMGFABRIC            card: GATE DMGFABRIC: PASS [card_L02.log]  ||  master: -
+  COCKPITCTL           card: GATE COCKPITCTL: PASS [card_L02.log]  ||  master: -
+  PARKED               card: GATE PARKED: PASS [card_L02.log]  ||  master: -
+  STOL                 card: GATE STOL: FAIL [card_L02.log]  ||  master: not run yet
+  SEAPLANE             card: GATE SEAPLANE: PASS [card_L02.log]  ||  master: -
+  DMGFPS               card: GATE DMGFPS: PASS [card_L02.log]  ||  master: -
   FLOATSCLASSIC-WATER  card: not run yet  ||  master: -
   NIGHTVISIBILITY      card: not run yet  ||  master: -
   NIGHTEXPOSURE        card: not run yet  ||  master: -
@@ -99,6 +99,11 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
       (master not run yet) FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
   BETA: card GATE BETA: FAIL | master not run yet
       (master not run yet) FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (1 design:cub (build 2026-12-23), 2 design:jodel (build 2026-12-23), 8 list:8 (build 2026-12-23), 9 cand:stearman_2026-10.json (build 2026-12-23), 10 cand:tigermoth_2026-10.json (build 2026-12-23), 12 cand:dc3_2026-10.json (build 2026-12-23), 25 list:25 (build 2026-12-23), 41 list:41 (build 2026-12-23), 47 list:47 (build 2026-12-23), 50 list:50 (build 2026-12-23), 53 list:53 (build 2026-12-23), 54 list:54 (build 2026-12-23), 61 list:61 (build 2026-12-23), 85 list:85 (build 2026-12-23), 97 cand:ls4_2026-11.json (build 2026-12-23), 6 cand:Twin_busher_floats_4b.json (build 2026-12-23), 13 cand:stol_cub_showcase.json (build 2026-12-23), 17 cand:ugly_bi.json (build 2026-12-23), 18 cand:mosquito.json (build 2026-12-23), 21 cand:build_v8_pusher_2026-09-11.json (build 2026-12-23), 22 cand:flydiy-build (4).json (build 2026-12-23), 23 cand:B-ITES.json (build 2026-12-23), 27 design:twinf (build 2026-12-23), 26 list:26 (build 2026-12-23), 57 cand:pc6_drafting_2026-11-11.json (build 2026-12-23), 58 cand:pc6_floats_2026-11-13.json (build 2026-12-23), 102 list:102 (build 2026-12-23), 103 list:103 (build 2026-12-23), 104 list:104 (build 2026-12-23), 105 list:105 (build 2026-12-23), 106 list:106 (build 2026-12-23), 107 list:107 (build 2026-12-23), 108 list:108 (build 2026-12-23), 109 list:109 (build 2026-12-23), 110 list:110 (build 2026-12-23), 111 list:111 (build 2026-12-23))
+  STOL: card GATE STOL: FAIL | master not run yet
+      (master not run yet) FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+      (master not run yet) FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+      (master not run yet) FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
 
 == LOGS
   card_L01.log
+  card_L02.log

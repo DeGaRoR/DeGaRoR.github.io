@@ -1,0 +1,710 @@
+===== card_L02.log df5e50ba969b87d2500f7e4d505e6557bae449c3 2026-12-24T01:31:21Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-PLACE,FLIGHTSCRIPT,GARAGEBUGS-PAGE,DMGFABRIC,COCKPITCTL,PARKED,STOL,SEAPLANE,DMGFPS
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 30 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 60 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 90 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 120 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 150 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 180 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 210 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 240 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 270 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 300 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 330 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 360 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 390 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 420 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 450 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 480 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 510 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 541 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 571 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 601 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 631 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 661 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 691 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 721 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 751 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 781 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 811 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 841 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 871 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 901 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 931 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 961 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 991 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 1021 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 1051 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 1081 s
+[run_gates] 0/9 jobs done · running SIMWORKER-PLACE 1111 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 16 s, GARAGEBUGS-PAGE 16 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 46 s, GARAGEBUGS-PAGE 46 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 76 s, GARAGEBUGS-PAGE 76 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 106 s, GARAGEBUGS-PAGE 106 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 136 s, GARAGEBUGS-PAGE 136 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 166 s, GARAGEBUGS-PAGE 166 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 196 s, GARAGEBUGS-PAGE 196 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 226 s, GARAGEBUGS-PAGE 226 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 256 s, GARAGEBUGS-PAGE 256 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 286 s, GARAGEBUGS-PAGE 286 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 316 s, GARAGEBUGS-PAGE 316 s
+[run_gates] 1/9 jobs done · running FLIGHTSCRIPT 346 s, GARAGEBUGS-PAGE 346 s
+[run_gates] 2/9 jobs done · running FLIGHTSCRIPT 376 s, COCKPITCTL 3 s
+[run_gates] 2/9 jobs done · running FLIGHTSCRIPT 406 s, COCKPITCTL 33 s
+[run_gates] 2/9 jobs done · running FLIGHTSCRIPT 436 s, COCKPITCTL 63 s
+[run_gates] 2/9 jobs done · running FLIGHTSCRIPT 466 s, COCKPITCTL 93 s
+[run_gates] 2/9 jobs done · running FLIGHTSCRIPT 496 s, COCKPITCTL 123 s
+[run_gates] 2/9 jobs done · running FLIGHTSCRIPT 526 s, COCKPITCTL 153 s
+[run_gates] 4/9 jobs done · running PARKED 29 s, STOL 24 s
+[run_gates] 4/9 jobs done · running PARKED 59 s, STOL 54 s
+[run_gates] 4/9 jobs done · running PARKED 89 s, STOL 84 s
+[run_gates] 4/9 jobs done · running PARKED 119 s, STOL 114 s
+[run_gates] 4/9 jobs done · running PARKED 149 s, STOL 144 s
+[run_gates] 4/9 jobs done · running PARKED 179 s, STOL 174 s
+[run_gates] 4/9 jobs done · running PARKED 209 s, STOL 204 s
+[run_gates] 4/9 jobs done · running PARKED 239 s, STOL 234 s
+[run_gates] 4/9 jobs done · running PARKED 269 s, STOL 264 s
+[run_gates] 4/9 jobs done · running PARKED 299 s, STOL 294 s
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  ok   every card builds, flies 4 s and draws to the bit master 1a223f427 did
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  ok   floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m)
+  ok   twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  ok   rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.4 km/h, D(2 deg) 436.7 N, D(12 deg) 1017.7 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.1 km/h, D(2 deg) 402.6 N, D(12 deg) 982.0 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.3 km/h, D(2 deg) 403.7 N, D(12 deg) 986.5 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.4 km/h, D(2 deg) 405.9 N, D(12 deg) 1000.9 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.0 km/h, D(2 deg) 407.6 N, D(12 deg) 990.2 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 69.9 km/h, D(2 deg) 413.1 N, D(12 deg) 978.0 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.864)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0099)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (3.9 N of 38.1 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0127)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 978.0 vs 981.7 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +30 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.864
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.04 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 79.9 km/h on the slot (clean 90.0), 1.30 x the measured Vs0
+  ok   the touchdown attitude 14.99 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4695 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.5 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.8 ( +35 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 35 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1}
+     Vs1 clean  without   75.1 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.3 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  107.0 ( +75 %)   sheet 61
+     LDG roll~  without   89.6 ( -16 %)   with   63.6 ( -41 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 107 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  101.0 (+237 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   50.9 ( +11 %)   with   44.8 (  -3 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 3 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (101 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 42 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 60887 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.1 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.5 km/h, the wing's 42.5, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.3 km/h, the wing's 43.3
+  ok   a slower approach: Vref 56.3 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.56)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.2}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":29,"sink":1.25,"V":12.2,"offCentre":0.9,"pastAim":14,"k":1,"three":false,"onStrip":true,"tdIn":24,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.25,"V":12.2}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.2 m/s (three true, 1 touch(es)); roll 28 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.1 deg at the touch (< 5), 1.25 m/s (<= 1.6) at 12.2 m/s; roll 29 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1.1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 85 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+FAILED CHECKS: cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m) | jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+(134 checks)
+GATE STOL: FAIL
+(exit code 1)
+=== FLIGHTSCRIPT ===
+ok   1 the library holds the home circuit and the standard flights  (altiport, cub_home_taxi, east_point, float_circuit, high_final_cessna, high_final_cub, high_final_rufus, home_circuit, rufus_cabin, rufus_cabin_trees, strip_jumbo)
+  ok   1 altiport: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 cub_home_taxi: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 east_point: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 float_circuit: well formed, its plane list:4 there  (bugReports/cessnaFloatsWOrks.json)
+  ok   1 high_final_cessna: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 high_final_cub: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 high_final_rufus: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 home_circuit: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 rufus_cabin: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 rufus_cabin_trees: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 strip_jumbo: well formed, its plane list:2 there  (builds/jodel_2026-09-20_corrected.json)
+  ok   2 a bad scenario is refused, each fault said  (trees: a list of [x, z, r, h]; step 3 (taxi to the hold): until.phse unknown; step 4 (take-off): a step that waits needs its capS; step 8 (a leg nowhere): a leg needs its to; step 9 (a lift of nothing): a lift needs its by (metres))
+  ok   3 the capped taxi fails its own step with the WHY  (taxi to the hold: the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL | phase TAXI, following the taxi route to the hold)
+  ok   3 no step after it ran, the log ends on it  (3 step lines, end {"step":2,"name":"taxi to the hold","what":"the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL"})
+  ok   4 board  (t 0 > 0 s )
+  ok   4 start-up  (t 0 > 0 s )
+  ok   4 taxi to the hold  (t 0 > 224.7 s TAXI>STOP>HOLD)
+  ok   4 take-off  (t 224.7 > 323.5 s HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF)
+  ok   4 climb to 150 m  (t 323.5 > 359.4 s LIFTOFF>CLIMB)
+  ok   4 the circuit to the final  (t 359.4 > 573.2 s CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL)
+  ok   4 land and stop on HOME  (t 573.2 > 660.6 s FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   4 the home circuit flew every step, stopped on HOME  (660.6 s flown, 515 s wall)
+  ok   5 the JSONL parses, a run line first, an ok end line last  (669 lines)
+  ok   5 a step line per step, each flown one with its solver ms  (board; start-up; taxi to the hold p50 17.72/p99 42.91; take-off p50 15.69/p99 28.79; climb to 150 m p50 5.86/p99 9.88; the circuit to the final p50 4.65/p99 9.95; land and stop on HOME p50 6.08/p99 35.49)
+  ok   5 the landing step flight figures: least air speed, most sink, the touch  ({"iasMin":24.1,"sinkMax":-3.1,"hMax":158.4,"hMin":35.6,"touch":{"t":634.3,"sink":-1.13,"Va":23.5,"pitch":4.3,"ph":"FLARE"}})
+  ok   5 a sample a second, each with its phase, height and speed  (660 samples for 660.6 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+[run_gates] 5/9 jobs done · running PARKED 329 s, SEAPLANE 22 s
+[run_gates] 5/9 jobs done · running PARKED 359 s, SEAPLANE 52 s
+[run_gates] 5/9 jobs done · running PARKED 389 s, SEAPLANE 82 s
+[run_gates] 5/9 jobs done · running PARKED 419 s, SEAPLANE 112 s
+[run_gates] 5/9 jobs done · running PARKED 449 s, SEAPLANE 142 s
+[run_gates] 6/9 jobs done · running PARKED 479 s
+[run_gates] 6/9 jobs done · running PARKED 509 s
+[run_gates] 6/9 jobs done · running PARKED 539 s
+[run_gates] 6/9 jobs done · running PARKED 569 s
+[run_gates] 6/9 jobs done · running PARKED 599 s
+[run_gates] 6/9 jobs done · running PARKED 629 s
+[run_gates] 6/9 jobs done · running PARKED 660 s
+[run_gates] 7/9 jobs done · running DMGFABRIC 21 s
+[run_gates] 7/9 jobs done · running DMGFABRIC 51 s
+[run_gates] 7/9 jobs done · running DMGFABRIC 81 s
+[run_gates] 7/9 jobs done · running DMGFABRIC 111 s
+[run_gates] 8/9 jobs done · running DMGFPS 25 s
+[run_gates] 8/9 jobs done · running DMGFPS 55 s
+[run_gates] 8/9 jobs done · running DMGFPS 85 s
+[run_gates] 8/9 jobs done · running DMGFPS 116 s
+[run_gates] 8/9 jobs done · running DMGFPS 146 s
+=== DMGFPS ===
+(164 s, 9 cases, damage on)
+  ok    the PACE block lifted out of app.js: page 30 fps, cap 30 2; page 30 fps, cap 30, 2x 4; page 10 fps, cap 30 4; page 10 fps, cap 30, 2x 8; page 5 fps, cap 30 4; page 5 fps, cap 30, 2x 8; page 2 fps, cap 30 2; page 2 fps, cap 30, 2x 4; page 30 fps, cap 60 2; page 30 fps, cap 60, 2x 4; page 10 fps, cap 60 4; page 10 fps, cap 60, 2x 8; page 5 fps, cap 60 4; page 5 fps, cap 60, 2x 8; page 2 fps, cap 60 1; page 2 fps, cap 60, 2x 2
+the Cub into a trunk at 30 m/s, the centreline:
+  the 60 fps run: 155 of 300 steps (over: the page ends it); CRASHED (a fus member broke at 1.32 s), 109 members set, 88 broken, 61267.5 J; the fastest node 17.97 m/s off the CG (57 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 2c05a8036188, here 2c05a8036188)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 17.97 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 180 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 160 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61282.9 J, 88 broken, 17059 yields; past the 60 fps end +15.324 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 180 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 180 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+the metal Cessna into a trunk at 30 m/s, the centreline:
+  the 60 fps run: 78 of 300 steps (over: the page ends it); CRASHED (broke up: the fuselage parted (TPB off the core) at 1.28 s), 35 members set, 49 broken, 22946.6 J; the fastest node 27.44 m/s off the CG (55 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk d24c6b0f7d2f, here d24c6b0f7d2f)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 27.44 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 90 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (52107.4 J, 81 broken, 8486 yields; past the 60 fps end +29160.894 J, +32 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 84 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 78 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 78 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 80 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 80 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 90 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (52107.4 J, 81 broken, 8486 yields; past the 60 fps end +29160.894 J, +32 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 84 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 78 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 78 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 92 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (55774.6 J, 90 broken, 11406 yields; past the 60 fps end +32828.065 J, +41 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 84 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+the Cub into a trunk at 30 m/s, the wing 2.5 m out:
+  the 60 fps run: 257 of 360 steps (over: the page ends it); CRASHED (a wing member broke at 1.37 s), 30 members set, 12 broken, 12592.3 J; the fastest node 23.72 m/s off the CG (66 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 3f8cc67c6c25, here 3f8cc67c6c25)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 23.72 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 270 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 264 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 258 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 258 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 260 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 264 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 270 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 264 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 258 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 258 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 272 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 264 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cub dropped at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 3.30 m/s off the CG (49 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 3.30 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the metal Cessna dropped at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.97 m/s off the CG (68 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 4.97 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cessna on floats dropped onto the water at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 1.81 m/s off the CG (107 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 1.81 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cub's 5 m/s level pancake on the water:
+  the 60 fps run: 240 of 240 steps; no crash, 7 members set, 0 broken, 225.5 J; the fastest node 8.26 m/s off the CG (53 s)
+  ok    the velocity guard never trips (the fastest node 8.26 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cessna on floats' 5 m/s level pancake on the water:
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.06 m/s off the CG (85 s)
+  ok    the velocity guard never trips (the fastest node 4.06 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the twin's float nose-in (90 km/h, 5 m/s, 20 deg):
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 16.84 m/s off the CG (53 s)
+  ok    the velocity guard never trips (the fastest node 16.84 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  145/145 checks
+GATE DMGFPS: PASS
+=== DMGFABRIC ===
+(116 s)
+1. the panels
+  ok    cub: 41 covered panels, 50.42 m2, all fabric ({"fabric":41})
+  ok    jodel: 41 covered panels, 45.32 m2, all fabric ({"fabric":41})
+  ok    metal: 44 covered panels, 58 m2, all sheet ({"sheet":44})
+  ok    floats: 40 covered panels, 60.53 m2, all sheet ({"sheet":40})
+  ok    twinFloats: 16 covered panels, 43.2 m2, all fabric ({"fabric":16})
+2. none when intact
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 2 ties made (fabric), 0 torn (0 at birth), first 0.0598 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 3/4; the covering took 0.49 kJ
+  ok    cub trunk25: the covering is tied across the parting (2 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (20656 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 5.98 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (3aae5ab217cc 3aae5ab217cc 3aae5ab217cc 3aae5ab217cc)
+  cub trunk0: 2 ties made (fabric), 0 torn (0 at birth), first 0.0584 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 11/12 12/13 12/13 12/13; the covering took 0.51 kJ
+  ok    cub trunk0: the covering is tied across the parting (2 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (20962 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 7.48 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 5 ties made (fabric), 5 torn (5 at birth), first 0.0893 s after contact, the tears at [0.0893,0.0893,0.0893,0.0893,0.0893]; held / pieces at 0.5 / 1 / 2 / 4 s: 4/4 4/4 4/4 4/4; the covering took 0.00 kJ
+  ok    jodel trunk25: the covering is tied across the parting (5 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33077 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 28.44 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 15 ties made (sheet 15), 11 torn (9 at birth), first 0.0814 s after contact, the tears at [0.0814,0.0814,0.1268,0.1268,0.1268,0.1268,0.1268,0.1367,0.1367,0.1394,0.1873]; held / pieces at 0.5 / 1 / 2 / 4 s: 8/10 8/10 8/10 8/10; the covering took 6.29 kJ
+  ok    metal trunk0: the covering is tied across the parting (15 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (37816 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 15.00 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.00 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  ok    cub t25: damage OFF - the base's bits (edf1b40a2b4e), no tie store
+  ok    cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (6bac9423cb69)
+  ok    cub t25: damage OFF - the ties on or disabled fly the same bits on this core (edf1b40a2b4e / edf1b40a2b4e)
+    cub t25, damage ON: 2 ties made - the run is its own (82403947c9df, the base 6bac9423cb69)
+  ok    cub t0: damage OFF - the base's bits (746f4266876a), no tie store
+  ok    cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5e2498b7046e)
+  ok    cub t0: damage OFF - the ties on or disabled fly the same bits on this core (746f4266876a / 746f4266876a)
+  ok    cub t0: damage ON, no covered panel parted - the ties on or disabled fly the same bits on this core (5e2498b7046e / 5e2498b7046e)
+  ok    cub t0: damage ON, no covered panel parted - the base's bits (5e2498b7046e)
+  ok    metal t25: damage OFF - the base's bits (89590b42ae30), no tie store
+  ok    metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7d416245bada)
+  ok    metal t25: damage OFF - the ties on or disabled fly the same bits on this core (89590b42ae30 / 89590b42ae30)
+    metal t25, damage ON: 4 ties made - the run is its own (027951967439, the base 7d416245bada)
+  ok    metal t0: damage OFF - the base's bits (601d02d202ed), no tie store
+  ok    metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (b094394c649b)
+  ok    metal t0: damage OFF - the ties on or disabled fly the same bits on this core (601d02d202ed / 601d02d202ed)
+    metal t0, damage ON: 4 ties made - the run is its own (21c2f123b81b, the base b094394c649b)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (65 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (61 payloads, 0 off)
+  ok    a tear is a payload of its own (4)
+  53/53 checks
+GATE DMGFABRIC: PASS
+=== GARAGEBUGS-PAGE ===
+WS-147 a view changes only by its own control (the real garage, SwiftShader)
+  ok   WS-147: the garage booted and the probe ran  ()
+  ok   WS-147 (every view ON): the views are set by their own controls  ({"interior":true,"xray":1,"xrayBox":true,"cutaway":true,"ghostBox":true,"cowlA":0.15})
+  ok   WS-147 (every view ON): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view ON): the shape tab again - no view moved  ()
+  ok   WS-147 (every view ON): a rebuild - no view moved  ()
+  ok   WS-147 (every view OFF): the views are set by their own controls  ({"interior":false,"xray":0,"xrayBox":false,"cutaway":false,"ghostBox":false,"cowlA":1})
+  ok   WS-147 (every view OFF): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view OFF): the shape tab again - no view moved  ()
+  ok   WS-147 (every view OFF): a rebuild - no view moved  ()
+  ok   WS-253: no garage row's widget leaves its row (the shape tab, the finish tab with a sticker open)  ( (rows 56))
+  ok   WS-253b: the sticker's twelve mark buttons show their pictures, not numbers  (buttons 12, with a picture 12 (-27 on the desktop: numbers - the fill ran before the buttons were made))
+  ok   LOAD-WAIT: the wait card is up the moment a plane is picked (a file)  ()
+  ok   LOAD-WAIT: ...still up when the build starts, a frame painted before it  ({"shown":true,"frames":4,"look":{"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080}})
+  ok   LOAD-WAIT: ...and gone once the plane stands  (after: false)
+  ok   WS-248: the card is 17 px, amber-edged, with the plane’s name  ({"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080})
+  ok   WS-248: ...three dots, each pulsing on opacity alone (a compositor animation)  (["running:opacity","running:opacity","running:opacity"])
+  ok   WS-248: ...in the bottom-left corner, off the middle of the view (GATE CARDS)  ([22,977,308,1030])
+  ok   WS-248: ...and no dot animation left once the card is gone  (left 0)
+TANK-LOOP no rebuild without a hand, the skin as its box says (the real garage, SwiftShader, a water tank)
+  ok   TANK-LOOP: the garage booted with a water tank, the bench ran, the probe ran  (water tanks 1)
+  ok   TANK-LOOP: after one drag the build is synced once and saved once  (whole-spec updates 0, commits 1, bench passes 1, builds 1 (the master: 4, 5, 6, 8 on the user's DC-3))
+  ok   TANK-LOOP: then nothing rebuilds without a hand (20 s)  (builds 0, updates 0, commits 0)
+  ok   TANK-LOOP: see inside ticked, the skin faded  ({"box":true,"xray":1,"faded":43})
+  ok   TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says  ({"box":true,"xray":1,"faded":43} (the master: the box ticked, xray 0, the faded meshes 40 -> 8))
+GATE GARAGEBUGS-PAGE: PASS
+=== COCKPITCTL ===
+A. the picks (app.js, the join)
+  ok    the ctlMove pick: its regex and its key, as app.js writes them
+  ok    every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else
+  ok    the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+  ok    the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+B. the picks fire their actions (cockpit.js, input.js)
+  ok    engine levers untouched: every engine on the main throttle | [1,1,1,1]
+  ok    engine 2's lever: a click takes hold of it
+  ok    engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,0.5,1,1]
+  ok    engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,0.5,1,0]
+  ok    the blue handle: a click a fifth out | 0.2
+  ok    the blue handle: five clicks full out, the sixth back in | 1 -> 0
+  ok    the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0.6
+  ok    the hand brake lever: a click sets the parking brake
+  ok    the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 1
+  ok    the hand brake lever: a second click releases it
+  ok    a fuel build: the selector at OFF stops the engine (the valve, as before)
+  ok    a battery build: the fuel selector's key does nothing (no valve) | did false, fuel 3 -> 3
+  ok    a battery build: a selector at OFF never stops the motor | []
+E. the options' knobs fire the keys' steps (cockpit.js, input.js, the linkage, the solver)
+  ok    the water rudders' knob: AUTO -> UP (ctl.wr 0) | 0
+  ok    the water rudders' knob again: DOWN (ctl.wr 1) | 1
+  ok    the tailwheel lock's knob: unlocked (ctl.twLock 0) | 0
+  ok    the water dump's knob: open (ctl.dump 1) | 1
+  ok    the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gearEmg":1,"gear":1}
+  ok    the tow release's knob: the towRelease step fires
+  ok    a fixed gear: the emergency step writes nothing (no gear key, none given) | ["thr","brake","eng","airbrake","de","da","dr","brakeD","wr","twLock","flap"]
+  ok    the emergency extension has its own key (Digit5, no other action on it)
+  ok    the tow release is a bindable step
+  ok    the page lets go of the tow line on the towRelease step (app.js)
+  ok    the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [1,1,1,1,0,0]
+  ok    the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+C. the brakes' counterpart (brakeModel)
+  ok    the headless layers load (the crew and the panel included)
+  ok    a pure hull (s1On 0) brakes nothing
+  ok    plain floats brake nothing
+  ok    a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes
+  ok    brakes off on the mains stay off
+D. the cards as built
+  ok    the Cub (fuel): its fuel selector | 1
+  ok    the Cub (disc brakes): its parking brake knob | 1
+  ok    the Electric trainer (a battery build): no fuel selector | 0
+  ok    the Archaeopteryx-alike (a battery build): no fuel selector | 0
+  ok    Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 0
+  ok    the C172 on plain floats: no parking brake knob (no wheels to brake) | 0
+  ok    the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats) | 1
+  ok    the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spot 0.000 m off the crew
+  ok    the DC-3-alike: its second engine lever (the pick regex takes it) | 1
+  ok    the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow ["tacho","vsi","volts","clock","com"]
+  ok    the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 0
+  ok    the Risen (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow []
+  ok    the Cub (none of the options): no option knob | []
+  ok    the C172 on floats: the water rudders' knob | 1
+  ok    the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 1
+  ok    the LS4-alike (water ballast): the water dump's knob | 1
+  ok    the Risen (retracts): the emergency extension's knob | 1
+  ok    the C172 with its console, rows absent: the old 21 cm box | 0.21
+  ok    the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap 0.050, box none
+  ok    a width set outright (conW 0.30) draws the box at that width, fitted or not | 0.300
+  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)
+  ok    the flap lever on the console (flapCon 1): its pin on the box's top | pin -0.166, top -0.206
+  ok    the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 0, fuel 1
+  ok    the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 153 s)
+GATE COCKPITCTL: PASS
+=== SIMWORKER-PLACE ===
+== cub: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 6.0e-11 m off, end t 4.500 TAXI · wall 253 s, rss 5589 MB
+  simw   paused at t 2.000 (TAXI), placed 6.0e-11 m off, end t 4.500 TAXI · wall 250 s, rss 7651 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cub: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+== cessna: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 5.8e-11 m off, end t 4.500 TAXI · wall 319 s, rss 5482 MB
+  simw   paused at t 2.000 (TAXI), placed 5.8e-11 m off, end t 4.500 TAXI · wall 304 s, rss 7627 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cessna: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+GATE SIMWORKER-PLACE: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (b340fa917953): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 320894 tris under the Cub, 320894 under the metal Cessna; geometry e9c577f4eff68f54 / e9c577f4eff68f54, atlas 496e36fadd6742e9 / 496e36fadd6742e9 (46 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 421eb5b0e81c4792 / 421eb5b0e81c4792, atlas c876f740794f8594 / c876f740794f8594 (41 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 385380 tris under the Cub, 374814 under the metal Cessna; geometry 4e541959d55915cf / 7e8191ee44c22daf, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+=== SEAPLANE ===
+CIRCUIT (calm, the pilot, SEA -> SEA)
+   lift-off 8.9 s; touch 306.1 s at (0, 1446), water 33.5 m deep; stopped 354.7 s; max |x| on the water 0.5 m; phases: ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+PASS the circuit stays finite
+PASS off the water inside 25 s (8.9)
+PASS the touch is on the lane's deep water (33.5 m, 0 m off the centreline)
+PASS rolled out to STOPPED (354.7 s)
+PASS never more than 0.5 m off the centreline on the water (bound 30)
+
+CROSSWIND TAKE-OFF (5.0 m/s across the lane = 0.35 V_SO; FAR 23.233 asks 0.2)
+   lift-off 10.0 s (airborne = dry 2 s; 1 skip before it); the run: max |x| 0.7 m, max heading swing 13.7 deg from the roll's -0; phases: ROLL LIFTOFF CLIMB
+PASS off the water inside 25 s (10.0)
+PASS the pilot reaches CLIMB (G1882: ROLL LIFTOFF CLIMB)
+PASS 1 skip before the aeroplane is away (bound 2)
+PASS the run holds the lane: 0.7 m off (bound 30)
+PASS the heading swings 13.7 deg at most (bound 30)
+
+TAXI (5 m/s across, throttle held at idle, 60 s)
+   max |hdg| 6.8 deg, max |x| 1.1 m
+PASS the water rudder holds the heading within 6.8 deg (bound 20)
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+
+──────── summary ────────
+STOL      FAIL   302.4 s
+FLIGHTSCRIPT PASS   532.1 s
+DMGFPS    PASS   164.3 s
+DMGFABRIC PASS   115.8 s
+GARAGEBUGS-PAGE PASS   373.2 s
+COCKPITCTL PASS   153.8 s
+SIMWORKER-PLACE PASS  1125.6 s
+PARKED    PASS   668.4 s
+SEAPLANE  PASS   160.5 s
+total           3596.1 s
+wall            2601.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-24T02:14:42Z
