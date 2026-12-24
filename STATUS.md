@@ -1,14 +1,13 @@
-2026-12-24T01:33:50Z
-RUNNING: reds-fctm-1 since 01:33Z (* A0 REDS; a3f61791f; FRAMECOST at 9bc7a13a5, c2f715414, 85de2e05c in order, each built, --jobs=1) ALONE | DONE since: gliders-size4 2d36f1389 (10 flights; 8 complete or glide on; archae self w23 D0.80/-0.20 breaks a tail member in the climb), brutus1-ws554 9d57ab155 (all 9 PASS on the card), gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
-QUEUE PLACES: 1 reds-fctm-1 (here, alone) / 2 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
+2026-12-24T01:54:39Z
+RUNNING: cards-a4 rerun since 01:48Z (WORKER-5's decision; 123b8cd79 built; DERIVED alone, then OPENORDER alone, --jobs=2; nothing beside it: its shards hold 5-6 GB each and the kernel OOM-killed one beside a probe at 22:00Z) | DONE since: reds-fctm-1 c2aec39cf (FRAMECOST: master FAIL (15); probe C FAIL (10); tailmerge FAIL (10), rows identical to probe C), gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
+QUEUE PLACES: 1 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 2 gliders-skid1 (here, right after 1) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 175; every result is on its claude/ci-results-<id> branch)
-- gliders-still-base DONE (here; b377e6554 no build): lineup = centre: banks to ~11 deg onto one wingtip skid, no yields/breaks
+(last 36 of 176; every result is on its claude/ci-results-<id> branch)
 - gliders-still-wip DONE (here; 6450ad288 built): x/centre/nolw = base (wingtip, no break); hands: node 133 SK runs away to 35 m/s, tail beam 581 breaks 4.4 s
 - gliders-aoa1 DONE (here; a1e436f97 built): rest w2 banks 10.7 deg no break; ls4 cartow no break, 'LIFT-OFF' at 29.5 s but h 1 to the end; ls4 winch released 374 m, glide, no break; geardip hook rows
 - gliders-selflw1 NO VERDICT (here; 35a33832b built): pilot_trace w23->w23 rc=124 at 1500 s, empty log; not rerun
@@ -44,3 +43,4 @@ ws553-a16
 gliders-size3
 brutus1-ws554
 gliders-size4
+reds-fctm-1
