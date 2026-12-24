@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T14:39:58Z)
+# WORKER-3 status (2026-12-24T14:48:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1835,6 +1835,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:28Z] * World · rocks & ground: ground-ab-1 moves to helper 2 (just freed) and starts now, instead of waiting on my box; same refs, gates and out branch.
 [14:37Z] * World · airfields: wxwarm-7 DONE (box, claude/ci-results-wxwarm-7; 141217e49 HEAD checked, built uncommitted). GATE ROUNDTRIP: PASS; HONESTY: PASS; MICRO: PASS; FRAMECOST: FAIL (11): cub and cessna boot/garage counters over their pins, e.g. 'FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608', '...landing/draws.total rose 12304 -> 12940', '...compile/three.frustumTests rose 11006 -> 11231' (all 11 word for word in the summary). NB: it ran beside skihold-2's stage 2; these rows are counters, not times, but a FRAMECOST re-run with less load follows as soon as skihold-2's box half ends, and will be appended.
 [14:39Z] * Pilot: skihold-2 stage 2: H 3f3f9b5e5 vs M 9bc7a13a5 = SAME on all 7 gates, verdicts and red rows by name (PILOT 3/3, SKIS, SKISFLY PASS; TAKEOFF FAIL, LINEUP FAIL (6), UNIFY 4/4 FAIL, ALTIPORT FAIL 1-3 + PASS, on both). B's stage 2 is in (the same verdicts as M); B2 still running on helper 1, then DONE. skihold-3's H3 17808061b started on the box (built, stage 1 running).
+[14:48Z] * World · airfields: wxwarm-7 FRAMECOST re-run (appended to claude/ci-results-wxwarm-7): FAIL (7). The cessna's 5 rows come back number for number (e.g. landing/bytes.bufferData 0 -> 196608, draws.total 14178 -> 14830), so they are not load. The cub page was OOM-killed in the re-run (memory cgroup, beside skihold-3's SKISARDENT legs): cub NO VERDICT there, plus the self-test row that follows from it; the first run's 6 cub rows stand. I won't re-run it again before the cut (the box is on A0's skihold-3).
 
 ## Running now
 none
