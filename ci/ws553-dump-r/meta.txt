@@ -1,0 +1,11 @@
+origin/master 9bc7a13a5 (fetched at job start)
+job: ws553-dump-r
+ref: 47e347e2fa85368f668c22a2cdef81b067ffe432
+sha: 47e347e2fa85368f668c22a2cdef81b067ffe432
+start: 2026-12-24T06:19:41Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/ws553-dump-r/out && (cd flyDiy && node --max-old-space-size=4096 tools/dash_layout_dump.js ../ci/ws553-dump-r/out builds/cub_2026-09-20_corrected.json builds/cessna172r_2026-11-08.json builds/cessna_stol_2026-12-07.json builds/candidates/dc3_2026-10.json); e=$?; echo "##### exit $e"; (cd ci/ws553-dump-r && ls out/* > extrafiles; { echo "DONE ws553-dump (re-run from flyDiy/, card paths relative to flyDiy/; the first run from the repo root doubled flyDiy/flyDiy and threw ENOENT): exit $e, $(ls out/*.json 2>/dev/null 
+exit: 2
+end: 2026-12-24T06:19:56Z
+out: claude/ci-results-ws553-dump (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
