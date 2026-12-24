@@ -5,3 +5,14 @@
   ok     Twin bush hauler: the shakedown clears it for a circuit
            role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
            ARCH_PAGE: the page birth (GARAGE_SPEC.get after the load door), engines z 2.80/2.80, prop D1.91, fuel {"litres":120}
+           the game birth (gameSpecFull of a fresh designBake), flown from the strip
+  ok     Twin bush hauler: no NaN in flight
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+           9.7 s  rotate-pull  the nose will not come up at 26.4 m/s on the stop - full back stick
+           16.8 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 25.9 m/s until clear
+           17.9 s  capsized  on its back in CLIMB at 12.7 m/s (bank -98 deg)
+           19.6 s  out-of-energy  the engine seized at t=20 s, 1 m up — an emergency: gliding straight ahead for a forced landing
+           19.8 s  wings-level  the rudder eased off: the aileron on its stop against 152 deg of bank (0 deg of sideslip)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)

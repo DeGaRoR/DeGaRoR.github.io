@@ -28,3 +28,10 @@ FLY skymaster nofit (page spec used: 1):  FAIL Skymaster-alike: the circuit comp
 FLY skymaster fit (page spec used: 1):  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s
 FLY da62 nofit (page spec used: 1):  FAIL DA62-alike: the circuit completes — rejected-takeoff |  ok DA62-alike: full stop inside 700 s
 FLY da62 fit (page spec used: 1):  ok DA62-alike: the circuit completes |  ok DA62-alike: full stop inside 700 s
+FLY twinBush nofit (page spec used: 1):  FAIL Twin bush hauler: the circuit completes — capsized |  FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+FLY twinBush fit (page spec used: 1):  ok Twin bush hauler: the circuit completes |  ok Twin bush hauler: full stop inside 700 s
+FLY pushPull nofit (page spec used: 1):  ok Push-pull starter: the circuit completes |  ok Push-pull starter: full stop inside 700 s
+FLY pushPull fit (page spec used: 1):  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s
+FLY mw5 nofit (page spec used: 1):  FAIL Whittaker-alike: the circuit completes — capsized |  ok Whittaker-alike: full stop inside 700 s
+FLY mw5 fit (page spec used: 1):  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s
+FLY pittsAlike nofit (page spec used: 1):  FAIL aerobatic biplane: the circuit completes — rejected-takeoff |  ok aerobatic biplane: full stop inside 700 s

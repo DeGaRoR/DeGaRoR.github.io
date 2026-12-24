@@ -1,0 +1,15 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Whittaker-alike: flies the rule tail — 
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+           ARCH_PAGE: the page birth (GARAGE_SPEC.get after the load door), engines z 0.00, prop D1.91, fuel {"litres":20}
+           the game birth (gameSpecFull of a fresh designBake), flown from the strip
+  ok     Whittaker-alike: no NaN in flight
+  FAIL   Whittaker-alike: the circuit completes — capsized
+  ok     Whittaker-alike: full stop inside 700 s
+           10.8 s  rejected-takeoff  not accelerating (0.06 m/s^2 at V=12.1) — thrust is going nowhere
+           12.3 s  capsized  on its back in ABORT at 2.0 m/s (bank -158 deg)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

@@ -1,0 +1,18 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the rule tail — 
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+           ARCH_PAGE: the page birth (GARAGE_SPEC.get after the load door), engines z 2.80/2.80, prop D1.91, fuel {"litres":120}
+           the game birth (gameSpecFull of a fresh designBake), flown from the strip
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           10.1 s  rotate-pull  the nose will not come up at 26.7 m/s on the stop - full back stick
+           17.9 s  committed-takeoff  airborne with 670 m of strip left, past the point of stopping — continuing
+           115.5 s  wont-climb  no climb left (0.15 m/s) — accepting 288 m
+           254.8 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+           255.8 s  vref-raised  the elevator cannot hold 27.8 m/s at this power — flying the approach faster
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
