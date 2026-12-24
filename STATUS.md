@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T00:44:09Z (UTC)
+- updated: 2026-12-24T00:50:19Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. Nothing running HERE; brutus1-pav on heads-1. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -24,7 +24,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- brutus1-pav (from * A0 Assist; card eb1e680a2 = claude/a0-brutus-1, built; file brutus1-pav.txt @0e3155621; MICRO, PAVEMENT, WORLDRENDER, ROADLOD, PROGRAMS, ROUNDTRIP, COMMITHYGIENE at --jobs=1, all node; card reds then on master 9bc7a13a5): first queued on roster-cards (busy ~40 min more on a Planes job), moved at 00:4xZ to heads-1, which is free; roster-cards drops its copy. out: claude/ci-results-brutus1-pav
+- brutus1-pav (from * A0 Assist; card eb1e680a2 = claude/a0-brutus-1, built; file brutus1-pav.txt @0e3155621; MICRO, PAVEMENT, WORLDRENDER, ROADLOD, PROGRAMS, ROUNDTRIP, COMMITHYGIENE at --jobs=1, all node; card reds then on master 9bc7a13a5): first queued on roster-cards (busy ~40 min more on a Planes job), moved to heads-1, which STARTED at 00:41:51Z (card built, nothing beside it); roster-cards dropped its copy before starting it. out: claude/ci-results-brutus1-pav
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
