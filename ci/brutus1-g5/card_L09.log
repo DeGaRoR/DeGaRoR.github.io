@@ -1,0 +1,475 @@
+===== CARD LINE 9/10 2026-12-24T03:13:33Z: run_gates_long --only=MISSIONS,CLOCK,PHONELAND,CREWLOAD,EXPERIENCE,GEOPARITY,STORY,NAMES,IDLEPROP
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== PHONELAND ===
+PASS the installed app asks for landscape (manifest orientation "landscape")
+PASS the phone held in portrait: the hint is on screen ("↻ Turn your phone sideways: Wingsmith is made for landscape")
+PASS the hint lets every tap through (pointer-events none) but its own x (auto, 32 px)
+PASS the phone turned to landscape: the hint goes
+PASS turned back to portrait: the hint comes back
+PASS its x hides it and keeps it away for the session
+PASS after the x, a turn back to portrait does not bring it back
+PASS a later page of the same session keeps it away
+PASS the phone already in landscape: no hint
+PASS the desktop profile: no hint, no lock, no listener
+PASS ?phland=0: none of it (the old phone page)
+PASS a tap in a plain browser tab never locks (no fullscreen asked for)
+PASS installed (standalone): the first tap locks landscape (ok)
+PASS once locked, later taps do not lock again
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) is below the full game's minimum - first visit, card seen, either choice made (it greys the menu's Story and Sandbox); no offer card any more (LAB-MENU)  (Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, false/false/false/false)
+  ok   1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not  (, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it  (phone, none, )
+  ok   1d a rig, localhost and ?gfx= see no screen; no decision carries an offer  (none, none, none, welcome, welcome)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab's address, ?mode=, a rig)
+  ok   4c the menu's Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back
+  ok   5a the Lab's address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate  (none, phone, gate, garage, garage)
+  ok   5b profile.js on the Lab's address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game's menu)  (, phone, https://degaror.github.io/flyDiy/)
+  ok   5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab's name (profile.js EXP) as its title
+  ok   5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab's FLYDIY_LAB
+GATE EXPERIENCE: PASS
+[run_gates] 4/9 jobs done · running CREWLOAD 21 s, GEOPARITY 16 s
+[run_gates] 6/9 jobs done · running GEOPARITY 46 s, NAMES 13 s
+=== GEOPARITY ===
+GEOPARITY - every flown strip against the drawn sheet at its station
+  tolerance: mean |dx| 0.05 m (fin 0.05), mean |dh| 0.03 m, worst |dx| 0.15 m, worst |dh| 0.05 m
+  ok     cub: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.046/+0.157
+  ok     cub: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.184
+  ok     jodel: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           cessna fin position: retired 8 Dec (the dorsal strip, WS-238)
+  ok     cessna: the surfaces - fin 1.49 m2 (rudder 0.45), stab 3.18 m2 (elevator 0.47): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.015/-0.008 stab +0.018/-0.000 fin +0.299/+0.160
+  ok     cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326
+  ok     floats: the surfaces - fin 1.55 m2 (rudder 0.55), stab 2.65 m2 (elevator 0.27): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.030/+0.007 stab +0.026/+0.000 fin +0.174/+0.232
+  ok     floats: wing mean +0.031/-0.003 worst +0.075/-0.005 chord +0.015 | stab mean -0.006/+0.000 worst -0.086/+0.000 chord -0.192 | fin mean -0.034/+0.000 worst -0.074/+0.000 chord +0.274
+  ok     twinFloats: the surfaces - fin 1.71 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/-0.000 fin +0.034/+0.091
+  ok     twinFloats: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/-0.000 worst +0.124/-0.000 chord -0.154 | fin mean +0.011/+0.000 worst +0.042/+0.000 chord -0.167
+  ok     mosquito2: the surfaces - fin 0.93 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.003/-0.001 stab +0.066/+0.000 fin -0.042/+0.111
+  ok     mosquito2: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.011 | stab mean +0.015/+0.000 worst +0.135/+0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.051/+0.000 chord +0.158
+  ok     mosquito3: the surfaces - fin 1.43 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.054/+0.124
+  ok     mosquito3: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.003/+0.000 worst -0.058/+0.000 chord -0.173
+  ok     cub boom +0.8: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.045/+0.158
+  ok     cub boom +0.8: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.055/+0.000 chord +0.186
+  ok     cub boom -0.6: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.048/+0.157
+  ok     cub boom -0.6: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.183
+  ok     cub fin swept 25: the surfaces - fin 0.99 m2 (rudder 0.60), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin +0.011/+0.156
+  ok     cub fin swept 25: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.057/+0.000 chord +0.189
+  ok     cub turtledeck: the surfaces - fin 0.94 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.007/+0.002 stab +0.066/+0.000 fin -0.044/+0.111
+  ok     cub turtledeck: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/+0.000 worst +0.134/+0.000 chord -0.350 | fin mean -0.006/+0.000 worst -0.051/+0.000 chord +0.160
+  ok     mosquito boom 3.6: the surfaces - fin 1.44 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.064/+0.123
+  ok     mosquito boom 3.6: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean +0.001/+0.000 worst +0.059/+0.000 chord -0.197
+  ok     mosquito boom 6.0: the surfaces - fin 1.42 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.055/+0.127
+  ok     mosquito boom 6.0: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.059/+0.000 chord +0.168
+  ok     jodel fin upright: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel fin upright: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           join errors: prop: through the wing (24 of 288 points) / prop: through the wing (24 of 288 points)
+  ok     twin rod inclined: the surfaces - fin 1.74 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/+0.002 fin +0.036/+0.082
+  ok     twin rod inclined: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/+0.002 worst +0.124/+0.002 chord -0.154 | fin mean +0.010/+0.000 worst +0.041/+0.000 chord -0.213
+SELF-TEST
+  ok     cub, fin moved 0.5 m aft after the join: the doctored build goes RED (fin mean dx +0.480; fin worst dx +0.515)
+  ok     cub, stab raised 0.15 m after the join: the doctored build goes RED (stab mean dh +0.175; stab worst dh +0.175)
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== CREWLOAD ===
+GATE CREWLOAD - a failed character retries on a clock, not on every build
+  ok   charAt skips a failed key until its retry (the CHAR_FAIL guard, once)
+  ok   A: the pilot's character was asked for (the crew layer ran, the registry in scope)  (key ch20)
+  ok   A: a key that never comes rebuilds ONCE over 9 s (G1985's settle), not on every build  (builds at [1944] ms, fetches at [1218,3884,7886] ms)
+  ok   A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [1944] ms, fetches at [1218,3884,7886] ms)
+  ok   A: and it stays an undressed seat
+  ok   B: a key that lands on its retry: the settle, then ONE rebuild when it lands  (builds at [1877,3888] ms, fetches at [1110,3820] ms)
+  ok   B: and the character is ready
+  ok   SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 6 in 9 s)
+GATE CREWLOAD: PASS
+=== IDLEPROP ===
+ok     1. flown at full throttle the thrust is the law's own (1025.1 N at 30 m/s; no idle term: x (1 - 1))
+  ok     1. standing with the throttle closed the thrust is zero (0.0e+0)
+  ok     2. the throttle closed at 30 m/s: -76.5 N = -0.05 x q A (-76.5)
+  ok     2. half throttle: half the law's less half the idle drag (474.3 N)
+  ok     2. sim.idleDragAt is that drag (76.5 N)
+  (no engine switch on the sim API from here: the dead-engine row read through genPropIdleK)
+  ok     3. a piston's fixed pitch: run 0.05, dead 0.1, stopped 0.04
+  ok     3. an electric motor's, driven or not: 0.03
+  ok     3. a governed propeller: 0.05 turning, 0.02 on a dead engine
+  ok     3. no propeller, no drag
+  ok     3. flown, an electric build with the throttle closed: -46.9 N = -0.03 x q A
+  ok     4. at the cruise throttle (0.690) the thrust is the cruise drag (625 against 625 N)
+  ok     4. the approach's available thrust carries the idle drag (1129 = 1074 + 55 N)
+  ok     4. ...and so does its drag (526 N)
+the stock's best glide: clean 9.65, throttle closed 8.76, engine dead 8.08
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== STORY ===
+ok   the cabin: the strip the user NAMED "Cabin Strip"
+  ok   a role tag wins over a name
+  ok   no cabin and no remote fallback on the island: null (never HOME)
+  ok   no strip named Cabin yet: the remote fallback, East Point Clearing then Tamgas Hill (the user: "the middle of nowhere")
+  ok   home, the owner's strip and the water by their fallbacks
+  ok   T6's route ends on the OTHER water field (never the one 'water' picked; one water field only: null - never HOME's tarmac)
+  ok   v2: T7's end opens the island on the checkpoint; no route, no occasions
+  ok   v2: T2 the swap, T3 the build, T6 ONE job
+  ok   an unknown role: null
+  ok   a career without a story: no rails, jobs open, no mask
+  ok   storyStep refuses a career without a story
+  ok   storyStart: T0, the starter bound
+  ok   storyStart twice: refused
+  ok   T0: the job list held (Q1), the mask "finish"
+  ok   T0: a delivered job does not move the cabin beat  [this beat waits for the player to read it]
+  ok   T0 -> T1 on the read
+  ok   T1: the move
+  ok   T1: a landing elsewhere is refused  [not at the WWII field]
+  ok   T1: a wreck at HOME is refused  [the flight did not end stopped and whole]
+  ok   T1: another plane is refused  [not with the story’s plane]
+  ok   T1: the ultralight stopped at HOME moves the story
+  ok   T1 done: the hangar effect; T2 entered: the client plane effect  [[{"beat":"T1","k":"hangar","at":"home","shell":"club"},{"beat":"T2","k":"clientPlane","at":"home"}]]
+  ok   T2: the page binds the client's plane (its spec as it arrived)
+  ok   T2: the swap is not the build (a certificate is refused)  [this beat waits for the player to read it]
+  ok   T2: the swap done (the tutor's last OK)
+  ok   T3: the mask "checklist"
+  ok   T3: a build one row short (no vortex generators) is refused  [the checklist: wing > devices: 1]
+  ok   T3: the refusal names the missing row  [the checklist: wing > devices: 1]
+  ok   T3: another plane is refused  [not the client’s plane]
+  ok   the build on the delivered Cub (file 2): every row met  []
+  ok   the build on the Cub as it arrived (file 1): every row open
+  ok   T3: the exact build certified moves on (no budget: the rows are the work)
+  ok   T4: HOME is not the owner's strip  [not at the owner's strip]
+  ok   T4: delivered at the owner's strip
+  ok   T5 entered: the gift effect
+  ok   T5: read
+  ok   the gift: the client's Cub is the story's gift plane
+  ok   T6: the one job offered is Tools from the hill (field.02)  [field.02]
+  ok   T6: the one job is OFFERED first and can be accepted (its chain after set aside while the beat holds)  [field.02,field.01,job:field:0:0]
+  ok   T6: the one job moves the story
+  ok   T7: on wheels at the seaplane base is refused  [not on floats]
+  ok   T7: the job list still held
+  ok   T7: the Cub on floats at the seaplane base
+  ok   T7 done: the island opens on the checkpoint (no route, no occasions)  [[{"beat":"T7","k":"open"},{"beat":"T7","k":"checkpoint"}]]
+  ok   the rails end: open, the job list open, no mask
+  ok   every beat done, in order  [T0,T1,T2,T3,T4,T5,T6,T7]
+  ok   an open story refuses steps
+  ok   the start: the cabin's field shed is ours, free, and we are there
+  ok   STORY-1: HOME is yours from the start too - open, a place to go (HOME first, then the cabin)  [HOME,w1]
+  ok   saved and reloaded: the cabin kept, HOME open
+  ok   STORY-1: a story career saved with HOME locked (G2743) gets it back on load (playerNormalise)
+  ok   bring it home before T1: into HOME, the main hangar (STORY-1: yours from the start)  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to HOME before T1: ok (STORY-1)
+  ok   send-to the cabin: ok
+  ok   a cabin with no plot on offer: the start keeps HOME open and says why  [no shed to hold at East Point Clearing]
+  ok   T1 done: HOME is ours too; both hangars open (HOME first)
+  ok   send-to HOME after T1: inside HOME  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to a hangar we do not hold: refused
+  ok   send-to from INSIDE HOME back to the cabin: moved (not "already inside")  [{"kind":"in","hangar":"w1","aero":"w1"}]
+  ok   Tim has a line for every beat (T0-T7)
+  ok   T0: Tim says the structure waits, the click-depth to the top of the tree, and no bench in the shed
+  ok   T1: Tim calls you to the WWII airport, and the autopilot line
+  ok   the editor holds the finish view while the story locks it (Shape / Design refused)
+  ok   the story hands its mask to the editor lock (a story stage: lifted with the mask)
+  ok   the bench is hidden in the small story shed, at every beat (a property of the shed)
+  ok   the bench TOOL (#edBench, the left panel) is hidden in the small shed by a body class editor.css reads
+  ok   the paint-only lock is held to the story mask at boot AND on every tick (a late editor.js still gets it)
+  ok   the cabin is the cozy messy workshop: wood + metal machines, the plane in build (its wings out: the user 21 Nov), store, handling, comfort, curio (G3352)
+  ok   the cabin plot leaves out the big machines and the two wings, and the story cabin shed carries that list (G3353; 21 Nov)
+  ok   the cabin stands two machines and the fuselage in build, no wing; the five left out are reported, not silent (thicknesser, drillpress | loadedRack, loadedRack, loadedRack, loadedRack, stoveCorner, tyreStack, tyreStack, tyreStack, tyreStack, wipBody, wsEngine)
+  ok   the page builds the room with the shed's omit list (app.js -> hangar.js -> hangarFit)
+  ok   the cabin plot hangs a work lamp, and the story cabin shed carries it (G3354)
+  ok   the cabin's five fittings: none over the ultralight's wing - the wing-line three hang ahead of the leading edge, and the story cabin shed carries the cross (G3354)
+  ok   the page hands the work lamp to the room, and the room hangs it with no shadow map (the five fittings' budget)
+  ok   at T0 in the cabin the cage's flood goes on once (the switch, not the build file), at boot or when the garage arrives - once a story is there (a New career after boot: the 26 Oct page run) - and again once after each build load at T0 (the starter file writes its li_flood 0 back: the 27 Oct page run)
+  ok   the flood switch is bench STATE (G3449), so the T0 flip leaves the certificates standing
+  ok   the beat card is off the player page (a body class editor.css reads); ?storycard=1 shows it (a dev view)
+  ok   Tim's band carries the beat: his last line's OK moves an ack beat, the checklist rides under it, the story's messages are his, a closed band leaves a chip
+  ok   the CG / neutral-point marks are off while the story holds the paint-only stage (T0)
+  ok   in the garage the cabin flood is ON in the stand's own load (the boot seed, an aeroplane put on the stand): set between the rows and the build, never a flip + build after it; once per aeroplane, only where fitted and the master on; the boot seed ARMS (a build not in the fleet arms as "stand", only null disarms) (G3358)
+  ok   no bench note in the panel: in the small shed Tim says it, his last line (G3361)
+  ok   Tim band at the bottom; it steps aside in flight when the player takes manual control
+  ok   saved and reloaded: the story unchanged (careerNormalise keeps it)
+  ok   a damaged story normalises (unknown beat -> T0, unknown ids dropped, in order)
+  ok   the sandbox: no story, no rails, cannot start one
+  the island today: cabin = w1, home = HOME, client = w6, water = SEA, harbour = mk_sea
+  -- the page half (G2742-G2749 STORY-PAGE)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   no cabin on the island: the story starts at HOME, the reason on the beat card (never a guessed strip)  [No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at Jolene AFB 13/31.]
+  ok   the page: the welcome's career id is its key (flydiy.career.<id>) and carries the story; ?career=1 the dev career, none; no id (or 'dev') = 'main'  [flydiy.career.cmgz0a1, flydiy.career.dev, flydiy.career.main, flydiy.career.main]
+  ok   a second career gets its own story: its own start at the cabin, its own starter slot, at T0 while the first is at T1  [T1 / T0]
+  ok   the welcome's Continue line counts the story's beats (8 of 8)
+  ok   the story career starts without careerNew's grant (G3359: STORY_GRANT 0, its ledger line gone)  [0]
+  ok   New career -> storyStart at the cabin: the smallest shed (a field shell) at "Cabin Strip", the garage there, the WWII hangar ours and open (STORY-1)  [{"HW":9,"HD":10,"EAVE":4}]
+  ok   the starter: the first file found (builds/ first) written as the slot "Rufus", standing in the cabin's shed  [builds/rufus_2026-10-18_certified.json -> {"hangar":"w9","aero":"w9","kind":"floor"}]
+  ok   builds/ is asked before the archived candidate  [builds/rufus_2026-10-18_certified.json > builds/cub_2026-09-20.json]
+  ok   T0: the client's Cub already waits outside at HOME (bound, its arrival spec kept, the client's row written before the lift), and nothing is said of it yet  [Client Cub {"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   while it waits (T0 / T1) the fleet's drawn set is HOME's apron: the Cub's prop baked in the cabin's garage, stood at HOME by the roll-out
+  ok   a career's fleet is its own planes: a sandbox design on the shelf is not lifted in; buying it in is a purchase (refused short of the cash) that makes the career's OWN copy (its tagged slot, the design it came from) - the sandbox never lists the copy, a second copy is numbered (G3612)  [Rufus | Sandbox Jodel @main | the wallet holds 0, this costs 8000 | 8000]
+  ok   a build saved under a new name in a career garage is the career's own slot (tagged); its own names and the sandbox's saves stay (G3612)
+  ok   an older career is reset to its own planes: a row for a slot it does not own leaves at the lift (G3612)  [["Client Cub","Old Shelf Build"]]
+  ok   every lift is handed the career's own slots (the save just made with them); the purchase writes the copy's own envelope; the rack lists its own, the designs bought in (G3612)
+  ok   window.FLYDIY_STORY: the tech mask's tutorial mode ('finish' at T0), the job list held
+  ok   the beat card: T0's title and brief, no step counter (G3356: dev-facing), the OK (an ack beat), no 'not yours yet' line (STORY-1, the user 29 Oct: both hangars yours from the start)
+  ok   the card writes no italics
+  ok   OK sends { k: 'ack' }: T1 on the card, its goal (the stop at HOME with Rufus), no OK  [T1]
+  ok   Q1: every generated row held on the map ("later in the story" - STORY-HOME-FIX F5: HOME is yours from the start, no move-in to wait for), the story's own goal at the head, no step counter (F4, G3356)  [20 held]
+  ok   the map draws the held rows greyed with their tag, and the story's goal above them, no "1 of 8" on its strip (STORY-HOME-FIX F4)
+  ok   T1 done: the WWII field's hangar ours since the start (STORY-1), nothing handed over - no ledger line (STORY-HOME-FIX F3)
+  ok   T2: the client's Cub is parked outside the WWII hangar (HOME's apron)  [Client Cub {"hangar":null,"aero":"HOME","kind":"outside","slot":0,"left":"HOME","outSince":0}]
+  ok   v2: the swap acknowledged, T3 (the build) on the rails  [T3]
+  ok   the Cub as it arrives: file 1 exactly (TUTORIAL v2), its own battered livery; bound with that spec, the client's  [a65_sensenich74]
+  ok   the handover changes only the name (the Cub's own look kept whole)  []
+  ok   every row of the build is open on it
+  ok   STORY-1: the arrival card does not hand over HOME's hangar - it has been yours since the start
+  ok   the card: T3's build (five rows open, the certificate; no budget)  [6 rows]
+  ok   the card ticks the build rows off the plane on the stand  [5 ticked]
+  ok   the bench's certificate moves T3 (the checklist met, the edit bill on budget): T4 on the card  [T4]
+  ok   (legacy) the occasions effect: three on the market, authored by hand, under the catalogue, flyable where they stand  [occ:fabric4 43100, occ:jodel 18500, occ:cub 14200]
+  ok   bought once, gone for good (one-time)  [occ:jodel]
+  ok   a career without the story: the used market exactly as before
+  ok   T6 (v2): the story's one job offered, every other one held
+  ok   open: nothing held, no card
+  -- the opening (G3380-G3389 STORY-INTRO)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the opening is armed by a New career alone (careerNew -> storyNewCareer in playerLoad; never a skipped one: TUTORIAL-LOCK); a Continue loads its saved document and never arms it
+  ok   it plays as the boot's screen lifts; the loop draws the world from the shed on the cabin's point (no second world)
+  ok   its views linked UNDER THE LOADING SCREEN (a boot step a New career's curtain alone registers: compiled async, every link waited for, then drawn)
+  ok   G3388: the world wears the aeroplane's light signature (zero-intensity stand-ins) while the opening draws it and while its step compiles - the boot's own programs; off at the swap
+  ok   lazy: in build.js's MANIFEST.lazy (FLYDIY_LAZY('story_intro'))
+  ok   the pages carry no byte of it but its name in the lazy map (the sandbox never loads it)
+  ok   the Skip: the bottom edge (never centred), the garage's look (--ed-* tokens, IBM Plex Sans upright)
+  ok   the music: 'Sunset Plains' by Yoiyami (CC0), Ogg Vorbis under 600 KB, in CREDITS.md  [468 KB]
+  ok   the Cabin Strip in the island fixture (runway w1)
+  ok   three shots (the valley, the strip, the cabin), 25-40 s  [valley 11 s, strip 10.5 s, cabin 12.5 s = 34 s]
+  ok   the eye stays over the ground the whole way (a rough terrain)  [lowest 2.8 m at 33.3 s]
+  ok   it ends zoomed on the shed at EYE LEVEL (35 m off its door, 3 m over the ground, the horizon in; G3387) at black  [35.0 m, 3.0 m up, fov 38]
+  ok   G3386's high ending kept as the fallback (ctx.end 'high', ?introend=high)  [45.0 m, 18.0 m over the shed]
+  ok   the near shots see the shed: the sightline clears the ground (a 6 m rise between the last eye and the shed too)  [2.9 m at 33.3 s; with the rise 0.8 m at 32.7 s]
+  ok   out of black, a dip at each cut  []
+  ok   the world's streams keyed on the cabin, never on the eye
+  ok   a New career: the black curtain up under the loading screen (z 60 < the boot's 70), story_intro.js asked for
+  ok   while it plays: the world's exposure, the room's air off, the radio held, the beat card hidden; the arm spent (once)
+  ok   played to its end: the world drawn from the shed for the whole cinematic, the last frame at the shed  [34.5 s of world, 35.1 m from the shed]
+  ok   the design flow's "New aeroplane" door stays shut on a New career with the story (its starter on the stand; the Game coordinator, 20 Oct)  [Rufus]
+  ok   then the garage: its exposure, its air and its lens back, the radio free, the story at T0 on its card
+  ok   Skip (the button, Esc, a click): straight to the garage (a 0.45 s fade), the story at T0  [13 frames after the press]
+  ok   a Continue: no curtain, no opening
+  ok   on the phone: no opening (no world; no music)
+  ok   the garage-only boot: no opening
+  ok   ?intro=0: no opening
+  -- the tutorial flight (G3370-G3379 TUTO-FLIGHT)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the ladder: 5-6 cards, each a text key for the narrative pack (title, text, an image slot)  [roll, climb, cruise, build, approach, landing]
+  ok   in the flight's order: take-off, climb (the map), cruise (the game's loop), building, the approach, the landing at HOME
+  ok   the basics of the game (the map, the jobs, the money, the hangar) and of building a plane (wing, power, the bench)
+  ok   keyed to the pilot's own phases (43_pilot PILOT_PHASES)  [24 phases]
+  ok   a flight to HOME: every card in turn, none skipped  [roll > climb > cruise > build > approach > landing]
+  ok   a flight started on the final (the skip): the approach card first, then the landing - not the take-off and the four after it  [approach > landing]
+  ok   the skip's final (storyFinalNow) opens the ladder with its jump
+  ok   the player takes the controls: the ladder stops and stays off for the rest of the flight (the hand-back does not bring it back)  [roll > climb > ]
+  ok   the fixture: T1, Rufus in the cabin's shed
+  ok   in the shed at T1: Tim's own T1 lines (no ladder on the ground)
+  ok   in flight on T1: the band shows the ladder's first card (Tim, 'the flight', no counter - G3356, OK), on the transparent ground (.lad)  [lad]
+  ok   Tim's band draws over every game layer (the HUD bar, the rails, the corner cards) and its button says Next, no line counter (G3356)
+  ok   the band follows the flight: the six cards, in order  [Take-off > The map and the route > The work > Building a plane > The approach > The WWII field]
+  ok   a card's OK hides it; the next card shows again
+  ok   'flydiy:manual' (the player takes control): the ladder stops and the band hides
+  ok   the autopilot given back: still off for the rest of this flight
+  ok   the next roll-out is a new flight: the ladder from its first card
+  ok   the source: a roll-out (playerFlightStart) resets it behind the story's guard; the 'flydiy:manual' event ends it
+  ok   no ladder off T1: a T0 or a T2 flight shows none
+  ok   no Skip off T1 (the pill hidden, the skip refused)
+  ok   T1 in the shed: "Skip the flight" shows at the bottom edge (Tim's band above it)
+  ok   the skip pill in the air: on in the climb, off once on the way in (approach, final, landing); back in the shed  [CLIMB:on INBOUND:off FINAL:off ROLLOUT:off]
+  ok   Skip: T1 complete as a stop at HOME (the hangar ours since the start: no ledger line - STORY-HOME-FIX F3)  [T2]
+  ok   Rufus straight into the HOME hangar, the garage there  [{"kind":"in","hangar":"HOME","aero":"HOME"} here HOME]
+  ok   T2's client Cub effect fired: the Cub parked outside at HOME as it arrives (its own livery, PLANE-LIST), bound  [Client Cub {"kind":"out","hangar":null,"aero":"HOME"}]
+  ok   no money, no logbook row, no contract moved: only what the stop records  [wallet 0, ledger +0]
+  ok   after the skip: the pill gone, the T2 card up (v2: the swap)
+  ok   in flight: the same, then the shed door (the roll-in at HOME); the flight walked away from without an end recorded  [{"ok":true,"why":"","beat":"T2","w":{"kind":"in","hangar":"HOME","aero":"HOME"},"here":"HOME","doors":1,"flEnded":true,"base":"HOME"}]
+  ok   the garage: Tim's band above Roll out, as with the Skip (MENU-NITS)
+  ok   the look: the ladder on a transparent ground; the Skip at the bottom edge (never centred), the garage's look, 48 px on the phone
+  -- Tim, the tutorial (G3580-G3589 STORY-TUTOR)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the tutor: T0, T1 and T2 as steps, each Tim's words (draft English, a line or two)  [13 steps]
+  ok   every waiting step names a predicate the page defines and the one control it allows  [painted, registered, flying, inHangar, storeOpen, loadOpen, clientOnStand, hiredPilot, starterInside]
+  ok   T0: paint Rufus (checked), then its registration (checked, or kept), then the OK that reads the beat  [hello > paint:painted > reg:registered > cert]
+  ok   T1 in the shed: the news, then Roll out (the step waits for the flight; in flight the ladder, G3370)  [news > ap > roll:flying]
+  ok   T2 with STORAGE PARKED (WS-551): the taxi or The shed (free), the hangar, the contract (the Cub parked outside), Load, the swap through the Load screen, the OK (no Storage word, no INSIDE step)  [down:inHangar > hangar > contract > store:loadOpen > swap:clientOnStand > swapped]
+  ok   T3 (v2: THE BUILD): the list (the exact steps join from storyEditDiff when the reference files land)  [list > row1:build:T3:0 > row2:build:T3:1 > row3:build:T3:2 > row4:build:T3:3 > row5:build:T3:4 > certify]
+  ok   v2: no hire step (the route is gone with it)
+  ok   words wait for Next (a tick moves nothing)
+  ok   a waiting step: Next moves nothing, nor a pass it does not offer
+  ok   the action done: the next step
+  ok   the registration's pass ('Keep N47RF'): on to the OK
+  ok   a new beat: its first step
+  ok   an action already done (a reload in flight): the step passes at once; the beat's steps done
+  ok   Skip on the final: 3 km out (before the pilot's IAF: straight in) on the runway's extended centreline, on a 6 % slope over the field, flying the landing heading at the approach speed, sinking  [{"x":2940,"y":184,"z":-3.6004615894932184e-13}]
+  ok   the final never under 60 m over the ground beneath it (a hill before the field)  [210]
+  ok   the other end's final (way -1): 3 km out past the take-off end's mirror, flying against a.hdg  [{"x":-3840,"hdg":6.283185307179586}]
+  ok   the skip's way is the pilot's scored way: calm and a headwind along the take-off heading +1, 12 kt down it -1 (the other end); nothing to score: +1
+  ok   the skip poses the final on the way the pilot will land it (storyFinalWay -> storyFinalPose's way)
+  ok   Rufus's own registration: N47RF (a fictional US mark, not the generator's F-PGAR) - meta, cosmetic to the bench  [N47RF]
+  ok   meta is one of the bench's cosmetic blocks: the certificate's fingerprint does not move
+  ok   T0's first step: Tim's words with Next; the page locked (body.stTut)
+  ok   while a step stands, a press anywhere else is held at the window (the roll-out, the panel, a key); Tim's band and the loading screens are not
+  ok   a card's drag handle takes its press (the card moves) while a step stands; a click on it, or a control inside it, is still held
+  ok   the game menu - its pill and its panel (resume, Skip the tutorial, the main menu) - is never held: the way out stays a click away
+  ok   the paint step: no Next, the band on its accent edge, the finish panel the one control allowed  [#edWrap]
+  ok   the finish panel works (not its locked tabs), the roll-out does not; the panel is lit
+  ok   unpainted: the step stands
+  ok   painted: on to the registration (only its box allowed; "Keep N47RF" passes it)
+  ok   a registration typed: the last words, with OK
+  ok   the story waits at T0 until that OK
+  ok   the OK reads the beat: T1, Tim's news
+  ok   the tutor's place is kept for this career (a reload resumes it)
+  ok   T1: Roll out (or the Skip) the only way on
+  ok   rolled out: the steps done, the flight is the ladder's (no lock in the air)
+  ok   the fixture: T2, Rufus landed at HOME, the client's Cub parked outside
+  ok   landed: Tim says taxi or The shed - nothing locked (the taxi is the player's), The shed lit
+  ok   ...and he stays on screen with the hand on the controls
+  ok   in the WWII hangar: "there it is" (Rufus on its stand)
+  ok   the new contract: the Cub parked outside
+  ok   STORAGE PARKED (WS-551): Load - the name menu and its Load the only controls
+  ok   Load open: the swap - the Cub's tile and its Load allowed (not its fiche, its more menu or the close)  [#flWrap .flTile[data-k="mine:Client Cub"], #flWrap .flPeekActs[data-k="mine:Client Cub"] [data-a="load"]]
+  ok   the Cub's tile and its Load work; its fiche, the close and another aeroplane's tile do not
+  ok   the Cub loaded onto the stand: Tim's last T2 words end the swap, with an OK (no INSIDE step while storage is parked)
+  ok   OK: the swap done, T3 (the build): Tim's words carry the client's checklist  []
+  ok   Next: the first row (the engine) - a waiting step, the row lit, the part tree open  [[data-k="engPreset"], #p_engPreset | #edTree, #edRows .rsecHead, #edTabShape, [data-k="engPreset"], #p_engPreset]
+  ok   the five rows on the plane: Tim's certify words, the client's list ticked
+  ok   OK: the steps done, Tim's chip in the corner (his last words behind it), nothing locked
+  ok   the guard: on the window, in the capture phase, every press, drag and key; never under the opening, nor on the phone
+  ok   the waiting band's accent edge; the story's starter rolls out under a plain 'Roll out' (G3583)
+  ok   no card in a career: the flight's ending is a line of text at the bottom left (no plate, no Log / What went wrong; the story's line is Tim's)
+  ok   Storage shows the stand's aeroplane on the floor (G3587: the Cub was shown on the stand while Rufus stood there)
+  ok   the opening renders fresh world clouds; garage passes do not march them and user veil settings are preserved
+  ok   Skip the flight: rolled out, then on the final at the WWII field, a fresh pilot planning its arrival from there (G3584); the garage alone keeps the hangar skip
+  ok   the skip pill is off once the flight is on its way in (approach / landing phases): no second cut to the final (WS-255 walk 4, 9 Dec)
+  ok   the skip's fresh pilot starts with the stick neutral before its first update (its default 'DE' mode has no setting: the sim diverged at 0 s, the 25 Oct page run)
+  ok   the skip's pilot flies a circuit at the WWII field (a cabin -> HOME route flew to the pattern entry first: 5 min round the circuit, the 25 Oct 20:15 page run)
+  ok   the skip flies the pilot's own plan from the pose, no flip onto the other end (the 27 Oct 11:00 run: the flipped pose flew the circuit too; PILOT's final-cap plans the FINAL, A0 27 Oct)
+  ok   the skip is posed on the fresh pilot's OWN final (ap.finalFrom: d before its aim along u, on its slope gs; re-placed with a fresh pilot in the same call, before any frame), the scored pose the fallback (A0 27 Oct: PILOT's node - the spawn pose sat 225 m off the centreline, 1146 m short, on 6 %)
+  ok   Rufus is a used machine: while the story runs, its landings award no flight certificate (the user 27 Oct), a bench-armed test flight still does
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+[run_gates] 8/9 jobs done · running NAMES 43 s
+=== NAMES ===
+GATE NAMES - 19 real names held out of 309 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name. Not on the air since 16 Dec (radio_talk.js HELD, row 8); to record again as "Fishing Village Strip" (tools/audio/voice_render.py, local)
+SELFTEST (each break must go red; the kept case must stay green)
+  caught a brief names the real hill (src/core/72_contract_data.js:582: Tamgas in "Show us the old field still flies: over to Tamgas Hill and back.")
+  caught the table names the real town (src/core/01_names.js:30: Metlakatla in "Metlakatla")
+  caught the record's site back to a real organisation (tools/fixtures/island_jolene.json:.layers.sites[19].name: Tongass in "Tongass Federal Credit Union")
+  caught a card names the real island (src/viewer/boot_cards.js:46: Annette in "'s hills, shores and forests come from real elevation and land-cover data; it is Annette Island. Its highest )
+  caught the built page carries a real name (index.html script 2:42: Tamgas in "Tamgas Hill Strip")
+  caught the map pack says the old dock (src/viewer/map_pack.js:3: Annette in "Annette Dock")
+  caught the override undone (a saved record shows its old name) (a saved record naming HOME "Jumbo HOME" shows "Jumbo HOME" / "Jolene AFB 13/31", not the table's "Jolene AFB 13/31")
+  caught a stale hold (the sign fixed, the hold left) (a stale hold (nothing shows "Tongass Marine Supply" any more): remove it from HOLDS)
+  caught 5 the logbook prints its ids again (WS-232) (5 src/viewer/garage.js: the logbook row prints its ids ("HOME → w14"))
+  caught 5 the storage header prints its ids again (WS-232) (5 src/viewer/storage_ui.js: the storage header prints its ids ("HOME.2 at HOME"))
+  caught 6 a new strip of the editor, not named yet (6 the runway w99 ("strip 33" in the record) has no name in the table (01_names.js fields))
+  caught 6 a runway named by its id (6 the runway w11 is named by an id: "w11")
+  caught 6 a runway carrying the editor's number (6 the runway w11 carries the editor's number, not a name: "strip 20")
+  caught 6 two runways with one name (6 the contract fields name w11 "Cabin Lake Meadow", the table "The Ridge")
+  caught 6 the map a name behind the table (6 the map names w12 "Ridge Strip", the table "The Ridge")
+  caught 7 the autopilot prints the field id (7 src/core/43_pilot.js: the autopilot's circuit line prints the field id ("declared at w3"))
+  caught 7 the autopilot prints the plot id (7 src/core/43_pilot.js: the autopilot's taxi-in line prints the plot id ("its own stand (HOME.2)"))
+  caught 7 the loading screen prints the strip id (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the loading screen adds the builder's word ("Cove Land (coarse)") (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the empty stand prints the hangar id (7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2"))
+  caught 7 a fallback to the raw id (7 src/core/75_career_wire.js:398: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id))
+  caught 7 a job lands at the hill (7 CONTRACT_TEXT.ct.field.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "A crate waits at Ridgeback.")
+  caught 8 the old radio line back on the air (8 the station plays the held line wx.softStrip.1)
+  caught 8 another line of the radio names the old town (8 the radio speaks an old name (wx.softStrip.2: Metlakatla): "The Metlakatla strips will be mushy after the rain, so mind your wheels.")
+  caught 8 the line recorded again, its hold left (8 the held line wx.softStrip.1 names nothing old any more: take it off radio_talk.js HELD)
+  caught 7 a line of the story says HOME (7 src/core/79_story.js:485 writes the id "HOME" in its text: "No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the s)
+  caught 7 the hangar refusal prints its id (7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet")
+  green  a real name in a COMMENT (never shown)
+  selftest: 28 of 28 as they must be
+(50.9 s)
+GATE NAMES: PASS
+
+──────── summary ────────
+CLOCK     PASS    13.9 s
+PHONELAND PASS     0.0 s
+EXPERIENCE PASS     0.3 s
+GEOPARITY PASS    48.2 s
+CREWLOAD  PASS    32.4 s
+IDLEPROP  PASS     3.5 s
+MISSIONS  PASS     9.1 s
+STORY     PASS     5.4 s
+NAMES     PASS    51.0 s
+total            163.8 s
+wall              98.0 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T03:15:11Z (124 = cut at 6300 s)

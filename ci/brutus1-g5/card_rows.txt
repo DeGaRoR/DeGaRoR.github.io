@@ -70,3 +70,12 @@ L08 VILLAGE                PASS
 L08 STAGES                 PASS
 L08 SPITFIX                PASS
 L08 TANKTAIL               FAIL
+L09 MISSIONS               PASS
+L09 CLOCK                  PASS
+L09 PHONELAND              PASS
+L09 CREWLOAD               PASS
+L09 EXPERIENCE             PASS
+L09 GEOPARITY              PASS
+L09 STORY                  PASS
+L09 NAMES                  PASS
+L09 IDLEPROP               PASS
