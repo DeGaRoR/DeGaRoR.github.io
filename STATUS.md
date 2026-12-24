@@ -1,13 +1,13 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T18:12:07Z (UTC)
+- updated: 2026-12-24T18:30:52Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
-  - heads-1: B1-B24 -> claude/ci-results-gliders-gates2 (at batch 14).
+  - heads-1: B1-B24 -> claude/ci-results-gliders-gates2. At 18:30Z: 14 batches done, 123 PASS / 17 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT, FLIGHTQ, DESTTO, ROUTE, TOW, TREECRASH, DMGGEAR, SKISARDENT), no kills or NO VERDICT. Its B15-B24 hold long DMG*/BOOTLIFT gates.
   - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b. At 18:07Z, B25-B32 done: 66 PASS, 4 FAIL (DESIGNCHECK '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)'; PROPCLEAR 'archaeopteryx disc 0.097 m over the ground ... needs >= 0.1'; JOINPARITY 3 rows, metal Cessna node/page mass; ENGINEDIALS 'MISSING: ruppert_e105'), 0 CUT, 0 NO VERDICT. B33 running.
   - nine63-d: B39-B51 -> ...-c. It went idle and disconnected before starting, so B39-B51 have NOT run; re-sent to it at 16:42Z.
   - WORKER-9 merges the three into claude/ci-results-gliders-gates2's summary.txt, first line DONE when complete. No 6th helper can be made (the user's limit of 5); if nine63-d doesn't wake, WORKER-9 runs B39-B51 here after reds-fulltip-5.
@@ -54,11 +54,11 @@
 - gliders-gates2 B39-B51 (nine63-d never started them): HERE after reds-fulltip-5, unless nine63-d wakes first -> claude/ci-results-gliders-gates2-c
 - labw-gates-3 (from * A0 Assist, LANDING: handed at 17:45Z to helper roster-cards, starting when its ws554d-g3 DERIVED ends, ~1 h; ready/lab-workers-3 e8a37d976a vs ready/lab-workers-2 cbb9f096ae, each built; 11 node gates at --jobs=1; LAZY SKIPPED-BROWSER (chromium.launch), CREWLOAD SKIPPED-TIMING (real-time retries over 9 s); ~1.5 h a side, too long to slot between two REDS lines; no helper free) -> claude/ci-results-labw-gates-3
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
-- planes-c337nose-1 (from * Planes; 686eb8353; fit the c337 nose leg with table.js on a scratch copy, then the stance, the circuit, pilot_trace, the diff) -> claude/ci-results-planes-c337nose-1
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
 - disc-f (from * World · airfields; e656fe5ae; liftcut dumps/cmp, terrain_match, _stand_tail w5/w8 on/off, 7 gates, PAVEXACT alone) -> claude/ci-results-disc-f
 
 ## Finished
+- planes-c337nose-1 (from * Planes): DROPPED at Planes' word (the user cancelled all C337 work), never started, nothing pushed.
 - planes-freight-2 (from * Planes; HERE 16:13-16:34Z): DONE.
   - 1) 100f99541 built, FREIGHT measuring (FLYDIY_FREIGHT_NOCACHE=1, 'cards measured'), SNAPSHOTS, CONTRACTS, PROCURE, COMMITHYGIENE: all PASS.
   - 2) snapshots.js --write on master 9bc7a13a5: c172stol CONTRACT_DESIGNS moves the same as on brutus (older than brutus); c172f CONTRACT_DESIGNS -10 kg (1008/790/236; brutus -9 kg: 1009/791/235).
