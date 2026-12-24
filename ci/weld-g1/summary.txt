@@ -1,1 +1,45 @@
-QUEUED on the box: after skihold-3's H4 stage 2 and mirflat-1 (~17:05Z).
+DONE weld-g1 (75ff87c05): step 1 GATE WELD: FAIL (108 checks, 6 failed); step 2: PASS DMGSKIN, DMGSCUFF, CUTFOLD, FLOWNBAKE; FAIL WELD (the same 6), COMMITHYGIENE (3).
+ref 75ff87c0565235da51e008a32d1cebc915b44921 (claude/weld-wip tip at the time; amended twice, e6ddc2119 and 95e84d0d6 never ran), HEAD checked; NO build, as the job says (gates --no-build on the committed tree). Box, alone, 16:53-16:57Z.
+
+== step 1, _weld_check.js (weld.log, the whole output pushed):
+  FAIL core: segments never merge (5)
+  FAIL core: verifyCopies finds a twin vertex's copies
+  FAIL core: verifyCollect finds every copy of a changed twin vertex (2,3)
+  FAIL damage: the frame's upload is small (120436 B vs the soup's 432000 B)
+  FAIL wiring: ?weld=1 / ?weldverify=1 the only switches (OFF by default)
+  FAIL wiring: weld_draw.js is OFF unless asked
+GATE WELD: FAIL (108 checks, 6 failed)
+
+== step 2, GATE lines by section:
+  GATE DMGSKIN: PASS
+  GATE WELD: FAIL (108 checks, 6 failed)
+  GATE DMGSCUFF: PASS
+  GATE CUTFOLD: PASS
+  GATE COMMITHYGIENE: FAIL
+  GATE FLOWNBAKE: PASS
+
+== FAIL rows word for word:
+WELD: FAIL core: segments never merge (5)
+WELD:   FAIL core: verifyCopies finds a twin vertex's copies
+WELD:   FAIL core: verifyCollect finds every copy of a changed twin vertex (2,3)
+WELD:   FAIL damage: the frame's upload is small (120436 B vs the soup's 432000 B)
+WELD:   FAIL wiring: ?weld=1 / ?weldverify=1 the only switches (OFF by default)
+WELD:   FAIL wiring: weld_draw.js is OFF unless asked
+COMMITHYGIENE:   FAIL built file(s) in source commit 07d6879df "twin-otter perf rig: owner census (draws/tris/verts/geo bytes/vertex f": flyDiy/career_core.67203272.js, flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+COMMITHYGIENE:   FAIL flyDiy/index.html names handbook.77c5e16d.js, which the tree does not have  -> git add -A -- 'flyDiy/career_core.*.js' 'flyDiy/route_draw.*.js' 'flyDiy/handbook.*.js' in the (built) commit
+COMMITHYGIENE:   FAIL flyDiy/index.html names career_core.eb215d47.js, which the tree does not have  -> git add -A -- 'flyDiy/career_core.*.js' 'flyDiy/route_draw.*.js' 'flyDiy/handbook.*.js' in the (built) commit
+
+NOTE on COMMITHYGIENE: 07d6879df is the Twin Otter lane's source commit with built files; it is IN claude/weld-wip's history. The two 'names ... which the tree does not have' rows read the committed index.html, since no build was run (the job said no build).
+
+== run_gates summary:
+──────── summary ────────
+DMGSKIN   PASS   119.5 s
+WELD      FAIL     0.2 s
+DMGSCUFF  PASS    69.2 s
+CUTFOLD   PASS     0.1 s
+COMMITHYGIENE FAIL    11.7 s
+FLOWNBAKE PASS     0.2 s
+total            200.9 s
+wall             200.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
