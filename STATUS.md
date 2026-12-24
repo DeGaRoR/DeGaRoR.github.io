@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 23:18Z
+# WORKER-2 status, 2026-12-24 23:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1055,6 +1055,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:04 for * Game / WORKER-3: gliders-phB PART pushed (HELPER-D, 786aeac1b on claude/ci-results-gliders-phB) covers APSMOOTH, ARCHETYPES, ULTRALIGHT, TOW only (1 PASS / 3 FAIL, the same verdicts as phA): WORKER-3 can skip those 4. No other gliders line runs here. labw-gates-5 RUNNING on HELPER-D (105e09fa3), branch side 5f7bbe4da3 first
 - 23:14 NEW gliders-tab2 (* Game, per A0's spread: the user's physics_table.sh end to end, base ba48bc7c0 vs new 499ffb943, ~2 h; read first: it adds two git worktrees under ../tab2_out, builds them, runs fleet_scan --full, writes table.md, removes the worktrees) queued right after reds-fullb2-5b, own container, RUNNING line at its start
 - 23:18 HELPER-K ARCHIVED with the user's OK (it never got a container; its jobs were dropped)
+- 23:42 check: reds-fullb2-5b line 6 (DESTTO, ARCHETYPES, TUTORFLY at --jobs=2) running since 23:03, 5 of 8 jobs done, ARCHETYPES' shards running; 5 of 11 lines pushed (320ce40c6). No OOM kill. gliders-tab2 next
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
