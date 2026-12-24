@@ -15,6 +15,9 @@ NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/buil
   REF: status before gates:  D flyDiy/career_core.67203272.js  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/lab/index.html  M flyDiy/lab/sw.js  M flyDiy/sw.js  M flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json  M flyDiy/tools/flight_core.js  M flyDiy/version.json ?? flyDiy/career_core.eb215d47.js ?? flyDiy/handbook.77c5e16d.js 
   ref: gates start, nproc 4, loadavg 1.62 1.31 0.88 1/152 4255
   ref step gates: exit 1  (2026-12-24T12:31:45Z .. 2026-12-24T13:33:19Z)  timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATKIT,STARTER,NEWPLANE,NEWPLANE-BUILDS,STARTCHOOSER,ARCHETYPES,DESIGN,DESIGNCHECK,AIDS,PROPCLEAR,PROPFIT,SAVE,BENCH,ENGCONFIG,ENGINEDIALS,FRAMES,PARTS,PROCURE,TECH,TUTORLOCK,TUTORWALK,WATERRAMP,FLOATS,WIPLINE,SEAPLANE,FLOATSCLASSIC,FLOATSCLASSIC-WATER,HYDROTRIM,SIMWORKER-FLOAT,JOINPARITY,ENERGY,BOATLAB,CARDS,FLEET,BUILD > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/REF_gates.log 2>&1
+  ref2: same REF tree (four re-saved); status:  D flyDiy/career_core.67203272.js  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/lab/index.html  M flyDiy/lab/sw.js  M flyDiy/sw.js  M flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json  M flyDiy/tools/flight_core.js  M flyDiy/version.json 
+  ref2 step engconfig: exit 1  (2026-12-24T13:33:40Z .. 2026-12-24T13:38:26Z)  timeout 3600 node tools/_engconfig_check.js --jobs=2 > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/engconfig_REF.log 2>&1
+  ref2 step floatkit-check: exit 0  (2026-12-24T13:38:26Z .. 2026-12-24T13:39:05Z)  node tools/_floatkit_check.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/fk_ref.log 2>&1
 
 == four_leaves.txt (in full)
   .spec.cage.fltKitPrevDrop file undefined -> bake 0
@@ -74,7 +77,18 @@ NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/buil
 
 == four_rows.diff (B -> REF): not yet
 
-== four_rows_REF.txt: not yet
+== four_rows_REF.txt
+    ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+    ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+    ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+    ok    tile Four: engMount 6, the outer pair outboard of the inner
+    ok    the Engines row's Three / Four / Push-pull tiles are live
+    ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+    ok    four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.222 as drawn, 0.149 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+    ok    four      cut  2: beta 6.09 deg, r 7.13 deg/s, roll 9.3, hdg 1.48 deg, alt -3.0 m, rudder 0.225, thrust [463 463 -302 463] N - flies the circuit, one engine cut
+    ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
 
 == four_rows_B.txt: not yet
 
@@ -104,6 +118,23 @@ NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/buil
     ok     the chooser's Cub on floats: its disc -0.14 m over the water as baked, 0.31 m as born (keel 1 m)
     ok     ...with the seaplane pitch, its land pitch kept (seaplane)
     ok     ...and the Cub on wheels is born without them
+    ok     the editor's reading of the disc over the water agrees with the design check's (-0.142 / -0.142 m)
+    ok     and lowers the same Cub to the same height (1 m; the birth 1)
+  SAVED
+    ok     pa18_floats_2026-10-23.json opened: [1.91,"standard",2,1,0,1.91]
+    ok     client_cub_floats_2026-11-13.json opened: [1.91,"seaplane",2,1,0,1.91]
+    ok     cessnaFloatsWOrks.json opened: [2.06,"standard",2,1.08,0,2.06]
+    ok     Twin_busher_floats_4b.json opened: [1.91,"climb",3,0.87,0,1.91]
+    ok     pc6_floats_2026-11-13.json opened: [2.54,"climb",3,1.75,0,2.54]
+  FLOWN
+    ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+    ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+    ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+  
+  FLOATKIT: 51/51 ok
+  GATE FLOATKIT: PASS
+
+== fk_ref.log (tools/_floatkit_check.js on REF) last 15 lines
     ok     the editor's reading of the disc over the water agrees with the design check's (-0.142 / -0.142 m)
     ok     and lowers the same Cub to the same height (1 m; the birth 1)
   SAVED
