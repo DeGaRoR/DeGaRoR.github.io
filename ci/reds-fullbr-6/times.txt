@@ -30,3 +30,5 @@ line 15 start 2026-12-24T14:41:31Z
 line 15 end 2026-12-24T14:49:02Z exit 1
 line 16 start 2026-12-24T14:49:04Z
 line 16 end 2026-12-24T15:04:41Z exit 1
+line 17 start 2026-12-24T15:04:43Z
+line 17 end 2026-12-24T15:09:02Z exit 0
