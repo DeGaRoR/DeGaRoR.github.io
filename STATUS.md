@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T05:04:40Z (UTC)
+- updated: 2026-12-24T05:38:17Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (rset1 here). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, IDLE since 05:40Z: nothing running, queue empty. Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -31,13 +31,17 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- rset1 (from * World · airfields, WS-579; 80d6e86d5 = claude/pav-prof-1, no '(built)' commit, so built first; ROADLOD, FRAMECOST, ROUNDTRIP at --jobs=1; all node: FRAMECOST counts on a virtual clock): HERE since 04:25Z. FRAMECOST FAIL (23), ROADLOD FAIL (5); ROUNDTRIP CUT at 1800 s (ETIMEDOUT), re-running alone with a 3 h runner copy since 05:05Z. out: claude/ci-results-rset1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- rset1 (from * World · airfields, WS-579; 80d6e86d5 = claude/pav-prof-1, built; HERE 04:24-05:37Z): DONE. 0 PASS / 3 FAIL.
+  - ROADLOD FAIL (5): 8k, 10b, 11a, 11c, 11d (the zero cut's rollanim fallbacks, bufferSubData in the roll-out, the settled draw).
+  - FRAMECOST FAIL (23): the garage boot's compile/firstFrame/landing counts rose for both cub and cessna, and stand/world.terrainH 137.5 -> 149.5.
+  - ROUNDTRIP: CUT at 1800 s in the battery; re-run alone with a 3 h runner copy: FAIL (4), the same 4 rows as brutus1-pav's card (links 3 / 0 / 0 twice; the GRAPHICS door; the setup screen's sections). MB rows ok (1 / 17 / 0, 1 / 19 / 0).
+  out: claude/ci-results-rset1
 - livery-engcfg-1 (from * Livery; jobs/livery_engcfg_1.sh @2b7d3a7d6 unedited; HERE 03:49-04:08Z): DONE. ENGCONFIG FAIL on the ready cd24ed683 and its parent d2f7ac3db; the only difference is that the four matches its file on the ready. See For A0. out: claude/ci-results-livery-engcfg-1
 - reds-shapefit-1 (from * A0 REDS, WS-589 probe; 9a4700198, no build; HERE 02:43-03:40Z): DONE, run.txt ends 'END 0'. Probe exit 0. Before the fit, 4 cards were NOT ON THEIR WHEELS (skymaster, mw5, pittsAlike, spitfire); after it, none.
   Flown, 'circuit completes | full stop', nofit -> fit:
