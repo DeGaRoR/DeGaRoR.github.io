@@ -1,0 +1,8 @@
+RUNNING flr-3: part A in (A/); part B p-side PASS 0 / FAIL 0 / NO VERDICT 0 (0 of 3 lines)
+part B: claude/pilot-flare-rise-1 50670a7e2 built here (never committed); the 14 gates as 3 lines of node --max-old-space-size=4096 run_gates --jobs=2 (split only to fit a 2 h task); verdicts from GATE lines only
+
+
+
+(flr-1 m_gates.log not on claude/ci-results-flr-1 yet: no comparison)
+
+part A files: build.log, meta.txt, probe.txt, pushPull_fit.log, pushPull_fit_trace.log, pushPull_nofit.log, shape_fit.json, shape_nofit.json, skymaster_fit.log, skymaster_nofit.log

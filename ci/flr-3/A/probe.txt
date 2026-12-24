@@ -1,0 +1,22 @@
+== skymaster: stance fit {"s1Z":0.794,"s1Drop":0.453,"s2Drop":0.485,"passes":3,"wgDx":-0.57} | join errors prop: through the wing (10 of 288 points)
+  skymaster no fit | half tanks as loaded     | tricycle m 1009 | cgX 1.397 mainX 0.798 twX -0.054 | cg-mains 0.599 tw-cg -1.452 twShare -0.702 | noseOver 29.5 tipBack -29.5 | NOT ON ITS WHEELS
+  skymaster no fit | solo · full fuel         | tricycle m 1043 | cgX 1.407 mainX 0.798 twX -0.055 | cg-mains 0.610 tw-cg -1.462 twShare -0.715 | noseOver 29.5 tipBack -29.5 | NOT ON ITS WHEELS
+  skymaster no fit | solo · reserves          | tricycle m 988 | cgX 1.394 mainX 0.804 twX -0.049 | cg-mains 0.591 tw-cg -1.443 twShare -0.693 | noseOver 29.5 tipBack -29.5 | NOT ON ITS WHEELS
+  skymaster no fit | full cabin · full fuel   | tricycle m 1283 | cgX 1.393 mainX 0.776 twX -0.079 | cg-mains 0.617 tw-cg -1.472 twShare -0.721 | noseOver 33.2 tipBack -33.2 | NOT ON ITS WHEELS
+  skymaster no fit | full cabin · reserves    | tricycle m 1228 | cgX 1.391 mainX 0.795 twX -0.061 | cg-mains 0.596 tw-cg -1.452 twShare -0.696 | noseOver 33.0 tipBack -33.0 | NOT ON ITS WHEELS
+  skymaster fitted | half tanks as loaded     | tricycle m 1012 | cgX 1.448 mainX 1.863 twX 0.101 | cg-mains -0.415 tw-cg -1.347 twShare 0.235 | noseOver -17.9 tipBack 17.9
+  skymaster fitted | solo · full fuel         | tricycle m 1045 | cgX 1.455 mainX 1.864 twX 0.102 | cg-mains -0.408 tw-cg -1.354 twShare 0.232 | noseOver -17.4 tipBack 17.4
+  skymaster fitted | solo · reserves          | tricycle m 990 | cgX 1.443 mainX 1.862 twX 0.101 | cg-mains -0.420 tw-cg -1.342 twShare 0.238 | noseOver -18.3 tipBack 18.3
+  skymaster fitted | full cabin · full fuel   | tricycle m 1285 | cgX 1.493 mainX 1.866 twX 0.103 | cg-mains -0.373 tw-cg -1.390 twShare 0.211 | noseOver -17.6 tipBack 17.6
+  skymaster fitted | full cabin · reserves    | tricycle m 1230 | cgX 1.484 mainX 1.864 twX 0.101 | cg-mains -0.380 tw-cg -1.383 twShare 0.216 | noseOver -18.5 tipBack 18.5
+== pushPull: stance fit {"wgDx":-0.53,"s1Z":0.813,"s1Drop":0.44,"s2Drop":0.499,"passes":1} | join errors prop: through the wing (5 of 288 points)
+  pushPull no fit | half tanks as loaded     | tricycle m 999 | cgX 1.406 mainX 1.662 twX 0.091 | cg-mains -0.255 tw-cg -1.315 twShare 0.163 | noseOver -12.0 tipBack 12.0
+  pushPull no fit | solo · full fuel         | tricycle m 1034 | cgX 1.360 mainX 1.662 twX 0.091 | cg-mains -0.301 tw-cg -1.269 twShare 0.192 | noseOver -14.0 tipBack 14.0
+  pushPull no fit | solo · reserves          | tricycle m 979 | cgX 1.437 mainX 1.660 twX 0.089 | cg-mains -0.223 tw-cg -1.348 twShare 0.142 | noseOver -10.6 tipBack 10.6
+  pushPull no fit | full cabin · full fuel   | tricycle m 1274 | cgX 1.414 mainX 1.657 twX 0.086 | cg-mains -0.243 tw-cg -1.328 twShare 0.155 | noseOver -12.8 tipBack 12.8
+  pushPull no fit | full cabin · reserves    | tricycle m 1219 | cgX 1.474 mainX 1.655 twX 0.083 | cg-mains -0.181 tw-cg -1.391 twShare 0.115 | noseOver -9.7 tipBack 9.7
+  pushPull fitted | half tanks as loaded     | tricycle m 1001 | cgX 1.445 mainX 1.802 twX 0.103 | cg-mains -0.356 tw-cg -1.343 twShare 0.210 | noseOver -15.2 tipBack 15.2
+  pushPull fitted | solo · full fuel         | tricycle m 1036 | cgX 1.395 mainX 1.797 twX 0.098 | cg-mains -0.402 tw-cg -1.297 twShare 0.236 | noseOver -16.9 tipBack 16.9
+  pushPull fitted | solo · reserves          | tricycle m 981 | cgX 1.474 mainX 1.799 twX 0.100 | cg-mains -0.325 tw-cg -1.374 twShare 0.191 | noseOver -14.0 tipBack 14.0
+  pushPull fitted | full cabin · full fuel   | tricycle m 1276 | cgX 1.444 mainX 1.800 twX 0.101 | cg-mains -0.357 tw-cg -1.343 twShare 0.210 | noseOver -16.7 tipBack 16.7
+  pushPull fitted | full cabin · reserves    | tricycle m 1221 | cgX 1.510 mainX 1.801 twX 0.101 | cg-mains -0.291 tw-cg -1.409 twShare 0.171 | noseOver -14.0 tipBack 14.0
