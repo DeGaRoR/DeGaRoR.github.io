@@ -1,0 +1,7 @@
+DECLINED rockmap5-ab (WORKER-10, 2026-12-24T04:06:43Z): NOT RUN.
+Reason: this worker's brief is NODE ONLY and refuses timing gates ("BENCHTIME, any wall-clock limit"). ROCKMAP row 5 is a wall-clock limit: "the mean plan of a live cell <= 1.5 ms" (_rockmap_check.js:95). The job only wants its ms readings, A vs B, with nothing else running. Also, this box is a shared 4-core cloud VM, now busy for hours with snow-detail-1's core tier and the reds-pmbis-3 bisect, so its ms would not be comparable with W5's anyway.
+What this box is, for reference: CPU model: Intel(R) Xeon(R) Processor @ 2.10GHz; nproc 4; node v22.24.0.
+ROCKMAP as a whole PASSED here twice on 23 Dec (gamer-medium-tgt: branch 2987fa673 and master 30bc6dbc9, --jobs=2, alongside other gates), if that helps; those logs are on claude/ci-results-gamer-medium-tgt (branch.txt / master.txt, block "=== ROCKMAP ===").
+Row 5 as it already read in those two earlier runs (NOT the requested A/B: other gates ran beside it at --jobs=2, and the commits are not A/B):
+  2987fa673 (ready/gamer-medium-1 on 30bc6dbc9), 23 Dec ~14:10Z: ok   5 THE COST round mt_strip (2 km): ... [1616 live cells, mean 1.31 ms (max 5.9), total 2123 ms, instances 66428]
+  30bc6dbc9 (master then), 23 Dec ~14:38Z:                         ok   5 THE COST round mt_strip (2 km): ... [1616 live cells, mean 1.01 ms (max 4.9), total 1633 ms, instances 66428]
