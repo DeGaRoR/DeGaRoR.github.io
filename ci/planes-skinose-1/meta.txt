@@ -1,0 +1,6 @@
+job: planes-skinose-1
+sha: e3848d64a1cbc54881415a11b3e9864f6bde1763
+Z: e3848d64a1cbc54881415a11b3e9864f6bde1763 (claude/a0-brutus-1 tip)
+probes: _scratch_pc6mac.js _scratch_skistance.js _geargap.js from d1603e111 (untracked)
+variants: A as is; B fuel.litres 144 tank wing; C fuel {litres 144, tank nose} + energy.vessels [nose 45]
+out: claude/ci-results-planes-skinose-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

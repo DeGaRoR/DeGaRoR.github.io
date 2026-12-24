@@ -1,0 +1,34 @@
+RUNNING planes-skinose-1 (raw outputs; digest at DONE)
+
+######## A
+--- mac
+=== tools/fixtures/test_copies/pc6_skis.json (loaded): fuel.litres 492 wing xLE 0.413 chord 1.910
+  as loaded    mass 1849.7 cgX 1.121 cg 37.1 % np 50.7 % SM 0.136
+      solo · full fuel           L 492 m 1849.7 cgX 1.121 cg 37.1 % SM 0.136
+      solo · reserves            L 74 m 1515.1 cgX 1.130 cg 37.5 % SM 0.135
+      full cabin · full fuel     L 492 m 2409.7 cgX 1.295 cg 46.2 % SM 0.056
+      full cabin · reserves      L 74 m 2075.1 cgX 1.329 cg 48.0 % SM 0.033
+  at 144 L     mass 1569.4 cgX 1.130 cg 37.5 % np 51.0 % SM 0.135
+      solo · full fuel           L 144 m 1569.4 cgX 1.130 cg 37.5 % SM 0.135
+      solo · reserves            L 22 m 1471.4 cgX 1.133 cg 37.7 % SM 0.134
+      full cabin · full fuel     L 144 m 2129.4 cgX 1.324 cg 47.7 % SM 0.036
+      full cabin · reserves      L 22 m 2031.4 cgX 1.336 cg 48.3 % SM 0.031
+--- stance
+=== tools/fixtures/test_copies/pc6_skis.json
+  raw spec: fuel.litres 492 cabin.h 1.000 cabin.len 0.780 cabin.halfW 0.360 tailArm 5.650 gear {"type":"taildragger","x":0.4780894085236852,"y":-1.0190000000000001,"twX":6.22,"twY":0.01999999999999999,"ski":null}
+  raw full       | settled                  | taildragger m 1086 | cgX 1.055 mainX 0.214 twX 6.056 | cg-mains 0.841 tw-cg 5.001 twShare 0.144 | noseOver 25.1
+  raw 144 L      | settled                  | taildragger m 826 | cgX 1.115 mainX 0.324 twX 6.109 | cg-mains 0.790 tw-cg 4.994 twShare 0.137 | noseOver 25.1
+  loaded spec: fuel.litres 492 cabin.h 1.510 cabin.len 2.371 cabin.halfW 0.633 tailArm 7.107 gear {"type":"taildragger","x":0.07269347961439054,"y":-0.613350747078609,"twX":7.490591834763281,"twY":-0.023535895370104032,"ski":{"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","prot":0.03,"drop":0.06,"third":{"L":0.95,
+  loaded full    | settled                  | taildragger m 1850 | cgX 1.220 mainX -0.005 twX 7.434 | cg-mains 1.225 tw-cg 6.214 twShare 0.165 | noseOver 37.2
+  loaded 144 L   | settled                  | taildragger m 1569 | cgX 1.244 mainX 0.026 twX 7.464 | cg-mains 1.218 tw-cg 6.219 twShare 0.164 | noseOver 39.0
+--- ski (verdict / table lines)
+ARDENT {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1850,"fuelL":492,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":3,"maxSkiSinkCm":0,"maxSoftZcm":0,"skiPos":[0],"landing":null,"stopLeft":-9364,"says":["0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there"],"wallS":8}
+ARDENT {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1850,"fuelL":492,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":119.5,"maxSkiSinkCm":1.3,"maxSoftZcm":1.3,"skiPos":[1],"roll":90,"vLiftoff":31.2,"tRoll":73.4,"holdSlide":28.4,"to15m":286,"stripLeftAtLiftoff":86,"says":["1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot","37.9 backtrack: the run needs 172 m, 176 m ahead of the hold - back along the strip to its end (24 m more): the whole strip","48.1 pivot: the taxi point is behind — turning on the spot","65.9 backtrack: rolling on to the end of the strip (34 m from it) to turn round 9 m from it - the whole strip for the take-off","105.1 committed-takeoff: past the point of stopping at V=13.2 with 180 m left — Vr in 68 m, continuing"],"wallS":241}
+ARDENT {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1850,"fuelL":492,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":3,"maxSkiSinkCm":0,"maxSoftZcm":0,"skiPos":[0],"landing":null,"stopLeft":-9364,"says":["0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there"],"wallS":8}
+ARDENT {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1850,"fuelL":492,"persona":"expert","firstYield":{"t":27.02,"ph":"TAXI","V":1.19,"tail":{"s":83.3,"off":2.5,"clr":0.01,"ground":1038.9},"cg":{"s":77.1,"off":1.8},"reason":null},"damage":{"yields":1020,"breaks":16,"over":true,"reason":"a tail member broke"},"phase":"TAXI","t":31.1,"maxSkiSinkCm":20.8,"maxSoftZcm":20.8,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"says":["1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot"],"wallS":79}
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_packed | packed | 1850 | landing | STOPPED, td - m in | - | - | sink - m/s | -9364 | 0 / 0 | 0 | 0 y / 0 b |
+| skis_packed | packed | 1850 | take-off | off | 90 | 61 | 286 | 86 | 1.3 / 1.3 | 1 | 0 y / 0 b |
+| skis_powder | powder | 1850 | landing | STOPPED, td - m in | - | - | sink - m/s | -9364 | 0 / 0 | 0 | 0 y / 0 b |
+| skis_powder | powder | 1850 | take-off | TAXI | - | - | - | - | 20.8 / 20.8 |  | OVER a tail member broke |
