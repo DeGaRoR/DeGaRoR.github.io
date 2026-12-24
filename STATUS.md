@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T08:59:02Z (UTC)
+- updated: 2026-12-24T09:04:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rtbis-1 #2 (from * A0 REDS) + BESIDE IT livery-defmap-2 (from * Livery; livery_defmap_2.sh @ 1f1e174f4)
-- last progress: 08:59Z steps 9; run.log: [7ae02843da4cec53773d00c5a3304f3662f2b40b] WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD read
+- running job: livery-defmap-2 (from * Livery; RETRY alone after the first probe was killed for memory, exit 137)
+- last progress: 09:04Z reds-rtbis-1 #2 FINISHED; livery-defmap-2 retry alone
 - queue: empty
 
 ## Finished jobs
@@ -62,6 +62,7 @@
 - livery-skinsurf-1 (from * Livery; jobs/livery_skinsurf_1.sh @ 7cf85df2a, one change: DMGGLASS removed = SKIPPED-BROWSER): run by W8's helper session_01RorUqGk9w8urMmDoVeHLQq. A efe3a75c9 vs B c3e527099, 31 gates each: same verdicts except SKINMAT (A FAIL, B PASS); FAIL on both: ASSETS, MEDIA, PARTS, PROGRAMS. Fold-only rows: 2 SKINMAT rows (defines carries something other than AEROSKIN_SURF; projector field/box choice not a mix). out: claude/ci-results-livery-skinsurf-1 @ 3cb48998ea9c
 - livery-skinsurf-2 (from * Livery; jobs/livery_skinsurf_2.sh @ d9aff3a0a, one change: DMGGLASS = SKIPPED-BROWSER): helper session_01RorUqGk9w8urMmDoVeHLQq (archived after). A a3afe4d99: SKINMAT PASS now, SKINMAT --selftest exit 0 (0 MISSED); FAIL ASSETS, MEDIA, PARTS, PROGRAMS = the same as B (brutus-1); no A-only FAIL row, no B-only FAIL row. out: claude/ci-results-livery-skinsurf-2 @ 2389757fa
 - livery-four-2 (from * Livery; livery_four_2.sh @ b03bc56a7, unedited): brutus-1 9516e068a built, caches off; compare exit 1 (pushpull, trimotor, four DIFFER), --write exit 0; the four's rebake: 30 lines changed (four_diff.txt 51 lines), four.json kept whole. out: claude/ci-results-livery-four-2 @ 05cdb8b62 (ls-remote verified)
+- reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, p_rt2.sh, brutus-1 9bc7a13a5..df5e50ba9): END 0, 10 steps, none skipped, no kills. stage 1 first bad 020b98c99 'brutus-1: merge wx-menu-1'; stage 2 first bad ca8a19153 'WX-MENU: one weather menu ...'. The row reads links 0/0/0 at every good point, 3/0/0 at every bad one. Out branch already held run #1: committed on top (fast-forward), run #1 kept in history at 784a79a3b. out: claude/ci-results-reds-rtbis-1 @ 7d0cdd4e1c54
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
