@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-24 10:56Z
+# WORKER-2 status, 2026-12-24 11:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **skihold-1/b**, started 11:04Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -934,6 +935,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:38 skihold-1 (* Pilot: 8 gates h vs m, q SKISARDENT + direct trace) given to HELPER-D (free; lnz-1 runs on HELPER-A, so no need to wait); out claude/ci-results-skihold-1
 - 10:50 check: deform-skimu BASE side ending (8 of 9, SKISEL last). lnz-1 (HELPER-A): z, w, p in, m running. skihold-1 (HELPER-D): h running. No OOM since 08:03
 - 10:56 deform-skimu DONE: FIX and BASE both 8 PASS / SKISARDENT FAIL (1); FIX trades the packed-landing red (now 224 m run, 41 m past the end, reported) for a packed take-off red (stuck in TAXI at 150 s; BASE off in 49 m); SKIS slide-out 60.6 -> 31.7 m
+- 11:04 skihold-1 PART b (A0 first: b = brutus-1 ca43f895e + SKI-HOLD vs B = ca43f895e, 9 gates each) running HERE (my box was free; HELPER-D already on h/m/q); add-only pushes to claude/ci-results-skihold-1 (shared with HELPER-D), summary 'PART b DONE' when both are in
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
