@@ -2,11 +2,11 @@
 // parked_cook.js - THE PARKED AEROPLANES COOKED OFFLINE (G805, the architecture queue's C0b; QUEUE-C-2026-09-27 C0 item 3).
 // A sibling of premises_cook.js / world_prep.js: what the roll-out screen made on every run - each parked aeroplane
 // captured through the editor (a round trip, 2-3 s a key) and its far rungs baked on the GPU (G569) - is made HERE,
-// once, for the keys that are the same on every machine ('arch:' archetypes, 'stock:' designs), and shipped.
+// once, for the keys that are the same on every machine ('list:' default-list cards - ARCHETYPES RETIRED 24 Dec, an old record's archetype key read as its row by 25_airfield.js parkedKey -, 'stock:' designs), and shipped.
 //
 //   node tools/parked_cook.js                    # cook the keys the shipped premises park, write media/parked + the manifest
-//   node tools/parked_cook.js --keys arch:cub,arch:c172 --only    # cook these, keep the manifest's others (no prune)
-//   node tools/parked_cook.js --keys all         # every archetype and stock design the page lists
+//   node tools/parked_cook.js --keys list:1,list:50 --only    # cook these, keep the manifest's others (no prune)
+//   node tools/parked_cook.js --keys all         # every default-list card and stock design the page lists
 //   node tools/parked_cook.js --report           # cook in memory, print the sizes, write nothing
 //   node tools/parked_cook.js --check            # no browser: is the manifest's build this tree's build? (exit 1 if not)
 //   options: --page index.html (default; dev.html runs the loose src/) --port 8623 --fallback <main checkout>
@@ -52,12 +52,15 @@ const PORT = +opt('port', 8623), DPORT = 9700 + (process.pid % 80);
 const FALLBACK = opt('fallback', fs.existsSync('D:/Dev/DeGaRoR.github.io/flyDiy') && path.resolve(REPO).toLowerCase() !== path.resolve('D:/Dev/DeGaRoR.github.io').toLowerCase() ? 'D:/Dev/DeGaRoR.github.io' : null);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJSON = p => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return null; } };
+// an old record's archetype key read as its default-list row, as the page reads it (25_airfield.js parkedKey, ARCHETYPES RETIRED)
+let CORE = null;
+const parkedKeyOf = k => { if (!CORE) CORE = require('./flight_core.js'); return CORE.parkedKey ? CORE.parkedKey(k) : k; };
 
 // ---- the keys: the aircraft objects of every shipped premises fixture ------------------------------------------
 function fixtureKeys() {
   const dir = path.join(ROOT, 'tools', 'fixtures'), keys = new Set();
   const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') {
-    if (o.kind === 'aircraft' && typeof o.key === 'string' && /^(arch|stock):/.test(o.key)) keys.add(o.key);
+    if (o.kind === 'aircraft' && typeof o.key === 'string') { const k = parkedKeyOf(o.key); if (/^(list|stock):/.test(k)) keys.add(k); }
     for (const k in o) walk(o[k]); } };
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) walk(readJSON(path.join(dir, f)));
   return [...keys].sort();
@@ -156,7 +159,7 @@ const getJSON = url => new Promise((res, rej) => { http.get(url, r => { let b = 
     //  skips the boot's 'parked' step (G2100: no world rows under it), so PARKED.ready never came and every cook since stopped at
     //  "the garage never booted" (the last cook: 18 Nov). The cook asks for the boot it was written on. And &parktrio=0: the
     //  static trio, the default since 8b38df7dc (21 Nov, the user: player bakes deferred), stands parked aeroplanes in from
-    //  COOKED records and never captures live - capture() answered null, "no capture of arch:cub"; the cook IS the live capture)
+    //  COOKED records and never captures live - capture() answered null, "no capture of" the Cub; the cook IS the live capture)
     const url = 'http://localhost:' + PORT + '/flyDiy/' + PAGE + '?parkcook=0&world=none&boot=loadfirst&parktrio=0';
     const t0 = Date.now();
     await cmd('Page.navigate', { url });
@@ -166,7 +169,7 @@ const getJSON = url => new Promise((res, rej) => { http.get(url, r => { let b = 
     if (!ok) throw new Error('the garage never booted (' + url + ')');
     const info = await ev(`(() => { const R = window.FLYDIY_RENDERER, gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info');
       return { build: window.FLYDIY_BUILD || null, gpu: x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), cook: PARKED.COOK.on,
-               keys: PARKED.keys().map(k => k[0]).filter(k => /^(arch|stock):/.test(k)) }; })()`);
+               keys: PARKED.keys().map(k => k[0]).filter(k => /^(list|stock):/.test(k)) }; })()`);
     const ver = readJSON(path.join(ROOT, 'version.json'));
     console.log('parked_cook: ' + PAGE + ' build ' + info.build + ' (version.json ' + (ver && ver.build) + '), booted in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s on ' + info.gpu);
     if (info.cook) throw new Error('the page has the cook ON - ?parkcook=0 did not reach it');

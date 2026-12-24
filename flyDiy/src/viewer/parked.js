@@ -94,12 +94,13 @@
 // oriented box in the world; `PARKED.hitbox(grp)` reads them, `PARKED.boxes`
 // draws them.
 //
-// KEYS. 'arch:<key>' an archetype (CAGE_DESIGN.designBake), 'stock:<name>' a
-// stock design, 'mine:<slot>' one of your own saved builds — GARAGE_SPEC's
+// KEYS. 'list:<n>' a row of the default list (builds/lists/plane_lists.json: its card, through GARAGE_SPEC.listSpec -
+// ARCHETYPES RETIRED, the user 24 Dec 2026; an old record's archetype key is read as its row, 25_airfield.js parkedKey),
+// 'stock:<name>' a stock design, 'mine:<slot>' one of your own saved builds — GARAGE_SPEC's
 // stockSpec / slotSpec doors (G411). The parked spec flies nobody: the pilot
 // and every seat's occupancy are switched off before the capture.
 //
-// THE COOK (G805, the architecture queue's C0b). An 'arch:' or 'stock:' key is
+// THE COOK (G805, the architecture queue's C0b). A 'list:' or 'stock:' key is
 // the same aeroplane on every machine, so its capture and its bake are done
 // OFFLINE (tools/parked_cook.js: this file's own capture and bake, run in a
 // headless page on the GPU) and shipped: one gzip stream per key under
@@ -130,7 +131,14 @@
   // Matching diagnostic control: retain player props, load the frozen stock
   // packs exactly as the published build did, despite the audit build hash.
   const FROZEN_STOCK = STATIC_TRIO || !!(W.location && /[?&]parkstock=1(?:&|$)/.test(W.location.search || ''));
-  const TRIO_KEYS = ['arch:cub', 'arch:c172', 'arch:jodel'];
+  // THE STATIC TRIO's keys: the default list's Piper Cub, Cessna 172 and Jodel D112 (rows 1, 50, 2; ARCHETYPES RETIRED, 24 Dec -
+  // the packs cooked under the archetypes' keys (cub, c172, jodel) stand for them under the manifest's `aka` until the re-cook)
+  const TRIO_KEYS = ['list:1', 'list:50', 'list:2'];
+  const TRIO_NAMES = { 'list:1': 'Piper Cub', 'list:50': 'Cessna 172', 'list:2': 'Jodel D112' };
+  // the legacy alias (25_airfield.js parkedKey: an old record's archetype key is its default-list row), on every door a key enters by
+  const canon = k => (typeof parkedKey === 'function') ? parkedKey(k) : k;
+  // (the Chinook, list:8, stood as the Jodel's pack before - its old key's hash: kept, so the world looks the same)
+  const TRIO_STANDIN = { 'list:8': 'list:2' };
   // PERF-SIMPLIFY (the user 22 Nov: "For the based planes and the storage, I'd like to put this on hold. We can still load the
   // client cub, but the idea of live baking planes and adding them to the world or the garage was a small feature with a big
   // cost"): the player's planes based at an aerodrome (the apron fleet) and kept in a building (the garage's residents) are
@@ -138,7 +146,10 @@
   // unchanged (the node gates, with no page, keep exercising the drawing); the story's client Cub still stands on HOME's apron as the offline Cub prop (fleet_stand.js `only`)
   const based = () => { if (W.FLYDIY_BASED === true) return true; if (W.FLYDIY_BASED === false) return false; if (!W.location) return true; try { return !!(W.location && /[?&]based=1(?:&|$)/.test(W.location.search || '')); } catch (e) { return false; } };
   function staticKey(key) {
+    key = canon(key);
     if (!STATIC_TRIO) return key;
+    if (TRIO_KEYS.indexOf(key) >= 0) return key;
+    if (TRIO_STANDIN[key]) return TRIO_STANDIN[key];
     if (/jodel/i.test(key)) return TRIO_KEYS[2];
     if (/cessna|c172/i.test(key)) return TRIO_KEYS[1];
     if (/cub/i.test(key)) return TRIO_KEYS[0];
@@ -153,27 +164,52 @@
 
   // ---- the keys and their specs ----------------------------------------------
   function keys() {
-    if (STATIC_TRIO) return TRIO_KEYS.map(k => [k, 'static prop · ' + k.slice(5)]);
+    if (STATIC_TRIO) return TRIO_KEYS.map(k => [k, 'static prop · ' + TRIO_NAMES[k]]);
     const out = [];
-    const D = W.CAGE_DESIGN;
-    if (D && D.ARCHETYPES) for (const a of D.ARCHETYPES)
-      if (!(D.archInactive && D.archInactive(a))) out.push(['arch:' + a.key, 'archetype · ' + a.name]);
     const G = W.GARAGE_SPEC;
+    // the default list's rows with a card (ARCHETYPES RETIRED): GARAGE_SPEC.planeLists answers once, async - asked at the first
+    // call, listed from the next (the world editor's inspector redraws)
+    if (!LISTS.p && G && G.planeLists) try { LISTS.p = Promise.resolve(G.planeLists()).then(l => { LISTS.rows = (l || []).filter(p => p && p.file && !p.rides && !p.deleted); }, () => {}); } catch (e) {}
+    for (const p of LISTS.rows) out.push(['list:' + p.n, 'default list · ' + p.name]);
     if (G && G.stock) try { for (const n of G.stock()) out.push(['stock:' + n, 'stock · ' + n]); } catch (e) {}
     if (G && G.list) try { for (const n of G.list()) out.push(['mine:' + n, 'yours · ' + n]); } catch (e) {}
     return out;
   }
   // the whole spec a key names, as the build would fly it — a copy, nobody aboard
+  // a default-list card's spec (ARCHETYPES RETIRED): loaded once, async (GARAGE_SPEC.listSpec: the row's file through the load
+  // door's normalisation, a copy), kept here; a key asked before it lands answers null and its holders fill when it does.
+  // PARKED.listSpec(n, spec) seeds one (the node gates, which have no fetch)
+  const LISTS = { p: null, rows: [], spec: {}, loading: {} };
+  function listLoad(n) {
+    const G = W.GARAGE_SPEC;
+    if (LISTS.loading[n] || !G || typeof G.listSpec !== 'function') return;
+    LISTS.loading[n] = Promise.resolve(G.listSpec(n)).then(sp => {
+      if (!sp) { console.warn('parked: no card for list:' + n); return; }
+      LISTS.spec[n] = sp;
+      const key = 'list:' + n;
+      if (!W.PARKED.ready || REC[key] || !PENDING.some(p => p.key === key)) return;
+      if (W.PARKED.async) enqueue(key); else if (capture(key)) fillPending(key);
+    }, e => console.warn('parked: the card of list:' + n + ' did not load:', e && e.message || e));
+  }
+  // a key's spec once it can be had (a list card's load awaited): the cook's door
+  function specReady(key) {
+    key = canon(key);
+    const m = /^list:(\d+)$/.exec(String(key));
+    if (!m || LISTS.spec[+m[1]]) return Promise.resolve(specOf(key));
+    listLoad(+m[1]);
+    return Promise.resolve(LISTS.loading[+m[1]]).then(() => specOf(key));
+  }
+  function listSpec(n, spec) { if (spec) LISTS.spec[+n] = JSON.parse(JSON.stringify(spec)); return LISTS.spec[+n] || null; }
   function specOf(key) {
     if (typeof key !== 'string') return null;
+    key = canon(key);
     const i = key.indexOf(':');
     const kind = key.slice(0, i), name = key.slice(i + 1);
     let spec = null;
     try {
-      if (kind === 'arch') {
-        const D = W.CAGE_DESIGN;
-        const a = D && D.ARCHETYPES && D.ARCHETYPES.find(q => q.key === name);
-        if (a) spec = D.designBake(a.sel, a.over);
+      if (kind === 'list') {
+        const sp = LISTS.spec[+name];
+        if (sp) spec = JSON.parse(JSON.stringify(sp)); else listLoad(+name);
       } else if (kind === 'stock') spec = W.GARAGE_SPEC && W.GARAGE_SPEC.stockSpec ? W.GARAGE_SPEC.stockSpec(name) : null;
       else if (kind === 'mine') spec = W.GARAGE_SPEC && W.GARAGE_SPEC.slotSpec ? W.GARAGE_SPEC.slotSpec(name) : null;
     } catch (e) { console.warn('parked: spec of', key, e && e.message); spec = null; }
@@ -474,6 +510,7 @@
     // by the static trio's aeroplanes
     const carLive = !!spec0 && typeof key === 'string' && key.lastIndexOf('car:', 0) === 0;
     if (STATIC_TRIO && !carLive) { key = staticKey(key); if (!REC[key]) enqueue(key); return REC[key] || null; }
+    key = canon(key);
     if (REC[key]) return REC[key];
     if (!canCapture()) return null;
     flush();                                   // a batch in flight holds the editor: finish it first
@@ -1574,14 +1611,14 @@ self.onmessage = function (e) {
     }
   }
 
-  // ---- THE COOK (G805): the arch: / stock: keys stood from shipped bytes -----------------------
+  // ---- THE COOK (G805): the list: / stock: keys stood from shipped bytes -----------------------
   // V the container's version (a change of layout re-cooks: it is in the signature). The page reads
   // src/core/parked_packs.json once ({ keys: { key: { src, sig } } }), then each key's file once.
   const COOK = { V: 3, on: true, url: 'src/core/parked_packs.json', manP: null, man: null, loads: new Map(), waiting: new Set(),
                  pending: 0, all: null, allDone: false, why: {} };
   try { if (W.location && /[?&]parkcook=0(?:&|$)/.test(W.location.search || '')) COOK.on = false; } catch (e) {}
   const cookable = key => !!(COOK.on && W.PARKED && !W.PARKED.L0 && typeof fetch === 'function' && typeof key === 'string' &&
-    (key.lastIndexOf('arch:', 0) === 0 || key.lastIndexOf('stock:', 0) === 0));
+    (key.lastIndexOf('list:', 0) === 0 || key.lastIndexOf('stock:', 0) === 0));
   // THE SIGNATURE: what the bytes were made from. The spec (the aeroplane), the game's build (FLYDIY_BUILD: the core,
   // the inlined viewer - aeroskin's shaders, the decals - and the editor that captures), THIS FILE (the world pack is
   // not in FLYDIY_BUILD, and this file is the bake: the unwrap, the bake's shader splice, the cut, the container;
@@ -1720,7 +1757,7 @@ self.onmessage = function (e) {
   }
   // one key: the manifest's answer, the signature, the bytes, the record (REC[key]); null = capture it live
   function cookLoad(key) {
-    if (STATIC_TRIO) key = staticKey(key);
+    key = staticKey(key);
     let p = COOK.loads.get(key);
     if (p) return p;
     const t0 = performance.now();
@@ -1731,8 +1768,10 @@ self.onmessage = function (e) {
       if (!sig || sig !== e.sig) { COOK.why[key] = 'stale'; log(key, 'the cook is stale (' + e.sig + ', this build ' + sig + '): captured live'); return null; }
       return cookBytes(e.src).then(u8 => {
         const t1 = performance.now(), d = cookDecode(u8);
-        if (d.hdr.key !== key || d.hdr.sig !== sig) { COOK.why[key] = 'stale'; return null; }
+        // (`aka`: the key the pack was cooked under - the Cub archetype's for list:1 until the re-cook, ARCHETYPES RETIRED; the manifest names it)
+        if ((d.hdr.key !== key && d.hdr.key !== e.aka) || d.hdr.sig !== sig) { COOK.why[key] = 'stale'; return null; }
         const rec = cookRecord(W.THREE, d);
+        rec.key = key;
         rec.t = Math.round(performance.now() - t0);
         if (REC[key]) return REC[key];                // captured meanwhile (a synchronous door): that one stands
         REC[key] = rec;
@@ -1748,7 +1787,7 @@ self.onmessage = function (e) {
   // made later - the stream, the world editor - finds its record and never captures or fetches in flight
   function cookAll() {
     if (W.PROFILE && W.PROFILE.flight) return;   // PHONE-LIGHT (WS-391): the phone's test field stands no parked aeroplane - 11 MB fetched for nothing
-    if (COOK.all || COOK.allDone || !cookable('arch:')) return;
+    if (COOK.all || COOK.allDone || !cookable('list:1')) return;
     const fin = () => { COOK.all = null; COOK.allDone = true; };
     COOK.all = cookManifest().then(man => Promise.all((STATIC_TRIO ? TRIO_KEYS : Object.keys(man.keys).filter(cookable))
       .map(k => cookLoad(k).then(rec => { if (rec) fillPending(k); })))).then(fin, fin);
@@ -1758,6 +1797,7 @@ self.onmessage = function (e) {
   async function cookPack(key) {
     if (!bakeRenderer()) throw new Error('parked cook: no WebGL renderer to bake with');
     if (REC[key] && REC[key].cooked) throw new Error('parked cook: ' + key + ' is cooked in this page (load it with ?parkcook=0)');
+    if (!(await specReady(key))) throw new Error('parked cook: no spec for ' + key + ' (a list card needs GARAGE_SPEC.listSpec)');
     const rec = capture(key);
     if (!rec) throw new Error('parked cook: no capture of ' + key);
     const data = await bakeData(W.THREE, rec);
@@ -2244,7 +2284,7 @@ self.onmessage = function (e) {
 
   const trisOf = grp => { let n = 0; grp.traverse(o => { if (o.isMesh && o.geometry && o.visible) { const g = o.geometry; n += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return n; };
 
-  W.PARKED = { staticTrio: STATIC_TRIO, staticKey, keys, specOf, capture, captureAll, place, build, stance, feetOf, seatOf, hitboxOf, records: REC, pending: PENDING,
+  W.PARKED = { staticTrio: STATIC_TRIO, staticKey, keys, specOf, specReady, listSpec, canon, capture, captureAll, place, build, stance, feetOf, seatOf, hitboxOf, records: REC, pending: PENDING,
                async: false, flush, whenIdle, queued: () => ASYNC.queue.length + (ASYNC.run ? 1 : 0),   // G680: the roll-out screen's door
                fleetBusy: () => FLEET.busy,   // (EDITOR-WINS 1a: a fleet bake holds a foreign aeroplane in the editor - the edit history waits)
                LEVELS, CUT, WEAR, ready: false, boxes: false, cleanCapture: !W.__parkClean0 /* G2220: false re-opens the capture leak (the gate's negative control; ?parkclean=0) */, decodeImages, L0: false /* the interior rung, shelved: G571 */, quiet: false, trisOf, drawBoxes, exteriorMesh, cloneBlock, copyBlock,
