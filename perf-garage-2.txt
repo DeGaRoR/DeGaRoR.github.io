@@ -1,0 +1,9 @@
+# JOB perf-garage-2: the garage batch (WS-469, GARAGE-BATCH 2 + COLLAPSE), for * Garage · phone UI via A0 Assist. Run from flyDiy/. Out: claude/ci-results-perf-garage-2 (commit ci/perf-garage-2 only; never a build or a source file). ~90-120 min.
+# CARD = claude/perf-garage-2 ce2a24693f (sources only: BUILD it); BASE = claude/a0-brutus-1 ca43f895e6 (BUILD it too: its built files are master's).
+# Each side: git checkout -q -f <sha> && HEAD check (exit 9 if wrong) && node tools/build.js > ci/perf-garage-2/build_<side>.log 2>&1
+# Node gates --jobs=2, browser gates --jobs=1 (one Chrome), --no-build, --verbose, into ci/perf-garage-2/<side>_node.log and <side>_browser.log:
+#   NODE:    MATONCE PROGRAMS GARAGEFIRST GARAGEBUGS EDBUGS POSEHIDDEN ROOMMERGE COMMITHYGIENE
+#   BROWSER: FRAMECOST ROUNDTRIP INSTANT INSTANTREL GARAGEBUGS-PAGE GARAGETAPS SHEDSHADOW HANGARVIEW UISMOKE UISMOKE-PHONE PHONETAP PHONEBENCH PLANETHUMB
+# (if a gate id is unknown to run_gates.js, skip it and name it in the summary; never guess another id)
+# After each side: git checkout -q -f -- src tools builds index.html dev.html sw.js version.json
+# summary.txt: P/F per gate per side; every card FAIL row word for word marked NEW (not on base) or same; timing rows (ms) flagged as container timing, counts (draws, programs, uniforms, links) judged.
