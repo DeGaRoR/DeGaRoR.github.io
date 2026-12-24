@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 89 PASS / 7 FAIL / 0 NO VERDICT / 85 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 101 PASS / 7 FAIL / 0 NO VERDICT / 73 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -99,18 +99,18 @@ per gate:
   B36 RWYTREES: PASS
   B36 COVERBOOT: PASS
   B36 ROCKMAP: PASS
-  B37 ROCKDARK: PENDING
-  B37 IMPHOLD: PENDING
-  B37 LIFE: PENDING
-  B37 FLOATS: PENDING
-  B37 WIPLINE: PENDING
-  B37 HULL: PENDING
-  B37 FLOATSCLASSIC: PENDING
-  B37 PETRELTRIM: PENDING
-  B37 FLOATLETTERS: PENDING
-  B37 PLANEFICHE: PENDING
-  B37 PHYSPAGES: PENDING
-  B37 WINGSTRUCT: PENDING
+  B37 ROCKDARK: PASS
+  B37 IMPHOLD: PASS
+  B37 LIFE: PASS
+  B37 FLOATS: PASS
+  B37 WIPLINE: PASS
+  B37 HULL: PASS
+  B37 FLOATSCLASSIC: PASS
+  B37 PETRELTRIM: PASS
+  B37 FLOATLETTERS: PASS
+  B37 PLANEFICHE: PASS
+  B37 PHYSPAGES: PASS
+  B37 WINGSTRUCT: PASS
   B38 FLOATSCLASSIC-WATER: PENDING
   B38 SEAPLANE: PENDING
   B38 HYDROTRIM: PENDING
@@ -243,4 +243,6 @@ B35 START 2026-12-24T04:50:05Z DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOS
 B35 END 2026-12-24T04:56:15Z rc=0
 B36 START 2026-12-24T04:56:17Z WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,WETFX-PAGE,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP
 B36 END 2026-12-24T05:53:33Z rc=0
+B37 START 2026-12-24T05:53:35Z ROCKDARK,IMPHOLD,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,PHYSPAGES,WINGSTRUCT
+B37 END 2026-12-24T05:56:03Z rc=0
 

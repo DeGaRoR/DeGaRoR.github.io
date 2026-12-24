@@ -1,0 +1,68 @@
+[run_gates] 1/12 jobs done · running HULL 30 s, FLOATS 24 s
+[run_gates] 3/12 jobs done · running PHYSPAGES 21 s, PETRELTRIM 16 s
+[run_gates] 3/12 jobs done · running PHYSPAGES 51 s, PETRELTRIM 46 s
+[run_gates] 4/12 jobs done · running PHYSPAGES 81 s, FLOATSCLASSIC 9 s
+=== ROCKDARK ===
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== IMPHOLD ===
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+GATE IMPHOLD: PASS
+=== LIFE ===
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== WIPLINE ===
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 10.9 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== PETRELTRIM ===
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== PHYSPAGES ===
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (96 s)
+GATE PHYSPAGES: PASS
+=== WINGSTRUCT ===
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+
+──────── summary ────────
+ROCKDARK  PASS     3.2 s
+IMPHOLD   PASS     0.0 s
+LIFE      PASS     0.2 s
+FLOATS    PASS    32.6 s
+WIPLINE   PASS     6.5 s
+HULL      PASS    44.5 s
+FLOATSCLASSIC PASS    20.0 s
+PETRELTRIM PASS    66.4 s
+FLOATLETTERS PASS     0.0 s
+PLANEFICHE PASS     9.6 s
+PHYSPAGES PASS    95.8 s
+WINGSTRUCT PASS    17.3 s
+total            296.1 s
+wall             148.2 s  (jobs 2)
+
+BATTERY: PASS
