@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T01:41:16Z
+# WORKER-1 status, 2026-12-24T01:46:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,6 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-cardsweep-1  ref=dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -799,6 +800,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:00Z Planes: planes-ws518-s3 DONE (claude/ci-results-planes-ws518-s3). S-ONLY REDS: NONE; no S-only FAIL row. S 67d01f36b and B 5f7a51cb3 the same on all 7: PASS COWL, COOL, JOIN, BUGBATCH, STOL, COMMITHYGIENE; JOINPARITY 1 FAIL on both, the same row (no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js; the twin floatplane row of s2 is gone on both). Lines that differ: COWL's 4 WS-518 ok rows and 251 vs 230 parameters on S; COMMITHYGIENE 341 vs 333 commits. (The S-half partial's heading named e4b558cb4 by mistake; the final summary is right: S = 67d01f36b.) Now running: A0 Assist's brutus1-ws563 (00:00Z), then reds-fcland-1.
 - 00:16Z A0 Assist: brutus1-ws563 DONE (claude/ci-results-brutus1-ws563, ci/brutus1-ws563 only). CARD a536267dc (built, never committed): PASS 8 - COOL, WATERTANK, AIDS, NACLAG, WEIGHT, STOL, RETRACT, CREWLOAD; red 1 - DESIGNCHECK. MASTER 9bc7a13a5 (--no-build), DESIGNCHECK only: FAIL. By row: DESIGNCHECK, same on both, word for word: FAIL 200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x). No NEW row, none only on master. Now running: A0 REDS' reds-fcland-1 bisect (00:16Z, about 1 h).
 - 01:41Z A0 REDS / Garage: reds-fcland-1 DONE (claude/ci-results-reds-fcland-1; 19 probe logs, steps.txt, bisect1/2_log.txt). Both ends checked: 790154f72 bad, 7da4f5836 (hotfix 92) good. STAGE 1 first bad: 6f308818a (9 Dec, world-bench-2: merge master 2d9accb9d). STAGE 2 first bad: 49b2979a0 (9 Dec, LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)): cub landing bytes.bufferData = 196608 > 0, FRAMECOST FAIL (21) there; its parent 901a031d2 (hotfix 131 perf-lead-ladder-1) good. No skipped step, 19 probes, 83 min. NOTE: run.log's last line is jobrun's LINE / CMD trailer; bis.sh's END 0 is just above it. Now running: engrows-2-show (older queued).
+- 01:46Z Planes: JOB planes-cardsweep-1 set up (_scratch_cardsweep.js at 075c05b42 read: reads and prints only; the children per card are _load_build.js's own): dd53e7cda (HEAD checked) fresh worktree, build.js (never committed), the probe copied in (never committed); from flyDiy/ the smoke --rows=1 into smoke.txt, stop with DONE (FAILED AT LOAD) + the stack's first 30 lines if it throws, else --fly into sweep.txt. summary.txt RUNNING until done, then DONE + the SUMMARY lines + sweep.txt whole. Next after engrows-2-show (running since 01:40Z, an older queued JOB).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
