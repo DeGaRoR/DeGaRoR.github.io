@@ -3,3 +3,7 @@ ref 392d1499e72fe71db7f6f79a385573913ad3200e (claude/garage-openfus-4 (built loc
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T06:43:04Z
 NOTE: The gates of openfus1-gates-b whose processes the kernel killed for lack of memory at --jobs=2, rerun ONCE, ALONE, one gate per command at --jobs=1 (A0's default 3), with openfus's own flags otherwise: STRIPINC and INSTANT (killed, no GATE line = NO VERDICT) and STRIPWORKER (its two page children SIGKILLed, so its 'GATE STRIPWORKER: FAIL' came from that, not from a check row). This retry's GATE lines replace those two verdicts; anything still killed is NO VERDICT.
+S1-fetch: 2026-12-24T06:43:08Z -> 2026-12-24T06:43:25Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 392d1499e72fe71db7f6f79a385573913ad3200e && (git worktree remove --force /workspace/wt-openfus1-gates-b-oomretry 2>/dev/null; git worktree add -q --detach /workspace/wt-openfus1-gates-b-oomretry 392d1499e72fe71db7f6f79a385573913ad3200e)
+S2-head: 2026-12-24T06:43:25Z -> 2026-12-24T06:43:25Z exit 0: test "$(git rev-parse HEAD)" = "392d1499e72fe71db7f6f79a385573913ad3200e" && echo "HEAD 392d1499e72fe71db7f6f79a385573913ad3200e, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 392d1499e72fe71db7f6f79a385573913ad3200e, checked
+S3-build: 2026-12-24T06:43:25Z -> 2026-12-24T06:43:28Z exit 0: node flyDiy/tools/build.js
