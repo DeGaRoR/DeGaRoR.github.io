@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T06:19:47Z
+2026-12-24T06:21:32Z
 RUNNING: idle since 06:19Z
 QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: FREE / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: deform-ulretract (Deform; FIX 8437f04d4 vs BASE c361a101f, ULTRALIGHT+COMMITHYGIENE --jobs=1) / 6 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- CLAIM CLASH was a false alarm (helper 25 correction 21:13Z: the names it gave were written before reading the branches): no helper 19/9 claims ever existed; helper 8 did reds-fccf-1 and holds heatfix-2. Helpers 9, 19, 25 free
 - brutus1-g3 (* A0 Assist ~21:15Z; job file brutus1-g3.txt on claude/a0-hp3-jobs 5dfa7054f, read: card df5e50ba9 (build) vs master 9bc7a13a5 (built), 87 gates via run_gates_long (cap 10800 s), then card reds on master; checked: all 87 ids on the card, CREWSKIN + PANELRULES absent on master) -> helper 25 (free), alone
 - brutus1-g3 (helper 25, 21:27Z): claimed (b2a1c3cff, from master 9bc7a13a5); card worktree + the file's lines running
 - heatfix-2 DONE (helper 8; read on the branch a984234e1: gates.log + stripinc.log + engunits_verbose.log GATE lines): 3f14612bb PASS 8 / FAIL 0 / NO VERDICT 0 (PARTS ENGUNITS SKIS HEATNET STOL COOL JOIN STRIPINC); ENGUNITS 'byte-identical to the base, 49 of 49 (36 official planes + 13 engine layouts)'; SKIS section 1 all ok (7 builds, hashes = base). The 4 heatnet-h1d-1 branch-only reds (SKIS PARTS ENGUNITS NOCONES) - 3 of them now PASS here (NOCONES was not in this list)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - flr-1-m DONE (helper 23; claude/ci-results-flr-1-m): master 9bc7a13a5 14 gates PASS 7 / FAIL 7; APSMOOTH uncapped alone FAIL (5 level-test rows: cub h rms 1.33 m, jodel 50.9, c172 1.35, rufus 0.97, mosquito 24.98). Helper 23 free. Waiting on WORKER-4's p APSMOOTH, then the joint summary
 - flr-1 part A + B p side ended 06:19Z on WORKER-4 (see ci/flr-1)
 - deform-ulretract (* Deform ~06:15Z): FIX 8437f04d4 (only _ultralight_check.js row G) vs BASE c361a101f, build both, ULTRALIGHT,COMMITHYGIENE --jobs=1 -> helper 23. reds-pre-1 (* A0 REDS ~06:15Z): 6c900227b (parent c361a101f), no build per the job, 20 gates --jobs=2, run.txt ending END n -> helper 25
+- flr-1 DONE (Pilot; claude/ci-results-flr-1 summary.txt): p 0bc4cab21 7/8/0 vs m 9bc7a13a5 7/8/0 (15 gates); 23 red rows identical on both; NEW on p none; only on m 2 PILOTMATRIX rows (hamfist sink 0.82->2.04, swing 2.6->8.2): PILOTMATRIX 4 regressed on p vs 6 on m. Part A: pushPull fitted FAIL (2) (circuit null, BASE at 700 s); others PASS
