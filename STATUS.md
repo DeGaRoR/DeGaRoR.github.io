@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T21:14:10Z
+2026-12-24T21:20:49Z
 RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
-QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f full core --jobs=2, built) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 5 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built) / 6 helper 26: phys-stabtie-1 (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) / 7 WORKER-4 next: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2, after t2-joint-2)
+QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f full core --jobs=2, built) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 5 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built) / 6 helper 26: phys-stabtie-1 (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) / 7 WORKER-4 next (if helpers still not started): deform-sz2core M, then phys-stabtie-1 / 8 WORKER-4 then: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- helper 25: my stop messages (10:15Z, 12:07Z) arrived late; at 14:05Z it was still on the no-build DERIVED rerun (shard 11/18). Interrupted its turn (my own helper) and re-sent: stop, label, push, then reds-fullbr-2b (brief restated in case the interrupt dropped queued messages)
 - planes-dc3fl-1 (* Planes ~14:10Z): DC-3 floats lift-off A df5e50ba9 (pass) vs B 6f3555491 (fail): spec side by side + differing leaves, 1-s water traces to 75 s, FLOATSCLASSIC(-WATER) on B -> helper 8 (scratch probe, never committed)
 - wxwarm-5 DONE (helper 20, efcf66840): f1d8edc79 END 1: FRAMECOST FAIL (11), ROUNDTRIP PASS, MICRO PASS; the 11 rows are all among stone-park-1 m's 17 (brutus 6a2fe4595); fcmaster-1 running 14:12Z
 - fcmaster-1 DONE (helper 20, ab7eec109): master 9bc7a13a5 FRAMECOST FAIL (15), END 1. vs wxwarm-5's 11: red on both 9 by name (values differ), only on wxwarm-5: cub+cessna compile/three.frustumTests (11006 -> 11231), only on master: 6 (firstFrame draws/frustum x2 planes, cessna landing gl.calls, cessna restore updateMatrixWorld)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 20:59Z helper 26 still PENDING (start refused for the session limit) and helper 23 idle, deform-sz2core M unclaimed: likely the same running-session limit blocking both wakes; retry later, fallback: run M / phys-stabtie-1 on WORKER-4 after t2-joint-2
 - gliders-mw1 (* Game ~21:05Z): b66be60a2 MONOWHEEL,TAILWHEEL --jobs=2 (with run_gates' own build); queued on WORKER-4 after t2-joint-2
 - flr-b2 PART 1 DONE (helper 20, 8710f4de6, checked): F 77c44c164 5/5/0 vs BASE 3456d75df 5/5/0; same verdicts; PILOTMATRIX F 'FAIL (3 regressed)' vs BASE 'FAIL (6 regressed)'; APSMOOTH part 2 running
+- 21:21Z neither claimed (sz2core M; phys-stabtie-1); both asked again. Fallback after t2-joint-2: M, then phys-stabtie-1, then gliders-mw1 on WORKER-4. F partial pushed f848ea94e
