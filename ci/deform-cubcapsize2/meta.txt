@@ -1,0 +1,4 @@
+job: deform-cubcapsize2
+sha: 485a63865ae4c91639c488349feceeb5143a5f9a
+tree: 485a63865ae4c91639c488349feceeb5143a5f9a (claude/deform-skiplough-chain)
+out: claude/ci-results-deform-cubcapsize2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

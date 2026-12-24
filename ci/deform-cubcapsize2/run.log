@@ -1,0 +1,5 @@
+HEAD 485a63865ae4c91639c488349feceeb5143a5f9a
+build exit 0
+l_1.log [L=''] exit 0 11:41:30
+l_2.log [L='--lift 0.05'] exit 0 11:42:43
+l_3.log [L='--lift 0.15'] exit 0 11:43:57
