@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 17:24Z
+# WORKER-2 status, 2026-12-24 17:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **ef2-gates-1/S01**, started 17:07Z
+- **ef2-gates-1/S23**, started 17:43Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1008,6 +1008,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:12 gliders-abA / gliders-abB (* Game, A0 asked; A ed9c9c1c8, B 5a54c3182 = A + one 43_pilot.js commit; 8 gates --jobs=2 --verbose, the whole log pushed) queued on my box after labw-gates-1, A then B, each its own task. HELPER-J was created for it but its start was refused by the session limit; it stays pending and won't be messaged, so the pair runs once
 - 17:12 gliders-abB moved to ae6c9d77a (5a54c3182 + one commit: the water dump's timing) before it ran
 - 17:24 check: EDITFASTEQ shard 0/4 PASS (11 min), shard 1/4 running (S01, bh0uqyfly). Queue: S23 > gb-1 > labw-gates-1 BR, MA > gliders-abA, abB > hlodrt-1 BR, MA. HELPER-A b2reds-1; HELPER-D zones-w17-1; HELPER-J pending (refused). No OOM kill; 9 GB free
+- 17:43 ef2-gates-1 PART S01 (aab99bafb): EDITFASTEQ shards 0/4 and 1/4 PASS (36 min together); S23 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1016,6 +1017,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ef2-gates-1/S01 | 17:43 | end |  |
 | twin-posewin-3 | 17:07 | end | DONE twin-posewin-3: TWIN_BISECT_OK; HEAD 522d44cca42f1c9869cf23a482281fd74c471d7c checked (git rev-parse HEAD in /workspace/wtfix); build exit 0 (never committed); twin_bisect --mode page --posewin exit 0 17:07:38; -- the POSEWIN lines |
 | ef2-gates-1/P1 | 16:51 | end |  |
 | twin-posewin-2 | 16:26 | end | DONE twin-posewin-2: TWIN_BISECT_OK; HEAD 44d472cf1862e39f66c44156a133b713611b74b2 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); twin_bisect --mode page --posewin exit 0 16:26:01; -- the POSEWIN lines |
