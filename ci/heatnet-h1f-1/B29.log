@@ -219,3 +219,30 @@ GATE COOL: PASS
 [run_gates] 6/15 jobs done · running WS109/1 669 s, WS109/2 466 s
 [run_gates] 6/15 jobs done · running WS109/1 699 s, WS109/2 496 s
 [run_gates] 6/15 jobs done · running WS109/1 729 s, WS109/2 526 s
+[run_gates] 6/15 jobs done · running WS109/1 759 s, WS109/2 556 s
+[run_gates] 6/15 jobs done · running WS109/1 789 s, WS109/2 586 s
+[run_gates] 6/15 jobs done · running WS109/1 819 s, WS109/2 616 s
+[run_gates] 8/15 jobs done · running WS109/3 28 s, SHEETWORKER 11 s
+=== HEATNET ===
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+[run_gates] 10/15 jobs done · running WS109/3 58 s, SIMWORKER 9 s
+[run_gates] 10/15 jobs done · running WS109/3 88 s, SIMWORKER 39 s
+[run_gates] 10/15 jobs done · running WS109/3 118 s, SIMWORKER 69 s
+=== SIMWORKER ===
+
+52 checks, 0 failed, 72.5 s
+GATE SIMWORKER: PASS
+=== SHEETWORKER ===
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+47/47 checks
+GATE SHEETWORKER: PASS
+[run_gates] 11/15 jobs done · running WS109/3 148 s
+[run_gates] 11/15 jobs done · running WS109/3 178 s
+[run_gates] 11/15 jobs done · running WS109/3 208 s
+[run_gates] 11/15 jobs done · running WS109/3 238 s
+[run_gates] 11/15 jobs done · running WS109/3 268 s
+[run_gates] 11/15 jobs done · running WS109/3 298 s
+[run_gates] 11/15 jobs done · running WS109/3 328 s
+[run_gates] 12/15 jobs done · running APHONEST 19 s
