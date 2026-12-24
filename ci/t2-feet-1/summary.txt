@@ -1,0 +1,14 @@
+DONE t2-feet-1: Node.js v22.23.5 | exit=1 | FAILED lines: 0
+
+t2-feet-1 (World, archetypes retire T2): world/t2-archretire 265c8cc3a (HEAD checked), no build; from flyDiy/: node tools/parked_feet.js --json feet.json > feet.txt (read before the run: it loads each default-list card and writes only the --json file). Files: feet.txt (whole), feet.json, run.log.
+HEADCHECK git rev-parse HEAD = 265c8cc3a2b914d6d10039731f6715ad9048a674 = the job's ref 265c8cc3a2b914d6d10039731f6715ad9048a674
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T11:11:12Z)
+start 11:11:12: world/t2-archretire 265c8cc3a, fresh detached worktree, no build (tools/flight_core.js committed); cd flyDiy && node tools/parked_feet.js --json <ci/t2-feet-1>/feet.json > <ci/t2-feet-1>/feet.txt 2>&1 (the output dir taken as the repo root's ci/t2-feet-1, as every result)
+end 11:11:12, 0 s, exit=1
+
+# the last line of feet.txt (before exit=):
+Node.js v22.23.5
+exit=1
+
+# every FAILED line:
+  (none)
