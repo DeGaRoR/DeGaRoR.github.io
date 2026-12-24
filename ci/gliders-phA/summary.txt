@@ -1,4 +1,4 @@
-PART gliders-phA at ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1: 7 PASS / 4 FAIL / 0 NO VERDICT
+DONE gliders-phA at ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1: 7 PASS / 4 FAIL / 0 NO VERDICT
 ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1: fetched by full SHA, HEAD checked, node tools/build.js in flyDiy in a throwaway worktree, never committed. Nothing edited.
 run: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=<ids> > run_<line>.log (timeout 6600 each, under the 2 h cap; lines: L1: APSMOOTH,ARCHETYPES,ULTRALIGHT,TOW; L2: GLIDE,WINCH,SAILPLANE,ENGINELESS,WATERTANK,SOAR; L3: PILOTMATRIX). run.log = the line logs in order, whole. A gate with no GATE line or exit code null rerun alone at --jobs=1 > rerun_<G>.log.
 ids missing on this ref (dropped): none
