@@ -1,6 +1,6 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4, 5 of 20
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 42 / FAIL 0 / NO VERDICT 0
+lines done: 1, 2, 3, 4, 5, 6 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 55 / FAIL 1 / NO VERDICT 0
 
 SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
 LIVERYREACH            GATE LIVERYREACH: PASS [line 3]
@@ -44,3 +44,18 @@ ROCKS                  GATE ROCKS: PASS [line 5]
 DRAGROWS               GATE DRAGROWS: PASS [line 5]
 IMPHOLD                GATE IMPHOLD: PASS [line 5]
 DMGPOD                 GATE DMGPOD: PASS [line 5]
+GEARFALL               GATE GEARFALL: PASS [line 6]
+WATERRAMP              GATE WATERRAMP: PASS [line 6]
+DMGSKINGPU             GATE DMGSKINGPU: FAIL [line 6]
+    FAIL  app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state's guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out's crash prelink (row 14: once a model, the switch respected) - nowhere else
+AIDS                   GATE AIDS: PASS [line 6]
+WHEELSIZE              GATE WHEELSIZE: PASS [line 6]
+SIMWORKER              GATE SIMWORKER: PASS [line 6]
+BENCH                  GATE BENCH: PASS [line 6]
+DMGFPS                 GATE DMGFPS: PASS [line 6]
+WATERDAMP              GATE WATERDAMP: PASS [line 6]
+STAGES                 GATE STAGES: PASS [line 6]
+KTX2                   GATE KTX2: PASS [line 6]
+BOATLAB                GATE BOATLAB: PASS [line 6]
+OBSTACLE               GATE OBSTACLE: PASS [line 6]
+COOKRETRY              GATE COOKRETRY: PASS [line 6]
