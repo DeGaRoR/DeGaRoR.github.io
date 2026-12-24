@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 12:29Z
+# WORKER-2 status, 2026-12-24 12:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -947,6 +947,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:24 disc-c DONE (HELPER-A, claude/ci-results-disc-c f7b595b63): AFB0220 PASS, MUDLADDER PASS, every exit 0; reach: 79 of 81 paved polygons moved, 0 samples outside the band, 4096 moved AWAY from terrainH past liftIn; biggest a41~d apron:sand near w18 (-3572.5 mm). .bin dumps (138.7 MB each) deleted, never committed. disc-a2 running on HELPER-A
 - 12:24 floatkit-r6 (* Planes · seaplanes, A0 ordered: REF floatkit-props-4 b6c708cd3 with the four re-saved vs B brutus-1 c6ff5cd98; 35 gates a side, engconfig four rows, FLOATKIT) given to HELPER-A after disc-a2 (my box: part b, then zones-fix-3); out claude/ci-results-floatkit-r6
 - 12:29 disc-a2 DONE (HELPER-A, claude/ci-results-disc-a2 849dfba57): AFB0220 PASS, MUDLADDER PASS, build 0. floatkit-r6 REF now running on HELPER-A (--write also rewrites pushpull and trimotor: leaves recorded, those two restored to HEAD so REF runs with only the four re-saved)
+- 12:50 skihold-1 m in (HELPER-D, 8612f4b25): m 4 PASS / 4 FAIL; h vs m only SKISARDENT differs (h's extra row: PACKED TAKE-OFF off in null m); PACKED LANDING red on both. q running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
