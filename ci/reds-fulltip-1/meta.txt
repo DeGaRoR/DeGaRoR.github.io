@@ -1,0 +1,5 @@
+job: reds-fulltip-1 (* A0 REDS, with A0's go)
+ref: 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1); git rev-parse HEAD in the worktree = 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+list: fulltip/reds-fulltip-1.txt @ d625e2281e747824a2ebb0ed0e7e478bd08736d9
+utc start 2026-12-24T16:33:03Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud), one lane, nothing beside it
+no build; tools/run_gates_long.js made by line 2 (uncommitted)

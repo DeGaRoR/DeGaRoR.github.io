@@ -1,0 +1,128 @@
+RUNNING reds-fulltip-1: 2 PASS / 0 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 111 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 1 of 24
+
+ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, "brutus-1 (built)"), HEAD checked before every line; NO build (the core as committed). List: fulltip/reds-fulltip-1.txt @ d625e2281 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
+SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
+OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
+
+== one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
+  BUILT              | PASS            | PASS
+  COMMITHYGIENE      | PASS            | PASS
+  BOOT               | PENDING         | 
+  STAND              | PENDING         | 
+  BEACON             | PENDING         | 
+  SHADOWSKY          | PENDING         | 
+  WS156              | PENDING         | 
+  RAIN               | PENDING         | 
+  ENGINEDIALS        | PENDING         | 
+  COWL               | PENDING         | 
+  STOREDRAW          | PENDING         | 
+  GEAR               | PENDING         | 
+  PANEL              | PENDING         | 
+  HANGAR             | PENDING         | 
+  OBSTFRAME          | PENDING         | 
+  MEDIA              | PENDING         | 
+  SINKVIS            | PENDING         | 
+  STRUT              | PENDING         | 
+  AERO               | PENDING         | 
+  MIRROWN            | PENDING         | 
+  DERELICT           | PENDING         | 
+  STRIPGROUND        | PENDING         | 
+  DEFAULT            | PENDING         | 
+  MISSIONS           | PENDING         | 
+  MUDCOAT            | PENDING         | 
+  KNIFE              | PENDING         | 
+  RWYKIT             | PENDING         | 
+  WORLDRENDER        | PENDING         | 
+  VEHICLE            | PENDING         | 
+  PLANEFICHE         | PENDING         | 
+  INTROSCENE         | PENDING         | 
+  GROUNDQUERY        | PENDING         | 
+  CLOUDGHOST         | PENDING         | 
+  SMALLFAR           | PENDING         | 
+  VIEW               | PENDING         | 
+  HYDRODYN           | PENDING         | 
+  NODUMMY            | PENDING         | 
+  CLIMATE            | PENDING         | 
+  LIVERY             | PENDING         | 
+  BATTPLACE          | PENDING         | 
+  CLIP               | PENDING         | 
+  WEIGHT             | PENDING         | 
+  MATLIB             | PENDING         | 
+  ENGDRAWN           | PENDING         | 
+  METKIT             | PENDING         | 
+  HINGE              | PENDING         | 
+  LIVERYFRAME        | PENDING         | 
+  HULL               | PENDING         | 
+  COVER              | PENDING         | 
+  DASH               | PENDING         | 
+  FLIGHTQ            | PENDING         | 
+  BIPLANE            | PENDING         | 
+  VILLAGE            | PENDING         | 
+  AUDIOENG           | PENDING         | 
+  DMGINTEGRITY       | PENDING         | 
+  DMGWRECK           | PENDING         | 
+  TAILSKIN           | PENDING         | 
+  DMGFLOATTO         | PENDING         | 
+  GE                 | PENDING         | 
+  AUDIO              | PENDING         | 
+  DMGHULL            | PENDING         | 
+  PILOTACT           | PENDING         | 
+  WIPLINE            | PENDING         | 
+  FLEX               | PENDING         | 
+  DMGINST            | PENDING         | 
+  SPLAT              | PENDING         | 
+  DMGGLASS           | SKIPPED-BROWSER | playwright (chromium)
+  WETFX-PAGE         | PENDING         | 
+  FRAMECOST          | PENDING         | 
+  FREIGHT            | PENDING         | 
+  CESSNAVREF         | PENDING         | 
+  INSTANTREL         | PENDING         | 
+  MONOWHEEL          | PENDING         | 
+  LINEUP             | PENDING         | 
+  DMGSCAR            | PENDING         | 
+  RADIALDIV          | PENDING         | 
+  TOUR               | PENDING         | 
+  RETRACT            | PENDING         | 
+  FLOATDUP           | SKIPPED-BROWSER | spawns Chrome (--headless, CDP)
+  HITBOX             | PENDING         | 
+  PAVEXACT           | PENDING         | 
+  SIMWORKER-PAGE     | PENDING         | 
+  SIMWORKER-EDGES    | PENDING         | 
+  RWYTREES           | PENDING         | 
+  IMPSHARE           | SKIPPED-BROWSER | require('./page_rig.js')
+  ANGLEDLEG          | PENDING         | 
+  CERTPACE           | PENDING         | 
+  FLYTANK            | PENDING         | 
+  MOUNTMATCH         | PENDING         | 
+  EXPERIENCE         | PENDING         | 
+  SCENERYLIGHTS      | PENDING         | 
+  LIVERYREACH        | PENDING         | 
+  BENCHREPORT        | PENDING         | 
+  GARAGEFIRST        | PENDING         | 
+  ENERGYBASE         | PENDING         | 
+  FLIGHTEVIDENCE     | PENDING         | 
+  GROUNDBOX          | PENDING         | 
+  NAVAID             | PENDING         | 
+  PILOTS             | PENDING         | 
+  MISSIONLIVE        | PENDING         | 
+  TARR               | PENDING         | 
+  GENPAIRS           | PENDING         | 
+  ATMOS              | PENDING         | 
+  SNAPSHOTS          | PENDING         | 
+  GFX                | PENDING         | 
+  ATMO               | PENDING         | 
+  GLLOSS             | PENDING         | 
+  SHEETWORKER        | PENDING         | 
+  GARAGEBUGS         | SKIPPED-BROWSER | spawns tools/plane_shot.js, which launches Chrome
+  PHONEFX            | PENDING         | 
+  DMGPAGEW           | PENDING         | 
+  DMGOCCUPANT        | PENDING         | 
+  CABINFAR           | PENDING         | 
+  CARDNAME           | PENDING         | 
+  FLYPOSE            | PENDING         | 
+  MATONCE            | PENDING         | 
+  WXMENU             | PENDING         | 
+
+== DERIVED (tools/_derived_check.js --planes list:N, one process each)
+
+== every FAIL row, word for word, by gate
