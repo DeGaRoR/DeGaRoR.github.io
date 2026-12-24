@@ -1,1 +1,4 @@
-IN PROGRESS (0 of 21 lines done) - started 16:35:12Z
+IN PROGRESS (1 of 20 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+
+One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
+
