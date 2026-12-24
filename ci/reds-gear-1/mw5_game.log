@@ -1,0 +1,24 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Whittaker-alike: flies the rule tail — 
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.092 cgX 1.087 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+           designBake | half tanks as loaded     | tricycle m 310 | cgX 1.144 mainX 1.481 twX -0.192 | cg-mains -0.338 tw-cg -1.335 twShare 0.202 | noseOver -13.6 tipBack 13.6
+           designBake | solo · full fuel         | tricycle m 318 | cgX 1.116 mainX 1.447 twX -0.192 | cg-mains -0.331 tw-cg -1.308 twShare 0.202 | noseOver -13.3 tipBack 13.3
+           designBake | solo · reserves          | tricycle m 306 | cgX 1.153 mainX 1.442 twX -0.194 | cg-mains -0.289 tw-cg -1.347 twShare 0.177 | noseOver -11.8 tipBack 11.8
+           designBake | full cabin · full fuel   | tricycle m 398 | cgX 1.185 mainX 1.445 twX -0.195 | cg-mains -0.260 tw-cg -1.381 twShare 0.159 | noseOver -11.5 tipBack 11.5
+           designBake | full cabin · reserves    | tricycle m 386 | cgX 1.211 mainX 1.439 twX -0.201 | cg-mains -0.228 tw-cg -1.412 twShare 0.139 | noseOver -10.2 tipBack 10.2
+           flown | half tanks as loaded     | tricycle m 292 | cgX 1.168 mainX 1.257 twX -0.195 | cg-mains -0.089 tw-cg -1.363 twShare 0.061 | noseOver -5.9 tipBack 5.9
+           flown | solo · full fuel         | tricycle m 298 | cgX 1.144 mainX 1.255 twX -0.197 | cg-mains -0.111 tw-cg -1.342 twShare 0.076 | noseOver -7.3 tipBack 7.3
+           flown | solo · reserves          | tricycle m 290 | cgX 1.186 mainX 1.264 twX -0.188 | cg-mains -0.078 tw-cg -1.374 twShare 0.054 | noseOver -5.2 tipBack 5.2
+           flown | full cabin · full fuel   | tricycle m 298 | cgX 1.144 mainX 1.255 twX -0.197 | cg-mains -0.111 tw-cg -1.342 twShare 0.076 | noseOver -7.3 tipBack 7.3
+           flown | full cabin · reserves    | tricycle m 290 | cgX 1.186 mainX 1.264 twX -0.188 | cg-mains -0.078 tw-cg -1.374 twShare 0.054 | noseOver -5.2 tipBack 5.2
+  ok     Whittaker-alike: no NaN in flight
+  FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+  ok     Whittaker-alike: full stop inside 700 s
+           8.5 s  rejected-takeoff  will not reach Vr: 0.07 m/s^2 needs 937 m more, 1020 m left
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

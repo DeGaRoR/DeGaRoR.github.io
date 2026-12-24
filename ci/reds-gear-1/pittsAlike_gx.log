@@ -1,0 +1,24 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  aerobatic biplane: flies the rule tail — 
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.6/50 · LD 5.2/12 · TORun 206.0/420
+           ARCH_RESTORE: 1 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.240 cgX 0.427 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
+           designBake | half tanks as loaded     | taildragger m 651 | cgX 0.588 mainX 0.060 twX 3.962 | cg-mains 0.527 tw-cg 3.374 twShare 0.135 | noseOver 24.4
+           designBake | solo · full fuel         | taildragger m 686 | cgX 0.562 mainX 0.027 twX 3.962 | cg-mains 0.535 tw-cg 3.400 twShare 0.136 | noseOver 24.4
+           designBake | solo · reserves          | taildragger m 631 | cgX 0.602 mainX 0.031 twX 3.964 | cg-mains 0.571 tw-cg 3.362 twShare 0.145 | noseOver 26.5
+           designBake | full cabin · full fuel   | taildragger m 766 | cgX 0.635 mainX 0.013 twX 3.952 | cg-mains 0.622 tw-cg 3.318 twShare 0.158 | noseOver 29.2
+           designBake | full cabin · reserves    | taildragger m 711 | cgX 0.673 mainX 0.013 twX 3.951 | cg-mains 0.660 tw-cg 3.278 twShare 0.168 | noseOver 31.4
+           flown | half tanks as loaded     | taildragger m 603 | cgX 0.559 mainX 0.194 twX 5.020 | cg-mains 0.365 tw-cg 4.461 twShare 0.076 | noseOver 20.5
+           flown | solo · full fuel         | taildragger m 611 | cgX 0.550 mainX 0.182 twX 5.018 | cg-mains 0.367 tw-cg 4.468 twShare 0.076 | noseOver 20.5
+           flown | solo · reserves          | taildragger m 598 | cgX 0.560 mainX 0.181 twX 5.016 | cg-mains 0.379 tw-cg 4.457 twShare 0.078 | noseOver 21.2
+           flown | full cabin · full fuel   | taildragger m 611 | cgX 0.550 mainX 0.182 twX 5.018 | cg-mains 0.367 tw-cg 4.468 twShare 0.076 | noseOver 20.5
+           flown | full cabin · reserves    | taildragger m 598 | cgX 0.560 mainX 0.181 twX 5.016 | cg-mains 0.379 tw-cg 4.457 twShare 0.078 | noseOver 21.2
+  ok     aerobatic biplane: no NaN in flight
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: full stop inside 700 s
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

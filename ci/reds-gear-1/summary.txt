@@ -7,10 +7,26 @@ da62_gx.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — rejected-takeoff
 da62_gxtw.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — rejected-takeoff
+mw5_game.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+mw5_gx.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+mw5_gxtw.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   Whittaker-alike: the circuit completes — capsized
+p38_game.log: (no GATE line)  (running)
+pittsAlike_game.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
+pittsAlike_gx.log: GATE ARCHETYPES: PASS  (running)
+pittsAlike_gxtw.log: GATE ARCHETYPES: PASS  (running)
 pushPull_game.log: GATE ARCHETYPES: FAIL (2)  (running)
      FAIL   Push-pull starter: the circuit completes — null
      FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
-pushPull_gx.log: (no GATE line)  (running)
+pushPull_gx.log: GATE ARCHETYPES: FAIL (2)  (running)
+     FAIL   Push-pull starter: the circuit completes — null
+     FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+pushPull_gxtw.log: GATE ARCHETYPES: FAIL (2)  (running)
+     FAIL   Push-pull starter: the circuit completes — null
+     FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
 skymaster_game.log: GATE ARCHETYPES: FAIL (2)  (running)
      FAIL   Skymaster-alike: the circuit completes — null
      FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s

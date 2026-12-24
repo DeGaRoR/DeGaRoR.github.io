@@ -19,3 +19,19 @@ skymaster gxtw:  FAIL Skymaster-alike: the circuit completes — null |  FAIL Sk
      flown | half tanks as loaded | tricycle m 1016 | cgX 1.377 mainX 1.911 twX -0.421 | cg-mains -0.534 tw-cg -1.798 twShare 0.229 | noseOver -24.5 tipBack 24.5
 pushPull game:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s | ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.129 cgX 1.326 | wings.0.xLE ? / 0.918 | engines x ?,? / -0.985,2.558
      flown | half tanks as loaded | tricycle m 979 | cgX 1.373 mainX 1.661 twX 0.091 | cg-mains -0.288 tw-cg -1.282 twShare 0.184 | noseOver -13.5 tipBack 13.5
+pushPull gx:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s | ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.126 cgX 1.330 | wings.0.xLE ? / 0.918 | engines x ?,? / -0.985,2.558
+     flown | half tanks as loaded | tricycle m 980 | cgX 1.377 mainX 1.924 twX 0.090 | cg-mains -0.547 tw-cg -1.288 twShare 0.298 | noseOver -24.5 tipBack 24.5
+pushPull gxtw:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s | ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.129 cgX 1.326 | wings.0.xLE ? / 0.918 | engines x ?,? / -0.985,2.558
+     flown | half tanks as loaded | tricycle m 981 | cgX 1.376 mainX 1.925 twX -0.432 | cg-mains -0.549 tw-cg -1.808 twShare 0.233 | noseOver -24.7 tipBack 24.7
+mw5 game:  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.092 cgX 1.087 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+     flown | half tanks as loaded | tricycle m 292 | cgX 1.168 mainX 1.257 twX -0.195 | cg-mains -0.089 tw-cg -1.363 twShare 0.061 | noseOver -5.9 tipBack 5.9
+mw5 gx:  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.100 cgX 1.077 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+     flown | half tanks as loaded | tricycle m 293 | cgX 1.097 mainX 1.263 twX -0.269 | cg-mains -0.166 tw-cg -1.366 twShare 0.108 | noseOver -10.8 tipBack 10.8
+mw5 gxtw:  FAIL Whittaker-alike: the circuit completes — capsized |  ok Whittaker-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.105 cgX 1.070 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+     flown | half tanks as loaded | tricycle m 294 | cgX 1.152 mainX 1.372 twX -0.436 | cg-mains -0.220 tw-cg -1.588 twShare 0.122 | noseOver -14.6 tipBack 14.6
+pittsAlike game:  FAIL aerobatic biplane: the circuit completes — rejected-takeoff |  ok aerobatic biplane: full stop inside 700 s | ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.231 cgX 0.438 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
+     flown | half tanks as loaded | taildragger m 603 | cgX 0.254 mainX 0.861 twX 4.117 | cg-mains -0.607 tw-cg 3.863 twShare -0.186 | noseOver -37.5 | NOT ON ITS WHEELS
+pittsAlike gx:  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s | ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.240 cgX 0.427 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
+     flown | half tanks as loaded | taildragger m 603 | cgX 0.559 mainX 0.194 twX 5.020 | cg-mains 0.365 tw-cg 4.461 twShare 0.076 | noseOver 20.5
+pittsAlike gxtw:  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s | ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.244 cgX 0.423 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
+     flown | half tanks as loaded | taildragger m 603 | cgX 0.566 mainX 0.196 twX 4.841 | cg-mains 0.370 tw-cg 4.275 twShare 0.080 | noseOver 20.8

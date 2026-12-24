@@ -1,0 +1,26 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Push-pull starter: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Push-pull starter: clamp did not bite the declared span
+  ok     Push-pull starter: clamp did not bite the declared chord
+  ok     Push-pull starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.0/50 · LD 6.5/12 · TORun 103.0/420
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.129 cgX 1.326 | wings.0.xLE ? / 0.918 | engines x ?,? / -0.985,2.558
+           designBake | half tanks as loaded     | tricycle m 858 | cgX 1.187 mainX 1.566 twX -0.195 | cg-mains -0.379 tw-cg -1.382 twShare 0.215 | noseOver -15.6 tipBack 15.6
+           designBake | solo · full fuel         | tricycle m 894 | cgX 1.124 mainX 1.499 twX -0.211 | cg-mains -0.376 tw-cg -1.335 twShare 0.220 | noseOver -15.4 tipBack 15.4
+           designBake | solo · reserves          | tricycle m 839 | cgX 1.196 mainX 1.503 twX -0.207 | cg-mains -0.307 tw-cg -1.403 twShare 0.179 | noseOver -12.8 tipBack 12.8
+           designBake | full cabin · full fuel   | tricycle m 974 | cgX 1.153 mainX 1.504 twX -0.207 | cg-mains -0.351 tw-cg -1.360 twShare 0.205 | noseOver -14.9 tipBack 14.9
+           designBake | full cabin · reserves    | tricycle m 919 | cgX 1.219 mainX 1.506 twX -0.204 | cg-mains -0.287 tw-cg -1.423 twShare 0.168 | noseOver -12.4 tipBack 12.4
+           flown | half tanks as loaded     | tricycle m 981 | cgX 1.376 mainX 1.925 twX -0.432 | cg-mains -0.549 tw-cg -1.808 twShare 0.233 | noseOver -24.7 tipBack 24.7
+           flown | solo · full fuel         | tricycle m 997 | cgX 1.350 mainX 1.890 twX -0.432 | cg-mains -0.540 tw-cg -1.782 twShare 0.233 | noseOver -24.3 tipBack 24.3
+           flown | solo · reserves          | tricycle m 969 | cgX 1.393 mainX 1.889 twX -0.433 | cg-mains -0.496 tw-cg -1.826 twShare 0.214 | noseOver -22.6 tipBack 22.6
+           flown | full cabin · full fuel   | tricycle m 1237 | cgX 1.338 mainX 1.895 twX -0.429 | cg-mains -0.557 tw-cg -1.766 twShare 0.240 | noseOver -27.7 tipBack 27.7
+           flown | full cabin · reserves    | tricycle m 1209 | cgX 1.372 mainX 1.894 twX -0.429 | cg-mains -0.522 tw-cg -1.801 twShare 0.225 | noseOver -26.4 tipBack 26.4
+  ok     Push-pull starter: no NaN in flight
+  FAIL   Push-pull starter: the circuit completes — null
+  FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+           256.5 s  go-around  floating with 540 m left (attempt 1)
+           518.8 s  go-around  floating with 541 m left (attempt 2)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)
