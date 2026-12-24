@@ -35,3 +35,9 @@ FLY pushPull fit (page spec used: 1):  FAIL Push-pull starter: the circuit compl
 FLY mw5 nofit (page spec used: 1):  FAIL Whittaker-alike: the circuit completes — capsized |  ok Whittaker-alike: full stop inside 700 s
 FLY mw5 fit (page spec used: 1):  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s
 FLY pittsAlike nofit (page spec used: 1):  FAIL aerobatic biplane: the circuit completes — rejected-takeoff |  ok aerobatic biplane: full stop inside 700 s
+FLY pittsAlike fit (page spec used: 1):  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s
+FLY p38 nofit (page spec used: 1):  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s
+FLY p38 fit (page spec used: 1):  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s
+FLY spitfire nofit (page spec used: 0):  | 
+FLY spitfire fit (page spec used: 0):  | 
+END 0

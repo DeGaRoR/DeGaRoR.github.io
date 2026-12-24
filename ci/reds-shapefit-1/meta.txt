@@ -1,2 +1,7 @@
 HEAD 9a4700198d5b0212d3228c52d14afd3c53a5ba02
 start 2026-12-24T02:42:45Z
+exit 0 end 2026-12-24T03:40:15Z
+SHA 9a4700198d5b0212d3228c52d14afd3c53a5ba02 (claude/reds-ws576-2), HEAD checked; NO build (the ref's own built files)
+cmd (repo root): OUT=ci/reds-shapefit-1 bash ci/reds-ws576/run8.sh
+nproc 4, node v22.24.0; beside livery-bisect-2-procure (node) until 03:19Z
+Note (WORKER-9, read off the logs): run.txt's last line is 'END 0'. The two spitfire runs flew nothing: _arch_check SKIPs 'Spitfire-alike (WIP) — WIP: the Spitfire is half-matched (tools/REF_MATCH.md section 10) and not flown', so their FLY lines are empty and 'page spec used: 0'.
