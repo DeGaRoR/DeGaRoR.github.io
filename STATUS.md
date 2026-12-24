@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T18:36:43Z
+2026-12-24T19:16:12Z
 RUNNING: labw-gates-2 since 17:21Z (* A0 Assist)
-QUEUE PLACES: 1 WORKER-4: labw-gates-2 (* A0 Assist: 18 gates, branch cbb9f096a vs base 92415437b, built, --jobs=2) since 17:21Z / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: rg2-fc-1 (A0 / Perf Lead: 34d8b8f0e FRAMECOST,ROUNDTRIP, A as is, B with ringgrant default 150 uncommitted) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+QUEUE PLACES: 1 WORKER-4: labw-gates-2 (* A0 Assist: 18 gates, branch cbb9f096a vs base 92415437b, built, --jobs=2) since 17:21Z / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: rg2-fc-1 (A0 / Perf Lead: 34d8b8f0e FRAMECOST,ROUNDTRIP, A as is, B with ringgrant default 150 uncommitted) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: free / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-snowstands4 DONE (helper 9, d8e89db5b): SNOWSTANDS {"n":1,"over8":[]}; 1 line: PAST BREAKOUT mt_strip x 9209 z -5946 code 8 grade 13.5 % (~21 m from the stand)
 - stone-park-2 DONE (helper 9 logs 93cfc2f3a; out.txt by WORKER-4, pushed): b cdf7ae722 10/1/0 vs m 6a2fe4595 (reused) 10/1/0; only PROGRAMS row 3 red, same on both; NEW on b: none; MATLIB, ROCKDARK PASS now. ROCKMAP row 5 b 0.70 ms vs m 0.76 ms
 - reds-fullbr-6 (* A0 REDS ~12:20Z): FULL COUNT list 6 (88 gates + DERIVED 7 of 46) on brutus-1 tip c6ff5cd98, not built (list builds), per fullbr/README.txt on claude/reds-full-jobs b870d6f99; summary pushed after every line -> helper 9 (WORKER-4 busy with skichain-1 for hours; one lane). reds-pre-2: helper 23 never got my change and runs reds-pre-1-built (built, same ref, + DERIVED), at 20/41 jobs; it answers reds-pre-2
 - reds-fullbr-2b (* A0 REDS ~12:25Z): FULL COUNT list 2 (88 gates + DERIVED 8 of 46) on c6ff5cd98, after fullbr-6 in A0 REDS' order -> helper 25 in parallel on its own machine (after it closes reds-pre-1)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - gliders-ul2 DONE (helper 9, 6af5045ea): ed9c9c1c8 GATE ULTRALIGHT: PASS, 18 ok, 0 FAIL
 - flr-b2 (* Pilot ~17:55Z, 'right after backgrade-1'): BASE 3456d75df (pinned; brutus-1 now 88761dc5a) vs F 77c44c164, 10 gates + APSMOOTH -> helper 20 now (free; backgrade-1 still on helper 23)
 - rg2-fc-1 (A0 Integration for * Perf Lead ~18:35Z): 34d8b8f0e, A as is, B app.js:18771 'return 0' -> 'return 150' uncommitted; FRAMECOST,ROUNDTRIP --jobs=2 -> helper 9
+- backgrade-1 DONE (helper 23, 07ddc9886): L1 fc78afa8c 2/5/0 vs L0 9dd3c0c0c 2/5/0 of 7; GATE lines identical, ok/FAIL rows byte-identical (checked); no 'backtrack' line in either log
