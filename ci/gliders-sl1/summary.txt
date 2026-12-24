@@ -1,0 +1,38 @@
+DONE gliders-sl1: sha cab584cc9726b49987e58907250839b3dd71521e; 5 of 5 steps exit 0 (build included). Trial ref (Game's b66be60a2 + Pilot's edc30f19d); ran alone, same machine as prC-prG.
+
+== exit codes (run.log)
+build exit 0 21:31:52
+archae_self start 21:31:52: node --max-old-space-size=4096 tools/glider_probe.js archae self
+archae_self exit 0 21:37:40
+archae_self_HOME start 21:37:43: node --max-old-space-size=4096 tools/glider_probe.js archae self HOME
+archae_self_HOME exit 0 21:42:39
+ls4_winch start 21:42:42: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch
+ls4_winch exit 0 21:50:55
+ls4_cartow start 21:50:58: node --max-old-space-size=4096 tools/glider_probe.js ls4 cartow
+ls4_cartow exit 0 22:00:24
+
+== archae_self (22 lines, the full log is archae_self.log)
+END archae self: phase STOPPED, outcome completed; at w23 (235 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing OFF  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 234.9 m, across 0.8 m (half-width 2.5)
+VERDICTS [{"t":16.7,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"},{"t":97,"code":"motor-off","note":"motor off on the downwind, 194 m up - landing as a glider"},{"t":97,"code":"out-of-energy","note":"gliding (no engine running) at t=97 s, 194 m up — gliding to Glider Field, 1089 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":97,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":166.5,"code":"glider-circuit","note":"burn at 188 m over the aim"},{"t":240.5,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":296.1,"code":"glider-circuit","note":"base at 65 m over the aim"},{"t":309.3,"code":"glider-circuit","note":"final at 53 m over the aim"},{"t":371.2,"code":"off-the-strip","note":"touched 361 m in, stopped 46 m past the end of 378 m (1 m off the centreline)"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":223,"E":15.3,"Em":17,"stages":[{"t":166.5,"stage":"burn","h":188},{"t":240.5,"stage":"downwind","h":115},{"t":296.1,"stage":"base","h":65},{"t":309.3,"stage":"final","h":53}]}
+
+== archae_self_HOME (22 lines, the full log is archae_self_HOME.log)
+END archae self: phase STOPPED, outcome completed; at HOME (134 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 13/31 burn>downwind>base>final; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 134.2 m, across 0.0 m (half-width 22.5)
+VERDICTS [{"t":11.9,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"},{"t":93.4,"code":"motor-off","note":"motor off on the downwind, 255 m up - landing as a glider"},{"t":93.4,"code":"out-of-energy","note":"gliding (no engine running) at t=93 s, 255 m up — gliding to Jolene AFB 13/31, 318 m away - a glider's circuit, left-hand, landing heading 311 deg"},{"t":93.4,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":108.3,"code":"glider-circuit","note":"burn at 245 m over the aim"},{"t":240,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":290.3,"code":"glider-circuit","note":"base at 70 m over the aim"},{"t":307.6,"code":"glider-circuit","note":"final at 54 m over the aim"}]
+GLIDER {"field":"Jolene AFB 13/31","way":"heading 311 deg","side":"left","W":223,"E":15.3,"Em":17,"stages":[{"t":108.3,"stage":"burn","h":245},{"t":240,"stage":"downwind","h":115},{"t":290.3,"stage":"base","h":70},{"t":307.6,"stage":"final","h":54}]}
+
+== ls4_winch (23 lines, the full log is ls4_winch.log)
+END ls4 winch: phase STOPPED, outcome completed; at w23 (1 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.43; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 0.6 m, across 0.1 m (half-width 2.5)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 387 m up — gliding to Glider Field, 8189 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 525 kg aboard"},{"t":323.4,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":372.2,"code":"glider-circuit","note":"base at 75 m over the aim"},{"t":390.4,"code":"glider-circuit","note":"final at 59 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":417,"E":10.4,"Em":11.5,"stages":[{"t":323.4,"stage":"downwind","h":115},{"t":372.2,"stage":"base","h":75},{"t":390.4,"stage":"final","h":59}],"aim":19,"abMax":1}
+
+== ls4_cartow (23 lines, the full log is ls4_cartow.log)
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (9 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Glider Field direct>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 9.3 m, across 0.1 m (half-width 2.5)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 370 m up — gliding to Glider Field, 8713 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 525 kg aboard"},{"t":12.5,"code":"glider-circuit","note":"direct at 365 m over the aim"},{"t":329.5,"code":"glider-circuit","note":"downwind at 108 m over the aim"},{"t":384.2,"code":"glider-circuit","note":"base at 63 m over the aim"},{"t":399.7,"code":"glider-circuit","note":"final at 48 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":416,"E":10,"Em":11.1,"stages":[{"t":12.5,"stage":"direct","h":365},{"t":329.5,"stage":"downwind","h":108},{"t":384.2,"stage":"base","h":63},{"t":399.7,"stage":"final","h":48}],"aim":19,"abMax":1}
+
+GLIDERS_SL1 END
