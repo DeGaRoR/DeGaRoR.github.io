@@ -5,3 +5,9 @@ per ref, from flyDiy/ of a fresh detached worktree (HEAD checked), after node to
   node tools/_skiroll_probe.js --back --to --parked > <x|y>_roll.log
   node tools/run_gates.js --no-build --jobs=1 --verbose --only=SKISARDENT > <x|y>_skis.log   (--jobs=1 caps it at 1800 s; its wall is 1500 s: a missing GATE line = NO VERDICT, rerun once uncapped)
   node tools/_skis_ardent.js --trace <x|y>_tr > <x|y>_direct.log
+x worktree rev-parse c5b57a2cd405c8ce707d6bdbbafb11a3671c183d
+x build exit 0
+x roll exit 0 end 2026-12-24T10:26:23Z
+x SKISARDENT exit 1 end 2026-12-24T10:44:12Z
+x direct exit 124 end 2026-12-24T11:44:12Z
+x tracked changes (the build, never committed): 7
