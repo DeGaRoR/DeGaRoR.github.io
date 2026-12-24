@@ -1,0 +1,33 @@
+pl-edit-nz at 59b0bc41ad89677a9409ecab518892772a955813 (rev-parse 59b0bc41ad89677a9409ecab518892772a955813); local build d5df461ebd2c, not committed, not pushed; alone on the box; command run exactly as given
+
+== EDITFASTEQ per-plane lines, word for word ==
+== SHARD lines ==
+
+ref sha: 59b0bc41ad89677a9409ecab518892772a955813
+exit code: 1
+build id: d5df461ebd2c
+
+== GATE lines ==
+GATE INSTANTPICK: FAIL (1 row(s) differ)
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+(no summary table in the output: the runner did not finish)
+--- last 30 lines ---
+tools/flight_core.js (5226.1 KB), index.html (21229.1 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d5df461ebd2c (496 named inputs), 2185 ms
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  pick rows: crewOn(check) aeroNose(check) hullOn(check) glazeOn(check) wsToWaist(check) bubble(check) doorGone(check) seatLayout(check) pilotRear(check)
+  crewOn         check  now: release plan [crew(crewOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 203/203  same as before  (82 s)
+  aeroNose       check  now: whole (the sheet moved)  objects 497/497  same as before  (noise 432)  (87 s)
+  hullOn         (the old way did not repeat its spec: before 7f1b6fc96f1e3595 / 20cf1ddd761ee828, now 7f1b6fc96f1e3595: not judged)
+  glazeOn        check  now: whole (the sheet moved)  objects 699/699  same as before  (noise 634)  (94 s)
+  wsToWaist      check  now: whole (the sheet moved)  objects 700/700  same as before  (noise 632)  (90 s)
+  bubble         check  now: whole (the sheet moved)  objects 700/700  same as before  (69 s)
+  doorGone       check  now: whole (the sheet moved)  objects 684/684  same as before  (noise 619)  (97 s)
+  seatLayout     check  now: release plan [crew(seatLayout) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 742/742  same as before  (noise 677)  (90 s)
+  pilotRear      check  now: release plan [crew(pilotRear) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 802/802  same as before  (noise 672)  (89 s)
+  wall cub: 1064 s
+  1 row(s) differ
+GATE INSTANTPICK: FAIL (1 row(s) differ)
+

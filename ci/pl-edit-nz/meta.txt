@@ -1,0 +1,6 @@
+ref: pl-edit-nz
+sha: 59b0bc41ad89677a9409ecab518892772a955813
+cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub --only crewOn,aeroNose,hullOn,glazeOn,wsToWaist,bubble,doorGone,seatLayout,pilotRear
+start: 2026-12-24T07:47:02Z
+end: 2026-12-24T08:04:48Z
+node: v22.24.0
