@@ -47,6 +47,10 @@ const ALLOW = [
   //  its apron's concrete rim at (343, -7877) - master's 29.6 was the old stream's luck. Tightening it back is the apron's rim, Game's)
   { id: 'tw_ski overrun end', worst: 40, why: 'its apron\'s concrete rim at (343, -7877): 34.2 mm, master\'s own (unmasked by the per-runway sample, AFB-0220)' },
   { id: 'nv_strip lane', p95: 10, why: 'nv_meadow (as nv_strip stand)' },
+  // (WS-541 ZONES, 24 Dec: w17 has a stand and a way out now, so its LANE is sampled for the first time - and reads a40, the user's
+  //  drawn-grass area at w17, whose fault master's own 'w17 strip' row already shows (p95 9.7, worst -19.4 at (10787.2, -5755.2) on the same
+  //  apron:grass). Out again with * World airfields' true-to-ground small-disc pavement fix, which carries a40 in its bar)
+  { id: 'w17 lane', p95: 10, why: 'a40: the user\'s grass area at w17 at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined); master\'s own w17 strip row reads the same surface (WS-541: the lane is new with the stand) - remove when airfields\' true-to-ground pavement fix lands' },
   { id: 'mn_strip overrun start', p95: 8, why: 'mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)' },
   { id: 'w3 overrun start', worst: 45, why: 'r5\'s rim where r40\'s square end meets its side: G1001\'s side lift over a sliver pavedAt names r40\'s (so the site\'s edge filter keeps it); the 0.42 m pit under r40\'s cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)' },
   // (BUMPINESS, the user 16 Nov ~23:00: every strip at the user's red marks, a dot = 0.2 chaos - A NAMED COST, DIRT-STRIP, for A0's
