@@ -1,4 +1,4 @@
-RUNNING floatkit-r6: REF 30/5/0, B not run (P/F/NV); four leaves: .spec.cage.fltKitPrevDrop file undefined -> bake 0; gates differing REF vs B: n/a; four_rows.diff n/a
+RUNNING floatkit-r6: REF 30/5/0, B 30/5/0 (P/F/NV); four leaves: .spec.cage.fltKitPrevDrop file undefined -> bake 0; gates differing REF vs B: none; four_rows.diff n/a
 floatkit-r6 (* Planes seaplanes, WS-270, via WORKER-2): REF b6c708cd311e0ab85696e8398aaeb81f729058a5, B c6ff5cd984a9740ffb00f384d63034bfb78b96f5. Verdicts from each gate's own GATE lines only; no gate or baseline edited; nothing committed to either ref.
 NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json, tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json; their leaves were recorded (below, "other files changed by --write") and they were then RESTORED to HEAD, so REF's gates and engconfig ran with only the four re-saved.
 
@@ -18,6 +18,10 @@ NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/buil
   ref2: same REF tree (four re-saved); status:  D flyDiy/career_core.67203272.js  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/lab/index.html  M flyDiy/lab/sw.js  M flyDiy/sw.js  M flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json  M flyDiy/tools/flight_core.js  M flyDiy/version.json 
   ref2 step engconfig: exit 1  (2026-12-24T13:33:40Z .. 2026-12-24T13:38:26Z)  timeout 3600 node tools/_engconfig_check.js --jobs=2 > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/engconfig_REF.log 2>&1
   ref2 step floatkit-check: exit 0  (2026-12-24T13:38:26Z .. 2026-12-24T13:39:05Z)  node tools/_floatkit_check.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/fk_ref.log 2>&1
+  b: HEAD checked c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (status after checkout: 0 changes)
+  b step build: exit 0  (2026-12-24T13:39:19Z .. 2026-12-24T13:39:23Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/B_build.log 2>&1
+  b: gates start, nproc 4, loadavg 1.33 2.05 2.57 1/152 6527
+  b step gates: exit 1  (2026-12-24T13:39:23Z .. 2026-12-24T14:43:34Z)  timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATKIT,STARTER,NEWPLANE,NEWPLANE-BUILDS,STARTCHOOSER,ARCHETYPES,DESIGN,DESIGNCHECK,AIDS,PROPCLEAR,PROPFIT,SAVE,BENCH,ENGCONFIG,ENGINEDIALS,FRAMES,PARTS,PROCURE,TECH,TUTORLOCK,TUTORWALK,WATERRAMP,FLOATS,WIPLINE,SEAPLANE,FLOATSCLASSIC,FLOATSCLASSIC-WATER,HYDROTRIM,SIMWORKER-FLOAT,JOINPARITY,ENERGY,BOATLAB,CARDS,FLEET,BUILD > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/B_gates.log 2>&1
 
 == four_leaves.txt (in full)
   .spec.cage.fltKitPrevDrop file undefined -> bake 0
@@ -37,43 +41,49 @@ NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/buil
   .spec.controls.elevator.chord file 0.2493838305640188 -> bake 0.2493838305640187
 
 == GATE lines, REF | B
-  FLOATKIT             PASS: PASS  |  not run
-  STARTER              PASS: PASS  |  not run
-  NEWPLANE             PASS: PASS  |  not run
-  NEWPLANE-BUILDS      PASS: PASS  |  not run
-  STARTCHOOSER         PASS: PASS  |  not run
-  ARCHETYPES           FAIL: PASS / PASS / FAIL (3) / PASS  |  not run
-  DESIGN               PASS: PASS  |  not run
-  DESIGNCHECK          FAIL: FAIL  |  not run
-  AIDS                 PASS: PASS  |  not run
-  PROPCLEAR            PASS: 38 cards, each disc >= 0.1 m over the ground braked at rest / PASS  |  not run
-  PROPFIT              PASS: PASS  |  not run
-  SAVE                 PASS: PASS  |  not run
-  BENCH                PASS: PASS  |  not run
-  ENGCONFIG            FAIL: FAIL  |  not run
-  ENGINEDIALS          PASS: PASS  |  not run
-  FRAMES               PASS: PASS  |  not run
-  PARTS                PASS: PASS  |  not run
-  PROCURE              PASS: PASS  |  not run
-  TECH                 PASS: PASS  |  not run
-  TUTORLOCK            PASS: PASS  |  not run
-  TUTORWALK            PASS: PASS  |  not run
-  WATERRAMP            PASS: PASS  |  not run
-  FLOATS               PASS: PASS  |  not run
-  WIPLINE              PASS: PASS  |  not run
-  SEAPLANE             PASS: PASS  |  not run
-  FLOATSCLASSIC        PASS: PASS  |  not run
-  FLOATSCLASSIC-WATER  FAIL: FAIL  |  not run
-  HYDROTRIM            PASS: PASS  |  not run
-  SIMWORKER-FLOAT      PASS: PASS  |  not run
-  JOINPARITY           PASS: PASS  |  not run
-  ENERGY               PASS: PASS  |  not run
-  BOATLAB              PASS: PASS  |  not run
-  CARDS                FAIL: FAIL  |  not run
-  FLEET                PASS: PASS  |  not run
-  BUILD                PASS: PASS  |  not run
+  FLOATKIT             PASS: PASS  |  PASS: PASS
+  STARTER              PASS: PASS  |  PASS: PASS
+  NEWPLANE             PASS: PASS  |  PASS: PASS
+  NEWPLANE-BUILDS      PASS: PASS  |  PASS: PASS
+  STARTCHOOSER         PASS: PASS  |  PASS: PASS
+  ARCHETYPES           FAIL: PASS / PASS / FAIL (3) / PASS  |  FAIL: PASS / PASS / FAIL (3) / PASS
+  DESIGN               PASS: PASS  |  PASS: PASS
+  DESIGNCHECK          FAIL: FAIL  |  FAIL: FAIL
+  AIDS                 PASS: PASS  |  PASS: PASS
+  PROPCLEAR            PASS: 38 cards, each disc >= 0.1 m over the ground braked at rest / PASS  |  PASS: 38 cards, each disc >= 0.1 m over the ground braked at rest / PASS
+  PROPFIT              PASS: PASS  |  PASS: PASS
+  SAVE                 PASS: PASS  |  PASS: PASS
+  BENCH                PASS: PASS  |  PASS: PASS
+  ENGCONFIG            FAIL: FAIL  |  FAIL: FAIL
+  ENGINEDIALS          PASS: PASS  |  PASS: PASS
+  FRAMES               PASS: PASS  |  PASS: PASS
+  PARTS                PASS: PASS  |  PASS: PASS
+  PROCURE              PASS: PASS  |  PASS: PASS
+  TECH                 PASS: PASS  |  PASS: PASS
+  TUTORLOCK            PASS: PASS  |  PASS: PASS
+  TUTORWALK            PASS: PASS  |  PASS: PASS
+  WATERRAMP            PASS: PASS  |  PASS: PASS
+  FLOATS               PASS: PASS  |  PASS: PASS
+  WIPLINE              PASS: PASS  |  PASS: PASS
+  SEAPLANE             PASS: PASS  |  PASS: PASS
+  FLOATSCLASSIC        PASS: PASS  |  PASS: PASS
+  FLOATSCLASSIC-WATER  FAIL: FAIL  |  FAIL: FAIL
+  HYDROTRIM            PASS: PASS  |  PASS: PASS
+  SIMWORKER-FLOAT      PASS: PASS  |  PASS: PASS
+  JOINPARITY           PASS: PASS  |  PASS: PASS
+  ENERGY               PASS: PASS  |  PASS: PASS
+  BOATLAB              PASS: PASS  |  PASS: PASS
+  CARDS                FAIL: FAIL  |  FAIL: FAIL
+  FLEET                PASS: PASS  |  PASS: PASS
+  BUILD                PASS: PASS  |  PASS: PASS
 
-== gates differing: (both sides not run yet)
+== gates whose verdict or GATE line differs: none
+
+== FAIL rows on REF that B lacks (numbers masked for the match only; rows as printed)
+  none
+
+== FAIL rows on B that REF lacks
+  none
 
 == four_rows.diff (B -> REF): not yet
 
