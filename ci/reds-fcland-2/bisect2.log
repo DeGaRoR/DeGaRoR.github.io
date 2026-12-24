@@ -1,1 +1,16 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 52 revisions left to test after this (roughly 6 steps)
+[6457e14c941366eda90da98db91c2f004a219142] hotfix 138 - chinook-preset-1 (the stock Chinook re-imported + the dash plate fold fix; GATE DASH rows)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 26 revisions left to test after this (roughly 5 steps)
+[c5dbb1c98853e4742d09b77c267c2a40a98ed2bb] hotfix 131 + ladder-2 (built)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 13 revisions left to test after this (roughly 4 steps)
+[741d65babfb73d53763c723c557762a1b9c16adb] hotfix 121 - freezec-1 (neutral on the freeze, its flight-log lines, no readback stall; Perf Lead 9 Dec 13:24)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[dc2773e2a95b4729c9f3c7debbb13159f62bc121] hotfix 141 - allowables-1 (glass compression allowable 180 -> 300 MPa, sources in the row; GATE LOAD green)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[da58265d872bcc1d34c0305fa7a201bf0610d88a] THE LADDER 0-5 + THE GRAPHICS SCREEN (built)
+running 'bash' '/tmp/reds-bis/step.sh'
