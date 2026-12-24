@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 09:31Z
+# WORKER-2 status, 2026-12-24 09:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -926,6 +926,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:19 floatkit-r3 DONE: REF 31/6, B 32/5; the only gate that differs is ROLLANIM (REF FAIL in its line, PASS alone - load-dependent); FLOATKIT 51/51 ok; reds on both: ARCHETYPES shard, DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS. Box idle now except HELPER-D's flr-3 part B (its own container)
 - 09:20 floatkit-r4 (* Planes · seaplanes): REF engconfig fixtures before / --write / four.diff + leaves (written fixtures put back after, nothing committed), then ROLLANIM alone x3 on REF and x3 on B, one at a time with nothing else on the box; out claude/ci-results-floatkit-r4
 - 09:31 floatkit-r4 DONE 5d30ff9af: four.json one leaf (.spec.cage.fltKitPrevDrop undefined -> 0), as expected; ROLLANIM: THE CHECK 96.1 B/frame on every run both sides (THE ROLL 16.1); the red comes when the bound's 'linkage snap' measures 0.0 (passing runs 96.9-98.0) - REF 1 FAIL of 3 (run_gates), B 0 of 3. floatkit-r5 running (REF 2c3e4fda gates + efx, ROLLANIM 8+8 alternating)
+- 09:34 lnz-1 (* Pilot, LINEUP z/w + 8 gates p/m) given to HELPER-A (my box is held for floatkit-r5's isolated ROLLANIM runs); out claude/ci-results-lnz-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
