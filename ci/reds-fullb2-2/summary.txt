@@ -4,7 +4,21 @@ One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDIC
 
 line 00 rc 0: node tools/build.js
 line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
-line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYP
+line 02 (rc 0): NIGHTVISIBILITY PACKINPUTS TOTEM HANGARVIEW PACE LIVERYTEXT PACECADENCE ROUTES PATCHBOUNDS HYPOT BOOMBOX FADES DAY LIVERYSTROKE
+  NIGHTVISIBILITY    PASS: GATE NIGHTVISIBILITY: PASS
+  PACKINPUTS         PASS: GATE PACKINPUTS: PASS
+  TOTEM              PASS: GATE TOTEM: PASS
+  HANGARVIEW         PASS: GATE HANGARVIEW: PASS
+  PACE               PASS: GATE PACE: PASS
+  LIVERYTEXT         PASS: GATE LIVERYTEXT: PASS
+  PACECADENCE        PASS: GATE PACECADENCE: PASS
+  ROUTES             PASS: GATE ROUTES: PASS
+  PATCHBOUNDS        PASS: GATE PATCHBOUNDS: PASS
+  HYPOT              PASS: GATE HYPOT: PASS
+  BOOMBOX            PASS: GATE BOOMBOX: PASS
+  FADES              PASS: GATE FADES: PASS
+  DAY                PASS: GATE DAY: PASS
+  LIVERYSTROKE       PASS: GATE LIVERYSTROKE: PASS
 line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWM
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,IN
@@ -27,4 +41,4 @@ line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 0 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 14 / FAIL 0 / NO VERDICT 0
