@@ -1,2 +1,17 @@
 ### B39 2026-12-24T09:31:18Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,TUTORFLY,MISSIONFEAS,MISSIONPROPS,MISSIONLIVE,STAGES
 [run_gates] 0/12 jobs done · running TUTORFLY 30 s, MISSIONFEAS 30 s
+[run_gates] 0/12 jobs done · running TUTORFLY 60 s, MISSIONFEAS 60 s
+[run_gates] 0/12 jobs done · running TUTORFLY 90 s, MISSIONFEAS 90 s
+[run_gates] 0/12 jobs done · running TUTORFLY 120 s, MISSIONFEAS 120 s
+[run_gates] 0/12 jobs done · running TUTORFLY 150 s, MISSIONFEAS 150 s
+[run_gates] 0/12 jobs done · running TUTORFLY 180 s, MISSIONFEAS 180 s
+[run_gates] 0/12 jobs done · running TUTORFLY 210 s, MISSIONFEAS 210 s
+[run_gates] 0/12 jobs done · running TUTORFLY 240 s, MISSIONFEAS 240 s
+[run_gates] 0/12 jobs done · running TUTORFLY 270 s, MISSIONFEAS 270 s
+[run_gates] 0/12 jobs done · running TUTORFLY 300 s, MISSIONFEAS 300 s
+[run_gates] 0/12 jobs done · running TUTORFLY 330 s, MISSIONFEAS 330 s
+[run_gates] 0/12 jobs done · running TUTORFLY 360 s, MISSIONFEAS 360 s
+[run_gates] 0/12 jobs done · running TUTORFLY 390 s, MISSIONFEAS 390 s
+[run_gates] 0/12 jobs done · running TUTORFLY 420 s, MISSIONFEAS 420 s
+[run_gates] 1/12 jobs done · running TUTORFLY 450 s, TUTORWALK 5 s
+[run_gates] 2/12 jobs done · running TUTORFLY 480 s, STAGES 10 s
