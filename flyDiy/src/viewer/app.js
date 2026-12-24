@@ -23203,7 +23203,10 @@
     if (bad && !$('flNotice').dataset.tow && !$('flNotice').dataset.tw) $('flNoticeV').textContent = st.any
       ? 'the bench has not passed for this build'
       : 'nothing on the bench has been run for this build';
-    if (shakeDeferred()) flVs = 0;                                // G1302: re-read post-idle
+    // LAB-WORKERS 2 (the HP's Lab profile, 24 Dec): flVs is a FLIGHT's number (the stall warning, the IAS floor) - off a flight it
+    // is not computed. The bench's first render (benchInit, at the page's evaluation, before the boot) ran the TEMPLATE's
+    // shakedown here on a new core: 1.25 s on the HP for an aeroplane nobody sees. A flight's phase moves call this again.
+    if (shakeDeferred() || !started) flVs = 0;                    // G1302: re-read post-idle
     else try { const sh = shakeOf(); flVs = (sh && sh.Vs) || 0; } catch (e) { flVs = 0; }
     flLayout();                 // the phase name is half of the PFD's width
   }
@@ -25277,7 +25280,10 @@
       } catch (e) { console.error('wip restore:', e); }
     }
     // G999: the shakedown of the aeroplane about to be built, in this task; the build in the next
-    if (screenCan() && typeof buildGen === 'function' && typeof genShakedown === 'function') {
+    // LAB-WORKERS 2: ...but only where no sheet thread will compute it (G2920): with the thread the garage's readouts ask it
+    // and step down until it lands (G1302) - nothing in the boot reads the sheet (the HP: 1.2-1.5 s off the page, the same
+    // numbers ~15 s after the garage is up). No thread (file://, ?sheetw=0, a dead link): the warm, as before
+    if (screenCan() && (!SHEET || SHEET.dead) && typeof buildGen === 'function' && typeof genShakedown === 'function') {
       try { shakeFetch(buildGen(genSpec)); } catch (e) { console.warn('shakedown warm:', e && e.message); }
       return new Promise(res => setTimeout(() => { try { setAircraft('gen'); } finally { res(); } }, 0));
     }

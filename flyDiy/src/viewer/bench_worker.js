@@ -449,7 +449,7 @@ function benchWorkerStart(onMessage, onError, opts) {
   try {
     if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' ||
         typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return null;
-    const base = new URL('.', location.href).href;
+    const base = new URL('.', (typeof document !== 'undefined' && document.baseURI) || location.href).href;   // LAB-WORKERS: the page's base (lab/index.html: <base href="../">)
     const W = (opts && opts.versioned && typeof window !== 'undefined') ? window : {};
     const url = URL.createObjectURL(new Blob([benchWorkerSource(base, W.FLYDIY_BUILD, W.FLYDIY_CORE_SHA)], { type: 'text/javascript' }));
     const w = new Worker(url, { name: 'garage / bench / checks and the performance sheet' });

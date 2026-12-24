@@ -4025,7 +4025,7 @@ function readoutWorker() {
   try {
     if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' ||
         !/^https?:$/.test(location.protocol)) throw new Error('no worker here');
-    const base = new URL('.', location.href).href;   // dev.html and index.html both sit in flyDiy/
+    const base = new URL('.', (typeof document !== 'undefined' && document.baseURI) || location.href).href;   // LAB-WORKERS: the page's base, not its address - lab/index.html sits in flyDiy/lab/ with <base href="../"> (its workers 404ed there and ran on the page)
     const src = 'self.module = { exports: {} };\n' +
       'importScripts(' + JSON.stringify(base + 'src/viewer/balance.js') + ');\n' +
       'const BAL = self.module.exports; self.module = { exports: {} };\n' +
