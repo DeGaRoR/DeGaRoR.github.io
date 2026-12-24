@@ -1,0 +1,26 @@
+DONE ws553-s2: 4 PASS / 2 FAIL of 6 (COMMITHYGIENE: PASS; CONTRACTS: PASS; PROCURE: PASS; SNAPSHOTS: PASS; FREIGHT: FAIL (1 of 2570); POD: FAIL)
+POD: cub, jodel, c172, metal all ok (pod off def + no-pod certificate and 300 flown steps); its 3 FAIL rows are all floats (not in claude/ws553-pins-w's pins)
+run: the job file (claude/a0-hp3-jobs cc3be52d3, ws553-s2.txt) as written, from flyDiy/ of a throwaway worktree at claude/ws553-pins-w 4f99d25b8f; HEAD check passed; job exit 0; src/tools/builds restored by the job; nothing committed but ci/ws553-s2
+
+== GATE lines
+GATE COMMITHYGIENE: PASS
+GATE CONTRACTS: PASS
+GATE PROCURE: PASS
+GATE SNAPSHOTS: PASS
+GATE FREIGHT: FAIL (1 of 2570)
+GATE POD: FAIL
+
+== FAIL rows, word for word
+FAIL floats: pod off, the whole def is the base's bytes (eb71960f:180770)
+  FAIL floats: pod off, the shakedown sheet is the base's bytes (7bf6359a:9942)
+  FAIL floats: no pod - the certificate (80c9b708:502401) and 300 flown steps (b6cc1a20) are the base core's, to the bit
+
+== pod_show.log: cub, jodel, c172, metal
+  ok   cub: pod off, the whole def is the base's bytes (e5fd486e:144529)
+  ok   jodel: pod off, the whole def is the base's bytes (22d60dd0:171298)
+  ok   c172: pod off, the whole def is the base's bytes (88fe9177:176550)
+  ok   metal: pod off, the whole def is the base's bytes (88fe9177:176550)
+  ok   cub: no pod - the certificate (b71b79dd:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+  ok   jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
+  ok   c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+  ok   metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
