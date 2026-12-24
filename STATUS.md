@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T23:55:33Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.05 2.01 2.02
+- State: ALIVE. Updated: 2026-12-24T00:04:49Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.11 2.14 2.08
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfdef (Deform, 21:44Z: the 21 builds A vs K on 04a9abd01e + * Game's LS4 card; out claude/ci-results-deform-tfdef), then deform-stabtie.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-fleetcut (Deform, 00:05Z: the 20 fleet cards' sizing cuts on 173e62d788; out claude/ci-results-deform-fleetcut), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
@@ -84,6 +84,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-tfdef (helper) -> claude/ci-results-deform-tfdef: DONE deform-tfdef: K = tailRootFrame=1 + minL 0.18 vs A (today) on the 21 builds. Sizing kg: validated A +126.66 (+1.03 %) / K +102.76 (+0.84 %); user A +70.47 (+1.18 %) / K +59.78 (+1.00 %). Rule (deform-table's) A PASS 15/21, K PASS 14/21 (K's extra FAIL: minimax, 7.62 -> 7.58 g, still above ult 5.70). atCap total A 25 / K 11.
 - v2-noisetex-2 (* World - rocks & ground, a ready head) -> claude/ci-results-v2-noisetex-2: DONE 23:20Z. ready/v2-noisetex-1 5999df581: GFX, GROUNDLIB, LOOKS, GREENGRASS, PAVEMENT and KTX2 PASS (6/6).
 - pl-ft2-1 (* Perf Lead, release tree) -> claude/ci-results-pl-ft2-1: DONE 22:03Z. 4f3fef74d: FLYTANK PASS (row 8 too), ENERGY, TANKMOUNT, TANKBAYS and CREWSEATS PASS. COMMITHYGIENE FAIL (1): reds-3's built commit ea6330c02 is read as a source commit. The base has the same row.
 - pl-ft2-2 (* Perf Lead, the base) -> claude/ci-results-pl-ft2-2: DONE 22:03Z. 53403ca50: 4 PASS, COMMITHYGIENE FAIL (the same row); FLYTANK ABSENT (exit 2 "unknown gate id", re-run without it).
