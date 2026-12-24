@@ -13,3 +13,16 @@ P ANGLEDLEG: node tools/_angledleg_check.js  -> exit 0, wall 49 s
 P COMMITHYGIENE: node tools/_commit_hygiene.js  -> exit 0, wall 14 s
 P fleetfuel exit 0 (108 lines)
 P git status tracked changes (the build, never committed): 8
+B worktree rev-parse 9516e068ac6240917ac9ffc003ee0818e0265218 (expected 9516e068ac6240917ac9ffc003ee0818e0265218)
+B build exit 0
+B REALBAND: node tools/_realband_check.js  --selftest --jobs=2 -> exit 1, wall 310 s
+B CREWSKIN: node tools/_crewskin_check.js  --selftest -> exit 0, wall 19 s
+B ENERGY: node tools/_energy_check.js  -> exit 0, wall 31 s
+B PROCURE: node tools/_procure_check.js  -> exit 0, wall 4 s
+B CLIP: node tools/_clip_check.js  -> exit 0, wall 36 s
+B ANGLEDLEG: node tools/_angledleg_check.js  -> exit 0, wall 50 s
+B COMMITHYGIENE: node tools/_commit_hygiene.js  -> exit 0, wall 12 s
+B fleetfuel exit 0 (108 lines)
+B pins: node tools/_angledleg_check.js --pins .
+B pins exit 0
+B git status tracked changes (the build, never committed): 8
