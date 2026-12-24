@@ -81,7 +81,9 @@ function staleOf(W, S) {
   m.grp.traverse(o => {
     if (!o.isMesh || !o.geometry) return;
     let vis = o.visible; for (let q = o.parent; q && vis; q = q.parent) vis = q.visible; if (!vis) return;
-    const g = o.geometry, cls = o.userData && o.userData.flownMerge ? 'fold' : (o.userData && o.userData.still ? 'still' : 'mesh');
+    // (* WELD, --weld=1: the geometry three DRAWS - a welded twin while it lives (weld_draw.js), its own buffers; the twin
+    // against the soup is WELD_DRAW.proof()'s, read beside)
+    const g = W.WELD_DRAW && W.FLYDIY_WELD === true ? W.WELD_DRAW.drawnOf(o) : o.geometry, cls = o.userData && o.userData.flownMerge ? 'fold' : (o.userData && o.userData.still ? 'still' : 'mesh');
     CL[cls] = (CL[cls] || 0) + 1;
     const list = Object.entries(g.attributes).map(([k, a]) => [k, a]); if (g.index) list.push(['index', g.index]);
     for (const [k, a] of list) {
@@ -100,7 +102,8 @@ function staleOf(W, S) {
       if (bad) out.push({ mesh: o.name || o.type, cls, attr: k, elements: bad, of: cpu.length / es, first, version: a.version });
     }
   });
-  return { checked, never, owed, stale: out, classes: CL, checkedBy: CK };
+  const weld = W.WELD_DRAW && W.FLYDIY_WELD === true ? { proof: W.WELD_DRAW.proof(), stats: W.WELD_DRAW.stats() } : null;
+  return { checked, never, owed, stale: out, classes: CL, checkedBy: CK, weld };
 }
 
 // ============================================================ THE CHILD: one build, one page
@@ -116,7 +119,9 @@ async function child() {
   // on, as flown_bake.js says the node gates keep exercising it; --bake=0 flies the player's default path, no bake, no fold)
   const bake = arg('bake', '1') !== '0';
   const fake = bake && arg('fakebake', '1') !== '0';   // (G2350: --fakebake=0 the gate as D4b left it - no fold in the node page)
-  const P = await openPage({ quiet: true, storage, query: (dmg ? 'simw=1&damage=1' : 'simw=1&damage=0') + (bake ? '&flownbake=1' : ''),   /* (the OFF arm says so: the default is ON since 20 Oct) */ workers: /sim_host\.js/, glWrap: SG.wrapGL, fakeBake: fake });
+  const WELD = arg('weld', '0') === '1';   // (* WELD 24 Dec: the same path drawn welded, ?weld=1&weldverify=1 - the twins' buffers checked, proof() read)
+  R.weld = WELD;
+  const P = await openPage({ quiet: true, storage, query: (dmg ? 'simw=1&damage=1' : 'simw=1&damage=0') + (bake ? '&flownbake=1' : '') + (WELD ? '&weld=1&weldverify=1' : ''),   /* (the OFF arm says so: the default is ON since 20 Oct) */ workers: /sim_host\.js/, glWrap: SG.wrapGL, fakeBake: fake });
   R.fakeBake = fake; R.bake = bake;
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
@@ -238,7 +243,7 @@ async function child() {
 const STAGES = { hard: { id: 'hard', V: 30, agl: 1, tr: 0.5, D: 40 } }, HARD_MIN = 80;   // (the sweep on 82cf6ed8: 114 broken, 12 bodies, both runs; the mild 12)
 function runChild(key, fault, secs, damage, stage) {
   const out = path.join(os.tmpdir(), 'dmgupload_' + process.pid + '_' + key + (fault ? '_' + fault : '') + (damage === false ? '_off' : '') + (stage ? '_' + stage.id : '') + '.json');
-  const a = [__filename, '--child=1', '--out=' + out, '--build=' + key, '--secs=' + secs, '--fakebake=' + arg('fakebake', '1')]; if (fault) a.push('--fault=' + fault); if (damage === false) a.push('--damage=0');
+  const a = [__filename, '--child=1', '--out=' + out, '--build=' + key, '--secs=' + secs, '--fakebake=' + arg('fakebake', '1')]; if (arg('weld', '0') === '1') a.push('--weld=1'); if (fault) a.push('--fault=' + fault); if (damage === false) a.push('--damage=0');
   if (stage) for (const k of ['V', 'agl', 'tr', 'D', 'off', 'path']) if (stage[k] != null) a.push('--' + k + '=' + stage[k]);
   if (stage && stage.bake === 0) a.push('--bake=0');
   const r = spawnSync(process.execPath, ['--max-old-space-size=6000'].concat(a), { stdio: ['ignore', 'inherit', 'inherit'], timeout: 2 * 3600 * 1000 });
@@ -281,6 +286,13 @@ function judge(R, say) {
   } else if (!(R.crash && R.crash.br > 0)) bad('the crash broke nothing on the page - the path tests nothing');
   if (!R.live1) bad('the roll-out after the shed never went live');
   if (!(R.after && R.after.checked > 0)) bad('no drawn buffer of the flown model was checked after the path');
+  if (R.weld) {   // (* WELD, --weld=1: the twins drew, every live twin against its soup at every vertex and index entry)
+    for (const [when, X] of [['fresh', R.fresh], ['after', R.after]]) { const Wd = X && X.weld;
+      say('  ' + R.key + ' WELD ' + when + ': ' + JSON.stringify(Wd ? { proof: Wd.proof, spaces: Wd.stats.spaces, ratio: Wd.stats.ratio, reslots: Wd.stats.reslots, switched: Wd.stats.switchedAfterDmg, switchMaxMB: Wd.stats.switchMaxMB, killed: Wd.stats.killed.slice(0, 4) } : null));
+      if (!Wd) bad('--weld=1: no weld read (' + when + ')');
+      else if (Wd.proof.bad) bad('--weld=1: A TWIN DIFFERS FROM ITS SOUP (' + when + '): ' + JSON.stringify(Wd.proof.first));
+      else if (when === 'fresh' && !(Wd.proof.geos > 0)) bad('--weld=1: nothing welded on the fresh roll-out'); }
+  }
   if (R.fakeBake) {   // G2350: the folds are in the page, and drawn
     const B = R.bake || {}, fk = X => (X && X.checkedBy && X.checkedBy.fold) || 0;
     say('  ' + R.key + ': fold buffers checked fresh ' + fk(R.fresh) + ', after ' + fk(R.after) + ' (by class ' + JSON.stringify(R.after.checkedBy || {}) + ')');

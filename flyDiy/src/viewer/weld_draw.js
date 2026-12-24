@@ -167,6 +167,8 @@
   }
   // the soup a mesh draws outside a render (the game's own geometry), whatever the moment: app.js's shadow fold asks it
   const geoOf = o => { const f = o && S.hooked.get(o); return f ? f() : (o ? o.geometry : null); };
+  // the geometry three draws for a mesh now (a gate's read: GATE DMGUPLOAD --weld=1 compares the GPU's copy with it)
+  const drawnOf = o => { const g = geoOf(o), t = g && S.geos.get(g); return t && !t.sp.dead && t.ready <= S.fid && on() ? t.twin : g; };
 
   function attrOk(a) { return !!(a && !a.isInterleavedBufferAttribute && a.array && a.array.buffer && intView(a.array)); }
   function eligible(m, g) {
@@ -477,6 +479,6 @@
     return out;
   }
   const noWeld = g => { if (g) S.noWeld.add(g); };
-  G.WELD_DRAW = Object.assign({ install, attach, detach, frame, stats, proof, geoOf, noWeld, live: () => S.live > 0 }, CORE);
+  G.WELD_DRAW = Object.assign({ install, attach, detach, frame, stats, proof, geoOf, drawnOf, noWeld, live: () => S.live > 0 }, CORE);
   G.FLYDIY_WELD_STATS = stats;
 })();
