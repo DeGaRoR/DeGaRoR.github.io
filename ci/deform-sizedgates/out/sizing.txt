@@ -1,0 +1,22 @@
+PASS cub_2026-09-20_corrected                 16 members, +0.79 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.85 kg, 12 short
+PASS dc3_2026-10                              101 members, +47.68 kg, 4 short
+PASS stearman_2026-10                         79 members, +6.64 kg, 0 short
+PASS camel_2026-10                            69 members, +19.65 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 75 members, +1.76 kg, 8 short
+PASS pc6_drafting_2026-11-11                  153 members, +17.72 kg, 3 short
+PASS beaver_2026-12-04                        168 members, +14.69 kg, 8 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS garage_touring_prototype_2026-12-04      98 members, +11.94 kg, 1 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.66 kg, 0 short
+PASS pipistrel_starter_2026-12-04             23 members, +0.17 kg, 1 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  161 members, +32.70 kg, 3 short
+PASS ls4_2026-11                              unsized (USER 23 Dec: unsized until its tail fittings are redesigned (VX-S6T, VX-TPB, HF-S6T, VX-TPT at x8 under elevUpDu))
+SIZING PASS 21

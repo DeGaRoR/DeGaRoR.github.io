@@ -1,0 +1,117 @@
+RUNNING deform-sizedgates F side (helper 19): A pushed; B (core on F) next
+
+F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip); build_F.log exit 0
+
+== A. the pins (from the repo root, into out/) ==
+1. size_cards.js --check (out/sizing.txt): exit 0; last line: SIZING PASS 21  (Deform expected SIZING PASS 21)
+2. _size_core_check.js (out/sizecore.txt): exit 0; GATE SIZECORE: PASS
+3. _sizing_rule_check.js --jobs=2 (out/sizingrule.txt): exit 0; last line: SIZINGRULE PASS 21
+4. _realband_check.js --selftest --jobs=2 (out/realband.txt): exit 1; GATE REALBAND: FAIL
+
+-- table 3: sizing rule per card (the tool prints first break unsized -> sized and the rated g; it prints no separate pinned figure, only PASS/FAIL against its pins; quoted, not computed)
+card | first break unsized | first break sized | rated g | verdict | note
+cub_2026-09-20_corrected | 6.009 | 6.009 | 5.7 | PASS | 
+jodel_2026-09-20_corrected | 6.009 | 6.009 | 5.7 | PASS | 
+cessna172r_2026-11-08 | 6.460 | 6.982 | 5.7 | PASS | 
+dc3_2026-10 | 5.708 | 5.700 | 5.7 | PASS | holds, USER 23 Dec
+stearman_2026-10 | 4.037 | 6.096 | 5.7 | PASS | 
+camel_2026-10 | 6.555 | 6.175 | 5.7 | PASS | holds, USER 23 Dec
+tigermoth_2026-10 | 5.439 | 6.080 | 5.7 | PASS | 
+archaeopteryx_2026-11-10 | 6.017 | 6.017 | 5.7 | PASS | 
+pc6_drafting_2026-11-11 | 6.127 | 6.120 | 5.7 | PASS | holds, USER 23 Dec
+ls4_2026-11 | 3.135 | unsized | 7.95 | PASS | 
+beaver_2026-12-04 | 6.025 | 6.025 | 5.7 | PASS | 
+chinook_modified_2026-12-04 | 6.238 | 5.937 | 5.7 | PASS | holds, USER 23 Dec
+chinook_stol_2026-12-04 | 6.135 | 6.120 | 5.7 | PASS | holds, USER 23 Dec
+christen_eagle_2026-12-04 | 6.325 | 9.350 | 9 | PASS | 
+garage_touring_prototype_2026-12-04 | 5.716 | 5.850 | 5.7 | PASS | 
+lazair_2026-12-04 | 5.201 | 5.201 | 4.5 | PASS | 
+minimax_2026-12-04 | 7.616 | 7.616 | 5.7 | PASS | 
+pa28_cherokee_2026-12-04 | 6.492 | 6.515 | 5.7 | PASS | 
+pipistrel_starter_2026-12-04 | 5.795 | 5.795 | 5.7 | PASS | 
+risen_2026-12-04 | 6.032 | 6.072 | 5.7 | PASS | 
+spitfire_wip_2026-12-04 | 5.415 | 9.516 | 9 | PASS | 
+
+-- table 4: REALBAND rows that move (card: figure pinned -> measured), word for word from out/realband.txt
+pc6 (its build file changed (c5557d3fd -> a50c86bec)):
+   empty 1178.39 -> 1196.11
+   min mass 1346.79 -> 1364.51
+   min cgMAC 35.9274 -> 38.5955
+   min sm 13.5807 -> 10.8929
+   typ mass 1455.19 -> 1472.91
+   typ cgMAC 35.577 -> 38.0529
+   typ sm 14.1579 -> 11.6602
+   mtow cgMAC 34.9463 -> 36.5115
+   mtow sm 20.3488 -> 18.5969
+etrainer (the core changed (3fce445188586285 -> a989400a7516045a)):
+   empty 419.626 -> 411.051
+   min mass 489.626 -> 481.051
+   typ mass 499.626 -> 491.051
+dc3r (its build file changed (4d2aa9820 -> 7d2a9c3b9)):
+   empty 7418.53 -> 7464.8
+   min mass 8048.33 -> 8094.6
+   min cgMAC 52.5202 -> 53.5913
+   min sm 15.0439 -> 14.0235
+   typ mass 8618.13 -> 8664.4
+   typ cgMAC 51.856 -> 52.8602
+   typ sm 14.7649 -> 13.8243
+camelm (its build file changed (f4919ced3 -> 6f526c35e)):
+   empty 557.178 -> 576.812
+   min mass 645.178 -> 664.812
+   min Vs 64.5303 -> 65.4892
+   min roc 5.29576 -> 5.06715
+   min TOgrass 88 -> 95
+   min cgMAC 28.1931 -> 28.9752
+   min sm 2.03722 -> 1.34726
+   typ mass 673.178 -> 692.812
+   typ Vs 65.9157 -> 66.8541
+   typ roc 4.97147 -> 4.75597
+   typ TOgrass 97 -> 104
+   typ cgMAC 28.0081 -> 28.7639
+   typ sm 2.34403 -> 1.68057
+   mtow mass 675.178 -> 694.812
+   mtow Vs 66.0136 -> 66.9505
+   mtow roc 4.94891 -> 4.73498
+   mtow TOgrass 98 -> 105
+   mtow cgMAC 30.2685 -> 30.9582
+   mtow sm 0.22225 -> -0.371923
+stearman (its build file changed (4a5a43859 -> dd36031dd)):
+   empty 881.988 -> 888.623
+   min mass 983.308 -> 989.943
+   min cgMAC 26.1379 -> 27.2303
+   min sm 7.66782 -> 6.60292
+   typ mass 1024.63 -> 1031.26
+   typ cgMAC 26.6979 -> 27.743
+   typ sm 7.10158 -> 6.08121
+   mtow cgMAC 31.1692 -> 32.1446
+   mtow sm 3.2519 -> 2.32583
+ls4 (the core changed (3fce445188586285 -> a989400a7516045a)):
+   empty 231.706 -> 219.269
+   min mass 471.706 -> 459.269
+   min Vs 76.5164 -> 75.5274
+   min cgMAC 26.611 -> 25.7352
+   min sm 34.2046 -> 35.2244
+   typ mass 481.706 -> 469.269
+   typ Vs 77.3233 -> 76.3452
+   typ cgMAC 24.7638 -> 23.8576
+   typ sm 36.4072 -> 37.4667
+   mtow cgMAC 20.7637 -> 18.8046
+   mtow sm 41.9079 -> 44.5058
+archaeo (its build file changed (7164d86bb -> eb7b483bf)):
+   empty 81.1626 -> 82.9055
+   min mass 160.076 -> 161.693
+   min Vs 39.9428 -> 40.5203
+   typ mass 166.163 -> 167.906
+   typ Vs 40.6951 -> 41.2914
+c172v2 (its build file changed (9d37d4caf -> 514a3ed07)):
+   empty 716.973 -> 723.689
+   min mass 841.835 -> 848.534
+   min cgMAC 27.7199 -> 29.2863
+   min sm 24.8693 -> 23.3349
+   typ mass 886.365 -> 893.064
+   typ cgMAC 28.5437 -> 30.0258
+   typ sm 24.1555 -> 22.7086
+   mtow mass 1115.13 -> 1121.85
+   mtow cgMAC 40.5135 -> 41.6206
+   mtow sm 14.4033 -> 13.3479
+(the selftest rows and the notes are in out/realband.txt; Deform's note: REALBAND red from the sizing and the composite shear (etrainer / ls4): the etrainer and ls4 rows above are 'the core changed (3fce445188586285 -> a989400a7516045a)')
