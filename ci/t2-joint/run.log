@@ -13,3 +13,9 @@ HEAD 2bedc5ec08305c8d73f847fde19502746a7acdf9, checked
 tools/flight_core.js (5351.1 KB), index.html (21911.2 KB), dev.html (175.6 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build b84eccee3c28 (513 named inputs), 2390 ms
 
 ##### S3-build exit 0 (2026-12-24T12:15:05Z)
+
+##### G1 (2026-12-24T12:15:14Z): cd /workspace/wt-t2-joint && python3 /workspace/worker6/scripts/cook_snap.py snap /workspace/worker6/t2-joint-files/pre_cook_snap.json; cd flyDiy && node tools/premises_cook.js --island jolene > /workspace/worker6/t2-joint-files/premises_cook.log 2>&1; echo "COOK premises_cook exit $?"; node tools/fleet_spots.js --cook > /workspace/worker6/t2-joint-files/fleet_spots.log 2>&1; echo "COOK fleet_spots exit $?"
+COOK premises_cook exit 0
+COOK fleet_spots exit 0
+
+##### G1 exit 0 (2026-12-24T12:21:48Z)

@@ -7,3 +7,4 @@ S1-fetch: 2026-12-24T12:14:47Z -> 2026-12-24T12:15:03Z exit 0: git fetch -q orig
 S2-head: 2026-12-24T12:15:03Z -> 2026-12-24T12:15:03Z exit 0: test "$(git rev-parse HEAD)" = "2bedc5ec08305c8d73f847fde19502746a7acdf9" && echo "HEAD 2bedc5ec08305c8d73f847fde19502746a7acdf9, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 2bedc5ec08305c8d73f847fde19502746a7acdf9, checked
 S3-build: 2026-12-24T12:15:03Z -> 2026-12-24T12:15:05Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-24T12:15:14Z -> 2026-12-24T12:21:48Z exit 0: python3 /workspace/worker6/scripts/cook_snap.py snap /workspace/worker6/t2-joint-files/pre_cook_snap.json; cd flyDiy && node tools/premises_cook.js --island jolene > /workspace/worker6/t2-joint-files/premises_cook.log 2>&1; echo "COOK premises_cook exit $?"; node tools/fleet_spots.js --cook > /workspace/worker6/t2-joint-files/fleet_spots.log 2>&1; echo "COOK fleet_spots exit $?"
