@@ -156,7 +156,10 @@ console.log('G. THE ULTRALIGHT MONOWHEEL RETRACTS');
      !!RS && RS.act === 'manual' && RS.time === 3 && st.gear.ul !== true && st.gear.mono === true && st.gear.type === 'taildragger' && !('retract' in sf.gear),
      `G gearRetract writes gear.retract on the ultralight monowheel (${JSON.stringify(R && { time: R.time, act: R.act })}) and on the standard taildragger monowheel (${JSON.stringify(RS && { time: RS.time, act: RS.act })}): the lever, no choice (WS-558: any monowheel); none without it`);
   ok(Math.abs(gk - UG.retractKg) < 0.05, `G the kit billed ultralight: +${r2(gk)} kg on the gear's row (GEN_RULES.ulGear.retractKg ${UG.retractKg})`);
-  ok(Math.abs(gks - UG.retractKg) < 0.05, `G the standard monowheel's kit billed the same (WS-558): +${r2(gks)} kg on the gear's row (GEN_RULES.ulGear.retractKg ${UG.retractKg})`);
+  // (the standard monowheel's members are SIZED by the design weight - the ultralight's are built for its fixed 250 kg -
+  //  so the kit's 2 kg grows them a little: +2.15 kg on gliders-ul1, 24 Dec. The kit is there once: not dropped (+0.15
+  //  would be the growth alone), not billed twice (+4))
+  ok(gks > UG.retractKg - 0.05 && gks < 1.25 * UG.retractKg, `G the standard monowheel's kit billed the same (WS-558): +${r2(gks)} kg on the gear's row (GEN_RULES.ulGear.retractKg ${UG.retractKg}, the rest its members sized by the weight; ${r2(UG.retractKg - 0.05)}..${r2(1.25 * UG.retractKg)})`);
   const W = C.makeWorld(), sm = C.makeSim(d1, W);
   ok(d1.params.retract && d1.params.retract.fixedTw === true && sm.gear() !== null,
      `G it flies as a retract: params.retract with the tail wheel fixed (fixedTw ${d1.params.retract && d1.params.retract.fixedTw}), the sim's gear ${sm.gear() ? 'present' : 'missing'}`); }
