@@ -51,6 +51,16 @@
 //   stored spec only, systems.layoutV 2 (the roster's cards moved to the v2 dash layout: where the instruments stand on
 //   the plate; buildGen the same with and without it, ws553_roster_v2.js --digest 36/36). tools/ws553_stol_rec.js writes
 //   the join's spec only when it is the old record to the bit with the key taken out; def / fly / draw / check unchanged.
+// NOSE-LEG WS-516 (Deform, 23 Dec, A0's go): the 18 records with a nose contact ahead of the mains re-taken, their 4-s
+//   flight (`fly`) ONLY - every other byte of the fixture is master's (W4 deform-w4-nosecap minimal_repin: 18 paths,
+//   /cards/<c>/fly and /builds/metal/fly). The nose leg damped on the mass it carries moves the 4-s roll of every tricycle
+//   (c172 caravan rv roadster pusherPod etrainer ttail vtail mw5 archaeopteryx da62 twinBush skymaster p38 pushPull trimotor
+//   fourEngine, the metal build); every taildragger and float record bit-identical (deform-w4-nosestol). Sizes: most 0.003-
+//   0.17 m, rv 0.43 m / 1.7 deg, the archaeopteryx 3 mm / 0.009 deg, the metal build 1.1 m / 9.8 deg of yaw on its roll
+//   (fpFly's aileron at 2 s); def, drawing and the design check identical on all 40
+//   ON THE PHYSICS MERGE (deform-sizing-2, 25 Dec): NOT YET RE-TAKEN here - the fixture is the sizing base's (the engine
+//   rows, CABIN-1 and WS-553 above); the 18 nose-contact records' `fly` are re-taken with the sizing's moves in the PHYSICS
+//   battery's one STOL re-pin, each named with its reason
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
