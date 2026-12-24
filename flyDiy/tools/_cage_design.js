@@ -1883,8 +1883,9 @@ const DESIGN_ROWS = [
     // their position, not require to choose"): CONVENTIONAL / CRUCIFORM / T-TAIL ARE NO LONGER CHOICES. One tile,
     // 'Fin + tailplane' (value 'conv', kept: saved selections and recipes name it), is the ordinary layout; the
     // read still says which of the three it is (empStabType: the core's genStabType over the measured stabH and
-    // the seat), the tile lights for all three (`lit`) and the row's read-only TAG says the type, live while the
-    // stab is dragged (design_flow.js: the join's export at a pause). The fin tip stays reachable as a POSITION
+    // the seat), the tile lights for all three (`lit`) and the row's read-only TAG says the type - the seat live,
+    // the measured height at each commit (design_flow.js says why: A0, no join export mid-drag, and no layer holds
+    // the join's stabH). The fin tip stays reachable as a POSITION
     // ('Stab sits' > On the fin tip: the tag then says T-tail by itself). 't' and 'cruci' stay as options with
     // `tile: false` - STARTING POSITIONS the new-aeroplane sequence, the archetypes and the gates still apply
     // (their writes unchanged), never drawn as tiles. The genuinely different layouts (the V, the inverted V and

@@ -52,41 +52,36 @@ const curSpec = () => {
 // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
 // position, not require to choose"): A ROW'S READ-ONLY TAG (row.tag(P, S) -> text or null) - the Empennage row's
 // deduced tail type. The phone garage is these same elements in its sheet (phone.js builds no editor of its own), so
-// one renderer serves both. The type rides the join's MEASURED tail.stabH, which the stored spec only carries from
-// the last commit: so the tag's S is the join's export, taken once the build has held still (TAG_PAUSE after the
-// last build that passed through sync, and only while a tag is on screen) - never a measure per drag tick. Until the
-// first such export, the stored spec.
-const TAG_PAUSE = 350;
-let tagLive = null, tagTimer = null, tagBusy = false;
-const tagSpec = () => tagLive || curSpec();
+// one renderer serves both. It refreshes on every sync, and costs a few property reads there:
+// - what P says is LIVE (the seat: 'Stab sits' > On the fin tip is a T-tail at once; a V; twin booms);
+// - the stab's HEIGHT is the join's MEASURED tail.stabH, and that is COMMIT-ONLY: the card's own as loaded (the
+//   value its last commit measured; the load's re-join merges without an event, and GATE JOIN's STAB-TYPE row holds
+//   the type read off the stored value to the one off the re-join's), then each commit's (a bench run, a roll-out, a
+//   save - app.js syncBuild -> GARAGE_SPEC.update, flydiy:specUpdated).
+//   A0 (24 Dec): no join export while the user pauses in a drag. And no layer holds it: the join reads it off the
+//   built tail's vertices in the mount's frame (tailSurfBounds: the stab's bounding middle, the fin's top vertex
+//   outside the stab's box) against the resolved airframe's tail post (cageResolve, AF.surf), and a layer-only
+//   stand-in (the stab's lay, the fin sheet's apex, the deck at the stab) disagrees with it - the stab's dihedral, a
+//   T-tail's fin top under its stab - by more than the type lines can bear; flying the join off it instead would
+//   move every card's flown stabH (a physics change, not this step's). So a stab dragged up the fin is re-typed
+//   at the next commit.
+// The stored tail is held (one clone, not one a drag tick) until the spec changes (flydiy:specUpdated, a load).
+let tagTail;
+const tagSpec = () => {
+  if (tagTail === undefined) {
+    const s = curSpec();
+    tagTail = s && s.tail ? { tail: { stabH: s.tail.stabH } } : null;
+  }
+  return tagTail;
+};
 function tagText(row, P) {
   if (!row.tag || !P) return '';
   try { return row.tag(P, tagSpec()) || ''; } catch (e) { return ''; }
 }
-function tagSchedule() {
-  if (tagBusy || typeof document === 'undefined' || !document.querySelector('.dfTag')) return;
-  if (tagTimer) clearTimeout(tagTimer);
-  tagTimer = setTimeout(() => {
-    tagTimer = null;
-    const J = window.CAGE_JOIN;
-    if (!J || !J.export || !CU()) return;
-    tagBusy = true;
-    try { const j = J.export(); tagLive = j && j.tail ? { tail: j.tail } : null; } catch (e) { tagLive = null; }
-    finally { tagBusy = false; }
-    // every tag on screen in place (the Custom-build grid's too, which no sync relights), then the blocks
-    const P = CU().P;
-    for (const el of document.querySelectorAll('.dfTag')) {
-      const r = D() && D().rowByKey[el.dataset.row];
-      if (!r) continue;
-      el.textContent = tagText(r, P);
-      el.hidden = !el.textContent;
-    }
-    relight();
-  }, TAG_PAUSE);
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('flydiy:specUpdated', () => { tagTail = undefined; });
+  window.addEventListener('flydiy:specApplied', () => { tagTail = undefined; });
 }
-// a load is another aeroplane: the last one's measurement goes (its own comes at the next pause)
-if (typeof window !== 'undefined' && window.addEventListener)
-  window.addEventListener('flydiy:specApplied', () => { tagLive = null; });
 
 // ---------------------------------------------------------------------------
 // svg — icons are {vb, paths:[{d, w?, fill?}]}; stroke styling is ours, so
@@ -585,7 +580,15 @@ function slotReset() { slots = []; }
 // called by the editor at the end of every visibility pass
 function sync() {
   relight();
-  tagSchedule();   // WS-503 follow-up: the tag's measurement, once the build holds still
+  // WS-503 follow-up: every tag on screen in place - the Custom-build grid's too, which nothing above relights
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+  const P = CU() && CU().P;
+  for (const el of document.querySelectorAll('.dfTag')) {
+    const r = D() && D().rowByKey[el.dataset.row];
+    if (!r) continue;
+    const t = tagText(r, P);
+    if (t !== el.textContent) { el.textContent = t; el.hidden = !t; }
+  }
 }
 function relight() {
   for (const s of slots)
