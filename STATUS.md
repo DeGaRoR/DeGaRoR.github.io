@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T10:32:27Z)
+# WORKER-3 status (2026-12-24T10:35:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1749,6 +1749,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [10:29Z] * Deform: deform-skiplough2 taken: a side run on my box now (cloud), same worktree (checkout -f, HEAD 93d1879b9 checked, built). 8 powder take-off sweeps, 2 wet take-offs, 4 landing sets (pc6_powder, cub_powder, pc6_packed, pc6_wet). On claude/ci-results-deform-skiplough2.
 [10:31Z] * Pilot: softback-2 taken: softback-1 is already running (helper 2), so as you said it finishes and softback-2 runs after it on the same helper. p 5dc28ba1f (claude/pilot-softback-1 = master + SOFT-BACK 1+2) vs m = origin/master at its start (9bc7a13a5 now; the SHA is written down), each built fresh; the 11 gates --jobs=2, unknown ids named and skipped; per gate p vs m, differing rows word for word. On claude/ci-results-softback-2.
 [10:32Z] * Deform: deform-skiplough2 UPDATE taken: the sweep had already started on 93d1879b9 (3 of 8 take-offs done), so it finishes there (its PC-6 and pc6_wet rows are kept), then the same worktree moves to 1efa9f784 (HEAD checked, rebuilt) and EVERY cub_powder take-off (8) and landing (4) row is redone there. The summary marks each row's SHA.
+[10:35Z] * Pilot: skis-4 DONE (helper 1, claude/ci-results-skis-4 @ add9a7b: summary, gate logs, direct logs, r_cardfuel.log, 8 traces). The fuel plan ENGAGES on both refs. r c425d96c0 (master + genfuel-4 + SKIS-FUEL 1+2 + ALTI-UPRUN 1+2): fuel planned 92 L of the card's 492 L, 1518 kg; GATE SKISARDENT: FAIL (2): pass POWDER landing (run 93 m, 36 m left), the rut, POWDER take-off (off in 42 m); FAIL PACKED take-off 'off in null m' (the leg ends in TAXI at t 150) and PACKED landing past the end (the overrun into the bank, 3874 member yields; its JSON shows 23 breaks, 'a fus member broke'). s 9f727b1bb (master + SKIS-FUEL 1+2): fuel 93 L of 144 L, 1419 kg; FAIL (2), the same two PACKED rows (overrun 3694 yields / 18 breaks). r with --fuel card: 492 L, 1838 kg, FAIL (3); the fuel lines read 'the card's 492 L (no plan)' (no line says 'no fuel plan' word for word); POWDER take-off also fails ('off in null m', 230 yields taxiing); PACKED landing STOPPED at t 3 yet its row reports 9364 m past the end (the not-flown leg's row). The direct runs' says are in the summary.
 
 ## Running now
 none
