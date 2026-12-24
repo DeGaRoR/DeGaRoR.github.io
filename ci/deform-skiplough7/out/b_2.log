@@ -1,0 +1,21 @@
+--set 9.bullS=2
+SET GROUND_SOFT[9].bullS = 2
+SKIROLL {"case":"pc6_powder","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":95.3,"t":9.2,"aMean":2.634,"muEff":0.268,"bands":[{"from":22.4,"to":17.9,"a":3.257},{"from":17.9,"to":11.2,"a":2.43},{"from":11.2,"to":4.5,"a":2.272}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"pc6_powder_back","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":95.7,"t":9.2,"aMean":2.623,"muEff":0.267,"bands":[{"from":22.4,"to":17.9,"a":2.992},{"from":17.9,"to":11.2,"a":2.523},{"from":11.2,"to":4.5,"a":2.318}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":22.9,"t":1.6,"aMean":7.308,"muEff":0.745,"bands":[{"from":18.3,"to":14.6,"a":4.195},{"from":14.6,"to":9.2,"a":10.154}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.3}
+SKIROLL {"case":"cub_powder_back","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":33.7,"t":2.8,"aMean":4.97,"muEff":0.507,"bands":[{"from":18.3,"to":14.6,"a":4.411},{"from":14.6,"to":9.2,"a":3.875}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.3}
+SKIROLL {"case":"pc6_packed","grade":0,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":323.1,"t":35.4,"aMean":0.777,"muEff":0.079,"bands":[{"from":22.4,"to":17.9,"a":1.137},{"from":17.9,"to":11.2,"a":0.802},{"from":11.2,"to":4.5,"a":0.511}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":5.4}
+SKIROLL {"case":"pc6_packed_back","grade":0,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":297.2,"t":33.7,"aMean":0.845,"muEff":0.086,"bands":[{"from":22.4,"to":17.9,"a":1.343},{"from":17.9,"to":11.2,"a":0.871},{"from":11.2,"to":4.5,"a":0.528}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":5.5}
+SKIROLL {"case":"pc6_wet","grade":0,"surf":"wet","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":169.8,"t":15.1,"aMean":1.478,"muEff":0.151,"bands":[{"from":22.4,"to":17.9,"a":1.571},{"from":17.9,"to":11.2,"a":1.388},{"from":11.2,"to":4.5,"a":1.484}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":9,"capsized":false,"maxPitchDeg":5.9}
+SKIROLL {"case":"pc6_wet_back","grade":0,"surf":"wet","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":154.6,"t":14.2,"aMean":1.624,"muEff":0.166,"bands":[{"from":22.4,"to":17.9,"a":1.812},{"from":17.9,"to":11.2,"a":1.521},{"from":11.2,"to":4.5,"a":1.535}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":9,"capsized":false,"maxPitchDeg":5.9}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| pc6_powder | 1460 | 22.41 | 95.3 | 9.2 | 2.634 (0.268) | 0.12 | 22.4->17.9: 3.257; 17.9->11.2: 2.43; 11.2->4.5: 2.272 | 16.1 | false |
+| pc6_powder_back | 1460 | 22.41 | 95.7 | 9.2 | 2.623 (0.267) | 0.12 | 22.4->17.9: 2.992; 17.9->11.2: 2.523; 11.2->4.5: 2.318 | 16.1 | false |
+| cub_powder | 609 | 18.31 | 22.9 | 1.6 | 7.308 (0.745) | 0.12 | 18.3->14.6: 4.195; 14.6->9.2: 10.154 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 33.7 | 2.8 | 4.97 (0.507) | 0.12 | 18.3->14.6: 4.411; 14.6->9.2: 3.875 | 0 | true |
+| pc6_packed | 1460 | 22.41 | 323.1 | 35.4 | 0.777 (0.079) | 0.04 | 22.4->17.9: 1.137; 17.9->11.2: 0.802; 11.2->4.5: 0.511 | 0.5 | false |
+| pc6_packed_back | 1460 | 22.41 | 297.2 | 33.7 | 0.845 (0.086) | 0.04 | 22.4->17.9: 1.343; 17.9->11.2: 0.871; 11.2->4.5: 0.528 | 0.5 | false |
+| pc6_wet | 1460 | 22.41 | 169.8 | 15.1 | 1.478 (0.151) | 0.1 | 22.4->17.9: 1.571; 17.9->11.2: 1.388; 11.2->4.5: 1.484 | 9 | false |
+| pc6_wet_back | 1460 | 22.41 | 154.6 | 14.2 | 1.624 (0.166) | 0.1 | 22.4->17.9: 1.812; 17.9->11.2: 1.521; 11.2->4.5: 1.535 | 9 | false |

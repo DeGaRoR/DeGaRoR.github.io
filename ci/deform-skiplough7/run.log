@@ -1,0 +1,12 @@
+HEAD f71c79080c7dd607ce38aee3b2b75d1ff620dd46
+build exit 0
+a_1.log [9.bullS=2,9.vP=12] exit 0 11:11:03
+a_2.log [9.bullS=2,9.vP=15] exit 0 11:11:28
+a_3.log [9.bullS=2.5,9.vP=15] exit 0 11:11:53
+a_4.log [9.bullS=2,9.vP=20] exit 0 11:12:21
+a_5.log [9.bullS=2.5,9.vP=20] exit 0 11:12:44
+a_6.log [9.bullS=3,9.vP=15] exit 0 11:13:06
+b_1.log [9.bullS=0,10.bullS=0] exit 0 11:14:41
+b_2.log [9.bullS=2] exit 0 11:16:18
+b_3.log [9.bullS=2,9.vP=15] exit 0 11:17:51
+b_4.log [9.bullS=2.5,9.vP=15] exit 0 11:19:14

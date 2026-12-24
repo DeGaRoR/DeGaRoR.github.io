@@ -1,0 +1,22 @@
+--set 9.bullS=0,10.bullS=0
+SET GROUND_SOFT[9].bullS = 0
+SET GROUND_SOFT[10].bullS = 0
+SKIROLL {"case":"pc6_powder","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":173.7,"t":14.8,"aMean":1.446,"muEff":0.147,"bands":[{"from":22.4,"to":17.9,"a":1.466},{"from":17.9,"to":11.2,"a":1.381},{"from":11.2,"to":4.5,"a":1.486}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"pc6_powder_back","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":157.1,"t":13.8,"aMean":1.598,"muEff":0.163,"bands":[{"from":22.4,"to":17.9,"a":1.726},{"from":17.9,"to":11.2,"a":1.509},{"from":11.2,"to":4.5,"a":1.524}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":52.2,"t":3.8,"aMean":3.209,"muEff":0.327,"bands":[{"from":18.3,"to":14.6,"a":2.098},{"from":14.6,"to":9.2,"a":3.408}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.1}
+SKIROLL {"case":"cub_powder_back","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":89,"t":9.8,"aMean":1.883,"muEff":0.192,"bands":[{"from":18.3,"to":14.6,"a":2.158},{"from":14.6,"to":9.2,"a":1.761},{"from":9.2,"to":3.7,"a":1.673}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":12.9,"capsized":false,"maxPitchDeg":11.3}
+SKIROLL {"case":"pc6_packed","grade":0,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":323.1,"t":35.4,"aMean":0.777,"muEff":0.079,"bands":[{"from":22.4,"to":17.9,"a":1.137},{"from":17.9,"to":11.2,"a":0.802},{"from":11.2,"to":4.5,"a":0.511}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":5.4}
+SKIROLL {"case":"pc6_packed_back","grade":0,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":297.2,"t":33.7,"aMean":0.845,"muEff":0.086,"bands":[{"from":22.4,"to":17.9,"a":1.343},{"from":17.9,"to":11.2,"a":0.871},{"from":11.2,"to":4.5,"a":0.528}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":5.5}
+SKIROLL {"case":"pc6_wet","grade":0,"surf":"wet","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":193.8,"t":16.9,"aMean":1.296,"muEff":0.132,"bands":[{"from":22.4,"to":17.9,"a":1.355},{"from":17.9,"to":11.2,"a":1.222},{"from":11.2,"to":4.5,"a":1.32}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":9,"capsized":false,"maxPitchDeg":5.9}
+SKIROLL {"case":"pc6_wet_back","grade":0,"surf":"wet","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":173.5,"t":15.6,"aMean":1.447,"muEff":0.148,"bands":[{"from":22.4,"to":17.9,"a":1.606},{"from":17.9,"to":11.2,"a":1.357},{"from":11.2,"to":4.5,"a":1.369}],"sheetLDGrun":195,"muTable":[0.1,0.2],"maxSinkCm":9,"capsized":false,"maxPitchDeg":5.9}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| pc6_powder | 1460 | 22.41 | 173.7 | 14.8 | 1.446 (0.147) | 0.12 | 22.4->17.9: 1.466; 17.9->11.2: 1.381; 11.2->4.5: 1.486 | 16.1 | false |
+| pc6_powder_back | 1460 | 22.41 | 157.1 | 13.8 | 1.598 (0.163) | 0.12 | 22.4->17.9: 1.726; 17.9->11.2: 1.509; 11.2->4.5: 1.524 | 16.1 | false |
+| cub_powder | 609 | 18.31 | 52.2 | 3.8 | 3.209 (0.327) | 0.12 | 18.3->14.6: 2.098; 14.6->9.2: 3.408 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 89 | 9.8 | 1.883 (0.192) | 0.12 | 18.3->14.6: 2.158; 14.6->9.2: 1.761; 9.2->3.7: 1.673 | 12.9 | false |
+| pc6_packed | 1460 | 22.41 | 323.1 | 35.4 | 0.777 (0.079) | 0.04 | 22.4->17.9: 1.137; 17.9->11.2: 0.802; 11.2->4.5: 0.511 | 0.5 | false |
+| pc6_packed_back | 1460 | 22.41 | 297.2 | 33.7 | 0.845 (0.086) | 0.04 | 22.4->17.9: 1.343; 17.9->11.2: 0.871; 11.2->4.5: 0.528 | 0.5 | false |
+| pc6_wet | 1460 | 22.41 | 193.8 | 16.9 | 1.296 (0.132) | 0.1 | 22.4->17.9: 1.355; 17.9->11.2: 1.222; 11.2->4.5: 1.32 | 9 | false |
+| pc6_wet_back | 1460 | 22.41 | 173.5 | 15.6 | 1.447 (0.148) | 0.1 | 22.4->17.9: 1.606; 17.9->11.2: 1.357; 11.2->4.5: 1.369 | 9 | false |
