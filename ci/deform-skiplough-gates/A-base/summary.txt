@@ -5,13 +5,13 @@ SKISEL PASS
 SKISARDENT FAIL | FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 SNOWFLY PASS
 SOFTGROUND PASS
-MUDFLY (not run yet)
+MUDFLY PASS
 MUDLADDER (not run yet)
 SLOPE (not run yet)
 ROUGHWHEEL (not run yet)
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here) [its row E: 'the frame's simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111]
 
-totals: PASS 5 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 / not run yet 4 of 11
+totals: PASS 6 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 / not run yet 3 of 11
 
 == every FAIL / NO VERDICT row, word for word:
 --- SKISARDENT: FAIL
