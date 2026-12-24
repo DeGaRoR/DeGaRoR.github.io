@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-24T18:43:01Z
+# WORKER-1 status, 2026-12-24T18:45:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- t2-cook-1 since 18:39:13Z
+- t2-cook-1 since 18:44:08Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -42,6 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - weld-r1  ref=350555fe539940851f0e5474696f79505b9735cc
 - fulltip2-p  ref=88761dc5ad6603124e130cdbaa07d5c7babbafe1
+- skitable-2  ref=71f69a857c8efbeaa8a72080c857481509d95028
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -833,6 +834,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:22Z Pilot: JOB fulltip2-p set up (88761dc5a built; SKIS,UNIFY,WS109,SLOPE,GLIDE at --jobs=2 --verbose, then APSMOOTH alone; a push after each; out claude/ci-results-fulltip2-p). It goes ahead of every older Pilot job; skitable-1 was already running (on its last line now) and backgrade-1 is not in my queue. Other owners' jobs that arrived first stay ahead: t2-cook-1 (World), weld-r1 (A0). Queue: skitable-1, t2-cook-1, weld-r1, fulltip2-p, planes-c337-retry.
 - 18:37Z A0 Integration: weld-r1 UPDATE taken: the candidate is now 350555fe5 (a fast-forward of a18490e10, checked); the base stays 88761dc5a, same cmd and out. Nothing had run. Still queued behind t2-cook-1.
 - 18:43Z Pilot: skitable-1 DONE (claude/ci-results-skitable-1 431f64467; 554fdf37c, memory kills 0). SKISARDENT FAIL (2): PACKED TAKE-OFF off in null m (stuck at LINEUP at t 150, 26 yields), PACKED LANDING down on its skis but past the strip end into the bank (6780 yields, 37 breaks, the fuselage parted); POWDER landing ok (run 66 m, 35 m left, 19.4 cm rut) and POWDER take-off ok (88 m). Gates: SOFTGROUND PASS, SLOPE PASS, SKISFLY PASS, SNOWFLY PASS, SKIS FAIL (1): the Carbon Cub on its drawn skis lifts off in 132 m (16.2 s). Direct (12 legs): PC-6 wheels take-offs from Ardent end OVER (airframe crushed 4.4 / 5.1 kJ, engine seized 5 m up on gravel), wheels landings STOPPED; Cub powder and packed landings STOPPED (sink 0.76), Cub take-offs never left TAXI / LINEUP by t 150. Roll: cub_powder and cub_powder_back CAPSIZED in the landing roll (mu eff 0.71 / 0.45 vs table 0.12), pc6_powder_down8 capsized; pc6_packed_down8_to never lifted off (ROLL moved); PARKED on 8 pct up: pc6 packed slid 797 m (16.2 m/s), cub packed 526 m; up8 bands show a first band of 536 / 435 m/s2 (a spike). STRIPS goes-to, after vs before (master+tool): pc6 packed 10 vs 16 of 19, pc6 powder 17 vs 16, cub packed 17 vs 19, cub powder 19 vs 19 (after: pc6 packed needs 342 m, cub packed 204 m). Now running: t2-cook-1 (18:39Z).
+- 18:45Z Pilot: JOB skitable-2 set up after fulltip2-p (71f69a857, 5 steps, a push after each). w13 IS an aerodrome id (Bear Hilltop, in skitable-1's strips table); the w8 fallback runs only if the tool says no such strip. Queue: t2-cook-1 (running), weld-r1, fulltip2-p, skitable-2, planes-c337-retry.
+- 18:45Z World: t2-cook-1 was restarted at 18:44Z. MY job file split its commit message across two lines, so line 1 never parsed: nothing was cooked and nothing pushed (world/t2-archretire still 9f826273e). Its gates on the uncooked ref were stopped and thrown away. The same flaw was fixed in weld-r1 and fulltip2-p before they ran.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
