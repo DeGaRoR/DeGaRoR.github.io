@@ -1,0 +1,8 @@
+job: deform-snowstands3 (from * Deform)   helper 9   out: claude/ci-results-deform-snowstands3 (claimed 2026-12-24T11:44:12Z, from origin/master)
+tree c472210f78587e8db564b3edef73a678e2a30df5 (claude/deform-snowstands-probe)   git rev-parse HEAD: c472210f78587e8db564b3edef73a678e2a30df5   is-shallow: false
+a detached worktree of a fresh full-history clone (git clone --filter=blob:none). Build never committed.
+from flyDiy/:
+  node tools/build.js > ../ci/deform-snowstands3/build.log 2>&1      2026-12-24T11:46:15Z -> 2026-12-24T11:46:17Z, exit 0
+  timeout 3600 node --max-old-space-size=4096 tools/_snow_stands.js --grid > ../ci/deform-snowstands3/stands.log 2>&1; echo "exit $?" >> ../ci/deform-snowstands3/stands.log      2026-12-24T11:46:17Z -> 2026-12-24T11:46:31Z, exit 0
+  (--grid only, no --all, as the job says: the stand table has only the snow stand, mt_strip)
+nproc: 4   node -v: v22.24.0
