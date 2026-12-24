@@ -1,0 +1,7 @@
+job: twin-pose-gates-1 (DROPPED by A0 via WORKER-4)
+branch: 9ca7c21f44444be3d48bf86b9dcf9e754471b6a3; base (pinned): 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18. Fresh detached worktrees, rev-parse matched, is-shallow false.
+nproc: 4
+branch start UTC: 2026-12-24T15:55:23Z; stopped UTC: 2026-12-24T16:41:00Z (SIGTERM, then SIGKILL, to my own process session only: go.sh, run_gates, the _dmg_upload_check children)
+branch command, from flyDiy/: node tools/run_gates.js --only=FRAMECOST,FLEX,DMGSKINGPU,POSEHIDDEN,POSEBACK,DMGSKIN,DMGLOOK,DMGWRECK,DMGSCUFF,DMGUPLOAD,DMGPAGEW,SKIN --jobs=2 > ../ci/twin-pose-gates-1/branch.log 2>&1
+base: not started. The build was never committed.
+dmesg OOM kills during the run: none (0 kill lines since boot; the container restarted at about 15:53Z, just before this job started)

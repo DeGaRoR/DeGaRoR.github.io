@@ -1,0 +1,6 @@
+DROPPED by A0 at 2026-12-24T16:41:00Z: stale ref; partial, NO VERDICT for anything without its own GATE line
+
+branch 9ca7c21f4: stopped at 3 of 16 jobs done, during DMGUPLOAD shard 2 (596 s in). The log has no "GATE <ID>:" line, so all 12 gates are NO VERDICT:
+FRAMECOST, FLEX, DMGSKINGPU, POSEHIDDEN, POSEBACK, DMGSKIN, DMGLOOK, DMGWRECK, DMGSCUFF, DMGUPLOAD, DMGPAGEW, SKIN.
+base 2e09b516a: never started. All 12 gates are NO VERDICT.
+No FAIL rows were printed. run_gates prints no summary table when it is stopped.
