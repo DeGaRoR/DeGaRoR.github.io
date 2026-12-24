@@ -1,0 +1,22 @@
+DONE gliders-prA: sha ed9c9c1c8398fe2c6f780f724cd583c9c4307bfe; 3 of 3 steps exit 0 (build included). Ran alone, before prC. prB (ae6c9d77a) was dropped and never run.
+
+== exit codes (run.log)
+build exit 0 19:06:40
+ls4_winch start 19:06:40: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch --trace --dt=2
+ls4_winch exit 0 19:13:13
+ls4_cartow start 19:13:16: node --max-old-space-size=4096 tools/glider_probe.js ls4 cartow --trace --dt=2
+ls4_cartow exit 0 19:20:49
+
+== ls4_winch (215 lines, the full log is ls4_winch.log)
+END ls4 winch: phase ROLLOUT, outcome null; at w23 (276 m from its centre), surface 3, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 4.1; glider Glider Field downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w23 along 275.4 m, across -9.5 m (half-width 2.5)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 387 m up — gliding to Glider Field, 8189 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":261.4,"code":"glider-circuit","note":"downwind at 93 m over the aim"},{"t":291.9,"code":"glider-circuit","note":"base at 61 m over the aim"},{"t":303.8,"code":"glider-circuit","note":"final at 46 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":417,"E":26.6,"Em":29.5,"stages":[{"t":261.4,"stage":"downwind","h":93},{"t":291.9,"stage":"base","h":61},{"t":303.8,"stage":"final","h":46}]}
+
+== ls4_cartow (228 lines, the full log is ls4_cartow.log)
+END ls4 cartow: phase ROLLOUT, outcome null; at w23 (498 m from its centre), surface 3, wet ?; breaks 6, yields 112, crashed true (a wing member broke), gPeak 4.8; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w23 along 498.2 m, across -13.3 m (half-width 2.5)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 370 m up — gliding to Glider Field, 8713 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":13,"code":"glider-circuit","note":"direct at 358 m over the aim"},{"t":289.2,"code":"glider-circuit","note":"final at 62 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":416,"E":24.7,"Em":27.4,"stages":[{"t":13,"stage":"direct","h":358},{"t":289.2,"stage":"final","h":62}]}
+
+GLIDERS_PRA DONE
