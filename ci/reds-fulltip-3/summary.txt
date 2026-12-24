@@ -33,7 +33,21 @@ line 02 (rc 0): EDBUGS BUGPILL SKINMAT TIPROW FARSLOTS FIT DRYHULL DRAFTING SPIT
   WORLD              PASS: GATE WORLD: PASS
   INTROSTATE         PASS: GATE INTROSTATE: PASS
   EVENWAIT           PASS: GATE EVENWAIT: PASS
-line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SA
+line 03 (rc 0): NAV FITMANUAL BLUEPRINT ROCKDARK RPM INTERIORCUT FLOATS KITHOST WINGROWS PANELGEAR TANKBAYS SAILPLANE LODS TOWNKIT
+  NAV                PASS: GATE NAV: PASS
+  FITMANUAL          PASS: GATE FITMANUAL: PASS
+  BLUEPRINT          PASS: GATE BLUEPRINT: PASS
+  ROCKDARK           PASS: GATE ROCKDARK: PASS
+  RPM                PASS: GATE RPM: PASS
+  INTERIORCUT        PASS: GATE INTERIORCUT: PASS
+  FLOATS             PASS: GATE FLOATS: PASS
+  KITHOST            PASS: GATE KITHOST: PASS
+  WINGROWS           PASS: GATE WINGROWS: PASS
+  PANELGEAR          PASS: GATE PANELGEAR: PASS
+  TANKBAYS           PASS: GATE TANKBAYS: PASS
+  SAILPLANE          PASS: GATE SAILPLANE: PASS
+  LODS               PASS: GATE LODS: PASS
+  TOWNKIT            PASS: GATE TOWNKIT: PASS
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PI
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
@@ -56,4 +70,4 @@ line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 28 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 42 / FAIL 0 / NO VERDICT 0
