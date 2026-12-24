@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 11:04Z
+# WORKER-2 status, 2026-12-24 11:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -936,6 +936,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:50 check: deform-skimu BASE side ending (8 of 9, SKISEL last). lnz-1 (HELPER-A): z, w, p in, m running. skihold-1 (HELPER-D): h running. No OOM since 08:03
 - 10:56 deform-skimu DONE: FIX and BASE both 8 PASS / SKISARDENT FAIL (1); FIX trades the packed-landing red (now 224 m run, 41 m past the end, reported) for a packed take-off red (stuck in TAXI at 150 s; BASE off in 49 m); SKIS slide-out 60.6 -> 31.7 m
 - 11:04 skihold-1 PART b (A0 first: b = brutus-1 ca43f895e + SKI-HOLD vs B = ca43f895e, 9 gates each) running HERE (my box was free; HELPER-D already on h/m/q); add-only pushes to claude/ci-results-skihold-1 (shared with HELPER-D), summary 'PART b DONE' when both are in
+- 11:33 zones-fix-3 (* World): cook on world/zones-fix a94352e6d (moved from 491713bdf before I started), commit ONLY the cook/bake outputs (path-checked), COMMITHYGIENE, fast-forward push to world/zones-fix (never force); then a local merge of pilot-lineup-short-1 (never pushed) + 12 gates; queued behind skihold-1 part b (A0 first); out claude/ci-results-zones-fix-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
