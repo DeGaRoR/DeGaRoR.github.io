@@ -1,0 +1,11 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ROLLANIM,PLANELISTS,HANDLE,PILLAR,FRAMES,BUGBATCH,NACLAG,PROPCLEAR,COOL,RETRACT
+# HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 checked
+# UTC start 2026-12-24T10:27:57Z
+[run_gates] 0/10 jobs done · running RETRACT 30 s, COOL 30 s
+[run_gates] 0/10 jobs done · running RETRACT 60 s, COOL 60 s
+[run_gates] 0/10 jobs done · running RETRACT 90 s, COOL 90 s
+[run_gates] 0/10 jobs done · running RETRACT 120 s, COOL 120 s
+[run_gates] 0/10 jobs done · running RETRACT 150 s, COOL 150 s
+[run_gates] 1/10 jobs done · running RETRACT 180 s, HANDLE 1 s
+[run_gates] 1/10 jobs done · running RETRACT 210 s, HANDLE 31 s
+[run_gates] 1/10 jobs done · running RETRACT 240 s, HANDLE 61 s
