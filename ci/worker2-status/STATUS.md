@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 08:04Z
+# WORKER-2 status, 2026-12-24 08:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -914,6 +914,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:55 reds-bfc-cp stage 1 first bad: 020b98c9964105f72b40954b1755c49cd342d776 'brutus-1: merge wx-menu-1 (7ae02843d)' (good below it: d19d34526 merge r60-smooth-2); pushed partial 8a3b53c72 on claude/ci-results-reds-bfc-cp. Stage 2 inside the merge running (~1 step left). skis-3 started 07:50 in wta13
 - 08:01 deform-skisbis1 (* Deform, blocks brutus-1's publish): first-parent bisect 9bc7a13a5..e3848d64a (73 merges, ~7 points + 2 ends) of the PC-6 skis powder take-off with _skis_ardent.js, then 3 fuel controls (FUEL_L hook in _tour_lib.js, never committed); throwaway worktree wta14, running beside skis-3; floatkit-r3 waits behind both. out claude/ci-results-deform-skisbis1
 - 08:04 reds-bfc-cp END 0 (d76ec5ca0): stage 1 first bad 020b98c99 'brutus-1: merge wx-menu-1 (7ae02843d)'; stage 2 first bad 7ae02843da4cec53773d00c5a3304f3662f2b40b 'WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD reads the deck rows in the weather menu' (its parent ca8a19153 good). wta12 removed
+- 08:05 reds-bfc-cp CAVEAT pushed (note_worker2.txt): every GOOD step had NO cub compile/draws.total row (THR 'no row' counts good) - the row first appears at 7ae02843d (6609); the cessna compile row was already RED 6607 at the good parent ca8a19153
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
