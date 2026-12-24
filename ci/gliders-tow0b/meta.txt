@@ -1,0 +1,9 @@
+job: gliders-tow0b
+sha: ed9c9c1c8398fe2c6f780f724cd583c9c4307bfe (git rev-parse HEAD in a fresh detached worktree; is-shallow false)
+nproc: 4
+start UTC: 2026-12-24T17:05:32Z; check start UTC: 2026-12-24T17:05:35Z; end UTC: 2026-12-24T17:14:12Z
+commands, from the worktree's top:
+  node flyDiy/tools/build.js > build.log 2>&1   (exit=0; never committed)
+  node --max-old-space-size=4096 flyDiy/tools/_tow_check.js --shard=0/3 > run.log 2>&1   (exit 1)
+CHROME was not set; the check found its own browser.
+dmesg OOM kills during the run: none (0 kill lines since boot)

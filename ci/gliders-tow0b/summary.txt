@@ -1,0 +1,15 @@
+DONE gliders-tow0b: ref ed9c9c1c8, exit 1, GATE TOW: FAIL
+
+WEAK rows, word for word:
+ok   WEAK     a 1.2 kN weak link: the weak link broke (1.2 kN) at 31.6 s, 27.3 m up, the line 1.20 kN at most (<= 1.32); then 15.0 s on: 10.2 m up at the lowest, bank 0.0 deg at most - the glider let go at its link, never dragged past it, and flies on
+
+Every ok / FAIL row and the GATE line, word for word:
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 22.5 s, 22.0 m/s, 135 m down the runway; released at 364 m, 57 s (the top of the launch (the line 65 deg up)); 372 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-35.1 m/s, bank 0.2 deg at most, 356 m at the end
+ok   RELEASE  the key at 100 m: off at 100.2 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (1.2 kN) at 31.6 s, 27.3 m up, the line 1.20 kN at most (<= 1.32); then 15.0 s on: 10.2 m up at the lowest, bank 0.0 deg at most - the glider let go at its link, never dragged past it, and flies on
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 59 s: CLIMB -> GLIDE; 40 s after the release 303 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 2.5 (0.0), 0.0 deg (22.5 s at 22.0 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 5.2 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 0.0 deg (22.7 s at 22.3 m/s); archaeopteryx - CG release: at rest -7.8 deg; to 10 m/s: pitch -8.3 at its lowest (0.5 under its base), bank 0.9 deg; to the lift-off: -8.3 (0.5), 0.9 deg (11.3 s at 16.8 m/s) | the nose hook (before): at rest -7.8 deg; to 10 m/s: pitch -8.3 at its lowest (0.5 under its base), bank 1.0 deg; to the lift-off: -8.3 (0.5), 1.0 deg (12.3 s at 16.8 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 15.8 m/s, 250 m down the slope; to Glider Field (divert Glider Field 599 m, burn 434 m, downwind 194 m, base 105 m, final 69 m); landed OFF it 327 m in, 1.9 m off the centreline, -132 m left (completed)
+ok   PERF     the glider's frame 7.177 ms without the line, 10.640 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
