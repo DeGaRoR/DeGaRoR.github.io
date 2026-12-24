@@ -1,0 +1,1 @@
+V2d (fuselage.tailArm) count 32 | GATE CLIP: FAIL

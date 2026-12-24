@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/core/60_gen_spec.js b/flyDiy/src/core/60_gen_spec.js
+index 5084572ba..d0949a621 100644
+--- a/flyDiy/src/core/60_gen_spec.js
++++ b/flyDiy/src/core/60_gen_spec.js
+@@ -6131,7 +6131,7 @@ const GEN_FIELDS = {
+   'wings[].xLE':          { def: null, clamp: GEN_WING_ENVELOPE.xLE, clampBig: GEN_WING_ENVELOPE.big.xLE, rule: 'derive', auto: 'wing.xLE' },
+   'wings[].dihedralOut':  { def: null, clamp: [0, 20], rule: 'derive', auto: 'wing.dihedralOut' },
+   // G3503 (DC3-BUILD): a big aeroplane's tail post to 20 m (the DC-3's ~17.8 m from the windscreen base)
+-  'fuselage.tailArm':     { def: null, clamp: [2.00, 26.0], clampAuto: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
++  'fuselage.tailArm':     { def: null, clamp: [2.00, 6.50], clampBig: [2.00, 26.0], rule: 'derive', auto: 'fuse.tailArm' },
+   'tail.hX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.hX' },
+   'tail.vX':       { def: null, clamp: [2.00, 27.0], clampAuto: [2.00, 9.00], clampBig: [2.00, 27.0], rule: 'derive', auto: 'tail.vX' },
+   // B9: the AREAS had no clamp at all - a 0 or a negative from a hand spec
