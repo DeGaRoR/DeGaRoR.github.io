@@ -165,64 +165,64 @@ CABINFAR FAIL | FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit 0  | 
 GAUGECULL PASS
 ROUNDTRIP FAIL | FAIL cub: the page booted and made its five trips  (exit null: ) (+3 more FAIL rows in G11.log)
 HOUSEWORKER FAIL | FAIL local: the child failed (null) (+3 more FAIL rows in G11.log)
-PAVEXACT (not run yet)
-STRIPWORKER (not run yet)
-ROADLOD (not run yet)
-SMALLFAR (not run yet)
-STRIPINC (not run yet)
-PATCHWORKER (not run yet)
-COMPSTEPS (not run yet)
-GARAGEFIRST (not run yet)
-STAND (not run yet)
-ROLLANIM (not run yet)
-ROLLSND (not run yet)
-PWA (not run yet)
-WINGSMITH (not run yet)
-UPDATE (not run yet)
-UILAYER (not run yet)
-PLANETHUMB (not run yet)
-PLANELISTS (not run yet)
-BOATLAB (not run yet)
-REALREFS (not run yet)
-REALBAND (not run yet)
-CARDDRAG (not run yet)
-FADES (not run yet)
-CONTACT (not run yet)
-TERRAINMATCH (not run yet)
-SHADOWSKY (not run yet)
-RWYKIT (not run yet)
-RWYLIGHTS (not run yet)
-LAKEBED (not run yet)
-MEDIA (not run yet)
-ASSETS (not run yet)
-MATLIB (not run yet)
-GEO (not run yet)
-SPLAT (not run yet)
-GROUNDLIB (not run yet)
-KTX2 (not run yet)
-BUILD (not run yet)
-SKINMAT (not run yet)
-TAILSKIN (not run yet)
-LIVERYREACH (not run yet)
-LIVERY (not run yet)
-LIVERYFRAME (not run yet)
-STICKERFIT (not run yet)
-LIVERYSET (not run yet)
-LIVERYTEXT (not run yet)
-LIVERYSTICKERS (not run yet)
-LIVERYSTROKE (not run yet)
-LIVERY10 (not run yet)
-WEATHER (not run yet)
-SURF (not run yet)
-LIGHT (not run yet)
-CABINLAMP (not run yet)
-EDBUGS (not run yet)
-GARAGEBUGS (not run yet)
-HISTORY (not run yet)
-BUGPILL (not run yet)
-REFLOCK (not run yet)
-FIT (not run yet)
-HANDLE (not run yet)
+PAVEXACT PASS
+STRIPWORKER FAIL | (no FAIL-shaped row; see G12.log)
+ROADLOD PASS
+SMALLFAR PASS
+STRIPINC NO VERDICT | KILLED (signal, no GATE line)
+PATCHWORKER FAIL | FAIL the worker child: exit null
+COMPSTEPS FAIL | FAIL the inline child: exit null
+GARAGEFIRST PASS
+STAND PASS
+ROLLANIM PASS
+ROLLSND PASS
+PWA PASS
+WINGSMITH PASS
+UPDATE PASS
+UILAYER PASS
+PLANETHUMB PASS
+PLANELISTS PASS
+BOATLAB PASS
+REALREFS PASS
+REALBAND FAIL | FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658 (+2 more FAIL rows in G12.log)
+CARDDRAG PASS
+FADES PASS
+CONTACT FAIL | FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm) (+6 more FAIL rows in G12.log)
+TERRAINMATCH FAIL | FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass) (+14 more FAIL rows in G12.log)
+SHADOWSKY PASS
+RWYKIT PASS
+RWYLIGHTS PASS
+LAKEBED PASS
+MEDIA PASS
+ASSETS PASS
+MATLIB PASS
+GEO PASS
+SPLAT PASS
+GROUNDLIB PASS
+KTX2 PASS
+BUILD PASS
+SKINMAT PASS
+TAILSKIN PASS
+LIVERYREACH PASS
+LIVERY PASS
+LIVERYFRAME PASS
+STICKERFIT PASS
+LIVERYSET PASS
+LIVERYTEXT PASS
+LIVERYSTICKERS PASS
+LIVERYSTROKE PASS
+LIVERY10 PASS
+WEATHER PASS
+SURF PASS
+LIGHT PASS
+CABINLAMP PASS
+EDBUGS PASS
+GARAGEBUGS PASS
+HISTORY PASS
+BUGPILL PASS
+REFLOCK PASS
+FIT PASS
+HANDLE PASS
 PILLAR (not run yet)
 FITMANUAL (not run yet)
 RAYINDEX (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 141 / FAIL 23 / NO VERDICT 0 / SKIPPED 38 / not run yet 254 of 456
+totals: PASS 192 / FAIL 29 / NO VERDICT 1 / SKIPPED 38 / not run yet 196 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -615,3 +615,52 @@ totals: PASS 141 / FAIL 23 / NO VERDICT 0 / SKIPPED 38 / not run yet 254 of 456
       FAIL cold: the child failed (null)
       FAIL warm: the child failed (null)
       FAIL partial: the child failed (null)
+--- STRIPWORKER: FAIL
+   GATE STRIPWORKER: FAIL
+    (no FAIL-shaped row; the last lines:)
+      [run_gates] 10/58 jobs done · running TERRAINMATCH 463 s, MATLIB 14 s
+      [run_gates] 13/58 jobs done · running BOATLAB 18 s, GARAGEBUGS 2 s
+      [run_gates] 13/58 jobs done · running BOATLAB 48 s, GARAGEBUGS 32 s
+      [run_gates] 14/58 jobs done · running BOATLAB 78 s, ROLLANIM 6 s
+      [run_gates] 14/58 jobs done · running BOATLAB 108 s, ROLLANIM 36 s
+      [run_gates] 15/58 jobs done · running BOATLAB 138 s, LIVERYSET 27 s
+--- STRIPINC: NO VERDICT (KILLED (signal, no GATE line))
+    (no FAIL-shaped row; the last lines:)
+      (exit code null)
+--- PATCHWORKER: FAIL
+   GATE PATCHWORKER: FAIL
+      FAIL the worker child: exit null
+--- COMPSTEPS: FAIL
+   GATE COMPSTEPS: FAIL
+    FAIL the inline child: exit null
+--- REALBAND: FAIL
+   GATE REALBAND: FAIL
+      FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+      FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+      FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+--- CONTACT: FAIL
+   GATE CONTACT: FAIL
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- TERRAINMATCH: FAIL
+   GATE TERRAINMATCH: FAIL
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
