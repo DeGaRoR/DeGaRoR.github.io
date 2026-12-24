@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-24T10:44:19Z (UTC)
+- state: busy
+- updated: 2026-12-24T10:53:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 10:44Z livery-reveal-1 FINISHED
+- running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
+- last progress: 10:53Z livery-defmap-gates started (a4ec29be0 dropped by its owner, replaced by 1fb6a79f6)
 - queue: empty
 
 ## Finished jobs
