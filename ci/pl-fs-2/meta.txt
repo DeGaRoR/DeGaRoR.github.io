@@ -1,0 +1,6 @@
+ref: pl-fs-2
+sha: 6b4b4cbc1574f179888a520efb00da3c35643119
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=SHADOWSKY,FARSLOTS,COMMITHYGIENE --jobs=1
+start: 2026-12-24T06:43:54Z
+end: 2026-12-24T06:44:12Z
+node: v22.24.0

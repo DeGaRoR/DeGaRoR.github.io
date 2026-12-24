@@ -1,0 +1,20 @@
+No gate said SKIPPED-BROWSER (Chromium, headless, SwiftShader on this box).
+pl-fs-2 at 6b4b4cbc1574f179888a520efb00da3c35643119 (rev-parse 6b4b4cbc1574f179888a520efb00da3c35643119); local build c24b82cb5fbd, not committed; alone on the box; command run exactly as given; every gate id exists in this tree
+ref sha: 6b4b4cbc1574f179888a520efb00da3c35643119
+exit code: 0
+build id: c24b82cb5fbd
+
+== GATE lines ==
+GATE FARSLOTS: PASS
+GATE SHADOWSKY: PASS
+GATE COMMITHYGIENE: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+FARSLOTS  PASS     6.6 s
+SHADOWSKY PASS     0.2 s
+COMMITHYGIENE PASS     9.0 s
+total             15.8 s
+BATTERY: PASS

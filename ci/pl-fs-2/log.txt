@@ -1,0 +1,20 @@
+tools/flight_core.js (5346.3 KB), index.html (22023.9 KB), dev.html (156.3 KB), career_core.80d05e70.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build c24b82cb5fbd (513 named inputs), 2357 ms
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== SHADOWSKY ===
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: PASS
+=== COMMITHYGIENE ===
+note: 600 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+FARSLOTS  PASS     6.6 s
+SHADOWSKY PASS     0.2 s
+COMMITHYGIENE PASS     9.0 s
+total             15.8 s
+
+BATTERY: PASS
