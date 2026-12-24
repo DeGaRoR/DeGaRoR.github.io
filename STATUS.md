@@ -1,6 +1,6 @@
-2026-12-24T00:16:57Z
-RUNNING: brutus1-ws554 since 00:04Z (A0 Assist; card c188bbbbe built, 9 gates; then each card red once on master 9bc7a13a5) | DONE since: gliders-size3 d037651d8 (6 flights, logs whole), ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb, gliders-size2 132d17437 | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z) | cards-a4 rerun (WORKER-5's decision): HERE, alone, after brutus1-ws554, one gate per run (DERIVED then OPENORDER); results under ci/cards-a4/rerun/
-QUEUE PLACES: 1 brutus1-ws554 (here) / 2 cards-a4 rerun DERIVED then OPENORDER (here, alone, after 1) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
+2026-12-24T00:26:00Z
+RUNNING: brutus1-ws554 since 00:04Z (A0 Assist; card c188bbbbe): card done - 7 gates PASS; INSTANT and INSTANTREL shard 0 OOM-killed at 00:12:46Z (NO VERDICT so far, rerun alone on the card next); master 9bc7a13a5 now running INSTANT | gliders-size4 (USER-ASKED, 27e61a802, sym maps, 10 flights) since 00:26Z beside it | DONE since: gliders-size3 d037651d8 (finished before size4 arrived), ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z) - both already running, so they could not be held behind size4 | cards-a4 rerun (WORKER-5's decision): HERE, alone, one gate per run (DERIVED then OPENORDER), after the brutus1-ws554 reruns
+QUEUE PLACES: 1 brutus1-ws554 master side (here) / 2 gliders-size4 (here) / 3 brutus1-ws554 card reruns INSTANT, INSTANTREL alone (here, after 1-2) / 4 cards-a4 rerun DERIVED then OPENORDER (here, alone, after 3) / 5 gliders-gates1 (helper) / 6 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
