@@ -4,3 +4,10 @@ same   list:2 Jodel D112  (builds/jodel_2026-09-20_corrected.json)  slices 3  la
 same   list:8 Chinook  (builds/player/chinook_modified_2026-12-04.json)  slices 0  lamps 0  215 s
 same   list:9 Stearman-alike  (builds/candidates/stearman_2026-10.json)  slices 3  lamps 23  214 s
 same   list:10 Tiger Moth-alike  (builds/candidates/tigermoth_2026-10.json)  slices 3  lamps 23  248 s
+same   list:11 Camel-alike  (builds/candidates/camel_2026-10.json)  slices 3  lamps 23  269 s
+same   list:12 DC-3-alike  (builds/candidates/dc3_2026-10.json)  slices 3  lamps 115  267 s
+same   list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)  slices 3  lamps 27  215 s
+same   list:41 Super Petrel LS  (builds/candidates/superpetrel_V4_2.json)  slices 3  lamps 27  322 s
+same   list:53 Ruckus Solo 103  (builds/candidates/ruckus_std_2026-11-09.json)  slices 3  lamps 23  258 s
+same   list:54 Ruckus Back-Country  (builds/candidates/ruckus_2026-11-09.json)  slices 3  lamps 23  251 s
+same   list:47 Carbon Cub SS  (builds/candidates/carbon_cub_ss.json)  slices 0  lamps 0  268 s
