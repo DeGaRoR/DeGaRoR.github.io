@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T22:16:21Z
+2026-12-24T22:22:01Z
 RUNNING: reds-fullb2-3b since 22:02Z (* A0 REDS, URGENT, A0's go)
 QUEUE PLACES: 1 WORKER-4: reds-fullb2-3b (* A0 REDS, URGENT, A0's go: 13 lines on brutus-2 3d854a84c, ~2.5 h, alone) since 22:02Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted at 3/36 for the urgent REDS job; branch side done) / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: b3trio-1 RUNNING since 22:05Z (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) / 6 helper 26: phys-stabtie-1 RUNNING since 21:39Z (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) then b3-cook-1 (A0 Assist: cook fleet spots + jolene premises on brutus-3 a3f58d5c2, patch only) / 7 helper 27 (new, start pending for the session limit): deform-sz2core M (4d0145d13 full core --jobs=2, built) / 8 WORKER-4 then: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2) / 9 WORKER-4 then: ws365-b-1 (* World: A 0685269677 vs B 88761dc5a, 7 gates --jobs=1 + HWCOV --selftest on A) / 10 WORKER-4 then: sceditopen-1 (* World: A 4d7479d49 vs B 88761dc5a, 6 gates --jobs=2, due 26 Dec) / 11 WORKER-4 then: heatfix-wd (* Engines heat: WATERDAMP alone x4 B/M alternating, 3f14612bb vs 30bc6dbc9, needs an idle machine)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 16:12Z: backgrade-1 still unclaimed (helper 8 silent) -> also sent to helper 23, the first claim runs it. reds-fullbr-2b still unclaimed (helper 25 silent since 14:05Z)
 - fc-prof-1 (A0 Integration for * Perf Lead ~16:12Z, urgent): E c3e527099 / D c361a101f / H f3ef1baac --cpu-prof + _cpuprof_top 40 render_world and 25 28c_biomes; H0 f3ef1baac fillhold=0; WORKER-4 since 16:13Z alone, z paused again; profiles kept in /workspace/fc-prof-1-profiles
 - reds-fullbr-6 DONE (helper 9, 0b81510da): c6ff5cd98, 88 gates PASS 80 / FAIL 8 / NV 0 (checked by distinct GATE lines; TAXICLEAR's 3 shards all FAIL). FAIL: DMGSKINGPU, ENGCONFIG, TAKEOFF, FLOATSCLASSIC-WATER, DMGGEAR, TAXICLEAR, PILOTMATRIX (6 regressed), DMGDETERMINISM. DERIVED 7: 5 PASS, list:27 + list:58 FAIL
 - 16:22Z: reds-fullbr-2b (list fullbr/reds-fullbr-2.txt @ b870d6f99) -> helper 9 (helper 25 silent)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - b3trio-1 CLAIMED by helper 20 (1ae166ec0, 22:05Z, checked); no page gate in the lists, one --jobs=2 run per ref
 - sceditopen-1 (* World ~22:07Z, due 26 Dec): A world/sceditopen 4d7479d49 vs B 88761dc5a, SCENERYED,STRIPINC,UISMOKE,BOOT,COMMITHYGIENE,WORLDRENDER --jobs=2; queued right after ws365-b-1 as asked
 - 22:16Z regroup-1 WITHDRAWN by its owner * Garage (on A0's order: runs on the owner's box); never started, nothing pushed. t2-joint-2 kept
+- 22:22Z b3-cook-1: A0 Assist asked for a line; pushed QUEUED.txt to claude/ci-results-b3-cook-1 (2505bf2a0); helper 26 told the branch is its own (add claim on top)
