@@ -2,3 +2,7 @@ flr-3 part B (HELPER-D for WORKER-2): ref 50670a7e236432e1c773f1a0fc4da7d7ee22c9
 L1 main: start 2026-12-24T07:51:53Z
 L1 main: end 2026-12-24T08:27:20Z ===== EXIT 1 2026-12-24T08:27:20Z
 L1: to rerun alone: none
+1 main pushed: 6d50a1450d CI flr-3: 50670a7e2 part B 3 pass 2 fail 0 no-verdict (1 of 3 lines) 08:27:23
+L2 main: start 2026-12-24T08:27:46Z
+L2 main: end 2026-12-24T09:21:43Z ===== EXIT 1 2026-12-24T09:21:43Z
+L2: to rerun alone: none

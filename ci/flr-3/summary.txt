@@ -1,4 +1,4 @@
-RUNNING flr-3: part A in (A/); part B p-side PASS 3 / FAIL 2 / NO VERDICT 0 (1 of 3 lines; APSMOOTH not run yet)
+RUNNING flr-3: part A in (A/); part B p-side PASS 4 / FAIL 5 / NO VERDICT 0 (2 of 3 lines; APSMOOTH not run yet)
 part B: claude/pilot-flare-rise-1 50670a7e2 built here (never committed); the 14 gates as 3 lines of node --max-old-space-size=4096 run_gates --no-build --jobs=2 --verbose (split only to fit a 2 h task), one line at a time (timeout 6000); a gate with no GATE line (or ETIMEDOUT / exit code null) rerun alone at --jobs=1; APSMOOTH alone at --jobs=1 through an untracked run_gates_long.js copy (job.gate.timeout || 1800_000 -> 10800_000; never required, deleted after); verdicts from GATE lines only; no gate or baseline edited
 lines: L1 PILOT,PILOTMATRIX,WS109,TAKEOFF,STOL; L2 ARCHETYPES,ALTIPORT,TAILWHEEL,GLIDE; L3 UNIFY,TOW,ULTRALIGHT,WATERTANK,SEAPLANE; APSMOOTH alone
 
@@ -18,10 +18,23 @@ L1   TAKEOFF      FAIL
        GATE TAKEOFF: FAIL
 L1   STOL         PASS
        GATE STOL: PASS
-L2   ARCHETYPES   NOT RUN YET
-L2   ALTIPORT     NOT RUN YET
-L2   TAILWHEEL    NOT RUN YET
-L2   GLIDE        NOT RUN YET
+L2   ARCHETYPES   FAIL
+       GATE ARCHETYPES: PASS
+       GATE ARCHETYPES: PASS
+       GATE ARCHETYPES: FAIL (3)
+       GATE ARCHETYPES: FAIL (1)
+L2   ALTIPORT     FAIL
+       GATE ALTIPORT: FAIL (1)
+       GATE ALTIPORT: FAIL (2)
+       GATE ALTIPORT: FAIL (3)
+       GATE ALTIPORT: PASS
+L2   TAILWHEEL    FAIL
+       GATE TAILWHEEL: FAIL (1)
+L2   GLIDE        PASS
+       GATE GLIDE: PASS
+       GATE GLIDE: PASS
+       GATE GLIDE: PASS
+       GATE GLIDE: PASS
 L3   UNIFY        NOT RUN YET
 L3   TOW          NOT RUN YET
 L3   ULTRALIGHT   NOT RUN YET
@@ -30,16 +43,74 @@ L3   SEAPLANE     NOT RUN YET
 APS  APSMOOTH     NOT RUN YET
 
 red rows on p, word for word:
+  L1 PILOTMATRIX:
+    REGRESSED cub:HOME:calm: verdict true -> warn
+    REGRESSED cub:HOME:calm: sink 0.76 -> 1.8
+    REGRESSED cub:HOME-A3:calm: verdict true -> warn
+    REGRESSED cub:HOME-A3:calm: sink 0.73 -> 1.76
+    REGRESSED cub:HOME:x4: verdict warn -> false
+    REGRESSED cub:HOME:x4: sink 0.64 -> 1.21
+    REGRESSED cub:HOME:calm:sand: verdict true -> warn
+    REGRESSED cub:HOME:calm:sand: sink 0.76 -> 1.8
+    REGRESSED cub:HOME:calm:club: verdict true -> warn
+    REGRESSED cub:HOME:calm:club: sink 0.87 -> 1.63
+    REGRESSED cub:HOME:calm:bush: verdict true -> warn
+    REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
   L1 TAKEOFF:
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  L2 ARCHETYPES:
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — capsized
+  L2 ALTIPORT:
+    FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+    FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+    FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+    FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1099,"breaks":49,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+    FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+    FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  L2 TAILWHEEL:
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
 
 by name against claude/ci-results-flr-1 ci/flr-1/m_gates.log (+ m_apsmooth.log for APSMOOTH), the gates p has a verdict for:
   red only on p: none
   red only on m: none
-  red on both: PILOTMATRIX, TAKEOFF
+  red on both: PILOTMATRIX, TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL
 red rows by name (a row is matched by its text without its [n.ns] / (n.n s) timing):
+  PILOTMATRIX: p FAIL (12 red rows) | m FAIL (6 red rows)  GATE PILOTMATRIX: FAIL (6 regressed)
+    only on p: REGRESSED cub:HOME:calm: verdict true -> warn
+    only on p: REGRESSED cub:HOME:calm: sink 0.76 -> 1.8
+    only on p: REGRESSED cub:HOME-A3:calm: verdict true -> warn
+    only on p: REGRESSED cub:HOME-A3:calm: sink 0.73 -> 1.76
+    only on p: REGRESSED cub:HOME:x4: sink 0.64 -> 1.21
+    only on p: REGRESSED cub:HOME:calm:sand: verdict true -> warn
+    only on p: REGRESSED cub:HOME:calm:sand: sink 0.76 -> 1.8
+    only on p: REGRESSED cub:HOME:calm:club: verdict true -> warn
+    only on p: REGRESSED cub:HOME:calm:club: sink 0.87 -> 1.63
+    only on p: REGRESSED cub:HOME:calm:bush: verdict true -> warn
+    only on m: REGRESSED cub:HOME:x2: verdict true -> warn
+    only on m: REGRESSED cub:HOME:x4: swing 15 -> 27.4
+    only on m: REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    only on m: REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+    on both:   REGRESSED cub:HOME:x4: verdict warn -> false
+    on both:   REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
   TAKEOFF: p FAIL (1 red rows) | m FAIL (1 red rows)  GATE TAKEOFF: FAIL
     on both:   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  ARCHETYPES: p FAIL (4 red rows) | m FAIL (4 red rows)  GATE ARCHETYPES: PASS, GATE ARCHETYPES: PASS, GATE ARCHETYPES: FAIL (3), GATE ARCHETYPES: FAIL (1)
+    on both:   FAIL   Caravan-alike: the circuit completes — null
+    on both:   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    on both:   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    on both:   FAIL   LS4-alike: the circuit completes — capsized
+  ALTIPORT: p FAIL (6 red rows) | m FAIL (6 red rows)  GATE ALTIPORT: FAIL (1), GATE ALTIPORT: FAIL (2), GATE ALTIPORT: FAIL (3), GATE ALTIPORT: PASS
+    on both:   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+    on both:   FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+    on both:   FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+    on both:   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1099,"breaks":49,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+    on both:   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+    on both:   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  TAILWHEEL: p FAIL (1 red rows) | m FAIL (1 red rows)  GATE TAILWHEEL: FAIL (1)
+    on both:   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
 
 SKIPs: none
 
