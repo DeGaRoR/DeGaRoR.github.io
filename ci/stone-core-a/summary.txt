@@ -217,4 +217,4 @@ LOOKS SKIPPED SKIPPED-TIMING (node-only worker refuses wall-clock limits): _look
 SPLAT SKIPPED SKIPPED-BROWSER (node-only worker): _splat_check.js:661 spawns headless Chrome
 
 totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 23 / not run yet 193 of 216
-G1 still running at 2026-12-24T00:22:11Z: 0 verdicts so far in core.txt; [run_gates] 49/214 jobs done · running ALTIPORT/1 347 s, ALTIPORT/2 103 s
+G1 still running at 2026-12-24T01:22:14Z: 36 verdicts so far in core.txt; [run_gates] 130/214 jobs done · running CLOUD 89 s, GE 55 s
