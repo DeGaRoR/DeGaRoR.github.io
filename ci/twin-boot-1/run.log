@@ -5,3 +5,22 @@ BOOT v2 crewtex=1: to BOOT gone 31.06 s | CAGE_UI.build x2 = 2780+2378 ms | char
 BOOT v1 crewtex=1: to BOOT gone 28.24 s | CAGE_UI.build x2 = 2634+2236 ms | char fetches 4 (3.66 MB): ch20.704853cc.gz.bin Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 anim_sitidle.d843fb53.gz.bin | KTX2 chars 2: Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 | gedit: 1 ms [] ; 0 ms [] | PROFILE.flight true
 TWIN_BISECT_OK
 === run 1 q=crewtex=1 exit 0 16:31:36
+=== run 2 q=none start 16:31:38
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/workspace/DeGaRoR.github.io/flyDiy/tools/perf/twin_bisect.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.24.0
+=== run 2 q=none exit 1 16:31:38
