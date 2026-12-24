@@ -1,0 +1,4 @@
+row  off list          name                          | SM     worst  circ | flown (gate circuit, half tanks) | join errs | file
+1    *  reproduction  Piper Cub                     |   17.0    2.8  ok  | completed 359 s | 0 | builds/cub_2026-09-20_corrected.json
+2    *  reproduction  Jodel D112                    |    5.5    3.2  ok  | completed 375 s | 0 | builds/jodel_2026-09-20_corrected.json
+8    *  original      Chinook                       |    8.3    2.7  ok  | completed 367 s | 0 | builds/player/chinook_modified_2026-12-04.json

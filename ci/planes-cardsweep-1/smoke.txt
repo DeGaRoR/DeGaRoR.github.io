@@ -1,0 +1,8 @@
+row  off list          name                          | SM     worst  circ | flown (gate circuit, half tanks) | join errs | file
+1    *  reproduction  Piper Cub                     |   17.0    2.8  ok  |  | 0 | builds/cub_2026-09-20_corrected.json
+
+SUMMARY cards 1 | no file: none
+NEGATIVE static margin drawn (margin row FAIL): none
+under +5 % (WARN): none
+shakedown circuit NO: none
+ERRORS: none
