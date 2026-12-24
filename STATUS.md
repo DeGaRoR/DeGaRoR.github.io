@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: idle here - livery-bisect-1b runs on a helper
-- updated: 2026-12-24T00:39:06Z (UTC)
+- state: idle - queue empty, waiting for jobs
+- updated: 2026-12-24T00:41:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; livery-bisect-1b on helper session_01RorUqHArUgt5Ryc4NorQbg: livery-bisect-1 DONE
-- last progress: 00:39Z PROCURE   open range (-1 green, 0 red)  -> first red: c4a7fe190e brutus-1: merge
-- queue: 1. livery-bisect-1b (from * Livery for A0 Assist's morning publish): RUNNING ON HELPER session_01RorUqHArUgt5Ryc4NorQbg (it pushes claude/ci-results-livery-bisect-1b after each point).
+- running job: none
+- last progress: 00:41Z livery-bisect-1b FINISHED (helper)
+- queue: empty
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -54,6 +54,7 @@
 - wxmenu-retries (W8's follow-up, A0's default 3): master 30bc6dbc9 INSTANT alone FAIL (the card's 4 rows word for word = KNOWN), STRIPINC alone PASS -> claude/ci-results-wxmenu-full-m1 @ 26cdad0b5; card d08f48b61 DERIVED alone PASS on all 18 shards (its battery red was an OOM kill) -> claude/ci-results-wxmenu-full-1 @ 63e071718033. Card-vs-master: cmp_master.txt.
 - sl-1 (from * Pilot): (A) on 3d34a0df3: 'archae self' (home) COMPLETED (motor off on the downwind 194 m up, landed as a glider, STOPPED, breaks 0); the two 'to=w23' runs stop at once on 'Error: no aerodrome to=w23 in the jolene world' (the probe takes 'to=w23' whole as the id; run as written). (B) p e59bd5eac vs m 1e8ad5103: identical, 14 PASS / 7 FAIL each (GLIDE[2/4], TOW[0/3], UNIFY x4, PILOTMATRIX 6 regressed), the same FAIL rows word for word; no p-only or m-only row. out: claude/ci-results-sl-1 @ b5ecd957b7a1
 - reds-fcff-1 (from * A0 REDS for * Garage; 810773782 bis.sh, PRE pre_r5.sh, FRAMECOST cessna garage firstFrame draws.total > 4760): END 0, 6 steps, none skipped. stage 1 first bad 7da4f5836 hotfix 92 (merge editor-wins-29); stage 2 first bad cbbdbb88f '-29: R5 (1) BACK (revert of 546cafb51 ...)'. Bad points read 4794 (good end: the row absent from FRAMECOST's table, which the probe counts as good - noted). out: claude/ci-results-reds-fcff-1 @ 1ad6475a8e47
+- livery-bisect-1b (from * Livery for A0 Assist's morning publish; script jobs/livery_bisect_1.sh @ bcb9120d5, unedited): run by W8's helper session_01RorUqHArUgt5Ryc4NorQbg (archived after it), 7 points, DONE. PROCURE and ENGCONFIG both first red at index 0 = c4a7fe190 'brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1 ...)', the first merge after master 9bc7a13a5 (master green on both marks). W8 checked: PROCURE's red line is literally 'meridian|c172f|engine=io360: eff.toM 21 is the measured 25'; ENGCONFIG is red on master too (pushpull, trimotor), the 'four: DIFFERS' row is new at index 0. out: claude/ci-results-livery-bisect-1b @ 741ff8c4d
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
