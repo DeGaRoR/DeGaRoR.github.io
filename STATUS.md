@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T21:10:10Z
+2026-12-24T21:14:10Z
 RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
 QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f full core --jobs=2, built) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 5 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built) / 6 helper 26: phys-stabtie-1 (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) / 7 WORKER-4 next: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2, after t2-joint-2)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-pre-2 PARTIAL pushed by WORKER-4 (from helper 23's reds-pre-1-built main run d426d1195, built, END 1): PLANELISTS PASS; JOINPARITY 1 FAIL 'no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js'; of the 19: FAIL MEDIA (3 rows: index.html +0.60 MiB, 2 untracked chunks), BETA, ENGUNITS (3), JOINPARITY, MISSIONFEAS (2); OPENORDER shard 0/4 OOM -> rerun; others PASS
 - helper 25: my stop messages (10:15Z, 12:07Z) arrived late; at 14:05Z it was still on the no-build DERIVED rerun (shard 11/18). Interrupted its turn (my own helper) and re-sent: stop, label, push, then reds-fullbr-2b (brief restated in case the interrupt dropped queued messages)
 - planes-dc3fl-1 (* Planes ~14:10Z): DC-3 floats lift-off A df5e50ba9 (pass) vs B 6f3555491 (fail): spec side by side + differing leaves, 1-s water traces to 75 s, FLOATSCLASSIC(-WATER) on B -> helper 8 (scratch probe, never committed)
 - wxwarm-5 DONE (helper 20, efcf66840): f1d8edc79 END 1: FRAMECOST FAIL (11), ROUNDTRIP PASS, MICRO PASS; the 11 rows are all among stone-park-1 m's 17 (brutus 6a2fe4595); fcmaster-1 running 14:12Z
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - phys-stabtie-1 (* A0 Assist ~20:44Z; job file claude/a0-hp3-jobs @ b24f1e2df phys-stabtie-1.txt): 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, results under flyDiy/ci/phys-stabtie-1 -> new helper 26 (session_01RorUqGEHq5T4ysk8Bsgayc); idle helper 8 archived (no unpushed work) to free its slot
 - 20:59Z helper 26 still PENDING (start refused for the session limit) and helper 23 idle, deform-sz2core M unclaimed: likely the same running-session limit blocking both wakes; retry later, fallback: run M / phys-stabtie-1 on WORKER-4 after t2-joint-2
 - gliders-mw1 (* Game ~21:05Z): b66be60a2 MONOWHEEL,TAILWHEEL --jobs=2 (with run_gates' own build); queued on WORKER-4 after t2-joint-2
+- flr-b2 PART 1 DONE (helper 20, 8710f4de6, checked): F 77c44c164 5/5/0 vs BASE 3456d75df 5/5/0; same verdicts; PILOTMATRIX F 'FAIL (3 regressed)' vs BASE 'FAIL (6 regressed)'; APSMOOTH part 2 running
