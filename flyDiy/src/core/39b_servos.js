@@ -587,7 +587,14 @@ function makeServos(sim, def, opts) {
     // yaw on the roll; P-D alone held it with a standing error: the metal Cessna rotated 4.1 deg off its heading),
     // forgotten when the steer was not flown a step ago, and handed to the air's slip trim so the lift-off is bumpless
     const t = now();
-    if (t - S.gIT > 0.1) S.gI = 0;
+    // FLARE-RISE 5 (the Pilot's reds: cub:HOME x2 / x4 / hamfist, the roll-out's swing): ...AND AT THE TOUCH IT IS THE AIR'S
+    // RUDDER. The loop is P-D on the heading error, and its trim started at 0: the decrab's 0.15 that held the Cub straight
+    // in 4 m/s across (x4) was dropped in one step (0.148 -> 0.065 -> -0.026) and came back only as the weathervane built an
+    // error - 15.6 deg of it, the whole crosswind angle (atan 4 / 15), the rudder on its stop 1.8 s late. The landing hands its
+    // rudder over (43 at the touch: gHand), as the lift-off takes the ground's (G2080); on a closed throttle the trim bleeds
+    // off in 1 s below, as before
+    if (t - S.gIT > 0.1) S.gI = S.gHand != null ? clamp(-S.gHand, -g('drTrimMax'), g('drTrimMax')) : 0;
+    S.gHand = null;
     S.gIT = t;
     // G2450 (EAST-POINT-DEPART): ...UNDER POWER ONLY. The swirl and the P-factor it trims scale with the power; on a
     // landing's roll-out (the throttle closed) there is no standing yaw, and the integral only lagged the heading loop:
