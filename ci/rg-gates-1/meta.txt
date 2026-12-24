@@ -1,1 +1,6 @@
-HEAD 9fe82293e2d5291ce0f910a8bdf2be1d5f828317 checked (git rev-parse HEAD in /workspace/wt); build exit 0 15:17:26 (never committed)
+ref: rg-gates-1
+sha: 9fe82293e2d5291ce0f910a8bdf2be1d5f828317
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --only=TREEWALK,PACE,WORLDRENDER,COVER,TREE,TREES,SETTLE,ROUNDTRIP,FRAMECOST --jobs=2
+start: 2026-12-24T18:57:08Z
+end: 2026-12-24T19:34:28Z
+node: v22.24.0
