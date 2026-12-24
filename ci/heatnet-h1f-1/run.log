@@ -8027,3 +8027,71 @@ wall            2031.9 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ### B39 END 2026-12-24T10:05:10Z rc=1
+### B40 2026-12-24T10:05:13Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE,WEARTAB,WEARPRICE,PROCURE
+[run_gates] 0/12 jobs done · running PROCURE 30 s, CANDIDATES 30 s
+[run_gates] 1/12 jobs done · running PROCURE 60 s, CERTGATES 17 s
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== TUTORLOCK ===
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+[run_gates] 4/12 jobs done · running PROCURE 90 s, NAMES 19 s
+[run_gates] 4/12 jobs done · running PROCURE 120 s, NAMES 49 s
+=== NAMES ===
+  selftest: 28 of 28 as they must be
+(58.0 s)
+GATE NAMES: PASS
+=== ROUTES ===
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+[run_gates] 8/12 jobs done · running PROCURE 150 s, ECON 18 s
+=== ECON ===
+154 checks
+GATE ECON: PASS
+=== PRICE ===
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+STORY     PASS     3.9 s
+TUTORLOCK PASS     0.7 s
+CANDIDATES PASS    42.6 s
+CERTGATES PASS    23.8 s
+NAMES     PASS    58.0 s
+ROUTES    PASS     0.7 s
+TECH      PASS     1.8 s
+ECON      PASS    34.2 s
+PRICE     PASS    20.2 s
+WEARTAB   PASS     4.7 s
+WEARPRICE PASS     1.0 s
+PROCURE   PASS   154.8 s
+total            346.4 s
+wall             174.9 s  (jobs 2)
+
+BATTERY: PASS
+### B40 END 2026-12-24T10:08:08Z rc=0
