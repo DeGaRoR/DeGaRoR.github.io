@@ -1,10 +1,80 @@
-STAGE 1 DONE; stage 2: M, H and B in; B2 (helper 1) running. H vs M stage 2: every gate SAME (verdicts and red rows by name).
-  M 9bc7a13a5 (master): GATE SKISARDENT: FAIL (1): PACKED, LANDING (4511 member yields). Packed take-off ok: off in 49 m.
-  H 3f3f9b5e5 (master + SKI-HOLD 1+2): GATE SKISARDENT: FAIL (1): the same PACKED, LANDING row (4511). Packed take-off ok: off in 50 m (tRoll 93.2 -> 68.4 s); powder take-off 63 -> 64 m (holdSlide 14.5 -> 7.8 m).
-  B c6ff5cd98 (brutus-1 tip): GATE SKISARDENT: FAIL (2): PACKED, TAKE-OFF 'off in null m (null m left)' (the JSON: phase TAXI at t 150, no roll) + PACKED, LANDING (5509 member yields).
-  B2 cecb75e30 (B + SKI-HOLD 1+2): GATE SKISARDENT: FAIL (2): the SAME two rows; the packed take-off still not flown (JSON phase LINEUP at t 150 instead of TAXI); powder take-off 62 -> 56 m.
-  => H vs M: same verdict and rows. B2 vs B: same verdict and red rows; SKI-HOLD moves the packed take-off from TAXI to LINEUP at the 150 s cut but does not get it off.
-Logs: M/H run here (HEADs checked, built uncommitted, --jobs=1); B/B2 from helper 1 (claude/ci-results-skihold-2b 89a5985, HEADs checked, built uncommitted), copied in.
+DONE skihold-2: H vs M and B2 vs B are SAME on every gate - verdicts and red rows by name, stage 1 and stage 2. SKI-HOLD 1+2 moves only 'ok' rows (take-off figures).
+Refs (HEADs checked, built uncommitted): M 9bc7a13a5ca5 (master), H 3f3f9b5e503f (master + SKI-HOLD 1+2) on the box; B c6ff5cd984a9 (brutus-1 tip), B2 cecb75e30fbf (B + SKI-HOLD 1+2) on helper 1 (claude/ci-results-skihold-2b 640169e, logs copied in). Stage 1 --jobs=1; stage 2 --jobs=2 --max-old-space-size=4096, each ref alone on its machine.
+
+== STAGE 1 SKISARDENT: M FAIL (1) | H FAIL (1) | B FAIL (2) | B2 FAIL (2)
+-- H vs M:
+--- SKISARDENT: H FAIL (1) | M FAIL (1)  [SAME]
+    rows on both: 1
+   ok rows that move: POWDER TAKE-OFF 63 m (M) -> 64 m (H); PACKED TAKE-OFF 49 m (127 left) -> 50 m (126 left); JSON tRoll packed 93.2 -> 68.4 s, holdSlide powder 14.5 -> 7.8 m.
+-- B2 vs B:
+--- SKISARDENT: B2 FAIL (2) | B FAIL (2)  [SAME]
+    rows on both: 2
+   ok rows that move: POWDER TAKE-OFF 62 m (B) -> 56 m (B2). The packed take-off is not flown on either (JSON phase TAXI on B, LINEUP on B2, at the t 150 cut).
+
+== STAGE 2 GATE lines, M | H | B | B2
+  TAKEOFF   | FAIL | FAIL | FAIL | FAIL
+  LINEUP    | FAIL (6) | FAIL (6) | FAIL (6) | FAIL (6)
+  SKIS      | PASS | PASS | PASS | PASS
+  SKISFLY   | PASS | PASS | PASS | PASS
+  PILOT     | PASS/PASS/PASS | PASS/PASS/PASS | PASS/PASS/PASS | PASS/PASS/PASS
+  UNIFY     | FAIL/FAIL/FAIL/FAIL | FAIL/FAIL/FAIL/FAIL | FAIL/FAIL/FAIL/FAIL | FAIL/FAIL/FAIL/FAIL
+  ALTIPORT  | FAIL (1)/FAIL (2)/FAIL (3)/PASS | FAIL (1)/FAIL (2)/FAIL (3)/PASS | FAIL (1)/FAIL (2)/FAIL (3)/PASS | FAIL (1)/FAIL (2)/FAIL (3)/PASS
+-- H vs M:
+--- ALTIPORT: H FAIL (1) / FAIL (2) / FAIL (3) / PASS | M FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
+    rows on both: 8
+--- LINEUP: H FAIL (6) | M FAIL (6)  [SAME]
+    rows on both: 6
+--- PILOT: H PASS / PASS / PASS | M PASS / PASS / PASS  [SAME]
+    rows on both: 0
+--- SKIS: H PASS | M PASS  [SAME]
+    rows on both: 0
+--- SKISFLY: H PASS | M PASS  [SAME]
+    rows on both: 0
+--- TAKEOFF: H FAIL | M FAIL  [SAME]
+    rows on both: 1
+--- UNIFY: H FAIL / FAIL / FAIL / FAIL | M FAIL / FAIL / FAIL / FAIL  [SAME]
+    rows on both: 5
+-- B2 vs B:
+--- ALTIPORT: B2 FAIL (1) / FAIL (2) / FAIL (3) / PASS | B FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
+    rows on both: 8
+--- LINEUP: B2 FAIL (6) | B FAIL (6)  [SAME]
+    rows on both: 6
+--- PILOT: B2 PASS / PASS / PASS | B PASS / PASS / PASS  [SAME]
+    rows on both: 0
+--- SKIS: B2 PASS | B PASS  [SAME]
+    rows on both: 0
+--- SKISFLY: B2 PASS | B PASS  [SAME]
+    rows on both: 0
+--- TAKEOFF: B2 FAIL | B FAIL  [SAME]
+    rows on both: 1
+--- UNIFY: B2 FAIL / FAIL / FAIL / FAIL | B FAIL / FAIL / FAIL / FAIL  [SAME]
+    rows on both: 5
+
+== The red rows shared by all (stage 2, from M; identical by name on H, B, B2):
+--- TAKEOFF
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+--- LINEUP
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+--- UNIFY
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+--- ALTIPORT
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1140 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.76 m/s, 13.8 m/s, run 46 m, off -0.4 m | fuel 25.8 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (437 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+the metal Cessna: FAIL HOME > tw_ski         1137 s | dep: turned 294.2 deg (U-turn), roll 109.8 m in, lift-off 165.5 m | final 1666.8 m / 824.6 m, clear 18.8 m (ground) | td - | fuel 16.5 L | warnings lineup-timeout at 284.9 s; go-around at 673.3 s; go-around at 889.2 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314})); break (49 member(s) broke); prop-strike (the propeller struck (ground, t 1132.1)); dent (the airframe dented); obstacle (a node inside an obstacle on 3 steps (max 6 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (578 s)
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1099,"breaks":49,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
 
 ######## M SKISARDENT table
 === SKISARDENT ===
@@ -65,19 +135,3 @@ GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), 
   FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
   FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5509 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 GATE SKISARDENT: FAIL (2)
-
-######## STAGE 2, H vs M by gate name
---- ALTIPORT: H FAIL (1) / FAIL (2) / FAIL (3) / PASS | M FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
-    rows on both: 8
---- LINEUP: H FAIL (6) | M FAIL (6)  [SAME]
-    rows on both: 6
---- PILOT: H PASS / PASS / PASS | M PASS / PASS / PASS  [SAME]
-    rows on both: 0
---- SKIS: H PASS | M PASS  [SAME]
-    rows on both: 0
---- SKISFLY: H PASS | M PASS  [SAME]
-    rows on both: 0
---- TAKEOFF: H FAIL | M FAIL  [SAME]
-    rows on both: 1
---- UNIFY: H FAIL / FAIL / FAIL / FAIL | M FAIL / FAIL / FAIL / FAIL  [SAME]
-    rows on both: 5
