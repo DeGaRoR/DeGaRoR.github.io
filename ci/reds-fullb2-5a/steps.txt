@@ -9,3 +9,5 @@ line 03 start 23:36:22Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 03 exit 0 23:40:33Z
 line 04 start 23:40:36Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
 line 04 exit 1 23:50:47Z
+line 05 start 23:50:49Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+line 05 exit 0 23:57:30Z
