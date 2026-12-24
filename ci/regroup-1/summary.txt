@@ -1,1 +1,4 @@
-QUEUED on the box after ws554d-g5 (~20:00Z), alone. Base side first, then the branch.
+STOPPED: regroup-1 had been running on WORKER-3 since 19:53Z when it moved to WORKER-4 (Garage, 21:55Z). Stopped at 22:01Z to give the box ALONE to A0's urgent reds-fullb2-3a (Brutus-2's count). Partial only: master 88761dc5a run A at 26/75 jobs; the branch side never ran.
+
+GATE lines on master so far (base_A.log):
+GATE STOL: PASS

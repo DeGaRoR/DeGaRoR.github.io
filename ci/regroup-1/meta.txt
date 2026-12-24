@@ -1,7 +1,11 @@
 job: regroup-1 (* Garage, on A0 order)
-sha: 44bfecb9783804cd318b97e2326c64a4c682962e
-ref: claude/garage-regroup-1 (on 88761dc5a + t2b 05c6df1bf; 11 commits)
+sha: 4777ae1b66f201180196b91fcc17577ffcdabcfc
+ref: claude/garage-regroup-1 moved 44bfecb97 -> 18c3d738a -> 4777ae1b6 (2 addenda) before checkout; branch side runs on 4777ae1b6
 base: 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1 = brutus-3 = origin/master)
 box ALONE after ws554d-g5; worktree /workspace/wt-skis-2-m; built uncommitted; all 54 ids exist on both sides
 run A: --jobs=2 --only=<50 non-browser>; run B: --jobs=1 --only=BETA,GARAGEIDS,PHONETAP,UISMOKE
 out: claude/ci-results-regroup-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+base HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1 checked 19:53:45
+base build exit 0 19:53:48
+relaunched 21:24:19: 3rd addendum, branch side -> 1ecb1ae9b0 (regroup1.sh parent stopped; base run A pid 26736 kept running)
+STOPPED 22:01:15: base run A killed at 26/75 jobs (DERIVED shards 8-9 of 18) to give the box ALONE to A0's urgent reds-fullb2-3a; regroup-1 has moved to WORKER-4 (Garage, 21:55Z)
