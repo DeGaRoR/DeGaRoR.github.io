@@ -43,20 +43,29 @@ HULLOVER PASS  | GATE HULLOVER: PASS
 DMGLOOK PASS  | GATE DMGLOOK: PASS
 GEOPARITY PASS  | GATE GEOPARITY: PASS
 LIVERY10 PASS  | GATE LIVERY10: PASS
-MAPBAKE pending (line 05)
-GREENGRASS pending (line 05)
-NACELLE pending (line 05)
-SCENERYED pending (line 05)
-ONEWAYLAND pending (line 05)
-HOTHIGH pending (line 05)
-NEWPLANE-BUILDS pending (line 05)
-WILGAGEAR pending (line 05)
-DMGPLOUGH pending (line 05)
-CANDIDATES pending (line 05)
-DMGTYRE pending (line 05)
-DMGDAMP pending (line 05)
-PREMRASTER pending (line 05)
-ROLLSND pending (line 05)
+MAPBAKE PASS  | GATE MAPBAKE: PASS
+GREENGRASS PASS  | GATE GREENGRASS: PASS
+NACELLE PASS  | GATE NACELLE: PASS
+SCENERYED PASS  | GATE SCENERYED: PASS
+ONEWAYLAND PASS  | GATE ONEWAYLAND: PASS
+HOTHIGH PASS  | GATE HOTHIGH: PASS
+NEWPLANE-BUILDS PASS  | GATE NEWPLANE-BUILDS: PASS
+WILGAGEAR PASS  | GATE WILGAGEAR: PASS
+DMGPLOUGH PASS  | GATE DMGPLOUGH: PASS
+CANDIDATES PASS  | GATE CANDIDATES: PASS
+DMGTYRE FAIL  | GATE DMGTYRE: FAIL (5)
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGDAMP FAIL  | GATE DMGDAMP: FAIL (4)
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+PREMRASTER PASS  | GATE PREMRASTER: PASS
+ROLLSND PASS  | GATE ROLLSND: PASS
 DESIGNCHECK pending (line 06)
 TANKMOUNT pending (line 06)
 NIGHTEXPOSURE pending (line 07)
@@ -94,4 +103,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   TUTORFLY SKIPPED-BROWSER
   PILOTPAGE SKIPPED-BROWSER
 
-counts so far: PASS 39 / FAIL 1 / NO VERDICT 0 / SKIPPED 7
+counts so far: PASS 51 / FAIL 3 / NO VERDICT 0 / SKIPPED 7
