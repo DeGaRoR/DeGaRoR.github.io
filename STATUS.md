@@ -1,15 +1,13 @@
 # WORKER-4 status
-2026-12-24T08:00:08Z
+2026-12-24T08:01:00Z
 RUNNING: idle since 08:00Z
-QUEUE PLACES: 1 WORKER-4: planes-camelm-1 (Planes: bisect 43 first-parent merges 9bc7a13a5..df5e50ba9 for REALBAND camelm) since 07:20Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+QUEUE PLACES: 1 WORKER-4: idle since 08:00Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-fcland-2 (* A0 REDS ~23:25Z, for Garage): ref 810773782 bis.sh read (copies itself to /tmp/reds-bis; END n), GOOD 7da4f5836 < BAD 790154f72 (362 commits), probe p_fcrow.sh cub:boot/garage:landing/draws.total:12865, ~9 build+FRAMECOST steps -> helper 9 next after symcut, helper 8 backup after handbook7-g1, by claim; alone
-- ws547-5 (helper 20, 00:01Z; its clock reads ~02:55): A reruns alone: RADIALDIV FAIL (3), DMGGEAR FAIL, STRIPINC PASS, INSTANT FAIL (4 row(s) differ); DERIVED rerun running, then B
 - deform-symcut DONE (helper 9; read on the branch 1f91909f3: SIZECORE lines, report.json, meta): T 720cf39df + W b89613520 GATE SIZECORE: PASS, both 'C the two sides built alike: 180 mirror pairs, 0 differ'. ls4 sym 48 members, kg 0.49/0.16/2.78/0/3.44, short 5 (r0 3.22 kg, 42); archae sym 53, kg 0.01/0.05/0/1.69/1.75, short 4 (r0 1.74, 52); mirror by node position: ls4 20 pairs 0 differ, archae 25 pairs 0 differ (r0: 6+4 unpaired, 9+1). Helper 9 -> reds-fcland-2 by claim
 - brutus1-g3 progress (helper 25, 00:30Z): card 91/96, in the serial tail; then the card's reds on master
 - deform-sizedgates (* Deform ~00:40Z): F claude/deform-sizing-wip f47ab8bb0 (20 cards sized, GATE SIZING registered, 4 tools present, base a813c6357) A pins + full core; M = origin/master 9bc7a13a5 (floats, built) full core. F side -> helper 19 after brutus1-road; M side -> helper 8 after handbook7-g1 (dropped its fcland-2 backup); same branch, merged not forced
@@ -57,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - planes-pc6f-flap-1 DONE (WORKER-4 07:09-07:16Z; read on the branch ee3282af4): first bad merge 6f3555491 'brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a ...)'; parent df5e50ba9 (probed: flaps.ldg 0.00, landsFlapless true, VsFlap 26.46, LDGrun 329.6) -> bad 0.70 / false / 23.44 / 277.3; touched 60_gen_spec.js +28/-, _cage_join.js, _join_check, _specfix_check, _stol_check, stol_baseline, realband_baseline; 8 probes, all builds exit 0
 - planes-camelm-1 (* Planes ~07:19Z): bisect first-parent 9bc7a13a5..df5e50ba9 (43), BAD = FAIL line naming camelm in _realband_check.js --selftest --jobs=2; card builds/candidates/camel_2026-10.json (real_refs.js camelm), its fuel/energy blocks identical on both ends; WORKER-4 since 07:20Z
 - planes-camelm-1 ended 08:00Z on WORKER-4 (see ci/planes-camelm-1)
+- planes-camelm-1 DONE (WORKER-4 07:20-08:00Z; on the branch): first bad merge 982eae392 'brutus-1: merge planes-thrplate-1 (0685954b4)'; parent b0a0c57f1 (deform-settle-1) PASS; touched tools/_cage_crew.js +37/-, _crewskin_check.js (new 145), _crewskin_probe.js, run_gates.js +1; camelm card builds/candidates/camel_2026-10.json unchanged (fuel litres 136, vessel capacity 45)
