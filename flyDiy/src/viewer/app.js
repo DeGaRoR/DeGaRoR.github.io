@@ -22937,8 +22937,11 @@
     const editLive = () => { try { const U = window.CAGE_UI; if (U && U.dragging && U.dragging()) return true; } catch (e) {} return performance.now() - B.editAt < B.SETTLE; };
     const STOCK = m => m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial);
     const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    // eligible: false, 'W' (merged in WORLD space, collapsible on colour) or 'F' (a hooked skin: merged in its OWN FRAME only)
+    const IDM = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const identity = M => { const e = M.elements; for (let i = 0; i < 16; i++) if (e[i] !== IDM[i]) return false; return true; };
     function eligible(o, rootLayers) {
-      if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || (o.userData && o.userData.edHi)) return false;
+      if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || (o.userData && (o.userData.edHi || o.userData.gbMerged))) return false;
       const m = o.material, g = o.geometry;
       if (!m || Array.isArray(m) || !STOCK(m) || m.visible === false || m.transparent || m.opacity < 1 || m.alphaHash || m.depthTest === false || m.depthWrite === false) return false;
       // (a hook: since G432.2 atmo.js serves Material.prototype.onBeforeCompile as an ACCESSOR and keeps a material's own hook
@@ -22946,13 +22949,18 @@
       // world space, but their shader reads OBJECT space (vObjPos = transformed: the detail's triplanar field) and the craft's
       // rest place (aeroRestP x modelMatrix): the surface detail moved, 1-2 of 255 all over; and collapsed on colour alone, a
       // glossy black tip took a matte black's finish (its aeroD block rides userData) - up to 80 of 255)
-      if (own(m, 'onBeforeCompile') || m._atmoHook || own(m, 'customProgramCacheKey') || m.displacementMap || (m.normalMap && m.normalMapType === 1)) return false;   // (1: THREE.ObjectSpaceNormalMap)
+      // FRAME MERGE (Perf Lead, 24 Dec, as the flight's mergeStill does): a hooked skin is merged only with meshes under the SAME
+      // parent at an IDENTITY local matrix sharing its material OBJECT - the merged vertices are then its own, byte for byte, in
+      // the same frame (modelMatrix the parent's): vObjPos, aeroRestP x modelMatrix and uCraftInv read exactly what they read
+      const hooked = own(m, 'onBeforeCompile') || !!m._atmoHook || own(m, 'customProgramCacheKey');
+      if (hooked && !(o.parent && identity(o.matrix))) return false;
+      if (m.displacementMap || (m.normalMap && m.normalMapType === 1)) return false;   // (1: THREE.ObjectSpaceNormalMap)
       if (own(o, 'onBeforeRender') || own(o, 'onAfterRender') || o.morphTargetInfluences || o.layers.mask !== rootLayers || o.customDepthMaterial || o.customDistanceMaterial) return false;
       if (!g || !g.isBufferGeometry || !g.attributes.position || (g.groups && g.groups.length) || (g.morphAttributes && g.morphAttributes.position)) return false;
       const n = g.index ? g.index.count : g.attributes.position.count;
       if (g.drawRange.start !== 0 || (g.drawRange.count !== Infinity && g.drawRange.count < n)) return false;
       for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute || !a.array) return false; }
-      return true;
+      return hooked ? 'F' : 'W';
     }
     // has the mesh changed since the last look (its world matrix, material, geometry, the geometry's versions)? Plain compares
     // against its record - the HP's profile: a hash of every mesh every frame was 5 ms of a 41 ms frame
@@ -22983,8 +22991,29 @@
       mkeys.set(m, r = { k, at: f }); return k;
     }
     const collapseKey = (o, f) => o.geometry.attributes.color ? 'own:' + o.material.uuid : matKey(o.material, f);
-    const keyOf = (o, f) => collapseKey(o, f) + '|' + o.renderOrder + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + (o.frustumCulled ? 1 : 0) + '|' + attrSig(o.geometry);
+    // (a frame merge: its parent and its material OBJECT - no collapse - and the same attribute set, the skin's rest / struct ones)
+    const keyOf = (o, f, kind) => (kind === 'F' ? 'F:' + o.parent.id + ':' + o.material.uuid : collapseKey(o, f)) + '|' + o.renderOrder + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + (o.frustumCulled ? 1 : 0) + '|' + attrSig(o.geometry);
     const v3 = new THREE.Vector3(), nm = new THREE.Matrix3();
+    // a frame merge's members sit at an identity local matrix: their vertices are copied as they are
+    function mergeFrame(members) {
+      let nv = 0, ni = 0; for (const o of members) { const g = o.geometry; nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+      const g0 = members[0].geometry, out = new THREE.BufferGeometry(), arrs = {};
+      for (const k in g0.attributes) { const a = g0.attributes[k]; arrs[k] = new a.array.constructor(nv * a.itemSize); }
+      const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+      let vo = 0, io = 0;
+      for (const o of members) {
+        const g = o.geometry, cnt = g.attributes.position.count;
+        for (const k in g.attributes) { const a = g.attributes[k]; arrs[k].set(a.array.subarray(0, cnt * a.itemSize), vo * a.itemSize); }
+        if (g.index) { const s = g.index.array, n = g.index.count; for (let i = 0; i < n; i++) idx[io + i] = s[i] + vo; io += n; }
+        else { for (let i = 0; i < cnt; i++) idx[io + i] = vo + i; io += cnt; }
+        vo += cnt;
+      }
+      for (const k in arrs) { const a = g0.attributes[k]; out.setAttribute(k, new THREE.BufferAttribute(arrs[k], a.itemSize, a.normalized)); }
+      out.setIndex(new THREE.BufferAttribute(idx, 1));
+      out.computeBoundingSphere(); out.computeBoundingBox();
+      return out;
+    }
+    const noRay = () => {};   // (a frame copy stands in the editor's tree: no pick ever lands on it)
     function merge(members, collapse) {
       let nv = 0, ni = 0; for (const o of members) { const g = o.geometry; nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
       const g0 = members[0].geometry, out = new THREE.BufferGeometry(), arrs = {};
@@ -23040,12 +23069,15 @@
       const walk = (o, gOrd) => {
         if (!o.visible) return;
         if (o.isGroup && o.renderOrder) gOrd = true;
+        if (o.userData && o.userData.gbMerged) return;   // (a frame copy of ours)
         if (o.isMesh) {
           let e = B.per.get(o);
           if (!e) { e = { mw: new Float64Array(16).fill(NaN), m: null, g: null, v: -1, ver: 0, still: f, ok: false, okAt: -1, batched: false, key: '', seen: f }; B.per.set(o, e); }
           e.seen = f;
           if (o.material !== e.m || o.geometry !== e.g || sweep || e.okAt < 0) { e.ok = !gOrd && eligible(o, rl); e.okAt = f; }
-          if (e.ok) { const ch = changed(o, e); if (ch) e.still = f; if (ch || sweep) { const k = keyOf(o, f); if (k !== e.key) { e.key = k; e.still = f; } } }
+          // (a change re-reads the eligibility at once: a skin moved off its identity matrix may no longer be frame-merged)
+          if (e.ok) { const ch = changed(o, e); if (ch) { e.still = f; e.ok = !gOrd && eligible(o, rl); }
+            if (e.ok && (ch || sweep)) { const k = keyOf(o, f, e.ok); if (k !== e.key) { e.key = k; e.still = f; } } }
           if (e.ok && f - e.still >= B.STILL) { let w = want.get(e.key); if (!w) want.set(e.key, w = []); w.push(o); }
         }
         const ch = o.children; for (let i = 0; i < ch.length; i++) if (ch[i] !== B.grp) walk(ch[i], gOrd);
@@ -23073,7 +23105,18 @@
       for (const [k, list] of wantC) {
         if (B.groups.has(k)) continue;
         if (live || (built && performance.now() - t0 > B.BUDGET)) { B.deferred++; continue; }
-        let g; B.groups.set(k, g = { members: [], sigs: [], mesh: null });
+        let g; B.groups.set(k, g = { members: [], sigs: [], mesh: null, frame: false });
+        if (B.per.get(list[0]).ok === 'F') {   // FRAME MERGE: under the members' own parent, their material object, their vertices
+          const par = list[0].parent, mesh = new THREE.Mesh(mergeFrame(list), list[0].material);
+          mesh.matrixAutoUpdate = false; mesh.renderOrder = list[0].renderOrder; mesh.castShadow = list[0].castShadow; mesh.receiveShadow = list[0].receiveShadow;
+          // (in the editor's tree only for the render: added in the swap, taken out in end() - an export, a count, a box or a pick
+          // between renders never meets it)
+          mesh.frustumCulled = false; mesh.raycast = noRay; mesh.userData.gbMerged = true;
+          mesh.name = 'garageBatch:frame:' + (list[0].material.name || list[0].material.type);
+          g.par = par; g.mesh = mesh; g.frame = true; B.geos++; g.members = list.slice(); g.sigs = list.map(o => B.per.get(o).ver);
+          for (const o of list) B.per.get(o).batched = true;
+          built = true; continue;
+        }
         const collapse = list.some(o => o.material !== list[0].material);
         let mat = list[0].material;
         if (collapse) { mat = mat.clone(); mat.color.setRGB(1, 1, 1); mat.vertexColors = true; mat.name = (list[0].material.name || '') + ':garageBatch'; }
@@ -23089,12 +23132,19 @@
       }
       if (built) { B.built++; B.lastMs = +(performance.now() - t0).toFixed(1); }
       // the swap: the merged copies drawn, their members not (put back in end())
-      const H = B.hidden; H.length = 0;
-      for (const g of B.groups.values()) if (g.mesh) for (const o of g.members) { o.visible = false; H.push(o); }
-      B.grp.visible = H.length > 0; B.active = H.length > 0;
+      // (a frame copy rides its parent's world matrix, read now - three has walked the scene already; a parent the editor took it
+      // out of: nothing swapped, the chunk drops at the next look)
+      const H = B.hidden, FS = B.shownF; H.length = 0; FS.length = 0; let wN = 0;
+      for (const g of B.groups.values()) { if (!g.mesh) continue;
+        if (g.frame) { const p = g.par; if (!g.members.every(o => o.parent === p)) continue;
+          p.add(g.mesh); g.mesh.matrixWorld.copy(p.matrixWorld); FS.push(g.mesh); } else wN++;
+        for (const o of g.members) { o.visible = false; H.push(o); } }
+      B.grp.visible = wN > 0; B.active = H.length > 0;
     };
+    B.shownF = [];
     B.end = function () {
       const H = B.hidden; for (let i = 0; i < H.length; i++) H[i].visible = true; H.length = 0;
+      const FS = B.shownF; for (let i = 0; i < FS.length; i++) if (FS[i].parent) FS[i].parent.remove(FS[i]); FS.length = 0;
       if (B.grp) B.grp.visible = false; B.active = false;
     };
     B.reset = reset;
