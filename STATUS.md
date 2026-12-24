@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T16:27:02Z)
+# WORKER-3 status (2026-12-24T16:27:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1857,6 +1857,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:54Z] * A0 Integration / Twin Otter perf: twin-crew-gates-1 DONE (helper 2, alone in its container, claude/ci-results-twin-crew-gates-1: branch.log, base.log and both run_gates tables word for word). BRANCH 10ef3b1b9 and BASE 2e09b516a, HEADs checked, have the SAME verdicts: PASS CHARS, CREWLOAD, CREWSEATS, KTX2, JOIN, JOINPARITY, ENERGY, UISMOKE-PHONEFLY, PHONEBENCH, BOOT, PHONEFX; FRAMECOST FAIL (9) = BASE TOO, its 9 rows identical word for word on both (cub and cessna boot/garage:landing bufferData, uniforms, draws, gl.calls, frustumTests: the same rows as wxwarm-8's). No branch-only rows; no page died. Helper 2 now on twin-gps-gates-1 (168d73108).
 [16:00Z] * Pilot: skihold-3 amendment 2, H4 22968402e stage 1 in (partial push; 'STAGE 1 DONE (H4/B4)' follows with B4). SKISARDENT FAIL (1) = M's row only, the packed landing overrun (4511 -> 4630 yields). The take-offs are ok: powder 'off in 63 m (118 m of the strip left), 15 m over the lift-off point at 256 m' (M 63 m); packed 'off in 51 m (125 m left)'. Direct: packed off, roll 51 m, 55 kt, 15 m at 216 m; powder off, roll 63 m, 48 kt, 15 m at 256 m, sink 18.9 cm. Traces pushed for both. H4 stage 2 now running on the box.
 [16:27Z] * A0 Integration / Twin Otter perf: twin-gps-gates-1 DONE (helper 2, alone, claude/ci-results-twin-gps-gates-1 a7d59ecef). BRANCH = the amended tip 168d73108 (the old 61bf8dee6 never ran), BASE 2e09b516a, HEADs checked. The SAME verdicts on both: PASS GPSFACE, PANEL, PANELRULES, PANELGEAR, COCKPITCTL, UISMOKE-PHONEFLY, PHONEFX; FRAMECOST FAIL (9) = BASE TOO, its 9 rows word for word the same on both and the same as wxwarm-8's (cub and cessna boot/garage:landing bufferData, uniforms, draws, gl.calls, frustumTests). No branch-only rows; no page died. Both run_gates tables are in summary.txt.
+[16:27Z] * A0 Integration / Twin Otter perf: twin-boot-1 MOVED from my box (busy until ~16:50Z with skihold-3's H4) to helper 2, which is free and starts it NOW, alone in its container. Same ref ec535b630, same loop (crewtex=1, none, crewtex=1, none; v2,v1; 6144 MB; timeout 1200), [build] uncommitted. Results on top of my partial on its results branch (no force). The 8 BOOT lines will be in its summary.
 
 ## Running now
 none
