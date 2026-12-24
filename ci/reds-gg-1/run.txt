@@ -1,0 +1,100 @@
+HEAD 991ae3bd098bd9c1cc6f66d0a45c69099c0d2d68  start 2026-12-24T02:28:38Z
+  da62:design | half tanks as loaded     | tricycle m 751 | cgX 1.114 mainX 1.495 twX -0.185 | cg-mains -0.381 tw-cg -1.299 twShare 0.227 | noseOver -20.7 tipBack 20.7
+  da62:design | solo · full fuel         | tricycle m 871 | cgX 1.125 mainX 1.512 twX -0.179 | cg-mains -0.387 tw-cg -1.304 twShare 0.229 | noseOver -21.5 tipBack 21.5
+  da62:design | solo · reserves          | tricycle m 675 | cgX 1.117 mainX 1.513 twX -0.177 | cg-mains -0.396 tw-cg -1.294 twShare 0.234 | noseOver -21.0 tipBack 21.0
+  da62:design | full cabin · full fuel   | tricycle m 951 | cgX 1.161 mainX 1.519 twX -0.172 | cg-mains -0.358 tw-cg -1.333 twShare 0.212 | noseOver -20.3 tipBack 20.3
+  da62:design | full cabin · reserves    | tricycle m 755 | cgX 1.162 mainX 1.520 twX -0.169 | cg-mains -0.359 tw-cg -1.331 twShare 0.212 | noseOver -19.4 tipBack 19.4
+  da62:game | half tanks as loaded     | tricycle m 893 | cgX 1.011 mainX 1.669 twX 0.065 | cg-mains -0.658 tw-cg -0.946 twShare 0.410 | noseOver -36.5 tipBack 36.5
+  da62:game | solo · full fuel         | tricycle m 914 | cgX 0.983 mainX 1.669 twX 0.065 | cg-mains -0.687 tw-cg -0.918 twShare 0.428 | noseOver -37.3 tipBack 37.3
+  da62:game | solo · reserves          | tricycle m 879 | cgX 1.032 mainX 1.670 twX 0.065 | cg-mains -0.638 tw-cg -0.967 twShare 0.398 | noseOver -35.9 tipBack 35.9
+  da62:game | full cabin · full fuel   | tricycle m 1474 | cgX 1.422 mainX 1.684 twX 0.081 | cg-mains -0.262 tw-cg -1.341 twShare 0.164 | noseOver -19.3 tipBack 19.3
+  da62:game | full cabin · reserves    | tricycle m 1439 | cgX 1.462 mainX 1.684 twX 0.081 | cg-mains -0.222 tw-cg -1.380 twShare 0.139 | noseOver -16.9 tipBack 16.9
+  twinBush:design | half tanks as loaded     | tricycle m 922 | cgX 1.321 mainX 1.756 twX -0.200 | cg-mains -0.435 tw-cg -1.522 twShare 0.222 | noseOver -15.2 tipBack 15.2
+  twinBush:design | solo · full fuel         | tricycle m 968 | cgX 1.265 mainX 1.678 twX -0.196 | cg-mains -0.414 tw-cg -1.461 twShare 0.221 | noseOver -14.5 tipBack 14.5
+  twinBush:design | solo · reserves          | tricycle m 894 | cgX 1.383 mainX 1.701 twX -0.174 | cg-mains -0.317 tw-cg -1.557 twShare 0.169 | noseOver -11.2 tipBack 11.2
+  twinBush:design | full cabin · full fuel   | tricycle m 1048 | cgX 1.278 mainX 1.678 twX -0.198 | cg-mains -0.400 tw-cg -1.476 twShare 0.213 | noseOver -14.5 tipBack 14.5
+  twinBush:design | full cabin · reserves    | tricycle m 974 | cgX 1.389 mainX 1.699 twX -0.176 | cg-mains -0.310 tw-cg -1.565 twShare 0.165 | noseOver -11.4 tipBack 11.4
+  twinBush:game | half tanks as loaded     | tricycle m 1340 | cgX 1.450 mainX 1.689 twX 0.080 | cg-mains -0.239 tw-cg -1.369 twShare 0.149 | noseOver -9.6 tipBack 9.6
+  twinBush:game | solo · full fuel         | tricycle m 1359 | cgX 1.425 mainX 1.689 twX 0.080 | cg-mains -0.264 tw-cg -1.345 twShare 0.164 | noseOver -10.6 tipBack 10.6
+  twinBush:game | solo · reserves          | tricycle m 1326 | cgX 1.467 mainX 1.689 twX 0.080 | cg-mains -0.222 tw-cg -1.387 twShare 0.138 | noseOver -8.9 tipBack 8.9
+  twinBush:game | full cabin · full fuel   | tricycle m 2079 | cgX 1.862 mainX 1.611 twX 0.013 | cg-mains 0.250 tw-cg -1.849 twShare -0.157 | noseOver 13.4 tipBack -13.4 | NOT ON ITS WHEELS
+  twinBush:game | full cabin · reserves    | tricycle m 2046 | cgX 1.866 mainX 1.586 twX -0.014 | cg-mains 0.280 tw-cg -1.880 twShare -0.175 | noseOver 15.0 tipBack -15.0 | NOT ON ITS WHEELS
+  skymaster:design | half tanks as loaded     | tricycle m 713 | cgX 1.273 mainX 1.688 twX -0.186 | cg-mains -0.415 tw-cg -1.459 twShare 0.222 | noseOver -16.6 tipBack 16.6
+  skymaster:design | solo · full fuel         | tricycle m 745 | cgX 1.285 mainX 1.705 twX -0.187 | cg-mains -0.420 tw-cg -1.472 twShare 0.222 | noseOver -16.5 tipBack 16.5
+  skymaster:design | solo · reserves          | tricycle m 690 | cgX 1.262 mainX 1.703 twX -0.189 | cg-mains -0.442 tw-cg -1.450 twShare 0.233 | noseOver -17.8 tipBack 17.8
+  skymaster:design | full cabin · full fuel   | tricycle m 825 | cgX 1.302 mainX 1.706 twX -0.187 | cg-mains -0.404 tw-cg -1.489 twShare 0.213 | noseOver -16.5 tipBack 16.5
+  skymaster:design | full cabin · reserves    | tricycle m 770 | cgX 1.282 mainX 1.704 twX -0.188 | cg-mains -0.422 tw-cg -1.470 twShare 0.223 | noseOver -17.7 tipBack 17.7
+  skymaster:game | half tanks as loaded     | tricycle m 1015 | cgX 1.360 mainX 0.809 twX -0.044 | cg-mains 0.551 tw-cg -1.404 twShare -0.646 | noseOver 27.2 tipBack -27.2 | NOT ON ITS WHEELS
+  skymaster:game | solo · full fuel         | tricycle m 1048 | cgX 1.371 mainX 0.807 twX -0.045 | cg-mains 0.563 tw-cg -1.416 twShare -0.661 | noseOver 27.3 tipBack -27.3 | NOT ON ITS WHEELS
+  skymaster:game | solo · reserves          | tricycle m 993 | cgX 1.355 mainX 0.813 twX -0.040 | cg-mains 0.542 tw-cg -1.395 twShare -0.636 | noseOver 27.1 tipBack -27.1 | NOT ON ITS WHEELS
+  skymaster:game | full cabin · full fuel   | tricycle m 1288 | cgX 1.319 mainX 0.823 twX -0.036 | cg-mains 0.496 tw-cg -1.354 twShare -0.577 | noseOver 27.0 tipBack -27.0 | NOT ON ITS WHEELS
+  skymaster:game | full cabin · reserves    | tricycle m 1233 | cgX 1.313 mainX 0.837 twX -0.022 | cg-mains 0.476 tw-cg -1.335 twShare -0.555 | noseOver 26.8 tipBack -26.8 | NOT ON ITS WHEELS
+  pushPull:design | half tanks as loaded     | tricycle m 729 | cgX 1.245 mainX 1.637 twX -0.190 | cg-mains -0.392 tw-cg -1.435 twShare 0.215 | noseOver -16.0 tipBack 16.0
+  pushPull:design | solo · full fuel         | tricycle m 764 | cgX 1.197 mainX 1.571 twX -0.185 | cg-mains -0.374 tw-cg -1.382 twShare 0.213 | noseOver -15.2 tipBack 15.2
+  pushPull:design | solo · reserves          | tricycle m 709 | cgX 1.268 mainX 1.559 twX -0.197 | cg-mains -0.291 tw-cg -1.465 twShare 0.166 | noseOver -12.1 tipBack 12.1
+  pushPull:design | full cabin · full fuel   | tricycle m 844 | cgX 1.223 mainX 1.573 twX -0.183 | cg-mains -0.350 tw-cg -1.406 twShare 0.199 | noseOver -14.7 tipBack 14.7
+  pushPull:design | full cabin · reserves    | tricycle m 789 | cgX 1.288 mainX 1.561 twX -0.195 | cg-mains -0.273 tw-cg -1.483 twShare 0.156 | noseOver -11.8 tipBack 11.8
+  pushPull:game | half tanks as loaded     | tricycle m 979 | cgX 1.373 mainX 1.661 twX 0.091 | cg-mains -0.288 tw-cg -1.282 twShare 0.184 | noseOver -13.5 tipBack 13.5
+  pushPull:game | solo · full fuel         | tricycle m 995 | cgX 1.347 mainX 1.661 twX 0.091 | cg-mains -0.314 tw-cg -1.256 twShare 0.200 | noseOver -14.6 tipBack 14.6
+  pushPull:game | solo · reserves          | tricycle m 967 | cgX 1.392 mainX 1.662 twX 0.091 | cg-mains -0.270 tw-cg -1.300 twShare 0.172 | noseOver -12.7 tipBack 12.7
+  pushPull:game | full cabin · full fuel   | tricycle m 1235 | cgX 1.331 mainX 1.659 twX 0.089 | cg-mains -0.328 tw-cg -1.243 twShare 0.209 | noseOver -17.1 tipBack 17.1
+  pushPull:game | full cabin · reserves    | tricycle m 1207 | cgX 1.367 mainX 1.659 twX 0.089 | cg-mains -0.293 tw-cg -1.278 twShare 0.186 | noseOver -15.5 tipBack 15.5
+  mw5:design | half tanks as loaded     | tricycle m 368 | cgX 1.168 mainX 1.517 twX -0.206 | cg-mains -0.349 tw-cg -1.374 twShare 0.203 | noseOver -13.2 tipBack 13.2
+  mw5:design | solo · full fuel         | tricycle m 376 | cgX 1.143 mainX 1.486 twX -0.207 | cg-mains -0.343 tw-cg -1.350 twShare 0.203 | noseOver -13.0 tipBack 13.0
+  mw5:design | solo · reserves          | tricycle m 365 | cgX 1.174 mainX 1.483 twX -0.209 | cg-mains -0.309 tw-cg -1.383 twShare 0.183 | noseOver -11.7 tipBack 11.7
+  mw5:design | full cabin · full fuel   | tricycle m 456 | cgX 1.204 mainX 1.490 twX -0.206 | cg-mains -0.287 tw-cg -1.409 twShare 0.169 | noseOver -11.8 tipBack 11.8
+  mw5:design | full cabin · reserves    | tricycle m 445 | cgX 1.230 mainX 1.487 twX -0.208 | cg-mains -0.256 tw-cg -1.438 twShare 0.151 | noseOver -10.7 tipBack 10.7
+  mw5:game | half tanks as loaded     | tricycle m 292 | cgX 1.168 mainX 1.257 twX -0.195 | cg-mains -0.089 tw-cg -1.363 twShare 0.061 | noseOver -5.9 tipBack 5.9
+  mw5:game | solo · full fuel         | tricycle m 298 | cgX 1.144 mainX 1.255 twX -0.197 | cg-mains -0.111 tw-cg -1.342 twShare 0.076 | noseOver -7.3 tipBack 7.3
+  mw5:game | solo · reserves          | tricycle m 290 | cgX 1.186 mainX 1.264 twX -0.188 | cg-mains -0.078 tw-cg -1.374 twShare 0.054 | noseOver -5.2 tipBack 5.2
+  mw5:game | full cabin · full fuel   | tricycle m 298 | cgX 1.144 mainX 1.255 twX -0.197 | cg-mains -0.111 tw-cg -1.342 twShare 0.076 | noseOver -7.3 tipBack 7.3
+  mw5:game | full cabin · reserves    | tricycle m 290 | cgX 1.186 mainX 1.264 twX -0.188 | cg-mains -0.078 tw-cg -1.374 twShare 0.054 | noseOver -5.2 tipBack 5.2
+  pittsAlike:design | half tanks as loaded     | taildragger m 589 | cgX 0.665 mainX 0.139 twX 3.962 | cg-mains 0.526 tw-cg 3.297 twShare 0.138 | noseOver 24.3
+  pittsAlike:design | solo · full fuel         | taildragger m 623 | cgX 0.623 mainX 0.088 twX 3.952 | cg-mains 0.534 tw-cg 3.329 twShare 0.138 | noseOver 24.4
+  pittsAlike:design | solo · reserves          | taildragger m 568 | cgX 0.680 mainX 0.099 twX 3.961 | cg-mains 0.581 tw-cg 3.281 twShare 0.150 | noseOver 26.9
+  pittsAlike:design | full cabin · full fuel   | taildragger m 703 | cgX 0.681 mainX 0.061 twX 3.928 | cg-mains 0.620 tw-cg 3.247 twShare 0.160 | noseOver 29.2
+  pittsAlike:design | full cabin · reserves    | taildragger m 648 | cgX 0.733 mainX 0.065 twX 3.931 | cg-mains 0.668 tw-cg 3.198 twShare 0.173 | noseOver 31.9
+  pittsAlike:game | half tanks as loaded     | taildragger m 603 | cgX 0.254 mainX 0.861 twX 4.117 | cg-mains -0.607 tw-cg 3.863 twShare -0.186 | noseOver -37.5 | NOT ON ITS WHEELS
+  pittsAlike:game | solo · full fuel         | taildragger m 611 | cgX 0.249 mainX 0.865 twX 4.120 | cg-mains -0.616 tw-cg 3.871 twShare -0.189 | noseOver -38.0 | NOT ON ITS WHEELS
+  pittsAlike:game | solo · reserves          | taildragger m 598 | cgX 0.256 mainX 0.857 twX 4.113 | cg-mains -0.601 tw-cg 3.857 twShare -0.185 | noseOver -37.2 | NOT ON ITS WHEELS
+  pittsAlike:game | full cabin · full fuel   | taildragger m 611 | cgX 0.249 mainX 0.865 twX 4.120 | cg-mains -0.616 tw-cg 3.871 twShare -0.189 | noseOver -38.0 | NOT ON ITS WHEELS
+  pittsAlike:game | full cabin · reserves    | taildragger m 598 | cgX 0.256 mainX 0.857 twX 4.113 | cg-mains -0.601 tw-cg 3.857 twShare -0.185 | noseOver -37.2 | NOT ON ITS WHEELS
+  p38:design | half tanks as loaded     | tricycle m 667 | cgX 1.145 mainX 1.521 twX -0.172 | cg-mains -0.376 tw-cg -1.317 twShare 0.222 | noseOver -16.2 tipBack 16.2
+  p38:design | solo · full fuel         | tricycle m 694 | cgX 1.100 mainX 1.464 twX -0.175 | cg-mains -0.363 tw-cg -1.275 twShare 0.222 | noseOver -15.5 tipBack 15.5
+  p38:design | solo · reserves          | tricycle m 651 | cgX 1.162 mainX 1.458 twX -0.180 | cg-mains -0.296 tw-cg -1.342 twShare 0.180 | noseOver -12.9 tipBack 12.9
+  p38:design | full cabin · full fuel   | tricycle m 774 | cgX 1.143 mainX 1.468 twX -0.170 | cg-mains -0.324 tw-cg -1.314 twShare 0.198 | noseOver -14.4 tipBack 14.4
+  p38:design | full cabin · reserves    | tricycle m 731 | cgX 1.197 mainX 1.459 twX -0.178 | cg-mains -0.262 tw-cg -1.375 twShare 0.160 | noseOver -11.9 tipBack 11.9
+  p38:game | half tanks as loaded     | tricycle m 556 | cgX 0.895 mainX 1.531 twX -0.175 | cg-mains -0.636 tw-cg -1.070 twShare 0.373 | noseOver -38.4 tipBack 38.4
+  p38:game | solo · full fuel         | tricycle m 567 | cgX 0.867 mainX 1.522 twX -0.184 | cg-mains -0.655 tw-cg -1.051 twShare 0.384 | noseOver -38.8 tipBack 38.8
+  p38:game | solo · reserves          | tricycle m 549 | cgX 0.904 mainX 1.527 twX -0.178 | cg-mains -0.623 tw-cg -1.083 twShare 0.365 | noseOver -38.1 tipBack 38.1
+  p38:game | full cabin · full fuel   | tricycle m 567 | cgX 0.867 mainX 1.522 twX -0.184 | cg-mains -0.655 tw-cg -1.051 twShare 0.384 | noseOver -38.8 tipBack 38.8
+  p38:game | full cabin · reserves    | tricycle m 549 | cgX 0.904 mainX 1.527 twX -0.178 | cg-mains -0.623 tw-cg -1.083 twShare 0.365 | noseOver -38.1 tipBack 38.1
+  cub | half tanks as loaded     | taildragger m 461 | cgX 0.801 mainX 0.294 twX 5.479 | cg-mains 0.507 tw-cg 4.678 twShare 0.098 | noseOver 24.6
+  cub | solo · full fuel         | taildragger m 477 | cgX 0.776 mainX 0.297 twX 5.481 | cg-mains 0.479 tw-cg 4.705 twShare 0.092 | noseOver 23.1
+  cub | solo · reserves          | taildragger m 450 | cgX 0.820 mainX 0.292 twX 5.477 | cg-mains 0.528 tw-cg 4.657 twShare 0.102 | noseOver 25.7
+  cub | full cabin · full fuel   | taildragger m 557 | cgX 0.945 mainX 0.287 twX 5.476 | cg-mains 0.658 tw-cg 4.531 twShare 0.127 | noseOver 32.9
+  cub | full cabin · reserves    | taildragger m 530 | cgX 0.989 mainX 0.280 twX 5.470 | cg-mains 0.709 tw-cg 4.481 twShare 0.137 | noseOver 35.6
+  jodel | half tanks as loaded     | taildragger m 452 | cgX 0.639 mainX 0.215 twX 4.440 | cg-mains 0.425 tw-cg 3.801 twShare 0.100 | noseOver 23.2
+  jodel | solo · full fuel         | taildragger m 470 | cgX 0.620 mainX 0.216 twX 4.442 | cg-mains 0.404 tw-cg 3.822 twShare 0.095 | noseOver 21.7
+  jodel | solo · reserves          | taildragger m 439 | cgX 0.657 mainX 0.217 twX 4.442 | cg-mains 0.441 tw-cg 3.785 twShare 0.104 | noseOver 24.3
+  jodel | full cabin · full fuel   | taildragger m 550 | cgX 0.616 mainX 0.225 twX 4.451 | cg-mains 0.391 tw-cg 3.835 twShare 0.093 | noseOver 21.9
+  jodel | full cabin · reserves    | taildragger m 519 | cgX 0.642 mainX 0.220 twX 4.446 | cg-mains 0.423 tw-cg 3.804 twShare 0.100 | noseOver 24.3
+  metal | half tanks as loaded     | tricycle m 993 | cgX 1.167 mainX 1.489 twX -0.157 | cg-mains -0.323 tw-cg -1.323 twShare 0.196 | noseOver -16.4 tipBack 16.4
+  metal | solo · full fuel         | tricycle m 989 | cgX 1.164 mainX 1.475 twX -0.171 | cg-mains -0.311 tw-cg -1.334 twShare 0.189 | noseOver -14.6 tipBack 14.6
+  metal | solo · reserves          | tricycle m 860 | cgX 1.152 mainX 1.486 twX -0.159 | cg-mains -0.334 tw-cg -1.311 twShare 0.203 | noseOver -16.7 tipBack 16.7
+  metal | full cabin · full fuel   | tricycle m 1229 | cgX 1.269 mainX 1.452 twX -0.192 | cg-mains -0.184 tw-cg -1.460 twShare 0.112 | noseOver -9.8 tipBack 9.8
+  metal | full cabin · reserves    | tricycle m 1100 | cgX 1.260 mainX 1.452 twX -0.192 | cg-mains -0.192 tw-cg -1.453 twShare 0.117 | noseOver -10.9 tipBack 10.9
+  floats | half tanks as loaded     | floats m 932 | cgX 0.667 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  floats | solo · full fuel         | floats m 861 | cgX 0.672 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  floats | solo · reserves          | floats m 846 | cgX 0.688 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  floats | full cabin · full fuel   | floats m 1101 | cgX 0.814 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  floats | full cabin · reserves    | floats m 1086 | cgX 0.827 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  twinFloats | half tanks as loaded     | floats m 472 | cgX 0.947 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  twinFloats | solo · full fuel         | floats m 475 | cgX 0.935 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  twinFloats | solo · reserves          | floats m 475 | cgX 0.935 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  twinFloats | full cabin · full fuel   | floats m 475 | cgX 0.935 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+  twinFloats | full cabin · reserves    | floats m 475 | cgX 0.935 mainX ? twX ? | cg-mains ? tw-cg ? twShare ? | noseOver ? | NOT ON ITS WHEELS
+geargap exit 0
+json exit 0
+done 2026-12-24T02:33:47Z
+END 0

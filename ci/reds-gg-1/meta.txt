@@ -1,0 +1,7 @@
+job reds-gg-1 (from * A0 REDS: _geargap.js probe, no build)
+ref 991ae3bd098bd9c1cc6f66d0a45c69099c0d2d68  worktree /workspace/wt-reds-gg-1 (built there only, never committed)
+start 2026-12-24T02:28:38Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): OUT=ci/reds-gg-1 bash ci/reds-gg/run.sh
+W8: run as written, no build (the ref's built files); own worktree /workspace/wt-reds-gg-1.
+end 2026-12-24T02:34:04Z
