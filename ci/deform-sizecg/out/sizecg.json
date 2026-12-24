@@ -1,0 +1,586 @@
+[
+ {
+  "card": "cub_2026-09-20_corrected",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.17000052729939832,
+   "smBand": "green",
+   "cgPct": 0.23061423398008646,
+   "worst": 0.02801796803819088,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3769401760714984,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.6767975977661469
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.16898755465914014,
+   "smBand": "green",
+   "cgPct": 0.23165090786704323,
+   "worst": 0.027955054655359458,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3770025463252652,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.6785599433739734
+  },
+  "flags": []
+ },
+ {
+  "card": "jodel_2026-09-20_corrected",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.054990891766046976,
+   "smBand": "green",
+   "cgPct": 0.2515048465453837,
+   "worst": 0.032127513154177986,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.27922570520581014,
+   "aftAt": "solo · reserves",
+   "cgX": 0.4083028529904996
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.054392861887875954,
+   "smBand": "green",
+   "cgPct": 0.2521018931413812,
+   "worst": 0.03210853900173064,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.2792453315839845,
+   "aftAt": "solo · reserves",
+   "cgX": 0.40930120213869275
+  },
+  "flags": []
+ },
+ {
+  "card": "cessna172r_2026-11-08",
+  "lim": 36.4,
+  "u": {
+   "applied": false,
+   "sm": 0.21249266793548527,
+   "smBand": "green",
+   "cgPct": 0.32542978194451794,
+   "worst": 0.14325994964184927,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.4051468581067958,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.0899136955090432
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.20061515012071557,
+   "smBand": "green",
+   "cgPct": 0.33780302464841505,
+   "worst": 0.14308023599365224,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.40540444067400155,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.1084286573435667
+  },
+  "flags": [
+   "PAST its aft limit already (36.4 % MAC): 40.5 -> 40.5"
+  ]
+ },
+ {
+  "card": "dc3_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.15627880035590846,
+   "smBand": "green",
+   "cgPct": 0.5034852591355157,
+   "worst": 0.1291811235263893,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.5294251362929586,
+   "aftAt": "solo · reserves",
+   "cgX": 4.815579817052706
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.14710996945902105,
+   "smBand": "green",
+   "cgPct": 0.5127083933001171,
+   "worst": 0.12880784604127773,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.5297972999702413,
+   "aftAt": "solo · reserves",
+   "cgX": 4.849287463340885
+  },
+  "flags": []
+ },
+ {
+  "card": "stearman_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.0343072333263675,
+   "smBand": "orange",
+   "cgPct": 0.309892510439152,
+   "worst": 0.01737774541003587,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3268485558939002,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.8995207910741794
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.026268748030214256,
+   "smBand": "orange",
+   "cgPct": 0.3185366656442234,
+   "worst": 0.016989904117341886,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.32727067219298084,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.912659906985888
+  },
+  "flags": []
+ },
+ {
+  "card": "camel_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.01910910693231964,
+   "smBand": "orange",
+   "cgPct": 0.2867808828703876,
+   "worst": 0.0022075882370044403,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3049506610421088,
+   "aftAt": "solo · reserves",
+   "cgX": 0.3998898095324309
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.013117305724526337,
+   "smBand": "orange",
+   "cgPct": 0.29363679672942483,
+   "worst": 0.0005538482295346348,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.30651437200477033,
+   "aftAt": "solo · reserves",
+   "cgX": 0.4092824115193119
+  },
+  "flags": []
+ },
+ {
+  "card": "tigermoth_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.03355923481890328,
+   "smBand": "orange",
+   "cgPct": 0.3063175947052113,
+   "worst": 0.004115937792248199,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3343117855273986,
+   "aftAt": "solo · reserves",
+   "cgX": 0.783757066036469
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.033465199426870894,
+   "smBand": "orange",
+   "cgPct": 0.30641651707266865,
+   "worst": 0.004089081132297852,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3343400092408226,
+   "aftAt": "solo · reserves",
+   "cgX": 0.7838925896798855
+  },
+  "flags": []
+ },
+ {
+  "card": "archaeopteryx_2026-11-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.21768202450492968,
+   "smBand": "green",
+   "cgPct": 0.4858069017250286,
+   "worst": 0.21768202450492968,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.4858069017250286,
+   "aftAt": "solo · full fuel",
+   "cgX": 1.3180764348990355
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.2162008465357604,
+   "smBand": "green",
+   "cgPct": 0.4867716145411889,
+   "worst": 0.2173117340987456,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.486100801230859,
+   "aftAt": "solo · full fuel",
+   "cgX": 1.3190550870676265
+  },
+  "flags": []
+ },
+ {
+  "card": "pc6_drafting_2026-11-11",
+  "lim": 38,
+  "u": {
+   "applied": false,
+   "sm": 0.12416787476333897,
+   "smBand": "green",
+   "cgPct": 0.378250235046072,
+   "worst": 0.014961253203735522,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.495301245411859,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.1355079489379973
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.10280461180803299,
+   "smBand": "green",
+   "cgPct": 0.3993472386638566,
+   "worst": 0.014324790710610586,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.4958060909330504,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.1758032258479658
+  },
+  "flags": [
+   "PAST its aft limit already (38 % MAC): 49.5 -> 49.6"
+  ]
+ },
+ {
+  "card": "beaver_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.29961548222773315,
+   "smBand": "green",
+   "cgPct": 0.2497627701053365,
+   "worst": 0.2257646138890426,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.35805282572284414,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.257370432168538
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.2655656214562238,
+   "smBand": "green",
+   "cgPct": 0.2839884480233515,
+   "worst": 0.22508068323181268,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3588701937868297,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.312131516837362
+  },
+  "flags": []
+ },
+ {
+  "card": "chinook_modified_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.0825728016111905,
+   "smBand": "green",
+   "cgPct": 0.3990883203751914,
+   "worst": 0.026840598865229912,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.42503814923220823,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.7773468676539814
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.07520527271631888,
+   "smBand": "green",
+   "cgPct": 0.40748441422261555,
+   "worst": 0.026183862297366606,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.4253216581496289,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.7875061412093647
+  },
+  "flags": []
+ },
+ {
+  "card": "chinook_stol_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.2266692194938425,
+   "smBand": "green",
+   "cgPct": 0.2991422185802096,
+   "worst": 0.1928064651478112,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3358727818080069,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.6915160040125785
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.2184757829808513,
+   "smBand": "green",
+   "cgPct": 0.30731069673804134,
+   "worst": 0.19270062563504795,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3359755768671166,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.7007473481631594
+  },
+  "flags": []
+ },
+ {
+  "card": "christen_eagle_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.04788858189462315,
+   "smBand": "orange",
+   "cgPct": 0.23081033876366663,
+   "worst": 0.013753066743126109,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.26430201169784523,
+   "aftAt": "solo · reserves",
+   "cgX": 0.09132700575737197
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.046287173602218096,
+   "smBand": "orange",
+   "cgPct": 0.23246128173015598,
+   "worst": 0.013562621140479618,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.264510621065219,
+   "aftAt": "solo · reserves",
+   "cgX": 0.09291191100520171
+  },
+  "flags": []
+ },
+ {
+  "card": "garage_touring_prototype_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.3651768333242998,
+   "smBand": "green",
+   "cgPct": 0.16361688118690657,
+   "worst": 0.24582675303621085,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.2899730927161222,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.6835516115546529
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.3154787173062391,
+   "smBand": "green",
+   "cgPct": 0.21279068026861483,
+   "worst": 0.24471509938696698,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.2910521158413544,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.7484091312134898
+  },
+  "flags": []
+ },
+ {
+  "card": "lazair_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.13440474214801795,
+   "smBand": "green",
+   "cgPct": 0.4155567990753183,
+   "worst": 0.13440474214801795,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.4155567990753183,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.819844453380663
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.13226680361329385,
+   "smBand": "green",
+   "cgPct": 0.4181586979806575,
+   "worst": 0.13437831435335604,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.4155770964500446,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.8229412256382739
+  },
+  "flags": []
+ },
+ {
+  "card": "minimax_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.12955794213509528,
+   "smBand": "green",
+   "cgPct": 0.2836256116663226,
+   "worst": 0.10392315503286274,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.30463305415158576,
+   "aftAt": "solo · reserves",
+   "cgX": 0.719317087982862
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.12955794213509528,
+   "smBand": "green",
+   "cgPct": 0.2836256116663226,
+   "worst": 0.10392315503286274,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.30463305415158576,
+   "aftAt": "solo · reserves",
+   "cgX": 0.719317087982862
+  },
+  "flags": []
+ },
+ {
+  "card": "pa28_cherokee_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.16673846405493487,
+   "smBand": "green",
+   "cgPct": 0.3935731516940042,
+   "worst": 0.0712961253158709,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.4911043142599387,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.4419412107496096
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.1617580468458262,
+   "smBand": "green",
+   "cgPct": 0.3987136494632853,
+   "worst": 0.07105689871490764,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.49131802343412107,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.4502943216085987
+  },
+  "flags": []
+ },
+ {
+  "card": "pipistrel_starter_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": -0.005346843332007748,
+   "smBand": "red",
+   "cgPct": 0.44631056359309723,
+   "worst": -0.005346843332007748,
+   "worstBand": "red",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.44631056359309723,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.740775867806217
+  },
+  "z": {
+   "applied": true,
+   "sm": -0.006198960796624259,
+   "smBand": "red",
+   "cgPct": 0.4471653932170782,
+   "worst": -0.005362705021518855,
+   "worstBand": "red",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.44632535385681193,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.7418365283763713
+  },
+  "flags": []
+ },
+ {
+  "card": "risen_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.23995152356799793,
+   "smBand": "green",
+   "cgPct": 0.3016523985445915,
+   "worst": 0.1247898187687579,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.4774760019082089,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.8348987921031495
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.24085281808762837,
+   "smBand": "green",
+   "cgPct": 0.3017112355757164,
+   "worst": 0.1248656391548266,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.4775049501384549,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.8349572383326261
+  },
+  "flags": []
+ },
+ {
+  "card": "spitfire_wip_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.09604535093902121,
+   "smBand": "green",
+   "cgPct": 0.28860100679252493,
+   "worst": 0.09537545710813558,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.2914781680830655,
+   "aftAt": "solo · reserves",
+   "cgX": -0.5494231478641295
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.08495569735465702,
+   "smBand": "green",
+   "cgPct": 0.2999354181735298,
+   "worst": 0.09434747129371021,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.292543457258409,
+   "aftAt": "solo · reserves",
+   "cgX": -0.5253355712808562
+  },
+  "flags": []
+ }
+]

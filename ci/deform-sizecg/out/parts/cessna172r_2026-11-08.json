@@ -1,0 +1,33 @@
+[
+ {
+  "card": "cessna172r_2026-11-08",
+  "lim": 36.4,
+  "u": {
+   "applied": false,
+   "sm": 0.21249266793548527,
+   "smBand": "green",
+   "cgPct": 0.32542978194451794,
+   "worst": 0.14325994964184927,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.4051468581067958,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.0899136955090432
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.20061515012071557,
+   "smBand": "green",
+   "cgPct": 0.33780302464841505,
+   "worst": 0.14308023599365224,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.40540444067400155,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.1084286573435667
+  },
+  "flags": [
+   "PAST its aft limit already (36.4 % MAC): 40.5 -> 40.5"
+  ]
+ }
+]

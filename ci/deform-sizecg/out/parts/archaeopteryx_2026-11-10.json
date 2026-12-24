@@ -1,0 +1,31 @@
+[
+ {
+  "card": "archaeopteryx_2026-11-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.21768202450492968,
+   "smBand": "green",
+   "cgPct": 0.4858069017250286,
+   "worst": 0.21768202450492968,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.4858069017250286,
+   "aftAt": "solo · full fuel",
+   "cgX": 1.3180764348990355
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.2162008465357604,
+   "smBand": "green",
+   "cgPct": 0.4867716145411889,
+   "worst": 0.2173117340987456,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.486100801230859,
+   "aftAt": "solo · full fuel",
+   "cgX": 1.3190550870676265
+  },
+  "flags": []
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "card": "cub_2026-09-20_corrected",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.17000052729939832,
+   "smBand": "green",
+   "cgPct": 0.23061423398008646,
+   "worst": 0.02801796803819088,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3769401760714984,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.6767975977661469
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.16898755465914014,
+   "smBand": "green",
+   "cgPct": 0.23165090786704323,
+   "worst": 0.027955054655359458,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3770025463252652,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.6785599433739734
+  },
+  "flags": []
+ }
+]

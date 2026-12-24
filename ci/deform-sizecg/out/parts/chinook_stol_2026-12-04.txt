@@ -1,0 +1,3 @@
+chinook_stol_2026-12-04                margin 22.7 -> 21.8 % (green -> green) | worst corner 19.3 -> 19.3 % (green -> green, solo · reserves) | aft corner 33.6 -> 33.6 % MAC (full cabin · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 12 s

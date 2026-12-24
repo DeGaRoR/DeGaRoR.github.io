@@ -1,0 +1,31 @@
+[
+ {
+  "card": "chinook_stol_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.2266692194938425,
+   "smBand": "green",
+   "cgPct": 0.2991422185802096,
+   "worst": 0.1928064651478112,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3358727818080069,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.6915160040125785
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.2184757829808513,
+   "smBand": "green",
+   "cgPct": 0.30731069673804134,
+   "worst": 0.19270062563504795,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3359755768671166,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.7007473481631594
+  },
+  "flags": []
+ }
+]

@@ -1,0 +1,3 @@
+tigermoth_2026-10                      margin 3.4 -> 3.3 % (orange -> orange) | worst corner 0.4 -> 0.4 % (orange -> orange, solo · reserves) | aft corner 33.4 -> 33.4 % MAC (solo · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 18 s

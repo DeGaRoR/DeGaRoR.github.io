@@ -1,0 +1,3 @@
+cub_2026-09-20_corrected               margin 17.0 -> 16.9 % (green -> green) | worst corner 2.8 -> 2.8 % (orange -> orange, full cabin · reserves) | aft corner 37.7 -> 37.7 % MAC (full cabin · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 10 s

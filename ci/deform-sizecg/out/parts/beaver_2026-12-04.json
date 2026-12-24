@@ -1,0 +1,31 @@
+[
+ {
+  "card": "beaver_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.29961548222773315,
+   "smBand": "green",
+   "cgPct": 0.2497627701053365,
+   "worst": 0.2257646138890426,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.35805282572284414,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.257370432168538
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.2655656214562238,
+   "smBand": "green",
+   "cgPct": 0.2839884480233515,
+   "worst": 0.22508068323181268,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3588701937868297,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.312131516837362
+  },
+  "flags": []
+ }
+]

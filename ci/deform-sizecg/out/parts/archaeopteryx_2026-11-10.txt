@@ -1,0 +1,3 @@
+archaeopteryx_2026-11-10               margin 21.8 -> 21.6 % (green -> green) | worst corner 21.8 -> 21.7 % (green -> green, solo · full fuel) | aft corner 48.6 -> 48.6 % MAC (solo · full fuel) | aft limit - 
+NAMED: none
+exit 0 wall 24 s

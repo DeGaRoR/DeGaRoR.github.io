@@ -1,0 +1,3 @@
+beaver_2026-12-04                      margin 30.0 -> 26.6 % (green -> green) | worst corner 22.6 -> 22.5 % (green -> green, full cabin · reserves) | aft corner 35.8 -> 35.9 % MAC (full cabin · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 19 s

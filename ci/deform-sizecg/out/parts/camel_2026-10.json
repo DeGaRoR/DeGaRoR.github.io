@@ -1,0 +1,31 @@
+[
+ {
+  "card": "camel_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.01910910693231964,
+   "smBand": "orange",
+   "cgPct": 0.2867808828703876,
+   "worst": 0.0022075882370044403,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3049506610421088,
+   "aftAt": "solo · reserves",
+   "cgX": 0.3998898095324309
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.013117305724526337,
+   "smBand": "orange",
+   "cgPct": 0.29363679672942483,
+   "worst": 0.0005538482295346348,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.30651437200477033,
+   "aftAt": "solo · reserves",
+   "cgX": 0.4092824115193119
+  },
+  "flags": []
+ }
+]

@@ -1,0 +1,33 @@
+[
+ {
+  "card": "pc6_drafting_2026-11-11",
+  "lim": 38,
+  "u": {
+   "applied": false,
+   "sm": 0.12416787476333897,
+   "smBand": "green",
+   "cgPct": 0.378250235046072,
+   "worst": 0.014961253203735522,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.495301245411859,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.1355079489379973
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.10280461180803299,
+   "smBand": "green",
+   "cgPct": 0.3993472386638566,
+   "worst": 0.014324790710610586,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.4958060909330504,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.1758032258479658
+  },
+  "flags": [
+   "PAST its aft limit already (38 % MAC): 49.5 -> 49.6"
+  ]
+ }
+]

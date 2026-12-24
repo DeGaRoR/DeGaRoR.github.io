@@ -1,0 +1,3 @@
+minimax_2026-12-04                     margin 13.0 -> 13.0 % (green -> green) | worst corner 10.4 -> 10.4 % (green -> green, solo · reserves) | aft corner 30.5 -> 30.5 % MAC (solo · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 8 s

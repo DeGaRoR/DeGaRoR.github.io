@@ -1,0 +1,31 @@
+[
+ {
+  "card": "pa28_cherokee_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.16673846405493487,
+   "smBand": "green",
+   "cgPct": 0.3935731516940042,
+   "worst": 0.0712961253158709,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.4911043142599387,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.4419412107496096
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.1617580468458262,
+   "smBand": "green",
+   "cgPct": 0.3987136494632853,
+   "worst": 0.07105689871490764,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.49131802343412107,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.4502943216085987
+  },
+  "flags": []
+ }
+]

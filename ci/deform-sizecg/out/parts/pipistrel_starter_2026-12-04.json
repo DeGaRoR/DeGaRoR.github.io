@@ -1,0 +1,31 @@
+[
+ {
+  "card": "pipistrel_starter_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": -0.005346843332007748,
+   "smBand": "red",
+   "cgPct": 0.44631056359309723,
+   "worst": -0.005346843332007748,
+   "worstBand": "red",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.44631056359309723,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.740775867806217
+  },
+  "z": {
+   "applied": true,
+   "sm": -0.006198960796624259,
+   "smBand": "red",
+   "cgPct": 0.4471653932170782,
+   "worst": -0.005362705021518855,
+   "worstBand": "red",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.44632535385681193,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.7418365283763713
+  },
+  "flags": []
+ }
+]

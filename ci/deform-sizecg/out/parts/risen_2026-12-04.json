@@ -1,0 +1,31 @@
+[
+ {
+  "card": "risen_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.23995152356799793,
+   "smBand": "green",
+   "cgPct": 0.3016523985445915,
+   "worst": 0.1247898187687579,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.4774760019082089,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.8348987921031495
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.24085281808762837,
+   "smBand": "green",
+   "cgPct": 0.3017112355757164,
+   "worst": 0.1248656391548266,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.4775049501384549,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.8349572383326261
+  },
+  "flags": []
+ }
+]

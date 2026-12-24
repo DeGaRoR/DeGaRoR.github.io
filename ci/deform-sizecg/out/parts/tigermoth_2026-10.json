@@ -1,0 +1,31 @@
+[
+ {
+  "card": "tigermoth_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.03355923481890328,
+   "smBand": "orange",
+   "cgPct": 0.3063175947052113,
+   "worst": 0.004115937792248199,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3343117855273986,
+   "aftAt": "solo · reserves",
+   "cgX": 0.783757066036469
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.033465199426870894,
+   "smBand": "orange",
+   "cgPct": 0.30641651707266865,
+   "worst": 0.004089081132297852,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.3343400092408226,
+   "aftAt": "solo · reserves",
+   "cgX": 0.7838925896798855
+  },
+  "flags": []
+ }
+]

@@ -1,0 +1,3 @@
+spitfire_wip_2026-12-04                margin 9.6 -> 8.5 % (green -> green) | worst corner 9.5 -> 9.4 % (green -> green, solo · reserves) | aft corner 29.1 -> 29.3 % MAC (solo · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 22 s

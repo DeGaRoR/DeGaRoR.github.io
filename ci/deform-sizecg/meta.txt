@@ -1,0 +1,1 @@
+job deform-sizecg. side b24d2fa982b6ae0110df1288ade6acb0b5af60b2 (origin/claude/deform-sizing-wip, /workspace/wt/fc, built, uncommitted). tools/_size_cg_probe.js split with --only per card, P=5; out/sizecg.txt / sizecg.json = the parts joined in CARDS order + the NAMED line recomputed with the probe's own rule (flags non-empty)

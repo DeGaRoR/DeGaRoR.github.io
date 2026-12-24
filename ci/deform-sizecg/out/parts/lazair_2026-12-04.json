@@ -1,0 +1,31 @@
+[
+ {
+  "card": "lazair_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.13440474214801795,
+   "smBand": "green",
+   "cgPct": 0.4155567990753183,
+   "worst": 0.13440474214801795,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.4155567990753183,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.819844453380663
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.13226680361329385,
+   "smBand": "green",
+   "cgPct": 0.4181586979806575,
+   "worst": 0.13437831435335604,
+   "worstBand": "green",
+   "worstAt": "solo · full fuel",
+   "aftPct": 0.4155770964500446,
+   "aftAt": "solo · full fuel",
+   "cgX": 0.8229412256382739
+  },
+  "flags": []
+ }
+]

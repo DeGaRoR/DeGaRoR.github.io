@@ -1,0 +1,31 @@
+[
+ {
+  "card": "chinook_modified_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.0825728016111905,
+   "smBand": "green",
+   "cgPct": 0.3990883203751914,
+   "worst": 0.026840598865229912,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.42503814923220823,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.7773468676539814
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.07520527271631888,
+   "smBand": "green",
+   "cgPct": 0.40748441422261555,
+   "worst": 0.026183862297366606,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.4253216581496289,
+   "aftAt": "full cabin · reserves",
+   "cgX": 1.7875061412093647
+  },
+  "flags": []
+ }
+]

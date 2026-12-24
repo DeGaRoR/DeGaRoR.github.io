@@ -1,0 +1,31 @@
+[
+ {
+  "card": "spitfire_wip_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.09604535093902121,
+   "smBand": "green",
+   "cgPct": 0.28860100679252493,
+   "worst": 0.09537545710813558,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.2914781680830655,
+   "aftAt": "solo · reserves",
+   "cgX": -0.5494231478641295
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.08495569735465702,
+   "smBand": "green",
+   "cgPct": 0.2999354181735298,
+   "worst": 0.09434747129371021,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.292543457258409,
+   "aftAt": "solo · reserves",
+   "cgX": -0.5253355712808562
+  },
+  "flags": []
+ }
+]

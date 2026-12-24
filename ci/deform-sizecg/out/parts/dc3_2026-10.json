@@ -1,0 +1,31 @@
+[
+ {
+  "card": "dc3_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.15627880035590846,
+   "smBand": "green",
+   "cgPct": 0.5034852591355157,
+   "worst": 0.1291811235263893,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.5294251362929586,
+   "aftAt": "solo · reserves",
+   "cgX": 4.815579817052706
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.14710996945902105,
+   "smBand": "green",
+   "cgPct": 0.5127083933001171,
+   "worst": 0.12880784604127773,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.5297972999702413,
+   "aftAt": "solo · reserves",
+   "cgX": 4.849287463340885
+  },
+  "flags": []
+ }
+]

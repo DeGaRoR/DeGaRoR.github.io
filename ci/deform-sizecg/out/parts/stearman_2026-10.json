@@ -1,0 +1,31 @@
+[
+ {
+  "card": "stearman_2026-10",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.0343072333263675,
+   "smBand": "orange",
+   "cgPct": 0.309892510439152,
+   "worst": 0.01737774541003587,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.3268485558939002,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.8995207910741794
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.026268748030214256,
+   "smBand": "orange",
+   "cgPct": 0.3185366656442234,
+   "worst": 0.016989904117341886,
+   "worstBand": "orange",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.32727067219298084,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.912659906985888
+  },
+  "flags": []
+ }
+]

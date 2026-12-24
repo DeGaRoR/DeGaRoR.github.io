@@ -1,0 +1,31 @@
+[
+ {
+  "card": "jodel_2026-09-20_corrected",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.054990891766046976,
+   "smBand": "green",
+   "cgPct": 0.2515048465453837,
+   "worst": 0.032127513154177986,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.27922570520581014,
+   "aftAt": "solo · reserves",
+   "cgX": 0.4083028529904996
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.054392861887875954,
+   "smBand": "green",
+   "cgPct": 0.2521018931413812,
+   "worst": 0.03210853900173064,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.2792453315839845,
+   "aftAt": "solo · reserves",
+   "cgX": 0.40930120213869275
+  },
+  "flags": []
+ }
+]

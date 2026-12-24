@@ -1,0 +1,31 @@
+[
+ {
+  "card": "minimax_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.12955794213509528,
+   "smBand": "green",
+   "cgPct": 0.2836256116663226,
+   "worst": 0.10392315503286274,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.30463305415158576,
+   "aftAt": "solo · reserves",
+   "cgX": 0.719317087982862
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.12955794213509528,
+   "smBand": "green",
+   "cgPct": 0.2836256116663226,
+   "worst": 0.10392315503286274,
+   "worstBand": "green",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.30463305415158576,
+   "aftAt": "solo · reserves",
+   "cgX": 0.719317087982862
+  },
+  "flags": []
+ }
+]

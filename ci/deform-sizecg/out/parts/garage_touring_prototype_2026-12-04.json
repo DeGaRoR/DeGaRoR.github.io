@@ -1,0 +1,31 @@
+[
+ {
+  "card": "garage_touring_prototype_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.3651768333242998,
+   "smBand": "green",
+   "cgPct": 0.16361688118690657,
+   "worst": 0.24582675303621085,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.2899730927161222,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.6835516115546529
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.3154787173062391,
+   "smBand": "green",
+   "cgPct": 0.21279068026861483,
+   "worst": 0.24471509938696698,
+   "worstBand": "green",
+   "worstAt": "full cabin · reserves",
+   "aftPct": 0.2910521158413544,
+   "aftAt": "full cabin · reserves",
+   "cgX": 0.7484091312134898
+  },
+  "flags": []
+ }
+]

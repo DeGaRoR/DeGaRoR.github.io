@@ -1,0 +1,3 @@
+garage_touring_prototype_2026-12-04    margin 36.5 -> 31.5 % (green -> green) | worst corner 24.6 -> 24.5 % (green -> green, full cabin · reserves) | aft corner 29.0 -> 29.1 % MAC (full cabin · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 14 s

@@ -1,0 +1,3 @@
+risen_2026-12-04                       margin 24.0 -> 24.1 % (green -> green) | worst corner 12.5 -> 12.5 % (green -> green, solo · reserves) | aft corner 47.7 -> 47.8 % MAC (full cabin · reserves) | aft limit - 
+NAMED: none
+exit 0 wall 10 s

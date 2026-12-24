@@ -1,0 +1,31 @@
+[
+ {
+  "card": "christen_eagle_2026-12-04",
+  "lim": null,
+  "u": {
+   "applied": false,
+   "sm": 0.04788858189462315,
+   "smBand": "orange",
+   "cgPct": 0.23081033876366663,
+   "worst": 0.013753066743126109,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.26430201169784523,
+   "aftAt": "solo · reserves",
+   "cgX": 0.09132700575737197
+  },
+  "z": {
+   "applied": true,
+   "sm": 0.046287173602218096,
+   "smBand": "orange",
+   "cgPct": 0.23246128173015598,
+   "worst": 0.013562621140479618,
+   "worstBand": "orange",
+   "worstAt": "solo · reserves",
+   "aftPct": 0.264510621065219,
+   "aftAt": "solo · reserves",
+   "cgX": 0.09291191100520171
+  },
+  "flags": []
+ }
+]
