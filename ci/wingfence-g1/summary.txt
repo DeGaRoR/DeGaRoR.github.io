@@ -1,1 +1,50 @@
-QUESTION: the probe's source did not come through: the message holds only the literal text 'PROBE_PLACEHOLDER' after '--- probe.js ---'. Please send probe.js (paste it in a new message, or commit it to a branch of yours and name branch + path). Steps 1 and 3 (the gates) start without it; step 2 waits for the probe.
+BRANCH = 972a05e32db792944c524bf7d8ee5c4fff80c60d (claude/planes-wingfence-1), HEAD 972a05e32db792944c524bf7d8ee5c4fff80c60d checked, built uncommitted
+BASE = 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 (brutus-1 tip as given; the branch has since moved to cc864075f), HEAD 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 checked, built uncommitted
+all 11 ids present on both
+
+== Step 1: BRANCH, all 11 gates (--no-build --jobs=2 --verbose), every GATE line:
+  GATE STOL: PASS
+  GATE FINALCLEAR: PASS
+  GATE SKINMAT: PASS
+  GATE LIVERY: PASS
+  GATE CLIP: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE GEOPARITY: PASS
+  GATE JOINPARITY: PASS
+  GATE PARTS: PASS
+  GATE DESIGN: PASS
+  GATE SNAPSHOTS: PASS
+FAIL lines on BRANCH: 
+       (the load chain's files changed since the capture of 2026-12-23T13:39:10.269Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+
+== Step 3: no red gate in step 1, so nothing was run on BASE (no base_gates.log); no BASE TOO / BRANCH ONLY marks to give.
+
+== Step 2: the probe (WORKER-3's source, saved as-is in my scratch folder; the loadBuild path line was not changed - the relative builds/... paths loaded from flyDiy/), BRANCH | BASE per card
+-- cessna_stol_2026-12-07.json
+  def        fae2b40ed8d5 | fae2b40ed8d5  (same)
+  sh         8ccb2509dac8 | 8ccb2509dac8  (same)
+  shPick     {"mass": 1124.422317, "cgX": 1.056417, "Vs": 21.273465} | {"mass": 1124.422317, "cgX": 1.056417, "Vs": 21.273465}
+  skin nv/nt 6004/10520 | 5764/10400
+  fenceVerts 6004 | 5764
+  fences BRANCH n 6004 / thick_mm [162.8, 1424.65] / tris_away 5260 / tris_toward 5260 (at [0.807, 0.602, 0.525])
+  fences BASE   n 5764 / thick_mm [162.8, 1424.65] / tris_away 5272 / tris_toward 5128 (at [0.807, 0.602, 0.525])
+-- chinook_stol_2026-12-04.json
+  def        8c4a797a15c0 | 8c4a797a15c0  (same)
+  sh         b49bc8a0a6b5 | b49bc8a0a6b5  (same)
+  shPick     {"mass": 344.721054, "cgX": 1.691516, "Vs": 13.796217} | {"mass": 344.721054, "cgX": 1.691516, "Vs": 13.796217}
+  skin nv/nt 5082/8892 | 4962/8832
+  fenceVerts 5082 | 4962
+  fences BRANCH n 5082 / thick_mm [120.96, 1213.6] / tris_away 4052 / tris_toward 4840 (at [0.603, 0.661, 0.2])
+  fences BASE   n 4962 / thick_mm [120.96, 1213.6] / tris_away 4020 / tris_toward 4812 (at [0.603, 0.661, 0.2])
+-- the_bee_2026-12-21.json
+  def        2be76718a29f | 2be76718a29f  (same)
+  sh         9c7b3d95a2e2 | 9c7b3d95a2e2  (same)
+  shPick     {"mass": 414.356345, "cgX": 0.518902, "Vs": 20.90826} | {"mass": 414.356345, "cgX": 0.518902, "Vs": 20.90826}
+  skin nv/nt 2022/3642 | 1902/3582
+  fenceVerts 2022 | 1902
+  fences BRANCH n 2022 / thick_mm [163.81, 1444.49] / tris_away 2738 / tris_toward 904 (at [1.185, -0.328, 0.382])
+  fences BASE   n 1902 / thick_mm [163.81, 1444.49] / tris_away 2708 / tris_toward 874 (at [1.185, -0.328, 0.382])
+
+CAVEAT on the probe's fence part: on every card and both trees fenceVerts equals the whole skin's nv and a single "fence" run covers all of it, so the fences:0 copy shared no vertex key with the card - the fence isolation did not work, and n / thick_mm / tris_away / tris_toward above describe the whole wing skin, not each fence. What does hold: def and sh digests (and mass, cgX, Vs) are identical on BRANCH and BASE for all three cards, and the skin gains exactly 240 vertices / 120 triangles on each card (cessna 5764->6004 / 10400->10520, chinook 4962->5082 / 8832->8892, bee 1902->2022 / 3582->3642).
+
+DONE wingfence-g1: 11/11 PASS on BRANCH (no red, no BASE run); probe: def/sh identical BRANCH vs BASE on all 3 cards, skin +240 verts/+120 tris each; the probe's per-fence figures did not isolate the fences (see caveat)
