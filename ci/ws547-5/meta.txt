@@ -1,12 +1,42 @@
-job: ws547-5 (* Livery) - PARTIAL
-A asked: 5417de930f0bd4b655e218db3c01e841617c90b1 (= claude/ready/ws547-1); git rev-parse HEAD (A worktree, add --detach): 5417de930f0bd4b655e218db3c01e841617c90b1
-B: 5a71de4a3350e84e628c73f1f2b282632b937084 (A's base; merge-base A / origin master = B); master's tip is now 30bc6dbc9c454b9a806e1f44de43fb22984d394e, not B
-A build (worktree root): node flyDiy/tools/build.js > ci/ws547-5/build_A.log 2>&1 -> exit=0; UTC 2026-12-23T07:55:02Z -> 2026-12-23T07:55:05Z; not committed
-A run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > ../ci/ws547-5/A_run.log 2>&1 ; started UTC 2026-12-23T07:55:05Z
+job: ws547-5 (* Livery)
+A asked: 5417de930f0bd4b655e218db3c01e841617c90b1 (= claude/ready/ws547-1); git rev-parse HEAD (A worktree, git worktree add --detach): 5417de930f0bd4b655e218db3c01e841617c90b1
+B asked: 5a71de4a3350e84e628c73f1f2b282632b937084 (A's base: merge-base A / origin master = B); git rev-parse HEAD (B worktree): 5a71de4a3350e84e628c73f1f2b282632b937084
+note: master's tip at the start was 30bc6dbc9c454b9a806e1f44de43fb22984d394e, not B
+
+A build (A worktree root): node flyDiy/tools/build.js > ci/ws547-5/build_A.log 2>&1 -> exit=0; UTC 2026-12-23T07:55:02Z -> 2026-12-23T07:55:05Z; not committed
+A run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > ../ci/ws547-5/A_run.log 2>&1 -> exit=1 (CORE BATTERY: FAIL); UTC 2026-12-23T07:55:05Z -> 2026-12-23T22:15:23Z
 an earlier start (UTC ~07:31) was stopped at 1/510 jobs for a release job (reds-archbis-ls4b) and nothing was pushed from it; this run is a fresh restart from the build
 a second start (UTC 07:43) was stopped at 1/510 for another release job (reds-ls4pts-1); nothing pushed
 dmesg during this run (about UTC 07:56): Memory cgroup out of memory: Killed process 14843 (chrome) anon-rss:5551080kB (likely CLOUDSOFT's page beside INSTANT; see its section)
 dmesg ~UTC 08:37: Killed process 16917 (chrome) anon-rss:5794232kB
 dmesg ~UTC 11:54: Killed process 23469 (node) anon-rss:7649300kB (near job 59/510, as in heatnet-6)
-what ran beside: nothing
+
+A reruns, each alone (nothing beside), from A's flyDiy/: NODE_OPTIONS=--max-old-space-size=6144 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<GATE> > ../ci/ws547-5/rerun_<GATE>.log 2>&1
+  RADIALDIV: exit=1; UTC 2026-12-23T22:16:35Z -> 2026-12-23T22:45:09Z;  1 GATE RADIALDIV: FAIL (3);
+  DMGGEAR: exit=1; UTC 2026-12-23T22:45:09Z -> 2026-12-23T23:12:18Z;  1 GATE DMGGEAR: FAIL;
+  STRIPINC: exit=0; UTC 2026-12-23T23:12:18Z -> 2026-12-23T23:19:08Z;  1 GATE STRIPINC: PASS;
+  INSTANT: exit=1; UTC 2026-12-23T23:19:08Z -> 2026-12-23T23:36:48Z;  1 GATE INSTANT: FAIL (4 row(s) differ);
+  DERIVED: exit=1; UTC 2026-12-23T23:36:48Z -> 2026-12-24T03:27:42Z;  1 GATE DERIVED: FAIL; 17 GATE DERIVED: PASS;
+  why NO VERDICT on A: RADIALDIV and DMGGEAR '[spawn error] ETIMEDOUT after 1800000 ms' / '(exit code null)'; STRIPINC and INSTANT '(exit code null)' with no GATE line; DERIVED shard 1/18 '[spawn error] ETIMEDOUT after 1800000 ms' (the other 17 shards PASS)
+
+B build (B worktree root): node flyDiy/tools/build.js > ci/ws547-5/build_B.log 2>&1 -> exit=0; UTC 2026-12-23T21:24:09Z -> 2026-12-23T21:24:11Z; not committed
+B run (from B's flyDiy/, detached, after the A reruns, nothing beside): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CLOUDSOFT,TAKEOFF,RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TOW,PHONETAP,TREECRASH,DMGGEAR,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,DMGDETERMINISM,FRAMECOST,ROUNDTRIP,STRIPINC,REALREFS,CONTACT,TERRAINMATCH,BETA,GARAGETAPS,INSTANT,DERIVED,DESIGNCHECK,JOINPARITY,BENCH,BENCHTIME,OBSTACLE,MICRO,NOCONES,TREESHEETS,IMPSHARE,ACCEPT,POD,FREIGHT,BIOME,SETTLE,WINGFLEX,ENGCONFIG,LAZY > ../ci/ws547-5/B_reds.log 2>&1 -> exit=1; UTC 2026-12-24T03:27:42Z -> 2026-12-24T11:05:07Z
+B rerun: INSTANT had no GATE line on B ('(exit code null)'), rerun alone: NODE_OPTIONS=--max-old-space-size=6144 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT > ../ci/ws547-5/rerun_B_INSTANT.log 2>&1 -> exit=1; UTC 2026-12-24T11:05:49Z -> 2026-12-24T11:26:25Z; GATE INSTANT: FAIL (4 row(s) differ)
+
+what ran beside: nothing - one run at a time in this container
 nproc: 4   node -v: v22.24.0   memory: 16087 MB
+
+git status --porcelain after, A worktree:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/reports/evidence/ACCEPT/flights.json
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
+ M flyDiy/reports/evidence/TESTFIELD/flights.json
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
+git status --porcelain after, B worktree:
+ M flyDiy/reports/evidence/ACCEPT/flights.json
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
+?? ci/

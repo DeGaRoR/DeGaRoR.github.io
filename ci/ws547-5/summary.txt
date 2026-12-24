@@ -1,1061 +1,1144 @@
-RUNNING ws547-5 on 5417de930: A 501 GATE lines printed so far
-last progress: [run_gates] 509/510 jobs done · running QSPARITY 19 s
+DONE ws547-5 on 5417de930: A PASS 410 / FAIL 44 / NO VERDICT 5 (of 459); A-only reds: BETA, BENCHTIME, IMPSHARE, BIOME, SETTLE
+(A main run counts. The 5 NO VERDICTs were rerun alone at --jobs=1 on A: RADIALDIV -> FAIL; DMGGEAR -> FAIL; STRIPINC -> PASS; INSTANT -> FAIL; DERIVED -> FAIL.)
 
-=== COVERIDLE ===
-GATE COVERIDLE: PASS
-=== NIGHTVISIBILITY ===
-GATE NIGHTVISIBILITY: PASS
-=== NIGHTEXPOSURE ===
-GATE NIGHTEXPOSURE: PASS
-=== INTROSCENE ===
-GATE INTROSCENE: PASS
-=== INTROSTATE ===
-GATE INTROSTATE: PASS
-=== PACKINPUTS ===
-GATE PACKINPUTS: PASS
-=== HULLWARM ===
-GATE HULLWARM: PASS
-=== COOKWAIT ===
-GATE COOKWAIT: PASS
-=== FLIGHTEVIDENCE ===
-GATE FLIGHTEVIDENCE: PASS
-=== WINDRASTER ===
-GATE WINDRASTER: PASS
-=== SCENEDETAIL ===
-GATE SCENEDETAIL: PASS
-=== GROUNDQUERY ===
-GATE GROUNDQUERY: PASS
-=== PLOTQUERY ===
-GATE PLOTQUERY: PASS
-=== PATCHBOUNDS ===
-GATE PATCHBOUNDS: PASS
-=== PACECADENCE ===
-GATE PACECADENCE: PASS
-=== EVENWAIT ===
-GATE EVENWAIT: PASS
-=== STEADY20 ===
-GATE STEADY20: PASS
-=== SCENERYLIGHTS ===
-GATE SCENERYLIGHTS: PASS
-=== AA ===
-GATE AA: PASS
-=== POSTFX ===
-GATE POSTFX: PASS
-=== INPUT ===
-GATE INPUT: PASS
-=== ATMOS ===
-GATE ATMOS: PASS
-=== HYPOT ===
-GATE HYPOT: PASS
-=== BEAMSIMD ===
-GATE BEAMSIMD: PASS
-=== SUBSTEP ===
-GATE SUBSTEP: PASS
-=== PACE ===
-GATE PACE: PASS
-=== FLIGHTREC ===
-GATE FLIGHTREC: PASS
-=== AUDIO ===
-GATE AUDIO: PASS
-=== BOOMBOX ===
-GATE BOOMBOX: PASS
-=== MIXLEAD ===
-GATE MIXLEAD: PASS
-=== DAY ===
-GATE DAY: PASS
-=== CLOCK ===
-GATE CLOCK: PASS
-=== CLOCKBAKE ===
-GATE CLOCKBAKE: PASS
-=== CLIMATE ===
-GATE CLIMATE: PASS
-=== WEATHERPLAN ===
-GATE WEATHERPLAN: PASS
-=== SOILWET ===
-GATE SOILWET: PASS
-=== FOG ===
-GATE FOG: PASS
-=== ATMO ===
-GATE ATMO: PASS
-=== FMIST ===
-GATE FMIST: PASS
-=== CLOUD ===
-GATE CLOUD: PASS
-=== CLOUDSOFT ===
-GATE CLOUDSOFT: FAIL
-=== CLOUDGHOST ===
-GATE CLOUDGHOST: PASS
-=== FARSLOTS ===
-GATE FARSLOTS: PASS
-=== RAIN ===
-GATE RAIN: PASS
-=== SWAY ===
-GATE SWAY: PASS
-=== GE ===
-GATE GE: PASS
-=== FLAPS ===
-GATE FLAPS: PASS
-=== STOL ===
-GATE STOL: PASS
-=== STRESS ===
-GATE STRESS: PASS
-=== FLIGHTSCRIPT ===
-GATE FLIGHTSCRIPT: PASS
-=== GEN ===
---- shard 0/4 (258.8 s) ---
-GATE GEN: PASS
---- shard 1/4 (226.2 s) ---
-GATE GEN: PASS
---- shard 2/4 (226.4 s) ---
-GATE GEN: PASS
---- shard 3/4 (218.8 s) ---
-GATE GEN: PASS
-=== PILOT ===
---- shard 0/3 (239.3 s) ---
-GATE PILOT: PASS
---- shard 1/3 (193.5 s) ---
-GATE PILOT: PASS
---- shard 2/3 (263.0 s) ---
-GATE PILOT: PASS
-=== PILOTCANFLY ===
-GATE PILOTCANFLY: PASS
-=== NAV ===
-GATE NAV: PASS
-=== STRIPSURF ===
-GATE STRIPSURF: PASS
-=== SOFTGROUND ===
-GATE SOFTGROUND: PASS
-=== TAKEOFF ===
-GATE TAKEOFF: FAIL
-=== RADIALDIV ===
-=== PILOTACT ===
-GATE PILOTACT: PASS
-=== TAXICLEAR ===
---- shard 0/4 (460.6 s) ---
-GATE TAXICLEAR: FAIL (9)
---- shard 1/4 (391.3 s) ---
-GATE TAXICLEAR: FAIL (1)
---- shard 2/4 (461.7 s) ---
-GATE TAXICLEAR: FAIL (1)
---- shard 3/4 (815.3 s) ---
-GATE TAXICLEAR: PASS
-=== ALTIPORT ===
---- shard 0/4 (1161.1 s) ---
-GATE ALTIPORT: FAIL (2)
---- shard 1/4 (1170.0 s) ---
-GATE ALTIPORT: FAIL (2)
---- shard 2/4 (1025.4 s) ---
-GATE ALTIPORT: FAIL (4)
---- shard 3/4 (244.6 s) ---
-GATE ALTIPORT: PASS
-=== GLIDE ===
---- shard 0/4 (195.2 s) ---
-GATE GLIDE: PASS
---- shard 1/4 (353.3 s) ---
-GATE GLIDE: PASS
---- shard 2/4 (242.0 s) ---
-GATE GLIDE: PASS
---- shard 3/4 (498.7 s) ---
-GATE GLIDE: PASS
-=== UNIFY ===
---- shard 0/4 (1002.1 s) ---
-GATE UNIFY: FAIL
---- shard 1/4 (391.0 s) ---
-GATE UNIFY: FAIL
---- shard 2/4 (171.0 s) ---
-GATE UNIFY: FAIL
---- shard 3/4 (194.7 s) ---
-GATE UNIFY: FAIL
-=== PLAN ===
-GATE PLAN: PASS
-=== LINEUP ===
-GATE LINEUP: FAIL (6)
-=== SLOPE ===
-GATE SLOPE: PASS
-=== SPAWNSEAT ===
-GATE SPAWNSEAT: PASS
-=== SIMWORKER-START ===
-GATE SIMWORKER-START: PASS
-=== ONEWAYLAND ===
-GATE ONEWAYLAND: PASS
-=== TAILWHEEL ===
-GATE TAILWHEEL: FAIL (1)
-=== LEAVES ===
-GATE LEAVES: PASS
-=== MONOWHEEL ===
-GATE MONOWHEEL: PASS
-=== HUB ===
-GATE HUB: PASS
-=== NACELLE ===
-GATE NACELLE: PASS
-=== LIGHTWING ===
-GATE LIGHTWING: PASS
-=== RODROW ===
-GATE RODROW: PASS
-=== ULTRALIGHT ===
-GATE ULTRALIGHT: PASS
-=== ENGINELESS ===
-GATE ENGINELESS: PASS
-=== WATERTANK ===
-GATE WATERTANK: PASS
-=== FLIGHTQ ===
-GATE FLIGHTQ: FAIL (1)
-=== SAILPLANE ===
-GATE SAILPLANE: PASS
-=== PROFILE ===
-GATE PROFILE: PASS
-=== DESTTO ===
---- shard 0/3 (676.3 s) ---
-GATE DESTTO: PASS
---- shard 1/3 (1578.5 s) ---
-GATE DESTTO: FAIL
---- shard 2/3 (583.8 s) ---
-GATE DESTTO: PASS
-=== FINALCLEAR ===
-GATE FINALCLEAR: PASS
-=== ROUTE ===
---- shard 0/3 (377.4 s) ---
-GATE ROUTE: PASS
---- shard 1/3 (423.5 s) ---
-GATE ROUTE: FAIL
---- shard 2/3 (366.6 s) ---
-GATE ROUTE: FAIL
-=== VEHICLE ===
-GATE VEHICLE: PASS
-=== DRIVE-TRIP ===
-GATE DRIVE-TRIP: PASS
-=== TOW ===
---- shard 0/3 (435.9 s) ---
-GATE TOW: FAIL
---- shard 1/3 (442.5 s) ---
-GATE TOW: PASS
---- shard 2/3 (468.1 s) ---
-GATE TOW: PASS
-=== TRAILER ===
-GATE TRAILER: PASS
-=== STABILATOR ===
-GATE STABILATOR: PASS
-=== WINCH ===
-GATE WINCH: PASS
-=== DEFAULT ===
-GATE DEFAULT: PASS
-=== HONEST ===
-GATE HONEST: PASS
-=== WEIGHT ===
-GATE WEIGHT: PASS
-=== DRAG ===
-GATE DRAG: PASS
-=== BIPLANE ===
-GATE BIPLANE: PASS
-=== MASS ===
-GATE MASS: PASS
-=== TREE ===
-GATE TREE: PASS
-=== SKIN ===
-GATE SKIN: PASS
-=== UISMOKE ===
-GATE UISMOKE: PASS
-=== UISMOKE-PHONE ===
-GATE UISMOKE-PHONE: PASS
-=== UISMOKE-PHONEFLY ===
-GATE UISMOKE-PHONEFLY: PASS
-=== CTXRESTORE ===
-GATE CTXRESTORE: PASS
-=== GLLOSS ===
-GATE GLLOSS: PASS
-=== PHONEFX ===
-GATE PHONEFX: PASS
-=== PHONEBENCH ===
-GATE PHONEBENCH: PASS
-=== PHONETRIP ===
-GATE PHONETRIP: PASS
-=== PHONELAND ===
-GATE PHONELAND: PASS
-=== PHONETAP ===
-GATE PHONETAP: FAIL (2)
-=== TESTFIELD ===
-GATE TESTFIELD: PASS
-=== BOOT ===
-GATE BOOT: PASS
-=== MAPBAKE ===
-GATE MAPBAKE: PASS
-=== HWCOV ===
-GATE HWCOV: PASS
-=== WORLDRENDER ===
-GATE WORLDRENDER: PASS
-=== PROPS ===
-GATE PROPS: PASS
-=== LOADS ===
-GATE LOADS: PASS
-=== TOTEM ===
-GATE TOTEM: PASS
-=== SCENERY ===
-GATE SCENERY: PASS
-=== CARS ===
-GATE CARS: PASS
-=== NAVAID ===
-GATE NAVAID: PASS
-=== ASSETBUDGET ===
-GATE ASSETBUDGET: PASS
-=== ANIMALS ===
-GATE ANIMALS: PASS
-=== ANIMOTION ===
-GATE ANIMOTION: PASS
-=== CHARS ===
-GATE CHARS: PASS
-=== CABIN ===
-GATE CABIN: PASS
-=== SEATS ===
-GATE SEATS: PASS
-=== TREES ===
-GATE TREES: PASS
-=== TREEHIT ===
-GATE TREEHIT: PASS
-=== TREECRASH ===
---- shard 0/3 (568.9 s) ---
-GATE TREECRASH: PASS
---- shard 1/3 (370.8 s) ---
-GATE TREECRASH: FAIL
---- shard 2/3 (732.5 s) ---
-GATE TREECRASH: FAIL
-=== DMGMEMBERS ===
-GATE DMGMEMBERS: PASS
-=== DMGCERT ===
-GATE DMGCERT: PASS
-=== DMGGEAR ===
-=== GEARFALL ===
-GATE GEARFALL: PASS
-=== WILGAGEAR ===
-GATE WILGAGEAR: PASS
-=== SKIS ===
-GATE SKIS: PASS
-=== DMGCERTCOST ===
-GATE DMGCERTCOST: PASS
-=== WORKSHOP ===
-GATE WORKSHOP: PASS
-=== EXPERIENCE ===
-GATE EXPERIENCE: PASS
-=== CERTPACE ===
-GATE CERTPACE: PASS
-=== DMGWIND ===
-GATE DMGWIND: PASS
-=== DMGNOSE ===
-GATE DMGNOSE: PASS
-=== DMGFALL ===
-GATE DMGFALL: PASS
-=== DMGCLUSTERS ===
-GATE DMGCLUSTERS: FAIL
-=== DMGINST ===
-GATE DMGINST: PASS
-=== DMGFPS ===
-GATE DMGFPS: PASS
-=== DMGINTEGRITY ===
-GATE DMGINTEGRITY: PASS
-=== DMGSKIN ===
-GATE DMGSKIN: PASS
-=== DMGSETTLE ===
-GATE DMGSETTLE: FAIL
-=== DMGDRIVE ===
-GATE DMGDRIVE: PASS
-=== DMGNOSEOVER ===
-GATE DMGNOSEOVER: PASS
-=== DMGSKINGPU ===
-GATE DMGSKINGPU: PASS
-=== DMGPAGEW ===
-GATE DMGPAGEW: PASS
-=== DMGWRECK ===
-GATE DMGWRECK: PASS
-=== DMGWALL ===
-GATE DMGWALL: FAIL
-=== DMGLOOK ===
-GATE DMGLOOK: PASS
-=== DMGHEAL ===
-GATE DMGHEAL: PASS
-=== DMGDAMP ===
-GATE DMGDAMP: FAIL (4)
-=== DMGTYRE ===
-GATE DMGTYRE: FAIL (5)
-=== DMGFABRIC ===
-GATE DMGFABRIC: PASS
-=== DMGCOMPOSITE ===
-GATE DMGCOMPOSITE: PASS
-=== DMGSCAR ===
-GATE DMGSCAR (427 s, 3 builds, the certificate stamped)
-GATE DMGSCAR: FAIL (2 of 111)
-=== DMGGLASS ===
-GATE DMGGLASS: PASS
-=== DMGOCCUPANT ===
-GATE DMGOCCUPANT: PASS
-=== DMGDETERMINISM ===
-GATE DMGDETERMINISM: FAIL
-=== DMGSCUFF ===
-GATE DMGSCUFF: PASS
-=== GFX ===
-GATE GFX: PASS
-=== BACKGUARD ===
-GATE BACKGUARD: PASS
-=== PROGRAMS ===
-GATE PROGRAMS: PASS
-=== CUTFOLD ===
-GATE CUTFOLD: PASS
-=== COVER ===
-GATE COVER: PASS
-=== COVERGROW ===
-GATE COVERGROW: PASS
-=== COVERBLOCKS ===
-GATE COVERBLOCKS: PASS
-=== WORLDRAIL ===
-GATE WORLDRAIL: PASS
-=== TREEPACKJS ===
-GATE TREEPACKJS - the page's tree pack is the json's
-GATE TREEPACKJS: PASS
-=== GRASSSIDES ===
-GATE GRASSSIDES: PASS
-=== GREENGRASS ===
-GATE GREENGRASS: PASS
-=== LAWN ===
-GATE LAWN: PASS
-=== FRAMECOST ===
-GATE FRAMECOST
-GATE FRAMECOST: FAIL (15)
-=== CABINFAR ===
-GATE CABINFAR: PASS
-=== GAUGECULL ===
-GATE GAUGECULL: PASS
-=== ROUNDTRIP ===
-GATE ROUNDTRIP
-GATE ROUNDTRIP: FAIL (5)
-=== HOUSEWORKER ===
-GATE HOUSEWORKER: PASS
-=== PAVEXACT ===
-GATE PAVEXACT: PASS
-=== STRIPWORKER ===
-GATE STRIPWORKER: PASS
-=== ROADLOD ===
-GATE ROADLOD: PASS
-=== SMALLFAR ===
-GATE SMALLFAR: PASS
-=== STRIPINC ===
-GATE STRIPINC - build 34f9d246feb0; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
-=== PATCHWORKER ===
-GATE PATCHWORKER: PASS
-=== COMPSTEPS ===
-GATE COMPSTEPS: PASS
-=== GARAGEFIRST ===
-GATE GARAGEFIRST: PASS
-=== STAND ===
-GATE STAND: PASS
-=== ROLLANIM ===
-GATE ROLLANIM: PASS
-=== ROLLSND ===
-GATE ROLLSND: PASS
-=== PWA ===
-GATE PWA: PASS
-=== WINGSMITH ===
-GATE WINGSMITH: PASS
-=== UPDATE ===
-GATE UPDATE: PASS
-=== UILAYER ===
-GATE UILAYER: PASS
-=== CARDS ===
-GATE CARDS: PASS
-=== PLANETHUMB ===
-GATE PLANETHUMB: PASS
-=== PLANELISTS ===
-GATE PLANELISTS: PASS
-=== BOATLAB ===
-GATE BOATLAB: PASS
-=== REALREFS ===
-GATE REALREFS: FAIL
-=== REALBAND ===
-GATE REALBAND: PASS
-=== CARDDRAG ===
-GATE CARDDRAG: PASS
-=== FADES ===
-GATE FADES: PASS
-=== CONTACT ===
-GATE CONTACT: FAIL
-=== TERRAINMATCH ===
-GATE TERRAINMATCH: FAIL
-=== SHADOWSKY ===
-GATE SHADOWSKY: PASS
-=== LOOKS ===
-GATE LOOKS: PASS
-=== RWYKIT ===
-GATE RWYKIT - the runway kit (WS-138)
-GATE RWYKIT: PASS
-=== RWYLIGHTS ===
-GATE RWYLIGHTS: PASS
-=== LAKEBED ===
-GATE LAKEBED: PASS
-=== MEDIA ===
-GATE MEDIA: PASS
-=== ASSETS ===
-GATE ASSETS: PASS
-=== MATLIB ===
-GATE MATLIB: PASS
-=== GEO ===
-GATE GEO: PASS
-=== SPLAT ===
-GATE SPLAT: PASS
-=== GROUNDLIB ===
-GATE GROUNDLIB: PASS
-=== KTX2 ===
-GATE KTX2: PASS
-=== BUILD ===
-GATE BUILD: PASS
-=== SKINMAT ===
-GATE SKINMAT: PASS
-=== TAILSKIN ===
-GATE TAILSKIN: PASS
-=== LIVERYREACH ===
-GATE LIVERYREACH: PASS
-=== LIVERY ===
-GATE LIVERY: PASS
-=== LIVERYFRAME ===
-GATE LIVERYFRAME: PASS
-=== STICKERFIT ===
-GATE STICKERFIT: PASS
-=== LIVERYSET ===
-GATE LIVERYSET: PASS
-=== LIVERYTEXT ===
-GATE LIVERYTEXT: PASS
-=== LIVERYSTICKERS ===
-GATE LIVERYSTICKERS: PASS
-=== LIVERYSTROKE ===
-GATE LIVERYSTROKE: PASS
-=== LIVERY10 ===
-GATE LIVERY10: PASS
-=== WEATHER ===
-GATE WEATHER: PASS
-=== SURF ===
-GATE SURF: PASS
-=== LIGHT ===
-GATE LIGHT: PASS
-=== CABINLAMP ===
-GATE CABINLAMP: PASS
-=== EDBUGS ===
-GATE EDBUGS: 40 rows, 0 red
-GATE EDBUGS: PASS
-=== GARAGEBUGS ===
-GATE GARAGEBUGS: PASS
-=== GARAGEBUGS-PAGE ===
-GATE GARAGEBUGS-PAGE: PASS
-=== BETA ===
-GATE BETA: FAIL
-=== HISTORY ===
-GATE HISTORY: PASS
-=== PRECISE ===
-GATE PRECISE: PASS
-=== BUGPILL ===
-GATE BUGPILL: PASS
-=== GARAGETAPS ===
-GATE GARAGETAPS: FAIL
-=== REFLOCK ===
-GATE REFLOCK: PASS
-=== FIT ===
-GATE FIT: PASS
-=== HANDLE ===
-GATE HANDLE: PASS
-=== PILLAR ===
-GATE PILLAR: PASS
-=== FITMANUAL ===
-GATE FITMANUAL: PASS
-=== RAYINDEX ===
-GATE RAYINDEX: PASS
-=== INSTANT ===
-=== DERIVED ===
---- shard 0/18 (1229.4 s) ---
-GATE DERIVED [shard 0/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 1/18 (1800.0 s) ---
-GATE DERIVED [shard 1/18]: 2 aeroplanes, a process each
---- shard 2/18 (0.0 s) ---
-GATE DERIVED [shard 2/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 3/18 (0.0 s) ---
-GATE DERIVED [shard 3/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 4/18 (0.1 s) ---
-GATE DERIVED [shard 4/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 5/18 (0.0 s) ---
-GATE DERIVED [shard 5/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 6/18 (0.0 s) ---
-GATE DERIVED [shard 6/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 7/18 (0.0 s) ---
-GATE DERIVED [shard 7/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 8/18 (0.1 s) ---
-GATE DERIVED [shard 8/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 9/18 (0.0 s) ---
-GATE DERIVED [shard 9/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 10/18 (0.0 s) ---
-GATE DERIVED [shard 10/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 11/18 (0.0 s) ---
-GATE DERIVED [shard 11/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 12/18 (0.0 s) ---
-GATE DERIVED [shard 12/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 13/18 (0.0 s) ---
-GATE DERIVED [shard 13/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 14/18 (0.0 s) ---
-GATE DERIVED [shard 14/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 15/18 (0.1 s) ---
-GATE DERIVED [shard 15/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 16/18 (0.0 s) ---
-GATE DERIVED [shard 16/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
---- shard 17/18 (0.0 s) ---
-GATE DERIVED [shard 17/18]: 2 aeroplanes, a process each
-GATE DERIVED: PASS
-=== PANELGEAR ===
-GATE PANELGEAR: PASS
-=== SHEDSHADOW ===
-GATE SHEDSHADOW: PASS
-=== ROOMMERGE ===
-GATE ROOMMERGE: PASS
-=== HANGARVIEW ===
-GATE HANGARVIEW: PASS
-=== GARAGEVIEW ===
-GATE GARAGEVIEW: PASS
-=== HINGE ===
-GATE HINGE: PASS
-=== CLIP ===
-GATE CLIP: PASS
-=== WINGSPLIT ===
-GATE WINGSPLIT: PASS
-=== CAGEFIT ===
-GATE CAGEFIT: PASS
-=== FRAMES ===
-GATE FRAMES: PASS
-=== KNIFE ===
-GATE KNIFE: PASS
-=== INTERIORCUT ===
-GATE INTERIORCUT: PASS
-=== BUGBATCH ===
-GATE BUGBATCH: PASS
-=== DRAFTING ===
-GATE DRAFTING: PASS
-=== QSPARITY ===
-GATE QSPARITY: PASS
-=== QSCUT ===
-GATE QSCUT: PASS
-=== WORKBENCH ===
-GATE WORKBENCH: PASS
-=== COMMITHYGIENE ===
-GATE COMMITHYGIENE: PASS
-=== QUADWIN ===
-GATE QUADWIN: PASS
-=== FIN ===
-GATE FIN: PASS
-=== COWL ===
-GATE COWL: PASS
-=== NACLAG ===
-GATE NACLAG: PASS
-=== ENGMESH ===
-GATE ENGMESH: PASS
-=== JOIN ===
-GATE JOIN: PASS
-=== GEOPARITY ===
-GATE GEOPARITY: PASS
-=== WINGROWS ===
-GATE WINGROWS: PASS
-=== TIPROW ===
-GATE TIPROW: PASS
-=== DESIGNCHECK ===
-GATE DESIGNCHECK: FAIL
-=== PROPCLEAR ===
-GATE PROPCLEAR: PASS
-=== SPECFIX ===
-GATE SPECFIX: PASS
-=== JOINPARITY ===
-GATE JOINPARITY: 3 FAIL
-=== CREWLOAD ===
-GATE CREWLOAD: PASS
-=== CREWSEATS ===
-GATE CREWSEATS: PASS
-=== CREWSYM ===
-GATE CREWSYM: PASS
-=== ENGINE ===
-GATE ENGINE: PASS
-=== ENGID ===
-GATE ENGID: PASS
-=== ENGINEDIALS ===
-GATE ENGINEDIALS: PASS
-=== STARTER ===
-GATE STARTER: PASS
-=== FLOATKIT ===
-GATE FLOATKIT: PASS
-=== SAVE ===
-GATE SAVE: PASS
-=== BENCH ===
-GATE BENCH: FAIL
-=== BENCHTIME ===
-GATE BENCHTIME: FAIL
-=== BENCHREPORT ===
-GATE BENCHREPORT: PASS
-=== CGBAND ===
-GATE CGBAND: PASS
-=== AIDS ===
-GATE AIDS: PASS
-=== COOL ===
-GATE COOL: PASS
-=== SIMWORKER ===
-GATE SIMWORKER: PASS
-=== SHEETWORKER ===
-GATE SHEETWORKER: PASS
-=== POSEBACK ===
-GATE POSEBACK: PASS
-=== APHONEST ===
-GATE APHONEST: PASS
-=== WS087 ===
-GATE WS087: PASS
-=== WS109 ===
---- shard 0/4 (290.0 s) ---
-GATE WS109: PASS
---- shard 1/4 (844.3 s) ---
-GATE WS109: PASS
---- shard 2/4 (739.2 s) ---
-GATE WS109: PASS
---- shard 3/4 (555.2 s) ---
-GATE WS109: PASS
-=== GEAR ===
-GATE GEAR: PASS
-=== BRAKEDRAW ===
-GATE BRAKEDRAW: PASS
-=== RETRACT ===
-GATE RETRACT: PASS
-=== HOUSE ===
-GATE HOUSE: PASS
-=== LODS ===
-GATE LODS: PASS
-=== VILLAGE ===
-GATE VILLAGE: PASS
-=== BAY ===
-GATE BAY: PASS
-=== BEACON ===
-GATE BEACON: PASS
-=== PARTS ===
-GATE PARTS: PASS
-=== ENGUNITS ===
-GATE ENGUNITS: PASS
-=== SHOULDER ===
-GATE SHOULDER: PASS
-=== DESIGN ===
-GATE DESIGN: PASS
-=== SPITFIX ===
-GATE SPITFIX: PASS
-=== NEWPLANE ===
-GATE NEWPLANE: PASS
-=== FLEET ===
-GATE FLEET: PASS
-=== STARTCHOOSER ===
-GATE STARTCHOOSER: PASS
-=== VIEW ===
-GATE VIEW: PASS
-=== STRUT ===
-GATE STRUT: PASS
-=== STRUTOPT ===
-GATE STRUTOPT: PASS
-=== WIRES ===
-GATE WIRES: PASS
-=== PROPFIT ===
-GATE PROPFIT: PASS
-=== IDLEPROP ===
-GATE IDLEPROP: PASS
-=== DRAGROWS ===
-GATE DRAGROWS: PASS
-=== REF ===
-GATE REF: PASS
-=== BLUEPRINT ===
-GATE BLUEPRINT: PASS
-=== REFBLOCK ===
-GATE REFBLOCK: PASS
-=== SITE ===
-GATE SITE: PASS
-=== HONESTY ===
-GATE HONESTY: PASS
-=== PREMISES ===
-GATE PREMISES: PASS
-=== BLDLIGHT ===
-GATE BLDLIGHT: PASS
-=== PARKING ===
-GATE PARKING: PASS
-=== FENCES ===
-GATE FENCES: PASS
-=== ROCKS ===
-GATE ROCKS: PASS
-=== WATERRAMP ===
-GATE WATERRAMP: PASS
-=== PIERS ===
-GATE PIERS: PASS
-=== SCENERYED ===
-GATE SCENERYED: PASS
-=== PATCHFAR ===
-GATE PATCHFAR: PASS
-=== GROUNDBOX ===
-GATE GROUNDBOX: PASS
-=== PREMRASTER ===
-GATE PREMRASTER: PASS
-=== PREMCOOK ===
-GATE PREMCOOK: PASS
-=== COOKRETRY ===
-GATE COOKRETRY: PASS
-=== TARR ===
-GATE TARR: PASS
-=== BC7 ===
-GATE BC7: PASS
-=== TOWNKIT ===
-GATE TOWNKIT: PASS
-=== KITHOST ===
-GATE KITHOST: PASS
-=== CITYHOST ===
-GATE CITYHOST: PASS
-=== METKIT ===
-GATE METKIT: PASS
-=== CITYCOOK ===
-GATE CITYCOOK: PASS
-=== PARKED ===
-GATE PARKED: PASS
-=== FLOWNBAKE ===
-GATE FLOWNBAKE: PASS
-=== OBSTACLE ===
-GATE OBSTACLE: FAIL
-=== HITBOX ===
-GATE HITBOX: PASS
-=== HYDRODYN ===
-GATE HYDRODYN: PASS
-=== WATER ===
-GATE WATER: PASS
-=== DRYHULL ===
-GATE DRYHULL: PASS
-=== DUST ===
-GATE DUST: PASS
-=== SNOWMUDFX ===
-GATE SNOWMUDFX: PASS
-=== SINKVIS ===
-GATE SINKVIS: PASS
-=== MUDCOAT ===
-GATE MUDCOAT: PASS
-=== DEPOSITCOST ===
-GATE DEPOSITCOST: PASS
-=== MIRROWN ===
-GATE MIRROWN: PASS
-=== HULLOVER ===
-GATE HULLOVER: PASS
-=== MUDDEPOSIT ===
-GATE MUDDEPOSIT: PASS
-=== GFXLOOK ===
-GATE GFXLOOK: PASS
-=== WHEELSIZE ===
-GATE WHEELSIZE: PASS
-=== ROUGHWHEEL ===
-GATE ROUGHWHEEL: PASS
-=== MUDLADDER ===
-GATE MUDLADDER: PASS
-=== WATERDAMP ===
-GATE WATERDAMP: PASS
-=== WETFX ===
-GATE WETFX: PASS
-=== PAVEMENT ===
-GATE PAVEMENT: PASS
-=== MICRO ===
-GATE MICRO: FAIL
-=== AFB0220 ===
-GATE AFB0220: PASS
-=== RWYTREES ===
---- shard 0/5 (204.2 s) ---
-GATE RWYTREES: PASS
---- shard 1/5 (0.2 s) ---
-GATE RWYTREES: PASS
---- shard 2/5 (0.2 s) ---
-GATE RWYTREES: PASS
---- shard 3/5 (0.2 s) ---
-GATE RWYTREES: PASS
---- shard 4/5 (0.2 s) ---
-GATE RWYTREES: PASS
-=== COVERBOOT ===
-GATE COVERBOOT: PASS
-=== ROCKMAP ===
-GATE ROCKMAP: PASS
-=== ROCKDARK ===
-GATE ROCKDARK: PASS
-=== IMPHOLD ===
-GATE IMPHOLD: PASS
-=== NOCONES ===
-GATE NOCONES: FAIL
-=== TREESHEETS ===
-GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
-GATE TREESHEETS: FAIL
-=== IMPSHARE ===
-GATE IMPSHARE: FAIL
-=== LIFE ===
-GATE LIFE: PASS
-=== FLOATS ===
-GATE FLOATS: PASS
-=== WIPLINE ===
-GATE WIPLINE: PASS
-=== HULL ===
-GATE HULL: PASS
-=== FLOATSCLASSIC ===
-GATE FLOATSCLASSIC: PASS
-=== PETRELTRIM ===
-GATE PETRELTRIM: PASS
-=== FLOATLETTERS ===
-GATE FLOATLETTERS: PASS
-=== PLANEFICHE ===
-GATE PLANEFICHE: PASS
-=== WINGSTRUCT ===
-GATE WINGSTRUCT: PASS
-=== PLAYER ===
-GATE PLAYER: PASS
-=== GAMEPREM ===
-GATE GAMEPREM: PASS
-=== WS156 ===
-GATE WS156: PASS
-=== STORAGE ===
-GATE STORAGE: PASS
-=== STOREDRAW ===
-GATE STOREDRAW: PASS
-=== ACCEPT ===
-GATE ACCEPT: FAIL
-=== POD ===
-GATE POD: FAIL
-=== PODEDITOR ===
-GATE PODEDITOR: PASS
-=== DMGPOD ===
-GATE DMGPOD: PASS
-=== CONTRACTS ===
-GATE CONTRACTS: PASS
-=== MISSIONS ===
-GATE MISSIONS: PASS
-=== PERFBENCH ===
-GATE PERFBENCH: PASS
-=== PROJECTS ===
-GATE PROJECTS: PASS
-=== STORYPACK ===
-GATE STORYPACK: PASS
-=== TUTORWALK ===
-GATE TUTORWALK: PASS
-=== MISSIONPROPS ===
-GATE MISSIONPROPS: PASS
-=== MISSIONLIVE ===
-GATE MISSIONLIVE: PASS
-=== STAGES ===
-GATE STAGES
-GATE STAGES: PASS
-=== STORY ===
-GATE STORY: PASS
-=== TUTORLOCK ===
-GATE TUTORLOCK: PASS
-=== CANDIDATES ===
-GATE CANDIDATES: PASS
-=== CERTGATES ===
-GATE CERTGATES: PASS
-=== NAMES ===
-GATE NAMES: PASS
-=== ROUTES ===
-GATE ROUTES: PASS
-=== TECH ===
-GATE TECH: PASS
-=== ECON ===
-GATE ECON: PASS
-=== PRICE ===
-GATE PRICE: PASS
-=== WEARTAB ===
-GATE WEARTAB: PASS
-=== WEARPRICE ===
-GATE WEARPRICE: PASS
-=== PROCURE ===
-GATE PROCURE: PASS
-=== SNAPSHOTS ===
-GATE SNAPSHOTS: PASS
-=== FREIGHT ===
-GATE FREIGHT: FAIL (2 of 2570)
-=== PILOTS ===
-GATE PILOTS: PASS
-=== NODUMMY ===
-GATE NODUMMY: PASS
-=== HANGAR ===
-GATE HANGAR: PASS
-=== DERELICT ===
-GATE DERELICT: PASS
-=== ENERGYBASE ===
-GATE ENERGYBASE: PASS
-=== ENERGY ===
-GATE ENERGY: PASS
-=== TANKMOUNT ===
-GATE TANKMOUNT: PASS
-=== TANKBAYS ===
-GATE TANKBAYS: PASS
-=== RPM ===
-GATE RPM: PASS
-=== ENGTORQUE ===
-GATE ENGTORQUE: PASS
-=== HEADING ===
-GATE HEADING: PASS
-=== PANEL ===
-GATE PANEL: PASS
-=== DASH ===
-GATE DASH: PASS
-=== ELEC ===
-GATE ELEC: PASS
-=== GPSFACE ===
-GATE GPSFACE: PASS
-=== WORLD ===
-GATE WORLD: PASS
-=== HYDRO ===
-GATE HYDRO: PASS
-=== BIOME ===
-GATE BIOME: FAIL
-=== SETTLE ===
-GATE SETTLE: FAIL
-=== AERO ===
-GATE AERO: PASS
-=== PAGERIG ===
-GATE PAGERIG: PASS
-=== FLEX ===
---- shard 0/3 (294.7 s) ---
-GATE FLEX: PASS
---- shard 1/3 (202.5 s) ---
-GATE FLEX: PASS
---- shard 2/3 (246.2 s) ---
-GATE FLEX: PASS
-=== LOAD ===
-GATE LOAD: PASS
-=== WINGFLEX ===
-GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
-GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
-GATE WINGFLEX: FAIL (3)
-=== LINKFLEX ===
-GATE LINKFLEX: PASS
-=== MOUNT ===
-GATE MOUNT: PASS
-=== ENGCONFIG ===
-GATE ENGCONFIG: FAIL
-=== ENGDRAWN ===
-GATE ENGDRAWN: PASS
-=== AUDIOENG ===
-GATE AUDIOENG: PASS
-=== OBSTFRAME ===
-GATE OBSTFRAME: PASS
-=== SCENES ===
-GATE SCENES: PASS
-=== STRIPGROUND ===
-GATE STRIPGROUND: PASS
-=== GENPAIRS ===
-GATE GENPAIRS: PASS
-=== BUILT ===
-GATE BUILT: PASS
-=== LAZY ===
-GATE LAZY: FAIL (1)
+A = 5417de930f0bd4b655e218db3c01e841617c90b1 (claude/ready/ws547-1); B = 5a71de4a3350e84e628c73f1f2b282632b937084 (A's base). Verdicts only from GATE lines; a gate with a shard or section that printed no GATE line (spawn ETIMEDOUT / exit code null) is NO VERDICT. See meta.txt for commands and UTC times.
+
+== THE REDS ON A, with B beside each (B = B_reds.log, --only=<A's 49 reds>) ==
+
+### CLOUDSOFT - A: FAIL | B: FAIL
+  A A_run.log:1204  GATE CLOUDSOFT: FAIL
+  B B_reds.log:70  GATE CLOUDSOFT: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [1181]   FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+    [1183]   FAIL [potato] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+    [1199]   FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"boot":"loading","body":"fl2 mode-ws","holds":{"holdRender":true,"rollHold":false,"craftAway":0,"inGarage":true,"running":true},"uiHolds":[],"visibility":"visible","rafPerS":9,"rafByName":{"tick":30,"loop":10},"rendererFramesPerS":26,"aaRenderPerS":0,"simT":-1,"url":"http://localhost:40269/flyDiy/index.html?gfx=potato","errors":[],"ageS":412}
+    [1200]   FAIL [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched null -> off live, the page not reloaded (before null, after {"tier":"full","mark":0,"rt":{"samples":0,"depth":true,"w":300,"h":675}})
+    [1201]   FAIL [aaoff] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+  vs B, by text: same 1 / A only 4 / B only 3
+    A only: FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+    A only: FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"boot":"loading","body":"fl2 mode-ws","holds":{"holdRender":true,"rollHold":false,"craftAway":0,"inGarage":true,"running":true},"uiHolds":[],"visibility":"visible","rafPerS":9,"rafByName":{"tick":30,"loop":10},"rendererFramesPerS":26,"aaRenderPerS":0,"simT":-1,"url":"http://localhost:40269/flyDiy/index.html?gfx=potato","errors":[],"ageS":412}
+    A only: FAIL [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched null -> off live, the page not reloaded (before null, after {"tier":"full","mark":0,"rt":{"samples":0,"depth":true,"w":300,"h":675}})
+    A only: FAIL [aaoff] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+    B only: FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"boot":"loading","body":"fl2 mode-ws","holds":{"holdRender":true,"rollHold":false,"craftAway":0,"inGarage":true,"running":true},"uiHolds":[],"visibility":"visible","rafPerS":133,"rafByName":{"tick":483,"loop":161},"rendererFramesPerS":322,"aaRenderPerS":0,"simT":-1,"url":"http://localhost:35671/flyDiy/index.html?gfx=potato","errors":[],"ageS":306}
+    B only: FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+    B only: FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+
+### TAKEOFF - A: FAIL | B: FAIL
+  A A_run.log:1297  GATE TAKEOFF: FAIL
+  B B_reds.log:230  GATE TAKEOFF: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [1296]   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### RADIALDIV - A: NO VERDICT (rerun alone: FAIL) | B: FAIL
+  A shards with no GATE line: -
+  A rerun_RADIALDIV.log:5  GATE RADIALDIV: FAIL (3)
+  B B_reds.log:236  GATE RADIALDIV: FAIL (3)
+  FAIL/DIFFER rows on A (rerun_RADIALDIV.log), word for word:
+    [2] FAIL mosquito: FLIGHT airborne inside 300 s
+    [3]   FAIL mosquito_1: FLIGHT airborne inside 300 s
+    [4]   FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+  vs B, by text: same 3 / A only 0 / B only 0
+
+### TAXICLEAR - A: FAIL | B: FAIL
+  A A_run.log:1885  GATE TAXICLEAR: FAIL (9)
+  A A_run.log:1895  GATE TAXICLEAR: FAIL (1)
+  A A_run.log:1907  GATE TAXICLEAR: FAIL (1)
+  A A_run.log:1914  GATE TAXICLEAR: PASS
+  B B_reds.log:681  GATE TAXICLEAR: FAIL (9)
+  B B_reds.log:691  GATE TAXICLEAR: FAIL (1)
+  B B_reds.log:703  GATE TAXICLEAR: FAIL (1)
+  B B_reds.log:710  GATE TAXICLEAR: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [1869] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    [1874]   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+    [1875]   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    [1876]   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    [1877]   FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    [1878]   FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    [1879]   FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    [1880]   FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    [1881]   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    [1892]   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    [1905]   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  vs B, by text: same 11 / A only 0 / B only 0
+
+### ALTIPORT - A: FAIL | B: FAIL
+  A A_run.log:1922  GATE ALTIPORT: FAIL (2)
+  A A_run.log:1932  GATE ALTIPORT: FAIL (2)
+  A A_run.log:1944  GATE ALTIPORT: FAIL (4)
+  A A_run.log:1951  GATE ALTIPORT: PASS
+  B B_reds.log:718  GATE ALTIPORT: FAIL (2)
+  B B_reds.log:728  GATE ALTIPORT: FAIL (2)
+  B B_reds.log:740  GATE ALTIPORT: FAIL (4)
+  B B_reds.log:747  GATE ALTIPORT: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [1918]   FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+    [1919]   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+    [1928]   FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+    [1930]   FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+    [1939]   FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+    [1940]   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+    [1941]   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+    [1942]   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  vs B, by text: same 8 / A only 0 / B only 0
+
+### UNIFY - A: FAIL | B: FAIL
+  A A_run.log:1979  GATE UNIFY: FAIL
+  A A_run.log:1992  GATE UNIFY: FAIL
+  A A_run.log:2004  GATE UNIFY: FAIL
+  A A_run.log:2016  GATE UNIFY: FAIL
+  B B_reds.log:758  GATE UNIFY: FAIL
+  B B_reds.log:771  GATE UNIFY: FAIL
+  B B_reds.log:783  GATE UNIFY: FAIL
+  B B_reds.log:795  GATE UNIFY: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [1976] FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    [1977] FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    [1989] FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    [2002] FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    [2014] FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  vs B, by text: same 5 / A only 0 / B only 0
+
+### LINEUP - A: FAIL | B: FAIL
+  A A_run.log:2031  GATE LINEUP: FAIL (6)
+  B B_reds.log:806  GATE LINEUP: FAIL (6)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2025] FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    [2026]   FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    [2027]   FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    [2028]   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    [2029]   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    [2030]   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  vs B, by text: same 6 / A only 0 / B only 0
+
+### TAILWHEEL - A: FAIL | B: FAIL
+  A A_run.log:2149  GATE TAILWHEEL: FAIL (1)
+  B B_reds.log:1095  GATE TAILWHEEL: FAIL (1)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2090]   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### FLIGHTQ - A: FAIL | B: FAIL
+  A A_run.log:2218  GATE FLIGHTQ: FAIL (1)
+  B B_reds.log:1130  GATE FLIGHTQ: FAIL (1)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2211]   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### DESTTO - A: FAIL | B: FAIL
+  A A_run.log:2232  GATE DESTTO: PASS
+  A A_run.log:2239  GATE DESTTO: FAIL
+  A A_run.log:2246  GATE DESTTO: PASS
+  B B_reds.log:1136  GATE DESTTO: PASS
+  B B_reds.log:1143  GATE DESTTO: FAIL
+  B B_reds.log:1150  GATE DESTTO: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2237]   FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### ROUTE - A: FAIL | B: FAIL
+  A A_run.log:2254  GATE ROUTE: PASS
+  A A_run.log:2279  GATE ROUTE: FAIL
+  A A_run.log:2301  GATE ROUTE: FAIL
+  B B_reds.log:1155  GATE ROUTE: PASS
+  B B_reds.log:1180  GATE ROUTE: FAIL
+  B B_reds.log:1202  GATE ROUTE: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2277]   FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    [2298]   FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    [2299]   FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+  vs B, by text: same 3 / A only 0 / B only 0
+
+### TOW - A: FAIL | B: FAIL
+  A A_run.log:2323  GATE TOW: FAIL
+  A A_run.log:2330  GATE TOW: PASS
+  A A_run.log:2333  GATE TOW: PASS
+  B B_reds.log:1216  GATE TOW: FAIL
+  B B_reds.log:1223  GATE TOW: PASS
+  B B_reds.log:1226  GATE TOW: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2321] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+    [2322] FAIL PERF     the glider's frame 5.683 ms without the line, 11.392 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  vs B, by text: same 1 / A only 1 / B only 1
+    A only: FAIL PERF     the glider's frame 5.683 ms without the line, 11.392 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+    B only: FAIL PERF     the glider's frame 4.628 ms without the line, 7.974 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+
+### PHONETAP - A: FAIL | B: FAIL
+  A A_run.log:2417  GATE PHONETAP: FAIL (2)
+  B B_reds.log:1233  GATE PHONETAP: FAIL (2)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2413] [0.7s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    [2415] [1.3s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  vs B, by text: same 0 / A only 2 / B only 2
+    A only: [0.7s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    A only: [1.3s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    B only: [0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    B only: [1.2s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+### TREECRASH - A: FAIL | B: FAIL
+  A A_run.log:2493  GATE TREECRASH: PASS
+  A A_run.log:2533  GATE TREECRASH: FAIL
+  A A_run.log:2580  GATE TREECRASH: FAIL
+  B B_reds.log:1338  GATE TREECRASH: PASS
+  B B_reds.log:1378  GATE TREECRASH: FAIL
+  B B_reds.log:1425  GATE TREECRASH: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2528]   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+    [2530]   FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+    [2560]   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  vs B, by text: same 3 / A only 0 / B only 0
+
+### DMGGEAR - A: NO VERDICT (rerun alone: FAIL) | B: FAIL
+  A shards with no GATE line: -
+  A rerun_DMGGEAR.log:126  GATE DMGGEAR: FAIL
+  B B_reds.log:1554  GATE DMGGEAR: FAIL
+  FAIL/DIFFER rows on A (rerun_DMGGEAR.log), word for word:
+    [87]   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+    [88]   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+    [107]   FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+    [108]   FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+    [114]   FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+    [115]   FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+  vs B, by text: same 6 / A only 0 / B only 0
+
+### DMGCLUSTERS - A: FAIL | B: FAIL
+  A A_run.log:2888  GATE DMGCLUSTERS: FAIL
+  B B_reds.log:1697  GATE DMGCLUSTERS: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2805]   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    [2829]   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    [2872]   FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  vs B, by text: same 3 / A only 0 / B only 0
+
+### DMGSETTLE - A: FAIL | B: FAIL
+  A A_run.log:2999  GATE DMGSETTLE: FAIL
+  B B_reds.log:1805  GATE DMGSETTLE: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [2924]   FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    [2976]   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  vs B, by text: same 2 / A only 0 / B only 0
+
+### DMGWALL - A: FAIL | B: FAIL
+  A A_run.log:3170  GATE DMGWALL: FAIL
+  B B_reds.log:1956  GATE DMGWALL: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [3135]   FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+    [3136]   FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+  vs B, by text: same 2 / A only 0 / B only 0
+
+### DMGDAMP - A: FAIL | B: FAIL
+  A A_run.log:3185  GATE DMGDAMP: FAIL (4)
+  B B_reds.log:1963  GATE DMGDAMP: FAIL (4)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [3181] FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    [3182] FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    [3183] FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    [3184] FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  vs B, by text: same 4 / A only 0 / B only 0
+
+### DMGTYRE - A: FAIL | B: FAIL
+  A A_run.log:3193  GATE DMGTYRE: FAIL (5)
+  B B_reds.log:1971  GATE DMGTYRE: FAIL (5)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [3188] FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    [3189] FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    [3190] FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    [3191] FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    [3192] FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  vs B, by text: same 5 / A only 0 / B only 0
+
+### DMGSCAR - A: FAIL | B: FAIL
+  A A_run.log:3374  GATE DMGSCAR: FAIL (2 of 111)
+  B B_reds.log:2144  GATE DMGSCAR: FAIL (2 of 111)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [3296]   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    [3297]   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  vs B, by text: same 2 / A only 0 / B only 0
+
+### DMGDETERMINISM - A: FAIL | B: FAIL
+  A A_run.log:3437  GATE DMGDETERMINISM: FAIL
+  B B_reds.log:2199  GATE DMGDETERMINISM: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [3412]   FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+    [3415]   FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    [3416]   FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+    [3417]   FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+    [3418]   FAIL  cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+    [3419]   FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+    [3420]   FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+    [3421]   FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    [3422]   FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    [3423]   FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+    [3424]   FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+    [3425]   FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+    [3426]   FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+    [3427]   FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+    [3428]   FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+    [3429]   FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+    [3430]   FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+    [3431]   FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+    [3432]   FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+    [3434]   FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+  vs B, by text: same 20 / A only 0 / B only 0
+
+### FRAMECOST - A: FAIL | B: FAIL
+  A A_run.log:3947  GATE FRAMECOST: FAIL (15)
+  B B_reds.log:2668  GATE FRAMECOST: FAIL (15)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [3734]   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    [3735]   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    [3736]   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    [3737]   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+    [3738]   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    [3739]   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+    [3740]   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    [3934]   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    [3935]   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    [3936]   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    [3937]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+    [3938]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    [3939]   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+    [3940]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    [3941]   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  vs B, by text: same 15 / A only 0 / B only 0
+
+### ROUNDTRIP - A: FAIL | B: FAIL
+  A A_run.log:4199  GATE ROUNDTRIP: FAIL (5)
+  B B_reds.log:2912  GATE ROUNDTRIP: FAIL (5)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [4049]   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    [4050]   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    [4160]   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    [4161]   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    [4175]   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  vs B, by text: same 3 / A only 0 / B only 0
+
+### STRIPINC - A: NO VERDICT (rerun alone: PASS) | B: PASS
+  A shards with no GATE line: -
+  A rerun_STRIPINC.log:4  GATE STRIPINC: PASS
+  B B_reds.log:2917  GATE STRIPINC: PASS
+  FAIL/DIFFER rows on A (rerun_STRIPINC.log), word for word:
+    (none matched as a FAIL/DIFFER row)
+  vs B, by text: same 0 / A only 0 / B only 0
+
+### REALREFS - A: FAIL | B: FAIL
+  A A_run.log:4287  GATE REALREFS: FAIL
+  B B_reds.log:2930  GATE REALREFS: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [4286]   FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### CONTACT - A: FAIL | B: FAIL
+  A A_run.log:4394  GATE CONTACT: FAIL
+  B B_reds.log:3025  GATE CONTACT: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [4313]   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+    [4314]   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+    [4315]   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+    [4316]   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+    [4319]   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+    [4324]   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+    [4356]   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  vs B, by text: same 7 / A only 0 / B only 0
+
+### TERRAINMATCH - A: FAIL | B: FAIL
+  A A_run.log:4647  GATE TERRAINMATCH: FAIL
+  B B_reds.log:3278  GATE TERRAINMATCH: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [4478]   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    [4481]   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    [4483]   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    [4484]   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    [4485]   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    [4585]   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    [4588]   FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    [4590]   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    [4591]   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    [4592]   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    [4611]   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+    [4642]   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+    [4643]   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+    [4644]   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+    [4645]   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+  vs B, by text: same 15 / A only 0 / B only 0
+
+### BETA - A: FAIL | B: PASS
+  A A_run.log:4784  GATE BETA: FAIL
+  B B_reds.log:3285  GATE BETA: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [4770]   FAIL BETA: the garage booted in beta and the probe ran  ([ 387.0 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms | PLANE_SHOT {"ok":true,"code":0,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","door":"views door","eye":{"az":-1.5708,"el":0.06,"dist":13,"target":[0,1.134,0]},"asked":[-1.5708,0.06,13],"picture":{"w":960,"h":1080,"topShare":0.7527,"colours":1013,"craftShare":0.0678,"craftBox":[143,407,821,660],"cut":[]},"png":"/tmp/beta_I2RxcZ/cub_2026-09-20_corrected_s.png","t":24.6}],"cageRows":892,"cageSame":891,"box":[-6,-0.243,-6,6,2.512,6],"t":28.6}],"errors":[],"fails":[],"t":{"boot":51.6,"all":413.2},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]})
+  vs B, by text: same 0 / A only 1 / B only 0
+    A only: FAIL BETA: the garage booted in beta and the probe ran  ([ 387.0 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms | PLANE_SHOT {"ok":true,"code":0,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","door":"views door","eye":{"az":-1.5708,"el":0.06,"dist":13,"target":[0,1.134,0]},"asked":[-1.5708,0.06,13],"picture":{"w":960,"h":1080,"topShare":0.7527,"colours":1013,"craftShare":0.0678,"craftBox":[143,407,821,660],"cut":[]},"png":"/tmp/beta_I2RxcZ/cub_2026-09-20_corrected_s.png","t":24.6}],"cageRows":892,"cageSame":891,"box":[-6,-0.243,-6,6,2.512,6],"t":28.6}],"errors":[],"fails":[],"t":{"boot":51.6,"all":413.2},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]})
+
+### GARAGETAPS - A: FAIL | B: FAIL
+  A A_run.log:4861  GATE GARAGETAPS: FAIL
+  B B_reds.log:3349  GATE GARAGETAPS: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [4824]   FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### INSTANT - A: NO VERDICT (rerun alone: FAIL) | B: NO VERDICT (rerun alone: FAIL)
+  A shards with no GATE line: -
+  A rerun_INSTANT.log:89  GATE INSTANT: FAIL (4 row(s) differ)
+  B rerun_B_INSTANT.log:89  GATE INSTANT: FAIL (4 row(s) differ)
+  FAIL/DIFFER rows on A (rerun_INSTANT.log), word for word:
+    [9]   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.6 s)
+    [23]   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.7 s)
+    [37]   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.1 s)
+    [54]   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (12.2 s)
+  vs B, by text: same 0 / A only 4 / B only 4
+    A only: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.6 s)
+    A only: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.7 s)
+    A only: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.1 s)
+    A only: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (12.2 s)
+    B only: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (14.2 s)
+    B only: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.3 s)
+    B only: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.6 s)
+    B only: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+
+### DERIVED - A: NO VERDICT (rerun alone: FAIL) | B: FAIL
+  A shards with no GATE line: 1/18
+  A A_run.log:4975  GATE DERIVED: PASS
+  A A_run.log:4985  GATE DERIVED: PASS
+  A A_run.log:4991  GATE DERIVED: PASS
+  A A_run.log:4997  GATE DERIVED: PASS
+  A A_run.log:5003  GATE DERIVED: PASS
+  A A_run.log:5009  GATE DERIVED: PASS
+  A A_run.log:5015  GATE DERIVED: PASS
+  A A_run.log:5021  GATE DERIVED: PASS
+  A A_run.log:5027  GATE DERIVED: PASS
+  A A_run.log:5033  GATE DERIVED: PASS
+  A A_run.log:5039  GATE DERIVED: PASS
+  A A_run.log:5045  GATE DERIVED: PASS
+  A A_run.log:5051  GATE DERIVED: PASS
+  A A_run.log:5057  GATE DERIVED: PASS
+  A A_run.log:5063  GATE DERIVED: PASS
+  A A_run.log:5069  GATE DERIVED: PASS
+  A A_run.log:5075  GATE DERIVED: PASS
+  A rerun_DERIVED.log:5  GATE DERIVED: PASS
+  A rerun_DERIVED.log:9  GATE DERIVED: PASS
+  A rerun_DERIVED.log:13  GATE DERIVED: PASS
+  A rerun_DERIVED.log:17  GATE DERIVED: PASS
+  A rerun_DERIVED.log:21  GATE DERIVED: PASS
+  A rerun_DERIVED.log:25  GATE DERIVED: PASS
+  A rerun_DERIVED.log:29  GATE DERIVED: PASS
+  A rerun_DERIVED.log:33  GATE DERIVED: PASS
+  A rerun_DERIVED.log:37  GATE DERIVED: PASS
+  A rerun_DERIVED.log:41  GATE DERIVED: PASS
+  A rerun_DERIVED.log:45  GATE DERIVED: PASS
+  A rerun_DERIVED.log:49  GATE DERIVED: PASS
+  A rerun_DERIVED.log:53  GATE DERIVED: PASS
+  A rerun_DERIVED.log:57  GATE DERIVED: PASS
+  A rerun_DERIVED.log:61  GATE DERIVED: PASS
+  A rerun_DERIVED.log:65  GATE DERIVED: PASS
+  A rerun_DERIVED.log:69  GATE DERIVED: PASS
+  A rerun_DERIVED.log:95  GATE DERIVED: FAIL
+  B B_reds.log:3427  GATE DERIVED: PASS
+  B B_reds.log:3431  GATE DERIVED: PASS
+  B B_reds.log:3435  GATE DERIVED: PASS
+  B B_reds.log:3439  GATE DERIVED: PASS
+  B B_reds.log:3443  GATE DERIVED: PASS
+  B B_reds.log:3447  GATE DERIVED: PASS
+  B B_reds.log:3451  GATE DERIVED: PASS
+  B B_reds.log:3455  GATE DERIVED: PASS
+  B B_reds.log:3459  GATE DERIVED: PASS
+  B B_reds.log:3463  GATE DERIVED: PASS
+  B B_reds.log:3467  GATE DERIVED: PASS
+  B B_reds.log:3471  GATE DERIVED: PASS
+  B B_reds.log:3475  GATE DERIVED: PASS
+  B B_reds.log:3479  GATE DERIVED: PASS
+  B B_reds.log:3483  GATE DERIVED: PASS
+  B B_reds.log:3487  GATE DERIVED: PASS
+  B B_reds.log:3491  GATE DERIVED: PASS
+  B B_reds.log:3517  GATE DERIVED: FAIL
+  FAIL/DIFFER rows on A (rerun_DERIVED.log), word for word:
+    [82]      s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    [93]   FAIL list:106 Spitfire (WIP)
+  vs B, by text: same 2 / A only 0 / B only 0
+
+### DESIGNCHECK - A: FAIL | B: FAIL
+  A A_run.log:5249  GATE DESIGNCHECK: FAIL
+  B B_reds.log:3573  GATE DESIGNCHECK: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [5238]   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### JOINPARITY - A: FAIL | B: FAIL
+  A A_run.log:5301  GATE JOINPARITY: 3 FAIL
+  B B_reds.log:3617  GATE JOINPARITY: 3 FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [5265] FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    [5269] FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    [5272] FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  vs B, by text: same 3 / A only 0 / B only 0
+
+### BENCH - A: FAIL | B: FAIL
+  A A_run.log:5514  GATE BENCH: FAIL
+  B B_reds.log:3795  GATE BENCH: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [5509]   FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### BENCHTIME - A: FAIL | B: PASS
+  A A_run.log:5546  GATE BENCHTIME: FAIL
+  B B_reds.log:3800  GATE BENCHTIME: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [5535]   FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 9820 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+    [5536]   FAIL   cessna172r_2026-11-08: the bench check in 6772 ms (<= 6000)
+    [5538]   FAIL   cessna172r_2026-11-08: the wing loading, computed, in 9555 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  vs B, by text: same 0 / A only 3 / B only 0
+    A only: FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 9820 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+    A only: FAIL   cessna172r_2026-11-08: the bench check in 6772 ms (<= 6000)
+    A only: FAIL   cessna172r_2026-11-08: the wing loading, computed, in 9555 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+
+### OBSTACLE - A: FAIL | B: FAIL
+  A A_run.log:5855  GATE OBSTACLE: FAIL
+  B B_reds.log:3862  GATE OBSTACLE: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [5836]   FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### MICRO - A: FAIL | B: FAIL
+  A A_run.log:5977  GATE MICRO: FAIL
+  B B_reds.log:3912  GATE MICRO: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [5930] FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### NOCONES - A: FAIL | B: FAIL
+  A A_run.log:6035  GATE NOCONES: FAIL
+  B B_reds.log:3937  GATE NOCONES: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6029]   FAIL 10 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+    [6030]   FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve(window.__NC_REC || null).then(v => JSON.stringify(v === undefine
+  vs B, by text: same 2 / A only 0 / B only 0
+
+### TREESHEETS - A: FAIL | B: FAIL
+  A A_run.log:6058  GATE TREESHEETS: FAIL
+  B B_reds.log:3958  GATE TREESHEETS: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6054]   FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### IMPSHARE - A: FAIL | B: PASS
+  A A_run.log:6083  GATE IMPSHARE: FAIL
+  B B_reds.log:3963  GATE IMPSHARE: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6078]   FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+  vs B, by text: same 0 / A only 1 / B only 0
+    A only: FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+
+### ACCEPT - A: FAIL | B: FAIL
+  A A_run.log:6144  GATE ACCEPT: FAIL
+  B B_reds.log:3973  GATE ACCEPT: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6141]   FAIL app.js: the leg ticked and signed beside the HUD (ACCEPT_REC.frame; GAME-MENUS' hudWind, RETRACT's hudGear and CONTROLS-STRIP's ctlStrip may sit between)
+  vs B, by text: same 1 / A only 0 / B only 0
+
+### POD - A: FAIL | B: FAIL
+  A A_run.log:6185  GATE POD: FAIL
+  B B_reds.log:4014  GATE POD: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6147] FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+    [6148]   FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  vs B, by text: same 2 / A only 0 / B only 0
+
+### FREIGHT - A: FAIL | B: FAIL
+  A A_run.log:6277  GATE FREIGHT: FAIL (2 of 2570)
+  B B_reds.log:4020  GATE FREIGHT: FAIL (2 of 2570)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    (none matched as a FAIL/DIFFER row) - FREIGHT's section prints only these two item lines before its GATE line, the same on B (the 2 of 2570):
+    - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+      - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+  vs B, by text: same 0 / A only 0 / B only 0
+
+### BIOME - A: FAIL | B: PASS
+  A A_run.log:6345  GATE BIOME: FAIL
+  B B_reds.log:4025  GATE BIOME: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6344]   FAIL: surface perf<5us
+  vs B, by text: same 0 / A only 1 / B only 0
+    A only: FAIL: surface perf<5us
+
+### SETTLE - A: FAIL | B: PASS
+  A A_run.log:6352  GATE SETTLE: FAIL
+  B B_reds.log:4029  GATE SETTLE: PASS
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6351]   FAIL: bake budget
+  vs B, by text: same 0 / A only 1 / B only 0
+    A only: FAIL: bake budget
+
+### WINGFLEX - A: FAIL | B: FAIL
+  A A_run.log:6448  GATE WINGFLEX: FAIL (3)
+  B B_reds.log:4099  GATE WINGFLEX: FAIL (3)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6423]   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    [6433]   FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+    [6434]   FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  vs B, by text: same 3 / A only 0 / B only 0
+
+### ENGCONFIG - A: FAIL | B: FAIL
+  A A_run.log:6538  GATE ENGCONFIG: FAIL
+  B B_reds.log:4181  GATE ENGCONFIG: FAIL
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6488]   FAIL  quad level: never wings-level on the downwind
+    [6495]   FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    [6496]   FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    [6527]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+    [6528]   FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+    [6529]   FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+    [6530]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  vs B, by text: same 7 / A only 0 / B only 0
+
+### LAZY - A: FAIL | B: FAIL
+  A A_run.log:6643  GATE LAZY: FAIL (1)
+  B B_reds.log:4259  GATE LAZY: FAIL (1)
+  FAIL/DIFFER rows on A (A_run.log), word for word:
+    [6618]   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  vs B, by text: same 1 / A only 0 / B only 0
+
+== A-ONLY REDS (red on A, PASS on B) ==
+  BETA - A: FAIL | B: PASS
+  BENCHTIME - A: FAIL | B: PASS
+  IMPSHARE - A: FAIL | B: PASS
+  BIOME - A: FAIL | B: PASS
+  SETTLE - A: FAIL | B: PASS
+
+== EVERY GATE LINE ON A, word for word (A_run.log, by section) ==
+  [982] GATE COVERIDLE: PASS
+  [984] GATE NIGHTVISIBILITY: PASS
+  [986] GATE NIGHTEXPOSURE: PASS
+  [988] GATE INTROSCENE: PASS
+  [990] GATE INTROSTATE: PASS
+  [992] GATE PACKINPUTS: PASS
+  [994] GATE HULLWARM: PASS
+  [998] GATE COOKWAIT: PASS
+  [1000] GATE FLIGHTEVIDENCE: PASS
+  [1002] GATE WINDRASTER: PASS
+  [1005] GATE SCENEDETAIL: PASS
+  [1010] GATE GROUNDQUERY: PASS
+  [1013] GATE PLOTQUERY: PASS
+  [1017] GATE PATCHBOUNDS: PASS
+  [1019] GATE PACECADENCE: PASS
+  [1023] GATE EVENWAIT: PASS
+  [1027] GATE STEADY20: PASS
+  [1029] GATE SCENERYLIGHTS: PASS
+  [1032] GATE AA: PASS
+  [1035] GATE POSTFX: PASS
+  [1040] GATE INPUT: PASS
+  [1044] GATE ATMOS: PASS
+  [1048] GATE HYPOT: PASS
+  [1052] GATE BEAMSIMD: PASS
+  [1058] GATE SUBSTEP: PASS
+  [1062] GATE PACE: PASS
+  [1066] GATE FLIGHTREC: PASS
+  [1070] GATE AUDIO: PASS
+  [1074] GATE BOOMBOX: PASS
+  [1078] GATE MIXLEAD: PASS
+  [1082] GATE DAY: PASS
+  [1085] GATE CLOCK: PASS
+  [1089] GATE CLOCKBAKE: PASS
+  [1093] GATE CLIMATE: PASS
+  [1097] GATE WEATHERPLAN: PASS
+  [1101] GATE SOILWET: PASS
+  [1105] GATE FOG: PASS
+  [1109] GATE ATMO: PASS
+  [1113] GATE FMIST: PASS
+  [1166] GATE CLOUD: PASS
+  [1204] GATE CLOUDSOFT: FAIL
+  [1209] GATE CLOUDGHOST: PASS
+  [1212] GATE FARSLOTS: PASS
+  [1216] GATE RAIN: PASS
+  [1220] GATE SWAY: PASS
+  [1224] GATE GE: PASS
+  [1228] GATE FLAPS: PASS
+  [1232] GATE STOL: PASS
+  [1235] GATE STRESS: PASS
+  [1239] GATE FLIGHTSCRIPT: PASS
+  [1244] GATE GEN: PASS
+  [1248] GATE GEN: PASS
+  [1252] GATE GEN: PASS
+  [1256] GATE GEN: PASS
+  [1261] GATE PILOT: PASS
+  [1265] GATE PILOT: PASS
+  [1269] GATE PILOT: PASS
+  [1273] GATE PILOTCANFLY: PASS
+  [1277] GATE NAV: PASS
+  [1280] GATE STRIPSURF: PASS
+  [1283] GATE SOFTGROUND: PASS
+  [1297] GATE TAKEOFF: FAIL
+  [1866] GATE PILOTACT: PASS
+  [1885] GATE TAXICLEAR: FAIL (9)
+  [1895] GATE TAXICLEAR: FAIL (1)
+  [1907] GATE TAXICLEAR: FAIL (1)
+  [1914] GATE TAXICLEAR: PASS
+  [1922] GATE ALTIPORT: FAIL (2)
+  [1932] GATE ALTIPORT: FAIL (2)
+  [1944] GATE ALTIPORT: FAIL (4)
+  [1951] GATE ALTIPORT: PASS
+  [1956] GATE GLIDE: PASS
+  [1960] GATE GLIDE: PASS
+  [1964] GATE GLIDE: PASS
+  [1968] GATE GLIDE: PASS
+  [1979] GATE UNIFY: FAIL
+  [1992] GATE UNIFY: FAIL
+  [2004] GATE UNIFY: FAIL
+  [2016] GATE UNIFY: FAIL
+  [2023] GATE PLAN: PASS
+  [2031] GATE LINEUP: FAIL (6)
+  [2036] GATE SLOPE: PASS
+  [2039] GATE SPAWNSEAT: PASS
+  [2042] GATE SIMWORKER-START: PASS
+  [2046] GATE ONEWAYLAND: PASS
+  [2149] GATE TAILWHEEL: FAIL (1)
+  [2152] GATE LEAVES: PASS
+  [2156] GATE MONOWHEEL: PASS
+  [2160] GATE HUB: PASS
+  [2164] GATE NACELLE: PASS
+  [2168] GATE LIGHTWING: PASS
+  [2172] GATE RODROW: PASS
+  [2176] GATE ULTRALIGHT: PASS
+  [2180] GATE ENGINELESS: PASS
+  [2184] GATE WATERTANK: PASS
+  [2218] GATE FLIGHTQ: FAIL (1)
+  [2223] GATE SAILPLANE: PASS
+  [2227] GATE PROFILE: PASS
+  [2232] GATE DESTTO: PASS
+  [2239] GATE DESTTO: FAIL
+  [2246] GATE DESTTO: PASS
+  [2249] GATE FINALCLEAR: PASS
+  [2254] GATE ROUTE: PASS
+  [2279] GATE ROUTE: FAIL
+  [2301] GATE ROUTE: FAIL
+  [2308] GATE VEHICLE: PASS
+  [2312] GATE DRIVE-TRIP: PASS
+  [2323] GATE TOW: FAIL
+  [2330] GATE TOW: PASS
+  [2333] GATE TOW: PASS
+  [2337] GATE TRAILER: PASS
+  [2341] GATE STABILATOR: PASS
+  [2345] GATE WINCH: PASS
+  [2347] GATE DEFAULT: PASS
+  [2351] GATE HONEST: PASS
+  [2355] GATE WEIGHT: PASS
+  [2359] GATE DRAG: PASS
+  [2363] GATE BIPLANE: PASS
+  [2367] GATE MASS: PASS
+  [2370] GATE TREE: PASS
+  [2374] GATE SKIN: PASS
+  [2378] GATE UISMOKE: PASS
+  [2382] GATE UISMOKE-PHONE: PASS
+  [2386] GATE UISMOKE-PHONEFLY: PASS
+  [2390] GATE CTXRESTORE: PASS
+  [2394] GATE GLLOSS: PASS
+  [2398] GATE PHONEFX: PASS
+  [2402] GATE PHONEBENCH: PASS
+  [2406] GATE PHONETRIP: PASS
+  [2410] GATE PHONELAND: PASS
+  [2417] GATE PHONETAP: FAIL (2)
+  [2422] GATE TESTFIELD: PASS
+  [2426] GATE BOOT: PASS
+  [2430] GATE MAPBAKE: PASS
+  [2434] GATE HWCOV: PASS
+  [2438] GATE WORLDRENDER: PASS
+  [2442] GATE PROPS: PASS
+  [2446] GATE LOADS: PASS
+  [2448] GATE TOTEM: PASS
+  [2451] GATE SCENERY: PASS
+  [2454] GATE CARS: PASS
+  [2458] GATE NAVAID: PASS
+  [2462] GATE ASSETBUDGET: PASS
+  [2465] GATE ANIMALS: PASS
+  [2469] GATE ANIMOTION: PASS
+  [2473] GATE CHARS: PASS
+  [2476] GATE CABIN: PASS
+  [2480] GATE SEATS: PASS
+  [2484] GATE TREES: PASS
+  [2488] GATE TREEHIT: PASS
+  [2493] GATE TREECRASH: PASS
+  [2533] GATE TREECRASH: FAIL
+  [2580] GATE TREECRASH: FAIL
+  [2698] GATE DMGMEMBERS: PASS
+  [2702] GATE DMGCERT: PASS
+  [2710] GATE GEARFALL: PASS
+  [2714] GATE WILGAGEAR: PASS
+  [2718] GATE SKIS: PASS
+  [2722] GATE DMGCERTCOST: PASS
+  [2726] GATE WORKSHOP: PASS
+  [2730] GATE EXPERIENCE: PASS
+  [2734] GATE CERTPACE: PASS
+  [2738] GATE DMGWIND: PASS
+  [2742] GATE DMGNOSE: PASS
+  [2746] GATE DMGFALL: PASS
+  [2888] GATE DMGCLUSTERS: FAIL
+  [2893] GATE DMGINST: PASS
+  [2897] GATE DMGFPS: PASS
+  [2901] GATE DMGINTEGRITY: PASS
+  [2905] GATE DMGSKIN: PASS
+  [2999] GATE DMGSETTLE: FAIL
+  [3004] GATE DMGDRIVE: PASS
+  [3008] GATE DMGNOSEOVER: PASS
+  [3012] GATE DMGSKINGPU: PASS
+  [3016] GATE DMGPAGEW: PASS
+  [3020] GATE DMGWRECK: PASS
+  [3170] GATE DMGWALL: FAIL
+  [3175] GATE DMGLOOK: PASS
+  [3179] GATE DMGHEAL: PASS
+  [3185] GATE DMGDAMP: FAIL (4)
+  [3193] GATE DMGTYRE: FAIL (5)
+  [3198] GATE DMGFABRIC: PASS
+  [3202] GATE DMGCOMPOSITE: PASS
+  [3204] GATE DMGSCAR (427 s, 3 builds, the certificate stamped)
+  [3374] GATE DMGSCAR: FAIL (2 of 111)
+  [3379] GATE DMGGLASS: PASS
+  [3383] GATE DMGOCCUPANT: PASS
+  [3437] GATE DMGDETERMINISM: FAIL
+  [3445] GATE DMGSCUFF: PASS
+  [3449] GATE GFX: PASS
+  [3453] GATE BACKGUARD: PASS
+  [3457] GATE PROGRAMS: PASS
+  [3461] GATE CUTFOLD: PASS
+  [3465] GATE COVER: PASS
+  [3469] GATE COVERGROW: PASS
+  [3473] GATE COVERBLOCKS: PASS
+  [3477] GATE WORLDRAIL: PASS
+  [3479] GATE TREEPACKJS - the page's tree pack is the json's
+  [3481] GATE TREEPACKJS: PASS
+  [3485] GATE GRASSSIDES: PASS
+  [3489] GATE GREENGRASS: PASS
+  [3493] GATE LAWN: PASS
+  [3495] GATE FRAMECOST
+  [3947] GATE FRAMECOST: FAIL (15)
+  [3952] GATE CABINFAR: PASS
+  [3956] GATE GAUGECULL: PASS
+  [3958] GATE ROUNDTRIP
+  [4199] GATE ROUNDTRIP: FAIL (5)
+  [4204] GATE HOUSEWORKER: PASS
+  [4208] GATE PAVEXACT: PASS
+  [4212] GATE STRIPWORKER: PASS
+  [4216] GATE ROADLOD: PASS
+  [4220] GATE SMALLFAR: PASS
+  [4222] GATE STRIPINC - build 34f9d246feb0; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  [4227] GATE PATCHWORKER: PASS
+  [4231] GATE COMPSTEPS: PASS
+  [4235] GATE GARAGEFIRST: PASS
+  [4239] GATE STAND: PASS
+  [4243] GATE ROLLANIM: PASS
+  [4247] GATE ROLLSND: PASS
+  [4250] GATE PWA: PASS
+  [4254] GATE WINGSMITH: PASS
+  [4257] GATE UPDATE: PASS
+  [4260] GATE UILAYER: PASS
+  [4263] GATE CARDS: PASS
+  [4266] GATE PLANETHUMB: PASS
+  [4270] GATE PLANELISTS: PASS
+  [4274] GATE BOATLAB: PASS
+  [4287] GATE REALREFS: FAIL
+  [4292] GATE REALBAND: PASS
+  [4296] GATE CARDDRAG: PASS
+  [4300] GATE FADES: PASS
+  [4394] GATE CONTACT: FAIL
+  [4647] GATE TERRAINMATCH: FAIL
+  [4654] GATE SHADOWSKY: PASS
+  [4658] GATE LOOKS: PASS
+  [4660] GATE RWYKIT - the runway kit (WS-138)
+  [4662] GATE RWYKIT: PASS
+  [4666] GATE RWYLIGHTS: PASS
+  [4670] GATE LAKEBED: PASS
+  [4674] GATE MEDIA: PASS
+  [4678] GATE ASSETS: PASS
+  [4682] GATE MATLIB: PASS
+  [4686] GATE GEO: PASS
+  [4690] GATE SPLAT: PASS
+  [4694] GATE GROUNDLIB: PASS
+  [4698] GATE KTX2: PASS
+  [4702] GATE BUILD: PASS
+  [4705] GATE SKINMAT: PASS
+  [4709] GATE TAILSKIN: PASS
+  [4713] GATE LIVERYREACH: PASS
+  [4716] GATE LIVERY: PASS
+  [4720] GATE LIVERYFRAME: PASS
+  [4724] GATE STICKERFIT: PASS
+  [4728] GATE LIVERYSET: PASS
+  [4731] GATE LIVERYTEXT: PASS
+  [4735] GATE LIVERYSTICKERS: PASS
+  [4738] GATE LIVERYSTROKE: PASS
+  [4741] GATE LIVERY10: PASS
+  [4744] GATE WEATHER: PASS
+  [4746] GATE SURF: PASS
+  [4749] GATE LIGHT: PASS
+  [4753] GATE CABINLAMP: PASS
+  [4755] GATE EDBUGS: 40 rows, 0 red
+  [4756] GATE EDBUGS: PASS
+  [4760] GATE GARAGEBUGS: PASS
+  [4764] GATE GARAGEBUGS-PAGE: PASS
+  [4784] GATE BETA: FAIL
+  [4789] GATE HISTORY: PASS
+  [4793] GATE PRECISE: PASS
+  [4797] GATE BUGPILL: PASS
+  [4861] GATE GARAGETAPS: FAIL
+  [4866] GATE REFLOCK: PASS
+  [4870] GATE FIT: PASS
+  [4873] GATE HANDLE: PASS
+  [4877] GATE PILLAR: PASS
+  [4881] GATE FITMANUAL: PASS
+  [4885] GATE RAYINDEX: PASS
+  [4960] GATE DERIVED [shard 0/18]: 2 aeroplanes, a process each
+  [4975] GATE DERIVED: PASS
+  [4979] GATE DERIVED [shard 1/18]: 2 aeroplanes, a process each
+  [4983] GATE DERIVED [shard 2/18]: 2 aeroplanes, a process each
+  [4985] GATE DERIVED: PASS
+  [4989] GATE DERIVED [shard 3/18]: 2 aeroplanes, a process each
+  [4991] GATE DERIVED: PASS
+  [4995] GATE DERIVED [shard 4/18]: 2 aeroplanes, a process each
+  [4997] GATE DERIVED: PASS
+  [5001] GATE DERIVED [shard 5/18]: 2 aeroplanes, a process each
+  [5003] GATE DERIVED: PASS
+  [5007] GATE DERIVED [shard 6/18]: 2 aeroplanes, a process each
+  [5009] GATE DERIVED: PASS
+  [5013] GATE DERIVED [shard 7/18]: 2 aeroplanes, a process each
+  [5015] GATE DERIVED: PASS
+  [5019] GATE DERIVED [shard 8/18]: 2 aeroplanes, a process each
+  [5021] GATE DERIVED: PASS
+  [5025] GATE DERIVED [shard 9/18]: 2 aeroplanes, a process each
+  [5027] GATE DERIVED: PASS
+  [5031] GATE DERIVED [shard 10/18]: 2 aeroplanes, a process each
+  [5033] GATE DERIVED: PASS
+  [5037] GATE DERIVED [shard 11/18]: 2 aeroplanes, a process each
+  [5039] GATE DERIVED: PASS
+  [5043] GATE DERIVED [shard 12/18]: 2 aeroplanes, a process each
+  [5045] GATE DERIVED: PASS
+  [5049] GATE DERIVED [shard 13/18]: 2 aeroplanes, a process each
+  [5051] GATE DERIVED: PASS
+  [5055] GATE DERIVED [shard 14/18]: 2 aeroplanes, a process each
+  [5057] GATE DERIVED: PASS
+  [5061] GATE DERIVED [shard 15/18]: 2 aeroplanes, a process each
+  [5063] GATE DERIVED: PASS
+  [5067] GATE DERIVED [shard 16/18]: 2 aeroplanes, a process each
+  [5069] GATE DERIVED: PASS
+  [5073] GATE DERIVED [shard 17/18]: 2 aeroplanes, a process each
+  [5075] GATE DERIVED: PASS
+  [5081] GATE PANELGEAR: PASS
+  [5085] GATE SHEDSHADOW: PASS
+  [5089] GATE ROOMMERGE: PASS
+  [5093] GATE HANGARVIEW: PASS
+  [5097] GATE GARAGEVIEW: PASS
+  [5101] GATE HINGE: PASS
+  [5105] GATE CLIP: PASS
+  [5108] GATE WINGSPLIT: PASS
+  [5112] GATE CAGEFIT: PASS
+  [5116] GATE FRAMES: PASS
+  [5120] GATE KNIFE: PASS
+  [5124] GATE INTERIORCUT: PASS
+  [5128] GATE BUGBATCH: PASS
+  [5132] GATE DRAFTING: PASS
+  [5149] GATE QSPARITY: PASS
+  [5153] GATE QSCUT: PASS
+  [5156] GATE WORKBENCH: PASS
+  [5160] GATE COMMITHYGIENE: PASS
+  [5164] GATE QUADWIN: PASS
+  [5168] GATE FIN: PASS
+  [5172] GATE COWL: PASS
+  [5176] GATE NACLAG: PASS
+  [5180] GATE ENGMESH: PASS
+  [5184] GATE JOIN: PASS
+  [5188] GATE GEOPARITY: PASS
+  [5192] GATE WINGROWS: PASS
+  [5196] GATE TIPROW: PASS
+  [5249] GATE DESIGNCHECK: FAIL
+  [5254] GATE PROPCLEAR: PASS
+  [5258] GATE SPECFIX: PASS
+  [5301] GATE JOINPARITY: 3 FAIL
+  [5306] GATE CREWLOAD: PASS
+  [5310] GATE CREWSEATS: PASS
+  [5314] GATE CREWSYM: PASS
+  [5318] GATE ENGINE: PASS
+  [5322] GATE ENGID: PASS
+  [5326] GATE ENGINEDIALS: PASS
+  [5329] GATE STARTER: PASS
+  [5333] GATE FLOATKIT: PASS
+  [5337] GATE SAVE: PASS
+  [5514] GATE BENCH: FAIL
+  [5546] GATE BENCHTIME: FAIL
+  [5551] GATE BENCHREPORT: PASS
+  [5555] GATE CGBAND: PASS
+  [5559] GATE AIDS: PASS
+  [5563] GATE COOL: PASS
+  [5567] GATE SIMWORKER: PASS
+  [5571] GATE SHEETWORKER: PASS
+  [5575] GATE POSEBACK: PASS
+  [5579] GATE APHONEST: PASS
+  [5583] GATE WS087: PASS
+  [5588] GATE WS109: PASS
+  [5592] GATE WS109: PASS
+  [5596] GATE WS109: PASS
+  [5600] GATE WS109: PASS
+  [5604] GATE GEAR: PASS
+  [5608] GATE BRAKEDRAW: PASS
+  [5612] GATE RETRACT: PASS
+  [5615] GATE HOUSE: PASS
+  [5619] GATE LODS: PASS
+  [5623] GATE VILLAGE: PASS
+  [5627] GATE BAY: PASS
+  [5631] GATE BEACON: PASS
+  [5635] GATE PARTS: PASS
+  [5639] GATE ENGUNITS: PASS
+  [5643] GATE SHOULDER: PASS
+  [5647] GATE DESIGN: PASS
+  [5651] GATE SPITFIX: PASS
+  [5655] GATE NEWPLANE: PASS
+  [5659] GATE FLEET: PASS
+  [5663] GATE STARTCHOOSER: PASS
+  [5667] GATE VIEW: PASS
+  [5670] GATE STRUT: PASS
+  [5674] GATE STRUTOPT: PASS
+  [5678] GATE WIRES: PASS
+  [5682] GATE PROPFIT: PASS
+  [5686] GATE IDLEPROP: PASS
+  [5690] GATE DRAGROWS: PASS
+  [5694] GATE REF: PASS
+  [5698] GATE BLUEPRINT: PASS
+  [5702] GATE REFBLOCK: PASS
+  [5705] GATE SITE: PASS
+  [5709] GATE HONESTY: PASS
+  [5713] GATE PREMISES: PASS
+  [5717] GATE BLDLIGHT: PASS
+  [5721] GATE PARKING: PASS
+  [5725] GATE FENCES: PASS
+  [5729] GATE ROCKS: PASS
+  [5733] GATE WATERRAMP: PASS
+  [5737] GATE PIERS: PASS
+  [5741] GATE SCENERYED: PASS
+  [5744] GATE PATCHFAR: PASS
+  [5747] GATE GROUNDBOX: PASS
+  [5751] GATE PREMRASTER: PASS
+  [5755] GATE PREMCOOK: PASS
+  [5759] GATE COOKRETRY: PASS
+  [5762] GATE TARR: PASS
+  [5766] GATE BC7: PASS
+  [5770] GATE TOWNKIT: PASS
+  [5774] GATE KITHOST: PASS
+  [5778] GATE CITYHOST: PASS
+  [5782] GATE METKIT: PASS
+  [5786] GATE CITYCOOK: PASS
+  [5790] GATE PARKED: PASS
+  [5793] GATE FLOWNBAKE: PASS
+  [5855] GATE OBSTACLE: FAIL
+  [5860] GATE HITBOX: PASS
+  [5864] GATE HYDRODYN: PASS
+  [5868] GATE WATER: PASS
+  [5872] GATE DRYHULL: PASS
+  [5876] GATE DUST: PASS
+  [5879] GATE SNOWMUDFX: PASS
+  [5882] GATE SINKVIS: PASS
+  [5885] GATE MUDCOAT: PASS
+  [5889] GATE DEPOSITCOST: PASS
+  [5893] GATE MIRROWN: PASS
+  [5897] GATE HULLOVER: PASS
+  [5901] GATE MUDDEPOSIT: PASS
+  [5904] GATE GFXLOOK: PASS
+  [5908] GATE WHEELSIZE: PASS
+  [5912] GATE ROUGHWHEEL: PASS
+  [5916] GATE MUDLADDER: PASS
+  [5920] GATE WATERDAMP: PASS
+  [5924] GATE WETFX: PASS
+  [5928] GATE PAVEMENT: PASS
+  [5977] GATE MICRO: FAIL
+  [5982] GATE AFB0220: PASS
+  [5987] GATE RWYTREES: PASS
+  [5989] GATE RWYTREES: PASS
+  [5991] GATE RWYTREES: PASS
+  [5993] GATE RWYTREES: PASS
+  [5995] GATE RWYTREES: PASS
+  [5999] GATE COVERBOOT: PASS
+  [6003] GATE ROCKMAP: PASS
+  [6007] GATE ROCKDARK: PASS
+  [6011] GATE IMPHOLD: PASS
+  [6035] GATE NOCONES: FAIL
+  [6038] GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+  [6058] GATE TREESHEETS: FAIL
+  [6083] GATE IMPSHARE: FAIL
+  [6088] GATE LIFE: PASS
+  [6092] GATE FLOATS: PASS
+  [6096] GATE WIPLINE: PASS
+  [6100] GATE HULL: PASS
+  [6104] GATE FLOATSCLASSIC: PASS
+  [6108] GATE PETRELTRIM: PASS
+  [6111] GATE FLOATLETTERS: PASS
+  [6114] GATE PLANEFICHE: PASS
+  [6118] GATE WINGSTRUCT: PASS
+  [6121] GATE PLAYER: PASS
+  [6124] GATE GAMEPREM: PASS
+  [6127] GATE WS156: PASS
+  [6130] GATE STORAGE: PASS
+  [6134] GATE STOREDRAW: PASS
+  [6144] GATE ACCEPT: FAIL
+  [6185] GATE POD: FAIL
+  [6190] GATE PODEDITOR: PASS
+  [6194] GATE DMGPOD: PASS
+  [6197] GATE CONTRACTS: PASS
+  [6200] GATE MISSIONS: PASS
+  [6204] GATE PERFBENCH: PASS
+  [6208] GATE PROJECTS: PASS
+  [6212] GATE STORYPACK: PASS
+  [6216] GATE TUTORWALK: PASS
+  [6219] GATE MISSIONPROPS: PASS
+  [6222] GATE MISSIONLIVE: PASS
+  [6224] GATE STAGES
+  [6226] GATE STAGES: PASS
+  [6230] GATE STORY: PASS
+  [6234] GATE TUTORLOCK: PASS
+  [6238] GATE CANDIDATES: PASS
+  [6242] GATE CERTGATES: PASS
+  [6246] GATE NAMES: PASS
+  [6250] GATE ROUTES: PASS
+  [6254] GATE TECH: PASS
+  [6257] GATE ECON: PASS
+  [6261] GATE PRICE: PASS
+  [6264] GATE WEARTAB: PASS
+  [6266] GATE WEARPRICE: PASS
+  [6269] GATE PROCURE: PASS
+  [6272] GATE SNAPSHOTS: PASS
+  [6277] GATE FREIGHT: FAIL (2 of 2570)
+  [6282] GATE PILOTS: PASS
+  [6286] GATE NODUMMY: PASS
+  [6289] GATE HANGAR: PASS
+  [6293] GATE DERELICT: PASS
+  [6296] GATE ENERGYBASE: PASS
+  [6299] GATE ENERGY: PASS
+  [6303] GATE TANKMOUNT: PASS
+  [6307] GATE TANKBAYS: PASS
+  [6309] GATE RPM: PASS
+  [6313] GATE ENGTORQUE: PASS
+  [6316] GATE HEADING: PASS
+  [6318] GATE PANEL: PASS
+  [6322] GATE DASH: PASS
+  [6324] GATE ELEC: PASS
+  [6328] GATE GPSFACE: PASS
+  [6332] GATE WORLD: PASS
+  [6336] GATE HYDRO: PASS
+  [6345] GATE BIOME: FAIL
+  [6352] GATE SETTLE: FAIL
+  [6357] GATE AERO: PASS
+  [6361] GATE PAGERIG: PASS
+  [6366] GATE FLEX: PASS
+  [6370] GATE FLEX: PASS
+  [6374] GATE FLEX: PASS
+  [6378] GATE LOAD: PASS
+  [6380] GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  [6441] GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  [6448] GATE WINGFLEX: FAIL (3)
+  [6453] GATE LINKFLEX: PASS
+  [6457] GATE MOUNT: PASS
+  [6538] GATE ENGCONFIG: FAIL
+  [6543] GATE ENGDRAWN: PASS
+  [6547] GATE AUDIOENG: PASS
+  [6550] GATE OBSTFRAME: PASS
+  [6554] GATE SCENES: PASS
+  [6558] GATE STRIPGROUND: PASS
+  [6562] GATE GENPAIRS: PASS
+  [6566] GATE BUILT: PASS
+  [6643] GATE LAZY: FAIL (1)
+
+WS547E DONE
