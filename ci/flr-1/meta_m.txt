@@ -1,0 +1,8 @@
+job: flr-1-m (Pilot) - the master side of flr-1; claimed first (claude/ci-results-flr-1-m did not exist; claim commit from origin/master)
+m = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; rev-parse 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; own detached worktree
+build (from flyDiy/): node tools/build.js > ../ci/flr-1/m_build.log 2>&1   exit 0  UTC 2026-12-24T04:20:57Z -> 2026-12-24T04:20:59Z; build 9a046efa875a; not committed; git status after: only the untracked ci/ outputs (the build reproduced the committed built files)
+1) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PILOT,PILOTMATRIX,WS109,TAKEOFF,STOL,ARCHETYPES,ALTIPORT,TAILWHEEL,GLIDE,UNIFY,TOW,ULTRALIGHT,WATERTANK,SEAPLANE > ../ci/flr-1/m_gates.log 2>&1   exit 1  UTC 2026-12-24T04:20:59Z -> 2026-12-24T05:45:48Z
+2) sed 's/1800_000/10800_000/g' tools/run_gates.js > tools/run_gates_long.js (5 line(s) with 10800_000 in the copy); node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH > ../ci/flr-1/m_apsmooth.log 2>&1   exit 1  UTC 2026-12-24T05:45:48Z -> 2026-12-24T06:02:04Z; run_gates_long.js deleted after (checked)
+kills / timeouts: none (dmesg: no 'Killed process' line since the container's restart at ~04:09Z, before this job started); every gate printed its GATE line(s), so no rerun
+beside: nothing (alone)
+nproc 4; node v22.24.0
