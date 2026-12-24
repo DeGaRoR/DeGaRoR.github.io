@@ -1,0 +1,8 @@
+HEAD 11d46f63f9009ea68bd545cc534b2fc6e1891226 (want 11d46f63f9009ea68bd545cc534b2fc6e1891226)
+start 2026-12-24T14:45:11Z
+nproc 4; node v22.23.5; alone on this machine (in a pause between two lines of reds-fullbr-3b, whose tree is untouched); the build and the baseline rewrite are testing only, in a throwaway worktree, never committed
+end 2026-12-24T14:54:37Z; last command's exit 2; build: tools/flight_core.js (5347.0 KB), index.html (22030.1 KB), dev.html (156.3 KB), 
+cmd (as sent): cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST > ../fch_gate.txt 2>&1 ; cp tools/perf/framecost_baseline.json ../baseline_before.json ; node tools/_framecost_check.js --update > ../fch_update.txt 2>&1 ; cp tools/perf/framecost_baseline.json ../baseline_after.json ; node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,PROGID,COVER > ../fch_others.txt 2>&1 (build.log captured separately)
+[Thu Dec 24 06:31:48 2026] Memory cgroup out of memory: Killed process 20268 (node) total-vm:60864908kB, anon-rss:7671780kB, file-rss:33176kB, shmem-rss:0kB, UID:0 pgtables:79516kB oom_score_adj:0
+fch_others_known.txt: HEAD 11d46f63f9009ea68bd545cc534b2fc6e1891226; start 2026-12-24T14:55:38Z; built again in a fresh throwaway worktree (never committed); cmd: node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,COVER (PROGID dropped: unknown to run_gates)
+fch_others_known.txt: exit 1; end 2026-12-24T15:13:21Z
