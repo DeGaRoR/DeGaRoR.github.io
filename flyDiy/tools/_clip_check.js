@@ -395,6 +395,23 @@ const DECLARED = {
   'c172|edLegT [gear]|INTO cageLayer:cowl': { mm: 436.0,
     why: 'the 172\'s nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound ' +
          '(only s2AxZ, the nosewheel\'s station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)' },
+  // CABIN-1 (24 Dec, planes-clipcab-1/-2/-3): THE LIFT STRUT'S FOOT AND THE MAINS' LEGS SHARE THE LOWER LONGERON. The
+  // wing layer hands the generator the cabin measured off the cage (G59.2 "THE STRUT LANDS ON THE BUILT CABIN"); the
+  // stock sheet's is 1.916 m keel to roof, which the old 1.45 m bound cut, so the strut's pin stood 0.36 m up the cabin
+  // side (y -0.56), attached to nothing - G59.2's own bug. Under CABIN-1's bound (the user, 21 Dec: "physics follows the
+  // drawing") the frame carries the built cabin and the pin lands on the lower longeron (y -0.92), where the mains' V
+  // legs hang (their tops unmoved, y -0.77): the Cub's own arrangement, strut and gear fittings side by side on the
+  // lower longeron. 19.1 / 4.8 / 3.8 mm at every pose; the honest fix is a shared longeron fitting (garage gap)
+  'stock|edFit_liftstrut [wing]|INSIDE edLegR (gear)': { mm: 20.0,
+    why: 'the lift strut\'s foot lands on the lower longeron beside the mains\' leg fitting, as on the Cub (CABIN-1: the ' +
+         'frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)' },
+  'stock|edFit_liftstrut [wing]|INSIDE edLegL (gear)': { mm: 20.0,
+    why: 'the lift strut\'s foot lands on the lower longeron beside the mains\' leg fitting, as on the Cub (CABIN-1: the ' +
+         'frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)' },
+  'stock|edLegR [gear]|INSIDE edFit_liftstrut (strut)': { mm: 5.0,
+    why: 'the mains\' leg top meets the lift strut\'s foot on the shared lower longeron (the same crossing, seen from the leg)' },
+  'stock|edLegL [gear]|INSIDE edFit_liftstrut (strut)': { mm: 5.5,
+    why: 'the mains\' leg top meets the lift strut\'s foot on the shared lower longeron (the same crossing, seen from the leg)' },
 };
 const declKey = f => f.build + '|' + f.label + '|' + (f.cross ? 'INSIDE ' : 'INTO ') + f.skin;
 
