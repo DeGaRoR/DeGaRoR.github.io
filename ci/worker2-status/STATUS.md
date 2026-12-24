@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 15:15Z
+# WORKER-2 status, 2026-12-24 15:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -979,6 +979,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:11 anday-1 partial pushed: 9 of 10 jobs done (NIGHTVISIBILITY, CLOCK, CLOCKBAKE, WXMENU PASS printed so far), CLOUD running 16 min. No OOM since 08:03
 - 15:13 anday-1 DONE (c053a4c4d, before the ~16:00 cut): ALL 10 PASS (CLOCK, CLOCKBAKE, WXMENU, HONESTY, FLYTANK, CTXRESTORE, PHONEFX, NIGHTVISIBILITY, CLOUD, MICRO), no reruns. twin-pose-gates-1 (* Twin Otter perf via A0 Integration: branch 6a81dc17e vs base brutus-1 2e09b516a, 12 gates each incl. FRAMECOST) put BEFORE twin-weld-1 as asked (twin-weld-1 had not started). Queue here: floatkit-r7 (running) > twin-still-1 > twin-pose-gates-1 branch, base > twin-weld-1 > b2reds-1 BASE, R, PM
 - 15:15 wingfence-g2 (* Planes · fleet fixes, short, node only: probe2.js defs of the Twin Otter + 2 cards, branch vs base 63_gen_wing.js, run to run) running now in a throwaway worktree beside floatkit-r7 (light: builds + 4 probe processes, no gates); out claude/ci-results-wingfence-g2
+- 15:16 rg-gates-1 (A0 for * Perf Lead, URGENT brutus-1 fix 9fe82293e, 9 gates incl. FRAMECOST) put next, right after floatkit-r7; twin-still-1 and twin-pose-gates-1 (not started) moved behind it. Queue: floatkit-r7 (running) > rg-gates-1 > twin-still-1 > twin-pose-gates-1 > twin-weld-1 > b2reds-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
