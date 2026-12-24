@@ -3,3 +3,6 @@ sha: f6705abc2d14f5f760353f6286d8a4a47fce59c6
 ref: claude/water-flat-probe-1
 box, after anday-1 and skihold-3 box half, before twin-boot-1, alone; worktree /workspace/wt-skis-2-m; [build] uncommitted; FLAT_OUT=/tmp/claude-0/s/289104190658/scratchpad/ci/mirflat-1/mirflat.json (not /tmp)
 out: claude/ci-results-mirflat-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+HEAD f6705abc2d14f5f760353f6286d8a4a47fce59c6 checked 16:45:58
+build exit 0 16:46:02
+probe exit 1 16:51:34

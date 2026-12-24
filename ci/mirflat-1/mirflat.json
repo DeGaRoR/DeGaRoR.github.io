@@ -1,0 +1,45 @@
+{
+ "nodes": {
+  "visible": 7679,
+  "drawables": 1649
+ },
+ "flatE": 0,
+ "captured": {
+  "off": 0,
+  "on": 0,
+  "frames": 24
+ },
+ "draws": {
+  "off": 0,
+  "on": 0
+ },
+ "calls": {
+  "off": 0,
+  "on": 0
+ },
+ "ms": {
+  "off": 0,
+  "on": 0
+ },
+ "pairs": {
+  "same": 24,
+  "diff": 0,
+  "offSame": 12,
+  "offDiff": 0
+ },
+ "firstDiff": [],
+ "culled": {
+  "off": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "on": [
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}
