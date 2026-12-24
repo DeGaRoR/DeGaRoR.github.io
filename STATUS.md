@@ -1,17 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle-here
-- updated: 2026-12-24T09:05:20Z (UTC)
+- updated: 2026-12-24T10:57:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: planes-t1b-gates (landing) P on 7f / B on 7e; heatnet-h1f-1 first half on 7c (B36, then its master side)
-- last progress: 09:05Z heatnet-h1f-1-b DONE with master side
+- running job: heatnet-h1f-1 first half on 7c
+- last progress: 10:57Z planes-t1b-gates DONE
 - queue: 
 
 ## With helpers / alongside
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-36 (went on past 28; asked 07:58Z to stop after B36, then run the master side of 1-28 on 30bc6dbc9); WORKER-7 batches 29-44 DONE 07:54Z + master side DONE 09:04Z (claude/ci-results-heatnet-h1f-1-b: 171 PASS / 10 FAIL; card-only PARTS, ENGUNITS)
-- planes-t1b-gates (* Planes, landing for brutus-1; P fd1af7502 on 7f, B 9516e068a on 7e; 43 gates): since 08:59Z
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -85,6 +84,7 @@
 - rtfix1 (* World · airfields; HERE 06:18Z-06:49Z, alone, cap raised): DONE ROUNDTRIP FAIL (4) (first 40 frames link 3/0/0; the world not at rest at the stand; each twice), HOUSEWORKER PASS; out claude/ci-results-rtfix1
 - planes-brutusreds-3 (* Planes; HERE 07:09Z-07:16Z): DONE 8/8 PASS (ANGLEDLEG, COWL, JOINPARITY, PARTS, ENERGY, CARDDRAG, GAMEPREM, COMMITHYGIENE, run directly); out claude/ci-results-planes-brutusreds-3
 - planes-t1-gates (* Planes; P on 7f, B on 7e, combined HERE): DONE P 65/16, B 65/16, same verdicts on all 81, no one-side FAIL line, PASS figures identical (COMMITHYGIENE merge-base note only); ARCHETYPES selftest FAIL(1) both, DESIGN selftest THROW both; out claude/ci-results-planes-t1-gates
+- planes-t1b-gates (* Planes, landing for brutus-1; P fd1af7502 on 7f + B07 here, B 9516e068a on 7e + B06/B07 here; done 11:00Z): DONE 42/43 same verdicts, shared reds TAXICLEAR UNIFY TOW PLANELISTS WINGFLEX ARCHETYPES; ROLLANIM G1115 64.1 B/frame flips on both alone = flaky; figures identical; out claude/ci-results-planes-t1b-gates
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
