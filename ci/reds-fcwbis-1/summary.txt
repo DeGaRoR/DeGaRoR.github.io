@@ -1,0 +1,12 @@
+reds-fcwbis-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+
+build: none (built files as committed)
+bisect1.log: (no GATE line)  (running)
+probe_c3e527099.log: (no GATE line)  (running)
+probe_c6ff5cd98.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
+     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+probe_df5e50ba9.log: GATE FLOATSCLASSIC-WATER: PASS  (running)
+run.log: (no GATE line)  (running)
+
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
