@@ -89,7 +89,10 @@ PROPCLEAR PASS  | GATE PROPCLEAR: PASS
 DMGWIND PASS  | GATE DMGWIND: PASS
 TAILWHEEL FAIL  | GATE TAILWHEEL: FAIL (1)
     FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
-ROUTE pending (line 09)
+ROUTE FAIL  | GATE ROUTE: PASS ; GATE ROUTE: FAIL ; GATE ROUTE: FAIL
+    FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 POSEHIDDEN pending (line 10)
 PARKED pending (line 11)
 SKIP-AMPHIB pending (line 12)
@@ -131,4 +134,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   HBPHONE SKIPPED-BROWSER
   DMGDETERMINISM SKIPPED-BROWSER
 
-counts so far: PASS 64 / FAIL 4 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 64 / FAIL 5 / NO VERDICT 0 / SKIPPED 9
