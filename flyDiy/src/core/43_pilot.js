@@ -955,7 +955,10 @@ function makePilot(sim, def, world, opts) {
   // GLIDER-WATER (A0 via Game, 23 Dec): the mass the card's own speeds (A.VRot, A.VApprShort) and a shakedown's best glide were
   // measured at - a glider's water ballast dumped, the speeds go as sqrt(m / this)
   const mGlide0 = sim.totalM > 0 ? sim.totalM : 0;
-  let waterSaid = false, waterOpen = false;   // GLIDER-FIELD: a glider's best L/D measured when the sheet has none (null: not yet)
+  let waterSaid = false, waterOpen = false;
+  // SELF-LAUNCH (Game's gliders-tie1, 23 Dec): a glider with a motor - the measured best glide 15 or better - flown by a pilot with
+  // the glider rating stops its motor as the circuit's downwind begins and lands as the glider it is (null: not judged yet)
+  let selfGlide = null;   // GLIDER-FIELD: a glider's best L/D measured when the sheet has none (null: not yet)
   let gcirc = null, glideKind = null, unpowT = 0, powerT = 0;   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
@@ -4249,6 +4252,16 @@ function makePilot(sim, def, world, opts) {
             //  height, it cut the C172-alike's glide 500 m out and it came down 127 m short; taken only in the last 25 m,
             //  the flare met it and it touched at 3.7 m/s)
             flap = (fLDG > 0 && h > Math.max(0, dAim - floatD) / (0.6 * G.E) + 5) ? fLDG : 0;
+            // GLIDER-NOBRAKE (gliders-sl1: the Archaeopteryx self-launched, motor off on the downwind, into w23 - 378 m - with no
+            // airbrakes on its card: its final from 53 m at the ratio flown, 15.3, touched 361 m in and stopped 46 m past the end;
+            // nothing on the final took the height off). A GLIDER WITHOUT BRAKES FLIES ITS LANDING FLAP AS THE BRAKE: out while the
+            // height is 3 m over what the clean glide to the aim asks (2 m for the round-out, the float counted), in again 2 m
+            // under it - the flapped glide is ~0.75 of the clean (Game's polar, gliders-flap1: 17.1 -> 12.8 at 14 m/s)
+            if (!G.abk && glideKind === 'glider' && fLDG > 0) {
+              const hCl = 2 + Math.max(0, dAim - floatD) / G.E;
+              G.flB = G.flB ? h > hCl - 2 : h > hCl + 3;
+              if (G.flB) { flap = fLDG; if (!G.flSaid) { G.flSaid = true; say('glider-flap', 'high on the final with no airbrakes (' + Math.round(h - hCl) + ' m over the glide) - the landing flap as the brake'); } }
+            }
             // GLIDER-AIRBRAKE: THE AIRBRAKES FLY THE PATH ON THE FINAL. The height over what a clean glide to the aim asks (2 m
             // for the round-out, the flare's 3 s of float) is taken off by the handle: out by the share of what the full brakes
             // could add over the way left, 0.6 a second each way. In the flare it is HELD (a glider pilot does not move the
@@ -5492,6 +5505,23 @@ function makePilot(sim, def, world, opts) {
       case 'CROSSWIND': case 'DOWNWIND': case 'BASE': case 'ENROUTE': case 'INBOUND': {
         const L = ap.legs && ap.legs[ap.legI];
         if (!L || !L.A) { go(planFromHere()); break; }
+        // SELF-LAUNCH (Game's gliders-tie1, 23 Dec): the Archaeopteryx's self-launch to the Glider Field (378 m, w23) flew the POWERED
+        // circuit at idle - a glide of 12-17 - its final begun 184 m up 300 m out, slipped, 8 m high at 12 m: round twice and gave
+        // up. A self-launching glider stops its motor before the circuit, as its pilot does: on the downwind, with the glider rating,
+        // the measured best glide 15 or better (the sheet's, else the shakedown's), every engine keyed off - the unpowered rule then
+        // flies it in the glider's circuit (gliderCircuitPlan: the polar, the brakes or the flap and the slip, the aim 15 m in)
+        if (ap.phase === 'DOWNWIND' && selfGlide !== false && gliderQual && sim.eng && sim.eng.length && sim.setEngine && onG === 0) {
+          if (selfGlide === null) {
+            const S0 = sheetOf(); let ld = S0 && S0.LDbest > 0 ? S0.LDbest : 0;
+            if (!(ld > 0)) { try { const shk = typeof genShakedown === 'function' ? genShakedown(def) : null; if (shk && shk.LDbest > 0) { ld = shk.LDbest; if (gliderLD == null) { gliderLD = ld; if (shk.VbestLD > 0) gliderVbg = shk.VbestLD; } } } catch (e) {} }
+            selfGlide = ld >= (A.selfGlideLD ?? 15);
+          }
+          if (selfGlide) {
+            for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
+            sim.ctl.thr = 0; selfGlide = false;
+            say('motor-off', 'motor off on the downwind, ' + Math.round(aglG) + ' m up - landing as a glider');
+          }
+        }
         const next = ap.legs[ap.legI + 1];
         const P = ap.plan;
         const r = navLeg(L, L.enroute ? Math.max(lookC, 300) : lookC, L.bowl ? null : next);
