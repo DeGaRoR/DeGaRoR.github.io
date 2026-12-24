@@ -14,3 +14,28 @@ G3 exit 0: cd flyDiy && echo "SIDE base HEAD $(git rev-parse HEAD)"; for t in dr
    EXIT base _trailer_check.js 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(SIDE |EXIT |BASE ))
 files: ./ (16 files, from /workspace/worker6/eye-b-files)
+
+==== GARAGE SUMMARY (eye-b) ====
+Raw tool runs, NOT gate verdicts. PERF rows are wall-clock on a shared cloud container: ignore them.
+EXIT branch _drive_trip_check.js 1
+EXIT branch _tow_check.js 1
+EXIT branch _trailer_check.js 0
+EXIT base _drive_trip_check.js 0
+EXIT base _tow_check.js 1
+EXIT base _trailer_check.js 0
+base build exit 0
+-- trip_branch.txt: lines starting FAIL --
+FAIL CAR-VIEW the driver's eye: 5 stock cars, each inside its body, the driver's side, over the CG; the Conquer's measured: yes; the view key cycles chase/cockpit/orbit driving: yes; the head camera placed there: NO
+-- trip_base.txt: lines starting FAIL --
+(none)
+-- tow_branch.txt: lines starting FAIL --
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+-- tow_base.txt: lines starting FAIL --
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+FAIL PERF     the glider's frame 3.556 ms without the line, 5.742 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+-- trailer_branch.txt: lines starting FAIL --
+(none)
+-- trailer_base.txt: lines starting FAIL --
+(none)
+
+READING: trip FAIL CAR-VIEW "the head camera placed there: NO" on the branch only (base has no FAIL). Tow ALTIPORT FAIL (landed OFF Glider Field, identical text) on both sides. Base tow also had a PERF FAIL (ignored; the branch tow PERF row passed). Trailer: no FAIL either side.
