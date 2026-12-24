@@ -1,4 +1,4 @@
-DONE gliders-prG: sha 4d0145d131edd0d0c5a30c831283d94ec007f433; 7 of 7 steps exit 0 (build included). Ran alone, right after prF, same machine.
+DONE gliders-prG: sha 4d0145d131edd0d0c5a30c831283d94ec007f433; 7 of 7 steps exit 0 (build included). Ran alone, right after prF, same machine. (summary rebuilt: the first one left out archae_self_HOME)
 
 == exit codes (run.log)
 build exit 0 20:41:57
@@ -19,6 +19,12 @@ ls4_cartow exit 0 21:23:49
 END archae self: phase GOAROUND, outcome gave-up; at w23 (338 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND
 WHERE w23 along 337.9 m, across 0.5 m (half-width 2.5)
 VERDICTS [{"t":16.7,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"},{"t":314.4,"code":"slip","note":"high on energy on the short final (+2.0 m at idle) — slipping it down"},{"t":319.1,"code":"slope-power","note":"the elevator cannot hold the nose on the slope - power on to regain it"},{"t":429.1,"code":"go-around","note":"unstabilised approach at 12 m: high 8 m on the slope (attempt 1)"},{"t":829.1,"code":"gave-up","note":"still in FINAL at t=829 s — out of patience, not out of sky"},{"t":862.5,"code":"go-around","note":"unstabilised approach at 12 m: high 8 m on the slope (attempt 2)"}]
+GLIDER null
+
+== archae_self_HOME (23 lines, the full log is archae_self_HOME.log)
+END archae self: phase STOPPED, outcome completed; at HOME (567 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.38; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 566.5 m, across 0.0 m (half-width 22.5)
+VERDICTS [{"t":11.9,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"}]
 GLIDER null
 
 == archae_cartow (21 lines, the full log is archae_cartow.log)
