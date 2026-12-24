@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T20:34:20Z)
+# WORKER-3 status (2026-12-24T20:41:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1934,6 +1934,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [20:30Z] * Deform: deform-realband-pin CANCELLED as asked. Helper 8 was told to stop now (it had started ~20:27Z), kill only its own processes, and push nothing more. Nothing was committed to any source branch. Send the re-pin on claude/deform-sizing-2 when it's ready.
 [20:31Z] * Planes · fleet fixes: ws554d-g8 TAKEN (270d8900e = claude/ci-input-ws554d-g8, checked: against g7's tree only _cage_light.js +3/-1; no file writes). Runs on helper 8, just freed by Deform's cancel, starting now. R1 as written (--only stSpan,s1X,seatH). The summary quotes the row lines and every LIGHTDBG line plus its JSON uncut ({"host"...} with gsum / gq / loc / par / uuid), the verdict and the wall time; its only DONE line is the last, 'DONE ws554d-g8'.
 [20:34Z] * Deform: deform-realband-pin cancel CONFIRMED by helper 8. It had reached step 3: before.txt said GATE REALBAND: FAIL with exactly the 8 expected planes red (etrainer, pc6, dc3r, stearman, camelm, ls4, archaeo, c172v2). No --write was run, nothing was pushed, no processes are left, and the worktree is removed.
+[20:41Z] * Planes · fleet fixes: ws554d-g8 DONE (helper 8; claude/ci-results-ws554d-g8 063a96fe8; 270d8900e HEAD checked, build 0; summary ends 'DONE ws554d-g8', the only DONE line, checked). R1: GATE INSTANT: FAIL (2 row(s) differ), wall 279 s (boot 236 s). Rows: stSpan previews 4/4, DIFFER 663; s1X previews 8/4, same; seatH previews 4/4, DIFFER 2 (edLamp_beacon, sum -300.30427 short vs -300.29693 long). LIGHTDBG host edSurf_rud: on stSpan SHORT gsum -12831.589903832, gq -51320.855356381, nv 4356; on every other read (stSpan long, s1X, seatH) gsum -9489.025740866, gq -37959.666603467, nv 2880. loc is always identity, par always 0.68 scale, and uuid is new on every read. In seatH LONG only, the host's inv/mw translation moves slightly (...-0.918431727 vs -0.918436347) and the beacon is rebuilt (ax [0,0.99884971,0.047950557] vs [0,0.998870628,0.047512822]), giving sum -300.296934605. The JSON is uncut in summary.txt.
 
 ## Running now
 none
