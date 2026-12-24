@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T20:37:55Z) - sides run one after the other
+PARTIAL (2026-12-24T20:53:35Z) - sides run one after the other
 JOB labw-gates-3 (from * A0 Assist via WORKER-9), run by WORKER-9's helper. BRANCH claude/ready/lab-workers-3 e8a37d976ab271f36f4ba03f912349c94c5ddc6c (build 15ac8f46e274), BASE claude/ready/lab-workers-2 cbb9f096ae8fd752621a4c036185bdca8b1e5bf9 (build 6c50195251d2); each in its own fresh worktree, HEAD checked, built there only (never committed); nproc 4, node v22.24.0
 Command per side, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,BOOT,BOOTLIFT,INSTANT,INSTANTREL,CREWSEATS,PREMCOOK,NODUMMY,STAGES,COMMITHYGIENE,LABEND
 LAZY = SKIPPED-BROWSER (chromium.launch). CREWLOAD = SKIPPED-TIMING (retries timed in real seconds). PRECISE-style check done: no page_rig/plane_shot/playwright/chromium/--headless/google-chrome/puppeteer in the 11 gate files.
@@ -6,8 +6,8 @@ branch: 2026-12-24T18:56:35Z -> 2026-12-24T20:37:39Z exit 1
 base: 2026-12-24T20:37:39Z -> running/pending exit 
 
 gate           | branch                                   | base
-UISMOKE        | GATE UISMOKE: PASS                       | pending
-BOOT           | GATE BOOT: PASS                          | pending
+UISMOKE        | GATE UISMOKE: PASS                       | GATE UISMOKE: PASS 
+BOOT           | GATE BOOT: PASS                          | GATE BOOT: PASS 
 BOOTLIFT       | GATE BOOTLIFT: FAIL (1)                  | pending
 INSTANT        | GATE INSTANT: FAIL (1 row(s) differ)     | pending
 INSTANTREL     | GATE INSTANTREL: FAIL (1 row(s) differ)  | pending
@@ -16,7 +16,7 @@ PREMCOOK       | GATE PREMCOOK: PASS                      | pending
 NODUMMY        | GATE NODUMMY: FAIL                       | pending
 STAGES         | GATE STAGES: PASS                        | pending
 COMMITHYGIENE  | GATE COMMITHYGIENE: PASS                 | pending
-LABEND         | GATE LABEND: the Lab test field, the take-off way from the stand GATE LABEND: PASS  | pending
+LABEND         | GATE LABEND: the Lab test field, the take-off way from the stand GATE LABEND: PASS  | GATE LABEND: the Lab test field, the take-off way from the stand GATE LABEND: PASS 
 LAZY           | SKIPPED-BROWSER                          | SKIPPED-BROWSER
 CREWLOAD       | SKIPPED-TIMING                           | SKIPPED-TIMING
 
@@ -57,3 +57,7 @@ GATE NODUMMY: FAIL
 === every FAIL row on base (word for word; DIFFER rows with their @N short:/long: lines):
   (none)
 --- GATE lines on base:
+GATE UISMOKE: PASS
+GATE LABEND: the Lab test field, the take-off way from the stand
+GATE LABEND: PASS
+GATE BOOT: PASS
