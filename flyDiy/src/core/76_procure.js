@@ -215,6 +215,9 @@ const PROCURE_MODELS = {
   // drag (the take-off deltas, the tundra tyres 7 -> 3 kg) and ELEC-SYSTEMS' harness (the avionics fits' kilos and cost)
   // FLOAT-DECK (10 Nov): the c172f and twinf effects' toM re-emitted (_procure_check.js --emit) - the float designs' base
   // TORun left the 75-80 deg rest deck (c172f 1207 -> 243, twinf 310 -> 53), so each option's take-off delta moved with it
+  // CABIN-1 (24 Dec, planes-cabin-1-2): the c172f io360 effect re-pinned to the measured (toM 21 -> 25, cruiseKmh -7 -> -8,
+  // cost -13136 -> -13137) - the cabin limits moved the float design's base mass and take-off, so the engine option's delta moved
+  // with it (Livery's bisect: first red at merge 6f3555491; the same take-off family as cabin-1's STOL re-take)
   meridian: {
     id: 'meridian', maker: 'northline', name: 'mdl.meridian.name', line: 'mdl.meridian.line', designs: { wheels: 'c172', floats: 'c172f' },
     opts: {
@@ -223,7 +226,7 @@ const PROCURE_MODELS = {
                                        o320: { eng: 'o320', eff: { c172: PE_({cost: 7845, emptyKg: -50, massKg: -50, toM: -25, cruiseKmh: -3, rangeKm: 51, tankL: 0, seats: 0}),
                                                                    c172f: PE_({cost: -13499, emptyKg: -86, massKg: -86, toM: 60, cruiseKmh: -20, rangeKm: 42, tankL: 0, seats: 0}) } },
                                        io360: { eng: 'io360', eff: { c172: PE_({cost: 8299, emptyKg: -30, massKg: -30, toM: -64, cruiseKmh: 5, rangeKm: -117, tankL: 0, seats: 0}),
-                                                                     c172f: PE_({cost: -13136, emptyKg: -66, massKg: -66, toM: 21, cruiseKmh: -7, rangeKm: 27, tankL: 0, seats: 0}) } } } },
+                                                                     c172f: PE_({cost: -13137, emptyKg: -66, massKg: -66, toM: 25, cruiseKmh: -8, rangeKm: 27, tankL: 0, seats: 0}) } } } },
       tank:     { def: 'std', vals: { std: { tank: 1, eff: { c172: {}, c172f: {} } },
                                       long: { tank: 1.5, eff: { c172: PE_({cost: 3715, emptyKg: 31, massKg: 108, toM: 102, cruiseKmh: -5, rangeKm: 580, tankL: 112.4, seats: 0}),
                                                                 c172f: PE_({cost: 809, emptyKg: 7, massKg: 16, toM: 8, cruiseKmh: 2, rangeKm: 53, tankL: 13.3, seats: 0}) } } } },
