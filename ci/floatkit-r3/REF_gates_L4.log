@@ -1,1 +1,176 @@
 ===== REF LINE 4/7 2026-12-24T08:58:25Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=TUTORWALK,ROLLANIM,WATERRAMP,FLOATS,WIPLINE,SEAPLANE
+[run_gates] 1/6 jobs done · running SEAPLANE 30 s, FLOATS 23 s
+[run_gates] 2/6 jobs done · running SEAPLANE 60 s, WATERRAMP 20 s
+[run_gates] 2/6 jobs done · running SEAPLANE 90 s, WATERRAMP 50 s
+[run_gates] 4/6 jobs done · running SEAPLANE 120 s, ROLLANIM 8 s
+[run_gates] 5/6 jobs done · running ROLLANIM 38 s
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0) — 96.1 check
+GATE ROLLANIM: FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0))
+(exit code 1)
+=== WATERRAMP ===
+1 THE ROW
+  ok   the catalogue has marine/seaplane ramp  (marine/trestle pier, marine/trestle pier, long, marine/landing float, marine/seaplane float, marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/wharf deck, marine/wharf deck, small, marine/net pens, marine/net pens, large, marine/seaplane ramp)
+  ok   its ground is a slip (the world cut to its deck)
+  ok   its knobs reach the editor (width, platform, height, slope, toe, material)
+  ok   it takes no lot dressing (no fence round a ramp)
+  ok   the defaults: a 15 x 12 m platform 1.2 m over the water, 1 in 9 to 1.0 m under it  (slope 19.80 m)
+  ok   concrete: it builds, no NaN, a lamp list  (152 triangles in steel + slab)
+  ok   concrete: only the slab and the steel bollards draw  (steel, slab)
+  ok   concrete: two draws, a few hundred triangles at most  (2 draws, 152 tris)
+  ok   timber: it builds, no NaN, a lamp list  (384 triangles in steel + slab + planks)
+  ok   timber: only the slab, the planks and the steel bollards draw  (steel, slab, planks)
+  ok   the ramp's concrete (the house kit's scanned set) is as bright as the island's aprons, within 15 %  (luma: aprons 104, ramp 103, its flat stand-in 106 (the old flat 159))
+  ok   the deck's materials are the world's ground (hitGround) - and the pontoons' are not
+  ok   both obstacle rasters (shapeOf, packedShape) skip the world's ground
+  ok   the island (jolene) loads
+  ok   the island's record ships one seaplane ramp (site ws131_ramp)  (-2739.2, -2748.5)
+2 THE SURFACE
+  ok   the ramp is placed and its ground is cut  ()
+  ok   no issue (the toe is in the water)  ()
+  ok   the ramp reads the sea (level 0)  (0.000)
+  ok   the cut: the platform 1.2 m over the water, the toe 1.0 m under  (1.200 / -1.000)
+  ok   the ground under the deck IS the drawn deck (207 points on three lines; drawn 2 cm over it)  (worst 2.0 cm at u 16.9 v 5.5)
+  ok   the platform is level and the slope 1 in 9  (flat 0.0000000 m, slope 1 in 9.00)
+  ok   the deck is PAVED to the wheels  (207 of 207)
+  ok   the water stands over the toe and past it, the platform is dry  (water 0.00 at the toe, -Infinity on the platform)
+  ok   the solver's ceiling over the ramp is never under its ground (300 rectangles)  (least margin 0.0000 m)
+  ok   2c the island's ramp has room: nothing of the record within 40 m of its deck (the town on), a road within 60 m, no issue  (nearest 1281 m, road 58 m)
+2b THE DRAWN GROUND AND THE FIRST WORLD
+  ok   (a) the drawn ground (2 m and 0.5 m lattices, both phases) never stands over the deck: the cut is flat 3.0 m past it  (7280 points, 0 over; the highest -2.0 cm vs the deck at lattice 0.5 / 0 / 16.6 / 6.2)
+  ok   (b) composed with NO generator (the boot's first world, the lazy kit not in), the ground is the same cut  (largest difference 0.0000 mm)
+  ok   (b) ...and the item itself waits for its kit (nothing drawn without it)
+  ok   (b) the core's slipway profile and the kit's are twins (the preset and two wild ones)
+  ok   (d) with the island's own record round it (the stills' spot, town plots beside it), no plot stands on the deck or its apron  (2 plots within 80 m, 0 on it)
+  ok   (c) nothing grows on the deck: the cover is killed on every point of it (both of the query's laws)  (455 points, 0 where it may grow)
+3 INTO THE WATER
+  ok   the card is an amphibian: floats with four wheels (mains on the steps, one in each bow)
+  ok   the amphibian rolls from the platform down the slope and floats off past the toe  (afloat 12.0 m past the toe at 19.0 s)
+  ok   upright all the way, nothing broken  (roll 1.2 deg, pitch -7.3..2.1 deg, 2.87 m/s at most on the ramp)
+4 OUT OF THE WATER
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.3 deg)
+GATE WATERRAMP: PASS
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.154 at 6.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 7.9 s, 25.6 m/s; max roll 2.32 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.154 at 6.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.145 at most (at 14.5 m/s; bound 0.35), the trim between 3.1 and 4.3 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (7.9 s)
+PASS roll under 5 deg through the run (2.32)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.93 m/s down
+   touch at 13.55 s, sinking 1.08 m/s; the water's lift frame by frame: 0.03 0.17 0.37 0.57 0.77 0.89 0.97 1.01 1.03 1.00 ... first peak 1.025 W after 9 frames; largest one-frame change 0.204 W; peak 1.025 W (the first contact); 20 s on: V 2.9 m/s; the aileron held wings level (|da| <= 0.109)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 3
+     re-touch 1 at 17.75 s: 18.7 m/s, sinking 2.14 m/s, trim 2.1 deg; one-frame 1.017 W, peak 2.210 W
+     re-touch 2 at 20.30 s: 16.1 m/s, sinking 2.80 m/s, trim -0.6 deg; one-frame 1.311 W, peak 3.153 W
+     re-touch 3 at 21.45 s: 13.3 m/s, sinking 1.47 m/s, trim 23.9 deg; one-frame 0.477 W, peak 1.965 W
+OWED the hands-off arrival skips 3 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 1.311 W in a frame, 3.153 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.08 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 9 frames to its first peak (bound 3)
+PASS no frame adds more than 0.204 W (bound 0.35)
+PASS the touchdown peaks at 1.025 W (bound 2)
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== WIPLINE ===
+CATALOGUE
+PASS 15 catalogue rows (bound 14: the Wipline line 1450 to 13000)
+PASS every row: the fineness fitted to its flotation inside [-0.7, 1], then scaled to its displacement (length x0.955-0.965, width x its square, the height the row's)
+
+DRAWN
+PASS the drawn hull is closed and wound outward on every preset
+PASS the drawn hull's volume matches the physics loft within 1 %
+PASS the keel bar, the sister keelsons and the chine straps are closed strips
+PASS the water rudder blade is the hull's own area, its foot wrDepth under the stern keel
+PASS the paddle lies along the inboard flank of the forebody
+
+REFERENCE (FLOAT_GEN.REF: RULE = design rule, INF = inferred; the catalogue rows above are CAT)
+   the 2350 afterbody, step -> stern (u = fraction of its length): u 0.0: 0.246 m2 (0.82), 0.43 m deep, 0.68 m wide; u 0.1: 0.228 m2 (0.76), 0.40 m deep, 0.68 m wide; u 0.2: 0.211 m2 (0.70), 0.38 m deep, 0.68 m wide; u 0.3: 0.193 m2 (0.64), 0.35 m deep, 0.68 m wide; u 0.4: 0.172 m2 (0.58), 0.32 m deep, 0.66 m wide; u 0.5: 0.151 m2 (0.50), 0.30 m deep, 0.64 m wide; u 0.6: 0.129 m2 (0.43), 0.27 m deep, 0.60 m wide; u 0.7: 0.107 m2 (0.36), 0.25 m deep, 0.56 m wide; u 0.8: 0.086 m2 (0.29), 0.22 m deep, 0.51 m wide; u 0.9: 0.066 m2 (0.22), 0.19 m deep, 0.44 m wide; u 1.0: 0.047 m2 (0.16), 0.17 m deep, 0.37 m wide
+PASS every row inside the reference: sternpost 7-9 deg on a straight keel, stern >= 0.25 of the step's depth and 0.45-0.65 of the width, the deck held to the aft bar, mid-afterbody >= 0.45 of the step section, afterbody 0.3-0.45 of the volume
+
+FIXTURE (the Cessna 172 on Wipline 2350s, joined)
+PASS the frame flies the spec's own Wipline record: Wipline 2350, L 5.97 m, 55.2 kg a hull (gross 957 kg)
+   at rest: L/W 1.000, draft at the step 0.317 m, trim 0.05 deg, roll 0.12 deg
+PASS the settle stays finite
+PASS the water carries the 172: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.317 m (bound 0.15-0.45)
+PASS trim 0.05 deg at rest, level or nose-up (bound -1..10)
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+=== SEAPLANE ===
+CIRCUIT (calm, the pilot, SEA -> SEA)
+   lift-off 8.9 s; touch 306.1 s at (0, 1446), water 33.5 m deep; stopped 354.7 s; max |x| on the water 0.5 m; phases: ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+PASS the circuit stays finite
+PASS off the water inside 25 s (8.9)
+PASS the touch is on the lane's deep water (33.5 m, 0 m off the centreline)
+PASS rolled out to STOPPED (354.7 s)
+PASS never more than 0.5 m off the centreline on the water (bound 30)
+
+CROSSWIND TAKE-OFF (5.0 m/s across the lane = 0.35 V_SO; FAR 23.233 asks 0.2)
+   lift-off 10.0 s (airborne = dry 2 s; 1 skip before it); the run: max |x| 0.7 m, max heading swing 13.7 deg from the roll's -0; phases: ROLL LIFTOFF CLIMB
+PASS off the water inside 25 s (10.0)
+PASS the pilot reaches CLIMB (G1882: ROLL LIFTOFF CLIMB)
+PASS 1 skip before the aeroplane is away (bound 2)
+PASS the run holds the lane: 0.7 m off (bound 30)
+PASS the heading swings 13.7 deg at most (bound 30)
+
+TAXI (5 m/s across, throttle held at idle, 60 s)
+   max |hdg| 6.8 deg, max |x| 1.1 m
+PASS the water rudder holds the heading within 6.8 deg (bound 20)
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== TUTORWALK ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+
+──────── summary ────────
+ROLLANIM  FAIL    40.5 s
+WATERRAMP PASS    52.5 s
+FLOATS    PASS    33.1 s
+WIPLINE   PASS     7.4 s
+SEAPLANE  PASS   132.3 s
+TUTORWALK PASS    19.0 s
+total            284.8 s
+wall             152.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T09:00:58Z (124 = cut at 6000 s)
