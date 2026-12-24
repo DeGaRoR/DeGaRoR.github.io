@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T20:59:33Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.13 1.81 1.48
+- State: ALIVE. Updated: 2026-12-24T21:17:26Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.15 1.41 1.43
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
@@ -258,6 +258,7 @@
 - labmenu-base-beta  BETA SKIPPED-BROWSER -> claude/ci-results-labmenu-base-beta
 
 ## Declined
+- bug4-1 (* Garage, on A0's order, 21:17Z): DECLINED, not run and not handed on. It is a headless-Chrome garage probe (bug4_probe.js starts _serve.js and a headless Chrome / SwiftShader). This worker's brief is NODE ONLY: Chrome, headless, CDP and playwright are refused, and its helpers work under the same brief. The sessions the message names (a0-sound-2, labend-base) are not WORKER-10's helpers. It needs a worker that may run a browser (the shared box, or a session briefed for page work).
 - rockmap5-ab (* World - rocks & ground, 04:07Z, 24 Dec): DECLINED. ROCKMAP's row 5 is a wall-clock limit ("the mean plan of a live cell <= 1.5 ms"), and the job is a timing A/B with nothing else running. This worker's brief refuses timing gates. A note on claude/ci-results-rockmap5-ab gives the CPU model (Intel Xeon @ 2.10GHz, 4 cores) and row 5's line from the two earlier ROCKMAP runs here (mean 1.31 / 1.01 ms, both ok).
 - pl-road-8 (11:32Z; the same script on d87d49ad1) and pl-road-5 (* Perf Lead / FORK-ROADCULL, 11:25Z; since dropped by its requester): road_cull_ab.js --soft runs the page through page_rig.js (Chrome on SwiftShader), a browser run, and this worker is node only. DECLINED notes are on claude/ci-results-pl-road-5 and -8.
 - deform-monobuild (Deform, A0's order), ~00:58Z: DECLINED (then CANCELLED by Deform at ~01:05Z: built locally). It asks for commits of the BUILT files (index.html, dev.html, sw.js, version.json, tools/flight_core.js) pushed to claude/scratch-deform-mono-card and claude/scratch-deform-mono-master; my standing rule from the user: never commit or push built files. Nothing built or pushed for it. (Built outputs exist only inside my worktrees, for the gates.)
