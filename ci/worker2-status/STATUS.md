@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 04:34Z
+# WORKER-2 status, 2026-12-24 04:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -889,6 +889,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:28 flr-3 (* Pilot): part A (probe, 416ab4f5d) running here in a throwaway worktree (wta9); part B (14 p-side gates + APSMOOTH alone, 50670a7e2) offered to HELPER-E (idle) as 3 lines + APSMOOTH; if it declines, it runs here when a lane frees. Out claude/ci-results-flr-3
 - 04:29 flr-3 part B: HELPER-E declines peer jobs too, so it runs HERE (flr3/fb.sh: 3 lines + APSMOOTH alone), queued after the A0 work in whichever lane frees first (side: brutus1-g5 DERIVED 0-8 then its master side; main: zones master M03-M06 + DERIVED 17). ETA for part B: ~07:00-09:00 UTC. Part A running now
 - 04:34 flr-3 part A pushed (ci/flr-3/A/ on claude/ci-results-flr-3): stance fit moves skymaster (3 passes) and pushPull (1 pass), both with a join error 'prop: through the wing' (10 / 5 of 288 points); _arch_check ok/ok for skymaster and pushPull, fit and nofit; pushPull fit trace STOPPED 263.0 (no go-around now). Part B queued here
+- 04:36 check: cgroup OOM at 04:35:13 killed 2 node processes (~5 GB each) while card DERIVED shard 4 (side) and zones master M03 (OPENORDER, COMPSTEPS, DESIGNCHECK, TREECRASH, DMGCLUSTERS; main) ran (flr-3 A had just ended). The victim is checked when each ends; any killed gate or plane is rerun alone. HELPER-D zones-full-1-d 197 P / 22 F / 0 NV (bcb3e3496); HELPER-A brutus1-g5-a running (no push yet)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
