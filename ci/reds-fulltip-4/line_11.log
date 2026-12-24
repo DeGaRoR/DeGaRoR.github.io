@@ -1,0 +1,22 @@
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (38bb8e18b82c): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (38 s)
+  11 arch:c172: 321930 tris under the Cub, 321930 under the metal Cessna; geometry c8b8910a084a2251 / c8b8910a084a2251, atlas a230b51e1aaa6a41 / a230b51e1aaa6a41 (32 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10869 / 10869, y 59164 / 59164, z 23277 / 23277; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas 01250576158eb010 / 1473a226dfcd7a0d
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+
+──────── summary ────────
+PARKED    PASS   579.1 s
+total            579.1 s
+
+BATTERY: PASS
