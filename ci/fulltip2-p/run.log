@@ -4,3 +4,5 @@ MASTERFETCH origin/master = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (2026-12-24
 LINE 1/2 start 22:33:13: 88761dc5a (claude/a0-brutus-3 = master) fresh detached worktree, HEAD checked, build.js (never committed); from flyDiy/ run_gates --no-build --jobs=2 --verbose (4 GB heap) --only=SKIS,UNIFY,WS109,SLOPE,GLIDE into gates.log
 HEAD checked
 build exit 0
+gates: GATE GLIDE: PASS GATE GLIDE: PASS GATE GLIDE: PASS GATE GLIDE: PASS GATE UNIFY: FAIL GATE UNIFY: FAIL GATE UNIFY: FAIL GATE UNIFY: FAIL GATE SLOPE: PASS GATE SKIS: PASS GATE WS109: PASS GATE WS109: PASS GATE WS109: PASS GATE WS109: PASS
+LINE 1 exit 1 | memory kills 0
