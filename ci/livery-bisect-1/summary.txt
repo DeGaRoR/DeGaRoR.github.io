@@ -1,6 +1,8 @@
-livery-bisect-1 RUNNING (checking the two ends)
+livery-bisect-1 RUNNING
 range: master 9bc7a13a5 .. brutus-1 c188bbbbe, 51 first-parent merges (index 0 = the first merge, -1 = master)
 PROCURE   open range (-1 green, 50 red)  -> first red: not yet
 ENGCONFIG open range (-1 green, 50 red)  -> first red: not yet
 
 points tested:
+-1 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 PROCURE=0 ENGCONFIG=0 | master 9bc7a13a5
+50 c188bbbbe9d4af2d05ff6ba86d2f4902970b37d8 PROCURE=1 ENGCONFIG=1 | c188bbbbe9 brutus-1: merge planes-ws554ae-1 (ec9a05964, Planes fleet fixes WS-554 A+E: cockpit rows pose on the drag tick, Shift x0.1). _cage_crew.js:
