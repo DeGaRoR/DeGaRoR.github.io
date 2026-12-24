@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 16:36Z
+# WORKER-2 status, 2026-12-24 16:38Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1000,6 +1000,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:32 HELPER-D confirmed: chain stopped (A not started), caps back at 7000 (A's lines 6600 each), B's run_gates finishes, then only its stopped wrapper (pid 11480) is killed, RWYTREES under xvfb, PART B; A in lines pushed as PART A<n>
 - 16:34 twin-posewin-3 (* Twin Otter perf via A0 Integration; 522d44cca = posewin-2's ref + one app.js fix) queued between ef2-gates-1 P1 and its EDITFASTEQ shards, run in the side worktree so ef2's build in wt stays (still one lane: nothing beside it)
 - 16:36 gb-1 (A0 for * Perf Lead; 31114ef1a, _grp_bounds.js gamer: garage, Cessna roll-out, Twin Otter v2 roll-out) queued after ef2-gates-1. The Twin Otter v2 card is tools/perf/twinotter/v2.json on claude/twinotter-perf-wip (no Twin_Otter_v2 / twin_v2 file there); it is used for arm 3 and the summary says so
+- 16:38 check: ef2-gates-1 P1 running ([run_gates] 4/6 jobs done · running ROUNDTRIP 721 s); queue: twin-posewin-3 > EDITFASTEQ S01 > S23 > gb-1. HELPER-A b2reds-1; HELPER-D zones-w17-1 B finishing; HELPER-I archived. No new OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
