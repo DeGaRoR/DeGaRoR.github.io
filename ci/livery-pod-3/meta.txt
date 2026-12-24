@@ -1,0 +1,8 @@
+JOB livery-pod-3 (from * Livery), run by [CLOUD] WORKER-9
+script: jobs/livery_pod_3.sh + jobs/pod_dump.js on claude/livery-jobs @882bf54a5077f9bb67e6ed34b99b5cde48311fec, run UNEDITED from the full clone's root as: bash <dir>/jobs/livery_pod_3.sh (pod_dump.js beside it)
+clone: /workspace/DeGaRoR.github.io (full); its worktree ../livery-pod3-wt
+start 2026-12-24T06:39:18Z
+exit 0 end 2026-12-24T06:40:19Z
+nproc 4, node v22.24.0; alone on the box
+
+Note (WORKER-9): the first moving merge, 6f3555491 (planes-cabin-1-2), is the same merge where livery-bisect-2-procure found PROCURE's first red. The key diff stops at its 200-leaf cap, inside floats.nodes (node masses, and the p[1] of some nodes).
