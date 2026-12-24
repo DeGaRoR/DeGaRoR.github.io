@@ -1,0 +1,8 @@
+JOB livery-pod-1 (from * Livery, for A0/Assist), run by [CLOUD] WORKER-9
+script: jobs/livery_pod_1.sh + jobs/pod_dump.js on claude/livery-jobs @7cf85df2a08d525def81949ad8801dbe06e42e6b (sha1 212d22ed5f53 / 34d5a5ba6a13), run UNEDITED from the full clone's root as: bash <dir>/jobs/livery_pod_1.sh (pod_dump.js beside it)
+clone: /workspace/DeGaRoR.github.io (full); its worktree ../livery-pod1-wt
+start 2026-12-24T06:22:18Z
+exit 0 end 2026-12-24T06:24:00Z
+nproc 4, node v22.24.0; alone on the box
+
+Note (WORKER-9, read off summary.txt; the script bisects on the CUB only): the floats digest moves at a LATER merge. It is eb71960f:180770 at b1bf1f6a8d (and on master) but 17b497c3:180994 at 97d4274d07 and at the tip. twinf never moves.

@@ -1,0 +1,24 @@
+livery-pod-1: master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, brutus tip c3e5270997a0f2db2ca2e19e244820a2739cc13d
+-- 9bc7a13a5c: DIG cub 7d2ac616:144517 DIG jodel 80501d88:171286 DIG c172 754c169f:176538 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+-- c3e5270997: DIG cub e5fd486e:144529 DIG jodel 22d60dd0:171298 DIG c172 88fe9177:176550 DIG floats 17b497c3:180994 DIG twinf 5dbc2296:160698 
+cub: master 7d2ac616:144517, tip e5fd486e:144529
+-- 900dfcca25: DIG cub 7d2ac616:144517 DIG jodel 80501d88:171286 DIG c172 754c169f:176538 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+-- 97d4274d07: DIG cub e5fd486e:144529 DIG jodel 22d60dd0:171298 DIG c172 88fe9177:176550 DIG floats 17b497c3:180994 DIG twinf 5dbc2296:160698 
+-- b1bf1f6a8d: DIG cub e5fd486e:144529 DIG jodel 22d60dd0:171298 DIG c172 88fe9177:176550 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+-- b3f3f31362: DIG cub 7d2ac616:144517 DIG jodel 80501d88:171286 DIG c172 754c169f:176538 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+-- 89b05eb641: DIG cub 7d2ac616:144517 DIG jodel 80501d88:171286 DIG c172 754c169f:176538 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+-- 7dd1884f51: DIG cub 7d2ac616:144517 DIG jodel 80501d88:171286 DIG c172 754c169f:176538 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+FIRST MOVING MERGE: b1bf1f6a8d05f3cac25a79a4e9e0e1033bebaf26 (brutus-1: merge ws553-dash-a-3 (343e87c28, Garage phone UI WS-553 Part A rebased; replaces -1/-2))
+-- 7dd1884f51: DIG cub 7d2ac616:144517 DIG jodel 80501d88:171286 DIG c172 754c169f:176538 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+-- b1bf1f6a8d: DIG cub e5fd486e:144529 DIG jodel 22d60dd0:171298 DIG c172 88fe9177:176550 DIG floats eb71960f:180770 DIG twinf 5dbc2296:160698 
+== cub: 1 differing leaves
+cub.spec.systems.layoutV: "(absent)" -> 2
+== jodel: 1 differing leaves
+jodel.spec.systems.layoutV: "(absent)" -> 2
+== c172: 1 differing leaves
+c172.spec.systems.layoutV: "(absent)" -> 2
+== floats: 0 differing leaves
+
+== twinf: 0 differing leaves
+
+livery-pod-1 DONE
