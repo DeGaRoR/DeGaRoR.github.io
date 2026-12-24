@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T03:47:44Z (UTC)
+- updated: 2026-12-24T03:58:12Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035; ref 392d1499e)
-- last progress: 2026-12-24T03:47:44Z openfus1-gates-b: batch 12 starts
+- running: openfus1-gates-b (* Garage; resumed, batch 12 of 18)
+- last progress: 2026-12-24T03:58:12Z openfus: STRIPWORKER killed for lack of memory (its children), so its FAIL is not a check verdict; a lone --jobs=1 retry is queued after openfus
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
@@ -130,3 +130,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 02:18Z DELAYED MAIL: 16 notifications from 22nd 10:34Z to 23rd 01:43Z reached WORKER-6 only at 02:17Z, after the container restart. Answers: * Perf Lead's 'is pl-edit-g2 stalled?': NO, it is DONE (6d, 15:45Z; see finished). * Pilot's pilotreds-6-pilot: queued, REDUCED to APSMOOTH (see queue #6). 6b DECLINED a0-cut3-3 (its brief allows one job); 6e runs it.
 - 15:26Z a0-cut4-1 PAUSED at its L08 (started here 15:2xZ, after 6e did not pick it up): * Pilot's release reds pilot-bs-b bsC/bsD (2 x ~10 min) run first. Then a0-cut4-1 RESUMES from L08 (START=8, the same worktree, HEAD checked again). L08's cut log is kept as L08-cut-by-pause.log, and no verdict is taken from it. pilot-bs-b bs3/bs4 had already finished when Pilot's amendment came; their results are kept on the branch.
 - 03:31Z MEMORY: the kernel killed processes for lack of memory twice (~02:5xZ and ~03:30Z) while APSMOOTH's ~0.8 GB probes ran beside openfus's 4-5 GB gates (ROUNDTRIP, CABINFAR); at 02:5xZ three orphan probes of a stopped run (pilotreds-6-pilot) added to it. They were killed. From now on APSMOOTH does not run beside openfus: pilotreds-6-pilot runs ALONE after openfus ends (after-openfus.sh). openfus's batch 11 will be checked for a gate cut by it.
+- 03:58Z openfus1-gates-b batch 12: STRIPWORKER's two page children were SIGKILLed by the kernel for lack of memory (spawnSync has no timeout in _stripworker_check.js:310; the gate kills nothing), next to STRIPINC (5 GB) and PATCHWORKER (4.3 GB) at --jobs=2. Its 'GATE STRIPWORKER: FAIL' comes from 'CHILD load/near ended: exit code null, signal SIGKILL', not from any check row. RETRY once, alone, --jobs=1, after openfus ends (A0's default 3), with any other gate hit the same way.
