@@ -1,0 +1,8 @@
+HEAD 497118745d5f415bd374390d1e85d3a39899316f checked (world/zones-w17's tip when fetched)
+build exit 0
+premises_cook --island jolene exit 0
+city_cook exit 0
+fleet_spots --cook exit 0
+map_bake exit 0
+afb0220_splice --check exit 0 : AFB0220 SPLICE: the shipped files are the part, byte for byte
+the cook changed nothing: no commit, nothing pushed; step 2's A = 497118745d5f415bd374390d1e85d3a39899316f
