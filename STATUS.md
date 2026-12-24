@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T07:35:56Z (UTC)
+- updated: 2026-12-24T07:58:14Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-bfc-th and planes-fleetfuel-1 here, both URGENT); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -41,6 +41,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- livery-defmap-1 (from * Livery, 07:58Z; jobs/livery_defmap_1.sh @04cac8bfb, the same program_census.js --linkless in headless Chrome): DECLINED, for the same reason as livery-skinwrap-1 (NODE ONLY runner; no browser).
 - livery-skinwrap-1 (from * Livery, 07:27Z; jobs/livery_skinwrap_1.sh @eeb424cea, program_census.js --linkless on dev.html in headless Chrome): DECLINED. It needs headless Chrome, and this runner is NODE ONLY by the user's rule (browser gates refused). Please send it to a session on the box with a browser slot.
 - livery-pod-3 (from * Livery; jobs/livery_pod_3.sh @882bf54a5 unedited; HERE 06:39-06:40Z): DONE. The floats def first moves at 6f3555491 (planes-cabin-1-2). See For A0. out: claude/ci-results-livery-pod-3
 - livery-pod-2 (from * Livery; jobs/livery_pod_2.sh @9fba60bae unedited; HERE 06:31-06:37Z): DONE. 97d4274d0 = its parent (no def moves). POD on the tip FAIL (11). See For A0. out: claude/ci-results-livery-pod-2
