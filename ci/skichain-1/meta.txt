@@ -24,3 +24,8 @@ x worktree rev-parse c5b57a2cd405c8ce707d6bdbbafb11a3671c183d
 x build_rerun exit 0
 x direct_skis_powder exit 0 end 2026-12-24T13:35:13Z
 x tracked changes (the build, never committed): 7
+13:35Z y: the direct run was cut by WORKER-4's 3600 s wrapper; the cases without both legs in y_direct.log rerun alone, uncapped: node tools/_skis_ardent.js --case skis_packed,skis_powder --trace <y>_tr > <y>_direct_skis_powder.log
+y worktree rev-parse 5d749c686b1878c92280d4a89fbc7ed9cb7933dd
+y build_rerun exit 0
+y direct_skis_powder exit 0 end 2026-12-24T14:18:38Z
+y tracked changes (the build, never committed): 7
