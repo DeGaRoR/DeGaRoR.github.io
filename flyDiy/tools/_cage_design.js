@@ -178,10 +178,21 @@ const stolLock = opt => {
 // rewritten - its engine notice is the join's error row). designApply is untouched: a birth composes its whole
 // recipe and may pass through a state on its way. docs/CONFIG-MATRIX.md section 11 is the table.
 const aftEng = P => [1, 4].includes(Math.round(+P.engMount || 0));
-// WS-503: the Empennage row reads a cruciform from the measured tail.stabH at and above this. The 68 stored cards
-// split cleanly: every stab seated on its cone measures 0.10-0.224 (the highest: boatlab rodBoat, a thin rod boom),
-// the Super Petrel 0.287-0.298 (the user's photos: ~0.27). The spec keeps no cone height, so the line sits in that gap.
-const EMP_CRUCI_STABH = 0.25;
+// WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+// position, not require to choose"): THE ORDINARY TAIL'S TYPE IS DEDUCED, never picked. Conventional / cruciform /
+// T-tail come from the core's ONE deduction (genStabType, 60_gen_spec.js, its lines in GEN_RULES.stabType) over the
+// join's measured tail.stabH and the stab's seat (stMount 2 = the fin tip). With no measured stabH (a page write
+// before the join, a rod or pod with no tail rings) or on twin booms (no centre fin to measure against) the old stY
+// rule stands, so twin-boom readings are what they were. A V, an inverted V and its boom variants are the caller's.
+const empStabType = (P, S) => {
+  const seat = Math.round(+P.stMount || 0);
+  const f = typeof genStabType === 'function' ? genStabType : W.genStabType;
+  const sh = S && S.tail && typeof S.tail.stabH === 'number' && isFinite(S.tail.stabH) ? S.tail.stabH : null;
+  if (typeof f === 'function' && !+P.boomTwin && (sh != null || seat === 2)) { const t = f(sh, seat); if (t) return t; }
+  if (seat === 2 || +P.stY >= 1.8) return 't';
+  return +P.stY >= 0.75 ? 'cruci' : 'conv';
+};
+const EMP_WORD = { conv: 'Conventional', cruci: 'Cruciform', t: 'T-tail' };
 const CM_OFF = {
   loftSingle: P => aftEng(P) && !+P.boomTwin
     ? 'a lofted body runs to the tail: no aft bulkhead for the pusher (twin booms first, or another mount)' : null,
@@ -189,7 +200,7 @@ const CM_OFF = {
   // and prop" - on a rod the tile goes, and the rod fit moves the rod clear of the disc; a lofted body has no face)
   single: P => aftEng(P) && !+P.boomStyle
     ? 'a lofted body runs to the tail: no aft bulkhead for the rear engine (Rod & pod first, or another mount)' : null,
-  twinT: P => +P.boomTwin ? 'twin booms have no centre fin for the stab to ride (Cruciform seats it between the fins)' : null,
+  twinT: P => +P.boomTwin ? 'twin booms have no centre fin for the stab to ride (Between the booms seats it between the fins)' : null,
   twinV: P => +P.boomTwin ? 'a V-tail roots on the centreline, where twin booms have no boom (theirs: a V from the booms, four ways)' : null,
   wingTop: P => Math.round(+P.engMount || 0) === 2 ? 'the over-the-wing pylon stands on a high wing or a parasol' : null,
 };
@@ -1853,7 +1864,7 @@ const DESIGN_ROWS = [
   // cage simply builds no V-tail yet, by absence.
   { key: 'empennage', label: 'Empennage', kind: 'starter',
     group: 'tail', status: 'live',
-    help: 'where the tailplane sits; the fin bench owns its exact corners',
+    help: 'the layout; with a fin and a tailplane, its type is read from where the stab sits',
     // the values are MEASURED against the join's own stabH readout
     // (2026-08-31, on the page's fin): stY 0.408 -> 0.10, 1.05 -> ~0.40,
     // 2.35 -> ~0.97 — a first guess of 1.25 measured 0.52, which is a
@@ -1865,31 +1876,48 @@ const DESIGN_ROWS = [
     // tail.type 'v' from the cant, the ruddervator mix is the solver's own
     // WS-503 (the user's Super Petrel photos, 24 Dec): conventional or cruciform is read on the card's OWN fin
     // - the join's measured tail.stabH = (stab - cone mid) / (fin top - cone mid). A stab seated on the cone
-    // reads 0.10-0.22 (the Conventional option measured 0.10 above), so EMP_CRUCI_STABH (0.25) and up is a stab
-    // above the cone's top with the fin running on below it: a cruciform. The fixed stY 0.75 was fitted on the page's fin and read
-    // the Petrel (stY 0.65, stabH 0.298 = the photo's ~0.27) as conventional. With no measured stabH (a page
-    // write before the join, a rod or pod with no tail rings) the old stY rule stands.
+    // reads 0.10-0.22 (the Conventional option measured 0.10 above), so 0.25 and up is a stab above the cone's
+    // top with the fin running on below it: a cruciform. The fixed stY 0.75 was fitted on the page's fin and read
+    // the Petrel (stY 0.65, stabH 0.298 = the photo's ~0.27) as conventional.
+    // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from
+    // their position, not require to choose"): CONVENTIONAL / CRUCIFORM / T-TAIL ARE NO LONGER CHOICES. One tile,
+    // 'Fin + tailplane' (value 'conv', kept: saved selections and recipes name it), is the ordinary layout; the
+    // read still says which of the three it is (empStabType: the core's genStabType over the measured stabH and
+    // the seat), the tile lights for all three (`lit`) and the row's read-only TAG says the type, live while the
+    // stab is dragged (design_flow.js: the join's export at a pause). The fin tip stays reachable as a POSITION
+    // ('Stab sits' > On the fin tip: the tag then says T-tail by itself). 't' and 'cruci' stay as options with
+    // `tile: false` - STARTING POSITIONS the new-aeroplane sequence, the archetypes and the gates still apply
+    // (their writes unchanged), never drawn as tiles. The genuinely different layouts (the V, the inverted V and
+    // its boom variants) stay choices.
     read: (P, S) => {
       if (Math.round(P.stMount) === 4) return ['iv', 'ivOut', 'bvIn', 'bvOut'][Math.max(0, Math.min(3, Math.round(+P.stIvDir || 0)))];
       if (Math.abs(+P.stCant) >= 20) return 'v';    // (LAZAIR: a V canted down, its cant below -20, is still a V)
-      if (Math.round(P.stMount) === 2 || +P.stY >= 1.8) return 't';
-      const sh = S && S.tail && typeof S.tail.stabH === 'number' && isFinite(S.tail.stabH) ? S.tail.stabH : null;
-      if (sh != null && !+P.boomTwin) return sh >= EMP_CRUCI_STABH ? 'cruci' : 'conv';
-      return +P.stY >= 0.75 ? 'cruci' : 'conv';
+      return empStabType(P, S);
+    },
+    // the tile a read lights: the three deduced types are the one 'Fin + tailplane' tile
+    lit: v => (v === 't' || v === 'cruci') ? 'conv' : v,
+    // the read-only tag (design_flow.js rowBlock): the deduced type, or nothing on a V
+    tag: (P, S) => {
+      if (Math.round(P.stMount) === 4 || Math.abs(+P.stCant) >= 20) return null;
+      const t = empStabType(P, S);
+      return EMP_WORD[t] ? EMP_WORD[t] + (t === 't' && Math.round(+P.stMount || 0) === 2
+        ? ' (the stab on the fin tip)' : ' (from its position)') : null;
     },
     options: [
-      { value: 'conv', label: 'Conventional',
+      { value: 'conv', label: 'Fin + tailplane',
         icon: iconSide({ canopy: 'none', gear: 'none', tail: 'conv' }),
+        note: 'a fin with a tailplane; conventional, cruciform or T-tail is read from where the stab sits',
         writes: { cage: { stY: 0.408, stCant: 0, finOn: 1,
                           stMount: P => +P.boomTwin ? 3 : 0,
                           stX: P => +P.boomTwin ? 0 : 0.05 } } },
-      { value: 't', label: 'T-tail',
+      { value: 't', label: 'T-tail', tile: false,
         icon: iconSide({ canopy: 'none', gear: 'none', tail: 't' }), off: CM_OFF.twinT,
-        note: 'the stab rides the fin tip',
+        note: 'a starting position: the stab rides the fin tip',
         writes: { cage: { stMount: 2, stY: 0.02, stZ: -0.10, stCant: 0,
                           stX: 0.05, finOn: 1 } } },
-      { value: 'cruci', label: 'Cruciform',
+      { value: 'cruci', label: 'Cruciform', tile: false,
         icon: iconSide({ canopy: 'none', gear: 'none', tail: 'cruci' }),
+        note: 'a starting position: the stab part way up the fin',
         writes: { cage: { stY: 1.05, stZ: -0.12, stMount: 0, stCant: 0,
                           stX: 0.05, finOn: 1 } } },
       { value: 'v', label: 'V-tail',

@@ -4323,6 +4323,12 @@ const GEN_RULES = {
   // the tailplane lends the fin at its root, by tail type (Raymer's
   // figures); a V-tail has no fin to plate
   finEndPlate: { conv: 1.55, cruci: 1.4, t: 1.7, v: 1.0 },
+  // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+  // position, not require to choose"): THE TAIL TYPE IS READ OFF WHERE THE STAB SITS (genStabType below), on the
+  // join's measured tail.stabH = (stab - tail cone mid) / (fin top - cone mid). cruci: the 68 stored cards split
+  // cleanly - every stab seated on its cone measures 0.10-0.224, the Super Petrel 0.287-0.298 (the user's photos
+  // ~0.27). t: the stab at the fin's top. (62_gen_aero's own end-plate bands, 0.3 / 0.8, are not this yet.)
+  stabType: { cruci: 0.25, t: 0.8 },
   // THE TAIL'S SECTION, as a fraction of the wing row's (lin, k and c all
   // scale with it — k and c by the same factor as the mass, the way a
   // smaller tube of the same wall is stiffer and heavier in proportion): a
@@ -4592,6 +4598,18 @@ const GEN_RULES = {
   trussSparK:  [0.35, 1],
   trussBoxK:   1,
 };
+
+// WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+// position, not require to choose"): THE ONE DEDUCTION of the ordinary tail's type from the stab's position - 't' on
+// the fin-tip seat (the cage's stMount 2) or at and above GEN_RULES.stabType.t, 'cruci' at and above .cruci, else
+// 'conv'; null when nothing says (no finite stabH and not on the fin tip). READ ONLY: a label the garage shows, never
+// written into a card (spec.tail.type keeps 'conventional' / 'v' / 'twinBoom'). A V or twin booms are the caller's.
+function genStabType(stabH, seat) {
+  const R = GEN_RULES.stabType;
+  if (seat === 2) return 't';
+  if (typeof stabH !== 'number' || !isFinite(stabH)) return null;
+  return stabH >= R.t ? 't' : stabH >= R.cruci ? 'cruci' : 'conv';
+}
 
 // SECTIONS (G3). The spec is organised the way the aeroplane is, and the way
 // the editor presents it: one block per component, each with its discrete

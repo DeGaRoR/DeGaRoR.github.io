@@ -49,6 +49,45 @@ const curSpec = () => {
   try { return GS() ? GS().get() : null; } catch (e) { return null; }
 };
 
+// WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+// position, not require to choose"): A ROW'S READ-ONLY TAG (row.tag(P, S) -> text or null) - the Empennage row's
+// deduced tail type. The phone garage is these same elements in its sheet (phone.js builds no editor of its own), so
+// one renderer serves both. The type rides the join's MEASURED tail.stabH, which the stored spec only carries from
+// the last commit: so the tag's S is the join's export, taken once the build has held still (TAG_PAUSE after the
+// last build that passed through sync, and only while a tag is on screen) - never a measure per drag tick. Until the
+// first such export, the stored spec.
+const TAG_PAUSE = 350;
+let tagLive = null, tagTimer = null, tagBusy = false;
+const tagSpec = () => tagLive || curSpec();
+function tagText(row, P) {
+  if (!row.tag || !P) return '';
+  try { return row.tag(P, tagSpec()) || ''; } catch (e) { return ''; }
+}
+function tagSchedule() {
+  if (tagBusy || typeof document === 'undefined' || !document.querySelector('.dfTag')) return;
+  if (tagTimer) clearTimeout(tagTimer);
+  tagTimer = setTimeout(() => {
+    tagTimer = null;
+    const J = window.CAGE_JOIN;
+    if (!J || !J.export || !CU()) return;
+    tagBusy = true;
+    try { const j = J.export(); tagLive = j && j.tail ? { tail: j.tail } : null; } catch (e) { tagLive = null; }
+    finally { tagBusy = false; }
+    // every tag on screen in place (the Custom-build grid's too, which no sync relights), then the blocks
+    const P = CU().P;
+    for (const el of document.querySelectorAll('.dfTag')) {
+      const r = D() && D().rowByKey[el.dataset.row];
+      if (!r) continue;
+      el.textContent = tagText(r, P);
+      el.hidden = !el.textContent;
+    }
+    relight();
+  }, TAG_PAUSE);
+}
+// a load is another aeroplane: the last one's measurement goes (its own comes at the next pause)
+if (typeof window !== 'undefined' && window.addEventListener)
+  window.addEventListener('flydiy:specApplied', () => { tagLive = null; });
+
 // ---------------------------------------------------------------------------
 // svg — icons are {vb, paths:[{d, w?, fill?}]}; stroke styling is ours, so
 // every tile reads as one family whatever mix of generated and drawn paths
@@ -210,6 +249,11 @@ function pick(row, opt) {
   if (opt.inactive) return;
   // CONFIG-MATRIX step 4: a tile greyed in this state (its `off` reason) is never applied
   if (opt.off) { try { if (opt.off(CU().P)) return; } catch (e) {} }
+  // WS-503 follow-up: the lit tile of a `lit` row is the state the aeroplane is in - picking it again moves nothing
+  // (the 'Fin + tailplane' tile never puts a cruciform's or a T-tail's stab back on the cone)
+  if (row.lit && row.read) {
+    try { const cur = row.read(CU().P, curSpec()); if (cur !== opt.value && row.lit(cur) === opt.value) return; } catch (e) {}
+  }
   // G132: THE PANEL APPLIES THE LIVE WRITES ALONE (seeds:false) — a role or
   // class pick is its label, instantly and non-destructively; the one-shot
   // starting values ride the seed pill below, and the birth flow, which
@@ -304,7 +348,12 @@ function tileGrid(row, cur) {
   const g = document.createElement('div');
   g.className = 'dfGrid';
   const P = CU() && CU().P;
+  // WS-503 follow-up (24 Dec): a row whose read names more states than it has tiles (`lit`: the Empennage row's
+  // conventional / cruciform / T-tail are its one 'Fin + tailplane' tile) lights the tile the state belongs to
+  if (row.lit) { try { cur = row.lit(cur); } catch (e) {} }
   for (const opt of D().rowOptions(row)) {
+    // ...and an option with `tile: false` is a starting position the recipes apply, never a tile
+    if (opt.tile === false) continue;
     // an option that means nothing in this state stays off the grid, unless
     // it is what the aeroplane holds (a saved value is never hidden)
     if (opt.hide && opt.value !== cur && P) {
@@ -350,6 +399,16 @@ function rowBlock(row) {
   h.lastChild.textContent = (row.help || '') +
     (row.once && !row.plain ? (row.help ? ' — ' : '') + 'applies once' : '');
   wrap.appendChild(h);
+  // WS-503 follow-up (24 Dec): the row's READ-ONLY TAG - what it deduces rather than offers (tagText); the element is
+  // there, empty and hidden, whenever the row has a tag, so sync() knows one is on screen
+  if (row.tag) {
+    const tg = document.createElement('div');
+    tg.className = 'dfTag';
+    tg.dataset.row = row.key;
+    tg.textContent = tagText(row, cu && cu.P);
+    tg.hidden = !tg.textContent;
+    wrap.appendChild(tg);
+  }
 
   if (row.kind === 'field') {
     const inp = document.createElement('input');
@@ -488,6 +547,7 @@ function sigOf(rows) {
       try { s += r.key + '=' + r.read(P) + ';'; } catch (e) { s += r.key + '!;'; }
     }
     if (r.when) { try { s += r.when(P) ? '+' : '-'; } catch (e) {} }
+    if (r.tag) s += r.key + '~' + tagText(r, P) + ';';   // WS-503 follow-up: the tag relights its block
     for (const o of hidersOf(r)) {
       try { if (o.hide) s += o.hide(P) ? 'h' : 'v'; } catch (e) {}
       try { if (o.off) s += o.off(P) ? 'x' : 'o'; } catch (e) {}   // CONFIG-MATRIX step 4: greyed / live
@@ -524,6 +584,10 @@ function slotBlock(row) {
 function slotReset() { slots = []; }
 // called by the editor at the end of every visibility pass
 function sync() {
+  relight();
+  tagSchedule();   // WS-503 follow-up: the tag's measurement, once the build holds still
+}
+function relight() {
   for (const s of slots)
     if (s.el.isConnected && slotSig(s.row) !== s.el._dfSig) slotFill(s.el, s.row);
   if (inlineHost && inlineHost.el.isConnected) {
