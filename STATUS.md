@@ -1,15 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T21:30:55Z (UTC)
+- updated: 2026-12-24T21:32:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
-- last progress: 21:30Z BATTERY: FAIL — never deliver red. | totals: 464 PASS, 44 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
-- queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end)
-2. reds-fulltip-2 (from * A0 REDS with A0's go; ref 88761dc5a, list fulltip/reds-fulltip-2.txt @ e8c6f5ee7 (updated: SKIS, UNIFY, WS109, SLOPE, GLIDE, APSMOOTH moved to another worker), no build, one lane): STARTS on whichever frees first: HERE when the livery-defmap-gates candidate battery ends, or on the parked helper session_01RorUqHfDobXdZ7qLZc12q6 (created 18:38Z, its start refused for the session limit; asked again when the base helper ends) (the sender: "start when your current job ends"). Pre-read: 106 gates + DERIVED 10 of 46. SKIPPED-BROWSER here (W8 is node only; README: "if it can't run there, write SKIPPED-BROWSER"): PRECISE, GARAGEBUGS-PAGE (plane_shot.js), NOCONES (page_rig.js), DMGCERTCOST (its own Chrome) - taken out of their lines; the NOCONES and DMGCERTCOST lines are then empty and not run. CLOUD (hand-checked node) and the node-page gates (ENGHEADS-PAGE, SIMDIVERGE, BOOTLIFT, DMGUPLOAD, GARAGEIDS: tools/_page_node.js) run. tools/run_gates_long.js (an uncommitted runner copy, timer 3 h) is made as the list says and never committed.
-3. topdir-1 (from * Livery; not a ready candidate, so FIFO after reds-fulltip-2, which came first; the sender asked 'after cubflash-2 and skinflip-1'): core node battery on claude/topdir-wip 935e36e34 + base 88761dc5a (no full battery of 88761dc5a held here: reds-fulltip-2 runs only a fifth of it, so the base is run too), build each, --jobs=2, browser/timing rows SKIPPED.
-4. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
+- running job: reds-fulltip-2 (from * A0 REDS; ref 88761dc5a, 19 lines one at a time, one lane, push after every line)
+- last progress: 21:32Z reds-fulltip-2 STARTED (line 2 of 19)
+- queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end) - the CANDIDATE side finished here 21:30Z (464 PASS / 44 FAIL / 0 NO VERDICT, pushed to claude/ci-results-livery-defmap-gates); comparison and merge when the base ends.
+2. topdir-1 (from * Livery; not a ready candidate, so FIFO after reds-fulltip-2, which came first; the sender asked 'after cubflash-2 and skinflip-1'): core node battery on claude/topdir-wip 935e36e34 + base 88761dc5a (no full battery of 88761dc5a held here: reds-fulltip-2 runs only a fifth of it, so the base is run too), build each, --jobs=2, browser/timing rows SKIPPED.
+3. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
