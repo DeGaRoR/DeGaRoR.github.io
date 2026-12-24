@@ -1,0 +1,5 @@
+  builds/candidates/c337_drafting_2026-11-13.json | half tanks as loaded     | tricycle m 1308 | cgX 1.544 mainX 1.440 twX -1.091 | cg-mains 0.105 tw-cg -2.635 twShare -0.041 | noseOver 4.5 tipBack -4.5 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | solo · full fuel         | tricycle m 1312 | cgX 1.643 mainX 1.531 twX -1.018 | cg-mains 0.113 tw-cg -2.661 twShare -0.044 | noseOver 4.7 tipBack -4.7 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | solo · reserves          | tricycle m 1182 | cgX 1.579 mainX 1.562 twX -0.999 | cg-mains 0.017 tw-cg -2.578 twShare -0.006 | noseOver 0.7 tipBack -0.7 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | full cabin · full fuel   | tricycle m 1712 | cgX 1.933 mainX 1.737 twX -0.787 | cg-mains 0.196 tw-cg -2.720 twShare -0.078 | noseOver 9.2 tipBack -9.2 | NOT ON ITS WHEELS
+  builds/candidates/c337_drafting_2026-11-13.json | full cabin · reserves    | tricycle m 1582 | cgX 1.812 mainX 1.811 twX -0.755 | cg-mains 0.002 tw-cg -2.567 twShare -0.001 | noseOver 0.1 tipBack -0.1

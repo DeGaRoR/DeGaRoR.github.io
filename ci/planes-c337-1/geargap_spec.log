@@ -1,0 +1,5 @@
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | half tanks as loaded     | tricycle m 916 | cgX 0.675 mainX 1.268 twX -0.344 | cg-mains -0.593 tw-cg -1.019 twShare 0.368 | noseOver -27.2 tipBack 27.2
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | solo · full fuel         | tricycle m 917 | cgX 0.678 mainX 1.267 twX -0.345 | cg-mains -0.589 tw-cg -1.023 twShare 0.365 | noseOver -24.4 tipBack 24.4
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | solo · reserves          | tricycle m 787 | cgX 0.675 mainX 1.268 twX -0.343 | cg-mains -0.593 tw-cg -1.018 twShare 0.368 | noseOver -26.5 tipBack 26.5
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | full cabin · full fuel   | tricycle m 1157 | cgX 0.786 mainX 1.271 twX -0.342 | cg-mains -0.484 tw-cg -1.129 twShare 0.300 | noseOver -23.2 tipBack 23.2
+  /tmp/claude-0/s/347597138356/scratchpad/c337/c337_raw_spec.json | full cabin · reserves    | tricycle m 1027 | cgX 0.796 mainX 1.271 twX -0.341 | cg-mains -0.475 tw-cg -1.137 twShare 0.295 | noseOver -24.8 tipBack 24.8
