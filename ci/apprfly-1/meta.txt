@@ -9,3 +9,5 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: cd flyDiy && D=../ci/apprfly-1 && mkdir -p $D && node --max-old-space-size=3500 tools/_apprfly_check.js > $D/gate.txt 2>&1; e1=$?; node --max-old-space-size=3500 tools/_apprfly_check.js --selftest > $D/selftest.txt 2>&1; e2=$?; { echo "DONE apprfly-1: $(grep -E "^GATE " $D/gate.txt | tail -1 || true)"; echo; echo "ref 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8, built here (uncommitted, never pushed). gate.txt and selftest.txt are kept whole (pushed beside this file)."; echo; echo "== _apprfly_check.js: exit $e1"; grep -E "^GATE |^ *(FAIL|✗)" $D/gate.txt | sed "s/^/  /"; echo; echo "== _apprfly_check.js --selftest: exit $e2"; grep -E "^GATE |^ *(FAIL|✗)|selftest|SELFTEST" $D/selftest.txt | sed "s/^/  /"; } > $D/summary.txt; printf "gate.txt\nselftest.txt\n" > $D/extrafiles; cat $D/gate.txt $D/selftest.txt
 out: claude/ci-results-apprfly-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-24T06:18:10Z

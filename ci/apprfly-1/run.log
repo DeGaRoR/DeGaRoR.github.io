@@ -1,0 +1,32 @@
+  .. 2 rufus_2026-10-18_certified.json w1: completed, 0 GA, past aim 20 m, sink 0.81, gsWhy record
+  .. 3 cub_2026-09-20_corrected.json HOME: completed, 0 GA, past aim -15 m, sink 0.79, gsWhy record
+  ok   1a a set end: source record, the set slope  (record 9 deg)
+  ok   1b its line ends at the aim, on the ground  (2596.1,-16150.8,179.7)
+  ok   1c its line starts at the set final (faf + aim from the aim)  (1570 m)
+  ok   1d a base point sets the final: its distance out along the runway  (1200)
+  ok   1e an end with nothing set: computed  (computed)
+  ok   2a flew the set approach (9 deg, aim 70 m)  (record 9 deg / aim 70, gsWhy record)
+  ok   2b down first time, completed  (completed, 0 GA)
+  ok   2c touched within -30..80 m of the set aim  (20 m)
+  ok   2d flared: sink under 1.8 m/s  (0.81)
+  ok   3a flew the set approach (3 deg, aim 300 m)  (record 3 deg / aim 300, gsWhy record)
+  ok   3b down first time, completed  (completed, 0 GA)
+  ok   3c touched within -30..80 m of the set aim  (-15 m)
+  ok   3d flared: sink under 1.8 m/s  (0.79)
+GATE APPRFLY: PASS
+  .. 2 rufus_2026-10-18_certified.json w1: completed, 0 GA, past aim 4 m, sink 0.92, gsWhy type
+  .. 3 cub_2026-09-20_corrected.json HOME: completed, 0 GA, past aim 25 m, sink 1.05, gsWhy type
+  ok   1a a set end: source record, the set slope  (record 9 deg)
+  ok   1b its line ends at the aim, on the ground  (2596.1,-16150.8,179.7)
+  ok   1c its line starts at the set final (faf + aim from the aim)  (1570 m)
+  ok   1d a base point sets the final: its distance out along the runway  (1200)
+  ok   1e an end with nothing set: computed  (computed)
+  ok   2b down first time, completed  (completed, 0 GA)
+  ok   2c touched within -30..80 m of the set aim  (4 m)
+  ok   2d flared: sink under 1.8 m/s  (0.92)
+  ok   3b down first time, completed  (completed, 0 GA)
+  ok   3c touched within -30..80 m of the set aim  (25 m)
+  ok   3d flared: sink under 1.8 m/s  (1.05)
+  FAIL 2a flew the set approach (9 deg, aim 70 m)  (no record flown, gsWhy type)
+  FAIL 3a flew the set approach (3 deg, aim 300 m)  (no record flown, gsWhy type)
+GATE APPRFLY SELFTEST: PASS (rows 2a, 3a caught the flights without the record)

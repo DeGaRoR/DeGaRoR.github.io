@@ -1,0 +1,11 @@
+DONE apprfly-1: GATE APPRFLY: PASS
+
+ref 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8, built here (uncommitted, never pushed). gate.txt and selftest.txt are kept whole (pushed beside this file).
+
+== _apprfly_check.js: exit 0
+  GATE APPRFLY: PASS
+
+== _apprfly_check.js --selftest: exit 0
+    FAIL 2a flew the set approach (9 deg, aim 70 m)  (no record flown, gsWhy type)
+    FAIL 3a flew the set approach (3 deg, aim 300 m)  (no record flown, gsWhy type)
+  GATE APPRFLY SELFTEST: PASS (rows 2a, 3a caught the flights without the record)
