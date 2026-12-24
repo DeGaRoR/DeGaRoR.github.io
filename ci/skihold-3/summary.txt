@@ -1,6 +1,70 @@
-H4 COMPLETE (stage 1 + stage 2: H4 vs M SAME on every stage-2 gate, verdicts and red rows by name). B4 running on helper 1. H3/B3 below are SUPERSEDED (Pilot amendment 2).
+STAGE 1 DONE (H4/B4). H4 is complete (stage 2 SAME as M); B4's stage 2 is running on helper 1. Earlier H3/B3 sections are below, SUPERSEDED.
+H4 22968402e (box) vs skihold-2 M 9bc7a13a5; B4 dcf4071d8 (helper 1, claude/ci-results-skihold-3b 75e38c2, logs copied) vs B 3456d75df.
 
-######## H4 22968402e (amendment 2) STAGE 1: SKISARDENT FAIL (1) vs M FAIL (1)
+######## STAGE 1 SKISARDENT: H4 FAIL (1) | M FAIL (1) | B4 FAIL (2) | B FAIL (2)
+-- H4 vs M:
+--- SKISARDENT: H4 FAIL (1) | M FAIL (1)  [DIFFERS]
+    H4 only: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4630 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    M only: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    rows on both: 0
+   H4 ok rows: POWDER TO off in 63 m (118 m left), 15 m at 256 m; PACKED TO off in 51 m (125 m left). Direct: packed off, roll 51 m, 55 kt, 15 m at 216 m; powder off, roll 63 m, 48 kt, 15 m at 256 m.
+-- B4 vs B:
+--- SKISARDENT: B4 FAIL (2) | B FAIL (2)  [DIFFERS]
+    B4 only: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8337 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    B only: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5509 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    rows on both: 1
+   B4 PACKED TAKE-OFF still 'off in null m' (as on B). Its direct run ends in ROLL, not TAXI: at the t 150 s cut it is still rolling at 20.95 m/s (41 kt), throttle 1.00, no lift-off (trace B4_tr.skis_packed.to.tsv, last row '149.9 ROLL 20.95 ...'). On B it never left TAXI.
+   B4 POWDER TAKE-OFF is ok again: 'off in 62 m (119 m of the strip left), 15 m over the lift-off point at 267 m' (B3: FAIL at 253 m; B: ok, 298 m). Direct: off, roll 62 m, 45 kt, 15 m at 267 m, 119 m left, sink 19.2 cm.
+   PACKED LANDING overrun FAIL on all: yields M 4511, H4 4630, B 5509, B4 8337.
+
+######## STAGE 2 H4 vs M (SAME on all 7):
+--- ALTIPORT: H4 FAIL (1) / FAIL (2) / FAIL (3) / PASS | M FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
+    rows on both: 8
+--- LINEUP: H4 FAIL (6) | M FAIL (6)  [SAME]
+    rows on both: 6
+--- PILOT: H4 PASS / PASS / PASS | M PASS / PASS / PASS  [SAME]
+    rows on both: 0
+--- SKIS: H4 PASS | M PASS  [SAME]
+    rows on both: 0
+--- SKISFLY: H4 PASS | M PASS  [SAME]
+    rows on both: 0
+--- TAKEOFF: H4 FAIL | M FAIL  [SAME]
+    rows on both: 1
+--- UNIFY: H4 FAIL / FAIL / FAIL / FAIL | M FAIL / FAIL / FAIL / FAIL  [SAME]
+    rows on both: 5
+
+######## H4 SKISARDENT table
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1220.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.38,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":28,"stopLeft":93},"stopLeft":35,"wallS":1156}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":68.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":24.8,"tRoll":29.9,"holdSlide":2.6,"to15m":256,"stripLeftAtLiftoff":118,"wallS":255}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1221.13,"ph":"ROLLOUT","V":6.84,"tail":{"s":195.9,"off":3.1,"clr":0.43,"ground":1053.6},"cg":{"s":202.4,"off":4},"reason":null},"damage":{"yields":4630,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1223.6,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1129}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":119,"maxSkiSinkCm":0.8,"maxSoftZcm":0.8,"skiPos":[0.98],"roll":51,"vLiftoff":28.1,"tRoll":77.3,"holdSlide":27.1,"to15m":216,"stripLeftAtLiftoff":125,"wallS":363}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 28 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (118 m of the strip left), 15 m over the lift-off point at 256 m, no damage
+  ok   PACKED, TAKE-OFF: off in 51 m (125 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4630 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+
+######## B4 SKISARDENT table
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":808.9,"maxSkiSinkCm":19.5,"maxSoftZcm":19.5,"skiPos":[1,1],"landing":{"run":81,"sink":-1.66,"V":21.8,"offCentre":0,"pastAim":18,"k":1,"three":true,"onStrip":true,"tdIn":31,"stopLeft":98},"stopLeft":35,"wallS":607}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":72,"maxSkiSinkCm":19.2,"maxSoftZcm":19.2,"skiPos":[0.98],"roll":62,"vLiftoff":23.3,"tRoll":34.8,"holdSlide":9.4,"to15m":267,"stripLeftAtLiftoff":119,"wallS":193}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144,"persona":"expert","firstYield":{"t":811.43,"ph":"ROLLOUT","V":4.84,"tail":{"s":199.2,"off":1.4,"clr":0.18,"ground":1055},"cg":{"s":205.5,"off":2.4},"reason":null},"damage":{"yields":8337,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":819.6,"maxSkiSinkCm":1,"maxSoftZcm":1,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":607}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"ROLL","t":150,"maxSkiSinkCm":0.8,"maxSoftZcm":0.8,"skiPos":[0.98],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":10.8,"to15m":null,"stripLeftAtLiftoff":null,"wallS":435}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 31 m in at 21.8 m/s, run 81 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.5 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 62 m (119 m of the strip left), 15 m over the lift-off point at 267 m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8337 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+
+################ SUPERSEDED (H3 / B3) ################
+
 --- SKISARDENT: H4 FAIL (1) | M FAIL (1)  [DIFFERS]
     H4 only: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4630 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
     M only: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
@@ -9,7 +73,6 @@ H4 COMPLETE (stage 1 + stage 2: H4 vs M SAME on every stage-2 gate, verdicts and
    Direct packed TO: off, roll 51 m, 55 kt, 15 m at 216 m, 125 m left, sink 0.8 cm, 0 y / 0 b.
    Direct powder TO: off, roll 63 m, 48 kt, 15 m at 256 m, 118 m left, sink 18.9 cm, 0 y / 0 b.
 
-######## H4 SKISARDENT table
 Refs (HEADs checked, built uncommitted): H3 17808061b (box); baseline for H3 = skihold-2's M 9bc7a13a5 logs; B 3456d75df (brutus-1 tip) and B3 baabc42f4 on helper 1 (claude/ci-results-skihold-3b 200f715, logs copied in). Old B3 8fe0434f7 never run (Pilot's amendment).
 
 -- H3 vs M:
@@ -88,7 +151,6 @@ GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), 
   FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4630 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 GATE SKISARDENT: FAIL (1)
 
-######## H4 STAGE 2 vs M by gate name
 --- ALTIPORT: H4 FAIL (1) / FAIL (2) / FAIL (3) / PASS | M FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
     rows on both: 8
 --- LINEUP: H4 FAIL (6) | M FAIL (6)  [SAME]
