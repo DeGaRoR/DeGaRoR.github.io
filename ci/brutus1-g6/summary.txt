@@ -1,0 +1,42 @@
+DONE brutus1-g6: card 77/9/1, NEW rows 10 (ENGN (ENV), ULTRALIGHT, FARSLOTS, REALBAND, ANGLEDLEG (ENV), WORKSHOP, WATERDAMP)
+CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (built here, build uncommitted; HEAD checked) - 87 gates in 8 chunks of 11 (card_01..08.txt, concatenated in card.txt), run_gates_long (10800_000), --jobs=2 --no-build.
+MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built, not rebuilt; HEAD checked; tree clean) - the card's red gates once, same run_gates_long, --jobs=2 --no-build -> master.log.
+Verdicts only from each gate's own GATE line. No gate was killed (no exit code null / SIGKILL / ETIMEDOUT), so no retries. FARSLOTS threw (no GATE line) = NO VERDICT; a throw is not a memory kill, so it was not re-run.
+Not on master (ENV): ENGN, ANGLEDLEG - dropped from the master run; their rows are card-only by construction.
+
+card: PASS 77 | FAIL 9: DMGSCAR, ENGN, ULTRALIGHT, MISSIONFEAS, REALBAND, DMGDAMP, ANGLEDLEG, WORKSHOP, WATERDAMP | NO VERDICT 1: FARSLOTS | CUT 0 | SKIPPED 0
+master (8 run): FAIL: DMGSCAR, MISSIONFEAS, DMGDAMP | PASS: ULTRALIGHT, FARSLOTS, REALBAND, WORKSHOP, WATERDAMP
+
+=== per red gate, card vs master BY ROW ===
+DMGSCAR  card FAIL (2 of 111) | master FAIL (2 of 111)
+  same: FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  same: FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+ENGN  card FAIL (1) | master: not on master (ENV)
+  NEW (ENV): FAIL 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less  <- 1 engines, step 0
+ULTRALIGHT  card FAIL (1) | master PASS
+  NEW: FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+MISSIONFEAS  card FAIL (2) | master FAIL (2)
+  same: FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  same: FAIL 3d ...and stops on the stand  (913.4 m)
+FARSLOTS  card NO VERDICT (threw, no GATE line) | master PASS
+  NEW: ReferenceError: FSHARE is not defined  (at buildQuadSlots, eval in tools/_farslots_check.js:60, called from :79; the source line: "if (old !== geo) { Q.m.geometry = geo; if (FSHARE && old) old.setIndex(null);")
+REALBAND  card FAIL | master PASS
+  NEW: FAIL camelm moved, the core changed (3fce445188586285 -> 7cca13919d1174bd): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+DMGDAMP  card FAIL (4) | master FAIL (4)
+  same: FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+  same: FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+  same: FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+  same: FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+ANGLEDLEG  card FAIL | master: not on master (ENV)
+  NEW (ENV): FAIL the cub joins and draws its gear as on master  (spec d0649d7756ed (pin d92d1422205a), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  NEW (ENV): FAIL the c172r joins and draws its gear as on master  (spec 2e2c2c18c48a (pin c2871a28a89f), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  NEW (ENV): FAIL the c172r-retract joins and draws its gear as on master  (spec ab9c567c41a5 (pin 4243cc8915e8), gear 6c9ace20333a (pin 6c9ace20333a))
+WORKSHOP  card FAIL (2) | master PASS
+  NEW: FAIL 3c the menu: every one placed, kept or hidden (29)  (NOT PLACED: engines)
+  NEW: FAIL 3g the hidden screen controls all exist (a rename would leave one showing)  (#gStore)
+WATERDAMP  card FAIL (1) | master PASS
+  NEW: FAIL the user's Cub: no runaway cost - the median frame sinking 3.13 ms within 2 x the floating ditch's 1.52 ms
+  (a frame-time row: this box's CPU timing, one run each side)
+only on master: none
+
+Notes (helper 6): ci/brutus1-g6/ is at the repo root (the p6.txt paths), not under flyDiy/. The job file's single 87-gate run was split into 8 chunks per p6.txt (7 x 11 + 1 x 10). The FLYDIY_STALE_OK env was not set (the job file does not set it). Neither build was committed, and both run_gates_long.js copies were deleted.
