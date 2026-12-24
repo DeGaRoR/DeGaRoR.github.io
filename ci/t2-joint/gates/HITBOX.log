@@ -1,0 +1,52 @@
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 61 ms)
+  ok   pietenpol stands a shape  (68 pieces, 48 ms)
+  ok   tigermoth stands a shape  (84 pieces, 59 ms)
+  ok   stearman stands a shape  (102 pieces, 83 ms)
+  ok   camel stands a shape  (112 pieces, 126 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 56 ms)
+  ok   sesqui stands a shape  (104 pieces, 98 ms)
+  ok   jodel stands a shape  (44 pieces, 25 ms)
+  ok   c172 stands a shape  (45 pieces, 26 ms)
+  ok   chinook stands a shape  (61 pieces, 30 ms)
+  ok   caravan stands a shape  (50 pieces, 48 ms)
+  ok   rv stands a shape  (43 pieces, 45 ms)
+  ok   savannah stands a shape  (44 pieces, 21 ms)
+  ok   ul1 stands a shape  (48 pieces, 25 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 49 ms)
+  ok   motorglider stands a shape  (52 pieces, 38 ms)
+  ok   radial stands a shape  (52 pieces, 49 ms)
+  ok   etrainer stands a shape  (57 pieces, 55 ms)
+  ok   ttail stands a shape  (43 pieces, 22 ms)
+  ok   vtail stands a shape  (53 pieces, 57 ms)
+  ok   mw5 stands a shape  (49 pieces, 19 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 29 ms)
+  ok   ls4 stands a shape  (53 pieces, 57 ms)
+  ok   da62 stands a shape  (48 pieces, 34 ms)
+  ok   twinBush stands a shape  (51 pieces, 22 ms)
+  ok   skymaster stands a shape  (54 pieces, 32 ms)
+  ok   p38 stands a shape  (60 pieces, 40 ms)
+  ok   pushPull stands a shape  (56 pieces, 24 ms)
+  ok   trimotor stands a shape  (49 pieces, 31 ms)
+  ok   fourEngine stands a shape  (51 pieces, 34 ms)
+  ok   beaver stands a shape  (45 pieces, 22 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  time each in a fraction of a second  (slowest 126 ms, first calls pay the JIT; 400 ms was the limit)
+3. the captures (the page in node)
+GATE HITBOX: FAIL (fs is not defined)
+[stderr]
+ReferenceError: fs is not defined
+    at /workspace/wt-t2-joint/flyDiy/tools/_hitbox_check.js:191:52
+(exit code 1)

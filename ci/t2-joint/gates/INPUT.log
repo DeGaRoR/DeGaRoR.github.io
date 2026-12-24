@@ -1,0 +1,8 @@
+=== INPUT ===
+G2480 side: the +z main sits 0.82 m to the LEFT; 5 s at thr 0.70 (propeller moments off), the nose toward the left: no brake -0.000, [ (brakeD 0.50) 0.584, ] (brakeD -0.50) -0.584
+  pilot/ctl: bank held 33°, pitch +6.8° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  pilot/keys: bank held 38° (ArrowRight → right), pitch +7.3° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 4.2°, alt loss 12 m, ENROUTE OK
+  club/ctl: bank held 33°, pitch +8.4° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+235/235 checks
+GATE INPUT: PASS

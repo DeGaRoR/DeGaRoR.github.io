@@ -12,3 +12,121 @@ G3 exit 0: cd flyDiy && echo "RUN start $(date -u +%FT%TZ) HEAD $(git rev-parse 
    RUN exit 1 end 2026-12-24T13:43:30Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(COOK|BUILD2|RUN ))
 files: ./ (16 files, from /workspace/worker6/t2-joint-files)
+
+==== GARAGE + WORLD SUMMARY (t2-joint on 2bedc5ec0; started before the later corrections to fb990f84f / 56bb6860e, finished as it was) ====
+NOTHING committed. Built, cooked, built again, gated in a throwaway worktree.
+BUILD2 exit 0
+COOK fleet_spots exit 0
+COOK premises_cook exit 0
+COOKED changed flyDiy/src/core/premises_packs.json
+COOKED changed flyDiy/src/viewer/fleet_spots_pack.js
+COOKED files copied: 14
+RUN exit 1 end 2026-12-24T13:43:30Z
+RUN start 2026-12-24T12:22:08Z HEAD 2bedc5ec08305c8d73f847fde19502746a7acdf9
+cooked files copied under cook/ at their repo paths: 14 changed or new, 12 deleted (list: cook_copied.txt)
+-- cook_status.txt (git status --short after both cooks; includes the first build's own built files) --
+ D flyDiy/career_core.67203272.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ D flyDiy/media/world/jolene/premises/p_2_0.7d26f0e3.bin
+ D flyDiy/media/world/jolene/premises/p_31_0.7f1e2a7c.bin
+ D flyDiy/media/world/jolene/premises/p_4_m36.2c8753ff.bin
+ D flyDiy/media/world/jolene/premises/p_m16_m93.e0657ad2.bin
+ D flyDiy/media/world/jolene/premises/p_m1_2.4329d9a2.bin
+ D flyDiy/media/world/jolene/premises/p_m20_m53.9cf509c1.bin
+ D flyDiy/media/world/jolene/premises/p_m34_m76.4cb03eb4.bin
+ D flyDiy/media/world/jolene/premises/p_m3_m68.a2d47283.bin
+ D flyDiy/media/world/jolene/premises/p_m6_m69.691e0f9d.bin
+ D flyDiy/media/world/jolene/premises/p_m7_m31.f61b14e2.bin
+ D flyDiy/media/world/jolene/premises/t_default.0d296fa2.bin
+ D flyDiy/media/world/jolene/premises/t_town.a84905f5.bin
+ M flyDiy/src/core/premises_packs.json
+ M flyDiy/src/viewer/fleet_spots_pack.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? flyDiy/career_core.eb215d47.js
+?? flyDiy/handbook.77c5e16d.js
+?? flyDiy/media/world/jolene/premises/p_2_0.5666c523.bin
+?? flyDiy/media/world/jolene/premises/p_31_0.b21e8e8f.bin
+?? flyDiy/media/world/jolene/premises/p_4_m36.561970a2.bin
+?? flyDiy/media/world/jolene/premises/p_m16_m93.d1ef663c.bin
+?? flyDiy/media/world/jolene/premises/p_m1_2.a66bb2fc.bin
+?? flyDiy/media/world/jolene/premises/p_m20_m53.21b7e647.bin
+?? flyDiy/media/world/jolene/premises/p_m34_m76.584a8d77.bin
+?? flyDiy/media/world/jolene/premises/p_m3_m68.5dc13d9e.bin
+?? flyDiy/media/world/jolene/premises/p_m6_m69.44cff578.bin
+?? flyDiy/media/world/jolene/premises/p_m7_m31.adf2c386.bin
+?? flyDiy/media/world/jolene/premises/t_default.7a5a50d5.bin
+?? flyDiy/media/world/jolene/premises/t_town.db243e1a.bin
+
+NOT RUN: CARDS SKIPPED-BROWSER (headless Chrome); SCENERYED SKIPPED-TIMING (_scenery_ed_check.js row 9: wall-clock budgets on hrtime). Full log of each gate: gates/<ID>.log (run with --verbose added).
+
+---- GATES on 2bedc5ec0 (30 gates, 37 jobs) ----
+-- every gate's verdict line (GATE <ID>: ..., from its own log) --
+GATE INPUT: PASS
+GATE TAXICLEAR: FAIL (8)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE LINEUP: FAIL (6)
+GATE DEFAULT: PASS
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE PLANETHUMB: PASS
+GATE PLANELISTS: FAIL
+GATE MEDIA: FAIL
+GATE HANDLE: PASS
+GATE DRAFTING: PASS
+GATE COMMITHYGIENE: PASS
+GATE NACLAG: PASS
+GATE SHEETWORKER: PASS
+GATE PARTS: PASS
+GATE DESIGN: PASS
+GATE NEWPLANE: PASS
+GATE FLEET: PASS
+GATE PREMCOOK: PASS
+GATE PARKED: PASS
+GATE HITBOX: FAIL (fs is not defined)
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE GAMEPREM: PASS
+GATE STORAGE: PASS
+GATE STAGES: PASS
+GATE STORY: PASS
+GATE CANDIDATES: PASS
+GATE NAMES: PASS
+GATE TECH: PASS
+GATE TANKMOUNT: PASS
+-- every line starting "FAIL" or "  FAIL", per gate log, word for word --
+[LINEUP]
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+[MEDIA]
+  FAIL index.html grew 0.49 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  FAIL index.html names career_core.eb215d47.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+[PLANELISTS]
+  FAIL core: the career, the Market and the contracts must not read the lists
+  FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
+[TAXICLEAR]
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+NOTE: HITBOX "GATE HITBOX: FAIL (fs is not defined)" - the gate threw (a ReferenceError in the check), no FAIL rows; see gates/HITBOX.log.
