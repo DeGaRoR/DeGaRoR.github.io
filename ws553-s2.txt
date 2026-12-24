@@ -1,0 +1,8 @@
+# JOB ws553-s2: the gates of claude/ws553-pins-w (WS-553 Part A pins: the SNAPSHOTS stamp + the cub/jodel/c172/metal POD pins) on brutus-1 c361a101f4, for * Garage · phone UI (via A0 Assist). Run from flyDiy/. Out: claude/ci-results-ws553-s2 (commit ci/ws553-s2 only; never commit a build or a source file). ~12 min.
+git fetch -q origin claude/ws553-pins-w && git checkout -q -f 4f99d25b8f && test "$(git rev-parse --short=10 HEAD)" = "4f99d25b8f" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-s2; node tools/build.js > ci/ws553-s2/build.log 2>&1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=SNAPSHOTS,CONTRACTS,FREIGHT,PROCURE,COMMITHYGIENE > ci/ws553-s2/gates.log 2>&1
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=POD > ci/ws553-s2/pod.log 2>&1
+node tools/_pod_check.js --show > ci/ws553-s2/pod_show.log 2>&1
+git checkout -q -f -- src tools builds
+# summary.txt: the GATE lines and every FAIL row word for word; and from pod_show.log the 'no pod - the certificate ... 300 flown steps' and 'pod off, the whole def' rows of cub, jodel, c172, metal (ok or FAIL) word for word.
