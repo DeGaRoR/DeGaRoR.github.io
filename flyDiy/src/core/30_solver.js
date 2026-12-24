@@ -1949,7 +1949,7 @@ function makeSim(def, world) {
     const lS = SX !== undefined ? SX.lat : (SKI_LAT[sc] != null ? SKI_LAT[sc] : SKI_LAT[0]);
     // (its side force builds with the slip angle - the runners and edges as a keel, SKI_RULES.cn per radian - up to the
     // Coulomb limit: the tyre's own law, G1844, with a ski's slope; a bang-bang edge gave no yaw damping on a take-off)
-    let kL = lS * fS / Math.max(Math.abs(vq), 0.15, avr * lS / SKI_RULES.cn) + 0.5 * Rp / Math.max(avr, 0.3);
+    let kL = lS * fS / Math.max(Math.abs(vq), 0.15, avr * lS / SKI_RULES.cn) + (SX !== undefined && SX.latPl != null ? SX.latPl : 0.5) * Rp / Math.max(avr, 0.3);   // (latPl: a TEST knob, never set by a row)
     if (kL > m[i] / dt) kL = m[i] / dt;
     if (flat) {
     f[i3]   -= kR*vr*hx + kL*vq*lx;
