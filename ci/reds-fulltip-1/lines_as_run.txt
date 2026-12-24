@@ -15,3 +15,4 @@ L14 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
 L15 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 L16 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
 L17 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+L18 for n in 1 12 50 17 24 97 107 123 11 106; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 46; a row per aeroplane in summary.txt
