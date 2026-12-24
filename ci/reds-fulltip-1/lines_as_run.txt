@@ -14,3 +14,4 @@ L13 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
 L14 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
 L15 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 L16 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+L17 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
