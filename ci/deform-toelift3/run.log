@@ -1,0 +1,21 @@
+HEAD 8a5ccf49fd843ad125e386bd948485c96449bfc7
+build exit 0
+a_T1.7_B6_V12.log exit 0 12:19:48
+b_T1.7_B6_V12.log exit 0 12:20:40
+a_T1.7_B8_V12.log exit 0 12:21:13
+b_T1.7_B8_V12.log exit 0 12:22:13
+a_T1.7_B4_V20.log exit 0 12:22:46
+STOPPED 12:22:55 by A0 REDS reds-fullbr-2 (one lane on the box); 4 of 16 runs done (T1.7 6,12 and 8,12, a+b). The rest goes to a helper.
+RESUME HEAD 8a5ccf49fd843ad125e386bd948485c96449bfc7 12:23:22
+a_T1.7_B4_V20.log exit 0 12:23:57
+b_T1.7_B4_V20.log exit 0 12:24:50
+a_T1.7_B6_V20.log exit 0 12:25:21
+b_T1.7_B6_V20.log exit 0 12:26:11
+a_T2.7_B6_V12.log exit 0 12:26:40
+b_T2.7_B6_V12.log exit 0 12:27:29
+a_T2.7_B8_V12.log exit 0 12:28:00
+b_T2.7_B8_V12.log exit 0 12:28:52
+a_T2.7_B6_V20.log exit 0 12:29:24
+b_T2.7_B6_V20.log exit 0 12:30:18
+a_T2.7_B8_V20.log exit 0 12:30:50
+b_T2.7_B8_V20.log exit 0 12:31:44

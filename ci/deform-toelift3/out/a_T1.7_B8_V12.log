@@ -1,0 +1,16 @@
+--set 9.bullS=8,9.vP=12,10.bullS=0,9.toeLift=1.7 (a)
+SET GROUND_SOFT[9].bullS = 8
+SET GROUND_SOFT[9].vP = 12
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 1.7
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":15.92,"run":22.3,"t":1.8,"aMean":5.68,"muEff":0.579,"bands":[{"from":15.9,"to":12.7,"a":3.326},{"from":12.7,"to":8,"a":7.561}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":68.9}
+SKIROLL {"case":"cub_powder_back","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":15.92,"run":29.6,"t":2.7,"aMean":4.277,"muEff":0.436,"bands":[{"from":15.9,"to":12.7,"a":3.161},{"from":12.7,"to":8,"a":4.401},{"from":8,"to":3.2,"a":8.503}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.8}
+SKIROLL {"case":"pc6_powder","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":19.48,"run":62.1,"t":6.6,"aMean":3.059,"muEff":0.312,"bands":[{"from":19.5,"to":15.6,"a":2.784},{"from":15.6,"to":9.7,"a":3.469},{"from":9.7,"to":3.9,"a":3.131}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16,"capsized":false,"maxPitchDeg":6.2}
+SKIROLL {"case":"pc6_powder_back","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":19.48,"run":60.4,"t":6.5,"aMean":3.143,"muEff":0.32,"bands":[{"from":19.5,"to":15.6,"a":2.855},{"from":15.6,"to":9.7,"a":3.61},{"from":9.7,"to":3.9,"a":3.173}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16,"capsized":false,"maxPitchDeg":6.2}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 15.92 | 22.3 | 1.8 | 5.68 (0.579) | 0.12 | 15.9->12.7: 3.326; 12.7->8: 7.561 | 0 | true |
+| cub_powder_back | 609 | 15.92 | 29.6 | 2.7 | 4.277 (0.436) | 0.12 | 15.9->12.7: 3.161; 12.7->8: 4.401; 8->3.2: 8.503 | 0 | true |
+| pc6_powder | 1460 | 19.48 | 62.1 | 6.6 | 3.059 (0.312) | 0.12 | 19.5->15.6: 2.784; 15.6->9.7: 3.469; 9.7->3.9: 3.131 | 16 | false |
+| pc6_powder_back | 1460 | 19.48 | 60.4 | 6.5 | 3.143 (0.32) | 0.12 | 19.5->15.6: 2.855; 15.6->9.7: 3.61; 9.7->3.9: 3.173 | 16 | false |
