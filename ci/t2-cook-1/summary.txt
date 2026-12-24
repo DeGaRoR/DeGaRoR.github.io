@@ -1,4 +1,5 @@
-DONE t2-cook-1: cook 628899fe6 (push exit 0); gates P PASS 3 / not PASS 3; B PASS 0 / not PASS 6
+DONE t2-cook-1: cook 628899fe6 (push exit 0); gates P PASS 3 / not PASS 3; B PASS 4 / not PASS 2
+NOTE (fix commit, nothing re-run): the first summary read the B side from a wrong file name in my comparer (every B gate showed NO VERDICT); regenerated from the same logs.
 
 t2-cook-1 (World, archetypes retired T2). STEP 1 on world/t2-archretire 9f826273e (HEAD checked), from flyDiy/: build.js (never committed), premises_cook.js --island jolene, fleet_spots.js --cook; spots_diff.txt from spots_diff.js (both files' FLEET_SPOTS_PACK JSON parsed: git show HEAD: vs the working file); committed ONLY src/core/premises_packs.json, media/world/jolene/premises/* and src/viewer/fleet_spots_pack.js as "t2-cook-1 cook (WORKER-1)", fast-forward push to world/t2-archretire (no force). STEP 2: A = the cook commit, B = fd1af7502, each built (never committed), run_gates --no-build --verbose --jobs=2 --only=HITBOX,PARKED,TAXICLEAR,LINEUP,PREMCOOK,STAGES, one side at a time. Logs whole: gates_A.log, gates_B.log, premises_cook.log, fleet_spots.log, cook_stat.txt, the build logs, run.log.
 COOK SHA: 628899fe662d2876b23317345ab1763ca42929bb
@@ -93,33 +94,19 @@ TOTAL spots that differ: 0
 
 
 # A-only reds (red or no verdict on A, PASS on B):
-  none
+  HITBOX  S: FAIL | B: PASS
 
 # every FAIL / WARN row on ONE side only, by gate (times in s / ms ignored):
   HITBOX  A only (B lacks it): FAIL list:50 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 5.8 cm)
   HITBOX  A only (B lacks it): FAIL stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (none)
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
-  TAXICLEAR  A only (B lacks it): FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
-  TAXICLEAR  A only (B lacks it): FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-  LINEUP  A only (B lacks it): FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
-  LINEUP  A only (B lacks it): FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
-  LINEUP  A only (B lacks it): FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
-  LINEUP  A only (B lacks it): FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
-  LINEUP  A only (B lacks it): FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
-  LINEUP  A only (B lacks it): FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  TAXICLEAR  B only (A lacks it): FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  TAXICLEAR  B only (A lacks it): FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
 
 # gate | A (the cook commit) | B fd1af7502:
   gate            A                                          B                                         
-  HITBOX          FAIL                                       NO VERDICT                                  <- differs
-  PARKED          PASS                                       NO VERDICT                                  <- differs
-  TAXICLEAR       FAIL (8) + FAIL (1) + FAIL (1) + PASS      NO VERDICT                                  <- differs
-  LINEUP          FAIL (6)                                   NO VERDICT                                  <- differs
-  PREMCOOK        PASS                                       NO VERDICT                                  <- differs
-  STAGES          PASS                                       NO VERDICT                                  <- differs
+  HITBOX          FAIL                                       PASS                                        <- differs
+  PARKED          PASS                                       PASS                                      
+  TAXICLEAR       FAIL (8) + FAIL (1) + FAIL (1) + PASS      FAIL (9) + FAIL (2) + FAIL (1) + PASS       <- differs
+  LINEUP          FAIL (6)                                   FAIL (6)                                  
+  PREMCOOK        PASS                                       PASS                                      
+  STAGES          PASS                                       PASS                                      
