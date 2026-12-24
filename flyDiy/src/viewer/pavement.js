@@ -80,7 +80,7 @@ const PAVEMENT = (() => {
   // 3 + the wheel / tread blends, the marks; 4 + the edges, the side bands and grass, the wet; 5 + the tundra; the full page + the lights
   // and the blend). Own program key, set at load as pavceil
   // (?pavprof=r1..r5: the same exits for a ROAD's pixels - road:merged, 24 Dec: 2.9-3.7 ms at w15 rolling on the 1060)
-  const PROF_M = typeof location !== 'undefined' && /[?&]pavprof=(r?)([1-5])(?:&|$)/.exec(location.search || '');
+  const PROF_M = typeof location !== 'undefined' && /[?&]pavprof=(r?)([1-6])(?:&|$)/.exec(location.search || '');
   const PROF_N = PROF_M ? +PROF_M[2] : 0, PROF_ROAD = !!(PROF_M && PROF_M[1]);
   // PAV-TOP (WS-579, 24 Dec; measurements only, never a look): every pavement pixel leaves at the TOP of the map body. ?pavtop=z - discarded
   // (the program keeps its discards); fd - a flat grey written and returned, a discard kept live on a uniform (the compiler cannot drop it);
@@ -2405,7 +2405,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       ['      // the compacted band: the tracks set', 'dot(col, vec3(1.0)) + rough + hgt + nT.x + nT.y + damp + wheel + tread + rut + rr.y + grassStripe + mixW + coarse'],
       ['    float rubber = 0.0;', 'dot(col, vec3(1.0)) + rough + hgt + nT.x + nT.y + damp + wheel + tread + rut + rr.y + paint'],
       ['    vec3 T = normalize(vPavT), Ng = normalize(vPavNg), Bv = normalize(cross(Ng, T));', 'dot(col, vec3(1.0)) + rough + nT.x + nT.y + wPav + wGrass + wBand + pudA'],
-      ['    diffuseColor.rgb = col; diffuseColor.a = gPavA;', 'dot(col, vec3(1.0)) + rough + gPavA + gPavR + dot(gPavN, vec3(1.0))']][PROF_N];
+      ['    diffuseColor.rgb = col; diffuseColor.a = gPavA;', 'dot(col, vec3(1.0)) + rough + gPavA + gPavR + dot(gPavN, vec3(1.0))'],
+      ['    if (grassy && !road && uMacro.w > 0.0) {', 'dot(col, vec3(1.0)) + rough + gPavA + gPavR + dot(gPavN, vec3(1.0)) + wheel + rut + tread']][PROF_N];   // (6: before the tundra trail, after the alpha and the normal: between 4 and 5)
     if (GLSL.map.split(EX[0]).length !== 2) throw new Error('PAV-PROF: exit ' + PROF_N + ' moved');
     GLSL.map = GLSL.map.replace(EX[0], '    if (' + (PROF_ROAD ? 'road && !isPoly' : 'grassy') + ' && uPavDbg < 0.5 && (' + EX[1] + ') > -1e30) discard;   // PAV-PROF ' + (PROF_ROAD ? 'r' : '') + PROF_N + '\n' + EX[0]);
   }
