@@ -17089,21 +17089,6 @@
   "runways": [
    {
     "id": "w2",
-    "stand": {
-     "x": 211.13,
-     "z": 643.24,
-     "hdg": null
-    },
-    "taxiOut": [
-     [
-      235.01,
-      665.05
-     ],
-     [
-      241.77,
-      668.06
-     ]
-    ],
     "name": "Jolene AFB 02/20",
     "c": [
      598.7,
@@ -17173,21 +17158,6 @@
    },
    {
     "id": "xw_rough",
-    "stand": {
-     "x": 467.61,
-     "z": 267.43,
-     "hdg": null
-    },
-    "taxiOut": [
-     [
-      453,
-      260.91
-     ],
-     [
-      444.78,
-      257.24
-     ]
-    ],
     "name": "Jolene AFB 02R/20L",
     "c": [
      634.39,
@@ -18289,21 +18259,8 @@
     "falloff": 60,
     "site": null,
     "pattern": null,
-    "stand": {
-     "x": -3085.11,
-     "z": -23801.87,
-     "hdg": null
-    },
-    "taxiOut": [
-     [
-      -3088.44,
-      -23817.52
-     ],
-     [
-      -3088.96,
-      -23819.97
-     ]
-    ],
+    "stand": null,
+    "taxiOut": null,
     "taxiOut1": null,
     "profile": null,
     "approach": null,
@@ -41045,13 +41002,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 5
-     },
-     "draw": {
-      "look": "worn",
-      "z": 0
      }
     }
    },
@@ -41086,13 +41036,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "gravel",
-      "z": 0
      }
     }
    },
@@ -41413,13 +41356,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },

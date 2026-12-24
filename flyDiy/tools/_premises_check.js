@@ -642,7 +642,9 @@ for (const fx of fixtures) {
   // whose route out starts at the stand, walks the taxi points, enters the centreline and reaches
   // hold0 - sound when the stand is on a flatten, "leaves the flat ground" when it is not
   if (FLIGHT_FNS) {
-    const strip = { id: 'w', c: [0, 0], hdg: 0, len: 600, wid: 24, slope: 0, stand: { x: 60, z: 90, hdg: null }, taxiOut: [[20, 70], [-40, 0]] };
+    // (pad 'off', ZONES-FLAT WS-541 24 Dec: a stand off its graded box whose STAND-PAD is built counts its lead-in as graded - the
+    //  pad is ground work - so "off the flat" means no flatten AND no pad; on the flatten the pad steps aside anyway)
+    const strip = { id: 'w', c: [0, 0], hdg: 0, len: 600, wid: 24, slope: 0, stand: { x: 60, z: 90, hdg: null, pad: 'off' }, taxiOut: [[20, 70], [-40, 0]] };
     const flat = { id: 'f', kind: 'flatten', poly: [[-60, 40], [90, 40], [90, 110], [-60, 110]], level: 0, falloff: 12 };
     const recOff = PG.normalise({ seed: 1, layers: { runways: [strip] } });
     const recOn = PG.normalise({ seed: 1, layers: { runways: [strip], terrain: [flat] } });

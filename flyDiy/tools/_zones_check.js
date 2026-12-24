@@ -48,6 +48,13 @@ const PB_SRC = fs.readFileSync(path.join(ROOT, 'src', 'core', '71_player_bases.j
 const HELD = ['HOME'].concat(Array.from(((PB_SRC.match(/const SANDBOX_HANGARS = (\[.*\]);/) || [])[1] || '').matchAll(/\['[^']*', '([^']+)', '[^']*'\]/g)).map(m => m[1]));
 
 const PLANE_R = 300, CAR_REACH = 600, CAR_BY_FIELD = 400, CAR_BY_PLACE = 150;
+// STANDLESS (WS-541, A0 24 Dec): the strips that keep master's form - no stand, no taxiOut - by name, each with its reason. Their
+// plane park stays a menu zone (named, in its group), undrawn: row 2 holds that much and no more for them
+const STANDLESS = {
+  w2: "02/20: the user's 'bumpy and derelict' strip that keeps its stones (20 + 22 Dec) - a stand off its 15.5 m graded box needed a STAND-PAD ramp graded onto it; its planes park at HOME's stand on the same field's levelled apron",
+  xw_rough: "02/20's rough lane, beside it, the same ruling: its stand's lead-in is not level and may not be graded",
+  w7: "the user's row of ten tyres (o147-o160), 4.4 m off the centreline of the 5 m strip, 129-163 m from end1: any route to the far hold passes 3.99 m from them, under any build's half-span + 3 m",
+};
 function roadDistOf(rec, x, z) {
   let b = Infinity;
   for (const r of rec.layers.roads || []) {
@@ -95,7 +102,8 @@ function check(rec, opts) {
     if (!p) { out.push('2 runway ' + rw.id + ': its plane_park is named "' + pp[0].name + '", the menus say "' + name + '"'); continue; }
     if (+rw.surface === PG.SURFACE.WATER) continue;
     const st = rw.stand;
-    if (!st || !isFinite(+st.x) || !isFinite(+st.z)) out.push('2 runway ' + rw.id + ' (' + name + ') has no stand: no park a plane taxis from');
+    if (STANDLESS[rw.id]) { if (st || rw.taxiOut) out.push('2 runway ' + rw.id + ' is STANDLESS (' + STANDLESS[rw.id].slice(0, 60) + '...) yet carries a stand or a taxi path'); }
+    else if (!st || !isFinite(+st.x) || !isFinite(+st.z)) out.push('2 runway ' + rw.id + ' (' + name + ') has no stand: no park a plane taxis from');
     else {
       if (!pp.some(q => Math.hypot(q.centre[0] - +st.x, q.centre[1] - +st.z) <= (q.r || 15) + 1)) out.push('2 runway ' + rw.id + ': its stand is in none of its plane parks');
       if (!Array.isArray(rw.taxiOut) || !rw.taxiOut.length) out.push('2 runway ' + rw.id + ' (' + name + ') has no taxi path (taxiOut) from its stand');
@@ -153,8 +161,9 @@ if (SELF) {
   doc('the editor without its tool', r => {}, { ui: UI_SRC.replace(/'parkzone', /g, '') });
   doc('a zone in no menu group', r => { const a = firstZ(r, 'car_park'); delete a.props.zone.cat; });
   doc('a hangar spawn at a plot nobody holds', r => { r.layers.areas.push({ id: 'zt_w3', name: 'w3 shed', round: { c: [0, 0], r: 10 }, props: { zone: { type: 'hangar_spawn', cat: 'airfield', hangar: 'w3' } } }); });
-  doc('a strip without its taxi path', r => { const w = r.layers.runways.find(q => q.id === 'w24'); w.taxiOut = null; });
-  doc('a strip without its stand', r => { const w = r.layers.runways.find(q => q.id === 'w17'); w.stand = null; });
+  doc('a strip without its taxi path', r => { const w = r.layers.runways.find(q => q.id === 'w6'); w.taxiOut = null; });
+  doc('a strip without its stand', r => { const w = r.layers.runways.find(q => q.id === 'w6'); w.stand = null; });
+  doc('a STANDLESS strip given a stand back', r => { const w = r.layers.runways.find(q => q.id === 'w7'); w.stand = { x: -3085.11, z: -23801.87, hdg: null }; });
 }
 // 5 the built game (the core as built: tools/flight_core.js via island_node.js)
 {
