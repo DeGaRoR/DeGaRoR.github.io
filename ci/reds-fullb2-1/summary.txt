@@ -1,2 +1,4 @@
+DROPPED reds-fullb2-1 at 22:15Z by * A0 REDS (A0's word): WORKER-7f's container was refused (org container limit) and never started it; nothing was run here. List 1 is split: half A = reds-fullb2-1a on WORKER-7 (claude/ci-results-reds-fullb2-1a), half B on WORKER-6.
+
 RUNNING reds-fullb2-1: dispatched by WORKER-7 to its helper WORKER-7f (own container, one lane, nothing beside it), started right away rather than after reds-fulltip-1 so both land sooner; the same runner logic as reds-fulltip-1 (ci/reds-fullb2-1/runner/).
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2), list fullb2/reds-fullb2-1.txt @ b69015bae. SKIPPED-BROWSER (node-only runner): DMGGLASS (playwright), FLOATDUP (spawns Chrome), IMPSHARE (page_rig), GARAGEBUGS (plane_shot.js -> Chrome); checked node-only and run: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
