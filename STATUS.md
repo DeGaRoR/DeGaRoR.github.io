@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-24 15:13Z
+# WORKER-2 status, 2026-12-24 15:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **floatkit-r7**, started 15:13Z
+- **wingfence-g2**, started 15:15Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -977,6 +978,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:59 twin-weld-1 (* Twin Otter perf via A0 Integration, d8e872ec8: weld statistics; v1 v2 v2-WIN, 60 frames) queued on my box after twin-still-1; out claude/ci-results-twin-weld-1. Queue here: anday-1 (running) > floatkit-r7 > twin-still-1 > twin-weld-1 > b2reds-1 BASE, R, PM
 - 15:11 anday-1 partial pushed: 9 of 10 jobs done (NIGHTVISIBILITY, CLOCK, CLOCKBAKE, WXMENU PASS printed so far), CLOUD running 16 min. No OOM since 08:03
 - 15:13 anday-1 DONE (c053a4c4d, before the ~16:00 cut): ALL 10 PASS (CLOCK, CLOCKBAKE, WXMENU, HONESTY, FLYTANK, CTXRESTORE, PHONEFX, NIGHTVISIBILITY, CLOUD, MICRO), no reruns. twin-pose-gates-1 (* Twin Otter perf via A0 Integration: branch 6a81dc17e vs base brutus-1 2e09b516a, 12 gates each incl. FRAMECOST) put BEFORE twin-weld-1 as asked (twin-weld-1 had not started). Queue here: floatkit-r7 (running) > twin-still-1 > twin-pose-gates-1 branch, base > twin-weld-1 > b2reds-1 BASE, R, PM
+- 15:15 wingfence-g2 (* Planes · fleet fixes, short, node only: probe2.js defs of the Twin Otter + 2 cards, branch vs base 63_gen_wing.js, run to run) running now in a throwaway worktree beside floatkit-r7 (light: builds + 4 probe processes, no gates); out claude/ci-results-wingfence-g2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
