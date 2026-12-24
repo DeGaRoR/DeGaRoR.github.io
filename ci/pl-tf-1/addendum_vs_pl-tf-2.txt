@@ -1,0 +1,25 @@
+pl-tf-1 vs control pl-tf-2, row by row (FAIL rows compared with every number masked to #); both alone on this box, --jobs=1
+
+GATE           | card pl-tf-1               | control pl-tf-2
+WORLDRENDER    | PASS                       | PASS
+PACE           | PASS                       | PASS
+STEADY20       | PASS                       | PASS
+EVENWAIT       | PASS                       | PASS
+COVER          | PASS                       | PASS
+WORLDRAIL      | PASS                       | PASS
+LAWN           | PASS                       | PASS
+COVERBOOT      | PASS                       | PASS
+PREMISES       | PASS                       | PASS
+ROCKMAP        | PASS                       | PASS
+RWYTREES       | (not run)                  | (not in control: new on the card)
+FRAMECOST      | FAIL (17)                  | FAIL (15)
+UISMOKE        | PASS                       | PASS
+COMMITHYGIENE  | PASS                       | PASS
+
+== FAIL rows on the card only ==
+FAIL cessna stand/world.grHeight rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+FAIL cub stand/world.grHeight rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+== FAIL rows on the control only ==
+== FAIL rows on both: 15 ==
+
+card-only FAIL rows: 2
