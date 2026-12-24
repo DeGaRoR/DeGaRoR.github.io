@@ -18604,7 +18604,7 @@
         let ticks = 0;
         const tick = () => {
           const t0 = performance.now();
-          let r; try { r = WF.prewarm(cg, { budgetMs: gfSliceMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
+          let r; try { r = WF.prewarm(cg, { budgetMs: ringGrantMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
           const tms = performance.now() - t0; wsliceLog('ring', tms, { ticks });   // WSLICE (WS-380)
           geoFlush();   // G1230
           const doneN = (r.base || 0) + (r.fill || 0), want = doneN + (r.queued || 0);
@@ -18765,6 +18765,13 @@
   const GF_IDS = ['world', 'stages', 'restore', 'town', 'parking', 'trees', 'ring', 'settle', 'images', 'upload', 'worldCompile', 'frames', 'craft'];
   function gfLive() { const G = LAB.gfS; return LAB.gf && G.running && !G.fast; }
   // the milliseconds a background task may take: 40 under a screen (as the build always had), else the garage's budget
+  // RING-GRANT (Perf Lead 24 Dec, the HP load of 24 Dec: brutus-1's ring 15 -> 95-101 s, ~105 ms a tick, at the 900-tick cap): since TREE-FLAT
+  // the fill keeps its grant to the unit, and a prewarm tick also pays the queue's maintenance pass, the readiness pass and the ring check -
+  // on a slow CPU those ate most of the 40 ms, so the ring took ~6x the ticks. Under the roll-out's screen nothing waits on a frame: a ring
+  // tick gets RING_GRANT ms (the same work, the same woods, fewer ticks). Behind the live garage the garage's budget as before (gfSliceMs).
+  // ?ringgrant=<ms> sets it, ?ringgrant=0 the old 40 ms
+  const RING_GRANT = (() => { try { const m = /[?&]ringgrant=(\d+)(?:&|$)/.exec(location.search || ''); if (m) return +m[1]; } catch (e) {} return 150; })();
+  function ringGrantMs() { return gfLive() || !RING_GRANT ? gfSliceMs() : RING_GRANT; }
   function gfSliceMs() { const G = LAB.gfS; if (!gfLive()) return 40; return performance.now() - G.inputAt < 400 ? G.busyMs : G.restMs; }
   function gfMark(id) { const G = LAB.gfS; G.passed[id] = true; const w = G.waits[id]; if (w) { delete G.waits[id]; w(); } }
   function gfWait(id) { const G = LAB.gfS; return (G.passed[id] || !G.running) ? Promise.resolve() : new Promise(res => { const w = G.waits[id]; G.waits[id] = () => { if (w) w(); res(); }; }); }
