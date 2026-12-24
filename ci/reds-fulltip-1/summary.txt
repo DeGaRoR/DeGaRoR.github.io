@@ -1,4 +1,4 @@
-RUNNING reds-fulltip-1: 62 PASS / 3 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 48 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 7 of 24
+RUNNING reds-fulltip-1: 64 PASS / 4 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 45 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 8 of 24
 
 ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, "brutus-1 (built)"), HEAD checked before every line; NO build (the core as committed). List: fulltip/reds-fulltip-1.txt @ d625e2281 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -70,10 +70,10 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   WIPLINE            | PASS            | PASS
   FLEX               | PASS            | PASS/PASS/PASS
   DMGINST            | PASS            | PASS
-  SPLAT              | PENDING         | 
+  SPLAT              | PASS            | PASS
   DMGGLASS           | SKIPPED-BROWSER | playwright (chromium)
-  WETFX-PAGE         | PENDING         | 
-  FRAMECOST          | PENDING         | 
+  WETFX-PAGE         | PASS            | PASS
+  FRAMECOST          | FAIL            | FAIL (9)
   FREIGHT            | PENDING         | 
   CESSNAVREF         | PENDING         | 
   INSTANTREL         | PENDING         | 
@@ -132,3 +132,13 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
    FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
 -- FLIGHTQ (FAIL (1))
    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+-- FRAMECOST (FAIL (9))
+   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729

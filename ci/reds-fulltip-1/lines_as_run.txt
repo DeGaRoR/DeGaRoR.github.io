@@ -5,3 +5,4 @@ L04 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,ST
 L05 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,HYDRODYN,NODUMMY,CLIMATE,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
 L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
+L08 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,WETFX-PAGE,FRAMECOST
