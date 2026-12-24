@@ -991,6 +991,23 @@ function makePilot(sim, def, world, opts) {
   // G2450: the room a turn on the spot asks from a strip's end - the half-span + 1.5 m (the wing sweeps round the CG),
   // 6 m at least (the tail's swing behind the mains)
   const pivRoom = () => Math.max(6, ((def.params.gen && def.params.gen.span > 0) ? def.params.gen.span / 2 : 5) + 1.5);
+  // BACK-GRADE (World's w17 trace, 24 Dec): THE BACKTRACK'S TURN IS MADE ON GROUND THE AEROPLANE CAN STAND ON. Barely A (w17) is a
+  // bowl - 4 % in its middle, 30-40 % over its last 50 m at both ends - and the backtrack's spot (pivRoom from the upper end) sat
+  // on the 40 %: the skip seated the Cub there with its mains 1.9 m up (seatOnGround stops past 20 deg), it dropped, nosed over
+  // down the hill and capsized in its pivot. The spot walks in from the end, 2 m at a time, till the grade along the strip over
+  // 6 m is 15 % or less (East Point's stand is 15 %); HOLD's backtrack and the skip's pose read the same spot. Returns the
+  // distance from the strip's centre toward its back end (fr.len / 2 - pivRoom on a strip level at its end: unchanged)
+  const backEnd = (fr, tD, spot) => {
+    let sEnd = fr.len / 2 - spot;
+    if (!world || typeof world.terrainH !== 'function' || !tD) return sEnd;
+    const L = 6, lim = A.backGrade ?? 0.15;
+    for (let k = 0; k < 80 && sEnd > 0; k++, sEnd -= 2) {
+      const x0 = fr.x - tD[0] * sEnd, z0 = fr.z - tD[1] * sEnd;
+      const g = Math.abs(groundH(x0 - tD[0] * L / 2, z0 - tD[1] * L / 2) - groundH(x0 + tD[0] * L / 2, z0 + tD[1] * L / 2)) / L;
+      if (g <= lim) return sEnd;
+    }
+    return Math.max(0, sEnd);
+  };
   // G1943: THE HUMAN IN THE LOOP (a profile's skill; the expert never enters it) - the reaction's delay line on the
   // stick and pedals, the ham-fist's disturbance (an Ornstein-Uhlenbeck sequence, 0.3 s, from a fixed seed: every
   // flight of a profile is the same flight, the gates stay deterministic)
@@ -2460,8 +2477,9 @@ function makePilot(sim, def, world, opts) {
           const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
           const cS = world && world.surface ? world.surface(q[0], q[1]) : -1;
           const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
-          if ((fitTO > left || (from.altiport && !deepS)) && behind - spot >= (from.altiport ? 8 : 20))
-            return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+          const sEnd = backEnd(from, tD, spot);   // BACK-GRADE (above)
+          if ((fitTO > left || (from.altiport && !deepS)) && behind - (from.len / 2 - sEnd) >= (from.altiport ? 8 : 20))
+            return [[from.x - tD[0] * sEnd, from.z - tD[1] * sEnd], 'backtrack'];
         }
         return [q, how];
       };
@@ -4772,12 +4790,12 @@ function makePilot(sim, def, world, opts) {
             // ahead; the backtrack stays where the run does not fit (fitTO > left) and on every firm or packed top
             const cS = world && world.surface ? world.surface(cg[0], cg[2]) : -1;
             const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
-            if ((fitTO > left || (fr.altiport && !deepS)) && behind - spot >= (fr.altiport ? 8 : 20)) {
+            const sEnd = backEnd(fr, tD, spot), spotB = fr.len / 2 - sEnd;   // BACK-GRADE: the turn's spot on standable ground
+            if ((fitTO > left || (fr.altiport && !deepS)) && behind - spotB >= (fr.altiport ? 8 : 20)) {
               ap.holdBack = true; ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true; holdN = 0;
-              const sEnd = fr.len / 2 - spot;
               ap.taxiTgt = [fr.x - tD[0] * sEnd, fr.z - tD[1] * sEnd];
-              ap.pivSpot = { x: ap.taxiTgt[0], z: ap.taxiTgt[1], spot, from: Math.round(behind) };
-              say('backtrack', 'the run needs ' + Math.round(fitTO) + ' m, ' + Math.round(left) + ' m ahead of the hold - back along the strip to its end (' + Math.round(behind - spot) + ' m more): the whole strip');
+              ap.pivSpot = { x: ap.taxiTgt[0], z: ap.taxiTgt[1], spot: spotB, from: Math.round(behind) };
+              say('backtrack', 'the run needs ' + Math.round(fitTO) + ' m, ' + Math.round(left) + ' m ahead of the hold - back along the strip to its end (' + Math.round(behind - spotB) + ' m more): the whole strip' + (spotB > spot + 1 ? ' (the turn ' + Math.round(spotB) + ' m from the end: the ground past it is too steep to stand on)' : ''));
               go('TAXI');
               break;
             }
