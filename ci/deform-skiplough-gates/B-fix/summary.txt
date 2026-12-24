@@ -166,66 +166,66 @@ CABINFAR PASS
 GAUGECULL PASS
 ROUNDTRIP FAIL | FAIL cub: the page booted and made its five trips  (exit null: ) (+1 more FAIL rows in G11.log)
 HOUSEWORKER FAIL | FAIL cold: the child failed (null) (+1 more FAIL rows in G11.log)
-PAVEXACT (not run yet)
-STRIPWORKER (not run yet)
-ROADLOD (not run yet)
-MATONCE (not run yet)
-SMALLFAR (not run yet)
-STRIPINC (not run yet)
-PATCHWORKER (not run yet)
-COMPSTEPS (not run yet)
-GARAGEFIRST (not run yet)
-FLYPOSE (not run yet)
-STAND (not run yet)
-ROLLANIM (not run yet)
-ROLLSND (not run yet)
-PWA (not run yet)
-WINGSMITH (not run yet)
-UPDATE (not run yet)
-UILAYER (not run yet)
-PLANETHUMB (not run yet)
-PLANELISTS (not run yet)
-BOATLAB (not run yet)
-REALREFS (not run yet)
-REALBAND (not run yet)
-CARDDRAG (not run yet)
-FADES (not run yet)
-CONTACT (not run yet)
-TERRAINMATCH (not run yet)
-SHADOWSKY (not run yet)
-RWYKIT (not run yet)
-RWYLIGHTS (not run yet)
-LAKEBED (not run yet)
-MEDIA (not run yet)
-ASSETS (not run yet)
-MATLIB (not run yet)
-GEO (not run yet)
-SPLAT (not run yet)
-GROUNDLIB (not run yet)
-KTX2 (not run yet)
-BUILD (not run yet)
-SKINMAT (not run yet)
-TAILSKIN (not run yet)
-LIVERYREACH (not run yet)
-LIVERY (not run yet)
-LIVERYFRAME (not run yet)
-STICKERFIT (not run yet)
-LIVERYSET (not run yet)
-LIVERYTEXT (not run yet)
-LIVERYSTICKERS (not run yet)
-LIVERYSTROKE (not run yet)
-LIVERY10 (not run yet)
-WEATHER (not run yet)
-SURF (not run yet)
-LIGHT (not run yet)
-CABINLAMP (not run yet)
-EDBUGS (not run yet)
-GARAGEBUGS (not run yet)
-HISTORY (not run yet)
-BUGPILL (not run yet)
-REFLOCK (not run yet)
-FIT (not run yet)
-HANDLE (not run yet)
+PAVEXACT PASS
+STRIPWORKER FAIL | (no FAIL-shaped row; see G12.log)
+ROADLOD PASS
+MATONCE PASS
+SMALLFAR PASS
+STRIPINC NO VERDICT | KILLED (signal, no GATE line)
+PATCHWORKER PASS
+COMPSTEPS FAIL | FAIL the inline child: exit null
+GARAGEFIRST PASS
+FLYPOSE PASS
+STAND PASS
+ROLLANIM PASS
+ROLLSND PASS
+PWA PASS
+WINGSMITH PASS
+UPDATE PASS
+UILAYER PASS
+PLANETHUMB PASS
+PLANELISTS PASS
+BOATLAB PASS
+REALREFS PASS
+REALBAND PASS
+CARDDRAG PASS
+FADES PASS
+CONTACT FAIL | FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm) (+6 more FAIL rows in G12.log)
+TERRAINMATCH FAIL | FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass) (+14 more FAIL rows in G12.log)
+SHADOWSKY PASS
+RWYKIT PASS
+RWYLIGHTS PASS
+LAKEBED PASS
+MEDIA PASS
+ASSETS PASS
+MATLIB PASS
+GEO PASS
+SPLAT PASS
+GROUNDLIB PASS
+KTX2 PASS
+BUILD PASS
+SKINMAT PASS
+TAILSKIN PASS
+LIVERYREACH PASS
+LIVERY PASS
+LIVERYFRAME PASS
+STICKERFIT PASS
+LIVERYSET PASS
+LIVERYTEXT PASS
+LIVERYSTICKERS PASS
+LIVERYSTROKE PASS
+LIVERY10 PASS
+WEATHER PASS
+SURF PASS
+LIGHT PASS
+CABINLAMP PASS
+EDBUGS PASS
+GARAGEBUGS PASS
+HISTORY PASS
+BUGPILL PASS
+REFLOCK PASS
+FIT PASS
+HANDLE PASS
 PILLAR (not run yet)
 FITMANUAL (not run yet)
 RAYINDEX (not run yet)
@@ -462,7 +462,7 @@ AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (mea
 SCENEDETAIL SKIPPED SKIPPED-TIMING (_scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 145 / FAIL 22 / NO VERDICT 0 / SKIPPED 38 / not run yet 257 of 462
+totals: PASS 200 / FAIL 26 / NO VERDICT 1 / SKIPPED 38 / not run yet 197 of 462
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -609,6 +609,48 @@ totals: PASS 145 / FAIL 22 / NO VERDICT 0 / SKIPPED 38 / not run yet 257 of 462
    GATE HOUSEWORKER: FAIL (2)
       FAIL cold: the child failed (null)
       FAIL warm: a second visit builds nothing (9 built, 40 from the cache)
+--- STRIPWORKER: FAIL
+   GATE STRIPWORKER: FAIL
+    (no FAIL-shaped row; the last lines:)
+      [run_gates] 14/60 jobs done · running BOATLAB 58 s, GARAGEBUGS 26 s
+      [run_gates] 14/60 jobs done · running BOATLAB 88 s, GARAGEBUGS 56 s
+      [run_gates] 15/60 jobs done · running BOATLAB 118 s, ROLLANIM 18 s
+      [run_gates] 15/60 jobs done · running BOATLAB 148 s, ROLLANIM 48 s
+      [run_gates] 16/60 jobs done · running BOATLAB 178 s, LIVERYSET 30 s
+      [run_gates] 21/60 jobs done · running ASSETS 24 s, ROADLOD 0 s
+--- STRIPINC: NO VERDICT (KILLED (signal, no GATE line))
+    (no FAIL-shaped row; the last lines:)
+      GATE STRIPINC - build 9ea9fb3fdeef; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+      (exit code null)
+--- COMPSTEPS: FAIL
+   GATE COMPSTEPS: FAIL
+    FAIL the inline child: exit null
+--- CONTACT: FAIL
+   GATE CONTACT: FAIL
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- TERRAINMATCH: FAIL
+   GATE TERRAINMATCH: FAIL
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 
 == DMGDAMP: its last 60 lines (of 7), verbatim, from G10.log:
 
@@ -889,6 +931,203 @@ GATE HOUSEWORKER
   ok   partial: every array the worker sent was transferred, not copied (4696 buffers, 154.5 MB; 0 copied)
   ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
 GATE HOUSEWORKER: FAIL (2)
+(exit code 1)
+
+== STRIPWORKER: its last 60 lines (of 66), verbatim, from G12.log:
+2c. island-ring [island-ring:gs-v2s2:norock:v2s2] text 81f29fa3c5df (48449 chars): normal,position,uv | receiveShadow true | morph 0; drawn 1: 1 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. island-fine [island-fine:gs-v2s2:norock:v2s2] text cae7196db6a3 (48688 chars): normal,position,uv | receiveShadow true | morph 0; drawn 83: 83 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aCoarse,aCoarseN (the stand-in: aCoarse,aCoarseN)
+2c. island-outer [island-outer:gs-v2s2:norock:v2s2] text 3b5ec35c6fbc (29842 chars): normal,position,uv | receiveShadow true | morph 0; drawn 16: 16 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. premises-patch [premises-patch-materials-s2|island-twin:gs-v2s2:norock:v2s2] text 9ecdc3c65c2f (27501 chars): normal,position,uv | receiveShadow true | morph 0; drawn 291: 291 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aPav (the stand-in: -)
+2c. drawn ground-family meshes whose key no stand-in carries: none
+CHILD load ended: exit code null, signal SIGKILL
+NEAR FIRST (?nearfirst=1, held) - the page booted in 245 s (build 9ea9fb3fdeef)
+5. asked 27 (asked), stood coarse at the load 27, refined at the load 0 (the strip the aeroplane stands on, if any); at the end of the loading 27 landed, 0 still coarse
+6. landed 27, lost 0, asked again 0; compared 27 strips, 5363400 vertices: 27 equal byte for byte
+7b. the far rule (pavlod auto, lazy; auto 5000 m, far 5000 m): 22 strips held coarse past 4500 m with their refined forms kept; the nearest, HOME at 179 m, refined
+7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 1092 ms in all, the longest 374.7 ms (w2) on this machine
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: FAIL
+(exit code 1)
+[run_gates] 4/60 jobs done · running STRIPINC 76 s, PATCHWORKER 14 s
+[run_gates] 4/60 jobs done · running STRIPINC 106 s, PATCHWORKER 44 s
+[run_gates] 4/60 jobs done · running STRIPINC 136 s, PATCHWORKER 74 s
+[run_gates] 4/60 jobs done · running STRIPINC 166 s, PATCHWORKER 104 s
+[run_gates] 4/60 jobs done · running STRIPINC 196 s, PATCHWORKER 134 s
+[run_gates] 4/60 jobs done · running STRIPINC 226 s, PATCHWORKER 164 s
+[run_gates] 4/60 jobs done · running STRIPINC 256 s, PATCHWORKER 194 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 224 s, COMPSTEPS 12 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 254 s, COMPSTEPS 42 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 284 s, COMPSTEPS 72 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 314 s, COMPSTEPS 102 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 344 s, COMPSTEPS 132 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 374 s, COMPSTEPS 162 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 405 s, COMPSTEPS 192 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 435 s, COMPSTEPS 222 s
+[run_gates] 5/60 jobs done · running PATCHWORKER 465 s, COMPSTEPS 252 s
+[run_gates] 6/60 jobs done · running PATCHWORKER 495 s, TERRAINMATCH 10 s
+[run_gates] 6/60 jobs done · running PATCHWORKER 525 s, TERRAINMATCH 40 s
+[run_gates] 7/60 jobs done · running TERRAINMATCH 70 s, ROLLSND 5 s
+[run_gates] 7/60 jobs done · running TERRAINMATCH 100 s, ROLLSND 35 s
+[run_gates] 7/60 jobs done · running TERRAINMATCH 131 s, ROLLSND 65 s
+[run_gates] 7/60 jobs done · running TERRAINMATCH 161 s, ROLLSND 95 s
+[run_gates] 8/60 jobs done · running TERRAINMATCH 191 s, KTX2 25 s
+[run_gates] 8/60 jobs done · running TERRAINMATCH 221 s, KTX2 55 s
+[run_gates] 9/60 jobs done · running TERRAINMATCH 251 s, TAILSKIN 11 s
+[run_gates] 9/60 jobs done · running TERRAINMATCH 281 s, TAILSKIN 41 s
+[run_gates] 9/60 jobs done · running TERRAINMATCH 311 s, TAILSKIN 71 s
+[run_gates] 9/60 jobs done · running TERRAINMATCH 341 s, TAILSKIN 101 s
+[run_gates] 9/60 jobs done · running TERRAINMATCH 371 s, TAILSKIN 131 s
+[run_gates] 9/60 jobs done · running TERRAINMATCH 401 s, TAILSKIN 161 s
+[run_gates] 9/60 jobs done · running TERRAINMATCH 431 s, TAILSKIN 192 s
+[run_gates] 10/60 jobs done · running TERRAINMATCH 461 s, STICKERFIT 28 s
+[run_gates] 10/60 jobs done · running TERRAINMATCH 491 s, STICKERFIT 58 s
+[run_gates] 10/60 jobs done · running TERRAINMATCH 521 s, STICKERFIT 88 s
+[run_gates] 10/60 jobs done · running TERRAINMATCH 551 s, STICKERFIT 118 s
+[run_gates] 10/60 jobs done · running TERRAINMATCH 581 s, STICKERFIT 148 s
+[run_gates] 10/60 jobs done · running TERRAINMATCH 611 s, STICKERFIT 178 s
+[run_gates] 11/60 jobs done · running STICKERFIT 208 s, MATLIB 19 s
+[run_gates] 13/60 jobs done · running BOATLAB 28 s, LIVERYSTICKERS 2 s
+[run_gates] 14/60 jobs done · running BOATLAB 58 s, GARAGEBUGS 26 s
+[run_gates] 14/60 jobs done · running BOATLAB 88 s, GARAGEBUGS 56 s
+[run_gates] 15/60 jobs done · running BOATLAB 118 s, ROLLANIM 18 s
+[run_gates] 15/60 jobs done · running BOATLAB 148 s, ROLLANIM 48 s
+[run_gates] 16/60 jobs done · running BOATLAB 178 s, LIVERYSET 30 s
+[run_gates] 21/60 jobs done · running ASSETS 24 s, ROADLOD 0 s
+
+== STRIPINC: its last 60 lines (of 3), verbatim, from G12.log:
+
+GATE STRIPINC - build 9ea9fb3fdeef; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+(exit code null)
+
+== COMPSTEPS: its last 60 lines (of 4), verbatim, from G12.log:
+
+FAIL the inline child: exit null 
+GATE COMPSTEPS: FAIL
+(exit code 1)
+
+== CONTACT: its last 60 lines (of 95), verbatim, from G12.log:
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 362 pavement meshes, 4987 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2640 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (1202 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.3/-1.6, apron:grass 2.4/-2.0, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/0.0, apron:grass 0.4/0.1, apron:grass -1.4/0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   w11: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:dirt 0.7/-0.0, apron:dirt 0.5/-0.0, apron:dirt -1.3/-0.0)
+  ok   w20: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.8/-0.3, apron:concrete 0.9/-0.5, apron:concrete -0.5/-0.4)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+
+== TERRAINMATCH: its last 60 lines (of 255), verbatim, from G12.log:
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  ok   potato w18 overrun end: |drawn - terrainH| p95 2.0 mm (<= 5), worst 10.0 (<= 30) off 87 creased / stepped points  (worst at 8197.1,20.6 on tier (patch))
+  ok   potato w18 overrun start: |drawn - terrainH| p95 2.2 mm (<= 5), worst 9.9 (<= 30) off 52 creased / stepped points  (worst at 8041.2,221.3 on tier (patch))
+  ok   potato w20 stand: |drawn - terrainH| p95 0.5 mm (<= 5), worst -1.8 (<= 30) off 0 creased / stepped points  (worst at -8429,-19258.4 on apron:concrete)
+  ok   potato w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 40) off 0 creased / stepped points [ALLOW: AFB39, Pacific Airfield: worst 37.0 mm at (-8264.6, -18859.1) under the sand apron a54, 0.5 m from taxiway r59's graded edge - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w20_strip_close.png / _wide.png)]  (worst at -8264.6,-18859.1 on apron:sand)
+  ok   potato w20 overrun end: |drawn - terrainH| p95 2.6 mm (<= 5), worst 17.0 (<= 30) off 1 creased / stepped points  (worst at -8751.5,-19641.9 on apron:sand)
+  ok   potato w20 overrun start: |drawn - terrainH| p95 3.0 mm (<= 5), worst 18.5 (<= 30) off 8 creased / stepped points  (worst at -8023.7,-18463.9 on apron:sand)
+  ok   potato w20 lane: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.0 (<= 30) off 0 creased / stepped points  (worst at -8081.9,-18561.9 on road)
+  ok   potato w20 lane 2: |drawn - terrainH| p95 1.4 mm (<= 5), worst 13.0 (<= 30) off 0 creased / stepped points  (worst at -8681,-19566.9 on road)
+  ok   potato w21 strip: |drawn - terrainH| p95 1.3 mm (<= 5), worst 14.6 (<= 30) off 32 creased / stepped points  (worst at -8137.5,-18593.2 on apron:sand rim)
+  ok   potato w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.5 mm at (-8697.9, -19473.3), 1.5 m inside the sand pads a55 / a56 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_end_close.png / _wide.png)]  (worst at -8697.9,-19473.3 on apron:sand)
+  ok   potato w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.9 mm at (-8130.4, -18516.7) on the sand pads' rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_start_close.png / _wide.png)]  (worst at -8130.4,-18516.7 on apron:sand rim)
+  ok   potato w23 strip: |drawn - terrainH| p95 7.4 mm (<= 8), worst -12.9 (<= 30) off 40 creased / stepped points [ALLOW: AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)]  (worst at -1613.9,-7912.5 on apron:concrete)
+  ok   potato w23 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst 4.0 (<= 30) off 0 creased / stepped points  (worst at -1627,-7802.2 on tier (patch))
+  ok   potato w23 overrun start: |drawn - terrainH| p95 1.8 mm (<= 5), worst 8.6 (<= 30) off 1 creased / stepped points  (worst at -1570.7,-8262.1 on tier (patch))
+  ok   potato w24 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst -8.7 (<= 30) off 0 creased / stepped points  (worst at -4694.2,-15534.7 on strip:grass)
+  ok   potato w24 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at -4561.2,-15538.9 on tier (patch))
+  ok   potato w24 overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.1 (<= 30) off 5 creased / stepped points  (worst at -4876.9,-15536.3 on tier (patch))
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 362 pavement meshes, 4987 patch chunks
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  ok   render_premises: the near level sinks from SINK0_IN = res[0] x sqrt2 further in under a refined pavement (sinkNear; the town's roads keep the line)
+  ok   ...the near level is drawn from Y1, the coarse levels from Y (G660's sink from the opaque line, unchanged)
+  ok   the deep sink is 0 at a vertex SINK0_IN inside the opaque line (only the edge's 7 cm)  (2.828 m)
+  ok   along every strip's edge (the line, 0.5-3 m out) the near level stands within the edge's 7 + 2 cm of the ground - no pocket of the deep sink (was 5-13 cm, 0.4 m at mn_strip)  (15230 points, the deepest -75.0 mm at w16 0 m out)
+  ok   pavement.js liftOver: 1 off another pavement, 0 from liftIn inside it (its own lift law)
+  ok   pavement.js stripGeometry: a row at liftIn inside each end, the strip at the ground from it in (tw_ski's start: +52 mm 1.5 m in)  (at liftIn 0, past it 0)
+  ok   pavement.js REFINE: a strip on a crest gains rows where it curves (its triangles' centres within the tolerance past liftIn); no sinkD0 (the analytic world): its own rows  (41 -> 77 rows along, worst centre 3.86 mm)
+  ok   render_premises: an aerodrome's roads (along) and its opaque aprons refine - the town's, the harbour's and the grass ones do not (a grass one's cells round a strip alone, below)
+  ok   ...but a grass one's cells round a strip split where they stray from their law (polySpec local: the strip's box, its over-runs, 6 m beside)
+  ok   pavement.js localSplit: no box, or none on the polygon - the arrays byte for byte
+  ok   ...a box on it: cells split, every face up, the same ground covered  (4052 -> 6014 triangles, 0 bad, area 0.0000 m2 off)
+  ok   ...no gap at a split cell's edge (its middle on the whole neighbour's chord)  (112 seams, 0.0002 mm)
+  ok   pavement.js translucent: a grass road alone (its tracks drawn, the grass between them the patch)
+  ok   sinkAt under a grass road: 1 cm, no pre-sink  (0.01)
+  ok   ...and the grass road stands 1 cm over the ground on its middle  (0.009999999776482582)
+  ok   render_premises patchDrop: no 2 cm under a grass road (its own margin is the gap)
+  ok   the tier at w3's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([-680,-2380,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   the tier at mn_strip's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([7280,-15316,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   render_world: the ground hook sinks a vertex under the tier by uTier (a vertex test: no discard, early-Z kept)
+  ok   ...off for every ground program (the ring, the far terrain) but the patch's (opts.tierU) and the fine tiles' (TIER_U.fine)
+  ok   ...the tier's own materials: the same program keys as their layer's, their own uniforms (no sink), a polygon offset over the band they share
+  ok   ...worldUpdate drives it (the aeroplane's position), a live edit of the ground drops it
+  ok   build.js ships ground_tier.js before render_world.js
+  ok   potato's patchTolPx (6) has its base here (master d1a754b94)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+  ok   render_premises: no skirt on an edge two chunks of one block share (one LOD: one row of vertices)
+GATE TERRAINMATCH: FAIL
+[stderr]
+cage float layer: gear modules not loaded
 (exit code 1)
 
 == RADIALDIV: its last 60 lines (of 21), verbatim, from G2.log:
