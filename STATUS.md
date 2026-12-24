@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T09:14:30Z (UTC)
+- updated: 2026-12-24T09:35:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: eye-b (* Garage (car cockpit-eye fix: raw rows of the three car checks, NOT a timing verdict); ref c68b63423)
-- last progress: 2026-12-24T09:14:30Z eye-b: batch 3 starts
+- last progress: 2026-12-24T09:35:20Z eye-b: batch 3 done
 
 ## Queue (in order)
 
