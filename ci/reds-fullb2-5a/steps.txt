@@ -7,3 +7,5 @@ line 02 start 23:36:13Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 02 exit 0 23:36:20Z
 line 03 start 23:36:22Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,BIOME,LAWN,FIN,FLOATKIT,HUB,HULLOVER,CITYHOST,DMGLOOK,GEOPARITY,LIVERY10
 line 03 exit 0 23:40:33Z
+line 04 start 23:40:36Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
+line 04 exit 1 23:50:47Z
