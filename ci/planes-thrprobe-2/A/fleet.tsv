@@ -20,3 +20,40 @@ row	file	name	raw.litres	raw.vessels	raw.vesselL	load.litres	load.vessels	load.v
 6	builds/candidates/Twin_busher_floats_4b.json	Twin busher floats 4b	114	1	114	114	1	114	82.1	0.720	114	1.000	?
 13	builds/candidates/stol_cub_showcase.json	STOL Cub	25	1	25	25	1	25	18.0	0.720	25	1.000	?
 17	builds/candidates/ugly_bi.json	ugly bi	123	2	123	123	2	123	88.6	0.720	123	1.000	?
+18	builds/candidates/mosquito.json	mosquito	124	1	124	124	1	124	89.3	0.720	124	1.000	?
+21	builds/candidates/build_v8_pusher_2026-09-11.json	pusherLight	18	1	18	18	1	18	13.0	0.720	18	1.000	?
+22	builds/candidates/flydiy-build (4).json	twinBoomFail	0	1	2	0	1	2	0.0	0.720	0	0.000	?
+23	builds/candidates/B-ITES.json	B-ITES	22	1	22	22	1	22	15.8	0.720	22	1.000	?
+27	builds/candidates/build_v7_ultralight_2026-09-05_floats.json	Ultralight twin on floats	19	1	8	19	1	8	5.8	0.720	8	1.000	?
+24	builds/candidates/pawnee (1).json	Pawnee	18	1	18	18	1	18	13.0	0.720	18	1.000	?
+38	builds/candidates/sailPlane.json	sailPlane	?	0	0	45	1	45	32.4	0.720	45	1.000	?
+52	builds/cessna172r_floats_2026-11-08.json	Cessna 172 on floats (draft)	THREW ENOENT: no such file or directory, open '/tmp/claude-0/s/877877209957/scratchpad
+56	builds/player/skymaster_2026-12-21.json	Skymaster	90	1	90	90	1	90	64.8	0.720	90	1.000	?
+48	builds/candidates/cub_chord160.json	Piper Cub, J-3 chord	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+49	builds/candidates/pa18_floats_chord160.json	PA-18 floats, PA-18 chord	45	1	136	45	1	136	97.9	0.720	136	1.000	?
+85	builds/archaeopteryx_2026-11-10.json	Archaeopteryx-alike	0	2	2	0	2	2	0.0	0.720	0	0.000	?
+90	builds/candidates/jodel_geo.json	Jodel D112, the D.112 wing (jodel_geo)	60	1	45	59	1	59	42.5	0.720	59	1.000	?
+92	tools/fixtures/test_copies/cool_heads_out_cub.json	Test copy: Cub with the heads out (GATE COOL)	21	1	21	21	1	21	15.1	0.720	21	1.000	?
+93	tools/fixtures/test_copies/carbon_cub_ss_pod.json	Test copy: Carbon Cub SS with the pod (GATE SKIS)	91	1	91	91	1	91	65.5	0.720	91	1.000	?
+94	tools/fixtures/test_copies/carbon_cub_ss_skis.json	Test copy: Carbon Cub SS on skis (GATE SKIS)	91	1	91	91	1	91	65.5	0.720	91	1.000	?
+95	tools/fixtures/test_copies/pc6_skis.json	Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)	1257	0	0	144	1	144	115.2	0.800	144	1.000	?
+96	tools/fixtures/test_copies/trailer_hull_classic_pylon.json	Test copy: flying boat on the launch trailer (GATE TRAILER)	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+3	tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json	Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)	191	1	191	191	1	191	137.5	0.720	191	1.000	?
+14	tools/fixtures/test_copies/stol_cub_kit.json	Test copy: Cub with the STOL kit	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+16	tools/fixtures/test_copies/cub_quadwin_2026-10.json	Test copy: Cub with the drawn rear window	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+19	tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json	Test copy: Birdman (the Chinook as first saved)	17	1	17	17	1	17	12.2	0.720	17	1.000	?
+20	tools/fixtures/test_copies/build_v7_twin_2026-09-04.json	Test copy: twin ultralight (the red twin)	19	1	19	19	1	19	13.7	0.720	19	1.000	?
+28	tools/fixtures/build_v7_ultralight_2026-09-05.json	Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)	19	1	19	19	1	19	13.7	0.720	19	1.000	?
+29	tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json	Test copy: twin boom	40	1	40	40	1	40	28.8	0.720	40	1.000	?
+30	tools/fixtures/test_copies/composite_jodel_2026-10-07.json	Test copy: composite Jodel	45	1	45	53	1	53	38.2	0.720	53	1.000	?
+33	tools/fixtures/test_copies/Twin_busher_floats_2.json	Test copy: Twin busher 2	114	1	114	114	1	114	82.1	0.720	114	1.000	?
+34	tools/fixtures/test_copies/Twin_busher_floats_3.json	Test copy: Twin busher 3	114	1	114	114	1	114	82.1	0.720	114	1.000	?
+51	tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json	Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)	212	1	212	212	1	212	152.6	0.720	212	1.000	?
+42	tools/fixtures/test_copies/superpetrel_V0.json	Test copy: Super Petrel V0	72	1	72	72	1	72	51.8	0.720	72	1.000	?
+31	tools/fixtures/test_copies/flydiy-build (3).json	Test copy: flydiy-build 3	0	1	2	0	1	2	0.0	0.720	0	0.000	?
+57	builds/candidates/pc6_drafting_2026-11-11.json	PC-6 Turbo Porter	492	1	492	492	1	492	393.6	0.800	492	1.000	?
+58	builds/candidates/pc6_floats_2026-11-13.json	PC-6 on Wiplines	492	1	492	492	1	492	393.6	0.800	492	1.000	?
+91	tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json	Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)	212	1	212	212	1	212	152.6	0.720	212	1.000	?
+62	tools/fixtures/test_copies/_bench_fixture_build.json	Test copy: bench fixture	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+64	tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json	Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)	45	1	28	45	1	28	20.2	0.720	28	1.000	?
+65	tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json	Test copy: four-engine starter	90	1	90	90	1	90	64.8	0.720	90	1.000	?

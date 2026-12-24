@@ -1,20 +1,20 @@
-RUNNING (gates done, fleet probe running) - planes-thrprobe-2 (from * Planes), run by [CLOUD] WORKER-9. Three trees side by side, each in a fresh detached worktree, HEAD checked, built (not committed). From flyDiy/: node tools/_realband_check.js --selftest --jobs=2 ; node tools/_crewskin_check.js --selftest ; node tools/_scratch_fleetfuel.js (be6eae4a1's, untracked).
+RUNNING (all asked values in; the fleet probe finishing its other rows) - planes-thrprobe-2 (from * Planes), run by [CLOUD] WORKER-9. Three trees side by side, each in a fresh detached worktree, HEAD checked, built (not committed). From flyDiy/: node tools/_realband_check.js --selftest --jobs=2 ; node tools/_crewskin_check.js --selftest ; node tools/_scratch_fleetfuel.js (be6eae4a1's, untracked).
 
 == A 1adc6d415 (claude/planes-thrprobe-a, quadrant seating OFF)
 REALBAND: GATE REALBAND: PASS
   camelm green
 CREWSKIN: GATE CREWSKIN: FAIL
   FAIL Cub: no crew part stands out through the outer skin by more than 2 mm  (10 out: edCtl<cageLayer:crew 5.4 mm, 4/8 out, z 1.92..1.93, y -0.07..-0.05, |x| 0.364 | edCtl<cageLayer:crew 5.2 mm, 4/8 out, z 1.92..1.94, y -0.07..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.9 mm, 4/8 out, z 1.93..1.94, y -0.08..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.6 mm, 4/8 out, z 1.93..1.95, y -0.08..-0.07, |x| 0.364 | edCtl<cageLayer:crew 4.3 mm, 4/8 out, z 1.94..1.95, y -0.09..-0.08, |x| 0.364 | edCtl<cageLayer:crew 4 mm, 4/8 out, z 1.94..1.96, y -0.1..-0.08, |x| 0.364 | +4 more)
-Camel load.vesselL: (the fleet probe is still running)
+Camel (builds/candidates/camel_2026-10.json) load.vesselL: 100 (startL 100)
 
 == B 87668bbed (claude/planes-thrprobe-b, the seating's shift capped at 8 mm)
 REALBAND: GATE REALBAND: FAIL
   FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): fuelKg 72 -> 66.96; min mass 645.178 -> 642.365; typ mass 673.178 -> 669.105; mtow mass 675.178 -> 672.365
 CREWSKIN: GATE CREWSKIN: PASS
-Camel load.vesselL: (the fleet probe is still running)
+Camel (builds/candidates/camel_2026-10.json) load.vesselL: 93 (startL 93)
 
 == C c7c7475e3 (claude/planes-thrprobe-c, plate tag + levers out of the tank clearance)
 REALBAND: GATE REALBAND: FAIL
   FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
 CREWSKIN: GATE CREWSKIN: PASS
-Camel load.vesselL: (the fleet probe is still running)
+Camel (builds/candidates/camel_2026-10.json) load.vesselL: 85 (startL 85)
