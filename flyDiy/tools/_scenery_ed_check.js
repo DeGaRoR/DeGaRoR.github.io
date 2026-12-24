@@ -1491,8 +1491,12 @@ if (plots.length) {
   // the checks panel: what is wrong, never the list of what is right
   check(!/✓/.test(String(UI_SRC.match(/function checks\(\) \{[\s\S]*?\n  \}/)[0].split('els.chk.innerHTML')[1] || '')), '41 the checks panel lists no passed check (the long list gone): a failed check, the first issue, the warnings\' count');
   ed41.close();
-  check(/const eye0 = camera\.position\.clone\(\), q0 = camera\.quaternion\.clone\(\);/.test(APs) && /camera\.position\.copy\(eye0\); camera\.quaternion\.copy\(q0\); PREM\.host\.cameras\.set\('fly'\);/.test(APs) && !/cameras\.frame\(ov\.extent\)/.test(APs),
-        '41 the editor opens in FLY (WASD) from the flight\'s eye, the orbit centred on the aeroplane - not framed on the island-wide extent');
+  // (RE-PIN, SCENERY-EDIT-OPEN, A0 24 Dec after the browser proof: the flight's own eye opened the editor ~2 m off the ground, the discs
+  //  specks - the eye is now PREM_OPEN_DIST m from the aeroplane looking down; still FLY (the user, 24 Oct: "WASD by default ... where
+  //  the world was"), still centred on the aeroplane, never the island-wide extent)
+  check(/const eye0 = camera\.position\.clone\(\);/.test(APs) && /cs\.centreOn\(cg\[0\], cg\[2\]\)/.test(APs) && /camera\.position\.set\(ex, ey, ez\); camera\.lookAt\(cg\[0\], gy, cg\[2\]\); cs\.set\('fly'\);/.test(APs)
+        && /const PREM_OPEN_DIST = \d+, PREM_OPEN_PITCH = [0-9.]+;/.test(APs) && !/cameras\.frame\(ov\.extent\)/.test(APs),
+        '41 the editor opens in FLY (WASD) where the world was, looking down at the aeroplane from PREM_OPEN_DIST m, the orbit centred on it - not framed on the island-wide extent');
 }
 // 42 SCENERY VERSIONS (41 is EDITOR-ITEMS, ED-1) (ED-2; the user, 24 Oct: "the fact that the game and the player edits can diverge is problematic ... keep some sort
 //    of master, so there is no confusion" - and 25 Oct: "the game always loads master. When getting into the scenery editor, there is an
