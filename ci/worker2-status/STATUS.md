@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 12:17Z
+# WORKER-2 status, 2026-12-24 12:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -943,6 +943,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:52 lnz-1 DONE (HELPER-A, claude/ci-results-lnz-1 e4d666968): z vs w: the fix clears w18 and w24; w17 still red (now HOLD>LINEUP>FLARE, a new 3.15 m/s drop row). p vs m: only LINEUP differs - the fix clears w18's hold/roll rows but adds 'gear at rest height +12.0 cm' on w18; w17 0.39 m/s on both; UNIFY, ALTIPORT, SKISARDENT, TAKEOFF, TAILWHEEL, ROUTE identical reds on both (pre-existing). HELPER-A free
 - 12:13 disc-c and disc-a2 (* World · airfields: _liftcut_delta dumps + cmp, AFB0220 + MUDLADDER) given to HELPER-A (free; my box runs skihold-1 part b, then zones-fix-3); outs claude/ci-results-disc-c / -disc-a2
 - 12:17 check: skihold-1 part b - b in (pushed 0dd8370ff), B running (4 of 17); zones-fix-3 after it. HELPER-A disc-c running; HELPER-D skihold-1 h/m/q. No OOM since 08:03
+- 12:23 reds-fullbr-1 (* A0 REDS, brutus-1 tip full count, list 1 of 6): CANCELLED by * A0 REDS before anything ran (A0: brutus-1 jobs, SKI-HOLD and zones-fix-3 first; another worker takes the list). I only read the list and wrote a runner; no process started, no line run, nothing to push. zones-fix-3, which I had handed to HELPER-A for the count, comes back here after skihold-1 part b; HELPER-A told to drop it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
