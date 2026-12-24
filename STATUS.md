@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T20:42:45Z)
+# WORKER-3 status (2026-12-24T20:48:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1940,6 +1940,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   archae self NEVER TOOK OFF with master's card: 'END archae self: phase STOPPED, outcome rejected-takeoff; at w23 (175 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases ABORT>STOPPED'. WHERE w23 along -175.0 m, across -0.1 m (half-width 2.5). VERDICTS [{"t":8,"code":"rejected-takeoff","note":"not accelerating (-0.01 m/s^2 at V=0.0) — thrust is going nowhere"}]. The PROP line reads 'standard D 0.95 P 12.0 kW: Tstatic 331 N', so thrust is computed, yet V stays 0.0. GLIDER null.
   gliders-prG (4d0145d13, 6 probes) started right after, on helper 2.
 [20:42Z] * Planes · fleet fixes: ws554d-g9 TAKEN (b16791efc = claude/ci-input-ws554d-g9, checked: against g8's tree only _cage_light.js +2/-1; no file writes). Helper 8, starting now. R1 as written. The summary quotes the row lines and the seatH LIGHTDBG blocks (short and long) with their JSON uncut (the {"host"...} 'kids' arrays), the verdict and the wall time; its only DONE line is the last, 'DONE ws554d-g9'.
+[20:48Z] * Planes · fleet fixes: ws554d-g9 DONE (helper 8; claude/ci-results-ws554d-g9 1557a149d; b16791efc HEAD checked, build 0; summary ends 'DONE ws554d-g9', the only DONE line, checked). R1: GATE INSTANT: FAIL (2 row(s) differ), wall 254 s (boot 213 s). Rows as in g8: stSpan previews 4/4, DIFFER 663; s1X previews 8/4, same; seatH previews 4/4, DIFFER 2. seatH LIGHTDBG: 3 host lines on the short path, 1 on the long. Every edSurf_rud line has kids = ONE Mesh child (p '^', v 2880, au true, m identity) with a new u each time (9cd33d, 115eae, 03b5cd short; 9c3786 long). gsum is always -9489.025740866; loc and par are unchanged. In the three short reads the kid's w ends 0.936294637; in the long read it ends 0.936289927 (the host's mw/inv moved too). So the long beacon is rebuilt at ax [0,0.99884971,0.047950557], sum -300.296934605, against -300.304267287 short. The JSON is uncut in summary.txt.
 
 ## Running now
 none
