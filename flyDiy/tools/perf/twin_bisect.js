@@ -242,6 +242,11 @@ async function pageRun() {
       bootS: Math.round((tg - t0) / 1000), rollS: Math.round((tr - tg) / 1000), errors: P.errors.length, simInfo,
       files: Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, x]) => [k, r2(x / FRAMES)]),
       fns: Object.entries(byFn).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, x]) => [k, r2(x / FRAMES)]), owners: ownRows, bufCalls: med(bufC), bufKB: Math.round(med(bufB) / 1024), updates: Object.entries(upd).sort((a, b) => b[1].kb - a[1].kb).map(([k, e]) => ({ k, kb: Math.round(e.kb), n: e.n, attrs: [...e.attrs].join(',') })) };
+    // (* WELD 24 Dec, --query weld=1: the weld's own read-outs - spaces, twin / soup vertices, the JS heap it adds, the copy and the
+    // check's ms a frame - and the isolate's heap after a GC, the A/B's memory side; the phone path with --phone)
+    try { if (global.gc) global.gc(); } catch (e) {}
+    row.heapMB = r2(process.memoryUsage().heapUsed / 1048576); row.weld = W.FLYDIY_WELD_STATS ? W.FLYDIY_WELD_STATS() : null;
+    console.log('   HEAP ' + row.heapMB + ' MB (after a GC: run node --expose-gc)' + (row.weld && row.weld.on ? ' | WELD ' + JSON.stringify(row.weld) : ''));
     rows.push(row);
     console.log('PAGE ' + v + ' (' + (PHONE ? 'phone profile, ' + (W.GFX && W.GFX.get ? W.GFX.get('preset') + ' scale ' + W.GFX.get('scale') : '?') : PRESET) + '): frame ' + row.frameMed + ' ms (p90 ' + row.frameP90 + '), render ' + row.renderMed + ' | draws ' + JSON.stringify(row.draws) + ' | tris ' + JSON.stringify(row.tris) +
       ' | programs ' + progs + ' | tex uploads: ' + row.texUpCalls + ' calls on ' + row.texUpFrames + '/' + FRAMES + ' frames, ' + row.texUpMB + ' MB | boot ' + row.bootS + ' s, roll-out ' + row.rollS + ' s, page errors ' + row.errors);
