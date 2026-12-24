@@ -39,6 +39,9 @@ function sourceRows(S) {
   need('css', /html\.phone #flWrap \.flGrid \{ grid-template-columns:repeat\(2, minmax\(0,1fr\)\)/, 'the phone shows two tiles across');
   // (T2's NEW screen hides the tabs by the hidden attribute; .flSeg's display:flex beat it - REGROUP's 24 Dec still showed them)
   need('css', /\.flSeg\[hidden\] \{ display:none; \}/, 'a hidden tab row is not drawn (the NEW screen: no tabs)');
+  // (REGROUP 24 Dec, A0: the bug pill floats bottom left over the phone list - the list keeps room under its last row; the pill itself stays where the user drags it)
+  need('css', /html\.phone #flWrap \.flGrid \{ padding-bottom:calc\(56px \+ env\(safe-area-inset-bottom, 0px\)\); \}/, 'the phone list keeps room under its last row for the bug pill');
+  need('css', /@media \(max-width:700px\) \{[^@]*#flWrap \.flGrid \{ padding-bottom:calc\(56px/, 'a narrow window too');
   return bad;
 }
 

@@ -1036,6 +1036,7 @@ html.phone #flWrap .flSortL span { display:none; }
   #flWrap .flSeg { order:3; width:100%; } #flWrap .flSeg button { flex:1; }
   #flWrap .flSearch { order:4; flex:1 1 100%; }
   #flWrap .flGrid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; padding:10px; }
+  #flWrap .flGrid { padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px)); }   /* the bug pill (bottom left, the user's draggable card) floats over the list: room under the last row so none stays stuck under it (REGROUP 24 Dec, A0) */
   #flWrap .flGrid.flList { grid-template-columns:1fr; }
   #flWrap .flList .flPic { width:96px; }
   #flWrap .flMeta { padding:6px 7px 3px; }
@@ -1047,6 +1048,7 @@ html.phone #flWrap .flBar { gap:8px; }
 html.phone #flWrap .flSeg { order:3; width:100%; } html.phone #flWrap .flSeg button { flex:1; padding:10px 6px; }
 html.phone #flWrap .flSearch { order:4; flex:1 1 100%; }
 html.phone #flWrap .flGrid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; padding:10px; }
+html.phone #flWrap .flGrid { padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px)); }   /* (the same, a phone in landscape) */
 html.phone #flWrap .flGrid.flList { grid-template-columns:1fr; }
 html.phone #flWrap .flTile .flBtn { min-height:40px; }
 
