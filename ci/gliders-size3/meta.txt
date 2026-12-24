@@ -1,0 +1,7 @@
+HEAD 865dfbbfb9b26bdf48a5c8f89bd83d8aef1e25c6
+start 2026-12-23T23:42:47Z
+build: build exit 0, never committed; build e7b7a7be7db8
+end 2026-12-24T00:15:59Z
+nproc 4; node v22.23.5; built in a throwaway worktree (node flyDiy/tools/build.js), never committed; run from flyDiy/ at nice 5, beside reds-ws582-3, ws553-a16 and brutus1-ws554
+command (as sent):
+export FLYDIY_JOIN_NOCACHE=1; mkdir -p ci/gliders-size3; W="--watch-tags=VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC"; for R in "ls4 cartow:r0:900:5" "ls4 cartow:none:900:5" "archae cartow:r0:900:5" "ls4 winch:r0:60:0.5" "ls4 winch:none:60:0.5" "ls4 winch:r0:900:5"; do L=$(echo "$R" | cut -d: -f1); M=$(echo "$R" | cut -d: -f2); TT=$(echo "$R" | cut -d: -f3); DT=$(echo "$R" | cut -d: -f4); P=$(echo $L | cut -d' ' -f1); n=$(echo $L | tr ' ' _)_${M}_T$TT; X=""; [ "$M" = r0 ] && X="--sizemap=tools/_trial_maps/r0_$P.json"; timeout 1500 node tools/glider_probe.js $L --T=$TT --trace --dt=$DT --yields=10 $W $X > ci/gliders-size3/$n.log 2>&1; echo "== $L $M T$TT rc=$?"; grep -E "^SIZEMAP|^TOW plan|^END|^WHERE|BREAK|LIFT-OFF|RELEASED|^LINEPEAK|^WATER" ci/gliders-size3/$n.log | cut -c1-300; done

@@ -1,0 +1,29 @@
+gliders-size3 DONE - 6 flights, all rc=0 (each flight's whole log beside this file; run.log = the job's own echo/grep output)
+ref 865dfbbfb9b26bdf48a5c8f89bd83d8aef1e25c6 (claude/gliders-size-trial6), HEAD checked
+
+flight | outcome (END line) | breaks | lift-off | released
+  ls4 cartow r0 T900     | phase ROLLOUT, outcome null | breaks 0, crashed false, gPeak 2.3
+      lift-off: 35.4 LIFT-OFF 31.3 m/s, 475 m from the start
+      released: 65.3 RELEASED 316 m (the top of the launch (the line slack at 315 m)), line max 4.74 kN
+  ls4 cartow none T900   | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 2.0
+      lift-off: 28.6 LIFT-OFF 27.4 m/s, 274 m from the start
+      released: 60.8 RELEASED 309 m (the top of the launch (the line slack at 308 m)), line max 4.42 kN
+  archae cartow r0 T900  | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 1.6
+      lift-off: 11.6 LIFT-OFF 17.2 m/s, 65 m from the start
+      released: 110.1 RELEASED 362 m (the top of the launch (the line 65 deg up)), line max 1.12 kN
+  ls4 winch r0 T60       | phase GLIDE, outcome capsized | breaks 4, crashed true (a wing member broke), gPeak 1.3
+      lift-off: 5.2 LIFT-OFF 29.4 m/s, 58 m from the start
+      released: 31.3 RELEASED 217 m (the top of the launch (the line slack at 216 m)), line max 5.68 kN
+  ls4 winch none T60     | phase GLIDE, outcome null | breaks 0, crashed false, gPeak 1.3
+      lift-off: 5.1 LIFT-OFF 29.1 m/s, 56 m from the start
+      released: 31.1 RELEASED 378 m (the top of the launch (the back-release: the line 70° up)), line max 5.56 kN
+  ls4 winch r0 T900      | phase GLIDE, outcome capsized | breaks 4, crashed true (a wing member broke), gPeak 1.3
+      lift-off: 5.2 LIFT-OFF 29.4 m/s, 58 m from the start
+      released: 31.3 RELEASED 217 m (the top of the launch (the line slack at 216 m)), line max 5.68 kN
+
+BREAK rows (word for word):
+  == ls4 winch r0 T60:   35.5 BREAK x4 (total 4) agl 45.1 V 55.4 gPeak 1.3 first {"beam":191,"cls":"wing","t":37.53716666663248,"seam":"bond","grp":-1,"how":"tension"}
+  == ls4 winch r0 T900:   35.5 BREAK x4 (total 4) agl 45.1 V 55.4 gPeak 1.3 first {"beam":191,"cls":"wing","t":37.53716666663248,"seam":"bond","grp":-1,"how":"tension"}
+
+SIZEMAP: r0_ls4 42 of 42 matched on every r0 LS4 flight (frame d0ebf581); r0_archae 52 of 52 (frame 251d23cf). No FRAME MISMATCH line.
+Note (WORKER-5): 'ls4 winch r0 T60' (dt 0.5) and 'ls4 winch r0 T900' (dt 5) print the same lift-off, release, BREAK and END lines; the T60 flight's END comes at t 35.5+ inside its 60 s.

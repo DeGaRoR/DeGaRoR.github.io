@@ -1,0 +1,71 @@
+== ls4 cartow r0 T900 rc=0
+SIZEMAP tools/_trial_maps/r0_ls4.json: 42 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 42 of 42
+TOW plan v 33.3 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+  35.4 LIFT-OFF 31.3 m/s, 475 m from the start
+  65.3 RELEASED 316 m (the top of the launch (the line slack at 315 m)), line max 4.74 kN
+END ls4 cartow: phase ROLLOUT, outcome null; at xw_rough (316 m from its centre), surface 5, wet ?; breaks 0, yields 271, crashed false, gPeak 2.3; glider Jolene AFB 02/20 burn>downwind>base>final; landing OFF  sink 0.71; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE xw_rough along -315.9 m, across -16.1 m (half-width 9.0)
+LINEPEAK ground 1.34 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    1.29 kN (0.26 W) at t 37.1 s, V 32.3 m/s, h 7.6 m; the line 15.0 deg under the forward axis, -0.4 deg to the right, -1.2 deg above the horizon
+LINEPEAK climb  4.74 kN (0.95 W) at t 51.5 s, V 36.9 m/s, h 208.8 m; the line 61.4 deg under the forward axis, 6.2 deg to the right, -31.5 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 cartow none T900 rc=0
+TOW plan v 33.3 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+  28.6 LIFT-OFF 27.4 m/s, 274 m from the start
+  60.8 RELEASED 309 m (the top of the launch (the line slack at 308 m)), line max 4.42 kN
+END ls4 cartow: phase STOPPED, outcome completed; at xw_rough (142 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.73; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE xw_rough along -141.2 m, across 17.2 m (half-width 9.0)
+LINEPEAK ground 1.33 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    1.06 kN (0.21 W) at t 32.0 s, V 29.7 m/s, h 10.0 m; the line 14.2 deg under the forward axis, -0.0 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  4.42 kN (0.89 W) at t 45.5 s, V 36.3 m/s, h 185.4 m; the line 58.8 deg under the forward axis, 0.5 deg to the right, -27.7 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae cartow r0 T900 rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 52 of 52
+TOW plan v 18.5 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7
+  11.6 LIFT-OFF 17.2 m/s, 65 m from the start
+ 110.1 RELEASED 362 m (the top of the launch (the line 65 deg up)), line max 1.12 kN
+END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 465, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 13.2 m, across -0.2 m (half-width 7.5)
+LINEPEAK ground 0.72 kN (0.44 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line 0.8 deg under the forward axis, -1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.58 kN (0.35 W) at t 11.6 s, V 17.3 m/s, h 0.7 m; the line 11.4 deg under the forward axis, 0.2 deg to the right, -0.3 deg above the horizon
+LINEPEAK climb  1.12 kN (0.68 W) at t 56.4 s, V 22.3 m/s, h 252.5 m; the line 51.6 deg under the forward axis, 0.0 deg to the right, -39.3 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 winch r0 T60 rc=0
+SIZEMAP tools/_trial_maps/r0_ls4.json: 42 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 42 of 42
+   5.2 LIFT-OFF 29.4 m/s, 58 m from the start
+  31.3 RELEASED 217 m (the top of the launch (the line slack at 216 m)), line max 5.68 kN
+  35.5 BREAK x4 (total 4) agl 45.1 V 55.4 gPeak 1.3 first {"beam":191,"cls":"wing","t":37.53716666663248,"seam":"bond","grp":-1,"how":"tension"}
+END ls4 winch: phase GLIDE, outcome capsized; at HOME (237 m from its centre), surface 3, wet ?; breaks 4, yields 8, crashed true (a wing member broke), gPeak 1.3; glider Jolene AFB 02/20 ; landing -; phases CLIMB>GLIDE
+WHERE HOME along -206.9 m, across 116.0 m (half-width 22.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.41 kN (0.48 W) at t 5.2 s, V 29.4 m/s, h 0.9 m; the line 10.4 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.68 kN (1.14 W) at t 19.9 s, V 35.5 m/s, h 239.4 m; the line 64.9 deg under the forward axis, 14.3 deg to the right, -25.6 deg above the horizon
+WATER at the end 168.2 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 winch none T60 rc=0
+   5.1 LIFT-OFF 29.1 m/s, 56 m from the start
+  31.1 RELEASED 378 m (the top of the launch (the back-release: the line 70° up)), line max 5.56 kN
+END ls4 winch: phase GLIDE, outcome null; at HOME (539 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.3; glider Glider Field ; landing -; phases CLIMB>GLIDE
+WHERE HOME along -212.3 m, across -495.5 m (half-width 22.5)
+LINEPEAK ground 5.45 kN (1.10 W) at t 2.6 s, V 9.4 m/s, h 0.5 m; the line 7.6 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.46 kN (0.50 W) at t 5.1 s, V 29.1 m/s, h 0.9 m; the line 10.5 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.56 kN (1.12 W) at t 10.7 s, V 36.1 m/s, h 49.0 m; the line 46.5 deg under the forward axis, 0.0 deg to the right, -3.8 deg above the horizon
+WATER at the end 147.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 winch r0 T900 rc=0
+SIZEMAP tools/_trial_maps/r0_ls4.json: 42 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 42 of 42
+   5.2 LIFT-OFF 29.4 m/s, 58 m from the start
+  31.3 RELEASED 217 m (the top of the launch (the line slack at 216 m)), line max 5.68 kN
+  35.5 BREAK x4 (total 4) agl 45.1 V 55.4 gPeak 1.3 first {"beam":191,"cls":"wing","t":37.53716666663248,"seam":"bond","grp":-1,"how":"tension"}
+END ls4 winch: phase GLIDE, outcome capsized; at HOME (237 m from its centre), surface 3, wet ?; breaks 4, yields 8, crashed true (a wing member broke), gPeak 1.3; glider Jolene AFB 02/20 ; landing -; phases CLIMB>GLIDE
+WHERE HOME along -206.9 m, across 116.0 m (half-width 22.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.41 kN (0.48 W) at t 5.2 s, V 29.4 m/s, h 0.9 m; the line 10.4 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.68 kN (1.14 W) at t 19.9 s, V 35.5 m/s, h 239.4 m; the line 64.9 deg under the forward axis, 14.3 deg to the right, -25.6 deg above the horizon
+WATER at the end 168.2 kg (A0 23 Dec: a local circuit dumps before downwind)
