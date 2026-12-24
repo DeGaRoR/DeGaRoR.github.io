@@ -1,0 +1,4 @@
+job: skihold-1 (WORKER-2, from * Pilot), HELPER-D, started 2026-12-24T10:40:07Z
+h: 3f0b1e95b58ec178c02d84faa72a7ef2a0e39c14 checked out (HEAD verified), build exit 0 2026-12-24T10:40:15Z
+h: gates start 2026-12-24T10:40:15Z
+h: gates end ===== EXIT 1 2026-12-24T11:44:20Z; to rerun alone: none

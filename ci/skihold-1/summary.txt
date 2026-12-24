@@ -1,0 +1,31 @@
+RUNNING skihold-1: h PASS 4 / FAIL 4 / NO VERDICT 0; m not run yet; q SKISARDENT not run yet, q direct 0 leg(s)
+refs (each fetched by full SHA, HEAD checked, node tools/build.js in flyDiy, the build never committed): h) 3f0b1e95b58ec178c02d84faa72a7ef2a0e39c14 (claude/pilot-skihold-1 = master 9bc7a13a5 + SKI-HOLD); q) 1772aaeac2a868415df742afcf48fbc289141dd4 (claude/pilot-probe-skihold = master + SKIS-FUEL 1+2 + SKI-HOLD; a probe, never to land); m) 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master)
+h and m: timeout 6000 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,SKISFLY,SKISARDENT,SNOWFLY,PILOT,UNIFY,ALTIPORT,TAILWHEEL > <h|m>_gates.log; a gate with no GATE line, exit code null or ETIMEDOUT rerun alone at --jobs=1 (<k>_rerun_<G>.log). q: run_gates --jobs=1 --only=SKISARDENT > q_skis.log, then node tools/_skis_ardent.js --trace <out>/q_tr > q_direct.log. Nothing edited.
+
+h vs m by gate name (verdicts from each gate's own GATE line(s); a row is matched by its text without its [n.ns] / (n.n s) timing):
+  SKIS        h PASS | m NOT RUN 
+      h: GATE SKIS: PASS
+      m: 
+  SKISFLY     h PASS | m NOT RUN 
+      h: GATE SKISFLY: PASS
+      m: 
+  SKISARDENT  h FAIL | m NOT RUN 
+      h: GATE SKISARDENT: FAIL (2)
+      m: 
+  SNOWFLY     h PASS | m NOT RUN 
+      h: GATE SNOWFLY: PASS
+      m: 
+  PILOT       h PASS | m NOT RUN 
+      h: GATE PILOT: PASS / GATE PILOT: PASS / GATE PILOT: PASS
+      m: 
+  UNIFY       h FAIL | m NOT RUN 
+      h: GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL
+      m: 
+  ALTIPORT    h FAIL | m NOT RUN 
+      h: GATE ALTIPORT: FAIL (1) / GATE ALTIPORT: FAIL (2) / GATE ALTIPORT: FAIL (3) / GATE ALTIPORT: PASS
+      m: 
+  TAILWHEEL   h FAIL | m NOT RUN 
+      h: GATE TAILWHEEL: FAIL (1)
+      m: 
+
+SKIPs: none
