@@ -1,0 +1,15 @@
+### B27 2026-12-24T03:04:19Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ENGMESH,JOIN,GEOPARITY,WINGROWS,TIPROW,DESIGNCHECK,DESIGNSIM,PROPCLEAR,SPECFIX,JOINPARITY,OPENORDER,CREWLOAD
+[run_gates] 0/15 jobs done · running OPENORDER/0 30 s, OPENORDER/1 30 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 60 s, OPENORDER/1 60 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 90 s, OPENORDER/1 90 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 120 s, OPENORDER/1 120 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 150 s, OPENORDER/1 150 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 180 s, OPENORDER/1 180 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 210 s, OPENORDER/1 210 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 240 s, OPENORDER/1 240 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 270 s, OPENORDER/1 270 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 300 s, OPENORDER/1 300 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 330 s, OPENORDER/1 330 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 360 s, OPENORDER/1 360 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 390 s, OPENORDER/1 390 s
+[run_gates] 0/15 jobs done · running OPENORDER/0 420 s, OPENORDER/1 420 s
