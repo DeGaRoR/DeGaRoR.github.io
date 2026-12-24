@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T14:10:35Z
+2026-12-24T14:13:02Z
 RUNNING: skichain-1 y skis_powder rerun since 13:35Z (Pilot)
 QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: planes-dc3fl-1 (Planes; DC-3 on EDO 78-28000 at A df5e50ba9 vs B 6f3555491: spec table, 75 s water traces, FLOATSCLASSIC gates on B) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/; then wxwarm-5 (World airfields: f1d8edc79 ROUNDTRIP,FRAMECOST,MICRO --jobs=1, built), then fcmaster-1 (World airfields: master 9bc7a13a5 FRAMECOST --jobs=1, built); wxwarm-4 dropped as superseded; then wxwarm-6 (World airfields: 1ecd0440e HONESTY,MICRO --jobs=2, built); then TREESHEETS A (and B if cut) uncapped for ws547-5 / 6 helper 23: reds-pre-1-built shard reruns alone (OPENORDER 0/4 OOM, DERIVED 6/18 + 8/18 cut), ~1 h; WORKER-4 copies to claude/ci-results-reds-pre-2 (partial pushed) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws553-s3 DONE (helper 23; claude/ci-results-ws553-s3): 2719ea57b POD PASS, COMMITHYGIENE PASS, no FAIL rows; pod_show 'pod off'/'no pod' rows of 6 cards all ok. Helper 23 free
 - planes-pc6f-flap-1 (* Planes ~07:05Z, URGENT by ~09:30): probe 431737b67's _scratch_pc6sheet.js on pc6_floats; bisect first-parent 9bc7a13a5..d5a14527c (63), BAD = loaded flaps.ldg > 0; on WORKER-4 since 07:09Z (light)
 - stone-walk-1 DONE (out.txt on claude/ci-results-stone-walk-1): b f48c56ea4 9/1/0 vs m c361a101f 9/1/0; NEW red on b none; FRAMECOST FAIL (19) the same 19 rows both; ROCKMAP row 5 b 0.98 ms vs m 1.48 ms (read only); updateMatrixWorld per frame cub stand b 9546.5 vs m 12471.5 (cessna 10122.5 vs 13047.5), garage steps ~-25%. Helper 9 free
 - planes-pc6f-flap-1 ended 07:16Z on WORKER-4 (see ci/planes-pc6f-flap-1)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-pre-2 PARTIAL pushed by WORKER-4 (from helper 23's reds-pre-1-built main run d426d1195, built, END 1): PLANELISTS PASS; JOINPARITY 1 FAIL 'no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js'; of the 19: FAIL MEDIA (3 rows: index.html +0.60 MiB, 2 untracked chunks), BETA, ENGUNITS (3), JOINPARITY, MISSIONFEAS (2); OPENORDER shard 0/4 OOM -> rerun; others PASS
 - helper 25: my stop messages (10:15Z, 12:07Z) arrived late; at 14:05Z it was still on the no-build DERIVED rerun (shard 11/18). Interrupted its turn (my own helper) and re-sent: stop, label, push, then reds-fullbr-2b (brief restated in case the interrupt dropped queued messages)
 - planes-dc3fl-1 (* Planes ~14:10Z): DC-3 floats lift-off A df5e50ba9 (pass) vs B 6f3555491 (fail): spec side by side + differing leaves, 1-s water traces to 75 s, FLOATSCLASSIC(-WATER) on B -> helper 8 (scratch probe, never committed)
+- wxwarm-5 DONE (helper 20, efcf66840): f1d8edc79 END 1: FRAMECOST FAIL (11), ROUNDTRIP PASS, MICRO PASS; the 11 rows are all among stone-park-1 m's 17 (brutus 6a2fe4595); fcmaster-1 running 14:12Z
