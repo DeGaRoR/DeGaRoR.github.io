@@ -1,0 +1,5 @@
+===== EDITFASTEQ shard 0/4 ALONE 2026-12-24T17:07:47Z: (cd flyDiy/tools) node _editfast_eq_check.js --shard=0/4
+  cub     sliders moved 40 of 40 (every 9th of 355, from 0) | rays checked 202484, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (686 s)
+GATE EDITFASTEQ: PASS
+SHARD 0/4: 1 of 4 heavy jobs
+===== EXIT 0 2026-12-24T17:19:13Z

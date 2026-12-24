@@ -1,6 +1,9 @@
-ef2-gates-1: 4 PASS / 2 FAIL / 0 NO VERDICT of the 6 (by gate, the last verdict where a gate ran alone again); EDITFASTEQ: not run yet
+ef2-gates-1: 4 PASS / 2 FAIL / 0 NO VERDICT of the 6 (by gate, the last verdict where a gate ran alone again); EDITFASTEQ: 2 of 4 shards so far
 
 HEAD 16272f7080b1529b3ef7b073c90406f72314e656 checked (git rev-parse HEAD in /workspace/wt); build exit 0 16:26:13 (never committed)
+S01: HEAD 16272f7080b1529b3ef7b073c90406f72314e656 checked again, the P1 build reused
+EDITFASTEQ shard 0/4: GATE EDITFASTEQ: PASS ===== EXIT 0 2026-12-24T17:19:13Z
+EDITFASTEQ shard 1/4: GATE EDITFASTEQ: PASS ===== EXIT 0 2026-12-24T17:43:36Z
 
 -- GATE lines (the 6, run_gates --jobs=2)
 GATE EDITFAST: FAIL (1 row)
@@ -25,7 +28,9 @@ FRAMECOST
     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
 
 -- EDITFASTEQ, 4 shards, each alone (GATE line, FAIL rows and shard / partition lines)
-shard 0/4: not run yet
-shard 1/4: not run yet
+shard 0/4: GATE EDITFASTEQ: PASS
+    SHARD 0/4: 1 of 4 heavy jobs
+shard 1/4: GATE EDITFASTEQ: PASS
+    SHARD 1/4: 1 of 4 heavy jobs
 shard 2/4: not run yet
 shard 3/4: not run yet
