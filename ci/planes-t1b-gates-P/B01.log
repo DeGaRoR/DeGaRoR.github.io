@@ -29,3 +29,123 @@ start 2026-12-24T09:02:24Z HEAD fd1af7502cf651051f9069f0218d74db209d7205
 [run_gates] 5/13 jobs done · running TAXICLEAR/0 388 s, TAXICLEAR/1 218 s
 [run_gates] 6/13 jobs done · running TAXICLEAR/1 248 s, TAXICLEAR/2 10 s
 [run_gates] 6/13 jobs done · running TAXICLEAR/1 278 s, TAXICLEAR/2 40 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 308 s, TAXICLEAR/2 70 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 338 s, TAXICLEAR/2 100 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 130 s, TAXICLEAR/3 16 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 160 s, TAXICLEAR/3 46 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 190 s, TAXICLEAR/3 76 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 220 s, TAXICLEAR/3 106 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 250 s, TAXICLEAR/3 136 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 280 s, TAXICLEAR/3 166 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 310 s, TAXICLEAR/3 196 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 340 s, TAXICLEAR/3 226 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/2 370 s, TAXICLEAR/3 256 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 286 s, SLOPE 4 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 316 s, SLOPE 34 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 346 s, SLOPE 64 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 376 s, SLOPE 94 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 406 s, SLOPE 124 s
+[run_gates] 11/13 jobs done · running TAXICLEAR/3 436 s, SUBSTEP 4 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 466 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 496 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 526 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 556 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 586 s
+=== TAXICLEAR ===
+--- shard 0/4 (408.5 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 59 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (351.8 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 3.1 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 332 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (378.3 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 163 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (611.2 s) ---
+  11 the turn-around [shard 3/4] in 531 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+=== SLOPE ===
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+11 checks, 0 failed
+GATE SLOPE: PASS
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+=== SIMWORKER-START ===
+10 checks, 0 failed
+GATE SIMWORKER-START: PASS
+=== LEAVES ===
+GATE LEAVES: PASS
+=== MONOWHEEL ===
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(310 s)
+GATE MONOWHEEL: PASS
+=== HUB ===
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+=== NACELLE ===
+  ok   D parasol: the mast drawn (-0.227 to 0.882 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+=== LIGHTWING ===
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    27.5 s
+TAXICLEAR FAIL   611.2 s  [4 shards]
+SLOPE     PASS   128.2 s
+SPAWNSEAT PASS    18.1 s
+SIMWORKER-START PASS    21.9 s
+LEAVES    PASS    11.7 s
+MONOWHEEL PASS   311.5 s
+HUB       PASS    30.3 s
+NACELLE   PASS    68.7 s
+LIGHTWING PASS   281.6 s
+total           1510.7 s
+wall            1556.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+rc=1 end 2026-12-24T09:28:20Z

@@ -9,3 +9,4 @@ Batches (batches.txt): 4 of 10 in the given order (HITBOX in B04, not with ARCHE
 A killed / OOM / no-verdict gate is retried once alone: same command with --jobs=1 --only=<ID> -> Bnn-rerun-ID.log.
 2026-12-24T09:02:24Z HEAD check fd1af7502cf651051f9069f0218d74db209d7205 OK
 2026-12-24T09:02:24Z B01 start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,TAXICLEAR,SLOPE,SPAWNSEAT,SIMWORKER-START,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING -> B01.log
+2026-12-24T09:28:27Z B01 end rc=1 end 2026-12-24T09:28:20Z
