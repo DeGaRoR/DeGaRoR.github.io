@@ -1,14 +1,15 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T21:32:17Z (UTC)
+- updated: 2026-12-24T22:16:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fulltip-2 (from * A0 REDS; ref 88761dc5a, 19 lines one at a time, one lane, push after every line)
-- last progress: 21:32Z reds-fulltip-2 STARTED (line 2 of 19)
+- last progress: 22:16Z reds-fulltip-2 line 7/19; probematch-1 queued
 - queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end) - the CANDIDATE side finished here 21:30Z (464 PASS / 44 FAIL / 0 NO VERDICT, pushed to claude/ci-results-livery-defmap-gates); comparison and merge when the base ends.
 2. topdir-1 (from * Livery; not a ready candidate, so FIFO after reds-fulltip-2, which came first; the sender asked 'after cubflash-2 and skinflip-1'): core node battery on claude/topdir-wip 935e36e34 + base 88761dc5a (no full battery of 88761dc5a held here: reds-fulltip-2 runs only a fifth of it, so the base is run too), build each, --jobs=2, browser/timing rows SKIPPED.
 3. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
+4. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
