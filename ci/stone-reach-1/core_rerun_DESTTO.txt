@@ -1,0 +1,19 @@
+=== DESTTO ===
+ltd:cub: ok (341 s)
+  ltd:metal: ok (1368 s)
+  ltd:floats: ok (405 s)
+  air:cub: ok (96 s)
+  ltd:jodel: ok (432 s)
+  ltd:twinFloats: ok (316 s)
+  air:metal: ok (197 s)
+  store:cub: 1 failed (240 s)
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 3402 s
+GATE DESTTO: FAIL
+(exit code 1)
+
+──────── summary ────────
+DESTTO    FAIL  3403.2 s
+total           3403.2 s
+
+BATTERY: FAIL — never deliver red.

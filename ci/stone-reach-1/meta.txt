@@ -1,0 +1,34 @@
+job: stone-reach-1 (* World · rocks & ground), helper 19 (taken over from helper 23)
+results branch: claude/ci-results-stone-reach-1 (helper 23's step 1 kept; merged b602880515 then 373c4c8ad on top, no force; b18317c1f's files renamed *_b1)
+step 1 worktree: b602880515fdd48244ae5e4578e1a6335dec9d70 ; git rev-parse HEAD: b602880515fdd48244ae5e4578e1a6335dec9d70
+  node tools/run_gates.js --only=MATLIB,STRIPINC,CONTACT,ROCKDARK,WALKSKIP --verbose > ../ci/stone-reach-1/stones.txt 2>&1   (from flyDiy/; run_gates built in the tree; exit 1; UTC 2026-12-23T13:55:13Z -> 2026-12-23T14:03:33Z)
+  STRIPINC rerun: node tools/run_gates.js --no-build --jobs=1 --only=STRIPINC --verbose > ../ci/stone-reach-1/stones_rerun_STRIPINC.txt 2>&1   (exit 0; UTC 2026-12-23T14:05:22Z -> 2026-12-23T14:13:29Z)
+373c4c8ad worktree: 373c4c8ad20e96d8e0ba96830ab3fbed853dbba9 ; git rev-parse HEAD: 373c4c8ad20e96d8e0ba96830ab3fbed853dbba9
+  node tools/run_gates.js --only=MATLIB --verbose --jobs=1 > ../ci/stone-reach-1/matlib_373c4c8ad.txt 2>&1   (built in the tree; exit 1; UTC 2026-12-23T14:17:02Z -> 2026-12-23T14:18:00Z)
+  node tools/run_gates.js --jobs=2 > ../ci/stone-reach-1/core.txt 2>&1   (CORE tier, 510 jobs, built in the tree; exit 1; UTC 2026-12-23T14:18:00Z -> 2026-12-24T05:15:41Z)
+  reruns alone (A0 default 3) of the core's NO VERDICT gates: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> > ../ci/stone-reach-1/core_rerun_<G>.txt
+    run_gates_long.js = copy of run_gates.js with: sed -i 's/job.gate.timeout || 1800_000/job.gate.timeout || 10800_000/' (the only diff: line 1795)
+    DESTTO start 2026-12-24T05:18:42Z
+    DESTTO end 2026-12-24T06:15:25Z 
+    STRIPINC start 2026-12-24T06:15:25Z
+    STRIPINC end 2026-12-24T06:24:11Z 
+    INSTANT start 2026-12-24T06:24:11Z
+    INSTANT end 2026-12-24T06:45:43Z 
+    UISMOKE-PHONEFLY start 2026-12-24T06:45:43Z
+    UISMOKE-PHONEFLY end 2026-12-24T06:47:09Z 
+    (exit codes per rerun: see each log's '(exit code N)' line; the wrapper's exit field was not captured)
+master side: copied from claude/ci-results-stone-master-1 @ b841300b4ecd023b46bbe0973ff9dc6849934e44 (WORKER-4's run on master dfbb58b97): ci/stone-master-1/stones_master.txt -> stones_master.txt, core_master.txt -> core_master.txt, core_master_rerun.log -> core_master_rerun.txt
+nproc 4 ; node v22.24.0 ; memory 16087 MB
+ran beside: nothing of this helper's (step 1 alone; MATLIB alone; core alone; reruns one at a time). The container reported OOM kills during step 1 and the core run.
+git status --porcelain (373c4c8ad worktree):
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/reports/evidence/ACCEPT/flights.json
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
+ M flyDiy/reports/evidence/TESTFIELD/flights.json
+ M flyDiy/sw.js
+ M flyDiy/version.json
+?? ci/
+?? flyDiy/tools/run_gates_long.js
