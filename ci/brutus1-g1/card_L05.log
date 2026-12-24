@@ -1,0 +1,656 @@
+===== card_L05.log df5e50ba969b87d2500f7e4d505e6557bae449c3 2026-12-24T02:28:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHADOWSKY,SPLAT,LIVERY,EDBUGS,RAYINDEX,KNIFE,JOIN,FLOATKIT,GEAR
+=== SHADOWSKY ===
+GATE SHADOWSKY
+  ok   1 install() patches the PCF lookup  ({"bias":true,"grid":true})
+  ok   1 PCF: the bias is subtracted under the reversed buffer, added otherwise
+  ok   1 PCF: four fixed bilinear-compare taps (a 3x3 tent), no per-pixel noise disc - fewer than the five of three: no heavier to compile
+  ok   1 PCF: the taps are written out (no loop of fetches for fxc to inline)
+  ok   1 the VSM and BASIC lookups are untouched
+  ok   2 the stand (5 m AGL): the near depth reaches the ground shadow  (far 310 m >= 68)
+  ok   2 the stand: the bias is 0.05 m of depth
+  ok   2 the stand: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the stand: the craft's cascade half 2.75 m (<= 30), its depth 90 m reaches the ground shadow
+  ok   2 the stand: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (13.96 texels; the kernel crisper, capped at 2.5)
+  ok   2 the stand: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 2.75 m, 0.54 cm a texel)
+  ok   2 the stand: the kernel radius 1.00 in [1, 2.5]
+  ok   2 the circuit (60 m AGL): the near depth reaches the ground shadow  (far 399 m >= 157)
+  ok   2 the circuit: the bias is 0.05 m of depth
+  ok   2 the circuit: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the circuit: the craft's cascade half 21.11 m (<= 30), its depth 223 m reaches the ground shadow
+  ok   2 the circuit: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (21.82 texels; the kernel crisper, capped at 2.5)
+  ok   2 the circuit: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 21.11 m, 4.12 cm a texel)
+  ok   2 the circuit: the kernel radius 2.50 in [1, 2.5]
+  ok   2 the cruise (400 m AGL): the near depth reaches the ground shadow  (far 947 m >= 705)
+  ok   2 the cruise: the bias is 0.05 m of depth
+  ok   2 the cruise: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the cruise: the craft's cascade half 30.00 m (<= 30), its depth 1045 m reaches the ground shadow
+  ok   2 the cruise: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (102.37 texels; the kernel crisper, capped at 2.5)
+  ok   2 the cruise: the kernel radius 2.50 in [1, 2.5]
+  ok   2 high (1500 m AGL): the near depth reaches the ground shadow  (far 2721 m >= 2479)
+  ok   2 high: the bias is 0.05 m of depth
+  ok   2 high: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 high: the craft's cascade half 30.00 m (<= 30), its depth 3706 m reaches the ground shadow
+  ok   2 high: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (383.89 texels; the kernel crisper, capped at 2.5)
+  ok   2 high: the cascade is the 60 m box again
+  ok   2 high: the kernel radius 2.50 in [1, 2.5]
+  ok   2 G1005/G1410: the near map is a 2 x 1 atlas of two viewports - the craft's 1 x 1 (1024 texels), the box's 1 x 1
+  ok   2 G1005: viewport 0 draws the craft (and the near casters in its box), viewport 1 the near casters
+  ok   2 G1005: the craft cascade walks the craft alone - the rest of the scene hidden for viewport 0, back for viewport 1  (hidden true restored true)
+  ok   2 G1005: a near caster in the craft box given without its object - the cascade walks everything
+  ok   2 G1005: a caster in the window keeps its chain alone - its siblings and the rest of the scene hidden for the cascade, all back after  (path true)
+  ok   2 G1005: a near caster past the craft ground shadow (150 m down-sun) does not stop the pruning - the window, not the frustum
+  ok   2 G1005: the window holds the craft and stops past its ground shadow  (window -0.000..1.000, CG 0.666, 200 m down-sun 2.923)
+  ok   2 G1005: follow() restores a walk that never reached viewport 1
+  ok   2 G1005: the CG maps into the box's viewport through the 60 m matrix and into the craft's (left) through uNearM1  (0.750 / 0.250)
+  ok   2 G1005: one near lookup - the craft cascade inside its box, the 60 m viewport elsewhere
+  ok   2 G1005: the PCF taps are square in texels on the 2 x 1 atlas
+  ok   2 near map off: the craft casts into the far map
+  ok   2 near map on again: the craft leaves the far map
+  ok   2 G874: apply() - the near light hidden and not casting, the craft on the far map, before any follow()
+  ok   2 G874: ...and back on at once
+  ok   2 G874: gfx_settings applies the near light where the shadows row sets its dial
+  ok   2 G1080 (as it was): aimed at the eye 90 m off, the cascade grew to its 30 m cap and still missed the aeroplane  (half 30.0 m, the craft 45.0 m across the light)
+  ok   2 G1080: aimed at the drawn aeroplane whatever the eye - the cascade fitted to the craft  (half 2.75 m)
+  ok   2 G1080: the 60 m box round the aeroplane too
+  ok   2 G1080: aim() after the pose - the cascade on this frame's aeroplane at once, not grown by the jump  (half 2.75 m)
+  ok   2 G1080: the near casters are tagged round the drawn aeroplane (aimPoint)
+  ok   2 G1080: an aeroplane off the stage (the scenery mode) leaves the aim with the given point
+  ok   2 G1410: the near map's sun held under 0.01 deg (render_world re-reads it as the clouds' light moves), taken past it  (0.024 deg)
+  ok   2 G1410: a 0.03 deg turn of the sun - the craft's cascade counted from the aeroplane stays on its texel (render_world's grid, from the origin 1.5 km away, re-rolls the staircase)  (anchored 0.00 texel, world grid 0.06)
+  ok   2 G1410: the near map drawn when it must - a new sun (0.3 deg), the aeroplane moved 5 mm, a part shown / hidden - and held when nothing moved (or 0.1 mm)  ([true,false,false,true,false,true,true] craft)
+  ok   2 G1410: S.cache off, or the pass not hooked - drawn every frame as before
+  ok   2 G1080: three r186 - the shadow walk tests the MAIN camera's layers (the far map's camera layers filter nothing): the reason for farLight
+  ok   2 G1080: the aeroplane hidden while the far map draws, shown again for the near map  (far pass hidden true, near pass visible true)
+  ok   2 G1080: follow() shows it again (a far pass the near one never followed)
+  ok   2 G1080: with the near map off the aeroplane stays in the far map (its only shadow)
+  ok   2 G1080: farHide off (the A/B) - the aeroplane in the far map, as before
+  ok   2 G1080: render_world hands the far light to farLight
+  ok   2 G1080: app.js re-aims right after poseModel; render_world hands follow() the ground under the aeroplane
+  ok   3 water.js exports obliqueClip
+  ok   3 reversed: a point on the water is at the near plane (1)  (1.00000, 1.00000)
+  ok   3 reversed: a point above the water is inside the depth range  (0.9338, 0.9196)
+  ok   3 reversed: a point under the water is clipped  (1.1277)
+  ok   3 reversed: the inverse projection follows the bent matrix
+  ok   3 OpenGL: a point on the water is at the near plane (-1)  (-1.00000, -1.00000)
+  ok   3 OpenGL: a point above the water is inside the depth range  (-0.8675, -0.8392)
+  ok   3 OpenGL: a point under the water is clipped  (-1.2555)
+  ok   3 OpenGL: the inverse projection follows the bent matrix
+  ok   4 aa_resolve: the camera's world matrix is made current before the clouds' pre hook
+  ok   4 clouds: a stale depth nearer than the first deck is sky - marched through, its key the far plane (the composite hides behind this frame's scene)
+  ok   4 render_world: the canopy cover pass is off on an island by default
+  FAIL 4 app: FLYDIY_HELD is the Pause button's
+  ok   4 render_world: the sea, the sway and the premises' wall clock hold while paused
+  ok   4 water: the capture has a guard band; a turn re-captures only near its edge
+  ok   4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone
+  ok   4 water: the mirror camera is reversed before its first draw (three would recompute its projection and wipe the clip)
+  ok   5 G1125: hook(renderer) wraps three's shadow pass once
+  ok   5 G1125 (as it was): the 60 m box drew the craft, a crumb and the instanced trees - a NEAR_LAYER camera filters nothing in three r186  (v1 craft,crate,hangar,trees)
+  ok   5 G1125: the 60 m box draws nearTag's casters and the craft alone - exactly what it drew before that stands on NEAR_LAYER or CRAFT_LAYER  (v1 craft,hangar (want craft,hangar))
+  ok   5 G1125: boxCraft off - the box its near casters alone (G1005's letter: a receiver deeper than the cascade's window then loses the craft's shadow)  (v1 hangar)
+  ok   5 G1125: the craft's cascade draws what it drew (the craft and the near caster in its window)  (v0 craft,hangar)
+  ok   5 G1125: the far map draws what it drew - everything but the craft (FAR_LAYER's scheme)  (far crate,hangar,shed,trees)
+  ok   5 G1125: the main pass drew the same, and nothing is left hidden after the pass  (main craft,crate,ground,hangar,trees; hidden none)
+  ok   5 G1125: before nearTag has spoken (no list) the box walks whole, as before
+  ok   5 G1125: a pass that throws inside the box's walk leaves nothing hidden (the hook)  (none)
+  ok   5 G1126: a far camera on an empty layer draws nothing (the 'near' tier); the near map as before; all shown again  (far nothing, v1 craft,hangar, hidden none)
+  ok   5 G1126 (as it was, farEmpty off): the empty layer filtered nothing - the whole world into the far map  (far crate,hangar,shed,trees)
+  ok   5 G1125: app.js hooks the renderer's shadow pass (every page but the phone's bare field)
+  ok   5 WS-391: the page that skips the hook is the phone's flight page alone, and its field casts no shadow
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: FAIL (1)
+(exit code 1)
+=== SPLAT ===
+1. THE RECIPE'S SHAPE (28b_ground_fields.js RECIPE)
+PASS library: 23 sets, keys unique
+PASS library: every row [key, metres > 0]
+PASS codes: a contiguous run 2..17 (2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+PASS names: 0..17 named
+PASS the shader's constants hold them: NCODE 17 > 16 (code 17 rides slot 1 (the lake slot), emptied by the vote), NLIB 24 >= 23
+PASS every code's row well-formed and naming library sets
+PASS knobs in range, the split pairs ordered, the parallax off
+PASS grades: 13 sets, a hex gain and a saturation each, a gloss in 0..1 where given
+PASS CODES derived from RECIPE cleanly (period = 6 x cell, sharp = 2 x sharpness, the near pair)
+PASS GROUND_FIELDS.selfCheck(): the fields finite and in 0..1
+1c. A MINERAL SET KEEPS ITS HUE (the gains normGains computes on the island)
+PASS the arrays hold the 14 of 23 sets Jolene's codes name, in the library's order (not built: rocksA, leaves, rockyB, lush, pebble, dry, darkRock, trondSlab, trondFace)
+PASS the one-code flag matches the 5 x 5 brute force on 200000 of Jolene's cells (0 off), 35.8 % of land cells vote with one tap; the code under it untouched
+PASS the one-code flags in steps are the one-task flags byte for byte (230 yields)
+PASS 14 sets carry a gain from the imagery
+PASS every rock set AND the forest floor are their shipped tone, gain 1/1/1: 5 checked
+PASS the other mineral sets take ONE luminance gain, not a colour: 7 checked, all neutral
+PASS the vegetation sets still take the imagery's colour (2 of 2 have a per-channel gain)
+2. THE MANIFEST vs THE STORE (ground_tex.js libs.splat, media/tex/ground/)
+PASS the manifest's order is RECIPE.library (23 of 23 sets, in order)
+PASS each set's metres are the library's
+PASS every set at 512
+PASS a mean colour per set, linear 0..1
+PASS four maps + the cooked layers per set present under media/tex/ground/ (115)
+PASS no data: URI in the manifest
+3. THE SHADER'S RULES (the GLSL splat_ground.js splices)
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS no textureGrad / textureLod anywhere in the splat (fxc internal error on a sampler2DArray)
+PASS the two arrays declared highp sampler2DArray
+PASS the arrays read with implicit texture()
+PASS the full programs' code and candidate loops bound by uniforms (uSNCode, uSNCand)
+PASS the lean program's candidate loop bound by a uniform (uSNSlot) - unrolled it inlines the material chain per iteration
+PASS no constant-bound loop over the candidates
+PASS no local arrays in the lean program's vote or candidates (the slots and six registers)
+PASS the one-code cell votes with one tap (bit 7), every code read masks the bit
+PASS the sample chain inlined small (full): call sites sMatPass 1, sTriplet 1, sSet 3, sTile 3, sFetch 3 (1, 1, <=3, <=3, <=3)
+PASS the sample chain inlined small (lean): call sites sMatPass 1, sTriplet 1, sSet 3, sTile 3, sFetch 3 (1, 1, <=3, <=3, <=3)
+PASS no loop inside the sample chain (nested in the candidate loop it costs the GPU)
+PASS the colour array decoded in the shader (no sRGB array upload: GL 1281) - in the fetch itself (R1's green decodes its own too)
+PASS R1 (full): the rock rides the material chain - its own functions call none of it, sTrPost once, sTrExpo once, no loop, 1 plain texture reads in the post (<=3)
+PASS R1 (lean): the rock rides the material chain - its own functions call none of it, sTrPost once, sTrExpo once, no loop, 1 plain texture reads in the post (<=3)
+PASS no `out` parameter on the sample chain (one struct through it)
+PASS the one struct Smp { c, n }
+PASS the sets' roughness reaches roughnessFactor (the Standard ring), faded to matte at the macro range, the sheen knob its lever, widened by the pixel's footprint (the specular AA, 2026-09-24)
+PASS no backtick in the spliced GLSL (a backtick in a GLSL comment closes the JS template)
+PASS the hex fetches keep their corner across an edge, full and lean (G2610): 0 of 147 straddling pairs change a weighted corner (the old order: 147 of 147)
+PASS the island's near ring is a MeshStandardMaterial (metalness 0), the analytic ring a Lambert
+PASS the premises patch clones a Lambert TWIN under the same hook (15 units; a Standard clone asks 17 and fails to link)
+PASS the hook cuts the IBL irradiance (the hemisphere stays the world's one ambient)
+PASS the hook fades both specular lobes (the probe's and the sun's) out by roughness 0.9: dry ground is the Lambert it was
+PASS the sets' roughness spliced after roughnessmap_fragment
+PASS the plain ground's programs carry no splat (SP null, every splice through SP, keyed ':plain')
+PASS every ground program takes the splat's uniforms in every state (plain included): a cached program never meets a plain compile's uniforms
+PASS a plain ground fetches no set until a step asks (ensure on plain(false), a grow before it builds nothing)
+PASS the forest floor's grass mask is the texel's value against the set's own mean
+PASS it recolours at CONSTANT VALUE - the photograph keeps its light and dark
+PASS and the target is MEASURED from the open-ground sets, not a constant
+PASS the pond block measures its own distance (far, 0 at the eye and 1 by 500 m)
+PASS the shore's width rides it (pudFar)
+PASS the wet margin rides it too (pudRim) - nothing softens up close
+PASS GROUND_FIELDS.glsl embeds the JS table's constants
+PASS the splat splices GROUND_FIELDS.glsl verbatim
+PASS the JS primitive has no lattice wrap (a % here is a period, and a period is a grid)
+PASS the GLSL primitive has no lattice wrap
+PASS the tiled primitive is gone, not left standing beside the new one (a comment may still name it)
+PASS the puddles : 0.0 % of 389 sampled points repeat 133.333 m away
+PASS the puddles : 0.0 % of 389 sampled points repeat 400 m away
+PASS the set mask: 0.0 % of 1168 sampled points repeat 150 m away
+PASS the set mask: 0.0 % of 1168 sampled points repeat 300 m away
+PASS the blotch  : 0.0 % of 1500 sampled points repeat 1152 m away
+PASS the blotch  : 0.0 % of 1500 sampled points repeat 2304 m away
+PASS 7 ponds per km2 of muskeg (4-20: it was 105 when the user called it noise)
+PASS 3 of them per km2 are under 200 m2 (bound 10: it was 67 - those are what read as speckles)
+PASS the median pond is 336 m2 = 21 m across (>= 200 m2: it was 112)
+PASS 1.49 % of the muskeg is water (0.4-3 %: it was 4.85)
+PASS the shader gates the pools by the ground slope (gSSlope)
+PASS render_world runs the SAME ramp on the CPU, so the tufts and the debris agree
+PASS uSNCode 17, uSNCand 8 (C[8]), uSNSlot 34 (the lean program's codes x 2 passes: by code - a quad's neighbours sample a type in the same iteration)
+3b. THE GROUND v2 PROGRAM (ground_v2.js, WS-216: the splat's rules on its text, dormant)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 18 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s0 draws stage 0 (keyed :v2s0, never the plain ground under it)
+PASS v2 stage 0: no breakup text (TERRAIN STEP 1 as measured: no mask noise, no uSMatM / uSVary)
+PASS v2 stage 0: the texture's luminance alone (no V2_TEX: TERRAIN STEP 1 as measured)
+PASS v2 stage 0: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 26 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s1 draws stage 1 (keyed :v2s1, never the plain ground under it)
+PASS v2 stage 1: the fields' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)
+PASS v2 stage 1: the per-code set rows near and far, 17 wide
+PASS v2 stage 1: the texture's luminance alone (no V2_TEX: TERRAIN STEP 2 as measured)
+PASS v2 stage 1: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 29 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s2 draws stage 2 (keyed :v2s2, never the plain ground under it)
+PASS v2 stage 1: the fields' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)
+PASS v2 stage 1: the per-code set rows near and far, 17 wide
+PASS v2 stage 2: the texture worn in colour (V2_TEX: the texel over its set's mean rgb)
+PASS v2 stage 2: every drawn code's set mean chroma packed in uV2Set.w (r8 x 256 + b8)
+PASS v2 stage 2: the bog's ponds by the splat's own law (mask, edge, level place, margin, water, gloss and its dulling with distance)
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+3c. THE FAR GROUND IN THE LIGHT TEXT (splat_ground.js farCommon / farMap), AND THE SETS THAT CANNOT SHOW
+PASS far light: on for the row that asks one far set inside its own fade, keyed :farl; ?farlight=0 and every other row: the splat as it was
+PASS far light: high (3 sets near, 1 far, 100-400 m) draws it from the fade's end (400 m); highest, medium's blend and lean never do
+PASS far light: one program - no uniform and no function declared twice, every uniform in the ground's one object (71 uniforms, 49 functions)
+PASS far light: past the line v2Ground and no relief, inside it the splat whole
+PASS render_world splices it, never in an inspection program
+PASS set skip: a set is left out only past 0.85 of the mask's lead (>= 0.8: the sets' heights would have to differ by more; blend depth 0.02)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+[run_gates] 5/9 jobs done · running LIVERY 30 s, JOIN 1 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== RAYINDEX ===
+sphere indexed double      1159 hits
+  knot non-indexed front     685 hits
+  box transformed back       327 hits
+  soup double                882 hits
+  group of two               95 hits
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+=== KNIFE ===
+ok     IDENTITY 22 aeroplanes with drawn windows sheet as recorded
+  ok     WATERTIGHT page aeroplane, two drawn windows: 4 loops, pane edges 259 = loop points 259, over-shared 0
+  ok     SHAPES the rectangle with four equal radii is the old outline verbatim (36 points)
+  ok     SHAPES 72 corner sets are convex outlines
+  ok     SHAPES top width 0 is a triangle (3 points)
+  ok     SHAPES four oversize radii clamp to the corner they sit on (17 points)
+  ok     SHAPES radius R1 ("fwd top") rounds the forward top corner on both flanks (starboard: R1 rounds the fwd top, port: R1 rounds the fwd top)
+  ok     SHAPES a five-corner window is a convex pentagon, cut watertight (5 corners, 2 loops, refused false)
+  ok     SHAPES a fifth corner in line with its edge is refused (quad: three corners in a line (no window there))
+  ok     SHAPES trapezoid cut watertight: 4 loops, pane edges 261 = loop points 261, over-shared 0
+  ok     SHAPES parallelogram cut watertight: 4 loops, pane edges 257 = loop points 257, over-shared 0
+  ok     SHAPES triangle cut watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0
+  ok     SHAPES four radii cut watertight: 4 loops, pane edges 250 = loop points 250, over-shared 0
+  ok     ROWS three rows, none refused (1,2,3)
+  ok     ROWS a window on the pax bay, the taper and the boom: 6 loops, watertight (6, over 0)
+  ok     ROWS a sixth row cuts its window too: rows 1,2,3,6, 8 loops, watertight true
+  ok     ROWS a row with only its count set takes the row's own values (1.6 0.4x0.32)
+  ok     REFUSAL a row-2 window over a row-1 window is refused, the earlier one kept (overlaps row 1 window 1)
+  ok     REFUSAL the refused window is not cut: 4 loops, watertight (4, over 0)
+  ok     REFUSAL (informative) neighbour test ran
+  ok     GLAZING 2 m2 of glass weighs 9.03 kg more than acrylic (table 7.80, the gross-sized structure on top)
+  ok     GLAZING polycarbonate weighs what acrylic does
+  ok     GLAZING a measured area replaces the cabin-box estimate (459.92 -> 464.66 kg)
+  ok     BUBBLE rounded blister watertight: 4 loops, pane edges 259 = loop points 259, over-shared 0, dome triangles 572/572/858/847, reveal walls 0
+  ok     BUBBLE rounded stands 0.068 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE rounded a row at 0 is the flat window
+  ok     BUBBLE oval blister watertight: 4 loops, pane edges 571 = loop points 571, over-shared 0, dome triangles 1298/1298/1892/1793, reveal walls 0
+  ok     BUBBLE oval stands 0.063 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE oval a row at 0 is the flat window
+  ok     BUBBLE triangle blister watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0, dome triangles 286/286/484/495, reveal walls 0
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+[run_gates] 6/9 jobs done · running JOIN 31 s, FLOATKIT 19 s
+[run_gates] 8/9 jobs done · running JOIN 61 s
+[run_gates] 8/9 jobs done · running JOIN 91 s
+[run_gates] 8/9 jobs done · running JOIN 121 s
+[run_gates] 8/9 jobs done · running JOIN 151 s
+[run_gates] 8/9 jobs done · running JOIN 181 s
+[run_gates] 8/9 jobs done · running JOIN 211 s
+[run_gates] 8/9 jobs done · running JOIN 241 s
+[run_gates] 8/9 jobs done · running JOIN 271 s
+=== JOIN ===
+ok     span passes verbatim
+  ok     chord tip -> taper
+  ok     camber 4 / thick 12 -> NACA 4412
+  ok     position + centre map by name
+  ok     tip maps by name
+  ok     tip seat passes; sweep never written (G140)
+  ok     crank fields null while the crank is off
+  ok     crank chord + seat pass when the crank is on
+  ok     bracing maps
+  ok     G185: the default cabane (N, stated) and a null cabane height off a high wing
+  ok     G185: parasol position + cabane height
+  ok     G185: cabane style rides with the parasol
+  ok     G185: ailerons off -> span 0
+  ok     G185: one plane and the truss rows at their defaults (stated) with w2On off
+  ok     G185: the second plane carries its own rows
+  ok     G185: the truss keys map (I strut at 0.55, flying wires only)
+  ok     fairing switch -> gear.fairing (G121.1)
+  ok     third-wheel switch -> gear.twFairing (G121.2)
+  ok     leg-fairing switches -> gear.legFair / twLegFair (G133)
+  ok     droplet sliders -> gear.fairTail / twFairTail (G133)
+  ok     fairing build row -> gear.fairMat (G133)
+  ok     drawn shock -> gear.suspension (G132)
+  ok     drawn blade -> prop D / blades / material (G132)
+  ok     pitch stays the design tile's alone — the join claims no twist
+  ok     prop material map total over the 8 finishes, every entry a real row
+  ok     every drawn shock kind is a real GEN_SUSPENSION row
+  ok     control surfaces pass
+  ok     preset -> registry key
+  ok     registry row exists
+  ok     registry row for "continental A-65"
+  ok     registry row for "continental O-200"
+  ok     registry row for "lycoming IO-360"
+  ok     registry row for "jabiru 2200"
+  ok     registry row for "VW 2180"
+  ok     registry row for "flat twin"
+  ok     registry row for "flat six"
+  ok     registry row for "rotax 912 (flat)"
+  ok     registry row for "rotax 277"
+  ok     registry row for "rotax 582"
+  ok     registry row for "rotax 185"
+  ok     registry row for "Pioneer chainsaw 5.5 hp"
+  ok     registry row for "Hirth F-33"
+  ok     registry row for "Polini Thor 202"
+  ok     registry row for "Polini Thor 250"
+  ok     registry row for "Polini Thor 303"
+  ok     registry row for "Simonini Mini 3"
+  ok     registry row for "Joby JM1"
+  ok     registry row for "Verner Scarlett 7U"
+  ok     registry row for "Rotec R3600"
+  ok     registry row for "Clerget 9B"
+  ok     registry row for "P&W R-985"
+  ok     registry row for "P&W R-1830"
+  ok     registry row for "Walter Mikron III"
+  ok     registry row for "DH Gipsy Major"
+  ok     registry row for "Hirth HM 508D"
+  ok     registry row for "Argus As 10C"
+  ok     registry row for "Rolls-Royce Merlin 66"
+  ok     registry row for "lycoming O-320"
+  ok     registry row for "lycoming O-540"
+  ok     registry row for "continental IO-550"
+  ok     registry row for "lycoming IO-720"
+  ok     registry row for "rotax 915 iS"
+  ok     registry row for "rotax 916 iS"
+  ok     registry row for "rotax 912 iS"
+  ok     registry row for "Ranger L-440"
+  ok     registry row for "Continental W-670"
+  ok     registry row for "Jacobs R-755"
+  ok     registry row for "Vedeneyev M-14P"
+  ok     registry row for "P&W R-1340"
+  ok     registry row for "rotax 503"
+  ok     registry row for "EMRAX 268"
+  ok     registry row for "P&W PT6A-42"
+  ok     registry row for "P&W PT6A-60A"
+  ok     registry row for "RC 2212 outrunner"
+  ok     registry row for "RC 6374 outrunner"
+  ok     registry row for "e-PPG 12 kW"
+  ok     registry row for "FES sustainer"
+  ok     registry row for "EMRAX 228"
+  ok     registry row for "pipistrel E-811"
+  ok     registry row for "SP260D-class"
+  ok     registry row for "P&W PT6A-114A"
+  ok     registry row for "P&W PT6A-34"
+  ok     registry row for "P&W PT6A-27"
+  ok     registry row for "rotax 912 ULS"
+  ok     registry row for "continental C85"
+  ok     registry row for "continental C90"
+  ok     registry row for "lycoming O-235"
+  ok     registry row for "lycoming O-360"
+  ok     registry row for "CubCrafters CC363i"
+  ok     registry row for "lycoming AEIO-360"
+  ok     registry row for "lycoming IO-390"
+  ok     registry row for "lycoming IO-540 230 hp"
+  ok     registry row for "lycoming IO-540 260 hp"
+  ok     registry row for "lycoming IO-540 300 hp"
+  ok     registry row for "lycoming AEIO-540"
+  ok     registry row for "lycoming AEIO-580"
+  ok     registry row for "continental IO-360 six"
+  ok     registry row for "Ivchenko AI-14RA"
+  ok     registry row for "PZL ASz-62IR"
+  ok     registry row for "Warner Scarab"
+  ok     registry row for "Warner Super Scarab 165"
+  ok     registry row for "P&W PT6A-20"
+  ok     registry row for "P&W PT6A-135A"
+  ok     registry row for "P&W PT6A-140"
+  ok     registry row for "P&W PT6A-25C"
+  ok     gear measurements pass (wheelR, not contactR)
+  ok     measured third wheel passes (G51)
+  ok     cabin envelope passes
+  ok     tail arm passes
+  ok     tail-end section passes (G49)
+  ok     cowl deck passes (G49)
+  ok     pillar proportions pass (G52)
+  ok     wing station passes (G52)
+  ok     mains station passes (G52)
+  ok     ride height passes (G53)
+  ok     shape family passes (G54)
+  ok     boom profile passes (G54.1)
+  ok     tail surfaces pass (G54.3)
+  ok     P1: the areas, the mean chords, the dorsal and the control chords pass
+  ok     P4: the measured tapers pass
+  ok     seating + pilots pass (sectioned)
+  ok     capacity + occupancy pass (G180: seats 4, occupied 1,1,0,0, pax 0)
+  ok     spec.cage rides along
+  ok     resolveSpec + genFrame -> finite CG, mass 557 kg
+  ok     engine survives normalisation
+  ok     RESOLVED cab halfW = measured 0.52, not auto
+  ok     RESOLVED cab h = measured 1.21, not auto
+  ok     RESOLVED tail arm = measured 5.1, not auto
+  ok     RESOLVED tail-end section = measured (tailY 0)
+  ok     RESOLVED cowl deck = measured 0.66, not auto
+  ok     RESOLVED pillar proportions = measured, len not auto
+  ok     RESOLVED fairing = spat, through the clamp
+  ok     RESOLVED third-wheel fairing = full, through the clamp
+  ok     RESOLVED fairing state 0 -> none
+  ok     RESOLVED fairing state 2 -> full
+  ok     RESOLVED fairing instruments = drawn, through the clamp
+  ok     RESOLVED out-of-range droplet clamps to 1.60, unknown layup -> glass
+  ok     RESOLVED suspension = drawn oleo, through the clamp
+  ok     RESOLVED suspension state 0 -> spring
+  ok     RESOLVED suspension state 1 -> bungee
+  ok     RESOLVED suspension from leg kind 0 -> spring
+  ok     RESOLVED suspension from leg kind 2 -> oleo
+  ok     RESOLVED prop = drawn 3-blade carbon 2.10 m
+  ok     RESOLVED prop name derived from the drawn blade: 3-blade carbon 2.10 m
+  ok     RESOLVED post gap = measured 0.42
+  ok     RESOLVED wing LE station = measured 0.55, not auto
+  ok     RESOLVED mains station = measured 0.82
+  ok     RESOLVED seating side2, crew 2
+  ok     RESOLVED capacity 4 off cabin.seats (not the table's 2), two aboard off the list (G180)
+  ok     RESOLVED gear track + wheelR = measured
+  ok     RESOLVED ride height = measured -0.31, not auto (G53)
+  ok     RESOLVED shape family = measured boom
+  ok     RESOLVED boom profile = measured rows, clamped envelope
+  ok     RESOLVED tail surfaces = measured, stations not auto
+  ok     P1 RESOLVED: Sh 2.1 / Sv 0.99 stand (not auto), mean chords, dorsal 0.12, control chords 0.38 / 0.31
+  ok     P1 FRAME: the stab strips sum to Sh 2.1 and the fin strip is Sv 0.99 (2.1000 / 0.9900)
+  ok     P1 FRAME: the measured (smaller) control chords reach the tau (0.489 < 0.500, 0.483 < 0.550)
+  ok     P4 FRAME: the tail has spar nodes (HF 6, HR 6, VF 3, VR 3) and one tip a side
+  ok     P4 FRAME: the tip nodes and the apex are made before their spars (the first-tagged rule)
+  ok     P4 FRAME: 156 tail-class members, none of the tail on the fuselage class
+  ok     P4 FRAME: every stab and fin strip names its four spar nodes
+  ok     P4 FRAME: the trusses stand on the measured tapers (0.6 / 0.7)
+  ok     P4 FRAME: the front spar carries through (HF0L–HF0R)
+  ok     P4: the strips keep their kind
+  ok     FRAME mid-boom floor follows the measured profile (0.280 vs 0.280)
+  ok     RESOLVED tailwheel station/height/radius = measured
+  ok     RESOLVED contactR derives from the measured wheelR
+  ok     measurement-less export still builds
+  ok     a P without skinOn writes no covering
+  ok     skinOn 1 -> fuselage.covering skin (stated)
+  ok     glazeOn 1 / 0 -> cabin.glazing glass / none (both stated)
+  ok     wgCons 0 / 1 -> wings[0].material null / carbon (both stated)
+  ok     finCons / stCons 0 -> the tail materials null (stated)
+  ok     skinOn 0 -> fuselage.covering open
+  ok     RESOLVED covering = open
+  ok     an open frame is lighter than the covered one (556.8 -> 544.0 kg)
+  ok     an open frame is draggier (fusCdA 0.510 -> 0.958 m2)
+  ok     a nonsense covering clamps to skin
+  ok     a P without the tile writes no material; with it, the tile's (undefined)
+  ok     intCons 0 -> fuselage.material carbon
+  ok     RESOLVED material = carbon
+  ok     intCons 1 -> fuselage.material tubeFabric
+  ok     RESOLVED material = tubeFabric
+  ok     intCons 2 -> fuselage.material wood
+  ok     RESOLVED material = wood
+  ok     intCons 3 -> fuselage.material alloy
+  ok     RESOLVED material = alloy
+  ok     intCons 4 -> fuselage.material aluTube
+  ok     RESOLVED material = aluTube
+  ok     intCons 5 -> fuselage.material glass
+  ok     RESOLVED material = glass
+  ok     intCons 6 -> fuselage.material softShell
+  ok     RESOLVED material = softShell
+  ok     an alloy fuselage is heavier than the tube one (45.6 -> 80.5 kg)
+  ok     an out-of-range tile clamps to the last row (aluTube since G466; glass since G2047; the soft shell since the weight study's L4)
+  ok     default mount: nose, no station written
+  ok     engMount 1 -> pusher at the drawn station
+  ok     RESOLVED engAt = the drawn pusher station
+  ok     pusher frame: two mount nodes at x 3.1 (13.0/13.0 kg of blades), the engine (59.6 kg) on its CG node 0.23 m ahead of the flange
+  ok     a pusher is one engine
+  ok     engMount 3 -> a wing pair, |z| 2.1
+  ok     wing pair: nEngines 2, mirrored nacelle nodes at |z| 2.1
+  ok     engRotate 1 -> port +1, starboard -1 (tops inward)
+  ok     RESOLVED: the pair keeps its hands and stays mirrored in everything else
+  ok     engAt carries side (-1 port, +1 starboard) and sense
+  ok     engRotate 2 -> tops outward
+  ok     refs.engineOf: node 0 (port, z < 0) is engine 0, node 1 is engine 1
+  ok     params.engines carries side and sense to the viewer
+  ok     levers null: two equal engines, thrust their sum (3132 N)
+  ok     starboard lever at 50 %: half the port thrust (1566 / 783 N)
+  ok     a cut engine makes no thrust (its idling propeller's drag, -3.3e-3 N), the other still does
+  ok     port thrust alone is a real yaw moment (3289 N m)
+  ok     the nose swings on one engine (43.5 deg in 3 s)
+  ok     levers null again: even again
+  ok     engMount 2 -> over the wing, pylon 0.4, station derived
+  ok     RESOLVED over-the-wing engine sits a pylon above the deck (1.71 m)
+  ok     over-the-wing frame: mount nodes above the cabin
+  ok     boomX -> tail.type twinBoom
+  ok     RESOLVED Sv = two measured fins (1.440)
+  ok     P1: a measured twin Sv (the join doubled the drawn fin) stands over the twin rule
+  ok     a twin-boom spec builds
+  ok     the frame has two booms: the stab nodes at ±boomX, a fin node a boom
+  ok     default glazing writes nothing
+  ok     glazeOn 0 -> cabin.glazing none
+  ok     an open cockpit is lighter (556.8 -> 550.3 kg)
+  ok     a nonsense glazing clamps to glass
+  ok     a flat stab writes no tail.type
+  ok     cant 35 -> tail.type v, vAngle 35
+  ok     RESOLVED type v, vG = 35 deg
+  ok     RESOLVED V-tail keeps the measured projection 2.4 (2.400)
+  ok     RESOLVED V panel area = (span / cos) x chord
+  ok     P1: a measured V Svt 2.2 stands and its mean chord is Svt over the uncanted span
+  ok     V-tail frame builds, and has no FIN node
+  ok     a 10 deg dihedral stab is not a V
+  ok     engineFacts land as engines[0].custom
+  ok     the preset key survives as the fallback row
+  ok     RESOLVED pplant flies the custom facts under the honest name
+  ok     an unpriced custom row takes the market curve
+  ok     a custom-engined spec builds to a finite CG
+  ok     no facts -> no custom row (the registry preset flies)
+  ok     G199.3: unmeasured post rows are not written (the save's own stand)
+  ok     G199.3: unmeasured tail surface rows are not written
+  ok     G199.5: the cage's boom construction reaches the spec (rod / loft / twin)
+  ok     G199.5: ...and survives resolveSpec
+  ok     G199.5: the rod boom builds the same lattice (nodes and members)
+  ok     G199.5: every boom member carries ONE rodBoomK (1.000, the rule says computed) on k and its root on c, nothing else moved (77 boom, 294 other)
+  ok     G199.5: the stiffening weighs nothing
+  ok     G199.5: a cage without a boomStyle row declares a loft
+  ok     G199.5: turned to 4, every boom member is 4x (the switch works)
+  ok     G209: the PORT aileron (the cage's "ailR", at +z) goes DOWN for da > 0 (roll right)
+  ok     G209: the starboard aileron goes UP for da > 0
+  ok     G209: both flaps go DOWN for flap > 0
+  ok     G209: the elevator goes UP for de > 0 (nose up), no second drive on a flat stab
+  ok     G209: the rudder swings to PORT (+z) for dr > 0 (nose left)
+  ok     G209: a raked post hinges along its rake; the twin-boom's second rudder reads as a rudder
+  ok     G209: a cranked panel's aileron hinges along its own root, within 1 deg, either side
+  ok     G209: ...and still antisymmetric: port down, starboard up for da > 0
+  ok     G209: past 20 deg of cant both panels answer the rudder too, hinged along the canted root
+  ok     G209: V-tail de > 0: both panels UP
+  ok     G209: V-tail dr > 0 (nose left): port panel DOWN, starboard UP, both trailing edges to port
+  ok     G209: 10 deg of stab dihedral is not a V-tail
+  ok     P1: the vertex heuristic puts a horn-balanced rudder's pivot in the HORN (x -0.125)
+  ok     P1: the declared plane puts it on the post (x 0.000), axis up the post, drive and sign unchanged
+  ok     P1: a declared plane that catches no vertex falls back to the heuristic, and says so
+  ok     P1: the real horn-cut rudder (448 verts) pivots ON the declared plane (0.0025 m off), axis along the pitched post
+  ok     P1: ...where the vertex heuristic had put it 0.321 m forward, in the horn
+  ok     G209: the measured cant makes the spec a V-tail
+  ok     G209: V-tail dr > 0 yaws nose LEFT (1480)
+  ok     G209: V-tail de > 0 pitches nose UP (2140)
+  ok     G300: a partOf tag names the part, whatever the mesh is called
+  ok     G300: ...and on a single boom it still names it (the join finds no such part and keeps it static)
+  ok     G300: a boom fitting names its boom
+  ok     G300: the tail light names the rudder
+  ok     G267.2: the fin skin is a part on twin booms only
+  ok     G300: the root fillet belongs to the fin on twin booms
+  ok     the surfaces, links and the castor match by name as before
+  ok     the wheels and the prop match by name as before
+  ok     the struts and the engine units carry their members
+  ok     an unknown name, an unnamed group and a stab skin on a single boom keep walking (static)
+  ok     G1283: the wing envelope has its one home (GEN_WING_ENVELOPE.xLE)
+  ok     G1283: the station-cut row speaks exactly where the resolver cuts xLE (15/15 probes)
+  ok     G1283: a wing drawn 2.65 m ahead of the firewall flies at the envelope's -2.5 m and says so
+  ok     G1283: a station inside the envelope flies as measured, in silence
+  ok     G1283: no core loaded, no claim
+  ok     TAIL-ENV: the join says a tail value is cut exactly where the resolver cuts it AND the built aeroplane uses it (272/272 probes, 8 keys)
+  ok     TAIL-MSG: on a conventional tail the stab chord changes nothing built, its span does (the control: the proof can see a change)
+  ok     TAIL-MSG: a V without its panel area flies its stored chord, and a cut one is still said
+  ok     TAIL-MSG: a V with its panel area does not use the stored chord, and nothing is said
+  ok     TAIL-MSG: twin booms stand the fin by its stored chord, and a cut one is still said
+  ok     TAIL-ENV: a 0.235 fin stated as drawn (the Super Petrel) is measured, no line
+  ok     TAIL-ENV: the same fin on a tail not stated as drawn is still refused
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: the propeller unchanged (floats, D 1.905)
+  ok     the 2100 (no certified propeller listed): unchanged
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row: the old propeller back exactly (D 1.905, pitch standard)
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+FLOWN
+  ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+  ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+  ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+
+──────── summary ────────
+SHADOWSKY FAIL     0.2 s
+SPLAT     PASS     7.4 s
+LIVERY    PASS    40.5 s
+EDBUGS    PASS     4.0 s
+RAYINDEX  PASS     1.3 s
+KNIFE     PASS    16.6 s
+JOIN      PASS   298.6 s
+FLOATKIT  PASS    38.3 s
+GEAR      PASS     0.9 s
+total            407.8 s
+wall             327.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-24T02:34:05Z

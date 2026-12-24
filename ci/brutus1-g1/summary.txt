@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 4 of 10 in; card 31/5/0 so far; card reds on master: 0 of 5; NEW rows so far 0 (none)
+RUNNING brutus1-g1: card lines 5 of 10 in; card 38/6/0 so far; card reds on master: 0 of 6; NEW rows so far 0 (none)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -38,15 +38,15 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   GRASSSIDES           card: GATE GRASSSIDES: PASS [card_L04.log]  ||  master: -
   MATONCE              card: GATE MATONCE: PASS [card_L04.log]  ||  master: -
   BOATLAB              card: GATE BOATLAB: PASS [card_L04.log]  ||  master: -
-  SHADOWSKY            card: not run yet  ||  master: -
-  SPLAT                card: not run yet  ||  master: -
-  LIVERY               card: not run yet  ||  master: -
-  EDBUGS               card: not run yet  ||  master: -
-  RAYINDEX             card: not run yet  ||  master: -
-  KNIFE                card: not run yet  ||  master: -
-  JOIN                 card: not run yet  ||  master: -
-  FLOATKIT             card: not run yet  ||  master: -
-  GEAR                 card: not run yet  ||  master: -
+  SHADOWSKY            card: GATE SHADOWSKY: FAIL (1) [card_L05.log]  ||  master: not run yet
+  SPLAT                card: GATE SPLAT: PASS [card_L05.log]  ||  master: -
+  LIVERY               card: GATE LIVERY: PASS [card_L05.log]  ||  master: -
+  EDBUGS               card: GATE EDBUGS: 40 rows, 0 red / PASS [card_L05.log]  ||  master: -
+  RAYINDEX             card: GATE RAYINDEX: PASS [card_L05.log]  ||  master: -
+  KNIFE                card: GATE KNIFE: PASS [card_L05.log]  ||  master: -
+  JOIN                 card: GATE JOIN: PASS [card_L05.log]  ||  master: -
+  FLOATKIT             card: GATE FLOATKIT: PASS [card_L05.log]  ||  master: -
+  GEAR                 card: GATE GEAR: PASS [card_L05.log]  ||  master: -
   DESIGN               card: not run yet  ||  master: -
   STRUTOPT             card: not run yet  ||  master: -
   PIERS                card: not run yet  ||  master: -
@@ -105,9 +105,12 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
       (master not run yet) FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
   PROGRAMS: card GATE PROGRAMS: FAIL (1) | master not run yet
       (master not run yet) FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  SHADOWSKY: card GATE SHADOWSKY: FAIL (1) | master not run yet
+      (master not run yet) FAIL 4 app: FLYDIY_HELD is the Pause button's
 
 == LOGS
   card_L01.log
   card_L02.log
   card_L03.log
   card_L04.log
+  card_L05.log
