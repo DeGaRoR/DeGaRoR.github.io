@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T09:35:49Z (UTC)
+- updated: 2026-12-24T10:00:33Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (brutus1-unthr here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE. Nothing running HERE; gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -32,7 +32,6 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- brutus1-unthr (from * A0 Assist; file brutus1-unthr.txt @b0967f263; card 9801f4761 (brutus-1, thrplate-1 reverted), built, 8 gates at --jobs=2 (all node); the card's reds then on master 9bc7a13a5): HERE since 09:27Z. out: claude/ci-results-brutus1-unthr
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
@@ -40,6 +39,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- brutus1-unthr (from * A0 Assist; HERE 09:28-10:00Z): DONE. Card 6 PASS; ENGCONFIG FAIL = master's, word for word; CREWLOAD SKIPPED-TIMING; REALBAND green on both (no camelm row). See For A0. out: claude/ci-results-brutus1-unthr
 - planes-thrprobe-2 (from * Planes; trees built; HERE 08:52-09:35Z): DONE.
   - A 1adc6d415 (seating OFF): REALBAND PASS (camelm green); CREWSKIN FAIL (Cub: crew parts out through the skin, edCtl 5.4 mm); Camel vesselL 100.
   - B 87668bbed (shift capped 8 mm): REALBAND FAIL camelm (fuelKg 72 -> 66.96, empty unchanged); CREWSKIN PASS; Camel vesselL 93.
