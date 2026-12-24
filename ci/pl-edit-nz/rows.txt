@@ -1,0 +1,9 @@
+pl-edit-nz: every row line, word for word (ok / FAIL / noise), then the GATE line
+  aeroNose       check  now: whole (the sheet moved)  objects 497/497  same as before  (noise 432)  (87 s)
+  glazeOn        check  now: whole (the sheet moved)  objects 699/699  same as before  (noise 634)  (94 s)
+  wsToWaist      check  now: whole (the sheet moved)  objects 700/700  same as before  (noise 632)  (90 s)
+  doorGone       check  now: whole (the sheet moved)  objects 684/684  same as before  (noise 619)  (97 s)
+  seatLayout     check  now: release plan [crew(seatLayout) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 742/742  same as before  (noise 677)  (90 s)
+  pilotRear      check  now: release plan [crew(pilotRear) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 802/802  same as before  (noise 672)  (89 s)
+
+GATE INSTANTPICK: FAIL (1 row(s) differ)
