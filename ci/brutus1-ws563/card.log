@@ -1,0 +1,790 @@
+[run_gates] 0/9 jobs done · running RETRACT 30 s, STOL 30 s
+[run_gates] 0/9 jobs done · running RETRACT 60 s, STOL 60 s
+[run_gates] 0/9 jobs done · running RETRACT 90 s, STOL 90 s
+[run_gates] 0/9 jobs done · running RETRACT 120 s, STOL 120 s
+[run_gates] 0/9 jobs done · running RETRACT 150 s, STOL 150 s
+[run_gates] 0/9 jobs done · running RETRACT 180 s, STOL 180 s
+[run_gates] 0/9 jobs done · running RETRACT 210 s, STOL 210 s
+[run_gates] 0/9 jobs done · running RETRACT 240 s, STOL 240 s
+[run_gates] 0/9 jobs done · running RETRACT 270 s, STOL 270 s
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  ok   every card builds, flies 4 s and draws to the bit master 1a223f427 did
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  ok   jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  ok   metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  ok   floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27, TO 206 m)
+  ok   twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  ok   rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.4 km/h, D(2 deg) 436.7 N, D(12 deg) 1017.7 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.1 km/h, D(2 deg) 402.6 N, D(12 deg) 982.0 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.3 km/h, D(2 deg) 403.7 N, D(12 deg) 986.5 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.4 km/h, D(2 deg) 405.9 N, D(12 deg) 1000.9 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.0 km/h, D(2 deg) 407.6 N, D(12 deg) 990.2 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 69.9 km/h, D(2 deg) 413.1 N, D(12 deg) 978.0 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.864)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0099)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (3.9 N of 38.1 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0127)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 978.0 vs 981.7 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +30 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.864
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.04 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 79.9 km/h on the slot (clean 90.0), 1.30 x the measured Vs0
+  ok   the touchdown attitude 14.99 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4695 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.5 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.8 ( +35 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 35 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1}
+     Vs1 clean  without   75.1 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.3 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  107.0 ( +75 %)   sheet 61
+     LDG roll~  without   89.6 ( -16 %)   with   63.6 ( -41 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 107 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  101.0 (+237 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   50.9 ( +11 %)   with   44.8 (  -3 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 3 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (101 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 37 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 60887 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.1 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.5 km/h, the wing's 42.5, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.3 km/h, the wing's 43.3
+  ok   a slower approach: Vref 56.3 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.56)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.2}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":29,"sink":1.25,"V":12.2,"offCentre":0.9,"pastAim":14,"k":1,"three":false,"onStrip":true,"tdIn":24,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.25,"V":12.2}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.2 m/s (three true, 1 touch(es)); roll 28 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.1 deg at the touch (< 5), 1.25 m/s (<= 1.6) at 12.2 m/s; roll 29 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1.1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 61 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+[run_gates] 1/9 jobs done · running RETRACT 300 s, COOL 24 s
+[run_gates] 1/9 jobs done · running RETRACT 330 s, COOL 54 s
+[run_gates] 1/9 jobs done · running RETRACT 360 s, COOL 85 s
+[run_gates] 1/9 jobs done · running RETRACT 390 s, COOL 115 s
+[run_gates] 2/9 jobs done · running RETRACT 420 s, WATERTANK 16 s
+[run_gates] 2/9 jobs done · running RETRACT 450 s, WATERTANK 46 s
+[run_gates] 2/9 jobs done · running RETRACT 480 s, WATERTANK 76 s
+[run_gates] 2/9 jobs done · running RETRACT 510 s, WATERTANK 106 s
+[run_gates] 3/9 jobs done · running WATERTANK 136 s, DESIGNCHECK 6 s
+[run_gates] 3/9 jobs done · running WATERTANK 166 s, DESIGNCHECK 36 s
+[run_gates] 3/9 jobs done · running WATERTANK 196 s, DESIGNCHECK 66 s
+[run_gates] 3/9 jobs done · running WATERTANK 226 s, DESIGNCHECK 96 s
+[run_gates] 3/9 jobs done · running WATERTANK 256 s, DESIGNCHECK 126 s
+[run_gates] 4/9 jobs done · running WATERTANK 286 s, WEIGHT 21 s
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.21 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3948:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1499:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3948:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1499:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== WEIGHT ===
+| card | empty ours / real | band | seats / fuel L | design gross | gauge fus/wing/tail/gear | gear % W0 | structure % empty |
+| cub        | 356 / 345 (3 %) | +-15 % | 2 / 45 | 558 | 1.00/1.01/1.01/1.01 | 4.9 | 52 |
+  ok     cub: empty 356 kg within 15 % of 345 (J-3C-65: 308-345 published; 345 with the 65 hp)
+  ok     cub: the gear is 2-9 % of the design gross
+  ok     cub: the structure is 40-72 % of the empty weight
+  ok     cub: every gauge inside GEN_GAUGE's clamp
+  ok     cub: the design gross carries a load over the empty weight
+| pietenpol  | 343 / 280 (22 %) | +-25 % | 2 / 60 | 566 | 0.96/1.01/1.01/0.90 | 4.2 | 50 |
+  ok     pietenpol: empty 343 kg within 25 % of 280 (Air Camper (A-65): 250-300 by builder)
+  ok     pietenpol: the gear is 2-9 % of the design gross
+  ok     pietenpol: the structure is 40-72 % of the empty weight
+  ok     pietenpol: every gauge inside GEN_GAUGE's clamp
+  ok     pietenpol: the design gross carries a load over the empty weight
+| jodel      | 337 / 360 (-6 %) | +-15 % | 2 / 22 | 523 | 0.94/0.98/0.98/0.85 | 4.8 | 53 |
+  ok     jodel: empty 337 kg within 15 % of 360 (D.119: 360)
+  ok     jodel: the gear is 2-9 % of the design gross
+  ok     jodel: the structure is 40-72 % of the empty weight
+  ok     jodel: every gauge inside GEN_GAUGE's clamp
+  ok     jodel: the design gross carries a load over the empty weight
+| c172       | 644 / 736 (-12 %) | +-15 % | 4 / 212 | 1157 | 1.01/1.02/1.02/1.03 | 3.7 | 53 |
+  ok     c172: empty 644 kg within 15 % of 736 (172R: 736 (1620 lb) standard empty)
+  ok     c172: the gear is 2-9 % of the design gross
+  ok     c172: the structure is 40-72 % of the empty weight
+  ok     c172: every gauge inside GEN_GAUGE's clamp
+  ok     c172: the design gross carries a load over the empty weight
+| rv         | 456 / 500 (-9 %) | +-15 % | 2 / 159 | 750 | 0.89/0.83/0.85/0.74 | 4.5 | 48 |
+  ok     rv: empty 456 kg within 15 % of 500 (RV-7 (IO-360, fixed pitch): 490-510)
+  ok     rv: the gear is 2-9 % of the design gross
+  ok     rv: the structure is 40-72 % of the empty weight
+  ok     rv: every gauge inside GEN_GAUGE's clamp
+  ok     rv: the design gross carries a load over the empty weight
+| savannah   | 347 / 300 (16 %) | +-35 % | 2 / 68 | 566 | 0.82/0.72/0.76/0.60 | 4.3 | 59 |
+  ok     savannah: empty 347 kg within 35 % of 300 (Savannah S (912): 295-305)
+  ok     savannah: the gear is 2-9 % of the design gross
+  ok     savannah: the structure is 40-72 % of the empty weight
+  ok     savannah: every gauge inside GEN_GAUGE's clamp
+  ok     savannah: the design gross carries a load over the empty weight
+| tigermoth  | 555 / 506 (10 %) | +-20 % | 2 / 87 | 797 | 1.06/1.20/1.16/1.17 | 4.1 | 55 |
+  ok     tigermoth: empty 555 kg within 20 % of 506 (DH.82A: 506)
+  ok     tigermoth: the gear is 2-9 % of the design gross
+  ok     tigermoth: the structure is 40-72 % of the empty weight
+  ok     tigermoth: every gauge inside GEN_GAUGE's clamp
+  ok     tigermoth: the design gross carries a load over the empty weight
+| stearman   | 881 / 878 (0 %) | +-15 % | 2 / 174 | 1206 | 1.27/1.47/1.38/1.80 | 4.4 | 58 |
+  ok     stearman: empty 881 kg within 15 % of 878 (PT-17 (W-670): 878)
+  ok     stearman: the gear is 2-9 % of the design gross
+  ok     stearman: the structure is 40-72 % of the empty weight
+  ok     stearman: every gauge inside GEN_GAUGE's clamp
+  ok     stearman: the design gross carries a load over the empty weight
+| beaver     | 1123 / 1361 (-18 %) | +-30 % | 8 / 360 | 2062 | 1.20/1.35/1.29/1.59 | 2.1 | 48 |
+  ok     beaver: empty 1123 kg within 30 % of 1361 (DHC-2 (R-985): 1361; wheels, no floats)
+  ok     beaver: the gear is 2-9 % of the design gross
+  ok     beaver: the structure is 40-72 % of the empty weight
+  ok     beaver: every gauge inside GEN_GAUGE's clamp
+  ok     beaver: the design gross carries a load over the empty weight
+| caravan    | 1184 / 2145 (-45 %) | +-50 % | 10 / 1257 | 2824 | 1.32/1.58/1.47/2.01 | 2.2 | 55 |
+  ok     caravan: empty 1184 kg within 50 % of 2145 (208 (PT6A-114A): 2145 typical equipped)
+  ok     caravan: the gear is 2-9 % of the design gross
+  ok     caravan: the structure is 40-72 % of the empty weight
+  ok     caravan: every gauge inside GEN_GAUGE's clamp
+  ok     caravan: the design gross carries a load over the empty weight
+| mw5        | 206 / 160 (28 %) | +-45 % | 1 / 20 | 300 | 0.83/0.74/0.78/0.63 | 6.8 | 62 |
+  ok     mw5: empty 206 kg within 45 % of 160 (MW5 Sorcerer (503): 160)
+  ok     mw5: the gear is 2-9 % of the design gross
+  ok     mw5: the structure is 40-72 % of the empty weight
+         JOIN mw5: prop: through the wing (42 of 288 points), through the body (14 points), through the rod boom (149 mm of blade past it)
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+[run_gates] 6/9 jobs done · running AIDS 21 s, CREWLOAD 0 s
+[run_gates] 7/9 jobs done · running AIDS 51 s
+[run_gates] 8/9 jobs done · running NACLAG 29 s
+[run_gates] 8/9 jobs done · running NACLAG 59 s
+=== NACLAG ===
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+1. LINT - the early readers of CAGE_WING (MANIFEST.editor, ahead of _cage_wing.js)
+  ok     every layer ahead of the wing that reads window.CAGE_WING places through CAGE_WING_EARLY - readers: _cage_cowl.js, _cage_eng.js
+2. PAIRS - card A then card B == card B fresh (its own process); B rebuilt == B
+  savannah -> da62: wing x2  hubs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]  CG 57.07 %  SM -2.10 %  placed again ["cowl","eng"]  (fresh: CG 57.07 %, SM -2.10 %)
+  ok     savannah -> da62: the fresh da62 stands its engines on the wing - wing x2
+  ok     savannah -> da62: da62's fresh build (the first in its process) is its steady state
+  ok     savannah -> da62: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of da62
+  ok     savannah -> da62: da62 rebuilt is the same aeroplane
+  ok     savannah -> da62: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     savannah -> da62: a rebuild on the same wing places nothing twice - []
+  jodel -> twinBush: wing x2  hubs [[2.8,0.738,2.974],[-2.8,0.738,2.974]]  CG 59.54 %  SM -18.10 %  placed again ["cowl","eng"]  (fresh: CG 59.54 %, SM -18.10 %)
+  ok     jodel -> twinBush: the fresh twinBush stands its engines on the wing - wing x2
+  ok     jodel -> twinBush: twinBush's fresh build (the first in its process) is its steady state
+  ok     jodel -> twinBush: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of twinBush
+  ok     jodel -> twinBush: twinBush rebuilt is the same aeroplane
+  ok     jodel -> twinBush: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     jodel -> twinBush: a rebuild on the same wing places nothing twice - []
+  da62 -> p38: wing x2  hubs [[1.347,0.076,2.574],[-1.347,0.076,2.574]]  CG 36.05 %  SM 5.65 %  placed again ["cowl","eng"]  (fresh: CG 36.05 %, SM 5.65 %)
+  ok     da62 -> p38: the fresh p38 stands its engines on the wing - wing x2
+  ok     da62 -> p38: p38's fresh build (the first in its process) is its steady state
+  ok     da62 -> p38: the engines, cowls, flown spec, CG, SM and status line equal a fresh build of p38
+  ok     da62 -> p38: p38 rebuilt is the same aeroplane
+  ok     da62 -> p38: the second card's wing-mounted units were placed again in its own build - placed again ["cowl","eng"], readers ["cowl","eng"]
+  ok     da62 -> p38: a rebuild on the same wing places nothing twice - []
+3. VALIDATED - no wing engine, no early reader, nothing placed twice
+  ok     cub: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.37 %, SM 17.69 %, spec c778ccebd65bde5d
+  ok     jodel: nose mount, no early reader, nothing placed again - readers [], again []; CG 26.32 %, SM 4.48 %, spec 219871a6a5703125
+  ok     cessna: nose mount, no early reader, nothing placed again - readers [], again []; CG 22.94 %, SM 30.24 %, spec e068f1571e33ded9
+  ok     floats: nose mount, no early reader, nothing placed again - readers [], again []; CG 14.99 %, SM 35.17 %, spec e8f28e4bb0190d33
+4. SELFTEST - the doctored tree must go red
+  doctored savannah -> da62: hubs [[1.61,0.676,2.869],[-1.61,0.676,2.869]]  CG 59.43 %  SM -5.86 %; rebuilt: hubs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]  CG 57.07 %
+  ok     CAUGHT: CAGE_WING_EARLY.publish stood down, the DA62-alike after the Savannah-alike stands on the old wing (the lag reproduced) - engine hubs [[1.61,0.676,2.869],[-1.61,0.676,2.869]] vs [[2.45,-0.315,2.982],[-2.45,-0.315,2.982]]; cowls [[1.61,0.676,2.214],[-1.61,0.676,2.214]] vs [[2.45,-0.315,2.327],[-2.45,-0.315,2.327]]; flown spec: 6 values (spec.engines.0.x -0.234985028351145 vs -0.3478111186571886; spec.engines.0.y 1.380615813863657 vs 0.3892489454175817; spec.engines.0.z 1.6099999999999999 vs 2.4499999999999997); CG 59.43 % vs 57.07 %; SM -5.86 % vs -2.10 %; status line
+  ok     the doctored tree's rebuild cures it (the bug's own signature: one build late)
+  ok     CAUGHT: the LINT over a cowl layer that reads the wing without registering goes red - bad: _cage_cowl.js
+
+all checks pass (67 s)
+GATE NACLAG: PASS
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.269 pitch.Vh=0.593 pitch.short=0.52 ctl.elevator=0.39 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.154 roll.clb=-0.076 roll.spiral=- yaw.dutch=0.196 roll.mode=0.1 ctl.aileron=0.19 ctl.rudder=19.02
+  ok     floats: WARN pitch.sm=0.271 pitch.Vh=0.455 pitch.short=0.4 ctl.elevator=0.069 ctl.flare=1.09(warn) yaw.Vv=0.039 yaw.cnb=0.149 roll.clb=-0.059 roll.spiral=31.02 yaw.dutch=0.19 roll.mode=0.1 ctl.aileron=0.236 ctl.rudder=22.15
+           warn ctl.flare: full up elevator, engine idle, CG at the forward corner: the nose stops rising at 94.71 km/h (the stall is 86.93 km/h) -> it is nose-heavy for its elevator: the CG 0.09 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     twinFloats: WARN pitch.sm=0.027(warn) pitch.Vh=0.324 pitch.short=0.76 ctl.elevator=0.143 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.7(warn) yaw.dutch=0.178 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.33
+           warn pitch.sm: as drawn 0.044, at the worst loading corner (solo · reserves) 0.027 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.7 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.128 pitch.Vh=0.405 pitch.short=0.58 ctl.elevator=0.182 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.52(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.88
+           mosquito_3: PASS pitch.sm=0.26 pitch.Vh=0.593 pitch.short=0.57 ctl.elevator=0.293 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.13 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.33
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.08 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.13 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 618 rad/s)
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 38.2 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.033, drawn 0.177 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.269, drawn 0.302 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== CREWLOAD ===
+GATE CREWLOAD - a failed character retries on a clock, not on every build
+  ok   charAt skips a failed key until its retry (the CHAR_FAIL guard, once)
+  ok   A: the pilot's character was asked for (the crew layer ran, the registry in scope)  (key ch20)
+  ok   A: a key that never comes rebuilds ONCE over 9 s (G1985's settle), not on every build  (builds at [1632] ms, fetches at [973,3572,7577] ms)
+  ok   A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [1632] ms, fetches at [973,3572,7577] ms)
+  ok   A: and it stays an undressed seat
+  ok   B: a key that lands on its retry: the settle, then ONE rebuild when it lands  (builds at [1523,3531] ms, fetches at [871,3463] ms)
+  ok   B: and the character is ready
+  ok   SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 9 in 9 s)
+GATE CREWLOAD: PASS
+=== AIDS ===
+THE TWIN (_2): what would have helped
+  ok     pitch.sm fail (-0.155), safe tier (GEN_CERT_TIER; the sheet's rows carry no tier: master's bytes)
+  ok     aid.step: the step -3.05 deg (ahead of the CG) -> move the floats aft 0.46 m (the step to 12 deg)
+  ok     aid.reserve: 1.61 x -> floats 10 % too small: scale them 4 % (length, beam and depth), or 82 kg lighter
+  ok     aid.prop: 0.03 m from the flap, down 35 deg
+  ok     the lift: wing 0.83 of the area at x 0.96, stab at 5.69
+  ok     the thrust line 0.23 m above the CG: nose-down 542 N m
+  ok     tiers: airworthiness fail (pitch.sm, pitch.short, aid.step, aid.reserve, aid.prop, cool.climb), commercial fail
+  ok     key issue 1: Static margin (CG ahead of the neutral point) -> move the wing aft ~0.53 m, or the stabiliser alone cannot (it would take +356 %), or move ~123 kg forward 2 m (or 0.31 m of CG) - to a margin of 5 %
+  ok     key issues: pitch.sm, aid.step, aid.reserve, aid.prop, cool.climb
+  ok     the floats moved 0.46 m aft: the step 11.9 deg (pass)
+CORNERS: the ledger against the envelope
+  ok     the Cub: every corner within 0.0 % of the chord (solo · full fuel 0.67/0.67, solo · reserves 0.72/0.72, full cabin · full fuel 0.86/0.86, full cabin · reserves 0.92/0.92)
+  ok     the Cub: airworthiness warn, commercial warn (pitch.sm, roll.spiral, aid.range)
+TIERS: as the user ruled
+  ok     the Cub's fin at 30 %: yaw.Vv fail is commercial; airworthiness warn
+  ok     the design check's safe fails are a subset of the old fails (yaw.Vv)
+  ok     D3: the elevator at the forward CG and the flare are commercial (the tail volumes too)
+  ok     D5: _4b's sheet (climb 5.68 m/s, take-off 1134 m) flies a circuit on floats (the hydroplane test judges the take-off), not on wheels
+PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-TWIN, 24 Nov)
+  ok     the Cub: 1 disc(s) for 1 engine(s), R 0.96 at [-1.06, 0.6, 0] pass -> aid.prop pass
+  ok     the metal Cessna: 1 disc(s) for 1 engine(s), R 0.95 at [-1.02, 0.59, 0] pass -> aid.prop pass
+  ok     the twin on floats: 2 disc(s) for 2 engine(s), port R 0.96 at [0.36, 1.19, -1.65] pass; stbd R 0.96 at [0.36, 1.19, 1.65] pass -> aid.prop pass
+  ok     the twin-boom pusher (_2): 1 disc(s) for 1 engine(s), R 0.96 at [2.51, 0.99, 0] fail -> aid.prop fail
+  ok     the Lazair: 2 disc(s) for 2 engine(s), port R 0.53 at [0.14, 1.25, -0.95] pass; stbd R 0.53 at [0.14, 1.25, 0.95] pass -> aid.prop pass
+  ok     the Minimax: 1 disc(s) for 1 engine(s), R 0.86 at [-0.61, 0.5, 0] warn -> aid.prop warn
+  ok     the Lazair: two discs, mirrored at the frame's engines (port z -0.95 at ENGL -0.95, starboard 0.95 at ENGR 0.95)
+  ok     the Lazair: each disc's radius the drawn blade's (0.53 / 0.53 m, the editor's 0.53 / 0.53)
+  ok     the Lazair: each disc square to its own thrust axis (no tilt: the y-z plane)
+  ok     the Lazair: aid.prop judges every disc (pass, pass -> pass): the starboard disc (the worst of 2) is 0.85 m over the ground, 0.23 m from the wing's leading edge
+  ok     the Lazair: the stance a taildragger's on its tips, the nose wheel a bumper (pass: the mains 6.77 deg; it rests on the mains and the tail's tip wheels, -0.8 deg tail-down, the nose wheel a bumper 4 cm off the ground)
+  ok     the Lazair, the nacelles 0.4 m out: the discs meet (fail) -> the discs 1.1 m apart centre to centre (now 0.8 m): each nacelle 16 cm further out, or a smaller propeller
+  ok     the Lazair, the nacelles 0.62 m out: the discs clear each other (pass the wing's leading edge, pass the wing's leading edge)
+  ok     the Minimax: one disc on the centreline at the drawn hub (x -0.61, y 0.5), its radius the drawn 0.86 m
+  ok     the Minimax as built: the prop clears (warn: the disc is 0.3 m over the ground on its three points (0.17 m tail up, level), 0.94 m from the wing's leading edge)
+  ok     the Minimax, a 1.0 m drawn propeller: pass (the disc is 0.66 m over the ground on its three points (0.53 m tail up, level), 3.92 m from the stabiliser)
+  ok     the Minimax, the drawn disc 10 cm into the ground: fail -> raise the disc 41 cm (or a smaller propeller, or longer legs)
+UI
+  ok     the quick bar: the indicators' button, no reference-cut button
+  ok     the menu carries the reference's cut
+  ok     the aids: cg, lift, thrust, floats, range, tails, prop, stance, doors
+  ok     the toggles persist (flydiy.aids)
+  ok     the key-issue card renders the remedy and the tiers (the margin and the three promoted rows: not safe to fly)
+SIM STEPS (WS-092): the build the simulation cannot step
+  ok     the PC-6, its tail oleo strokeless: 120 substeps, aid.sim pass (120 substeps per frame)
+  ok     the PC-6 as drawn: aid.sim pass, 120 substeps, tier safe
+  ok     a NaN member: aid.sim fail (1 member(s) not a number: S0BR-S0TR; the substep count is NaN: the flight would stand still)
+  ok     the sim with a NaN substep count: stats().bad true
+THRUST (TAIL-vs-THRUST, the user via A0 30 Nov): a small tail under a high thrust line warns, by name
+  ok     the Lazair: aid.thrust warn - the thrust line 0.57 m above the CG: full power at 21.5 m/s pitches the nose DOWN 649 N m, 35 % of the stick left after the approach trim (1 of the travel 1); the tail volume Vh 0.18 (under 0.3: x1.68, 59 %) - a bigger tail (Vh 0.22 or more), or the thrust line 0.19 m lower; a gentle throttle on the go-around in the meantime
+  ok     the v7 floats (Vh 0.32): aid.thrust pass - the thrust line 0.52 m above the CG: full power pitches the nose DOWN 1266 N m (40 % of the elevator at 1.3 Vs)
+  ok     the tail grown from Vh 0.18 to 0.22 (the remedy's 0.22): warn -> pass
+  ok     the moment x4: 141 % of the stick left - fail
+MOUNT (WS-068): the engine mount braced along the thrust line
+  ok     the Chinook as drawn: aid.mount pass, 25.8 % of the bearers' stiffness fore-aft (ENGL: fore-aft 25.8 %, up-down 62.2 %, sideways 12 %)
+  ok     the engine pair bolted to two rings (at x 2.68, 1.98)
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== COOL ===
+FACING (genCoolOpen on a hand-made resolved spec)
+  ok     a tractor: the face and the scoop in (0.06), the cone, the exit and the gills out (0.06 / 0.054)
+  ok     a pusher (its cowl turned round): the cone, the lowered bottom and the gills face the flight, the face and the scoop are its way out (0.054 / 0.06)
+  ok     a pusher with its scoop turned round: the scoop faces the flight (0.064)
+  ok     a push-pull: the nose as a tractor (0.06), the rear engine through its own turned scoop and the turned shell, at its unit's size (0.033)
+  ok     an engine with its own cowl: its own openings (0.04 in, 0.03 out), the other engine's as they were
+  ok     an engine whose own choice is no cowl: bare, all its heads in the wind, the other cowled
+  ok     a tractor with its scoop turned round: it faces aft (0.05)
+  ok     no cowl: bare
+  ok     no measurement: legacy
+  ok     no outlet drawn: the outlet is sized for you
+  ok     a tractor's gills alone: still sized for you (they add, 0.004 m2 out), they never become the only way out
+CALIBRATION (the reference-fitted cowls, the hot-day climb)
+  ok     list:1 Cub: 2.08 x the air at 38 C (band 1.5-3), in 0.063 m2 (needs 0.023, 0.027 to the pass line), the row pass
+  ok     list:50 V2-172: 1.99 x the air at 38 C (band 1.5-3), in 0.093 m2 (needs 0.037, 0.044 to the pass line), the row pass
+  ok     list:2 Jodel: 2.85 x the air at 38 C (band 1.5-3.2), in 0.18 m2 (needs 0.021, 0.024 to the pass line), the row pass
+  ok     list:41 Super Petrel: its nacelle inlet faces the air and is counted (0.038 m2, 1.47 x)
+  ok     list:41 Super Petrel as the user drew it (its inlet 0.42 of the nacelle): the hot climb passes (1.51)
+THE SERIES (the inlet, the engine's passages, the outlet)
+  ok     a tiny inlet runs at its best velocity ratio (0.8 of 0.8)
+  ok     a huge inlet stops at the engine's passages (3 x, limit engine)
+  ok     more inlet, more air, never less (0.7 < 1.3 < 2.08 < 2.66 < 2.9)
+THE HEADS (measured against the drawn cowl; a bare engine's figure)
+  ok     the old Client Cub (fixture cool_heads_out_cub): its heads poke through the drawn skin (0.046 m2), counted, the row passes (2.79)
+  ok     list:1 Cub: its cowl covers its heads (0 of 0.157 m2 out)
+  ok     list:7 Rufus (no cowl): its own figure, 2.36 x on 0.097 m2 of cylinders in the wind
+  ok     list:10 Tiger Moth-alike: its cylinders inside its drawn cowl (0 out; the generator's loft said 0.099) - 0.17 x
+THE SUCTION (a pusher's prop on its outlet, in flight)
+  ok     list:41 Super Petrel: the air through its nacelle at 1.19 x the climb speed
+  ok     suck 0: the flight speed exactly, and the ground's own inflow law either way
+  ok     a tractor: untouched
+THE PUSHER (list:6 Twin busher floats 4b, from its old drawing by the remedy's own steps)
+         the old drawing    0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.01) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the old drawing: the margin does not fall (0)
+         the scoop turned   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the scoop turned: the margin does not fall (0)
+         + sized (buried)   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + sized (buried): the margin does not fall (0)
+         + out of the skin  0.08 x  → the inlet is big enough but the air cannot leave: give it about 0.086 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + out of the skin: the margin does not fall (0.08)
+         + a way out (the face) 1.19 x  
+  ok     + a way out (the face): the margin does not fall (1.19)
+  ok     the old drawing: it fails, and says why and what to draw
+  ok     the remedy followed: the hot climb passes (1.19)
+THE BURIED SCOOP
+  ok     a turned, sized scoop drawn inside the deep cowl measures nothing open (0) and the row says why
+  ok     list:6 as saved now is the last step: it passes (1.19)
+DRAG (the momentum figure)
+  ok     Cub: 0.011 m2 by momentum against 0.009 per kW
+  ok     V2-172: 0.018 m2 by momentum against 0.021 per kW
+  ok     Jodel: 0.01 m2 by momentum against 0.009 per kW
+  ok     a starved engine pays the drag of the air it needs (0.017 m2), not none
+  ok     a Merlin-class engine: per kW 0.323 m2 against 0.047 by momentum (the law it replaces, x6.95)
+CERTIFICATE (the ruled rows, the proposed door, the fingerprint)
+  ok     a proposed fail: a warning on both certificates (warn / warn)
+  ok     a ruled commercial fail still fails the commercial one
+  ok     the measured block does not move the major fingerprint (R3)
+  ok     the bench's old f2 body leaves it out too
+  ok     the tiers: climb safe, ground commercial
+  ok     both rows are ruled (the user, 12 Nov): no longer proposed
+  ok     the Twin busher's old drawing: the hot climb now withholds the airworthiness certificate (fail)
+THE BIRTH (_cage_design designCoolBirth: an archetype born with the openings its engine needs)
+  ok     cub: its front already holds it - left as its card draws it (the rule never shrinks, never adds)
+  ok     floatplane (wing nacelles): a chin scoop into the air on each nacelle (0.182 x 0.148)
+  ok     an inlet, not a disc: 0.432 m long for 0.148 high, its section held over 0.33 of it
+  ok     tigermoth (a narrow inline): a proper front opening, a tall slot (0.121 x 0.266), no scoop added
+  ok     skymaster (push-pull): the nose's front opened, the rear engine's own scoop turned into the air
+  ok     spitfire (liquid, wing radiators): the radiators take the air (0.524 x 0.3)
+  ok     caravan (turbine): the oil cooler's scoop stands out of the skin
+THE PUSH-PULL (every engine on the body judged; the rear one through its own turned scoop)
+  ok     two engines judged, the rear one a pusher (2.71 / 2.43)
+  ok     the rear cowl is the nose cowl turned round, its scoop turned on its own
+  ok     the rear engine's scoop faces the flight (the cowl's front openings aft, the scoop fwd)
+  ok     the row: the worst engine passes (2.23)
+THE WING RADIATORS (ENGINE-COOLING 5: the user 3 Dec, the Spitfire - "huge already and still short")
+  ok     genRadMouth is the drawn mouth: 0.058 m2 against the mesh's 0.057 (radW 0.42 x radH 0.24 m)
+  ok     a pair, in the wing's metres - no planeScale (0.116 m2; the old law counted 0.09)
+  ok     a light aeroplane's Vy is its autopilot's climb (the Cub: 22.81 against 22.5 m/s)
+  ok     the Spitfire WIP climbs for its cooling at 59.56 m/s, not the autopilot's 37.4
+  ok     the Merlin cools at its climb rating (0.8 of take-off: 431 kW) to its coolant's 125 C (dT 47.85)
+  ok     the Spitfire WIP on its drawn 0.42 x 0.24 m radiators: the hot climb passes (1.27)
+  ok     shrunk to 0.2 x 0.12 m it fails, and the remedy names the radiators in their rows: grow the wing radiators: each main mouth about 0.049 m2 (now 0.015) - the duct about 0.38 m wide x 0.23 m deep (radW x radH, now 0.2 x 0.12); or open their exit flaps
+THE SCOOP (turned round)
+  ok     the mouth moves to the firewall end (0.715 → 0.449)
+  ok     the skin faces out both ways (1 / 0.98)
+  ok     absent = 0: the scoop as it always was, bit for bit
+  ok     on top: above the spine (0.459 against the chin's -0.243, spine 0.148)
+  ok     on top: the skin faces out (0.98)
+  ok     on top: its mouth is measured open (0.017 m2; the chin 0.017)
+  ok     scoopTop absent = 0: the chin scoop, bit for bit
+THE NEEDLE (the oil temperature now, display only)
+  ok     list:1 Cub: cruise 55 C, a 38 C climb 90 C, under the red line 118
+  ok     list:6 Twin busher's old drawing, a 38 C climb: 168 C, at or over the red line
+  ok     list:6 as saved now, the same climb: 102 C, under it
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+THE LOAD DOOR (WS-563: a card baked after another engine's card measures its own cowl)
+  ok     list:12 DC-3-alike baked after the C172-alike: its NACA cowl's face 0.47201 m2 = baked again 0.47201 = its open annulus 0.472 (aperture 0.4007, its own 14 lobes and lid 0.17, not the R-1830 preset's)
+  ok     the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face 0.02348 m2 against its own 0.47201 - the row above tells them apart
+  ok     the load door after the old one: the DC-3-alike reads 0.47201 again (nothing is left behind)
+GATE COOL: PASS
+=== RETRACT ===
+18 STOWED, STILL DRAWN
+  ok   a retracted gear keeps drawing: no visibility written off the gear's position (the units, the mechanism's parts)  (the old hide line goes red: true)
+1 THE SPEC
+  ok   a tricycle keeps its retract, defaults 6 s / hydraulic / free fall  ({"time":6,"act":"hydraulic","emerg":"freefall"})
+  ok   the cycle clamped to 20 s; an electric gear cranks down
+  ok   a taildragger keeps it (its mains; the tailwheel stays down)
+  ok   floats drop it
+  ok   amphibious floats keep the retract and their wheels' record  ({"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.34,"nose":0.75}})
+  ok   floats without the wheels' record drop the retract
+  ok   the amphibian's refs are its four wheels (mains on the steps, tw / tw2 the bows)  (AXLEL,AXLER)
+  ok   a float build keeps its step keels and no third wheel
+  ok   the amphibian system's weight is read - on the four axles  (229.7 kg heavier, 189.6 on the axles)
+  ok   the retraction flies the drawn lift and the wheels' own drag; the bows steer as a nose wheel  ({"time":12,"act":"hydraulic","emerg":"pump","cdA":0.25007999999999997,"frac":1,"lift":{"mains":0.34,"nose":0.75}})
+  ok   the amphibian has a gear handle (the dash lever, the key)
+  ok   a fixed build: no params.retract, no sim gear, no ctl.gear
+2 THE BILL
+  ok   a retracting gear wears no fairings (the fixture's spats dropped)  (none/none)
+  ok   the kit weighs 20-60 kg on this 1-t aeroplane  (39.9 kg)
+  ok   and it is billed on the gear row  (37.6 of 39.9)
+  ok   it costs GEN_PRICES.retract  (4215)
+  ok   params.retract.cdA is the gear's drag area  (0.226)
+3 THE SQUAT SWITCH
+  ok   the handle up on the ground holds the gear down  (pos 1)
+4 THE CIRCUIT
+    phases ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED
+  ok   flown to a stop  (STOPPED)
+  ok   the gear went up over 15 m  (31.7 m)
+  ok   in the cycle's 6 s  (5.87 s)
+  ok   down and locked at the flare
+  ok   landed on its wheels  (sink 1.16 prop false)
+5 THE DRAG
+  ok   the downwind flown at the same held speed and height, gear up and down  (up 37.38 / down 37.38 m/s, 305 / 305 m)
+  ok   the gear up takes less thrust to hold it: the gear drag area, 1/2 rho V^2 cdA (+-50 %)  (down 1028 N, up 835 N: 193 N saved, 188 N predicted)
+6 THE GEAR-UP LANDING
+    phases ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > STOPPED  verdicts gear-forgotten,out-of-energy,gear-up-landing
+  ok   no NaN
+  ok   the approach was forgotten (the die: seed 17 < 0.05)
+  ok   no wheel touchdown
+  ok   the propeller struck
+  ok   the belly scraped (the scar)  (118345)
+  ok   the slide ends: STOPPED, 'gear-up-landing'  (STOPPED)
+7 THE POWER AND THE EMERGENCY
+  ok   no power: the handle down moves nothing in 8 s  (pos 0)
+  ok   the free fall: down and locked in 4 s  (3.93 s)
+8 THE FORGETFUL PERSON
+  ok   the die: seed 17 forgets, 1935 does not
+  ok   seed 1935: lowered, landed on its wheels
+  ok   the expert never forgets
+9 THE HORN
+  ok   gear up, throttle back: the warning
+  ok   gear up, the landing flap: the warning
+  ok   gear up, cruise power: none
+  ok   gear down: none
+  ok   on the ground: none
+  ok   a fixed build: none
+  ok   the selector up on the ground: the warning
+  ok   the selector down on the ground: none
+  ok   an amphibian, gear up on the approach: no horn (the advisory)
+  ok   the horn's law is the core's gearWarnOf (the dash's red lamp) over 240 states  ()
+  ok   the horn sounds intermittently on the stall voice  (on/off)
+10 THE FOLD (G1)
+  ok   inward: the port wheel goes inboard and up  (0.08,-0.53,0.95)
+  ok   the starboard mirrors it
+  ok   the nose goes aft
+  ok   the lift is measured  (0.70 / 0.57 m)
+  ok   outward: the wheel goes outboard
+  ok   aft-flat: aft, the wheel's axis upright (it lies flat)  (0.03,-1.00,-0.06)
+  ok   two axes: two turns
+  ok   custom (fore-aft, the trimmed angle) is the inward preset  (trim -1 deg)
+  ok   the fraction 0.6 stops part way (less lift)  (0.25 < 0.70)
+  ok   the preview: down is untouched, 0.5 turns the unit
+  ok   the join writes the fraction and the lift  ({"time":6,"act":"hydraulic","frac":0.6,"lift":{"mains":0.2529,"nose":0.2655}})
+  ok   the certificate: a fixed gear's rows and the preview count as absent  (s1R | gearRetract,gearRetT,gearFold,s1R)
+11 DOES IT FIT (G2)
+  ok   the T-tail tourer as born: the mains meet and stow out of the body  (the right main, up, is not inside: 22 mm out of the body | the right main rises 226 mm into the cabin floor)
+  ok   and the rows to turn go red (the half track, the fold, the leg)  (gearFold,gm1Ax,gm1Ang,gm2Ax,gm2Ang,gmTwist,s1R,s1Drop)
+  ok   the fit is quick enough for a slider  (79.2 ms)
+  ok   a wider track at a partial fold fits: nothing red
+  ok   the mains forward: the folded wheel crosses the front spar (s1Z red)  (the right main crosses the front spar, up)
+  ok   the nose turned too far: into the cabin floor (its turn and the floor red)  (the right main rises 226 mm into the cabin floor)
+  ok   a fixed gear: no fit, nothing red
+12 THE RESERVATION (G3)
+  ok   a well per unit, round its stowed wheel  (R 75 L, L 75 L, T 36 L)
+  ok   a tank at a well meets it (a body box turned, a wing side box); one 2 m away does not
+  ok   the join writes the wells into the spec  (R 70.483 L body, L 70.483 L body, T 35.862 L body)
+  ok   the mains' wells take their litres from the under-floor bay  (313.9 -> 177.3 L)
+  ok   a wider track: the wells take theirs from the wing root  (347.5 -> 318.3 L)
+  ok   no retraction, no wells (clampSpec drops them)
+  ok   a fixed build's bays are untouched
+13 THE WELLS CUT (G4)
+  ok   as born: two cuts, the mains' merged and the nose's, convex CCW outlines  (R+L 50 pts, T 38 pts)
+  ok   every axle position inside the body lies inside its well's outline  (6 inside, 0 out)
+  ok   the knife: one closed loop per well  (1 loop, 98 pts, 0 open | 1 loop, 62 pts, 0 open)
+  ok   the well: walls and a fitted ceiling (its height map), up to the cut's top (section wheelWell)  (2545 faces)
+  ok   the well is empty: the skin under it cut, the frames and liners under its ceiling carved  (433 faces before, 0 after)
+  ok   the measured sheet is never cut (the knife cut a copy; the sheet's vertices keep their places)
+  ok   box: a rounded rectangle per cut, the exact hull inside it
+  ok   box: the knife cuts it as cleanly
+  ok   a 3.2 m track: the nose's well alone (the mains go into the wing)
+  ok   a fraction 0.6: the mains go nowhere into the body (the nose's slot alone)  (T)
+  ok   a fixed gear: no cut
+  ok   the preview position does not move the cut
+14 THE MECHANISM (GM1)
+  ok   the nose leg turns on a trunnion inside the body  (122 mm inside the skin)
+  ok   the mains turn on trunnions inside the wing, between its skins  (pin -0.419 between -0.467 and -0.369)
+  ok   a retracting gear is three oleo legs, and flies as an oleo  (suspension oleo)
+  ok   no fitting is bolted into a well (the aerial and the drain moved clear)  (fuelDrain z 2.79, staticDrain z 1.78, xpdrAerial z 0.53)
+  ok   the mount: a wing too thin for the trunnion turns the mains' station red, as born it has room  (the mains' trunnion has 71 mm of wing depth (it needs 80))
+15 THE ACTUATION (GM2/GM3)
+  ok   each unit has its brace (two links) and its actuator (body and rod)  (28 parts)
+  ok   the brace links keep their lengths over the whole fold  (3.9e-16)
+  ok   every actuator holds its stroke (extended <= 2 x closed - 60 mm; the barrel holds the rod)  (L 0.367-0.618 m, T 0.244-0.397 m)
+  ok   down, every part stands where it was drawn (the pose is the identity)
+  ok   the rest slot: the nose leg leaves the skin, gear down, inside its well (the trunnion slots in)  (at z 2.578)
+  ok   the one kinematics is the core's (gearMechPose, gearFoldPose)
+16 THE WING'S WELLS (G5)
+  ok   a 3.2 m track: the wing has the mains' wells (the body the nose's alone)  (R, L, T)
+  ok   the wing's skin is cut from below: closed loops, walls and a ceiling (wheelWell)  (2 skin mesh(es), 7 loops, 1.42 m2 of well)
+  ok   the rest slot: the main leg leaves the wing's skin, gear down, inside its well  (at x 1.505)
+  ok   a wing well stays closed under the upper skin (a unit thicker than the wing pokes through: the fit says so)  (0 cells over)
+  ok   as born, the centre section is carved out of the mains' well (the bars through the wheels)  (54 faces in the well before, 0 after)
+17 THE DOORS (G6)
+  ok   a well door turns about its hinge edge's TANGENT at the edge's middle - climbing with the skin, the edge on it  (B0_1 -4.5 deg, 7 mm (level 10); B0_2 4.2 deg, 8 mm (level 18); W0_1 4.1 deg, 1 mm (level 4); W0_2 0.0 deg, 0 mm (level 0); W1_1 4.1 deg, 37 mm (level 37); W1_2 -4.0 deg, 10 mm (level 6))
+  ok   exact: a leg door on each unit (the skin it covers stowed) and well doors for the rest  (T_legB0 B0_1 B0_2 R_legW0 W0_1 W0_2 L_legW1 W1_1 W1_2)
+  ok   up, every door lies flush on the skin it was cut from (its outer face)  (0 mm at the most)
+  ok   P2: every door is a slab - its outer face, a chamfered edge and side wall (seam-shaded), a back face  (9 of 9)
+  ok   a well door swings open (down) as the gear travels  (0.028 m lower)
+  ok   box: simple doors - two split along the well, or one; no leg door  (6 with two, 3 with one)
+  ok   no leg door: the well doors stay open with the gear down, and shut only when it is up  (6 of 6 well doors)
+  ok   doors off: an open well
+  ok   every door is a part of the one kinematics (the flight poses it)
+18 THE CATALINA (P2 v3)
+  ok   the motion is in the hull's section (about fore-aft axes: no aft swing, no tuck)  (0.000 mm off the plane)
+  ok   the leg stays near upright, the wheel upright in its fore-aft plane  (leg 9.7 deg at the most)
+  ok   the side strut is longest gear down (locked straight) and folds - never stretched  (0.0 mm)
+  ok   up and in: the wheel rises and comes in against the side  (up 0.69 m, in 0.19 m)
+  ok   it rises first (the jack lifts it, it comes in last - "a tendency to fall into the well")  (half way: 92 % of the rise, 30 % of the way in)
+  ok   the V-strut's jack and the side strut are parts of the one kinematics
+  ok   a lower wing over the Catalina mains: a small mechanism - the head and the jack stay under it, the oleo telescopes the rest, the wheel tucks under it, nothing crosses it  (head -0.031, jack -0.256 under the cap -0.028 m; head lifts 0.368, oleo 0.326 m)
+  ok   a wing too low for the rise reddens the fit, and says how much higher it must be  (the right main: the wing over it leaves 371 mm to rise (the head 18, the oleo 353) - tucked under it, the wheel needs the wing 167 mm higher (or a shorter leg))
+  ok   the folding knee is a fold of its own (the Catalina's kept beside it)
+  ok   the leg stays upright; the wheel translates on a quarter circle - up and in by the arm's length  (a 0.478 m: up 0.478, in 0.478)
+  ok   stowed: the wheel centred on the side line in its round recess; the arm, the leg and the piston behind the skin  (2 round recesses; the right main rises 64 mm into the cabin floor; the left main rises 64 mm into the cabin floor; the nose wheel rises 62 mm into the cabin floor)
+  ok   a little piston at the arm's pivot: on the arm's horn, from a fitting higher up and inboard on the fuselage, a short stroke  (horn 90 mm; fitting 360 mm over the pivot; stroke 109 mm)
+  ok   a narrow slot over each round recess, where the leg passes the side on its way up - one keyhole opening (the walls between them dropped)  (2 slots, up to y -0.132, -0.132 m)
+  ok   full doors: the wheel wholly inside; up, the leg's door and the foot's door lie flush in the side; down, the leg's door clears the ground; the foot's door swings out as the gear travels  (flush within 7.0 mm (356 points); door 39 mm over the tyre's foot; at mid travel the foot door hangs 74 mm under where it shuts)
+  ok   a full door on the hull: the whole keyhole, hinged along the cut's top, swung 90 deg up and out - out under the wing while the gear travels and stands down; a wing too low for it is red  (shut 629 mm tall; open, out 629 mm from its hinge, never over it (curved as the hull: 180 mm deep); 58 mm under the wing; low wing: the left main's door, swung up, stands 46 mm into the wing over it (lower the cut's top: a narrower track, or raise the wing))
+  ok   the rigid L: one 90 deg turn about the pivot on the side - the arm stood up along it, the leg level, the tyre FLAT with its mid-plane on the lower wing's underside  (arm 0.385, leg 0.647; tyre centre -0 mm off the underside)
+  ok   its recess: one exact ROUND cut in the lower wing each side, no doors; the piston from inside the hull to the corner (a slot where it passes the side), a real stroke  (2 wing cuts, length / width 1.00, 1.00; piston 1.69:1, stroke 329 mm; mains green)
+  ok   the round recess cuts itself into the LOWER plane's skin (a closed well there), never the upper's  (wells: lower 1, upper 0)
+  ok   a track too wide for the lower wing (the arm eats the leg) is red, with how much higher the wing must be  (the right main: the lower wing is 409 mm too low for the leg to clear the tyre (raise it - w2Dy - or narrow the track))
+  ok   one ROUND opening in each side - the stowed wheel's, which it closes; the leg stays outside, the links pass the wall at their fittings  (2 side wells, length / height 1.01, 1.01)
+19 THE AMPHIBIAN FLOATS (§8.25)
+  ok   the catalogue: each model's published tyres (5.00x5 14 in, 8.50x10 25.3 in), single or dual mains
+  ok   the 2350 wears its own gear  (Wipline 2350 5.00x5 / 2.50x4)
+  ok   the main wheel just aft of the step (every guide's 3-view)  (228 mm aft)
+  ok   the nose wheel at the bow, ahead of it gear down; the main swings up  (nose 51 mm ahead of the bow; main up 209 mm)
+  ok   stowed, the nose wheel is the bow's dock bumper ("retracts into the float nose")  (-31 mm from the bow tip)
+  ok   EDO style: the nose leg anchored at the bottom of the float's front (not the tip), the wheel swung up to the bow tip, in front  (anchor 297 mm aft of the tip, 249 mm under the stowed wheel; wheel -31 mm from it)
+  ok   stowed, both noses at the black cap's height, through its slot  (Wipline 33 mm, EDO 32 mm off its middle)
+  ok   EDO style: the leg lands raked forward, between 45 degrees and level  (34.8 deg)
+  ok   gear down the keel stands 0.8 of the main wheel's radius over the ground at the step (Wipaire's C-206 and Husky 3-views)  (142 mm)
+  ok   an open wheel well cut in each float (no door); what Wipaire does not publish is named as assumed  (the stowed main tyre (5.00x5) shows 91 mm under the keel: the hull is too shallow to take it flush)
+  ok   params carry the fraction
+  ok   a partial gear up: the thrust to hold the downwind between down and fully up  (1028 > 912 > 835 N)
+20 THE NACELLE WELL (WELL-CLAMP)
+  ok   the DA62-alike, the mains forward into the engine nacelles: a nacelle well cut  (2 cuts)
+  ok   every nacelle well cell stands at least 15 mm under the skin over it (the cells off the centre line too)  (480 cells (256 off the centre line), 0 closer; the least room 15.0 mm)
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+
+──────── summary ────────
+STOL      PASS   275.8 s
+WATERTANK PASS   315.7 s
+WEIGHT    PASS    30.2 s
+NACLAG    PASS    67.3 s
+DESIGNCHECK FAIL   134.9 s
+CREWLOAD  PASS    30.0 s
+AIDS      PASS    51.3 s
+COOL      PASS   129.0 s
+RETRACT   PASS   534.9 s
+total           1569.1 s
+wall             818.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

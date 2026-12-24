@@ -1,0 +1,45 @@
+DONE brutus1-ws563: card PASS 8 / red 1 (DESIGNCHECK); master run on the card reds only
+
+brutus1-ws563 (A0 Assist: Garage's WS-563 + STOL record + cockpit-3 on the brutus-1 batch, card vs master by row): job file claude/a0-hp3-jobs c8e949058:brutus1-ws563.txt, run as written from flyDiy/. CARD a536267dc built here (never committed); MASTER 9bc7a13a5 as committed (--no-build), only the card reds. Logs whole: card.log, master.log, build.log, run.log.
+HEADCHECK git rev-parse HEAD = a536267dcc4cd2fe29c4a41d5685be80cce17492 = the job's ref a536267dcc4cd2fe29c4a41d5685be80cce17492
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T00:00:14Z)
+=== CMD 2026-12-24T00:00:14Z: W=$PWD; O=$W/ci/brutus1-ws563; mkdir -p $O; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): CARD a536267dc (claude/a0-brutus-1, sources), from flyDiy/, the job file's commands as written (claude/a0-hp3-jobs c8e949058:brutus1-ws563.txt), its output dir taken as the repo root's ci/brutus1-ws563 (the one committed)"; test "$(git rev-parse HEAD)" = "a536267dcc4cd2fe29c4a41d5685be80cce17492" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; node tools/build.js > $O/build.log 2>&1; echo "card build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=COOL,WATERTANK,AIDS,NACLAG,WEIGHT,DESIGNCHECK,STOL,RETRACT,CREWLOAD > $O/card.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/card.log | cut -c1-80; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
+LINE 1/2 start 00:00:14: CARD a536267dc (claude/a0-brutus-1, sources), from flyDiy/, the job file's commands as written (claude/a0-hp3-jobs c8e949058:brutus1-ws563.txt), its output dir taken as the repo root's ci/brutus1-ws563 (the one committed)
+HEAD checked
+card build exit 0
+LINE 1 exit 1 | memory kills 0
+=== CMD 2026-12-24T00:13:55Z: O=$PWD/ci/brutus1-ws563; R=$(python3 /tmp/claude-0/s/347597138356/scratchpad/q/b563_cmp.py $O COOL,WATERTANK,AIDS,NACLAG,WEIGHT,DESIGNCHECK,STOL,RETRACT,CREWLOAD | head -1 | grep -oE '\(([A-Z0-9_, -]+)\)' | tr -d '() ' ); [ "$R" = none ] && R=; echo "LINE 2/2 start $(date -u +%T): MASTER 9bc7a13a5 (built, --no-build) in its own worktree, HEAD checked, each card red once: ${R:-none, master not run} (master.log)"; if [ -n "$R" ]; then git worktree add -q --detach /workspace/wt-b563-m 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 && cd /workspace/wt-b563-m/flyDiy && { test "$(git rev-parse HEAD)" = "9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" && echo "master HEAD checked" || echo "master WRONG HEAD"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=$R > $O/master.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/master.log | cut -c1-80; }; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-b563-m; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; else echo "LINE 2 exit 0 | no card red"; fi
+LINE 2/2 start 00:13:55: MASTER 9bc7a13a5 (built, --no-build) in its own worktree, HEAD checked, each card red once: DESIGNCHECK (master.log)
+master HEAD checked
+LINE 2 exit 1 | memory kills 0
+
+
+# GATE lines, card a536267dc (built here, never committed):
+  GATE COOL: PASS
+  GATE WATERTANK: PASS
+  GATE AIDS: PASS
+  GATE NACLAG: PASS
+  GATE WEIGHT: PASS
+  GATE DESIGNCHECK: FAIL
+  GATE STOL: PASS
+  GATE RETRACT: PASS
+  GATE CREWLOAD: PASS
+
+# GATE lines, master 9bc7a13a5 (built, --no-build), the card reds only:
+  GATE DESIGNCHECK: FAIL
+
+# by gate: card vs master:
+  gate         card                                     master                                  
+  COOL         PASS                                     (not run: PASS on card)                 
+  WATERTANK    PASS                                     (not run: PASS on card)                 
+  AIDS         PASS                                     (not run: PASS on card)                 
+  NACLAG       PASS                                     (not run: PASS on card)                 
+  WEIGHT       PASS                                     (not run: PASS on card)                 
+  DESIGNCHECK  FAIL                                     FAIL                                    
+  STOL         PASS                                     (not run: PASS on card)                 
+  RETRACT      PASS                                     (not run: PASS on card)                 
+  CREWLOAD     PASS                                     (not run: PASS on card)                 
+
+# the table BY ROW, each red row word for word (NEW = on the card, not on master; same = on both; only on master), times in s / ms ignored for matching:
+  DESIGNCHECK (card 1 red rows, master 1):
+    same          FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
