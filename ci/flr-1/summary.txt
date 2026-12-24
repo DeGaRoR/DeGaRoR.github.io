@@ -1,0 +1,73 @@
+DONE flr-1: p 0bc4cab21 (FLARE-RISE fix) 7 PASS / 8 FAIL / 0 NO VERDICT of 15 gates; m 9bc7a13a5 (master) 7 PASS / 8 FAIL / 0 NO VERDICT; NEW red rows on p: none; rows only on m: 2 (PILOTMATRIX hamfist sink, swing)
+
+p = 0bc4cab21618fc95ef844a273d9b22a3cbf42ec8 (fix side, parent = m), built here, not committed - WORKER-4
+m = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (origin/master) - helper 23, its logs copied from claude/ci-results-flr-1-m 7ad3f0947
+Probe A = 21e1738d8fa46163722964802088fd18d2299b11 - see section 3.
+Both sides: build, then run_gates --no-build --jobs=2 --verbose --only=PILOT,PILOTMATRIX,WS109,TAKEOFF,STOL,ARCHETYPES,ALTIPORT,TAILWHEEL,GLIDE,UNIFY,TOW,ULTRALIGHT,WATERTANK,SEAPLANE; then APSMOOTH alone at --jobs=1 with the 1800 s caps raised to 10800 s.
+Verdicts come only from each gate's own GATE lines. No gate was killed or timed out on either side, so no rerun.
+(The three dmesg "Killed process" lines in meta.txt date from ~17:24-17:33Z on 23 Dec, an earlier job; none falls in this run, 04:09-06:19Z.)
+
+1. GATE LINES BY GATE (one per shard, in log order)   p | m
+  ALTIPORT     FAIL (1), FAIL (2), FAIL (3), PASS  |  FAIL (1), FAIL (2), FAIL (3), PASS
+  APSMOOTH     FAIL  |  FAIL
+  ARCHETYPES   PASS, PASS, FAIL (3), FAIL (1)  |  PASS, PASS, FAIL (3), FAIL (1)
+  GLIDE        PASS, PASS, PASS, PASS  |  PASS, PASS, PASS, PASS
+  PILOT        PASS, PASS, PASS  |  PASS, PASS, PASS
+  PILOTMATRIX  FAIL (4 regressed)  |  FAIL (6 regressed)   <- DIFFERS
+  SEAPLANE     PASS  |  PASS
+  STOL         PASS  |  PASS
+  TAILWHEEL    FAIL (1)  |  FAIL (1)
+  TAKEOFF      FAIL  |  FAIL
+  TOW          FAIL, PASS, PASS  |  FAIL, PASS, PASS
+  ULTRALIGHT   PASS  |  PASS
+  UNIFY        FAIL, FAIL, FAIL, FAIL  |  FAIL, FAIL, FAIL, FAIL
+  WATERTANK    PASS  |  PASS
+  WS109        PASS, PASS, PASS, PASS  |  PASS, PASS, PASS, PASS
+
+2. RED ROWS BY NAME
+2a. On BOTH sides: 23 rows; each row's text is identical on p and m, numbers included (quoted once):
+  [ALTIPORT] FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  [ALTIPORT] FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1099,"breaks":49,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+  [ALTIPORT] FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
+  [ALTIPORT] FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  [ALTIPORT] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  [ALTIPORT] FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+  [APSMOOTH] FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  [APSMOOTH] FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  [APSMOOTH] FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  [APSMOOTH] FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+  [APSMOOTH] FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+  [ARCHETYPES] FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  [ARCHETYPES] FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  [ARCHETYPES] FAIL   Caravan-alike: the circuit completes — null
+  [ARCHETYPES] FAIL   LS4-alike: the circuit completes — capsized
+  [TAILWHEEL] FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  [TAKEOFF] FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  [TOW] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+  [UNIFY] FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+  [UNIFY] FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+  [UNIFY] FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  [UNIFY] FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  [UNIFY] FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  [PILOTMATRIX] REGRESSED cub:HOME:x2: verdict true -> warn
+  [PILOTMATRIX] REGRESSED cub:HOME:x4: verdict warn -> false
+  [PILOTMATRIX] REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  [PILOTMATRIX] REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+2b. Only on p (NEW with the fix): none.
+2c. Only on m (cleared by the fix): 2 rows
+  [PILOTMATRIX] REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  [PILOTMATRIX] REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  On p the same flight reads "completed 350.8 s · sink 1.25 · 1.14 Vs · aim -3 · swing 7.6" and its verdict row (true -> warn) stays red.
+  PILOTMATRIX ratchet: p "4 regressed against pilot_baseline.json; 4 known bad, 4 warn" | m "6 regressed against pilot_baseline.json; 4 known bad, 4 warn".
+
+3. PART A, the probe on 21e1738d8 (built, not committed; each step under a timeout wrapper, noted in meta.txt): files in A/
+  probe.txt, half tanks as loaded:
+    skymaster no fit: cg-mains 0.599, noseOver 29.5, "NOT ON ITS WHEELS"; fitted: cg-mains -0.415, noseOver -17.9
+    pushPull  no fit: cg-mains -0.255, noseOver -12.0;                    fitted: cg-mains -0.356, noseOver -15.2
+    both stance fits report "prop: through the wing" (skymaster 10 of 288 points, pushPull 5 of 288)
+  The flights (ARCHETYPES --only=<card>, ARCH_ALLGAME=1, ARCH_PAGE = the page birth, fuel 90 litres):
+    skymaster nofit GATE ARCHETYPES: PASS | skymaster fit PASS | pushPull nofit PASS
+    pushPull FIT    GATE ARCHETYPES: FAIL (2):
+      FAIL Push-pull starter: the circuit completes — null
+      FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s
+
