@@ -10,3 +10,6 @@ L2: to rerun alone: none
 L3 main: start 2026-12-24T09:21:57Z
 L3 main: end 2026-12-24T09:52:31Z ===== EXIT 1 2026-12-24T09:52:31Z
 L3: to rerun alone: none
+3 main pushed: e704b77b24 CI flr-3: 50670a7e2 part B 7 pass 7 fail 0 no-verdict (3 of 3 lines) 09:52:34
+APSMOOTH: start 2026-12-24T09:52:52Z
+APSMOOTH: end 2026-12-24T10:21:57Z ===== EXIT 1 2026-12-24T10:21:57Z; run_gates_long.js deleted: yes

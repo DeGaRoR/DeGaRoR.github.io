@@ -1,4 +1,4 @@
-RUNNING flr-3: part A in (A/); part B p-side PASS 7 / FAIL 7 / NO VERDICT 0 (3 of 3 lines; APSMOOTH not run yet)
+DONE flr-3: part A in (A/); part B p-side PASS 7 / FAIL 8 / NO VERDICT 0 (3 of 3 lines; APSMOOTH done)
 part B: claude/pilot-flare-rise-1 50670a7e2 built here (never committed); the 14 gates as 3 lines of node --max-old-space-size=4096 run_gates --no-build --jobs=2 --verbose (split only to fit a 2 h task), one line at a time (timeout 6000); a gate with no GATE line (or ETIMEDOUT / exit code null) rerun alone at --jobs=1; APSMOOTH alone at --jobs=1 through an untracked run_gates_long.js copy (job.gate.timeout || 1800_000 -> 10800_000; never required, deleted after); verdicts from GATE lines only; no gate or baseline edited
 lines: L1 PILOT,PILOTMATRIX,WS109,TAKEOFF,STOL; L2 ARCHETYPES,ALTIPORT,TAILWHEEL,GLIDE; L3 UNIFY,TOW,ULTRALIGHT,WATERTANK,SEAPLANE; APSMOOTH alone
 
@@ -50,7 +50,8 @@ L3   WATERTANK    PASS
        GATE WATERTANK: PASS
 L3   SEAPLANE     PASS
        GATE SEAPLANE: PASS
-APS  APSMOOTH     NOT RUN YET
+APS  APSMOOTH     FAIL
+       GATE APSMOOTH: FAIL
 
 red rows on p, word for word:
   L1 PILOTMATRIX:
@@ -91,11 +92,17 @@ red rows on p, word for word:
   L3 TOW:
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
     FAIL PERF     the glider's frame 5.447 ms without the line, 9.046 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  APS APSMOOTH:
+    FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+    FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+    FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+    FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+    FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
 
 by name against claude/ci-results-flr-1 ci/flr-1/m_gates.log (+ m_apsmooth.log for APSMOOTH), the gates p has a verdict for:
   red only on p: none
   red only on m: none
-  red on both: PILOTMATRIX, TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL, UNIFY, TOW
+  red on both: PILOTMATRIX, TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL, UNIFY, TOW, APSMOOTH
 red rows by name (a row is matched by its text without its [n.ns] / (n.n s) timing):
   PILOTMATRIX: p FAIL (12 red rows) | m FAIL (6 red rows)  GATE PILOTMATRIX: FAIL (6 regressed)
     only on p: REGRESSED cub:HOME:calm: verdict true -> warn
@@ -139,6 +146,13 @@ red rows by name (a row is matched by its text without its [n.ns] / (n.n s) timi
   TOW: p FAIL (2 red rows) | m FAIL (1 red rows)  GATE TOW: FAIL, GATE TOW: PASS, GATE TOW: PASS
     only on p: FAIL PERF     the glider's frame 5.447 ms without the line, 9.046 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
     on both:   FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+  APSMOOTH: p FAIL (5 red rows) | m FAIL (5 red rows)  GATE APSMOOTH: FAIL
+    only on p: FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+    only on m: FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+    on both:   FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+    on both:   FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+    on both:   FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+    on both:   FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
 
 SKIPs: none
 
