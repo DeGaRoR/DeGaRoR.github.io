@@ -2,3 +2,52 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [ca8a19153ad1e40778399bef72a2747d225f8ed3] WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON export/import; GATE WXMENU
 running 'bash' '/tmp/reds-bis/step.sh'
+ca8a19153ad1e40778399bef72a2747d225f8ed3 is the first bad commit
+commit ca8a19153ad1e40778399bef72a2747d225f8ed3
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 23 02:57:29 2026 +0100
+
+    WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON export/import; GATE WXMENU
+    
+    The user (23 Dec, via A0): the weather menu was "very confusing, with lot of options seeming to mean the same". Now one
+    section on both rails (weather_ui.js):
+    - PRESETS (26, five groups): the season's moments read off the plan (tools/wx_presets.js), new calm days, a proper dawn
+      (altocumulus lit before sunrise), covered days, nights (blue hour, moonlit on the next full moon, starry, overcast,
+      foggy), the old sandbox days with their clouds; each sets every weather field AND the hour (a clock hour or a sun
+      height). THE SHOWCASE EVENING = the golden evening's air, no wind, a few altocumulus, the sun 6 deg up: GAME_DAY
+      (the loading's day) is that preset on 21 June, 20:30.
+    - SLIDERS: one table (time, wind, air, clouds, visibility, front), each row one declared field (macros: wind aloft, mixing
+      height); new rows for what could not be set (fog, where it lies, rain, aurora, visibility). A row touched reads custom.
+    - A STORY DAY: the sliders show the plan's own values (day.eff()); touching one takes them over (plan off).
+    - The saved day keeps the plan and the new fields (a reload / new world gives the same day): the user's "calm evening
+      resets" report.
+    - EXPORT / IMPORT a small JSON (validated, clamped, unknown keys ignored).
+    - Gone as duplicates: the day panel's conditions select and sun pills, the clouds panel's decks and sky presets (the
+      cloud look - veil, look, motion, render, base override - is DEV's now). #selCond keeps the scripts' old conditions
+      (calm, breeze, ridge, thermal, hot, front, gale, showcase) as they were, for the benches and flight scripts.
+    - 07_day: fogHold / rain / auroraKp as sandbox fields (absent = today bit for bit), eff().
+    - Gates: WXMENU (new), HONESTY's showcase rows to the user's 23 Dec words, CLIMATE / CLOUD / WEATHERPLAN / UISMOKE to
+      the new layout, same intent.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/src/core/07_day.js          |  14 +-
+ flyDiy/src/viewer/app.js           |  19 +-
+ flyDiy/src/viewer/clouds_ui.js     | 121 ++-----
+ flyDiy/src/viewer/day_clock.js     |  23 +-
+ flyDiy/src/viewer/day_ui.js        |  39 +--
+ flyDiy/src/viewer/editor.js        |  11 +-
+ flyDiy/src/viewer/forest_mist.js   |   6 +-
+ flyDiy/src/viewer/weather_ui.js    | 690 ++++++++++++++++++++++---------------
+ flyDiy/tools/_cloud_check.js       |  18 +-
+ flyDiy/tools/_honesty_check.js     |  16 +-
+ flyDiy/tools/_weatherplan_check.js |   9 +-
+ flyDiy/tools/_wxmenu_check.js      | 227 ++++++++++++
+ flyDiy/tools/run_gates.js          |   3 +
+ flyDiy/tools/test_climate.js       |  14 +-
+ flyDiy/tools/test_ui_smoke.js      |   3 +-
+ flyDiy/tools/wx_presets.js         |  45 +++
+ 16 files changed, 815 insertions(+), 443 deletions(-)
+ create mode 100644 flyDiy/tools/_wxmenu_check.js
+ create mode 100644 flyDiy/tools/wx_presets.js
+bisect found first bad commit

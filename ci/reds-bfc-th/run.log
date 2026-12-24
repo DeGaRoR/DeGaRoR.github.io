@@ -9,3 +9,6 @@ stage 1 first bad: 020b98c9964105f72b40954b1755c49cd342d776 2026-12-23 brutus-1:
 == stage 2: inside the merge, d19d345262468df5ea2b6129cbfccc3b42a66dd1..020b98c9964105f72b40954b1755c49cd342d776
 Bisecting: 0 revisions left to test after this (roughly 1 step)
 [7ae02843da4cec53773d00c5a3304f3662f2b40b] WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD reads the deck rows in the weather menu; HANDOVER
+stage 2 first bad: ca8a19153ad1e40778399bef72a2747d225f8ed3 2026-12-23 WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON export/import; GATE WXMENU
+done 2026-12-24T08:39:49Z
+END 0
