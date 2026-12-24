@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T03:22:33Z (UTC)
+- updated: 2026-12-24T03:22:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: stallg-g1-apsmooth (* Pilot (stallg-g1's retry: APSMOOTH was CUT at run_gates' 1800 s per-gate limit, NO VERDICT); ref 0db2cf568)
-- last progress: 2026-12-24T03:22:33Z stallg-g1-apsmooth: batch 2 done
+- last progress: 2026-12-24T03:22:37Z stallg-g1-apsmooth: DONE
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
