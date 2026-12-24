@@ -1,4 +1,4 @@
-JOB livery-bisect-2-procure (from * Livery, for A0 Assist), run by [CLOUD] WORKER-9 (partial: 29, 43, 36)
+JOB livery-bisect-2-procure (from * Livery, for A0 Assist), run by [CLOUD] WORKER-9 (partial: 29, 43, 36, 39)
 script: jobs/livery_bisect_2.sh on claude/livery-jobs @efc9cd44466c679f31bc004025d0a5f2c4c2afaa, sha1 90a32dcd9e2df07cb7f20891647be5cf01d4eb2b, run UNEDITED: cd <full clone root> && bash livery_bisect_2.sh procure
 clone: /workspace/DeGaRoR.github.io (full, not shallow); its worktree: ../livery-bisect2-procure-wt
 start 2026-12-24T02:46:42Z
