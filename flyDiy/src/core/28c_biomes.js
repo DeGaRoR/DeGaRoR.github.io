@@ -148,17 +148,36 @@ const BIOMES = (() => {
     B.edgeOn = true;
     B.edgeCap = 2048;   // the edge field's tiles kept (TREE-WALK): ~19 MB at the shipped cell
     B.edgeField = isForest => {
-      let K, c, T, M, n, ver = -1; const cache = new Map();
+      let K, c, T, M, n, ver = -1; const cache = new Map(), pend = new Map();
       // TREE-WALK (A0 20 Dec): THE TILES OUTLIVE A CHUNK'S PART. The store was emptied whole at 512 tiles (a 1 km chunk part reads
       // ~40), so a chunk's complement rebuilt the tiles its base had built a few parts before - a fifth of the walk. Now the oldest
       // quarter goes past `cap` (B.edgeCap, tiles of n x n floats: 9.2 KB at the 6 m cell, 192 m tile, 48 m margin) and the last
       // tile read is kept at hand. A tile is the same numbers whenever it is built: the same trees
+      // TREE-FLAT (PERF 24 Dec): a tile may also be built in slices (at.warm, one row of cells per call past `until`), and with
+      // at.hold set a missing tile throws the hold instead of building whole (the woods' fill warms it first, then walks on).
       let lastKey = NaN, lastT = null;
-      const lay = () => { K = B.knobs(); c = K.edgeCell; T = K.edgeTile; M = Math.ceil(K.edgeMargin / c); n = Math.round(T / c) + 2 * M; cache.clear(); lastKey = NaN; lastT = null; ver = B.kver; };   // (again on a setKnobs: the cell, the tile, the margin)
+      const lay = () => { K = B.knobs(); c = K.edgeCell; T = K.edgeTile; M = Math.ceil(K.edgeMargin / c); n = Math.round(T / c) + 2 * M; cache.clear(); pend.clear(); lastKey = NaN; lastT = null; ver = B.kver; };   // (again on a setKnobs: the cell, the tile, the margin)
       lay();
+      const BIG = 1e6;
+      const start = (ti, tj) => ({ ox: ti * T - M * c, oz: tj * T - M * c, F: new Uint8Array(n * n), Din: new Float32Array(n * n), Dout: new Float32Array(n * n), j: 0 });
+      // the cells' rows from p.j on; past `until` (performance.now) after a row it stops - false: not done (one row at least each call)
+      const rows = (p, until) => {
+        const { ox, oz, F, Din, Dout } = p;
+        while (p.j < n) {
+          const j = p.j;
+          for (let i = 0; i < n; i++) { const k = j * n + i; F[k] = isForest(ox + (i + 0.5) * c, oz + (j + 0.5) * c) ? 1 : 0; Din[k] = F[k] ? BIG : 0; Dout[k] = F[k] ? 0 : BIG; }
+          p.j++;
+          if (p.j < n && until !== Infinity && performance.now() > until) return false;
+        }
+        return true;
+      };
       const build = (ti, tj) => {
-        const ox = ti * T - M * c, oz = tj * T - M * c, F = new Uint8Array(n * n), Din = new Float32Array(n * n), Dout = new Float32Array(n * n), BIG = 1e6, a = c, b = c * Math.SQRT2;
-        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i; F[k] = isForest(ox + (i + 0.5) * c, oz + (j + 0.5) * c) ? 1 : 0; Din[k] = F[k] ? BIG : 0; Dout[k] = F[k] ? 0 : BIG; }
+        const pk = ti * 100003 + tj; let p = pend.get(pk); if (p) pend.delete(pk); else p = start(ti, tj);
+        rows(p, Infinity);
+        return finish(p);
+      };
+      const finish = p => {
+        const { ox, oz, F, Din, Dout } = p, a = c, b = c * Math.SQRT2;
         for (const D of [Din, Dout]) {
           for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i; if (!D[k]) continue; let v = D[k];
             if (i > 0) v = Math.min(v, D[k - 1] + a); if (j > 0) { v = Math.min(v, D[k - n] + a); if (i > 0) v = Math.min(v, D[k - n - 1] + b); if (i < n - 1) v = Math.min(v, D[k - n + 1] + b); } D[k] = v; }
@@ -167,19 +186,34 @@ const BIOMES = (() => {
         const S = new Float32Array(n * n); for (let k = 0; k < S.length; k++) S[k] = F[k] ? Din[k] - c / 2 : -(Dout[k] - c / 2);
         return { ox, oz, S };
       };
+      // the store's own rule (TREE-WALK): past B.edgeCap tiles the oldest quarter goes - at() and warm() both
+      const evict = () => { const cap = B.edgeCap; if (cache.size >= cap) { let k = cache.size - Math.floor(cap * 0.75); for (const o of cache.keys()) { if (k-- <= 0) break; cache.delete(o); } } };
       const at = (x, z) => {
         if (ver !== B.kver) lay();
         const ti = Math.floor(x / T), tj = Math.floor(z / T), key = ti * 100003 + tj;
         let t = (key === lastKey || (B.edgeFault && lastT)) ? lastT : cache.get(key);   // (edgeFault: GATE TREEWALK's planted fault, any point reads the last tile)
-        if (!t) { const cap = B.edgeCap; if (cache.size >= cap) { let k = cache.size - Math.floor(cap * 0.75); for (const o of cache.keys()) { if (k-- <= 0) break; cache.delete(o); } }
-          t = build(ti, tj); cache.set(key, t); }
+        if (!t) { if (at.hold) { at.hold.ti = ti; at.hold.tj = tj; throw at.hold; }
+          evict(); t = build(ti, tj); cache.set(key, t); }
         lastKey = key; lastT = t;
         const u = (x - t.ox) / c - 0.5, v = (z - t.oz) / c - 0.5, i = Math.max(0, Math.min(n - 2, Math.floor(u))), j = Math.max(0, Math.min(n - 2, Math.floor(v)));
         const fu = u - i, fv = v - j, k = j * n + i, S = t.S;
         return (S[k] * (1 - fu) + S[k + 1] * fu) * (1 - fv) + (S[k + n] * (1 - fu) + S[k + n + 1] * fu) * fv;
       };
-      at.clear = () => { cache.clear(); lastKey = NaN; lastT = null; };
+      at.clear = () => { cache.clear(); pend.clear(); lastKey = NaN; lastT = null; };
       at.size = () => cache.size;
+      at.hold = null;
+      // the tile (ti, tj) built in slices: true once it is in the cache (the store's rule as at()'s: the cap's eviction)
+      at.warm = (ti, tj, until) => {
+        if (ver !== B.kver) lay();
+        const key = ti * 100003 + tj;
+        if (cache.has(key)) return true;
+        let p = pend.get(key); if (!p) { p = start(ti, tj); pend.set(key, p); }
+        if (!rows(p, until)) return false;
+        pend.delete(key);
+        evict();
+        cache.set(key, finish(p));
+        return true;
+      };
       return at;
     };
     // the canopy a tree d m inside the edge stands at (null: the map's own): `canIn` the interior's, read by the caller

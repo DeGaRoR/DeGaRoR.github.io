@@ -6908,7 +6908,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // the ring after a reveal (115 s against more than 120) but a taxiing frame's step went from 4.7 / 12 ms (p50 / p95) to 10.8 / 19, and in
       // low flight, the ring whole, they bought nothing (p95 9 -> 13 ms). Moving (over paceStillMps in the last paceStillS) = budgetMs a frame
       FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = FILL.paceStillMps || 2; FILL.paceStillS = FILL.paceStillS || 1;
-      FILL.pace = !(typeof location !== 'undefined' && /[?&]treepace=0(?:&|$)/.test(location.search || ''));   // ?treepace=0: the old per-frame budget (the A/B)
+      // TREE-FLAT (Perf Lead 24 Dec, the 1060 / 3080 benches of 23 Dec): FLAT (FILL.budgetMs a frame) IS THE DEFAULT (the user, 24 Dec: 'Yes, fixed 4 ms'). TREE-PACE's
+      // feedback gave a slow frame MORE fill, which kept it slow: 1060 Retro rolling w15 work 31.8-32.9 ms against 25.4-26.1 flat, low
+      // over HOME 26-83 against 22.2-22.4, the 3080's steady-30 67 % against 87 %; the woods finish ~10 % later flat (243 -> 266 s).
+      // ?treepace=pace (or =1) brings TREE-PACE back; ?treepace=0 (or =flat) is flat, as the old A/B URLs say. TREE_FILL.paceMode(m) live.
+      const TREE_PACE_DEFAULT = 'flat';   // <- THE ONE LINE, THE USER'S CALL (24 Dec: 'Yes, fixed 4 ms'): 'flat' = the flat 4 ms, 'pace' = TREE-PACE
+      { const q = typeof location !== 'undefined' && /[?&]treepace=([^&]*)/.exec(location.search || ''), v = q ? q[1] : '';
+        FILL.paceMode = v === 'pace' || v === '1' ? 'pace' : v === '0' || v === 'flat' ? 'flat' : TREE_PACE_DEFAULT; }
+      FILL.pace = FILL.paceMode === 'pace';
+      // TREE-FLAT: THE STEP'S UNITS (fillStep): a walk takes a row in segments of walkSeg lattice points (a fifth of the island's 160)
+      FILL.walkSeg = FILL.walkSeg || 32;
       FILL.calm = typeof location !== 'undefined' && /[?&]plantcalm=1(?:&|$)/.test(location.search || '');   // OFF by default (cover_ring.js CALM, 20 Dec)
       FILL.calmMs = 0.5;   // PLANT-CALM (cover_ring.js; fillUpdate)
       FILL.urgentR = FILL.urgentR || 1200; // ...within this of the eye (the roll-out waits for 1.5 km: never at the reveal)
@@ -7056,6 +7065,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           recs[gi].push(t.x, t.y - (t.sink || 0) * t.size + (SH.sink || 0) * sy, t.z, 0, w, -t.size, 0);
         }
       };
+      // TREE-FLAT: the streamer's segment of a row - { gx0, gx1, st }: st its walk (st.gx the point under way, st.town its town trees
+      // in); null (every other walk) = whole rows. Set round one walk() by fillStep only
+      let WSEG = null;
       function walk(cx, cz, recs, g0, g1, part) {
         // WS-171 (7 Dec): NO CONES IN THE GAME. The user: "never those polygonal trees, ever". In the browser a fill without
         // its real trees walks nothing - the chunk stands empty and the settle's evictAll regrows it with the trees; the cone
@@ -7070,9 +7082,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       function walkRows(cx, cz, recs, g0, g1, part) {
         if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return walkRows(cx, cz, recs, g0, g1, part); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
-        const ng = NG, spc = CH / ng;
-        if (part === BASE && g0 === 0 && !PROBE) townInto(cx, cz, recs);   // TOWN-1: the chunk's town trees, with its first row
-        for (let gz = g0; gz < g1; gz++) for (let gx = 0; gx < ng; gx++) {
+        const ng = NG, spc = CH / ng, st = WSEG && WSEG.st, ga = WSEG ? WSEG.gx0 : 0, gb = WSEG ? WSEG.gx1 : ng;
+        if (part === BASE && g0 === 0 && ga === 0 && !PROBE && !(st && st.town)) { townInto(cx, cz, recs); if (st) st.town = true; }   // TOWN-1: the chunk's town trees, with its first row
+        for (let gz = g0; gz < g1; gz++) for (let gx = ga; gx < gb; gx++) {
+          if (st) st.gx = gx;   // (TREE-FLAT: a cold edge tile thrown out of this point reads it again from here - nothing of it is pushed before)
           // the base part is the even sub-lattice; the fill part the rest
           if (part === BASE ? ((gx | gz) & 1) : !((gx | gz) & 1)) continue;
           const ix = cx * ng + gx, iz = cz * ng + gz;
@@ -7201,6 +7214,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // nothing joins the scene before its last slice, so a chunk dropped half-built leaves nothing behind. build()
       // drains it in one go (the teleport's gen(), the gates); the streamer resumes it frame by frame (fillStep)
       let fillDeadline = Infinity;
+      // TREE-FLAT: THE UNIT'S CLOCK - every point the step may stop at (fillStep's go(), the build's checkpoints) marks it; while a
+      // step runs (UNIT.on) the longest stretch between two marks is the step's largest unit (TREE_FILL.stat().unitMs)
+      const UNIT = { on: false, t: 0, max: 0 };
+      const unitMark = () => { const now = performance.now(); if (UNIT.on && now - UNIT.t > UNIT.max) UNIT.max = now - UNIT.t; UNIT.t = now; return now; };
       function build(cx, cz, recs, t0, t1, part) {
         const g = buildGen(cx, cz, recs, t0, t1, part), dl = fillDeadline;
         fillDeadline = Infinity;
@@ -7229,7 +7246,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const r = recs[gi];
           const n = r.length / FILL_REC;
           if (!n) continue;
-          if (performance.now() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
+          if (unitMark() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
           const SH = SHAPE.list[gi];
           // THE SPECIES' SIZE (the world rail, 2026-09-24): one multiplier per species over the canopy's size, every biome
           const kSz = (SH.key && SP_SIZE[SH.key.split('|')[0]]) || 1;
@@ -7254,19 +7271,33 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const rungsOf = S => S.ladder || [{ parts: S.parts }];
           const nrOf = S => S.ladder ? S.ladder.length : 1;
           const bufs = SH.series.map((S, si) => Array.from({ length: nrOf(S) }, () => new Float32Array(cnt[si] * 16)));
-          const perSer = SH.series.map((S, si) => cnt[si] ? {
-            byRung: rungsOf(S).map((R, ri) => { const sh = rungShared(bufs[si][ri], cnt[si]); return R.parts.map(pq => {
-              const m = new THREE.InstancedMesh(pq.geo, pq.mat, cnt[si]); m.renderOrder = -1;   // occluders first (ORDER_NOTE)
-              m.instanceMatrix = sh.im; m.instanceColor = sh.ic;   // G1200: the rung's parts share them (rungShared)
-              // THE FILL CASTS (W0c.17). "Canopies only - no trunks, no
-              // shadows" was the cone's rule, and the fill is the tree line
-              // now: a stand that shades nothing floats. Its own banded
-              // depth material, like the woodland's; the shadow frustum
-              // bounds what it costs.
-              if (pq.depth) { m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = pq.depth; }
-              // (the colour buffer at capacity BEFORE parking: rungShared - see the woodland)
-              m.count = 0; m.visible = false; return m; }); }),
-            at: 0 } : null);
+          // TREE-FLAT: the meshes one at a time, the clock read before each (three fills every new InstancedMesh with identity
+          // matrices - a rung's parts, a series' rungs, a subject's series were one unread unit: 11.5 ms in the 3080 profile).
+          // The same meshes in the same order (series, rung, part) as the maps that made them
+          const perSer = [];
+          for (let si = 0; si < SH.series.length; si++) {
+            const S = SH.series[si];
+            if (!cnt[si]) { perSer.push(null); continue; }
+            const byRung = [], RS = rungsOf(S);
+            for (let ri = 0; ri < RS.length; ri++) {
+              const R = RS[ri], sh = rungShared(bufs[si][ri], cnt[si]), L = [];
+              for (const pq of R.parts) {
+                if (unitMark() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
+                const m = new THREE.InstancedMesh(pq.geo, pq.mat, cnt[si]); m.renderOrder = -1;   // occluders first (ORDER_NOTE)
+                m.instanceMatrix = sh.im; m.instanceColor = sh.ic;   // G1200: the rung's parts share them (rungShared)
+                // THE FILL CASTS (W0c.17). "Canopies only - no trunks, no
+                // shadows" was the cone's rule, and the fill is the tree line
+                // now: a stand that shades nothing floats. Its own banded
+                // depth material, like the woodland's; the shadow frustum
+                // bounds what it costs.
+                if (pq.depth) { m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = pq.depth; }
+                // (the colour buffer at capacity BEFORE parking: rungShared - see the woodland)
+                m.count = 0; m.visible = false; L.push(m);
+              }
+              byRung.push(L);
+            }
+            perSer.push({ byRung, at: 0 });
+          }
           const lay = SH.series.map(S => layerOf(S.imp));   // each series' sheet in the arrays
           if (SH.key) lay.forEach((l, si) => sheetNeed(SH.key, si, cnt[si], l));
           // G2932: a rung's parts share ONE matrix and ONE colour attribute (rungShared), so the build writes each tree once a
@@ -7282,7 +7313,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             mm.position.set(ox, 0, oz); if (mm.updateMatrix) { mm.matrixAutoUpdate = false; mm.updateMatrix(); } mm.userData.ser = si; mm.userData.fill = true; } });
           const BB = SH.series.map(() => [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity, 0]);   // per series: the instances' local box + the largest scale
           for (let i = 0; i < n; i++) {
-            if ((i & 255) === 255 && performance.now() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
+            if ((i & 255) === 255 && unitMark() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
             const o = i * FILL_REC, sp = r[o + 3], w = r[o + 4], can = r[o + 5];
             const si = ser[i], P = perSer[si], S = SH.series[si];
             q.setFromAxisAngle(up, w * 6.283);
@@ -7335,6 +7366,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             for (const mm of P.ms) near.push(mm);
           }
         }
+        // TREE-FLAT: the chunk joins in a slice of its own (the far proxy is one more InstancedMesh of every tree: 6-7 ms in the profile)
+        if (unitMark() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
         if (MI) {
           MI.position.set(ox, 0, oz); if (MI.updateMatrix) { MI.matrixAutoUpdate = false; MI.updateMatrix(); }
           MI.userData.ser = 0; MI.userData.fill = true;
@@ -7368,6 +7401,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // through the streamer's own eviction path rather than a second one
       // the chunk under generation: its records, the next row, its clock
       let cur = null;
+      // TREE-FLAT: the last step's books (fillStep; TREE_FILL.stat): its grant, its time, its time past the grant, the most past it,
+      // its longest unit (the clock between two unitMark()s: one go() or build checkpoint to the next) and the longest since
+      const SPAN = { grant: 0, ms: 0, over: 0, maxOver: 0, unit: 0, maxUnit: 0 };
       // one built part of a chunk goes: its meshes off the scene, its
       // registrations out of the passes and the partition
       const dropPart = built => {
@@ -7722,7 +7758,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // the world rail's tree cards: one species' size multiplier over the canopy's (1 = the map's), all biomes; replants
           speciesSize: (name, k) => { if (k !== undefined) { if (+k === 1 || !(+k > 0)) delete SP_SIZE[name]; else SP_SIZE[name] = +k; staleAll(); } return SP_SIZE[name] || 1; },
           speciesSizes: () => Object.assign({}, SP_SIZE),
-          stat: () => Object.assign({}, STAT, { queued: queue.length, live: chunks.size, busy: !!cur || queue.length > 0 }),
+          // (+ TREE-FLAT's: mode 'flat' | 'pace', budgetMs the last step's grant, fillMs its time, overMs past the grant, unitMs its
+          // longest unit, walkSeg the walk's segment; maxOverMs / maxUnitMs the most since the last stat(true), which starts them again)
+          stat: reset => { const o = Object.assign({}, STAT, { queued: queue.length, live: chunks.size, busy: !!cur || queue.length > 0,
+            mode: FILL.paceMode, budgetMs: +SPAN.grant.toFixed(3), fillMs: +SPAN.ms.toFixed(3), overMs: +SPAN.over.toFixed(3), maxOverMs: +SPAN.maxOver.toFixed(3),
+            unitMs: +SPAN.unit.toFixed(3), maxUnitMs: +SPAN.maxUnit.toFixed(3), walkSeg: FILL.walkSeg });
+            if (reset) { SPAN.maxOver = 0; SPAN.maxUnit = 0; } return o; },
+          // TREE-FLAT: the step's pacing, live (the rig's A/B without a reload): 'flat' (the default, ?treepace=0) or 'pace' (?treepace=pace)
+          paceMode: m => { if (m === 'pace' || m === 'flat') { FILL.paceMode = m; FILL.pace = m === 'pace'; } return FILL.paceMode; },
+          walkSeg: n => { if (n !== undefined) FILL.walkSeg = Math.max(1, Math.min(1e6, n | 0)); return FILL.walkSeg; },   // TREE-FLAT: the walk's segment (points)
           // G2933 (TREE-STREAM): the ring's own clock and census - need -> ready (n, meanMs, maxMs, maxFr, nearMaxMs: a new
           // part the eye could see the fill of, late: past FILL.lateS), the cards standing in (standIn, standInNear inside
           // the cards' edge), holes (an unready cell inside the edge whose cards are not built either; null off an island),
@@ -7964,50 +8008,78 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // one frame's (or one prewarm tick's) worth of streaming: walk rows of
       // the part under generation until the budget is spent; a finished walk
       // builds at once and, budget permitting, the next queued part starts
+      // TREE-FLAT (Perf Lead 24 Dec): THE STEP KEEPS ITS GRANT. TREE_FILL.stat() had the step at 16-17 ms against a 9.8 ms grant
+      // (TREE-PACE, 1060 and 3080) and 5.4 against 4 flat; the 3080's CPU profiles of 23 Dec (Gamer, w15 and low over HOME): 112 of
+      // 119 steps over, up to 28 ms over. The clock was read only BETWEEN units, and three units were big:
+      //  - a walk ROW, read after it: 160 points, and FOREST-EDGE's 192 m tiles (48 x 48 ground reads, 5-10 ms each) built inside
+      //    ONE point when the row reached a new band of them - the profile's longest steps were 17-34 ms of walk, 93 % edge tiles;
+      //  - the build's set-up: every rung's InstancedMesh made at once (three fills each with identity matrices): 11.5 ms;
+      //  - the impostor and its far proxy (one InstancedMesh of every tree each): 6-7 ms.
+      // Now the clock is read BEFORE each unit and every unit is small: a segment of FILL.walkSeg points of a row; a row of an edge
+      // tile's cells (a point that meets a cold tile throws it out - edgeField's hold - and is read again once edgeField.warm has
+      // built it); in the build one mesh, 256 trees, the impostor, or the chunk's joining with its landing. The step's first unit
+      // always runs (the ring moves whatever the frame). So a step ends within its grant plus ONE unit (TREE_FILL.stat(): fillMs,
+      // overMs, maxOverMs). The rows, the points, the tiles and the builds are the same, in the same order: the same woods.
+      const EDGE_HOLD = { ti: 0, tj: 0 };
+      const edgeWarm = (w, until) => {   // (in the walk's own scope of reads: the tile's cells answer as they did inside the point)
+        if (world.buildReads) world.buildReads(1);
+        try { return edgeD.warm(w.ti, w.tj, until); } finally { if (world.buildReads) world.buildReads(-1); }
+      };
       const fillStep = (eye, budgetMs, cg) => {
         cg = cg || eye;
-        const t0 = performance.now();
+        const t0 = performance.now(), end = t0 + budgetMs;
         const maint = !(tick++ % 12) || (!cur && queue.length);
         if (maint) refreshQueue(eye, cg);
-        let built = 0;
+        let built = 0, units = 0;
+        UNIT.on = true; UNIT.max = 0; UNIT.t = performance.now();
+        const go = () => { const ok = unitMark() < end || !units; units++; return ok; };   // the step's first unit always; every other one inside the grant
         for (;;) {
           if (!cur) {
             if (!queue.length) break;
             const q = queue.shift(), c2 = chunks.get(q.k);
             if (!c2 || !stale(c2, q.part === BASE ? c2.base : c2.fill)) continue;
             // ep: the generation this walk answers (an edit after it starts restales the chunk and drops the walk)
-            cur = { c2, part: q.part, recs: SHAPE.list.map(() => []), gz: 0, walkMs: 0, ep: GEN };
+            cur = { c2, part: q.part, recs: SHAPE.list.map(() => []), gz: 0, gx: 0, walkMs: 0, ep: GEN };
           }
-          const t = performance.now();
-          // G1194 (METLA-RETURN): up to 8 rows, the budget read after EACH - a row over ground the premises cook does not
+          // G1194 (METLA-RETURN): the walk in slices, the budget read before EACH - a row over ground the premises cook does not
           // ship (the 9 km ring's edge over Metlakatla, the town on) bakes its raster tiles lazily, ~190 of them in 8
           // rows: one 100+ ms frame. The same rows in the same order (walk's points do not depend on the slicing)
-          let g1 = cur.gz;
-          if (g1 < NG) {
-            do { walk(cur.c2.cx, cur.c2.cz, cur.recs, g1, g1 + 1, cur.part); g1++; } while (g1 < NG && g1 < cur.gz + 8 && performance.now() - t0 < budgetMs);
-            cur.walkMs += performance.now() - t; cur.gz = g1;
+          if (cur.gz < NG) {
+            if (!go()) break;
+            const t = performance.now();
+            if (cur.warm) { if (edgeWarm(cur.warm, -Infinity)) cur.warm = null; }   // the cold edge tile a point met: ONE row of its cells a unit
+            else {
+              const gx1 = HOSTB && !SHAPE.real ? NG : Math.min(NG, cur.gx + FILL.walkSeg), ED = edgeD && edgeD.warm ? edgeD : null;   // (cones refused: the row in one call, counted once)
+              WSEG = { gx0: cur.gx, gx1, st: cur }; if (ED) ED.hold = EDGE_HOLD;
+              try { walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, cur.gz + 1, cur.part); cur.gx = gx1; if (gx1 >= NG) { cur.gz++; cur.gx = 0; } }
+              catch (e) { if (e !== EDGE_HOLD) throw e; cur.warm = { ti: e.ti, tj: e.tj }; }   // cur.gx: the point that met it (walkRows)
+              finally { WSEG = null; if (ED) ED.hold = null; }
+            }
+            cur.walkMs += performance.now() - t;
+            continue;
           }
-          if (g1 >= NG) {
-            const c2 = cur.c2, part = cur.part;
-            const live = () => chunks.get(keyOf(c2.cx, c2.cz)) === c2;
-            // evicted while it was being walked: nothing to build
-            if (!cur.gen && !live()) { cur = null; continue; }
-            // G1297: THE BUILD IN SLICES - resumed until the step's budget is spent; the chunk goes live on its last slice
-            if (performance.now() - t0 >= budgetMs) break;
-            if (!cur.gen) cur.gen = buildGen(c2.cx, c2.cz, cur.recs, performance.now() - cur.walkMs, performance.now(), part);
-            fillDeadline = t0 + budgetMs;
-            let r; try { r = cur.gen.next(); } finally { fillDeadline = Infinity; }
-            if (!r.done) break;            // the rest of the build next frame
-            const b = r.value; b.ep = cur.ep;
-            if (live()) landPart(c2, part, b, cg, eye);   // G1330: its trunks, at once when it is near
-            else dropPart(b);              // evicted during its last slices: built, and gone at once
-            built++;
-            cur = null;
-            if (built >= Math.min(6, Math.max(2, Math.round(2 * paceK)))) break;   // two builds a step at most at 60 fps (TREE-PACE: more on a slower frame)
-          }
-          if (performance.now() - t0 >= budgetMs) break;
+          const c2 = cur.c2, part = cur.part;
+          const live = () => chunks.get(keyOf(c2.cx, c2.cz)) === c2;
+          // evicted while it was being walked: nothing to build
+          if (!cur.gen && !live()) { cur = null; continue; }
+          // G1297: THE BUILD IN SLICES - resumed until the step's budget is spent; the chunk goes live on its last slice
+          if (!go()) break;
+          if (!cur.gen) cur.gen = buildGen(c2.cx, c2.cz, cur.recs, performance.now() - cur.walkMs, performance.now(), part);
+          fillDeadline = end;
+          let r; try { r = cur.gen.next(); } finally { fillDeadline = Infinity; }
+          if (!r.done) continue;           // it stopped at the grant (the next go() ends the step): the rest next frame
+          const b = r.value; b.ep = cur.ep;
+          if (live()) landPart(c2, part, b, cg, eye);   // G1330: its trunks, at once when it is near
+          else dropPart(b);                // evicted during its last slices: built, and gone at once
+          built++;
+          cur = null;
+          if (built >= Math.min(6, Math.max(2, Math.round(2 * paceK)))) break;   // two builds a step at most at 60 fps (TREE-PACE: more on a slower frame)
         }
+        unitMark(); UNIT.on = false;   // (the last unit, when the queue or the builds' cap ended the step)
         if (maint) evictPass(eye, cg);
+        const ms = performance.now() - t0;
+        SPAN.grant = budgetMs; SPAN.ms = ms; SPAN.over = Math.max(0, ms - budgetMs); if (SPAN.over > SPAN.maxOver) SPAN.maxOver = SPAN.over;
+        SPAN.unit = UNIT.max; if (UNIT.max > SPAN.maxUnit) SPAN.maxUnit = UNIT.max;
       };
       // THE READINESS PASS (G2930), once a frame: the cells' targets when anything landed or left (and every 12th frame,
       // the eye having moved), the cards' dissolve stepped toward them, the texture re-sent when a byte moved. Its census:
