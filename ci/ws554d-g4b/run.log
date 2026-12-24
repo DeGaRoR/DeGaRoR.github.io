@@ -1,3 +1,5 @@
 A: 47359ebea042ea5b25f6f947ae41d15f990700ca HEAD checked 17:43:46
 A build exit 0 wall 3 s
 A step1 gates exit 1 wall 1466 s 18:08:15
+A step2a noint exit 0 wall 526 s
+A step2b stspan exit 1 wall 542 s; step2 total 1068 s 18:26:07
