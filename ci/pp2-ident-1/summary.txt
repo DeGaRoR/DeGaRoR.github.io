@@ -1,6 +1,6 @@
-RUNNING pp2-ident-1: IDENT ALL 8 SAME; B done (PASS 3 / FAIL 3: FLIGHTQ,FRAMECOST,CONTACT); A (the 3 reds) running since 17:32:59Z
+DONE pp2-ident-1: IDENT SAME (PHYS2 IDENT: ALL 8 SAME) | B PASS 3 / FAIL 3 / NO VERDICT 0 (+ ACCEPT SKIPPED-TIMING) | A (reds FRAMECOST,CONTACT,FLIGHTQ) PASS 0 / FAIL 3 / NO VERDICT 0; every FAIL row the same word for word on B and A: YES
 
-== IDENT: cd /workspace/wt-pp2-B/flyDiy && node tools/perf/phys2_ident.js /workspace/wt-pp2-A/flyDiy/tools/flight_core.js /workspace/wt-pp2-A/flyDiy/src/viewer/sim_host.js (exit 0), word for word:
+== IDENT: cd B/flyDiy && node tools/perf/phys2_ident.js A/flyDiy/tools/flight_core.js A/flyDiy/src/viewer/sim_host.js (A = /workspace/wt-pp2-A at 88761dc5a, B = /workspace/wt-pp2-B at c4040323c), word for word:
 IDENT TRACE cub    2512 chars
 IDENT HOST  cub    A HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475 | B HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475
 IDENT TRACE ls4    1000 chars
@@ -11,3 +11,35 @@ IDENT TRACE floats 1352 chars
 IDENT HOST  floats A HASH dfd16e97 phase DOWNWIND cg 1600.468534,306.777923,3106.509344 | B HASH dfd16e97 phase DOWNWIND cg 1600.468534,306.777923,3106.509344
 PHYS2 IDENT: ALL 8 SAME
 exit code: 0
+
+== gates: one row per gate (its own GATE line), B | A (A run only for the gates red on B)
+SNAPSAME       B PASS (GATE SNAPSAME: PASS) | A (not run: PASS on B)
+ROUNDTRIP      B PASS (GATE ROUNDTRIP: PASS) | A (not run: PASS on B)
+FRAMECOST      B FAIL (GATE FRAMECOST: FAIL (9)) | A FAIL (GATE FRAMECOST: FAIL (9))
+CONTACT        B FAIL (GATE CONTACT: FAIL) | A FAIL (GATE CONTACT: FAIL)
+FLIGHTQ        B FAIL (GATE FLIGHTQ: FAIL (1)) | A FAIL (GATE FLIGHTQ: FAIL (1))
+COMMITHYGIENE  B PASS (GATE COMMITHYGIENE: PASS) | A (not run: PASS on B)
+ACCEPT         SKIPPED-TIMING: tools/_accept_check.js:213-216 (hrtime around 20 passes, then ok(ms < 50, ...): a verdict on measured wall-clock time); not run on B or A
+
+== every FAIL row word for word, B next to A:
+--- FRAMECOST: B FAIL (9 rows) | A FAIL (9 rows)
+  B: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608    | on A: YES, word for word
+  B: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480    | on A: YES, word for word
+  B: FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940    | on A: YES, word for word
+  B: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766    | on A: YES, word for word
+  B: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308    | on A: YES, word for word
+  B: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608    | on A: YES, word for word
+  B: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736    | on A: YES, word for word
+  B: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830    | on A: YES, word for word
+  B: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729    | on A: YES, word for word
+--- CONTACT: B FAIL (6 rows) | A FAIL (6 rows)
+  B: FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)    | on A: YES, word for word
+  B: FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)    | on A: YES, word for word
+  B: FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)    | on A: YES, word for word
+  B: FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)    | on A: YES, word for word
+  B: FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)    | on A: YES, word for word
+  B: FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)    | on A: YES, word for word
+--- FLIGHTQ: B FAIL (1 rows) | A FAIL (1 rows)
+  B: FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:    | on A: YES, word for word
+
+note: the FLIGHTQ FAIL row ends in "- null: " on both sides, as the gate prints it.

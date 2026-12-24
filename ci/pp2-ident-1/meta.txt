@@ -7,3 +7,11 @@ build B: cd flyDiy && node tools/build.js -> exit 0, build 226693fc7bff (513 nam
 SKIPPED before running (checked each of the 7 gates' files for a browser launch and for a verdict on measured time):
   ACCEPT  SKIPPED-TIMING: tools/_accept_check.js:213-216 - process.hrtime.bigint() around 20 passes, then ok(ms < 50, 'every static kind on six builds: ... ms a pass'): a verdict on measured wall-clock time
   the other 6: no browser launch (no puppeteer / playwright / chrome / CDP / page_rig; ROUNDTRIP and FRAMECOST run the page in node via tools/_page_node.js on its VIRTUAL clock; their children are node scripts) and no verdict on measured time (ROUNDTRIP's Date.now() is only printed as '  wall ... s'; FRAMECOST's tGarage/tRoll only go into the census JSON's 'wall' field; FRAMECOST judges counts that are exact on the virtual clock)
+IDENT: first try in my turn was stopped by me at about 16:52Z after 2 of 8 lines (cub; to run it detached, my calls time out); rerun detached 16:52Z -> 17:27Z, exit 0 (both in run.log, the first one's lines first)
+B gates ran beside the IDENT rerun from 17:04Z (IDENT is one node process; neither judges on time; memory peaked near 10 of 15 GiB, nothing killed)
+gB: 2026-12-24T17:04:10Z -> 2026-12-24T17:32:43Z exit 1: cd /workspace/wt-pp2-B/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SNAPSAME,ROUNDTRIP,FRAMECOST,CONTACT,FLIGHTQ,COMMITHYGIENE
+gA: 2026-12-24T17:32:59Z -> 2026-12-24T17:45:14Z exit 1: cd /workspace/wt-pp2-A/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FLIGHTQ,FRAMECOST,CONTACT
+no gate was killed and every gate printed its GATE line, so no rerun alone was needed
+COMMITHYGIENE: PASS on B with the uncommitted built files in the tree
+end 2026-12-24T17:46:00Z (UTC)
+disk: /dev/vda        252G   31G   39G  44% /
