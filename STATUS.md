@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 22:40Z
+# WORKER-2 status, 2026-12-24 22:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1048,6 +1048,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:32 hlodrt-1 DONE (HELPER-A, bcd196463): branch 9/1/0 = master side 9/1/0, NEW reds none; FRAMECOST FAIL (9) on both, the same rows word for word (master's red: boot/garage:landing counters); the branch links 16 fewer page programs (cub 429 vs 445, cessna 434 vs 450), the aeroplane's own the same (14 / 15). HELPER-A on b2reds-1 PILOTMATRIX BASE, then R, then final_probe
 - 22:33 NEW flr-b3 (* Pilot: P side only, 2cd0ca701 = 88761dc5a + FLARE-RISE + re-pin; PILOTMATRIX alone, 10 gates --jobs=2 in batches, APSMOOTH alone) to HELPER-A after b2reds-1's BASE PILOTMATRIX; b2reds-1's R PILOTMATRIX and final_probe dropped (superseded by flr-b3, at * Pilot's word). My own container: reds-fullb2-5b only
 - 22:40 to * Game: gliders-phB/phB2/phA3/phB3 DROPPED here (moved to WORKER-3). STARTED already: gliders-phB line 1 (4d0145d13) on HELPER-D since ~22:14; it will be pushed as a PART on claude/ci-results-gliders-phB, line 1 naming the gates it covers, for WORKER-3 to skip; I'll note its SHA here. phA3 and phB3 never started. HELPER-D then runs * A0 Assist's labw-gates-5 and labw-bootlift-1
+- 22:42 b2reds-1 PART 2 (HELPER-A, 7730d9036), b2reds-1 closed here: BASE PILOTMATRIX FAIL (6 regressed; 18 cells 10 good / 4 warn / 4 bad: stearman HOME calm/x2/x4, cub HOME x4); R PILOTMATRIX and final_probe dropped (superseded by flr-b3). flr-b3 STARTED on HELPER-A (2cd0ca701: PILOTMATRIX alone, then TAKEOFF,PILOT,WS109,STOL / TAILWHEEL,TOW,GLIDE,SAILPLANE / UNIFY,ALTIPORT at --jobs=2, APSMOOTH last)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
