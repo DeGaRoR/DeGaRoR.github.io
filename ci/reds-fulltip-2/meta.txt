@@ -1,0 +1,27 @@
+job reds-fulltip-2 (from * A0 REDS with A0's go: an accurate red count on the brutus-1 tip)
+HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+start 2026-12-24T21:32:00Z; nproc 4; node v22.24.0
+list: fulltip/reds-fulltip-2.txt @ e8c6f5ee7 (claude/reds-full-jobs), README fulltip/README.txt; no build (the ref is the train's built commit)
+W8 changes (node only): PRECISE and GARAGEBUGS-PAGE taken out of their --only line; the lines --only=NOCONES and --only=DMGCERTCOST not run (all four launch Chrome) = SKIPPED-BROWSER. tools/run_gates_long.js is made by line 1, uncommitted. One lane, nothing beside it (the livery-defmap-gates base side runs on another machine, a helper session).
+the 19 lines as run:
+  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,LIVERYSTROKE
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEADING
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,DMGSKIN,INPUT,ENGTORQUE,HANDLE   # SLOPE,SKIS run by Pilot as JOB fulltip2-p (WORKER-1, same ref)
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE,JOINPARITY
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEN,MISSIONFEAS,STORESPOT   # GLIDE run by Pilot as JOB fulltip2-p (WORKER-1, same ref)
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX   # UNIFY,WS109,APSMOOTH run by Pilot as JOB fulltip2-p (WORKER-1, same ref)
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+  for n in 2 25 61 18 38 102 108 124 47 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 46; a row per aeroplane in summary.txt
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
+line 1 start 2026-12-24T21:32:01Z
+line 1 end 2026-12-24T21:32:01Z exit 0
