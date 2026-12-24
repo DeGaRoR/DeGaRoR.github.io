@@ -1,0 +1,16 @@
+# bad: [df5e50ba969b87d2500f7e4d505e6557bae449c3] brutus-1: merge stone-lod-1 (14d3da637)
+# good: [9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44] floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+git bisect start '--first-parent' 'df5e50ba969b87d2500f7e4d505e6557bae449c3' '9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44'
+# good: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
+git bisect good 453f54181237bf60019d8105c8a2d2b6d7f8d5ac
+# bad: [50c9b395a7671eb57b460e20f2cc51225bfddf8e] brutus-1: merge origin/claude/ready/ws522-2 (830ae0d80, rebased on brutus-1 by its owner)
+git bisect bad 50c9b395a7671eb57b460e20f2cc51225bfddf8e
+# bad: [9cb61420d54f55417102a212c413a66c1fe2afb1] brutus-1: merge ws547-1 (5417de930); 90_node_exports.js export lists unioned
+git bisect bad 9cb61420d54f55417102a212c413a66c1fe2afb1
+# good: [d19d345262468df5ea2b6129cbfccc3b42a66dd1] brutus-1: merge r60-smooth-2 (88b4d9a83)
+git bisect good d19d345262468df5ea2b6129cbfccc3b42a66dd1
+# bad: [9102a55eab85e2aac6a91c37b20f2e2dc9bbc022] brutus-1: merge planes-ws551-2 (b7660c1a8); 90_node_exports.js: export lists unioned, master's CERT-STRICT block kept
+git bisect bad 9102a55eab85e2aac6a91c37b20f2e2dc9bbc022
+# bad: [020b98c9964105f72b40954b1755c49cd342d776] brutus-1: merge wx-menu-1 (7ae02843d)
+git bisect bad 020b98c9964105f72b40954b1755c49cd342d776
+# first bad commit: [020b98c9964105f72b40954b1755c49cd342d776] brutus-1: merge wx-menu-1 (7ae02843d)
