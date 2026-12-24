@@ -5,3 +5,4 @@ ROUNDTRIP: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked; nproc 4, loada
 ROUNDTRIP: end 2026-12-24T08:13:10Z, ===== EXIT 1 2026-12-24T08:13:10Z
 DMGPAGEW: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked; nproc 4, loadavg 1.73 1.41 1.58 4/159 771, MemAvailable 15575808 kB; start 2026-12-24T08:13:19Z
 DMGPAGEW: end 2026-12-24T08:17:56Z, ===== EXIT 0 2026-12-24T08:17:56Z
+finish: run_gates_long.js (if any) deleted, build outputs restored; status: 

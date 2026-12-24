@@ -1,4 +1,4 @@
-RUNNING brutus1-g5-am: ROUNDTRIP FAIL, DMGPAGEW PASS
+DONE brutus1-g5-am: ROUNDTRIP FAIL, DMGPAGEW PASS
 brutus1-g5-am (via WORKER-2): ref 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; each gate alone; verdicts from each gate's own GATE lines only (see am_meta.txt)
 
 ROUNDTRIP FAIL  [GATE lines: FAIL (1)] [am_ROUNDTRIP.log]
