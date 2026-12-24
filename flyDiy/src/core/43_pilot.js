@@ -6351,6 +6351,12 @@ function makePilot(sim, def, world, opts) {
             engage('RWY', 'DE', 'SET', { thr: 0, de: feelS.de });
           }
           else if (ap.stolFld && (tdThree || V < 1.15 * (A.VRot || 18))) engage('RWY', 'DE', 'SET', { thr: 0, de: A.deStol ?? 0.70 });
+          // SOFT-BACK (A0 24 Dec, skiroll-1: the Carbon Cub slid out on 13 cm of powder with the stick neutral and nosed over at 52 m;
+          // held back it stopped clean in 89 m): ON SNOW OR MUD THE STICK IS HELD FULLY BACK FROM THE TOUCH - the soft-field roll-out
+          // of every ski and bush pilot (SKI-REFERENCES 4.2: 'full up-elevator during the slide-out'), the tail ski's drag with it.
+          // Any SNOW-MUD layer under the aeroplane (GROUND_SOFT's rows); every firm surface as before
+          else if (typeof GROUND_SOFT !== 'undefined' && world && typeof world.surface === 'function' && GROUND_SOFT[world.surface(cg[0], cg[2])])
+            engage('RWY', 'DE', 'SET', { thr: 0, de: A.deStol ?? 0.70 });
           else if (V < 1.15 * (A.VRot || 18)) engage('RWY', 'DE', 'SET', { thr: 0, de: 0.35 });
           else engage('RWY', 'PITCH', 'SET', { thr: 0, pitch: Math.min(ap.tdInfo ? ap.tdInfo.th : th, flCap) });
         } else engage('RWY', 'DE', 'SET', { thr: 0, de: V > (A.VTailDown ?? A.VTailUp) ? -0.05
