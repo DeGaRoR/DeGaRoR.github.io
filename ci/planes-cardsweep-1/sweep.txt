@@ -29,3 +29,38 @@ row  off list          name                          | SM     worst  circ | flow
 103  *  original      Christen Eagle                |    4.8    1.4  ok  | completed 256 s | 0 | builds/player/christen_eagle_2026-12-04.json
 104  *  original      Lazair                        |   13.4   13.4  ok  | RED rejected-takeoff STOPPED 15 s rotate-pull the nose will not come up at 19.0 m/s on the stop - full back stick | 0 | builds/player/lazair_2026-12-04.json
 105  *  original      Mini-Max                      |   13.0   10.4  ok  | completed 278 s | 0 | builds/player/minimax_2026-12-04.json
+106  *  wip           Spitfire (WIP)                |    9.6    9.6  ok  | completed 274 s | 0 | builds/player/spitfire_wip_2026-12-04.json
+107  *  original      Chinook STOL                  |   22.7   19.3  ok  | completed 372 s | 0 | builds/player/chinook_stol_2026-12-04.json
+108  *  original      Garage Touring Prototype      |   35.8   24.2  ok  | completed 326 s | 0 | builds/player/garage_touring_prototype_2026-12-04.json
+109  *  original      PA-28 Cherokee                |   16.7    7.1  ok  | completed 332 s | 0 | builds/player/pa28_cherokee_2026-12-04.json
+110  *  original      Pipistrel Starter             |   -0.7   -0.7  ok  | RED forced-landing STOPPED 303 s  | 0 | builds/player/pipistrel_starter_2026-12-04.json
+111  *  wip           Risen                         |   25.0   12.4  ok  | completed 403 s | 0 | builds/player/risen_2026-12-04.json
+123  *  original      Dart 20                       |   11.2    8.7  ok  | completed 298 s | 0 | builds/player/blue_plane_2026-12-20.json
+124  *  original      Dart 40                       |   13.0    9.8  ok  | completed 273 s | 0 | builds/player/blue_plane_4_2026-12-20.json
+125  *  original      The Bee                       |   16.5   16.5  ok  | RED capsized FLARE 900 s capsized on its back in FLARE at 0.1 m/s (bank 90 deg) | 0 | builds/player/the_bee_2026-12-21.json
+126  *  original      Baron                         |   15.9   10.1  ok  | completed 285 s | 0 | builds/player/baron_2026-12-20.json
+11      reproduction  Camel-alike                   |    1.7    0.3  ok  | completed 321 s | 0 | builds/candidates/camel_2026-10.json
+4       story         Cessna 172 floats (career)    |   30.7   23.2  ok  | completed 375 s | 0 | bugReports/cessnaFloatsWOrks.json
+7       story         Rufus                         |   17.2   16.1  ok  | completed 315 s | 0 | builds/rufus_2026-10-18_certified.json
+24      wip           Pawnee                        |  -19.8  -19.8  ok  | RED capsized STOPPED 320 s stall-guard the wing at 95 % of its stall angle at 22.6 m/s - nose down, bank off | 0 | builds/candidates/pawnee (1).json
+38      wip           sailPlane                     |   29.9   27.7  ok  | completed 350 s | 0 | builds/candidates/sailPlane.json
+52      wip           Cessna 172 on floats (draft)  | NO FILE builds/cessna172r_floats_2026-11-08.json
+55      wip           Spitfire                      | NO FILE (shape row)
+56      wip           Skymaster                     |   12.8   12.8  ok  | completed 266 s | 0 | builds/player/skymaster_2026-12-21.json
+113     story         Cessna STOL                   |   29.0   21.8  ok  | completed 315 s | 0 | builds/cessna_stol_2026-12-07.json
+114     boatlab       Boat lab: Aft blade pusher    |   -9.9  -18.3  ok  | completed 720 s | 0 | builds/boatlab/aftBlade.json
+115     boatlab       Boat lab: Fin tractor on tip  |  -42.4  -49.8  ok  | RED rejected-takeoff STOPPED 83 s rejected-takeoff stuck on the hump at V=0.3 (-0.01 m/s^2 for 20 s) — the thrust cannot | 0 | builds/boatlab/seawind.json
+116     boatlab       Boat lab: Pylon tractor       |    9.2    4.0  ok  | completed 381 s | 0 | builds/boatlab/pylonTractor.json
+117     boatlab       Boat lab: Twin on the hull    |  -19.5  -26.2  ok  | RED rejected-takeoff STOPPED 53 s rejected-takeoff stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot  | 0 | builds/boatlab/be103.json
+118     boatlab       Boat lab: Tandem pylon push-p |   -0.4   -6.4  ok  | completed 360 s | 0 | builds/boatlab/tandem.json
+119     boatlab       Boat lab: Rod boat            |    0.3   -7.1  ok  | RED capsized STOPPED 65 s capsized on its back in LIFTOFF at 24.5 m/s (bank 125 deg) | 0 | builds/boatlab/rodBoat.json
+120     boatlab       Boat lab: Two-step hull       |   -8.9  -15.4  ok  | completed 687 s | 0 | builds/boatlab/twoStep.json
+121     boatlab       Boat lab: Four bare engines   |    8.0    3.9  ok  | RED rejected-takeoff STOPPED 70 s rejected-takeoff not accelerating (-1.72 m/s^2 at V=20.0) — thrust is going nowhere | 0 | builds/boatlab/fourBare.json
+122     boatlab       Boat lab: Twin-boom pusher    |  -10.7  -19.2  ok  | RED capsized STOPPED 40 s capsized on its back in ROLL at 0.4 m/s (bank 180 deg) | 0 | builds/boatlab/pushAft.json
+
+SUMMARY cards 56 | no file: 52 55
+NEGATIVE static margin drawn (margin row FAIL): 21 pusherLight -4.4, 22 twinBoomFail -0.4, 110 Pipistrel Starter -0.7, 24 Pawnee -19.8, 114 Boat lab: Aft blade pusher -9.9, 115 Boat lab: Fin tractor on tip floats -42.4, 117 Boat lab: Twin on the hull -19.5, 118 Boat lab: Tandem pylon push-pull -0.4, 120 Boat lab: Two-step hull -8.9, 122 Boat lab: Twin-boom pusher -10.7
+under +5 % (WARN): 9 Stearman-alike 3.4, 10 Tiger Moth-alike 3.4, 103 Christen Eagle 4.8, 11 Camel-alike 1.7, 119 Boat lab: Rod boat 0.3
+shakedown circuit NO: 97 LS4-alike
+gate circuit RED: 97 LS4-alike, 18 mosquito, 22 twinBoomFail, 104 Lazair, 110 Pipistrel Starter, 125 The Bee, 24 Pawnee, 115 Boat lab: Fin tractor on tip floats, 117 Boat lab: Twin on the hull, 119 Boat lab: Rod boat, 121 Boat lab: Four bare engines, 122 Boat lab: Twin-boom pusher
+ERRORS: none

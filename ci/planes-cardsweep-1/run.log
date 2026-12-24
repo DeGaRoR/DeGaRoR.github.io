@@ -5,3 +5,6 @@ LINE 1/1 start 01:55:09: dd53e7cda in a fresh detached worktree, HEAD checked, b
 HEAD checked
 build exit 0
 smoke exit 0, 10 s: 1    *  reproduction  Piper Cub                     |   17.0    2.8  ok  |  | 0 | builds/cub_2026-09-20_corrected.json
+sweep exit 0, 5882 s, 60 table lines
+LINE 1 exit 0
+=== CMD exit=0 2026-12-24T03:33:24Z

@@ -1,1 +1,86 @@
-RUNNING planes-cardsweep-1: the --fly sweep at 30 cards (02:47Z), sweep.txt as it stands is committed
+DONE planes-cardsweep-1: sweep exit 0, 5882 s
+SUMMARY cards 56 | no file: 52 55
+NEGATIVE static margin drawn (margin row FAIL): 21 pusherLight -4.4, 22 twinBoomFail -0.4, 110 Pipistrel Starter -0.7, 24 Pawnee -19.8, 114 Boat lab: Aft blade pusher -9.9, 115 Boat lab: Fin tractor on tip floats -42.4, 117 Boat lab: Twin on the hull -19.5, 118 Boat lab: Tandem pylon push-pull -0.4, 120 Boat lab: Two-step hull -8.9, 122 Boat lab: Twin-boom pusher -10.7
+under +5 % (WARN): 9 Stearman-alike 3.4, 10 Tiger Moth-alike 3.4, 103 Christen Eagle 4.8, 11 Camel-alike 1.7, 119 Boat lab: Rod boat 0.3
+shakedown circuit NO: 97 LS4-alike
+gate circuit RED: 97 LS4-alike, 18 mosquito, 22 twinBoomFail, 104 Lazair, 110 Pipistrel Starter, 125 The Bee, 24 Pawnee, 115 Boat lab: Fin tractor on tip floats, 117 Boat lab: Twin on the hull, 119 Boat lab: Rod boat, 121 Boat lab: Four bare engines, 122 Boat lab: Twin-boom pusher
+ERRORS: none
+
+planes-cardsweep-1 (Planes, scratch, never lands): claude/a0-brutus-1 dd53e7cda (HEAD checked) in a fresh detached worktree, node tools/build.js (never committed), tools/_scratch_cardsweep.js from 075c05b42 (read before the run; never committed), from flyDiy/ with --max-old-space-size=4096: the smoke test --rows=1, then --fly. Logs whole: smoke.txt, sweep.txt, build.log, run.log.
+HEADCHECK git rev-parse HEAD = dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 = the job's ref dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T01:55:09Z)
+=== CMD 2026-12-24T01:55:09Z: W=$PWD; O=$W/ci/planes-cardsweep-1; mkdir -p $O; echo "RUNNING planes-cardsweep-1 (started $(date -u +%T)): claude/a0-brutus-1 dd53e7cda, built (never committed), _scratch_cardsweep.js from 075c05b42 (never committed); smoke --rows=1 first, then --fly" > $O/summary.txt; echo "LINE 1/1 start $(date -u +%T): dd53e7cda in a fresh detached worktree, HEAD checked, build.js (never committed), the probe written in from 075c05b42 (never committed); from flyDiy/: the smoke test --rows=1, then --fly"; test "$(git rev-parse HEAD)" = "dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; git show 075c05b42:flyDiy/tools/_scratch_cardsweep.js > flyDiy/tools/_scratch_cardsweep.js && cd flyDiy && node tools/build.js > $O/build.log 2>&1; echo "build exit $?"; st=$(date +%s); node --max-old-space-size=4096 tools/_scratch_cardsweep.js --rows=1 > ../ci/planes-cardsweep-1/smoke.txt 2>&1; s=$?; echo "smoke exit $s, $(( $(date +%s)-st )) s: $(grep -E '^1 ' ../ci/planes-cardsweep-1/smoke.txt | cut -c1-150)"; if [ $s -ne 0 ] || ! grep -q '^SUMMARY' ../ci/planes-cardsweep-1/smoke.txt; then echo "SMOKE FAILED AT LOAD: the sweep not run"; echo FAILEDATLOAD > $O/state; else st=$(date +%s); node --max-old-space-size=4096 tools/_scratch_cardsweep.js --fly > ../ci/planes-cardsweep-1/sweep.txt 2>&1; e=$?; echo "sweep exit $e, $(( $(date +%s)-st )) s, $(grep -c '|' ../ci/planes-cardsweep-1/sweep.txt) table lines"; fi; cd $W; echo "LINE 1 exit ${e:-$s}"
+LINE 1/1 start 01:55:09: dd53e7cda in a fresh detached worktree, HEAD checked, build.js (never committed), the probe written in from 075c05b42 (never committed); from flyDiy/: the smoke test --rows=1, then --fly
+HEAD checked
+build exit 0
+smoke exit 0, 10 s: 1    *  reproduction  Piper Cub                     |   17.0    2.8  ok  |  | 0 | builds/cub_2026-09-20_corrected.json
+sweep exit 0, 5882 s, 60 table lines
+LINE 1 exit 0
+
+# sweep.txt, whole:
+row  off list          name                          | SM     worst  circ | flown (gate circuit, half tanks) | join errs | file
+1    *  reproduction  Piper Cub                     |   17.0    2.8  ok  | completed 359 s | 0 | builds/cub_2026-09-20_corrected.json
+2    *  reproduction  Jodel D112                    |    5.5    3.2  ok  | completed 375 s | 0 | builds/jodel_2026-09-20_corrected.json
+8    *  original      Chinook                       |    8.3    2.7  ok  | completed 367 s | 0 | builds/player/chinook_modified_2026-12-04.json
+9    *  reproduction  Stearman-alike                |    3.4    1.7  ok  | completed 304 s | 0 | builds/candidates/stearman_2026-10.json
+10   *  reproduction  Tiger Moth-alike              |    3.4    0.4  ok  | completed 356 s | 0 | builds/candidates/tigermoth_2026-10.json
+12   *  reproduction  DC-3-alike                    |   12.4    4.7  ok  | completed 277 s | 0 | builds/candidates/dc3_2026-10.json
+25   *  reproduction  PA-18 on floats               |   16.7    9.1  ok  | completed 343 s | 0 | builds/pa18_floats_2026-10-23.json
+41   *  reproduction  Super Petrel LS               |   11.5    1.1  ok  | completed 446 s | 0 | builds/candidates/superpetrel_V4_2.json
+47   *  reproduction  Carbon Cub SS                 |   24.6   13.9  ok  | completed 285 s | 0 | builds/candidates/carbon_cub_ss.json
+50   *  reproduction  Cessna 172                    |   21.2   14.3  ok  | completed 360 s | 0 | builds/cessna172r_2026-11-08.json
+53   *  reproduction  Ruckus Solo 103               |   15.5   14.8  ok  | completed 386 s | 0 | builds/candidates/ruckus_std_2026-11-09.json
+54   *  reproduction  Ruckus Back-Country           |   26.5   25.9  ok  | completed 307 s | 0 | builds/candidates/ruckus_2026-11-09.json
+61   *  reproduction  Electric trainer              |   20.1   19.1  ok  | completed 366 s | 0 | builds/candidates/electric_trainer.json
+85   *  reproduction  Archaeopteryx-alike           |   21.8   21.8  ok  | completed 518 s | 0 | builds/archaeopteryx_2026-11-10.json
+97   *  reproduction  LS4-alike                     |   34.0   34.0  NO  | RED rejected-takeoff STOPPED 8 s rejected-takeoff not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere | 0 | builds/candidates/ls4_2026-11.json
+6    *  original      Twin busher floats 4b         |   27.6   14.3  ok  | completed 346 s | 0 | builds/candidates/Twin_busher_floats_4b.json
+13   *  original      STOL Cub                      |   17.8    6.1  ok  | completed 307 s | 1 | builds/candidates/stol_cub_showcase.json
+17   *  original      ugly bi                       |   12.7   10.1  ok  | completed 352 s | 0 | builds/candidates/ugly_bi.json
+18   *  original      mosquito                      |   21.0   21.0  ok  | RED rejected-takeoff STOPPED 5 s rejected-takeoff nose-over: 45 deg nose-down on the wheels at V=0.0 — the thrust line i | 0 | builds/candidates/mosquito.json
+21   *  original      pusherLight                   |   -4.4   -7.7  ok  | completed 384 s | 0 | builds/candidates/build_v8_pusher_2026-09-11.json
+22   *  original      twinBoomFail                  |   -0.4   -0.4  ok  | RED forced-landing STOPPED 242 s  | 0 | builds/candidates/flydiy-build (4).json
+23   *  original      B-ITES                        |   33.9   32.2  ok  | completed 320 s | 0 | builds/candidates/B-ITES.json
+27   *  original      Ultralight twin on floats     |   10.2   10.2  ok  | completed 354 s | 0 | builds/candidates/build_v7_ultralight_2026-09-05_floats.json
+26   *  story         Client Cub                    |   17.0    2.8  ok  | completed 359 s | 0 | builds/cub_2026-09-20.json
+57   *  wip           PC-6 Turbo Porter             |   11.4    0.6  ok  | completed 309 s | 0 | builds/candidates/pc6_drafting_2026-11-11.json
+58   *  wip           PC-6 on Wiplines              |   22.2   13.4  ok  | completed 390 s | 0 | builds/candidates/pc6_floats_2026-11-13.json
+102  *  original      Beaver                        |   26.7   20.3  ok  | completed 301 s | 0 | builds/player/beaver_2026-12-04.json
+103  *  original      Christen Eagle                |    4.8    1.4  ok  | completed 256 s | 0 | builds/player/christen_eagle_2026-12-04.json
+104  *  original      Lazair                        |   13.4   13.4  ok  | RED rejected-takeoff STOPPED 15 s rotate-pull the nose will not come up at 19.0 m/s on the stop - full back stick | 0 | builds/player/lazair_2026-12-04.json
+105  *  original      Mini-Max                      |   13.0   10.4  ok  | completed 278 s | 0 | builds/player/minimax_2026-12-04.json
+106  *  wip           Spitfire (WIP)                |    9.6    9.6  ok  | completed 274 s | 0 | builds/player/spitfire_wip_2026-12-04.json
+107  *  original      Chinook STOL                  |   22.7   19.3  ok  | completed 372 s | 0 | builds/player/chinook_stol_2026-12-04.json
+108  *  original      Garage Touring Prototype      |   35.8   24.2  ok  | completed 326 s | 0 | builds/player/garage_touring_prototype_2026-12-04.json
+109  *  original      PA-28 Cherokee                |   16.7    7.1  ok  | completed 332 s | 0 | builds/player/pa28_cherokee_2026-12-04.json
+110  *  original      Pipistrel Starter             |   -0.7   -0.7  ok  | RED forced-landing STOPPED 303 s  | 0 | builds/player/pipistrel_starter_2026-12-04.json
+111  *  wip           Risen                         |   25.0   12.4  ok  | completed 403 s | 0 | builds/player/risen_2026-12-04.json
+123  *  original      Dart 20                       |   11.2    8.7  ok  | completed 298 s | 0 | builds/player/blue_plane_2026-12-20.json
+124  *  original      Dart 40                       |   13.0    9.8  ok  | completed 273 s | 0 | builds/player/blue_plane_4_2026-12-20.json
+125  *  original      The Bee                       |   16.5   16.5  ok  | RED capsized FLARE 900 s capsized on its back in FLARE at 0.1 m/s (bank 90 deg) | 0 | builds/player/the_bee_2026-12-21.json
+126  *  original      Baron                         |   15.9   10.1  ok  | completed 285 s | 0 | builds/player/baron_2026-12-20.json
+11      reproduction  Camel-alike                   |    1.7    0.3  ok  | completed 321 s | 0 | builds/candidates/camel_2026-10.json
+4       story         Cessna 172 floats (career)    |   30.7   23.2  ok  | completed 375 s | 0 | bugReports/cessnaFloatsWOrks.json
+7       story         Rufus                         |   17.2   16.1  ok  | completed 315 s | 0 | builds/rufus_2026-10-18_certified.json
+24      wip           Pawnee                        |  -19.8  -19.8  ok  | RED capsized STOPPED 320 s stall-guard the wing at 95 % of its stall angle at 22.6 m/s - nose down, bank off | 0 | builds/candidates/pawnee (1).json
+38      wip           sailPlane                     |   29.9   27.7  ok  | completed 350 s | 0 | builds/candidates/sailPlane.json
+52      wip           Cessna 172 on floats (draft)  | NO FILE builds/cessna172r_floats_2026-11-08.json
+55      wip           Spitfire                      | NO FILE (shape row)
+56      wip           Skymaster                     |   12.8   12.8  ok  | completed 266 s | 0 | builds/player/skymaster_2026-12-21.json
+113     story         Cessna STOL                   |   29.0   21.8  ok  | completed 315 s | 0 | builds/cessna_stol_2026-12-07.json
+114     boatlab       Boat lab: Aft blade pusher    |   -9.9  -18.3  ok  | completed 720 s | 0 | builds/boatlab/aftBlade.json
+115     boatlab       Boat lab: Fin tractor on tip  |  -42.4  -49.8  ok  | RED rejected-takeoff STOPPED 83 s rejected-takeoff stuck on the hump at V=0.3 (-0.01 m/s^2 for 20 s) — the thrust cannot | 0 | builds/boatlab/seawind.json
+116     boatlab       Boat lab: Pylon tractor       |    9.2    4.0  ok  | completed 381 s | 0 | builds/boatlab/pylonTractor.json
+117     boatlab       Boat lab: Twin on the hull    |  -19.5  -26.2  ok  | RED rejected-takeoff STOPPED 53 s rejected-takeoff stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot  | 0 | builds/boatlab/be103.json
+118     boatlab       Boat lab: Tandem pylon push-p |   -0.4   -6.4  ok  | completed 360 s | 0 | builds/boatlab/tandem.json
+119     boatlab       Boat lab: Rod boat            |    0.3   -7.1  ok  | RED capsized STOPPED 65 s capsized on its back in LIFTOFF at 24.5 m/s (bank 125 deg) | 0 | builds/boatlab/rodBoat.json
+120     boatlab       Boat lab: Two-step hull       |   -8.9  -15.4  ok  | completed 687 s | 0 | builds/boatlab/twoStep.json
+121     boatlab       Boat lab: Four bare engines   |    8.0    3.9  ok  | RED rejected-takeoff STOPPED 70 s rejected-takeoff not accelerating (-1.72 m/s^2 at V=20.0) — thrust is going nowhere | 0 | builds/boatlab/fourBare.json
+122     boatlab       Boat lab: Twin-boom pusher    |  -10.7  -19.2  ok  | RED capsized STOPPED 40 s capsized on its back in ROLL at 0.4 m/s (bank 180 deg) | 0 | builds/boatlab/pushAft.json
+
+SUMMARY cards 56 | no file: 52 55
+NEGATIVE static margin drawn (margin row FAIL): 21 pusherLight -4.4, 22 twinBoomFail -0.4, 110 Pipistrel Starter -0.7, 24 Pawnee -19.8, 114 Boat lab: Aft blade pusher -9.9, 115 Boat lab: Fin tractor on tip floats -42.4, 117 Boat lab: Twin on the hull -19.5, 118 Boat lab: Tandem pylon push-pull -0.4, 120 Boat lab: Two-step hull -8.9, 122 Boat lab: Twin-boom pusher -10.7
+under +5 % (WARN): 9 Stearman-alike 3.4, 10 Tiger Moth-alike 3.4, 103 Christen Eagle 4.8, 11 Camel-alike 1.7, 119 Boat lab: Rod boat 0.3
+shakedown circuit NO: 97 LS4-alike
+gate circuit RED: 97 LS4-alike, 18 mosquito, 22 twinBoomFail, 104 Lazair, 110 Pipistrel Starter, 125 The Bee, 24 Pawnee, 115 Boat lab: Fin tractor on tip floats, 117 Boat lab: Twin on the hull, 119 Boat lab: Rod boat, 121 Boat lab: Four bare engines, 122 Boat lab: Twin-boom pusher
+ERRORS: none
