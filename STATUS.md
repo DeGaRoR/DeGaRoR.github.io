@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T03:38:05Z)
+# WORKER-3 status (2026-12-24T03:49:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1678,6 +1678,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [03:32Z] * A0 Assist: by A0's default 3 (killed: re-run alone once) I queued brutus1-g2-r: PAVEXACT + COMPSTEPS alone (--jobs=1) on the card df5e50ba9, right after pilot-nine63-wind, on claude/ci-results-brutus1-g2-r.
 [03:38Z] * World · rocks & ground: stone-core-b DONE (helper 2, 02:46Z, claude/ci-results-stone-core-b): 14d3da637, 216 core ids (LIVERYFRAME..LAZY): PASS 203 / FAIL 13 / NO VERDICT 0, with [both]/[branch only] marks against stone-master-1's core_master.txt. Verdict differs from master on 4: GARAGETAPS FAIL|PASS ([branch only] desktop: 'the page crashed waiting for 3 frames'), INSTANT FAIL|NO VERDICT (master's was a memory kill; the branch's 4 DIFFER rows: 3 [both], s1X [branch only]), DERIVED FAIL|PASS ([branch only] list:106 Spitfire (WIP)), BENCHTIME FAIL|PASS ([branch only] jodel wing loading 8696 ms > 8000, cessna172r bench check 7968 ms > 6000, its wing loading 10854 ms: timings, on a loaded cloud box). The other 9 FAILs (DESIGNCHECK, JOINPARITY 3, OBSTACLE, MICRO, NOCONES, TREESHEETS, WINGFLEX (3), ENGCONFIG, LAZY (1)) are FAIL on master too, rows [both].
 [03:38Z] * A0 Assist: brutus1-g6 (helper 6): card side DONE (card.txt of 8 chunks, 03:23Z); its master step is next. brutus1-glider (helper 1): card done; its master step runs now.
+[03:49Z] * A0 Assist: brutus1-g6 DONE (helper 6, claude/ci-results-brutus1-g6 @ 9053767): card df5e50ba9 77/9/1 of 87; master 9bc7a13a5 on the 8 reds that exist there. NEW rows 10 in 7 gates: ULTRALIGHT (G gearRetract on the ultralight monowheel writes gear.retract), FARSLOTS NO VERDICT (threw 'ReferenceError: FSHARE is not defined' at buildQuadSlots, _farslots_check.js:60; master PASS), REALBAND (camelm core changed 3fce4451 -> 7cca1391: empty 557.178 -> 553.848, fuelKg 72 -> 61.2), WORKSHOP 2 (3c 'NOT PLACED: engines', 3g '#gStore'), WATERDAMP (Cub sinking median frame 3.13 ms vs 2 x 1.52 ms: a CPU timing row), ENGN 1 + ANGLEDLEG 3 (not on master, ENV). Same on master: DMGSCAR 2, MISSIONFEAS 2, DMGDAMP 4. No kills. Note: ULTRALIGHT also fails on brutus1-glider's card (138c25653), master pending there.
 
 ## Running now
 pilot-nine63-wind
