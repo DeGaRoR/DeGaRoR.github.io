@@ -1,2 +1,6 @@
 job labw-gates-2 (* A0 Assist for * Garage · phone UI; list claude/a0-hp3-jobs @ 370a5647cb labw-gates-2.txt); WORKER-4, nproc 4; is-shallow false; origin/master at start 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; start 2026-12-24T17:21:09Z
 per side, one after the other, a fresh detached worktree at the SHA (HEAD checked), from flyDiy/: node tools/build.js > <side>_build.log (never committed); node tools/run_gates.js --no-build --jobs=2 --verbose --only=STAGES,COMMITHYGIENE,SHEETWORKER,ACCEPT,BENCH,BENCHTIME,BENCHTORN,BENCHREPORT,JOINPARITY,DRIVE-TRIP,PREMISES,LINEUP,TAXICLEAR,PARKED,SIMWORKER-START,SIMWORKER-PAGE,LAZY,LABEND > <side>.log 2>&1
+branch sha cbb9f096ae8fd752621a4c036185bdca8b1e5bf9 HEAD cbb9f096ae OK
+branch build exit 0
+branch run_gates exit 1 start 2026-12-24T17:21:31Z end 2026-12-24T18:28:01Z
+branch tracked changes (the build, never committed): 9
