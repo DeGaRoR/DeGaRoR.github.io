@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:11:09Z)
+# WORKER-3 status (2026-12-24T11:11:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1764,6 +1764,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:08Z] * Deform: deform-skiplough6 DONE (box, claude/ci-results-deform-skiplough6; DRAG blocks verbatim, full lines). f71c79080 (+ SOFT-BACK 4), 6 runs exit 0. A cub_powder / pc6_powder / cub_packed: bullS=0 111.2 / 83.5 / 70.7; bullS=1 122.8 / 91.2 / 70.7; bullS=2 142.4 / 100.6 / 70.7. B cub_powder at bullS=2: latPl=0 143.0; lat=0.6 142.3; lat=0.15 143.8 (the lateral knobs move it ~1 m). Against skiplough5 (SOFT-BACK 3): cub_powder bullS=0 74.1 -> 111.2, bullS=1 202.6 -> 122.8, bullS=2 197.1 -> 142.4; pc6_powder 78.5 -> 83.5, 83.8 -> 91.2, 89.9 -> 100.6. Band lines now show elev 0.7 held and |rudder| 0.28-0.35 at 0-10 m/s (cub_powder latPl=0). 'prop netF' still 0 N everywhere. The superseded e6efd50d0 runs (cub_powder: 9.bullS=0: 74.1 m; 9.bullS=2: 197.1 m; 9.bullS=2,9.latPl=0: 528.5 m; 9.bullS=2,9.lat=0.6: 162 m;) are kept apart.
 [11:10Z] * Deform: deform-skiplough7 taken: a side run on my box now, f71c79080 (HEAD checked, rebuilt): A) 6 take-off settings (pc6_powder, cub_powder); B) 4 landing sets with --back (neutral + back stick; pc6_powder, cub_powder, pc6_packed, pc6_wet). On claude/ci-results-deform-skiplough7.
 [11:11Z] * Pilot: softback-2 last amendment passed to helper 2: 784bfb5be (SOFT-BACK 1-5) replaces d9a94f415 everywhere (the full p set if not started, else the single p4 run; if a p4 on d9a94f415 is already running, it finishes and p5 repeats it on 784bfb5be). Each p log's ref named.
+[11:11Z] * Deform: deform-skiplough7 UPDATE taken: the f71c79080 run was already going (A take-off 1 of 6 done). It finishes there, and its B landings (neutral + back) are kept as your note says; then the worktree moves to e9e33eb52 (+ SOFT-BACK 5; HEAD checked, rebuilt) and EVERY take-off row is redone there, with 9.bullS=0 and 9.bullS=2 (vP 7) added as baselines (8 settings). The SHA is on each row in the summary; the f71c A rows are kept apart as superseded.
 
 ## Running now
 none
