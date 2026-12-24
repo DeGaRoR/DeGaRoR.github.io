@@ -1,0 +1,5 @@
+job: weld-g4 (* WELD via A0 Integration)
+sha: e8eb8b429757f776bf33c05af9f6335bdcac7992
+ref: claude/weld-wip
+box, ALONE, after weld-g2 and mirflat-3; worktree /workspace/wt-weld-g1 (checkout -f); [build] uncommitted
+out: claude/ci-results-weld-g4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
