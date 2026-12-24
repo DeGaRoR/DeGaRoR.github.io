@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T00:54:38Z) - steps run one at a time
+DONE
 JOB ws554b-g5 (from * Planes · fleet fixes). ref fa712a150b9164ac8a64028dca589ef08be0445f (claude/planes-ws554b-2), HEAD checked; built in my tree only (build 8b33697f19a8, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --nopose --specdiff (from flyDiy/tools)
@@ -138,7 +138,28 @@ GATE INSTANT: FAIL (4 row(s) differ)
      -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
 
 === STEP 5: node tools/run_gates.js --no-build --jobs=1 --verbose --only=GEAR,RETRACT,COWL,PANELGEAR,GEARFALL,DMGGEAR,UISMOKE,GARAGEBUGS,COMMITHYGIENE (from flyDiy)
-    2026-12-24T00:54:26Z -> running exit 
+    2026-12-24T00:54:26Z -> 2026-12-24T01:36:33Z exit 1
 --- GATE line(s):
+GATE UISMOKE: PASS
+GATE DMGGEAR: FAIL
+GATE GEARFALL: PASS
+GATE GARAGEBUGS: PASS
+GATE PANELGEAR: PASS
+GATE COMMITHYGIENE: PASS
+GATE COWL: PASS
+GATE GEAR: PASS
+GATE RETRACT: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
-  (none)
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+--- DMGGEAR rows (for the compare with master):
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
