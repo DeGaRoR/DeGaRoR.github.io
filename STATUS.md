@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T04:06:55Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.42 5.87 5.85
+- State: ALIVE. Updated: 2026-12-24T04:42:49Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.58 5.52 5.60
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-fleetcut (Deform, 00:05Z: the 20 fleet cards' sizing cuts on 173e62d788, + 3b SIZINGRULE and 3c REALBAND tables (00:32Z); out claude/ci-results-deform-fleetcut), then deform-sizecg (Deform, 01:43Z: _size_cg_probe on b24d2fa982; out claude/ci-results-deform-sizecg), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
 - ALSO RUNNING HERE (03:12Z): reds-pmbis-3 (* A0 REDS: the other 3 Cub HOME rows, f1cb81f9e -> 30bc6dbc9, probe p_pm2.sh, STEP_CUT=3600, ref f01d96d56; beside snow's core; partial pushes every ~20 min).
@@ -85,6 +85,9 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- ws554e-g2 (fly helper) -> claude/ci-results-ws554e-g2: DONE. No branch-only red row. INSTANT FAIL on both, DERIVED FAIL on both, INSTANTREL NO VERDICT on both; UISMOKE, UISMOKE-PHONE and COMMITHYGIENE PASS. PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE SKIPPED-BROWSER.
+- pl-prelink-7 (fly helper) -> claude/ci-results-pl-prelink-7: DONE. 7 PASS, 2 FAIL: ROUNDTRIP (5) and FRAMECOST (15, master's known boot/garage rows word for word). PROGRAMS SKIPPED-BROWSER.
+- deform-fleetcut (Deform helper) -> claude/ci-results-deform-fleetcut: DONE. 20 cuts, +172.04 kg in all; mirror check 0 differing; SIZING PASS 21 (via the probe --into); SIZECORE PASS. !! The real --into is REFUSED by 3 hand-formatted cards (jodel, stearman, ...): it wrote the Cub only. See its summary.
 - reds-pmbis-2 (* A0 REDS) -> claude/ci-results-reds-pmbis-2: DONE 03:00Z (24 Dec), END 0. First bad f1cb81f9e (15 Nov, train L40d: merge ready/real-canon); stage 2: 28ff894f7 (12 Nov, "REAL-CANON 4/5 PETREL-LS: the Super Petrel V4.2 ... its garage rows and the tail's truss rules"). At that step 3 of the 6 rows come in: cub:HOME:x4 verdict warn -> false; calm:hamfist verdict true -> warn; hamfist swing 2.6 -> 7.7. Its parent f9818c3b2 PASSes. The other 3 came later; this bisect does not place them.
 - deform-tfdef (helper) -> claude/ci-results-deform-tfdef: DONE deform-tfdef: K = tailRootFrame=1 + minL 0.18 vs A (today) on the 21 builds. Sizing kg: validated A +126.66 (+1.03 %) / K +102.76 (+0.84 %); user A +70.47 (+1.18 %) / K +59.78 (+1.00 %). Rule (deform-table's) A PASS 15/21, K PASS 14/21 (K's extra FAIL: minimax, 7.62 -> 7.58 g, still above ult 5.70). atCap total A 25 / K 11.
 - v2-noisetex-2 (* World - rocks & ground, a ready head) -> claude/ci-results-v2-noisetex-2: DONE 23:20Z. ready/v2-noisetex-1 5999df581: GFX, GROUNDLIB, LOOKS, GREENGRASS, PAVEMENT and KTX2 PASS (6/6).
