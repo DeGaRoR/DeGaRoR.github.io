@@ -1,6 +1,6 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3 of 20
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 14 / FAIL 0 / NO VERDICT 0
+lines done: 1, 2, 3, 4 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 28 / FAIL 0 / NO VERDICT 0
 
 SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
 LIVERYREACH            GATE LIVERYREACH: PASS [line 3]
@@ -16,3 +16,17 @@ TARR                   GATE TARR: PASS [line 3]
 GENPAIRS               GATE GENPAIRS: PASS [line 3]
 ATMOS                  GATE ATMOS: PASS [line 3]
 SNAPSHOTS              GATE SNAPSHOTS: PASS [line 3]
+WEARTAB                GATE WEARTAB: PASS [line 4]
+SKIN                   GATE SKIN: PASS [line 4]
+DUST                   GATE DUST: PASS [line 4]
+WEATHER                GATE WEATHER: PASS [line 4]
+RWYLIGHTS              GATE RWYLIGHTS: PASS [line 4]
+WEATHERPLAN            GATE WEATHERPLAN: PASS [line 4]
+WINGSTRUCT             GATE WINGSTRUCT: PASS [line 4]
+PARTS                  GATE PARTS: PASS [line 4]
+QSCUT                  GATE QSCUT: PASS [line 4]
+STORYPACK              GATE STORYPACK: PASS [line 4]
+SITE                   GATE SITE: PASS [line 4]
+WETFX                  GATE WETFX: PASS [line 4]
+AA                     GATE AA: PASS [line 4]
+STRESS                 GATE STRESS: PASS [line 4]
