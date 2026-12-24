@@ -5511,8 +5511,8 @@
   // row, every position and normal sent up again) when a body-frame node moved past a tolerance since the pose last
   // APPLIED. 0.3 mm held in flight, the engines and the air always move a node that far, so it was every frame: the
   // 'scene' slot's ~6 ms and the upload the GPU syncs on - on every aeroplane. 0.3 mm is 1/200 of a pixel at a phone's
-  // chase eye. The tolerance is now a quarter of a pixel at the NEAREST point of the aeroplane from the eye (its bounding
-  // sphere, the canvas's own pixel height - never the smaller render target: the stricter of the two), between 0.3 mm
+  // chase eye. The tolerance is now a quarter of a pixel at the NEAREST point of the aeroplane from the eye (its own box
+  // in its frame, the canvas's own pixel height - never the smaller render target: the stricter of the two), between 0.3 mm
   // (the floor: the cockpit view, the garage, any eye at or inside the sphere keep today's rule, so a shake seen from
   // the cockpit stays) and 3 mm (the cap: the wreck's WRECK_STILL, G1869). The other eyes that see the aeroplane: the
   // mirror's reflection is the main eye reflected (as far from the aeroplane, a target no finer), and the craft's own
@@ -5521,27 +5521,41 @@
   // as before, and once a second the floor is the rule (the safety net). ?posetol=0 (or FLYDIY_POSE_TOL = 0): 0.3 mm
   // everywhere, the A/B arm. Per flight: window.POSE_TOL.S (frames = every pose asked, whatever then forced it; skipped;
   // linkOnly = only the controls posed; the largest skipped move in pixels) and a 'posetol' event every 600 frames.
-  // _poseR is measured once a model: a part that leaves in flight only brings the true surface nearer than it (safe).
+  // The box is measured once a model: a part that leaves in flight only brings the true surface nearer than it (safe).
   const POSE_TOL_MIN = 3e-4, POSE_TOL_MAX = 3e-3, POSE_TOL_PX = 0.25, POSE_TOL_FORCE_MS = 1000;
   const POSE_TOL_OFF = typeof window !== 'undefined' && /[?&]posetol=0(?:&|$)/.test((window.location && window.location.search) || '');
   const poseTolS = { model: null, frames: 0, skipped: 0, linkOnly: 0, maxSkipPx: 0, posedAt: -1e9, pxM: 0, tol: POSE_TOL_MIN };
   if (typeof window !== 'undefined') window.POSE_TOL = { S: poseTolS, off: POSE_TOL_OFF };
+  const POSE_M = new THREE.Matrix4(), POSE_V = new THREE.Vector3();
   function poseTolNow(gain) {
     const S = poseTolS;
     if (S.model !== model) { S.model = model; S.frames = 0; S.skipped = 0; S.linkOnly = 0; S.maxSkipPx = 0; S.posedAt = -1e9; }
-    S.frames++; S.pxM = 0; S.tol = POSE_TOL_MIN;
+    S.frames++; S.pxM = 0; S.tol = POSE_TOL_MIN; S.why = 'floor';
     let cm = 'cockpit'; try { cm = cam.mode; } catch (er) {}   // (cam is declared further down this file: a pose before it reads the floor)
-    if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) return S.tol;
-    if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) return S.tol;   // (the safety net)
-    let R = model._poseR;
-    if (R == null) {   // the sphere round the group's origin that holds the whole aeroplane (once a model)
-      try { const b = new THREE.Box3().setFromObject(model.grp), s = new THREE.Sphere(); b.getBoundingSphere(s); model.grp.updateWorldMatrix(true, false);
-        const e = model.grp.matrixWorld.elements; R = s.radius + Math.hypot(s.center.x - e[12], s.center.y - e[13], s.center.z - e[14]); } catch (er) { R = NaN; }
-      model._poseR = R = Number.isFinite(R) ? R : 1e9;
+    S.cm = cm;
+    if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) { S.why = POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 ? 'off' : inGarage ? 'garage' : cm === 'cockpit' ? 'cockpit' : 'model'; return S.tol; }
+    if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) { S.why = 'net'; return S.tol; }   // (the safety net)
+    // the NEAREST point: the eye against the aeroplane's own box, in the group's frame (measured once a model, from the skin's
+    // rows). A sphere round the origin put a chase eye behind the tail
+    // 'inside' a long-winged aeroplane (the Twin Otter's 19.7 m span) and held the floor for ever
+    let B = model._poseBox;
+    if (B === undefined) {
+      // (the SKIN's own rows, already in the group's frame - poseModel writes them there: the rigs, the moving surfaces, the
+      // struts. Not setFromObject(grp): something under the group spans ~700 m - the node census, R 349 m - and put every eye
+      // 'inside')
+      try { B = new THREE.Box3(); const add = a => { if (!a || !a.length) return; for (let i = 0; i + 2 < a.length; i += 3) { POSE_V.set(a[i], a[i + 1], a[i + 2]); B.expandByPoint(POSE_V); } };
+        for (const L of [model.rigs, model.moving, model.strutRigs, model.surfParts]) if (L) for (const r of L) add(r && r.posAttr && r.posAttr.array);
+        if (B.isEmpty()) B = null; } catch (er) { B = null; }
+      model._poseBox = B; model._poseR = B ? B.getSize(POSE_V).length() / 2 : 1e9;
     }
-    const e = model.grp.matrixWorld.elements, d = Math.hypot(camera.position.x - e[12], camera.position.y - e[13], camera.position.z - e[14]) - R;
+    const R = model._poseR;
+    if (!B) { S.why = 'nobox'; return S.tol; }
+    POSE_M.copy(model.grp.matrixWorld).invert(); POSE_V.copy(camera.position).applyMatrix4(POSE_M);
+    const d = B.distanceToPoint(POSE_V);
     const h = (renderer.domElement && renderer.domElement.height) || 0;
-    if (!(d > 0) || !(h > 0)) return S.tol;
+    S.d = d; S.R = R; S.h = h;   // (the read-outs: window.POSE_TOL.S)
+    if (!(d > 0) || !(h > 0)) { S.why = d > 0 ? 'canvas' : 'inside'; return S.tol; }
+    S.why = 'eye';
     S.pxM = (camera.fov * Math.PI / 180) / h * d / (gain || 1);   // metres of node move a pixel (the drawn move is the node's x gain)
     S.tol = Math.min(POSE_TOL_MAX, Math.max(POSE_TOL_MIN, POSE_TOL_PX * S.pxM));
     return S.tol;
