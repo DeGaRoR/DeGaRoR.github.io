@@ -147,24 +147,24 @@ DMGTYRE FAIL | FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against th
 DMGFABRIC PASS
 DMGCOMPOSITE PASS
 DMGSCAR FAIL | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar (+1 more FAIL rows in G10.log)
-DMGOCCUPANT (not run yet)
-GFX (not run yet)
-BACKGUARD (not run yet)
-PROGRAMS (not run yet)
-CUTFOLD (not run yet)
-COVER (not run yet)
-COVERGROW (not run yet)
-COVERBLOCKS (not run yet)
-WORLDRAIL (not run yet)
-TREEPACKJS (not run yet)
-GRASSSIDES (not run yet)
-GREENGRASS (not run yet)
-LAWN (not run yet)
-FRAMECOST (not run yet)
-CABINFAR (not run yet)
-GAUGECULL (not run yet)
-ROUNDTRIP (not run yet)
-HOUSEWORKER (not run yet)
+DMGOCCUPANT PASS
+GFX PASS
+BACKGUARD PASS
+PROGRAMS PASS
+CUTFOLD PASS
+COVER PASS
+COVERGROW PASS
+COVERBLOCKS PASS
+WORLDRAIL PASS
+TREEPACKJS PASS
+GRASSSIDES PASS
+GREENGRASS PASS
+LAWN PASS
+FRAMECOST FAIL | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180 (+14 more FAIL rows in G11.log)
+CABINFAR FAIL | FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit 0  | off exit null
+GAUGECULL PASS
+ROUNDTRIP FAIL | FAIL cub: the page booted and made its five trips  (exit null: ) (+3 more FAIL rows in G11.log)
+HOUSEWORKER FAIL | FAIL local: the child failed (null) (+3 more FAIL rows in G11.log)
 PAVEXACT (not run yet)
 STRIPWORKER (not run yet)
 ROADLOD (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 127 / FAIL 19 / NO VERDICT 0 / SKIPPED 38 / not run yet 272 of 456
+totals: PASS 141 / FAIL 23 / NO VERDICT 0 / SKIPPED 38 / not run yet 254 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -583,3 +583,35 @@ totals: PASS 127 / FAIL 19 / NO VERDICT 0 / SKIPPED 38 / not run yet 272 of 456
    GATE DMGSCAR: FAIL (2 of 111)
       FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
       FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+--- FRAMECOST: FAIL
+   GATE FRAMECOST: FAIL (15)
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- CABINFAR: FAIL
+   GATE CABINFAR: FAIL (1)
+    FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit 0  | off exit null
+--- ROUNDTRIP: FAIL
+   GATE ROUNDTRIP: FAIL (4)
+      FAIL cub: the page booted and made its five trips  (exit null: )
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- HOUSEWORKER: FAIL
+   GATE HOUSEWORKER: FAIL (4)
+      FAIL local: the child failed (null)
+      FAIL cold: the child failed (null)
+      FAIL warm: the child failed (null)
+      FAIL partial: the child failed (null)
