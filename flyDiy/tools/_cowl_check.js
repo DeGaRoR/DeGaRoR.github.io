@@ -870,8 +870,11 @@ ok('  ...and reports that it already fits', big.fits);
     // the cowls: the tool's presets and the open-pit fleet's own (Moth, Stearman, Camel, roadster) plus the Cub
     const cowls = Object.keys(C.PRESETS).map(n => [n, C.PRESETS[n].p]);
     for (const f of ['candidates/tigermoth_2026-10.json', 'candidates/stearman_2026-10.json', 'candidates/camel_2026-10.json', 'candidates/roadster_2026-11.json', 'cub_2026-09-20.json', 'cessna172r_2026-11-08.json', 'candidates/carbon_cub_ss.json']) {
-      try { const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'builds', f), 'utf8'));
-        const cg = (j.spec && j.spec.cage) || j.cage || (j.def && j.def.cage) || j, p = {};
+      // (JOINPARITY, A0 24 Dec: each card read through the game's load door, tools/_load_build.js - the cowl rows the game
+      // flies, as the game loads the card; one child per build, cached by content)
+      try { if (!fs.existsSync(path.join(__dirname, '..', 'builds', f))) continue;
+        const j = require('./_load_build.js').loadBuild('builds/' + f);
+        const cg = (j.spec && j.spec.cage) || {}, p = {};
         for (const k in cg) if (/^cw_/.test(k) && cg[k] != null) p[k.slice(3)] = cg[k];
         if (Object.keys(p).length) cowls.push([f, p]); } catch (e) { /* not on this checkout */ }
     }

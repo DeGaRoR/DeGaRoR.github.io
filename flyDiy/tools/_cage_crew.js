@@ -953,7 +953,7 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   let wx = onFace != null ? onFace
     : A.wallAt ? A.wallAt(sx >= 0 ? 1 : -1, yT, zT) : (sx >= 0 ? 1 : -1) * Math.max(0.2, A.halfW * 0.90);
   // THE QUADRANT SEATED UNDER ITS WHOLE FOOTPRINT (WS-299 follow-up, 22 Dec: the Cub's stops stood 3-5 mm out through
-  // the left door's skin, one plate corner 4 mm, crew_cut/poke.py on builds/cub_2026-09-20_corrected.json). The wall was
+  // the left door's skin, one plate corner 4 mm, crew_cut/poke.py on the corrected Cub card). The wall was
   // read once, at the plate's centre; the door steps 4 mm in under the stops, which reach 2.4 cm above the plate's top
   // edge and stand 1 mm proud of its face. Read the innermost wall (the exact A.wallIn, else wallAt) at the plate's
   // corners and at every stop; where that is inboard of the centre's reading, seat the plate so the stops' faces sit
