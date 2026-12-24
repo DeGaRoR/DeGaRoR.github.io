@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T06:23:08Z (UTC)
+- updated: 2026-12-24T06:24:35Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (livery-pod-1 here; gliders-gates2 on heads-1). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE. Nothing running HERE; gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -31,7 +31,6 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- livery-pod-1 (from * Livery, for A0/Assist: GATE POD's brutus-1-only red; jobs/livery_pod_1.sh + pod_dump.js @7cf85df2a, UNEDITED, run from the full clone's root; master 9bc7a13a5 vs brutus tip c3e527099, a bisect on the cub's pod-off def digest; node): HERE since 06:23Z. out: claude/ci-results-livery-pod-1
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): sent to heads-1 at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
@@ -39,6 +38,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- livery-pod-1 (from * Livery; jobs/livery_pod_1.sh @7cf85df2a unedited; HERE 06:22-06:24Z): DONE. First moving merge b1bf1f6a8 (ws553-dash-a-3): spec.systems.layoutV absent -> 2 in cub, jodel, c172. See For A0. out: claude/ci-results-livery-pod-1
 - rset3 (from * World · airfields, WS-579; bc8deeaea = claude/pav-prof-1, built; HERE 05:40-06:02Z): DONE. ROADLOD PASS; FRAMECOST FAIL (23). The base 61d1d8b78 (brutus-1, built) gives FRAMECOST FAIL (23) with the 23 rows word for word the same, so that red is the base's (ci/rset3/base/). out: claude/ci-results-rset3
 - rset1 (from * World · airfields, WS-579; 80d6e86d5 = claude/pav-prof-1, built; HERE 04:24-05:37Z): DONE. 0 PASS / 3 FAIL.
   - ROADLOD FAIL (5): 8k, 10b, 11a, 11c, 11d (the zero cut's rollanim fallbacks, bufferSubData in the roll-out, the settled draw).
