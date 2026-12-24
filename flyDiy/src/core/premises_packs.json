@@ -15,8 +15,8 @@
       "mk_mp_air",
       "mk_mf_air"
      ],
-     "record": "03561262b76eedbd",
-     "mods": 214,
+     "record": "78b715632cc601d2",
+     "mods": 213,
      "places": {
       "things": 568,
       "cells": 78,
@@ -26,16 +26,16 @@
      "raster": {
       "tiles": 50020,
       "cells": 776,
-      "nodes": 81151716,
-      "raw": 650426624,
+      "nodes": 81139044,
+      "raw": 650325248,
       "worstMm": 0.0331
      }
     },
     {
      "name": "town",
      "drop": [],
-     "record": "93065714797f08cb",
-     "mods": 283,
+     "record": "5fb6ffa323a0aae2",
+     "mods": 282,
      "places": {
       "things": 1052,
       "cells": 107,
@@ -45,8 +45,8 @@
      "raster": {
       "tiles": 53728,
       "cells": 800,
-      "nodes": 94500080,
-      "raw": 757302912,
+      "nodes": 94487408,
+      "raw": 757201536,
       "worstMm": 0.0331
      }
     }
@@ -69,19 +69,19 @@
      "town"
     ],
     "bytes": {
-     "raw": 884175664,
-     "ship": 137917464
+     "raw": 884074288,
+     "ship": 137878421
     },
     "fetched": {
      "default": {
       "cells": 776,
-      "raw": 650426624,
-      "ship": 103948651
+      "raw": 650325248,
+      "ship": 103909608
      },
      "town": {
       "cells": 800,
-      "raw": 757302912,
-      "ship": 116894568
+      "raw": 757201536,
+      "ship": 116855525
      }
     },
     "cells": [
@@ -13300,8 +13300,8 @@
        41,
        -23
       ],
-      "sig": "g1-85a761e40db09d49",
-      "src": "media/world/jolene/premises/r_41_m23.84ba1d27.bin",
+      "sig": "g1-8322105d28992479",
+      "src": "media/world/jolene/premises/r_41_m23.a5c3d43b.bin",
       "raw": 229872,
       "tiles": 39,
       "in": [
@@ -13314,9 +13314,9 @@
        42,
        -23
       ],
-      "sig": "g1-44da96cf3b8257e9",
-      "src": "media/world/jolene/premises/r_42_m23.328f728f.bin",
-      "raw": 1389424,
+      "sig": "g1-9e6008527508c26a",
+      "src": "media/world/jolene/premises/r_42_m23.e7aa5e43.bin",
+      "raw": 1288048,
       "tiles": 155,
       "in": [
        "default",
