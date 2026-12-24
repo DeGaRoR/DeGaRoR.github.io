@@ -4,3 +4,5 @@ line 01 start 16:35:18Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 01 exit 0 16:35:25Z
 line 02 start 16:35:27Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,LOOKS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
 line 02 exit 0 16:36:32Z
+line 03 start 16:36:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,BIOME,LAWN,FIN,FLOATKIT,HUB,HULLOVER,CITYHOST,DMGLOOK,GEOPARITY,LIVERY10
+line 03 exit 0 16:40:29Z
