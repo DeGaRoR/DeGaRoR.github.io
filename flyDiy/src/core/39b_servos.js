@@ -577,14 +577,16 @@ function makeServos(sim, def, opts) {
     // yaw on the roll; P-D alone held it with a standing error: the metal Cessna rotated 4.1 deg off its heading),
     // forgotten when the steer was not flown a step ago, and handed to the air's slip trim so the lift-off is bumpless
     const t = now();
-    // FLARE-RISE 5 (the Pilot's reds: cub:HOME x2 / x4 / hamfist, the roll-out's swing): ...AND AT THE TOUCH IT IS THE AIR'S
-    // RUDDER. The loop is P-D on the heading error, and its trim started at 0: the decrab's 0.15 that held the Cub straight
-    // in 4 m/s across (x4) was dropped in one step (0.148 -> 0.065 -> -0.026) and came back only as the weathervane built an
+    // FLARE-RISE 5 (the Pilot's reds: cub:HOME x2 / x4 / hamfist, the roll-out's swing): ...AND AT THE TOUCH THE AIR'S RUDDER
+    // CARRIES ON. The loop is P-D on the heading error, and it started from 0: the decrab's 0.15 that held the Cub straight in
+    // 4 m/s across (x4) was dropped in one step (0.148 -> 0.065 -> -0.026) and came back only as the weathervane built an
     // error - 15.6 deg of it, the whole crosswind angle (atan 4 / 15), the rudder on its stop 1.8 s late. The landing hands its
-    // rudder over (43 at the touch: gHand), as the lift-off takes the ground's (G2080); on a closed throttle the trim bleeds
-    // off in 1 s below, as before
-    if (t - S.gIT > 0.1) S.gI = S.gHand != null ? clamp(-S.gHand, -g('drTrimMax'), g('drTrimMax')) : 0;
-    S.gHand = null;
+    // rudder over (43 at the touch: gHand) as a feed-forward that fades in 1 s (gFF), never into the trim above: under power
+    // that trim is G2080's integral, held and wound, and the handed rudder stood on the roll (flare-2's WS109 4: the Expert
+    // Jodel touched Mountainside's 31 % on the push's full power, hopped, swung 37 deg at 4.6 m/s and parked on its loop)
+    if (t - S.gIT > 0.1) { S.gI = 0; S.gFF = 0; }
+    if (S.gHand != null) { S.gFF = clamp(S.gHand, -g('drTrimMax'), g('drTrimMax')); S.gHand = null; }
+    else if (S.gFF) S.gFF -= S.gFF * Math.min(1, S.dt / 1.0);
     S.gIT = t;
     // G2450 (EAST-POINT-DEPART): ...UNDER POWER ONLY. The swirl and the P-factor it trims scale with the power; on a
     // landing's roll-out (the throttle closed) there is no standing yaw, and the integral only lagged the heading loop:
@@ -599,7 +601,7 @@ function makeServos(sim, def, opts) {
     if ((c.thr || 0) > 0.3) { if (!hold) S.gI = clamp(S.gI + g('steerI') * e * S.dt, -g('steerIMax'), g('steerIMax')); }
     else S.gI -= S.gI * Math.min(1, S.dt / 1.0);
     S.drTrim = clamp(-S.gI, -g('drTrimMax'), g('drTrimMax'));
-    c.dr = clamp(-kP * e - kD * S.eR - S.gI, -drMax, drMax);
+    c.dr = clamp(-kP * e - kD * S.eR - S.gI + (S.gFF || 0), -drMax, drMax);
     // G3077 (TORQUE-RETUNE-66): THE TOE BRAKE WHEN THE RUDDER RUNS OUT (FAA-H-8083-3: differential braking where the rudder
     // alone cannot hold the direction). Under power on the wheels, the heading demand past the rudder's stop goes to the
     // brake on the side the nose must turn to (G1938's brakeD: > 0 yaws as dr > 0 does), brakeDK per unit of rudder
