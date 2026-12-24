@@ -8110,8 +8110,11 @@
   // compiled as scuffPrelink's (compileSliced: the craft dressed in the world, its lights key them) and first-drawn
   // (warmDrawSliced). FLYDIY_CRASH_PRELINK = false: off (the A/B).
   if (typeof window !== 'undefined') window.FLYDIY_CRASH_PRE = () => (model && model.crashPre ? Object.assign({}, model.crashPre, { job: undefined }) : null);
-  function crashPrelink(inW) {
+  function crashPrelink(inW, bg) {
     if (window.FLYDIY_CRASH_PRELINK === false || !model || model.gen || !craft || typeof PROG_WARM === 'undefined' || !PROG_WARM.standIn) return null;
+    // (SLICED LATE LINKS 2a, ?latelinks=bg: bg = the background run in the LIVE garage - asleep, no wake of the live materials; the
+    //  roll-out's call, awake, runs it once more for what keys differ awake: the two-state glass)
+    if (model.crashPre && model.crashPre.asleep && !bg) { const J = model.crashPre.job; if (!model.crashPre.done && J) return J.then(() => crashPrelink(inW)); model.crashPre = null; }
     // ONCE A MODEL (PERF-LEAD 23 Nov, the user's row 3: world loading 60 s with its background work, ideally in the garage):
     // the loading's 'spec' (craftStart: craftEarly) runs it in the background; the craft step's second compileCraftLinks,
     // under the roll-out's screen, finds it done and pays nothing. Its cost: model.crashPre (FLYDIY_CRASH_PRE())
@@ -8124,7 +8127,8 @@
     const plain = (g, m, nm) => { if (!m || !g) return; const k = 'P|' + g.uuid + '|' + m.uuid; if (seen.has(k)) return; seen.add(k);
       const p = new THREE.Mesh(g, m); p.name = nm; p.frustumCulled = false; CG.add(p); only.push(p); };
     const mats = o => (Array.isArray(o.material) ? o.material : [o.material]).filter(Boolean);
-    if (W && S) { W.pre++; S.wakeSet(W); }
+    const wake = !bg;
+    if (wake && W && S) { W.pre++; S.wakeSet(W); }
     try {
       craft.traverse(o => {
         if (!o.isMesh || !o.geometry || (o.userData && o.userData.cutTwin)) return;
@@ -8156,14 +8160,14 @@
         for (const m of WSG.children) for (const mt of mats(m)) { plain(m.geometry, mt, 'crashPrelink:ws'); if (typeof brkCutMat === 'function') plain(m.geometry, brkCutMat(mt), 'crashPrelink:wscut'); }
       }
     } catch (e) { console.warn('crash prelink (wing structure):', e && e.message); }
-    const done = () => { if (W && S) { W.pre--; S.wakeSet(W); } if (WSG) { try { WING_STRUCT.dispose(WSG); } catch (e) {} WSG = null; } };
+    const done = () => { if (wake && W && S) { W.pre--; S.wakeSet(W); } if (WSG) { try { WING_STRUCT.dispose(WSG); } catch (e) {} WSG = null; } };
     if (!CG.children.length) { done(); model.crashPre = { n: 0, done: true }; return null; }
     let job;
     try {
       job = compileSliced(CG, tgt, scene, false, inW)
         .then(() => { lateBgPh('crash-warm'); return warmDrawSliced(scene, tgt, null, only, inW); });
     } catch (e) { job = Promise.reject(e); }
-    const CP = model.crashPre = { n: CG.children.length, gatherMs: +(performance.now() - t0).toFixed(1), prog0, at: inGarage ? 'garage' : 'world', t0 };
+    const CP = model.crashPre = { n: CG.children.length, gatherMs: +(performance.now() - t0).toFixed(1), prog0, at: inGarage ? 'garage' : 'world', t0, asleep: !wake };
     CP.job = shaderProgress(job.then(done, e => { done(); console.warn('crash prelink:', e && e.message); })
       .then(() => { CP.wallMs = Math.round(performance.now() - t0); CP.programs = prog0 != null && renderer.info.programs ? renderer.info.programs.length - prog0 : null; CP.done = true; }), 'world', 60000, 'crash');
     return CP.job;
@@ -17816,7 +17820,7 @@
     B.xrayRun = true;
     lateBgPh('xray');
     Promise.resolve().then(() => compileXrayVariants())
-      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
+      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow, true); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
       .then(() => { B.ms = Math.round(performance.now() - B.startedAt); B.scuffLinks = progs() - n0 - B.xrayLinks; lateBgPh('done'); B.done = true; B.running = false; },
             e => { B.xrayRun = false; B.running = false; B.err = String(e && e.message); console.warn('late links (background):', e && e.message); });
   }
