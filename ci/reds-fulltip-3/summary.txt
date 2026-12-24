@@ -77,7 +77,11 @@ line 06 (rc 1): PAGERIG CARDS GARAGERES LAZY TREEHIT CTXRESTORE ROCKMAP
   TREEHIT            PASS: GATE TREEHIT: PASS
   CTXRESTORE         PASS: GATE CTXRESTORE: PASS
   ROCKMAP            PASS: GATE ROCKMAP: PASS
-line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
+line 07 (rc 1): SOAR CONTACT ENGUNITS PLAN
+  SOAR               PASS: GATE SOAR: PASS
+  CONTACT            FAIL: GATE CONTACT: FAIL
+  ENGUNITS           FAIL: GATE ENGUNITS: FAIL (3)
+  PLAN               PASS: GATE PLAN: PASS
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
 line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
@@ -99,5 +103,16 @@ FAIL rows, word for word (per gate):
   FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
 -- LAZY
     FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+-- CONTACT
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+    FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+-- ENGUNITS
+  FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+  FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 452 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+  FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 66 / FAIL 2 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 68 / FAIL 4 / NO VERDICT 0
