@@ -3170,7 +3170,11 @@ function makePilot(sim, def, world, opts) {
         // 31.4 m/s, on the 1.15 Vs0 floor, so the assist wound up to its 0.30 and nothing took it off: two IO-360s at 0.30 climbed
         // it +0.3 to +1.0 m/s from 1.4 m and it floated to 'go-around floating with 428 m left', twice. Rising in the flare the
         // assist comes off (1/s), as on a tight strip
-        const rising = vcg[1] > 0.15;
+        // (flr-2, the Push-pull starter's fitted birth - flap 0.85, 1001 kg, 25-29 m/s: the round-out ballooned to 6 m and the
+        //  assist, under 1.15 Vs0 at 0.40, then HELD it level at 4-6 m for 15 s, sawing 0-0.40 on the rise alone - vs 0 +- 0.3,
+        //  the hold-off asking -1.2: 'floating with 534 m left' again. The cushion is for a sink FASTER than the hold-off asks:
+        //  sinking slower than that by 0.3 m/s, or rising, it comes off)
+        const rising = vcg[1] > 0.15 || (flDbg && Number.isFinite(flDbg.vsC) && vcg[1] > flDbg.vsC + 0.3);
         pAsst = clamp(pAsst + (rising ? -1.0 : sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
         if (pAsst > 0) c.thr = clamp(c.thr + pAsst, 0, 1);
       } else pAsst = 0;
