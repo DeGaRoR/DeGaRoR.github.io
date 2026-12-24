@@ -1498,11 +1498,11 @@ const GROUND_DEF = GROUND_SURF[0];
 // the powder, where real fresh snow takes a ski deeper and then stiffens as it compacts - a two-regime snow is the SKIS
 // session's to add if its gates need it (a row field, absent = this law)
 const GROUND_SOFT = {
-  // SKI-MU (A0 24 Dec, the ski-roll table with Pilot): packed was 0.04 / 0.08 - SKI-REFERENCES 4.6's "ideal, -3 C
-  // 0.03-0.05" optimum, glare-ice slippery for a rolled strip (a PC-6 from 22 m/s on the flat needed ~620 m; real ski
-  // landings on packed run "a few hundred metres"). Now 0.10 / 0.20: inside 4.6's "cold dry, -10 C or colder,
-  // 0.10-0.20" band - the snow the game's winter strips stand for - breakout "about 2x kinetic" (4.1)
-  8:  { k: 3.0e7, n: 1.0, zMax: 0.03, ski: [0.10, 0.20] },   // packed: a little loose on a rolled base, cold (ski: cold dry)
+  // SKI-MU (A0 24 Dec): packed's 0.04 / 0.08 checked against the FLOWN rolls, and kept. Pilot's skiroll-1/-2 (flat, no pilot,
+  // from 1.15 Vs0, idle, landing flap): the PC-6 at 1460 kg slides 323 m, the Carbon Cub 168 m - the sole's 0.04 plus the air
+  // at the three-point attitude (~0.0019 V^2 on the PC-6) - against a real Super Cub's ~365 m on hard, icy snow
+  // (supercub.org): already at or under the real anchors, so no move to 4.6's cold-dry band; take-off moves 3-7 % between them
+  8:  { k: 3.0e7, n: 1.0, zMax: 0.03, ski: [0.04, 0.08] },   // packed: a little loose on a rolled base, cold (ski: ideal)
   // DEEP SNOW (the user, 15 Nov: "model the deep snow wheel effect ... I would expect this to fail without skis. That's the
   // whole point"): powder and wet snow are a VIRGIN layer, not a settled strip - Bekker's own fresh-snow stiffness (Wong's
   // table: n 1.6, kc 4.37 kN/m^2.6, kphi 196.72 kN/m^3.6 -> ~2e5 at a tyre's width; SKIS' sole reads the same), so a tyre
