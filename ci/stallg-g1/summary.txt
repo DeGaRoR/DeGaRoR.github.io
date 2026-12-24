@@ -1,4 +1,4 @@
-RUNNING stallg-g1
+RUNNING stallg-g1: batch 1 of 1 since 2026-12-24T00:35:38Z
 PILOTMATRIX (not run yet)
 APSMOOTH (not run yet)
 WS109 (not run yet)
