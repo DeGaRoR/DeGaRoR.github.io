@@ -1,4 +1,4 @@
-DONE flr-b2: F 5/5/0 vs BASE 5/5/0 (APSMOOTH F NOT RUN / BASE RUNNING)
+DONE flr-b2: F 5/5/0 vs BASE 5/5/0 (APSMOOTH F FAIL / BASE FAIL)
 (P/F/NV = PASS/FAIL/NO VERDICT counts over the 10 PART 1 gates)
 
 gate         F                              BASE
@@ -12,7 +12,7 @@ TAILWHEEL    FAIL                           FAIL
 GLIDE        PASS                           PASS
 TOW          FAIL                           FAIL
 SAILPLANE    PASS                           PASS
-APSMOOTH     NOT RUN                        RUNNING
+APSMOOTH     FAIL                           FAIL
 
 ==== PILOTMATRIX: F FAIL | BASE FAIL
   F GATE lines: GATE PILOTMATRIX: FAIL (3 regressed)
@@ -325,6 +325,35 @@ wall            5481.6 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ==== F APSMOOTH (PART 2): GATE lines / summary as printed:
+  FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.06 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+  FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
+GATE APSMOOTH: FAIL
+──────── summary ────────
+APSMOOTH  FAIL  1535.6 s
+total           1535.6 s
+
+BATTERY: FAIL — never deliver red.
 
 ==== BASE APSMOOTH (PART 2): GATE lines / summary as printed:
+  FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+  FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
+GATE APSMOOTH: FAIL
+──────── summary ────────
+APSMOOTH  FAIL  1412.1 s
+total           1412.1 s
 
+BATTERY: FAIL — never deliver red.
+
+==== APSMOOTH: rows that differ between the sides, word for word
+  only in F:
+F      FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.06 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+F    APSMOOTH  FAIL  1535.6 s
+F    total           1535.6 s
+  only in BASE:
+BASE   FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+BASE APSMOOTH  FAIL  1412.1 s
+BASE total           1412.1 s

@@ -1,0 +1,17 @@
+job: flr-b2
+BASE: 3456d75dfa3e7c6987a6fc70384617450e12619c (pinned; claude/a0-brutus-1 had moved to 88761dc5a, not used)
+F: 77c44c1643b6321adf232776d72ce4df28a4de7c (claude/pilot-flarerise-b2)
+Each side: a fresh detached worktree, git rev-parse HEAD matched, is-shallow false. Nothing edited; builds never committed.
+nproc: 4; memory: 15 GB
+UTC times:
+  BASE build 2026-12-24T18:08:53Z (exit=0); PART 1 gates 2026-12-24T18:08:56Z -> 2026-12-24T19:40:18Z (exit=1)
+  F    build 2026-12-24T19:40:18Z (exit=0); PART 1 gates 2026-12-24T19:40:21Z -> 2026-12-24T21:13:24Z (exit=1)
+  BASE APSMOOTH 2026-12-24T21:13:24Z -> 2026-12-24T21:36:56Z (exit=1)
+  F    APSMOOTH 2026-12-24T21:36:56Z -> 2026-12-24T22:02:32Z (exit=1)
+commands, from flyDiy/:
+  node tools/build.js > ../ci/flr-b2/<k>_build.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PILOTMATRIX,PILOT,WS109,STOL,TAKEOFF,UNIFY,TAILWHEEL,GLIDE,TOW,SAILPLANE > ../ci/flr-b2/<k>_gates.log 2>&1
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=APSMOOTH > ../ci/flr-b2/<k>_aps.log 2>&1
+Every PART 1 gate and shard had its GATE line, so nothing was rerun. APSMOOTH did not hit the cap on either side.
+CHROME was not set; the runs found their own browser.
+dmesg OOM kills during the job: none (0 kill lines since boot)
