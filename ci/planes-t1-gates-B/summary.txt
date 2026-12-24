@@ -1,4 +1,4 @@
-RUNNING  so far: 19 PASS / 5 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
+RUNNING  so far: 28 PASS / 7 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
 JOB planes-t1-gates-B on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -170,17 +170,19 @@ UNIFY: shard 0/4 GATE UNIFY: FAIL; shard 1/4 GATE UNIFY: FAIL; shard 2/4 GATE UN
       FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
       FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
       FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
-WATERTANK: (running - B05)
-FLIGHTQ: (running - B05)
-SAILPLANE: (running - B05)
-PROFILE: (running - B05)
-DRIVE-TRIP: (running - B05)
-TOW: (running - B05)
-TRAILER: (running - B05)
-WINCH: (running - B05)
-DEFAULT: (running - B05)
-WEIGHT: (running - B05)
-DRAG: (running - B05)
+WATERTANK: GATE WATERTANK: PASS   [PASS, B05]
+FLIGHTQ: GATE FLIGHTQ: FAIL (1)   [FAIL, B05]
+        FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+SAILPLANE: GATE SAILPLANE: PASS   [PASS, B05]
+PROFILE: GATE PROFILE: PASS   [PASS, B05]
+DRIVE-TRIP: GATE DRIVE-TRIP: PASS   [PASS, B05]
+TOW: shard 0/3 GATE TOW: FAIL; shard 1/3 GATE TOW: PASS; shard 2/3 GATE TOW: PASS   [FAIL, B05]
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+TRAILER: GATE TRAILER: PASS   [PASS, B05]
+WINCH: GATE WINCH: PASS   [PASS, B05]
+DEFAULT: GATE DEFAULT: PASS   [PASS, B05]
+WEIGHT: GATE WEIGHT: PASS   [PASS, B05]
+DRAG: GATE DRAG: PASS   [PASS, B05]
 ALTIPORT: (not run yet - B06)
 SKISARDENT: (not run yet - B07)
 BATTPLACE: (not run yet - B07)
