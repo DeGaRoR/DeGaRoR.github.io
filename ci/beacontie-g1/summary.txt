@@ -1,4 +1,4 @@
-PARTIAL (12 of 106 cards so far)
+beacontie-g1 results
 == B (tree d0ba77fd91fc12849922f7eaab76afe31fd4074d, the fix)
 B1 (_instant_check --builds cub --interrupt stSpan): B1 exit 0 (412 s)
   wall cub: 412 s (boot 200 s; slowest rows seatH 14 s, dashBack 13 s, roofY 11 s)
@@ -23,6 +23,7 @@ red rows: none (no FAIL/DIFFER line in B1, B2 or B3)
 A HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f ok
 A build exit 0
 A1 limit raised from 100 min to 7 h at WORKER-3's request (21:53Z): the timeout wrapper was killed, node pid 20341 kept running; the exit code of the orphaned process can't be read, so completion is judged by the TIEFLEET line
+A1 stopped 22:25Z at 12 of 106 cards on Planes' priority (node 20341, its child and the watcher killed); continues as beacontie-g2
 cards so far: 12 of 106
 -- non-'same' and TIEFLEET lines:
 (no TIEFLEET line yet)
@@ -40,3 +41,5 @@ same   list:41 Super Petrel LS  (builds/candidates/superpetrel_V4_2.json)  slice
 same   list:53 Ruckus Solo 103  (builds/candidates/ruckus_std_2026-11-09.json)  slices 3  lamps 23  258 s
 same   list:54 Ruckus Back-Country  (builds/candidates/ruckus_2026-11-09.json)  slices 3  lamps 23  251 s
 same   list:47 Carbon Cub SS  (builds/candidates/carbon_cub_ss.json)  slices 0  lamps 0  268 s
+A1 stopped at 12 of 106 cards on Planes' priority; continues as beacontie-g2 (no TIEFLEET line: the run did not finish)
+DONE beacontie-g1

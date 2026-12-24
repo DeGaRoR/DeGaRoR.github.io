@@ -6,3 +6,4 @@ B3 exit 0 (43 s)
 A HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f ok
 A build exit 0
 A1 limit raised from 100 min to 7 h at WORKER-3's request (21:53Z): the timeout wrapper was killed, node pid 20341 kept running; the exit code of the orphaned process can't be read, so completion is judged by the TIEFLEET line
+A1 stopped 22:25Z at 12 of 106 cards on Planes' priority (node 20341, its child and the watcher killed); continues as beacontie-g2
