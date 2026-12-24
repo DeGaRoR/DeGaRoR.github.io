@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-24T06:21:32Z
+2026-12-24T06:21:40Z
 RUNNING: idle since 06:19Z
-QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: FREE / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: deform-ulretract (Deform; FIX 8437f04d4 vs BASE c361a101f, ULTRALIGHT+COMMITHYGIENE --jobs=1) / 6 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
+QUEUE PLACES: 1 WORKER-4: idle since 06:19Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: deform-ulretract (Deform; FIX 8437f04d4 vs BASE c361a101f, ULTRALIGHT+COMMITHYGIENE --jobs=1) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
