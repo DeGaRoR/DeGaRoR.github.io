@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T15:24:44Z (UTC)
+- updated: 2026-12-24T15:33:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
-- last progress: 15:24Z [run_gates] 109/510 jobs done · running AUDIO 217 s, GPSFACE 135 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 15:33Z [run_gates] 115/510 jobs done · running ROOMMERGE 161 s, DESIGNCHECK 114 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end)
 
 ## Finished jobs
