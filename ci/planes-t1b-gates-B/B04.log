@@ -1,0 +1,11 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=UNIFY
+# HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 checked
+# UTC start 2026-12-24T10:13:02Z
+[run_gates] 0/4 jobs done · running UNIFY/0 30 s, UNIFY/1 30 s
+[run_gates] 0/4 jobs done · running UNIFY/0 60 s, UNIFY/1 60 s
+[run_gates] 0/4 jobs done · running UNIFY/0 90 s, UNIFY/1 90 s
+[run_gates] 0/4 jobs done · running UNIFY/0 120 s, UNIFY/1 120 s
+[run_gates] 0/4 jobs done · running UNIFY/0 150 s, UNIFY/1 150 s
+[run_gates] 0/4 jobs done · running UNIFY/0 180 s, UNIFY/1 180 s
+[run_gates] 0/4 jobs done · running UNIFY/0 210 s, UNIFY/1 210 s
+[run_gates] 0/4 jobs done · running UNIFY/0 240 s, UNIFY/1 240 s
