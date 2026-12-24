@@ -1,0 +1,8 @@
+# JOB labw-gates-2: 18 node gates, branch vs base, for * Garage · phone UI via A0 Assist (A0's item 2). Out: claude/ci-results-labw-gates-2 (commit flyDiy/ci/labw-gates-2 only; never a build or a source file). ~1-1.5 h.
+# BRANCH = claude/ready/lab-workers-2 cbb9f096ae (sources only: BUILD it). BASE = claude/ready/lab-workers-1 92415437bc (sources only: BUILD it).
+# For each SIDE in (branch cbb9f096ae, base 92415437bc), one after the other:
+#   git fetch -q origin claude/ready/lab-workers-2 claude/ready/lab-workers-1 && git checkout -q -f <sha> && test "$(git rev-parse --short=10 HEAD)" = "<sha>" || { echo WRONG HEAD; exit 9; }
+#   mkdir -p flyDiy/ci/labw-gates-2; (cd flyDiy && node tools/build.js > ci/labw-gates-2/<side>_build.log 2>&1)
+#   (cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=STAGES,COMMITHYGIENE,SHEETWORKER,ACCEPT,BENCH,BENCHTIME,BENCHTORN,BENCHREPORT,JOINPARITY,DRIVE-TRIP,PREMISES,LINEUP,TAXICLEAR,PARKED,SIMWORKER-START,SIMWORKER-PAGE,LAZY,LABEND > ci/labw-gates-2/<side>.log 2>&1)
+#   git checkout -q -f -- . (drop the build before the next side; keep flyDiy/ci/labw-gates-2 aside and restore it)
+# summary.txt: a table gate | branch | base, every FAIL row word for word on each side, and the rows that differ between sides.
