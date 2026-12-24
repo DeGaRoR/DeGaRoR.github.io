@@ -87,7 +87,24 @@ const PAVEMENT = (() => {
   // f - the flat grey, and every discard of the program stripped (early depth test free). C0 - f = the pavement's shading; fd - f = what a
   // discard in the program costs (the 1060's early-Z, A0 / Perf 24 Dec)
   const TOP_M = typeof location !== 'undefined' && /[?&]pavtop=(z|fd|f)(?:&|$)/.exec(location.search || ''), PAV_TOP = TOP_M ? TOP_M[1] : '';
-  const pavTop = s => (PAV_TOP === 'f' ? s.replace(/\bdiscard\s*;/g, ';') : s);
+  // PAV-LITE (WS-579, 24 Dec; LOOK candidates for the user's Plateau 30 - "you may try some changes affecting the looks" - never a default):
+  // ?pavlite=<letters> drops layers of the LOOSE surfaces' map body from the program text, each its own letter, so one 1060 slot prices each
+  // with a still: m - the mix and coarse second sets (two fbm + two noise + up to two hex sets a pixel); g - the grass tufts' set over the worn
+  // ground; r - the drawn stones; e - the edge zone's band and creeping grass noise on one octave (fbm -> noise); f - every fbm on two octaves
+  // instead of three. Paved classes are untouched by m g r (their branches never run there); e and f change every class
+  const LITE_M = typeof location !== 'undefined' && /[?&]pavlite=([mgref]+)(?:&|$)/.exec(location.search || ''), PAV_LITE = LITE_M ? LITE_M[1].split('').sort().filter((c, i, A) => A.indexOf(c) === i).join('') : '';
+  const LITE_SUB = {
+    m: [['float mx = pvFbm(uvS / vec2(22.0, 9.0) + 41.0) * 0.75 + pvNoise(uvS / vec2(3.0, 1.6) + 8.0) * 0.25;', 'float mx = 0.0;   // PAV-LITE m'],
+        ['float cx = pvFbm(uvS / vec2(11.0, 4.5) + 17.0) * 0.7 + pvNoise(uvS / vec2(1.4, 0.8) + 3.0) * 0.3 + aE * 0.1;', 'float cx = 0.0;   // PAV-LITE m']],
+    g: [['grassK *= smoothstep(0.25, 0.85, pvNoise(uvS / 1.4 + 23.0) * 0.6 + pvNoise(uvS / 5.0 + 3.0) * 0.4) * cueK;', 'grassK = 0.0;   // PAV-LITE g']],
+    r: [['if (rkK > 0.01) for (int bI = 1; bI < 2; bI++) {', 'if (false) for (int bI = 1; bI < 2; bI++) {   // PAV-LITE r']],
+    e: [['float bn = pvFbm(uvS / 2.5 + 31.0);', 'float bn = pvNoise(uvS / 2.5 + 31.0);   // PAV-LITE e'], ['pvFbm(uvS / 1.7 + 77.0)', 'pvNoise(uvS / 1.7 + 77.0)'], ['0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5)', '0.7 * (pvNoise(uvS / 4.0 + 23.0) - 0.5)']],
+    f: [['float pvFbm(vec2 p) { return pvNoise(p) * 0.5 + pvNoise(p * 2.03 + 17.1) * 0.3 + pvNoise(p * 4.11 + 41.7) * 0.2; }', 'float pvFbm(vec2 p) { return pvNoise(p) * 0.62 + pvNoise(p * 2.03 + 17.1) * 0.38; }   // PAV-LITE f']],
+  };
+  const pavLite = s => { if (!PAV_LITE) return s; let miss = [];
+    for (const c of PAV_LITE) for (const [x, y] of LITE_SUB[c]) { if (s.indexOf(x) < 0) { miss.push(c + ': ' + x.slice(0, 40)); continue; } s = s.split(x).join(y); }
+    if (miss.length) console.warn('pavement PAV-LITE: not in this program: ' + miss.join(' | ')); return s; };
+  const pavTop = s => pavLite(PAV_TOP === 'f' ? s.replace(/\bdiscard\s*;/g, ';') : s);
   // PAV-FAR (WS-579, 24 Dec; a MEASUREMENT, never a look): ?pavfar=<m> - a pavement pixel farther than m from the eye writes a flat grey at
   // the top of the map body (its discards kept live, as pavtop=fd): what a cheaper shader past that distance could save at most, before one is written
   const FAR_M = typeof location !== 'undefined' && /[?&]pavfar=([0-9.]+)(?:&|$)/.exec(location.search || ''), PAV_FAR = FAR_M ? Math.max(1, +FAR_M[1]) : 0;
@@ -3001,7 +3018,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.userData.pavTable = true;
     if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_LITE ? ':lite' + PAV_LITE : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3284,7 +3301,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     }
     if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_LITE ? ':lite' + PAV_LITE : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
