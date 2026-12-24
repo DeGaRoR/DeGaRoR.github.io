@@ -212,8 +212,11 @@ async function flowCheck(np) {
   require('../src/viewer/new_plane.js');
   const UI = W.NEW_PLANE;
   // THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default
-  // list. Nothing in between."; the random-choices tile asked about: "Remove it"): the start page is two tiles, Design a new
-  // aeroplane and Pick from the default list - nothing else, even when the garage offers candidates, an official pool and plane lists (the doors that used to fill it)
+  // list. Nothing in between."; the random-choices tile: "Remove it"; and "on the new screen, we need to directly show the
+  // available planes, rather than a button 'choose existing'"): the NEW button's screen IS the default list (the Fleet's
+  // open({ design: true }), GATE FLEET draws it) with the design door first; that door opens this chooser at its first
+  // choice and back returns to the list; the empty stand's offer page keeps Design + the list's door - nothing else, even
+  // when the garage offers candidates, an official pool and plane lists (the doors that used to fill it)
   {
     let fwd = null, opened = 0;
     store.candidates = () => Promise.resolve([{ file: 'c.json', name: 'C', tip: 't' }]);
@@ -222,17 +225,31 @@ async function flowCheck(np) {
     store.planeLists = () => Promise.resolve([{ n: 1, list: 'reproduction', name: 'Real Cub', file: 'c.json', alike: 'cub' }]);
     store.openListed = () => { opened++; };
     W.FLEET_SCREEN = { open: o => { fwd = o; return true; } };
-    UI.open(); await new Promise(r => setTimeout(r, 0));
-    const tiles = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody'));
+    const r = UI.open();
+    t(r === true && fwd && fwd.tab === 'all' && fwd.design === true && !UI.isOpen() && cnt.set === 0 && cnt.bake === 0 && opened === 0,
+      'the NEW button: its screen is the default list (the Fleet, open({ design: true })), the chooser itself shut, nothing built');
+    fwd = null;
+    UI.open({ design: true });
+    t(UI.isOpen() && UI._state().page === 'step' && UI._state().stepI === 0 && !fwd, 'the design door opens the chooser at its first choice');
+    UI._back();
+    t(!UI.isOpen() && fwd && fwd.design === true && cnt.set === 0 && cnt.bake === 0, 'back from the first choice returns to the NEW screen (the list), nothing built');
+    fwd = null;
+    UI.open({ offer: { title: 'The stand is empty', line: 'choose', rows: [{ name: 'Rufus', where: 'in the shed' }], bring: () => {}, buy: null } });
+    await new Promise(r => setTimeout(r, 0));
+    const tiles = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody')).filter(b => !b.dataset.offer);
     const words = tiles.map(b => (/<b>([^<]*)<\/b>/.exec(b.innerHTML) || [])[1] || '?');
     t(tiles.length === 2 && words.join('|') === 'Design a new aeroplane|Pick from the default list' && tiles[1].dataset.start === 'list',
-      'the start page: Design a new aeroplane, Pick from the default list - nothing else, no random-choices tile (' + words.join(' | ') + ')');
+      'the empty stand\'s offer page: Design a new aeroplane and the list\'s door - nothing else, no random-choices tile (' + words.join(' | ') + ')');
     t(!tiles.some(b => /^(cand|arch|list|design):/.test(b.dataset.thumb || '') || b.dataset.real), 'no candidate, official, shape or "-alike" tile on it');
     tiles[1].click();
-    t(fwd && fwd.tab === 'all' && !UI.isOpen() && cnt.hold === false && cnt.set === 0 && cnt.bake === 0 && opened === 0,
-      'Pick from the default list: the chooser closed, the Fleet opened on every plane (tab all), nothing built or loaded here');
+    t(fwd && fwd.tab === 'all' && fwd.design === true && !UI.isOpen() && cnt.set === 0 && cnt.bake === 0 && opened === 0,
+      'its list door: the chooser closed, the NEW screen (the list) opened, nothing built or loaded here');
     t(UI.openShape === undefined && UI.shapeWhy === undefined, 'the shape door (openShape / shapeWhy) left with the archetypes');
     delete W.FLEET_SCREEN; delete store.candidates; delete store.officialPool; delete store.openCandidate; delete store.planeLists; delete store.openListed;
+    UI.open(); await new Promise(r => setTimeout(r, 0));
+    const solo = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody'));
+    t(solo.length === 1 && /Design a new aeroplane/.test(solo[0].innerHTML), 'no Fleet (a bench): the start page is the design door alone');
+    UI.close();
     UI.LOG.generated = 0; cnt.view = null;
   }
   // THE VIGNETTE (PLANE_THUMB's hook): one of yours on the empty stand's offer wears its baked side profile when the module

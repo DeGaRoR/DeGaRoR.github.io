@@ -226,6 +226,30 @@ async function flow(fleetSrc) {
   F._act('mine:Pipit', 'load'); await settle();
   t(calls.load.slice(nl3).join() === 'Pipit' && !F._state().ask, 'NO BUILD LOST: nothing unsaved, no question - Load loads at once');
   extra = []; unsavedNow = false;
+  // ---- THE NEW SCREEN (the user 24 Dec 2026: "on the new screen, we need to directly show the available planes, rather than a
+  // button 'choose existing'"): open({ design: true }) = NEW AEROPLANE, no tabs, the design door first, the default list drawn
+  {
+    const wrap = () => doc.body.children.find(c => c.id === 'flWrap');
+    const tabBefore = F._state().ui.tab;
+    let designed = null; W.NEW_PLANE = { open: o => { designed = o; return true; } };
+    t(F.open({ design: true }) === true && F.isOpen(), 'the NEW screen opens');
+    await tick(); await tick();
+    const HN = F._html(), iD = HN.indexOf('data-design="1"');
+    t(F._state().mode === 'new' && F._state().tab === 'all' && F._state().ui.tab === tabBefore, 'the NEW screen: the default list (tab all), the remembered tab untouched');
+    t(wrap().querySelector('.flTitle').textContent === 'NEW AEROPLANE' && wrap().querySelector('.flSeg').hidden === true, 'the NEW screen: titled NEW AEROPLANE, no tabs');
+    t(iD >= 0 && iD < HN.indexOf('data-k="list:1"') && /Design a new aeroplane/.test(HN) && /data-a="design"/.test(HN), 'its first tile is the design door, the list after it');
+    t(names() === 'Piper Cub,Rufus,Twin busher floats 4b,Spitfire,Cand C' && /media\/thumbs\/design_cub\.webp/.test(tile('list:1')) && /data-a="load"/.test(tile('list:1')) && /data-a="fiche"/.test(tile('list:1')),
+      'the whole default list drawn on it directly: pictures, Load and Fiche - no button to a list');
+    const nl = calls.listed.length; F._act('list:1', 'load'); await settle();
+    t(calls.listed.slice(nl).join() === '1' && !F.isOpen(), 'a Load on the NEW screen loads that plane (openListed), the screen closes');
+    F.open({ design: true }); await tick();
+    const nb = calls.listed.length + calls.load.length; F._design();
+    t(designed && designed.design === true && !F.isOpen() && calls.listed.length + calls.load.length === nb, 'the design door: the screen closes, NEW_PLANE opens at its choices ({ design: true }), nothing loaded');
+    F.open({ tab: 'all' }); await tick();
+    t(F._state().mode === null && wrap().querySelector('.flTitle').textContent === 'FLEET' && wrap().querySelector('.flSeg').hidden === false && F._html().indexOf('data-design') < 0,
+      'the Fleet itself (LOAD): FLEET, its tabs, no design door');
+    F.close(); delete W.NEW_PLANE;
+  }
   // Escape
   F.open(); await tick();
   for (const f of winOn.keydown || []) f({ key: 'Escape', stopPropagation() {}, preventDefault() {} });
