@@ -1,14 +1,13 @@
-2026-12-24T02:36:55Z
-RUNNING: gliders-skid1 since 02:36Z (USER-ASKED, 0384b534b, 3 flights) | NEXT: cards-a4 rerun (WORKER-5's decision; DERIVED then OPENORDER, alone, from the start) | DONE since: reds-fcld-1 05ba3ff96 (FRAMECOST: perf-ladder-3 FAIL (9); reds-tmld-m1 PASS), reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8, ws553-a16 cdb724d47 | ON HELPERS: gliders-gates1 (300aaca18); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 gliders-skid1 (here) / 2 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
+2026-12-24T03:01:43Z
+RUNNING: cards-a4 rerun since 03:01Z (WORKER-5's decision; 123b8cd79 built; DERIVED alone, then OPENORDER alone, --jobs=2; ~3 h; it yields again to any A0 REDS FRAMECOST job) | DONE since: gliders-skid1 330bac5ee (archae cartow: no map breaks a fus member in the climb, sym completes; ls4 cartow HOME sym completes), reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155, gliders-size3 d037651d8 | ON HELPERS: gliders-gates1 (300aaca18); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 2 gliders-gates1 (helper) / 3 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 177; every result is on its claude/ci-results-<id> branch)
-- gliders-aoa1 DONE (here; a1e436f97 built): rest w2 banks 10.7 deg no break; ls4 cartow no break, 'LIFT-OFF' at 29.5 s but h 1 to the end; ls4 winch released 374 m, glide, no break; geardip hook rows
+(last 36 of 178; every result is on its claude/ci-results-<id> branch)
 - gliders-selflw1 NO VERDICT (here; 35a33832b built): pilot_trace w23->w23 rc=124 at 1500 s, empty log; not rerun
 - pilotreds-8-a / pilotreds-8-m: DROPPED by * Pilot · reds (running them in its own container); never started; helper sessions archived 22:54Z
 - heat-impact-3 DONE (here; 93d2f67ba built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
@@ -44,3 +43,4 @@ brutus1-ws554
 gliders-size4
 reds-fctm-1
 reds-fcld-1
+gliders-skid1
