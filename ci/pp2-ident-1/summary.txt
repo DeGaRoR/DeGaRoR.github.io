@@ -1,4 +1,4 @@
-RUNNING pp2-ident-1: IDENT done (PHYS2 IDENT: ALL 8 SAME); B gates running since 17:04Z
+RUNNING pp2-ident-1: IDENT ALL 8 SAME; B done (PASS 3 / FAIL 3: FLIGHTQ,FRAMECOST,CONTACT); A (the 3 reds) running since 17:32:59Z
 
 == IDENT: cd /workspace/wt-pp2-B/flyDiy && node tools/perf/phys2_ident.js /workspace/wt-pp2-A/flyDiy/tools/flight_core.js /workspace/wt-pp2-A/flyDiy/src/viewer/sim_host.js (exit 0), word for word:
 IDENT TRACE cub    2512 chars
