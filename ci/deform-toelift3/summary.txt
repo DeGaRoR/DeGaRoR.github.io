@@ -1,1 +1,10 @@
-RUNNING deform-toelift3
+DONE on 8a5ccf49fd843ad125e386bd948485c96449bfc7 (10.bullS=0 in every Q). (a) landings --lift 0.15 --v0f 1.0, run m neutral | back (CAPSIZED marked; unmarked = not capsized); (b) --to lift-off m:
+  toeLift=1.7 bullS=6 vP=12: (a) cub_powder 23.1 CAPSIZED | 32 CAPSIZED ; pc6_powder 65.9 | 63.7   (b) cub_powder 155 ; pc6_powder 120.2
+  toeLift=1.7 bullS=8 vP=12: (a) cub_powder 22.3 CAPSIZED | 29.6 CAPSIZED ; pc6_powder 62.1 | 60.4   (b) cub_powder 182.9 ; pc6_powder 127.8
+  toeLift=1.7 bullS=4 vP=20: (a) cub_powder 23.9 CAPSIZED | 34.6 CAPSIZED ; pc6_powder 68.4 | 65.3   (b) cub_powder 141.5 ; pc6_powder 112.7
+  toeLift=1.7 bullS=6 vP=20: (a) cub_powder 22.5 CAPSIZED | 30.3 CAPSIZED ; pc6_powder 62.8 | 60.5   (b) cub_powder 170.3 ; pc6_powder 126.6
+  toeLift=2.7 bullS=6 vP=12: (a) cub_powder 28 CAPSIZED | 48.3 ; pc6_powder 81.4 | 77.1   (b) cub_powder 112.6 ; pc6_powder 102.1
+  toeLift=2.7 bullS=8 vP=12: (a) cub_powder 27.3 CAPSIZED | 46.9 ; pc6_powder 78.9 | 74.8   (b) cub_powder 115.6 ; pc6_powder 104.2
+  toeLift=2.7 bullS=6 vP=20: (a) cub_powder 27.5 CAPSIZED | 47.6 ; pc6_powder 79.3 | 74.5   (b) cub_powder 114.7 ; pc6_powder 104.6
+  toeLift=2.7 bullS=8 vP=20: (a) cub_powder 27 CAPSIZED | 46.4 ; pc6_powder 77.2 | 72.7   (b) cub_powder 118 ; pc6_powder 107.1
+HEAD checked, built (uncommitted); 16 runs exit 0. The run was stopped at 12:22Z after 4 runs for an A0 job (since cancelled) and resumed on the same build at 12:23Z; the cut (4,20) pair was rerun whole (the cut logs under out/killed/, not used). Full logs ci/deform-toelift3/out/.
