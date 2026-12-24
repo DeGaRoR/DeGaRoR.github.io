@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T15:16:57Z
+2026-12-24T15:17:24Z
 RUNNING: ring-ab-1 since 15:16Z (A0 Integration / Perf Lead, urgent; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 A TREESHEETS uncapped rerun (5417de930) / 6 helper 23: reds-pre-1-built shard reruns alone (OPENORDER 0/4 OOM, DERIVED 6/18 + 8/18 cut), ~1 h; WORKER-4 copies to claude/ci-results-reds-pre-2 (partial pushed) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
+QUEUE PLACES: 1 WORKER-4: ring-ab-1 (A0 Integration / Perf Lead, urgent: _ring_ab.js on arms D E A B C F, alone) since 15:16Z; skichain-1 z PAUSED (SIGSTOP) until it ends / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 A TREESHEETS uncapped rerun (5417de930) / 6 helper 23: reds-pre-1-built shard reruns alone (OPENORDER 0/4 OOM, DERIVED 6/18 + 8/18 cut), ~1 h; WORKER-4 copies to claude/ci-results-reds-pre-2 (partial pushed) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- planes-camelm-1 (* Planes ~07:19Z): bisect first-parent 9bc7a13a5..df5e50ba9 (43), BAD = FAIL line naming camelm in _realband_check.js --selftest --jobs=2; card builds/candidates/camel_2026-10.json (real_refs.js camelm), its fuel/energy blocks identical on both ends; WORKER-4 since 07:20Z
 - planes-camelm-1 ended 08:00Z on WORKER-4 (see ci/planes-camelm-1)
 - planes-camelm-1 DONE (WORKER-4 07:20-08:00Z; on the branch): first bad merge 982eae392 'brutus-1: merge planes-thrplate-1 (0685954b4)'; parent b0a0c57f1 (deform-settle-1) PASS; touched tools/_cage_crew.js +37/-, _crewskin_check.js (new 145), _crewskin_probe.js, run_gates.js +1; camelm card builds/candidates/camel_2026-10.json unchanged (fuel litres 136, vessel capacity 45)
 - planes-camelthr-1 (* Planes ~08:03Z): P 1677ca830 (claude/planes-camelthr-1, WS-366, _cage_crew.js +7, _cage_energy.js +2) vs B e3848d64a; REALBAND CREWSKIN ENERGY PROCURE CLIP COMMITHYGIENE run directly (FUEL: no id, skipped) + _scratch_fleetfuel.js (be6eae4a1) both; WORKER-4 since 08:05Z
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - planes-dc3fl-1 DONE (helper 8, c4710e11b): DC-3 on EDO 78-28000 A df5e50ba9 vs B 6f3555491: cabin keys, tail hX/vX/Sh, body L identical; tail arm 10.667 -> 10.590; mass 13057.6 -> 13129.1; CG x 4.628 -> 4.705; SM 0.157 -> 0.138; step-CG 0.642 / 0.641; fusCdAAft 2.799 -> 3.548 (+27 %), body vol +7.6 %, swet/drag.body +5.3 %. Traces same to 20 s (on the step ~29.6 kt), then B accelerates slower (20-30 s 0.281 vs 0.181 m/s2), A lifts off 54.08 s 76.3 kt, B top 46.8 kt, pilot rejects at 42.6 s. B: FLOATSCLASSIC PASS, -WATER FAIL (NO lift-off in 75 s)
 - wxwarm-6 DONE (helper 20, 285eb5c89): 1ecd0440e HONESTY PASS, MICRO PASS, END 0
 - backgrade-1 (* Pilot ~14:25Z, 'run it next'): L0 9dd3c0c0c vs L1 fc78afa8c (BACK-GRADE), LINEUP,ALTIPORT,UNIFY,WS109,SKISARDENT,TAILWHEEL,SLOPE --jobs=2 built -> helper 8 at once (WORKER-4 on skichain-1 z; its partial is pushed)
+- ring-ab-1 (A0 Integration for * Perf Lead ~15:14Z, urgent brutus-1 blocker): _ring_ab.js (from ab4276dfa) on D c361a101f, E c3e527099, A ab4276dfa, B ab4276dfa ringbud=150, C 3cd9b9de8, F 9bc7a13a5, each built, gfx=laptop; WORKER-4 since 15:16Z, alone: skichain-1 z's trace paused by SIGSTOP (0.9 GB) and resumed after
