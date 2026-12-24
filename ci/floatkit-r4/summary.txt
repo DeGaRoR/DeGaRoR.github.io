@@ -1,4 +1,4 @@
-RUNNING floatkit-r4: four.json leaves + ROLLANIM alone 3 runs a side
+DONE floatkit-r4: four.json leaves + ROLLANIM alone 3 runs a side
 REF claude/floatkit-props-3 bd9e2c38a51e89bbaa78c96b2dfe8b6cacaa3eca | B brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763; each built (never committed); REF's written fixtures put back after the copy (ref_tree_restored.txt); each ROLLANIM run alone with nothing else on the box
 
 === ROLLANIM: the six G1037 lines (side, run, line, verdict) ===
