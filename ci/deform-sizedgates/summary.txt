@@ -1,4 +1,4 @@
-RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 0 gate sections printed, last progress "[run_gates] 26/512 jobs done · running DESTTO/1 1258 s, STRIPWORKER 265 s"
+RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 0 gate sections printed, last progress "[run_gates] 38/512 jobs done · running LINKFLEX 259 s, GEN/0 90 s"
 
 F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip); build_F.log exit 0
 
