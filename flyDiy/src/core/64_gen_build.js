@@ -1088,7 +1088,24 @@ function buildGen(specIn) {
     for (const k of ['x', 'track', 'twX', 'twY'])
       if (k in FK0.gearIn) S.gear[k] = FK0.gearIn[k];
   const gearIn = { x: S.gear.x, track: S.gear.track, twX: S.gear.twX, twY: S.gear.twY };
-  const fr = genFrame(S);
+  // WS-524 THE SIZING (USER 23 Dec; 66_gen_cert genSizeSig): the card's own map (spec.sizing) on this frame, when the
+  // frame is the one it was cut on; the tools' map (genSizeMapSet) over it. A card edited since: built again unsized,
+  // and parts.sizing says so (the integrity sheet's row) - never applied to a frame it was not cut for
+  const SZ = S.sizing && typeof S.sizing === 'object' && S.sizing.map && typeof S.sizing.map === 'object' ? S.sizing : null;
+  const SZmap = GEN_SIZE_OVERRIDE !== undefined ? GEN_SIZE_OVERRIDE : (SZ ? SZ.map : null);
+  GEN_SIZE_MAP = SZmap;
+  let fr;
+  try { fr = genFrame(S); } finally { GEN_SIZE_MAP = null; }
+  if (GEN_SIZE_OVERRIDE === undefined && SZ) {
+    const sig = genSizeSig(fr.beams, specIn, S.category);
+    if (sig !== SZ.of) {
+      const d0 = buildGen(Object.assign({}, specIn, { sizing: Object.assign({}, specIn.sizing, { map: null }) }));
+      d0.spec.sizing = specIn.sizing;
+      d0.parts.sizing = { stale: true, of: SZ.of, sig, kg: SZ.kg || null };
+      return d0;
+    }
+    fr.parts.sizing = { applied: true, v: SZ.v, n: Object.keys(SZ.map).length, kg: SZ.kg || null, under: SZ.under || [], short: SZ.short | 0 };
+  }
   // what the frame chose, kept: a re-fed resolved spec rebuilds this airframe
   // (genFrame's own note), not a new one solved at the re-fed loading
   S._frame = Object.assign({}, fr.frameKeep, { gearIn });

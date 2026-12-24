@@ -264,6 +264,7 @@ const GEN_MATERIALS = {
     c:     { fus: 138,   wing: 450,   gear: 933 },
     refMass: 420,                       // tuned at the size this generator builds
     refGross: 600, coverGauged: true,   // a two-seat composite at that size; the laminate follows the load
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded: the smoothest body on the list
     price: 165,                         // moulds, cloth, vacuum, and the hours
     cd0: 0.0004, clmaxK: 1.05,          // moulded: the best surface on the list
@@ -354,6 +355,7 @@ const GEN_MATERIALS = {
     c:     { fus: 222,   wing: 725,   gear: 2128 },
     refMass: 420,
     refGross: 600, coverGauged: true,
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded, gelcoated: as smooth as the carbon
     price: 110,
     cd0: 0.0004, clmaxK: 1.05,
@@ -697,7 +699,9 @@ const GEN_SURF_MATERIALS = {
   //     W0)), so on a heavier aeroplane it breaks where its physics says. Measured (weight_proto/, the garage's destroy
   //     bench): the Archaeopteryx 6.3 g (certified), a Cub 3.7 g, a C172 2.7 g, a Caravan 1.6 g - the spar folding at
   //     its root. Without the certificate's part, a 31 kg wing on the C172 held 6 g: the exploit GATE LIGHTWING keeps shut.
-  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
+  // (WS-524: skinShear false - the D-tube's skin is its nose cell only, the rest is fabric: its ribs and drag diagonals
+  //  are the wing's own shear and drag path, billed whole. The Archaeopteryx is validated)
+  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { skinShear: false, name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
             lin: Object.assign({}, GEN_MATERIALS.carbon.lin, { wing: GEN_MATERIALS.carbon.lin.wing * 0.3 }),
             k: Object.assign({}, GEN_MATERIALS.carbon.k, { wing: GEN_MATERIALS.carbon.k.wing * 0.5 }),
             refGross: 190, buildKg: 250, noFloor: true, kFloorK: 0.7,
@@ -2101,14 +2105,32 @@ const GEN_OUTFIT = {
 //              builder's risk - +3.0, INFERRED; only the airliners' FAR 25 goes lower (+2.5), and they are not light
 //   sailplane  STRONG - the sailplanes (CS-22.337 utility, +5.3 at VA); a utility aeroplane's +4.4 sits under it
 //   aerobatic  CS-23 aerobatic, +6.0
+// THE RATING (WS-524, the user 23 Dec ~19:45-20:08: "a real G rating ... a list with clear names ... mapping the gs to the
+// aircraft classes", "That should replace the existing list", "map the FAR categories"): the same row, ONE list, the g in
+// each label, the old four at their indices (no saved build moves), two classes added. Read in the regulation text
+// (Deform 23 Dec): 14 CFR 23.337(a) (pre-2017 Part 23): normal n >= 2.1 + 24,000/(W+10,000) "except that n need not be
+// more than 3.8" (the CAP, reached at W <= 4,118 lb: the label's 3.8, flat here as every card flew), utility 4.4,
+// acrobatic 6.0; (b) the negative 0.4 x (0.5 x acrobatic; ours stays GEN_CERT.neg 0.4 for all but the transport, as it
+// flew). 14 CFR 25.337(b): the same formula, "may not be less than 2.5 and need not be greater than 3.8" (the transport's
+// law, on its design gross), (c) the negative -1.0 up to VC. CS-22.337: utility n1 +5.3 (the sailplane; CS-22 A +7.0).
+//   utility    CS-23 / FAR 23 utility +4.4 (the bush and STOL work)
+//   transport  CS-25 / FAR 25 +2.5 to +3.8 by its weight (law 'far25'), its negative -1.0 g (negG)
+// (the microlight's +3.0 is the game's own, above; "unlimited aerobatic" waits for its source)
 const GEN_CATEGORY = {
-  normal:    { nz: 3.8, name: 'normal' },
-  light:     { nz: 3.0, name: 'very light' },
-  sailplane: { nz: 5.3, name: 'strong (sailplanes)' },
-  aerobatic: { nz: 6.0, name: 'aerobatic' },
+  normal:    { nz: 3.8, name: 'normal (CS-23 / FAR 23) +3.8 g' },
+  light:     { nz: 3.0, name: 'microlight +3.0 g' },
+  sailplane: { nz: 5.3, name: 'sailplane (CS-22) +5.3 g' },
+  aerobatic: { nz: 6.0, name: 'aerobatic (CS-23 / FAR 23) +6.0 g' },
+  utility:   { nz: 4.4, name: 'utility (CS-23 / FAR 23) +4.4 g' },
+  transport: { nz: 2.5, law: 'far25', negG: 1.0, name: 'transport (CS-25 / FAR 25) +2.5 to +3.8 g' },
 };
-const GEN_CATEGORY_KEYS = ['normal', 'light', 'sailplane', 'aerobatic'];   // the cage's certCat row, in its order
-function genCatNz(S) { return (GEN_CATEGORY[S && S.category] || GEN_CATEGORY.normal).nz; }
+const GEN_CATEGORY_KEYS = ['normal', 'light', 'sailplane', 'aerobatic', 'utility', 'transport'];   // the cage's certCat row, in its order
+// the rating's limit g; Wkg (the design gross, kg) for a class whose law reads it (the transport's FAR 25.337(b))
+function genCatNz(S, Wkg) {
+  const C = GEN_CATEGORY[S && S.category] || GEN_CATEGORY.normal;
+  if (C.law === 'far25' && Wkg > 0) { const lb = Wkg / 0.45359237; return Math.max(2.5, Math.min(3.8, 2.1 + 24000 / (lb + 10000))); }
+  return C.nz;
+}
 // THE DRAG BUILD-UP'S CONSTANTS (PERF STUDY chantier 2, 2026-09-15; read by
 // 62_gen_aero genFusCdA). Every number is a flat-plate drag AREA in m2 or
 // a factor, with where it comes from. The skin's own coefficient per m2 of
@@ -4353,6 +4375,16 @@ const GEN_RULES = {
   // thickness the first cut's fin swayed its whole height under its side
   // load. A modelling depth, said as one.
   tailBoxDepth: 0.13,
+  // WS-536 THE TAIL'S FRAME (the user 23 Dec ~20:05: "many tails were badly designed ... fix at the source"; the sizing
+  // table's at-cap rows are all tail fittings): a real fin's spars run into the fuselage and bolt to a FRAME, its root
+  // couple reacted across the fuselage's own width and height; the lattice's fin root (a diamond +-tailBoxDepth/2 of the
+  // chord wide) tied to the post's two centreline nodes and the last ring's TOP pair carried it across the fin's own
+  // thickness. 1: each fin root node also ties to the last ring's BOTTOM pair, each stab root node to the other side's
+  // pair too (both sides of the frame, top and bottom). 0 = every tail as before, to the bit (MEASURING, Deform 23 Dec)
+  tailRootFrame: 0,
+  // ...a tie shorter than this (m) is not made (MEASURING, Deform 23 Dec: the LS4's fin sits ON the ring - its ties 0.12-0.17 m
+  // of stiff glass - and its elevator cases stop converging; 0 = every tie)
+  tailRootFrameMinL: 0,
   sparRear:    0.65,   // rear spar. A two-spar wing is 15/65 because that is
                        // where the spars go — NOT, as it was, wherever the
                        // cabin frames happen to be. That coupling is exactly
@@ -5709,7 +5741,7 @@ function genSpecMerge(base, over) {
       out[k] = (k === 'wings' && Array.isArray(base && base[k]))
         ? over[k].map((w, i) => genSpecMerge(base[k][i], w))
         : over[k];
-    } else if (k === 'finish' || k === 'cage') {
+    } else if (k === 'finish' || k === 'cage' || k === 'sizing') {   // (WS-585: a sizing is one cut, its map whole - a merged map would keep members of another cut)
       // THE FINISH AND THE CAGE REPLACE AS A WHOLE (G105; the cage joined it
       // 2026-09-03), like the arrays above and for the same reason: each is
       // one measurement of one thing, and each is written as DEVIATIONS — so
@@ -6950,7 +6982,7 @@ function clampSpec(spec) {
   if (S.gear.launchWheel == null && S.cage && +S.cage.s2LaunchWheel) S.gear.launchWheel = true;
   if (!(S.gear.launchWheel === true && S.gear.type === 'tricycle' && S.gear.twMode === 'skid')) delete S.gear.launchWheel;
   // (THE CATEGORY, GEN_CATEGORY: the key only off 'normal'; a design bake reads the cage's certCat row, as the tow hook)
-  if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(3, Math.round(+S.cage.certCat))];
+  if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(GEN_CATEGORY_KEYS.length - 1, Math.round(+S.cage.certCat))];
   if (!GEN_CATEGORY[S.category] || S.category === 'normal') delete S.category;
   // MONOWHEEL: THE SUNK MAINS - the share of the wheel's diameter inside the body (the cage's s1Sink, the join's); the
   // drag counts the rest, no leg in the stream. Absent at 0

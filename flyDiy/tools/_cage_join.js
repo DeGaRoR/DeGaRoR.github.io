@@ -589,7 +589,8 @@ function cageJoinSpec(P, M, T) {
   // GLIDERS (WS-524): the launch wheel under a nose skid (s2Steer 4) - the key only when fitted
   if (+P.s2LaunchWheel && Math.round(+P.s2Steer || 0) === 4) spec.gear.launchWheel = true; else delete spec.gear.launchWheel;   // GLIDERS: the glider's own line force (GEN_RULES.towLine)
     // THE CATEGORY (GEN_CATEGORY): the key only off 'normal'
-    { const ck = ['normal', 'light', 'sailplane', 'aerobatic'][Math.max(0, Math.min(3, Math.round(+P.certCat || 0)))];
+    { const CK = ['normal', 'light', 'sailplane', 'aerobatic', 'utility', 'transport'];   // (60_gen_spec GEN_CATEGORY_KEYS)
+      const ck = CK[Math.max(0, Math.min(CK.length - 1, Math.round(+P.certCat || 0)))];
       if (ck !== 'normal') spec.category = ck; else delete spec.category; }
     // MONOWHEEL: the mains sunk into the body (their share; the drag counts what stands out)
     if (+P.s1Sink > 0 && +P.s1On) spec.gear.sink = Math.min(0.7, +P.s1Sink);

@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// GATE SIZECORE (draft, WS-524 / WS-585, the user 23 Dec ~19:45-20:08): THE RATING LIST AND THE PASS IN THE CORE.
+//   node tools/_size_core_check.js
+// A  the rating list: the old four at their indices and values, utility and transport appended, the transport by its
+//    weight (14 CFR 25.337(b): 2.1 + 24,000/(W+10,000) lb, 2.5..3.8) and its -1.0 g negative (25.337(c))
+// B  the signature carries the rating: the same frame under two ratings signs differently
+// C  the pass (genSize, one round): a map, the kg by class, its signature the unsized build's; the map applied by
+//    buildGen (parts.sizing.applied); another rating makes it stale (the unsized build flies, parts.sizing.stale)
+//    and the map is mirror-symmetric (a member and its mirror take the larger r: the two wings are built alike)
+// D  the bench worker's 'size' job and the page's roll-out hold are wired (source)
+'use strict';
+const fs = require('fs'), path = require('path');
+const T = __dirname, ROOT = path.join(T, '..');
+const C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_load_build.js'));
+let bad = 0;
+const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) bad++; };
+
+console.log('A. THE RATING LIST');
+{ const K = C.GEN_CATEGORY_KEYS;
+  ok(K.join() === 'normal,light,sailplane,aerobatic,utility,transport', 'A the keys in the row\'s order: ' + K.join());
+  ok(C.GEN_CATEGORY.normal.nz === 3.8 && C.GEN_CATEGORY.light.nz === 3.0 && C.GEN_CATEGORY.sailplane.nz === 5.3 && C.GEN_CATEGORY.aerobatic.nz === 6.0,
+     'A the old four keep their g (no saved build moves)');
+  ok(C.genCatNz({ category: 'utility' }) === 4.4, 'A utility +4.4 (14 CFR 23.337(a))');
+  const lb = kg => kg / 0.45359237, far = kg => Math.max(2.5, Math.min(3.8, 2.1 + 24000 / (lb(kg) + 10000)));
+  const t = [1000, 5000, 12000, 30000, 80000].map(kg => [kg, C.genCatNz({ category: 'transport' }, kg)]);
+  ok(t.every(([kg, n]) => Math.abs(n - far(kg)) < 1e-9), 'A transport by weight: ' + t.map(([kg, n]) => kg + ' kg ' + n.toFixed(2)).join(', '));
+  ok(t[0][1] === 3.8 && t[4][1] === 2.5, 'A transport capped at 3.8 (light) and floored at 2.5 (heavy), 14 CFR 25.337(b)');
+  ok(C.GEN_CATEGORY.transport.negG === 1.0, 'A transport negative -1.0 g (14 CFR 25.337(c))');
+  ok(Object.keys(C.GEN_CATEGORY).every(k => /\+\d/.test(C.GEN_CATEGORY[k].name)), 'A every label shows its g');
+  const page = fs.readFileSync(path.join(T, '_cage_page5.js'), 'utf8');
+  ok(/\['certCat',\s*'rating', 0, 5, 1,/.test(page), 'A the garage row is the one list (certCat, 0..5)');
+}
+
+const spec0 = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20.json')).spec;
+const clone = o => JSON.parse(JSON.stringify(o));
+console.log('B. THE SIGNATURE CARRIES THE RATING');
+{ const d = C.buildGen(clone(spec0));
+  const sN = C.genSizeSig(d.beams, spec0, undefined), sU = C.genSizeSig(d.beams, spec0, 'utility');
+  ok(sN === C.genSizeSig(d.beams, spec0, 'normal'), 'B absent = normal');
+  const sp2 = clone(spec0); sp2.paint = { body: '#123456' }; sp2.aging = { hours: 99 }; sp2._frame = { x: 1 };
+  ok(C.genSizeSig(d.beams, sp2, undefined) === sN, 'B the paint, the wear and the build\'s own keepings leave it alone');
+  const sp3 = clone(spec0); sp3.cage = Object.assign({}, sp3.cage, { certCat: 4 });
+  ok(C.genSizeSig(d.beams, sp3, undefined) !== sN, 'B a design row moves it (the rating row in the spec)');
+  ok(sN !== sU, 'B the same frame, normal vs utility: ' + sN + ' / ' + sU);
+}
+
+console.log('C. THE PASS (one round, the Cub)');
+{ const t0 = Date.now();
+  const Z = C.genSize(clone(spec0), { rounds: 1 });
+  const s = (Date.now() - t0) / 1000;
+  ok(Z && Z.map && typeof Z.kg.total === 'number' && Z.rating === 'normal', `C a map of ${Object.keys(Z.map).length} members, +${Z.kg.total} kg, ${Z.short} short, ${s.toFixed(1)} s`);
+  ok(Object.values(Z.map).every(r => r > 1 && r <= Z.pass.cap + 1e-9), 'C every ratio past 1 and under the cap');
+  { const dm = C.buildGen(clone(spec0)), prs = C.genCertMirrorAll(dm), K = b => C.genSizeKey(dm.beams[b]);
+    const odd = prs.filter(([i, j]) => (Z.map[K(i)] || 1) !== (Z.map[K(j)] || 1));
+    ok(prs.length > 0 && !odd.length && Z.pass.sym === 1, `C the two sides built alike: ${prs.length} mirror pairs, ${odd.length} differ`); }
+  const d0 = C.buildGen(clone(spec0));
+  ok(Z.of === C.genSizeSig(d0.beams, spec0, d0.spec.category), 'C its signature is the unsized build\'s');
+  const sp = clone(spec0); sp.sizing = Z;
+  const dS = C.buildGen(sp);
+  ok(dS.parts.sizing && dS.parts.sizing.applied, 'C buildGen applies it: ' + JSON.stringify(dS.parts.sizing && { applied: dS.parts.sizing.applied, n: dS.parts.sizing.n, kg: dS.parts.sizing.kg }));
+  const su = clone(sp); su.cage = Object.assign({}, su.cage, { certCat: 4 });
+  const dU = C.buildGen(su);
+  ok(dU.spec.category === 'utility' && dU.parts.sizing && dU.parts.sizing.stale, 'C another rating (utility): stale, the unsized build');
+  ok(dU.beams.length === d0.beams.length, 'C the stale build has the frame\'s members');
+  const sr = clone(sp); sr.paint = { body: '#654321' };
+  ok(C.buildGen(sr).parts.sizing.applied, 'C a repaint keeps it applied');
+  const sf = clone(sp); sf._frame = dS.spec._frame;
+  ok(C.buildGen(sf).parts.sizing.applied, 'C the sized build\'s resolved spec re-fed keeps it applied (its _frame moved with the CG)');
+}
+
+console.log('D. THE WIRING');
+{ const bw = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'bench_worker.js'), 'utf8');
+  const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
+  ok(/job\.kind === 'size'/.test(bw) && /J\.kind === 'size'/.test(bw) && /genSizeSteps: typeof genSizeSteps/.test(bw), 'D the worker runs the core\'s pass');
+  ok(/if \(sizeHold\(after, sync\)\) return;/.test(app) && /window\.SIZE_STATE = /.test(app), 'D the roll-out waits; SIZE_STATE for the bar');
+}
+console.log(bad ? `GATE SIZECORE: FAIL (${bad})` : 'GATE SIZECORE: PASS');
+process.exit(bad ? 1 : 0);

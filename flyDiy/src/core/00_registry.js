@@ -411,6 +411,12 @@ function hyp2(x, y) {
 // them twice. Where a source weighs the engine WITH them (Lycoming's operator manuals: 'includes ... starter and
 // generator or alternator with mounting bracket'), the row takes them off and says how. Electric rows are MOTOR +
 // CONTROLLER (the ledger has no controller row); turbines the TCDS dry weight (the starter-generator is the airframe's).
+// DROPPED at GEN_CERT_V 8 (WS-524, Deform 23 Dec), from every row but two: the A-65 / Sensenich pair (GATE GEN's
+// anchor, GATE RPM's shaft law) and the Rotax 912 / Warp (GATE RPM :89 passes it to genShaftRpm). A Proxy census of
+// the fleet (104 builds: load, build, sim, 2 s flown) and 12 gates (W4 deform-w4-ppread) saw no other reader: the
+// solver/hydro/drive/pilot/aero fallbacks never fired (every def carries params.prop). The comments on the rows below
+// that derive a Tstatic describe the synthesised propeller's law, which is what flies. (The WS-425/426 rows merged in
+// 23 Dec, after the census, the same: every reader takes the build's synthesised spec.prop.)
 const POWERPLANTS = {
   a65_sensenich74: {
     price: 11000,   // PRICE-CAL: 9000 -> 11000 (shop overhaul $9.5-13k)
@@ -432,7 +438,7 @@ const POWERPLANTS = {
     //  constant-speed propeller: it flies the governed law, 60_gen_spec genPropGovern, and its tachometer holds the
     //  rated speed, as the turbines' rows do)
     engine: { name: 'P&W R-1830 Twin Wasp', mass: 750, powerW: 895000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2700, gear: 1.78, cs: true },
-    prop:   { name: 'Hamilton Standard 23E50', D: 3.4, Tstatic: 11000, kV2: 0.543 },
+    prop:   { name: 'Hamilton Standard 23E50', D: 3.4 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 268 lb = 121.6 kg, EASA TCDS IM.E.032 (v), read as WITHOUT
   // starter and alternator (d: Lycoming's sister sheets IM.E.097 / IM.E.027 say so in words, and this one prints the
@@ -441,12 +447,12 @@ const POWERPLANTS = {
   io360_mccauley: {
     price: 52000,   // PRICE-CAL: 38000 -> 52000 (overhaul / rebuilt exchange $48-56k)
     engine: { name: 'Lycoming IO-360-L2A', mass: 121.6, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: 'McCauley 1C235 fixed-pitch', D: 1.93, Tstatic: 2290, kV2: 0.136 },
+    prop:   { name: 'McCauley 1C235 fixed-pitch', D: 1.93 },
   },
   rotax277_pusher: {
     price: 5300,   // PRICE-CAL: 3500 -> 5300 (the two-stroke median x1.5)
     engine: { name: 'Rotax 277 (pusher)', mass: 30, powerW: 21000, aspiration: 'na', family: 'two', cooling: 'air', rpm: 6250, gear: 2.58 },
-    prop:   { name: '2-pale bois 1.42 m', D: 1.42, Tstatic: 800, kV2: 0.545 },
+    prop:   { name: '2-pale bois 1.42 m', D: 1.42 },
   },
   // THE SMALL END (SMALL-ENGINES, 24 Nov; the user: "We start at 21 kW, so I need smaller stuff ... we're lacking on the
   // real small end"): the Lazair's two engines, the Minimax 1100R's official list (Hirth F-33, Polini Thor 202 / 250 /
@@ -463,7 +469,7 @@ const POWERPLANTS = {
   rotax185_direct: {
     price: 1200,
     engine: { name: 'Rotax 185 (direct drive)', mass: 12, powerW: 7000, aspiration: 'na', family: 'two', cooling: 'air', rpm: 5800 },
-    prop:   { name: '2-pale bois 0.69 m', D: 0.69, Tstatic: 169.5, kV2: 0.0261 },
+    prop:   { name: '2-pale bois 0.69 m', D: 0.69 },
   },
   //   PIONEER CHAINSAW: the Lazair Series I's original pair - two modified Pioneer chainsaw engines of ~5.5 hp each
   //     (planeandpilotmag.com, "Sixth in the Vintage Series: UltraFlight Lazair", Apr 2020; kitplanes.com "Light Stuff";
@@ -472,7 +478,7 @@ const POWERPLANTS = {
   pioneer55_chainsaw: {
     price: 450,
     engine: { name: 'Pioneer chainsaw 5.5 hp', mass: 6, powerW: 4100, aspiration: 'na', family: 'two', cooling: 'air', rpm: 7500 },
-    prop:   { name: '2-pale bois 0.56 m', D: 0.56, Tstatic: 103.3, kV2: 0.0172 },
+    prop:   { name: '2-pale bois 0.56 m', D: 0.56 },
   },
   //   HIRTH F-33: a 312 cc single (76 x 69 mm), 28 hp at 6500 rpm (22 at 5200), 16 kg base - "extremely light"
   //     (en.wikipedia.org/wiki/Hirth_F-33, citing Recreational Power Engineering; hirthengines.com 33 series: displacement
@@ -481,7 +487,7 @@ const POWERPLANTS = {
   hirthf33_belt: {
     price: 5900,
     engine: { name: 'Hirth F-33 + 2.2 belt', mass: 19, powerW: 20900, aspiration: 'na', family: 'two', cooling: 'air', rpm: 6500, gear: 2.2 },
-    prop:   { name: '2-pale bois 1.37 m', D: 1.37, Tstatic: 555.3, kV2: 0.1031 },
+    prop:   { name: '2-pale bois 1.37 m', D: 1.37 },
   },
   //   POLINI THOR (the paramotor family the Minimax lists): Thor 202 - 205 cc, 33 hp, 16.8 kg, air-cooled, ~90 kg of
   //     static thrust on a 51 in prop (polinithor.com technical area; flyminimax.com/products/polini-thor-202); Thor 250 -
@@ -493,17 +499,17 @@ const POWERPLANTS = {
   thor202_belt: {
     price: 5700,
     engine: { name: 'Polini Thor 202', mass: 16.8, powerW: 24600, aspiration: 'na', family: 'two', cooling: 'air', rpm: 9000, gear: 3.4 },
-    prop:   { name: '2-pale carbone 1.30 m', D: 1.30, Tstatic: 597.8, kV2: 0.0928 },
+    prop:   { name: '2-pale carbone 1.30 m', D: 1.30 },
   },
   thor250_belt: {
     price: 6750,
     engine: { name: 'Polini Thor 250', mass: 19.5, powerW: 26800, aspiration: 'na', family: 'two', cooling: 'liquid', rpm: 8500, gear: 3.3 },
-    prop:   { name: '2-pale carbone 1.50 m', D: 1.50, Tstatic: 696.2, kV2: 0.1236 },
+    prop:   { name: '2-pale carbone 1.50 m', D: 1.50 },
   },
   thor303_belt: {
     price: 7800,
     engine: { name: 'Polini Thor 303 EVO', mass: 21.5, powerW: 28300, aspiration: 'na', family: 'two', cooling: 'liquid', rpm: 8000, gear: 3.1 },
-    prop:   { name: '2-pale carbone 1.60 m', D: 1.60, Tstatic: 753.7, kV2: 0.1406 },
+    prop:   { name: '2-pale carbone 1.60 m', D: 1.60 },
   },
   //   SIMONINI MINI 3: a 270 cc air-cooled single (aeroenginesaz.com, brand Simonini), 33 hp at 7000 rpm (en.wikipedia.org
   //     /wiki/Simonini_Mini_3, citing the World Directory of Leisure Aviation 2011-12; dealers quote 36 hp at 7500 -
@@ -512,7 +518,7 @@ const POWERPLANTS = {
   simonini_mini3: {
     price: 6750,
     engine: { name: 'Simonini Mini 3', mass: 20, powerW: 24600, aspiration: 'na', family: 'two', cooling: 'air', rpm: 7000, gear: 2.6 },
-    prop:   { name: '2-pale bois 1.37 m', D: 1.37, Tstatic: 619.0, kV2: 0.1031 },
+    prop:   { name: '2-pale bois 1.37 m', D: 1.37 },
   },
   // THE MIDDLE OF THE MARKET. The six entries above skip from a 3 500 cr
   // two-stroke straight to a 9 000 cr A-65 and then to 24 000, which left the
@@ -542,12 +548,12 @@ const POWERPLANTS = {
   vw2180_wood: {
     price: 8700,   // PRICE-CAL: 6000 -> 8700 (the four-stroke median x1.45)
     engine: { name: 'VW 2180 conversion', mass: 66, powerW: 44000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3200 },
-    prop:   { name: '2-pale bois 1.60 m', D: 1.60, Tstatic: 1012, kV2: 0.1406 },
+    prop:   { name: '2-pale bois 1.60 m', D: 1.60 },
   },
   rotax582_ivo: {
     price: 8800,   // PRICE-CAL: 5500 -> 8800 (new with its gearbox $8.2-9.5k)
     engine: { name: 'Rotax 582 + 2.62 red.', mass: 43, powerW: 48000, aspiration: 'na', family: 'two', cooling: 'liquid', rpm: 6500, gear: 2.62 },
-    prop:   { name: 'IVO 3-pale 1.68 m', D: 1.68, Tstatic: 1168, kV2: 0.182 },
+    prop:   { name: 'IVO 3-pale 1.68 m', D: 1.68 },
   },
   // ENGINE ROWS (22 Dec 2026, the dry convention): 61 kg 'ramp weight' with exhaust, carburettor, starter motor, alternator
   // and ignition (vc, Jabiru's installation and maintenance manuals, on manual mirrors) less the ledger's ultralight
@@ -555,7 +561,7 @@ const POWERPLANTS = {
   jabiru2200_std: {
     price: 21800,   // PRICE-CAL: 15000 -> 21800 (the four-stroke median x1.45)
     engine: { name: 'Jabiru 2200A', mass: 56.6, powerW: 63000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3300 },
-    prop:   { name: '2-pale bois 1.52 m', D: 1.52, Tstatic: 1242, kV2: 0.1269 },
+    prop:   { name: '2-pale bois 1.52 m', D: 1.52 },
   },
   // ENGINE ROWS (22 Dec 2026, the dry convention): 55.4 kg with the 2.27 gearbox (v, flyrotax.com/products/912-ul-a-f),
   // 57.1 kg with the overload clutch (vc, the 912 UL operator's manual: electric starter, carburettors, internal
@@ -576,7 +582,7 @@ const POWERPLANTS = {
   rotax912is_warp: {
     price: 22000,
     engine: { name: 'Rotax 912 iS', mass: 59.2, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
-    prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
+    prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 190 lb = 86.2 kg dry (v, FAA TCDS E-252 rev 34 and EASA
   // IM.E.101), the C90's basis on the same sheets - without starter and generator (the C90-8F, built with neither, is
@@ -584,7 +590,7 @@ const POWERPLANTS = {
   o200_eprops: {
     price: 43000,   // PRICE-CAL: 24000 -> 43000 (rebuilt / new $40-47.5k)
     engine: { name: 'Continental O-200-A', mass: 86.2, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
-    prop:   { name: 'E-Props Durandal carbone', D: 1.73, Tstatic: 1700, kV2: 0.177 },
+    prop:   { name: 'E-Props Durandal carbone', D: 1.73 },
   },
   // THE AMATEUR RADIALS (G157, the user: "More radial engines and inline for
   // small planes. Let's shoot for the amateur range to be fully filled"). The
@@ -606,7 +612,7 @@ const POWERPLANTS = {
   r985_hs2b20: {
     price: 52000,   // PRICE-CAL: 48000 -> 52000 (overhaul $45-60k (est.))
     engine: { name: 'P&W R-985 Wasp Junior', mass: 290, powerW: 336000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
-    prop:   { name: 'Hamilton Standard 2B20', D: 2.59, Tstatic: 5408, kV2: 0.368 },
+    prop:   { name: 'Hamilton Standard 2B20', D: 2.59 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026, re-read on the maker's page): the Scarlett 7U makes 124 bhp (91 kW) at 2 300 rpm,
   // 103 bhp (75 kW) continuous at 2 000, direct drive, 92 x 102 mm, 4 740 cc, "complete dry weight 88 kg" (v,
@@ -617,7 +623,7 @@ const POWERPLANTS = {
   verner7u_wood: {
     price: 31900,   // PRICE-CAL: 22000 -> 31900 (the four-stroke median x1.45)
     engine: { name: 'Verner Scarlett 7U', mass: 83, powerW: 91000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
-    prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1633, kV2: 0.292 },
+    prop:   { name: '2-pale bois 1.80 m', D: 1.80 },
   },
   // NEW-SHAPES-1 (the user, 27 Oct: "you may build a new engine ... DO a new model yourself"): THE CLERGET 9B, the
   // Sopwith Camel's rotary - 130 hp (97 kW) at 1 250 rpm, direct drive, 173 kg, nine cylinders of 120 x 160 mm
@@ -627,7 +633,7 @@ const POWERPLANTS = {
   clerget9b_wood: {
     price: 37700,   // PRICE-CAL: 26000 -> 37700 (the four-stroke median x1.45)
     engine: { name: 'Clerget 9B', mass: 173, powerW: 97000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 1250 },
-    prop:   { name: '2-blade wood 2.59 m', D: 2.59, Tstatic: 2130, kV2: 0.300 },
+    prop:   { name: '2-blade wood 2.59 m', D: 2.59 },
   },
   // THE ROLLS-ROYCE MERLIN 66 (the user, 27 Oct: "I would want a spitfire" - the Mk IX's engine): 1 720 hp
   // (1 283 kW) at +18 lb boost, rated to 5 790 ft (1 765 m, the low supercharger gear: the armedconflicts.com
@@ -637,7 +643,7 @@ const POWERPLANTS = {
   merlin66_rotol4: {
     price: 261000,   // PRICE-CAL: 180000 -> 261000 (the four-stroke median x1.45)
     engine: { name: 'Rolls-Royce Merlin 66', mass: 744, powerW: 1283000, aspiration: 'super', critAlt: 1765, family: 'four', cooling: 'liquid', rpm: 3000, gear: 2.096 },
-    prop:   { name: 'Rotol 4-blade 3.27 m', D: 3.27, Tstatic: 17131, kV2: 0.8032 },
+    prop:   { name: 'Rotol 4-blade 3.27 m', D: 3.27 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026): 150 hp (112 kW) at 3 600 rpm through a 3:2 planetary PSRU, prop 2 300-2 400
   // take-off; 120 kg dry bare (v, rotecaerosport.com/r3600), the dry convention (the store page's "125 kg (275 lbs)
@@ -646,7 +652,7 @@ const POWERPLANTS = {
   rotec3600_std: {
     price: 43500,   // PRICE-CAL: 30000 -> 43500 (the four-stroke median x1.45)
     engine: { name: 'Rotec R3600', mass: 120, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 1.5 },
-    prop:   { name: '2-pale 1.95 m', D: 1.95, Tstatic: 1950, kV2: 0.240 },
+    prop:   { name: '2-pale 1.95 m', D: 1.95 },
   },
   // THE ENGINE ROWS (WS-426, 22 Dec 2026; the user's top-10 of the target study, "1 yes", 21 Dec): the engines the target
   // planes fly that the catalogue lacked. Sources per row, marked (v) seen on a TCDS or the maker's page/manual, (vc) on a
@@ -667,7 +673,7 @@ const POWERPLANTS = {
   rotax912uls_3blade: {
     price: 24500,
     engine: { name: 'Rotax 912 ULS', mass: 53.9, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.4286 },
-    prop:   { name: 'ground-adjustable 3-blade 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
+    prop:   { name: 'ground-adjustable 3-blade 1.73 m', D: 1.73 },
   },
   // the Continental C85-12F: 85 hp (63.4 kW) at 2 575, take-off = continuous; 4.062 x 3.625 in; 181 lb = 82.1 kg without starter
   // and generator (vc, FAA TCDS E-233 rev 18, a copy).
@@ -675,14 +681,14 @@ const POWERPLANTS = {
   c85_wood: {
     price: 19200,
     engine: { name: 'Continental C85-12F', mass: 82.1, powerW: 63400, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
-    prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1411, kV2: 0.1839 },
+    prop:   { name: '2-blade wood 1.83 m', D: 1.83 },
   },
   // the Continental C90-12F: 95 hp (70.8 kW) at 2 625 take-off, 90 hp at 2 475 continuous; 4.0625 x 3.875 in, 201 cu in;
   // 188 lb = 85.3 kg without starter and generator (v, FAA E-252 rev 34 and EASA IM.E.101 agree); 795 x 800 x 730 mm (v, IM.E.101)
   c90_wood: {
     price: 22100,
     engine: { name: 'Continental C90-12F', mass: 85.3, powerW: 70800, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2625 },
-    prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1519, kV2: 0.1839 },
+    prop:   { name: '2-blade wood 1.83 m', D: 1.83 },
   },
   // the Lycoming O-235-L2C (the Cessna 152's): 118 hp (88.0 kW) at 2 800 take-off, 115 hp at 2 700 continuous; 4.375 x
   // 3.875 in; 248 lb WITH starter and generator (v, Lycoming manual 60297-9; FAA TCDS
@@ -690,14 +696,14 @@ const POWERPLANTS = {
   o235_mccauley: {
     price: 29300,
     engine: { name: 'Lycoming O-235-L2C', mass: 98.9, powerW: 88000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
-    prop:   { name: '2-blade alloy 1.75 m', D: 1.75, Tstatic: 1705, kV2: 0.1682 },
+    prop:   { name: '2-blade alloy 1.75 m', D: 1.75 },
   },
   // the Lycoming O-360-A4M: 180 hp (134.2 kW) at 2 700 (v, Lycoming SSP-110-3); 5.125 x 4.375 in; 295 lb with starter and
   // alternator (v, Lycoming operator manual 60297-12 p.2-8, lycoming.com) - 30 lb (d) = 265 lb = 120.2 kg
   o360_sensenich: {
     price: 49300,
     engine: { name: 'Lycoming O-360-A4M', mass: 120.2, powerW: 134200, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2369, kV2: 0.1941 },
+    prop:   { name: '2-blade alloy 1.88 m', D: 1.88 },
   },
   // the CubCrafters CC363i (the Carbon Cub EX-3 / FX-3's): 186 hp (138.7 kW), fuel injected, experimental; 272.1 lb =
   // 123.4 kg, fixed-pitch build, no contents line (v, cubcrafters.com and its service instruction CK-SI003), taken as
@@ -708,21 +714,21 @@ const POWERPLANTS = {
   cc363i_catto: {
     price: 49800,
     engine: { name: 'CubCrafters CC363i', mass: 109.8, powerW: 138700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: '2-blade composite 2.03 m', D: 2.03, Tstatic: 2549, kV2: 0.2263 },
+    prop:   { name: '2-blade composite 2.03 m', D: 2.03 },
   },
   // the Lycoming AEIO-360-A1E (the Extra 200's): 200 hp (149 kW) at 2 700 (v, EASA TCDS IM.E.032); 301 lb = 136.5 kg
   // without starter and alternator (v, IM.E.032; Lycoming's manual 60297-21 prints 331 lb with them)
   aeio360_mt3: {
     price: 51100,
     engine: { name: 'Lycoming AEIO-360-A1E', mass: 136.5, powerW: 149000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: 'MT 3-blade 1.80 m', D: 1.80, Tstatic: 2603, kV2: 0.209 },
+    prop:   { name: 'MT 3-blade 1.80 m', D: 1.80 },
   },
   // the Lycoming IO-390-A3A6 (the RV-14's): 210 hp (157 kW) at 2 700; 5.319 x 4.375 in; 307 lb = 139.3 kg without
   // starter and alternator (v, EASA TCDS IM.E.097); 780 x 492 x 870 mm (v)
   io390_hartzell: {
     price: 52000,
     engine: { name: 'Lycoming IO-390-A3A6', mass: 139.3, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2630, kV2: 0.1941 },
+    prop:   { name: '2-blade alloy 1.88 m', D: 1.88 },
   },
   // the Lycoming IO-540s, 5.125 x 4.375 in, 541.5 cu in (v, SSP-110-3 for the ratings; the weights from Lycoming's manual
   // 60297-10, read on a ManualsLib copy (vc), WITH starter and alternator, - 30 lb (d), as the O-540-B2C5 row):
@@ -733,17 +739,17 @@ const POWERPLANTS = {
   io540ab_hartzell3: {
     price: 53700,
     engine: { name: 'Lycoming IO-540-AB1A5', mass: 159.7, powerW: 171500, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-blade alloy 2.01 m', D: 2.01, Tstatic: 3077, kV2: 0.2606 },
+    prop:   { name: '3-blade alloy 2.01 m', D: 2.01 },
   },
   io540d_hartzell3: {
     price: 56000,
     engine: { name: 'Lycoming IO-540-D4A5', mass: 173.3, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3362, kV2: 0.2658 },
+    prop:   { name: '3-blade alloy 2.03 m', D: 2.03 },
   },
   io540k_hartzell3: {
     price: 58900,
     engine: { name: 'Lycoming IO-540-K1B5', mass: 199.1, powerW: 223700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3698, kV2: 0.2658 },
+    prop:   { name: '3-blade alloy 2.03 m', D: 2.03 },
   },
   // the aerobatic Lycomings (the Extras'): AEIO-540-L1B5, 300 hp (224 kW) at 2 700, 476 lb with starter and alternator
   // (v, Lycoming's manual 60297-21; the rating also EASA TCDS A.362) - 30 lb (d) = 446 lb = 202.3 kg; AEIO-580-B1A, 315 hp
@@ -751,12 +757,12 @@ const POWERPLANTS = {
   aeio540_mt3: {
     price: 58900,
     engine: { name: 'Lycoming AEIO-540-L1B5', mass: 202.3, powerW: 224000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: 'MT 3-blade 2.00 m', D: 2.00, Tstatic: 3665, kV2: 0.258 },
+    prop:   { name: 'MT 3-blade 2.00 m', D: 2.00 },
   },
   aeio580_mt4: {
     price: 59900,
     engine: { name: 'Lycoming AEIO-580-B1A', mass: 202.3, powerW: 235000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: 'MT 4-blade 1.90 m', D: 1.90, Tstatic: 3847, kV2: 0.2712 },
+    prop:   { name: 'MT 4-blade 1.90 m', D: 1.90 },
   },
   // the Continental IO-360 SIX (the Skymaster's -C, the Be-103's -ES): 210 hp (157 kW) at 2 800, take-off = continuous;
   // 4.438 x 3.875 in, 360 cu in; 298 lb = 135.2 kg without starter and alternator (v, FAA TCDS E1CE rev 17 (vc) and EASA
@@ -764,7 +770,7 @@ const POWERPLANTS = {
   io360c_mccauley: {
     price: 52000,
     engine: { name: 'Continental IO-360-C', mass: 135.2, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
-    prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2677, kV2: 0.2046 },
+    prop:   { name: '2-blade alloy 1.93 m', D: 1.93 },
   },
   // THE RADIALS the targets fly:
   // the Ivchenko AI-14RA (the Wilga 35/80's and the Gawron's): 260 bhp (193.9 kW) at 2 350 take-off, 220 bhp at 2 050
@@ -773,7 +779,7 @@ const POWERPLANTS = {
   ai14ra_us122: {
     price: 56000,
     engine: { name: 'Ivchenko AI-14RA', mass: 197, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2350, gear: 1.2706 },
-    prop:   { name: '2-blade wood 2.65 m', D: 2.65, Tstatic: 3806, kV2: 0.3857 },
+    prop:   { name: '2-blade wood 2.65 m', D: 2.65 },
   },
   // the PZL ASz-62IR-16 (the Dromader's): 721 kW at 2 200 take-off, 605 kW at 2 100 continuous at 1 500 m, single-speed
   // supercharger; 155.5 x 174.5 mm x 9, 29.87 L; reduction 0.687; 1 302 lb = 590.6 kg max dry; 1 328 mm long, 1 380 mm
@@ -782,7 +788,7 @@ const POWERPLANTS = {
   asz62ir_aw4: {
     price: 88700,
     engine: { name: 'PZL ASz-62IR-16', mass: 590.6, powerW: 721000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2200, gear: 1.4556 },
-    prop:   { name: '4-blade alloy 3.30 m', D: 3.30, Tstatic: 11737, kV2: 0.818 },
+    prop:   { name: '4-blade alloy 3.30 m', D: 3.30 },
   },
   // the Warner radials (the Gee Bee Sportsters', the Fairchild 24's), seven cylinders, direct drive, dry WITHOUT starter
   // and generator (the TCDSs list them as additions, NOTE 5), the dry convention as printed. Scarab (FAA TCDS E-2, a copy):
@@ -791,12 +797,12 @@ const POWERPLANTS = {
   scarab_wood: {
     price: 31600,
     engine: { name: 'Warner Scarab', mass: 132.4, powerW: 93200, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2050 },
-    prop:   { name: '2-blade wood 2.13 m', D: 2.13, Tstatic: 2019, kV2: 0.2492 },
+    prop:   { name: '2-blade wood 2.13 m', D: 2.13 },
   },
   superscarab165_wood: {
     price: 48800,
     engine: { name: 'Warner Super Scarab 165', mass: 154.7, powerW: 130500, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
-    prop:   { name: '2-blade wood 2.29 m', D: 2.29, Tstatic: 2652, kV2: 0.288 },
+    prop:   { name: '2-blade wood 2.29 m', D: 2.29 },
   },
   // THE AMATEUR IN-LINES (G165, the other half of the user's "more radial
   // engines and inline for small planes"). G157 added the radials and held
@@ -819,12 +825,12 @@ const POWERPLANTS = {
   mikron3_wood: {
     price: 23200,   // PRICE-CAL: 16000 -> 23200 (the four-stroke median x1.45)
     engine: { name: 'Walter Mikron III', mass: 74, powerW: 48000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2600 },
-    prop:   { name: '2-pale bois 1.65 m', D: 1.65, Tstatic: 1094, kV2: 0.1495 },
+    prop:   { name: '2-pale bois 1.65 m', D: 1.65 },
   },
   gipsymajor1_wood: {
     price: 55000,   // PRICE-CAL: 26000 -> 55000 (zero-timed / overhauled GBP 34-55k)
     engine: { name: 'DH Gipsy Major 1', mass: 139, powerW: 97000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2350 },
-    prop:   { name: '2-pale bois 1.98 m', D: 1.98, Tstatic: 1975, kV2: 0.2153 },
+    prop:   { name: '2-pale bois 1.98 m', D: 1.98 },
   },
   // THE AERO Vs (2026-09-05, the V test — the user: "test the V configs,
   // since they've never been done"). The registry had no V at all, the
@@ -838,12 +844,12 @@ const POWERPLANTS = {
   hirth508_wood: {
     price: 58000,   // PRICE-CAL: 40000 -> 58000 (the four-stroke median x1.45)
     engine: { name: 'Hirth HM 508D', mass: 186, powerW: 209000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3000, gear: 1.5 },
-    prop:   { name: '2-pale bois 2.30 m', D: 2.30, Tstatic: 3641, kV2: 0.2905 },
+    prop:   { name: '2-pale bois 2.30 m', D: 2.30 },
   },
   argus10c_wood: {
     price: 55100,   // PRICE-CAL: 38000 -> 55100 (the four-stroke median x1.45)
     engine: { name: 'Argus As 10C', mass: 213, powerW: 176000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2000 },
-    prop:   { name: '2-pale bois 2.40 m', D: 2.40, Tstatic: 3340, kV2: 0.3163 },
+    prop:   { name: '2-pale bois 2.40 m', D: 2.40 },
   },
   // THE COVERAGE FILL (2026-09-05, the engine-coverage study — the user:
   // "make sure we cover the whole scale from 50 HP to 1000 HP, on almost
@@ -862,7 +868,7 @@ const POWERPLANTS = {
   o320_mccauley: {
     price: 52000,   // PRICE-CAL: 28000 -> 52000 (overhaul exchange $48-56k)
     engine: { name: 'Lycoming O-320-E2D', mass: 108.0, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2137, kV2: 0.2046 },
+    prop:   { name: '2-blade alloy 1.93 m', D: 1.93 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 402 lb for the O-540-B2C5 / -E4A5, Lycoming's operator manual
   // 60297-10 weight table (vc, a ManualsLib copy, p.22), WITH starter and alternator (Lycoming's manuals say so: 60297-12
@@ -870,14 +876,14 @@ const POWERPLANTS = {
   o540_hartzell: {
     price: 64000,   // PRICE-CAL: 38000 -> 64000 (overhaul exchange $61-67k)
     engine: { name: 'Lycoming O-540-B2C5', mass: 168.7, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
-    prop:   { name: '2-blade alloy 2.13 m', D: 2.13, Tstatic: 3073, kV2: 0.2492 },
+    prop:   { name: '2-blade alloy 2.13 m', D: 2.13 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 428.97 lb = 194.6 kg, 'weight without starter and alternator'
   // (v, EASA TCDS IM.E.100). Was 195 kg.
   io550_hartzell3: {
     price: 60900,   // PRICE-CAL: 42000 -> 60900 (the four-stroke median x1.45)
     engine: { name: 'Continental IO-550-N', mass: 194.6, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
-    prop:   { name: '3-blade alloy 1.98 m', D: 1.98, Tstatic: 3716, kV2: 0.2528 },
+    prop:   { name: '3-blade alloy 1.98 m', D: 1.98 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 601 lb, A1A / A1B, including the starter, the alternator, the
   // injection, magnetos, harness, plugs and baffles (v, Lycoming IO-720 operator manual 60297-19, 'Detail weights',
@@ -885,7 +891,7 @@ const POWERPLANTS = {
   io720_hartzell3: {
     price: 65300,   // PRICE-CAL: 45000 -> 65300 (the four-stroke median x1.45)
     engine: { name: 'Lycoming IO-720-A1A', mass: 259.0, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
-    prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 4477, kV2: 0.2658 },
+    prop:   { name: '3-blade alloy 2.03 m', D: 2.03 },
   },
   // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m. ENGINE ROWS (22 Dec 2026, the dry convention):
   // 82.2 kg 'engine with propeller speed reduction gearbox i = 2,54 with overload clutch, turbocharger, intercooler,
@@ -895,7 +901,7 @@ const POWERPLANTS = {
   rotax915_carbon: {
     price: 51600,   // PRICE-CAL: 34000 -> 51600 (new $48.5-55k)
     engine: { name: 'Rotax 915 iS', mass: 77.8, powerW: 105000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
-    prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2061, kV2: 0.2090 },
+    prop:   { name: '3-blade carbon 1.80 m', D: 1.80 },
   },
   // THE 915's BIG BROTHER (FLAGSHIP, the user 2 Nov: "add the 916 iS engine row" - four aboard on floats wanted more
   // than the 915's T/W 0.24). Rotax's product page (flyrotax.com/products/916-is-c, read 2 Nov 2026): take-off power
@@ -912,44 +918,44 @@ const POWERPLANTS = {
   rotax916_carbon: {
     price: 55300,   // PRICE-CAL: 38000 -> 55300 (new $51-60k)
     engine: { name: 'Rotax 916 iS', mass: 81.4, powerW: 117000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
-    prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2216, kV2: 0.2090 },
+    prop:   { name: '3-blade carbon 1.80 m', D: 1.80 },
   },
   // THE IN-LINE'S CEILING: the inverted six of the PT-19 trainer
   ranger440_wood: {
     price: 50800,   // PRICE-CAL: 35000 -> 50800 (the four-stroke median x1.45)
     engine: { name: 'Ranger L-440-5', mass: 170, powerW: 149000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2450 },
-    prop:   { name: '2-blade wood 2.20 m', D: 2.20, Tstatic: 2821, kV2: 0.2658 },
+    prop:   { name: '2-blade wood 2.20 m', D: 2.20 },
   },
   // THE CLASSIC RADIALS: 150 -> 220 -> 300 -> 360 -> 450 -> 600 hp
   w670_hs2b: {
     price: 52200,   // PRICE-CAL: 36000 -> 52200 (the four-stroke median x1.45)
     engine: { name: 'Continental W-670-6A', mass: 211, powerW: 164000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2075 },
-    prop:   { name: '2-blade alloy 2.59 m', D: 2.59, Tstatic: 3352, kV2: 0.3684 },
+    prop:   { name: '2-blade alloy 2.59 m', D: 2.59 },
   },
   r755_hs2b: {
     price: 59500,   // PRICE-CAL: 41000 -> 59500 (the four-stroke median x1.45)
     engine: { name: 'Jacobs R-755-A2', mass: 230, powerW: 224000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2200 },
-    prop:   { name: '2-blade alloy 2.59 m', D: 2.59, Tstatic: 4127, kV2: 0.3684 },
+    prop:   { name: '2-blade alloy 2.59 m', D: 2.59 },
   },
   // the aerobatic radial of today (Yak-52, Sukhoi): supercharged, and
   // nearly ground-boosted — rated to 500 m
   m14p_v530: {
     price: 62400,   // PRICE-CAL: 43000 -> 62400 (the four-stroke median x1.45)
     engine: { name: 'Vedeneyev M-14P', mass: 214, powerW: 268000, aspiration: 'super', critAlt: 500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2900, gear: 1.52 },
-    prop:   { name: '2-blade alloy 2.40 m', D: 2.40, Tstatic: 4421, kV2: 0.3163 },
+    prop:   { name: '2-blade alloy 2.40 m', D: 2.40 },
   },
   // the Wasp (Harvard, Otter, Ag Cat): ground-boosted — 600 hp at the
   // strip, 550 at 5 000 ft, so its ceiling is nearly the NA law
   r1340_hs12d40: {
     price: 75400,   // PRICE-CAL: 52000 -> 75400 (the four-stroke median x1.45)
     engine: { name: 'P&W R-1340-AN-1 Wasp', mass: 400, powerW: 447000, aspiration: 'super', critAlt: 300, family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
-    prop:   { name: '2-blade alloy 2.74 m', D: 2.74, Tstatic: 6792, kV2: 0.4123 },
+    prop:   { name: '2-blade alloy 2.74 m', D: 2.74 },
   },
   // the two-stroke's 50 hp rung (mass with its gearbox, the 582's convention)
   rotax503_wood: {
     price: 4700,   // PRICE-CAL: 4000 -> 4700 (zero-time rebuild ~$4.8k)
     engine: { name: 'Rotax 503 UL + B red.', mass: 38, powerW: 37000, aspiration: 'na', family: 'two', cooling: 'air', rpm: 6800, gear: 2.58 },
-    prop:   { name: '2-blade wood 1.60 m', D: 1.60, Tstatic: 901, kV2: 0.1406 },
+    prop:   { name: '2-blade wood 1.60 m', D: 1.60 },
   },
   // the electric ladder's missing rung: the 268 was one of the five motors
   // the electric mass law was fitted on and had no row of its own
@@ -962,12 +968,12 @@ const POWERPLANTS = {
   emrax268_carbon: {
     price: 32000,
     engine: { name: 'EMRAX 268 / 64 kW', mass: 26.4, powerW: 64000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-blade carbon 1.90 m', D: 1.90, Tstatic: 1536, kV2: 0.2328 },
+    prop:   { name: '3-blade carbon 1.90 m', D: 1.90 },
   },
   outrunner2212_9x47: {
     price: 25,
     engine: { name: '2212 outrunner 1000KV / 3S', mass: 0.10, powerW: 180, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 9000 },
-    prop:   { name: 'GWS 9x4.7 SlowFly', D: 0.229, Tstatic: 8.0, kV2: 0.0155 },
+    prop:   { name: 'GWS 9x4.7 SlowFly', D: 0.229 },
   },
   // THE ELECTRIC LADDER (G25). One 180 W park-flyer can was the whole
   // electric market; these seven run it from a 2 m RC model to an aerobatic
@@ -994,17 +1000,17 @@ const POWERPLANTS = {
   outrunner3548_12x6: {
     price: 55,
     engine: { name: '3548 outrunner 900KV / 4S', mass: 0.35, powerW: 800, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 11000 },
-    prop:   { name: 'APC 12x6E', D: 0.305, Tstatic: 23.2, kV2: 0.0051 },
+    prop:   { name: 'APC 12x6E', D: 0.305 },
   },
   outrunner6374_18x10: {
     price: 130,
     engine: { name: '6374 outrunner 170KV / 12S', mass: 0.75, powerW: 2200, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 6300 },
-    prop:   { name: 'carbone 18x10', D: 0.457, Tstatic: 59.5, kV2: 0.0115 },
+    prop:   { name: 'carbone 18x10', D: 0.457 },
   },
   eppg_direct_130: {
     price: 3800,
     engine: { name: 'e-PPG 12 kW direct drive', mass: 7.0, powerW: 12000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2500 },
-    prop:   { name: '2-pale carbone 1.30 m', D: 1.30, Tstatic: 370, kV2: 0.0928 },
+    prop:   { name: '2-pale carbone 1.30 m', D: 1.30 },
   },
   // THE ARCHAEOPTERYX'S DRIVE (GLIDERS WS-524, A0 for the user 23 Dec: 'do your research yourself'): the Ruppert
   // Archaeopteryx E's electric self-launch drive - 10.5 kW at 3800 rpm, and its propeller's thrust 370 N AT 75 km/h (the
@@ -1030,12 +1036,12 @@ const POWERPLANTS = {
   jobyjm1_direct: {
     price: 3000,
     engine: { name: 'Joby JM1 10 kW + Jeti SPIN Pro 300', mass: 3.5, powerW: 10000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 4550 },
-    prop:   { name: '2-pale bois 0.81 m', D: 0.81, Tstatic: 239.3, kV2: 0.036 },
+    prop:   { name: '2-pale bois 0.81 m', D: 0.81 },
   },
   fes_folding_100: {
     price: 9500,
     engine: { name: 'FES sustainer 22 kW', mass: 9.0, powerW: 22000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 4500 },
-    prop:   { name: 'lames repliables 1.00 m', D: 1.00, Tstatic: 466, kV2: 0.0549 },
+    prop:   { name: 'lames repliables 1.00 m', D: 1.00 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026, datasheet v1.7, emrax.com): continuous S1 AC 48 / LC 68 / CC 75 kW, 124 kW peak at
   // 5 500 rpm, 12.9 kg air-cooled (13.2 CC, 13.5 LC) (v). Air-cooled as the row and its preset are: 48 kW; mass = motor
@@ -1044,7 +1050,7 @@ const POWERPLANTS = {
   emrax228_3blade: {
     price: 11000,
     engine: { name: 'EMRAX 228 / 48 kW', mass: 17.9, powerW: 48000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-pale composite 1.65 m', D: 1.65, Tstatic: 1154, kV2: 0.1756 },
+    prop:   { name: '3-pale composite 1.65 m', D: 1.65 },
   },
   // ELECTRIC-TRAINER (18 Nov; the user: "the radiators, the pumps, the coolant, everything, the cabling ... should just be
   // part of the engine"; "we have to modify the existing E811"): the E-811 AS INSTALLED - motor 23 kg + H300C controller
@@ -1054,7 +1060,7 @@ const POWERPLANTS = {
   e811_velis: {
     price: 31500,
     engine: { name: 'Pipistrel E-811 (certified)', mass: 53.0, powerW: 57600, aspiration: 'electric', family: 'electric', cooling: 'liquid', rpm: 2500 },
-    prop:   { name: 'composite fixe 1.64 m', D: 1.64, Tstatic: 1231, kV2: 0.1477 },
+    prop:   { name: 'composite fixe 1.64 m', D: 1.64 },
   },
   // ENGINE ROWS (WS-425, 22 Dec 2026): CHECKED, UNCHANGED. Siemens: "a weight of just 50 kilograms, delivers a continuous
   // output of about 260 kilowatts" at 2 500 rpm, direct drive (v, Siemens press releases 24 Mar 2015 and 4 Jul 2016) - the
@@ -1064,7 +1070,7 @@ const POWERPLANTS = {
   sp260d_class: {
     price: 90000,
     engine: { name: 'SP260D-class 260 kW', mass: 68.0, powerW: 260000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2500 },
-    prop:   { name: 'MT 3-pale 2.20 m', D: 2.20, Tstatic: 4313, kV2: 0.3121 },
+    prop:   { name: 'MT 3-pale 2.20 m', D: 2.20 },
   },
   // THE TURBOPROPS (2026-09-05, futureDesigns/TURBOPROP-2026-09-05.md §4) —
   // the PT6A reverse-flow pair the user named, a Caravan's and a Kodiak's.
@@ -1078,12 +1084,12 @@ const POWERPLANTS = {
   pt6a114a_hartzell3: {
     price: 390000,   // PRICE-CAL: 240000 -> 390000 (P&WC flat-rate overhaul $350-433k (2025))
     engine: { name: 'P&W PT6A-114A', mass: 160, powerW: 503000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.26, length: 1.60, rpm: 1900, cs: true },
-    prop:   { name: 'Hartzell 3-blade 2.69 m', D: 2.69, Tstatic: 7657, kV2: 0.4667 },
+    prop:   { name: 'Hartzell 3-blade 2.69 m', D: 2.69 },
   },
   pt6a34_hartzell4: {
     price: 420000,   // PRICE-CAL: 265000 -> 420000 (P&WC flat rate $387-455k (2026))
     engine: { name: 'P&W PT6A-34', mass: 150, powerW: 560000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.33, length: 1.57, rpm: 2200, cs: true },
-    prop:   { name: 'Hartzell 4-blade 2.44 m', D: 2.44, Tstatic: 8109, kV2: 0.4472 },
+    prop:   { name: 'Hartzell 4-blade 2.44 m', D: 2.44 },
   },
   // THE MEDIUM PT6s (2026-09-05, the coverage fill — inside the study's
   // ruling 3, PT6 only): a King Air B200's -42 and a King Air 350's -60A,
@@ -1092,12 +1098,12 @@ const POWERPLANTS = {
   pt6a42_hartzell4: {
     price: 455000,   // PRICE-CAL: 300000 -> 455000 (P&WC flat rate $420-489k (2026))
     engine: { name: 'P&W PT6A-42', mass: 183, powerW: 634000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.24, length: 1.70, rpm: 2000, cs: true },
-    prop:   { name: 'Hartzell 4-blade 2.36 m', D: 2.36, Tstatic: 8615, kV2: 0.4183 },
+    prop:   { name: 'Hartzell 4-blade 2.36 m', D: 2.36 },
   },
   pt6a60a_hartzell4: {
     price: 590000,   // PRICE-CAL: 380000 -> 590000 (the turbine median x1.56)
     engine: { name: 'P&W PT6A-60A', mass: 218, powerW: 783000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.20, length: 1.85, rpm: 1700, cs: true },
-    prop:   { name: 'Hartzell 4-blade 2.67 m', D: 2.67, Tstatic: 10767, kV2: 0.5355 },
+    prop:   { name: 'Hartzell 4-blade 2.67 m', D: 2.67 },
   },
   // THE PC-6's PT6A-27 (12 Nov, FIT-PROCEDURE; the user: "create your engine"), off the locked reference
   // tools/drafting/refs/pc6.json: 550 shp take-off and max continuous (FOCA TCDS F 56-10), 680 shp thermodynamic
@@ -1107,7 +1113,7 @@ const POWERPLANTS = {
   pt6a27_hartzell3: {
     price: 410000,   // P&WC flat rate $372-450k (2026), the middle as the -114A / -34 rows take theirs
     engine: { name: 'P&W PT6A-27', mass: 149, powerW: 410135, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.236, length: 1.57, rpm: 2200, cs: true },
-    prop:   { name: 'Hartzell 3-blade 2.54 m', D: 2.54, Tstatic: 6432, kV2: 0.4161 },
+    prop:   { name: 'Hartzell 3-blade 2.54 m', D: 2.54 },
   },
   // THE SMALL PT6As the targets fly (WS-426, 22 Dec 2026; the conventions in the engine-rows block above): each row is
   // the ENGINE's certified take-off rating; `flatK` (d) from the TCDS's flat-rating corner, the inlet temperature the
@@ -1125,22 +1131,22 @@ const POWERPLANTS = {
   pt6a20_hartzell3: {
     price: 291900,
     engine: { name: 'P&W PT6A-20', mass: 129.7, powerW: 410100, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.021, length: 1.572, rpm: 2200, cs: true },
-    prop:   { name: 'Hartzell 3-blade 2.59 m', D: 2.59, Tstatic: 6516, kV2: 0.4326 },
+    prop:   { name: 'Hartzell 3-blade 2.59 m', D: 2.59 },
   },
   pt6a135a_hartzell3: {
     price: 386000,
     engine: { name: 'P&W PT6A-135A', mass: 157, powerW: 559000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.066, length: 1.572, rpm: 1900, cs: true },
-    prop:   { name: 'Hartzell 3-blade 2.36 m', D: 2.36, Tstatic: 7529, kV2: 0.3592 },
+    prop:   { name: 'Hartzell 3-blade 2.36 m', D: 2.36 },
   },
   pt6a140_hartzell3: {
     price: 646000,
     engine: { name: 'P&W PT6A-140', mass: 189, powerW: 647000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.083, length: 1.629, rpm: 1900, cs: true },
-    prop:   { name: 'Hartzell 3-blade 2.69 m', D: 2.69, Tstatic: 9057, kV2: 0.4667 },
+    prop:   { name: 'Hartzell 3-blade 2.69 m', D: 2.69 },
   },
   pt6a25c_hartzell3: {
     price: 410700,
     engine: { name: 'P&W PT6A-25C', mass: 161.0, powerW: 559300, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.054, length: 1.598, rpm: 2200, cs: true },
-    prop:   { name: 'Hartzell 3-blade 2.44 m', D: 2.44, Tstatic: 7701, kV2: 0.384 },
+    prop:   { name: 'Hartzell 3-blade 2.44 m', D: 2.44 },
   },
 };
 // ============================================================

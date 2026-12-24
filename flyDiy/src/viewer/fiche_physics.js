@@ -247,6 +247,7 @@
       rows.push([r1(Ds.brokeAt) + ' g', 'it breaks', 'the ' + first + ' lets go first']);
       if (Ds.groups.length > 1) rows.push(['0.3 s', 'later', Ds.groups.slice(1).map(g => GRPNAME(g.key)).join(', ')]);
     }
+    { const Z = sizingRow(D.sizing); if (Z) rows.push([Z[1], Z[0], Z[2]]); }   // WS-524 (USER 23 Dec): never silent
     let y = 178;
     for (const r of rows) {
       out.push(K.T(cx, y, r[0], { sz: 24, w: 600 }) + K.T(cx + 112, y - 2, r[1], { sz: 14, c: th.dim }));
@@ -1062,6 +1063,16 @@
             ['the rendered plane', '', 'the grey ghost behind', th.dim]]);
     C.text('Scale: ' + (s >= 40 ? 2 : 4) + ' m = ' + r0((s >= 40 ? 2 : 4) * s) + ' px on this page.', { sz: 12, c: 'faint' });
   }
+  // WS-524 THE SIZING (USER 23 Dec): [label, figure, words] - what the card's sizing added, or that it does not apply
+  function sizingRow(Z) {
+    if (!Z) return null;
+    // (USER 23 Dec: no sized / unsized state for the player - the structure follows the rating and the materials; a
+    //  design whose structure is still being worked out says so, and the roll-out waits for it)
+    if (Z.stale) return ['structure', 'computing', 'the structure is being worked out for this rating and these materials'];
+    const parts = ['fittings', 'tail', 'wing', 'fuselage'].filter(k => Z.kg[k] >= 0.05).map(k => k + ' ' + r1(Z.kg[k]));
+    return ['built to its rating', '+' + r1(Z.kgTot) + ' kg', 'members grown to hold the rating\'s loads' + (parts.length ? ': ' + parts.join(', ') + ' kg' : '')
+      + (Z.under ? '; ' + Z.under + ' still short' : '')];
+  }
   function phoneLoad(D, o, th, K, C) {
     const M = D.model, Ld = D.load, Ds = D.destroy;
     phoneHead(C, o, 'Integrity · the certification bench', Ld && Ld.verdict === 'HELD' ? 'Held 5.7 g with nothing bent' : (Ld ? Ld.verdict : 'No load test'),
@@ -1077,6 +1088,7 @@
     if (Ds && Ds.brokeAt != null) { const first = Ds.groups[0] ? GRPNAME(Ds.groups[0].key) : '';
       rows.push(['it breaks', r1(Ds.brokeAt) + ' g', 'the ' + first + ' lets go first']);
       if (Ds.groups.length > 1) rows.push(['0.3 s later', '', Ds.groups.slice(1).map(gg => GRPNAME(gg.key)).join(', ')]); }
+    { const Z = sizingRow(D.sizing); if (Z) rows.push(Z); }   // WS-524 (USER 23 Dec): never silent
     C.label('The readings'); C.rows(rows, { sz: 14.5 });
     C.gap(12).figure(46, (x, y, w) => { const s = [K.T(x, y + 12, 'how hard each member works', { sz: 12, c: th.dim })];
       for (let i = 0; i < 40; i++) s.push(`<rect x="${(x + i * w / 40).toFixed(1)}" y="${y + 20}" width="${(w / 40 + 0.4).toFixed(1)}" height="8" fill="${K.ramp(i / 39)}"/>`);

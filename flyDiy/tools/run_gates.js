@@ -268,6 +268,11 @@ const GATES = [
   { id: 'WATERTANK', file: '_watertank_check.js', tier: 'core', wall: 300 },   // (the user 15 Nov: water tanks - spec.water, the blue tank, the fill, the dump valve, the outlet's checked run)
   { id: 'FLIGHTQ', file: '_flightq_check.js', tier: 'core', wall: 400 },   // (WS-088, 28 Nov: the test flight's own measure; the rudder row's sideslip)
   { id: 'SAILPLANE', file: '_sailplane_check.js', tier: 'core', wall: 300 },   // (the user 15 Nov: the category's load factor, the airbrakes, the LS4-alike card)
+  // WS-524 / WS-585 (the user 23 Dec): THE RATING LIST AND THE SIZING PASS IN THE CORE - the six ratings and their g (14 CFR
+  // 23.337 / 25.337, CS-22.337), the signature (the design + the frame's topology + the rating), a one-round pass on the Cub
+  // applied by buildGen, stale on another rating, the worker's 'size' job and the roll-out's hold (~2 min)
+  { id: 'SIZECORE', file: '_size_core_check.js', tier: 'core', wall: 300 },
+  { id: 'SIZING', file: 'size_cards.js', argv: ['--check'], tier: 'core', wall: 300 },
   // G2125 PILOT-PROFILE: the climb on speed (>= 1.3 Vs, the attitude under the type's cap) on the Jodel, the user's Cub
   // and metal Cessna; the planned vertical profile over Jolene's ridge to Jumbo Mine (reversals near zero, the clearance
   // kept); East Point's approach over the 'map' trees (no contact, 10 m over the tops on final) (~8 min, 3 cases in parallel)
