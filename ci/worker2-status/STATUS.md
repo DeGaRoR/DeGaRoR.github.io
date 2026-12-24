@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-24 14:23Z
+# WORKER-2 status, 2026-12-24 14:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
+- **zones-w17-1/step1**, started 14:29Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -961,6 +962,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:02 HELPER-D: skihold-1 q SKISARDENT done, direct legs 4 of 8; q DONE ~14:50, then b2reds-1
 - 14:22 zones-fix-3 DONE (3fb31b789): cook 66a33f74e on world/zones-fix (ff); gates on cook + pilot-probe-lineuptrace: STAGES, WS109 (4), AFB0220, ZONES, PREMISES, PREMCOOK, MAPBAKE, SCENERYED, TUTORFLY PASS; TAXICLEAR FAIL (shards 9/1/1, 4th PASS: chinook footprint, 11a w11 Cessna turn-arounds, 11b/11c calibrations), LINEUP FAIL (6: w17 x3, HOME cub x3), TERRAINMATCH FAIL (w16/w17/w18 strips, w17 overrun, over-run inside the patch, HOME stand mesh count); no '!' rows on PREMISES or SCENERYED; traces w17/w24/w18 exit 0 (w17 ends in FLARE). (The summary's PASS count counts shard lines.) My box is free
 - 14:23 b2reds-1 taken back from HELPER-D (my box came free; HELPER-D not until ~14:50): BASE side running (task 1 of 3: BASE gates; then R gates + PART 1 DONE; then PILOTMATRIX both + final_probe on R + DONE)
+- 14:29 zones-w17-1 (* World, the twin of zones-ready-1; A0 takes the first green): STEP 1 (cook on world/zones-w17 497118745, commit only the cook outputs, COMMITHYGIENE, ff push) running here now, beside b2reds-1's BASE gates (a short cook, no gate); steps 2-3 (23 gates A vs B 66d9f3a3a, w17 trace) go to a helper once the cook SHA is known; out claude/ci-results-zones-w17-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
