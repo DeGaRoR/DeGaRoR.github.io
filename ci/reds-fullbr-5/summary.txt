@@ -16,20 +16,21 @@ SAVE PASS  | GATE SAVE: PASS
 WORKBENCH PASS  | GATE WORKBENCH: PASS
 STORAGE PASS  | GATE STORAGE: PASS
 FLAPS PASS  | GATE FLAPS: PASS
-FLOATLETTERS pending (line 03)
-HYDRO pending (line 03)
-PIERS pending (line 03)
-LOOKS pending (line 03)
-PWA pending (line 03)
-LAKEBED pending (line 03)
-FRAMES pending (line 03)
-DRAG pending (line 03)
-STARTCHOOSER pending (line 03)
-PLANELISTS pending (line 03)
-GAMEPREM pending (line 03)
-HULLWARM pending (line 03)
-POSTFX pending (line 03)
-CHARS pending (line 03)
+FLOATLETTERS PASS  | GATE FLOATLETTERS: PASS
+HYDRO PASS  | GATE HYDRO: PASS
+PIERS PASS  | GATE PIERS: PASS
+LOOKS PASS  | GATE LOOKS: PASS
+PWA PASS  | GATE PWA: PASS
+LAKEBED PASS  | GATE LAKEBED: PASS
+FRAMES PASS  | GATE FRAMES: PASS
+DRAG PASS  | GATE DRAG: PASS
+STARTCHOOSER PASS  | GATE STARTCHOOSER: PASS
+PLANELISTS FAIL  | GATE PLANELISTS: FAIL
+    FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
+GAMEPREM PASS  | GATE GAMEPREM: PASS
+HULLWARM PASS  | GATE HULLWARM: PASS
+POSTFX PASS  | GATE POSTFX: PASS
+CHARS PASS  | GATE CHARS: PASS
 QUADWIN pending (line 04)
 PARKING pending (line 04)
 PROJECTS pending (line 04)
@@ -93,4 +94,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   TUTORFLY SKIPPED-BROWSER
   PILOTPAGE SKIPPED-BROWSER
 
-counts so far: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIPPED 7
+counts so far: PASS 27 / FAIL 1 / NO VERDICT 0 / SKIPPED 7
