@@ -859,3 +859,123 @@ GATE FMIST: PASS
 [run_gates] 316/510 jobs done · running CLOUD 522 s, COVERGROW 141 s
 [run_gates] 316/510 jobs done · running CLOUD 552 s, COVERGROW 171 s
 [run_gates] 316/510 jobs done · running CLOUD 582 s, COVERGROW 201 s
+[run_gates] 316/510 jobs done · running CLOUD 612 s, COVERGROW 231 s
+[run_gates] 316/510 jobs done · running CLOUD 642 s, COVERGROW 261 s
+[run_gates] 316/510 jobs done · running CLOUD 672 s, COVERGROW 291 s
+[run_gates] 316/510 jobs done · running CLOUD 702 s, COVERGROW 321 s
+[run_gates] 316/510 jobs done · running CLOUD 732 s, COVERGROW 351 s
+[run_gates] 316/510 jobs done · running CLOUD 762 s, COVERGROW 381 s
+[run_gates] 316/510 jobs done · running CLOUD 792 s, COVERGROW 411 s
+[run_gates] 316/510 jobs done · running CLOUD 822 s, COVERGROW 441 s
+[run_gates] 316/510 jobs done · running CLOUD 852 s, COVERGROW 471 s
+[run_gates] 316/510 jobs done · running CLOUD 882 s, COVERGROW 501 s
+[run_gates] 317/510 jobs done · running CLOUD 912 s, COVERBLOCKS 16 s
+[run_gates] 317/510 jobs done · running CLOUD 942 s, COVERBLOCKS 46 s
+[run_gates] 317/510 jobs done · running CLOUD 972 s, COVERBLOCKS 76 s
+[run_gates] 317/510 jobs done · running CLOUD 1002 s, COVERBLOCKS 106 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== FLIGHTSCRIPT ===
+  ok   5 a sample a second, each with its phase, height and speed  (660 samples for 660.6 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== GEN ===
+--- shard 0/4 (220.7 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (187.8 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 2/4 (183.5 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 3/4 (161.2 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== PILOT ===
+--- shard 0/3 (170.5 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 24 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (148.7 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (191.6 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (15.2 s)
+GATE PILOTCANFLY: PASS
+=== NAV ===
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== STRIPSURF ===
+(10.9 s)
+GATE STRIPSURF: PASS
+=== SOFTGROUND ===
+(85 s)
+GATE SOFTGROUND: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 17.4 s CPU, 17.0 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+GATE RADIALDIV: FAIL (2)
+(exit code 1)
+[run_gates] 320/510 jobs done · running COVERBLOCKS 136 s, GRASSSIDES 0 s
+[run_gates] 321/510 jobs done · running COVERBLOCKS 166 s, GREENGRASS 20 s
+[run_gates] 322/510 jobs done · running COVERBLOCKS 196 s, LAWN 21 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 226 s, CONTACT 17 s
