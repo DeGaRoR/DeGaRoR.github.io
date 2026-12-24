@@ -1,0 +1,125 @@
+[run_gates] 0/11 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/11 jobs done · running MONOWHEEL 270 s
+[run_gates] 1/11 jobs done · running ULTRALIGHT 26 s, FLIGHTQ 26 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 56 s, LIGHTWING 6 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 87 s, LIGHTWING 36 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 117 s, LIGHTWING 67 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 147 s, LIGHTWING 97 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 177 s, LIGHTWING 127 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 207 s, LIGHTWING 157 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 237 s, LIGHTWING 187 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 267 s, LIGHTWING 217 s
+[run_gates] 3/11 jobs done · running ULTRALIGHT 297 s, HUB 15 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 327 s, RODROW 17 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 357 s, RODROW 47 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 387 s, RODROW 77 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 417 s, RODROW 107 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 447 s, RODROW 137 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 477 s, RODROW 167 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 507 s, RODROW 197 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 537 s, RODROW 227 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 567 s, RODROW 257 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 597 s, RODROW 287 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 627 s, RODROW 317 s
+[run_gates] 5/11 jobs done · running RODROW 347 s, WATERTANK 15 s
+[run_gates] 6/11 jobs done · running RODROW 377 s, SAILPLANE 11 s
+[run_gates] 8/11 jobs done · running NACELLE 6 s, LEAVES 4 s
+=== LEAVES ===
+GATE LEAVES: PASS
+=== MONOWHEEL ===
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(273 s)
+GATE MONOWHEEL: PASS
+=== HUB ===
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+[run_gates] 9/11 jobs done · running NACELLE 36 s, ENGINELESS 20 s
+[run_gates] 10/11 jobs done · running NACELLE 66 s
+=== NACELLE ===
+  ok   D parasol: the mast drawn (-0.227 to 0.882 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+=== LIGHTWING ===
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== RODROW ===
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+=== ULTRALIGHT ===
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+=== ENGINELESS ===
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
+=== WATERTANK ===
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.8, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+
+──────── summary ────────
+LEAVES    PASS    14.1 s
+MONOWHEEL PASS   273.8 s
+HUB       PASS    27.4 s
+NACELLE   PASS    74.2 s
+LIGHTWING PASS   232.1 s
+RODROW    PASS   401.6 s
+ULTRALIGHT PASS   642.0 s
+ENGINELESS PASS    27.2 s
+WATERTANK PASS    33.8 s
+FLIGHTQ   FAIL    50.0 s
+SAILPLANE PASS    37.2 s
+total           1813.4 s
+wall            1059.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
