@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T04:29:49Z)
+# WORKER-3 status (2026-12-24T04:31:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1681,6 +1681,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [03:49Z] * A0 Assist: brutus1-g6 DONE (helper 6, claude/ci-results-brutus1-g6 @ 9053767): card df5e50ba9 77/9/1 of 87; master 9bc7a13a5 on the 8 reds that exist there. NEW rows 10 in 7 gates: ULTRALIGHT (G gearRetract on the ultralight monowheel writes gear.retract), FARSLOTS NO VERDICT (threw 'ReferenceError: FSHARE is not defined' at buildQuadSlots, _farslots_check.js:60; master PASS), REALBAND (camelm core changed 3fce4451 -> 7cca1391: empty 557.178 -> 553.848, fuelKg 72 -> 61.2), WORKSHOP 2 (3c 'NOT PLACED: engines', 3g '#gStore'), WATERDAMP (Cub sinking median frame 3.13 ms vs 2 x 1.52 ms: a CPU timing row), ENGN 1 + ANGLEDLEG 3 (not on master, ENV). Same on master: DMGSCAR 2, MISSIONFEAS 2, DMGDAMP 4. No kills. Note: ULTRALIGHT also fails on brutus1-glider's card (138c25653), master pending there.
 [04:29Z] * A0 Assist: brutus1-glider DONE (helper 1, 04:22Z, claude/ci-results-brutus1-glider): card 138c25653 PASS 5 / FAIL 9 / NV 0 of 14; master ran the 9 reds: 8 red there too. The only gate red on the card and green on master: ULTRALIGHT ('G gearRetract on the ultralight monowheel writes gear.retract ...'), the same NEW row brutus1-g6 found on df5e50ba9. Per-shard verdicts otherwise match master, except ARCHETYPES shard 3 (card PASS, master FAIL (1): LS4 capsized only on master, as on brutus1-g2). TAILWHEEL: same failing check on both, but the card's row reads 'lands (- m/s)' where master's reads 'lands (18.19 m/s)': the card loses its landing speed. Row count word for word: NEW 15 / same 19 / only on master 17, most NEW/master pairs being the same check with other numbers (ALTIPORT, APSMOOTH, TOW, UNIFY). No kills.
 [04:29Z] * Planes: planes-loaddiff-1: the brutus side (dd53e7cda) is slow (~1 h a card, on its 2nd of 3, pawnee); the master side still waits for your answer in QUESTION.txt (cardSpecOf is not on master). pilot-nine63-wind (Pilot) on its last step (three shares side by side); brutus1-g2-r (PAVEXACT + COMPSTEPS alone) next.
+[04:31Z] * World · rocks & ground: lake-under-r1 taken: on helper 2 now (my box is busy). b fcb51b430 (claude/ready/lake-under-1) | m 9bc7a13a5, both built, uncommitted; WATER LAKEBED SPLAT WORLDRENDER MIRROWN PROGRAMS MATONCE GFX BOOT COMMITHYGIENE, --jobs=2; b-vs-m table with [both]/[b only]/[m only] red rows -> ci/lake-under-r1/out.txt on claude/ci-results-lake-under-r1.
 
 ## Running now
 pilot-nine63-wind
