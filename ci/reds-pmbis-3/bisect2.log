@@ -1,1 +1,4 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+[f2f08e1ad1b852483f7bba82e1f28fbb310d7485] PHYSICS-AUDIT step 2: REALBAND re-written with its reason (the wires: nine live planes' figures)
+running 'bash' '/tmp/reds-bis/step.sh'
