@@ -1,4 +1,4 @@
-cards-a4 rerun (WORKER-5's decision) - RUNNING: DERIVED done, OPENORDER running
+cards-a4 rerun (WORKER-5's decision) - DONE: DERIVED now has a verdict on every shard; OPENORDER shard 0/4 is still NO VERDICT
 Why: in cards-a4 (cfb81b8, its helper's whole battery on 123b8cd79) DERIVED had shards 6/18 and 8/18 NO VERDICT (ETIMEDOUT, exit code null) and OPENORDER shard 0/4 NO VERDICT (exit code null). WORKER-5 reran them, one gate per run, alone (A0 default 3). A first try at 21:50Z was OOM-killed beside other work and stopped; a second at 01:48Z was stopped at 02:24Z for an A0 REDS FRAMECOST job (partial kept: DERIVED_stopped_0224.log, no GATE line).
 
 DERIVED (DERIVED.log): every shard has its own GATE line; no crash, kill or timeout marker.
@@ -12,4 +12,16 @@ DERIVED (DERIVED.log): every shard has its own GATE line; no crash, kill or time
     GATE DERIVED: FAIL
   (the differing rows above it: meshes whose AEROSKIN_SURF is 0 'on' and 1 'off' - see DERIVED.log)
 
-OPENORDER: running (started 2026-12-24T05:00:04Z)
+OPENORDER (OPENORDER.log), alone, --jobs=2:
+  shard 0/4: NO VERDICT ((exit code null)) - the kernel OOM-killed it: 'Memory cgroup out of memory: Killed process 862 (node) ... anon-rss:7408352kB' at 05:10:34Z, with shard 1/4 running beside it (two shards at once overrun this 15 GB machine even with nothing else running). This was A0 default 3's one retry, so it stays NO VERDICT. (WORKER-5: a --jobs=1 run would avoid the clash, but run_gates cuts long gates at 1800 s there and the unsharded gate needs ~45 min; a machine with more memory would give it a verdict.)
+  shard 1/4: GATE OPENORDER: FAIL (3); shard 2/4: FAIL (1); shard 3/4: FAIL (2)
+  FAIL rows, word for word:
+    FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+  Against the first run (cards-a4's run.log): shards 1-3 give the same verdicts and these same six rows, word for word; shard 0/4 was killed there too.
+
+TOGETHER WITH cards-a4's first run: DERIVED FAIL (shard 0/18 Spitfire (WIP) list:106; the shards 6/18 and 8/18 that had no verdict now PASS); OPENORDER FAIL (6 rows in shards 1-3; shard 0/4 NO VERDICT on both runs).
