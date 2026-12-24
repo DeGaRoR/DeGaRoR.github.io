@@ -1,14 +1,13 @@
-2026-12-24T09:11:39Z
-RUNNING: reds-pre-m1 PART 2 since 09:11Z (* A0 REDS; c361a101f BUILT this time, never committed; same 20 gates; alone). PART 1 as sent (no build) pushed 364ac1ce0: STALE CORE - the commit's built core is master 9bc7a13a5's, 276 src commits behind; 14 gates refused at start; no usable table | DONE since: gliders-skid3 dd201e351, gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0 | DROPPED at the owner's word: gliders-gates1 (07b243015, 'not a result') | ON HELPERS: gliders-gates1m (master a6ee96595; the master side for gliders-gates2); brutus1-ungf (A0 Assist; since 08:15Z)
-QUEUE PLACES: 1 reds-pre-m1 part 2 (here, alone) / 2 brutus1-ungf (helper) / 3 gliders-gates1m (helper)
+2026-12-24T11:38:50Z
+RUNNING: reds-pre-m1 PART 2 since 09:11Z (* A0 REDS; c361a101f BUILT, never committed; same 20 gates; alone; 16/41 jobs). PART 1 as sent (no build) pushed 364ac1ce0: STALE CORE, no usable table | DONE since: brutus1-ungf abe23cd23 (helper; 9 NEW rows), gliders-skid3 dd201e351, gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0 | DROPPED at the owner's word: gliders-gates1 (07b243015, 'not a result') | ON HELPERS: perf-garage-2 (A0 Assist; card ce2a24693 vs base ca43f895e; since 11:38Z); gliders-gates1m (master a6ee96595; the master side for gliders-gates2)
+QUEUE PLACES: 1 reds-pre-m1 part 2 (here, alone) / 2 perf-garage-2 (helper) / 3 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 181; every result is on its claude/ci-results-<id> branch)
-- gliders-fix3 DONE (here; 521198311 built): still --hands: fastest node 5.9 m/s (was 35), tail beam 581 still breaks 4.2 s; archae cartow beam 581 at 6.0 s / winch beam 535 at 5.9 s; ls4 cartow rejected-takeoff (car stopped, released 1 m); ls4 winch released 372 m, COMPLETED
+(last 36 of 182; every result is on its claude/ci-results-<id> branch)
 - cards-a4 DONE (helper cfb81b83f; verified + note 'rows complete; DERIVED/OPENORDER incomplete'): PASS 39 / FAIL 12; rerun DERIVED,OPENORDER alone queued here after pl-aero-g1
 - cards-b4 DONE (helper b3ed7753a; verified by WORKER-5: 30 verdicts match, 45 FAIL rows all in summary): PASS 21 / FAIL 9 on 123b8cd79 - DMGGEAR, DMGCERTCOST, DMGCLUSTERS, DMGSETTLE, DMGWALL, DMGDAMP (4), DMGTYRE (5), DMGSCAR (2 of 111), DMGDETERMINISM
 - ws526-sea-2 DONE (here; run 2 at 3600 s): 6/41/25 airborne (lift-off 23.0/26.0/22.4 s), 25 lands (FLARE/ROLLOUT), 117 rejected-takeoff stuck on the hump at 3.4 m/s, 122 NO VERDICT (cut 3600 s)
@@ -44,3 +43,4 @@ gliders-skid1
 cards-a4 rerun
 gliders-skid2
 gliders-skid3
+brutus1-ungf
