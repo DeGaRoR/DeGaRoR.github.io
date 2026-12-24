@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 01:30Z
+# WORKER-2 status, 2026-12-24 01:32Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **brutus1-g5/L01**, started 23:55Z
 - **zones-full-1/master-M01**, started 00:58Z
+- **brutus1-g5/L02**, started 01:32Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -874,6 +874,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - brutus1-g5 (* A0 Assist, 88 gates incl. DERIVED) STARTED 23:55 here in the side worktree: card df5e50ba9 built, the job file's run_gates_long, 87 gates in 10 lines of 9 ($S/bg5/lines.txt), DERIVED by shard after, then the card reds on master 9bc7a13a5; out claude/ci-results-brutus1-g5, pushed per line. reds-ws582-2 PAUSED for it (97 runs kept; resumes when a lane frees): A0 Assist's batch is for the morning publish. ETA: card ~8-10 h at ~50 min a line, so late morning UTC at best
 - 00:58 zones-full-1: DERIVED shards 5-8 PASS (pushed). Master side of the reds started on master 153f9bd52 (main lane): 30 gates in 6 lines (zf1/mlines.txt), plus DERIVED shard 17. FRAMECOST box-only, not rerun. HELPER-D does its own L13-L22 (L19 had 17 cut, alone reruns pending there).
 - 01:30 HELPER-C archived (the user's yes). HELPER-H (still PENDING) told: if it starts, report to WORKER-2 and run nothing until given a job (likely brutus1-g1 L06-L10, if HELPER-D hasn't started them)
+- 01:32 HELPER-H started, ran nothing, and declines jobs sent by peer message (its brief says a job must come as a fresh session prompt). It holds the freed slot idle. brutus1-g1 L06-L10 stay with HELPER-D (or HELPER-A if D hasn't started them)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -882,6 +883,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| brutus1-g5/L01 | 01:32 | end |  |
 | zones-full-1/L08 | 22:39 | end |  |
 | zones-full-1/L07 | 22:09 | end |  |
 | zones-full-1/L06 | 20:47 | end |  |
