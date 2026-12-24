@@ -1,0 +1,10 @@
+$ (flyDiy/) node tools/_arch_check.js --selftest
+start 2026-12-24T02:08:18Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  selftest MISSED  a declared span the clamp bites
+  selftest caught  a shakedown that refuses the circuit
+  selftest caught  a flight that never completes
+  selftest caught  a flight that went NaN
+  FAIL   a rule cannot be broken — that check is inert
+GATE ARCHETYPES: FAIL (1)
+rc=1 end 2026-12-24T02:08:19Z

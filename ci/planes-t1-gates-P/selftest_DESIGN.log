@@ -1,0 +1,22 @@
+$ (flyDiy/) node tools/_design_check.js --selftest
+start 2026-12-24T02:08:19Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+  selftest caught  duplicate row key
+  selftest caught  a row whose options come back empty
+  selftest caught  an option that writes nothing and says nothing
+/tmp/claude-0/s/124510370285/scratchpad/pt1/flyDiy/tools/_design_check.js:721
+      o.writes = { cage: { engPower: 0 } }; return checkOptions(A); }],
+               ^
+
+TypeError: Cannot set properties of undefined (setting 'writes')
+    at A.rowByKey.wgPos.options.<computed>.icon.vb (/tmp/claude-0/s/124510370285/scratchpad/pt1/flyDiy/tools/_design_check.js:721:16)
+    at Object.<anonymous> (/tmp/claude-0/s/124510370285/scratchpad/pt1/flyDiy/tools/_design_check.js:806:16)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+rc=1 end 2026-12-24T02:08:32Z
