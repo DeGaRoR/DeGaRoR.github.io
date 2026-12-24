@@ -1,0 +1,11 @@
+DONE ws553-s1b: PASS 3 / FAIL 0 / NO VERDICT 0
+
+ref 3855259f6b470be84dc581461cd19ed5c5492569 (claude/garage-phone-wshop-w), detached worktree, HEAD B checked; built (uncommitted, not pushed); history deepened (merge-base with origin/master 9bc7a13a5)
+
+GATE lines:
+GATE FLIGHTREC: PASS
+GATE WORKSHOP: PASS
+GATE COMMITHYGIENE: PASS
+
+FAIL rows:
+PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
