@@ -10,3 +10,4 @@ e194dd69a exit 1 | 2026-11-24 train L40M: merge origin/claude/ready/user-fixes-1
 cc0bf3f4c exit 1 | 2026-11-23 PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
 56047b34e exit 0 | 2026-11-23 train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
 9ec3f674d exit 1 | 2026-11-22 PHYSICS-AUDIT cards: the Electric trainer and the Ruckus Solo take the climb pitch class (their propellers me
+f2f08e1ad exit 0 | 2026-11-22 PHYSICS-AUDIT step 2: REALBAND re-written with its reason (the wires: nine live planes' figures)
