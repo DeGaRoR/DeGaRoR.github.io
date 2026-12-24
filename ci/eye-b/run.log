@@ -27,3 +27,11 @@ BASE HEAD 86a4399bc7e28b6cef6085d689854f232e634338
 BASE build exit 0
 
 ##### G2 exit 0 (2026-12-24T09:14:24Z)
+
+##### G3 (2026-12-24T09:14:32Z): cd /workspace/wt-eye-b && cd flyDiy && echo "SIDE base HEAD $(git rev-parse HEAD)"; for t in drive_trip:trip tow:tow trailer:trailer; do f=${t%%:*}; n=${t##*:}; node tools/_${f}_check.js > /workspace/worker6/eye-b-files/${n}_base.txt 2>&1; echo "EXIT base _${f}_check.js $?"; done
+SIDE base HEAD 86a4399bc7e28b6cef6085d689854f232e634338
+EXIT base _drive_trip_check.js 0
+EXIT base _tow_check.js 1
+EXIT base _trailer_check.js 0
+
+##### G3 exit 0 (2026-12-24T09:35:18Z)
