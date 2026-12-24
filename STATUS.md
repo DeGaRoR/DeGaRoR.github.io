@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T00:20:21Z (UTC)
+- updated: 2026-12-24T00:21:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fcff-1 (from * A0 REDS for * Garage; 810773782 bis.sh FRAMECOST cessna firstFrame draws.total) + BESIDE IT sl-1 (B) m side
-- last progress: 00:20Z sl-1 m:  | reds-fcff-1 last step: cbbdbb88f exit 1 | 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b
-- queue: 1. sl-1 (B) m side - running beside reds-fcff-1
-2. livery-bisect-1b (from * Livery for A0 Assist's morning publish): RUNNING ON HELPER session_01RorUqHArUgt5Ryc4NorQbg (started 23:48Z; it pushes claude/ci-results-livery-bisect-1b after each point). claude/ci-results-livery-bisect-1 was absent at start.
+- running job: reds-fcff-1 (from * A0 REDS for * Garage; 810773782 bis.sh FRAMECOST cessna firstFrame draws.total)
+- last progress: 00:21Z sl-1 m:  | reds-fcff-1 last step: cbbdbb88f exit 1 | 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b
+- queue: 1. livery-bisect-1b (from * Livery for A0 Assist's morning publish): RUNNING ON HELPER session_01RorUqHArUgt5Ryc4NorQbg (it pushes claude/ci-results-livery-bisect-1b after each point).
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -53,6 +52,7 @@
 - ws546-chin (from * Pilot; final_probe chinook:w2 expert+student on mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, each built): all four sides the same flight to the bit (probe.json and csvs identical), both personas COMPLETED, 0 GA on every side - final_probe does not reproduce WS109's rejected take-off on any side. out: claude/ci-results-ws546-chin @ 2a1c617f3b1d
 - wxmenu-full-m1 (from * World · airfields; master 30bc6dbc9 built, the same 440 node-only core rows, --jobs=3): run by W8's helper session_01RorUqFCui9LgLAoFtbC3uV (archived after it): 443 PASS / 45 FAIL / 3 NO VERDICT by W8's reader (UISMOKE-PHONEFLY 'GATE UISMOKE: FAIL', the same throw as the card; STRIPINC, INSTANT OOM-killed; the helper's own summary also calls JOINPARITY no verdict, its line is 'GATE JOINPARITY: 3 FAIL'). Card-vs-master table: cmp_master.txt on claude/ci-results-wxmenu-full-1. out: claude/ci-results-wxmenu-full-m1 @ f0aba92ce (master retries to follow)
 - wxmenu-retries (W8's follow-up, A0's default 3): master 30bc6dbc9 INSTANT alone FAIL (the card's 4 rows word for word = KNOWN), STRIPINC alone PASS -> claude/ci-results-wxmenu-full-m1 @ 26cdad0b5; card d08f48b61 DERIVED alone PASS on all 18 shards (its battery red was an OOM kill) -> claude/ci-results-wxmenu-full-1 @ 63e071718033. Card-vs-master: cmp_master.txt.
+- sl-1 (from * Pilot): (A) on 3d34a0df3: 'archae self' (home) COMPLETED (motor off on the downwind 194 m up, landed as a glider, STOPPED, breaks 0); the two 'to=w23' runs stop at once on 'Error: no aerodrome to=w23 in the jolene world' (the probe takes 'to=w23' whole as the id; run as written). (B) p e59bd5eac vs m 1e8ad5103: identical, 14 PASS / 7 FAIL each (GLIDE[2/4], TOW[0/3], UNIFY x4, PILOTMATRIX 6 regressed), the same FAIL rows word for word; no p-only or m-only row. out: claude/ci-results-sl-1 @ b5ecd957b7a1
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
