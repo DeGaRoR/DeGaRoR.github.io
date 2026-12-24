@@ -2,7 +2,7 @@ DONE gamer-medium-1 on 2987fa673: GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT
 
 REALREFS, the one gate red on the branch only: its only FAIL row is "FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final". tools/_realrefs_lint.js:95 tests it with `git cat-file -e origin/claude/cessna-final:<file>`. This checkout had no local ref origin/claude/cessna-final; the remote has the branch at 9e01ab57a6daa4b0142c9941028c870c11321c31. The change touches only src/viewer/gfx_settings.js and tools/_gfx_check.js. After `git fetch origin claude/cessna-final:refs/remotes/origin/claude/cessna-final`, the rerun alone (node tools/run_gates.js --no-build --only=REALREFS --jobs=1 --verbose, core_rerun_REALREFS_withref.txt) printed GATE REALREFS: PASS. The core run's first verdict (FAIL) stays as printed.
 
-MASTER RERUN PENDING (WORKER-4's part b: CLOUDSOFT, UISMOKE-PHONEFLY, PHONETAP, STRIPINC, INSTANT rerun alone, uncapped, on master; lands in ci/stone-master-1/core_master_rerun.log): those 5 are marked "master rerun pending"; the master verdicts above are the core run's first verdicts. UISMOKE / UISMOKE-PHONEFLY compared by section (the section prints "GATE UISMOKE: FAIL" on both sides): FAIL on both.
+MASTER RERUNS (WORKER-4's part b, alone, uncapped, ci/stone-master-1/core_master_rerun.log on claude/ci-results-stone-master-1): CLOUDSOFT PASS, UISMOKE-PHONEFLY FAIL ("GATE UISMOKE: FAIL"), PHONETAP FAIL (2), STRIPINC PASS, INSTANT FAIL (4 row(s) differ). Side by side with the branch's reruns alone: CLOUDSOFT PASS | PASS; STRIPINC PASS | PASS; INSTANT FAIL | FAIL with the same 4 DIFFER rows (dashBack, halfW, noseDroop, roofY; DIFFER 311 each, the same text both sides); PHONETAP FAIL on both (the no-GPU rows; not rerun on the branch); UISMOKE-PHONEFLY FAIL on both (the branch side from the core run; not rerun on the branch, it was not killed). So after the reruns, red on the branch only is still only REALREFS (an environment gap: PASS with the ref fetched). UISMOKE / UISMOKE-PHONEFLY compared by section: FAIL on both.
 TREESHEETS: rerun 2 alone, uncapped (node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS; run_gates_long.js = run_gates.js with only TREESHEETS' row given timeout: 10800_000, diff in run_gates_long.diff, not committed), UTC 2026-12-24T02:22:03Z -> 2026-12-24T02:52:36Z, exit 0: GATE TREESHEETS: PASS (core_rerun2_TREESHEETS.txt). The core run's first verdict (FAIL) stays as printed; rerun 1 (capped) was NO VERDICT.
 Red on MASTER only (by gate): COMPSTEPS (branch PASS, master FAIL) and PAVEXACT (branch PASS, master FAIL); CLOUDSOFT is NO VERDICT on master, FAIL first on the branch (its rerun alone PASS). STRIPINC and INSTANT are NO VERDICT on both sides in the core runs (OOM kills); the branch's reruns alone gave STRIPINC PASS and INSTANT FAIL (4 row(s) differ).
 
@@ -17,7 +17,7 @@ RERUNS ALONE (node tools/run_gates.js --no-build --only=<gate> --jobs=1 --verbos
 
 GATE TABLE (branch | master), every gate not PASS on both sides:
   ALTIPORT           FAIL        | FAIL
-  CLOUDSOFT          FAIL        | NO VERDICT  (master rerun pending)
+  CLOUDSOFT          FAIL        | NO VERDICT  (master rerun alone: GATE CLOUDSOFT: PASS)
   COMPSTEPS          PASS        | FAIL
   CONTACT            FAIL        | FAIL
   DESIGNCHECK        FAIL        | FAIL
@@ -33,7 +33,7 @@ GATE TABLE (branch | master), every gate not PASS on both sides:
   ENGCONFIG          FAIL        | FAIL
   FLIGHTQ            FAIL        | FAIL
   FRAMECOST          FAIL        | FAIL
-  INSTANT            NO VERDICT  | NO VERDICT  (master rerun pending)
+  INSTANT            NO VERDICT  | NO VERDICT  (master rerun alone: GATE INSTANT: FAIL (4 row(s) differ))
   JOINPARITY         FAIL        | FAIL
   LAZY               FAIL        | FAIL
   LINEUP             FAIL        | FAIL
@@ -41,12 +41,12 @@ GATE TABLE (branch | master), every gate not PASS on both sides:
   NOCONES            FAIL        | FAIL
   OBSTACLE           FAIL        | FAIL
   PAVEXACT           PASS        | FAIL
-  PHONETAP           FAIL        | FAIL  (master rerun pending)
+  PHONETAP           FAIL        | FAIL  (master rerun alone: GATE PHONETAP: FAIL (2))
   RADIALDIV          FAIL        | FAIL
   REALREFS           FAIL        | PASS
   ROUNDTRIP          FAIL        | FAIL
   ROUTE              FAIL        | FAIL
-  STRIPINC           NO VERDICT  | NO VERDICT  (master rerun pending)
+  STRIPINC           NO VERDICT  | NO VERDICT  (master rerun alone: GATE STRIPINC: PASS)
   TAILWHEEL          FAIL        | FAIL
   TAKEOFF            FAIL        | FAIL
   TAXICLEAR          FAIL        | FAIL
@@ -54,7 +54,7 @@ GATE TABLE (branch | master), every gate not PASS on both sides:
   TOW                FAIL        | FAIL
   TREECRASH          FAIL        | FAIL
   TREESHEETS         FAIL        | FAIL
-  UISMOKE-PHONEFLY   FAIL        | FAIL  (master rerun pending)
+  UISMOKE-PHONEFLY   FAIL        | FAIL  (master rerun alone: GATE UISMOKE: FAIL)
   UNIFY              FAIL        | FAIL
   WINGFLEX           FAIL        | FAIL
 
