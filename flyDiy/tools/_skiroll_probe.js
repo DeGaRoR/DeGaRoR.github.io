@@ -67,8 +67,35 @@ function run(name, back) {
   console.log('SKIROLL ' + JSON.stringify(r));
   return r;
 }
-const R = [];
+// THE TAKE-OFF (A0: more friction lengthens a ski take-off): from rest on the same field, the game's own pilot (makePilot, the
+// HOME world's field as GATE SKIS' takeoff: it sets the skis by the snow, full power, its rotation) - the run to LIFTOFF
+function takeoff(name) {
+  const cs = CASES[name], spec = LB.loadBuild(cs.card).spec;
+  const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
+  const W = world(SURF[cs.surf]);
+  const sim = C.makeSim(def, W); sim.reset(0);
+  if ('ski' in sim.ctl) sim.ctl.ski = cs.ski;
+  if (sim.stance) sim.stance();
+  for (let k = 0; k < 60 * 25; k++) sim.step(1 / 60);
+  const ap = C.makePilot(sim, def, W), c0 = sim.cgPos();
+  let ph = '', tRoll = null, out = null;
+  for (let k = 0; k < 60 * 90; k++) {
+    ap.update(1 / 60); sim.step(1 / 60); const t = k / 60; ph = ap.phase;
+    const c = sim.cgPos(), d = Math.hypot(c[0] - c0[0], c[2] - c0[2]);
+    if (tRoll == null && (sim.ctl.thr || 0) > 0.5 && d > 0.5) tRoll = t;
+    if (ph === 'LIFTOFF' || ph === 'CLIMB') { out = { d: +d.toFixed(1), t: +t.toFixed(1), V: +Math.hypot(sim.cgVel()[0], sim.cgVel()[2]).toFixed(1) }; break; }
+    if (ph === 'ABORT' || ph === 'STOPPED') { out = { d: null, moved: +d.toFixed(1), t: +t.toFixed(1), ph }; break; }
+  }
+  const r = { case: name + '_to', surf: cs.surf, ski: cs.ski, mass: +sim.totalM.toFixed(0), to: out || { d: null, ph }, sheetTORun: (C.machineSheet(def).TORun != null ? +C.machineSheet(def).TORun.toFixed(0) : null),
+              muTable: SURF[cs.surf] != null && C.GROUND_SKI_MU[SURF[cs.surf]] ? C.GROUND_SKI_MU[SURF[cs.surf]] : null, says: (ap.report.verdicts || []).slice(0, 4).map(v => v.code + (v.note ? ': ' + v.note.slice(0, 90) : '')) };
+  console.log('SKIROLL ' + JSON.stringify(r));
+  return r;
+}
+const R = [], TO = [];
 for (const nm of names) { if (!CASES[nm]) { console.error('no case ' + nm); continue; } R.push(run(nm, false)); if (BACK && CASES[nm].ski) R.push(run(nm, true)); }
+if (argv.includes('--to')) for (const nm of names) if (CASES[nm]) TO.push(takeoff(nm));
 console.log('\n| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |');
 console.log('|---|---|---|---|---|---|---|---|---|---|');
 for (const r of R) console.log(`| ${r.case} | ${r.mass} | ${r.V0} | ${r.run} | ${r.t} | ${r.aMean} (${r.muEff}) | ${r.muTable ? r.muTable[0] : '-'} | ${r.bands.map(b => b.from + '->' + b.to + ': ' + b.a).join('; ')} | ${r.maxSinkCm ?? '-'} | ${r.capsized} |`);
+if (TO.length) { console.log('\n| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |'); console.log('|---|---|---|---|---|---|---|---|');
+  for (const r of TO) console.log(`| ${r.case} | ${r.mass} | ${r.to.d ?? ('none: ' + (r.to.ph || '') + ' moved ' + (r.to.moved ?? '-'))} | ${r.to.t ?? '-'} | ${r.to.V ?? '-'} | ${r.sheetTORun ?? '-'} | ${r.muTable ? r.muTable[0] : '-'} | ${r.says.join(' / ')} |`); }
