@@ -4,7 +4,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **reds-fullb2-5b**, started 22:31Z: reds-fullb2-5b: line 2/11 done 22:31:45; so far: 0 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2] of 11; not run yet: FLOATLETTERS, HYDRO, PIERS, LOOKS, PWA, LAKEBED, FRAMES, DRAG, STARTCHOOSER, PLANELISTS, GAMEPREM, HULLWARM, POSTFX, CHARS, MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTH
+- **reds-fullb2-5b**, started 22:31Z: reds-fullb2-5b: line 3/11 done 22:32:37; so far: 14 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2, 3] of 11; not run yet: MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1045,6 +1045,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:25 wingfence-g6, g7, g8 WITHDRAWN at * Planes · fleet fixes' word (they run on the box); none had started here, nothing pushed
 - 22:26 A0 Integration: deform-fleetcut2 DROPPED (never started; runs elsewhere); wingfence, beta-bake, retire-b/a, pavfast already dropped. Tonight's only job here: reds-fullb2-5b, own container, after labw-gates-1's branch line ends at its own cap (~22:56)
 - 22:32 labw-gates-1 BR: SIMWORKER-PLACE, SIMWORKER-FLOAT, HOUSEWORKER PASS (17 of 21 branch verdicts: 15 PASS, 2 FAIL), pushed 3a66517c6; STRIPWORKER, PATCHWORKER, DMGPAGEW, LAZY, LABEND and the whole base side wait till morning. reds-fullb2-5b STARTED 22:32, tonight's only job here
+- 22:32 hlodrt-1 DONE (HELPER-A, bcd196463): branch 9/1/0 = master side 9/1/0, NEW reds none; FRAMECOST FAIL (9) on both, the same rows word for word (master's red: boot/garage:landing counters); the branch links 16 fewer page programs (cub 429 vs 445, cessna 434 vs 450), the aeroplane's own the same (14 / 15). HELPER-A on b2reds-1 PILOTMATRIX BASE, then R, then final_probe
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
