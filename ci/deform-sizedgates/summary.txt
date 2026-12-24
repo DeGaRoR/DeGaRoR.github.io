@@ -1,4 +1,4 @@
-RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 0 gate sections printed, last progress "[run_gates] 174/512 jobs done · running VILLAGE 116 s, STAGES 21 s"
+RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 39 gate sections printed, last progress "[run_gates] 316/512 jobs done · running CLOUD 1019 s, COVERGROW 456 s"
 
 F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip); build_F.log exit 0
 
