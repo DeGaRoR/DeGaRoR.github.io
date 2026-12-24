@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T10:59:28Z)
+# WORKER-3 status (2026-12-24T10:59:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1756,6 +1756,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [10:58Z] * Deform: deform-skiplough4 taken: a side run on my box now (cloud), same worktree (checkout -f, HEAD 57060dede checked, built; the probe diff adds prints only). cub_powder, cub_packed, pc6_powder --to --drag at 9.bullS=0 / 1 / 2. On claude/ci-results-deform-skiplough4.
 [10:58Z] * Pilot: softback-2 amendment passed to helper 2: p on 8fe2f98b4 (SOFT-BACK 1+2+3) if p hasn't started; else p finishes on 5dc28ba1f and one more p3 run on 8fe2f98b4 (SKIS, SKISFLY, SNOWFLY, SOFTGROUND, TAKEOFF) to p3_gates.log. The summary names each p log's ref.
 [10:59Z] * Deform: deform-skiplough5 taken: queued on my box behind skiplough4 (which finishes on 57060dede, 2 of 3 runs done); then the same worktree moves to 0c3f31fb2 (+ SOFT-BACK 3; HEAD checked, rebuilt): A) cub_powder, cub_packed, pc6_powder at 9.bullS=0/1/2; B) pc6_powder, cub_powder at 2.5+vP20 / 3+vP20 / 4; C) landings (4 cases) at 0,0 and 2.5+vP20. On claude/ci-results-deform-skiplough5.
+[10:59Z] * Deform: deform-skiplough4 DONE (box, claude/ci-results-deform-skiplough4; DRAG blocks verbatim, full lines). 57060dede, 3 runs exit 0. Lift-off cub_powder / cub_packed / pc6_powder: bullS=0 74.1 / 70.7 / 78.5; bullS=1 202.6 / 70.7 / 83.8; bullS=2 197.1 / 70.7 / 89.9. NB 'prop netF' prints 0 N on EVERY band line of every case (e.g. cub_powder 0-5: pitch 10.7 deg, elev 0.01, prop netF 0 N, per ski % 28/34/2), so that new field reads nothing yet. skiplough5 starts now on 0c3f31fb2.
 
 ## Running now
 none
