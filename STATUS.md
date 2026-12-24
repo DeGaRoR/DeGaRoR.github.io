@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-24T11:24:24Z
+2026-12-24T11:24:31Z
 RUNNING: skichain-1 since 10:10Z (Pilot: ski chain step 2, x mu 0.04 / y mu 0.10)
-QUEUE PLACES: 1 WORKER-4: skiroll-2 (Pilot: _skiroll_probe --back --to on a a91c2d3bb mu 0.04 and b a78a81136 mu 0.10) since 10:01Z; then skichain-1 (Pilot: x c5b57a2cd / y 5d749c686 / z 2e829027c, probe + SKISARDENT + _skis_ardent --trace), queued / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
+QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
