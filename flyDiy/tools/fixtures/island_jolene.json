@@ -19204,8 +19204,21 @@
     "falloff": 40,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 10780.47,
+     "z": -5782.05,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      10771.38,
+      -5768.88
+     ],
+     [
+      10769.96,
+      -5766.82
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
