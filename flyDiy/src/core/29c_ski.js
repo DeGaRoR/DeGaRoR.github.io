@@ -52,9 +52,9 @@ if (typeof GROUND_SOFT !== 'undefined') {
   Object.assign(GROUND_SOFT[9],  { skis: 1, vP: 7,  lat: 0.30, plough: 1.0, bullS: 1 }, fresh(9,  { k: 2.0e5, n: 1.5, z: 0.25 }));   // powder (dry, cold: deep and light)
   Object.assign(GROUND_SOFT[10], { skis: 1, vP: 6,  lat: 0.35, plough: 1.4, bullS: 1 }, fresh(10, { k: 4.0e5, n: 1.2, z: 0.12 }));   // wet ("worse than mud or even beach sand")
 // SKI-PLOUGH (A0 24 Dec; the take-off off powder was nearly free - the PC-6 83 m vs 78 m off grass wheels, the Cub 82 vs 71 off
-// packed): bullS - a SUNK SOLE BULLDOZES as SNOW-MUD's wheel does on the deep rows (their `bull`: the snow's strength at the
-// face + its bulk driven to the ski's speed, sig + rho v^2), over the toe's face: the sole's width x its rut, x bullS (1: the
-// whole face; the upturned toe's sweep would take a share). The compaction plough alone (w k z^(n+1)/(n+1) x (1/(n+1) +
+// packed): bullS - a SUNK SOLE DRIVES THE SNOW AHEAD OF ITS TOE: the dynamic half of SNOW-MUD's wheel bulldozing on the deep rows
+// (their `bull`: rho v^2, the snow's bulk brought to the ski's speed; never their sig, the strength at the face, which the
+// compaction plough already pays under an upturned toe) over the sole's width x its rut, x bullS. The compaction plough alone (w k z^(n+1)/(n+1) x (1/(n+1) +
 // plough)) fades with the speed's stiffening AND the wing's unloading, so by 10 m/s the snow cost the sole ~0.01 g (probe
 // _skidrag_probe.js, W3 deform-skidrag); SKI-REFERENCES 4.1: "Deep snow. Ploughing and compaction drag dominates over sliding
 // friction ... resistance proportional to ski frontal area times sinkage". The rows without `bull` (packed, the muds) carry none

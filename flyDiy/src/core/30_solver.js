@@ -1879,8 +1879,11 @@ function makeSim(def, world) {
       }
       if (FS > 0 || dS > 0) {
         Rp += SKI_SOFT.resist(S, SX, c.W, c.eS.zc, true); zMax = c.eS.zc;
-        // SKI-PLOUGH (29c_ski's bullS): the snow the sunk sole shoves ahead of its toe - SNOW-MUD's bulldozing over the sole's width x its rut
-        if (SX !== undefined && SX.bullS > 0 && SO.bull && c.eS.zc > 0) Rp += SX.bullS * groundBullWheel(SO, c.eS.zc, c.W, c.eS.zc, vr_);
+        // SKI-PLOUGH (29c_ski's bullS): the snow the sunk sole drives ahead of its toe - the DYNAMIC half of SNOW-MUD's bulldozing
+        // (rho v^2: the snow's bulk brought to the ski's speed) over the sole's width x its rut. Not the static half (sig, the snow's
+        // strength at the face): under an upturned toe that snow fails DOWNWARD, which the compaction plough above already pays
+        // (Bekker's w k z^(n+1)/(n+1)); counted twice it pinned the Cub in powder at a walk (W3 deform-skiplough2: 0.01-0.4 m/s^2)
+        if (SX !== undefined && SX.bullS > 0 && SO.bull && c.eS.zc > 0) Rp += SX.bullS * c.W * c.eS.zc * SO.bull.rho * vr_ * vr_;
       }
       if (dT > c.eT.zc) {
         FT = KGn[i] * (dT - c.eT.zc);
