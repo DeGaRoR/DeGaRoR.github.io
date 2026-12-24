@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T04:42:57Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.53 5.51 5.60
+- State: ALIVE. Updated: 2026-12-24T06:23:24Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.12 6.38 6.34
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-sizecg (Deform, 01:43Z: _size_cg_probe on b24d2fa982; out claude/ci-results-deform-sizecg), then deform-stabtie.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-sizecg (Deform, 01:43Z: _size_cg_probe on b24d2fa982; out claude/ci-results-deform-sizecg), then deform-benchround (Deform, 06:22Z: FIX 61a07f229 vs BASE c361a101f, 6 node gates; BENCHTIME SKIPPED-TIMING, SHEETWORKER SKIPPED-BROWSER), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
