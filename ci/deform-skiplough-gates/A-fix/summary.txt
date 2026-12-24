@@ -1,4 +1,4 @@
-RUNNING dsk-a-fix: batch 3 of 11 since 2026-12-24T12:27:27Z
+RUNNING dsk-a-fix: batch 4 of 11 since 2026-12-24T12:30:23Z
 SKIS FAIL | FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
 SKISFLY PASS
 SKISEL (not run yet)
