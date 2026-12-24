@@ -1,1 +1,3 @@
 b: HEAD b68290d5e2c161580cb9a28eb7646ab5659e08e6 checked; build exit 0 11:05:11 (wt; never committed)
+B: HEAD ca43f895e6323c8bd39e0456fd24f9b6adeb0863 checked; build exit 0 12:00:02 (wtfix; never committed)
+B: the task cap (7000 s) cut run.sh at 13:01:37 at 16 of 17 jobs; its run_gates ran on to its end; the tail ran in a new task (skb/fin.sh)
