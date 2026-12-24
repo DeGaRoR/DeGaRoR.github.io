@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T20:21:38Z
+# WORKER-1 status, 2026-12-24T22:08:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -69,6 +69,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031
+- reds-fullb2-4b  ref=3d854a84c27e3d19210c3d96f2d6763cb9284177
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -841,6 +842,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:10Z Pilot: skitable-2 AMEND taken: ref cb427b87a (a fast-forward of 71f69a857, checked); it had not started. World: JOB t2b-cook-1 set up (9df41c977 on brutus-1; parked_feet --json + feet.json vs GP_PARKED_FOOT card by card + TAXICLEAR row 1 on both sides; the cook, fast-forward push to world/t2-archretire-b only if it changes something; A vs B 88761dc5a on the 9 gates; A's reds labelled NEW / master's; the HITBOX a: rows for list:1/50/2 and every d: row). Queue: weld-r1 (running), fulltip2-p, skitable-2, t2b-cook-1, planes-c337-retry.
 - 20:15Z A0 Assist: JOB labw-bootlift-1 set up from claude/a0-hp3-jobs b7fdfe34e labw-bootlift-1.txt, in my own lane (no helper session): s1 lab-workers-3 e8a37d976a hard + seedwarm=0, s2 lab-workers-2 cbb9f096ae hard (in a fresh worktree, the same tree as checkout -f), each built; results in flyDiy/ci/labw-bootlift-1 only on claude/ci-results-labw-bootlift-1; summary = each run's last stdout line. Queue: weld-r1 (running), fulltip2-p, skitable-2, t2b-cook-1, planes-c337-retry, labw-bootlift-1 - about 4-5 h of work ahead of it; say if it should jump.
 - 20:21Z A0 Assist: labw-bootlift-1 DROPPED as asked (it had not started). JOB labw-gates-5 set up in its place (b32c8c4931 labw-gates-5.txt): branch lab-workers-5 5f7bbe4da3 vs base lab-workers-2 cbb9f096ae, each built; the 9 gates --jobs=1 --verbose then INSTANTREL alone, each side (base in a fresh worktree, same tree as checkout -f); results flyDiy/ci/labw-gates-5 only on claude/ci-results-labw-gates-5. The list is run as written (the sender pre-classified it, browser gates included). Queue: weld-r1 (running), fulltip2-p, skitable-2, t2b-cook-1, planes-c337-retry, labw-gates-5.
+- 22:08Z A0 REDS: JOB reds-fullb2-4b taken (3d854a84c, list fullb2/reds-fullb2-4b.txt at 832337700: 13 lines = build, the long copy, 50 gates in 10 runs, DERIVED 4 planes; then retries alone --jobs=1 of every NO VERDICT; RUNNING summary pushed at its start, logs + summary after every line; a browser gate that cannot run here (no real GPU) is marked SKIPPED-BROWSER). ORDER as asked: weld-r1 finishes the line it is on (its candidate weld=1 DMGUPLOAD), then PAUSES before its base side; then fulltip2-p, then reds-fullb2-4b, then weld-r1's base side, then skitable-2, t2b-cook-1, planes-c337-retry, labw-gates-5. Its own container, one lane, no helper.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
