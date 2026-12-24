@@ -1,0 +1,7 @@
+job skichain-1 (* Pilot, A0's ski chain step 2); nproc 4; is-shallow false; start 2026-12-24T10:10:56Z
+x = c5b57a2cd405c8ce707d6bdbbafb11a3671c183d (claude/pilot-probe-skichain: Deform's ski-slope fix 6292b0b9f + the skiroll probe + ALTI-UPRUN 1-4 + SOFT-BACK; packed mu 0.04; 6292b0b9f checked as its ancestor)
+y = 5d749c686b1878c92280d4a89fbc7ed9cb7933dd (claude/pilot-probe-skichain-mu10: x + Deform's packed mu 0.10; x checked as its ancestor)
+per ref, from flyDiy/ of a fresh detached worktree (HEAD checked), after node tools/build.js (uncommitted):
+  node tools/_skiroll_probe.js --back --to --parked > <x|y>_roll.log
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=SKISARDENT > <x|y>_skis.log   (--jobs=1 caps it at 1800 s; its wall is 1500 s: a missing GATE line = NO VERDICT, rerun once uncapped)
+  node tools/_skis_ardent.js --trace <x|y>_tr > <x|y>_direct.log
