@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T16:43:25Z
+2026-12-24T16:43:49Z
 RUNNING: gliders-ul1 since 16:43Z (* Game; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: gliders-weak-a then -b (* Game for A0: _tow_check --shard=0/3 on f2c1109c1 / bb2563452, built) since 16:31Z; skichain-1 z PAUSED until they end / 2 WORKER-4: gliders-ul1 (* Game: _ultralight_check on 6f2b12d6f, built) right after the glider pair, z paused / 3 WORKER-4: pp-gates-1 (A0 Integration / Perf Lead: 311709ef4 build + 10 gates --jobs=2) after gliders-ul1, z paused / 4 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 5 helper 9: free / 6 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 7 helper 20: free / 8 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 9 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+QUEUE PLACES: 1 WORKER-4: gliders-ul1 (* Game: _ultralight_check on 6f2b12d6f, built) right after the glider pair, z paused / 2 WORKER-4: pp-gates-1 (A0 Integration / Perf Lead: 311709ef4 build + 10 gates --jobs=2) after gliders-ul1, z paused / 3 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 4 helper 9: free / 5 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 6 helper 20: free / 7 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 8 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws547-5 DONE (helper 20, a516772b7, read on the branch): A 5417de930 PASS 410 / FAIL 44 / NV 5 of 459; the 5 NV rerun alone: RADIALDIV FAIL (3), DMGGEAR FAIL, STRIPINC PASS, INSTANT FAIL (4 row(s) differ), DERIVED FAIL (all red on B too). A-only reds (B 5a71de4a3 PASS, B run as --only of A's 49 reds): BETA, BENCHTIME, IMPSHARE, BIOME, SETTLE - all timing/load rows per helper (A in the full battery --jobs=2)
 - deform-snowstands (* Deform ~11:30Z): _snow_stands.js --all on b77bde733 (master + probe), built -> helper 9 (WORKER-4 busy with skichain-1)
 - deform-snowstands DONE (helper 9, defbf1532, read on the branch): exit 0; SNOWSTANDS {"n":10,"over8":[]}; only mt_strip on snow (surface 8): along -0.4 %, across 0.2 %, steepest 0.5 %; steepest overall w20 3.6 % (surface 5)
 - deform-snowstands2 (* Deform ~11:35Z): _snow_stands.js --all --grid on bbb1ae1d9, built -> helper 9
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 16:40Z A0: DROP twin-pose-gates-1 (9ca7c21f4 stale, a new candidate follows). It was mid-run on helper 20 since 15:55Z (only the claim pushed) -> told to stop now and push a DROPPED partial. pp-gates-1 and the gliders jobs are kept
 - reds-fullbr-2b DROPPED (helper 9, 6ba930d52): stopped 16:34:41Z in line 6; partial PASS 43 / FAIL 0 / NV 13 (lines 1-5 whole, line 6 STOPPED by owner); helper 9 free
 - twin-pose-gates-1 DROPPED (helper 20, 5ad068d12): branch 3 of 16 jobs, no GATE line, all 12 NV; base not run; helper 20 free
+- gliders-weak-a/-b DONE (WORKER-4; a 1f1cdd916, b b5bc60f54): both GATE TOW: FAIL. WEAK a ok 'broke (3.6 kN) at 1.6 s, 1.0 m up', b FAIL 'broke (1.2 kN) at 33.1 s, 27.8 m up'. lift-off a 13.1 s vs b 24.7 s; PERF a FAIL (3.963/6.958 ms) b ok (4.774/7.362); TAKEUP and ALTIPORT FAIL on both
