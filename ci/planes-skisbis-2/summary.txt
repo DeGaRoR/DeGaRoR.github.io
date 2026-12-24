@@ -1,1 +1,55 @@
-RUNNING - planes-skisbis-2 (from * Planes), started 11:34:40Z by [CLOUD] WORKER-9
+DONE - planes-skisbis-2 (from * Planes), run by [CLOUD] WORKER-9.
+Six points, each 'git checkout -f', HEAD checked, git clean of flyDiy, node tools/build.js (never committed), then tools/dump2.js (= _skis_bytes.js's load/def/sheet/300-step path and digests) for 5 builds. Every HEAD checked ok (heads.txt); no build or dump error.
+
+Table, build x point, def/sh/sim (table.tsv):
+  build|master|7dd1884f5 (M1^1)|b1bf1f6a8 (M1 ws553-dash-a-3)|df5e50ba9 (M2^1)|6f3555491 (M2 cabin-1-2)|tip ca43f895e
+  cub|67eaf6303c49/92c4c3242a44/4ca749961afd|67eaf6303c49/92c4c3242a44/4ca749961afd|229dd079f18c/92c4c3242a44/4ca749961afd|229dd079f18c/92c4c3242a44/4ca749961afd|229dd079f18c/92c4c3242a44/4ca749961afd|229dd079f18c/92c4c3242a44/4ca749961afd
+  jodel|9ea24a29c4b0/c9f7b25e9ea7/d2c30578b0e1|9ea24a29c4b0/c9f7b25e9ea7/d2c30578b0e1|3f26a87af3e7/c9f7b25e9ea7/d2c30578b0e1|3f26a87af3e7/c9f7b25e9ea7/d2c30578b0e1|3f26a87af3e7/c9f7b25e9ea7/d2c30578b0e1|3f26a87af3e7/c9f7b25e9ea7/d2c30578b0e1
+  carbon|951fb723ce84/924834f2cdda/fb7e5546378d|951fb723ce84/924834f2cdda/fb7e5546378d|9d9d6af171c1/924834f2cdda/fb7e5546378d|9d9d6af171c1/924834f2cdda/fb7e5546378d|9d9d6af171c1/924834f2cdda/fb7e5546378d|9d9d6af171c1/924834f2cdda/fb7e5546378d
+  metal|2338b1dd0e7f/9e05ebe66589/9d2f1c78cee2|2338b1dd0e7f/9e05ebe66589/9d2f1c78cee2|2338b1dd0e7f/9e05ebe66589/9d2f1c78cee2|2338b1dd0e7f/9e05ebe66589/9d2f1c78cee2|d2a8825d0915/c33d8615ccd9/b3eee10f3a7a|d2a8825d0915/c33d8615ccd9/b3eee10f3a7a
+  floats|d007f378c201/cf274d3c334c/84d8e4a015f8|d007f378c201/cf274d3c334c/84d8e4a015f8|d007f378c201/cf274d3c334c/84d8e4a015f8|d007f378c201/cf274d3c334c/84d8e4a015f8|794c035fa013/244a6e8a1bfb/7ce539e0067b|794c035fa013/244a6e8a1bfb/7ce539e0067b
+
+Check (check.txt):
+  cub: 7dd1884f5 = master true; b1bf1f6a8 = df5e50ba9 true; 6f3555491 = tip true; moves at M1 true; at M2 false
+  jodel: 7dd1884f5 = master true; b1bf1f6a8 = df5e50ba9 true; 6f3555491 = tip true; moves at M1 true; at M2 false
+  carbon: 7dd1884f5 = master true; b1bf1f6a8 = df5e50ba9 true; 6f3555491 = tip true; moves at M1 true; at M2 false
+  metal: 7dd1884f5 = master true; b1bf1f6a8 = df5e50ba9 true; 6f3555491 = tip true; moves at M1 false; at M2 true
+  floats: 7dd1884f5 = master true; b1bf1f6a8 = df5e50ba9 true; 6f3555491 = tip true; moves at M1 false; at M2 true
+  So master -> ca43f895e is explained by the two merges: the cub, jodel and carbon_cub_ss move their DEF ONLY at b1bf1f6a8 (ws553-dash-a-3; sheet and steps unchanged); the metal and floats Cessnas move def + sheet + steps at 6f3555491 (planes-cabin-1-2). At every other point each build equals its neighbour as asked: 7dd1884f5 = master, b1bf1f6a8 = df5e50ba9, 6f3555491 = tip.
+  (This checks the points named. A merge that moved a build and a later one that moved it back, inside one of those ranges, would not show. The skisbis-1 bisects saw no such step on the cub, metal or floats points they visited.)
+
+The differing leaves, cap 10 each (leaves.txt):
+  == cub def, 7dd1884f5 -> b1bf1f6a8 (ws553-dash-a-3):
+  1 differing leaves
+  .spec.systems.layoutV: "(absent)" -> 2
+  == jodel def, 7dd1884f5 -> b1bf1f6a8 (ws553-dash-a-3):
+  1 differing leaves
+  .spec.systems.layoutV: "(absent)" -> 2
+  == carbon def, 7dd1884f5 -> b1bf1f6a8 (ws553-dash-a-3):
+  1 differing leaves
+  .spec.systems.layoutV: "(absent)" -> 2
+  == metal def, df5e50ba9 -> 6f3555491 (planes-cabin-1-2):
+  1347 differing leaves (first 10)
+  .nodes[0].m: 48.02842691958453 -> 48.05506614036042
+  .nodes[1].m: 48.02842691958453 -> 48.05506614036042
+  .nodes[2].p[1]: 1.115311687978191 -> 1.161722077410466
+  .nodes[2].m: 13.989070543726516 -> 14.18302468299674
+  .nodes[3].p[1]: 1.115311687978191 -> 1.161722077410466
+  .nodes[3].m: 13.989070543726516 -> 14.18302468299674
+  .nodes[4].m: 68.43782743125179 -> 68.57346194802533
+  .nodes[5].m: 68.43782743125179 -> 68.57346194802533
+  .nodes[6].p[1]: 1.45 -> 1.5103374513171195
+  .nodes[6].m: 15.7928064952641 -> 15.951199173909568
+  == floats def, df5e50ba9 -> 6f3555491 (planes-cabin-1-2):
+  1627 differing leaves (first 10)
+  .nodes[0].m: 47.7155257488866 -> 47.74339283926151
+  .nodes[1].m: 47.7155257488866 -> 47.74339283926151
+  .nodes[2].p[1]: 1.1153116879781912 -> 1.161722077410466
+  .nodes[2].m: 14.074404509973409 -> 14.270013936473445
+  .nodes[3].p[1]: 1.1153116879781912 -> 1.161722077410466
+  .nodes[3].m: 14.074404509973409 -> 14.270013936473445
+  .nodes[4].m: 69.60339922762773 -> 69.74342563301087
+  .nodes[5].m: 69.60339922762773 -> 69.74342563301087
+  .nodes[6].p[1]: 1.45 -> 1.5103374513171193
+  .nodes[6].m: 18.82300951525305 -> 19.01877528976054
+  (The Cessnas' cause is in skisbis-1's spec_nodes.txt: spec.cabin.h 1.45 -> 1.5103, the cowl top, 10 nodes moved.)
