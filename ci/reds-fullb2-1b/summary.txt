@@ -1,18 +1,18 @@
 RUNNING reds-fullb2-1b: batch 3 of 14 since 2026-12-24T22:31:59Z
-BOOT (not run yet)
-STAND (not run yet)
-BEACON (not run yet)
-SHADOWSKY (not run yet)
-WS156 (not run yet)
-RAIN (not run yet)
-ENGINEDIALS (not run yet)
-COWL (not run yet)
-STOREDRAW (not run yet)
-GEAR (not run yet)
-PANEL (not run yet)
-HANGAR (not run yet)
-OBSTFRAME (not run yet)
-MEDIA (not run yet)
+BOOT PASS
+STAND PASS
+BEACON PASS
+SHADOWSKY PASS
+WS156 PASS
+RAIN PASS
+ENGINEDIALS PASS
+COWL PASS
+STOREDRAW PASS
+GEAR PASS
+PANEL PASS
+HANGAR PASS
+OBSTFRAME PASS
+MEDIA FAIL | FAIL index.html names career_core.8d89651d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
 INTROSCENE (not run yet)
 GROUNDQUERY (not run yet)
 CLOUDGHOST (not run yet)
@@ -60,4 +60,71 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 / not run yet 56 of 60
+totals: PASS 13 / FAIL 1 / NO VERDICT 0 / SKIPPED 4 / not run yet 42 of 60
+
+== every FAIL / NO VERDICT row, word for word:
+--- MEDIA: FAIL
+   GATE MEDIA: FAIL
+      FAIL index.html names career_core.8d89651d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+
+== MEDIA: its last 60 lines (of 430), verbatim, from G3.log:
+  media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ugly_bi.webp: 1 files, 0.00 MB
+  media/thumbs/design_c172f.webp: 1 files, 0.00 MB
+  media/thumbs/design_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/design_twinf.webp: 1 files, 0.00 MB
+  media/thumbs/index.json: 1 files, 0.00 MB
+  media/thumbs/list_1.webp: 1 files, 0.00 MB
+  media/thumbs/list_102.webp: 1 files, 0.00 MB
+  media/thumbs/list_103.webp: 1 files, 0.00 MB
+  media/thumbs/list_104.webp: 1 files, 0.00 MB
+  media/thumbs/list_105.webp: 1 files, 0.00 MB
+  media/thumbs/list_106.webp: 1 files, 0.00 MB
+  media/thumbs/list_107.webp: 1 files, 0.00 MB
+  media/thumbs/list_108.webp: 1 files, 0.00 MB
+  media/thumbs/list_109.webp: 1 files, 0.00 MB
+  media/thumbs/list_110.webp: 1 files, 0.00 MB
+  media/thumbs/list_111.webp: 1 files, 0.00 MB
+  media/thumbs/list_113.webp: 1 files, 0.00 MB
+  media/thumbs/list_123.webp: 1 files, 0.00 MB
+  media/thumbs/list_124.webp: 1 files, 0.00 MB
+  media/thumbs/list_125.webp: 1 files, 0.00 MB
+  media/thumbs/list_126.webp: 1 files, 0.00 MB
+  media/thumbs/list_25.webp: 1 files, 0.00 MB
+  media/thumbs/list_26.webp: 1 files, 0.00 MB
+  media/thumbs/list_38.webp: 1 files, 0.00 MB
+  media/thumbs/list_39.webp: 1 files, 0.00 MB
+  media/thumbs/list_41.webp: 1 files, 0.00 MB
+  media/thumbs/list_47.webp: 1 files, 0.00 MB
+  media/thumbs/list_48.webp: 1 files, 0.00 MB
+  media/thumbs/list_49.webp: 1 files, 0.00 MB
+  media/thumbs/list_5.webp: 1 files, 0.00 MB
+  media/thumbs/list_50.webp: 1 files, 0.00 MB
+  media/thumbs/list_53.webp: 1 files, 0.00 MB
+  media/thumbs/list_54.webp: 1 files, 0.00 MB
+  media/thumbs/list_56.webp: 1 files, 0.00 MB
+  media/thumbs/list_61.webp: 1 files, 0.00 MB
+  media/thumbs/list_7.webp: 1 files, 0.00 MB
+  media/thumbs/list_8.webp: 1 files, 0.00 MB
+  media/thumbs/list_85.webp: 1 files, 0.00 MB
+  media/thumbs/list_90.webp: 1 files, 0.00 MB
+  media/thumbs/stock_cessna-172.webp: 1 files, 0.00 MB
+  media/thumbs/stock_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel-D112.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/stock_piper-cub.webp: 1 files, 0.00 MB
+  media/thumbs/stock_sailplane.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_mountain_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_retro_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utv_2026-11.webp: 1 files, 0.00 MB
+  media/townkit/townkit_2e8c3968b3e6.bin: 1 files, 4.72 MB
+  media/townkit/townkit_jolene_7eb989fc6c07.bin: 1 files, 0.02 MB
+  media/world/jolene: 938 files, 159.82 MB
+  5185 references from 121 manifests, 5185 files in media/ · index.html 21.57 MiB, 7.26 MiB gzipped (budget 7.5), +33.0 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 22613763 B (22083.8 KB, 7433.1 KB gzipped) · the career core career_core.8d89651d.js 688.9 KB (218.8 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed · the handbook handbook.77c5e16d.js 184.0 KB (53.0 KB gzipped; budget 224 KB), fetched by an async tag on the loading screen, never while the lessons are hidden
+  FAIL index.html names career_core.8d89651d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+GATE MEDIA: FAIL
+(exit code 1)
+[run_gates] 13/14 jobs done · running COWL 30 s
+[run_gates] 13/14 jobs done · running COWL 60 s
