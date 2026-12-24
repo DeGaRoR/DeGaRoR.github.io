@@ -6,6 +6,6 @@
   selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
   selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
   note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
-  18 planes in 268 s
+  18 planes in 250 s
 GATE REALBAND: PASS
 exit 0
