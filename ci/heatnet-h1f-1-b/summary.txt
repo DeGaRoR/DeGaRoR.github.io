@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 22 PASS / 2 FAIL / 0 NO VERDICT / 157 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 31 PASS / 5 FAIL / 0 NO VERDICT / 145 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -27,18 +27,18 @@ per gate:
   B30 BEACON: PASS
   B30 PARTS: FAIL
   B30 ENGUNITS: FAIL (1)
-  B31 SHOULDER: PENDING
-  B31 DESIGN: PENDING
-  B31 SPITFIX: PENDING
-  B31 NEWPLANE: PENDING
-  B31 FLEET: PENDING
-  B31 STARTCHOOSER: PENDING
-  B31 NEWPLANE-BUILDS: PENDING
-  B31 ARCHETYPES: PENDING
-  B31 PILOTMATRIX: PENDING
-  B31 APSMOOTH: PENDING
-  B31 VIEW: PENDING
-  B31 STRUT: PENDING
+  B31 SHOULDER: PASS
+  B31 DESIGN: PASS
+  B31 SPITFIX: PASS
+  B31 NEWPLANE: PASS
+  B31 FLEET: PASS
+  B31 STARTCHOOSER: PASS
+  B31 NEWPLANE-BUILDS: PASS
+  B31 ARCHETYPES: PASS/PASS/FAIL (3)/FAIL (1)
+  B31 PILOTMATRIX: FAIL (6 regressed)
+  B31 APSMOOTH: FAIL
+  B31 VIEW: PASS
+  B31 STRUT: PASS
   B32 STRUTOPT: PENDING
   B32 WIRES: PENDING
   B32 PROPFIT: PENDING
@@ -194,6 +194,27 @@ FAIL lines per failing gate (first 6 each):
      FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
      FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
      FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 527 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
+  -- ARCHETYPES (B31):
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     FAIL   LS4-alike: the circuit completes — capsized
+     REGRESSED cub:HOME:x2: verdict true -> warn
+     REGRESSED cub:HOME:x4: verdict warn -> false
+  -- PILOTMATRIX (B31):
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     FAIL   LS4-alike: the circuit completes — capsized
+     REGRESSED cub:HOME:x2: verdict true -> warn
+     REGRESSED cub:HOME:x4: verdict warn -> false
+  -- APSMOOTH (B31):
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     FAIL   LS4-alike: the circuit completes — capsized
+     REGRESSED cub:HOME:x2: verdict true -> warn
+     REGRESSED cub:HOME:x4: verdict warn -> false
 
 progress:
 B29 START 2026-12-23T21:32:24Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
@@ -206,4 +227,6 @@ B29 START 2026-12-24T01:13:29Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDI
 B29 END 2026-12-24T03:03:39Z rc=0
 B30 START 2026-12-24T03:03:41Z SIMWORKER-FLOAT,SKIP-AMPHIB,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS
 B30 END 2026-12-24T03:36:03Z rc=0
+B31 START 2026-12-24T03:36:05Z SHOULDER,DESIGN,SPITFIX,NEWPLANE,FLEET,STARTCHOOSER,NEWPLANE-BUILDS,ARCHETYPES,PILOTMATRIX,APSMOOTH,VIEW,STRUT
+B31 END 2026-12-24T04:27:40Z rc=0
 
