@@ -1,4 +1,4 @@
-RUNNING dsk-b-base
+RUNNING dsk-b-base: batch 1 of 18 since 2026-12-24T13:53:06Z
 COVERIDLE (not run yet)
 NIGHTVISIBILITY (not run yet)
 NIGHTEXPOSURE (not run yet)
