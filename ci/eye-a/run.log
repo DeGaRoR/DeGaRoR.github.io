@@ -25,3 +25,9 @@ BASE HEAD 86a4399bc7e28b6cef6085d689854f232e634338
 BASE build exit 0
 
 ##### G2 exit 0 (2026-12-24T08:41:04Z)
+
+##### G3 (2026-12-24T08:41:12Z): cd /workspace/wt-eye-a && cd flyDiy && echo "RUN base 86a4399bc start $(date -u +%FT%TZ) $(date +%s) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --no-build --verbose --jobs=2 --only=CARS,DRIVETRAFFIC,NAMES,UISMOKE,INPUT > /workspace/worker6/eye-a-files/base.log 2>&1; echo "RUN base 86a4399bc exit $? end $(date -u +%FT%TZ) $(date +%s)"
+RUN base 86a4399bc start 2026-12-24T08:41:12Z 1798101672 HEAD 86a4399bc7e28b6cef6085d689854f232e634338
+RUN base 86a4399bc exit 0 end 2026-12-24T08:43:28Z 1798101808
+
+##### G3 exit 0 (2026-12-24T08:43:28Z)
