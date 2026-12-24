@@ -1,0 +1,5 @@
+HEADCHECK git rev-parse HEAD = 77e8bb6785e77b5e462e438f140feb76eecf4b13 = the job's ref 77e8bb6785e77b5e462e438f140feb76eecf4b13
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T11:15:38Z)
+start 11:15:38: world/t2-archretire 77e8bb678, fresh detached worktree, cd flyDiy && node tools/build.js (never committed) && node tools/parked_feet.js --json <ci/t2-feet-2>/feet.json > <ci/t2-feet-2>/feet.txt 2>&1 (the output dir taken as the repo root's ci/t2-feet-2, as every result)
+build exit 0
+end 11:26:13, 635 s, exit=0

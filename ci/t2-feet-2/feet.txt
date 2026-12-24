@@ -1,0 +1,58 @@
+list:1	[5.4,1.2,5.5]	(5.350 / 1.192 / 5.488)	Piper Cub
+list:2	[4.2,1.3,4.4]	(4.150 / 1.286 / 4.346)	Jodel D112
+list:8	[5.3,0.3,5.5]	(5.300 / 0.300 / 5.460)	Chinook
+list:9	[4.9,1.3,6.3]	(4.900 / 1.201 / 6.273)	Stearman-alike
+list:10	[4.5,1.4,5.7]	(4.470 / 1.362 / 5.654)	Tiger Moth-alike
+list:11	[4.3,1,4.7]	(4.265 / 0.909 / 4.621)	Camel-alike
+list:12	[14.5,0.3,17.2]	(14.500 / 0.300 / 17.176)	DC-3-alike
+list:25	[5.4,2.1,5.4]	(5.350 / 2.072 / 5.363)	PA-18 on floats
+list:41	[4.5,1.1,5.3]	(4.440 / 1.007 / 5.249)	Super Petrel LS
+list:53	[4.4,1.2,4.5]	(4.330 / 1.138 / 4.437)	Ruckus Solo 103
+list:54	[4.4,1.3,4.5]	(4.330 / 1.238 / 4.437)	Ruckus Back-Country
+list:47	[5.3,1.3,5.5]	(5.220 / 1.281 / 5.488)	Carbon Cub SS
+list:50	[5.5,1,6.4]	(5.500 / 0.904 / 6.353)	Cessna 172
+list:61	[5.4,1.2,5]	(5.350 / 1.143 / 4.950)	Electric trainer
+list:4	[5.5,2.5,6.3]	(5.500 / 2.497 / 6.245)	Cessna 172 floats (career)
+list:7	[4.9,1.1,5.3]	(4.900 / 1.081 / 5.207)	Rufus
+list:26	[5.4,1.2,5.5]	(5.350 / 1.192 / 5.488)	Client Cub
+list:6	[5.4,0.8,6.4]	(5.350 / 0.760 / 6.341)	Twin busher floats 4b
+list:13	[5.4,1.2,5.5]	(5.350 / 1.183 / 5.488)	STOL Cub
+list:17	[4,1.4,4.5]	(4.000 / 1.392 / 4.413)	ugly bi
+list:18	[4.7,1.1,5.1]	(4.650 / 1.081 / 5.035)	mosquito
+list:21	[4.6,0.6,5.5]	(4.600 / 0.512 / 5.460)	pusherLight
+list:22	[4.5,1.1,5]	(4.500 / 1.048 / 4.958)	twinBoomFail
+list:23	[4.9,1.3,4.7]	(4.900 / 1.285 / 4.659)	B-ITES
+list:27	[5.9,1.5,5.3]	(5.900 / 1.452 / 5.207)	Ultralight twin on floats
+list:24	[4.9,2.3,3.4]	(4.900 / 2.284 / 3.346)	Pawnee
+list:38	[5,1.4,4.9]	(5.000 / 1.399 / 4.807)	sailPlane
+list:56	[5.5,1.3,5.6]	(5.500 / 1.285 / 5.518)	Skymaster
+list:85	[6.5,0.4,5.8]	(6.500 / 0.360 / 5.785)	Archaeopteryx-alike
+list:57	[8,3,7.5]	(7.935 / 2.905 / 7.491)	PC-6 Turbo Porter
+list:58	[8,3.7,7.5]	(7.935 / 3.685 / 7.457)	PC-6 on Wiplines
+list:97	[7.5,0.8,6.1]	(7.500 / 0.786 / 6.054)	LS4-alike
+list:102	[7.4,1.2,7.6]	(7.315 / 1.128 / 7.576)	Beaver
+list:103	[3.3,1.7,3.1]	(3.250 / 1.613 / 3.023)	Christen Eagle
+list:104	[5.6,0.3,4]	(5.600 / 0.300 / 3.963)	Lazair
+list:105	[3.9,0.9,4]	(3.810 / 0.817 / 3.973)	Mini-Max
+list:106	[5.7,2.8,5.6]	(5.615 / 2.763 / 5.543)	Spitfire (WIP)
+list:107	[5.3,0.3,5.5]	(5.300 / 0.300 / 5.460)	Chinook STOL
+list:108	[5.5,1.4,5.4]	(5.500 / 1.308 / 5.370)	Garage Touring Prototype
+list:109	[4.5,1.7,5.3]	(4.450 / 1.656 / 5.297)	PA-28 Cherokee
+list:110	[4.5,1.1,4.6]	(4.500 / 1.047 / 4.567)	Pipistrel Starter
+list:111	[4.5,1.2,6.3]	(4.500 / 1.123 / 6.235)	Risen
+list:113	[5.5,1.1,6.3]	(5.500 / 1.073 / 6.290)	Cessna STOL
+list:114	[5.5,1.1,6.4]	(5.500 / 1.011 / 6.384)	Boat lab: Aft blade pusher
+list:115	[5.5,1,6.5]	(5.500 / 0.965 / 6.434)	Boat lab: Fin tractor on tip floats
+list:116	[5.5,1.6,6.4]	(5.500 / 1.565 / 6.371)	Boat lab: Pylon tractor
+list:117	[5.5,1.1,6.4]	(5.500 / 1.002 / 6.385)	Boat lab: Twin on the hull
+list:118	[5.5,1.1,6.4]	(5.500 / 1.081 / 6.380)	Boat lab: Tandem pylon push-pull
+list:119	[5.5,1.1,7.1]	(5.500 / 1.026 / 7.092)	Boat lab: Rod boat
+list:120	[5.5,1.1,6.4]	(5.500 / 1.011 / 6.371)	Boat lab: Two-step hull
+list:121	[5.5,1.6,6.4]	(5.500 / 1.526 / 6.371)	Boat lab: Four bare engines
+list:122	[5.5,0.8,5.8]	(5.500 / 0.776 / 5.742)	Boat lab: Twin-boom pusher
+list:123	[4.7,0.5,6]	(4.650 / 0.478 / 5.939)	Dart 20
+list:124	[5,0.5,6.2]	(4.950 / 0.478 / 6.177)	Dart 40
+list:125	[3.3,1.2,3.3]	(3.250 / 1.185 / 3.253)	The Bee
+list:126	[4.5,1.2,6.1]	(4.450 / 1.138 / 6.079)	Baron
+cards 56 of 56; envelope [14.5,3.7,17.2]
+exit=0
