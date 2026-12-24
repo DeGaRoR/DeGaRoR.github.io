@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 17:12Z
+# WORKER-2 status, 2026-12-24 17:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1007,6 +1007,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:07 twin-posewin-3 DONE (b795b6258): TWIN_BISECT_OK. With the fix R is ~12.6-12.8 m (was ~349) and the eye sits ~18-23 m outside it, why = eye on nearly every frame; tol 3 mm. Skipped share v2: AP 0 / HAND tol+link-only 0.82 / tol no link-only 0.98 / posetol=0 0.75 (buffer KB a frame 778 / 108 / 1110 vs AP 4383); v1: AP 0 (link-only 0.49) / 0.67 / 0.88 / 0 (145 frames). Max skipped px 0.02-0.03. EDITFASTEQ S01 running
 - 17:12 gliders-abA / gliders-abB (* Game, A0 asked; A ed9c9c1c8, B 5a54c3182 = A + one 43_pilot.js commit; 8 gates --jobs=2 --verbose, the whole log pushed) queued on my box after labw-gates-1, A then B, each its own task. HELPER-J was created for it but its start was refused by the session limit; it stays pending and won't be messaged, so the pair runs once
 - 17:12 gliders-abB moved to ae6c9d77a (5a54c3182 + one commit: the water dump's timing) before it ran
+- 17:24 check: EDITFASTEQ shard 0/4 PASS (11 min), shard 1/4 running (S01, bh0uqyfly). Queue: S23 > gb-1 > labw-gates-1 BR, MA > gliders-abA, abB > hlodrt-1 BR, MA. HELPER-A b2reds-1; HELPER-D zones-w17-1; HELPER-J pending (refused). No OOM kill; 9 GB free
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
