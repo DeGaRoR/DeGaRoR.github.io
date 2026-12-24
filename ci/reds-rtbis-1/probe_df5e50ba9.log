@@ -1,0 +1,16 @@
+GATE ROUNDTRIP
+  the first 40 frames after roll-out 1: links 3, gl.calls 371796, draws.total 41258, bytes.bufferData 1331880, bytes.bufferSubData 192987440, world.terrainH 55309, three.updateMatrixWorld 525936; new programs:  61,62,highp,srgb,false,,false,false,false,false,fa |  17,43,PFX_LINEAR,1,highp,srgb,false,,false,false,f |  17,44,PFX_LINEAR,1,highp,srgb,false,,false,false,f
+  the first 40 frames after roll-out 2: gl.calls 374264, draws.total 42632, bytes.bufferData 16534394, bytes.bufferSubData 173236832, world.terrainH 5884, three.updateMatrixWorld 525867
+  the first 40 frames after roll-out 3: gl.calls 366783, draws.total 42514, bytes.bufferSubData 165149192, world.terrainH 5944, three.updateMatrixWorld 525103
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 17 / 0 (roll-out 2: the new aeroplane's own))
+  the first 40 frames after roll-out 1: links 3, gl.calls 380624, draws.total 41611, bytes.bufferData 1332904, bytes.bufferSubData 152507960, world.terrainH 55246, three.updateMatrixWorld 549278; new programs:  61,62,highp,srgb,false,,false,false,false,false,fa |  17,43,PFX_LINEAR,1,highp,srgb,false,,false,false,f |  17,44,PFX_LINEAR,1,highp,srgb,false,,false,false,f
+  the first 40 frames after roll-out 2: gl.calls 383825, draws.total 43068, bytes.bufferData 19204414, bytes.bufferSubData 132750736, world.terrainH 5881, three.updateMatrixWorld 549209
+  the first 40 frames after roll-out 3: gl.calls 376457, draws.total 42960, bytes.bufferSubData 126755720, world.terrainH 5941, three.updateMatrixWorld 548183
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 19 / 0 (roll-out 2: the new aeroplane's own))
+  FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
+  FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+GATE ROUNDTRIP: FAIL (4)
+ROUNDTRIP FAIL  1013.3 s
+BATTERY: FAIL — never deliver red.
