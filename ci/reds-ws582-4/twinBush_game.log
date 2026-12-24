@@ -4,3 +4,27 @@
   ok     Twin bush hauler: clamp did not bite the declared chord
   ok     Twin bush hauler: the shakedown clears it for a circuit
            role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.027 cgX 1.117 | flown spec SM -0.123 cgX 1.406 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.339,-0.339
+  ok     Twin bush hauler: no NaN in flight
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+           9.4 s  rotate-pull  the nose will not come up at 26.3 m/s on the stop - full back stick
+           16.9 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 25.7 m/s until clear
+           242.7 s  go-around  unstabilised approach at 96 m: 82 m off the centreline (attempt 1)
+           413.1 s  go-around  unstabilised approach at 96 m: 90 m off the centreline (attempt 2)
+           582.6 s  committed-unstable  unstabilised (90 m off the centreline) but committed - landing it
+           587.2 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           587.5 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           587.8 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+           587.9 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+           588.1 s  flap-limited  the elevator cannot hold flap 0.81 — landing on 0.56
+           588.4 s  flap-limited  the elevator cannot hold flap 0.75 — landing on 0.50
+           588.7 s  flap-limited  the elevator cannot hold flap 0.68 — landing on 0.43
+           588.8 s  capsized  on its back in FINAL at 36.8 m/s (bank 90 deg)
+           588.9 s  vref-raised  the elevator cannot hold 23.6 m/s at this power — flying the approach faster
+           589.1 s  flap-limited  the elevator cannot hold flap 0.62 — landing on 0.37
+           589.5 s  wings-level  the rudder eased off: the aileron on its stop against 130 deg of bank (33 deg of sideslip)
+           592.1 s  out-of-energy  the engine seized at t=592 s — engines stopped
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)

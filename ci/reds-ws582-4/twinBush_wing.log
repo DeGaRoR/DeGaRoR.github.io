@@ -1,0 +1,24 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the rule tail — 
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.027 cgX 1.117 | flown spec SM 0.003 cgX 1.502 | wings.0.xLE ? / ? | engines x ?,? / -0.339,-0.339
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           9.5 s  rotate-pull  the nose will not come up at 26.3 m/s on the stop - full back stick
+           229.4 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           229.8 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           230.1 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+           230.2 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+           230.4 s  flap-limited  the elevator cannot hold flap 0.81 — landing on 0.56
+           230.7 s  flap-limited  the elevator cannot hold flap 0.75 — landing on 0.50
+           231 s  flap-limited  the elevator cannot hold flap 0.68 — landing on 0.43
+           231.2 s  vref-raised  the elevator cannot hold 23.6 m/s at this power — flying the approach faster
+           231.3 s  flap-limited  the elevator cannot hold flap 0.62 — landing on 0.37
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
