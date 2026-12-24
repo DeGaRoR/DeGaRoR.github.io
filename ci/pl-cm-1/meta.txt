@@ -1,0 +1,6 @@
+ref: pl-cm-1
+sha: d9a5a38d7cb9fce2b6881239345b6d63c1b33134
+cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/_craftmerge_census.js cessna > ../ci_cessna.json && node --max-old-space-size=4096 tools/_craftmerge_census.js cub > ../ci_cub.json
+start: 2026-12-24T10:30:03Z
+end: 2026-12-24T10:40:39Z
+node: v22.24.0

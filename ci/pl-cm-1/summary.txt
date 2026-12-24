@@ -1,0 +1,5 @@
+pl-cm-1 at d9a5a38d7cb9fce2b6881239345b6d63c1b33134 (rev d9a5a38d7cb9fce2b6881239345b6d63c1b33134); a probe (page in node), not a gate; local build e65779190aa5, not committed; alone on the box; command run exactly as given
+exit code: 0
+ci_cessna.json: build cessna, 317 draw objects, 83 rigs, 141202 bytes, one line of JSON (the census stdout, redirected by the cmd)
+ci_cub.json: build cub, 288 draw objects, 85 rigs, 127540 bytes, one line of JSON (the census stdout, redirected by the cmd)
+log.txt is the build line only: the census writes its JSON to stdout (the two files) and printed nothing else.
