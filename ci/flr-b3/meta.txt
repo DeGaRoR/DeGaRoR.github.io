@@ -1,0 +1,3 @@
+job: flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b2a19 (claude/pilot-flarerise-b3 = 88761dc5a + FLARE-RISE + a re-pin) in /workspace/wtfix; fetched by full SHA, detached, HEAD checked, built with node tools/build.js in flyDiy/ (never committed).
+start: HEAD checked 2cd0ca701d16ff3c16e735609f790900013b2a19 (status after checkout: 0 changes)
+start step build: exit 0  (2026-12-24T22:42:49Z .. 2026-12-24T22:42:54Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/build.log 2>&1

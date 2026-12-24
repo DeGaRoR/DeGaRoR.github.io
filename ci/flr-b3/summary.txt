@@ -1,0 +1,42 @@
+RUNNING flr-b3: P 2cd0ca701d 0/12 gates run; first runs P/F/NV 0/0/0; nothing run yet
+flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b2a19 (claude/pilot-flarerise-b3). Verdicts from each gate's own "GATE NAME: verdict" lines only; a section read whole from its === header to the next; rows below are every ok / ~ / X / FAIL row of the section word for word (timing-table rows left out); a gate with no GATE line is NO VERDICT.
+
+== meta (exit codes, HEAD check, batches, reruns)
+  start: HEAD checked 2cd0ca701d16ff3c16e735609f790900013b2a19 (status after checkout: 0 changes)
+  start step build: exit 0  (2026-12-24T22:42:49Z .. 2026-12-24T22:42:54Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/build.log 2>&1
+
+== PILOTMATRIX
+  not run
+
+== TAKEOFF
+  not run
+
+== PILOT
+  not run
+
+== WS109
+  not run
+
+== STOL
+  not run
+
+== TAILWHEEL
+  not run
+
+== TOW
+  not run
+
+== GLIDE
+  not run
+
+== SAILPLANE
+  not run
+
+== UNIFY
+  not run
+
+== ALTIPORT
+  not run
+
+== APSMOOTH
+  not run
