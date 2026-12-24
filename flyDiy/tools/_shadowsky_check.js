@@ -327,12 +327,15 @@ const SN = new Function('THREE', src('src/viewer/shadow_near.js') + '\nreturn SH
     const V = (x, y, z) => ({ x, y, z });
     // one world: frame(o) runs the decision once and says whether the far map is drawn this frame
     const world = search => {
-      const clk = { t: 100 }, W = { sun: { shadow: { map: null, autoUpdate: true, needsUpdate: false } }, SUNW: { on: true, dirty: false }, SR: { every: 3, n: 0 },
+      const clk = { t: 100 }, W = { sun: { shadow: { map: null, autoUpdate: true, needsUpdate: false }, target: { position: null } }, SUNW: { on: true, dirty: false }, SR: { every: 3, n: 0 },
         T: V(0, 10, 0), S: V(0.6, 0.5, 0.2), FC: { on: false, n: 0 }, half: 540, clk };
       W.F = make(search, () => clk.t);
       W.FC.on = W.F.on;
-      W.frame = (o = {}) => { W.sun.shadow.needsUpdate = false; decide(W.sun, !!o.resized, W.SUNW, W.SR, W.F, W.T, W.S, W.FC, W.half);
+      // (W.T is the light's target, sun.target.position; o.scratch what the shared _sT holds at the decision - farRender
+      //  re-uses it for the eye's point - by default the same point)
+      W.frame = (o = {}) => { W.sun.shadow.needsUpdate = false; W.sun.target.position = W.T; decide(W.sun, !!o.resized, W.SUNW, W.SR, W.F, o.scratch || W.T, W.S, W.FC, W.half);
         const d = W.sun.shadow.needsUpdate; if (d) W.sun.shadow.map = W.sun.shadow.map || {}; return d; };
+      W.pass = n => { let k = 0; for (let i = 0; i < n; i++) if (W.frame()) k++; return k; };   // n frames, the draws among them
       return W;
     };
     // default: no switch -> every 3rd frame, exactly as before (the same text, the same counter)
@@ -355,27 +358,49 @@ const SN = new Function('THREE', src('src/viewer/shadow_near.js') + '\nreturn SH
     const turn = deg => { const r = deg * Math.PI / 180, x = M.S.x, z = M.S.z; M.S = V(x * Math.cos(r) - z * Math.sin(r), M.S.y, x * Math.sin(r) + z * Math.cos(r)); };
     turn(0.025); const s1 = M.frame(); turn(0.025); const s2 = M.frame(); turn(0.025); const s3 = M.frame(), ws = M.F.lastWhy;   // (an azimuth turn: the sun 0.78 of it, its height kept)
     ok(!s1 && !s2 && s3 && ws === 'sun', '7 SHFAR sun: the sun turned 0.020 / 0.039 deg holds, 0.059 deg (> 0.05) draws');
-    M.FC.n++; const c1 = M.frame(), wc = M.F.lastWhy, c2 = M.frame();
-    ok(c1 && wc === 'caster' && !c2, '7 SHFAR caster: a caster joined (FARCAST.n moved) draws once');
+    const cp = M.pass(2); M.FC.n++; const c1 = M.frame(), wc = M.F.lastWhy, c2 = M.frame();   // (2 still frames: the cap, 3 since the sun's draw)
+    ok(cp === 0 && c1 && wc === 'caster' && !c2, '7 SHFAR caster: a caster joined (FARCAST.n moved) draws once');
     M.clk.t += 0.99; const g1 = M.frame(); M.clk.t += 0.02; const g2 = M.frame(), wg = M.F.lastWhy, g3 = M.frame();
     ok(!g1 && g2 && wg === 'age' && !g3, '7 SHFAR backstop: 0.99 s holds, 1.01 s draws (age), then holds again');
     const r1 = M.frame({ resized: true }), wr = M.F.lastWhy; M.SUNW.dirty = true; const u1 = M.frame(), wu = M.F.lastWhy;
     ok(r1 && wr === 'resize' && u1 && wu === 'sunw' && !M.SUNW.dirty, '7 SHFAR move: a resize and SUNW dirty still draw at once');
-    M.SUNW.on = false; M.T = V(500, 10, 0); M.FC.n++; M.clk.t += 5; const off = M.frame();
-    ok(!off, '7 SHFAR move: the \'near\' tier (SUNW off) draws on its own reasons only (no move / caster / age)');
-    M.SUNW.on = true; const peekBefore = M.F.peek(true, M.T, M.S, M.FC.n, 540), drawsBefore = M.F.draws, back = M.frame(), wb = M.F.lastWhy;
-    ok(peekBefore && M.F.draws === drawsBefore + 1 && back && wb === 'move' && !M.F.peek(true, M.T, M.S, M.FC.n, 540), '7 SHFAR due(): peek() answers what the next frame will do and records nothing');
+    M.SUNW.on = false; M.T = V(500, 10, 0); M.FC.n++; M.clk.t += 5; const off = M.pass(3);   // (3 frames: the cap is past for the peek below)
+    ok(off === 0, '7 SHFAR move: the \'near\' tier (SUNW off) draws on its own reasons only (no move / caster / age)');
+    M.SUNW.on = true; const peekBefore = M.F.peek(true, M.T, M.S, M.FC.n, 540, 3), drawsBefore = M.F.draws, back = M.frame(), wb = M.F.lastWhy;
+    ok(peekBefore && M.F.draws === drawsBefore + 1 && back && wb === 'move' && !M.F.peek(true, M.T, M.S, M.FC.n, 540, 3), '7 SHFAR due(): peek() answers what the next frame will do and records nothing');
     const st = M.F.stats(), st0 = M.F.stats(true), st1 = M.F.stats();
     ok(st.draws === 8 && st.by.nomap === 1 && st.by.move === 2 && st.by.sun === 1 && st.by.caster === 1 && st.by.age === 1 && st.by.resize === 1 && st.by.sunw === 1 && st0.draws === 8 && st1.draws === 0 && st1.frames === 0 && Object.keys(st1.by).length === 0 && M.F.sinceLastS === 0,
       '7 SHFAR stats: draws per reason, stats(true) resets, sinceLastS', JSON.stringify(st.by));
     const Q = world('?shfar=move&shfard=10&shfarage=0.25&shfarsun=1');
-    Q.frame(); Q.T = V(9, 10, 0); const q9 = Q.frame(); Q.T = V(11, 10, 0); const q11 = Q.frame(); Q.clk.t += 0.2; const qa = Q.frame(); Q.clk.t += 0.06; const qb = Q.frame();
-    ok(!q9 && q11 && !qa && qb && Q.F.lastWhy === 'age' && Q.F.K.sunDeg === 1, '7 SHFAR knobs: ?shfard=10 (11 m draws, 9 m holds), ?shfarage=0.25, ?shfarsun=1');
+    // (the cap: 3 frames from a draw - a held 9 m frame before the 11 m one; the age due at 0.26 s waits one frame for it)
+    Q.frame(); Q.T = V(9, 10, 0); const q9 = Q.frame() || Q.frame(); Q.T = V(11, 10, 0); const q11 = Q.frame(); Q.clk.t += 0.2; const qa = Q.frame(); Q.clk.t += 0.06; const qc = Q.frame(), qb = Q.frame();
+    ok(!q9 && q11 && !qa && !qc && qb && Q.F.lastWhy === 'age' && Q.F.K.sunDeg === 1, '7 SHFAR knobs: ?shfard=10 (11 m draws, 9 m holds), ?shfarage=0.25, ?shfarsun=1');
+    // THE CAP (SHFAR-2, 24 Dec; lowHOME on the 3080 drew 184 times in 358 frames): move / sun / caster / age draw only once
+    // SHADOW_RATE.every frames have passed since the last draw - the switch is never oftener than the default cadence.
+    // A target moving 1.4 m a frame (42 m/s at 30 fps) with a 1 m D would draw on every frame without it.
+    const run = (W, nF, o = {}) => { const at = []; for (let i = 0; i < nF; i++) { W.clk.t += 1 / 30; W.T = V(W.T.x + (o.dx == null ? 1.4 : o.dx), 10, 0);
+      const sc = o.scratch ? o.scratch(i, W.T) : null; if (W.frame(sc ? { scratch: sc } : {})) at.push(i); } return at; };
+    const gaps = at => at.slice(1).map((v, i) => v - at[i]);
+    { const C = world('?shfar=move&shfard=1'); C.frame(); C.clk.t += 1; const at = run(C, 90), g = gaps(at);
+      ok(at.length === 30 && Math.min(...g) === 3 && C.F.by.move === 30, '7 SHFAR cap: a target moving 1.4 m a frame for 90 frames (D 1 m) draws every 3rd frame, never oftener (SHADOW_RATE.every 3)', at.length + ' draws, min gap ' + Math.min(...g));
+      const before = C.F.draws, rz = C.frame({ resized: true }), w1 = C.F.lastWhy; C.SUNW.dirty = true; const sd = C.frame(), w2 = C.F.lastWhy; C.sun.shadow.map = null; const nm = C.frame(), w3 = C.F.lastWhy;
+      ok(rz && w1 === 'resize' && sd && w2 === 'sunw' && nm && w3 === 'nomap' && C.F.draws === before + 3, '7 SHFAR cap: a forced reason (resize / SUNW dirty / no map) still draws at once, frame after frame');
+      C.F.n = 0; C.T = V(C.T.x + 50, 10, 0); const pk1 = C.F.peek(true, C.T, C.S, C.FC.n, 540, 3); C.F.n = 2; const pk3 = C.F.peek(true, C.T, C.S, C.FC.n, 540, 3);
+      ok(!pk1 && pk3, '7 SHFAR cap: due() / peek() keeps the cap (held 1 frame after a draw, due on the 3rd)'); }
+    { const C1 = world('?shfar=move&shfard=1'); C1.SR.every = 1; C1.frame(); const at = run(C1, 90);
+      ok(at.length === 90 && C1.F.by.move === 90, '7 SHFAR cap: ?shrate=1 (SHADOW_RATE.every 1) lets move draw on each frame', at.length + ' draws'); }
+    // THE FAULT IT HID (lowHOME): the decision read the shared _sT, which farRender() re-uses for the EYE's snapped point on 1
+    // frame in 4 - flying 60 m up that point is 0.5 x agl / tan(sun) from the light's target (65 m at a 27 deg sun), so every swap
+    // was a 'move' (179 of 184 draws). The decision now reads sun.target.position: at D 40.5 m, 1.4 m a frame for 90 frames
+    // (126 m) is 3 moves, plus the 1 s backstop.
+    { const L = world('?shfar=move'); L.frame(); const at = run(L, 90, { scratch: (i, T) => i % 4 === 0 ? V(T.x + 65, 10, 0) : null });
+      ok(L.F.by.move === 3 && at.length <= 6, '7 SHFAR lowHOME: the eye\'s point in _sT (farRender, 1 frame in 4, 65 m off) draws nothing; the light\'s target moving 1.4 m a frame draws 3 moves in 90 frames', at.length + ' draws ' + JSON.stringify(L.F.by)); }
   }
   // the page: snapped every frame before the decision (every draw is snapped), the decision takes that snapped target, the
   // matrix is three's own in the draw (nothing takes it between draws), the casters' generation from the scene watch, the handle
-  ok(/snapToTexels\(_sT\.set\(tx, gy, tz\), hs, sun\.shadow\.mapSize\.x\);\s*sun\.target\.position\.copy\(_sT\);/.test(rw) && /SHFAR\.step\([^;]*, SUNW\.on, _sT, SUN, FARCAST\.n, shadowHalf\)\) sun\.shadow\.needsUpdate = true;/.test(rw)
-    && !/sun\.shadow\.updateMatrices\(/.test(rw), '7 SHFAR: the target texel-snapped each frame, the decision on the snapped target, the lookup matrix only from the draw');
+  ok(/snapToTexels\(_sT\.set\(tx, gy, tz\), hs, sun\.shadow\.mapSize\.x\);\s*sun\.target\.position\.copy\(_sT\);/.test(rw) && /SHFAR\.step\([^;]*, SUNW\.on, sun\.target\.position, SUN, FARCAST\.n, shadowHalf, SHADOW_RATE\.every\)\) sun\.shadow\.needsUpdate = true;/.test(rw)
+    && /SHFAR\.peek\(SUNW\.on, sun\.target\.position, SUN, FARCAST\.n, shadowHalf, SHADOW_RATE\.every\)/.test(rw)
+    && !/sun\.shadow\.updateMatrices\(/.test(rw), '7 SHFAR: the target texel-snapped each frame, the decision on the snapped target (sun.target.position, never the shared _sT) with the cap, the lookup matrix only from the draw');
   ok(/function nearOnAdd\(e\) \{ if \(e && e\.child\) \{ nearWatch\(e\.child\); if \(FARCAST\.on && farCasterIn\(e\.target, e\.child\)\) FARCAST\.n\+\+; \} \}/.test(rw) && /if \(e && e\.child && FARCAST\.on && farCasterIn\(e\.target, e\.child\)\) FARCAST\.n\+\+;/.test(rw)
     && /FARCAST\.on = SHFAR\.on;/.test(rw) && /window\.FLYDIY_SHFAR = SHFAR;/.test(rw), '7 SHFAR: a caster added / removed (the scene watch) moves FARCAST.n under the switch; window.FLYDIY_SHFAR');
 }
