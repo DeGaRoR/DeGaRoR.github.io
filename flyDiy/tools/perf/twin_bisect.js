@@ -253,21 +253,30 @@ async function pageRun() {
     console.log('   OWNERS TOTAL: draws ' + ownRows.reduce((s, o) => s + o.draws, 0) + ', tris ' + ownRows.reduce((s, o) => s + o.tris, 0) + ', geo MB ' + r2(ownRows.reduce((s, o) => s + o.geoKB, 0) / 1024));
     console.log('   BUFFER UPLOADS a frame (median): ' + row.bufCalls + ' calls, ' + row.bufKB + ' KB; attributes updated on the census frame, by owner: ' + row.updates.slice(0, 20).map(u => u.k + ' ' + u.kb + ' KB (' + u.n + ': ' + u.attrs + ')').join(' | '));
     // --posewin (24 Dec, Perf Lead's review): the pose tolerance's windows on this page, 300 frames each - the autopilot
-    // flying (as measured above), the same with ?posetol=0's switch live (FLYDIY_POSE_TOL = 0), then BY HAND (manual, the
-    // stick and the rudder moved a little every frame: a hand's noise) with the link-only pose, and without it
-    // (FLYDIY_POSE_LINKONLY = false). Each: the share of frames skipped / link-only / fully posed, the buffer bytes a frame.
+    // flying, the same with ?posetol=0's switch live (FLYDIY_POSE_TOL = 0), then BY HAND (manual; the stick, the ailerons
+    // and the rudder moved a little every frame: a hand's noise) with the link-only pose, without it, and with posetol=0.
+    // --posewin-wait N: frames flown first (the climb). Each: the shares skipped / link-only / full, why the floor held
+    // (the read-outs of POSE_TOL.S), the eye distance, the buffer bytes a frame, the largest link move a frame.
     if (argv.includes('--posewin') && W.POSE_TOL) {
       const S = W.POSE_TOL.S, FP = W.FLIGHT_PROBE, I = FP && FP.input && FP.input();
+      const wait = +opt('posewin-wait', 0); if (wait > 0) await P.frames(wait);
+      const alt = () => { try { const s = FP.sim(), c = s.cgPos ? s.cgPos() : null; return c ? r2(c[1]) : null; } catch (e) { return null; } };
       const win = async (lab, set, hand) => {
-        set(); const s0 = Object.assign({}, S), b0 = P.rec.snapshot(); let k = 0;
+        set(); const s0 = Object.assign({}, S), b0 = P.rec.snapshot(); let k = 0, lmax = 0, prevL = null; const why = {}, dd = [];
         for (let i = 0; i < 300; i++) {
-          if (hand && I && I.setAxis) { k++; I.setAxis('pitch', 0.06 * Math.sin(k * 0.37) + 0.03 * (Math.random() - 0.5)); I.setAxis('roll', 0.05 * Math.sin(k * 0.23) + 0.03 * (Math.random() - 0.5)); I.setAxis('yaw', 0.04 * Math.sin(k * 0.11)); }
+          if (hand) { k++; const de = 0.06 * Math.sin(k * 0.37) + 0.03 * (Math.random() - 0.5), da = 0.05 * Math.sin(k * 0.23) + 0.03 * (Math.random() - 0.5), dr = 0.04 * Math.sin(k * 0.11);
+            if (I && I.setAxis) { I.setAxis('pitch', de); I.setAxis('roll', da); I.setAxis('yaw', dr); }
+            try { const c = FP.sim().ctl; c.de = de; c.da = da; c.dr = dr; } catch (e) {} }
           await P.frames(1);
+          why[S.why] = (why[S.why] || 0) + 1; if (S.d != null) dd.push(S.d);
+          try { const L = FP.model()._lastLink; if (L && prevL) for (const q in L) lmax = Math.max(lmax, Math.abs((L[q] || 0) - (prevL[q] || 0))); prevL = L ? Object.assign({}, L) : null; } catch (e) {}
         }
         const b1 = P.rec.snapshot(), sumK = (o, re) => Object.entries(o).filter(([q]) => re.test(q)).reduce((x, [, n]) => x + n, 0);
         const fr = S.frames - s0.frames, sk = S.skipped - s0.skipped, lo = (S.linkOnly || 0) - (s0.linkOnly || 0);
+        dd.sort((a, b) => a - b);
         console.log('   POSEWIN ' + lab + ': frames ' + fr + ' | skipped ' + r2(sk / Math.max(1, fr)) + ' | link-only ' + r2(lo / Math.max(1, fr)) + ' | full ' + r2((fr - sk - lo) / Math.max(1, fr)) +
-          ' | max skipped px ' + r2(S.maxSkipPx) + ' | tol mm ' + r2(S.tol * 1000) + ' | buffer KB a frame ' + Math.round((sumK(b1.bytes, /^buffer(Sub)?Data$/) - sumK(b0.bytes, /^buffer(Sub)?Data$/)) / 300 / 1024) + ' | cam ' + (W.FLYDIY_CAM_MODE || ''));
+          ' | max skipped px ' + r2(S.maxSkipPx) + ' | tol mm (last) ' + r2(S.tol * 1000) + ' | why ' + JSON.stringify(why) + ' | eye-minus-R m p50 ' + (dd.length ? r2(dd[dd.length >> 1]) : '-') + ' (R ' + r2(S.R) + ', canvas h ' + S.h + ', cam ' + S.cm + ')' +
+          ' | largest link move a frame ' + r2(lmax * 1e4) / 1e4 + ' | buffer KB a frame ' + Math.round((sumK(b1.bytes, /^buffer(Sub)?Data$/) - sumK(b0.bytes, /^buffer(Sub)?Data$/)) / 300 / 1024) + ' | alt ' + alt());
       };
       await win('AP, tolerance on', () => { W.FLYDIY_POSE_TOL = undefined; W.FLYDIY_POSE_LINKONLY = undefined; }, false);
       await win('AP, posetol=0', () => { W.FLYDIY_POSE_TOL = 0; }, false);

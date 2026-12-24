@@ -5529,10 +5529,11 @@
   function poseTolNow(gain) {
     const S = poseTolS;
     if (S.model !== model) { S.model = model; S.frames = 0; S.skipped = 0; S.linkOnly = 0; S.maxSkipPx = 0; S.posedAt = -1e9; }
-    S.frames++; S.pxM = 0; S.tol = POSE_TOL_MIN;
+    S.frames++; S.pxM = 0; S.tol = POSE_TOL_MIN; S.why = 'floor';
     let cm = 'cockpit'; try { cm = cam.mode; } catch (er) {}   // (cam is declared further down this file: a pose before it reads the floor)
-    if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) return S.tol;
-    if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) return S.tol;   // (the safety net)
+    S.cm = cm;
+    if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) { S.why = POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 ? 'off' : inGarage ? 'garage' : cm === 'cockpit' ? 'cockpit' : 'model'; return S.tol; }
+    if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) { S.why = 'net'; return S.tol; }   // (the safety net)
     let R = model._poseR;
     if (R == null) {   // the sphere round the group's origin that holds the whole aeroplane (once a model)
       try { const b = new THREE.Box3().setFromObject(model.grp), s = new THREE.Sphere(); b.getBoundingSphere(s); model.grp.updateWorldMatrix(true, false);
@@ -5541,7 +5542,9 @@
     }
     const e = model.grp.matrixWorld.elements, d = Math.hypot(camera.position.x - e[12], camera.position.y - e[13], camera.position.z - e[14]) - R;
     const h = (renderer.domElement && renderer.domElement.height) || 0;
-    if (!(d > 0) || !(h > 0)) return S.tol;
+    S.d = d; S.R = R; S.h = h;   // (the read-outs: window.POSE_TOL.S)
+    if (!(d > 0) || !(h > 0)) { S.why = d > 0 ? 'canvas' : 'inside'; return S.tol; }
+    S.why = 'eye';
     S.pxM = (camera.fov * Math.PI / 180) / h * d / (gain || 1);   // metres of node move a pixel (the drawn move is the node's x gain)
     S.tol = Math.min(POSE_TOL_MAX, Math.max(POSE_TOL_MIN, POSE_TOL_PX * S.pxM));
     return S.tol;
