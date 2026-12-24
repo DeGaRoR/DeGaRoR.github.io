@@ -1,0 +1,31 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=RODROW,ULTRALIGHT,ENGINELESS,WATERTANK,SAILPLANE,TOW,TRAILER,WINCH,DEFAULT,BATTPLACE
+start 2026-12-24T09:28:29Z HEAD fd1af7502cf651051f9069f0218d74db209d7205
+[run_gates] 1/12 jobs done · running TOW/0 30 s, TOW/1 8 s
+[run_gates] 1/12 jobs done · running TOW/0 60 s, TOW/1 38 s
+[run_gates] 1/12 jobs done · running TOW/0 90 s, TOW/1 68 s
+[run_gates] 1/12 jobs done · running TOW/0 120 s, TOW/1 98 s
+[run_gates] 1/12 jobs done · running TOW/0 150 s, TOW/1 128 s
+[run_gates] 1/12 jobs done · running TOW/0 180 s, TOW/1 158 s
+[run_gates] 1/12 jobs done · running TOW/0 210 s, TOW/1 188 s
+[run_gates] 1/12 jobs done · running TOW/0 240 s, TOW/1 218 s
+[run_gates] 3/12 jobs done · running TOW/2 3 s, WINCH 0 s
+[run_gates] 3/12 jobs done · running TOW/2 33 s, WINCH 30 s
+[run_gates] 3/12 jobs done · running TOW/2 63 s, WINCH 60 s
+[run_gates] 3/12 jobs done · running TOW/2 93 s, WINCH 90 s
+[run_gates] 3/12 jobs done · running TOW/2 123 s, WINCH 121 s
+[run_gates] 3/12 jobs done · running TOW/2 153 s, WINCH 151 s
+[run_gates] 3/12 jobs done · running TOW/2 183 s, WINCH 181 s
+[run_gates] 3/12 jobs done · running TOW/2 213 s, WINCH 211 s
+[run_gates] 3/12 jobs done · running TOW/2 243 s, WINCH 241 s
+[run_gates] 4/12 jobs done · running TOW/2 273 s, ULTRALIGHT 28 s
+[run_gates] 4/12 jobs done · running TOW/2 303 s, ULTRALIGHT 58 s
+[run_gates] 4/12 jobs done · running TOW/2 334 s, ULTRALIGHT 89 s
+[run_gates] 4/12 jobs done · running TOW/2 364 s, ULTRALIGHT 119 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 149 s, RODROW 3 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 179 s, RODROW 33 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 209 s, RODROW 63 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 239 s, RODROW 93 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 269 s, RODROW 123 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 299 s, RODROW 153 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 329 s, RODROW 183 s
+[run_gates] 5/12 jobs done · running ULTRALIGHT 359 s, RODROW 213 s
