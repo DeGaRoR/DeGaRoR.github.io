@@ -2,7 +2,7 @@ RUNNING dsk-a-fix: batch 5 of 11 since 2026-12-24T12:43:11Z
 SKIS FAIL | FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
 SKISFLY PASS
 SKISEL PASS
-SKISARDENT (not run yet)
+SKISARDENT FAIL | FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage (+1 more FAIL rows in G5.log)
 SNOWFLY (not run yet)
 SOFTGROUND (not run yet)
 MUDFLY (not run yet)
@@ -11,12 +11,16 @@ SLOPE (not run yet)
 ROUGHWHEEL (not run yet)
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here) [its row E: 'the frame's simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111]
 
-totals: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 / not run yet 7 of 11
+totals: PASS 2 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 / not run yet 6 of 11
 
 == every FAIL / NO VERDICT row, word for word:
 --- SKIS: FAIL
    GATE SKIS: FAIL (1)
       FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
+--- SKISARDENT: FAIL
+   GATE SKISARDENT: FAIL (2)
+      FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+      FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 1530 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 
 == SKIS: its last 60 lines (of 83), verbatim, from G2.log:
   ok   the join's nulls drop: {"kind":"plain","L":1.7,"W":0.3}
@@ -78,4 +82,20 @@ totals: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 / not run yet 7 of 11
   ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
   ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
 GATE SKIS: FAIL (1)
+(exit code 1)
+
+== SKISARDENT: its last 60 lines (of 14), verbatim, from G5.log:
+
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1047.9,"maxSkiSinkCm":19.4,"maxSoftZcm":19.4,"skiPos":[1,1],"landing":{"run":63,"sink":-1.33,"V":22,"offCentre":0,"pastAim":14,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":120},"stopLeft":38,"wallS":651}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":68.2,"maxSkiSinkCm":19,"maxSoftZcm":19,"skiPos":[1],"roll":82,"vLiftoff":25.1,"tRoll":33.4,"holdSlide":6.6,"to15m":277,"stripLeftAtLiftoff":101,"wallS":141}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1050.97,"ph":"ROLLOUT","V":15.77,"tail":{"s":134.2,"off":27.1,"clr":0.26,"ground":1015.5},"cg":{"s":135.7,"off":32.5},"reason":null},"damage":{"yields":1530,"breaks":3,"over":true,"reason":"a fus member broke"},"phase":"ROLLOUT","t":1055,"maxSkiSinkCm":0.4,"maxSoftZcm":0.4,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":631}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":72.78,"ph":"LINEUP","V":14.95,"tail":{"s":60.8,"off":57.1,"clr":0.2,"ground":1001.3},"cg":{"s":63.3,"off":52.4},"reason":null},"damage":{"yields":8893,"breaks":33,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"LINEUP","t":82.1,"maxSkiSinkCm":1.6,"maxSoftZcm":1.6,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":159}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 63 m, stopped with 38 m left, no damage
+  ok   ...the skis in powder: a 19.4 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 82 m (101 m of the strip left), 15 m over the lift-off point at 277 m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 1530 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
 (exit code 1)

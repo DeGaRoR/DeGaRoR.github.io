@@ -11,3 +11,4 @@ G1: 2026-12-24T12:24:41Z -> 2026-12-24T12:24:41Z exit 0: cd flyDiy && node -e "c
 G2: 2026-12-24T12:24:50Z -> 2026-12-24T12:27:23Z exit 1: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKIS
 G3: 2026-12-24T12:27:31Z -> 2026-12-24T12:30:19Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKISFLY
 G4: 2026-12-24T12:30:27Z -> 2026-12-24T12:43:07Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKISEL
+G5: 2026-12-24T12:43:15Z -> 2026-12-24T12:54:24Z exit 1: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKISARDENT
