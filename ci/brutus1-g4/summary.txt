@@ -1,4 +1,4 @@
-IN PROGRESS brutus1-g4: card so far 59/4/0 (P/F/NV by gate), NEW rows 0 so far (none)
+IN PROGRESS brutus1-g4: card so far 74/5/0 (P/F/NV by gate), NEW rows 0 so far (none)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
@@ -42,6 +42,15 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
   -- same (card and master): 0 --
   -- only on master: 0 --
   (no FAIL row printed on the card: verdict from the GATE line / no GATE line)
+
+### CARDDRAG
+  card:   CARDDRAG FAIL
+  master: (not run yet)
+  (master not run yet)
+  -- NEW (card only): 1 --
+    card:   FAIL C the card-like #gImpNote is draggable (card_drag.js CARDS) or allow-listed with its reason
+  -- same (card and master): 0 --
+  -- only on master: 0 --
 
 ==== card: every gate / shard ====
 TREESHEETS      | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
@@ -115,22 +124,22 @@ TUTORWALK       | PASS | GATE TUTORWALK: PASS
 PETRELTRIM      | PASS | GATE PETRELTRIM: PASS
 SIMWORKER       | PASS | GATE SIMWORKER: PASS
 SLOPE           | PASS | GATE SLOPE: PASS
-CARDFUTURE      | PENDING | 
-WHEELSIZE       | PENDING | 
-MUDDEPOSIT      | PENDING | 
-MAPBAKE         | PENDING | 
-INTERIORCUT     | PENDING | 
-CARDNAME        | PENDING | 
-LIVERYSTROKE    | PENDING | 
-MUDCOAT         | PENDING | 
-GARAGEVIEW      | PENDING | 
-PROJECTS        | PENDING | 
-DEPOSITCOST     | PENDING | 
-WEARPRICE       | PENDING | 
-CARDDRAG        | PENDING | 
-WEARTAB         | PENDING | 
-WIRES           | PENDING | 
-BUGPILL         | PENDING | 
+CARDFUTURE      | PASS | GATE CARDFUTURE: PASS
+WHEELSIZE       | PASS | GATE WHEELSIZE: PASS
+MUDDEPOSIT      | PASS | GATE MUDDEPOSIT: PASS
+MAPBAKE         | PASS | GATE MAPBAKE: PASS
+INTERIORCUT     | PASS | GATE INTERIORCUT: PASS
+CARDNAME        | PASS | GATE CARDNAME: PASS
+LIVERYSTROKE    | PASS | GATE LIVERYSTROKE: PASS
+MUDCOAT         | PASS | GATE MUDCOAT: PASS
+GARAGEVIEW      | PASS | GATE GARAGEVIEW: PASS
+PROJECTS        | PASS | GATE PROJECTS: PASS
+DEPOSITCOST     | PASS | GATE DEPOSITCOST: PASS
+WEARPRICE       | PASS | GATE WEARPRICE: PASS
+CARDDRAG        | FAIL | GATE CARDDRAG: FAIL
+WEARTAB         | PASS | GATE WEARTAB: PASS
+WIRES           | PASS | GATE WIRES: PASS
+BUGPILL         | PASS | GATE BUGPILL: PASS
 
 ==== times ====
 START 2026-12-23T21:46:31Z
@@ -151,3 +160,5 @@ B06 START 2026-12-23T23:44:29Z PATCHFAR,METKIT,WATER,GAMEPREM,ACCEPT,PILOTS,ENER
 B06 END exit=1 2026-12-23T23:52:51Z
 B07 START 2026-12-23T23:52:54Z PREMCOOK,ROLLSND,INPUT,DMGWRECK,SHEETWORKER,LEAVES,DMGMEMBERS,FENCES,TUTORWALK,PETRELTRIM,SIMWORKER,SLOPE
 B07 END exit=0 2026-12-24T00:06:21Z
+B08 START 2026-12-24T00:06:24Z CARDFUTURE,WHEELSIZE,MUDDEPOSIT,MAPBAKE,INTERIORCUT,CARDNAME,LIVERYSTROKE,MUDCOAT,GARAGEVIEW,PROJECTS,DEPOSITCOST,WEARPRICE,CARDDRAG,WEARTAB,WIRES,BUGPILL
+B08 END exit=1 2026-12-24T00:08:35Z

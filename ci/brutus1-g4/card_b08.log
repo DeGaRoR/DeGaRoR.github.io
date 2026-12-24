@@ -1,0 +1,280 @@
+[run_gates] 2/16 jobs done · running MUDDEPOSIT 28 s, MAPBAKE 1 s
+[run_gates] 3/16 jobs done · running MAPBAKE 31 s, INTERIORCUT 14 s
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.6f35b1fc.json)
+  ok   map_pack.js names the picture by its content hash (fcdb6b74)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12100)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 390.3 x 15 m dirt, hdg 45.7 deg): 70 px for 40.7 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1383.5 x 150 m water, hdg 71.3 deg): 1573 px for 1441.1 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   w24 (Deer's Bar, 247.5 x 5 m grass, hdg -1.0 deg): 21 px for 8.6 px of true area
+  ok   the 33 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24)
+THE BUDGET
+  ok   the picture 701 KB <= 2048 KB
+  ok   the projection 129.0 KB <= 130 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.fcdb6b74.png, jolene_proj.6f35b1fc.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 22 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (138 of 138, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (195 of 195, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  ok   its budget: 99.4 KB raw <= 100 KB, 27.1 KB gzipped <= 27.5 KB (sha8 da0069d2)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(38.6 s)
+GATE MAPBAKE: PASS
+=== CARDDRAG ===
+C census: 221 files, 34 card-like ids - 17 draggable, 16 allow-listed; 20 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+  FAIL C the card-like #gImpNote is draggable (card_drag.js CARDS) or allow-listed with its reason
+GATE CARDDRAG: FAIL
+(exit code 1)
+=== LIVERYSTROKE ===
+livery stroke: 105 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+=== BUGPILL ===
+ok   the bug pill: zero cost at load, one mark a click + its note, the meter and the export, hidden without a recorder, wired
+  ok   self-test: 14 of 14 breaks caught
+GATE BUGPILL: PASS
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 4d jolene_cabin: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [w1: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_cabin: the same measure sees the uncut shadow over the floor  [396 m2 at the least]
+  PASS 4e jolene_cabin: no part of the apron's near picture over the room's floor, all of it kept outdoors  [w1 ground:near:w1: 108 -> 0.000 m2 over the floor of 1560]
+  PASS 4e CONTROL jolene_cabin: the same measure sees the cooked picture over the floor  [108 m2]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 4d jolene_home: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [HOME: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %; HOME.2: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_home: the same measure sees the uncut shadow over the floor  [750 m2 at the least]
+  PASS 4e jolene_home: no part of the apron's near picture over the room's floor, all of it kept outdoors  [HOME ground:near:HOME: 180 -> 0.000 m2 over the floor of 2340; HOME ground:near:HOME.2: 0 -> 0.000 m2 over the floor of 2770; HOME.2 ground:near:HOME: 0 -> 0.000 m2 over the floor of 2340; HOME.2 ground:near:HOME.2: 292 -> 0.000 m2 over the floor of 2770]
+  PASS 4e CONTROL jolene_home: the same measure sees the cooked picture over the floor  [292 m2]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5o the sheet the page draws is that shape, cut to the same floor the ground is held under (shadowShape, roomFloor)
+  PASS 5p the page cuts every decal of the scene by the room's floor (cutFloor)
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+=== INTERIORCUT ===
+ok   list:50 Cessna 172: the lining meets the drawn windows - 4 window sides, 2513 rays through the skin round them, 0 met bare skin
+  ok   list:50 Cessna 172: no headliner slab under the glass (WS-125) - lowest slab face 0.815, the cabin's mid height 0.686
+  ok   list:61 Electric trainer (the Velis type): the lining meets the drawn windows - 2 window sides, 1912 rays through the skin round them, 0 met bare skin
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== CARDFUTURE ===
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+  ok     a file of format 11 opens with a banner naming both formats; Save asks; no = nothing written; yes = written, asked once
+  ok     an unknown engine / material / shape / covering / gear / wing, fin, tailplane material: each opens, named with its stand-in (the game’s real one), and Save asks
+  ok     NO FALSE ALARM: 100 current-format files of the corpus raise no banner; the Cub through the door: no banner, Save asks nothing
+  ok     the banner leaves with its plane (a clean import clears it), and a part named as markup lands as letters (textContent)
+  selftest the door without the card contract: red (ok) - e.g. format 11: the banner does not say "newer" with both formats (no banner); format 11: Save did not ask
+GATE CARDFUTURE: PASS
+=== CARDNAME ===
+GATE CARDNAME - the import’s slot name, sandbox and career
+  ok     the card door’s career tag is the career’s own ( @(main|dev|c[0-9a-z]{1,16})$ vs 74_career.js  @(main|dev|c[0-9a-z]{1,16})$)
+  ok     THE SANDBOX, a name already saved: imported as "Cub (2)" then "(3)", the banner says so, Save writes the new slot, the old keeps its bytes
+  ok     THE SANDBOX, "@main / @dev / @c<id>" names: the tag goes, Save never writes a career’s slot
+  ok     A CAREER: a file named like its story airframe ("Rufus") or its copy ("Cub @main") is saved as a NEW airframe (a purchase), the owned one keeps its bytes
+  ok     names are bounded: control characters gone, 60 characters at most, an empty name is "Imported plane", the count goes on past (2)
+  selftest the door without the card contract: red (ok) - e.g. same name: Save wrote over the player’s "Cub"; same name: the stand’s slot is "Cub", not "Cub (2)"; same name: "Cub (2)" was not written
+GATE CARDNAME: PASS
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (0a63223e)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== MUDCOAT ===
+(5 s)
+GATE MUDCOAT: PASS
+=== DEPOSITCOST ===
+PASS a cell of 0.08 m, 141 x 106 x 36: 30 updates, 0 numbers differ, 0 bytes
+PASS the cells walked: 61150 of 538056 (11 %)
+PASS the same work timed in turn: 10.4 ms against 67.6 (under half)
+PASS a cell of 0.1 m, 113 x 85 x 29: 20 updates, 0 numbers differ, 0 bytes
+PASS a cell of 0.17 m, 67 x 50 x 17: 20 updates, 0 numbers differ, 0 bytes
+PASS the control, the runs a cell short: 4791 numbers differ - the comparison does see it
+GATE DEPOSITCOST: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 181 ms, 20 s run 348 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 269 ms, 20 s run 330 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== WHEELSIZE ===
+the Cub (list:1), its main wheels changed; full power from rest to 0.9 Vs (m, s); the mud's penalty = time on mud / time on grass
+  main wheels                 grass             firm mud          soft mud            penalty firm / soft   sinkage on soft mud
+  0.15 m standard             61 m 8.0 s        63 m 8.5 s        STUCK at 0.3 m/s    x1.06 / STUCK         8.5 cm
+  0.22 m standard (as built)  64 m 8.3 s        65 m 8.5 s        80 m 11.8 s         x1.02 / x1.42         3.3 cm
+  0.30 m standard             69 m 8.9 s        69 m 9.0 s        77 m 10.5 s         x1.01 / x1.19         1.6 cm
+  0.36 m tundra               70 m 9.0 s        70 m 9.1 s        74 m 10.0 s         x1.01 / x1.12         0.6 cm
+  (29 s)
+GATE WHEELSIZE: PASS
+=== PROJECTS ===
+ok   1 a pack with two projects validates  ()
+  ok   1 a step naming no mission, a project naming no project: refused  (project A step safe names no mission nope; project B names no project Z)
+  ok   2 the pack in use: its 3 missions installed  (3)
+  ok   2 at the start: only project A's first step is offered  (pa.m1)
+  ok   3 step 1's missions done: its works start (1 000 charged), the step not done yet, nothing new offered  ([{"k":"works","project":"A","step":"safe","ready":172900,"cost":1000}] wallet 49000)
+  ok   3 a day and a half later: the works still running
+  ok   3 the works done (2 days): the step done, the site at state 1, step 2's mission offered  (pa.m2)
+  ok   3 the last step done: project A done, the site at state 2, the metal shop granted, B opened  ([{"k":"site","id":"HOME.2","state":2,"project":"A"},{"k":"step","project":"A","step":"roof"},{"k":"gives","what":"metal","from":"A"},{"k":"projectDone","project":"A","abilities":["metal"],"projects":["B"],"missions":[],"clients":[]}])
+  ok   3 project B (requires A): its first step offered now  (pb.m1)
+  ok   3 a tick with nothing new changes nothing
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+[run_gates] 15/16 jobs done · running WEARPRICE 10 s
+[run_gates] 15/16 jobs done · running WEARPRICE 40 s
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+
+──────── summary ────────
+MAPBAKE   PASS    38.7 s
+CARDDRAG  FAIL     0.2 s
+LIVERYSTROKE PASS     3.3 s
+BUGPILL   PASS     0.1 s
+GARAGEVIEW PASS     7.4 s
+INTERIORCUT PASS    26.0 s
+CARDFUTURE PASS     2.4 s
+CARDNAME  PASS     1.5 s
+WIRES     PASS     0.8 s
+MUDCOAT   PASS     5.3 s
+DEPOSITCOST PASS     4.8 s
+MUDDEPOSIT PASS    44.0 s
+WHEELSIZE PASS    28.9 s
+PROJECTS  PASS     0.5 s
+WEARTAB   PASS     4.0 s
+WEARPRICE PASS    51.4 s
+total            219.3 s
+wall             131.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
