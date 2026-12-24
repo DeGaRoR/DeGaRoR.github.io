@@ -5070,6 +5070,12 @@ function makePilot(sim, def, world, opts) {
         if (sim.hydro && (A.stepHold || (PRA && PRF.stepHold)) && onG > 0 && onG <= 2 && V >= SERVO_GAINS.stepV && V <= (A.vWaterStick ?? 1.12) * vr) {
           vert = 'DE'; deRoll = servoStepHold(th * 180 / Math.PI, q * 180 / Math.PI, A.stepGains || null);
         }
+        // SOFT-BACK 4 (Deform's skiplough-4 ledger, 24 Dec: the Cub's soft departure in powder held its elevator at 0.03-0.07 in
+        // every band while the attitude sagged 10.7 -> 10 -> 6.5 -> 5 deg from 0 to 20 m/s - the attitude servo's ground gains
+        // at taxi-to-run speeds are a whisper, and the target min(thRest, liftoffTh) was never held): A SOFT-FIELD RUN IS A
+        // STICK POSITION, NOT AN ATTITUDE. A taildragger departing soft holds the stick fully back (deStol, the top SOFT-BACK 3
+        // opened) from the first metre to the soft unstick speed (0.95 Vr), then the attitude servo flies the rotation
+        if (softTO && !trike && !sim.hydro && onG > 0 && V <= vrT) { vert = 'DE'; deRoll = A.deStol ?? 0.70; }
         const rotating = vert === 'PITCH' && V > vrT && onG > 0;
         SV.IthMaxT = rotating ? (A.rotateIMax ?? 0.30) : 0.15;
         SV.IthGain = rotating ? (A.rotateI ?? 0.8) : null;
