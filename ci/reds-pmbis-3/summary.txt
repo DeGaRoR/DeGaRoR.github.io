@@ -1,1 +1,15 @@
-PARTIAL reds-pmbis-3: stage 1 first bad cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c (2026-11-23 PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e); its first parent 56047b34e probes good. Stage 2 inside the merge running.
+DONE reds-pmbis-3: first bad cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c 2026-11-23 "PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e" (stage 2: 26955af006fa05db99d49ea81e2a7285de11e6c8 2026-11-22 "PHYSICS-AUDIT step 4: the propeller that is not driven is a brake (GATE IDLEPROP)"), END 0.
+The rows that moved at that step. Its parent ea671edaf ("PHYSICS-AUDIT step 3 (built)") probes good for p_pm2.sh, with only reds-pmbis-2's x4 verdict row:
+  ea671edaf:  REGRESSED cub:HOME:x4: verdict warn -> false                         GATE PILOTMATRIX: FAIL (1 regressed)
+  26955af00:  REGRESSED cub:HOME:x2: verdict true -> warn                          <- new (p_pm2 row)
+              REGRESSED cub:HOME:x4: verdict warn -> false
+              REGRESSED cub:HOME:x4: swing 15 -> 31.4                              <- new (p_pm2 row; master 30bc6dbc9 reads 27.4)
+              REGRESSED cub:HOME:calm:hamfist: verdict true -> warn                <- new here (reds-pmbis-2 had placed it at 28ff894f7; it is gone at ea671edaf and back here)
+              REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04                   <- new (p_pm2 row; the same value as master)
+              REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2                    <- new at 8.2 (the same as master; 28ff894f7 read 7.7)
+              GATE PILOTMATRIX: FAIL (6 regressed)
+So from this step on, all six of master's rows are present; only x4 swing moves later (31.4 -> 27.4 by 30bc6dbc9).
+26955af00 changes 25 files (+6528/-9), among them src/core/60_gen_spec.js, 64_gen_build.js, tools/_idleprop_check.js (new), _rpm_check.js, real_check.js, run_gates.js.
+NOTE on reds-pmbis-2's placing: the two hamfist rows of 28ff894f7 (verdict, swing 7.7) are not in ea671edaf's probe (x4 verdict only). They left somewhere between them and came back at 26955af00. This bisect does not look for where.
+Steps in steps.txt; probe logs are probe_<sha>.log; bisect logs for git bisect replay.
+Run: ref f01d96d56df1ea7020ceb321cd204b51e2e2c33f, BAD resolved to 30bc6dbc9c454b9a806e1f44de43fb22984d394e, STEP_CUT=3600, the job's literal command, in a fresh worktree on WORKER-10's box, 03:12:45Z - 10:20:31Z (24 Dec). snow-detail-1's core chunks (--jobs=3) ran beside it all the way; no step came near its cut.

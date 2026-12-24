@@ -13,3 +13,5 @@ cc0bf3f4c exit 1 | 2026-11-23 PHYSICS-AUDIT 1d: merge physics-cards-1c (the buil
 f2f08e1ad exit 0 | 2026-11-22 PHYSICS-AUDIT step 2: REALBAND re-written with its reason (the wires: nine live planes' figures)
 4c1444526 exit 1 | 2026-11-22 PHYSICS-AUDIT steps 3-4: REALBAND re-written with its reason (the propeller: thirteen live planes' figures)
 ea671edaf exit 0 | 2026-11-22 PHYSICS-AUDIT step 3 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+4183eb687 exit 1 | 2026-11-22 PHYSICS-AUDIT step 4 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+26955af00 exit 1 | 2026-11-22 PHYSICS-AUDIT step 4: the propeller that is not driven is a brake (GATE IDLEPROP)

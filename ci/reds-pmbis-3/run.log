@@ -9,3 +9,6 @@ stage 1 first bad: cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c 2026-11-23 PHYSICS-A
 == stage 2: inside the merge, 56047b34edd3c7fec344506fdb942d3e6833b6c5..cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c
 Bisecting: 18 revisions left to test after this (roughly 4 steps)
 [9ec3f674d254385387e738a81e87cb4941faba9b] PHYSICS-AUDIT cards: the Electric trainer and the Ruckus Solo take the climb pitch class (their propellers meet the redline below the top speed)
+stage 2 first bad: 26955af006fa05db99d49ea81e2a7285de11e6c8 2026-11-22 PHYSICS-AUDIT step 4: the propeller that is not driven is a brake (GATE IDLEPROP)
+done 2026-12-24T10:20:31Z
+END 0

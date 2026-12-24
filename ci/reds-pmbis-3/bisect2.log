@@ -11,3 +11,77 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 1 step)
 [4183eb68758e934c58397592970b25761fc75144] PHYSICS-AUDIT step 4 (built): flight_core.js, index.html, dev.html, sw.js, version.json
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[26955af006fa05db99d49ea81e2a7285de11e6c8] PHYSICS-AUDIT step 4: the propeller that is not driven is a brake (GATE IDLEPROP)
+running 'bash' '/tmp/reds-bis/step.sh'
+26955af006fa05db99d49ea81e2a7285de11e6c8 is the first bad commit
+commit 26955af006fa05db99d49ea81e2a7285de11e6c8
+Author: Claude <noreply@anthropic.com>
+Date:   Sun Nov 22 00:22:00 2026 +0000
+
+    PHYSICS-AUDIT step 4: the propeller that is not driven is a brake (GATE IDLEPROP)
+    
+    reports/PHYSICS-AUDIT-2026-11-21.md, step 4; inside PHYSICS_V 10.
+    - The thrust was throttle x max(0, Tstatic - kV2 V^2): with the throttle closed the propeller was not there. Now it
+      runs linearly from the propeller's drag with the throttle closed to the law's thrust with it open:
+      T = thr x Tcap - (1 - thr) x k q A, k a share of the disc (60_gen_spec GEN_PROP_IDLE: an engine turning 0.05, dead and
+      windmilling 0.10, seized 0.04, an electric motor's 0.03, a governed propeller on a dead engine 0.02). Nothing at full
+      throttle, nothing standing, nothing without a propeller.
+    - 30_solver: each engine by its own state; sim.idleDragAt(V). 64_gen_build genTrim: the cruise throttle is
+      (D + Dw) / (Tav + Dw), and the approach's dragAppr / TavailAppr carry Dw (genTuneAP's lines unchanged: the same algebra).
+    - real_check: a FLOWN glide row (prop 'idle') is read with the dead engine's propeller in it.
+    Measured: the 172R's glide 11.6 -> 9.2 against the POH's 9.0 (+29 % -> +3 %); the Velis's 13.9 -> 12.8 against 15 (its
+    drag is step 5's); the stock aeroplane: clean 9.65, throttle closed 8.76, engine dead 8.08; its cruise throttle 0.67 ->
+    0.69. No full-throttle row moved.
+    GATE IDLEPROP (new, core, seconds): PASS. GATE RPM: two checks asked a stopped engine for a thrust of exactly 0; it is
+    now minus its windmilling drag (under a newton against the brakes) - re-stated as 'no thrust', the reason written there.
+    The flown gates are judged by the battery that follows this commit.
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01RorUqGkAw5Pb8YjSExYAeo
+
+ .../PHYSICS-AUDIT-2026-11-21/step4/archaeo.json    | 349 +++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/c172v2.json     | 435 +++++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/camelm.json     | 235 +++++++++++
+ .../step4/carboncubss.json                         | 350 +++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/chinookm.json   | 424 ++++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/cub.json        | 424 ++++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/dc3r.json       | 392 +++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/etrainer.json   | 407 +++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/jodelg.json     | 424 ++++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/pa18f.json      | 294 ++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/pc6.json        | 319 +++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/pc6f.json       | 322 +++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/petrel42.json   | 402 +++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/ruckus.json     | 423 ++++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/ruckusbc.json   | 423 ++++++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/stearman.json   | 347 ++++++++++++++++
+ .../PHYSICS-AUDIT-2026-11-21/step4/tigermothm.json | 386 ++++++++++++++++++
+ flyDiy/src/core/30_solver.js                       |  23 +-
+ flyDiy/src/core/60_gen_spec.js                     |  35 ++
+ flyDiy/src/core/64_gen_build.js                    |  14 +-
+ flyDiy/src/core/90_node_exports.js                 |   2 +-
+ flyDiy/tools/_idleprop_check.js                    |  85 ++++
+ flyDiy/tools/_rpm_check.js                         |   7 +-
+ flyDiy/tools/real_check.js                         |  11 +
+ flyDiy/tools/run_gates.js                          |   4 +
+ 25 files changed, 6528 insertions(+), 9 deletions(-)
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/archaeo.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/c172v2.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/camelm.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/carboncubss.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/chinookm.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/cub.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/dc3r.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/etrainer.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/jodelg.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/pa18f.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/pc6.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/pc6f.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/petrel42.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/ruckus.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/ruckusbc.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/stearman.json
+ create mode 100644 flyDiy/reports/evidence/PHYSICS-AUDIT-2026-11-21/step4/tigermothm.json
+ create mode 100644 flyDiy/tools/_idleprop_check.js
+bisect found first bad commit
