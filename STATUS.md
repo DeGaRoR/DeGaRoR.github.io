@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:11:42Z)
+# WORKER-3 status (2026-12-24T11:22:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1765,6 +1765,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:10Z] * Deform: deform-skiplough7 taken: a side run on my box now, f71c79080 (HEAD checked, rebuilt): A) 6 take-off settings (pc6_powder, cub_powder); B) 4 landing sets with --back (neutral + back stick; pc6_powder, cub_powder, pc6_packed, pc6_wet). On claude/ci-results-deform-skiplough7.
 [11:11Z] * Pilot: softback-2 last amendment passed to helper 2: 784bfb5be (SOFT-BACK 1-5) replaces d9a94f415 everywhere (the full p set if not started, else the single p4 run; if a p4 on d9a94f415 is already running, it finishes and p5 repeats it on 784bfb5be). Each p log's ref named.
 [11:11Z] * Deform: deform-skiplough7 UPDATE taken: the f71c79080 run was already going (A take-off 1 of 6 done). It finishes there, and its B landings (neutral + back) are kept as your note says; then the worktree moves to e9e33eb52 (+ SOFT-BACK 5; HEAD checked, rebuilt) and EVERY take-off row is redone there, with 9.bullS=0 and 9.bullS=2 (vP 7) added as baselines (8 settings). The SHA is on each row in the summary; the f71c A rows are kept apart as superseded.
+[11:22Z] * Deform: deform-skiplough7 DONE (box, claude/ci-results-deform-skiplough7; DRAG blocks verbatim). Take-offs ALL on e9e33eb52 (+ SOFT-BACK 5), pc6 / cub powder lift-off: bullS=0 83.5 / 87.8; 2 (vP 7) 100.6 / 119.8; 2,vP12 118.2 / 165.3; 2,vP15 128.0 / 201.0; 2.5,vP15 152.4 / NO (ABORT 102.7 m); 2,vP20 143.3 / 277.2; 2.5,vP20 184.8 / NO (ABORT 80.6 m); 3,vP15 193.9 / NO (ABORT 65.8 m). (SOFT-BACK 5 moves only the Cub: 111.2 -> 87.8 at bullS=0, 142.4 -> 119.8 at 2.) Landings on f71c79080, neutral | back: bullS=0: pc6_powder 173.7 | 157.1; cub_powder 52.2 CAPSIZED | 89.0 (not capsized with back stick); pc6_packed 323.1 | 297.2; pc6_wet 193.8 | 173.5. bullS=2: 95.3 | 95.7; 22.9 | 33.7 both CAPSIZED; 323.1 | 297.2; 169.8 | 154.6. 2,vP15: 65.4 | 73.1; 19.5 | 22.7 CAPSIZED; ... 2.5,vP15: 56.0 | 63.3; 17.4 | 19.3 CAPSIZED; ... So back stick saves the Cub's powder landing only with the plough off.
 
 ## Running now
 none
