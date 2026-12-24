@@ -1,1 +1,2 @@
-RUNNING brutus1-g3: card run in progress ([run_gates] 90/96 jobs done · running CABINFAR 577 s), as of 2026-12-24T00:29:50Z
+CARD DONE brutus1-g3: card 71/16/0 (P/F/NV of 87); master side of 15 reds RUNNING (PANELRULES card only, no such gate on master); lone card reruns: NOCONES, PATCHWORKER, PILOTPAGE
+card run: UTC 2026-12-23T21:27:15Z -> 2026-12-24T00:46:39Z, exit 1
