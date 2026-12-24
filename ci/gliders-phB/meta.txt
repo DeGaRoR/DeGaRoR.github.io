@@ -3,3 +3,4 @@ unknown-id check (line L1 ids): run_gates: unknown gate id(s) in --only: ZZ-NO-S
 ids missing (line L1): none
 line L1 start 2026-12-24T22:14:49Z: --jobs=2 --only=APSMOOTH,ARCHETYPES,ULTRALIGHT,TOW
 line L1 end ===== EXIT 1 2026-12-24T23:04:11Z; to rerun alone: none
+L1 pushed: 10749a8911 CI gliders-phB: 4d0145d13: 1 pass 3 fail 0 nv (lines in: L1) 23:04:16
