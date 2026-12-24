@@ -6,3 +6,4 @@ out: claude/ci-results-ws554d-g5 (claude/ci-results/<id> cannot be pushed: claud
 HEAD 3cbf1317b58d28204fc922368a6b0e9ef8430471 checked 19:29:22
 build exit 0 19:29:26
 R1 --slice0 exit 1 wall 464 s 19:37:10
+R2 --sliceall0 exit 1 wall 493 s 19:45:25
