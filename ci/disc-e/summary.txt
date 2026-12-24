@@ -1,0 +1,1 @@
+RUNNING - disc-e (from * World · airfields), by [CLOUD] WORKER-9, started 14:17:47Z. PREMISES SKIPPED-TIMING (its check 9c: 'the built solve is under 8 s', Date.now): taken out of the --only list; the rest of the command as given.
