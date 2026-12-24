@@ -1,0 +1,21 @@
+[CLIP] 4 rows with other numbers (+3 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+   MASTER: stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298031 queries — 5450 ms (build 3320, trees 114)
+   TIP:    stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298016 queries — 5370 ms (build 3181, trees 99)
+   MASTER: rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356546 queries — 3787 ms (build 2126, trees 65)
+   TIP:    rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356657 queries — 4438 ms (build 2561, trees 68)
+   MASTER: stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299258 queries — 4283 ms (build 2460, trees 64)
+   TIP:    stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299346 queries — 4162 ms (build 2414, trees 80)
+   MASTER: stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322836 queries — 4356 ms (build 2519, trees 61)
+   TIP:    stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322795 queries — 4361 ms (build 2592, trees 66)
+[DMGWALL] 2 rows with other numbers (+7 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+   MASTER: nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876135 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind 285 ms, over 8 0/47017
+   TIP:    nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876117 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind 326 ms, over 8 0/47017
+   MASTER: nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4881050 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind 194 ms, over 8 0/38050
+   TIP:    nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4879198 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind 194 ms, over 8 0/38050
+[DMGSKIN] 0 rows with other numbers (+38 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[CAGEFIT] 0 rows with other numbers (+0 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[JOIN] 0 rows with other numbers (+0 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[JOINPARITY] 0 rows with other numbers (+0 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[SNAPSHOTS] 0 rows with other numbers (+6 lines whose only change is a time - ms, us, s, build/trees ms - left out), 2 rows on one side only
+   TIP only: DMGSKIN   PASS    98.8 s
+   MASTER only: DMGSKIN   PASS   104.9 s

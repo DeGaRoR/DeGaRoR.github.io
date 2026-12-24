@@ -1,0 +1,103 @@
+DONE deform-join-gates: TIP c6e91e1d6 5/7 PASS, MASTER 8dec759d6 5/7 PASS. FAIL rows on TIP only: 0; FAIL rows whose numbers changed: 0. Across ALL rows (ok rows too), apart from times: CLIP 4 rows (its query counts, e.g. stock 298031 -> 298016), DMGWALL 2 rows (the BASE side's 'rigid past 1 %' count: nosein 876135 -> 876117, nosein-water 4881050 -> 4879198; every after-damage figure and every verdict the same). Full list below.
+Each tree built here uncommitted in its own worktree (node tools/build.js; never committed or pushed); then from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=CLIP,DMGWALL,DMGSKIN,CAGEFIT,JOIN,JOINPARITY,SNAPSHOTS. TIP ran first, MASTER after, never at the same time. Logs: out/tip.log, out/master.log (+ out/<side>_<GATE>_alone.log for any gate re-run alone).
+Node only: a watcher killed any Chrome/headless process every 15 s; it never fired unless steps below say so.
+
+gate        | TIP c6e91e1d6                            | MASTER 8dec759d6
+CLIP        | PASS                                     | PASS
+DMGWALL     | FAIL                                     | FAIL
+DMGSKIN     | PASS                                     | PASS
+CAGEFIT     | PASS                                     | PASS
+JOIN        | PASS                                     | PASS
+JOINPARITY  | 3 FAIL                                   | 3 FAIL
+SNAPSHOTS   | PASS                                     | PASS
+
+== FAIL rows on TIP only (not on MASTER, even with other numbers) ==
+none
+
+== FAIL rows whose numbers changed (same row, other numbers) ==
+none
+
+== ALL rows (ok rows too) whose numbers changed, MASTER then TIP; lines whose only change is a time are left out ==
+[CLIP] 4 rows with other numbers (+3 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+   MASTER: stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298031 queries — 5450 ms (build 3320, trees 114)
+   TIP:    stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298016 queries — 5370 ms (build 3181, trees 99)
+   MASTER: rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356546 queries — 3787 ms (build 2126, trees 65)
+   TIP:    rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356657 queries — 4438 ms (build 2561, trees 68)
+   MASTER: stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299258 queries — 4283 ms (build 2460, trees 64)
+   TIP:    stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299346 queries — 4162 ms (build 2414, trees 80)
+   MASTER: stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322836 queries — 4356 ms (build 2519, trees 61)
+   TIP:    stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322795 queries — 4361 ms (build 2592, trees 66)
+[DMGWALL] 2 rows with other numbers (+7 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+   MASTER: nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876135 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind 285 ms, over 8 0/47017
+   TIP:    nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876117 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind 326 ms, over 8 0/47017
+   MASTER: nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4881050 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind 194 ms, over 8 0/38050
+   TIP:    nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4879198 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind 194 ms, over 8 0/38050
+[DMGSKIN] 0 rows with other numbers (+38 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[CAGEFIT] 0 rows with other numbers (+0 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[JOIN] 0 rows with other numbers (+0 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[JOINPARITY] 0 rows with other numbers (+0 lines whose only change is a time - ms, us, s, build/trees ms - left out), 0 rows on one side only
+[SNAPSHOTS] 0 rows with other numbers (+6 lines whose only change is a time - ms, us, s, build/trees ms - left out), 2 rows on one side only
+   TIP only: DMGSKIN   PASS    98.8 s
+   MASTER only: DMGSKIN   PASS   104.9 s
+
+== TIP: every FAIL row, word for word ==
+[CLIP] PASS
+[DMGWALL] FAIL
+   FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+   FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+[DMGSKIN] PASS
+[CAGEFIT] PASS
+[JOIN] PASS
+[JOINPARITY] 3 FAIL
+   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+   FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+[SNAPSHOTS] PASS
+
+== MASTER: every FAIL row, word for word ==
+[CLIP] PASS
+[DMGWALL] FAIL
+   FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+   FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+[DMGSKIN] PASS
+[CAGEFIT] PASS
+[JOIN] PASS
+[JOINPARITY] 3 FAIL
+   FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+   FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+[SNAPSHOTS] PASS
+
+== steps ==
+tip c6e91e1d687454c9a5a1a55541260f5c29cded5b build start 2026-12-24T19:37:16Z
+build exit 0
+tip gates start 2026-12-24T19:37:19Z
+tip gates end 2026-12-24T19:53:59Z
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 build start 2026-12-24T19:54:01Z
+build exit 0
+master gates start 2026-12-24T19:54:04Z
+master gates end 2026-12-24T20:11:44Z
+
+== the runner's summary, TIP ==
+DMGSKIN   PASS    98.8 s
+DMGWALL   FAIL   542.9 s
+CLIP      PASS    29.7 s
+CAGEFIT   PASS     0.1 s
+JOIN      PASS   328.5 s
+JOINPARITY FAIL   147.1 s
+SNAPSHOTS PASS     0.0 s
+total           1147.1 s
+wall            1000.0 s  (jobs 2)
+BATTERY: FAIL — never deliver red.
+
+== the runner's summary, MASTER ==
+DMGSKIN   PASS   104.9 s
+DMGWALL   FAIL   613.5 s
+CLIP      PASS    29.3 s
+CAGEFIT   PASS     0.1 s
+JOIN      PASS   311.9 s
+JOINPARITY FAIL   144.4 s
+SNAPSHOTS PASS     0.0 s
+total           1204.1 s
+wall            1059.8 s  (jobs 2)
+BATTERY: FAIL — never deliver red.
