@@ -1,4 +1,4 @@
-RUNNING reds-fulltip-1: 67 PASS / 9 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 37 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 10 of 24
+RUNNING reds-fulltip-1: 68 PASS / 9 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 36 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 11 of 24
 
 ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, "brutus-1 (built)"), HEAD checked before every line; NO build (the core as committed). List: fulltip/reds-fulltip-1.txt @ d625e2281 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -82,7 +82,7 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   DMGSCAR            | FAIL            | FAIL (2 of 111)
   RADIALDIV          | FAIL            | FAIL (2)
   TOUR               | FAIL            | FAIL (1)/PASS/PASS/PASS
-  RETRACT            | PENDING         | 
+  RETRACT            | PASS            | PASS
   FLOATDUP           | SKIPPED-BROWSER | spawns Chrome (--headless, CDP)
   HITBOX             | PENDING         | 
   PAVEXACT           | PENDING         | 
