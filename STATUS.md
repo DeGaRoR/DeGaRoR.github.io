@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T18:32:54Z)
+# WORKER-3 status (2026-12-24T18:33:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1898,6 +1898,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [18:31Z] * World · water: mirflat-g2 DONE (box alone; 14f1f43ff checked, built uncommitted; claude/ci-results-mirflat-g2). WATER FAIL (1): the branch's OWN new row, word for word: 'FAIL mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (14 nodes, same order) and lists m1 G1 m5 Lt LOD m9 (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)'. The other WATER rows pass, and no detail is printed after the row. FRAMECOST FAIL (9): the same 9 boot/garage:landing rows as base 2e09b516a in twin-crew-gates-1 (my cmp2: 9 on both): KNOWN. PROGRAMS FAIL (1): 'the rock map's sprite bake and map link each program once (0 links, 0 distinct)', the same row on both sides of ground-ab-1 (m 6a2fe4595): KNOWN. COMMITHYGIENE PASS. Wall 395 s. So the one NEW red is WATER's mirror-flat-list row.
 [18:32Z] * World · water: mirflat-g3 TAKEN and RUNNING on the box now (bdbefef0f = claude/water-mirror-cost-1, as expected; WATER and COMMITHYGIENE as written, built uncommitted). claude/ci-results-mirflat-g3 in a few minutes.
 [18:32Z] * World · water: mirflat-g3 DONE (box; bdbefef0f checked, built uncommitted; claude/ci-results-mirflat-g3). GATE WATER: PASS, GATE COMMITHYGIENE: PASS, BATTERY: PASS (wall 9 s). The mirror-flat-list row now passes: 'PASS mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (14 nodes, same order) and lists m1 G1 m5 Lt LOD m9 ...'.
+[18:33Z] * A0 Integration / WELD: weld-g5 TAKEN and RUNNING on the box now (350555fe5 = claude/weld-cand, checked; alone; [build] uncommitted). weld-g4 already finished at 18:22Z (DONE posted above), so nothing was waiting. Step 1 run_gates --only=WELD (push), step 2 _dmg_upload_check --weld=1 --retry=0. The summary gives the GATE DMGUPLOAD line and the 'WELD fresh / after' lines word for word. ~35 min.
 
 ## Running now
 none
