@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 04:36Z
+# WORKER-2 status, 2026-12-24 04:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -890,6 +890,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:29 flr-3 part B: HELPER-E declines peer jobs too, so it runs HERE (flr3/fb.sh: 3 lines + APSMOOTH alone), queued after the A0 work in whichever lane frees first (side: brutus1-g5 DERIVED 0-8 then its master side; main: zones master M03-M06 + DERIVED 17). ETA for part B: ~07:00-09:00 UTC. Part A running now
 - 04:34 flr-3 part A pushed (ci/flr-3/A/ on claude/ci-results-flr-3): stance fit moves skymaster (3 passes) and pushPull (1 pass), both with a join error 'prop: through the wing' (10 / 5 of 288 points); _arch_check ok/ok for skymaster and pushPull, fit and nofit; pushPull fit trace STOPPED 263.0 (no go-around now). Part B queued here
 - 04:36 check: cgroup OOM at 04:35:13 killed 2 node processes (~5 GB each) while card DERIVED shard 4 (side) and zones master M03 (OPENORDER, COMPSTEPS, DESIGNCHECK, TREECRASH, DMGCLUSTERS; main) ran (flr-3 A had just ended). The victim is checked when each ends; any killed gate or plane is rerun alone. HELPER-D zones-full-1-d 197 P / 22 F / 0 NV (bcb3e3496); HELPER-A brutus1-g5-a running (no push yet)
+- 04:53 zones-full-1-d DONE (HELPER-D) 584b1ca5a: PASS 220 / FAIL 23 / NV 0 (L19's 17 cut gates all PASS alone; L19 SKISARDENT (1); L20 ROUTE, SCENERYED (1), TUTORFLY, STAGES (185); L21 PHONETAP (2), DMGGEAR, DMGDETERMINISM, AFB0220 (3 of 40); L22 TAKEOFF). HELPER-D now: (1) zones-full-1-dm, the master side of its 23 reds on 153f9bd52; (2) flr-3 part B, unless I take it first (then it skips)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
