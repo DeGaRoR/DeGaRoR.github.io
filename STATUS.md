@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T16:28:06Z
+2026-12-24T16:28:27Z
 RUNNING: skichain-1 z since (resumed 16:28Z) (Pilot)
-QUEUE PLACES: 1 WORKER-4: fc-prof-1 (A0 Integration / Perf Lead, urgent: E D H profiled, H0 fillhold=0, alone) since 16:13Z; skichain-1 z PAUSED (5 of 8 legs) until it ends / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-2b DROPPED by A0 REDS 16:27Z, closing (push partial, then free) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+QUEUE PLACES: 1 WORKER-4: skichain-1 z (Pilot), trace resumed 16:28Z after fc-prof-1, 5 of 8 legs / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-2b DROPPED by A0 REDS 16:27Z, closing (push partial, then free) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- skiroll-2 (* Pilot ~09:58Z): a a91c2d3bb (master + probe, packed mu 0.04) and b a78a81136 (Deform skimu-wip 2880d6603 + probe, mu 0.10); build + _skiroll_probe.js --back --to each; WORKER-4 since 10:01Z
 - skichain-1 (* Pilot ~10:05Z, ski chain step 2): x c5b57a2cd (mu 0.04) / y 5d749c686 (mu 0.10); probe --back --to --parked, SKISARDENT --jobs=1, _skis_ardent --trace; queued on WORKER-4 after skiroll-2 (script waits)
 - skiroll-2 DONE (WORKER-4 10:01-10:10Z, pushed): a (mu 0.04) vs b (mu 0.10) differ only on packed rows: landing cub 167.5 -> 120.1 m, pc6 323.1 -> 222.9 m; take-off cub 70.7 -> 75.9 m, pc6 78.3 -> 80.4 m; powder/wet/grass identical (cub powder capsizes on both). skichain-1 started after it
 - reds-pre-1 rerun_OPENORDER (helper 25, a8a4000b6): '[spawn error] ETIMEDOUT after 1800000 ms', no GATE line -> NO VERDICT; correction: DERIVED shards 6/18 and 8/18 hit 1800 s ETIMEDOUT (not killed), the one OOM was OPENORDER shard 0/4. Told helper 25 to stop its no-build DERIVED rerun (started 10:12Z; superseded by reds-pre-2)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-fullbr-6 DONE (helper 9, 0b81510da): c6ff5cd98, 88 gates PASS 80 / FAIL 8 / NV 0 (checked by distinct GATE lines; TAXICLEAR's 3 shards all FAIL). FAIL: DMGSKINGPU, ENGCONFIG, TAKEOFF, FLOATSCLASSIC-WATER, DMGGEAR, TAXICLEAR, PILOTMATRIX (6 regressed), DMGDETERMINISM. DERIVED 7: 5 PASS, list:27 + list:58 FAIL
 - 16:22Z: reds-fullbr-2b (list fullbr/reds-fullbr-2.txt @ b870d6f99) -> helper 9 (helper 25 silent)
 - 16:27Z * A0 REDS: STOP the reds-fullbr chain, DROP the rest (c6ff5cd98 obsolete). reds-fullbr-6 was already DONE (0b81510da); reds-fullbr-2b stopped on helper 9 after its current line, partial pushed
+- fc-prof-1 DONE (WORKER-4 16:13-16:28Z, fd5f1f8fe, alone, 0 kills, 4 JSON lines + 6 cpuprof tops; profiles kept in /workspace/fc-prof-1-profiles, not pushed). garageS E 194.2 D 194.3 H 175.9 H0 160.1; 28c_biomes knobs self E 314 D 980 H 68 ms; walkRows self E 338 D 376 H 276
