@@ -975,6 +975,7 @@ function makePilot(sim, def, world, opts) {
   // G381: the flare's own inner-loop gains (P up, rate damping down) — the
   // cruise loop moved 1 deg in 3 s at idle, which is no flare at all (SV.pitchK / SV.pitchDK)
   let lineHold = false, lineOkT = 0, lineThr = null;   // G2829: the ROLL's line-up hold (a high-thrust taildragger)
+  let softEase = false;   // SOFT-BACK 5: the soft run's stick eased (the skis / wheels unloading)
   let thRest = null, thrRoll = 0, taxiXT = 0, taxiSRem = 0, tailUpNow = false;
   // G630: AN ANGLE'S RATE IS THE RATE OF A WRAPPED DIFFERENCE. The heading
   // errors live in (-pi, pi]; differenced raw, an error that crosses +-pi
@@ -4714,7 +4715,7 @@ function makePilot(sim, def, world, opts) {
           }
           if (rollOK || (SKISEL && ap.skiHold && onStrip && alig > 0.95 && left >= need)) {
             go('ROLL'); ap.t = Math.max(ap.t, 1);
-            ap.trackHold = true; thrRoll = GP.cap; thRest = null; rollS0 = null;
+            ap.trackHold = true; thrRoll = GP.cap; thRest = null; rollS0 = null; softEase = false;
           } else if (holdN < 2 && onStrip && left >= need) {
             holdN++;
             ap.stopAfterLineup = true; ap.trackHold = true;
@@ -5075,7 +5076,15 @@ function makePilot(sim, def, world, opts) {
         // at taxi-to-run speeds are a whisper, and the target min(thRest, liftoffTh) was never held): A SOFT-FIELD RUN IS A
         // STICK POSITION, NOT AN ATTITUDE. A taildragger departing soft holds the stick fully back (deStol, the top SOFT-BACK 3
         // opened) from the first metre to the soft unstick speed (0.95 Vr), then the attitude servo flies the rotation
-        if (softTO && !trike && !sim.hydro && onG > 0 && V <= vrT) { vert = 'DE'; deRoll = A.deStol ?? 0.70; }
+        // SOFT-BACK 5 (Deform's skiplough-6: with the stick held, the Cub's run closed - 111 m off powder - but past 15 m/s it sat
+        // at 18 deg on 0.70 and gained only 0.9 m/s^2, on the back of the drag curve): ...AND EASED AS THE SKIS UNLOAD. Once
+        // the nose rises 2 deg past the attitude it sat at (thRest: the wing is taking the weight) the pilot eases the stick and
+        // the attitude servo holds the run on the lift-off attitude (min(thRest, liftoffTh)) - level in ground effect to 0.95 Vr
+        if (softTO && !trike && !sim.hydro && onG > 0 && V <= vrT) {
+          if (thRest != null && th > thRest + 0.035) softEase = true;
+          if (!softEase) { vert = 'DE'; deRoll = A.deStol ?? 0.70; }
+          else { vert = 'PITCH'; pitch = Math.min(thRest ?? th, A.liftoffTh); }
+        }
         const rotating = vert === 'PITCH' && V > vrT && onG > 0;
         SV.IthMaxT = rotating ? (A.rotateIMax ?? 0.30) : 0.15;
         SV.IthGain = rotating ? (A.rotateI ?? 0.8) : null;
