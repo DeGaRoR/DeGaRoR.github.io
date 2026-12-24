@@ -17,3 +17,5 @@ H5 pdirect exit 0 18:06:23
 H6 HEAD 11e9e77f95662fc3e4bdc4fbf2538575cfcd1b22 19:07:07
 H6 build exit 0 19:07:11
 H6 stage1 exit 1 GATE SKISARDENT: FAIL (2)  19:23:31
+H6 direct exit 0 19:26:10
+H6 pdirect exit 0 19:29:17
