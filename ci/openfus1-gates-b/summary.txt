@@ -223,11 +223,11 @@ BUGPILL PASS
 REFLOCK PASS
 FIT PASS
 HANDLE PASS
-PILLAR (not run yet)
-FITMANUAL (not run yet)
-RAYINDEX (not run yet)
-INSTANT (not run yet)
-DERIVED (not run yet)
+PILLAR PASS
+FITMANUAL PASS
+RAYINDEX PASS
+INSTANT NO VERDICT | KILLED (signal, no GATE line)
+DERIVED PASS [18 shards: PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS]
 PANELGEAR (not run yet)
 SHEDSHADOW (not run yet)
 ROOMMERGE (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 192 / FAIL 29 / NO VERDICT 1 / SKIPPED 38 / not run yet 196 of 456
+totals: PASS 196 / FAIL 29 / NO VERDICT 2 / SKIPPED 38 / not run yet 191 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -664,3 +664,11 @@ totals: PASS 192 / FAIL 29 / NO VERDICT 1 / SKIPPED 38 / not run yet 196 of 456
       FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+--- INSTANT: NO VERDICT (KILLED (signal, no GATE line))
+    (no FAIL-shaped row; the last lines:)
+      [run_gates] 21/22 jobs done · running DERIVED/1 841 s
+      [run_gates] 21/22 jobs done · running DERIVED/1 871 s
+      [run_gates] 21/22 jobs done · running DERIVED/1 901 s
+      [run_gates] 21/22 jobs done · running DERIVED/1 931 s
+      [run_gates] 21/22 jobs done · running DERIVED/1 961 s
+      [run_gates] 21/22 jobs done · running DERIVED/1 991 s

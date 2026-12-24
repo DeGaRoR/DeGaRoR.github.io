@@ -4328,3 +4328,226 @@ wall            2050.4 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### G12 exit 1 (2026-12-24T04:21:56Z)
+
+##### G13 (2026-12-24T04:22:04Z): cd /workspace/wt-openfus1-gates-b && cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILLAR,FITMANUAL,RAYINDEX,INSTANT,DERIVED
+[run_gates] 0/22 jobs done · running INSTANT 30 s, PILLAR 30 s
+[run_gates] 0/22 jobs done · running INSTANT 60 s, PILLAR 60 s
+[run_gates] 0/22 jobs done · running INSTANT 90 s, PILLAR 90 s
+=== PILLAR ===
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+[run_gates] 1/22 jobs done · running INSTANT 120 s, DERIVED/0 7 s
+[run_gates] 1/22 jobs done · running INSTANT 150 s, DERIVED/0 37 s
+[run_gates] 1/22 jobs done · running INSTANT 180 s, DERIVED/0 67 s
+[run_gates] 1/22 jobs done · running INSTANT 210 s, DERIVED/0 97 s
+[run_gates] 1/22 jobs done · running INSTANT 240 s, DERIVED/0 127 s
+[run_gates] 1/22 jobs done · running INSTANT 270 s, DERIVED/0 157 s
+[run_gates] 1/22 jobs done · running INSTANT 300 s, DERIVED/0 187 s
+[run_gates] 1/22 jobs done · running INSTANT 330 s, DERIVED/0 217 s
+[run_gates] 1/22 jobs done · running INSTANT 360 s, DERIVED/0 247 s
+[run_gates] 1/22 jobs done · running INSTANT 390 s, DERIVED/0 277 s
+[run_gates] 1/22 jobs done · running INSTANT 420 s, DERIVED/0 307 s
+[run_gates] 1/22 jobs done · running INSTANT 450 s, DERIVED/0 337 s
+[run_gates] 1/22 jobs done · running INSTANT 480 s, DERIVED/0 367 s
+[run_gates] 1/22 jobs done · running INSTANT 510 s, DERIVED/0 397 s
+[run_gates] 1/22 jobs done · running INSTANT 541 s, DERIVED/0 427 s
+[run_gates] 2/22 jobs done · running DERIVED/0 457 s, DERIVED/1 30 s
+[run_gates] 2/22 jobs done · running DERIVED/0 487 s, DERIVED/1 60 s
+[run_gates] 2/22 jobs done · running DERIVED/0 517 s, DERIVED/1 90 s
+[run_gates] 2/22 jobs done · running DERIVED/0 548 s, DERIVED/1 120 s
+[run_gates] 2/22 jobs done · running DERIVED/0 578 s, DERIVED/1 150 s
+[run_gates] 2/22 jobs done · running DERIVED/0 608 s, DERIVED/1 180 s
+[run_gates] 2/22 jobs done · running DERIVED/0 638 s, DERIVED/1 210 s
+[run_gates] 2/22 jobs done · running DERIVED/0 668 s, DERIVED/1 240 s
+[run_gates] 2/22 jobs done · running DERIVED/0 698 s, DERIVED/1 270 s
+[run_gates] 19/22 jobs done · running DERIVED/1 300 s, FITMANUAL 11 s
+=== FITMANUAL ===
+  (16.4 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+=== RAYINDEX ===
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.1 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.4 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.7 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (9.4 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (7.6 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5098:30) < Object.republish (_cage_ui.js:5103:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5098:30) < Object.republish (_cage_ui.js:5103:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.5 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5098:30) < Object.republish (_cage_ui.js:5103:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.3 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.3 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (10.1 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5098:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5098:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5098:30) < Object.republish (_cage_ui.js:5103:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+  wall cub: 397 s (boot 214 s; slowest rows halfW 10 s, roofY 10 s, dashBack 10 s)
+(exit code null)
+[run_gates] 21/22 jobs done · running DERIVED/1 330 s
+[run_gates] 21/22 jobs done · running DERIVED/1 360 s
+[run_gates] 21/22 jobs done · running DERIVED/1 390 s
+[run_gates] 21/22 jobs done · running DERIVED/1 420 s
+[run_gates] 21/22 jobs done · running DERIVED/1 450 s
+[run_gates] 21/22 jobs done · running DERIVED/1 480 s
+[run_gates] 21/22 jobs done · running DERIVED/1 510 s
+[run_gates] 21/22 jobs done · running DERIVED/1 540 s
+[run_gates] 21/22 jobs done · running DERIVED/1 570 s
+[run_gates] 21/22 jobs done · running DERIVED/1 600 s
+[run_gates] 21/22 jobs done · running DERIVED/1 630 s
+[run_gates] 21/22 jobs done · running DERIVED/1 660 s
+[run_gates] 21/22 jobs done · running DERIVED/1 690 s
+[run_gates] 21/22 jobs done · running DERIVED/1 721 s
+[run_gates] 21/22 jobs done · running DERIVED/1 751 s
+[run_gates] 21/22 jobs done · running DERIVED/1 781 s
+[run_gates] 21/22 jobs done · running DERIVED/1 811 s
+[run_gates] 21/22 jobs done · running DERIVED/1 841 s
+[run_gates] 21/22 jobs done · running DERIVED/1 871 s
+[run_gates] 21/22 jobs done · running DERIVED/1 901 s
+[run_gates] 21/22 jobs done · running DERIVED/1 931 s
+[run_gates] 21/22 jobs done · running DERIVED/1 961 s
+[run_gates] 21/22 jobs done · running DERIVED/1 991 s
+=== DERIVED ===
+--- shard 0/18 (716.0 s) ---
+  list:12 DC-3-alike: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 1/18 (1012.6 s) ---
+  list:41 Super Petrel LS: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 2/18 (0.0 s) ---
+GATE DERIVED [shard 2/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 3/18 (0.0 s) ---
+GATE DERIVED [shard 3/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 4/18 (0.0 s) ---
+GATE DERIVED [shard 4/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 5/18 (0.0 s) ---
+GATE DERIVED [shard 5/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 6/18 (0.0 s) ---
+GATE DERIVED [shard 6/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 7/18 (0.0 s) ---
+GATE DERIVED [shard 7/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 8/18 (0.0 s) ---
+GATE DERIVED [shard 8/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 9/18 (0.0 s) ---
+GATE DERIVED [shard 9/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 10/18 (0.0 s) ---
+GATE DERIVED [shard 10/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 11/18 (0.0 s) ---
+GATE DERIVED [shard 11/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 12/18 (0.0 s) ---
+GATE DERIVED [shard 12/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 13/18 (0.1 s) ---
+GATE DERIVED [shard 13/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 14/18 (0.1 s) ---
+GATE DERIVED [shard 14/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 15/18 (0.0 s) ---
+GATE DERIVED [shard 15/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 16/18 (0.0 s) ---
+GATE DERIVED [shard 16/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 17/18 (0.0 s) ---
+GATE DERIVED [shard 17/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+
+──────── summary ────────
+PILLAR    PASS   113.1 s
+FITMANUAL PASS    16.4 s
+RAYINDEX  PASS     0.7 s
+INSTANT   FAIL   540.7 s
+DERIVED   PASS  1012.6 s  [18 shards]
+total           1683.5 s
+wall            1553.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+##### G13 exit 1 (2026-12-24T04:47:58Z)
