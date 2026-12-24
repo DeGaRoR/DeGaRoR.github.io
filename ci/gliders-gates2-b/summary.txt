@@ -1,5 +1,5 @@
-IN PROGRESS (6 of 14 batches done) — gliders-gates2 part B (batches B25-B38), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c
-COUNTS: 50 PASS
+IN PROGRESS (7 of 14 batches done) — gliders-gates2 part B (batches B25-B38), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c
+COUNTS: 57 PASS, 2 FAIL, 1 NO VERDICT
 B25 STICKERFIT PASS
 B25 LIVERYSET PASS
 B25 LIVERYTEXT PASS
@@ -50,3 +50,13 @@ B30 ENGMESH PASS
 B30 JOIN PASS
 B30 GEOPARITY PASS
 B30 WINGROWS PASS
+B31 TIPROW PASS
+B31 DESIGNCHECK FAIL  | first failing line: FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+B31 DESIGNSIM PASS
+B31 PROPCLEAR FAIL  | first failing line: FAIL archaeopteryx  disc 0.097 m over the ground, pitch -7.1 deg; needs >= 0.1
+B31 SPECFIX PASS
+B31 JOINPARITY NO VERDICT (no GATE line)  | first failing line: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+B31 OPENORDER 4 shards: PASS / PASS / PASS / PASS
+B31 CREWLOAD PASS
+B31 CREWSEATS PASS
+B31 CREWSYM PASS
