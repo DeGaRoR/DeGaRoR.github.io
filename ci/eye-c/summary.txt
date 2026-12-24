@@ -1,4 +1,4 @@
-RUNNING eye-c
+RUNNING eye-c: batch 1 of 1 since 2026-12-24T09:37:18Z
 G1 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(HEAD |EXIT ))
-files: ./ (3 files, from /workspace/worker6/eye-c-files)
+files: ./ (6 files, from /workspace/worker6/eye-c-files)
