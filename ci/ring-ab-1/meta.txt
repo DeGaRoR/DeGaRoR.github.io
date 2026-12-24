@@ -21,3 +21,8 @@ B sha ab4276dfa6324dae8f8c31525f3bdabafd95b0cd query 'gfx=laptop&ringbud=150' wo
 B build exit 0
 B ring exit 0 start 2026-12-24T15:25:56Z end 2026-12-24T15:28:20Z
 B tracked changes (the build, never committed): 8
+B pushed 70994e518dec
+C sha 3cd9b9de8b980a015d37536585a0687c53f9e945 query 'gfx=laptop' worktree rev-parse 3cd9b9de8b980a015d37536585a0687c53f9e945
+C build exit 0
+C ring exit 0 start 2026-12-24T15:28:48Z end 2026-12-24T15:31:30Z
+C tracked changes (the build, never committed): 8
