@@ -1,0 +1,209 @@
+[run_gates] 0/9 jobs done · running HANDLE 30 s, PILLAR 30 s
+[run_gates] 0/9 jobs done · running HANDLE 60 s, PILLAR 60 s
+[run_gates] 0/9 jobs done · running HANDLE 90 s, PILLAR 90 s
+[run_gates] 0/9 jobs done · running HANDLE 120 s, PILLAR 120 s
+[run_gates] 0/9 jobs done · running HANDLE 150 s, PILLAR 150 s
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+[run_gates] 3/9 jobs done · running PILLAR 180 s, FITMANUAL 15 s
+=== HISTORY ===
+ok   the core is published (window.EDIT_HISTORY_CORE.makeHistory)
+  ok   THE CAP: 60 edits keep 50 steps  (steps 50)
+  ok   THE CAP: undoing all 50 is the state after edit 10 (the oldest folded into the base)  ({"k0":1,"k9":10,"k10":0,"k59":0})
+  ok   THE CAP: one build per undo  (50 builds for 50 undos)
+  ok   A GROUP: five rows moved by one press are ONE step, named by the press  (1 steps, "Preset Cub (5 rows)")
+  ok   A GROUP: one undo puts all five back  ({"a":1,"b":2,"c":3,"d":4,"e":5,"f":6})
+  ok   A GROUP: ...in ONE build  (1 builds)
+  ok   THE MERGE: the same row three times inside MERGE_MS is one step (0 -> 3)  (1 steps, "row x 0 → 3")
+  ok   THE MERGE: ...and again later is a second step  (2 steps)
+  ok   THE MERGE: another row between them is never merged  (4 steps)
+  ok   REMOVE-MIDDLE: only its row goes back, the later step is kept  ({"k1":1,"k2":0,"k3":3}, 2 steps)
+  ok   REMOVE-MIDDLE: ONE build  (1 builds)
+  ok   REMOVE-MIDDLE: the later step still undoes  ({"k1":1,"k2":0,"k3":0})
+  ok   A CONFLICT: asked (naming the row), refused = nothing moves, no build  (asked "Remove \"row k 1 → 2\"? A later step changed row k again: that row keeps the later value, the rest go back to before this step.", P.k 3)
+  ok   A CONFLICT: accepted = the step goes, the row keeps the later value  (P.k 3, 1 steps)
+  ok   THE JUMP: to the loaded design from 3 steps in ONE build  ({"a":0,"b":0,"c":0}, 1 builds)
+  ok   REDO: forward one step, the rest still to redo  ({"a":1,"b":0,"c":0})
+  ok   A NEW EDIT drops the redo  (2 steps, redo false)
+  ok   VIEW KEYS: the explode is never a step  (0 steps)
+  ok   NO TIMER: the history arms nothing (no interval, no frame callback; one timeout per press only in the page)  (0 timers)
+  ok   THE WIRING: build.js loads edit_history.js right after editor.js
+  ok   THE WIRING: the top bar's undo / redo (QUICK), the long press on undo opens the sheet
+  ok   THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)
+  ok   THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all
+  ok   THE WIRING: Ctrl+Z is never taken from a text field
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+=== BUGPILL ===
+ok   the bug pill: zero cost at load, one mark a click + its note, the meter and the export, hidden without a recorder, wired
+  ok   self-test: 14 of 14 breaks caught
+GATE BUGPILL: PASS
+=== REFLOCK ===
+ok     selftest: the old grey-only rule fails row 1 (the gate sees a locked row that still shows its slider)
+REFLOCK 1 - the rule
+  ok     1 a locked follow row shows no slider, number box or readout  [0 of 3 shown]
+  ok     1 ...and a following row is disabled while it follows
+  ok     1 unlocked, the follow row shows all three  [3 of 3 shown]
+  ok     1 a locked link row shows no slider, number box or readout  [0 of 3 shown]
+  ok     1 unlocked, the link row shows all three  [3 of 3 shown]
+  ok     1 a link row is never disabled by the rule
+REFLOCK 2 - one mechanism
+  ok     2 syncFollow locks through rowLock
+  ok     2 syncSliders' follow branch locks through rowLock
+  ok     2 syncSliders' link branch locks through rowLock
+  ok     2 no other code in the syncs hides or greys a locked row's widgets
+REFLOCK 3 - every locked row is a row the rule covers
+  ok     3 mkRow gives every `follow` row its followEl (the rule's follow key)
+  ok     3 mkRow gives every `link` row its linkEl (the rule's link key)
+  ok     3 the pages declare locked rows: 46 follow, 18 link - all drawn by mkRow, all locked by rowLock
+GATE REFLOCK: PASS
+=== FIT ===
+field index: 7080 samples, 38094 hits, walked both ways, 0 differ
+  332 fittings measured on 6 builds (fuselage against the mesh, cowl against its own surface), 50 on the wing checked as declarations and drawn in the page
+GATE FIT: PASS
+=== HANDLE ===
+49 builds and cards, 86 handles (72 on doors), none on the glass; ALL GLASS -> the frame (2), NO ROOM -> unplaced (0)
+GATE HANDLE: PASS
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 239 mm · 2.81 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 30
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 30
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.466 1.466 | strut: snap 198 mm · 2.63 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+=== FITMANUAL ===
+ok   the Cub builds clean through the layers  [0 errors]
+  ok   the access layer publishes its auto sites (CAGE_ACCESS.auto)
+  ok   1 reset to auto (every hand row null) places every fitting exactly as no row does  [14 placed]
+  ok   1 the save of a build nobody placed by hand carries no hand row (old files byte-identical)  []
+  ok   4 the Cub's step (the table does not fit one: sill under 0.62 m) is not drawn while nobody placed it
+  ok   2 fuelCap is placed by hand  [1 sites]
+  ok   2 fuelCap (centre) stands on the skin  [0.00 mm]
+  ok   2 fuelCap (centre) stands at the asked fore/aft  [asked -0.450 m, got -0.4500]
+  ok   2 doorHandle is placed by hand  [2 sites]
+  ok   2 doorHandle (star) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (star) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (star) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 doorHandle (port) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (port) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (port) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 step is placed by hand  [2 sites]
+  ok   2 step (star) stands on the skin  [0.00 mm]
+  ok   2 step (star) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (star) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   2 step (port) stands on the skin  [0.00 mm]
+  ok   2 step (port) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (port) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   4 placed by hand, the Cub's step is fitted (drawn, and in the layer's rows)
+  ok   2 nothing unplaced with the hand rows set  []
+  ok   3 no snap: the step asked 10 mm further aft moves 10 mm  [10.09 mm]
+  ok   5 the placement group is in the normal panel (not expert)
+  ok   5 every fitting (but the cowl's oil door) has its fore/aft and height rows  []
+  ok   5 no placement row is expert-only
+  ok   5 a row follows its auto site (what unticking writes)  [follow 0.8989 auto 0.8989]
+  ok   6 every fitting (but the cowl's oil door) has its across row  []
+  ok   6 the C172's nav aerial is a centreline fitting, its auto across 0  [{"kind":"spine","z":2.209,"h":null,"x":0}]
+  ok   6 the C172 draws one nav aerial  [1 sites]
+  ok   6 across 0 places every fitting exactly as no row does
+  ok   6 asked 0.1 m across, the nav aerial is placed
+  ok   6 asked 0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked 0.1 m across, it stands there  [got 0.1000 m]
+  ok   6 asked 0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked -0.1 m across, the nav aerial is placed
+  ok   6 asked -0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked -0.1 m across, it stands there  [got -0.1000 m]
+  ok   6 asked -0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked 0.60 m across (past the section), it clamps on the skin within the half-width  [x 0.508 m, half-width 0.509, off skin 0.00 mm]
+  (23.0 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+=== RAYINDEX ===
+sphere indexed double      1159 hits
+  knot non-indexed front     685 hits
+  box transformed back       327 hits
+  soup double                882 hits
+  group of two               95 hits
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+
+──────── summary ────────
+EDBUGS    PASS     2.9 s
+HISTORY   PASS     0.1 s
+BUGPILL   PASS     0.1 s
+REFLOCK   PASS     0.0 s
+FIT       PASS    10.7 s
+HANDLE    PASS   151.9 s
+PILLAR    PASS   182.9 s
+FITMANUAL PASS    23.1 s
+RAYINDEX  PASS     1.0 s
+total            372.7 s
+wall             188.6 s  (jobs 2)
+
+BATTERY: PASS
