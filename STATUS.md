@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T13:43:38Z (UTC)
+- updated: 2026-12-24T13:43:40Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: t2-joint (* Garage + * World (throwaway merge: cooks then gates); ref 2bedc5ec0)
-- last progress: 2026-12-24T13:43:38Z t2-joint: DONE
+- running: none
+- last progress: 2026-12-24T13:43:40Z t2-joint finished
 
 ## Queue (in order)
 
@@ -37,3 +37,4 @@
 - eye-c: DONE eye-c on 8e39889f6: 1 commands run (exit codes below) -> claude/ci-results-eye-c
 - t2-a: DONE t2-a on 2b9035f35: 3 commands run (exit codes below) -> claude/ci-results-t2-a
 - t2-b: DONE t2-b on 2b9035f35: 3 commands run (exit codes below) -> claude/ci-results-t2-b
+- t2-joint: DONE t2-joint on 2bedc5ec0: 3 commands run (exit codes below) -> claude/ci-results-t2-joint
