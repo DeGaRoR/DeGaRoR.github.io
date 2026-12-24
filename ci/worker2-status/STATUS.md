@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 07:54Z
+# WORKER-2 status, 2026-12-24 07:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -911,6 +911,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:50 zones-full-1-dm DONE (HELPER-D) 92f1150a7: 18 also red on master / 5 branch only (MAPBAKE, SCENERYED, TUTORFLY, STAGES (185), AFB0220 (3 of 40)). zones-full-1 merged 0ac9a36fd: master side 54 of 54 in: 45 also red on master / 9 branch only (COMPSTEPS (PASS alone), IMPSHARE + CLOUDSOFT (page timeouts; alone on the branch with HELPER-A), WS109, MAPBAKE, SCENERYED, TUTORFLY, STAGES, AFB0220). DONE once HELPER-A's zones-full-1-ab is in. HELPER-D now on flr-3 part B
 - 07:53 floatkit-r3 (* Planes · seaplanes): 37 gates on REF bd9e2c38a and B e3848d64a + _floatkit_check on REF; split into 7 lines a side (SIMWORKER-FLOAT alone); REF in the main lane, B in the side lane, starting when the urgent bisect and skis-3 free the box (~08:30); out claude/ci-results-floatkit-r3
 - 07:54 zones-full-1 DONE (merged, claude/ci-results-zones-full-1): of 54 branch reds, 45 also red on master 153f9bd52; 6 branch only (WS109 shard 0 (1), MAPBAKE, SCENERYED, TUTORFLY, STAGES (185), AFB0220 (3 of 40)); 3 not branch reds (COMPSTEPS, IMPSHARE, CLOUDSOFT PASS alone on the branch, HELPER-A zones-full-1-ab 3183ef4d9). HELPER-A now brutus1-g5-am (ROUNDTRIP, DMGPAGEW on master)
+- 07:55 reds-bfc-cp stage 1 first bad: 020b98c9964105f72b40954b1755c49cd342d776 'brutus-1: merge wx-menu-1 (7ae02843d)' (good below it: d19d34526 merge r60-smooth-2); pushed partial 8a3b53c72 on claude/ci-results-reds-bfc-cp. Stage 2 inside the merge running (~1 step left). skis-3 started 07:50 in wta13
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
