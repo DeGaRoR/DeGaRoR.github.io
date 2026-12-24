@@ -64,6 +64,25 @@ function readCard(f) {
   if (re(j) !== txt) throw new Error(f + ': the file does not round-trip through JSON (hand formatting): not written');
   return { j, re };
 }
+// the card's text with spec.sizing = Z: re-written through JSON when the file round-trips; a HAND-FORMATTED card (compact,
+// 1-space, '0.0') unsized so far gets the one key inserted at the head of its spec, the rest of the file byte for byte
+// (W10 deform-fleetcut: the Jodel, the Stearman and the PC-6 refused the re-write); either way read back and compared
+function withSizing(f, Z) {
+  const txt = fs.readFileSync(path.join(ROOT, f), 'utf8'), j = JSON.parse(txt), ind = /\n/.test(txt.trim()) ? 2 : 0;
+  const re = o => JSON.stringify(o, null, ind) + (txt.endsWith('\n') ? '\n' : '');
+  let out;
+  if (re(j) === txt) { j.spec.sizing = Z; out = re(j); }
+  else {
+    const m = txt.match(/"spec":(\s*)\{(\s*)/g);
+    if (!m || m.length !== 1 || j.spec.sizing) throw new Error(f + ': hand-formatted and no single unsized "spec" to insert into: not written');
+    out = txt.replace(/("spec":\s*\{)(\s*)/, (all, head, ws) => head + ws + '"sizing":' + (ws.includes('\n') ? ' ' : (/: /.test(txt.slice(0, 200)) ? ' ' : '')) + JSON.stringify(Z) + ',' + (ws || (/, /.test(txt.slice(0, 200)) ? ' ' : '')));
+  }
+  const back = JSON.parse(out);
+  if (JSON.stringify(back.spec.sizing) !== JSON.stringify(Z)) throw new Error(f + ': the sizing did not read back: not written');
+  const strip = o => { const c = JSON.parse(JSON.stringify(o)); delete c.spec.sizing; return JSON.stringify(c); };
+  if (strip(back) !== strip(j)) throw new Error(f + ': the rest of the card moved: not written');
+  return out;
+}
 if (args.includes('--list')) {
   for (const f of CARDS.concat(Object.keys(UNSIZED))) {
     const S = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).spec || {}, Z = S.sizing;
@@ -99,9 +118,7 @@ if (opt('into')) {
     const Z = JSON.parse(fs.readFileSync(zf, 'utf8')), spec = gameSpec(f), d0 = build(spec, null);
     const sig = C.genSizeSig(d0.beams, spec, d0.spec.category);
     if (Z.v !== C.GEN_SIZE_V || Z.of !== sig) { bad++; console.log('REFUSED', b, 'cut on', Z.v + '/' + Z.of, 'the card is', C.GEN_SIZE_V + '/' + sig); continue; }
-    const { j, re } = readCard(f);
-    j.spec.sizing = Z;
-    fs.writeFileSync(path.join(ROOT, f), re(j));
+    fs.writeFileSync(path.join(ROOT, f), withSizing(f, Z));
     console.log('sized', b.padEnd(40), Object.keys(Z.map).length + ' members, +' + Z.kg.total + ' kg', JSON.stringify(Z.kg), (Z.short | 0) + ' short, of ' + Z.of);
   }
   process.exit(bad ? 1 : 0);
