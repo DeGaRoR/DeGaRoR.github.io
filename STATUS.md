@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 20:01Z
+# WORKER-2 status, 2026-12-24 20:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1022,6 +1022,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:40 b2reds-1 BASE complete (HELPER-A): PASS WS109, SKISFLY, SLOPE; FAIL TAKEOFF, RADIALDIV (2), ALTIPORT (shards 1/2/3 + 1 PASS), UNIFY (4 shards), DESTTO (1 of 3), TAILWHEEL (1), ROUTE (2 of 3), TAXICLEAR (9/2/1 + 1 PASS). R building, then TAKEOFF,RADIALDIV and the 3 batches
 - 19:43 HELPER-J archived with the user's OK (it never started; its gliders-ab pair was dropped, the new gliders-ph pair is on my box)
 - 20:01 zones-w17-1 PART A1 (HELPER-D, fccf476c2): TUTORFLY PASS; TERRAINMATCH, UNIFY, TAILWHEEL, SKISARDENT FAIL as on B; by name NEW 0 / GONE 0 / SAME 23 rows (the push subject's 'GONE 28' is wrong: it counted B's reds against A gates not yet run). A2 started 20:01
+- 20:02 check: labw-gates-1 BR is slow: 2 of 21 jobs done after 90 min (SIMWORKER-EDGES ~33 min, SIMWORKER-PLACE running); its 6200 s cap will cut it ~20:17; the gates left will run in lines (each its own task) before the base side. No OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
