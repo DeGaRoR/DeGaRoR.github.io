@@ -4624,9 +4624,9 @@ function makePilot(sim, def, world, opts) {
         // SKI-HOLD 3 (brutus-1's packed take-off at Ardent): A WHEEL-SKI LINES UP ON ITS WHEELS ONTO THE CENTRELINE, as the
         // tricycle's merge (G1949). Content within 8 m, its line-up stopped 5.3 m off the 12 m strip, the HOLD (onStrip: 5 m)
         // could not roll, lined up again - already aligned, done at once - and replanned; then 11.2 m off. It walks on
-        // (2.4 m/s, 1.2 on an altiport, the short strip's look) till within half the width - 1.5 m, where the HOLD rolls
+        // (2.4 m/s, 1.2 on an altiport, the short strip's look) and stops lined up as HOLD wants it - the tricycle's own test
+        // (SKI-HOLD 4: stopped within half the width - 1.5 m, brutus's powder roll ran 2.8 m off and struck: 18 yields)
         const skiMerge = !trikeMerge && SKISEL && ap.stopAfterLineup;
-        const skiTol = Math.min(8, (ap.route.from.wid || 30) / 2 - 1.5);
         // ALTI-LINEUP (SKYLINE-RESORT via A0, 16 Nov: "lines up 30-47 m below the top end"): ON AN ALTIPORT THE MERGE IS WALKED.
         // The C172 on Skyline's 190 x 9 m strip (d48b4501a) set its turn up 6.2 m from the upper end, swung 3.8 m off the
         // centreline in the pivot and walked back to it at 2.4 m/s on a 20 m look - downhill, 18 m of the flat top gone and
@@ -4642,8 +4642,8 @@ function makePilot(sim, def, world, opts) {
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
-        if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
-                       : (alig > 0.988 && Math.abs(sCr) < (skiMerge ? skiTol : 8) && Math.abs(eR) < 0.15)) {
+        if ((trikeMerge || skiMerge) ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
+                       : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
         } else if (phaseT > (RgMin > (A.taxiBsRg ?? 13) ? 120 : 60)) { say('lineup-timeout', 'could not line up in ' + Math.round(phaseT) + ' s — stopping to replan'); go('STOP'); }   // (G3480: a big airframe's turn on the spot, 120 s)
