@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T10:09:47Z (UTC)
+- updated: 2026-12-24T10:18:54Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wxwarm-2 (from * World · airfields for A0 / Assist; claude/wx-warm-2 eb5aa1321, ROUNDTRIP + FRAMECOST)
-- last progress: 10:09Z (exit code 1) | totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 10:18Z (exit code 1) | totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: empty
 
 ## Finished jobs
