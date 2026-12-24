@@ -1,34 +1,16 @@
-DONE twin-posewin-3: exit 0 (TWIN_BISECT_OK), both variants ran, sha 522d44cca42f1c9869cf23a482281fd74c471d7c, alone in the container
-run 16:43:33 - 16:57:49 UTC, from the worktree root; build exit 0
+DONE twin-posewin-3: TWIN_BISECT_OK
 
-== PAGE rows (word for word)
-PAGE v2 (laptop): frame 56.11 ms (p90 67.64), render 19.23 | draws {"other":591} | tris {"other":6255691} | programs 227 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 149 s, roll-out 1 s, page errors 108
-PAGE v1 (laptop): frame 85.16 ms (p90 112.86), render 24.31 | draws {"other":581} | tris {"other":6136252} | programs 215 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 185 s, roll-out 1 s, page errors 108
+HEAD 522d44cca42f1c9869cf23a482281fd74c471d7c checked (git rev-parse HEAD in /workspace/wtfix); build exit 0 (never committed)
+twin_bisect --mode page --posewin exit 0 17:07:38
 
-== PAGE TABLE (word for word)
-PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
-  v2           56.11   19.23      0        0   227  1326
-  v1           85.16   24.31      0        0   215  1326
-TWIN_BISECT_OK
-
-== POSEWIN lines, v2 (word for word)
+-- the POSEWIN lines
    POSEWIN AP, tolerance on: frames 300 | skipped 0 | link-only 0.01 | full 0.99 | max skipped px 0 | tol mm (last) 3 | why {"eye":300} | eye-minus-R m p50 18.41 (R 12.56, canvas h 150, cam orbit) | largest link move a frame 0.00485 | buffer KB a frame 4383 | alt 32.65
    POSEWIN AP, posetol=0: frames 300 | skipped 0.01 | link-only 0 | full 0.99 | max skipped px 0 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 19.26 (R 12.56, canvas h 150, cam orbit) | largest link move a frame 0.017151 | buffer KB a frame 4435 | alt 32.65
    POSEWIN HAND, tolerance + link-only: frames 300 | skipped 0.82 | link-only 0 | full 0.18 | max skipped px 0.02 | tol mm (last) 3 | why {"eye":298,"net":2} | eye-minus-R m p50 22.71 (R 12.56, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 778 | alt 32.65
    POSEWIN HAND, tolerance, no link-only: frames 300 | skipped 0.98 | link-only 0 | full 0.02 | max skipped px 0.02 | tol mm (last) 3 | why {"eye":295,"net":5} | eye-minus-R m p50 22.59 (R 12.56, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 108 | alt 32.65
    POSEWIN HAND, posetol=0: frames 300 | skipped 0.75 | link-only 0 | full 0.25 | max skipped px 0.02 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 22.53 (R 12.56, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 1110 | alt 32.38
-
-== POSEWIN lines, v1 (word for word)
    POSEWIN AP, tolerance on: frames 300 | skipped 0 | link-only 0.49 | full 0.51 | max skipped px 0 | tol mm (last) 3 | why {"eye":300} | eye-minus-R m p50 19.43 (R 12.77, canvas h 150, cam orbit) | largest link move a frame 0.017827000000000003 | buffer KB a frame 2942 | alt 32.69
    POSEWIN AP, posetol=0: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 21.08 (R 12.77, canvas h 150, cam orbit) | largest link move a frame 0.025858 | buffer KB a frame 4671 | alt 32.7
    POSEWIN HAND, tolerance + link-only: frames 300 | skipped 0.67 | link-only 0 | full 0.33 | max skipped px 0.03 | tol mm (last) 3 | why {"eye":300} | eye-minus-R m p50 17.91 (R 12.77, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 1512 | alt 32.7
    POSEWIN HAND, tolerance, no link-only: frames 300 | skipped 0.88 | link-only 0 | full 0.12 | max skipped px 0.03 | tol mm (last) 3 | why {"eye":300} | eye-minus-R m p50 17.57 (R 12.77, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 570 | alt 32.6
    POSEWIN HAND, posetol=0: frames 145 | skipped 0 | link-only 0 | full 1 | max skipped px 0.03 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 17.44 (R 12.77, canvas h 150, cam orbit) | largest link move a frame 0.6 | buffer KB a frame 6550 | alt 30.85
-
-== notes
-- v1 'POSEWIN HAND, posetol=0' covers 145 frames, against 300 for every other window (--posewin-wait 900); the run printed no reason.
-- page errors: both PAGE rows (v2 and v1) say 'page errors 108'; the errors: lines are quoted below (the impostor bake cone sheet EMPTY).
-   errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
-   errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
-- The PAGE TABLE shows main draws/tris 0 while the PAGE rows give draws {"other":N} tris {"other":N}: the draws are all in 'other'.
-TWINPOSEWIN3 DONE

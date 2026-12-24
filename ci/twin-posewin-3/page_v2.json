@@ -1,8 +1,8 @@
 {
  "v": "v2",
- "frameMed": 56.11,
- "frameP90": 67.64,
- "renderMed": 19.23,
+ "frameMed": 81.74,
+ "frameP90": 93.03,
+ "renderMed": 28.99,
  "draws": {
   "other": 591
  },
@@ -13,160 +13,160 @@
  "texUpFrames": 60,
  "texUpCalls": 1326,
  "texUpMB": 1.53,
- "bootS": 149,
+ "bootS": 261,
  "rollS": 1,
  "errors": 108,
  "simInfo": null,
  "files": [
   [
    "vendor/three.min.js",
-   22.63
+   31.26
   ],
   [
    "src/core/30_solver.js",
-   9.41
+   12.89
   ],
   [
    "src/core/20_world.js",
-   4.09
-  ],
-  [
-   "src/core/27_premises.js",
-   3.5
+   5.57
   ],
   [
    "tools/_fake_gl.js",
-   2.97
+   4.02
+  ],
+  [
+   "src/core/27_premises.js",
+   3.97
   ],
   [
    "(v8)",
-   2.31
-  ],
-  [
-   "src/core/00_registry.js",
-   2.28
+   3.26
   ],
   [
    "src/viewer/app.js",
-   2.24
+   2.97
   ],
   [
    "src/core/50_model_codec.js",
-   1.97
+   2.87
   ],
   [
-   "src/viewer/atmo.js",
-   0.81
+   "src/core/00_registry.js",
+   2.6
   ],
   [
    "src/viewer/render_world.js",
-   0.77
+   0.98
   ],
   [
-   "src/core/09_climate.js",
-   0.52
+   "src/viewer/atmo.js",
+   0.98
+  ],
+  [
+   "src/viewer/flight_recorder.js",
+   0.58
   ]
  ],
  "fns": [
   [
    "substep 30_solver.js:4945",
-   4.93
+   6.52
   ],
   [
    "updateMatrixWorld three.min.js:3",
-   4.49
+   6.26
   ],
   [
    "Zh three.min.js:4222",
-   3.1
+   4.46
   ],
   [
    "(garbage collector) (v8):0",
-   2.28
-  ],
-  [
-   "aeroPass 30_solver.js:3635",
-   1.99
-  ],
-  [
-   "applySkinDeform 50_model_codec.js:197",
-   1.96
-  ],
-  [
-   "shoulderAt 27_premises.js:4153",
-   1.85
-  ],
-  [
-   "giveWay 20_world.js:773",
-   1.61
-  ],
-  [
-   "terrainH 20_world.js:631",
-   1.6
+   3.23
   ],
   [
    "Jd.renderBufferDirect three.min.js:4222",
-   1.57
+   3.06
+  ],
+  [
+   "applySkinDeform 50_model_codec.js:197",
+   2.86
+  ],
+  [
+   "aeroPass 30_solver.js:3635",
+   2.66
+  ],
+  [
+   "giveWay 20_world.js:773",
+   2.34
+  ],
+  [
+   "shoulderAt 27_premises.js:4153",
+   2.1
+  ],
+  [
+   "terrainH 20_world.js:631",
+   1.97
   ],
   [
    "og three.min.js:4222",
-   1.49
+   1.88
   ],
   [
    "get _fake_gl.js:206",
-   1.47
+   1.87
   ],
   [
    "fpow 00_registry.js:180",
-   1.08
+   1.36
   ],
   [
    "poseModel app.js:5572",
-   1.05
-  ],
-  [
-   "wearDelta 27_premises.js:3964",
-   0.83
+   1.29
   ],
   [
    "multiplyMatrices three.min.js:3",
-   0.66
+   0.99
   ],
   [
-   "a three.min.js:7",
-   0.61
+   "wearDelta 27_premises.js:3964",
+   0.88
   ],
   [
    "inRunBox 20_world.js:768",
-   0.55
-  ],
-  [
-   "f three.min.js:3825",
-   0.53
-  ],
-  [
-   "terrainH 19_terrain_codec.js:218",
-   0.51
-  ],
-  [
-   "r three.min.js:4222",
-   0.49
-  ],
-  [
-   "a three.min.js:4074",
-   0.47
-  ],
-  [
-   "Sy three.min.js:4120",
-   0.44
+   0.76
   ],
   [
    "ef three.min.js:4222",
-   0.42
+   0.68
   ],
   [
-   "_y three.min.js:4120",
-   0.41
+   "setValue three.min.js:4120",
+   0.64
+  ],
+  [
+   "a three.min.js:7",
+   0.63
+  ],
+  [
+   "r three.min.js:4222",
+   0.62
+  ],
+  [
+   "a three.min.js:4074",
+   0.6
+  ],
+  [
+   "terrainH 19_terrain_codec.js:218",
+   0.56
+  ],
+  [
+   "Hu three.min.js:7",
+   0.53
+  ],
+  [
+   "intersectsFrustum three.min.js:3",
+   0.52
   ]
  ],
  "owners": [
