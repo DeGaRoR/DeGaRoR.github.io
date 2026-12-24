@@ -238,7 +238,18 @@ async function one(build, fail) {
     // 4 a slider's knob, in Wear (its controls are sliders) and in Shape: a finger dragged right moves the value
     O.knob = {};
     for (const [v, id] of [['wear', 'edTabWear'], ['shape', 'edTabShape']]) {
-      await press('document.getElementById("' + id + '")', 'view ' + v + ' (for its knob)');
+      // (LAB-HIST 2: the Workshop hides the Wear tab - a tap on it does nothing. Before LAB-HIST the row passed only because the
+      // EDITOR_SET_VIEW loop above ended on wear; it now ends on history. A hidden tab's view opens by the door its own path uses
+      // (EDITOR_SET_VIEW: the broken airframe's repair opens Wear so), and the row checks it did)
+      if (await C.ev('__tap.vis(document.getElementById("' + id + '"))')) await press('document.getElementById("' + id + '")', 'view ' + v + ' (for its knob)');
+      else {
+        const cls = { wear: 'wea', shape: '' }[v];
+        const ok = await C.ev('(() => { if (typeof window.EDITOR_SET_VIEW !== "function") return false; window.EDITOR_SET_VIEW(' + JSON.stringify(v) + '); const w = document.getElementById("edWrap");' +
+          ' return !!w && ["fin", "wea", "des", "his"].every(c => w.classList.contains(c) === (c === ' + JSON.stringify(cls) + ')); })()');
+        log(name, ok ? 'opened' : 'NOT OPENED', 'view ' + v + ' by EDITOR_SET_VIEW (its tab is hidden here)');
+        if (!ok) { O.knob[v] = { missing: true, hiddenTab: true }; fail(name, 'the view ' + v + ' (its tab hidden) did not open by EDITOR_SET_VIEW'); continue; }
+        await frames(2);
+      }
       const k = await C.ev('(() => { const rows = [...document.querySelectorAll("#edRows .r.phSlider")].filter(r => { const g = r.querySelector("input[type=range]"), k = r.querySelector(".phKnob"); return g && k && !k.hidden && !g.disabled && __tap.vis(k); });' +
         ' const fr = r => { const g = r.querySelector("input[type=range]"); return (g.value - g.min) / (g.max - g.min); };' +
         ' const r = rows.find(r => fr(r) > 0.2 && fr(r) < 0.8) || rows.find(r => fr(r) < 0.8);' +
