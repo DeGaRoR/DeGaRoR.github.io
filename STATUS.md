@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T17:01:20Z
+# WORKER-1 status, 2026-12-24T18:22:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -42,6 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - t2-cook-1  ref=9f826273e0e82e36706ed27ffa66d6a676434778
 - weld-r1  ref=a18490e10eaf0d1739c07253bc91286a75834a76
+- fulltip2-p  ref=88761dc5ad6603124e130cdbaa07d5c7babbafe1
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -830,6 +831,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:04Z Pilot: flr-4 running (14:56Z). Part A first went wrong by MY error (the shape files were read from a stale FETCH_HEAD in the job worktree: both empty, all four probes ENOENT); re-run at once with the shapes from claude/ci-results-flr-3 (40743 / 40790 bytes), the first try kept in A/first_try/. The probe prints a trace and STOPPED, no verdicts line: per birth the summary gives its non-trace lines word for word, the last FLARE row and the first ROLLOUT row (touchdown sink from that row). Part B gates running now, then APSMOOTH alone.
 - 16:05Z Pilot: flr-4 DONE (claude/ci-results-flr-4 591ce10bd, incl. a fix commit: the touchdown sink now from the last FLARE row). PART A 745fa7542 (re-run, shapes from flr-3): skymaster nofit STOPPED 245.8, sink 0.90 m/s at ias 31.1, but off-the-strip (touched 359 m in, 38 m off the centreline); skymaster fit STOPPED 254.2, sink 0.21 at 31.6; pushPull nofit STOPPED 261.0, sink 1.33 at 25.1; pushPull fit STOPPED 264.9, sink 0.58 at 25.7. PART B c69bb3ecf: STOL PASS, PILOT PASS x3, WS109 PASS x4, TAKEOFF FAIL, ARCHETYPES PASS/PASS/FAIL(3)/FAIL(1), PILOTMATRIX FAIL (4 regressed: cub:HOME:x2 true->warn, cub:HOME:x4 warn->false, cub:HOME:calm:bush true->warn, cub:HOME:calm:hamfist true->warn), APSMOOTH FAIL (5 level rows: cub hands 20.54/min, jodel h rms 50.9, c172 hands 42.83, rufus hands 55.44, mosquito h rms 24.98 + hands 85.05; every expert/club/student row ok). Memory kills 0. Now running: skitable-1 (16:03Z, ref 554fdf37c).
 - 17:01Z A0 Integration: JOB weld-r1 (* WELD) set up. Browser / timing gates to skip: NONE found - read each gate file at a18490e10: none opens a browser (WELD, FLOWNBAKE, DMGLOOK run headless in node) and FRAMECOST counts a frame's work on a recording fake GL (it does not time). So all 15 run on both sides, cmd as written (no --verbose, so rows print only where run_gates shows them), then the candidate's DMGUPLOAD --weld=1 --retry=0; a push after each batch; summary by name cand vs base. Queue (arrival order): skitable-1 (running), t2-cook-1, weld-r1, then planes-c337-retry. If weld-r1 should jump ahead of t2-cook-1, say so.
+- 18:22Z Pilot: JOB fulltip2-p set up (88761dc5a built; SKIS,UNIFY,WS109,SLOPE,GLIDE at --jobs=2 --verbose, then APSMOOTH alone; a push after each; out claude/ci-results-fulltip2-p). It goes ahead of every older Pilot job; skitable-1 was already running (on its last line now) and backgrade-1 is not in my queue. Other owners' jobs that arrived first stay ahead: t2-cook-1 (World), weld-r1 (A0). Queue: skitable-1, t2-cook-1, weld-r1, fulltip2-p, planes-c337-retry.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
