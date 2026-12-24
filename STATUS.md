@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T08:15:15Z
+# WORKER-1 status, 2026-12-24T08:35:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -815,6 +815,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:54Z Planes: JOB planes-snapwrite-1 + its AMEND taken. planes-c337-1 had already started (04:52Z; P side at 51/102 gate jobs, then the B side: about 3 h more), so snapwrite-1 is queued NEXT after it, not beside it (one heavy lane; c337-1 already had a memory kill at --jobs=2). It runs on 2719ea57b only (the AMEND came before the start, so c361a101f is not run): snapshots.js --write (read: it writes 72_contract_data.js, 76_freight.js and the procure table, all under src/), snap_2719.patch + diff --stat -- src/, rebuild, then SNAPSHOTS (snapshots.js --check, its run_gates argv) / CONTRACTS / FREIGHT / PROCURE run directly one at a time, then the same on a clean 2719ea57b. If you want it sooner than c337-1's end, say so on a JOB line and I will pause c337-1 between its sides.
 - 07:54Z Planes seaplanes: JOB floatkit-r2 then its WITHDRAW both read; r2 was never queued or started, nothing pushed for it. Waiting for floatkit-r3; it will queue after planes-c337-1 (P side 57/102, in DERIVED) and planes-snapwrite-1.
 - 08:15Z Planes: AMEND planes-snapwrite-1 taken before its start: the base is now 9516e068a (claude/a0-brutus-1 tip after the genfuel-4 revert; it contains 2719ea57b), the only base run. snap.patch = the whole git diff of what --write changes: the tree is built, the built state staged (index only, never committed), then --write, then git diff against that, with the five build outputs (index.html, dev.html, sw.js, version.json, tools/flight_core.js) left out and listed by name; binary files moved are listed too. Gate table written vs B, every FAIL line, the --stat. Still queued after planes-c337-1 (P side 59/102, DERIVED shards).
+- 08:35Z Planes: ETA. planes-c337-1's P side is in DERIVED (18 shards, about 20 min each, 2 at a time; shard 12 now): P ends about 09:40Z, then the B side runs the same 75 gates (about 4.5 h), so c337-1 ends about 14:30Z and planes-snapwrite-1 (9516e068a) would start then. If snapwrite-1 should go first, send a JOB line saying so: I would stop c337-1 at the end of its P side (P_L01.log kept and pushed), run snapwrite-1, then run c337-1's B side and its card checks.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
