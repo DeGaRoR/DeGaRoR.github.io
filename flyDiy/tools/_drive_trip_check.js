@@ -416,6 +416,29 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     row('CAR-VIEW', !!m && n >= 4 && !bad.length && measured && cyc && placed, 'the driver\'s eye: ' + n + ' stock cars, ' + (bad.length ? 'OUT of the body: ' + bad.join(' | ') : 'each inside its body, the driver\'s side, over the CG') +
       '; the Conquer\'s measured: ' + (measured ? 'yes' : 'NO') + '; the view key cycles chase/cockpit/orbit driving: ' + (cyc ? 'yes' : 'NO') + '; the head camera placed there: ' + (placed ? 'yes' : 'NO'));
   }
+  // B.1 fix (24 Dec: the boat-tail roadster's cockpit view stood inside its bonnet - the estimate is a closed van's): A GARAGE CAR
+  // LOOKS OUT OF ITS SEATED PILOT'S EYE - car_sheet_core's sheet carries cameras.driver_eye from the crew layer's CAGE_CREW_EYE,
+  // walked into the rig's frame (the body's quarter turn about y and its drop to the ground: garage (x, y, z) -> (z, y - ground,
+  // -x)); eyeOf takes a sheet's driver_eye as measured; the rig hands the pilot's own meshes over, the drive keeps them, eyeLoc
+  // returns them and the head camera hides them while it looks out (and gives them back after); no pilot: the estimate stands
+  {
+    const CS = fs.readFileSync(path.join(ROOT, 'src', 'vehicle', 'car_sheet_core.js'), 'utf8');
+    const rot = /body\.rotation\.y = Math\.PI \/ 2; body\.position\.y = -ground;/.test(CS);
+    const map = /const EYE = W\.CAGE_CREW_EYE;[\s\S]{0,200}applyMatrix4\(inv\);\n\s*sheet\.cameras = \{ driver_eye: \[\+v\.z\.toFixed\(4\), \+\(v\.y - ground\)\.toFixed\(4\), \+\(-v\.x\)\.toFixed\(4\)\]/.test(CS);
+    // the quarter turn about y, as three.js makes it (x' = x cos + z sin, z' = -x sin + z cos at +90 deg): (x, y, z) -> (z, y, -x)
+    const q = (x, y, z) => [x * Math.cos(Math.PI / 2) + z * Math.sin(Math.PI / 2), y, -x * Math.sin(Math.PI / 2) + z * Math.cos(Math.PI / 2)];
+    const qq = q(0.3, 1.1, -0.8), turn = Math.abs(qq[0] + 0.8) < 1e-9 && Math.abs(qq[2] + 0.3) < 1e-9;
+    const m = driveSrc.match(/  DM\.EYE_K = [^\n]+\n  DM\.eyeOf = sh => \{[\s\S]*?\n  \};\n/);
+    let meas = false; if (m) { const DM = {}; new Function('DM', m[0])(DM);
+      const e = DM.eyeOf({ wheels: { a: { centre: [0] }, b: { centre: [2] } }, box: { lo: [0, 0, -0.5], hi: [3, 1, 0.5] }, cameras: { driver_eye: [0.9, 0.8, 0] } });
+      meas = !e.est && e.p.join() === '0.9,0.8,0'; }
+    const heads = /heads && heads\.has\(o\)\) hd\.push\(m\)/.test(CS) && /return \{ g, wheels, heads: hd,/.test(CS) && /W\.CAGE_CREW_EYE && W\.CAGE_CREW_EYE\.heads/.test(CS) &&
+      /heads: rig\.heads \|\| \[\]/.test(APP) && /heads: ctx\.heads \|\| null/.test(driveSrc) && /heads: \(carCtx && carCtx\.heads\) \|\| null/.test(driveSrc);
+    const hide = /dmHidHeads = L\.heads\.filter\(h => h\.visible\); for \(const h of dmHidHeads\) h\.visible = false;/.test(APP) &&
+      /if \(dmHidHeads && !\(cam\.mode === 'cockpit' && DMc\)\) \{ for \(const h of dmHidHeads\) h\.visible = true; dmHidHeads = null; \}/.test(APP);
+    row('CAR-EYE-SEAT', rot && map && turn && meas && heads && hide, 'a garage car looks out of its seated pilot\'s eye: the eye walked into the rig frame ' + (rot && map && turn ? 'yes' : 'NO') +
+      '; a sheet\'s driver_eye taken as measured ' + (meas ? 'yes' : 'NO') + '; the pilot\'s meshes handed to the head camera ' + (heads ? 'yes' : 'NO') + ', hidden while it looks out and given back ' + (hide ? 'yes' : 'NO'));
+  }
   // B.1: THE DRIVE IN THE FLIGHT LOG - driving, the recorder's row is the car's (place, speed, heading, hands, 'drive:<phase>'),
   // a drive's start a 'flight' event saying the car, the driver's phase changes 'drive' events: a bug mark reads the drive
   {

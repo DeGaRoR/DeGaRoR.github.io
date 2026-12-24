@@ -227,7 +227,7 @@
       }
     }
     if (!sh) { if (!stockSheet) { const r = await fetch(SHEET_URL); if (!r.ok) throw new Error('the car sheet: ' + r.status); stockSheet = await r.json(); } sh = stockSheet; }
-    const next = sh === stockSheet ? null : { mesh: ctx.mesh || null, meshMatrix: ctx.meshMatrix || null, wheels: ctx.wheels || null, liveryRoot: ctx.liverySpec ? ctx.mesh : null };
+    const next = sh === stockSheet ? null : { mesh: ctx.mesh || null, meshMatrix: ctx.meshMatrix || null, wheels: ctx.wheels || null, liveryRoot: ctx.liverySpec ? ctx.mesh : null, heads: ctx.heads || null };
     if (sh === sheet && (next ? !!carCtx && carCtx.mesh === next.mesh : !carCtx)) return;   // the same car: its def and rig stand
     if (rig && rig.g.parent) rig.g.parent.remove(rig.g);
     rig = null; sheet = sh; carCtx = next; def = vehicleDef(sheet);
@@ -386,7 +386,8 @@
     const half = (sh.box.hi[2] - sh.box.lo[2]) / 2;
     return { p: [xR + K.mid * (xF - xR), sh.box.hi[1] - K.under, -Math.min(K.sideMax, K.side * half)], est: true };
   };
-  DM.eyeLoc = () => { if (!rig || !sheet || !car) return null; const e = DM.eyeOf(sheet); return { p: e.p, f: [1, 0, 0], M: rig.g.matrix, est: e.est }; };
+  DM.eyeLoc = () => { if (!rig || !sheet || !car) return null; const e = DM.eyeOf(sheet);
+    return { p: e.p, f: [1, 0, 0], M: rig.g.matrix, est: e.est, heads: (carCtx && carCtx.heads) || null }; };   // (heads: a garage car's seated pilot)
 
   // ---- THE WORDS: the status line (the TAXI card's way), the phase, the distance to go ----
   function legLeft() {
