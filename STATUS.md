@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T09:55:50Z (UTC)
+- updated: 2026-12-24T09:55:53Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: eye-c (* Garage (cockpit-eye: raw rows, NOT a timing verdict); ref 8e39889f6)
-- last progress: 2026-12-24T09:55:50Z eye-c: DONE
+- running: none
+- last progress: 2026-12-24T09:55:53Z eye-c finished
 
 ## Queue (in order)
 
@@ -34,3 +34,4 @@
 - stone-core-a: DONE stone-core-a on 14d3da637: PASS 169 / FAIL 22 / NO VERDICT 2 / SKIPPED 23 of 216; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,FRAMECOST,ROUNDTRIP,PAVEXACT,STRIPINC,PATCHWORKER,CONTACT,TERRAINMATCH -> claude/ci-results-stone-core-a
 - eye-a: DONE eye-a on c68b63423: 3 commands run (exit codes below) -> claude/ci-results-eye-a
 - eye-b: DONE eye-b on c68b63423: 3 commands run (exit codes below) -> claude/ci-results-eye-b
+- eye-c: DONE eye-c on 8e39889f6: 1 commands run (exit codes below) -> claude/ci-results-eye-c
