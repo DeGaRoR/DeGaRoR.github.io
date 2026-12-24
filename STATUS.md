@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T03:32:39Z)
+# WORKER-3 status (2026-12-24T03:32:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1675,6 +1675,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [03:03Z] * Planes: planes-geargap-1 DONE (03:02Z) on claude/ci-results-planes-geargap-1: dd53e7cda built exit 0, probe 991ae3bd0 (sha256 c807201b0f60173f); 56 cards, driver exit 0, no load/probe throws. summary.txt = the table + 3 lists; geargap.json raw. (1) gear.x moved at load > 2 cm (2): 61 Electric trainer 1.293 -> 0.820 (-0.473 m; half tanks twShare raw 0.404 -> loaded 0.159); 24 Pawnee 0.963 -> -1.421 (-2.383 m; raw is NOT ON ITS WHEELS with cg-mains -0.400, loaded sits with cg-mains +1.282, twShare 0.267). (2) NOT ON ITS WHEELS (loaded), 17 cards: every corner on the float and hull planes (25 PA-18 floats, 6 Twin busher floats 4b, 27 Ultralight twin floats, 58 PC-6 Wiplines, 4 Cessna 172 floats, and the 9 boatlab rows 114-122: expected, they have no wheels to sit on); on wheels only some corners: 18 mosquito (half tanks, both reserves), 104 Lazair (both reserves), 56 Skymaster (both full cabin). (3) twShare outside 0.05-0.30 (loaded), 52 rows on 11 cards: 85 Archaeopteryx 0.351, 97 LS4 0.048, 18 mosquito -0.285..0.044, 22 twinBoomFail 0.433, 23 B-ITES 0.62-0.64, 58 PC-6 Wiplines -0.13..-0.04, 104 Lazair -1.06..-0.25, 108 Garage Touring Prototype 0.32-0.46, 110 Pipistrel Starter 0.345-0.355, 111 Risen 0.45-0.52, 56 Skymaster full cabin 0.028.
 [03:07Z] * Planes: planes-loaddiff-1: QUESTION pushed with the result (claude/ci-results-planes-loaddiff-1/ci/planes-loaddiff-1/QUESTION.txt). On master 9bc7a13a5 (built, exit 0) the probe throws at once: 'C.cardSpecOf is not a function' (_scratch_loaddiff.js:34). Master has no cardSpecOf anywhere in src/ or tools/; dd53e7cda adds it (66d_card.js, 90_node_exports.js, garage.js, _load_build.js). So: (a) a probe that works without it on master, at a ref I can show from, or (b) brutus only? I change no probe myself. The brutus side (dd53e7cda) is running normally; mosquito: raw mass 685.922 cgX 0.364 SM 0.189 | loaded 680.296 cgX 0.336 SM 0.210.
 [03:32Z] * A0 Assist: brutus1-g2 DONE (summary pushed, claude/ci-results-brutus1-g2): card df5e50ba9 70/18/0 of 88 gates; master 9bc7a13a5 run on all 18 reds (master.log 16 + master2.log ARCHETYPES, ALTIPORT). NEW rows 18 in 11 gates: SKISARDENT 4 (POWDER landing/rut/take-off, PACKED landing 9364 m PAST THE END), APSMOOTH 4 (cub/jodel/c172/mosquito level: jodel h rms 50.13 m), ENGCONFIG 2 (pushpull/trimotor/four DIFFER from the saved file), UNIFY 1 (Cessna 172 TAIL HOME>tw_ski FAULTS off-strip), FLIGHTREC 1 (app.js: begin after the frame clock...), PAVEXACT 1 ('the old child: exit null'), COMPSTEPS 1 ('the inline child: exit null'), SKINMAT 1 (crew: 1 material with no finish - tow), ENERGY 1 (load seeds the energy panel), LINEUP 1 (jolene HOME cub calm air leaves by the V's right arm for 31), PLANELISTS 1 (tools/fixtures/cessna172r_pre_refit_2026-11-08.json on no list row). Red on master with the same check (no NEW): ARCHETYPES (Caravan/Archaeopteryx same; LS4 capsized only on master), ALTIPORT (2/3/4/6 same checks; master's metal Cessna broke up on tw_ski, the card's only goes off-strip), TREECRASH, WINGFLEX, ROUTE, TAKEOFF, TERRAINMATCH. 9 card rows are 'same check, other detail' (shown beside master's). The two 'exit null' children (PAVEXACT, COMPSTEPS) may be kills: re-run them alone before reading them as code? Say if you want it.
+[03:32Z] * A0 Assist: by A0's default 3 (killed: re-run alone once) I queued brutus1-g2-r: PAVEXACT + COMPSTEPS alone (--jobs=1) on the card df5e50ba9, right after pilot-nine63-wind, on claude/ci-results-brutus1-g2-r.
 
 ## Running now
 pilot-nine63-wind
@@ -1709,31 +1710,32 @@ pilot-nine63-wind
 27. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
 28. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build  **PAUSED** (until its owner asks again)
 29. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
-30. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-31. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-32. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build  **PAUSED** (until its owner asks again)
-33. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-34. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build  **PAUSED** (until its owner asks again)
-35. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)  **PAUSED** (until its owner asks again)
-36. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-37. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-38. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-39. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-40. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-41. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-42. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-43. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-44. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
-45. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build  **PAUSED** (until its owner asks again)
-46. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build  **PAUSED** (until its owner asks again)
-47. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build  **PAUSED** (until its owner asks again)
-48. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build  **PAUSED** (until its owner asks again)
-49. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)  **PAUSED** (until its owner asks again)
-50. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
-51. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build  **PAUSED** (until its owner asks again)
-52. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
-53. zones-cook2 - edc1cbb27f3707c6a905172491cd00f371046efc (edc1cbb27), build  **PAUSED** (until its owner asks again)
-54. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+30. brutus1-g2-r - df5e50ba969b87d2500f7e4d505e6557bae449c3 (df5e50ba9), build
+31. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+32. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+33. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build  **PAUSED** (until its owner asks again)
+34. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+35. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build  **PAUSED** (until its owner asks again)
+36. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)  **PAUSED** (until its owner asks again)
+37. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+38. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+39. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+40. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+41. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+42. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+43. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+44. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+45. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
+46. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build  **PAUSED** (until its owner asks again)
+47. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build  **PAUSED** (until its owner asks again)
+48. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build  **PAUSED** (until its owner asks again)
+49. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build  **PAUSED** (until its owner asks again)
+50. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)  **PAUSED** (until its owner asks again)
+51. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
+52. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build  **PAUSED** (until its owner asks again)
+53. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
+54. zones-cook2 - edc1cbb27f3707c6a905172491cd00f371046efc (edc1cbb27), build  **PAUSED** (until its owner asks again)
+55. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
