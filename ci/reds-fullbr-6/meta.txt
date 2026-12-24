@@ -1,0 +1,70 @@
+job: reds-fullbr-6 (A0 REDS full count, list 6)   helper 9   out: claude/ci-results-reds-fullbr-6 (claim 2026-12-24T12:23:50Z, from origin/master)
+ref c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (claude/a0-brutus-1 tip, NOT built)   git rev-parse HEAD: c6ff5cd984a9740ffb00f384d63034bfb78b96f5   is-shallow: false
+list: origin/claude/reds-full-jobs @ b870d6f99 fullbr/reds-fullbr-6.txt (rules fullbr/README.txt), 20 command lines.
+tree: a detached worktree of a fresh full-history clone (git clone --filter=blob:none). The build (line 1) and tools/run_gates_long.js (line 2) are never committed.
+One lane: nothing else ran on this machine during the job. Lines run with bash from flyDiy/, in order, each into line_NN.log (first line of each log = the command). CHROME=/opt/pw-browsers/chromium exported.
+After every line the logs and summary.txt were pushed. Rule: a run_gates gate with no GATE line is rerun alone (--jobs=1, run_gates_long.js) into line_NN_rerun_<GATE>.log - none was needed.
+UTC per line (times.txt):
+  line 01 start 2026-12-24T12:26:23Z
+  line 01 end 2026-12-24T12:26:26Z exit 0
+  line 02 start 2026-12-24T12:26:29Z
+  line 02 end 2026-12-24T12:26:29Z exit 0
+  line 03 start 2026-12-24T12:26:31Z
+  line 03 end 2026-12-24T12:26:34Z exit 0
+  line 04 start 2026-12-24T12:26:36Z
+  line 04 end 2026-12-24T12:28:20Z exit 0
+  line 05 start 2026-12-24T12:28:22Z
+  line 05 end 2026-12-24T12:31:02Z exit 0
+  line 06 start 2026-12-24T12:31:05Z
+  line 06 end 2026-12-24T12:43:47Z exit 1
+  line 07 start 2026-12-24T12:43:49Z
+  line 07 end 2026-12-24T12:50:08Z exit 1
+  line 08 start 2026-12-24T12:50:11Z
+  line 08 end 2026-12-24T13:01:09Z exit 0
+  line 09 start 2026-12-24T13:01:11Z
+  line 09 end 2026-12-24T13:14:20Z exit 0
+  line 10 start 2026-12-24T13:14:23Z
+  line 10 end 2026-12-24T13:24:16Z exit 1
+  line 11 start 2026-12-24T13:24:19Z
+  line 11 end 2026-12-24T14:02:02Z exit 1
+  line 12 start 2026-12-24T14:02:04Z
+  line 12 end 2026-12-24T14:11:00Z exit 0
+  line 13 start 2026-12-24T14:11:03Z
+  line 13 end 2026-12-24T14:24:37Z exit 0
+  line 14 start 2026-12-24T14:24:40Z
+  line 14 end 2026-12-24T14:41:28Z exit 0
+  line 15 start 2026-12-24T14:41:31Z
+  line 15 end 2026-12-24T14:49:02Z exit 1
+  line 16 start 2026-12-24T14:49:04Z
+  line 16 end 2026-12-24T15:04:41Z exit 1
+  line 17 start 2026-12-24T15:04:43Z
+  line 17 end 2026-12-24T15:09:02Z exit 0
+  line 18 start 2026-12-24T15:09:05Z
+  line 18 end 2026-12-24T15:45:36Z exit 0
+  line 19 start 2026-12-24T15:45:38Z
+  line 19 end 2026-12-24T15:47:02Z exit 0
+  line 20 start 2026-12-24T15:47:04Z
+  line 20 end 2026-12-24T15:55:34Z exit 0
+commands (verbatim):
+ 1  node tools/build.js   # the tip is NOT built (its sources are newer than its core): build here, testing only, NEVER commit the build
+ 2  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+ 3  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBOX,NAVAID,PILOTS,MISSIONLIVE,TARR,GENPAIRS,ATMOS,SNAPSHOTS
+ 4  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
+ 5  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,UISMOKE-PHONE,GRASSSIDES,ASSETS,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,DRAGROWS,IMPHOLD,DMGPOD
+ 6  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
+ 7  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
+ 8  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,SHEETWORKER,GARAGEBUGS,PHONEFX,DMGPAGEW,DMGOCCUPANT
+ 9  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+10  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
+11  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
+12  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
+13  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+14  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+15  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+16  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+17  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+18  for n in 11 47 13 27 58 106 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 7 of 46; a row per aeroplane in summary.txt
+19  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDNAME,FLYPOSE,MATONCE,WXMENU   # registered since 22 Dec
+20  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
+dmesg kills during the job (new lines matching "killed process|out of memory", diff before/after): none
+nproc: 4   node -v: v22.24.0

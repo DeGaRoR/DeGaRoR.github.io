@@ -142,3 +142,5 @@ FLYPOSE                GATE FLYPOSE: PASS [line 19]
 MATONCE                GATE MATONCE: PASS [line 19]
 WXMENU                 GATE WXMENU: PASS [line 19]
 ENGHEADS-PAGE          GATE ENGHEADS-PAGE: PASS [line 20]
+
+REDS FULL 6 DONE: PASS 80 / FAIL 8 / NO VERDICT 0  (88 gates of run_gates lines; DERIVED: the 7 rows above)
