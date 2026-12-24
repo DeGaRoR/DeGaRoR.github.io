@@ -1,0 +1,15 @@
+GATE FRAMECOST
+  ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+  ok   S3 source: at most two side sheds, never HOME's twice
+  ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+  ok   S3 source: nothing of it runs in the frame loop
+  ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+  FAIL cub: the page booted, rolled out and rendered its views  (exit 0: FLAT {"nodes":{"visible":7582,"drawables":1643},"flatE":1862,"captured":{"off":24,"on":24,"frames":24},"draws":{"off":714,"on":714},"calls":{"off":713,"on":713},"ms":{"off":32.558,"on":27.17},"pairs":{"same":2,"diff":22,"offSame":0,"offDiff":12},"firstDiff":[{"at":22,"off":["19740:812:-:68","19754:812:-:54","19709:812:-:41"],"on":["19698:812:-:22","19740:812:-:68","19754:812:-:54"],"nOff":683,"nOn":686},{"at":206,"off":["29049:4033:-:-","29051:4035:-:-","29058:4037:-:-"],"on":["29051:4035:-:-","29058:4037:-:-","27455:4084:-:6"],"nOff":688,"nOn":687},{"at":15,"off":["4310:786:-:-","4313:786:-:-","4311:787:-:-"],"on":["4315:785:-:-","4310:786:-:-","4313:786:-:-"],"nOff":687,"nOn":689}],"culled":{"off":[1325,61,0,67],"on":[1325,61,0,67]}}
+)
+  FAIL cessna: the page booted, rolled out and rendered its views  (exit 0: FLAT {"nodes":{"visible":7679,"drawables":1649},"flatE":1869,"captured":{"off":24,"on":24,"frames":24},"draws":{"off":720,"on":719},"calls":{"off":719,"on":718},"ms":{"off":31.162,"on":27.38},"pairs":{"same":2,"diff":22,"offSame":0,"offDiff":12},"firstDiff":[{"at":28,"off":["20496:826:-:68","20510:826:-:54","20465:826:-:41"],"on":["20454:826:-:22","20496:826:-:68","20510:826:-:54"],"nOff":688,"nOn":691},{"at":21,"off":["5066:800:-:-","5069:800:-:-","5067:801:-:-"],"on":["5071:799:-:-","5066:800:-:-","5069:800:-:-"],"nOff":692,"nOn":694},{"at":157,"off":["32647:3748:-:3684","32570:3748:-:4188","32791:3748:-:4118"],"on":["32570:3748:-:4188","32647:3748:-:3684","32791:3748:-:4118"],"nOff":695,"nOn":695}],"culled":{"off":[1331,61,0,67],"on":[1331,61,0,67]}}
+)
+  FAIL SELF-TEST: the injections ran
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  wall 330.5 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (3)

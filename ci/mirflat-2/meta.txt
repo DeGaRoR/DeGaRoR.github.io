@@ -3,3 +3,6 @@ sha: 248e60427317c980e3ba48081aa0f50729431f32
 ref: claude/water-flat-probe-2
 box, ALONE, after weld-g1, before weld-g2; worktree /workspace/wt-skis-2-m; [build] uncommitted; FLAT_OUT=ci/mirflat-2/mirflat.jsonl (this folder)
 out: claude/ci-results-mirflat-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+HEAD 248e60427317c980e3ba48081aa0f50729431f32 checked 16:56:54
+build exit 0 16:56:58
+probe exit 1 17:02:28
