@@ -1,0 +1,5 @@
+pl-fast-g3 addendum: why EDITFASTEQ reads FAIL although all four planes are SAME
+- Each shard ran alone with its own timeout (shardAlone works): cub 613 s, dc3 1363 s, cessna 1061 s, pc6 1029 s; each exits 0, differing 0, SAME.
+- Partition agrees: SHARD 0/4..3/4 each '1 of 4 heavy jobs' (sum 4 = K).
+- But each shard prints 'GATE EDITFASTEQ [shard i/4]: PASS'; run_gates.js (line ~1851 at a682b7572) accepts a shard only on the exact line /^GATE EDITFASTEQ: PASS$/m, so every shard counts not-ok -> '(exit code 0)' printed and the gate FAILs. The fix belongs to the card (print 'GATE EDITFASTEQ: PASS' in shard runs too, as the other sharded gates do); not touched here.
+- As run: BATTERY FAIL (the runner's verdict), the checks themselves green on all four planes.
