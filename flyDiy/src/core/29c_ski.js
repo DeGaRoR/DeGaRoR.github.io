@@ -49,7 +49,7 @@
 if (typeof GROUND_SOFT !== 'undefined') {
   const fresh = (c, F) => GROUND_SOFT[c].k > F.k ? { fresh: F } : {};
   Object.assign(GROUND_SOFT[8],  { skis: 1, vP: 12, lat: 0.35, plough: 0.6 });                                                  // packed (rolled: no fresh snow)
-  Object.assign(GROUND_SOFT[9],  { skis: 1, vP: 12, lat: 0.30, plough: 1.0, bullS: 2 }, fresh(9,  { k: 2.0e5, n: 1.5, z: 0.25 }));   // powder (dry, cold: deep and light) - SKI-PLOUGH: vP 7 -> 12, bullS 2
+  Object.assign(GROUND_SOFT[9],  { skis: 1, vP: 12, lat: 0.30, plough: 1.0, bullS: 4, toeLift: 1.7 }, fresh(9,  { k: 2.0e5, n: 1.5, z: 0.25 }));   // powder (dry, cold: deep and light) - SKI-PLOUGH: vP 7 -> 12, bullS 2
   Object.assign(GROUND_SOFT[10], { skis: 1, vP: 6,  lat: 0.35, plough: 1.4 }, fresh(10, { k: 4.0e5, n: 1.2, z: 0.12 }));   // wet ("worse than mud or even beach sand")
 // SKI-PLOUGH (A0 24 Dec; the take-off off powder was nearly free - the PC-6 83 m vs 78 m off grass wheels, the Cub 82 vs 71 off
 // packed): bullS - a SUNK SOLE DRIVES THE SNOW AHEAD OF ITS TOE: the dynamic half of SNOW-MUD's wheel bulldozing on the deep rows
@@ -65,6 +65,17 @@ if (typeof GROUND_SOFT !== 'undefined') {
 // it, the 180 hp Cub in it; vP 12 keeps the Cub a step off the cliff (2.5 / 15 pins it). vP 12: the soft layer stiffens a
 // ski at speed more slowly - in powder a ski planes late. WET is left as it was (no bullS): its take-off moved 77 -> 80 m with
 // it, so wet's own 2-3x is an open item, not this pick
+// SKI-TOE (25 Dec, A0's PHYSICS BLOCKER: the Carbon Cub nosed over landing in powder, every touchdown speed, stick back too; the
+// PC-6 never): THE UPTURNED TOE THAT DRIVES THE SNOW AHEAD IS PUSHED UP BY IT. The plough pushed only backward, so on the
+// main skis (the tail ski light) its ~1.5 kN below the centre of gravity rolled the Cub over its toes at walking pace. Snow
+// driven by a face inclined at a to the sole pushes it along the face's normal: back x 1, UP x cot a - toeLift = cot a, 1.7
+// for a 30 deg toe face, applied along the ground's normal at the ski. THE PICK MOVES with it (W3 deform-toelift 1-4, on
+// SOFT-BACK 2-5, the probe's touchdown at Vs0 from 15 cm, its parked ruts cleared - SKI-RUT): landings, Cub stick back /
+// lift-off Cub, PC-6 - toeLift 0 bullS 2: capsized 32 m / 165, 118; 1.0 / 2: 46 m / 122, 102; 1.7 / 4: 41 m / 132, 109 (x1.5,
+// x1.24 the firm-ground 88 m); 1.7 / 6 or 8: capsized; 2.7 / 6-8: 46-48 m / 113-118, 102-107; a softer powder (k 1e5, 5e4)
+// sinks the landing too and flips it. So the 2-3x is NOT reached with a Cub that lands on powder stick back: the plough that
+// slows the take-off is the one that noses the landing over, and this pick takes the landing. With the stick NEUTRAL the
+// Cub still noses over in powder (deep snow: the stick held full back, the pilots' rule; Pilot's soft-ground landing holds it)
 }
 // a ski's side grip on the codes with no `lat` (GROUND_SURF's classes 0 grass .. 7 sand; 11 / 12 mud) [EST] - (GROUND_SURF's classes 0 grass .. 7 sand; 11 / 12 mud) [EST]
 const SKI_LAT = { 0: 0.45, 1: 0.55, 2: 0.50, 3: 0.50, 4: 0.10, 5: 0.50, 6: 0.50, 7: 0.50, 11: 0.45, 12: 0.40 };

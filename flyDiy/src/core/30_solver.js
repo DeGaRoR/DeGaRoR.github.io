@@ -1853,15 +1853,20 @@ function makeSim(def, world) {
   // A0-SKIS (22 Dec): A SKI NODE THE GROUND PASS SKIPS (the cone's and the height box's skips: clear of the ground) touches
   // nothing - skiGround is not called there, and its last contact stayed: out.skiLoad held the ground's load all the flight,
   // and c.on kept the drawn ski lying along the slope instead of on its check cable. Readouts and the drawing only
-  function skiAir(c) { c.fnS = c.fnT = 0; c.load = 0; c.on = 0; c.z = 0; }
+  // SKI-RUT (25 Dec, the Cub's powder nose-over): A SKI OFF THE SNOW HAS LEFT ITS RUT. Its next contact is on fresh snow, so the
+  // ruts (eS / eT, plastic, relaxed only by travel ON the snow) go to 0 in the air: kept through a bounce, a ski set back down
+  // at speed met the trench it had pressed before (the probe's parked 16.7 cm under the tail ski: a 10.6 kN spike)
+  function skiAir(c) { c.fnS = c.fnT = 0; c.load = 0; c.on = 0; c.z = 0; c.eS.zc = 0; c.eT.zc = 0; }
   // SKI-SLOPE (24 Dec): the sole's contact on a slope - see skiGround's push below (skiNrm: SNV holds this node's normal)
   let skiNrm = false;
   function skiGround(c, i, i3, gy, dt, cam) {
     skiNrm = false;
     const sc = world && world.surface ? world.surface(p[i3], p[i3+2]) : -1;
-    const SO = sc >= SOFT_MIN ? GROUND_SOFT[sc] : undefined, SX = SO !== undefined && SO.skis ? SO : undefined;   // (SX: the row's ski fields)
+    const SO = sc >= SOFT_MIN ? GROUND_SOFT[sc] : undefined, SX = SO !== undefined && SO.skis ? SO : undefined;
+    let toeL = 0;   // SKI-TOE (29c_ski): the ploughed snow's push UP on the upturned toe, along the ground's normal   // (SX: the row's ski fields)
     skiSoft = SO !== undefined;
     const dS = gy + c.hS - p[i3+1], dT = c.kind === 'plain' ? -1 : gy + c.hT - p[i3+1];   // (the wheel pass's own arithmetic: a tyre element is its wheel, bit for bit)
+    if (dS < 0 && dT < 0) { c.eS.zc = 0; c.eT.zc = 0; }   // SKI-RUT: above the snow's top, out of its rut (skiAir's)
     let hx = -xAft[0], hz = -xAft[2];
     if (c.third) { const s = P_.twSteer * ctl.dr, cs = CORE_MATH.cos(s), sn_ = CORE_MATH.sin(s);
                    const nx = hx*cs - hz*sn_, nz = hx*sn_ + hz*cs; hx = nx; hz = nz; }
@@ -1883,7 +1888,7 @@ function makeSim(def, world) {
         // (rho v^2: the snow's bulk brought to the ski's speed) over the sole's width x its rut. Not the static half (sig, the snow's
         // strength at the face): under an upturned toe that snow fails DOWNWARD, which the compaction plough above already pays
         // (Bekker's w k z^(n+1)/(n+1)); counted twice it pinned the Cub in powder at a walk (W3 deform-skiplough2: 0.01-0.4 m/s^2)
-        if (SX !== undefined && SX.bullS > 0 && SO.bull && c.eS.zc > 0) Rp += SX.bullS * c.W * c.eS.zc * SO.bull.rho * vr_ * vr_;
+        if (SX !== undefined && SX.bullS > 0 && SO.bull && c.eS.zc > 0) { const pl = SX.bullS * c.W * c.eS.zc * SO.bull.rho * vr_ * vr_; Rp += pl; if (SX.toeLift > 0) toeL = SX.toeLift * pl; }
       }
       if (dT > c.eT.zc) {
         FT = KGn[i] * (dT - c.eT.zc);
@@ -1922,6 +1927,7 @@ function makeSim(def, world) {
     c.fnS = fS; c.fnT = fT; c.load = Fn; c.on = 1;
     if (!(fS > 0) && !(Rp > 0)) return fT;
     if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * fS;
+    if (toeL > 0) { f[i3] += toeL * snx; f[i3+1] += toeL * sny; f[i3+2] += toeL * snz; }
     if (flat) {
     f[i3+1] += fS;
     cIy += fS * dt;
