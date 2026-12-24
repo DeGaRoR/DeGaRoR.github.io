@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T08:18:40Z (UTC)
+- updated: 2026-12-24T08:30:58Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, brutus-1 9bc7a13a5..df5e50ba9, ROUNDTRIP first-40-frames row)
-- last progress: 08:18Z steps 6; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
+- last progress: 08:30Z steps 7; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
 - queue: empty
 
 ## Finished jobs
@@ -61,6 +61,7 @@
 - reds-gear-1 (from * A0 REDS; 3021bc7d8 run7.sh, 7 cards x game/gx/gxtw + _gearseat_probe, no build): END 0, 21 runs none cut, GATE ARCHETYPES 5 PASS / 16 FAIL; with gear.x removed pittsAlike flies (ok/ok), skymaster's mains move from 0.81 behind to 1.92 (onto its wheels, still FAIL null/FAIL), p38 still flies but reads NOT ON ITS WHEELS; probe exit 0. out: claude/ci-results-reds-gear-1 @ de40cdf48a12
 - livery-skinsurf-1 (from * Livery; jobs/livery_skinsurf_1.sh @ 7cf85df2a, one change: DMGGLASS removed = SKIPPED-BROWSER): run by W8's helper session_01RorUqGk9w8urMmDoVeHLQq. A efe3a75c9 vs B c3e527099, 31 gates each: same verdicts except SKINMAT (A FAIL, B PASS); FAIL on both: ASSETS, MEDIA, PARTS, PROGRAMS. Fold-only rows: 2 SKINMAT rows (defines carries something other than AEROSKIN_SURF; projector field/box choice not a mix). out: claude/ci-results-livery-skinsurf-1 @ 3cb48998ea9c
 - livery-skinsurf-2 (from * Livery; jobs/livery_skinsurf_2.sh @ d9aff3a0a, one change: DMGGLASS = SKIPPED-BROWSER): helper session_01RorUqGk9w8urMmDoVeHLQq (archived after). A a3afe4d99: SKINMAT PASS now, SKINMAT --selftest exit 0 (0 MISSED); FAIL ASSETS, MEDIA, PARTS, PROGRAMS = the same as B (brutus-1); no A-only FAIL row, no B-only FAIL row. out: claude/ci-results-livery-skinsurf-2 @ 2389757fa
+- livery-four-2 (from * Livery; livery_four_2.sh @ b03bc56a7, unedited): brutus-1 9516e068a built, caches off; compare exit 1 (pushpull, trimotor, four DIFFER), --write exit 0; the four's rebake: 30 lines changed (four_diff.txt 51 lines), four.json kept whole. out: claude/ci-results-livery-four-2 @ 05cdb8b62 (ls-remote verified)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
