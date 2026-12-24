@@ -18604,7 +18604,7 @@
         let ticks = 0;
         const tick = () => {
           const t0 = performance.now();
-          let r; try { r = WF.prewarm(cg, { budgetMs: gfSliceMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
+          let r; try { r = WF.prewarm(cg, { budgetMs: ringGrantMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
           const tms = performance.now() - t0; wsliceLog('ring', tms, { ticks });   // WSLICE (WS-380)
           geoFlush();   // G1230
           const doneN = (r.base || 0) + (r.fill || 0), want = doneN + (r.queued || 0);
@@ -18764,6 +18764,15 @@
   // half) - both run at Go under the roll-out's screen, where round 1 measures what they cost.
   const GF_IDS = ['world', 'stages', 'restore', 'town', 'parking', 'trees', 'ring', 'settle', 'images', 'upload', 'worldCompile', 'frames', 'craft'];
   function gfLive() { const G = LAB.gfS; return LAB.gf && G.running && !G.fast; }
+  // RING-GRANT (Perf Lead 24 Dec, behind a switch, OFF by default until the user rules): the HP's ring (91 s on brutus-1) is PACING, not
+  // cost - the fill keeps its 40 ms tick on a machine that draws few frames under the screen. ?ringgrant=<ms> gives a ring tick <ms> ONLY
+  // while the ROLL-OUT's screen is up (BOOT.set rollout, loading/landing/waiting) and no live garage runs: nothing the player sees waits
+  // on a frame there. The garage's landing, the garage and the flight keep their budgets. hprg 24 Dec: 150 ms = world-up -40 s on the HP.
+  const RING_GRANT = (() => { try { const m = /[?&]ringgrant=(\d+)(?:&|$)/.exec(location.search || ''); if (m) return +m[1]; } catch (e) {} return 0; })();
+  function ringGrantMs() {
+    const up = typeof BOOT !== 'undefined' && BOOT && BOOT.set === 'rollout' && (BOOT.state === 'loading' || BOOT.state === 'landing' || BOOT.state === 'waiting');
+    return RING_GRANT && up && !gfLive() ? RING_GRANT : gfSliceMs();
+  }
   // the milliseconds a background task may take: 40 under a screen (as the build always had), else the garage's budget
   function gfSliceMs() { const G = LAB.gfS; if (!gfLive()) return 40; return performance.now() - G.inputAt < 400 ? G.busyMs : G.restMs; }
   function gfMark(id) { const G = LAB.gfS; G.passed[id] = true; const w = G.waits[id]; if (w) { delete G.waits[id]; w(); } }
