@@ -10,3 +10,79 @@ G3 exit 0: cd flyDiy && echo "RUN base start $(date -u +%FT%TZ) HEAD $(git rev-p
    RUN base exit 1 end 2026-12-24T11:43:41Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(RUN |BASE ))
 files: ./ (12 files, from /workspace/worker6/t2-a-files)
+
+==== GARAGE SUMMARY (t2-a) ====
+branch 2b9035f35 (claude/garage-retire-t2): run_gates exit 1 (11:19:16Z-11:31:49Z)
+base fd1af7502 (claude/ready/planes-retire-t1-1): run_gates exit 1 (11:32:08Z-11:43:41Z), built fresh after checkout (build exit 0)
+NOT RUN on either side: CARDS SKIPPED-BROWSER (_cards_check.js lays the cards out in headless Chrome; node-only worker).
+Full log of each gate: gates/<side>/<ID>.log (cut from <side>.log, run with --verbose added).
+NOTE: MEDIA rows "index.html grew .. over HEAD" and "names ..js: not tracked by git" come from building in a checkout without committing the built files (built files are never committed here). The same rows show on both sides.
+
+---- SIDE branch 2b9035f35 ----
+-- every gate's verdict line (GATE <ID>: ..., from its own log) --
+GATE INPUT: PASS
+GATE DEFAULT: PASS
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE PLANETHUMB: PASS
+GATE PLANELISTS: FAIL
+GATE MEDIA: FAIL
+GATE HANDLE: PASS
+GATE DRAFTING: PASS
+GATE COMMITHYGIENE: PASS
+GATE NACLAG: PASS
+GATE SHEETWORKER: PASS
+GATE PARTS: PASS
+GATE DESIGN: FAIL
+GATE NEWPLANE: PASS
+GATE FLEET: PASS
+GATE STORAGE: PASS
+GATE STORY: PASS
+GATE CANDIDATES: PASS
+GATE NAMES: PASS
+GATE TECH: PASS
+GATE TANKMOUNT: PASS
+-- every line starting "FAIL" or "  FAIL", per gate log, word for word --
+[DESIGN]
+  FAIL PRODUCT: the game names no archetype (ARCHETYPES / TEST_PLANES / archInactive / 'arch:') in its code - 481 files — src/core/parked_packs.json: "arch:c172": { | src/core/parked_packs.json: "arch:cub": { | src/core/parked_packs.json: "arch:jodel": { | src/viewer/parked.js: const TRIO_KEYS = ['arch:cub', 'arch:c172', 'arch:jodel']; | src/viewer/parked.js: if (D && D.ARCHETYPES) for (const a of D.ARCHETYPES) | src/viewer/parked.js: if (!(D.archInactive && D.archInactive(a))) out.push(['arch:' + a.key, 'archetype · ' + a.name]); | src/viewer/parked.js: const a = D && D.ARCHETYPES && D.ARCHETYPES.find(q => q.key === name); | src/viewer/parked.js: (key.lastIndexOf('arch:', 0) === 0 || key.lastIndexOf('stock:', 0) === 0)); | src/viewer/parked.js: if (COOK.all || COOK.allDone || !cookable('arch:')) return; | index.html: if (!a) throw new Error('no archetype ' + key + ' (one of: ' + T.TEST_PLANES.map(x => x.key).join(' 
+[MEDIA]
+  FAIL index.html grew 0.48 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  FAIL index.html names career_core.eb215d47.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+[PLANELISTS]
+  FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
+  FAIL selftest inert: the chooser without its official group
+
+---- SIDE base fd1af7502 ----
+-- every gate's verdict line (GATE <ID>: ..., from its own log) --
+GATE INPUT: PASS
+GATE DEFAULT: PASS
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE PLANETHUMB: PASS
+GATE PLANELISTS: FAIL
+GATE MEDIA: FAIL
+GATE HANDLE: PASS
+GATE DRAFTING: PASS
+GATE COMMITHYGIENE: PASS
+GATE NACLAG: PASS
+GATE SHEETWORKER: PASS
+GATE PARTS: PASS
+GATE DESIGN: PASS
+GATE NEWPLANE: PASS
+GATE FLEET: PASS
+GATE STORAGE: PASS
+GATE STORY: PASS
+GATE CANDIDATES: PASS
+GATE NAMES: PASS
+GATE TECH: PASS
+GATE TANKMOUNT: PASS
+-- every line starting "FAIL" or "  FAIL", per gate log, word for word --
+[MEDIA]
+  FAIL index.html grew 0.60 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  FAIL index.html names career_core.eb215d47.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+[PLANELISTS]
+  FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
+
+DIFFERENCE: DESIGN FAIL on the branch only (PASS on base: its PRODUCT row). PLANELISTS FAIL on both, plus the row "selftest inert: the chooser without its official group" on the branch only. MEDIA FAIL on both (build-without-commit rows).

@@ -1,0 +1,7 @@
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  PRODUCT: 481 files of the game read, 10 naming an archetype
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+  FAIL PRODUCT: the game names no archetype (ARCHETYPES / TEST_PLANES / archInactive / 'arch:') in its code - 481 files — src/core/parked_packs.json: "arch:c172": { | src/core/parked_packs.json: "arch:cub": { | src/core/parked_packs.json: "arch:jodel": { | src/viewer/parked.js: const TRIO_KEYS = ['arch:cub', 'arch:c172', 'arch:jodel']; | src/viewer/parked.js: if (D && D.ARCHETYPES) for (const a of D.ARCHETYPES) | src/viewer/parked.js: if (!(D.archInactive && D.archInactive(a))) out.push(['arch:' + a.key, 'archetype · ' + a.name]); | src/viewer/parked.js: const a = D && D.ARCHETYPES && D.ARCHETYPES.find(q => q.key === name); | src/viewer/parked.js: (key.lastIndexOf('arch:', 0) === 0 || key.lastIndexOf('stock:', 0) === 0)); | src/viewer/parked.js: if (COOK.all || COOK.allDone || !cookable('arch:')) return; | index.html: if (!a) throw new Error('no archetype ' + key + ' (one of: ' + T.TEST_PLANES.map(x => x.key).join(' 
+GATE DESIGN: FAIL
+(exit code 1)

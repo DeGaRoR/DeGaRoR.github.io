@@ -1,0 +1,11 @@
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest a load over unsaved work without asking: red (ok)
+  selftest WS-550 a certified plane without a fiche greyed: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
