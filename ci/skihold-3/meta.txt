@@ -3,3 +3,5 @@ sha: baabc42f44b27a866a806536b2f4733087667f8c (B3, claude/pilot-skihold3-b2 = B 
 built in flyDiy/ with node tools/build.js, uncommitted, never pushed
 container: 4 cores, 15 GB, SwiftShader (no GPU); stage 1 B and B3 side by side, stage 2 one at a time
 B3old (8fe0434f7) never started: the amendment case applies
+sha: dcf4071d88f5ef459ec5a2be273d3a53025f48d7 (B4, claude/pilot-skihold3-b2 = 3456d75df + SKI-HOLD 1-4), HEAD checked, fresh worktree, built uncommitted
+B4 stage 2 runs after B and B3 stage 2 finished (one ref at a time); AMENDMENT 2 (15:33Z) reached this session at 17:11Z, after B3 stage 2 had finished, so B3 was not stopped
