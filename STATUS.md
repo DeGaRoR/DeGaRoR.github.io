@@ -1,14 +1,13 @@
-2026-12-24T12:47:34Z
-RUNNING: reds-pre-3 since 12:47Z (* A0 REDS; 6c900227b built; PLANELISTS,JOINPARITY --jobs=1; minutes) | DONE since: reds-pre-m1 5b7c4b291 (part 2 built: 13 PASS / 7 FAIL; part 1 no-build = STALE CORE, not a result), brutus1-ungf abe23cd23 (helper), gliders-skid3 dd201e351 | DROPPED at the owner's word: gliders-gates1 (07b243015) | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist; since 11:38Z); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-pre-3 (here) / 2 reds-fullbr-3b (here, ~6.5 h, one lane) / 3 reds-fullbr-4b (here, ~6.5 h) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
+2026-12-24T12:53:44Z
+RUNNING: reds-fullbr-3b since 12:53Z (* A0 REDS full count list 3 on c6ff5cd98, built for testing; ~6.5 h; one lane, alone; summary pushed after every line to claude/ci-results-reds-fullbr-3b) | DONE since: reds-pre-3 bdf736d86 (PLANELISTS PASS, JOINPARITY 1 FAIL), reds-pre-m1 5b7c4b291 (part 2 built: 13 PASS / 7 FAIL), brutus1-ungf abe23cd23 (helper), gliders-skid3 dd201e351 | DROPPED at the owner's word: gliders-gates1 (07b243015) | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist; since 11:38Z); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-fullbr-3b (here, one lane) / 2 reds-fullbr-4b (here, after 3b) / 3 perf-garage-2 + 2b (helper) / 4 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 183; every result is on its claude/ci-results-<id> branch)
-- cards-b4 DONE (helper b3ed7753a; verified by WORKER-5: 30 verdicts match, 45 FAIL rows all in summary): PASS 21 / FAIL 9 on 123b8cd79 - DMGGEAR, DMGCERTCOST, DMGCLUSTERS, DMGSETTLE, DMGWALL, DMGDAMP (4), DMGTYRE (5), DMGSCAR (2 of 111), DMGDETERMINISM
+(last 36 of 184; every result is on its claude/ci-results-<id> branch)
 - ws526-sea-2 DONE (here; run 2 at 3600 s): 6/41/25 airborne (lift-off 23.0/26.0/22.4 s), 25 lands (FLARE/ROLLOUT), 117 rejected-takeoff stuck on the hump at 3.4 m/s, 122 NO VERDICT (cut 3600 s)
 - ws526-sea-2 DONE (here; run 2 at 3600 s): 6/41/25 airborne (lift-off 23.0/26.0/22.4 s), 25 lands (FLARE/ROLLOUT), 117 rejected-takeoff stuck on the hump at 3.4 m/s, 122 NO VERDICT (cut 3600 s)
 - gliders-fix4 DONE (here; e65e6a2dc built): still --hands NO break; archae cartow lift-off 11.6 s then fus beam 46 breaks at 222 m; archae winch line ~0.1 kN, no motion; ls4 cartow rejected; ls4 winch completed
@@ -44,3 +43,4 @@ gliders-skid2
 gliders-skid3
 brutus1-ungf
 reds-pre-m1
+reds-pre-3
