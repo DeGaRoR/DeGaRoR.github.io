@@ -1,0 +1,6 @@
+ref: pl-tf5-1
+sha: 5ef1e7e26e45a8c7f8f46a1aec0418ba392b23e4
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=FRAMECOST,PACE,COVER,TREEWALK,WORLDRENDER,COMMITHYGIENE --jobs=1
+start: 2026-12-24T05:57:53Z
+end: 2026-12-24T06:11:51Z
+node: v22.24.0
