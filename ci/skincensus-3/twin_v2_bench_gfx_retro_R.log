@@ -1,0 +1,1 @@
+SKINCENSUS twin_v2_bench.json gfx_retro_R.json default: visible 147 (aircraft/skin 91) | merge keys 0 members 0 | draws saved 0 (skin 0) | F 0 W 0 | patched 1 | stillSkip [{"from":4,"to":2,"skip":{"clear":9,"lamp":13,"crew":4,"moves":22}}]
