@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T01:37:10Z (UTC)
+- updated: 2026-12-24T02:02:13Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, IDLE since 01:35Z: nothing running, queue empty. Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (livery-diag-2 here). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -30,6 +30,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
+- livery-diag-2 (from * Livery, for A0 Assist's ~07:30 publish; jobs/livery_diag_2.sh @762fe6c69 on claude/livery-jobs, run UNEDITED from the full clone's root; sides A master 9bc7a13a5, B c4a7fe190, C 7facf5224, one at a time, every cache off; node only): HERE since 02:02Z. out: claude/ci-results-livery-diag-2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
