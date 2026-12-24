@@ -1893,8 +1893,14 @@ const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '', pose: 0 };
 // The census (tools/perf/slider_census.js, the DC-3 in the Lab on the HP) had these rows rebuilding the crew layer on
 // every tick: 350-680 ms, ~1 fps. The release is the WHOLE build, as after a crew that moved in the drag (POSE_DRAG,
 // releaseWhy's crew rule below): the aeroplane that stands after it is the plain build's
-const POSE_KEY = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos)$/;
-let POSE_DRAG = false, POSE_CACHE = null;
+const POSE_KEY = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos|gm[12]Ang|gn[12]Ang|gmTwist|gnTwist|gearRetFrac|gearShort|gearShortNose)$/;
+// WS-554 B (the user, 23 Dec: "try playing with retractable wheels. I think these ones recompute all the time"): THE FOLD'S
+// OWN ROWS HOLD. The fold's turns and twists, the share of it that retracts, the legs' shortening shape the gear only as it
+// folds: with the gear shown DOWN (gearPos 1) no drawn part reads them but the wells and their doors, and the wells wait for
+// the release already (RETRACT G4). Their drag tick holds the aeroplane as it stands; the release's plan builds the gear
+// they moved, as after any drag (no whole build: these rows never moved the crew). With the gear part-way up they build
+const HOLD_KEY = /^(gm[12]Ang|gn[12]Ang|gmTwist|gnTwist|gearRetFrac|gearShort|gearShortNose)$/;
+let POSE_DRAG = false, POSE_CACHE = null, POSE_HOW = null;
 function poseTick(k) {
   const CH = window.CAGE_CHAIN, seq = CH && CH.seqNow ? CH.seqNow() : -1;
   if (!POSE_CACHE || POSE_CACHE.seq !== seq || POSE_CACHE.scene !== scene) {
@@ -1905,6 +1911,10 @@ function poseTick(k) {
   }
   // the gear position (a retractable build's preview row): the units, the brace, the actuator and the doors posed by the one
   // kinematics the build and the flight pose them by (src/core/62c_gear_mech.js gearMechPose, _cage_gear.js GM3)
+  if (HOLD_KEY.test(k)) {
+    if (!(P.gearPos == null || +P.gearPos >= 1)) { PREVIEW.deformWhy = 'the gear is part-way up: ' + k + ' moves what is drawn'; return false; }
+    return 'hold';
+  }
   if (k === 'gearPos') {
     const gs = POSE_CACHE.gears.filter(o => o.parent);
     if (!gs.length) { PREVIEW.deformWhy = 'no posed gear'; return false; }
@@ -2658,12 +2668,12 @@ function* buildSteps() {
   }
   // WS-554 A: a pose row's drag tick poses the control where it stands (poseTick, above)
   if (previewOk && LAST_SHEET && meshObj && GE.key && POSE_KEY.test(GE.key) && !(window.CAGE_UI && window.CAGE_UI.poseOn === false) &&
-      sheetKeyOf(P, { step, level: L }) === SHEET_KEY && poseTick(GE.key)) {
-    GE.path = 'pose';
+      sheetKeyOf(P, { step, level: L }) === SHEET_KEY && (POSE_HOW = poseTick(GE.key))) {
+    GE.path = POSE_HOW === 'hold' ? 'hold' : 'pose';
     yield 'post';
     DRAG_LATE = true;
     if (DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
-    PREVIEW.n++; PREVIEW.pose++; PREVIEW.last = null; POSE_DRAG = true;
+    PREVIEW.n++; PREVIEW.pose++; PREVIEW.last = null; if (POSE_HOW !== 'hold') POSE_DRAG = true;
     previewDraw();
     return;
   }

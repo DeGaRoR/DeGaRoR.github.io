@@ -39,6 +39,25 @@ const OUT = opt('out', 'slider_census.json');
 // every visible gear row (the user, 23 Dec: "try playing with retractable wheels. I think these ones recompute all the
 // time"), at most --cap rows in all (the gear first)
 const SUBSET = flag('subset'), CAP = +opt('cap', 64);
+// --profile (--cdp): a CPU profile round each slider's drag and release (Profiler, 0.5 ms samples): the functions by self
+// time and by inclusive time, top 30 each - where a tick's milliseconds go
+const PROFILE = flag('profile');
+function profSum(p) {
+  if (!p || !p.nodes) return null;
+  const byId = new Map(p.nodes.map(n => [n.id, n])), parent = new Map();
+  for (const n of p.nodes) for (const c of (n.children || [])) parent.set(c, n.id);
+  const key = n => (n.callFrame.functionName || '(anon)') + ' ' + String(n.callFrame.url || '').split('/').pop().split('?')[0] + ':' + (n.callFrame.lineNumber + 1);
+  const self = new Map(), incl = new Map(); let total = 0;
+  for (let i = 0; i < p.samples.length; i++) {
+    const dt = (p.timeDeltas[i + 1] != null ? p.timeDeltas[i + 1] : p.timeDeltas[i]) / 1000; total += dt;
+    let n = byId.get(p.samples[i]); if (!n) continue;
+    const k0 = key(n); self.set(k0, (self.get(k0) || 0) + dt);
+    const seen = new Set();
+    for (let id = n.id; id != null; id = parent.get(id)) { const k = key(byId.get(id)); if (seen.has(k)) continue; seen.add(k); incl.set(k, (incl.get(k) || 0) + dt); }
+  }
+  const top = m => [...m].filter(x => !/^\((root|program|idle)\)/.test(x[0])).sort((a, b) => b[1] - a[1]).slice(0, +opt('proftop', 30)).map(x => [x[0], +x[1].toFixed(1)]);
+  return { totalMs: +total.toFixed(0), self: top(self), incl: top(incl) };
+}
 const GEAR = /^(gear|ldg|leg|wheel|tyre|tire|tw|axle|brake|door|well|lg|nw|mw|retr)/i;
 function subset(list) {
   const vis = list.filter(s => s.vis), gear = vis.filter(s => GEAR.test(s.k)).slice(0, 24), seen = new Set(gear.map(s => s.k)), fam = new Set(), out = gear.slice();
@@ -176,6 +195,7 @@ async function runCdp() {
     for (const s of list) {
       if (n++ >= MAX) break;
       const s0 = JSON.parse(await js(SNAP));
+      if (PROFILE) { await C.cmd('Profiler.enable'); await C.cmd('Profiler.setSamplingInterval', { interval: 500 }); await C.cmd('Profiler.start'); }
       // a 10-s drag as a hand makes it: the slider's own pointerdown (drag ticks), an input every frame (a slow sine
       // round the start value, 8 % of the range), back to the start, change + pointerup; the frames and long tasks counted
       const o = JSON.parse(await js(`new Promise(res => { const sl = document.getElementById(${JSON.stringify('p_' + s.k)}); if (!sl) return res('{}');
@@ -191,6 +211,8 @@ async function runCdp() {
             const tq = performance.now(); let lastLt = tq; const chk = () => { const now = performance.now(); if (lt.length && lt._n !== lt.length) { lt._n = lt.length; lastLt = now; }
               if (now - lastLt > 1500 || now - tq > 30000) { try { po && po.disconnect(); } catch (e) {} res(JSON.stringify({ d, lt: lt.slice(), tr, relSync, relQuiet: lastLt - tr })); } else setTimeout(chk, 100); }; setTimeout(chk, 100); } };
         requestAnimationFrame(f); })`, (SECS + 60) * 1000) || '{}');
+      let prof = null;
+      if (PROFILE) { try { const pr = await C.cmd('Profiler.stop'); prof = profSum(pr && pr.result && pr.result.profile); } catch (e) { prof = { err: String(e) }; } }
       await sleep(1500);
       const a = JSON.parse(await js(AFTER(s0)) || '{"ev":[]}');
       const dd = (o.d || []).slice(2), fps = dd.length ? +(1000 / (dd.reduce((x, y) => x + y, 0) / dd.length)).toFixed(1) : null;
@@ -199,7 +221,7 @@ async function runCdp() {
       const LT = o.lt || [], ltDrag = LT.filter(x => x[0] < o.tr), ltRel = LT.filter(x => x[0] >= o.tr);
       const r = verdict(s, a, { fps, p50: q(dd, 0.5), p95: q(dd, 0.95), maxFrame: dd.length ? +Math.max(...dd).toFixed(0) : null, frames: dd.length,
         longTasks: ltDrag.length, longestDragTask: ltDrag.length ? +Math.max(...ltDrag.map(x => x[1])).toFixed(0) : 0,
-        relLongTasks: ltRel.length, relLongest: ltRel.length ? +Math.max(...ltRel.map(x => x[1])).toFixed(0) : 0, relSync: o.relSync != null ? +o.relSync.toFixed(1) : null, relQuiet: o.relQuiet != null ? +o.relQuiet.toFixed(0) : null });
+        prof, relLongTasks: ltRel.length, relLongest: ltRel.length ? +Math.max(...ltRel.map(x => x[1])).toFixed(0) : 0, relSync: o.relSync != null ? +o.relSync.toFixed(1) : null, relQuiet: o.relQuiet != null ? +o.relQuiet.toFixed(0) : null });
       R.rows.push(r); save(); console.log(line(r));
       await sleep(2000);
     }
