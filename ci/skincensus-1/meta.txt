@@ -1,0 +1,6 @@
+ref: skincensus-1
+sha: b63b3457741a4dcaa79ea5eec263288f40a33138
+cmd: cd flyDiy && bash tools/perf/skincensus/run.sh ../ci/skincensus-1
+start: 2026-12-24T23:01:55Z
+end: 2026-12-24T23:02:13Z
+node: v22.24.0
