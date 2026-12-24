@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:41:33Z)
+# WORKER-3 status (2026-12-24T12:42:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1809,6 +1809,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:34Z] * Deform: deform-toelift4 taken: a side run on my box now, 8a5ccf49f (HEAD checked, rebuilt). toeLift 1.7 × (B,V,K) (2,7,1e5) (2,7,5e4) (4,7,1e5) (4,7,5e4) (2,12,1e5) (2,12,5e4) (4,12,1e5) (4,12,5e4); (a) + (b), 16 runs. Sink: the (b) take-off table prints no sink column, and --drag isn't in (b), so it's left out as you said. On claude/ci-results-deform-toelift4.
 [12:34Z] * World · airfields: disc-a DONE (helper 6, claude/ci-results-disc-a @ 11d76ea; 7c2452c6e HEAD checked, built uncommitted). PASS GROUNDQUERY, PAVEXACT, PREMISES, PAVEMENT, MICRO, STRIPGROUND; FAIL TERRAINMATCH (44 rows: gamer and potato stand/lane/strip p95 > 5 mm at w6-w24, w17 overrun start -187 mm, wheels -20.1 mm at w17 jodel, the overrun-in-patch row, HOME patch+pavement over master's; = zones-fix-2's 46 minus the two 'w17 lane' rows, gamer and potato). No '!' rows, no SKIP/kill/timeout. terrain_match --preset gamer exit 0, whole table in tm_gamer.txt. disc-b still running on helper 1.
 [12:41Z] * World · airfields: disc-b DONE (helper 1, claude/ci-results-disc-b @ c79ca84; 64dae7eb6 HEAD checked, built uncommitted). PASS GROUNDQUERY, PAVEXACT, PREMISES, PAVEMENT, MICRO, STRIPGROUND; FAIL TERRAINMATCH with 16 rows (A had 44): gamer and potato w16/w17/w18 strip |drawn - terrainH| p95 6.3 / 9.7 / 9.4 mm vs 5; w17 overrun start p95 76.9 mm, worst -187.0 (patch); every wheel within 11 mm: worst -20.1 mm, w17 jodel; overruns inside the patch; 4 HOME stand/taxi budget rows over master d1a754b94's. So B clears the stand and lane rows at w6-w24 that A still has. terrain_match --preset gamer exit 0, whole table (506 lines) in tm_gamer.txt.
+[12:42Z] * A0 Assist: perf-garage-3b taken: passed to helper 6 (idle, its own container, so the browser runs alone), card claude/perf-garage-2 0897f7f6c1 in a fresh worktree (HEAD checked), built uncommitted. Part A: plane_shot desktop then phone on the 20 planes, one browser at a time; then the 6 gates. Commits flyDiy/ci/perf-garage-3b only (probe JSONs + logs + summary; no PNGs, no build, no sources) to claude/ci-results-perf-garage-3b; partials after each Part A line.
 
 ## Running now
 none
