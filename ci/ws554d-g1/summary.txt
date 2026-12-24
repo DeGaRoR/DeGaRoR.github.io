@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T12:06:28Z) - steps run one at a time
+DONE
 JOB ws554d-g1 (from * Planes · fleet fixes). ref fa4d979a7b51b807d4b220f9df7d77456a2c3a70 (claude/planes-ws554d-1; on 1c53c0eea), HEAD checked; built in my tree only (build 8bc593f400ad, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from d1/flyDiy)
@@ -128,7 +128,19 @@ GATE RETRACT: PASS
   stickX  release: whole (the crew moved in the drag)  (11.4 s)
 
 === STEP 3: node --max-old-space-size=6144 tools/_derived_check.js --planes 126,58 (from d1b/flyDiy = base 1c53c0eea, built in my tree, build 1d84ed0fca43) - only the two aeroplanes that failed on the branch, not all 18 shards
-    2026-12-24T12:06:25Z -> running exit 
+    2026-12-24T12:06:25Z -> 2026-12-24T12:23:42Z exit 1
 --- GATE line(s):
+GATE DERIVED: FAIL
 --- red rows (word for word), each with its SPEC DIFFERS paths:
-  (none)
+     engNacAt   -> 0.15     objects 1278/1278  DIFFER 461  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.42     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  FAIL list:126 Baron
+     the stand   objects 868/868  DIFFER 14  (noise 19)  (spec noise)  layers that read every row: on [], off []
+  FAIL list:58 PC-6 on Wiplines
+
+STEP 3 VERDICT (base 1c53c0eea, built in my tree; only the two aeroplanes that FAILed on the branch, run alone with _derived_check.js --planes 126,58, not all 18 shards):
+- list:126 Baron: FAIL on the base too, the same rows (engNacAt -> 0.15 / 0.42 / 0.59: DIFFER 461 / 479 / 479) -> BASE TOO, not branch-only.
+- list:58 PC-6 on Wiplines: FAIL on the base too, the same row (the stand DIFFER 14 (noise 19) (spec noise)) -> BASE TOO, not branch-only.
+- DERIVED shards 6/18 and 8/18 were CUT at 1800 s on the branch (ETIMEDOUT, no GATE line = NO VERDICT); their finished aeroplanes were ok (DC-3-alike; Super Petrel LS, sailPlane). Not re-run.
+- Every other gate of steps 1-2 PASS (INSTANTREL 3/3, INSTANT, FLYPOSE, GARAGEBUGS, UISMOKE, UISMOKE-PHONE, GEAR, RETRACT, COMMITHYGIENE).
