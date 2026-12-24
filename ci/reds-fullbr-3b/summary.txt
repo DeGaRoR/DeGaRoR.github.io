@@ -83,7 +83,8 @@ line 08 (rc 1): SOAR CONTACT ENGUNITS PLAN
   CONTACT            FAIL: GATE CONTACT: FAIL
   ENGUNITS           FAIL: GATE ENGUNITS: FAIL (3)
   PLAN               PASS: GATE PLAN: PASS
-line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
+line 09 (rc 1): TREECRASH
+  TREECRASH          FAIL: GATE TREECRASH: PASS | GATE TREECRASH: FAIL | GATE TREECRASH: FAIL
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
 line 11 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
 line 12 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
@@ -112,5 +113,9 @@ FAIL rows, word for word (per gate):
   FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
   FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 467 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
   FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+-- TREECRASH
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 68 / FAIL 4 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 68 / FAIL 5 / NO VERDICT 0
