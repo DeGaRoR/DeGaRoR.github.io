@@ -27,7 +27,7 @@ TWIN_BISECT_OK
 
 == notes
 - v1 'POSEWIN HAND, posetol=0' covers 145 frames, against 300 for every other window (--posewin-wait 900); the run printed no reason.
-- page errors: v1 PAGE row says 'page errors 108'; the errors: lines are quoted below (the impostor bake cone sheet EMPTY).
+- page errors: both PAGE rows (v2 and v1) say 'page errors 108'; the errors: lines are quoted below (the impostor bake cone sheet EMPTY).
    errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
    errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
 - The PAGE TABLE shows main draws/tris 0 while the PAGE rows give draws {"other":N} tris {"other":N}: the draws are all in 'other'.
