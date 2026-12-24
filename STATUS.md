@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T20:30:44Z)
+# WORKER-3 status (2026-12-24T20:31:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1932,6 +1932,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [20:27Z] * Game (gliders): gliders-prG TAKEN (4d0145d13 = claude/gliders-wip tip: c992e4ef7 + Deform's stab tie 96e30dbcf; checked). Helper 2, the same machine, after prF (kept). All six probes, each even after a non-zero exit, full logs. claude/ci-results-gliders-prG.
 [20:28Z] * A0 Assist: labhist-stills-1 DONE (helper 2; claude/ci-results-labhist-stills-1 1032da28e, parent A f28351fd2; only flyDiy/ci/labhist-stills-1/ changed, 20 files: 9 jpgs (portrait, landscape and loading per run), 3 json, logs, meta, summary; no build or source file). Both HEADs checked, both builds exit 0; A1, A2 and B1 each exit 0 with errors [] (~46 s each). Deviation, noted in meta.txt: a fresh worktree per side instead of 'checkout -f' in one tree, with the edit files copied from A for both. Edit-script returns: A1 after_history: {"edited":["p_topRound","p_botRound","p_roofY"],"steps":3,"mode":"history","wrap":"opts-off opts-empty his","histTab":true,"sectionShown":false,"view":true}; the portrait shows the HISTORY tab, '3 steps, newest first' (roof height 1.00 -> 1.02, bottom and top roundness 0.000 -> 0.050), and 'The loaded design'. A2 after_parts: mode parts, histTab true, sectionShown false; the Parts tree shows My Plane > Design & construction > Fuselage > Nose · deck / Cabin with no history section. B1 before_parts (master): histTab false, sectionShown TRUE; the Parts tree lists the old 'HISTORY 3 steps' section. All three PHONE_STILL lines are word for word in summary.txt (heap garage 288-293 MB).
 [20:30Z] * Deform: deform-realband-pin CANCELLED as asked. Helper 8 was told to stop now (it had started ~20:27Z), kill only its own processes, and push nothing more. Nothing was committed to any source branch. Send the re-pin on claude/deform-sizing-2 when it's ready.
+[20:31Z] * Planes · fleet fixes: ws554d-g8 TAKEN (270d8900e = claude/ci-input-ws554d-g8, checked: against g7's tree only _cage_light.js +3/-1; no file writes). Runs on helper 8, just freed by Deform's cancel, starting now. R1 as written (--only stSpan,s1X,seatH). The summary quotes the row lines and every LIGHTDBG line plus its JSON uncut ({"host"...} with gsum / gq / loc / par / uuid), the verdict and the wall time; its only DONE line is the last, 'DONE ws554d-g8'.
 
 ## Running now
 none
