@@ -1,0 +1,20 @@
+--set 9.bullS=2,9.vP=12,10.bullS=0,9.toeLift=0 (a)
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 12
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 0
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":15.92,"run":23.4,"t":1.9,"aMean":5.405,"muEff":0.551,"bands":[{"from":15.9,"to":12.7,"a":3.195},{"from":12.7,"to":8,"a":7.452}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.5}
+SKIROLL {"case":"cub_powder_back","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":15.92,"run":31.7,"t":3,"aMean":3.996,"muEff":0.407,"bands":[{"from":15.9,"to":12.7,"a":3.148},{"from":12.7,"to":8,"a":3.848},{"from":8,"to":3.2,"a":7.841}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":68.9}
+SKIROLL {"case":"pc6_powder","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":19.48,"run":68.6,"t":7.5,"aMean":2.766,"muEff":0.282,"bands":[{"from":19.5,"to":15.6,"a":2.769},{"from":15.6,"to":9.7,"a":3.047},{"from":9.7,"to":3.9,"a":2.474}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.2}
+SKIROLL {"case":"pc6_powder_back","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":19.48,"run":66,"t":7.3,"aMean":2.875,"muEff":0.293,"bands":[{"from":19.5,"to":15.6,"a":2.907},{"from":15.6,"to":9.7,"a":3.191},{"from":9.7,"to":3.9,"a":2.512}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.2}
+SKIROLL {"case":"cub_packed","grade":0,"surf":"packed","ski":1,"mass":609,"Vs0":15.92,"V0":15.92,"run":140.7,"t":22.2,"aMean":0.901,"muEff":0.092,"bands":[{"from":15.9,"to":12.7,"a":1.276},{"from":12.7,"to":8,"a":0.989},{"from":8,"to":3.2,"a":0.571}],"sheetLDGrun":134,"muTable":[0.04,0.08],"maxSinkCm":0.4,"capsized":false,"maxPitchDeg":10.6}
+SKIROLL {"case":"cub_packed_back","grade":0,"surf":"packed","ski":1,"mass":609,"Vs0":15.92,"V0":15.92,"run":132.9,"t":21.6,"aMean":0.953,"muEff":0.097,"bands":[{"from":15.9,"to":12.7,"a":1.549},{"from":12.7,"to":8,"a":1.009},{"from":8,"to":3.2,"a":0.576}],"sheetLDGrun":134,"muTable":[0.04,0.08],"maxSinkCm":0.4,"capsized":false,"maxPitchDeg":10.7}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 15.92 | 23.4 | 1.9 | 5.405 (0.551) | 0.12 | 15.9->12.7: 3.195; 12.7->8: 7.452 | 0 | true |
+| cub_powder_back | 609 | 15.92 | 31.7 | 3 | 3.996 (0.407) | 0.12 | 15.9->12.7: 3.148; 12.7->8: 3.848; 8->3.2: 7.841 | 0 | true |
+| pc6_powder | 1460 | 19.48 | 68.6 | 7.5 | 2.766 (0.282) | 0.12 | 19.5->15.6: 2.769; 15.6->9.7: 3.047; 9.7->3.9: 2.474 | 16.1 | false |
+| pc6_powder_back | 1460 | 19.48 | 66 | 7.3 | 2.875 (0.293) | 0.12 | 19.5->15.6: 2.907; 15.6->9.7: 3.191; 9.7->3.9: 2.512 | 16.1 | false |
+| cub_packed | 609 | 15.92 | 140.7 | 22.2 | 0.901 (0.092) | 0.04 | 15.9->12.7: 1.276; 12.7->8: 0.989; 8->3.2: 0.571 | 0.4 | false |
+| cub_packed_back | 609 | 15.92 | 132.9 | 21.6 | 0.953 (0.097) | 0.04 | 15.9->12.7: 1.549; 12.7->8: 1.009; 8->3.2: 0.576 | 0.4 | false |

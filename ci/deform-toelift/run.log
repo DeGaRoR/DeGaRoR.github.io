@@ -1,0 +1,10 @@
+HEAD 8a5ccf49fd843ad125e386bd948485c96449bfc7
+build exit 0
+a_T0.log exit 0 11:56:58
+b_T0.log exit 0 11:57:57
+a_T0.5.log exit 0 11:58:58
+b_T0.5.log exit 0 11:59:57
+a_T1.0.log exit 0 12:00:52
+b_T1.0.log exit 0 12:01:47
+a_T1.7.log exit 0 12:02:37
+b_T1.7.log exit 0 12:03:27

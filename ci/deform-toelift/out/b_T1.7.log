@@ -1,0 +1,23 @@
+--set 9.bullS=2,9.vP=12,10.bullS=0,9.toeLift=1.7 (b)
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 12
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 1.7
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":27,"t":1.9,"aMean":6.199,"muEff":0.632,"bands":[{"from":18.3,"to":14.6,"a":3.33},{"from":14.6,"to":9.2,"a":9.942}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.4}
+SKIROLL {"case":"cub_powder_back","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":58.8,"t":7,"aMean":2.851,"muEff":0.291,"bands":[{"from":18.3,"to":14.6,"a":3.304},{"from":14.6,"to":9.2,"a":2.813},{"from":9.2,"to":3.7,"a":2.368}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":12.8,"capsized":false,"maxPitchDeg":11.2}
+SKIROLL {"case":"pc6_powder","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":106.1,"t":9.9,"aMean":2.365,"muEff":0.241,"bands":[{"from":22.4,"to":17.9,"a":2.496},{"from":17.9,"to":11.2,"a":2.357},{"from":11.2,"to":4.5,"a":2.203}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"pc6_powder_back","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":104.7,"t":9.7,"aMean":2.398,"muEff":0.244,"bands":[{"from":22.4,"to":17.9,"a":2.395},{"from":17.9,"to":11.2,"a":2.498},{"from":11.2,"to":4.5,"a":2.246}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":16.1,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":609,"to":{"d":110.3,"t":13.6,"V":18},"sheetTORun":88,"muTable":[0.12,0.24],"says":[]}
+SKIROLL {"case":"pc6_powder_to","surf":"powder","ski":1,"mass":1460,"to":{"d":96.6,"t":8.6,"V":27},"sheetTORun":89,"muTable":[0.12,0.24],"says":[]}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 18.31 | 27 | 1.9 | 6.199 (0.632) | 0.12 | 18.3->14.6: 3.33; 14.6->9.2: 9.942 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 58.8 | 7 | 2.851 (0.291) | 0.12 | 18.3->14.6: 3.304; 14.6->9.2: 2.813; 9.2->3.7: 2.368 | 12.8 | false |
+| pc6_powder | 1460 | 22.41 | 106.1 | 9.9 | 2.365 (0.241) | 0.12 | 22.4->17.9: 2.496; 17.9->11.2: 2.357; 11.2->4.5: 2.203 | 16.1 | false |
+| pc6_powder_back | 1460 | 22.41 | 104.7 | 9.7 | 2.398 (0.244) | 0.12 | 22.4->17.9: 2.395; 17.9->11.2: 2.498; 11.2->4.5: 2.246 | 16.1 | false |
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| cub_powder_to | 609 | 110.3 | 13.6 | 18 | 88 | 0.12 |  |
+| pc6_powder_to | 1460 | 96.6 | 8.6 | 27 | 89 | 0.12 |  |
