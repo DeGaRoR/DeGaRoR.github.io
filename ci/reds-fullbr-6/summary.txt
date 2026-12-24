@@ -1,4 +1,18 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2 of 20
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 0 / FAIL 0 / NO VERDICT 0
+lines done: 1, 2, 3 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 14 / FAIL 0 / NO VERDICT 0
 
+SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
+LIVERYREACH            GATE LIVERYREACH: PASS [line 3]
+BENCHREPORT            GATE BENCHREPORT: PASS [line 3]
+GARAGEFIRST            GATE GARAGEFIRST: PASS [line 3]
+ENERGYBASE             GATE ENERGYBASE: PASS [line 3]
+FLIGHTEVIDENCE         GATE FLIGHTEVIDENCE: PASS [line 3]
+GROUNDBOX              GATE GROUNDBOX: PASS [line 3]
+NAVAID                 GATE NAVAID: PASS [line 3]
+PILOTS                 GATE PILOTS: PASS [line 3]
+MISSIONLIVE            GATE MISSIONLIVE: PASS [line 3]
+TARR                   GATE TARR: PASS [line 3]
+GENPAIRS               GATE GENPAIRS: PASS [line 3]
+ATMOS                  GATE ATMOS: PASS [line 3]
+SNAPSHOTS              GATE SNAPSHOTS: PASS [line 3]
