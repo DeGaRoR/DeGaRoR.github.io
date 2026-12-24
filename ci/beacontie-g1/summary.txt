@@ -1,0 +1,23 @@
+PARTIAL
+== B (tree d0ba77fd91fc12849922f7eaab76afe31fd4074d, the fix)
+B1 (_instant_check --builds cub --interrupt stSpan): B1 exit 0 (412 s)
+  wall cub: 412 s (boot 200 s; slowest rows seatH 14 s, dashBack 13 s, roofY 11 s)
+GATE INSTANT: PASS
+B2 (_instant_check --builds cub,metal): B2 exit 0 (1095 s)
+  wall cub: 459 s (boot 227 s; slowest rows seatH 14 s, dashBack 13 s, roofY 12 s)
+  wall metal: 636 s (boot 301 s; slowest rows halfW 16 s, rimW 15 s, dashBack 15 s)
+GATE INSTANT: PASS
+B3 (run_gates --only=LIGHT,CLIP,COMMITHYGIENE --jobs=2): B3 exit 0 (43 s); all three ids ran
+GATE LIGHT: PASS
+GATE CLIP: PASS
+GATE COMMITHYGIENE: PASS
+BATTERY: PASS
+──────── summary ────────
+LIGHT     PASS     8.4 s
+CLIP      PASS    39.8 s
+COMMITHYGIENE PASS     7.8 s
+total             56.0 s
+wall              39.8 s  (jobs 2)
+red rows: none (no FAIL/DIFFER line in B1, B2 or B3)
+
+== A: pending

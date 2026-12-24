@@ -1,0 +1,22 @@
+tools/flight_core.js (5347.0 KB), index.html (22033.8 KB), dev.html (156.3 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 0a8e2bc9ee76 (513 named inputs), 2964 ms
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+[run_gates] 2/3 jobs done · running CLIP 30 s
+=== CLIP ===
+  wall 27567 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== COMMITHYGIENE ===
+note: 392 commit(s) since origin/master (merge-base 9bc7a13a5)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+LIGHT     PASS     8.4 s
+CLIP      PASS    39.8 s
+COMMITHYGIENE PASS     7.8 s
+total             56.0 s
+wall              39.8 s  (jobs 2)
+
+BATTERY: PASS
