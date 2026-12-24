@@ -117,7 +117,7 @@ async function pageRun() {
       afterScript(name, P) { const W = P.win; if (!PHONE && name === 'src/viewer/gfx_settings.js' && W.GFX) W.GFX.set('preset', PRESET); },
       beforeScript(name, P) { if (name !== 'src/viewer/app.js') return;
         Object.defineProperty(P.win, 'FLYDIY_RENDERER', { configurable: true, get: () => R, set: x => { R = x; if (!x || x.__tb) return; x.__tb = true; const r0 = x.render;
-          x.render = function __timedRender(a, b) { if (!rec.on) return r0.call(this, a, b); const t = ms(); try { return r0.call(this, a, b); } finally { rec.t += ms() - t; rec.n++; } }; } }); } } });
+          x.render = function __timedRender(a, b) { if (a && a.children && a.children.length > 3 && (!rec.scene || a.children.length >= rec.scene.children.length)) rec.scene = a; if (!rec.on) return r0.call(this, a, b); const t = ms(); try { return r0.call(this, a, b); } finally { rec.t += ms() - t; rec.n++; } }; } }); } } });
     const W = P.win;
     await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
     const tg = ms(); W.document.getElementById('bGo').click();
@@ -125,7 +125,7 @@ async function pageRun() {
     await P.until(done, 900000);
     const tr = ms();
     await P.frames(300);   // the flight runs (not paused): the pilot on the stand, the panel ticking
-    const frame = [], rend = [], draws = [], tris = [], up = [], upB = [];
+    const frame = [], rend = [], draws = [], tris = [], up = [], upB = [], bufC = [], bufB = [];
     const snap = () => P.rec.snapshot();
     const sumK = (o, re) => Object.entries(o).filter(([k]) => re.test(k)).reduce((s, [, n]) => s + n, 0);
     const sess = new Session(); sess.connect(); const post = (m, p) => new Promise((ok, no) => sess.post(m, p, (e, r) => e ? no(e) : ok(r)));
@@ -136,12 +136,13 @@ async function pageRun() {
       const d = {}; for (const k in b.draws) d[k] = b.draws[k] - (a.draws[k] || 0); draws.push(d); const tt = {}; for (const k in b.tris) tt[k] = b.tris[k] - (a.tris[k] || 0); tris.push(tt);
       up.push(sumK(b.calls, /^(compressedT|t)ex(Sub)?Image[23]D$/) - sumK(a.calls, /^(compressedT|t)ex(Sub)?Image[23]D$/));
       upB.push(sumK(b.bytes, /^(compressedT|t)ex(Sub)?Image[23]D$/) - sumK(a.bytes, /^(compressedT|t)ex(Sub)?Image[23]D$/));
+      bufC.push(sumK(b.calls, /^buffer(Sub)?Data$/) - sumK(a.calls, /^buffer(Sub)?Data$/)); bufB.push(sumK(b.bytes, /^buffer(Sub)?Data$/) - sumK(a.bytes, /^buffer(Sub)?Data$/));
     }
     rec.on = false;
     const prof = (await post('Profiler.stop')).profile;
     // THE OWNER CENSUS (one frame): every draw by its material's owner - draws, triangles drawn, the geometry's vertices,
     // its bytes (attributes + index, counted once a geometry), indexed or not, and its attributes' names (the vertex format)
-    const own = {}; { const rb = R.renderBufferDirect, seen = new Set();
+    const own = {}, upd = {}; { const rb = R.renderBufferDirect, seen = new Set();
       R.renderBufferDirect = function (cam, fog, geo, m, o, grp) {
         const k = [].concat((m && m.userData && m.userData.progOwner) || (o && o.userData && o.userData.censusOwner) || (m && m.type) || '?')[0];
         const e = own[k] || (own[k] = { draws: 0, tris: 0, verts: 0, geoKB: 0, nonIdx: 0, attrs: new Set(), side: new Set() });
@@ -151,7 +152,14 @@ async function pageRun() {
           if (!seen.has(geo)) { seen.add(geo); e.verts += pos.count; if (!idx) e.nonIdx++; let b = idx ? idx.array.byteLength : 0;
             for (const an in geo.attributes) { const a = geo.attributes[an]; b += (a.array ? a.array.byteLength : 0); e.attrs.add(an + (a.itemSize ? a.itemSize : '')); } e.geoKB += b / 1024; } } catch (er) {}
         return rb.apply(this, arguments); };
-      await P.frames(1); R.renderBufferDirect = rb; }
+      const ver = new Map(), ownOf = new Map(); if (rec.scene) rec.scene.traverse(o => { if (!o.isMesh || !o.geometry) return; const m = Array.isArray(o.material) ? o.material[0] : o.material;
+        ownOf.set(o.geometry, [].concat((m && m.userData && m.userData.progOwner) || (o.userData && o.userData.censusOwner) || (m && m.type) || '?')[0]);
+        for (const an in o.geometry.attributes) { const at = o.geometry.attributes[an]; ver.set(at, at.version); } if (o.geometry.index) ver.set(o.geometry.index, o.geometry.index.version); });
+      await P.frames(1); R.renderBufferDirect = rb;
+      if (rec.scene) { const done = new Set(); rec.scene.traverse(o => { if (!o.isMesh || !o.geometry || done.has(o.geometry)) return; done.add(o.geometry); const k = ownOf.get(o.geometry) || '(new) ' + ((o.material && o.material.userData && o.material.userData.progOwner) || o.name || o.type);
+        const add = (an, at) => { if (!ver.has(at) || at.version === ver.get(at)) return; const e = upd[k] || (upd[k] = { attrs: new Set(), kb: 0, n: 0 }); e.n++; e.attrs.add(an);
+          const r = at.updateRanges && at.updateRanges.length ? at.updateRanges.reduce((s, q) => s + q.count, 0) * (at.array.BYTES_PER_ELEMENT || 4) : at.array.byteLength; e.kb += r / 1024; };
+        for (const an in o.geometry.attributes) add(an, o.geometry.attributes[an]); if (o.geometry.index) add('index', o.geometry.index); }); } }
     const ownRows = Object.entries(own).sort((a, b) => b[1].tris - a[1].tris).map(([k, e]) => ({ k, draws: e.draws, tris: e.tris, verts: e.verts, geoKB: Math.round(e.geoKB), nonIdx: e.nonIdx, side: [...e.side].join('/'), attrs: [...e.attrs].join(',') }));
     // the profile by file (self time), and the top functions
     const byFile = {}, byFn = {}; { const nodes = new Map(prof.nodes.map(n => [n.id, n])); const dts = prof.timeDeltas;
@@ -165,7 +173,7 @@ async function pageRun() {
       tris: Object.fromEntries(Object.entries(tpass).map(([k, a]) => [k, med(a)])), programs: progs, texUpFrames: up.filter(x => x > 0).length, texUpCalls: up.reduce((s, x) => s + x, 0), texUpMB: r2(upB.reduce((s, x) => s + x, 0) / 1048576),
       bootS: Math.round((tg - t0) / 1000), rollS: Math.round((tr - tg) / 1000), errors: P.errors.length, simInfo,
       files: Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, x]) => [k, r2(x / FRAMES)]),
-      fns: Object.entries(byFn).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, x]) => [k, r2(x / FRAMES)]), owners: ownRows };
+      fns: Object.entries(byFn).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, x]) => [k, r2(x / FRAMES)]), owners: ownRows, bufCalls: med(bufC), bufKB: Math.round(med(bufB) / 1024), updates: Object.entries(upd).sort((a, b) => b[1].kb - a[1].kb).map(([k, e]) => ({ k, kb: Math.round(e.kb), n: e.n, attrs: [...e.attrs].join(',') })) };
     rows.push(row);
     console.log('PAGE ' + v + ' (' + (PHONE ? 'phone profile, ' + (W.GFX && W.GFX.get ? W.GFX.get('preset') + ' scale ' + W.GFX.get('scale') : '?') : PRESET) + '): frame ' + row.frameMed + ' ms (p90 ' + row.frameP90 + '), render ' + row.renderMed + ' | draws ' + JSON.stringify(row.draws) + ' | tris ' + JSON.stringify(row.tris) +
       ' | programs ' + progs + ' | tex uploads: ' + row.texUpCalls + ' calls on ' + row.texUpFrames + '/' + FRAMES + ' frames, ' + row.texUpMB + ' MB | boot ' + row.bootS + ' s, roll-out ' + row.rollS + ' s, page errors ' + row.errors);
@@ -174,6 +182,7 @@ async function pageRun() {
     console.log('   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):');
     for (const o of ownRows.slice(0, 30)) console.log('     ' + String(o.draws).padStart(4) + String(o.tris).padStart(8) + String(o.verts).padStart(8) + String(o.geoKB).padStart(7) + String(o.nonIdx).padStart(4) + '  ' + o.side.padEnd(5) + ' ' + o.k + '  [' + o.attrs + ']');
     console.log('   OWNERS TOTAL: draws ' + ownRows.reduce((s, o) => s + o.draws, 0) + ', tris ' + ownRows.reduce((s, o) => s + o.tris, 0) + ', geo MB ' + r2(ownRows.reduce((s, o) => s + o.geoKB, 0) / 1024));
+    console.log('   BUFFER UPLOADS a frame (median): ' + row.bufCalls + ' calls, ' + row.bufKB + ' KB; attributes updated on the census frame, by owner: ' + row.updates.slice(0, 20).map(u => u.k + ' ' + u.kb + ' KB (' + u.n + ': ' + u.attrs + ')').join(' | '));
     if (P.errors.length) console.log('   errors: ' + P.errors.slice(0, 3).join(' | ').slice(0, 500));
     fs.writeFileSync(path.join(OUT, 'page_' + v.replace(/[+]/g, 'P').replace(/-/g, 'M') + '.json'), JSON.stringify(row, null, 1));
     try { P.close && P.close(); } catch (e) {}
