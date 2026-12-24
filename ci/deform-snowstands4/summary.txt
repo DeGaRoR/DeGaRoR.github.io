@@ -1,0 +1,9 @@
+DONE SNOWSTANDS {"n":1,"over8":[]}
+
+GRID table:
+| aerodrome | snow cells (4 m) | codes | cells > 8 % | share | past their snow breakout (packed 8, powder 24, wet 20 %) | steepest % | at (x, z, code) |
+|---|---|---|---|---|---|---|---|
+| mt_strip | 196 | {"8":34,"9":162} | 101 | 51.5 % | 1 {"8":1} | 16 | [9417,-5962,9] |
+
+PAST BREAKOUT lines:
+PAST BREAKOUT mt_strip x 9209 z -5946 code 8 grade 13.5 %

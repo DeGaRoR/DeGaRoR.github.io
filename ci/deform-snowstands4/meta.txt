@@ -1,0 +1,7 @@
+job: deform-snowstands4 (from * Deform)   helper 9   out: claude/ci-results-deform-snowstands4 (claim 2026-12-24T11:50:03Z, from origin/master)
+tree a55b84b23b449447ce971f053af6073cec926d00 (claude/deform-snowstands-probe, parent c472210f7)   git rev-parse HEAD: a55b84b23b449447ce971f053af6073cec926d00   is-shallow: false
+a detached worktree of a fresh full-history clone (git clone --filter=blob:none). Build never committed.
+from flyDiy/:
+  node tools/build.js > ../ci/deform-snowstands4/build.log 2>&1      2026-12-24T11:51:41Z -> 2026-12-24T11:51:43Z, exit 0
+  timeout 3600 node --max-old-space-size=4096 tools/_snow_stands.js --grid > ../ci/deform-snowstands4/stands.log 2>&1; echo "exit $?" >> ../ci/deform-snowstands4/stands.log      2026-12-24T11:51:43Z -> 2026-12-24T11:51:57Z, exit 0
+nproc: 4   node -v: v22.24.0
