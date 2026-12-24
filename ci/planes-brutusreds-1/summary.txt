@@ -1,1 +1,44 @@
-RUNNING planes-brutusreds-1 (helper 6)
+DONE planes-brutusreds-1 (helper 6)
+Each side: fresh detached worktree, HEAD checked, node tools/build.js run from flyDiy/ (not committed). Gate files run directly with node, one at a time, from flyDiy/tools (run_gates' cwd). Verdicts only from GATE lines. No kills and no exit code null, so no re-runs.
+P = 89574f691043532c909dd20a2f7f5f7f37cec3af (claude/planes-brutusreds-1); B = c361a101f40f192c15f08f699682815e434c046b (its parent, claude/a0-brutus-1).
+
+=== PART A: gate | P | B ===
+PARTS          | PASS | FAIL
+   B:  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cw_scoop2On cw_scoop2Rev cw_scoop2Z cw_scoop2Y cw_scoop2Depth ... (the cw_scoop2* rows)
+   B:  FAIL selecting the root does not show every row the editor renders — 1766 vs 1784
+ENERGY         | PASS | FAIL
+   B:  FAIL load: a loaded build seeds the energy panel, unconditionally
+CARDDRAG       | PASS | FAIL
+   B:  FAIL C the card-like #gImpNote is draggable (card_drag.js CARDS) or allow-listed with its reason
+GAMEPREM       | PASS | FAIL (1 of 696)
+   B:  - page: import tells the player document
+JOINPARITY     | 1 FAIL | 1 FAIL   (the verdict line on both sides: "GATE JOINPARITY: 1 FAIL")
+   P:  FAIL no tool flies a validated build raw: _angledleg_check.js, _cowl_check.js
+   B:  FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+   -> as Planes expected: P still lists _angledleg_check.js and _cowl_check.js and no longer lists _cage_crew.js.
+COMMITHYGIENE  | PASS | PASS   (0 findings on both sides; history was not deepened, and the gate raised no shallow-history complaint)
+Planes' expectation (PARTS, ENERGY, CARDDRAG, GAMEPREM red on B and PASS on P): CONFIRMED.
+
+=== PART B: bisect CLIP (BAD = a line with both "edFit_liftstrut [wing]" and "INSIDE edLegR") over git log --first-parent df5e50ba9..7facf5224 (16 merges) ===
+FIRST BAD MERGE: 6f35554915a9ba88fa7156eb83de3ab207616972 (merge 1 of 16, the first merge after df5e50ba9)
+  subject: brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+  count of such lines: 16 (identical to 7facf5224's 16), e.g.:
+  FAIL stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83)
+ends: df5e50ba9 = 0 lines (GATE CLIP: PASS) GOOD; 7facf5224 = 16 lines (GATE CLIP: FAIL) BAD - the ends are confirmed.
+bisect points (in order tried):
+  df5e50ba9 (end)        GOOD  0  GATE CLIP: PASS
+  7facf5224 (merge 16)   BAD  16  GATE CLIP: FAIL
+  c188bbbbe (merge 8)    BAD  16  GATE CLIP: FAIL
+  5f7a51cb3 (merge 4)    BAD  16  GATE CLIP: FAIL
+  97d4274d0 (merge 2)    BAD  16  GATE CLIP: FAIL
+  6f3555491 (merge 1)    BAD  16  GATE CLIP: FAIL   -> first bad
+
+=== PART C: REALBAND camelm ===
+camelm red already at df5e50ba9.
+  df5e50ba9:  FAIL camelm moved, the core changed (3fce445188586285 -> 7cca13919d1174bd): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+  7facf5224:  FAIL camelm moved, the core changed (3fce445188586285 -> 71253b38888882ae): (the same mass numbers)
+  c361a101f:  FAIL camelm moved, the core changed (3fce445188586285 -> 617659acd0e922f4): (the same mass numbers)
+  (GATE REALBAND: FAIL at all three.) No bisect needed. Only the "->" core hash differs between the three; the mass deltas are the same.
+  Note: _realband_check.js was run with run_gates' own argv for REALBAND (--selftest --jobs=2), from flyDiy/tools.
+
+Raw logs beside this file: A_<P|B>_<GATE>.log, CLIP_<sha>.log, REALBAND_<sha>.log, pt_<sha>.mk (the HEAD check and build for each point).
