@@ -1,0 +1,48 @@
+pl-fast-pb2 at 7d17d741341deb0e283be26babbc5bf2dd0f212d (rev-parse 7d17d741341deb0e283be26babbc5bf2dd0f212d); local build 871b6ba2ffaf, not committed, not pushed; alone on the box; planted red, proof only: expected FAIL with differing > 0
+
+== EDITFASTEQ per-plane lines, word for word ==
+  cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 162636, sections checked 0 | differing 26146 (no fillet drawn on this aeroplane)  FAIL  (570 s)
+
+ref sha: 7d17d741341deb0e283be26babbc5bf2dd0f212d
+exit code: 1
+build id: 871b6ba2ffaf
+
+== GATE lines ==
+GATE EDITFASTEQ: FAIL (1)
+
+== FAIL rows (all gates) ==
+  cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 162636, sections checked 0 | differing 26146 (no fillet drawn on this aeroplane)  FAIL  (570 s)
+
+== gate time table ==
+(no summary table in the output: the runner did not finish)
+--- last 30 lines ---
+  parkX          DIFFERED: 2420 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  dashCrown      DIFFERED: 968 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  pilFist        DIFFERED: 2420 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  li_bayChord    DIFFERED: 484 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  paxSeatBays    DIFFERED: 2180 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  accDetail      DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  wgDx           DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  wgTipFull      DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  wgFlapSpan     DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  finZ           DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  stChordTip     DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  stCant         DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  eng_mountGap   DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  eng_fuelY      DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_cowlLen     DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_sqAftTop    DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_faceRise    DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_lobeT       DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_pairY       DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_scoopZ      DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_scoopLipDepth DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cw_fastD       DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  s1Sink         DIFFERED: 366 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  s1_bungeeSpan  DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  s2_twSpringDrop DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  s2R            DIFFERED: 244 answer(s); first rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+  cub     sliders moved 39 of 39 (every 9th of 343, from 0) | rays checked 162636, sections checked 0 | differing 26146 (no fillet drawn on this aeroplane)  FAIL  (570 s)
+     first difference: rayAt y -0.3978358518427501 z 0.010256719999999844 side 1: null vs 0.33043722815918264
+GATE EDITFASTEQ: FAIL (1)
+

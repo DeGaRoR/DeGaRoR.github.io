@@ -1,0 +1,6 @@
+ref: pl-fast-pb2
+sha: 7d17d741341deb0e283be26babbc5bf2dd0f212d
+cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_editfast_eq_check.js --builds cub
+start: 2026-12-24T01:44:49Z
+end: 2026-12-24T01:54:21Z
+node: v22.24.0
