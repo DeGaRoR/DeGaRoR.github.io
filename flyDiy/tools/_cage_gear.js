@@ -717,7 +717,12 @@ function nacellesOf(scene) {
     const V = [], F = [];
     for (const o of skins) {
       M.multiplyMatrices(inv, o.matrixWorld);
-      const pa = o.geometry.attributes.position, ix = o.geometry.index, base = V.length;
+      // WS-554 B: THE SKIN AS THE COWL MADE IT (userData.wellGeo0), never the one nacWellApply (_cage_ui.js) cut in place
+      // with the LAST build's wells: a release that did not run the cowl again (a gear row's plan) measured the nacelle
+      // with the old wells in it, the whole build a fresh one - the DC-3's mains folded, stowed and cut other than the plain
+      // build's (GATE INSTANTREL gearRetFrac: the lift 1.0038 vs 1.2243 m, the wells' wing litres 30.6 vs 98.1)
+      const g = o.userData.wellGeo0 || o.geometry;
+      const pa = g.attributes.position, ix = g.index, base = V.length;
       for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M); V.push([v.x, v.y, v.z]); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); }
       const n = ix ? ix.count : pa.count;
       for (let t = 0; t + 2 < n; t += 3) F.push([0, 1, 2].map(q => base + (ix ? ix.getX(t + q) : t + q)));
@@ -3405,27 +3410,64 @@ const dispose = o => {
 // ws554b-g1) measured cowlDeck one ulp apart the short way and the long way (0.6780604099799512 / ...511, the drag had moved
 // the sit's pitch). A mesh not under the layers' scene (no post yet) is read through its matrixWorld, as before the fix.
 let cowlRef = null;                                  // the layers' frame, set by this layer's post (ctx.scene)
-function cowlTable() {
-  const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
-  if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
-  const V = [], F = [], q = new THREE.Vector3(), M = new THREE.Matrix4(), chain = [];
+// WS-554 B: THE TABLE KEPT WHILE THE COWL STANDS. The census (DC-3, Lab, HP) found this slice in every gear build - ~60 ms
+// a build there, the gear layer's largest single cost, on every drag tick of a gear row - while the cowl layer had not run
+// (its shells the same meshes, the same geometry, the same place). ONE READER, cowlMeshes, gives each shell mesh and the
+// matrix it is read through (COWL-FRAME's inverse(layers' frame) x matrixWorld); the key is built from exactly that - each
+// mesh's geometry (uuid, position and index versions and counts) and its matrix, in order - and the slice applies the same
+// matrices, so the key cannot miss what the slice reads. A stand move leaves the matrices in the layers' frame unchanged
+// (the table there IS the same: it stays); a cowl or body move changes them (it slices again). The table is read-only
+// (meshAirframe's closures over its own arrays), so the kept one answers to the bit
+let COWL_TAB = null;
+function cowlMeshes(sh) {
+  const out = [], chain = [];
   for (const s of sh) {
     if (!s || !s.traverse) continue;
     let root = s; while (root.parent) root = root.parent;
     root.updateMatrixWorld(true);
     s.traverse(o => {
-      if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
-      const pos = o.geometry.attributes.position, base = V.length, idx = o.geometry.index;
+      // WS-554 B: THE SKIN AS THE COWL MADE IT, never the wells' cut. nacWellApply (_cage_ui.js) re-cuts the nacelles'
+      // skins in place with the gear's LAST wells (userData.wellGeo0 keeps the first geometry); a release that did not run
+      // the cowl again (a gear row's plan) read the shells cut by the wells of the build before, the whole build fresh
+      // ones: the DC-3's nacelle wells and the mains' lift came out of the drag other than the plain build's (GATE INSTANTREL
+      // gearRetFrac: lift 1.0038 vs 1.2243, the wells' wing litres 30.6 vs 98.1). The doors and the nacelles' points read
+      // wellGeo0 already
+      const g = (o.isMesh && o.userData && o.userData.wellGeo0) || o.geometry;
+      if (!o.isMesh || !g || !g.attributes || !g.attributes.position) return;
+      const M = new THREE.Matrix4();
       chain.length = 0; let p = o; while (p && p !== cowlRef) { chain.push(p); p = p.parent; }
-      if (cowlRef && p === cowlRef) { M.identity(); for (let i = chain.length - 1; i >= 0; i--) M.multiply(chain[i].matrix); }
+      if (cowlRef && p === cowlRef) { for (let i = chain.length - 1; i >= 0; i--) M.multiply(chain[i].matrix); }
       else M.copy(o.matrixWorld);
-      for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
-      if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
-      else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
+      out.push({ o, M, g });
     });
+  }
+  return out;
+}
+function cowlTable() {
+  const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
+  if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
+  const ms = cowlMeshes(sh);
+  let key = '';
+  for (const { M, g } of ms) {
+    key += g.uuid + ':' + g.attributes.position.version + ':' + g.attributes.position.count + ':' + (g.index ? g.index.version + '/' + g.index.count : '-') + ':' + M.elements.join(',') + ';'; }
+  if (COWL_TAB && COWL_TAB.key === key) return COWL_TAB.AF;
+  const AF = cowlSlice(ms);
+  COWL_TAB = { key, AF };
+  return AF;
+}
+function cowlSlice(ms) {
+  const V = [], F = [], q = new THREE.Vector3();
+  for (const { M, g } of ms) {
+    const pos = g.attributes.position, base = V.length, idx = g.index;
+    for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
+    if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
+    else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
   }
   return F.length ? GG.meshAirframe(V, F) : null;
 }
+// (WS-554 B: GATE INSTANT reads the kept table beside a fresh slice - the same matrices, read again)
+if (typeof window !== 'undefined') window.CAGE_COWL_TAB = { table: () => cowlTable(), kept: () => (COWL_TAB ? COWL_TAB.AF : null),
+  fresh: () => { const sh = window.CAGE_COWL_SHELLS; return sh && sh.length && typeof THREE !== 'undefined' ? cowlSlice(cowlMeshes(sh)) : null; } };
 let cowlAF = null;
 function withCowl(AF) {
   if (!AF) return AF;
