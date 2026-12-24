@@ -1,4 +1,4 @@
-IN PROGRESS (14 of 20 lines done) - PASS 72 / FAIL 7 / NO VERDICT 0 / SKIPPED 3 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+IN PROGRESS (16 of 20 lines done) - PASS 79 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -106,3 +106,13 @@ TUTORFLY         PASS
 WS087            PASS
 RECDIVERGE       PASS
 SKISEL           PASS
+PILOTPAGE        SKIPPED-BROWSER (tour_real.js)
+DERIVED list:10  PASS
+DERIVED list:54  PASS
+DERIVED list:6   PASS
+DERIVED list:23  PASS
+DERIVED list:57  PASS
+DERIVED list:105 PASS
+DERIVED list:111 PASS
+DERIVED list:58  FAIL   | GATE DERIVED: FAIL
+    FAIL list:58 PC-6 on Wiplines
