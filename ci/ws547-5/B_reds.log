@@ -1,0 +1,101 @@
+[run_gates] 0/83 jobs done · running TREESHEETS 30 s, CLOUDSOFT 30 s
+[run_gates] 0/83 jobs done · running TREESHEETS 60 s, CLOUDSOFT 60 s
+[run_gates] 0/83 jobs done · running TREESHEETS 90 s, CLOUDSOFT 90 s
+[run_gates] 0/83 jobs done · running TREESHEETS 120 s, CLOUDSOFT 120 s
+[run_gates] 0/83 jobs done · running TREESHEETS 150 s, CLOUDSOFT 150 s
+[run_gates] 0/83 jobs done · running TREESHEETS 180 s, CLOUDSOFT 180 s
+[run_gates] 0/83 jobs done · running TREESHEETS 210 s, CLOUDSOFT 210 s
+[run_gates] 0/83 jobs done · running TREESHEETS 240 s, CLOUDSOFT 240 s
+[run_gates] 0/83 jobs done · running TREESHEETS 270 s, CLOUDSOFT 270 s
+[run_gates] 0/83 jobs done · running TREESHEETS 300 s, CLOUDSOFT 300 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 330 s, INSTANT 25 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 360 s, INSTANT 55 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 390 s, INSTANT 85 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 420 s, INSTANT 115 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 450 s, INSTANT 145 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 480 s, INSTANT 175 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 511 s, INSTANT 205 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 541 s, INSTANT 235 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 571 s, INSTANT 266 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 601 s, INSTANT 296 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 631 s, INSTANT 326 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 661 s, INSTANT 356 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 691 s, INSTANT 386 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 721 s, INSTANT 416 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 751 s, INSTANT 446 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 781 s, INSTANT 476 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 811 s, INSTANT 506 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 841 s, INSTANT 536 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 871 s, INSTANT 566 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 901 s, INSTANT 596 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 931 s, INSTANT 626 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 961 s, INSTANT 656 s
+[run_gates] 1/83 jobs done · running CLOUDSOFT 991 s, INSTANT 686 s
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:35671/flyDiy/index.html?gfx=potato
+  .    boot gone after 98 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: premises: the built links"}
+  FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"boot":"loading","body":"fl2 mode-ws","holds":{"holdRender":true,"rollHold":false,"craftAway":0,"inGarage":true,"running":true},"uiHolds":[],"visibility":"visible","rafPerS":133,"rafByName":{"tick":483,"loop":161},"rendererFramesPerS":322,"aaRenderPerS":0,"simT":-1,"url":"http://localhost:35671/flyDiy/index.html?gfx=potato","errors":[],"ageS":306}
+  ok   [potato] 5 the scene target at zero samples with a depth texture (before null, after {"tier":"full","mark":0,"rt":{"samples":0,"depth":true,"w":300,"h":675}})
+  FAIL [potato] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+  ok   [potato] 7 no page exception from the load through the frames (0)
+  .    [potato] 306 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:33075/flyDiy/index.html?gfx=potato
+  .    boot gone after 81 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Glider Field"}
+  FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/tmp/claude-0/s/123282274936/scratchpad/wb/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [aaoff] 710 s
+GATE CLOUDSOFT: FAIL
+(exit code 1)
+[run_gates] 2/83 jobs done · running INSTANT 716 s, NOCONES 5 s
+[run_gates] 3/83 jobs done · running NOCONES 35 s, IMPSHARE 1 s
+[run_gates] 3/83 jobs done · running NOCONES 65 s, IMPSHARE 31 s
+[run_gates] 3/83 jobs done · running NOCONES 95 s, IMPSHARE 61 s
+[run_gates] 3/83 jobs done · running NOCONES 125 s, IMPSHARE 91 s
+[run_gates] 3/83 jobs done · running NOCONES 155 s, IMPSHARE 121 s
+[run_gates] 3/83 jobs done · running NOCONES 185 s, IMPSHARE 151 s
+[run_gates] 3/83 jobs done · running NOCONES 215 s, IMPSHARE 181 s
+[run_gates] 3/83 jobs done · running NOCONES 245 s, IMPSHARE 211 s
+[run_gates] 3/83 jobs done · running NOCONES 275 s, IMPSHARE 241 s
+[run_gates] 3/83 jobs done · running NOCONES 305 s, IMPSHARE 271 s
+[run_gates] 3/83 jobs done · running NOCONES 335 s, IMPSHARE 301 s
+[run_gates] 3/83 jobs done · running NOCONES 365 s, IMPSHARE 331 s
+[run_gates] 3/83 jobs done · running NOCONES 395 s, IMPSHARE 361 s
+[run_gates] 3/83 jobs done · running NOCONES 425 s, IMPSHARE 391 s
+[run_gates] 3/83 jobs done · running NOCONES 455 s, IMPSHARE 421 s
+[run_gates] 4/83 jobs done · running IMPSHARE 451 s, BETA 19 s
+[run_gates] 4/83 jobs done · running IMPSHARE 481 s, BETA 49 s
+[run_gates] 4/83 jobs done · running IMPSHARE 511 s, BETA 79 s
+[run_gates] 4/83 jobs done · running IMPSHARE 542 s, BETA 109 s
+[run_gates] 4/83 jobs done · running IMPSHARE 572 s, BETA 139 s
+[run_gates] 4/83 jobs done · running IMPSHARE 602 s, BETA 169 s
+[run_gates] 4/83 jobs done · running IMPSHARE 632 s, BETA 199 s
+[run_gates] 4/83 jobs done · running IMPSHARE 662 s, BETA 229 s
+[run_gates] 4/83 jobs done · running IMPSHARE 692 s, BETA 259 s
+[run_gates] 4/83 jobs done · running IMPSHARE 722 s, BETA 289 s
+[run_gates] 4/83 jobs done · running IMPSHARE 752 s, BETA 319 s
+[run_gates] 4/83 jobs done · running IMPSHARE 782 s, BETA 349 s
+[run_gates] 5/83 jobs done · running IMPSHARE 812 s, ROUNDTRIP 0 s
+[run_gates] 5/83 jobs done · running IMPSHARE 842 s, ROUNDTRIP 30 s

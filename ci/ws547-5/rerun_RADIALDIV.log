@@ -1,0 +1,12 @@
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+RADIALDIV FAIL  1714.5 s
+total           1714.5 s
+
+BATTERY: FAIL — never deliver red.
