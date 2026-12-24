@@ -1,0 +1,401 @@
+{
+ "about": "GATE FRAMECOST's recorded impostor-sheet statistics (tools/_fake_gl.js opts.sheetStats; the user's yes 24 Dec via A0 to REDS' harness proposal of reds-fcld-1). Taken from the flight logs' 'impostor sheet L<n> <key> <series> <verdict> cover <%> mean <byte> ... try <n>' lines of two real browsers (the logs themselves are private and not committed). Every sheet read GOOD at try 0, so a real GPU never re-bakes a sheet; the recording GL answers every sheet read with ONE pair, the median of these (the verdict is binary: any pair above the floors takes the same GOOD path), and plants one EMPTY read on the Cub.",
+ "sources": [
+  "3080, 21 Dec 2026",
+  "1060, 19 Dec 2026"
+ ],
+ "sheets": 54,
+ "good": 54,
+ "retriesSeen": 0,
+ "answer": {
+  "cover": 0.04935,
+  "mean": 67.4
+ },
+ "thinnest": {
+  "cover": 0.00648,
+  "mean": 17.3
+ },
+ "floors": "imp_hold.js: EMPTY below cover 0.005 (thin series 0.001), BLACK below mean byte 8",
+ "series": {
+  "cedar_tree.glb|Cedar_LOD0 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.23851,
+    "mean": 59.5,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.22651,
+    "mean": 60.1,
+    "try": 0
+   }
+  },
+  "cedar_tree.glb|Cedar_LOD0 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.03831,
+    "mean": 61.7,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.04935,
+    "mean": 67.4,
+    "try": 0
+   }
+  },
+  "fir_tree_georgeous.glb|Fir01_LOD0 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.1967,
+    "mean": 91.7,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.18821,
+    "mean": 90.6,
+    "try": 0
+   }
+  },
+  "fir_tree_georgeous.glb|Fir01_LOD0 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.03614,
+    "mean": 59.5,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.04535,
+    "mean": 63.6,
+    "try": 0
+   }
+  },
+  "larch_tree.glb|Larch_LOD0 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.17173,
+    "mean": 83.3,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.14782,
+    "mean": 82.6,
+    "try": 0
+   }
+  },
+  "larch_tree.glb|Larch_LOD0 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02344,
+    "mean": 98.7,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02963,
+    "mean": 104,
+    "try": 0
+   }
+  },
+  "spruce_tree.glb|Spruce_LOD0 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.15365,
+    "mean": 83.4,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.13905,
+    "mean": 83.6,
+    "try": 0
+   }
+  },
+  "spruce_tree.glb|Spruce_LOD0 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02474,
+    "mean": 67.9,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02762,
+    "mean": 71,
+    "try": 0
+   }
+  },
+  "pine_georgeous.glb|Pine01_LOD0 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.04073,
+    "mean": 68.1,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02416,
+    "mean": 74.4,
+    "try": 0
+   }
+  },
+  "pine_georgeous.glb|Pine01_LOD0 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01106,
+    "mean": 77.8,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01544,
+    "mean": 86.5,
+    "try": 0
+   }
+  },
+  "pine_evolveduk.glb|Tree_0 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.07091,
+    "mean": 91.3,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.03426,
+    "mean": 89.8,
+    "try": 0
+   }
+  },
+  "pine_evolveduk.glb|Tree_0 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01983,
+    "mean": 80.8,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02368,
+    "mean": 86.9,
+    "try": 0
+   }
+  },
+  "birch|Birch1_20 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.17942,
+    "mean": 48.5,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.17105,
+    "mean": 48.2,
+    "try": 0
+   }
+  },
+  "birch|Birch1_20 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.00987,
+    "mean": 48.4,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01372,
+    "mean": 55.6,
+    "try": 0
+   }
+  },
+  "birch|Birch2_21 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.17069,
+    "mean": 47.7,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.16502,
+    "mean": 47.7,
+    "try": 0
+   }
+  },
+  "birch|Birch2_21 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.00707,
+    "mean": 49.3,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01062,
+    "mean": 59.2,
+    "try": 0
+   }
+  },
+  "birch|Birch3_26 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.17057,
+    "mean": 48.5,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.16007,
+    "mean": 47.5,
+    "try": 0
+   }
+  },
+  "birch|Birch3_26 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01296,
+    "mean": 18.5,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01662,
+    "mean": 20.6,
+    "try": 0
+   }
+  },
+  "maple|Maple_24 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.21756,
+    "mean": 53.6,
+    "try": 0
+   }
+  },
+  "maple|Maple_24 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02463,
+    "mean": 17.3,
+    "try": 0
+   }
+  },
+  "oak|Oak_25 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.22962,
+    "mean": 57.2,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.22578,
+    "mean": 57.2,
+    "try": 0
+   }
+  },
+  "oak|Oak_25 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.06135,
+    "mean": 27,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.06797,
+    "mean": 28.2,
+    "try": 0
+   }
+  },
+  "ash|AshTree_1 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.19705,
+    "mean": 75.9,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.20237,
+    "mean": 76.3,
+    "try": 0
+   }
+  },
+  "ash|AshTree_1 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.01647,
+    "mean": 69.8,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.02029,
+    "mean": 73.8,
+    "try": 0
+   }
+  },
+  "dead_deciduous|DeciduousDead1_29 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.07671,
+    "mean": 42.8,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.06484,
+    "mean": 41.6,
+    "try": 0
+   }
+  },
+  "dead_deciduous|DeciduousDead2_28 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.00814,
+    "mean": 24.1,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.00966,
+    "mean": 25.5,
+    "try": 0
+   }
+  },
+  "pine_lampi.glb|bark04_0 rungs": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.06421,
+    "mean": 82.9,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.07275,
+    "mean": 87.4,
+    "try": 0
+   }
+  },
+  "pine_lampi.glb|bark04_0 snag": {
+   "3080, 21 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.00648,
+    "mean": 69.7,
+    "try": 0
+   },
+   "1060, 19 Dec 2026": {
+    "verdict": "GOOD",
+    "cover": 0.0104,
+    "mean": 81.9,
+    "try": 0
+   }
+  }
+ }
+}

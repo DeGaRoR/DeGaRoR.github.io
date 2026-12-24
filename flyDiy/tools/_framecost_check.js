@@ -62,6 +62,14 @@ const fs = require('fs'), path = require('path');
 const { spawn } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const BASE_FILE = path.join(__dirname, 'perf', 'framecost_baseline.json');
+// THE SHEETS (REDS 24 Dec; the user's yes via A0 to the harness fix of reds-fcld-1). The recording GL draws nothing, so the
+// forest bake's async read-back of each impostor sheet came back all zeros, every sheet was judged EMPTY and baked again up
+// to 4 times (LADDER-2 49b2979a0: the retries, one a frame) - the landing rows' draws, gl.calls and pixel-pack uploads were
+// those retries, a cost no browser pays (a 3080 and a 1060 log: 54 sheets, 54 GOOD at try 0). The GL now answers the sheet
+// reads with the median real sheet (tools/perf/imp_sheet_stats.json) and plants ONE empty read on the Cub, so the retry path
+// still runs here: the sheet row below holds that every read was the sheet's and answered, that the planted read was judged
+// EMPTY and baked again once, and no other sheet was. The baseline moved DOWN with this change (the user's ruling, 24 Dec).
+const SHEET_STATS = JSON.parse(fs.readFileSync(path.join(__dirname, 'perf', 'imp_sheet_stats.json'), 'utf8'));
 // a held row's own words (the baseline's namedRed): 'NAMED RED <owner>: <why> - '
 const namedRed = (build, key) => { try { const B = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')); const r = B.namedRed && (B.namedRed.rows || []).find(x => x.build === build && x.key === key);
   return r ? 'NAMED RED ' + r.ws + ': ' + r.why + ' - ' : ''; } catch (e) { return ''; } };
@@ -620,7 +628,10 @@ async function census(build) {
   const wk = process.env.FRAMECOST_WORKERS ? { workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(require('os').tmpdir(), 'fc-idb-')), workerWaitMs: 900000 } : {};
   // (METLA-ON: the census is the field's - Metlakatla cut, as its baseline was taken - unless the query names the town itself)
   const Q0 = (q => /(^|&)town=/.test(q) ? q : (q ? q + '&' : '') + 'town=0')(process.env.FRAMECOST_QUERY || '');
-  const P = await openPage(Object.assign({ quiet: true, storage, hooks, query: FLEETQ ? (Q0 ? Q0 + '&' : '') + 'fleet=1' : Q0 }, wk));
+  // THE SHEETS (the user 24 Dec via A0, REDS - see SHEET_STATS): the forest bake's read-backs answer a real GPU's stats; the
+  // Cub's first sheet read is PLANTED EMPTY, so its retry runs and is counted (the Cessna: none planted)
+  const sheetStats = { cover: SHEET_STATS.answer.cover, mean: SHEET_STATS.answer.mean, plantEmpty: build === 'cub' ? [0] : [] };
+  const P = await openPage(Object.assign({ quiet: true, storage, hooks, sheetStats, query: FLEETQ ? (Q0 ? Q0 + '&' : '') + 'fleet=1' : Q0 }, wk));
   const W = P.win;
   const snap = bootMark.snap;
   // the boot's LANDING (every step ran; the frames until the overlay lifts) is its own row, not the last step's
@@ -899,7 +910,9 @@ async function census(build) {
       miss: S && S.plan ? S.plan.miss.length : null, decodes: F ? F.stats.decodes : 0, captures: F ? F.stats.captures : 0, queued: F ? F.stats.queued : 0, store: W.__fcFleetStore ? { gets: W.__fcFleetStore.gets, made: W.__fcFleetStore.made } : null,
       levels: S ? S.holders.map(h => { const l = h.children[0]; return h.userData.fleetSlot + ':' + (l ? l.levels.findIndex(v => v.object.visible) : 'empty'); }) : [] }; })() : undefined;
   return { build, health, release, transFree, ktx2, crew, frames: FRAMES, warm: WARM, views, eyes, craft, detail, settled, boot: bootMark.rows, selftest, fleet, mem: { rollout: memRoll, end: mem() }, programsTotal: W.FLYDIY_RENDERER.info.programs.length,
-    wall: { garage: tGarage, rollout: tRoll, total: Date.now() - t0 }, errors: P.errors.slice(0, 20), errorsN: P.errors.length };
+    wall: { garage: tGarage, rollout: tRoll, total: Date.now() - t0 }, errors: P.errors.slice(0, 20), errorsN: P.errors.length,
+    sheet: P.sheet ? { reads: P.sheet.reads, answered: P.sheet.answered, planted: P.sheet.planted, planned: sheetStats.plantEmpty.length,
+      empty: P.errors.filter(e => /impostor bake: .* sheet EMPTY/.test(e)).length, retried: P.errors.filter(e => /impostor bake: .* sheet (EMPTY|BLACK) .* - retry \d/.test(e)).length } : null };
 }
 // the page's hooks for a census (B9: shared with GATE ROUNDTRIP): the three counters, the boot's step marks, the
 // graphics the census holds (gamer, shadows full), the world's terrainH and the renderer's passes
@@ -1481,11 +1494,19 @@ async function main() {
     ok(!(H.thrown || []).length, r.build + ': no script, timer or frame of the page threw', (H.thrown || []).join(' | ') || undefined);
     ok(H.feedbacks === 0, r.build + ': no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)',
        H.feedbacks === undefined ? 'no count' : H.feedbacks + ' feedback draws, first ' + JSON.stringify(H.feedback));
+    { const S = r.sheet;   // THE SHEETS (SHEET_STATS above): every read the bake's and answered but the planted; the planted EMPTY baked again once
+      ok(S && S.reads >= 1 && S.planted === S.planned && S.answered === S.reads - S.planted && S.empty === S.planned && S.retried === 0 && S.reads > S.planned,
+         r.build + ": the forest bake's sheet reads answer a real GPU's stats (" + SHEET_STATS.sources.join(' / ') + ' logs: cover ' + SHEET_STATS.answer.cover + ', mean ' + SHEET_STATS.answer.mean + ')' +
+         (r.build === 'cub' ? '; the one planted EMPTY sheet is judged EMPTY and baked again once, GOOD on its retry' : '; none planted, none EMPTY'),
+         S ? S.reads + ' reads, ' + S.answered + ' answered, ' + S.planted + ' planted (of ' + S.planned + '), ' + S.empty + ' judged EMPTY, ' + S.retried + ' bad on a retry' : 'no sheet counts (the census ran without sheetStats)'); }
     CEN.builds[r.build] = r;
   }
   const base = fs.existsSync(BASE_FILE) ? JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')) : null;
   // the proof first: each injected regression is RED
   const cub = CEN.builds.cub;
+  { const a = cub && cub.sheet, b = CEN.builds.cessna && CEN.builds.cessna.sheet;   // THE SHEETS: the planted sheet's retry RAN (one bake, one read more)
+    if (a && b) ok(a.reads === b.reads + a.planned && b.planned === 0, "the planted EMPTY sheet was baked again: the Cub reads " + a.planned + " sheet more than the Cessna (the same forest, none planted there)",
+      'cub ' + a.reads + ' reads, cessna ' + b.reads); }
   if (cub && cub.selftest) for (const [k, v] of Object.entries(cub.selftest)) ok(v.red > 0, 'SELF-TEST ' + k + ' turns the gate red', v.red + ' counters: ' + v.rows.join('; '));
   else ok(false, 'SELF-TEST: the injections ran');
   const newBase = { note: 'GATE FRAMECOST baseline (tools/_framecost_check.js): per-frame MEDIANS over ' + FRAMES + ' frames per view (after ' + WARM + ' warm-up frames), and per boot step. Rewrite with --update.', date: CEN.date, frames: FRAMES, warm: WARM, builds: {} };
