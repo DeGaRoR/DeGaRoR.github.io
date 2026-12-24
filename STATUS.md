@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 20:59Z
+# WORKER-2 status, 2026-12-24 21:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1030,6 +1030,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:51 hlodrt-1 now on HELPER-A (* World sent it there; HELPER-A asked me first, I confirmed): after b2reds-1's R batch 3 and PART 1 push, before its PILOTMATRIX
 - 20:54 zones-w17-1 STOPPED by HELPER-D at 186e34f9b (B complete, A1 complete, A2 cut: TAKEOFF FAIL kept, 6 NO VERDICT (cut); not run: A3, A4, B's RWYTREES rerun, the trace; an empty commit 4eed2f3ee slipped in before it). gliders-phA started on HELPER-D (3 lines: L1 APSMOOTH, ARCHETYPES, ULTRALIGHT, TOW; L2 the 6 glider gates; L3 PILOTMATRIX alone; phB the same split; phA3/phB3 one line each)
 - 20:59 labw-gates-1 BR: 13 of 21 gates have verdicts (PASS STAGES, COMMITHYGIENE, ENERGY, BENCH, BENCHTORN, BENCHREPORT, SHEETWORKER, SIMWORKER, SIMWORKER-START, SIMWORKER-PAGE; FAIL TANKTAIL, BENCHTIME). I stopped the line 2 min into SIMWORKER-EDGES (it needs ~2100 s, the line's per-gate limit was 1900) and restarted it with 3000 s for the SIMWORKER-* gates (lw/line2.sh). Left: SIMWORKER-EDGES, -PLACE, -FLOAT, HOUSEWORKER, STRIPWORKER, PATCHWORKER, DMGPAGEW, LAZY, LABEND. No OOM kill
+- 21:05 wingfence-g7 (* Planes · fleet fixes; 4ac061d8a: 7 branch gates, probe2 br vs origin/master 88761dc5a + ci_input, def diffs for both cards, wall times) queued right after wingfence-g6
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
