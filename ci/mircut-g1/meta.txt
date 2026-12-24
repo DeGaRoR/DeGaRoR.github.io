@@ -1,0 +1,2 @@
+sha: 66cd39a1e595342fa2b4a0114d7dc30dc2a2787f (claude/water-mircut-1), HEAD checked; fresh detached worktree; alone in the container; master deepened (--deepen=300) for COMMITHYGIENE
+note: at fetch time claude/water-mircut-1's tip was e44e4b26b (66cd39a1e is its ancestor); 66cd39a1e kept as given
