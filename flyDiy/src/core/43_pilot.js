@@ -4644,7 +4644,13 @@ function makePilot(sim, def, world, opts) {
           // 300 m, a taildragger at an altiport's hold with 8 m or more of strip behind it to gain backtracks to the upper end
           // whatever its run needs (lineupPose, the skip, places it there too). A tricycle cannot turn toward a point behind it
           // on a strip this narrow (TAXI's pivot is a taildragger's): its hold stays the graph's - OWED
-          if (!trike && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro &&
+          // SKI-HOLD 6 (skihold-3's B5: brutus's packed take-off never rolled in 150 s): A WHEEL-SKI AT AN ALTIPORT'S HOLD TAKES
+          // THE BACKTRACK STRAIGHT AWAY, lined up or not. The backtrack follows anyway on a firm or packed top (the rule below)
+          // and its pivot at the end lines it up; the line-up first (41 deg off, 3.8 m off the 12 m strip) merged along the
+          // strip at the usual pace and stopped 143 m down it, the backtrack took 50 s back up and the skis' cycle met the
+          // cut. Within the strip's half-width + 3 m, on its wheels (TAXI turns it on the spot)
+          const skiBack = SKISEL && !!ap.route.from.altiport && Math.abs(sCr) <= half + 3;
+          if (!trike && !ap.holdBack && ((onStrip && alig > 0.95) || skiBack) && isFinite(RgMin) && !sim.hydro &&
               (ap.route.from.len || 1100) < 300 && ap.takeoffDir) {
             const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
