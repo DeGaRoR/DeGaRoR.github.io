@@ -1,0 +1,22 @@
+# bad: [790154f72e85d7fe1420a704dd7f0cf6c40cad35] reds-3c (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+# good: [7da4f58361d2d56ef89652f01003b087883bf652] hotfix 92: merge claude/ready/editor-wins-29
+git bisect start '--first-parent' '790154f72e85d7fe1420a704dd7f0cf6c40cad35' '7da4f58361d2d56ef89652f01003b087883bf652'
+# bad: [37972fc95b41772f64416248bcedbd83b89070e5] Merge commit '008d91cf1' into claude/approach-least
+git bisect bad 37972fc95b41772f64416248bcedbd83b89070e5
+# bad: [ae8135964e9f3a7ea5c3f5a2989385e22f075768] PLANE-MAT + ROCK-CLIFF: the graphics menu rows - aircraft detail (auto / full / balanced / simple, Display) and rock texture (cliff / scans, Ground); a change reloads; GFX and SKIN run them
+git bisect bad ae8135964e9f3a7ea5c3f5a2989385e22f075768
+# bad: [a0938c032bc56136a919ae8fe3155298e75f101e] hotfix 152 - perf-lead-mist-1 (15962de47): a first visit on potato or retro takes the cloud-pass mist
+git bisect bad a0938c032bc56136a919ae8fe3155298e75f101e
+# good: [83652d1d235197458c772d84d71d078f3c3df55f] COVER-SLIDERS: one density slider per cover kind + the cover distance (the user 9 Dec: "sliders per type")
+git bisect good 83652d1d235197458c772d84d71d078f3c3df55f
+# bad: [fad5ec4e6367ed70948c20082ffe640b5292816f] Merge commit 'da40e2223' into claude/world-bench
+git bisect bad fad5ec4e6367ed70948c20082ffe640b5292816f
+# good: [3e7c6a21ccb99d1b2741e43943014d66ac849137] ground blend: each step says which of the user's TERRAIN STEPs it is (0 plain, 1 quick, 2 quick+ - its first piece, 3 today's look: full / lean far / lean)
+git bisect good 3e7c6a21ccb99d1b2741e43943014d66ac849137
+# good: [25abe88c8bc009d34c5a317a5ec2b45b23f432c3] ground_cost.js: a free eye has no orbit cam; the ground row's own v2 strip is kept (9 Dec stills turn)
+git bisect good 25abe88c8bc009d34c5a317a5ec2b45b23f432c3
+# bad: [62530fc553c9032dfa50150b9beca448c8f4c2ef] world-bench-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+git bisect bad 62530fc553c9032dfa50150b9beca448c8f4c2ef
+# bad: [6f308818a916780d9a95699e56b7741c97c39f50] world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)
+git bisect bad 6f308818a916780d9a95699e56b7741c97c39f50
+# first bad commit: [6f308818a916780d9a95699e56b7741c97c39f50] world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)

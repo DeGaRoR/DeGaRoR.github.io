@@ -5,3 +5,7 @@ ae8135964 exit 1 | 2026-12-12 PLANE-MAT + ROCK-CLIFF: the graphics menu rows - a
 a0938c032 exit 1 | 2026-12-10 hotfix 152 - perf-lead-mist-1 (15962de47): a first visit on potato or retro takes the cloud-pass mist
 83652d1d2 exit 0 | 2026-12-09 COVER-SLIDERS: one density slider per cover kind + the cover distance (the user 9 Dec: "sliders per type")
 fad5ec4e6 exit 1 | 2026-12-09 Merge commit 'da40e2223' into claude/world-bench
+3e7c6a21c exit 0 | 2026-12-09 ground blend: each step says which of the user's TERRAIN STEPs it is (0 plain, 1 quick, 2 quick+ - its first 
+25abe88c8 exit 0 | 2026-12-09 ground_cost.js: a free eye has no orbit cam; the ground row's own v2 strip is kept (9 Dec stills turn)
+62530fc55 exit 1 | 2026-12-09 world-bench-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+6f308818a exit 1 | 2026-12-09 world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kep
