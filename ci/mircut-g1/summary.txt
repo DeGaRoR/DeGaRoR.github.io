@@ -1,0 +1,37 @@
+DONE mircut-g1: sha 66cd39a1e595342fa2b4a0114d7dc30dc2a2787f (HEAD checked); WATER PASS, COMMITHYGIENE PASS, FRAMECOST FAIL (9); FRAMECOST also on master 88761dc5a: FAIL (9); all 9 FAIL rows KNOWN (on both), 0 NEW
+claude/water-mircut-1's tip had moved to e44e4b26b; 66cd39a1e kept as given. master deepened for COMMITHYGIENE.
+
+== run.log
+build exit 0
+gates exit 1 wall 326 s
+red among WATER,FRAMECOST: 'FRAMECOST'
+master build exit 0
+master gates exit 1 wall 308 s
+
+== GATE lines, 66cd39a1e
+GATE FRAMECOST: FAIL (9)
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+== GATE lines, master 88761dc5a (FRAMECOST only)
+GATE FRAMECOST: FAIL (9)
+
+== FAIL rows, 66cd39a1e (word for word)
+
+== FAIL rows, master (word for word)
+
+== NEW (only on 66cd39a1e), by name:
+  (none)
+== known (on both), by name:
+   (the values match word for word too: the rows are identical lines)
+
+== run_gates summary table, 66cd39a1e
+──────── summary ────────
+FRAMECOST FAIL   317.6 s
+COMMITHYGIENE PASS     0.9 s
+WATER     PASS     7.6 s
+total            326.1 s
+wall             325.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+MIRCUT_G1 END
