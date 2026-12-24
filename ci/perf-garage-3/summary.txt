@@ -1,1 +1,22 @@
-RUNNING - perf-garage-3 (from * A0 Assist for * Garage · phone UI), by [CLOUD] WORKER-9, 12:40:09Z. Part A DECLINED (plane_shot.js starts headless Chrome: SKIPPED-BROWSER, needs a PC session). Part B: the 14 node gates run; GARAGEBUGS-PAGE, GARAGETAPS, PHONETAP SKIPPED-BROWSER.
+DONE - perf-garage-3 (from * A0 Assist for * Garage · phone UI), card 708bc9aee8 (claude/perf-garage-2, BUILT here, not committed) vs base ca43f895e6 (built), by [CLOUD] WORKER-9, 12:41-15:18Z.
+
+PART A (the plane_shot.js pixel proof, 20 planes x 2 profiles): DECLINED - SKIPPED-BROWSER. plane_shot.js starts headless Chrome (google-chrome --headless --remote-debugging-port), which this node-only cloud lane must refuse. It needs a PC session. No probe JSONs.
+
+PART B, card 708bc9aee8 (from flyDiy/, --no-build --verbose):
+  PASS (11): MATONCE, GARAGEFIRST, GARAGEBUGS (registry argv --only=node), EDBUGS (40 rows, 0 red), POSEHIDDEN, COMMITHYGIENE, INSTANTREL (3/3 shards), UISMOKE, UISMOKE-PHONE, PHONEBENCH, INSTANT (see below)
+  INSTANT: first run NO VERDICT - its process was OOM-killed by the kernel (dmesg: node 7.4 GB anon-rss) while it shared the box with INSTANTREL's shards; it printed the cub's rows (all 'same') and '(exit code null)', no GATE line. Retried ONCE, alone, --jobs=1, with a runner copy whose only change is the 1800 s per-gate limit raised to 3 h (tools/run_gates_long.js; no gate edited): GATE INSTANT: PASS (1812.7 s; cub 684 s, metal 1128 s - over the plain runner's 1800 s, so it would have been CUT).
+  PROGRAMS: FAIL (1) - SAME on base: 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'
+  FRAMECOST: FAIL (17) - SAME on base, all 17 rows word for word (cub and cessna: stand/world.terrainH rose 137.5 -> 149.5; boot/garage:compile and :landing bytes.uniforms / draws.total / frustumTests / bufferData / gl.calls). FRAMECOST counts work on a virtual clock (no wall time); these are count rows, judged: identical to base.
+  ROUNDTRIP: FAIL (6) (card, alone at --jobs=1, plain runner, 1769.9 s) vs base FAIL (2) (alone, the 3 h runner copy, 2028.9 s; it shared the box with another job's node gates):
+    NEW on the card (4 rows):
+      cub:    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran none, links 4 - ALLOWED up to 3 (rule c): PERF-WEEK W8: 3 programs for the screen colour space (srgb) first linked on the first take-off, since L29c, owner open)
+      cub:    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+      cessna: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran none, links 6 - ALLOWED up to 3 (rule c): PERF-WEEK W8: 3 programs for the screen colour space (srgb) first linked on the first take-off, since L29c, owner open)
+      cessna: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 6)
+    SAME on base (2 rows): cub and cessna: FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+    (These are program-link counts, not timing rows.)
+  SKIPPED-BROWSER (3): GARAGEBUGS-PAGE (argv --only=page: plane_shot.js), GARAGETAPS (spawns plane_shot.js), PHONETAP (page_rig.js).
+  No timing gate among the 14 run (GARAGEFIRST's and PHONEBENCH's clocks are fakes / test timeouts, not speed limits).
+
+BASE: claude/ci-results-perf-garage-2 had no base side (card only), so the card's reds ran on ca43f895e6 (checkout -f, HEAD checked, built).
+TOTALS card: 11 PASS, 3 FAIL (PROGRAMS = base, FRAMECOST = base, ROUNDTRIP: 4 NEW rows + 2 = base), 0 NO VERDICT after the retry, 3 SKIPPED-BROWSER; Part A DECLINED (browser).
