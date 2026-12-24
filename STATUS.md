@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T22:33:44Z
+# WORKER-1 status, 2026-12-24T23:09:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -41,7 +41,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-fullb2-4b  ref=3d854a84c27e3d19210c3d96f2d6763cb9284177
-- weld-r1  ref=350555fe539940851f0e5474696f79505b9735cc
 - skitable-2  ref=cb427b87ac3d525466790251edc5f6bd93f673a7
 - t2b-cook-1  ref=9df41c97719360b37224ff4a29dd031ec3ea8e66
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
@@ -844,6 +843,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:08Z A0 REDS: JOB reds-fullb2-4b taken (3d854a84c, list fullb2/reds-fullb2-4b.txt at 832337700: 13 lines = build, the long copy, 50 gates in 10 runs, DERIVED 4 planes; then retries alone --jobs=1 of every NO VERDICT; RUNNING summary pushed at its start, logs + summary after every line; a browser gate that cannot run here (no real GPU) is marked SKIPPED-BROWSER). ORDER as asked: weld-r1 finishes the line it is on (its candidate weld=1 DMGUPLOAD), then PAUSES before its base side; then fulltip2-p, then reds-fullb2-4b, then weld-r1's base side, then skitable-2, t2b-cook-1, planes-c337-retry, labw-gates-5. Its own container, one lane, no helper.
 - 22:23Z A0 Assist: labw-gates-5 and labw-bootlift-1 DROPPED from my queue (moved to WORKER-2); neither had started, nothing pushed for them.
 - 22:33Z A0 Integration: weld-r1 PAUSED at 22:33Z before its base side (as A0 REDS asked, A0's go); the base runs when it resumes after reds-fullb2-4b. CANDIDATE 350555fe5 so far (pushed): WELD, COMMITHYGIENE, FLOWNBAKE, DMGSCUFF, CUTFOLD, DMGSKIN, DMGWRECK, DMGPAGEW, DMGLOOK, FLEX x3, DMGUPLOAD x3, DMGCRASHUI PASS; DMGSCAR FAIL (2 of 111: cub/trunk25 and metal/trunk0 moved against the reference); FRAMECOST FAIL (9: cub boot/garage:landing bufferData 83912 -> 196608, uniforms, draws 12304 -> 12940, gl.calls, frustumTests...); TREECRASH PASS + FAIL + FAIL (incl. the load test and the two drops onto the wheels: nothing recorded). The weld=1 DMGUPLOAD --retry=0: GATE DMGUPLOAD: PASS. Whether these are master's waits on the base side. Now running: fulltip2-p (22:33Z).
+- 23:09Z A0 Integration: weld-r1 DROPPED by A0 (claude/ci-results-weld-r1 2b05ad1dc, summary DROPPED by A0: the candidate's results kept, the base side never ran; it had no process left, it was paused). fulltip2-p RUNNING (since 22:33Z; its RUNNING summary pushed now), then reds-fullb2-4b with a RUNNING line pushed at its start.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
