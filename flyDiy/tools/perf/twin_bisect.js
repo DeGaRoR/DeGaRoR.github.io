@@ -31,9 +31,19 @@ const V2 = JSON.parse(fs.readFileSync(path.join(__dirname, 'twinotter', 'v2.json
 
 // ---- the groups: spec paths (a cage key list, or a whole block) --------------------------------------------------------
 const CG = ks => ks.map(k => 'cage.' + k);
+// the decal keys of one layer (a prefix followed by an upper-case letter: 'm1' -> m1On, m1Pat ... never m10)
+const DK = (a, b, pre) => [...new Set([...Object.keys(a.spec.finish.decals || {}), ...Object.keys(b.spec.finish.decals || {})])]
+  .filter(k => k.startsWith(pre) && /^[A-Z]/.test(k.slice(pre.length))).map(k => 'finish.decals.' + k);
+// FEATURE-OFF probes (a cost every plane pays, the same on v1 and v2): name -> [path, value] set on the base card
+const PROBES = { TYRE: [['cage.whTex', 0]] };
 const GROUPS = {
   WIN: CG(['paxWinN', 'paxWinShape', 'paxWinZ', 'paxWinPitch', 'paxWinY', 'paxWinW', 'win2N', 'win2Shape', 'win2Z', 'win2Y', 'doorOn']).concat(['cabin.glazedM2']),
-  LIV: ['finish', 'paint'],
+  // the livery split as the user asked (24 Dec): the pattern layers (m1-m5) and the marker (vn1), the text (t1), the
+  // registrations (fuselage + the wing's), the sections' tints / roughness
+  LIVPAT: [1, 2, 3, 4, 5].flatMap(i => DK(V1, V2, 'm' + i)).concat(DK(V1, V2, 'vn1')),
+  LIVTXT: DK(V1, V2, 't1'),
+  LIVREG: DK(V1, V2, 'reg').concat(DK(V1, V2, 'wreg')),
+  LIVSEC: ['finish.sections', 'paint'],
   COCK: ['systems'].concat(CG(['ctlStick', 'ctlThr', 'ctlPed', 'trimX', 'trimY', 'fselY', 'fselZ', 'thrX', 'thrY', 'thrZ', 'pedalZ', 'pedalH', 'dashBack', 'dashDepth', 'dashLegs', 'seatH'])),
   PAX: ['cabin.pax', 'cabin.occupied'].concat(CG(['paxOcc4'])),
   WING: ['wings', 'bracing', 'controls.flap', 'engines'].concat(CG(['wgDihedral', 'wgCentre', 'wgCrankAt', 'wgDx', 'wgStrutZ', 'wgStrutX', 'wgFlapType', 'wgFence', 'wgFowlerGrow', 'stY'])),
@@ -53,10 +63,12 @@ function variant(name) {
   if (name === 'v2') return JSON.parse(JSON.stringify(V2));
   const m = /^(v1|v2)([+-])([A-Z+]+)$/.exec(name); if (!m) throw new Error('variant? ' + name);
   const base = JSON.parse(JSON.stringify(m[1] === 'v1' ? V1 : V2)), from = m[1] === 'v1' ? V2 : V1;
-  for (const g of m[3].split('+')) { if (!GROUPS[g]) throw new Error('group? ' + g); for (const p of GROUPS[g]) setP(base.spec, p, getP(from.spec, p)); }
+  for (const g of m[3].split('+')) {
+    if (PROBES[g]) { for (const [p, x] of PROBES[g]) setP(base.spec, p, x); continue; }
+    if (!GROUPS[g]) throw new Error('group? ' + g); for (const p of GROUPS[g]) setP(base.spec, p, getP(from.spec, p)); }
   base.name = name; return base;
 }
-const ALL = ['v1', 'v2'].concat(...Object.keys(GROUPS).map(g => ['v1+' + g, 'v2-' + g]));
+const ALL = ['v1', 'v2'].concat(...Object.keys(GROUPS).map(g => ['v1+' + g, 'v2-' + g]), Object.keys(PROBES).map(g => 'v2-' + g));
 const VARS = opt('variants', 'all') === 'all' ? ALL : opt('variants').split(',');
 fs.mkdirSync(OUT, { recursive: true });
 for (const v of VARS) fs.writeFileSync(path.join(OUT, 'card_' + v.replace(/[+]/g, 'P').replace(/-/g, 'M') + '.json'), JSON.stringify(variant(v)));
@@ -152,4 +164,4 @@ async function pageRun() {
   for (const r of rows) console.log('  ' + r.v.padEnd(10) + String(r.frameMed).padStart(8) + String(r.renderMed).padStart(8) + String(r.draws.main || 0).padStart(7) + String(r.tris.main || 0).padStart(9) + String(r.programs).padStart(6) + String(r.texUpCalls).padStart(6));
 }
 
-(MODE === 'page' ? pageRun() : Promise.resolve(coreRun())).then(() => { console.log('TWIN_BISECT_OK'); process.exit(0); }, e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
+(MODE === 'cards' ? Promise.resolve() : MODE === 'page' ? pageRun() : Promise.resolve(coreRun())).then(() => { console.log('TWIN_BISECT_OK'); process.exit(0); }, e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
