@@ -1,1 +1,4 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 194 revisions left to test after this (roughly 8 steps)
+[107e6a8c07b2b09ab12a26b360ae966c0d3cd611] train L40N: merge origin/claude/ready/slope-fix
+running 'bash' '/tmp/reds-bis/step.sh'
