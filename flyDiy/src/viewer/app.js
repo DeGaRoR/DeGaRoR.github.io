@@ -22960,9 +22960,9 @@
       const L = DMc.eyeLoc && DMc.eyeLoc();
       if (L) {
         HEADCAM_ACTIVE = true;
-        if (L.heads && L.heads.length && !dmHidHeads) { dmHidHeads = L.heads.filter(h => h.visible); for (const h of dmHidHeads) h.visible = false; }
         flyEye = headCam.update(dmEyeP.fromArray(L.p), dmEyeF.fromArray(L.f), L.M);
         target.copy(flyEye); setNear(EYE_NEAR);
+        if (L.heads && L.heads.length && !dmHidHeads) { dmHidHeads = L.heads.filter(h => h.visible); for (const h of dmHidHeads) h.visible = false; }
         return;
       }
     }
