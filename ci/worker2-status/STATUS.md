@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 18:39Z
+# WORKER-2 status, 2026-12-24 19:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1017,6 +1017,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 18:28 HELPER-D zones-w17-1: B's 21 gates all have verdicts: 12 PASS, 9 FAIL (TAXICLEAR, LINEUP, TERRAINMATCH, UNIFY, ALTIPORT, TAKEOFF, TAILWHEEL, ROUTE, SKISARDENT); B ended ~16:49 (8185 s) but its watcher missed the exit (zombie under the stopped wrapper), ~1.6 h lost, wrapper 11480 killed 18:28. RWYTREES under xvfb running, then PART B; A in 4 lines (A1 slow 5, A2 7, A3 10 incl. ZONES, A4 RWYTREES xvfb), then the trace
 - 18:33 gb-1 DONE (A0 for * Perf Lead; d440bef21, ls-remote checked; A0 Integration can't be messaged: this is the report). All 3 arms exit 0; NO node over 50 m in any arm (largest: garage cub 10.7 m, Cessna 11.0 m, Twin Otter v2 19.7 m). Group box setFromObject vs without the >50 m nodes: garage 7.1x2.8x10.7 = same; Cessna roll-out 8.9x8.3x11.0 vs 8.2x3.0x11.0; Twin Otter v2 roll-out 17.4x17.3x19.7 vs 15.1x6.9x19.7 (so the boxes differ though no node is over 50 m). Twin Otter card used: tools/perf/twinotter/v2.json at 522d44cca. labw-gates-1 BR running
 - 18:39 * Garage (A0's order, moved off WORKER-6d): retire-b-1 (23bfe0771 vs 88761dc5a, 15 gates --jobs=2), retire-a-1 (580ae4425 vs 23bfe0771, 5 gates), beta-bake-1 (20d9768de vs 88761dc5a, 4 gates --jobs=1) queued in that order after gliders-phB, each side its own task (runner gen/run.sh; unknown ids skipped and named). My queue is long (~10 h): labw MA > gliders-ph A, B > retire-b > retire-a > beta-bake > hlodrt-1
+- 19:06 check: labw-gates-1 BR running ([run_gates] 0/21 jobs done · running SIMWORKER-ED); no OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
