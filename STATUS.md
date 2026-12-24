@@ -1,14 +1,13 @@
-2026-12-24T00:52:04Z
-RUNNING: brutus1-ws554 card reruns since 00:52Z (INSTANT, then INSTANTREL, each alone as a gate; partial pushed 6534c2080: 7 PASS on the card, INSTANT PASS on master) | gliders-size4 (USER-ASKED, 27e61a802, sym maps, 10 flights; 3 done) beside it | NEXT: reds-fctm-1 (* A0 REDS) ALONE after both | DONE since: gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
-QUEUE PLACES: 1 brutus1-ws554 card reruns (here) / 2 gliders-size4 (here) / 3 reds-fctm-1 (here, alone) / 4 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 5 gliders-gates1 (helper) / 6 gliders-gates1m (helper)
+2026-12-24T01:25:43Z
+RUNNING: gliders-size4 (USER-ASKED, 27e61a802, sym maps, 10 flights; 7 done) since 00:26Z | NEXT: reds-fctm-1 (* A0 REDS, FRAMECOST at 3 commits) ALONE right after size4 | DONE since: brutus1-ws554 9d57ab155 (all 9 PASS on the card; INSTANT and INSTANTREL OOM-killed on the first run, PASS rerun alone; INSTANT PASS on master), gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
+QUEUE PLACES: 1 gliders-size4 (here) / 2 reds-fctm-1 (here, alone) / 3 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 173; every result is on its claude/ci-results-<id> branch)
-- gliders-hook1: replaced by gliders-aoa1 before it started (as * Game asked); nothing run
+(last 36 of 174; every result is on its claude/ci-results-<id> branch)
 - gliders-a4 DONE (here; ec83a93c5 built): noline/hook2/hook1/card: all crash, tail beam 535 kink at ~5.5 s, no motion; the line is not the cause
 - gliders-still-base DONE (here; b377e6554 no build): lineup = centre: banks to ~11 deg onto one wingtip skid, no yields/breaks
 - gliders-still-wip DONE (here; 6450ad288 built): x/centre/nolw = base (wingtip, no break); hands: node 133 SK runs away to 35 m/s, tail beam 581 breaks 4.4 s
@@ -44,3 +43,4 @@ brutus1-engn
 reds-ws582-3
 ws553-a16
 gliders-size3
+brutus1-ws554
