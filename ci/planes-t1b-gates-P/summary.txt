@@ -1,4 +1,4 @@
-RUNNING 36 PASS / 7 FAIL / 0 NO VERDICT / 0 SKIPPED
+DONE 36 PASS / 7 FAIL / 0 NO VERDICT / 0 SKIPPED
 ref fd1af7502cf651051f9069f0218d74db209d7205 (claude/planes-retire-t1-2); 43 gates; a killed/OOM gate is rerun alone --jobs=1 and counts by the rerun
 
 SUBSTEP: PASS [B01] GATE SUBSTEP: PASS
