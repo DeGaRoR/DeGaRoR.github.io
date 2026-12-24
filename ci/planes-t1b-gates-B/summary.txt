@@ -1,4 +1,4 @@
-RUNNING  so far: 28 PASS / 5 FAIL / 0 NO VERDICT (43 gates)
+RUNNING  so far: 34 PASS / 6 FAIL / 0 NO VERDICT (43 gates)
 JOB planes-t1b-gates-B on 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -59,14 +59,15 @@ ARCHETYPES: shard 0/4 GATE ARCHETYPES: PASS; shard 1/4 GATE ARCHETYPES: PASS; sh
         FAIL   Caravan-alike: the circuit completes — null
         FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
         FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-DESIGN: (running - B07)
-NEWPLANE: (running - B07)
-NEWPLANE-BUILDS: (running - B07)
-WIRES: (running - B07)
-HITBOX: (running - B07)
+DESIGN: GATE DESIGN: PASS   [PASS, B07]
+NEWPLANE: GATE NEWPLANE: PASS   [PASS, B07]
+NEWPLANE-BUILDS: GATE NEWPLANE-BUILDS: PASS   [PASS, B07]
+WIRES: GATE WIRES: PASS   [PASS, B07]
+HITBOX: GATE HITBOX: PASS   [PASS, B07]
 TANKMOUNT: (running - B07)
 DASH: (running - B07)
 WINGFLEX: (running - B07)
-JOINPARITY: (running - B07)
-COMMITHYGIENE: (running - B07)
+JOINPARITY: GATE JOINPARITY: PASS   [PASS, B07]
+COMMITHYGIENE: GATE COMMITHYGIENE: FAIL   [FAIL, B07]
+      FAIL no merge-base between origin/master and HEAD
 
