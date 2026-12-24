@@ -1365,11 +1365,10 @@
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
     const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene);
-    if (aside) hangarScene.remove(sg0);
-    const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
-    if (!enabled || craftInProbe || !hangarScene) return back;
+    // (?probematch=1) the stand-ins are counted with the subjects, while still in the scene: the pads replace them too
+    const match = /[?&]probematch=1(&|$)/.test(location.search) && !craftInProbe && !!hangarScene, subs = match && aside ? subjects.concat([sg0]) : subjects;
     const count = { point: 0, spot: 0 }, seen = new Set();
-    for (const subject of subjects) {
+    if ((enabled || match) && !craftInProbe && hangarScene) for (const subject of subs) {
       if (!subject || !subject.traverseVisible) continue;
       let parent = subject; while (parent && parent !== hangarScene && parent.visible !== false) parent = parent.parent;
       if (parent !== hangarScene) continue;
@@ -1379,6 +1378,10 @@
         if (light.isPointLight) count.point++; else if (light.isSpotLight) count.spot++;
       });
     }
+    if (aside) hangarScene.remove(sg0);
+    const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
+    if ((!enabled && !match) || craftInProbe || !hangarScene) return back;
+    if (match && typeof LAB !== 'undefined') { const pm = LAB.probeMatch || (LAB.probeMatch = { n: 0 }); pm.n++; pm.point = count.point; pm.spot = count.spot; }
     const added = [];
     for (const kind of ['point', 'spot']) for (let i = 0; i < count[kind]; i++) {
       let light = probePadPool[kind][i];
