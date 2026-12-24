@@ -1,0 +1,405 @@
+===== REF LINE 3/7 2026-12-24T08:54:32Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=ENGCONFIG,ENGINEDIALS,FRAMES,PARTS,PROCURE,TECH,TUTORLOCK
+[run_gates] 0/7 jobs done · running PROCURE 30 s, ENGCONFIG 30 s
+[run_gates] 0/7 jobs done · running PROCURE 60 s, ENGCONFIG 60 s
+[run_gates] 0/7 jobs done · running PROCURE 90 s, ENGCONFIG 90 s
+[run_gates] 0/7 jobs done · running PROCURE 120 s, ENGCONFIG 120 s
+[run_gates] 0/7 jobs done · running PROCURE 150 s, ENGCONFIG 150 s
+[run_gates] 1/7 jobs done · running ENGCONFIG 180 s, TUTORLOCK 9 s
+=== FRAMES ===
+ok     IDENTITY 59 corpus items compared
+  ok     LOCALITY page: the base cage is a closed 2-manifold
+  ok     LOCALITY page: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY page: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY page: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY page: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW page: every frame row written at its resolved value = identical rings
+  ok     FOLLOW page: every frame row null, then at its default = identical rings
+  ok     FOLLOW page: 35 height/width rows follow (35)
+  ok     MIGRATION page: the lift drops every retired key
+  ok     MIGRATION page: the lift wrote 13 frame rows for 14 retired values (13 expected)
+  ok     MIGRATION page: a lifted file re-lifted is a fixed point
+  ok     MIGRATION page: lifted rings = the pre-chantier resolver's (12 rings; the run may re-lerp)
+  ok     LOCALITY taper3: the base cage is a closed 2-manifold
+  ok     LOCALITY taper3: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY taper3: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: pax frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: boom frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     FOLLOW taper3: every frame row written at its resolved value = identical rings
+  ok     FOLLOW taper3: every frame row null, then at its default = identical rings
+  ok     FOLLOW taper3: 35 height/width rows follow (35)
+  ok     MIGRATION taper3: the lift drops every retired key
+  ok     MIGRATION taper3: the lift wrote 16 frame rows for 14 retired values (16 expected)
+  ok     MIGRATION taper3: a lifted file re-lifted is a fixed point
+  ok     MIGRATION taper3: lifted rings = the pre-chantier resolver's (18 rings; the run may re-lerp)
+  ok     LOCALITY box: the base cage is a closed 2-manifold
+  ok     LOCALITY box: 104 row settings each move their own frame only, cage closed
+  ok     LOCALITY box: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY box: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY box: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW box: every frame row written at its resolved value = identical rings
+  ok     FOLLOW box: every frame row null, then at its default = identical rings
+  ok     FOLLOW box: 35 height/width rows follow (35)
+  ok     PROFILE page: straight ignores the curve rows (identity)
+  ok     PROFILE page {"frPaxEase":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":-1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeW":-0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+=== ENGINEDIALS ===
+1. EVERY REGISTRY ENGINE IS A POINT ON THE DIALS
+  ok     a point for each of the 75 registry engines
+  ok     a65_sensenich74      <- continental A-65: rpm 2300, geared 0, liquid 0, bmepK 0.923533, massK 1.06811  [cg aft 0.199 m, price 13520 vs 11000]
+  ok     r1830_hs23e50        <- P&W R-1830: rpm 2700, geared 1, gearRatio 1.78, cs 1, bmepK 0.863858, massK 1.0587  [cg aft 0.16 m, price 95698 vs 78000]
+  ok     io360_mccauley       <- lycoming IO-360: rpm 2700, geared 0, liquid 0, bore 0.130175, bmepK 1.02726, massK 0.843596  [cg aft 0.243 m, price 49233 vs 52000]
+  ok     rotax277_pusher      <- rotax 277: rpm 6250, geared 1, gearRatio 2.58, liquid 0, bore 0.072, bmepK 0.766484, massK 2.06117  [cg aft 0.113 m, price 4476 vs 5300]
+  ok     rotax185_direct      <- rotax 185: rpm 5800, geared 0, liquid 0, bmepK 0.413899, massK 1.69038  [cg aft 0.106 m, price 1265 vs 1200]
+  ok     pioneer55_chainsaw   <- Pioneer chainsaw 5.5 hp: rpm 7500, geared 0, liquid 0, bmepK 0.465365, massK 1.87005  [cg aft 0.097 m, price 684 vs 450]
+  ok     hirthf33_belt        <- Hirth F-33: rpm 6500, geared 1, gearRatio 2.2, liquid 0, bmepK 0.648775, massK 1.1978  [cg aft 0.116 m, price 4451 vs 5900]
+  ok     thor202_belt         <- Polini Thor 202: rpm 9000, geared 1, gearRatio 3.4, liquid 0, bmepK 0.840991, massK 1.41206  [cg aft 0.109 m, price 5369 vs 5700]
+  ok     thor250_belt         <- Polini Thor 250: rpm 8500, geared 1, gearRatio 3.3, liquid 1, bmepK 0.81515, massK 1.12537  [cg aft 0.113 m, price 5925 vs 6750]
+  ok     thor303_belt         <- Polini Thor 303: rpm 8000, geared 1, gearRatio 3.1, liquid 1, bmepK 0.794356, massK 1.14157  [cg aft 0.116 m, price 6308 vs 7800]
+  ok     simonini_mini3       <- Simonini Mini 3: rpm 7000, geared 1, gearRatio 2.6, liquid 0, bmepK 0.825973, massK 1.40278  [cg aft 0.113 m, price 5369 vs 6750]
+  ok     vw2180_wood          <- VW 2180: rpm 3200, geared 0, liquid 0, bmepK 0.770713, massK 1.09312  [cg aft 0.191 m, price 11913 vs 8700]
+  ok     rotax582_ivo         <- rotax 582: rpm 6500, geared 1, gearRatio 2.62, liquid 1, rpmMax 6800, bmepK 0.803209, massK 1.41802  [cg aft 0.168 m, price 11581 vs 8800]
+  ok     jabiru2200_std       <- jabiru 2200: rpm 3300, geared 0, liquid 0, bore 0.0975, bmepK 1.05777, massK 0.928002  [cg aft 0.198 m, price 18996 vs 21800]
+  ok     rotax912_warp        <- rotax 912 (flat): rpm 5800, geared 1, gearRatio 2.27, liquid 1, bore 0.0795, bmepK 1.03717, massK 1.02257  [cg aft 0.228 m, price 17674 vs 22000]
+  ok     rotax912is_warp      <- rotax 912 iS: rpm 5800, geared 1, gearRatio 2.43, liquid 1, bore 0.084, bmepK 1.14568, massK 1.05429  [cg aft 0.236 m, price 23211 vs 22000]
+  ok     o200_eprops          <- continental O-200: rpm 2750, geared 0, liquid 0, bmepK 1.00891, massK 0.997747  [cg aft 0.206 m, price 23664 vs 43000]
+  ok     r985_hs2b20          <- P&W R-985: rpm 2300, geared 0, bmepK 0.925665, massK 0.803741  [cg aft 0.154 m, price 67918 vs 52000]
+  ok     verner7u_wood        <- Verner Scarlett 7U: rpm 2300, geared 0, bmepK 1.04198, massK 0.697963  [cg aft 0.127 m, price 30639 vs 31900]
+  ok     clerget9b_wood       <- Clerget 9B: rpm 1250, geared 0, bmepK 0.595603, massK 0.495546  [cg aft 0.146 m, price 33291 vs 37700]
+  ok     merlin66_rotol4      <- Rolls-Royce Merlin 66: rpm 3000, geared 1, gearRatio 2.096, liquid 1, bmepK 0.900007, massK 1.08509  [cg aft 0.631 m, price 108554 vs 261000]
+  ok     rotec3600_std        <- Rotec R3600: rpm 3600, geared 1, gearRatio 1.5, bore 0.08, bmepK 1.07454, massK 1.09115  [cg aft 0.119 m, price 40133 vs 43500]
+  ok     rotax912uls_3blade   <- rotax 912 ULS: rpm 5800, geared 1, gearRatio 2.4286, liquid 1, bmepK 1.14756, massK 0.961135  [cg aft 0.236 m, price 23211 vs 24500]
+  ok     c85_wood             <- continental C85: rpm 2575, geared 0, liquid 0, bmepK 0.979103, massK 1.00751  [cg aft 0.206 m, price 19153 vs 19200]
+  ok     c90_wood             <- continental C90: rpm 2625, geared 0, liquid 0, bmepK 1.00311, massK 0.98733  [cg aft 0.206 m, price 22109 vs 22100]
+  ok     o235_mccauley        <- lycoming O-235: rpm 2800, geared 0, liquid 0, bmepK 1.00786, massK 1.00573  [cg aft 0.217 m, price 29332 vs 29300]
+  ok     o360_sensenich       <- lycoming O-360: rpm 2700, geared 0, liquid 0, bmepK 1.02879, massK 0.833884  [cg aft 0.243 m, price 49258 vs 49300]
+  ok     cc363i_catto         <- CubCrafters CC363i: rpm 2700, geared 0, liquid 0, bmepK 1.06329, massK 0.761734  [cg aft 0.243 m, price 49830 vs 49800]
+  ok     aeio360_mt3          <- lycoming AEIO-360: rpm 2700, geared 0, liquid 0, bmepK 1.14225, massK 0.946965  [cg aft 0.243 m, price 51095 vs 51100]
+  ok     io390_hartzell       <- lycoming IO-390: rpm 2700, geared 0, liquid 0, bmepK 1.11738, massK 0.905654  [cg aft 0.25 m, price 52039 vs 52000]
+  ok     io540ab_hartzell3    <- lycoming IO-540 230 hp: rpm 2400, geared 0, liquid 0, bmepK 0.986052, massK 0.777482  [cg aft 0.333 m, price 53673 vs 53700]
+  ok     io540d_hartzell3     <- lycoming IO-540 260 hp: rpm 2700, geared 0, liquid 0, bmepK 0.990971, massK 0.843692  [cg aft 0.333 m, price 56030 vs 56000]
+  ok     io540k_hartzell3     <- lycoming IO-540 300 hp: rpm 2700, geared 0, liquid 0, bore 0.130175, bmepK 1.14327, massK 0.969297  [cg aft 0.333 m, price 58905 vs 58900]
+  ok     aeio540_mt3          <- lycoming AEIO-540: rpm 2700, geared 0, liquid 0, bmepK 1.1448, massK 0.984875  [cg aft 0.333 m, price 58932 vs 58900]
+  ok     aeio580_mt4          <- lycoming AEIO-580: rpm 2700, geared 0, liquid 0, bore 0.135103, bmepK 1.11501, massK 0.922978  [cg aft 0.343 m, price 59929 vs 59900]
+  ok     io360c_mccauley      <- continental IO-360 six: rpm 2800, geared 0, liquid 0, bmepK 1.16495, massK 0.941023  [cg aft 0.296 m, price 52039 vs 52000]
+  ok     ai14ra_us122         <- Ivchenko AI-14RA: rpm 2350, geared 1, gearRatio 1.2706, bore 0.105, bmepK 1.01804, massK 0.740888  [cg aft 0.136 m, price 56030 vs 56000]
+  ok     asz62ir_aw4          <- PZL ASz-62IR: rpm 2200, geared 1, gearRatio 1.4556, bmepK 0.995302, massK 0.837403  [cg aft 0.171 m, price 88724 vs 88700]
+  ok     scarab_wood          <- Warner Scarab: rpm 2050, geared 0, bmepK 0.821706, massK 0.801367  [cg aft 0.138 m, price 31605 vs 31600]
+  ok     superscarab165_wood  <- Warner Super Scarab 165: rpm 2250, geared 0, bmepK 0.88519, massK 0.807754  [cg aft 0.144 m, price 48779 vs 48800]
+  ok     mikron3_wood         <- Walter Mikron III: rpm 2600, geared 0, liquid 0, bmepK 0.954596, massK 1.08982  [cg aft 0.312 m, price 13339 vs 23200]
+  ok     gipsymajor1_wood     <- DH Gipsy Major: rpm 2350, geared 0, liquid 0, bmepK 0.851372, massK 0.917258  [cg aft 0.389 m, price 33291 vs 55000]
+  ok     hirth508_wood        <- Hirth HM 508D: rpm 3000, geared 1, gearRatio 1.5, liquid 0, bmepK 1.10465, massK 0.905329  [cg aft 0.353 m, price 57520 vs 58000]
+  ok     argus10c_wood        <- Argus As 10C: rpm 2000, geared 0, liquid 0, bmepK 0.877546, massK 0.799892  [cg aft 0.394 m, price 54162 vs 55100]
+  ok     o320_mccauley        <- lycoming O-320: rpm 2700, geared 0, liquid 0, bmepK 0.969391, massK 0.833036  [cg aft 0.243 m, price 40133 vs 52000]
+  ok     o540_hartzell        <- lycoming O-540: rpm 2575, geared 0, liquid 0, bmepK 0.937795, massK 0.821297  [cg aft 0.333 m, price 54054 vs 64000]
+  ok     io550_hartzell3      <- continental IO-550: rpm 2700, geared 0, liquid 0, bore 0.13335, bmepK 1.15812, massK 0.931626  [cg aft 0.339 m, price 59570 vs 60900]
+  ok     io720_hartzell3      <- lycoming IO-720: rpm 2650, geared 0, liquid 0, bmepK 1.1638, massK 0.980734  [cg aft 0.422 m, price 65124 vs 65300]
+  ok     rotax915_carbon      <- rotax 915 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bmepK 1.21435, massK 1.24349  [cg aft 0.236 m, price 36903 vs 51600]
+  ok     rotax916_carbon      <- rotax 916 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bore 0.084, bmepK 1.21782, massK 1.30103  [cg aft 0.236 m, price 42478 vs 55300]
+  ok     ranger440_wood       <- Ranger L-440: rpm 2450, geared 0, liquid 0, bmepK 1.06298, massK 0.970759  [cg aft 0.497 m, price 51095 vs 50800]
+  ok     w670_hs2b            <- Continental W-670: rpm 2075, geared 0, bmepK 0.902708, massK 0.855281  [cg aft 0.153 m, price 52840 vs 52200]
+  ok     r755_hs2b            <- Jacobs R-755: rpm 2200, geared 0, bore 0.13335, bmepK 1.02508, massK 0.835019  [cg aft 0.155 m, price 58932 vs 59500]
+  ok     m14p_v530            <- Vedeneyev M-14P: rpm 2900, geared 1, gearRatio 1.52, bmepK 0.844615, massK 0.773867  [cg aft 0.136 m, price 62750 vs 62400]
+  ok     r1340_hs12d40        <- P&W R-1340: rpm 2250, geared 0, bmepK 0.939759, massK 0.846479  [cg aft 0.164 m, price 75054 vs 75400]
+  ok     rotax503_wood        <- rotax 503: rpm 6800, geared 1, gearRatio 2.58, liquid 0, bmepK 0.586142, massK 1.50474  [cg aft 0.163 m, price 8586 vs 4700]
+  ok     emrax268_carbon      <- EMRAX 268: canD 0.3, rpm 2400, geared 0, liquid 0, bmepK 1.15103, massK 0.922247  [cg aft 0.144 m, price 19200 vs 32000]
+  ok     outrunner2212_9x47   <- RC 2212 outrunner: rpm 9000, geared 0, liquid 0, bmepK 1.09078, massK 1.23884  [cg aft 0.025 m, price 13 vs 25]
+  ok     outrunner3548_12x6   <- RC 2212 outrunner: canD 0.035, canL 0.048, volts 14.8, rpm 11000, geared 0, liquid 0, bmepK 1.35547, massK 1.54776  [cg aft 0.045 m, price 49 vs 55]
+  ok     outrunner6374_18x10  <- RC 6374 outrunner: rpm 6300, geared 0, liquid 0, bmepK 1.30298, massK 0.961259  [cg aft 0.069 m, price 122 vs 130]
+  ok     eppg_direct_130      <- e-PPG 12 kW: rpm 2500, geared 0, liquid 0, bmepK 1.05727, massK 0.986922  [cg aft 0.13 m, price 3600 vs 3800]
+  ok     jobyjm1_direct       <- Joby JM1: rpm 4550, geared 0, liquid 0, bmepK 1.03877, massK 0.85531  [cg aft 0.099 m, price 3000 vs 3000]
+  ok     fes_folding_100      <- FES sustainer: rpm 4500, geared 0, liquid 0, bmepK 1.48826, massK 1.37941  [cg aft 0.123 m, price 6600 vs 9500]
+  ok     emrax228_3blade      <- EMRAX 228: canD 0.26, rpm 2400, geared 0, liquid 0, bmepK 1.32614, massK 0.878673  [cg aft 0.13 m, price 14400 vs 11000]
+  ok     e811_velis           <- pipistrel E-811: rpm 2500, geared 0, liquid 1, bmepK 1.0208, massK 1.83069  [cg aft 0.194 m, price 17280 vs 31500]
+  ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
+  ok     pt6a114a_hartzell3   <- P&W PT6A-114A: tRpm 1900, tCanD 0.4, bmepK 1.00817, massK 1.08392, tCanL 1.192  [cg aft 0.684 m, price 365418 vs 390000]
+  ok     pt6a34_hartzell4     <- P&W PT6A-34: tRpm 2200, bmepK 1.00179, massK 0.923506, tCanL 1.1263  [cg aft 0.68 m, price 411217 vs 420000]
+  ok     pt6a42_hartzell4     <- P&W PT6A-42: tRpm 2000, bmepK 1.00006, massK 1.09143, tCanL 1.24375  [cg aft 0.731 m, price 471371 vs 455000]
+  ok     pt6a60a_hartzell4    <- P&W PT6A-60A: tRpm 1700, bmepK 1.00009, massK 1.17455, tCanL 1.35122  [cg aft 0.796 m, price 594569 vs 590000]
+  ok     pt6a27_hartzell3     <- P&W PT6A-27: tRpm 2200, bmepK 0.999971, massK 1.14111, tCanL 1.20362  [cg aft 0.664 m, price 291934 vs 410000]
+  ok     pt6a20_hartzell3     <- P&W PT6A-20: tRpm 2200, bmepK 1.0003, massK 1.10788, tCanL 1.23907  [cg aft 0.658 m, price 291906 vs 291900]
+  ok     pt6a135a_hartzell3   <- P&W PT6A-135A: tRpm 1900, bmepK 1.00021, massK 1.09667, tCanL 1.17481  [cg aft 0.671 m, price 410410 vs 386000]
+  ok     pt6a140_hartzell3    <- P&W PT6A-140: tRpm 1900, bmepK 1.00001, massK 1.20359, tCanL 1.19825  [cg aft 0.699 m, price 482014 vs 646000]
+  ok     pt6a25c_hartzell3    <- P&W PT6A-25C: tRpm 2200, tCanD 0.3873, bmepK 1.00024, massK 1.13156, tCanL 1.20295  [cg aft 0.68 m, price 410652 vs 410700]
+2. EVERY PROPELLER OFFICIAL CONTENT FLIES IS ON THE EDITOR'S ROWS
+  ok     bugReports/cessnaFloatsWOrks.json: 2.06 m, 2-blade alu, standard pitch
+  ok     builds/candidates/B-ITES.json: 1.69 m, 2-blade alu, standard pitch
+  ok     builds/candidates/Twin_busher_floats_4b.json: 1.91 m, 3-blade carbon, climb pitch
+  ok     builds/candidates/build_v7_ultralight_2026-09-05_floats.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/build_v8_pusher_2026-09-11.json: 1.59 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/camel_2026-10.json: 2.59 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/carbon_cub_ss.json: 2.03 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/cub_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/dc3_2026-10.json: 3 m, 3-blade alu, standard pitch
+  ok     builds/candidates/electric_trainer.json: 1.62 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/flydiy-build (4).json: 1.62 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/jodel_geo.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/ls4_2026-11.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/mosquito.json: 2.34 m, 3-blade wood, standard pitch
+  ok     builds/candidates/pa18_floats_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/pawnee (1).json: 1.52 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/pc6_drafting_2026-11-11.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/pc6_floats_2026-11-13.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/ruckus_2026-11-09.json: 1.73 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/ruckus_std_2026-11-09.json: 1.6 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/sailPlane.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/stearman_2026-10.json: 2.5 m, 2-blade alu, standard pitch
+  ok     builds/candidates/stol_cub_showcase.json: 1.8 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/superpetrel_V4_2.json: 1.6 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/tigermoth_2026-10.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/ugly_bi.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/cessna172r_2026-11-08.json: 1.905 m, 2-blade alu, standard pitch
+  ok     builds/cessna_stol_2026-12-07.json: 1.85 m, 3-blade carbon, climb pitch
+  ok     builds/cub_2026-09-20_corrected.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/jodel_2026-09-20_corrected.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     tools/fixtures/build_v7_ultralight_2026-09-05.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     the pitch row offers exactly what the physics flies: auto, climb, standard, cruise, seaplane (GEN_PROP_PITCH + auto)
+  ok     the float kit's pitch list is the row's, in its order
+  ok     the float kit sets the pitch through the row's writer
+3. A CUSTOM ENGINE INHERITS NOTHING FROM ITS FALLBACK KEY
+  ok     rotax582_ivo as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (2 cyl), one wing station, one tech stage, one price
+  ok     verner7u_wood as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (7 cyl), one wing station, one tech stage, one price
+  ok     r1830_hs23e50 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (14 cyl), one wing station, one tech stage, one price
+  ok     emrax268_carbon as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+  ok     pt6a114a_hartzell3 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+4. THE LATENT PHYSICS FIELDS: A ROW, OR A CONSTANT THE JOIN WRITES
+  ok     the join's constants are GEN_DEFAULT's: camber 0, crownTop 0.72, crownSide 0.07
+  ok     the mains' stiffness row writes gear.stiffness off its default (1.7 -> 1.7); at 1 it stays absent, the physics' 1
+  ok     the join leaves the camber and the crown absent: the physics flies GEN_DEFAULT's, the constants
+  ok     builds/candidates/dc3_2026-10.json: its stiffness 3 loads onto the row (s1Stiff 3)
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 52 parts, 1784 rows, 88 sections over 18 shapes
+  body by zone: tail 752, boom 552, pax 480, cabin 856, nose 544, aftCabin 32, aftDeck 24, front 128
+  joint by zone: pax 30050, cabin 55046, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 240, boom 120, pax 168, cabin 292, nose 136, taper 8, aftCabin 16, aftDeck 8, front 36
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== TUTORLOCK ===
+ok   0 the checkpoint's fixed values: the one job, the wallet, day 3 08:00 AKDT, the world seed
+  ok   1 the checkpoint applies to a story career
+  ok   1 the story is open, every beat done
+  ok   1 the one job done (Tools from the hill)  ([{"id":"field.02","at":0,"pay":1800}])
+  ok   1 its provider's reputation and arc, no other
+  ok   1 the wallet, the day and the seed fixed  (12000 {"date":"2026-07-17","utc":57600})
+  ok   1 the starter alone in the fleet (the client's Cub went back)
+  ok   1 no pilots, no routes
+  ok   1 the wallet's difference is one ledger line
+  ok   2 two tutorials played differently give the same checkpoint (but what is the player's own)
+  ok   2 a checkpoint of a checkpoint is itself
+  ok   3 Skip at New career = the checkpoint a flown tutorial reaches
+  ok   4 the differences: one step per changed setting, the name skipped  ([{"path":"gear.suspension","from":"bungee","to":"oleo"},{"path":"wings.0.span","from":10.7,"to":11.2}])
+  ok   4 each step checked on the live spec: none done on the start, all on the target
+  ok   4 a file against itself: no step
+  ok   5 the lock's pieces in 79_story.js
+  ok   6 the welcome offers "New career, no tutorial" (the skip flag set)
+  ok   6 a skipped career is born on the checkpoint (storySkip), without the opening
+  ok   6 the menu offers "Skip the tutorial" in the garage while on the rails: two presses, then the checkpoint
+  ok   7 the builds' rows and files are TUTORIAL-CUBS' (5 upgrade rows, 4 float rows)  (5+4)
+  ok   7 T3: every row open on its start file, done on its target  (false,false,false,false,false / true,true,true,true,true)
+  ok   7 T3: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 T7: every row open on its start file, done on its target  (false,false,false,false / true,true,true,true)
+  ok   7 T7: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 the client's Cub arrives as file 1 exactly (only the slot name, which the diff skips)
+  ok   7 the tutor: one waiting step per row (T3 5, T7 4); T3's goal is the build, certified
+  ok   7 at T3 the parts are handed in; the list open on file 1, ticked on file 2
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== TECH ===
+ok   every option of every covered table has a segment (162 options, 24 groups)
+  ok   every row of the table names an option that exists
+  ok   every segment is 1, 2 or 3
+  ok   three segments, by the user's names (§R), each with options
+  ok   the reason's words  [Machine shop: Sheets and bolts]
+  ok   the gear types are clampSpec's (each kept, an unknown rewritten into the list)
+  ok   the canopy styles are clampSpec's
+  ok   a powertrain family opens with its first engine; an unknown key is never greyed
+  ok   intCons: the join's fuselage materials, in its order  [["carbon","tubeFabric","wood","alloy","aluTube","glass","softShell"]]
+  ok   the surfaces' rows (fin / stab): "as the aeroplane", then the join's CONS4  [["carbon","steel","fabric","alloy","aluFabric","glass","fabricAlu"]]
+  ok   wgCons: the surfaces' stops and the foot-launch D-tube (the wing only)
+  ok   glazeMat and fairCons: the join's lists
+  ok   canopy: the fourth tile is the bubble (the join's rule)
+  ok   engMount: the wing nacelles (the fourth) are the twin
+  ok   intCons: the row's 7 options, one key each
+  ok   wgCons: the row's 9 options, one key each
+  ok   w2Cons: the row's 9 options, one key each
+  ok   finCons: the row's 8 options, one key each
+  ok   stCons: the row's 8 options, one key each
+  ok   glazeMat: the row's 4 options, one key each
+  ok   canopy: the row's 4 options, one key each
+  ok   fairCons: the row's 3 options, one key each
+  ok   engMount: the row's 9 options, one key each
+  ok   engPower: the row's 3 options, one key each
+  ok   engPreset: every catalogue engine reads its registry row's segment, the custom engine none (77 options)
+  ok   cw_material: every blade material through CAGE_JOIN_PROP_MATS, in step with the cowl page's list  [["prop:wood","prop:wood","prop:alu","prop:carbon","prop:carbon","prop:carbon","prop:maple","prop:walnut"]]
+  ok   the validated Cub reads segment 1  [1 by mat:tubeFabric, eng:a65_sensenich74, prop:wood, pitch:standard, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:bungee, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Jodel reads segment 1  [1 by mat:wood, eng:a65_sensenich74, prop:wood, pitch:cruise, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:oleo, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Cessna 172 reads segment 2  [2 by mat:alloy, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor, gear:tricycle]
+  ok   the validated Cessna STOL reads segment 3  [3 by av.gps:flatPair, kit:stol]
+  ok   the validated Cessna floats reads segment 2  [2 by mat:alloy, eng:o540_hartzell, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor]
+  ok   the validated twin floatplane reads segment 2  [2 by cfg:twin]
+  ok   TECH_DESIGNS = every build file re-derived (techKeysOfSpec; --emit prints it)
+  ok   the story's starter (builds/rufus_2026-10-18_certified.json) reads segment 1  [[]]
+  ok   the client's Cub as it arrives (T2) reads segment 1
+  ok   T2's checklist finishes inside segment 1 (a Jabiru, flaps, the basic panel: a battery for lights)
+  ok   the stage is the MAX of the options used: carbon 3, a twin 2, a GPS 3, a tricycle 2, a bubble 2, the STOL kit 3, an empty spec 1
+  ok   computed, never stored: reading a spec's stage leaves it byte for byte
+  ok   a career without a machine shop (the dev career, every career before this): no `tech`, nothing masked
+  ok   a new story career opens its machine shop at segment 1 ({ seg: 1, entries: [] })  [{"seg":1,"entries":[]}]
+  ok   the save round trip keeps it (careerNormalise)
+  ok   careerNormalise: the segment clamped to 1-3, the entries to the table's keys, once each
+  ok   careerTechAllows at segment 1: steel tube yes, aluminium no, a turbine no, an unknown key yes
+  ok   an entry (§4.2, a finer key) opens that option alone
+  ok   careerTechUnlock: on a clone, never down, refused without a machine shop
+  ok   an occasion may stand one segment above (§4.4), no more
+  ok   the sandbox: no machine shop, every option allowed
+  ok   the catalogue of the sandbox and of a career without one: every model, as before
+  ok   the used market of the sandbox and of a career without one: unfiltered, as before
+  ok   app.js: the machine shop reaches the editor only behind CAREER_DEV (techMaskSync; the story card and the editor's open)
+  ok   the story's hand-over: storyMaskNote calls TECH_MASK.tutorial, the editor exposes it
+  ok   design_flow.js: the tiles, the seed pill and the relight signature read the mask
+  ok   no machine shop (the sandbox): the editor touches nothing
+  ok   segment 1: EXACTLY the above-segment options greyed, row by row (12 rows, 83 options greyed)
+  ok   the reason IN the option ("aluminium · Machine shop: Sheets and bolts"), the open ones' words untouched  [aluminium · Machine shop: Sheets and bolts]
+  ok   the reason written UNDER each greyed row (nothing hover-only), no line under a row with nothing greyed  [Machine shop: Sheets and bolts / Composite and electronics]
+  ok   a row the mask does not read is untouched
+  ok   the rows themselves stay open (the player's own options are not above)
+  ok   idempotent: a second pass writes the same (the reason not doubled)
+  ok   segment 3: nothing greyed, every option's own words back
+  ok   the story's lock wins while it holds (T0): the mask yields, the tutorial mode kept
+  ok   the lock lifted: the mask applies again
+  ok   a part already above the segment (an occasion's aluminium): the row held, the reason under it  [Machine shop: Sheets and bolts: yours to fly as it is, not to modify]
+  ok   back to steel tube: the row free again
+  ok   an entry opens its option alone (aluminium yes, aluminium tube no)
+  ok   the design tiles at segment 1: construction (composite, aluminium, aluminium tube, glassfibre), electric and turbine, the twin (and the push-pull, the three, the four), the tricycle (and the monowheel), the boat hull (HULL-B1: segment 2), the bubble, the trailing-link oleo (WILGA-GEAR) - and nothing else
+  ok   a tile's reason is the segment it needs  [Machine shop: Sheets and bolts]
+  ok   segment 3: no tile greyed
+  ok   no machine shop: no tile greyed, no signature, every row as it was
+  ok   the makers at segment 1: the Cub and the Jodel (the metal Cessna and the twin floatplane wait for segment 2)  [["scout","pinson"] / ["scout","pinson","meridian","tern"]]
+  ok   a model's keys are exact against its spec (procureSpec over the build file), every option value (57 combinations)
+  ok   an option above the segment: the Cub's IFR panel waits for segment 2
+  ok   a maker refuses a model above the segment, with the reason  [Machine shop: Sheets and bolts: not in your machine shop yet]
+  ok   a model inside the segment is not refused by the machine shop  [ok]
+  ok   a career seed whose raw used market lists an above-segment aeroplane (to filter)
+  ok   the used market at segment 1: the listings at or below it, the others filtered (2 of 3)
+  ok   at segment 3: the whole market
+  ok   an above-segment listing cannot be bought (not on the career's market)  [used:0:0 is not for sale (sold, or the market has moved on)]
+  ok   the story's three occasions still listed at T7, segment 1 (occ:fabric4, occ:jodel, occ:cub)
+  ok   the fabric 4-seater (the metal Cessna until authored) is an occasion one segment above: listed by its flag
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+[run_gates] 6/7 jobs done · running ENGCONFIG 210 s
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+185 kg for 1 x 121.6 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.214, flyable circuit true (mass 747 kg, Vs 22.3 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.93 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 38.4 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  ok    quad      level, every engine: beta 0.13 deg, roll 1.04 deg, r 0.31 deg/s, -0.6 m in 10 s at 40.3 m/s
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -6.9 m, rudder 0.004, thrust [-238 1261] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.06 deg, r 0.15 deg/s, roll 0.5, hdg 0.06 deg, alt -6.2 m, rudder 0.004, thrust [1270 -236] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 9.03 deg, r 15.27 deg/s, roll 23.4, hdg -48.12 deg, alt -26.0 m, rudder 0.119, thrust [-92] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (9.03 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  ok    quad      cut  0: beta 4.38 deg, r 4.66 deg/s, roll 5.6, hdg -0.93 deg, alt -2.1 m, rudder 0.186, thrust [-264 472 472 472] N - an inner engine out flies
+  ok    quad      cut  2: beta 8.26 deg, r 8.84 deg/s, roll 10.0, hdg 3.24 deg, alt -2.6 m, rudder 0.220, thrust [487 487 -263 487] N - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (24981 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (18453 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (18819 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 48.6 m/s over one disc's 33.5; the nose off: the pusher's own 36.3
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  ok    trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.236 as drawn, 0.149 at the worst corner)
+  ok    four      quad, 4 x rotax912_warp, 954 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.225 as drawn, 0.148 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.06 deg, alt -6.3 m, rudder 0.003, thrust [1322 -242] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.3, hdg -0.09 deg, alt -5.7 m, rudder 0.034, thrust [-265 566 566] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.09 deg, r 7.18 deg/s, roll 9.2, hdg 1.57 deg, alt -3.1 m, rudder 0.224, thrust [477 477 -312 477] N - flies the circuit, one engine cut
+  ok    four      certificate: 404 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+
+──────── summary ────────
+FRAMES    PASS     9.3 s
+ENGINEDIALS PASS     0.3 s
+PARTS     PASS     8.8 s
+TUTORLOCK PASS    10.0 s
+TECH      PASS     1.7 s
+PROCURE   PASS   170.7 s
+ENGCONFIG FAIL   230.4 s
+total            431.2 s
+wall             230.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T08:58:22Z (124 = cut at 6000 s)
