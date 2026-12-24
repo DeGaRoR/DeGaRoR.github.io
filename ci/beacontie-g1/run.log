@@ -3,3 +3,6 @@ B build exit 0
 B1 exit 0 (412 s)
 B2 exit 0 (1095 s)
 B3 exit 0 (43 s)
+A HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f ok
+A build exit 0
+A1 limit raised from 100 min to 7 h at WORKER-3's request (21:53Z): the timeout wrapper was killed, node pid 20341 kept running; the exit code of the orphaned process can't be read, so completion is judged by the TIEFLEET line

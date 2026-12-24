@@ -1,0 +1,6 @@
+cards 106
+same   list:1 Piper Cub  (builds/cub_2026-09-20_corrected.json)  slices 3  lamps 27  211 s
+same   list:2 Jodel D112  (builds/jodel_2026-09-20_corrected.json)  slices 3  lamps 27  207 s
+same   list:8 Chinook  (builds/player/chinook_modified_2026-12-04.json)  slices 0  lamps 0  215 s
+same   list:9 Stearman-alike  (builds/candidates/stearman_2026-10.json)  slices 3  lamps 23  214 s
+same   list:10 Tiger Moth-alike  (builds/candidates/tigermoth_2026-10.json)  slices 3  lamps 23  248 s

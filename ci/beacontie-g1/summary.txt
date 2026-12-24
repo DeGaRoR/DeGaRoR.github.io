@@ -1,4 +1,4 @@
-PARTIAL
+PARTIAL (5 of 106 cards so far)
 == B (tree d0ba77fd91fc12849922f7eaab76afe31fd4074d, the fix)
 B1 (_instant_check --builds cub --interrupt stSpan): B1 exit 0 (412 s)
   wall cub: 412 s (boot 200 s; slowest rows seatH 14 s, dashBack 13 s, roofY 11 s)
@@ -19,5 +19,17 @@ COMMITHYGIENE PASS     7.8 s
 total             56.0 s
 wall              39.8 s  (jobs 2)
 red rows: none (no FAIL/DIFFER line in B1, B2 or B3)
-
-== A: pending
+== A (tree cab22f6b63c211dbe7d3b7354aca0084b818959f, diagnostic): A1 node tools/_beacon_tie_fleet.js
+A HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f ok
+A build exit 0
+A1 limit raised from 100 min to 7 h at WORKER-3's request (21:53Z): the timeout wrapper was killed, node pid 20341 kept running; the exit code of the orphaned process can't be read, so completion is judged by the TIEFLEET line
+cards so far: 5 of 106
+-- non-'same' and TIEFLEET lines:
+(no TIEFLEET line yet)
+-- every A1 line (uncut):
+cards 106
+same   list:1 Piper Cub  (builds/cub_2026-09-20_corrected.json)  slices 3  lamps 27  211 s
+same   list:2 Jodel D112  (builds/jodel_2026-09-20_corrected.json)  slices 3  lamps 27  207 s
+same   list:8 Chinook  (builds/player/chinook_modified_2026-12-04.json)  slices 0  lamps 0  215 s
+same   list:9 Stearman-alike  (builds/candidates/stearman_2026-10.json)  slices 3  lamps 23  214 s
+same   list:10 Tiger Moth-alike  (builds/candidates/tigermoth_2026-10.json)  slices 3  lamps 23  248 s
