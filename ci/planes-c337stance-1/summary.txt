@@ -1,1 +1,59 @@
-RUNNING - planes-c337stance-1 (from * Planes), by [CLOUD] WORKER-9, started 16:03:37Z
+DONE - planes-c337stance-1 (from * Planes), by [CLOUD] WORKER-9, 16:05-16:50Z. Tree 686eb8353d489c16d59b9b623792b20b28486968 (claude/planes-c337-1): fresh detached worktree, HEAD checked, built, never committed. Card builds/candidates/c337_drafting_2026-11-13.json.
+
+ANSWER: yes. On HOME, the game's own way (makeWorld, reset(0), stance(), 600 steps at 1/60 s, engines off), the c337 card sits ON ITS TAIL BOOMS in EVERY loading. Pitch +17.5 deg nose-up; the nose wheel 0.55 m off the ground. It rests on the two main axles and the four boom-end nodes BMLI/BMLO/BMRI/BMRO (x ~6.87-6.89 m, clearance -1/-2 mm), with HB (7-11 mm) and VR (3-4 mm) nodes just above the ground. _geargap's flat 150-step reading is the card still rotating: run flat to 600 steps, 5 of the 6 loadings end on the booms at 17.4-17.5 deg too. Only 'the card as loaded' stays on three wheels flat, at 5.2 deg.
+YET its CG, in the level rest pose (the def's rest nodes, mass-weighted), is AHEAD of the mains in every loading (by 0.17-0.28 m), so by statics it should sit on its nose wheel. The likely reason it does not: table.js check measures the nose wheel's bottom 0.543 m LOWER than the drawing (-1.776 vs -1.233 m below the thrust line, main wheel bottom -1.170 vs -1.120). The plane is propped nose-high on its long nose leg, which carries the CG behind the mains, and it falls back onto the booms. (This last step is WORKER-9's reading of the numbers, not measured.)
+
+1. STANCE TABLE (game frame: metres, x grows AFT, the sim's own axes; stance.txt has every field, the touching nodes by name with x, z and clearance, and the computed loads):
+  run     | loading                |  mass     | pitch  | rest CG x | clearance mm (mains, nose TW) | settled cgX / mains x | load on the booms (computed)
+  HOME    | the card as loaded     | 1392.0 kg |  17.45 | 1.691 | AXLEL -1, AXLER -1, TW 546   | 2.076 / 1.909 | booms 3.4 % of the weight
+  HOME    | half tanks as loaded   | 1308.3 kg |  17.41 | 1.684 | AXLEL -1, AXLER -1, TW 543   | 2.056 / 1.911 | booms 2.9 % of the weight
+  HOME    | solo · full fuel       | 1312.0 kg |  17.49 | 1.728 | AXLEL -1, AXLER -1, TW 548   | 2.108 / 1.892 | booms 4.3 % of the weight
+  HOME    | solo · reserves        | 1182.2 kg |  17.45 | 1.716 | AXLEL -1, AXLER -1, TW 547   | 2.083 / 1.900 | booms 3.7 % of the weight
+  HOME    | full cabin · full fuel | 1712.0 kg |  17.50 | 1.790 | AXLEL -1, AXLER -1, TW 547   | 2.136 / 1.917 | booms 4.4 % of the weight
+  HOME    | full cabin · reserves  | 1582.2 kg |  17.47 | 1.787 | AXLEL -1, AXLER -1, TW 546   | 2.109 / 1.914 | booms 3.9 % of the weight
+  flat150 | the card as loaded     | 1392.0 kg |   5.13 | 1.691 | AXLEL -1, AXLER -1, TW 1     | 1.564 / 1.654 | -
+  flat150 | half tanks as loaded   | 1308.3 kg |  15.43 | 1.684 | AXLEL -2, AXLER -2, TW 456   | 1.544 / 1.440 | -
+  flat150 | solo · full fuel       | 1312.0 kg |  12.67 | 1.728 | AXLEL -3, AXLER -3, TW 332   | 1.643 / 1.531 | -
+  flat150 | solo · reserves        | 1182.2 kg |   9.27 | 1.716 | AXLEL -5, AXLER -5, TW 179   | 1.579 / 1.562 | -
+  flat150 | full cabin · full fuel | 1712.0 kg |  16.26 | 1.790 | AXLEL -1, AXLER -1, TW 491   | 1.933 / 1.737 | -
+  flat150 | full cabin · reserves  | 1582.2 kg |   6.36 | 1.787 | AXLEL 0, AXLER 0, TW 54      | 1.812 / 1.811 | -
+  flat600 | the card as loaded     | 1392.0 kg |   5.23 | 1.691 | AXLEL -1, AXLER -1, TW 3     | 1.541 / 1.628 | -
+  flat600 | half tanks as loaded   | 1308.3 kg |  17.41 | 1.684 | AXLEL -1, AXLER -1, TW 543   | 1.578 / 1.433 | booms 2.9 % of the weight
+  flat600 | solo · full fuel       | 1312.0 kg |  17.49 | 1.728 | AXLEL -1, AXLER -1, TW 548   | 1.713 / 1.497 | booms 4.3 % of the weight
+  flat600 | solo · reserves        | 1182.2 kg |  17.45 | 1.716 | AXLEL -1, AXLER -1, TW 547   | 1.695 / 1.511 | booms 3.7 % of the weight
+  flat600 | full cabin · full fuel | 1712.0 kg |  17.50 | 1.790 | AXLEL -1, AXLER -1, TW 547   | 1.980 / 1.761 | booms 4.4 % of the weight
+  flat600 | full cabin · reserves  | 1582.2 kg |  17.47 | 1.787 | AXLEL -1, AXLER -1, TW 546   | 1.966 / 1.771 | booms 3.9 % of the weight
+  rest pose (the def, level): mains AXLEL/AXLER x 1.962, nose wheel TW x -0.562 (table frame 3.761 / 1.238).
+  Loads: the sim exposes no per-wheel force, so they are COMPUTED from the settled CG and the contacts (two support lines, mains vs the boom nodes): about 3-4 % of the weight on the booms, the rest on the mains, nothing on the nose wheel (it is off the ground). For the flat150 rows, the three-wheel split in stance.txt is the same computation.
+  stance() is present and was called on HOME (not on the flat runs, as in _geargap). The settled x values are where the sim put the aeroplane, so compare them only within one run (HOME and flat place it differently).
+
+2. table.js:
+  'node tools/drafting/table.js check c337' and 'compare c337', as written, both THREW (ENOENT 'c337': check takes the plane file, compare takes the ref file plus --keys); check_literal.txt / compare_literal.txt. Ran as:
+  check builds/candidates/c337_drafting_2026-11-13.json (20/55 inside tolerance; table frame: metres aft of the spinner's tip, below the thrust line):
+    + main wheel centre, aft                  3.761    3.761   +0.000  0.010   mark
+    X main wheel bottom                      -1.170   -1.120   -0.050  0.010   mark
+      main wheel diameter                     0.304     -              0.020   
+    + track                                   2.495    2.490   +0.005  0.010   figure
+    + nose wheel, aft                         1.238    1.238   -0.000  0.030   mark
+    X nose wheel bottom                      -1.776   -1.233   -0.543  0.020   mark
+      tail wheel, aft                          -        -              0.030   
+      tail wheel bottom                        -        -              0.020   
+    (check prints no CG or W&B line.)
+  compare tools/drafting/refs/c337.json --keys c172 (the ref's architecture candidate: the c172 ARCHETYPE card, not the c337 card; 1/54 inside):
+    X main wheel centre, aft                  2.946    3.761   -0.815  0.010   mark
+    X main wheel bottom                      -1.381   -1.120   -0.261  0.010   mark
+      main wheel diameter                     0.304     -              0.020   
+    X track                                   2.540    2.490   +0.050  0.010   figure
+    X nose wheel, aft                         1.332    1.238   +0.094  0.030   mark
+    X nose wheel bottom                      -1.358   -1.233   -0.125  0.020   mark
+      tail wheel, aft                          -        -              0.030   
+      tail wheel bottom                        -        -              0.020   
+
+3. CG vs the mains, in one frame. The frame link is measured: rest mains x 1.962 (game) = 3.761 (table), rest nose 1.238 (table) = -0.562 (game), the same offset to 1 mm, so game x = table a - 1.799 m. The manual: arm (in) aft of the datum, the datum = table -0.146 m (refs/c337.json datumX), so table a = -0.146 + arm x 0.0254.
+  frame          | fwd limit 2800 lb | aft limit 2800 lb | fwd limit 4400 lb | aft limit 4400 lb | mains | nose wheel
+  manual (in)    | 134.3             | 142.8             | 137.1             | 142.6             |  -    |  -
+  table (m)      | 3.265             | 3.481             | 3.336             | 3.476             | 3.761 | 1.238
+  game (m)       | 1.466             | 1.682             | 1.537             | 1.677             | 1.962 | -0.562
+  So the manual puts the CG 0.28-0.50 m AHEAD of the mains.
+  The card's CG in the game frame (rest pose): as loaded 1.691 (1392 kg = 3069 lb), half tanks 1.684, solo full 1.728, solo reserves 1.716, full cabin full fuel 1.790 (1712 kg = 3774 lb), full cabin reserves 1.787. That is AT OR AFT of the manual's aft limit (~1.68) in every loading, by 0.4 to 11 cm, and 0.17-0.28 m ahead of the mains.
+  The settled cgX values (2.08-2.14 at HOME) are in the 17.5 deg tilted pose and are not comparable with the manual's level arms.

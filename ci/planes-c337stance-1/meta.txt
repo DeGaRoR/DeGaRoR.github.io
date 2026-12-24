@@ -1,0 +1,4 @@
+tree 686eb8353d489c16d59b9b623792b20b28486968, HEAD checked, built (node tools/build.js), never committed
+from flyDiy/tools: node <scratch>/stance.js <worktree>/flyDiy builds/candidates/c337_drafting_2026-11-13.json (loads the panel exactly as _geargap.js at 991ae3bd0 does, then _load_build.loadBuild, buildGen, makeSim; the corners as _geargap's rows())
+from flyDiy/: node tools/drafting/table.js check c337 (threw); check builds/candidates/c337_drafting_2026-11-13.json; compare c337 (threw); compare tools/drafting/refs/c337.json --keys c172
+nproc 4, node v22.24.0; beside deform-sizedgates2 F
