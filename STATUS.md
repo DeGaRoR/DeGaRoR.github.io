@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T22:00:39Z
-RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
+2026-12-24T22:02:20Z
+RUNNING: reds-fullb2-3b since 22:02Z (* A0 REDS, URGENT, A0's go)
 QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) then b3trio-1 (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) / 5 helper 26: phys-stabtie-1 RUNNING since 21:39Z (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) then b3-cook-1 (A0 Assist: cook fleet spots + jolene premises on brutus-3 a3f58d5c2, patch only) / 6 helper 27 (new, start pending for the session limit): deform-sz2core M (4d0145d13 full core --jobs=2, built) / 7 WORKER-4 then: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2) / 8 WORKER-4 then: ws365-b-1 (* World: A 0685269677 vs B 88761dc5a, 7 gates --jobs=1 + HWCOV --selftest on A) / 9 WORKER-4 then: heatfix-wd (* Engines heat: WATERDAMP alone x4 B/M alternating, 3f14612bb vs 30bc6dbc9, needs an idle machine) / 10 WORKER-4 then: regroup-1 (* Garage, per A0: 54 gates, regroup-1 03166b1fa vs brutus-1 88761dc5a, built; ~2.5-3 h a side)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
