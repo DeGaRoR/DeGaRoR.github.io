@@ -1,11 +1,17 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T16:23:30Z (UTC)
+- updated: 2026-12-24T16:35:32Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (deform-sizedgates2 F here, small jobs beside it); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
-## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
+## For A0 Integration
+- 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
+  - heads-1: B1-B24 -> claude/ci-results-gliders-gates2 (at batch 14).
+  - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b (6 of 14 done, all PASS so far).
+  - nine63-d: B39-B51 -> ...-c. It went idle and disconnected before starting, so B39-B51 have NOT run; re-sent to it at 16:42Z.
+  - WORKER-9 merges the three into claude/ci-results-gliders-gates2's summary.txt, first line DONE when complete. No 6th helper can be made (the user's limit of 5); if nine63-d doesn't wake, WORKER-9 runs B39-B51 here after reds-fulltip-5.
+ (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
 - Helper nine63-d (session_01RorUqJHPRFN5wdsLRG8ZYJ): IDLE, nothing running. Its last turn (~12:38Z) DECLINED ws554e-g1, which was sent to it directly, not via WORKER-9: browser and memory-heavy gates, sender not verified. No fleet E-gate run is in flight. DROPPED here; WORKER-10 takes E at 14:30, and WORKER-9 won't run it.
 - Idle helpers here often can't be woken (the org container limit). Only baron-1 and heads-1 are awake; both are free since ~15Z.
@@ -38,16 +44,21 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- planes-freight-2 (from * Planes; 100f99541 built: FREIGHT (FLYDIY_FREIGHT_NOCACHE=1, measures), SNAPSHOTS, CONTRACTS, PROCURE, COMMITHYGIENE; master 9bc7a13a5 built: snapshots.js --write, moved fields): HERE since 16:14Z. out: claude/ci-results-planes-freight-2
-- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F batch 03 ran 15:18Z-; paused 15:50-16:02Z for disc-e's PAVEXACT; resumed at batch 04 16:02Z; first started 12:31Z; M STARTED on baron-1 12:41Z -> claude/ci-results-deform-sizedgates2-m. out: claude/ci-results-deform-sizedgates2
+- reds-fulltip-5 (from * A0 REDS, A0's go; 88761dc5a NOT built; 21 lines of fulltip/reds-fulltip-5.txt @ d625e2281, one lane; BENCHTIME SKIPPED-TIMING; PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU SKIPPED-BROWSER - they need a PC session): HERE since 16:35Z, nothing beside it. out: claude/ci-results-reds-fulltip-5
+- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M STARTED on baron-1 12:41Z -> claude/ci-results-deform-sizedgates2-m. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - planes-c337nose-1 (from * Planes; 686eb8353; fit the c337 nose leg with table.js on a scratch copy, then the stance, the circuit, pilot_trace, the diff) -> claude/ci-results-planes-c337nose-1
+- deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
 
 ## Finished
+- planes-freight-2 (from * Planes; HERE 16:13-16:34Z): DONE.
+  - 1) 100f99541 built, FREIGHT measuring (FLYDIY_FREIGHT_NOCACHE=1, 'cards measured'), SNAPSHOTS, CONTRACTS, PROCURE, COMMITHYGIENE: all PASS.
+  - 2) snapshots.js --write on master 9bc7a13a5: c172stol CONTRACT_DESIGNS moves the same as on brutus (older than brutus); c172f CONTRACT_DESIGNS -10 kg (1008/790/236; brutus -9 kg: 1009/791/235).
+  - FREIGHT_CARDS and PROCURE values don't move on master: the c172f card and the 4 c172f PROCURE moves are brutus-only. out: claude/ci-results-planes-freight-2
 - planes-c337stance-1 (from * Planes; 686eb8353 built; HERE 16:05-16:52Z): DONE.
   - YES, it sits on its tail booms: at HOME (makeWorld, reset, stance(), 600 steps) every loading pitches +17.5 deg, the nose wheel 0.55 m up, resting on the mains + BMLI/BMLO/BMRI/BMRO (~3-4 % of the weight, computed). Flat to 600 steps: 5 of 6 the same; 'as loaded' stays on 3 wheels at 5.2 deg. _geargap's 150-step reading is mid-rotation.
   - Rest-pose CG is 0.17-0.28 m AHEAD of the mains, but table.js check has the nose wheel's bottom 0.543 m below the drawing (-1.776 vs -1.233), which props the nose high.
