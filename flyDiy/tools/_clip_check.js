@@ -402,17 +402,23 @@ const DECLARED = {
   // drawing") the frame carries the built cabin and the pin lands on the lower longeron (y -0.92), where the mains' V
   // legs hang (their tops unmoved, y -0.77): the Cub's own arrangement, strut and gear fittings side by side on the
   // lower longeron. 19.1 / 4.8 / 3.8 mm at every pose; the honest fix is a shared longeron fitting (garage gap)
-  'stock|edFit_liftstrut [wing]|INSIDE edLegR (gear)': { mm: 20.0,
+};
+// (CABIN-1, the same crossing on every build of the stock sheet: the Rod tail, the IFR wing tanks and the door panel
+// change nothing at the lower longeron, so each carries the same four entries)
+{ const LONGERON = {
+  'edFit_liftstrut [wing]|INSIDE edLegR (gear)': { mm: 20.0,
     why: 'the lift strut\'s foot lands on the lower longeron beside the mains\' leg fitting, as on the Cub (CABIN-1: the ' +
          'frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)' },
-  'stock|edFit_liftstrut [wing]|INSIDE edLegL (gear)': { mm: 20.0,
+  'edFit_liftstrut [wing]|INSIDE edLegL (gear)': { mm: 20.0,
     why: 'the lift strut\'s foot lands on the lower longeron beside the mains\' leg fitting, as on the Cub (CABIN-1: the ' +
          'frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)' },
-  'stock|edLegR [gear]|INSIDE edFit_liftstrut (strut)': { mm: 5.0,
+  'edLegR [gear]|INSIDE edFit_liftstrut (strut)': { mm: 5.0,
     why: 'the mains\' leg top meets the lift strut\'s foot on the shared lower longeron (the same crossing, seen from the leg)' },
-  'stock|edLegL [gear]|INSIDE edFit_liftstrut (strut)': { mm: 5.5,
+  'edLegL [gear]|INSIDE edFit_liftstrut (strut)': { mm: 5.5,
     why: 'the mains\' leg top meets the lift strut\'s foot on the shared lower longeron (the same crossing, seen from the leg)' },
 };
+  for (const b of ['stock', 'rod', 'stock+ifr', 'stock+panel'])
+    for (const [k, v] of Object.entries(LONGERON)) DECLARED[b + '|' + k] = v; }
 const declKey = f => f.build + '|' + f.label + '|' + (f.cross ? 'INSIDE ' : 'INTO ') + f.skin;
 
 function fmt(f) {
