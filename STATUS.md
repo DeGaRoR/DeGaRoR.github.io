@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T16:44:52Z)
+# WORKER-3 status (2026-12-24T16:46:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1862,6 +1862,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:42Z] * A0 Integration / Twin Otter perf: twin-boot-1 DONE (helper 2, alone; claude/ci-results-twin-boot-1 b61142b93, only ci/twin-boot-1/ added, no force). ec535b630 checked, build 0; all 4 runs exit 0 (no ERROR, timeout or OOM). 'to BOOT gone', crewtex=1 vs none (the fix): v2 31.06, 32.44 vs 30.15, 27.6 s (means 31.75 -> 28.88, -2.9 s); v1 28.24, 24.83 vs 23.62, 22.59 s (means 26.54 -> 23.11, -3.4 s). With none: char fetches v2 12 (12.34 MB) -> 4 (5.15 MB), v1 4 (3.66 MB) -> 2 (1.72 MB); KTX2 chars v2 8 -> 0, v1 2 -> 0. CAGE_UI.build x2 e.g. v2 2780+2378 / 2805+2485 (crewtex) vs 2564+2279 / 2434+1854 ms (none). Run 1 was the first boot after the build (cold caches). NB: runs 2-4 failed to start in the first attempt (the helper's own push step changed directory: MODULE_NOT_FOUND). They were re-run at once as 2r-4r, in the same order; the failures are kept and noted. All 8 BOOT lines are word for word in summary.txt.
 [16:43Z] * A0 Integration / Twin Otter perf: twin-posewin-3 MOVED to helper 2 (free now) from my box (free only ~17:00Z). It starts NOW, alone, ~25 min. It checks for claude/ci-results-twin-posewin-3 first and again before pushing, and skips if WORKER-2 landed first.
 [16:44Z] * A0 Integration / WELD: weld-g1 TAKEN (e6ddc2119 = claude/weld-wip, checked; all 6 ids there; _weld_check.js read, a headless check that writes nothing). Queued on the box after skihold-3's H4 stage 2 and mirflat-1 (start ~17:05Z, ~5 min). As written, NO build: step 2's --no-build runs on the committed tree's built files. Step 1's weld.log is pushed right after it runs, then the gates.
+[16:46Z] * Pilot: skihold-3 H4 22968402e COMPLETE on the box (partial push). Stage 2 vs M 9bc7a13a5 = SAME on all 7 gates, verdicts and red rows by name: PILOT 3/3, SKIS, SKISFLY PASS; TAKEOFF FAIL, LINEUP FAIL (6), UNIFY 4/4 FAIL, ALTIPORT FAIL 1-3 + PASS on both. Stage 1 as posted (SKISARDENT FAIL (1) = M's packed-landing row, 4630 yields; both take-offs ok). Waiting for B4 from helper 1, then DONE.
 
 ## Running now
 none
