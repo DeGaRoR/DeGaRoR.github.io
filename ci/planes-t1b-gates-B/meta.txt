@@ -16,3 +16,6 @@ commands, from flyDiy/, in order:
   B06: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ARCHETYPES
   B07: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=DESIGN,NEWPLANE,NEWPLANE-BUILDS,WIRES,HITBOX,TANKMOUNT,DASH,WINGFLEX,JOINPARITY,COMMITHYGIENE
 no selftests (as asked)
+UTC end: 2026-12-24T11:43:13Z
+result: 36 PASS / 7 FAIL / 0 NO VERDICT; no gate cut or killed, so no --jobs=1 retry was needed
+extra re-run: COMMITHYGIENE alone (--jobs=1) after deepening the scratch repo by 60 commits (merge-base origin/master..HEAD = 9bc7a13a5ca5) -> GATE COMMITHYGIENE: PASS (rerun-COMMITHYGIENE.log). B07's FAIL ('no merge-base between origin/master and HEAD') came from the depth-1 checkout; the batch verdict is kept in the count.

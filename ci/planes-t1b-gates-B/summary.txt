@@ -72,3 +72,5 @@ JOINPARITY: GATE JOINPARITY: PASS   [PASS, B07]
 COMMITHYGIENE: GATE COMMITHYGIENE: FAIL   [FAIL, B07]
       FAIL no merge-base between origin/master and HEAD
 
+re-run beside the batch, not counted again (rerun-COMMITHYGIENE.log): GATE COMMITHYGIENE: PASS
+      re-run alone after the batch: the scratch repo deepened by 60 commits (git fetch --deepen=60 origin 9516e068... +master:refs/remotes/origin/master) so that origin/master and HEAD have their merge-base (9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44); B07's red row was 'no merge-base between origin/master and HEAD', the depth-1 checkout's

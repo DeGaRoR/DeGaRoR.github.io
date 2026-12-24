@@ -1,0 +1,15 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=COMMITHYGIENE
+# HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 checked
+# re-run alone after the batch: the scratch repo deepened by 60 commits (git fetch --deepen=60 origin 9516e068... +master:refs/remotes/origin/master) so that origin/master and HEAD have their merge-base (9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44); B07's red row was 'no merge-base between origin/master and HEAD', the depth-1 checkout's
+# UTC start 2026-12-24T11:42:54Z
+=== COMMITHYGIENE ===
+note: 412 commit(s) since origin/master (merge-base 9bc7a13a5)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS    10.2 s
+total             10.2 s
+
+BATTERY: PASS
+## EXIT CODE 0 at 2026-12-24T11:43:04Z
