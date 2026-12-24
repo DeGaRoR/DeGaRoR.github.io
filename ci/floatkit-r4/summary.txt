@@ -1,0 +1,23 @@
+RUNNING floatkit-r4: four.json leaves + ROLLANIM alone 3 runs a side
+REF claude/floatkit-props-3 bd9e2c38a51e89bbaa78c96b2dfe8b6cacaa3eca | B brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763; each built (never committed); REF's written fixtures put back after the copy (ref_tree_restored.txt); each ROLLANIM run alone with nothing else on the box
+
+=== ROLLANIM: the six G1037 lines (side, run, line, verdict) ===
+REF run 1: (no G1037 line) | GATE PASS
+REF run 2: (no G1037 line) | GATE not run yet
+REF run 3: (no G1037 line) | GATE not run yet
+B   run 1: (no G1037 line) | GATE not run yet
+B   run 2: (no G1037 line) | GATE not run yet
+B   run 3: (no G1037 line) | GATE not run yet
+
+=== four_leaves.txt (bake vs the file at REF HEAD) ===
+.spec.cage.fltKitPrevDrop file undefined -> bake 0
+
+=== efx_before.log ===
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: DIFFERS from the saved file (run --write after a deliberate change)
+
+=== efx_write.log ===
+pushpull: wrote tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json
+trimotor: wrote tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json
+four: wrote tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
