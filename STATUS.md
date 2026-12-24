@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T13:08:46Z
-RUNNING: skichain-1 since 10:10Z (Pilot: ski chain step 2, x mu 0.04 / y mu 0.10)
+2026-12-24T13:17:07Z
+RUNNING: skichain-1 x skis_powder rerun since 13:17Z (Pilot)
 QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/; then wxwarm-5 (World airfields: f1d8edc79 ROUNDTRIP,FRAMECOST,MICRO --jobs=1, built), then fcmaster-1 (World airfields: master 9bc7a13a5 FRAMECOST --jobs=1, built); wxwarm-4 dropped as superseded; then wxwarm-6 (World airfields: 1ecd0440e HONESTY,MICRO --jobs=2, built); then TREESHEETS A (and B if cut) uncapped for ws547-5 / 6 helper 23: reds-pre-1-built (built, 20 gates on 6c900227b, 20/41 jobs at 12:17Z) = answers A0 REDS reds-pre-2; partial asked; WORKER-4 copies the result to claude/ci-results-reds-pre-2 / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
