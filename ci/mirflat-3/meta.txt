@@ -1,0 +1,5 @@
+job: mirflat-3 (* World · water)
+sha: a18dbd8623d4411cf335b038d94c59dd33e399bb
+ref: claude/water-flat-probe-3
+box, ALONE, after weld-g2; worktree /workspace/wt-skis-2-m; [build] uncommitted; FLAT_OUT=ci/mirflat-3/mirflat.jsonl (this folder)
+out: claude/ci-results-mirflat-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
