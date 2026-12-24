@@ -1,3 +1,7 @@
 start 2026-12-24T07:08:57Z HEAD 352335c3335bce538c1fb224671295286c8e507c
 PROBE: bash /tmp/reds-bis/p_fcrow.sh
 BAD end df5e50ba969b87d2500f7e4d505e6557bae449c3 probe exit 1
+GOOD candidate 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 probe exit 0
+== stage 1: first-parent 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44..df5e50ba969b87d2500f7e4d505e6557bae449c3
+Bisecting: 21 revisions left to test after this (roughly 5 steps)
+[453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
