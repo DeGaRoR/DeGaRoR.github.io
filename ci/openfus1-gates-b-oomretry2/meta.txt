@@ -9,3 +9,4 @@ HEAD 392d1499e72fe71db7f6f79a385573913ad3200e, checked
 S3-build: 2026-12-24T07:34:14Z -> 2026-12-24T07:34:17Z exit 0: node flyDiy/tools/build.js
 G1: 2026-12-24T07:34:25Z -> 2026-12-24T07:46:42Z exit 0: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=CABINFAR
 G2: 2026-12-24T07:46:51Z -> 2026-12-24T08:03:32Z exit 1: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=ROUNDTRIP
+G3: 2026-12-24T08:03:41Z -> 2026-12-24T08:10:23Z exit 0: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=PATCHWORKER

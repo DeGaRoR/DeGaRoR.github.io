@@ -1,0 +1,10 @@
+=== PATCHWORKER ===
+  road                 45     2965201     2159100   14066aee7e6ffd3a   14066aee7e6ffd3a
+  the world step by family, the page's thread, node ms (inline -> worker): patch 22579 -> 7735, strips 37310 -> 35214, roads 20580 -> 6546, paved 5478 -> 47, other 17445 -> 17157
+GATE PATCHWORKER: PASS
+
+──────── summary ────────
+PATCHWORKER PASS   402.3 s
+total            402.3 s
+
+BATTERY: PASS
