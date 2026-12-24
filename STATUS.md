@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 06:44Z
+# WORKER-2 status, 2026-12-24 06:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -899,6 +899,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:38 check: zones master OPENORDER by shard directly: s0 FAIL (2), s1 FAIL (3), s2 FAIL (1), s3 FAIL (2) (the branch's counts: rows compared in the final). OOM at 06:06:34 killed a chrome (~5.4 GB), during zones master M04 (IMPSHARE is a page gate) and card DERIVED 8: shard 8 PASS clean; M04 checked when it ends. brutus1-g5: the red planes on master running; ws553-s1 running (A done, C running). HELPER-D zones-full-1-dm f5ed64695 (1 P / 11 F so far); HELPER-A zones-full-1-ma started
 - 06:43 ws553-s1 DONE fb32e16c1 (claude/ci-results-ws553-s1) for * A0 Assist / * Garage: Part A: the SNAPSHOTS writer's diff is NOT only the stamp line: 3 src files, 58 changed lines (stamp e48e81015a72c8e4 -> 78f57a0df9712358 + CONTRACT_DESIGNS c172stol/c172f numbers, a FREIGHT c172f card, PROCURE eff rows: c172f numbers and '{cost' -> '{ cost' spacing); after it SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE PASS. Part C: POD FAIL (11) before; the bless into a copy keeps the 300 flown steps for cub, jodel, c172, metal but floats' steps CHANGE (sim ce59c216 -> b6cc1a20). wta10 removed
 - 06:44 zones master M04: ALTIPORT FAIL (2)/(2)/(4)/PASS, TOW FAIL/PASS/PASS, PILOTMATRIX FAIL (6 regressed), WINGFLEX FAIL (3), IMPSHARE FAIL (page call over 150 s, near the 06:06 chrome OOM kill): all also red on master; IMPSHARE runs alone now on master, then DERIVED on master for list:106 (zones shard 17's plane). M05, M06 with HELPER-A
+- 06:59 ws553-s2 DONE (* A0 Assist / * Garage) on claude/ws553-pins-w 4f99d25b8f, pushed claude/ci-results-ws553-s2: COMMITHYGIENE, CONTRACTS, PROCURE, SNAPSHOTS PASS; FREIGHT FAIL (1 of 2570): '- c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)'; POD FAIL, only floats' 3 rows (cub, jodel, c172, metal all ok). wta11 removed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -907,6 +908,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws553-s2 | 06:58 | end | DONE ws553-s2: 4 PASS / 2 FAIL of 6 (COMMITHYGIENE: PASS; CONTRACTS: PASS; PROCURE: PASS; SNAPSHOTS: PASS; FREIGHT: FAIL (1 of 2570); POD: FAIL); POD: cub, jodel, c172, metal all ok (pod off def + no-pod certificate and 300 flown steps); its 3 FAIL rows are all floats (not in claude/ws553-pins-w's pins); FREIGHT's 1 red row: '- c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)' (the c172f freight card, the one FREIGHT row ws553-s1's SNAPSHOTS writer also rewrote); run: the job file (claude/a0-hp3-jobs cc3be52d3, ws553-s2.txt) as written, from flyDiy/ of a throwawa |
 | ws553-s1 | 06:42 | end | DONE ws553-s1: Part A SNAPSHOTS --write diff is NOT only the stamp line: 3 source files, 58 changed lines (stamp e48e81015a72c8e4 -> 78f57a0df9712358, plus CONTRACT_DESIGNS c172stol and c172f numbers, a FREIGHT c172f card, PROCURE eff rows: c172f numbers and '{cost' -> '{ cost' spacing); after the write SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE all PASS; Part C POD before: FAIL (11 rows); blessed into a copy: def/cert/sheet pins move for cub, jodel, c172, metal, floats; the 300 flown steps (sim) unchanged for cub, jodel, c172, metal; floats' sim changed (ce59c216 -> b6cc1a20), its cert length 501 |
 | zones-full-1/master-M04 | 06:44 | end |  |
 | zones-full-1/master-OPENORDER-shards | 06:03 | end |  |
