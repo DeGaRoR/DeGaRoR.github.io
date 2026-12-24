@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-24T10:24:17Z (UTC)
+- state: busy
+- updated: 2026-12-24T10:37:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 10:24Z wxwarm-2 FINISHED
+- running job: livery-reveal-1 (from * Livery; livery_reveal_1.sh @ de18dd4c9, alone)
+- last progress: 10:37Z livery-reveal-1 started
 - queue: empty
 
 ## Finished jobs
