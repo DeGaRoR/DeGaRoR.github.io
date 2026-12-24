@@ -4,7 +4,15 @@ build: none (built files as committed)
 build_A.log: (no GATE line)  (running)
 build_B.log: (no GATE line)  (running)
 fixtures_write_A.log: (no GATE line)  (running)
+fixtures_write_B.log: (no GATE line)  (running)
 procure_emit_A.log: GATE PROCURE: PASS  (running)
+procure_emit_B.log: GATE PROCURE: PASS  (running)
 
 
 totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+
+W8 NOTES (reading, not part of the script):
+- side B really ran on c4a7fe190 (the throwaway worktree's HEAD after the run; build_B.log: syntax OK, build b592b1628038). Script exit 0.
+- With --emit, PROCURE prints GATE PROCURE: PASS on B, and the c172f EFF lines are identical on A and B (io360 toM 21 on both). The bisect's red line at B (point 0, non-emit run) was "meridian|c172f|engine=io360: eff.toM 21 is the measured 25": the 21 is reproduced on both sides here, so whatever reads 25 is not in these EFF lines.
+- The --write rebake gives the same stat on A and B (pushpull and trimotor change, the four does not); four_diff_A.txt and four_diff_B.txt are both empty: on B the four's rebake equals its saved file, although the bisect's ENGCONFIG at B said "four: DIFFERS from the saved file".
+- git diff 9bc7a13a5 c4a7fe190 is EMPTY for flyDiy/tools/fixtures/test_copies/, tools/_procure_check.js, tools/_engconfig_check.js and tools/engconfig_fixtures.js: the cut 3 merge did not touch the gates, their fixtures or the baker.

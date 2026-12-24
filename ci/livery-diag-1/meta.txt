@@ -3,3 +3,5 @@ ref 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44  worktree /workspace/wt-livery-diag
 start 2026-12-24T00:44:33Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): bash /tmp/livery_diag_1.sh
+W8: the script runs from the root of its own worktree /workspace/wt-livery-diag-1 (checked out at master 9bc7a13a5; the script checks out A and B itself in ../livery-diag-wt = /workspace/livery-diag-wt).
+end 2026-12-24T00:54:12Z
