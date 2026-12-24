@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T10:15:54Z)
+# WORKER-3 status (2026-12-24T10:17:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1742,6 +1742,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [09:37Z] * World: zones-fix-2 taken: on helper 6 now (same helper as zones-fix-1). world/zones-fix da168ee5a, branch checked out: build (uncommitted); premises + city cook, fleet_spots --cook, map_bake, afb0220_splice --check (spliced only if STALE, and undone if it touches any zp_/zc_/zh_ area, stand/taxiOut or scenery_ship_afb41 entry); ONLY those outputs committed as 'zones-fix-2 cook (WORKER-3)', fast-forward onto world/zones-fix (never forced; fallback claude/ci-results-zones-fix-2-cook); TERRAINMATCH probe A (as is) vs B (zp_ draw/wheels removed, fixture restored) side by side for the named runways; the 12 gates --jobs=2. Results on claude/ci-results-zones-fix-2, DONE in the subject.
 [10:02Z] * Pilot: softback-1 taken: on helper 2 now (idle), in parallel with skis-4 on helper 1 rather than after it. p 1ac62633d (claude/pilot-softback-1) vs m 9bc7a13a5, each built fresh: SKIS SKISFLY SKISARDENT SNOWFLY SOFTGROUND PILOT UNIFY TAILWHEEL STOL --jobs=2 (missing ids named); p vs m by gate and red rows by name, SKISARDENT + SKISFLY rows word for word. On claude/ci-results-softback-1. (skis-2's m half is re-running on my box after the disk-full miss.)
 [10:15Z] * Deform: deform-skidrag taken: a side run on my box now (cloud; all three helpers busy), in the finished skinose worktree (checkout -f, HEAD 387d8d220 checked, built, uncommitted). Probe _skidrag_probe.js read: compute only. --to --drag --case pc6_powder,pc6_packed,pc6_grass_wheels,cub_powder,cub_packed; full log to ci/deform-skidrag/out/. On claude/ci-results-deform-skidrag.
+[10:17Z] * Deform: deform-skidrag DONE (box, claude/ci-results-deform-skidrag; full log ci/deform-skidrag/out/skidrag.log). 387d8d220 built, probe exit 0, all at master masses (PC-6 1460 kg, Cub 609 kg). Lift-off: pc6_powder 82.7 m (7.0 s, 28.2 m/s), pc6_packed 78.3 m (6.3 s), pc6_grass_wheels 78.4 m (6.3 s), cub_powder 81.7 m (9.6 s, 19.8 m/s), cub_packed 70.7 m (7.7 s); sheet TORun 89 / 88 m. DRAG: pc6_powder (mu 0.12) sole 1266 N (0.088 g) + plough 659 N (0.046 g), sink 11.5 cm at 0-5 m/s, skis carry 74 %, fading to 28 N / 0 N above 25 m/s; pc6_packed (mu 0.04) sole 437 N (0.03 g), plough 15 N, sink 0.2 cm at 0-5; cub_powder sole 451 N (0.075 g) + plough 235 N (0.039 g), sink 8 cm at 0-5; cub_packed sole 156 N, plough 3 N, sink 0.1 cm. Grass wheels: sole/plough 0 throughout. The drag-run table (case/V0/run/decel) is printed empty.
 
 ## Running now
 none
