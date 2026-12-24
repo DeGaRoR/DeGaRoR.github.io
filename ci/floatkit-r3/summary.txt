@@ -1,4 +1,4 @@
-RUNNING floatkit-r3: REF PASS 22 / not PASS 4 (4 of 7 lines); B PASS 23 / not PASS 3 (4 of 7 lines); _floatkit_check on REF not in yet
+RUNNING floatkit-r3: REF PASS 27 / not PASS 5 (5 of 7 lines); B PASS 23 / not PASS 3 (4 of 7 lines); _floatkit_check on REF not in yet
 REF claude/floatkit-props-3 bd9e2c38a51e89bbaa78c96b2dfe8b6cacaa3eca | B claude/a0-brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763; each built here (never committed); the 37 gates as 7 lines of run_gates --jobs=2 (split only to fit a 2 h task; SIMWORKER-FLOAT alone at --jobs=1); a gate with no GATE line / exit null / ETIMEDOUT once more alone with --max-old-space-size=6144 (said so on its row)
 
 === GATE line per gate: REF | B ===
@@ -28,12 +28,12 @@ WATERRAMP            PASS | PASS
 FLOATS               PASS | PASS
 WIPLINE              PASS | PASS
 SEAPLANE             PASS | PASS
-FLOATSCLASSIC        not run yet | not run yet
-FLOATSCLASSIC-WATER  not run yet | not run yet
-HYDROTRIM            not run yet | not run yet
-JOINPARITY           not run yet | not run yet
-ENERGY               not run yet | not run yet
-BOATLAB              not run yet | not run yet
+FLOATSCLASSIC        PASS | not run yet
+FLOATSCLASSIC-WATER  FAIL | not run yet
+HYDROTRIM            PASS | not run yet
+JOINPARITY           PASS | not run yet
+ENERGY               PASS | not run yet
+BOATLAB              PASS | not run yet
 CARDS                not run yet | not run yet
 FLEET                not run yet | not run yet
 BUILD                not run yet | not run yet
