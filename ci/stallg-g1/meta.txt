@@ -3,3 +3,7 @@ ref 0db2cf568321e733035c326a8ae0773708584e8c (0db2cf568 ([build]: build.js once,
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T00:35:10Z
 NOTE: PILOT and TAKEOFF are SKIPPED-TIMING (node-only worker refuses wall-clock limits) and were taken out of the --only list; nothing else in the command changed. The other 8 gates: no browser launcher, no verdict on a measured time.
+S1-fetch: 2026-12-24T00:35:15Z -> 2026-12-24T00:35:31Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 0db2cf568321e733035c326a8ae0773708584e8c && (git worktree remove --force /workspace/wt-stallg-g1 2>/dev/null; git worktree add -q --detach /workspace/wt-stallg-g1 0db2cf568321e733035c326a8ae0773708584e8c)
+S2-head: 2026-12-24T00:35:31Z -> 2026-12-24T00:35:31Z exit 0: test "$(git rev-parse HEAD)" = "0db2cf568321e733035c326a8ae0773708584e8c" && echo "HEAD 0db2cf568321e733035c326a8ae0773708584e8c, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 0db2cf568321e733035c326a8ae0773708584e8c, checked
+S3-build: 2026-12-24T00:35:31Z -> 2026-12-24T00:35:33Z exit 0: node flyDiy/tools/build.js
