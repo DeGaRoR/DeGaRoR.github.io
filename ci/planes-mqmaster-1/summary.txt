@@ -1,0 +1,17 @@
+DONE planes-mqmaster-1: master 9bc7a13a5, --file run exit 0, --spec run exit 0
+
+master 9bc7a13a5 built in a detached worktree (uncommitted, never pushed); tools/_geargap.js (991ae3bd0) untracked. The --spec temp file holds mosquito.json's .spec. mosquito.json at master: mosquito.json sha256 b38b8cde2a187d5a.
+
+== node tools/_geargap.js --file=builds/candidates/mosquito.json (the game's load)
+  builds/candidates/mosquito.json | half tanks as loaded     | taildragger m 636 | cgX -0.113 mainX 0.496 twX 2.631 | cg-mains -0.609 tw-cg 2.744 twShare -0.285 | noseOver -43.2 | NOT ON ITS WHEELS
+  builds/candidates/mosquito.json | solo · full fuel         | taildragger m 680 | cgX 0.501 mainX 0.288 twX 5.126 | cg-mains 0.213 tw-cg 4.625 twShare 0.044 | noseOver 13.1
+  builds/candidates/mosquito.json | solo · reserves          | taildragger m 604 | cgX 0.104 mainX 0.733 twX 3.182 | cg-mains -0.629 tw-cg 3.078 twShare -0.257 | noseOver -43.9 | NOT ON ITS WHEELS
+  builds/candidates/mosquito.json | full cabin · full fuel   | taildragger m 680 | cgX 0.501 mainX 0.288 twX 5.126 | cg-mains 0.213 tw-cg 4.625 twShare 0.044 | noseOver 13.1
+  builds/candidates/mosquito.json | full cabin · reserves    | taildragger m 604 | cgX 0.104 mainX 0.733 twX 3.182 | cg-mains -0.629 tw-cg 3.078 twShare -0.257 | noseOver -43.9 | NOT ON ITS WHEELS
+
+== node tools/_geargap.js --spec=<mosquito.json .spec> (the raw saved spec)
+  /tmp/claude-0/s/289104190658/scratchpad/mqtmp/mosquito_spec_master.json | half tanks as loaded     | taildragger m 641 | cgX 0.447 mainX 0.275 twX 5.112 | cg-mains 0.172 tw-cg 4.665 twShare 0.036 | noseOver 10.1
+  /tmp/claude-0/s/289104190658/scratchpad/mqtmp/mosquito_spec_master.json | solo · full fuel         | taildragger m 686 | cgX 0.539 mainX 0.295 twX 5.131 | cg-mains 0.244 tw-cg 4.592 twShare 0.050 | noseOver 14.6
+  /tmp/claude-0/s/289104190658/scratchpad/mqtmp/mosquito_spec_master.json | solo · reserves          | taildragger m 610 | cgX -0.082 mainX 0.556 twX 2.857 | cg-mains -0.638 tw-cg 2.939 twShare -0.277 | noseOver -43.5 | NOT ON ITS WHEELS
+  /tmp/claude-0/s/289104190658/scratchpad/mqtmp/mosquito_spec_master.json | full cabin · full fuel   | taildragger m 686 | cgX 0.539 mainX 0.295 twX 5.131 | cg-mains 0.244 tw-cg 4.592 twShare 0.050 | noseOver 14.6
+  /tmp/claude-0/s/289104190658/scratchpad/mqtmp/mosquito_spec_master.json | full cabin · reserves    | taildragger m 610 | cgX -0.082 mainX 0.556 twX 2.857 | cg-mains -0.638 tw-cg 2.939 twShare -0.277 | noseOver -43.5 | NOT ON ITS WHEELS
