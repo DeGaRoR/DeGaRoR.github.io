@@ -808,6 +808,9 @@ function garageInit(api) {
   // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes, "I'll test them, and they should not appear in the beta" - the
   // normal game shows them in their own section; the beta never does: it lists the official rows only)
   const PLAYER_CLASSES = ['reproduction', 'story', 'original', 'wip', 'boatlab'];
+  // the developer's page (dev.html, or the welcome's dev mode): the lists' next / legacy / archive rows and the candidate pool
+  // (REGROUP, 24 Dec: the Fleet asks it too - the player's pickers show Real and Fantasy only, the candidates the developer's)
+  const isDev = () => /dev\.html/.test((window.location && window.location.pathname) || '') || !!(window.WELCOME && window.WELCOME.mode && window.WELCOME.mode.dev);
   let listsP = null;
   const planeLists = () => {
     if (!listsP) {
@@ -815,7 +818,7 @@ function garageInit(api) {
         .then(j => (j && Array.isArray(j.planes) ? j.planes : []), () => []);
       listsP.then(l => { if (!l.length) listsP = null; });
     }
-    const dev = /dev\.html/.test((window.location && window.location.pathname) || '') || !!(window.WELCOME && window.WELCOME.mode && window.WELCOME.mode.dev);
+    const dev = isDev();
     const visible = l => l.filter(p => p && (dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides)));
     const publicRow = (p, official) => Object.assign({}, p, { official, note: '', tip: '' });
     if (dev && !isBeta()) return listsP.then(l => visible(l).map(p => Object.assign({}, p, { note: p.note, tip: p.file || '' })));
@@ -1981,7 +1984,7 @@ function garageInit(api) {
       touch, commit, onCommit, exportFile,
       // CANDIDATE OFFICIAL: the pool's index (a promise of its planes), one onto the stand (unnamed, no plaque), and
       // every saved build in one file - the design flow's new-aeroplane cards read the first two
-      planeLists, openListed, officialPool, isBeta, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
+      planeLists, openListed, officialPool, isBeta, isDev, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
       // THE FLEET (fleet_screen.js): the saved builds as data and their doors
       fleet: fleetModel, fleetDo: fleetVerbs,
       // THE VEHICLES (A0 for the user, 15 Nov): builds/lists/vehicles.json in its two layers (VEHICLE_KIND.layers; each row's

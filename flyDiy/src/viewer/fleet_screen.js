@@ -35,10 +35,15 @@
   const PREF = 'flydiy.fleet.ui';
   // the list's classes, in the list's order; next / legacy / archive reach the developer only (GARAGE_SPEC.planeLists filters)
   // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes in their own section, the normal game's, never the beta's)
-  const CLASSES = [['reproduction', 'Reproductions'], ['story', 'Story'], ['original', 'Originals'], ['wip', 'Work in progress'],
-    ['cand', 'Candidates'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['boatlab', 'Boat lab'], ['archive', 'Archive']];
-  const CLASS_WORD = { reproduction: 'Reproduction', story: 'Story', original: 'Original', wip: 'Work in progress', cand: 'Candidate',
-    next: 'Next version', legacy: 'Test plane', boatlab: 'Boat lab prototype', archive: 'Archived' };
+  // REGROUP (the user 24 Dec: "reclassify them into Real (built on blueprints with accurate numbers) and Fantasy (fantasy builds
+  // without a blueprint nor reference figures). We'll drop the WIP series and all the other"): a player's row groups by its cls,
+  // Real then Fantasy - no other group; the row's list stays an internal role (story = the career's fleet). The developer's rows
+  // without a cls (next / legacy / archive) and the candidate pool keep their own groups, on the developer's page only.
+  const CLASSES = [['real', 'Real'], ['fantasy', 'Fantasy'],
+    ['cand', 'Candidates'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['archive', 'Archive']];
+  const CLASS_WORD = { real: 'Real', fantasy: 'Fantasy', cand: 'Candidate',
+    next: 'Next version', legacy: 'Test plane', archive: 'Archived' };
+  const groupOf = p => (p.cls === 'real' || p.cls === 'fantasy' ? p.cls : p.list);
   const CERT = [['certified', 'Certified', 'ok'], ['changed', 'Changed since cert', 'warn'], ['tested', 'Tested', ''],
     ['none', 'No certificate', ''], ['grounded', 'Broken, grounded', 'bad']];
   const CERT_OF = {}; for (const c of CERT) CERT_OF[c[0]] = c;
@@ -88,7 +93,8 @@
     const redraw = () => { if (isOpen()) render(); };
     if (g.planeLists) g.planeLists().then(l => { lists = l || []; redraw(); }, () => { lists = []; redraw(); });
     else lists = [];
-    if (g.candidates) g.candidates().then(l => { cands = l || []; redraw(); }, () => { cands = []; redraw(); });
+    // (REGROUP: the candidate pool is the developer's - its three player tiles were rows 13, 6 and 47 shown twice)
+    if (g.candidates && g.isDev && g.isDev()) g.candidates().then(l => { cands = l || []; redraw(); }, () => { cands = []; redraw(); });
     else cands = [];
     // the vehicles: the garage's door when it has one, else the car session's file itself
     const vOk = l => (l || []).filter(v => v && typeof v.file === 'string');
@@ -131,7 +137,7 @@
       // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
       // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
       // thumb_bake bakes it as 'list:<n>' (THUMBS-ROUND3) - the row's own key now)
-      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: p.list, note: p.say || '',   // (BOAT-LAB: a row's `say` is its line for the player; its `note` stays the developer's)
+      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: groupOf(p), note: p.say || '',   // (BOAT-LAB: a row's `say` is its line for the player; its `note` stays the developer's)
         fiche: fk ? fk.key : null, baked: fk ? fk.rec : null, why: why || null });
     }
     for (const c of cands || []) {
@@ -168,8 +174,10 @@
   };
   function sorted(ts) {
     const s = sortOf();
-    if (betaOrder() || (tab === 'all' && s === 'official')) return ts;
+    if (betaOrder()) return ts;
     const a = ts.slice();
+    // (REGROUP: the official order in its two groups - Real, then Fantasy - each in the official order: a stable sort by group)
+    if (tab === 'all' && s === 'official') return a.sort((x, y) => clsIdx(x.cls) - clsIdx(y.cls));
     if (tab === 'mine') {
       // the bought-in shelf stays last whatever the sort
       const k = t => (t.kind === 'bring' ? 2 : t.car ? 1 : 0);
@@ -196,7 +204,7 @@
     // (A0 for the user, 15 Nov: the vehicles in two layers, each hidden by its switch in vehicles.json - the garage's
     // vehicleLists door hands each row its `layer`; a row without one, read off the file directly, is validated)
     if (tab === 'veh') return t.v && t.v.layer === 'candidate' ? 'Candidates: built here, not yet validated' : 'Validated';
-    if (betaOrder() || sortOf() !== 'class') return '';
+    if (betaOrder() || (sortOf() !== 'class' && sortOf() !== 'official')) return '';   // (REGROUP: the official order is headed too)
     const c = CLASSES.find(x => x[0] === t.cls);
     return c ? (t.cls === 'cand' ? 'Candidates: built here, not yet certified' : c[1]) : '';
   }
@@ -382,7 +390,7 @@
       if (r.flown) rows.push(['Last flight', r.flown]);
       if (r.sale) rows.push(['Used price', r.sale.text]);
     } else {
-      rows.push(['Class', (CLASS_WORD[t.cls] || t.cls) + (t.n != null ? ' · #' + t.n : '')]);
+      rows.push(['Class', (CLASS_WORD[t.cls] || t.cls) + (t.p && t.p.refToAdd ? ' (reference to add)' : '') + (t.n != null ? ' · #' + t.n : '')]);
       if (d) {
         const s = d.specs || {}, D = d.dims || {};
         if (s.engine || d.engine) rows.push(['Engine', s.engine || d.engine]);
