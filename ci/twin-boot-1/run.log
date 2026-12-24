@@ -62,3 +62,11 @@ Error: Cannot find module '/workspace/DeGaRoR.github.io/flyDiy/tools/perf/twin_b
 
 Node.js v22.24.0
 === run 4 q=none exit 1 16:31:43
+=== NOTE: runs 2-4 above never started (MODULE_NOT_FOUND): the runner's own push step left the shell in the main checkout, a helper bug, not the script's. They are re-run below as 2r-4r, same order, HEAD ec535b630574bb647259f11519992b8f65f2f5cb re-checked.
+=== run 2r q=none start 16:32:38 cwd /tmp/claude-0/s/571582303081/scratchpad/tb
+GROUPS WIN(12) LIVPAT(74) LIVTXT(8) LIVREG(12) LIVSEC(2) COCK(17) PAX(3) WING(14) PROP(3) PIL(2) SHAPE(33)
+  SHAPE = cage.pilotLen cage.tailRoofY cage.tailKeelY cage.wsRun cage.wsBaseBow cage.wsCeilBow cage.crNoseCap cage.botRound cage.noseCrown cage.noseDroop cage.cowlEase cage.cowlBulge cage.boomMidOn cage.boomMidPinch cage.crSillNose cage.ringCowl2W cage.frNoseTopW cage.frWinBotY cage.frWinWaistW cage.frPostBotY cage.frCabBotY cage.frPaxProfile cage.frPaxBulgeH cage.s1Z cage.s2Z cage.noseDome cage.boomMidPinchW cage.noseBotRound cage.noseTopRound fuselage gear controls.elevator controls.rudder
+BOOT v2 (base): to BOOT gone 30.15 s | CAGE_UI.build x2 = 2564+2279 ms | char fetches 4 (5.15 MB): ch20.704853cc.gz.bin ch22.b61d157a.gz.bin ch01.7d846d5b.gz.bin anim_sitidle.d843fb53.gz.bin | KTX2 chars 0:  | gedit: 1 ms [] ; 1 ms [] | PROFILE.flight true
+BOOT v1 (base): to BOOT gone 23.62 s | CAGE_UI.build x2 = 1807+1527 ms | char fetches 2 (1.72 MB): ch20.704853cc.gz.bin anim_sitidle.d843fb53.gz.bin | KTX2 chars 0:  | gedit: 1 ms [] ; 0 ms [] | PROFILE.flight true
+TWIN_BISECT_OK
+=== run 2r q=none exit 0 16:35:42
