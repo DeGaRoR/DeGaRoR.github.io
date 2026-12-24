@@ -53,7 +53,7 @@
       host.remove(ov); hm.dispose();
     } }
   rt.dispose(); small.dispose(); B.on = onWas;
-  const bad = out.views.filter(v => v.batch.px > 0 || v.floor.px > 0);
+  const bad = out.views.filter(v => v.batch.px > 0 || v.floor.px > 0 || v.stillMerged === false);   // (a highlight must not rebuild its chunk - Perf Lead)
   out.verdict = !st.groups ? 'NOTHING MERGED (check the batch is eligible here)' : bad.length ? bad.length + ' view(s) NOT identical' : 'identical';
   return JSON.stringify(out);
 })()
