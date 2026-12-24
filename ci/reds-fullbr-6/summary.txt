@@ -1,6 +1,6 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9 of 20
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 67 / FAIL 2 / NO VERDICT 0
+lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 69 / FAIL 4 / NO VERDICT 0
 
 SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
 LIVERYREACH            GATE LIVERYREACH: PASS [line 3]
@@ -74,3 +74,9 @@ DMGPAGEW               GATE DMGPAGEW: PASS [line 8]
 DMGOCCUPANT            GATE DMGOCCUPANT: PASS [line 8]
 PATCHWORKER            GATE PATCHWORKER: PASS [line 9]
 DMGWALL                GATE DMGWALL: PASS [line 9]
+SNOWFLY                GATE SNOWFLY: PASS [line 10]
+LOAD                   GATE LOAD: PASS [line 10]
+TAKEOFF                GATE TAKEOFF: FAIL [line 10]
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+FLOATSCLASSIC-WATER    GATE FLOATSCLASSIC-WATER: FAIL [line 10]
+    FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
