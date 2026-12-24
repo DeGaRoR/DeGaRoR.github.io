@@ -53,6 +53,7 @@ const PLANE_R = 300, CAR_REACH = 600, CAR_BY_FIELD = 400, CAR_BY_PLACE = 150;
 const STANDLESS = {
   w2: "02/20: the user's 'bumpy and derelict' strip that keeps its stones (20 + 22 Dec) - a stand off its 15.5 m graded box needed a STAND-PAD ramp graded onto it; its planes park at HOME's stand on the same field's levelled apron",
   xw_rough: "02/20's rough lane, beside it, the same ruling: its stand's lead-in is not level and may not be graded",
+  w17: "Barely A Strip, ~18.5 % one-way slope: GATE LINEUP's skip posed the Cub at its level attitude (the mains 1.9 m up, a 4.2 m/s fall) and HOLD pivoted it over on 5 m - the stand comes back with * Pilot's slope-pose fix (A0 24 Dec: the pack ships without it)",
   w7: "the user's row of ten tyres (o147-o160), 4.4 m off the centreline of the 5 m strip, 129-163 m from end1: any route to the far hold passes 3.99 m from them, under any build's half-span + 3 m",
 };
 function roadDistOf(rec, x, z) {
