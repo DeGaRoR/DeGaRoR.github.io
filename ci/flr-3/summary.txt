@@ -1,4 +1,4 @@
-RUNNING flr-3: part A in (A/); part B p-side PASS 4 / FAIL 5 / NO VERDICT 0 (2 of 3 lines; APSMOOTH not run yet)
+RUNNING flr-3: part A in (A/); part B p-side PASS 7 / FAIL 7 / NO VERDICT 0 (3 of 3 lines; APSMOOTH not run yet)
 part B: claude/pilot-flare-rise-1 50670a7e2 built here (never committed); the 14 gates as 3 lines of node --max-old-space-size=4096 run_gates --no-build --jobs=2 --verbose (split only to fit a 2 h task), one line at a time (timeout 6000); a gate with no GATE line (or ETIMEDOUT / exit code null) rerun alone at --jobs=1; APSMOOTH alone at --jobs=1 through an untracked run_gates_long.js copy (job.gate.timeout || 1800_000 -> 10800_000; never required, deleted after); verdicts from GATE lines only; no gate or baseline edited
 lines: L1 PILOT,PILOTMATRIX,WS109,TAKEOFF,STOL; L2 ARCHETYPES,ALTIPORT,TAILWHEEL,GLIDE; L3 UNIFY,TOW,ULTRALIGHT,WATERTANK,SEAPLANE; APSMOOTH alone
 
@@ -35,11 +35,21 @@ L2   GLIDE        PASS
        GATE GLIDE: PASS
        GATE GLIDE: PASS
        GATE GLIDE: PASS
-L3   UNIFY        NOT RUN YET
-L3   TOW          NOT RUN YET
-L3   ULTRALIGHT   NOT RUN YET
-L3   WATERTANK    NOT RUN YET
-L3   SEAPLANE     NOT RUN YET
+L3   UNIFY        FAIL
+       GATE UNIFY: FAIL
+       GATE UNIFY: FAIL
+       GATE UNIFY: FAIL
+       GATE UNIFY: FAIL
+L3   TOW          FAIL
+       GATE TOW: FAIL
+       GATE TOW: PASS
+       GATE TOW: PASS
+L3   ULTRALIGHT   PASS
+       GATE ULTRALIGHT: PASS
+L3   WATERTANK    PASS
+       GATE WATERTANK: PASS
+L3   SEAPLANE     PASS
+       GATE SEAPLANE: PASS
 APS  APSMOOTH     NOT RUN YET
 
 red rows on p, word for word:
@@ -72,11 +82,20 @@ red rows on p, word for word:
     FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
   L2 TAILWHEEL:
     FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  L3 UNIFY:
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  L3 TOW:
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+    FAIL PERF     the glider's frame 5.447 ms without the line, 9.046 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
 by name against claude/ci-results-flr-1 ci/flr-1/m_gates.log (+ m_apsmooth.log for APSMOOTH), the gates p has a verdict for:
   red only on p: none
   red only on m: none
-  red on both: PILOTMATRIX, TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL
+  red on both: PILOTMATRIX, TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL, UNIFY, TOW
 red rows by name (a row is matched by its text without its [n.ns] / (n.n s) timing):
   PILOTMATRIX: p FAIL (12 red rows) | m FAIL (6 red rows)  GATE PILOTMATRIX: FAIL (6 regressed)
     only on p: REGRESSED cub:HOME:calm: verdict true -> warn
@@ -111,6 +130,15 @@ red rows by name (a row is matched by its text without its [n.ns] / (n.n s) timi
     on both:   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
   TAILWHEEL: p FAIL (1 red rows) | m FAIL (1 red rows)  GATE TAILWHEEL: FAIL (1)
     on both:   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  UNIFY: p FAIL (5 red rows) | m FAIL (5 red rows)  GATE UNIFY: FAIL, GATE UNIFY: FAIL, GATE UNIFY: FAIL, GATE UNIFY: FAIL
+    on both:   FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    on both:   FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    on both:   FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    on both:   FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    on both:   FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  TOW: p FAIL (2 red rows) | m FAIL (1 red rows)  GATE TOW: FAIL, GATE TOW: PASS, GATE TOW: PASS
+    only on p: FAIL PERF     the glider's frame 5.447 ms without the line, 9.046 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+    on both:   FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
 
 SKIPs: none
 
