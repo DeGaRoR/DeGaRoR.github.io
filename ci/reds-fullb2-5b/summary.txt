@@ -1,5 +1,5 @@
-reds-fullb2-5b: line 2/11 done 22:31:45
-so far: 0 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2] of 11; not run yet: FLOATLETTERS, HYDRO, PIERS, LOOKS, PWA, LAKEBED, FRAMES, DRAG, STARTCHOOSER, PLANELISTS, GAMEPREM, HULLWARM, POSTFX, CHARS, MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
+reds-fullb2-5b: line 3/11 done 22:32:37
+so far: 14 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2, 3] of 11; not run yet: MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
 
 job: reds-fullb2-5b (* A0 REDS, A0's go)
 ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt
@@ -9,6 +9,20 @@ start: 2026-12-24T22:31:36Z
 each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
+FLOATLETTERS     PASS       (line 3) GATE FLOATLETTERS: PASS
+HYDRO            PASS       (line 3) GATE HYDRO: PASS
+PIERS            PASS       (line 3) GATE PIERS: PASS
+LOOKS            PASS       (line 3) GATE LOOKS: PASS
+PWA              PASS       (line 3) GATE PWA: PASS
+LAKEBED          PASS       (line 3) GATE LAKEBED: PASS
+FRAMES           PASS       (line 3) GATE FRAMES: PASS
+DRAG             PASS       (line 3) GATE DRAG: PASS
+STARTCHOOSER     PASS       (line 3) GATE STARTCHOOSER: PASS
+PLANELISTS       PASS       (line 3) GATE PLANELISTS: PASS
+GAMEPREM         PASS       (line 3) GATE GAMEPREM: PASS
+HULLWARM         PASS       (line 3) GATE HULLWARM: PASS
+POSTFX           PASS       (line 3) GATE POSTFX: PASS
+CHARS            PASS       (line 3) GATE CHARS: PASS
 
 -- every FAIL row, word for word
 (none)
