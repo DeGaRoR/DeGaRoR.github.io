@@ -1,0 +1,9 @@
+job: ws553-s3 (Garage · phone UI, via A0 Assist); job file ws553-s3.txt at origin/claude/a0-hp3-jobs 21516aaae; claimed first (branch did not exist; claim commit from origin/master)
+SHA 2719ea57b37c67cdcc8541c448029a7c2d8b47bd (claude/ws553-pins-w tip at fetch), fresh detached worktree, rev-parse 2719ea57b37c67cdcc8541c448029a7c2d8b47bd; the job's HEAD check: HEAD checked (its fetch + checkout -f line was satisfied by the worktree made at that SHA, so not re-run)
+from flyDiy/, as written (exit codes: build 0 pod 0 hyg 0 show 0 checkout 0 ):
+  mkdir -p ci/ws553-s3; node tools/build.js > ci/ws553-s3/build.log 2>&1   (not committed)
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=POD > ci/ws553-s3/pod.log 2>&1
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE > ci/ws553-s3/hyg.log 2>&1
+  node tools/_pod_check.js --show > ci/ws553-s3/pod_show.log 2>&1
+  git checkout -q -f -- src tools builds   (in that worktree only)
+UTC 2026-12-24T06:54:33Z -> 2026-12-24T06:57:57Z; alone; nproc 4; node v22.24.0

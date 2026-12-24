@@ -1,1 +1,51 @@
-CLAIMED by helper 23 2026-12-24T06:54:18Z
+DONE ws553-s3 on 2719ea57b3: GATE POD: PASS; GATE COMMITHYGIENE: PASS; FAIL rows: none; pod_show 'pod off' / 'no pod' rows of the six: 42, all ok (0 FAIL)
+
+GATE lines (pod.log, hyg.log):
+GATE POD: PASS
+GATE COMMITHYGIENE: PASS
+
+FAIL rows (pod.log, hyg.log, pod_show.log): none
+
+pod_show.log: every 'pod off' and 'no pod' row of cub, jodel, c172, metal, floats, twinf, word for word:
+  ok   cub: pod off, the whole def is the base's bytes (e5fd486e:144529)
+  ok   cub: pod off, the shakedown sheet is the base's bytes (c8320aa1:10201)
+  ok   cub: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   cub: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   cub: an old spec normalises with no pod key (SAVE)
+  ok   jodel: pod off, the whole def is the base's bytes (22d60dd0:171298)
+  ok   jodel: pod off, the shakedown sheet is the base's bytes (7fc5c51e:10185)
+  ok   jodel: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   jodel: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   jodel: an old spec normalises with no pod key (SAVE)
+  ok   c172: pod off, the whole def is the base's bytes (88fe9177:176550)
+  ok   c172: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+  ok   c172: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   c172: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   c172: an old spec normalises with no pod key (SAVE)
+  ok   floats: pod off, the whole def is the base's bytes (17b497c3:180994)
+  ok   floats: pod off, the shakedown sheet is the base's bytes (fd7f3f67:9945)
+  ok   floats: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   floats: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   floats: an old spec normalises with no pod key (SAVE)
+  ok   twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+  ok   twinf: pod off, the shakedown sheet is the base's bytes (3359bf8b:9926)
+  ok   twinf: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   twinf: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   twinf: an old spec normalises with no pod key (SAVE)
+  ok   metal: pod off, the whole def is the base's bytes (88fe9177:176550)
+  ok   metal: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+  ok   metal: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   metal: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   metal: an old spec normalises with no pod key (SAVE)
+  ok   cub: no pod, no penalty block
+  ok   jodel: no pod, no penalty block
+  ok   c172: no pod, no penalty block
+  ok   floats: no pod, no penalty block
+  ok   twinf: no pod, no penalty block
+  ok   metal: no pod, no penalty block
+  ok   cub: no pod - the certificate (b71b79dd:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+  ok   jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
+  ok   c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+  ok   floats: no pod - the certificate (80c9b708:502401) and 300 flown steps (b6cc1a20) are the base core's, to the bit
+  ok   twinf: no pod - the certificate (819b9867:473031) and 300 flown steps (75894bbb) are the base core's, to the bit
+  ok   metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
