@@ -1,0 +1,72 @@
+[run_gates] 0/12 jobs done · running FREIGHT 30 s, TANKBAYS 30 s
+[run_gates] 1/12 jobs done · running FREIGHT 60 s, ENGTORQUE 15 s
+[run_gates] 5/12 jobs done · running ENGTORQUE 45 s, DERELICT 3 s
+[run_gates] 8/12 jobs done · running ENERGY 27 s, TANKMOUNT 25 s
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+[run_gates] 11/12 jobs done · running TANKMOUNT 55 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 85 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 115 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 145 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 175 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 205 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 235 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 265 s
+[run_gates] 11/12 jobs done · running TANKMOUNT 295 s
+=== TANKMOUNT ===
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+=== TANKBAYS ===
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGTORQUE ===
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+
+──────── summary ────────
+SNAPSHOTS PASS     0.1 s
+FREIGHT   PASS    84.9 s
+PILOTS    PASS     0.5 s
+NODUMMY   PASS     0.6 s
+HANGAR    PASS     1.2 s
+DERELICT  PASS     5.3 s
+ENERGYBASE PASS     0.2 s
+ENERGY    PASS    37.2 s
+TANKMOUNT PASS   312.0 s
+TANKBAYS  PASS    44.8 s
+RPM       PASS    14.1 s
+ENGTORQUE PASS    50.7 s
+total            551.6 s
+wall             407.5 s  (jobs 2)
+
+BATTERY: PASS

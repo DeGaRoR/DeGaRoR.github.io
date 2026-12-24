@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 136 PASS / 8 FAIL / 0 NO VERDICT / 37 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 148 PASS / 8 FAIL / 0 NO VERDICT / 25 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -147,18 +147,18 @@ per gate:
   B40 WEARTAB: PASS
   B40 WEARPRICE: PASS
   B40 PROCURE: PASS
-  B41 SNAPSHOTS: PENDING
-  B41 FREIGHT: PENDING
-  B41 PILOTS: PENDING
-  B41 NODUMMY: PENDING
-  B41 HANGAR: PENDING
-  B41 DERELICT: PENDING
-  B41 ENERGYBASE: PENDING
-  B41 ENERGY: PENDING
-  B41 TANKMOUNT: PENDING
-  B41 TANKBAYS: PENDING
-  B41 RPM: PENDING
-  B41 ENGTORQUE: PENDING
+  B41 SNAPSHOTS: PASS
+  B41 FREIGHT: PASS
+  B41 PILOTS: PASS
+  B41 NODUMMY: PASS
+  B41 HANGAR: PASS
+  B41 DERELICT: PASS
+  B41 ENERGYBASE: PASS
+  B41 ENERGY: PASS
+  B41 TANKMOUNT: PASS
+  B41 TANKBAYS: PASS
+  B41 RPM: PASS
+  B41 ENGTORQUE: PASS
   B42 HEADING: PENDING
   B42 PANEL: PENDING
   B42 DASH: PENDING
@@ -258,4 +258,6 @@ B39 START 2026-12-24T06:49:27Z DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STOR
 B39 END 2026-12-24T07:16:54Z rc=0
 B40 START 2026-12-24T07:16:56Z STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE,WEARTAB,WEARPRICE,PROCURE
 B40 END 2026-12-24T07:19:48Z rc=0
+B41 START 2026-12-24T07:19:51Z SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE
+B41 END 2026-12-24T07:26:38Z rc=0
 
