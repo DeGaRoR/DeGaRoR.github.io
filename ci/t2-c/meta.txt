@@ -1,0 +1,5 @@
+job t2-c from * Garage (retire t2, one side)
+ref 6aaa85a842634ac19895a01a6fe287aea37834a5 (claude/garage-retire-t2 (corrected tip); built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T13:43:55Z
+NOTE: Garage's corrected list NEWPLANE,FLEET,UISMOKE,BOOT,CARDS,STORY,DEFAULT,PLANELISTS,CANDIDATES,DESIGN,INPUT with --verbose added (each gate's FULL log cut into gates/<ID>.log). CARDS NOT RUN: SKIPPED-BROWSER (_cards_check.js lays the cards out in headless Chrome; node-only worker).

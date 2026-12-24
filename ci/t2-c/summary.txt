@@ -1,0 +1,4 @@
+RUNNING t2-c
+G1 (not run yet)
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
+files: ./ (0 files, from /workspace/worker6/t2-c-files)
