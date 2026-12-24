@@ -1,7 +1,7 @@
 #!/bin/bash
 # livery-pod-2 (* Livery, 24 Dec): POD's floats def moves at heads-1 97d4274d0 (eb71960f:180770 -> 17b497c3:180994, livery-pod-2).
 # The five defs as JSON at heads-1's parent and at heads-1, and the key-path diff. Forced checkouts, built. Never commits;
-# writes only ci/livery-pod-2/. Usage from the repo root of a full clone: bash livery_pod_2.sh (pod_dump.js beside it)
+# + GATE POD --show on the tip (is anything FLOWN on the floats moved?). Writes only ci/livery-pod-2/. Usage from the repo root of a full clone: bash livery_pod_2.sh (pod_dump.js beside it)
 set -u
 REPO=$(pwd); OUT=$REPO/ci/livery-pod-2; mkdir -p "$OUT"; LOG=$OUT/summary.txt
 M=9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
@@ -44,6 +44,9 @@ for (const k of ["cub", "jodel", "c172", "floats", "twinf"]) {
   console.log("== " + k + ": " + out.length + " differing leaves" + (out.length >= 200 ? " (first 200)" : "")); console.log(out.join("\n"));
 }' "$OUT/par" "$OUT/bad" > "$OUT/keydiff.txt" 2>&1
 cat "$OUT/keydiff.txt" >> "$LOG"
+# GATE POD itself on the brutus tip, every row (--show): the floats's def, sheet, certificate and 300 flown steps
+cd "$WT" && git checkout -q -f --detach $TIP && git clean -fdq flyDiy && (cd flyDiy && node tools/build.js > "$OUT/build_tip.log" 2>&1 && timeout 1800 node --max-old-space-size=4096 tools/_pod_check.js --show > "$OUT/pod_tip.log" 2>&1); echo "POD tip exit $?" >> "$LOG"
+grep -E "FAIL|floats|GATE POD" "$OUT/pod_tip.log" | head -60 >> "$LOG"; git checkout -q -f -- . ; cd "$REPO"
 rm -rf "${OUT:?}/tmp" "${OUT:?}/par" "${OUT:?}/bad"
 echo "livery-pod-2 DONE" >> "$LOG"
 cat "$LOG"
