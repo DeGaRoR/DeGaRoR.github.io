@@ -1306,13 +1306,17 @@ function genWingInto(def, out) {
           const xs = []; for (let i = 0; i <= n; i++) xs.push(0.75 * (1 - CORE_MATH.cos(Math.PI * i / n)) / 2);
           // the outline in the section's own (x, y) in chords: the foot on the upper contour pushed in along its normal, the
           // top over the UNSUNK contour by h, the wrap's foot ahead of the lower skin at 3 % (as before)
-          const ups = xs.map(x => E.up(Math.max(0.0005, x)));
+          // (the normal OUTWARD - away from the section's middle at quarter chord: at the nose it points forward, so the foot
+          // goes aft into the nose and never pokes out ahead of the leading edge)
+          const ups = xs.map(x => E.up(Math.max(0.0005, x))), mid = [0.25, 0.5 * (E.up(0.25)[1] + E.lo(0.25)[1])];
           const foot = ups.map((u, i) => { const a = ups[Math.max(0, i - 1)], b = ups[Math.min(n, i + 1)];
-            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L; if (ny < 0) { nx = -nx; ny = -ny; }
+            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+            if (nx * (u[0] - mid[0]) + ny * (u[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
             return [u[0] - nx * sink, u[1] - ny * sink]; });
           const top = ups.map((u, i) => [u[0], u[1] + H * (1 - 0.66 * xs[i] / 0.75)]);
-          const lw = E.lo(0.03), wrap = [lw[0] - 0.02 * Math.abs(F.ch[0]), lw[1]];   // (2 % chord ahead, as the old x shift)
-          const P3 = (q, dz) => { const p = F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
+          // the wrap's foot: the point the first fence used, to the bit (2 % chord ahead of the lower skin's 3 % along x)
+          const lw = E.lo(0.03), lwP = F.at(lw[0], lw[1]), wrap = { p3: [lwP[0] - 0.02 * F.ch[0] * c, lwP[1], lwP[2]] };
+          const P3 = (q, dz) => { const p = q.p3 || F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
           const V = (q, dz, x) => skin.v(P3(q, dz), Math.max(0, Math.min(1, x)), genUVPanel(spanV(zf)), inf);
           // the two faces: each its own vertices, the strip foot->top and the wrap's triangle
           for (const off of [-T2, T2]) {
