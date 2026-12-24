@@ -3,3 +3,5 @@ df5e50ba9 exit 0 | 2026-12-23 brutus-1: merge stone-lod-1 (14d3da637)
 c3e527099 exit 1 | 2026-12-24 brutus-1: merge engconfig-four-1 (cd24ed683, Livery: ENGCONFIG's four re-pinned to its bake on A0's word - he
 ad46a4256 exit 1 | 2026-12-24 brutus-1: merge a0-brutusfix-1 (d945e46e2, A0: SKINMAT - WS-496's tow knob gets plasticScr; PARTS - the angle
 5f7a51cb3 exit 1 | 2026-12-23 brutus-1: merge ws553-dash-a-4 (d0967a51b, Garage: STOL's build-join record re-taken for cub/jodel/metal's sy
+97d4274d0 exit 1 | 2026-12-23 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, 
+6f3555491 exit 1 | 2026-12-23 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + R

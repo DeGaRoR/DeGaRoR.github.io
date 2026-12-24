@@ -5,3 +5,7 @@ GOOD candidate df5e50ba969b87d2500f7e4d505e6557bae449c3 probe exit 0
 == stage 1: first-parent df5e50ba969b87d2500f7e4d505e6557bae449c3..c6ff5cd984a9740ffb00f384d63034bfb78b96f5
 Bisecting: 18 revisions left to test after this (roughly 4 steps)
 [c3e5270997a0f2db2ca2e19e244820a2739cc13d] brutus-1: merge engconfig-four-1 (cd24ed683, Livery: ENGCONFIG's four re-pinned to its bake on A0's word - heads-1's eng_coverStyle 4 + genfuel-4's lifted 90 L nose tank, both reasons in engconfig_fixtures.js)
+stage 1 first bad: 6f35554915a9ba88fa7156eb83de3ab207616972 2026-12-23 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-
+== stage 2: inside the merge, df5e50ba969b87d2500f7e4d505e6557bae449c3..6f35554915a9ba88fa7156eb83de3ab207616972
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+[0c01992e594be04e81f5999644774acb94a5a7f9] CABIN-1 (built): index.html, dev.html, sw.js, version.json, flight_core.js

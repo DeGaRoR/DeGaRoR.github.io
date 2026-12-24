@@ -1,0 +1,14 @@
+# bad: [c6ff5cd984a9740ffb00f384d63034bfb78b96f5] brutus-1: merge planes-skisrepin-1 (d75dd6e31, Planes: GATE SKIS's five no-ski records re-blessed, bisected - (a) ws553-dash-a-3 layoutV=2, def only (cub/jodel/carbon); (b) cabin-1-2's drawn cabin 1.45 -> 1.51 m, def+sheet+steps on the two O-540 Cessna copies, +0.9/+1.1 kg, run +1 m; A0's standard: flown figures named)
+# good: [df5e50ba969b87d2500f7e4d505e6557bae449c3] brutus-1: merge stone-lod-1 (14d3da637)
+git bisect start '--first-parent' 'c6ff5cd984a9740ffb00f384d63034bfb78b96f5' 'df5e50ba969b87d2500f7e4d505e6557bae449c3'
+# bad: [c3e5270997a0f2db2ca2e19e244820a2739cc13d] brutus-1: merge engconfig-four-1 (cd24ed683, Livery: ENGCONFIG's four re-pinned to its bake on A0's word - heads-1's eng_coverStyle 4 + genfuel-4's lifted 90 L nose tank, both reasons in engconfig_fixtures.js)
+git bisect bad c3e5270997a0f2db2ca2e19e244820a2739cc13d
+# bad: [ad46a4256614e5ab8e5d3c78162bb8141cb9b5f5] brutus-1: merge a0-brutusfix-1 (d945e46e2, A0: SKINMAT - WS-496's tow knob gets plasticScr; PARTS - the angled leg's rows claimed by an 'angled leg' group per main station)
+git bisect bad ad46a4256614e5ab8e5d3c78162bb8141cb9b5f5
+# bad: [5f7a51cb39d17959d4c0aaecebe8565dee05bc3b] brutus-1: merge ws553-dash-a-4 (d0967a51b, Garage: STOL's build-join record re-taken for cub/jodel/metal's systems.layoutV - the guarded tool, ws553-a14 WROTE + STOL PASS, fixture = a14 bytes)
+git bisect bad 5f7a51cb39d17959d4c0aaecebe8565dee05bc3b
+# bad: [97d4274d0710e329cf263524bfa1b7ae94aa9929] brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows, GATE ENGHEADS + ENGHEADS-PAGE; enggarage-3 clash kept both sides by Livery)
+git bisect bad 97d4274d0710e329cf263524bfa1b7ae94aa9929
+# bad: [6f35554915a9ba88fa7156eb83de3ab207616972] brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+git bisect bad 6f35554915a9ba88fa7156eb83de3ab207616972
+# first bad commit: [6f35554915a9ba88fa7156eb83de3ab207616972] brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)

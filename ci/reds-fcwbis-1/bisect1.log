@@ -8,3 +8,26 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 1 revision left to test after this (roughly 1 step)
 [97d4274d0710e329cf263524bfa1b7ae94aa9929] brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows, GATE ENGHEADS + ENGHEADS-PAGE; enggarage-3 clash kept both sides by Livery)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[6f35554915a9ba88fa7156eb83de3ab207616972] brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+running 'bash' '/tmp/reds-bis/step.sh'
+6f35554915a9ba88fa7156eb83de3ab207616972 is the first bad commit
+commit 6f35554915a9ba88fa7156eb83de3ab207616972
+Merge: df5e50ba9 1efeefb5e
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 23 22:25:37 2026 +0100
+
+    brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md                          |  30 +++++++
+ flyDiy/src/core/60_gen_spec.js              |  28 ++++---
+ flyDiy/tools/_cage_join.js                  |  22 +++++-
+ flyDiy/tools/_join_check.js                 |  10 +++
+ flyDiy/tools/_specfix_check.js              |  11 ++-
+ flyDiy/tools/_stol_check.js                 |  12 +++
+ flyDiy/tools/fixtures/stol_baseline.json.gz | Bin 82466 -> 82458 bytes
+ flyDiy/tools/realband_baseline.json         | 118 ++++++++++++++++++++--------
+ 8 files changed, 184 insertions(+), 47 deletions(-)
+bisect found first bad commit
