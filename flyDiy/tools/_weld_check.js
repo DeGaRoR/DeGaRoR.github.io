@@ -61,7 +61,11 @@ let seed = 12345; const rnd = () => { seed = (Math.imul(seed, 1103515245) + 1234
   yes(C.verifyIndex(ix, null, r.W, 0, nS) === -1, 'core: mapIndex / verifyIndex');
   const tw = new Uint32Array(r.nW); C.gather(tw, v, 1, r.F, 0, r.nW);
   yes(C.verify(v, tw, 1, r.W, 0, nS, 1, 0) === -1, 'core: gather / verify');
-  tw[1] = 7; const L = []; yes(C.verifyCollect(v, tw, 1, r.W, 0, nS, L, 99) === 3 && L.join() === '1,2,3', 'core: verifyCollect finds every copy of a changed twin vertex (' + L.join() + ')');
+  const inv = C.inverse(r.W, nS, r.nW); let invOk = true;
+  for (let w = 0; w < r.nW; w++) for (let q = inv.st[w]; q < inv.st[w + 1]; q++) if (r.W[inv.cn[q]] !== w) invOk = false;
+  yes(invOk && inv.st[r.nW] === nS, 'core: inverse lists every soup vertex under its twin vertex');
+  tw[1] = 7; const L2 = []; yes(C.verifyCopies(v, tw, 1, r.W, inv, 1, 2, 1, 0, null, 0) === 1 && C.verifyCopies(v, tw, 1, r.W, inv, 0, r.nW, 1, 0, L2, 99) === 2, 'core: verifyCopies finds a twin vertex\'s copies');
+  const L = []; yes(C.verifyCollect(v, tw, 1, r.W, 0, nS, L, 99) === 3 && L.join() === '1,2,3', 'core: verifyCollect finds every copy of a changed twin vertex (' + L.join() + ')');
 }
 
 // ---- the stand-in renderer: uploads as three does ----
@@ -229,6 +233,15 @@ let damaged = false;
   const bytesTwin = R.bytes(), soupAll = Object.values(A.g.attributes).reduce((s, a) => s + a.array.byteLength, 0);
   yes(sd.reslots > 0 && sd.switchMaxN === 0, 'damage: copies re-slotted, no space switched (' + sd.reslots + ' re-slots)');
   yes(bytesTwin < soupAll * 0.25, 'damage: the frame\'s upload is small (' + bytesTwin + ' B vs the soup\'s ' + soupAll + ' B)');
+  // a FIRST occurrence moves alone (its range covers it only; its copies, outside the range, stay): the copies' check
+  {
+    const cols = []; for (const k in A.g.attributes) { const at = A.g.attributes[k]; cols.push({ v: C.intView(at.array), k: C.intK(at.array, at.itemSize) }); }
+    const rw = C.weld(cols, A.nS, null), cnt = new Int32Array(rw.nW); for (let i = 0; i < A.nS; i++) cnt[rw.W[i]]++;
+    let f0 = -1; for (let w = 0; w < rw.nW; w++) if (cnt[w] > 2 && rw.F[w] > 2000) { f0 = rw.F[w]; break; }
+    WD.frame(); Pz.array[f0 * 3] += 0.25; Pz.addUpdateRange(f0 * 3, 3); Pz.needsUpdate = true; R.render(scene, cam);
+    yes(f0 >= 0, 'damage: a first occurrence with copies found (soup vertex ' + f0 + ')');
+    exact(R, 'damage: a first occurrence moved alone (copies outside the range)');
+  }
   for (let f = 0; f < 6; f++) { WD.frame(); pose(A, 0, 1200, 0.05 + f * 0.01, true); N.array[(300 + f) * 9] = 0.9 - f * 0.01; N.needsUpdate = true; R.render(scene, cam); exact(R, 'damage frame ' + f); }
   // the shape changes: skin_gpu.js's drawer puts a GL buffer in the soup's position
   const glA = new THREE.GLBufferAttribute(null, 5126, 3, 4, B.nS);
