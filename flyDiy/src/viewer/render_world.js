@@ -6916,6 +6916,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       { const q = typeof location !== 'undefined' && /[?&]treepace=([^&]*)/.exec(location.search || ''), v = q ? q[1] : '';
         FILL.paceMode = v === 'pace' || v === '1' ? 'pace' : v === '0' || v === 'flat' ? 'flat' : TREE_PACE_DEFAULT; }
       FILL.pace = FILL.paceMode === 'pace';
+      // TREE-SETTLE (Perf Lead 24 Dec, option (b) for the user): under the loading screen's 'settle' step (app.js worldAtRest, the user's B9 rule: no
+      // background loading in the garage or in flight) the woods take the rest of the step's slice (FLYDIY_SLICE.until), not the flat 4 ms a call -
+      // flat, the step met its 1 500-update cap with the far queue still busy (ROUNDTRIP's rest at the stand, FRAMECOST's stand rows).
+      // ?treesettle=1 on (the A/B for the user's choice), off by default; never in flight (no slice there)
+      FILL.settle = typeof location !== 'undefined' && /[?&]treesettle=1(?:&|$)/.test(location.search || '');
       // TREE-FLAT: THE STEP'S UNITS (fillStep): a walk takes a row in segments of walkSeg lattice points (a fifth of the island's 160)
       FILL.walkSeg = FILL.walkSeg || 32;
       FILL.calm = typeof location !== 'undefined' && /[?&]plantcalm=1(?:&|$)/.test(location.search || '');   // OFF by default (cover_ring.js CALM, 20 Dec)
@@ -7885,7 +7890,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const full = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
         // PLANT-CALM (A0 20 Dec): while the aircraft moves, the frame that redraws the world's sun map builds no far trees on top (an urgent chunk still does)
         const paced = paceMs = FILL.calm && paceK === 1 && SHADOW_RATE.due() ? Math.min(full, FILL.calmMs) : full;
-        fillStep(eye, urgentNow ? Math.max(paced, FILL.urgentMs) : paced, cg);
+        const SLc = FILL.settle && typeof window !== 'undefined' ? window.FLYDIY_SLICE : null, slLeft = SLc && SLc.until ? (SLc.until - performance.now()) * 0.5 : 0;   // (TREE-SETTLE: half of what the slice has left, the other streamers keep their calls)
+        fillStep(eye, Math.max(urgentNow ? Math.max(paced, FILL.urgentMs) : paced, slLeft), cg);
         rdyFrame(eye);
         LAT.frame++;
         STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);
