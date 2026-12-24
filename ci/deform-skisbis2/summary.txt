@@ -1,0 +1,4 @@
+RUNNING deform-skisbis2
+Range: first-parent 9bc7a13a5 (master) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (brutus tip), 73 merges.
+FINDING at the tip e3848d64a (HEAD checked, built): the leg is NOT flown. The game's pilot declines: "0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there" (mass 1850 kg, fuel 492 L, phase STOPPED at t 3 s, no touchdown, no damage). The reported capsize at 14.5 m/s does not reproduce at this tip.
+Master 9bc7a13a5: running (the leg is flown; it takes >10 min).
