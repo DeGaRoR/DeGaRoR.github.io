@@ -24,3 +24,5 @@ line 11 start 21:16:22Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 11 exit 0 21:24:18Z
 line 12 start 21:24:20Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
 line 12 exit 0 21:31:56Z
+line 13 start 21:31:58Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+line 13 exit 0 21:54:59Z
