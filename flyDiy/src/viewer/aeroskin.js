@@ -2129,6 +2129,43 @@ function aeroLite() {
   } catch (e) {}
   return AERO_LITE_V;
 }
+// SKIN-PROF (* Livery for Perf Lead, 24 Dec): ?skinprof=<layer>[,<layer>] cuts ONE layer of the skin's shading so its
+// cost can be read on a real card (the 1060: the skin's shading was ~2.5 ms of the frame at 12 m chase). A MEASUREMENT
+// switch, never a setting: absent (every visit), nothing below runs and the skin is drawn as before. Page-wide, read
+// once, applied to every skin program alike - so the one-program rule holds (the hook's text is the same for all).
+//   structure  the ribs / stringers / tapes in the normal (aeroStructure: flat)     field   the metric field's relief
+//   detail     the detail sheet's fetches on the field skins (albedo + normal)     flake   the flake's 12x fetch
+//   decals     the decal loop (no marking drawn)                                    weather the weathering chunks
+//   cabin      the cabin's darkness + footwell                                      cc      the clear coat (clearcoat 0)
+//   all        every one of them
+const AERO_PROF_LAYERS = ['structure', 'field', 'detail', 'flake', 'decals', 'weather', 'cabin', 'cc'];
+let AERO_PROF_V = null;
+function aeroProf() {
+  if (AERO_PROF_V) return AERO_PROF_V;
+  AERO_PROF_V = new Set();
+  try {
+    const q = (typeof window !== 'undefined' && window.location && window.location.search) || '';
+    const m = /[?&]skinprof=([a-z,]+)(&|$)/.exec(q);
+    if (m) for (const k of m[1].split(',')) {
+      if (k === 'all') AERO_PROF_LAYERS.forEach(x => AERO_PROF_V.add(x));
+      else if (AERO_PROF_LAYERS.includes(k)) AERO_PROF_V.add(k);
+    }
+    if (AERO_PROF_V.size && typeof console !== 'undefined') console.log('[skinprof] cut: ' + [...AERO_PROF_V].join(','));
+  } catch (e) {}
+  return AERO_PROF_V;
+}
+function aeroProfFS(fs, P) {
+  const cut = (t, a, b) => { const o = t.split(a).join(b); if (o === t) console.warn('[skinprof] anchor missing: ' + a.slice(0, 50)); return o; };
+  if (P.has('structure')) fs = cut(fs, 'vec3 aeroSN = aeroStructure(aeroM, aeroRA);', 'vec3 aeroSN = vec3(0.0, 0.0, 1.0);');
+  if (P.has('field')) fs = cut(fs, 'aeroField(aeroFC, aeroDF, aeroFR);', '');
+  if (P.has('detail')) {
+    fs = cut(fs, 'aeroD = texture2D(tDetail, aeroDetST()).b;', 'aeroD = 0.85;');
+    fs = cut(fs, 'vec4 aeroT = texture2D(tDetail, aeroST);', 'vec4 aeroT = vec4(0.5, 0.5, 0.85, 1.0);');
+  }
+  if (P.has('flake')) fs = cut(fs, 'float aeroFl = texture2D(tDetail, aeroST * 12.0).b;', 'float aeroFl = 0.80;');
+  if (P.has('decals')) fs = cut(fs, 'if (di >= uDecN || uDecOk < 0.25) break;', 'break;');
+  return fs;
+}
 // the lite tier's two cuts in the skin's fragment text (the calls' own lines, AERO_SURFACE_FS)
 function aeroLiteFS(fs) {
   return fs.replace('vec3 aeroSN = aeroStructure(aeroM, aeroRA);', 'vec3 aeroSN = vec3(0.0, 0.0, 1.0);')
@@ -5182,7 +5219,8 @@ const AEROSKIN_HOOK = function (shader) {
   // THE WEATHERING (G345): read here, at compile, and spliced in as text —
   // the same text for every material, so the one-program rule holds
   const lite = aeroLite();                   // PHONE-EDIT-PERF: the phone's tier (above)
-  const W = lite ? null : aeroWx();
+  const PROF = aeroProf();                   // SKIN-PROF: empty on every visit without ?skinprof=
+  const W = (lite || PROF.has('weather')) ? null : aeroWx();
   const u = this.userData.aeroU;
   for (const k in u) shader.uniforms[k] = u[k];
   // the aeroplane-wide ones, BY REFERENCE: one write reaches every section
@@ -5209,8 +5247,9 @@ const AEROSKIN_HOOK = function (shader) {
     // normal. Inert on a Standard material: the include is not in its shader.
     .replace('#include <clearcoat_normal_fragment_begin>',
              '#ifdef USE_CLEARCOAT\n  vec3 clearcoatNormal = normal;\n#endif')   // USE_CLEARCOAT since r13x (W0.5a)
-    .replace('#include <lights_fragment_end>', AERO_CABIN_FS);
+    .replace('#include <lights_fragment_end>', PROF.has('cabin') ? '#include <lights_fragment_end>' : AERO_CABIN_FS);
   if (lite) shader.fragmentShader = aeroLiteFS(shader.fragmentShader);
+  if (PROF.size) shader.fragmentShader = aeroProfFS(shader.fragmentShader, PROF);
 };
 
 // THE CABIN'S DARKNESS, IN THE SHADER (G206.1). After every light has been
@@ -5901,7 +5940,7 @@ function aeroFinishU(THREE, m, U, row, o) {
     m.metalness = row.metal + (0.85 - row.metal) * mk;
     if (U.uFlake) U.uFlake.value = mk;
     if (m.isMeshPhysicalMaterial) {
-      m.clearcoat = Math.max(0, Math.min(1, (row.cc || 0) * K('ccK')));
+      m.clearcoat = aeroProf().has('cc') ? 0 : Math.max(0, Math.min(1, (row.cc || 0) * K('ccK')));   // (SKIN-PROF cc)
       m.clearcoatRoughness = row.ccR != null ? row.ccR : 0.2;
     }
   }
@@ -6084,7 +6123,7 @@ function aeroMaterial(THREE, o) {
   m.defines = {};      // (SKIN-PROGRAMS: no STANDARD for a plain Standard skin, as before; the branch is uSurf)
   if (Phys) {
     m.defines.STANDARD = ''; m.defines.PHYSICAL = '';
-    m.clearcoat = Math.max(AERO_CC_ALL ? 1e-4 : 0, Math.min(1, (row.cc || 0) * ccK));
+    m.clearcoat = aeroProf().has('cc') ? 0 : Math.max(AERO_CC_ALL ? 1e-4 : 0, Math.min(1, (row.cc || 0) * ccK));   // (SKIN-PROF cc)
     m.clearcoatRoughness = row.ccR != null ? row.ccR : 0.2;
     m.transmission = 0;
   }
