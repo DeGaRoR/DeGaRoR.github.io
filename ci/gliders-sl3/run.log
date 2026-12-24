@@ -5,3 +5,5 @@ archae_self_HOME start 23:12:28: node --max-old-space-size=4096 tools/glider_pro
 archae_self_HOME exit 0 23:16:46
 ls4_winch start 23:16:48: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch
 ls4_winch exit 0 23:26:19
+ls4_cartow start 23:26:22: node --max-old-space-size=4096 tools/glider_probe.js ls4 cartow
+ls4_cartow exit 0 23:36:08
