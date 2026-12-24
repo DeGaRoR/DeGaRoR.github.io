@@ -1,6 +1,6 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 of 20
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 74 / FAIL 7 / NO VERDICT 0
+lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 74 / FAIL 8 / NO VERDICT 0
 
 SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
 LIVERYREACH            GATE LIVERYREACH: PASS [line 3]
@@ -106,3 +106,24 @@ GAUGECULL              GATE GAUGECULL: PASS [line 12]
 CABINFAR               GATE CABINFAR: PASS [line 13]
 CLOUD                  GATE CLOUD: PASS [line 14]
 PILOTMATRIX            GATE PILOTMATRIX: FAIL (6 regressed) [line 15]
+DMGDETERMINISM         GATE DMGDETERMINISM: FAIL [line 16]
+    FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3986 hAt sin, 43_pilot.js:3986 hAt cos (node tools/_core_math_sites.js --apply)
+    FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+    FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+    FAIL  cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+    FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+    FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+    FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+    FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+    FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+    FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+    FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+    FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+    FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+    FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+    FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+    FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
