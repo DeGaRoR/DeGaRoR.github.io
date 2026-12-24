@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T07:32:40Z)
+# WORKER-3 status (2026-12-24T07:35:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1717,6 +1717,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:16Z] * Planes: planes-clipcab-2 taken: on helper 6 now (same setup as clipcab-1). G 6f3555491: V2a..V2f, one GEN_FIELDS row back to df5e50ba9's text at a time, counting 'edFit_liftstrut [wing]' + 'INSIDE edLeg' (R or L); and the stock sheet's built spec (sceneBuild(null, {})) at G and at V3, side by side. On claude/ci-results-planes-clipcab-2.
 [07:28Z] * Planes: planes-clipcab-2 DONE (helper 6, claude/ci-results-planes-clipcab-2 @ 1c1cf69). At G 6f3555491, one GEN_FIELDS row back at a time, lines 'edFit_liftstrut [wing]' + 'INSIDE edLeg' (R+L): V2a cabin.halfW 32 FAIL; V2b cabin.h 0 PASS; V2c cabin.len 32 FAIL; V2d fuselage.tailArm 32 FAIL; V2e tail.hX 32 FAIL; V2f tail.vX 32 FAIL (each 32 = 16 R + 16 L). So cabin.h ALONE clears CLIP. Stock spec G | V3 (sceneBuild(null, {})'s S.spec / S.built.spec are the cage sheet spec, holding only cabin.halfW, so the resolved spec was read from W.CAGE_WING.def.spec, the wing layer's resolveSpec, _cage_wing.js:1848): cabin.h 1.916 | 1.45 (the old clamp's top) and NOTHING else differs: halfW 0.5427, len 0.78, tailArm 4.94, hX 5.409, vX 5.543, gear x null / y -0.68 / track null / legDrop 0.66, wings[0].xLE 0.38 on both; mass absent.
 [07:32Z] * Planes: planes-clipcab-3 taken: on helper 6 now. G 6f3555491 vs V2b (only cabin.h back): sceneBuild(null, {}), every edFit_liftstrut* / edLeg* object's world bbox + its 4 lowest world vertices, CAGE_WING.def.spec cabin/wings[0]/strut(s); the strut foot's and the leg top's movement G minus V2b. On claude/ci-results-planes-clipcab-3.
+[07:35Z] * Planes: planes-clipcab-3 DONE (helper 6, claude/ci-results-planes-clipcab-3 @ 264c12b; THREE from SH.context().THREE). edFit_liftstrut, edLegR, edLegL, edLegT are Groups: their descendant meshes' world vertices used, split by side (L = +x). Movement G minus V2b: strut foot (lowest vertex) L dx -0.1015 dy -0.2922 dz +0.1089; R dx +0.1016 dy -0.2922 dz +0.0464 (at G the foot sits at y -0.937 vs -0.645, ~0.10 m further inboard). Legs R/L/T: bbox top and centre IDENTICAL (0 movement; maxY -0.7673, cx +-0.1519, cz 2.0398). So the taller cabin (h 1.916 vs 1.45) drops the strut pin into the legs: CAGE_WING.struts pin[0] G (0.454, -0.922, 1.936) vs V2b (0.610, -0.561, 1.933), tips unchanged. Spec: cabin halfW 0.5427 both, h 1.916 vs 1.45; wings[0] yRoot null, xLE 0.38 both; def.strut/def.struts absent (CAGE_WING.struts given instead).
 
 ## Running now
 none
