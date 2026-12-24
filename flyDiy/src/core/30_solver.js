@@ -1887,7 +1887,7 @@ function makeSim(def, world) {
         // (rho v^2: the snow's bulk brought to the ski's speed) over the sole's width x its rut. Not the static half (sig, the snow's
         // strength at the face): under an upturned toe that snow fails DOWNWARD, which the compaction plough above already pays
         // (Bekker's w k z^(n+1)/(n+1)); counted twice it pinned the Cub in powder at a walk (W3 deform-skiplough2: 0.01-0.4 m/s^2)
-        if (SX !== undefined && SX.bullS > 0 && SO.bull && c.eS.zc > 0) Rp += SX.bullS * c.W * c.eS.zc * SO.bull.rho * vr_ * vr_;
+        if (SX !== undefined && SX.bullS > 0 && SO.bull && c.eS.zc > 0) { const pl = SX.bullS * c.W * c.eS.zc * SO.bull.rho * vr_ * vr_; Rp += pl; c.pl = pl; }
       }
       if (dT > c.eT.zc) {
         FT = KGn[i] * (dT - c.eT.zc);
@@ -1909,6 +1909,7 @@ function makeSim(def, world) {
     }
     c.z = zMax;
     const Fs = FS + FT;
+    const toeL = SX !== undefined && SX.toeLift > 0 && c.pl > 0 ? SX.toeLift * c.pl : 0; c.pl = 0;   // (toeLift: a TEST knob - the upturned toe's face throws the ploughed snow down, the snow throws the toe up)
     if (!(Fs > 0)) { c.fnS = c.fnT = 0; c.load = 0; c.on = 0; return 0; }
     // SKI-SLOPE (24 Dec, Pilot's Ardent puzzle: 0.96 m/s^2 flown up a 7 % grade where sole + air + the grade give ~1.6): THE
     // SOLE PUSHES ALONG THE GROUND'S NORMAL, as the wheels have since TOW-LAUNCH (12 Nov). It pushed straight up with its
@@ -1926,6 +1927,7 @@ function makeSim(def, world) {
     c.fnS = fS; c.fnT = fT; c.load = Fn; c.on = 1;
     if (!(fS > 0) && !(Rp > 0)) return fT;
     if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * fS;
+    if (toeL > 0) { f[i3] += toeL * snx; f[i3+1] += toeL * sny; f[i3+2] += toeL * snz; }
     if (flat) {
     f[i3+1] += fS;
     cIy += fS * dt;
