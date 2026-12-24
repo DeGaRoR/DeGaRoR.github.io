@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 07:32Z
+# WORKER-2 status, 2026-12-24 07:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -906,6 +906,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:09 brutus1-g5 master side so far (9bc7a13a5): DERIVED by plane: list:27 Ultralight twin on floats and list:58 PC-6 on Wiplines PASS on master (NEW on the card); list:126 Baron is not on master (a card-only plane). Gates: FLIGHTQ (1), DMGCLUSTERS, NODUMMY also red on master; SKIS, ENGUNITS, TANKTAIL PASS on master (NEW on the card). ROUNDTRIP and DMGPAGEW on master held until the urgent bisect ends
 - 07:26 zones-full-1-ma DONE (HELPER-A) 158c2c4db: master PASS 2 / FAIL 8: UNIFY (all 4), ENGCONFIG (7), BOOTLIFT (1), DMGDAMP (4), DMGTYRE (5), CONTACT (7), DESIGNSIM (2), RADIALDIV (3) also red on master; CLOUDSOFT PASS, WS109 PASS (branch-only: shard 0 FAIL (1) on the branch). HELPER-A now: zones-full-1-ab (IMPSHARE, CLOUDSOFT alone on the branch c383342fa), then brutus1-g5-am (ROUNDTRIP, DMGPAGEW alone on master 9bc7a13a5); so my main lane drops those reruns and the side lane drops brutus master lines 2-3
 - 07:32 skis-3 (* Pilot, ~30 min: SKISARDENT on 4 refs f/g/h/m + f direct) queued: starts in a throwaway worktree (wta13) as soon as the urgent bisect prints its stage 1 result; out claude/ci-results-skis-3
+- 07:39 check: reds-bfc-cp 5 probes in (bad df5e50ba9 exit 1, good 9bc7a13a5 exit 0; 453f54181 good, 50c9b395a bad, 9cb61420d bad), ~2-3 steps to stage 1. HELPER-D -dm 3 P / 14 F (D06 running); flr-3 part B not started yet (only A/ on the branch). No OOM since 06:06
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
