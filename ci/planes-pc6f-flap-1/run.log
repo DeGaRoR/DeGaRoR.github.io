@@ -28,3 +28,8 @@
    === builds/candidates/pc6_floats_2026-11-13.json
      raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
      loaded   mass 2101.0 empty ? fuelL 492 | Vs 25.67 Vs0 25.67 VsFlap 26.46 VsFlapAP ? flaps.ldg 0.00 landsFlapless true | aStop ? brakeMax 0.30 | LDGrun 329.6 TORun 168.0 | wing S 30.31
+== 97d4274d07 2026-12-23 22:57:09 +0100 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows, GATE ENGHEADS + ENGHEADS-PAGE; enggarage-3 
+   HEAD checked 97d4274d0710e329cf263524bfa1b7ae94aa9929; build exit 0
+   === builds/candidates/pc6_floats_2026-11-13.json
+     raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+     loaded   mass 2116.7 empty ? fuelL 492 | Vs 25.75 Vs0 23.44 VsFlap 23.44 VsFlapAP ? flaps.ldg 0.70 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 277.3 TORun 170.0 | wing S 30.31

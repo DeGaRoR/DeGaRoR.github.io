@@ -8,3 +8,4 @@ probe index 30 a08c64eaf flaps.ldg 0.00
 probe index 46 5f7a51cb3 flaps.ldg 0.70
 probe index 38 f1be70032 flaps.ldg 0.00
 probe index 42 df5e50ba9 flaps.ldg 0.00
+probe index 44 97d4274d0 flaps.ldg 0.70
