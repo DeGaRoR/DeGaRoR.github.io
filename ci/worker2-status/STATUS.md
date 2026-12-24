@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 21:25Z
+# WORKER-2 status, 2026-12-24 21:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1033,6 +1033,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:05 wingfence-g7 (* Planes · fleet fixes; 4ac061d8a: 7 branch gates, probe2 br vs origin/master 88761dc5a + ci_input, def diffs for both cards, wall times) queued right after wingfence-g6
 - 21:16 wingfence-g7 SKIPPED (never ran: g8 supersedes it, at * Planes' word); wingfence-g8 (beb378cc1: 8 branch gates incl. PARTS, probe2 on 4 cards br vs origin/master 88761dc5a + ci_input, def diffs, wall times) queued in its place after wingfence-g6
 - 21:25 retire-b-1, retire-a-1, beta-bake-1 DROPPED at * Garage's word (A0 moved them to WORKER-7d / 7e); none had started, nothing pushed. Queue: labw-gates-1 BR-line2 (running) > MA lines > deform-fleetcut2 > wingfence-g6 > wingfence-g8
+- 21:33 NEW pavfast-g1 (* World · airfields for A0's Brutus-2; branch c53db56b1 claude/ready/pavfast-1 vs base eb5cb0083 claude/a0-brutus-2, its ancestor; 12 gates --jobs=2 then PAVEXACT alone at --jobs=1, each side its own task; every FAIL row marked same on base / NEW; line 1 DONE or FAILED) queued right after labw-gates-1's current branch line (Brutus-2 first), before labw's base side
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
