@@ -146,3 +146,323 @@
   group cowl                     SM  -13.2 % | worst  -23.7 % full cabin · full fuel     | CG  72.6 % NP  59.4 % | cgX 0.839 npX 0.719 xLEmac 0.176 cBar 0.913 | mass 193.1
   group prop                     SM  -12.2 % | worst  -23.4 % full cabin · full fuel     | CG  72.0 % NP  59.7 % | cgX 0.833 npX 0.722 xLEmac 0.176 cBar 0.913 | mass 191.7
   group tail                     SM  -11.6 % | worst  -21.0 % full cabin · full fuel     | CG  75.9 % NP  64.3 % | cgX 0.869 npX 0.763 xLEmac 0.176 cBar 0.913 | mass 193.4
+  SINGLE LEAVES, by the SM they move (top 25):
+    wings.0.xLE                                          dSM   26.8 % -> SM 13.7 % | CG 45.8 % NP 59.5 %
+    wings.0.place.dx                                     dSM   22.6 % -> SM 9.5 % | CG 49.9 % NP 59.4 %
+    wings.0.tipX                                         dSM   17.6 % -> SM 4.4 % | CG 78.6 % NP 83.0 %
+    cabin.noseGap                                        dSM    4.9 % -> SM -8.3 % | CG 67.6 % NP 59.3 %
+    tail.hX                                              dSM    3.3 % -> SM -9.9 % | CG 74.4 % NP 64.5 %
+    engines.0.x                                          dSM   -2.7 % -> SM -15.9 % | CG 75.2 % NP 59.3 %
+    fuselage.tailTop                                     dSM   -2.1 % -> SM -15.3 % | CG 75.3 % NP 60.0 %
+    gear.x                                               dSM   -1.7 % -> SM -14.9 % | CG 74.3 % NP 59.3 %
+    fuselage.tailBot                                     dSM   -1.5 % -> SM -14.7 % | CG 72.5 % NP 57.8 %
+    wings.0.crankAt                                      dSM    1.5 % -> SM -11.7 % | CG 72.5 % NP 60.9 %
+    fuselage.tailArm                                     dSM    1.5 % -> SM -11.7 % | CG 82.8 % NP 71.1 %
+    tail.vX                                              dSM   -1.4 % -> SM -14.6 % | CG 73.9 % NP 59.4 %
+    cabin.len                                            dSM    1.4 % -> SM -11.8 % | CG 71.0 % NP 59.2 %
+    cabin.glazedM2                                       dSM    1.2 % -> SM -12.0 % | CG 71.8 % NP 59.8 %
+    gear.y                                               dSM   -1.0 % -> SM -14.1 % | CG 73.1 % NP 59.0 %
+    gear.sink                                            dSM   -0.9 % -> SM -14.1 % | CG 72.6 % NP 58.5 %
+    gear.twX                                             dSM   -0.8 % -> SM -14.0 % | CG 73.3 % NP 59.4 %
+    gear.twY                                             dSM   -0.8 % -> SM -14.0 % | CG 73.2 % NP 59.2 %
+    wings.0.yRoot                                        dSM   -0.6 % -> SM -13.7 % | CG 72.6 % NP 58.9 %
+    cabin.h                                              dSM    0.5 % -> SM -12.6 % | CG 72.6 % NP 60.0 %
+    tail.stabH                                           dSM   -0.4 % -> SM -13.6 % | CG 72.6 % NP 59.1 %
+    wings.0.tipSkid                                      dSM    0.3 % -> SM -12.9 % | CG 72.6 % NP 59.6 %
+    tail.Sv                                              dSM   -0.2 % -> SM -13.4 % | CG 72.8 % NP 59.4 %
+    tail.hSpan                                           dSM    0.2 % -> SM -13.0 % | CG 72.6 % NP 59.6 %
+    cabin.seats                                          dSM   -0.2 % -> SM -13.3 % | CG 72.4 % NP 59.0 %
+
+=== spitfire (Spitfire-alike (WIP)) - archetype DRAWN tail, card builds/player/spitfire_wip_2026-12-04.json
+  ARCHETYPE (pre-join)           SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  ARCHETYPE, rule tail           SM   -7.0 % | worst  -11.0 % full cabin · reserves      | CG  52.0 % NP  44.9 % | cgX 0.294 npX 0.144 xLEmac -0.813 cBar 2.130 | mass 1908.1
+  CARD (joined)                  SM    9.6 % | worst    9.6 % solo · reserves            | CG  28.8 % NP  38.4 % | cgX -0.552 npX -0.348 xLEmac -1.163 cBar 2.125 | mass 2488.5
+  the gap: SM 20.7 % | CG moves -81.1 cm, NP moves -37.0 cm, xLEmac -35.0 cm, cBar -0.5 cm
+  322 numeric leaves differ (>1 %), cage excluded:
+    wings.0.sweep                                                 NaN ->    undefined
+    wings.0.place.dx                                            -1.05 ->            0
+    controls.elevator.chord                              0.4125143475384854 -> 0.4050551759605788
+    controls.rudder.chord                                0.4201481587865138 -> 0.6172606497202583
+    fuel.litres                                                   386 ->          319
+    tail.hSpan                                           2.20129058555111 -> 3.2640468096733093
+    tail.hChord                                          0.8867434806157859 -> 1.0085537941152132
+    tail.vHeight                                         1.296823527775067 -> 1.352145868033717
+    tail.vChord                                          0.9322487399870358 -> 1.1427340912910717
+    tail.Sh                                              1.9519800756783527 -> 3.291966794065673
+    tail.Sv                                              1.208962099753849 -> 1.545143179800487
+    tail.hTaper                                          0.4816515974745489 -> 0.7379704363393634
+    tail.vTaper                                          0.4315408733359357 -> 0.634033280598855
+    tail.dorsal.area                                     0.1477054304114766 ->            0
+    wings.0.panels                                          undefined ->            3
+    wings.0.crankAt                                         undefined ->            0
+    wings.0.cuts.0                                          undefined ->       2.7498
+    wings.0.cuts.1                                          undefined ->       3.0898
+    wings.0.xLE                                             undefined -> -1.1627500000000002
+    wings.0.yRoot                                           undefined -> 0.12049996236207916
+    bracing.interplaneAt                                    undefined ->         0.62
+    controls.flap.span                                      undefined ->         0.46
+    controls.flap.chord                                     undefined ->          0.2
+    controls.aileron.span                                   undefined ->          0.5
+    controls.aileron.chord                                  undefined ->          0.3
+    engines.0.place.dx                                      undefined ->            0
+    engines.0.place.dy                                      undefined ->            0
+    engines.0.x                                             undefined -> -2.4630664745393664
+    engines.0.y                                             undefined -> 0.45050182323687055
+    engines.0.shaftDy                                       undefined ->        0.355
+    engines.0.sound.cyl                                     undefined ->           12
+    engines.0.sound.twoStroke                               undefined ->            0
+    engines.0.sound.dispL                                   undefined ->        27.04
+    engines.0.sense                                         undefined ->            1
+    fuselage.tailArm                                        undefined ->      5.19265
+    fuselage.postGap                                        undefined -> 0.12641217499999957
+    fuselage.tailBays                                       undefined ->            4
+    fuselage.tailW                                          undefined -> 0.11592846972915358
+    fuselage.tailBot                                        undefined -> 0.6301887831149163
+    fuselage.tailTop                                        undefined -> 1.2537373684418813
+    fuselage.profile.0.t                                    undefined ->            0
+    fuselage.profile.0.w                                    undefined -> 0.4110463475208911
+    fuselage.profile.0.yb                                   undefined -> 0.05251023403243871
+    fuselage.profile.0.yt                                   undefined -> 1.5312893595139687
+    fuselage.profile.1.t                                    undefined ->        0.125
+    fuselage.profile.1.w                                    undefined -> 0.375534823035928
+    fuselage.profile.1.yb                                   undefined -> 0.1352110534724651
+    fuselage.profile.1.yt                                   undefined -> 1.4973848577014965
+    fuselage.profile.2.t                                    undefined ->         0.25
+    fuselage.profile.2.w                                    undefined -> 0.33848251571025395
+    fuselage.profile.2.yb                                   undefined -> 0.20605417894518507
+    fuselage.profile.2.yt                                   undefined -> 1.4625130874802372
+    fuselage.profile.3.t                                    undefined ->        0.375
+    fuselage.profile.3.w                                    undefined -> 0.3014065627124561
+    fuselage.profile.3.yb                                   undefined -> 0.2768973044179053
+    fuselage.profile.3.yt                                   undefined -> 1.4276413172589781
+    fuselage.profile.4.t                                    undefined ->          0.5
+    fuselage.profile.4.w                                    undefined -> 0.2643021171034472
+    fuselage.profile.4.yb                                   undefined -> 0.3477404298906255
+    fuselage.profile.4.yt                                   undefined -> 1.3927695470377186
+    fuselage.profile.5.t                                    undefined ->        0.625
+    fuselage.profile.5.w                                    undefined -> 0.22716296638487515
+    fuselage.profile.5.yb                                   undefined -> 0.4185835553633455
+    fuselage.profile.5.yt                                   undefined -> 1.3578977768164595
+    fuselage.profile.6.t                                    undefined ->         0.75
+    fuselage.profile.6.w                                    undefined -> 0.18998102799404204
+    fuselage.profile.6.yb                                   undefined -> 0.48942668083606555
+    fuselage.profile.6.yt                                   undefined -> 1.3230260065952004
+    fuselage.profile.7.t                                    undefined ->        0.875
+    fuselage.profile.7.w                                    undefined -> 0.1527454213598192
+    fuselage.profile.7.yb                                   undefined -> 0.5602698063087856
+    fuselage.profile.7.yt                                   undefined -> 1.288154236373941
+    fuselage.profile.8.t                                    undefined ->            1
+    fuselage.profile.8.w                                    undefined -> 0.11592846972915358
+    fuselage.profile.8.yb                                   undefined -> 0.6301887831149163
+    fuselage.profile.8.yt                                   undefined -> 1.2537373684418813
+    fuselage.tailY                                          undefined ->            0
+    fuselage.cowlDeck                                       undefined -> 0.8223836859819517
+    fuselage.windRun                                        undefined ->         0.26
+    fuselage.crownTop                                       undefined ->         0.72
+    fuselage.crownSide                                      undefined ->         0.07
+    cabin.canopy.height                                     undefined ->            0
+    cabin.canopy.sill                                       undefined ->          0.3
+    cabin.canopy.skew                                       undefined ->         0.42
+    cabin.canopy.bubble                                     undefined ->          0.7
+    cabin.canopy.lid                                        undefined ->            1
+    cabin.canopy.width                                      undefined ->            1
+    cabin.canopy.jointRun                                   undefined ->            3
+    cabin.canopy.sun                                        undefined ->            0
+    cabin.canopy.sunStart                                   undefined ->         0.38
+    cabin.canopy.sideTop                                    undefined ->         0.34
+    cabin.canopy.sideDepth                                  undefined ->          0.5
+    cabin.canopy.sideReach                                  undefined ->            1
+    cabin.canopy.sideGap                                    undefined ->          0.1
+    cabin.canopy.wsCurve                                    undefined ->            1
+    cabin.glazedM2                                          undefined ->        1.496
+    cabin.pilots                                            undefined ->            1
+    cabin.pax                                               undefined ->            0
+    cabin.halfW                                             undefined -> 0.4103405199927617
+    cabin.h                                                 undefined -> 1.5477271016458145
+    cabin.len                                               undefined -> 0.14900000000000002
+    cabin.noseGap                                           undefined -> 0.8567500000000001
+    cabin.seatX                                             undefined ->            0
+    cabin.seatY                                             undefined ->          0.1
+    cabin.seatPitch                                         undefined ->         0.86
+    cabin.seatsX.0                                          undefined -> 0.45675000000000016
+    cabin.seats                                             undefined ->            1
+    cabin.occupied.0                                        undefined ->            1
+    cabin.panel.depth                                       undefined ->         0.27
+    cabin.panel.inset                                       undefined ->         0.06
+    cabin.panel.wrap                                        undefined ->          0.5
+    cabin.pilot.stature                                     undefined ->         1.75
+    cabin.pilot.lean                                        undefined ->           17
+    cabin.pilot.thigh                                       undefined ->           -9
+    cabin.pilot.shank                                       undefined ->           10
+    cabin.pilot.armDown                                     undefined ->           40
+    cabin.pilot.fore                                        undefined ->            6
+    cabin.pilot.head                                        undefined ->          -11
+    cabin.pilot.armIn                                       undefined ->           26
+    cabin.pilot.ankle                                       undefined ->           40
+    ... 202 more
+  SWAPS (the archetype with this taken from the card):
+  group wings                    SM  -24.4 % | worst  -28.1 % full cabin · reserves      | CG  63.8 % NP  39.4 % | cgX 0.197 npX -0.323 xLEmac -1.163 cBar 2.130 | mass 1893.3
+  group bracing                  SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group controls                 SM  -11.1 % | worst  -15.0 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.259 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1896.9
+  group engines                  SM   31.4 % | worst   27.6 % full cabin · full fuel     | CG   7.1 % NP  38.5 % | cgX -0.662 npX 0.007 xLEmac -0.813 cBar 2.130 | mass 1912.3
+  group fuselage                 SM  -14.5 % | worst  -18.1 % full cabin · reserves      | CG  50.6 % NP  36.1 % | cgX 0.265 npX -0.043 xLEmac -0.813 cBar 2.130 | mass 1930.8
+  group cabin                    SM   -3.8 % | worst   -5.6 % solo · reserves            | CG  41.5 % NP  37.6 % | cgX 0.306 npX 0.224 xLEmac -0.576 cBar 2.125 | mass 1928.0
+  group gear                     SM  -10.2 % | worst  -13.8 % full cabin · reserves      | CG  49.5 % NP  39.3 % | cgX 0.242 npX 0.025 xLEmac -0.813 cBar 2.130 | mass 1981.9
+  group fuel                     SM  -11.3 % | worst  -15.0 % full cabin · reserves      | CG  50.5 % NP  39.2 % | cgX 0.263 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1836.3
+  group systems                  SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group prop                     SM  -11.9 % | worst  -15.9 % full cabin · reserves      | CG  51.1 % NP  39.2 % | cgX 0.276 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1890.4
+  group paint                    SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group meta                     SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group cargo                    SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group energy                   SM   -7.3 % | worst  -14.1 % full cabin · reserves      | CG  46.6 % NP  39.3 % | cgX 0.180 npX 0.024 xLEmac -0.813 cBar 2.130 | mass 1836.2
+  group outfit                   SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group cowl                     SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group tail                     SM  -11.0 % | worst  -15.1 % full cabin · reserves      | CG  52.0 % NP  41.0 % | cgX 0.295 npX 0.060 xLEmac -0.813 cBar 2.130 | mass 1920.8
+  group finish                   SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group cooling                  SM  -11.1 % | worst  -15.1 % full cabin · reserves      | CG  50.3 % NP  39.2 % | cgX 0.260 npX 0.023 xLEmac -0.813 cBar 2.130 | mass 1897.1
+  group water                    SM  -13.0 % | worst  -16.3 % full cabin · reserves      | CG  52.3 % NP  39.3 % | cgX 0.302 npX 0.026 xLEmac -0.813 cBar 2.130 | mass 2284.2
+  SINGLE LEAVES, by the SM they move (top 25):
+    wings.0.xLE                                          dSM  -53.9 % -> SM -65.0 % | CG 104.3 % NP 39.3 %
+    engines.0.x                                          dSM   42.8 % -> SM 31.6 % | CG 7.1 % NP 38.8 %
+    wings.0.place.dx                                     dSM   40.4 % -> SM 29.3 % | CG 8.1 % NP 37.4 %
+    cabin.noseGap                                        dSM    7.9 % -> SM -3.3 % | CG 42.1 % NP 38.9 %
+    fuselage.tailTop                                     dSM   -5.4 % -> SM -16.5 % | CG 55.8 % NP 39.2 %
+    tail.hX                                              dSM   -2.7 % -> SM -13.9 % | CG 50.7 % NP 36.9 %
+    tail.hSpan                                           dSM    2.5 % -> SM -8.7 % | CG 50.8 % NP 42.2 %
+    gear.twX                                             dSM   -1.4 % -> SM -12.5 % | CG 51.7 % NP 39.2 %
+    fuselage.tailBot                                     dSM   -1.2 % -> SM -12.3 % | CG 49.3 % NP 37.0 %
+    cabin.halfW                                          dSM   -1.1 % -> SM -12.2 % | CG 50.6 % NP 38.4 %
+    cabin.h                                              dSM   -1.0 % -> SM -12.1 % | CG 51.2 % NP 39.0 %
+    gear.retract.time                                    dSM    0.9 % -> SM -10.2 % | CG 49.6 % NP 39.4 %
+    gear.retract.lift.mains                              dSM    0.9 % -> SM -10.2 % | CG 49.6 % NP 39.4 %
+    gear.retract.frac                                    dSM    0.9 % -> SM -10.2 % | CG 49.6 % NP 39.4 %
+    fuselage.tailW                                       dSM    0.6 % -> SM -10.6 % | CG 50.5 % NP 39.9 %
+    wings.0.yRoot                                        dSM    0.5 % -> SM -10.6 % | CG 50.3 % NP 39.7 %
+    gear.x                                               dSM    0.4 % -> SM -10.7 % | CG 49.9 % NP 39.2 %
+    cabin.len                                            dSM    0.4 % -> SM -10.7 % | CG 49.9 % NP 39.2 %
+    gear.y                                               dSM   -0.3 % -> SM -11.5 % | CG 50.6 % NP 39.2 %
+    tail.Sv                                              dSM   -0.3 % -> SM -11.5 % | CG 50.7 % NP 39.2 %
+    tail.stabH                                           dSM    0.2 % -> SM -10.9 % | CG 50.3 % NP 39.4 %
+    cabin.seats                                          dSM    0.2 % -> SM -10.9 % | CG 50.1 % NP 39.2 %
+    fuselage.tailArm                                     dSM    0.2 % -> SM -10.9 % | CG 47.9 % NP 37.0 %
+    fuselage.postGap                                     dSM    0.2 % -> SM -10.9 % | CG 49.9 % NP 38.9 %
+    gear.twR                                             dSM   -0.2 % -> SM -11.3 % | CG 50.5 % NP 39.2 %
+
+=== p38 (P-38-alike) - archetype rule tail: fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline), no card
+  ARCHETYPE (pre-join)           SM    2.0 % | worst   -6.4 % full cabin · reserves      | CG  42.8 % NP  44.8 % | cgX 1.023 npX 1.048 xLEmac 0.477 cBar 1.274 | mass 618.1
+  ARCHETYPE, rule tail           SM    2.0 % | worst   -6.4 % full cabin · reserves      | CG  42.8 % NP  44.8 % | cgX 1.023 npX 1.048 xLEmac 0.477 cBar 1.274 | mass 618.1
+
+=== jodel (Jodel-alike) - archetype DRAWN tail, card builds/jodel_2026-09-20_corrected.json
+  ARCHETYPE (pre-join)           SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  ARCHETYPE, rule tail           SM    2.9 % | worst    1.8 % solo · reserves            | CG  28.2 % NP  31.1 % | cgX 0.460 npX 0.507 xLEmac -0.012 cBar 1.672 | mass 442.4
+  CARD (joined)                  SM    5.5 % | worst    3.2 % solo · reserves            | CG  25.2 % NP  30.6 % | cgX 0.408 npX 0.500 xLEmac -0.012 cBar 1.672 | mass 469.7
+  the gap: SM 2.7 % | CG moves -5.0 cm, NP moves -0.5 cm, xLEmac 0.0 cm, cBar 0.0 cm
+  62 numeric leaves differ (>1 %), cage excluded:
+    cabin.seatsX.0                                       0.46624999999999955 -> 0.3917499999999993
+    cabin.seatsX.1                                       0.46624999999999955 -> 0.3917499999999993
+    cabin.seatsX.2                                       1.1158009413370966 ->    undefined
+    cabin.seatsX.3                                       1.1158009413370966 ->    undefined
+    fuel.litres                                                    22 ->           50
+    tail.vAngle                                                    33 ->    undefined
+    tail.vSweep                                                     0 -> 14.182338977753796
+    tail.vX                                              4.4933750937403865 -> 3.942802813155811
+    tail.vTaper                                          0.6861910821140647 -> 0.6934710605427677
+    finish.sections.body.tint                                15854296 ->     14733999
+    finish.sections.waistband.tint                           15854296 ->     14733999
+    finish.sections.ceilingLoop.tint                         15854296 ->     14733999
+    finish.sections.pillarFront.tint                         15854296 ->     14733999
+    finish.sections.pillarCabin.tint                         15854296 ->     14733999
+    finish.sections.floorLoop.tint                           15854296 ->     14733999
+    finish.sections.gearLeg.tint                             15854296 ->     14733999
+    finish.sections.pillarWindow.tint                        15854296 ->     14733999
+    finish.sections.pillarPassenger.tint                     15854296 ->     14733999
+    finish.sections.pillarTail.tint                          15854296 ->     14733999
+    finish.sections.joint.tint                                7368816 ->      2697513
+    finish.sections.wingTip.tint                             15854296 ->     14733999
+    finish.sections.finRud.tint                              15854296 ->     14733999
+    finish.sections.spinner.tint                              8134444 ->      3343110
+    finish.sections.pillarTaper.tint                         15854296 ->     14733999
+    finish.sections.taper.tint                               15854296 ->     14733999
+    finish.sections.wingSkin.tint                            15854296 ->     14733999
+    energy.vessels.0.capacity                                      22 ->           50
+    energy.vessels.0.along                                    -0.2012 ->      -0.2569
+    energy.vessels.0.lv                                        0.6566 ->       0.6464
+    energy.vessels.0.dims.L                                      0.19 ->        0.313
+    energy.vessels.0.dims.H                                     0.194 ->        0.269
+    energy.vessels.0.dims.profile.1                                 1 ->        0.985
+    energy.vessels.0.dims.profile.2                                 1 ->         0.97
+    energy.vessels.0.dims.profile.3                            0.9899 ->        0.943
+    energy.vessels.0.dims.profile.4                            0.9194 ->        0.905
+    energy.vessels.0.dims.profile.5                            0.8306 ->        0.866
+    energy.vessels.0.dims.profile.6                            0.7417 ->        0.679
+    energy.vessels.0.dims.profile.7                            0.6069 ->        0.618
+    energy.vessels.0.dims.profile.8                            0.5413 ->         0.52
+    v                                                       undefined ->           10
+    cabin.glazedM2                                          undefined ->        1.213
+    systems.layoutV                                         undefined ->            2
+    engines.0.y                                             undefined -> 0.32569034897172605
+    engines.0.sound.cyl                                     undefined ->            4
+    engines.0.sound.twoStroke                               undefined ->            0
+    engines.0.sound.dispL                                   undefined ->          2.8
+    tail.vRootDrop                                          undefined ->            0
+    tail.hInc                                               undefined ->            0
+    finish.sections.strut.tint                              undefined ->     14733999
+    finish.sections.dummy2.tint                             undefined ->     11229955
+    cooling.face                                            undefined ->      0.15845
+    cooling.scoop                                           undefined ->      0.02182
+    cooling.scoopAlt                                        undefined ->      0.02182
+    cooling.scoopRev                                        undefined ->            0
+    cooling.nacInlet                                        undefined ->            0
+    cooling.exit                                            undefined ->            0
+    cooling.gills                                           undefined ->            0
+    cooling.units.0.aft                                     undefined ->            0
+    cooling.units.0.k                                       undefined ->            1
+    cooling.units.0.turned                                  undefined ->            0
+    cooling.headsOut                                        undefined ->            0
+    cooling.headsAll                                        undefined ->      0.15727
+  SWAPS (the archetype with this taken from the card):
+  group meta                     SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group cabin                    SM    4.0 % | worst    3.0 % solo · reserves            | CG  26.9 % NP  30.9 % | cgX 0.437 npX 0.504 xLEmac -0.012 cBar 1.672 | mass 443.1
+  group cargo                    SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group fuel                     SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group systems                  SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group controls                 SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group fuselage                 SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group cowl                     SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group engines                  SM    2.9 % | worst    1.9 % solo · reserves            | CG  28.1 % NP  31.0 % | cgX 0.458 npX 0.507 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group prop                     SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group wings                    SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group bracing                  SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group tail                     SM    2.9 % | worst    1.9 % solo · reserves            | CG  28.1 % NP  31.0 % | cgX 0.457 npX 0.506 xLEmac -0.012 cBar 1.672 | mass 442.7
+  group gear                     SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group paint                    SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group finish                   SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  group energy                   SM    4.1 % | worst    1.7 % solo · reserves            | CG  26.5 % NP  30.6 % | cgX 0.430 npX 0.499 xLEmac -0.012 cBar 1.672 | mass 469.0
+  group outfit                   SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 441.9
+  group cooling                  SM    2.8 % | worst    1.8 % solo · reserves            | CG  28.1 % NP  30.9 % | cgX 0.458 npX 0.505 xLEmac -0.012 cBar 1.672 | mass 442.2
+  SINGLE LEAVES, by the SM they move (top 25):
+    energy.vessels.0.capacity                            dSM    1.0 % -> SM 3.8 % | CG 26.8 % NP 30.6 %
+    cabin.seatsX.0                                       dSM    0.8 % -> SM 3.6 % | CG 27.3 % NP 30.9 %
+    tail.vX                                              dSM    0.2 % -> SM 3.0 % | CG 27.9 % NP 30.9 %
+    energy.vessels.0.along                               dSM    0.1 % -> SM 2.9 % | CG 28.0 % NP 30.9 %
+    tail.vSweep                                          dSM   -0.1 % -> SM 2.7 % | CG 28.3 % NP 30.9 %
+    engines.0.y                                          dSM    0.1 % -> SM 2.9 % | CG 28.1 % NP 31.0 %
+    cabin.glazedM2                                       dSM   -0.1 % -> SM 2.7 % | CG 28.2 % NP 30.9 %
+    tail.vTaper                                          dSM   -0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    cabin.seatsX.1                                       dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    tail.vAngle                                          dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.lv                                  dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.L                              dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.H                              dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.1                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.2                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.3                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.4                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.5                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.6                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.7                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    energy.vessels.0.dims.profile.8                      dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    engines.0.sound.cyl                                  dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    engines.0.sound.twoStroke                            dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    engines.0.sound.dispL                                dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
+    tail.vRootDrop                                       dSM    0.0 % -> SM 2.8 % | CG 28.1 % NP 30.9 %
