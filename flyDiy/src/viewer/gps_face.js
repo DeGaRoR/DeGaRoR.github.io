@@ -107,6 +107,7 @@ function material(aspect, kind, ui) {
     S.mat.userData.aeroskin = 1;          // never the grey understudy
     S.mat.userData.panelSet = S.i ? 'gps2' : 'gps';   // the join's bucket key (G2815: the second display's own)
     S.mat.userData.inside = 1;
+    { const U = S; S.mat.onBeforeRender = function () { U.seenF = rFrame(); U.seenT = tNow(); }; }   // (TWIN-OTTER PERF: drawn - see unseen())
     sizeTo(a);
   } else if (cwFor(S.kind) !== S.cw) { S.cw = CW = cwFor(S.kind); sizeTo(a); }   // (G2815: a 10 in display's canvas)
   else if (Math.abs(a - S.aspect) / S.aspect > 0.02) sizeTo(a);
@@ -126,6 +127,24 @@ function sizeTo(a) {
   paintStandby();
 }
 function upload() { if (S.tex) { S.tex.needsUpdate = true; S.uploads++; } }
+// TWIN-OTTER PERF (24 Dec 2026; the user's phone, a Twin Otter with the PFD/MFD pair: +3 ms of main-thread JS a frame
+// against the same aeroplane without it): A SCREEN NO EYE DREW IS NOT REPAINTED. The PFD repaints a 768 px canvas at
+// 20 Hz (the synthetic vision with it) and the MFD at 4, whether the glass is on the screen or not - from outside (the
+// cabin's far stand-in draws no glass), on the phone's test flight (the panel is not in its flown model at all), with
+// the cockpit behind the camera. The material says when it is drawn (three's Material.onBeforeRender: the main view and
+// the mirror's alike); while the page is drawing frames and the glass has not been drawn for half a second and 10
+// renders, the repaint waits - the track, the boot, the speed's interval and the glow run on - and the first time it is
+// drawn again it repaints at once (one frame of the older picture). A page that draws nothing (a node rig ticking the
+// unit) paints as before. ?gpsunseen=0 or window.FLYDIY_GPS_UNSEEN = false: every repaint as before (the A/B arms).
+const UNSEEN_OFF = (() => { try { return /[?&]gpsunseen=0(&|$)/.test((W0 && W0.location && W0.location.search) || ''); } catch (e) { return false; } })();   // ?gpsunseen=0: the old behaviour (the A/B arm)
+function rFrame() { const R = W0 && W0.FLYDIY_RENDERER; return R && R.info && R.info.render ? R.info.render.frame : -1; }
+function tNow() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
+function unseen() {
+  if (!W0 || W0.FLYDIY_GPS_UNSEEN === false || UNSEEN_OFF) return false;
+  const f = rFrame(); if (f < 0) return false;
+  if (S.seenF == null) { if (S.f0 == null) { S.f0 = f; S.t0 = tNow(); } return f - S.f0 > 10 && tNow() - S.t0 > 500; }
+  return f - S.seenF > 10 && tNow() - S.seenT > 500;
+}
 
 // ---- THE PAGES ------------------------------------------------------------------------------------------------------
 const NAME = { portable: 'PORTABLE GPS', panel: 'GPS NAVIGATOR', glass: 'PFD · MFD', flat: 'PFD', flatPair: 'PFD' };
@@ -1060,6 +1079,7 @@ function tickOne(dt, CK) {
   const glow = CK.nightK ? CK.nightK(0.92) : 1;
   S.mat.emissiveIntensity = 0.9 * glow * (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.P ? LIGHT_RIG.P() : 1);   // G2620: x P like every lamp in the frame
   S.acc += dt; S.pT += dt;
+  if (unseen()) { S.acc = 1 / hz; S.hid = (S.hid || 0) + 1; return false; }   // (TWIN-OTTER PERF: not drawn: no repaint; the next drawn frame repaints at once)
   // (a tolerance: fifteen 1/60 s steps can sum to a hair under 1/4 s, and the cadence would slip to 3.75 Hz; the
   // remainder carries, so the repaints keep 4 Hz at any frame rate, and a long stall does not owe a burst)
   if (S.acc + 1e-6 < 1 / hz) return false;
