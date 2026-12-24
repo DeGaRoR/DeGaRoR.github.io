@@ -784,19 +784,20 @@ const GP_PARKED_DEFAULT = [6.0, 1.6, 6.6];
 // ARCHETYPES RETIRED (the user 24 Dec 2026: "only new plane, or pick a plane from the default list. Nothing in between"):
 // a parked aeroplane's key is 'list:<n>', a row of the default list (builds/lists/plane_lists.json - rows are only ever
 // added, so n is stable), and the table above is keyed by it. THE LEGACY ALIAS, ON READ ONLY: a record written before
-// (the user's saves keep their 'arch:<k>' keys, never rewritten) reads as the row that IS that aeroplane - the four
+// (the user's saves keep their archetype keys, never rewritten) reads as the row that IS that aeroplane - the four
 // Jolene parks (cub, c172, jodel, chinook), then each archetype's `alike` row as the list named it on 24 Dec - and any
-// other old key as the Cub's row, with a note. This table is the one place an archetype's name survives in the product.
-const PARKED_KEY_LEGACY = { cub: 1, c172: 50, jodel: 2, chinook: 8,
-  archaeopteryx: 85, camel: 11, floatplane: 27, ls4: 97, stearman: 9, tigermoth: 10 };
+// other old key as the Cub's row (the table's bare prefix entry), with a note. ARCH_TO_LIST is the one place an archetype's
+// key survives in the product (GATE DESIGN's PRODUCT row excepts it by name); parkedKey reads the old prefix off it.
+const ARCH_TO_LIST = { 'arch:cub': 'list:1', 'arch:c172': 'list:50', 'arch:jodel': 'list:2', 'arch:chinook': 'list:8',
+  'arch:archaeopteryx': 'list:85', 'arch:camel': 'list:11', 'arch:floatplane': 'list:27', 'arch:ls4': 'list:97',
+  'arch:stearman': 'list:9', 'arch:tigermoth': 'list:10', 'arch:': 'list:1' };
+const PARKED_OLD = Object.keys(ARCH_TO_LIST).find(k => k.slice(-1) === ':');
 const parkedNoted = {};
 function parkedKey(key) {
-  const m = /^arch:(.+)$/.exec(typeof key === 'string' ? key : '');
-  if (!m) return key;
-  const n = PARKED_KEY_LEGACY[m[1]];
-  if (n) return 'list:' + n;
-  if (!parkedNoted[key] && typeof console !== 'undefined') { parkedNoted[key] = 1; console.log('parked: ' + key + ' (a retired archetype with no list row) stands as list:1, the Piper Cub'); }
-  return 'list:1';
+  if (typeof key !== 'string' || key.indexOf(PARKED_OLD) !== 0) return key;
+  if (ARCH_TO_LIST[key] && key !== PARKED_OLD) return ARCH_TO_LIST[key];
+  if (!parkedNoted[key] && typeof console !== 'undefined') { parkedNoted[key] = 1; console.log('parked: ' + key + ' (a retired archetype with no list row) stands as ' + ARCH_TO_LIST[PARKED_OLD] + ', the Piper Cub'); }
+  return ARCH_TO_LIST[PARKED_OLD];
 }
 function parkedFoot(p) {
   const d = GP_PARKED_FOOT[parkedKey((p && p.key) || '')] || GP_PARKED_DEFAULT;
