@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T06:44:02Z
+2026-12-24T06:50:27Z
 RUNNING: stone-walk-1 since 06:43Z (World rocks: b side f48c56ea4, 9 gates then FRAMECOST alone)
-QUEUE PLACES: 1 WORKER-4: stone-walk-1 b side (World rocks; f48c56ea4, 9 gates then FRAMECOST alone), since 06:43Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: deform-ulretract (Deform; FIX 8437f04d4 vs BASE c361a101f, ULTRALIGHT+COMMITHYGIENE --jobs=1) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+QUEUE PLACES: 1 WORKER-4: stone-walk-1 b side (World rocks; f48c56ea4, 9 gates then FRAMECOST alone), since 06:43Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: stone-walk-1 m side (c361a101f) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: deform-ulretract (Deform; FIX 8437f04d4 vs BASE c361a101f, ULTRALIGHT+COMMITHYGIENE --jobs=1), then ws553-s3 (A0 Assist: POD+COMMITHYGIENE on 2719ea57b) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- brutus1-g3 (helper 25, 21:27Z): claimed (b2a1c3cff, from master 9bc7a13a5); card worktree + the file's lines running
 - heatfix-2 DONE (helper 8; read on the branch a984234e1: gates.log + stripinc.log + engunits_verbose.log GATE lines): 3f14612bb PASS 8 / FAIL 0 / NO VERDICT 0 (PARTS ENGUNITS SKIS HEATNET STOL COOL JOIN STRIPINC); ENGUNITS 'byte-identical to the base, 49 of 49 (36 official planes + 13 engine layouts)'; SKIS section 1 all ok (7 builds, hashes = base). The 4 heatnet-h1d-1 branch-only reds (SKIS PARTS ENGUNITS NOCONES) - 3 of them now PASS here (NOCONES was not in this list)
 - ws547-5 (helper 20, sent 21:48Z): A 492/510, 153 GATE lines, FAIL so far CLOUDSOFT TAKEOFF TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW PHONETAP TREECRASH (helper's count); B worktree built. Asked helper 20 for B's exact spec to start it now on a free helper
 - handbook7-g1 (* Planes · fleet fixes, from A0 Integration, ~22:27Z; supersedes WORKER-3/6f copies): 1807000c6 (build) vs master 8dec759d6, 24 browser gates --jobs=1; checked: all ids on the branch, HANDBOOK absent on master. WORKER-4 is NOT idle (master core 460/510), so -> helper 8 (free), alone
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-ulretract (* Deform ~06:15Z): FIX 8437f04d4 (only _ultralight_check.js row G) vs BASE c361a101f, build both, ULTRALIGHT,COMMITHYGIENE --jobs=1 -> helper 23. reds-pre-1 (* A0 REDS ~06:15Z): 6c900227b (parent c361a101f), no build per the job, 20 gates --jobs=2, run.txt ending END n -> helper 25
 - flr-1 DONE (Pilot; claude/ci-results-flr-1 summary.txt): p 0bc4cab21 7/8/0 vs m 9bc7a13a5 7/8/0 (15 gates); 23 red rows identical on both; NEW on p none; only on m 2 PILOTMATRIX rows (hamfist sink 0.82->2.04, swing 2.6->8.2): PILOTMATRIX 4 regressed on p vs 6 on m. Part A: pushPull fitted FAIL (2) (circuit null, BASE at 700 s); others PASS
 - stone-walk-1 (* World · rocks & ground ~06:40Z; REPLACES stone-cull-1, which had already finished): b f48c56ea4 (claude/stone-walk-1, STONE-WALK, render_world.js +8) on WORKER-4 since 06:43Z; m c361a101f -> helper 9 (claude/ci-results-stone-walk-1-m); 9 gates --jobs=2 then FRAMECOST alone --jobs=1 on each; WORKER-4 writes out.txt
+- ws553-s3 (* A0 Assist ~06:50Z, for Garage · phone UI): job file claude/a0-hp3-jobs 21516aaae ws553-s3.txt; POD + COMMITHYGIENE --jobs=1 + _pod_check --show on 2719ea57b (claude/ws553-pins-w); light; queued on helper 23 after deform-ulretract (every helper busy, WORKER-4 heavy)
