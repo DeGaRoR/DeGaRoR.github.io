@@ -1,4 +1,4 @@
-RUNNING floatkit-r6: REF 30/5/0, B 30/5/0 (P/F/NV); four leaves: .spec.cage.fltKitPrevDrop file undefined -> bake 0; gates differing REF vs B: none; four_rows.diff empty
+DONE floatkit-r6: REF 30/5/0, B 30/5/0 (P/F/NV); four leaves: .spec.cage.fltKitPrevDrop file undefined -> bake 0; gates differing REF vs B: none; four_rows.diff empty
 floatkit-r6 (* Planes seaplanes, WS-270, via WORKER-2): REF b6c708cd311e0ab85696e8398aaeb81f729058a5, B c6ff5cd984a9740ffb00f384d63034bfb78b96f5. Verdicts from each gate's own GATE lines only; no gate or baseline edited; nothing committed to either ref.
 NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json, tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json; their leaves were recorded (below, "other files changed by --write") and they were then RESTORED to HEAD, so REF's gates and engconfig ran with only the four re-saved.
 
@@ -23,6 +23,8 @@ NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/buil
   b: gates start, nproc 4, loadavg 1.33 2.05 2.57 1/152 6527
   b step gates: exit 1  (2026-12-24T13:39:23Z .. 2026-12-24T14:43:34Z)  timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATKIT,STARTER,NEWPLANE,NEWPLANE-BUILDS,STARTCHOOSER,ARCHETYPES,DESIGN,DESIGNCHECK,AIDS,PROPCLEAR,PROPFIT,SAVE,BENCH,ENGCONFIG,ENGINEDIALS,FRAMES,PARTS,PROCURE,TECH,TUTORLOCK,TUTORWALK,WATERRAMP,FLOATS,WIPLINE,SEAPLANE,FLOATSCLASSIC,FLOATSCLASSIC-WATER,HYDROTRIM,SIMWORKER-FLOAT,JOINPARITY,ENERGY,BOATLAB,CARDS,FLEET,BUILD > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/B_gates.log 2>&1
   b2 step engconfig: exit 1  (2026-12-24T14:43:47Z .. 2026-12-24T14:47:53Z)  timeout 3600 node tools/_engconfig_check.js --jobs=2 > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/engconfig_B.log 2>&1
+  finish: /workspace/wtfix restored; status: 
+  finish: /workspace/wt restored; status: 
 
 == four_leaves.txt (in full)
   .spec.cage.fltKitPrevDrop file undefined -> bake 0
