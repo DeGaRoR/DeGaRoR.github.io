@@ -1,0 +1,7 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ALTIPORT
+# HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+# UTC start 2026-12-24T04:54:09Z
+[run_gates] 0/4 jobs done · running ALTIPORT/0 30 s, ALTIPORT/1 30 s
+[run_gates] 0/4 jobs done · running ALTIPORT/0 60 s, ALTIPORT/1 60 s
+[run_gates] 0/4 jobs done · running ALTIPORT/0 90 s, ALTIPORT/1 90 s
+[run_gates] 0/4 jobs done · running ALTIPORT/0 120 s, ALTIPORT/1 120 s
