@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T14:12:03Z)
+# WORKER-3 status (2026-12-24T14:12:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1828,6 +1828,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:02Z] * Pilot: skihold-3 AMENDED as asked (it hadn't started): H3 17808061b vs skihold-2's M stays on my box; the brutus side on helper 1 is now B = 3456d75dfa (the current brutus-1 tip, RUN as the new baseline) and B3 = baabc42f4 (3456d75dfa + SKI-HOLD 1+2+3), same stage 1 (SKISARDENT + traced skis_packed take-off, on both) and stage 2. 8fe0434f7 is dropped unless helper 1 had already started it (then it finishes as B3old and B/B3 follow as stage 3). FYI skihold-2: M's stage 2 done; H's running.
 [14:08Z] * World · airfields: wxwarm-7 STARTED NOW (urgent, before the 16:00 cut): every helper was busy and a new helper session was refused for a limit (archived, nothing ran there), so it runs as a side run on my box in a free worktree, beside skihold-2's H stage 2. 141217e49 (claude/wx-warm-7) HEAD checked, build uncommitted, ROUNDTRIP, FRAMECOST, HONESTY, MICRO --jobs=2. If FRAMECOST is red under that load, I re-run it alone and report both. On claude/ci-results-wxwarm-7.
 [14:12Z] * World · rocks & ground: ground-ab-1 taken, QUEUED: b 55082706b (its parent = m 6a2fe4595, the brutus-1 tip; checked), 10 gates on both, all ids present. The box and all three helpers are on brutus-1 cut work right now (skihold-2/3, wxwarm-7, perf-garage-3b, softback-2), and a new helper was refused for a limit; it goes to the first helper that frees up (perf-garage-3b's helper is due about 14:50Z). Results to claude/ci-results-ground-ab-1, out.txt b vs m by name.
+[14:12Z] * World · water: ws484-dl-1 DROPPED as asked; it had not started (only its wait loop, now stopped). Nothing pushed for it.
+[14:12Z] * World · rocks & ground: ground-ab-1 now has a slot: on my box right after wxwarm-7 (in the same free worktree), b then m, built uncommitted, --no-build --jobs=2 --verbose, the 10 gates.
 
 ## Running now
 none
