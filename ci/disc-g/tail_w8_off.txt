@@ -1,0 +1,48 @@
+w8 stand (TERRAIN MATCH row): n 1155 p95 10.17 worst 39.7
+  tier (patch)                       n  1150  over 2.5:  858  p95  20.32  worst -24.1
+  apron:dirt                         n   887  over 2.5:  170  p95  14.29  worst 39.7
+  apron:dirt rim [edge band]         n   288  over 2.5:  288  p95  61.74  worst 67.8
+  tier (patch) [edge band]           n    71  over 2.5:   71  p95  32.70  worst -33.3
+  strip:dirt rim [edge band]         n     3  over 2.5:    3  p95  39.20  worst 39.2
+  apron:dirt rim                     n     2  over 2.5:    2  p95  11.09  worst 11.1
+  points over 2.5 mm (1392; edge-band ones are left out of the row by TERRAIN MATCH), the 40 worst:
+    4455.3,-16181.7    67.8 mm  apron:dirt rim [edge band]  dPre 0.38 zp_w8~d
+    4441.8,-16195.2    67.8 mm  apron:dirt rim [edge band]  dPre 0.38 zp_w8~d
+    4443.3,-16196.7    67.8 mm  apron:dirt rim [edge band]  dPre 0.38 zp_w8~d
+    4456.8,-16183.2    67.8 mm  apron:dirt rim [edge band]  dPre 0.38 zp_w8~d
+    4453.8,-16197.7    67.1 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4444.8,-16180.7    67.1 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4440.8,-16184.7    67.1 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4457.8,-16193.7    67.1 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4442.3,-16195.7    64.9 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4442.8,-16196.2    64.9 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4455.8,-16182.2    64.8 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4456.3,-16182.7    64.8 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4453.8,-16180.7    61.7 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4444.8,-16197.7    61.7 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4440.8,-16193.7    61.7 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4457.8,-16184.7    61.7 mm  apron:dirt rim [edge band]  dPre 0.36 zp_w8~d
+    4456.3,-16195.7    58.5 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4455.8,-16196.2    58.5 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4442.8,-16182.2    58.4 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4442.3,-16182.7    58.4 mm  apron:dirt rim [edge band]  dPre 0.43 zp_w8~d
+    4455.8,-16195.7    57.3 mm  apron:dirt rim [edge band]  dPre 0.81 zp_w8~d
+    4442.8,-16182.7    57.3 mm  apron:dirt rim [edge band]  dPre 0.81 zp_w8~d
+    4453.3,-16197.7    57.0 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4445.3,-16180.7    57.0 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4440.8,-16185.2    57.0 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4457.8,-16193.2    57.0 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4454.3,-16181.2    53.3 mm  apron:dirt rim [edge band]  dPre 0.55 zp_w8~d
+    4441.3,-16194.2    53.3 mm  apron:dirt rim [edge band]  dPre 0.55 zp_w8~d
+    4444.3,-16197.2    53.3 mm  apron:dirt rim [edge band]  dPre 0.55 zp_w8~d
+    4457.3,-16184.2    53.3 mm  apron:dirt rim [edge band]  dPre 0.55 zp_w8~d
+    4453.3,-16180.7    51.7 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4445.3,-16197.7    51.7 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4440.8,-16193.2    51.7 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4457.8,-16185.2    51.6 mm  apron:dirt rim [edge band]  dPre 0.59 zp_w8~d
+    4454.8,-16181.7    50.3 mm  apron:dirt rim [edge band]  dPre 0.69 zp_w8~d
+    4441.8,-16194.7    50.3 mm  apron:dirt rim [edge band]  dPre 0.69 zp_w8~d
+    4443.8,-16196.7    50.3 mm  apron:dirt rim [edge band]  dPre 0.69 zp_w8~d
+    4456.8,-16183.7    50.3 mm  apron:dirt rim [edge band]  dPre 0.69 zp_w8~d
+    4457.3,-16194.2    48.8 mm  apron:dirt rim [edge band]  dPre 0.55 zp_w8~d
+    4454.3,-16197.2    48.7 mm  apron:dirt rim [edge band]  dPre 0.55 zp_w8~d

@@ -1,0 +1,532 @@
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 246 pavement meshes, 4987 patch chunks
+TERRAIN MATCH (gamer: far terrain at 1 px, K 1272; the contact tier under the aeroplane): |drawn - terrainH| (mm) where wheels and wreckage touch
+  w2 strip                 n  21058  p50    0.1  p95     0.7  worst     12.6 at 441.7, 219 on strip:concrete   strip:concrete 21008, apron:concrete 34, apron:concrete rim 16   | off 2 creased / stepped points: p95 0.7, worst 9.9 at 920.5,-849 on strip:concrete
+      over 10 mm:     2 pts, worst     13  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w2 strip rim             n   5323  p50   24.0  p95    55.9  worst     61.4 at 517.9, 33.6 on strip:concrete rim   strip:concrete rim 4266, tier (patch) 1015, apron:concrete 32, strip:concrete 8, apron:concrete rim 2   | off 816 creased / stepped points: p95 56.1, worst 61.4 at 517.9,33.6 on strip:concrete rim
+      over 10 mm:  2252 pts, worst     61  pavement rim (the side's lift, G1001)
+      over 10 mm:   969 pts, worst    -30  the contact tier (the 1 m lattice)
+      over 10 mm:   816 pts, worst     61  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w2 overrun end           n   2510  p50    0.0  p95     0.1  worst      6.6 at 245.8, 675.3 on strip:concrete   tier (patch) 1551, strip:concrete 959
+  w2 overrun end (edges)   n    116  p50   19.9  p95    51.7  worst     55.6 at 227.3, 709.7 on strip:concrete rim   
+  w2 overrun start         n   2507  p50    0.1  p95     2.8  worst     27.4 at 990.2, -1020.6 on apron:concrete   apron:concrete 2450, tier (patch) 57   | off 4 creased / stepped points: p95 2.8, worst 27.4 at 990.2,-1020.6 on apron:concrete
+      over 10 mm:     5 pts, worst     27  pavement lattice
+      over 10 mm:     4 pts, worst    -17  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w2 overrun start (edges) n    119  p50   19.9  p95    54.0  worst     66.9 at 991.7, -1021.2 on apron:concrete rim   
+  xw_rough strip           n  14955  p50    0.2  p95     4.0  worst     22.8 at 813.5, -567.2 on strip:gravel   strip:gravel 14955   | off 178 creased / stepped points: p95 3.3, worst 10.7 at 507.1,117.8 on strip:gravel
+      over 10 mm:   178 pts, worst     23  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst     11  pavement lattice
+  xw_rough strip rim       n   3016  p50   24.3  p95    52.9  worst     57.8 at 613.9, -100.1 on strip:gravel rim   strip:gravel rim 2432, tier (patch) 584   | off 374 creased / stepped points: p95 52.9, worst 57.2 at 773.8,-458.3 on strip:gravel rim
+      over 10 mm:  1415 pts, worst     57  pavement rim (the side's lift, G1001)
+      over 10 mm:   537 pts, worst    -30  the contact tier (the 1 m lattice)
+      over 10 mm:   374 pts, worst     58  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  xw_rough overrun end     n   2419  p50    0.0  p95     0.5  worst     -5.5 at 407.9, 360.3 on tier (patch)   tier (patch) 2094, strip:concrete 325
+  xw_rough overrun end (edges) n    510  p50   19.5  p95    41.9  worst     57.6 at 420, 288 on strip:concrete rim   
+  xw_rough overrun start   n   2420  p50    0.0  p95     1.4  worst    -25.4 at 874.1, -682.8 on tier (patch)   tier (patch) 2087, strip:concrete 333   | off 5 creased / stepped points: p95 1.3, worst -9.6 at 874.3,-687 on tier (patch)
+      over 10 mm:     5 pts, worst    -25  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  xw_rough overrun start (edges) n    509  p50   19.9  p95    44.1  worst     57.0 at 853.9, -683.6 on strip:concrete rim   
+  HOME stand               n   2401  p50    0.0  p95     0.0  worst      0.0 at -152.6, 626.6 on apron:concrete   apron:concrete 2401
+  HOME strip               n  97524  p50    0.0  p95     0.0  worst      9.7 at 245.8, 674.9 on strip:concrete   strip:concrete 96932, apron:concrete 229, road 210, apron:concrete rim 90, road rim 33, strip:concrete rim 30
+  HOME strip rim           n   7066  p50   25.9  p95    52.0  worst     57.2 at -154.3, 377.9 on strip:concrete rim   strip:concrete rim 5458, tier (patch) 1386, apron:concrete 111, road 70, apron:concrete rim 18, strip:concrete 17, road rim 6   | off 1 creased / stepped points: p95 52.0, worst 57.2 at -154.3,377.9 on strip:concrete rim
+      over 10 mm:  4481 pts, worst     57  pavement rim (the side's lift, G1001)
+      over 10 mm:  1386 pts, worst    -36  the contact tier (the 1 m lattice)
+      over 10 mm:     1 pts, worst     11  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  HOME overrun end         n   5368  p50    0.1  p95     1.3  worst     16.1 at 645.7, 1051.7 on apron:concrete   apron:concrete 5161, tier (patch) 206, apron:concrete rim 1
+      over 10 mm:     5 pts, worst     16  pavement lattice
+  HOME overrun end (edges) n    288  p50   20.0  p95    49.2  worst     65.8 at 635.9, 1057.2 on apron:concrete rim   
+  HOME overrun start       n   5372  p50    0.2  p95     2.2  worst     23.3 at -1227.3, -618.3 on apron:concrete   apron:concrete 5165, tier (patch) 207   | off 7 creased / stepped points: p95 2.1, worst 23.3 at -1227.3,-618.3 on apron:concrete
+      over 10 mm:     7 pts, worst     17  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     6 pts, worst     23  pavement lattice
+  HOME overrun start (edges) n    284  p50   19.9  p95    54.0  worst     63.9 at -1255.9, -597.8 on apron:concrete rim   
+  HOME lane                n   6604  p50    0.0  p95     2.2  worst     -7.0 at -142.8, 394.9 on road   road 4766, apron:concrete 1445, strip:concrete 393
+  HOME lane 2              n   9165  p50    0.0  p95     1.2  worst     -4.8 at 7.1, 678 on road   apron:concrete 4467, road 4204, strip:concrete 494
+  w3 stand                 n   2152  p50    0.0  p95     0.0  worst     -5.6 at -687.6, -2387.6 on tier (patch)   tier (patch) 2089, road 63
+  w3 stand (edges)         n    249  p50    9.4  p95    38.2  worst     54.3 at -687.6, -2391.1 on road rim   
+  w3 strip                 n   8100  p50    0.2  p95     2.5  worst     98.0 at -691, -2432.5 on road rim   strip:gravel 7956, road 105, road rim 39   | off 8 creased / stepped points: p95 2.5, worst -21.9 at -690.9,-2430.9 on road rim
+      over 10 mm:     8 pts, worst     98  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst    -22  pavement rim (the side's lift, G1001)
+      over 10 mm:     1 pts, worst     10  pavement lattice
+  w3 strip rim             n   1676  p50   25.1  p95    52.6  worst     56.8 at -1066.4, -2319.7 on strip:gravel rim   strip:gravel rim 1294, tier (patch) 329, road 35, road rim 18
+      over 10 mm:  1083 pts, worst     57  pavement rim (the side's lift, G1001)
+      over 10 mm:   329 pts, worst    -30  the contact tier (the 1 m lattice)
+  w3 overrun end           n   2697  p50    0.0  p95     0.4  worst     25.8 at -1076.2, -2322.3 on apron:gravel   tier (patch) 1624, apron:gravel 1073
+      over 10 mm:    12 pts, worst     26  pavement lattice
+  w3 overrun end (edges)   n    232  p50   20.0  p95    52.4  worst     68.9 at -1078.9, -2338.2 on apron:gravel rim   
+  w3 overrun start         n   2351  p50    0.0  p95     6.2  worst  -3054.9 at -474.2, -2486.4 on tier (patch)   tier (patch) 1628, road 706, road rim 17   | off 40 creased / stepped points: p95 5.0, worst 19.2 at -499,-2476.2 on road rim
+      over 10 mm:    40 pts, worst  -3055  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     4 pts, worst     13  pavement lattice
+      over 10 mm:     1 pts, worst     19  pavement rim (the side's lift, G1001)
+  w3 overrun start (edges) n    578  p50   19.0  p95    45.4  worst     66.5 at -519.9, -2480.4 on road rim   
+  w3 lane                  n   1020  p50    0.0  p95     2.7  worst     17.5 at -695.4, -2427 on road   road 790, tier (patch) 182, road rim 48   | off 9 creased / stepped points: p95 2.5, worst 7.5 at -694,-2427.4 on road
+      over 10 mm:     9 pts, worst     18  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w3 lane (edges)          n    267  p50   11.2  p95    20.1  worst     24.7 at -681.8, -2395.4 on road rim   
+  mn_strip stand           n   1635  p50    0.0  p95     1.2  worst     28.5 at 7271, -15323.5 on apron:gravel   apron:gravel 1073, road 296, road rim 114, strip:gravel 85, tier (patch) 65, apron:gravel rim 2
+      over 10 mm:    22 pts, worst     28  pavement lattice
+  mn_strip stand (edges)   n    766  p50   20.0  p95    53.2  worst     71.6 at 7270, -15321 on apron:gravel rim   
+  mn_strip strip           n   3705  p50    0.2  p95     1.8  worst     27.4 at 7257.7, -15308.1 on road   strip:gravel 3643, road 48, road rim 14   | off 2 creased / stepped points: p95 1.8, worst -10.4 at 7265.1,-15308.6 on road
+      over 10 mm:     2 pts, worst     27  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst    -10  pavement lattice
+  mn_strip strip rim       n    803  p50   25.2  p95    51.8  worst     56.5 at 7250.1, -15324.6 on strip:gravel rim   strip:gravel rim 599, tier (patch) 162, road 30, road rim 12   | off 2 creased / stepped points: p95 51.8, worst 56.5 at 7250.1,-15324.6 on strip:gravel rim
+      over 10 mm:   494 pts, worst     57  pavement rim (the side's lift, G1001)
+      over 10 mm:   162 pts, worst    -37  the contact tier (the 1 m lattice)
+      over 10 mm:     2 pts, worst     30  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  mn_strip overrun end     n   2859  p50    0.1  p95     1.7  worst    -13.1 at 7223.2, -15634.1 on tier (patch)   tier (patch) 2859   | off 4 creased / stepped points: p95 1.7, worst 9.9 at 7227.4,-15648.7 on tier (patch)
+      over 10 mm:     4 pts, worst    -13  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  mn_strip overrun end (edges) n     70  p50   15.4  p95    20.0  worst    -20.6 at 7236.5, -15553.9 on tier (patch)   
+  mn_strip overrun start   n   2218  p50    0.3  p95    11.9  worst     48.1 at 7260.7, -15244.2 on tier (patch)   road 1517, tier (patch) 701   | off 144 creased / stepped points: p95 5.9, worst -16.1 at 7267.4,-15246.1 on road
+      over 10 mm:   144 pts, worst     48  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     5 pts, worst    -16  pavement lattice
+  mn_strip overrun start (edges) n    711  p50   21.6  p95    46.0  worst    -74.2 at 7261.8, -15244.5 on tier (patch)   
+  mn_strip lane            n    828  p50    0.0  p95     2.5  worst      7.1 at 7264.5, -15337.4 on road   road 539, strip:gravel 164, road rim 119, apron:gravel 6
+  mn_strip lane (edges)    n     30  p50    6.9  p95    33.8  worst     35.2 at 7267.4, -15331.1 on road rim   
+  nv_strip stand           n   2285  p50    0.6  p95     4.3  worst    -76.3 at 10061.4, -11731.8 on apron:grass   apron:grass 1755, road 295, road rim 235   | off 13 creased / stepped points: p95 4.1, worst -29.0 at 10060.4,-11730.3 on apron:grass
+      over 10 mm:    23 pts, worst    -29  pavement lattice
+      over 10 mm:    13 pts, worst    -76  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  nv_strip stand (edges)   n    116  p50   23.5  p95    47.5  worst     53.2 at 10073.9, -11708.8 on apron:grass rim   
+  nv_strip strip           n    441  p50    7.0  p95    25.2  worst     49.7 at 10040.8, -11698.3 on apron:grass   apron:grass 441   | off 156 creased / stepped points: p95 9.4, worst -12.8 at 10037.6,-11691.1 on apron:grass
+      over 10 mm:   156 pts, worst     50  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     5 pts, worst    -13  pavement lattice
+  nv_strip strip rim       n    458  p50    2.0  p95     6.5  worst     36.2 at 10042.6, -11698.4 on apron:grass   apron:grass 457, road 1   | off 4 creased / stepped points: p95 6.4, worst 18.3 at 10043.1,-11698.7 on apron:grass
+      over 10 mm:     4 pts, worst     36  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst     18  pavement lattice
+  nv_strip overrun end     n   1524  p50    0.2  p95     5.4  worst    -45.0 at 9997, -11524.7 on tier (patch)   tier (patch) 977, apron:grass 547   | off 16 creased / stepped points: p95 4.9, worst -11.6 at 10001.5,-11562.9 on apron:grass
+      over 10 mm:    16 pts, worst    -45  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     2 pts, worst    -12  pavement lattice
+  nv_strip overrun end (edges) n    193  p50   19.8  p95    54.5  worst     67.6 at 9996.9, -11566.8 on apron:grass rim   
+  nv_strip overrun start   n   1609  p50    0.0  p95     4.3  worst    -23.0 at 10060.3, -11759 on tier (patch)   tier (patch) 1306, apron:grass 220, road 44, road rim 39   | off 18 creased / stepped points: p95 3.7, worst 14.6 at 10057.5,-11752.4 on apron:grass
+      over 10 mm:    18 pts, worst    -23  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst     15  pavement lattice
+  nv_strip overrun start (edges) n    108  p50   19.7  p95    52.4  worst     69.7 at 10050.7, -11750.3 on apron:grass rim   
+  nv_strip lane            n    455  p50    1.6  p95     5.8  worst     19.4 at 10048.1, -11723.2 on apron:grass   apron:grass 455   | off 8 creased / stepped points: p95 4.8, worst -9.1 at 10048.1,-11726.7 on apron:grass
+      over 10 mm:     8 pts, worst     19  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  tw_ski stand             n   1894  p50    0.0  p95     3.6  worst     25.7 at 318, -7850.5 on apron:grass rim   apron:grass 1347, apron:dirt 494, tier (patch) 32, apron:dirt rim 20, apron:grass rim 1
+      over 10 mm:    31 pts, worst     17  pavement lattice
+      over 10 mm:     1 pts, worst     26  pavement rim (the side's lift, G1001)
+  tw_ski stand (edges)     n    507  p50   21.1  p95    55.1  worst     66.9 at 315.5, -7845 on apron:grass rim   
+  tw_ski strip             n    992  p50    1.1  p95     8.8  worst     22.1 at 209.7, -7633 on strip:grass   strip:grass 992   | off 30 creased / stepped points: p95 7.5, worst 9.9 at 255.2,-7711.7 on strip:grass
+      over 10 mm:    30 pts, worst     22  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  tw_ski strip rim         n   1014  p50   24.3  p95    57.3  worst     61.3 at 270.1, -7740.5 on strip:grass rim   strip:grass rim 824, tier (patch) 190   | off 271 creased / stepped points: p95 57.3, worst 61.3 at 270.1,-7740.5 on strip:grass rim
+      over 10 mm:   328 pts, worst     61  pavement rim (the side's lift, G1001)
+      over 10 mm:   271 pts, worst     60  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:   183 pts, worst    -30  the contact tier (the 1 m lattice)
+  tw_ski overrun end       n   1451  p50    0.2  p95     3.1  worst     21.2 at 405.4, -7955.3 on tier (patch)   tier (patch) 1434, road 17   | off 11 creased / stepped points: p95 2.8, worst -9.3 at 357.7,-7888.3 on tier (patch)
+      over 10 mm:    11 pts, worst     21  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  tw_ski overrun end (edges) n    266  p50   19.8  p95    48.6  worst     57.6 at 353.1, -7877.2 on road rim   
+  tw_ski overrun start     n   1683  p50    0.1  p95     0.9  worst     13.1 at 186.2, -7582.2 on tier (patch)   tier (patch) 1683   | off 7 creased / stepped points: p95 0.7, worst -9.7 at 127.7,-7511.4 on tier (patch)
+      over 10 mm:     7 pts, worst     13  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  tw_ski overrun start (edges) n     34  p50   11.6  p95    20.0  worst    -20.0 at 177.8, -7586.5 on tier (patch)   
+  tw_ski lane              n    515  p50    0.0  p95     8.6  worst     21.1 at 332, -7859.8 on apron:dirt   apron:dirt 365, apron:grass 69, tier (patch) 43, strip:grass 38   | off 2 creased / stepped points: p95 7.8, worst 21.1 at 332,-7859.8 on apron:dirt
+      over 10 mm:    19 pts, worst     21  pavement lattice
+      over 10 mm:     2 pts, worst     13  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  tw_ski lane (edges)      n    681  p50   20.0  p95    51.7  worst     67.2 at 315.4, -7844.9 on apron:grass rim   
+  w5 stand                 n   1168  p50    0.8  p95     2.7  worst      4.0 at 2948.1, -2903.3 on apron:gravel   apron:gravel 887, tier (patch) 259, road 20, apron:gravel rim 2
+  w5 stand (edges)         n   1233  p50   19.1  p95    53.9  worst     68.6 at 2942.6, -2905.3 on apron:gravel rim   
+  w5 strip                 n   4298  p50    0.5  p95     7.1  worst     50.6 at 3157, -2806 on apron:gravel   strip:gravel 2685, apron:gravel 611, road 552, road rim 431, apron:gravel rim 19   | off 135 creased / stepped points: p95 5.1, worst -15.6 at 3182.3,-2797.9 on apron:gravel
+      over 10 mm:   135 pts, worst     51  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     5 pts, worst    -16  pavement lattice
+      over 10 mm:     2 pts, worst     11  pavement rim (the side's lift, G1001)
+  w5 strip rim             n   1002  p50   18.0  p95    50.1  worst     64.2 at 3173.7, -2790 on apron:gravel rim   strip:gravel rim 453, road rim 151, apron:gravel 139, tier (patch) 122, road 78, apron:gravel rim 59   | off 27 creased / stepped points: p95 50.2, worst 64.2 at 3173.7,-2790 on apron:gravel rim
+      over 10 mm:   458 pts, worst     64  pavement rim (the side's lift, G1001)
+      over 10 mm:   121 pts, worst    -32  the contact tier (the 1 m lattice)
+      over 10 mm:    27 pts, worst     49  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     2 pts, worst     12  pavement lattice
+  w5 overrun end           n   2377  p50    0.7  p95     7.2  worst   -116.9 at 2814.2, -2908.2 on tier (patch)   apron:gravel 1333, apron:grass 704, tier (patch) 294, apron:gravel rim 23, road 14, road rim 7, apron:grass rim 2   | off 47 creased / stepped points: p95 6.2, worst 24.0 at 2901.6,-2876.7 on apron:gravel
+      over 10 mm:    47 pts, worst   -117  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:    19 pts, worst     24  pavement lattice
+  w5 overrun end (edges)   n    451  p50   20.1  p95    51.1  worst     67.5 at 2897.8, -2875.8 on apron:gravel rim   
+  w5 overrun start         n   2707  p50    0.1  p95     1.4  worst    -13.1 at 3247.2, -2764.8 on tier (patch)   tier (patch) 2702, apron:gravel 5   | off 3 creased / stepped points: p95 1.4, worst -9.5 at 3247.2,-2767.5 on tier (patch)
+      over 10 mm:     3 pts, worst    -13  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w5 overrun start (edges) n    121  p50   19.5  p95    48.9  worst     67.6 at 3201.1, -2782.1 on apron:gravel rim   
+  w5 lane                  n    471  p50    0.6  p95     2.7  worst     -8.6 at 2943.6, -2875.8 on strip:gravel   apron:gravel 219, strip:gravel 182, road 70
+  w5 lane (edges)          n    179  p50   19.7  p95    53.6  worst     65.5 at 2947.1, -2888.3 on apron:gravel rim   
+  w6 stand                 n   1141  p50    0.0  p95     0.2  worst      2.9 at -4128, -22144.2 on tier (patch)   apron:gravel 887, tier (patch) 252, apron:gravel rim 2
+  w6 stand (edges)         n   1260  p50   19.4  p95    48.0  worst     67.7 at -4115.5, -22125.7 on apron:gravel rim   
+  w6 strip                 n   3204  p50    0.3  p95     1.7  worst     16.3 at -4044.1, -22107.5 on strip:gravel   strip:gravel 3202, road rim 1, strip:gravel rim 1   | off 4 creased / stepped points: p95 1.7, worst 9.8 at -4298.2,-22113.5 on strip:gravel
+      over 10 mm:     4 pts, worst     16  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w6 strip rim             n    913  p50   21.8  p95    52.7  worst     62.5 at -4315.2, -22119.2 on strip:gravel rim   strip:gravel rim 637, tier (patch) 142, road rim 123, road 11   | off 115 creased / stepped points: p95 53.0, worst 62.5 at -4315.2,-22119.2 on strip:gravel rim
+      over 10 mm:   385 pts, worst     62  pavement rim (the side's lift, G1001)
+      over 10 mm:   142 pts, worst     43  the contact tier (the 1 m lattice)
+      over 10 mm:   115 pts, worst     54  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w6 overrun end           n   2115  p50    0.1  p95     0.8  worst      9.0 at -4329.4, -22124.7 on road   tier (patch) 2103, road 12
+  w6 overrun end (edges)   n    410  p50   18.3  p95    43.4  worst     57.2 at -4367.6, -22125 on road rim   
+  w6 overrun start         n   1576  p50    0.1  p95     0.9  worst      8.7 at -3946.2, -22098.4 on tier (patch)   tier (patch) 1494, road 82
+  w6 overrun start (edges) n    949  p50   19.4  p95    47.7  worst     59.6 at -3989.7, -22115.3 on road rim   
+  w6 lane                  n    388  p50    0.0  p95     1.1  worst     -5.7 at -4123.9, -22110.7 on strip:gravel   apron:gravel 219, strip:gravel 143, road 26
+  w6 lane (edges)          n    236  p50   20.0  p95    41.4  worst     65.3 at -4121.2, -22122.7 on apron:gravel rim   
+  w7 strip                 n   2034  p50    0.3  p95     2.1  worst      6.4 at -3836.1, -23660.5 on strip:dirt   strip:dirt 2033, strip:dirt rim 1
+  w7 strip rim             n   3054  p50   24.1  p95    56.5  worst     62.4 at -4019.3, -23624.5 on strip:dirt rim   strip:dirt rim 2473, tier (patch) 581   | off 230 creased / stepped points: p95 56.8, worst 62.4 at -4019.3,-23624.5 on strip:dirt rim
+      over 10 mm:  1504 pts, worst     62  pavement rim (the side's lift, G1001)
+      over 10 mm:   579 pts, worst    -32  the contact tier (the 1 m lattice)
+      over 10 mm:   230 pts, worst     52  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w7 overrun end           n   1089  p50    0.1  p95     0.8  worst    -21.2 at -4060.2, -23609.3 on tier (patch)   tier (patch) 1058, road 31   | off 7 creased / stepped points: p95 0.8, worst -7.5 at -4060.4,-23608.2 on tier (patch)
+      over 10 mm:     7 pts, worst    -21  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w7 overrun end (edges)   n    527  p50   19.1  p95    49.6  worst    -63.9 at -4060.8, -23611.8 on tier (patch)   
+  w7 overrun start         n   1150  p50    0.1  p95     0.6  worst      2.5 at -3049.4, -23835.7 on tier (patch)   tier (patch) 1121, road 29
+  w7 overrun start (edges) n    466  p50   19.8  p95    46.2  worst     57.2 at -3045, -23829.4 on road rim   
+  w4 stand                 n   2361  p50    0.2  p95     0.4  worst     28.0 at -1328.5, -17592.2 on apron:gravel   apron:gravel 2361
+      over 10 mm:    14 pts, worst     28  pavement lattice
+  w4 stand (edges)         n     40  p50   29.9  p95    53.0  worst     60.8 at -1327.5, -17587.7 on apron:gravel rim   
+  w4 strip                 n   1066  p50    0.2  p95     2.4  worst      8.7 at -1470.8, -17776.2 on strip:gravel   strip:gravel 1066
+  w4 strip rim             n    659  p50   24.7  p95    55.4  worst     62.5 at -1339.3, -17619.6 on strip:gravel rim   strip:gravel rim 536, tier (patch) 122, road rim 1   | off 19 creased / stepped points: p95 55.4, worst 62.5 at -1339.3,-17619.6 on strip:gravel rim
+      over 10 mm:   361 pts, worst     63  pavement rim (the side's lift, G1001)
+      over 10 mm:   114 pts, worst    -50  the contact tier (the 1 m lattice)
+      over 10 mm:    19 pts, worst     55  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w4 overrun end           n   1603  p50    0.2  p95     2.4  worst    -34.6 at -1537.3, -17851 on tier (patch)   tier (patch) 1510, road 93   | off 20 creased / stepped points: p95 1.6, worst -9.5 at -1527.9,-17836.3 on tier (patch)
+      over 10 mm:    20 pts, worst    -35  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w4 overrun end (edges)   n    316  p50   19.5  p95    47.4  worst     54.3 at -1490.8, -17811 on road rim   
+  w4 overrun start         n   1760  p50    0.0  p95     0.3  worst     24.4 at -1321.2, -17617.2 on apron:gravel   tier (patch) 1044, apron:gravel 716
+      over 10 mm:     7 pts, worst     24  pavement lattice
+  w4 overrun start (edges) n    159  p50   20.0  p95    53.2  worst     63.0 at -1304.4, -17583.5 on apron:gravel rim   
+  w4 lane                  n    778  p50    0.2  p95     1.6  worst      6.7 at -1328.1, -17616.9 on apron:gravel   apron:gravel 572, strip:gravel 206
+  w4 lane (edges)          n    171  p50   20.0  p95    48.3  worst     55.4 at -1331.4, -17616 on apron:gravel rim   
+  w8 stand                 n   1155  p50    0.0  p95     2.7  worst      4.8 at 4455.3, -16183.2 on apron:dirt rim   apron:dirt 887, tier (patch) 266, apron:dirt rim 2
+  w8 stand (edges)         n   1246  p50   19.3  p95    42.5  worst     67.5 at 4455.3, -16181.7 on apron:dirt rim   
+  w8 strip                 n   4647  p50    0.3  p95     3.5  worst     21.4 at 4421.2, -16186.5 on strip:dirt   strip:dirt 4647   | off 39 creased / stepped points: p95 3.1, worst -10.0 at 4412,-16193.6 on strip:dirt
+      over 10 mm:    39 pts, worst     21  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w8 strip rim             n   1204  p50   24.5  p95    52.9  worst     60.0 at 4495.9, -16109.4 on strip:dirt rim   strip:dirt rim 975, tier (patch) 229   | off 225 creased / stepped points: p95 53.1, worst 60.0 at 4495.9,-16109.4 on strip:dirt rim
+      over 10 mm:   488 pts, worst     60  pavement rim (the side's lift, G1001)
+      over 10 mm:   225 pts, worst     57  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:   223 pts, worst    -34  the contact tier (the 1 m lattice)
+  w8 overrun end           n   2168  p50    0.1  p95     0.8  worst      8.3 at 4569.7, -16050.7 on tier (patch)   tier (patch) 2085, road 83
+  w8 overrun end (edges)   n    458  p50   19.1  p95    41.7  worst     56.1 at 4543.8, -16040.3 on road rim   
+  w8 overrun start         n   2195  p50    0.1  p95     2.9  worst      8.5 at 4165.9, -16457 on tier (patch)   tier (patch) 2151, road 44
+  w8 overrun start (edges) n    431  p50   19.4  p95    39.3  worst     54.4 at 4208.6, -16386.9 on road rim   
+  w8 lane                  n    375  p50    0.0  p95     1.5  worst     19.2 at 4433.2, -16174.2 on strip:dirt   apron:dirt 219, strip:dirt 156   | off 3 creased / stepped points: p95 1.4, worst 9.7 at 4432.2,-16175.3 on strip:dirt
+      over 10 mm:     3 pts, worst     19  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w8 lane (edges)          n    249  p50   19.7  p95    44.1  worst     60.5 at 4442.5, -16182.6 on apron:dirt rim   
+  w1 stand                 n   2401  p50    0.0  p95     0.0  worst      0.0 at 2674.5, -15896.3 on apron:gravel   apron:gravel 2384, apron:gravel rim 17
+  w1 strip                 n   5703  p50    0.3  p95     3.4  worst    -21.6 at 2704.2, -15907 on strip:gravel   strip:gravel 5699, road rim 4   | off 42 creased / stepped points: p95 3.0, worst 10.0 at 2569.8,-16209.8 on strip:gravel
+      over 10 mm:    42 pts, worst    -22  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w1 strip rim             n   1188  p50   25.7  p95    56.0  worst     61.4 at 2712.6, -15867.3 on strip:gravel rim   strip:gravel rim 959, tier (patch) 223, road rim 3, apron:gravel rim 3   | off 225 creased / stepped points: p95 56.2, worst 61.4 at 2712.6,-15867.3 on strip:gravel rim
+      over 10 mm:   488 pts, worst     61  pavement rim (the side's lift, G1001)
+      over 10 mm:   225 pts, worst     59  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:   212 pts, worst    -37  the contact tier (the 1 m lattice)
+  w1 overrun end           n   2861  p50    0.1  p95     0.6  worst      8.7 at 2744.2, -15782.8 on tier (patch)   tier (patch) 2861
+  w1 overrun end (edges)   n     68  p50   14.0  p95    20.1  worst    -20.7 at 2721.4, -15863.6 on tier (patch)   
+  w1 overrun start         n   2861  p50    0.1  p95     0.5  worst     11.9 at 2548.7, -16261.2 on tier (patch)   tier (patch) 2861   | off 1 creased / stepped points: p95 0.5, worst 7.9 at 2548.8,-16262.6 on tier (patch)
+      over 10 mm:     1 pts, worst     12  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w1 overrun start (edges) n     68  p50   16.3  p95    20.0  worst    -20.2 at 2575.7, -16219.3 on tier (patch)   
+  w1 lane                  n    754  p50    0.0  p95     1.2  worst     11.8 at 2698.3, -15919.8 on strip:gravel   apron:gravel 559, strip:gravel 195   | off 1 creased / stepped points: p95 1.1, worst 10.0 at 2687.5,-15919.4 on apron:gravel
+      over 10 mm:     1 pts, worst     10  pavement lattice
+      over 10 mm:     1 pts, worst     12  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w1 lane (edges)          n     65  p50   30.5  p95    55.2  worst     61.1 at 2690.1, -15917.2 on apron:gravel rim   
+  mt_strip stand           n   2009  p50    0.1  p95     5.9  worst     32.2 at 9218.7, -5943.4 on apron:snow rim   apron:snow 1862, tier (patch) 98, apron:snow rim 49   | off 88 creased / stepped points: p95 3.8, worst 12.7 at 9224.7,-5961.4 on apron:snow
+      over 10 mm:    88 pts, worst     32  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     5 pts, worst     13  pavement lattice
+  mt_strip stand (edges)   n    392  p50   15.7  p95    76.4  worst     77.4 at 9218.7, -5942.4 on apron:snow rim   
+  mt_strip strip           n   1863  p50    0.1  p95     3.2  worst     22.4 at 9223, -5961.5 on apron:snow   strip:snow 1590, apron:snow 261, apron:snow rim 12   | off 26 creased / stepped points: p95 2.7, worst -12.3 at 9241.5,-5963.1 on apron:snow
+      over 10 mm:    26 pts, worst     22  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     4 pts, worst    -12  pavement lattice
+  mt_strip strip rim       n    660  p50   24.4  p95    53.2  worst     57.3 at 9416.3, -5967.6 on strip:snow rim   strip:snow rim 444, tier (patch) 104, apron:snow 92, apron:snow rim 20   | off 6 creased / stepped points: p95 53.2, worst 57.3 at 9416.3,-5967.6 on strip:snow rim
+      over 10 mm:   391 pts, worst     57  pavement rim (the side's lift, G1001)
+      over 10 mm:    98 pts, worst    -30  the contact tier (the 1 m lattice)
+      over 10 mm:     6 pts, worst    -26  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     2 pts, worst     11  pavement lattice
+  mt_strip overrun end     n   2196  p50    0.2  p95     4.0  worst    -28.9 at 9132.2, -5958.6 on tier (patch)   tier (patch) 2088, apron:snow 106, apron:snow rim 2   | off 40 creased / stepped points: p95 3.1, worst 16.0 at 9205.9,-5952.5 on apron:snow rim
+      over 10 mm:    40 pts, worst    -29  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst     16  pavement rim (the side's lift, G1001)
+  mt_strip overrun end (edges) n    127  p50   18.2  p95    40.7  worst     62.3 at 9204.6, -5967.4 on apron:snow rim   
+  mt_strip overrun start   n   2273  p50    0.1  p95     1.9  worst    -44.7 at 9462.6, -5955.3 on tier (patch)   tier (patch) 2273   | off 35 creased / stepped points: p95 1.5, worst -9.8 at 9486.3,-5951.2 on tier (patch)
+      over 10 mm:    35 pts, worst    -45  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  mt_strip overrun start (edges) n     50  p50   11.8  p95    20.0  worst    -20.0 at 9422.7, -5968.4 on tier (patch)   
+  mt_strip lane            n    488  p50    0.2  p95     4.7  worst     19.7 at 9240.6, -5961.5 on apron:snow   apron:snow 416, strip:snow 41, apron:snow rim 31   | off 9 creased / stepped points: p95 4.1, worst -10.6 at 9241.5,-5962.8 on apron:snow
+      over 10 mm:     9 pts, worst     20  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst    -11  pavement lattice
+  mt_strip lane (edges)    n      6  p50   12.2  p95    14.7  worst     14.7 at 9243.1, -5956.5 on apron:snow rim   
+  w9 stand                 n   1179  p50    0.1  p95     1.2  worst      2.3 at 4744.4, -20270.8 on apron:gravel   apron:gravel 887, tier (patch) 290, apron:gravel rim 2
+  w9 stand (edges)         n   1222  p50   19.5  p95    48.3  worst     68.9 at 4729.9, -20276.8 on apron:gravel rim   
+  w9 strip                 n  34380  p50    0.1  p95     1.0  worst     13.1 at 3524.5, -20789 on strip:gravel   strip:gravel 34380   | off 1 creased / stepped points: p95 1.0, worst 9.4 at 3625.1,-20746.7 on strip:gravel
+      over 10 mm:     1 pts, worst     13  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w9 strip rim             n   4758  p50   25.4  p95    53.2  worst     61.0 at 3331.3, -20877.1 on strip:gravel rim   strip:gravel rim 3852, tier (patch) 906   | off 320 creased / stepped points: p95 53.3, worst 61.0 at 3331.3,-20877.1 on strip:gravel rim
+      over 10 mm:  2498 pts, worst     61  pavement rim (the side's lift, G1001)
+      over 10 mm:   901 pts, worst    -34  the contact tier (the 1 m lattice)
+      over 10 mm:   320 pts, worst     56  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w9 overrun end           n   3548  p50    0.0  p95     0.3  worst     -7.4 at 3238.2, -20911.8 on tier (patch)   tier (patch) 3548
+  w9 overrun end (edges)   n     88  p50   17.4  p95    20.0  worst    -20.6 at 3325.9, -20866 on tier (patch)   
+  w9 overrun start         n   3545  p50    0.0  p95     0.1  worst      2.1 at 4836.8, -20179.8 on tier (patch)   tier (patch) 3545
+  w9 overrun start (edges) n     91  p50   17.0  p95    20.1  worst    -21.6 at 4759.2, -20235.4 on tier (patch)   
+  w9 lane                  n    519  p50    0.1  p95     0.8  worst      2.1 at 4725.3, -20244.2 on strip:gravel   strip:gravel 287, apron:gravel 219, tier (patch) 13
+  w9 lane (edges)          n    248  p50   19.8  p95    47.5  worst     58.6 at 4735.4, -20260.4 on apron:gravel rim   
+  w11 stand                n   1934  p50    0.0  p95     2.5  worst     24.5 at 218.3, -15940.2 on apron:dirt   apron:dirt 1754, tier (patch) 179, apron:dirt rim 1
+      over 10 mm:    18 pts, worst     25  pavement lattice
+  w11 stand (edges)        n    467  p50   18.1  p95    51.2  worst     68.3 at 208.3, -15943.2 on apron:dirt rim   
+  w11 strip                n    929  p50    0.2  p95     4.3  worst    -43.4 at 210, -15827.6 on apron:dirt   strip:grass 860, apron:dirt 35, apron:dirt rim 34   | off 17 creased / stepped points: p95 3.3, worst -16.6 at 209.4,-15824.2 on apron:dirt
+      over 10 mm:    17 pts, worst    -43  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst    -14  pavement rim (the side's lift, G1001)
+      over 10 mm:     1 pts, worst    -17  pavement lattice
+  w11 strip rim            n    725  p50   24.0  p95    55.3  worst     61.2 at 202.4, -15851 on strip:grass rim   strip:grass rim 534, tier (patch) 136, apron:dirt 39, apron:dirt rim 16   | off 10 creased / stepped points: p95 55.8, worst 61.2 at 202.4,-15851 on strip:grass rim
+      over 10 mm:   360 pts, worst     61  pavement rim (the side's lift, G1001)
+      over 10 mm:   136 pts, worst    -31  the contact tier (the 1 m lattice)
+      over 10 mm:    10 pts, worst     49  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w11 overrun end          n   1695  p50    0.1  p95     2.3  worst    -13.0 at 213.8, -15795.7 on tier (patch)   tier (patch) 1538, apron:dirt 157   | off 1 creased / stepped points: p95 2.3, worst 12.2 at 205.7,-15807.7 on apron:dirt
+      over 10 mm:     1 pts, worst     12  pavement lattice
+      over 10 mm:     1 pts, worst    -13  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w11 overrun end (edges)  n    123  p50   18.0  p95    54.1  worst     69.2 at 210.7, -15806 on apron:dirt rim   
+  w11 overrun start        n   1600  p50    0.0  p95     1.7  worst    -46.9 at 181.6, -16071.1 on tier (patch)   tier (patch) 1552, apron:dirt 48   | off 5 creased / stepped points: p95 1.7, worst -9.0 at 170.7,-16071 on tier (patch)
+      over 10 mm:     5 pts, worst    -47  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w11 overrun start (edges) n    218  p50   19.6  p95    53.2  worst    -70.2 at 180.3, -16070.6 on tier (patch)   
+  w11 lane                 n    563  p50    0.7  p95     3.4  worst     10.2 at 200.4, -15936.3 on apron:dirt   apron:dirt 503, strip:grass 48, apron:dirt rim 12
+      over 10 mm:     1 pts, worst     10  pavement lattice
+  w11 lane (edges)         n     35  p50   13.7  p95    52.0  worst     59.4 at 197.9, -15935.8 on apron:dirt rim   
+  w12 stand                n   1172  p50    0.0  p95     0.3  worst     -5.4 at -3901.2, -15752.3 on tier (patch)   apron:dirt 887, tier (patch) 283, apron:dirt rim 2
+  w12 stand (edges)        n   1229  p50   19.7  p95    42.5  worst     67.5 at -3885.7, -15735.3 on apron:dirt rim   
+  w12 strip                n   3851  p50    0.2  p95     1.4  worst      7.9 at -3869.7, -15774.1 on strip:grass   strip:grass 3846, road rim 5
+  w12 strip rim            n    990  p50   25.5  p95    56.0  worst     61.4 at -3874.1, -15963.1 on strip:grass rim   strip:grass rim 811, tier (patch) 176, road rim 3   | off 12 creased / stepped points: p95 56.1, worst 61.4 at -3874.1,-15963.1 on strip:grass rim
+      over 10 mm:   609 pts, worst     61  pavement rim (the side's lift, G1001)
+      over 10 mm:   176 pts, worst    -31  the contact tier (the 1 m lattice)
+      over 10 mm:    12 pts, worst     43  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w12 overrun end          n   2567  p50    0.1  p95     0.5  worst    -23.3 at -3872.2, -16023.7 on tier (patch)   tier (patch) 2567   | off 16 creased / stepped points: p95 0.5, worst -9.9 at -3872.3,-16047.1 on tier (patch)
+      over 10 mm:    16 pts, worst    -23  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w12 overrun end (edges)  n     59  p50   15.4  p95    20.1  worst    -20.2 at -3874.6, -15976.7 on tier (patch)   
+  w12 overrun start        n   2561  p50    0.1  p95     1.4  worst    -22.0 at -3872.2, -15558.9 on tier (patch)   tier (patch) 2561   | off 11 creased / stepped points: p95 1.4, worst -9.7 at -3876,-15562.7 on tier (patch)
+      over 10 mm:    11 pts, worst    -22  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w12 overrun start (edges) n     65  p50   15.1  p95    20.0  worst    -20.8 at -3873.1, -15652.7 on tier (patch)   
+  w12 lane                 n    389  p50    0.0  p95     0.7  worst      1.9 at -3868.2, -15740.2 on strip:grass   apron:dirt 219, strip:grass 159, tier (patch) 10, strip:grass rim 1
+  w12 lane (edges)         n    248  p50   19.7  p95    50.9  worst     51.1 at -3875.2, -15741.7 on strip:grass rim   
+  w13 stand                n   1156  p50    0.0  p95     0.1  worst      4.8 at 3195.5, -6062.4 on apron:dirt rim   apron:dirt 887, tier (patch) 267, apron:dirt rim 2
+  w13 stand (edges)        n   1245  p50   19.7  p95    42.4  worst     67.5 at 3195.5, -6063.9 on apron:dirt rim   
+  w13 strip                n   7167  p50    0.2  p95     1.7  worst     11.9 at 3300.5, -6203.2 on strip:grass   strip:grass 7166, strip:grass rim 1   | off 4 creased / stepped points: p95 1.7, worst 8.8 at 3379,-6283 on strip:grass
+      over 10 mm:     4 pts, worst     12  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w13 strip rim            n   1086  p50   24.7  p95    53.0  worst     57.1 at 3154.2, -6053.6 on strip:grass rim   strip:grass rim 868, tier (patch) 218   | off 67 creased / stepped points: p95 53.3, worst 57.1 at 3154.2,-6053.6 on strip:grass rim
+      over 10 mm:   574 pts, worst     57  pavement rim (the side's lift, G1001)
+      over 10 mm:   218 pts, worst    -29  the contact tier (the 1 m lattice)
+      over 10 mm:    67 pts, worst     53  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w13 overrun end          n   3449  p50    0.1  p95     0.3  worst     -5.9 at 3438.7, -6347.7 on tier (patch)   tier (patch) 3449
+  w13 overrun end (edges)  n     86  p50   16.7  p95    20.2  worst    -21.4 at 3401.4, -6293.4 on tier (patch)   
+  w13 overrun start        n   3449  p50    0.0  p95     0.3  worst      7.8 at 3105.3, -6012.7 on tier (patch)   tier (patch) 3449
+  w13 overrun start (edges) n     86  p50   15.3  p95    20.2  worst    -21.7 at 3155.1, -6052.3 on tier (patch)   
+  w13 lane                 n    504  p50    0.0  p95     1.1  worst      5.2 at 3182.3, -6076.1 on strip:grass   strip:grass 273, apron:dirt 219, tier (patch) 12
+  w13 lane (edges)         n    237  p50   19.5  p95    47.1  worst     65.1 at 3193.6, -6061.9 on apron:dirt rim   
+  w14 stand                n   1565  p50    0.0  p95     1.1  worst     10.6 at -4814.4, -13483.3 on apron:dirt   apron:concrete 846, apron:dirt 508, tier (patch) 172, apron:dirt rim 37, apron:concrete rim 2
+      over 10 mm:     1 pts, worst     11  pavement lattice
+  w14 stand (edges)        n    836  p50   19.9  p95    46.0  worst     64.2 at -4795.9, -13478.8 on apron:dirt rim   
+  w14 strip                n  34144  p50    0.6  p95     2.3  worst     58.8 at -5455.5, -13284.2 on apron:dirt   apron:dirt 34077, road rim 57, road 10   | off 6 creased / stepped points: p95 2.3, worst 58.8 at -5455.5,-13284.2 on apron:dirt
+      over 10 mm:    21 pts, worst     59  pavement lattice
+      over 10 mm:     6 pts, worst     16  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w14 strip rim            n   4948  p50    0.7  p95     3.3  worst     58.3 at -4595.5, -13486.9 on apron:dirt   apron:dirt 4939, road rim 7, road 2
+      over 10 mm:    19 pts, worst     58  pavement lattice
+  w14 overrun end          n   3140  p50    0.8  p95     2.5  worst     21.3 at -4044.3, -13639.3 on apron:dirt   apron:dirt 3095, tier (patch) 45   | off 4 creased / stepped points: p95 2.5, worst 12.4 at -4041.5,-13639.5 on apron:dirt
+      over 10 mm:     4 pts, worst     21  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     2 pts, worst     12  pavement lattice
+  w14 overrun end (edges)  n    395  p50   20.0  p95    48.5  worst     65.9 at -4044.1, -13625.6 on apron:dirt rim   
+  w14 overrun start        n   3327  p50    0.6  p95     3.3  worst      8.4 at -5775.2, -13199 on apron:dirt   apron:dirt 2718, road 331, road rim 210, tier (patch) 68
+  w14 overrun start (edges) n    208  p50   19.9  p95    48.0  worst     60.8 at -5768, -13175.8 on apron:dirt rim   
+  w14 lane                 n   1002  p50    0.2  p95     1.6  worst      5.4 at -4792.9, -13457.5 on apron:dirt   apron:dirt 640, apron:concrete 216, road 78, road rim 65, apron:dirt rim 3
+  w14 lane (edges)         n     38  p50    6.0  p95    20.8  worst     29.1 at -4798.2, -13477.8 on apron:dirt rim   
+  w15 stand                n   1215  p50    0.0  p95     0.2  worst      4.8 at 1101.2, -9104.9 on apron:dirt rim   apron:dirt 887, tier (patch) 326, apron:dirt rim 2
+  w15 stand (edges)        n   1186  p50   19.4  p95    42.5  worst     67.5 at 1101.2, -9106.4 on apron:dirt rim   
+  w15 strip                n  29364  p50    0.1  p95     0.9  worst    -23.0 at 1145.3, -9067.3 on road rim   strip:grass 29358, road rim 6   | off 6 creased / stepped points: p95 0.9, worst -18.2 at 1145.9,-9067.5 on road rim
+      over 10 mm:     6 pts, worst    -23  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst    -18  pavement rim (the side's lift, G1001)
+  w15 strip rim            n   2331  p50   25.4  p95    53.3  worst     59.3 at 1146.5, -9076.9 on strip:grass rim   strip:grass rim 1880, tier (patch) 445, road rim 5, road 1   | off 14 creased / stepped points: p95 53.4, worst 59.3 at 1146.5,-9076.9 on strip:grass rim
+      over 10 mm:  1521 pts, worst     59  pavement rim (the side's lift, G1001)
+      over 10 mm:   438 pts, worst    -34  the contact tier (the 1 m lattice)
+      over 10 mm:    14 pts, worst     48  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w15 overrun end          n   4329  p50    0.0  p95     0.6  worst    -26.4 at 1212.6, -9074.8 on tier (patch)   tier (patch) 4258, road 71   | off 7 creased / stepped points: p95 0.6, worst 8.7 at 1222,-9074.7 on tier (patch)
+      over 10 mm:     7 pts, worst    -26  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w15 overrun end (edges)  n   1024  p50   19.3  p95    45.9  worst     57.0 at 1175.3, -9075.5 on road rim   
+  w15 overrun start        n   5211  p50    0.0  p95     0.6  worst    -36.5 at 335.7, -8943.4 on tier (patch)   tier (patch) 5211   | off 6 creased / stepped points: p95 0.5, worst -7.6 at 326.2,-8931.2 on tier (patch)
+      over 10 mm:     6 pts, worst    -36  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w15 overrun start (edges) n    142  p50   19.2  p95    20.6  worst    -22.1 at 418.6, -8911.7 on tier (patch)   
+  w15 lane                 n    744  p50    0.1  p95     1.0  worst      2.2 at 1114.9, -9065.8 on strip:grass   strip:grass 517, apron:dirt 219, tier (patch) 8
+  w15 lane (edges)         n    244  p50   20.0  p95    47.3  worst     53.0 at 1111.8, -9090.6 on apron:dirt rim   
+  w16 stand                n   1177  p50    0.1  p95     1.6  worst      4.9 at -605, -17176.3 on apron:dirt rim   apron:dirt 887, tier (patch) 288, apron:dirt rim 2
+  w16 stand (edges)        n   1224  p50   19.5  p95    41.9  worst     67.7 at -605, -17174.8 on apron:dirt rim   
+  w16 strip                n    347  p50    1.7  p95     7.1  worst    -14.6 at -631, -17268 on strip:grass   strip:grass 347   | off 5 creased / stepped points: p95 6.3, worst 9.2 at -607.5,-17215.7 on strip:grass
+      over 10 mm:     5 pts, worst    -15  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w16 strip rim            n    536  p50   24.8  p95    56.5  worst     62.4 at -577.7, -17159.8 on strip:grass rim   strip:grass rim 429, tier (patch) 107   | off 180 creased / stepped points: p95 56.5, worst 61.9 at -580.4,-17166.3 on strip:grass rim
+      over 10 mm:   180 pts, worst     62  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:   127 pts, worst     62  pavement rim (the side's lift, G1001)
+      over 10 mm:   100 pts, worst    -33  the contact tier (the 1 m lattice)
+  w16 overrun end          n   1495  p50    0.1  p95     1.5  worst    -14.4 at -551, -17084.2 on tier (patch)   tier (patch) 1492, road 3   | off 5 creased / stepped points: p95 1.3, worst -9.7 at -544,-17084.2 on tier (patch)
+      over 10 mm:     5 pts, worst    -14  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w16 overrun end (edges)  n    121  p50   16.8  p95    45.3  worst     56.0 at -577.5, -17142.2 on road rim   
+  w16 overrun start        n   1426  p50    0.3  p95     1.6  worst     29.4 at -695.1, -17387.4 on tier (patch)   tier (patch) 1415, road 11   | off 11 creased / stepped points: p95 1.4, worst 9.5 at -648.5,-17321.2 on tier (patch)
+      over 10 mm:    11 pts, worst     29  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w16 overrun start (edges) n    190  p50   18.2  p95    46.7  worst     56.3 at -685.4, -17388.4 on road rim   
+  w16 lane                 n    251  p50    0.1  p95     2.6  worst     -6.0 at -595.2, -17191 on strip:grass   apron:dirt 219, strip:grass 32
+  w16 lane (edges)         n    243  p50   18.8  p95    49.7  worst     60.0 at -604.2, -17188.9 on apron:dirt rim   
+  w17 stand                n   1184  p50    0.1  p95     2.4  worst     11.7 at 10773, -5770.1 on apron:grass   apron:dirt 887, tier (patch) 258, apron:grass 37, apron:dirt rim 2
+      over 10 mm:     2 pts, worst     12  pavement lattice
+  w17 stand (edges)        n   1217  p50   20.0  p95    48.5  worst     66.0 at 10768.5, -5774.6 on apron:grass rim   
+  w17 strip                n    426  p50   12.8  p95    39.5  worst     62.1 at 10795.5, -5749.3 on apron:grass   apron:grass 426   | off 252 creased / stepped points: p95 9.7, worst -19.4 at 10787.2,-5755.2 on apron:grass
+      over 10 mm:   252 pts, worst     62  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     4 pts, worst    -19  pavement lattice
+  w17 strip rim            n    665  p50    4.6  p95    22.5  worst    -46.2 at 10852.9, -5708.3 on apron:grass   apron:grass 661, apron:grass rim 4   | off 155 creased / stepped points: p95 9.1, worst 38.8 at 10905.1,-5676.3 on apron:grass rim
+      over 10 mm:   155 pts, worst    -46  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     4 pts, worst     19  pavement lattice
+      over 10 mm:     4 pts, worst     39  pavement rim (the side's lift, G1001)
+  w17 overrun end          n   1494  p50    0.3  p95     3.4  worst    -26.1 at 10672.8, -5841.6 on tier (patch)   tier (patch) 1446, apron:grass 48   | off 18 creased / stepped points: p95 2.7, worst -9.7 at 10689.6,-5826.2 on tier (patch)
+      over 10 mm:    18 pts, worst    -26  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w17 overrun end (edges)  n    122  p50   19.5  p95    41.6  worst     64.4 at 10737.1, -5793 on apron:grass rim   
+  w17 overrun start        n   1468  p50    0.5  p95    87.1  worst    325.8 at 10951, -5635.7 on patch   patch 903, tier (patch) 372, far terrain 120, apron:grass 71, apron:grass rim 2   | off 115 creased / stepped points: p95 76.9, worst -187.0 at 10996.3,-5611.9 on patch
+      over 10 mm:   115 pts, worst    326  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:    92 pts, worst   -187  patch: the border's tuck
+      over 10 mm:    35 pts, worst   -186  far terrain (the raw DEM / its cut at the patch's border)
+      over 10 mm:    20 pts, worst     31  patch: the 2 m lattice (terrainH curved / creased in the cell)
+      over 10 mm:     1 pts, worst     18  pavement lattice
+  w17 overrun start (edges) n    148  p50   19.4  p95    46.7  worst     66.6 at 10923.4, -5668.8 on apron:grass rim   
+  w17 lane                 n    351  p50    0.1  p95    21.3  worst     40.3 at 10768.5, -5769.1 on apron:grass   apron:dirt 219, apron:grass 132   | off 31 creased / stepped points: p95 7.9, worst 15.7 at 10774.6,-5769.1 on apron:grass
+      over 10 mm:    31 pts, worst     40  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     4 pts, worst     16  pavement lattice
+  w17 lane (edges)         n    156  p50   20.0  p95    58.6  worst     64.1 at 10776.3, -5773.4 on apron:dirt rim   
+  w18 stand                n   2268  p50    0.0  p95     0.5  worst      6.9 at 8055.5, 161.4 on apron:sand   apron:sand 2268
+  w18 stand (edges)        n    133  p50   20.0  p95    59.3  worst     64.8 at 8052.5, 166.9 on apron:sand rim   
+  w18 strip                n    296  p50    9.2  p95    29.4  worst     49.7 at 8080.6, 180.6 on apron:sand   apron:sand 296   | off 130 creased / stepped points: p95 9.4, worst -10.0 at 8070.7,193.5 on apron:sand
+      over 10 mm:   130 pts, worst     50  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w18 strip rim            n    460  p50    2.7  p95    16.2  worst    -94.8 at 8080.4, 181.9 on apron:sand   apron:sand 459, apron:sand rim 1   | off 57 creased / stepped points: p95 8.2, worst 10.9 at 8058.1,209.6 on apron:sand
+      over 10 mm:    57 pts, worst    -95  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst     11  pavement lattice
+  w18 overrun end          n   1526  p50    0.0  p95    10.9  worst  -4652.4 at 8182.5, 39.4 on tier (patch)   tier (patch) 1437, apron:sand 89   | off 87 creased / stepped points: p95 2.0, worst 10.0 at 8197.1,20.6 on tier (patch)
+      over 10 mm:    87 pts, worst  -4652  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w18 overrun end (edges)  n     90  p50   15.5  p95    66.9  worst     80.9 at 8154.7, 82.8 on apron:sand rim   
+  w18 overrun start        n   1549  p50    0.1  p95     5.8  worst   3800.1 at 8043.9, 222.6 on tier (patch)   tier (patch) 1549   | off 52 creased / stepped points: p95 2.2, worst 9.9 at 8041.2,221.3 on tier (patch)
+      over 10 mm:    52 pts, worst   3800  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w18 overrun start (edges) n     67  p50   20.9  p95    48.0  worst     60.0 at 8058.7, 211.6 on apron:sand rim   
+  w18 lane                 n    481  p50    0.0  p95     3.4  worst     25.5 at 8077.5, 182 on apron:sand   apron:sand 481   | off 8 creased / stepped points: p95 2.5, worst 9.9 at 8078.1,181.2 on apron:sand
+      over 10 mm:     8 pts, worst     26  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w20 stand                n   2401  p50    0.1  p95     0.5  worst     -1.8 at -8429, -19258.4 on apron:concrete   apron:concrete 2401
+  w20 strip                n  35957  p50    0.3  p95     1.5  worst     37.0 at -8264.6, -18859.1 on apron:sand   apron:sand 35758, road 159, road rim 40
+      over 10 mm:     9 pts, worst     37  pavement lattice
+  w20 strip rim            n   4046  p50    1.0  p95    31.3  worst     59.7 at -8085.8, -18509.6 on apron:sand rim   apron:sand 3073, apron:sand rim 926, road 39, road rim 8
+      over 10 mm:   792 pts, worst     60  pavement rim (the side's lift, G1001)
+      over 10 mm:    54 pts, worst     31  pavement lattice
+  w20 overrun end          n   3525  p50    0.1  p95     2.6  worst     17.0 at -8751.5, -19641.9 on apron:sand   apron:sand 1796, tier (patch) 1728, apron:sand rim 1   | off 1 creased / stepped points: p95 2.6, worst 17.0 at -8751.5,-19641.9 on apron:sand
+      over 10 mm:    12 pts, worst     17  pavement lattice
+      over 10 mm:     1 pts, worst     11  pavement rim (the side's lift, G1001)
+      over 10 mm:     1 pts, worst    -11  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w20 overrun end (edges)  n    616  p50   20.0  p95    50.6  worst     67.7 at -8749.5, -19627.1 on apron:sand rim   
+  w20 overrun start        n   3211  p50    0.2  p95     3.1  worst     18.5 at -8023.7, -18463.9 on apron:sand   apron:sand 2986, tier (patch) 225   | off 8 creased / stepped points: p95 3.0, worst 18.5 at -8023.7,-18463.9 on apron:sand
+      over 10 mm:    22 pts, worst     18  pavement lattice
+      over 10 mm:     8 pts, worst     17  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w20 overrun start (edges) n    930  p50   19.9  p95    49.7  worst     67.6 at -8036.1, -18424.4 on apron:sand rim   
+  w20 lane                 n  22009  p50    0.0  p95     0.8  worst      8.0 at -8081.9, -18561.9 on road   road 20855, apron:concrete 598, apron:sand 340, road rim 190, apron:concrete rim 26
+  w20 lane 2               n  11362  p50    0.0  p95     1.4  worst     13.0 at -8681, -19566.9 on road   road 10414, apron:concrete 598, apron:sand 167, road rim 157, apron:concrete rim 26
+      over 10 mm:     5 pts, worst     13  pavement lattice
+      over 10 mm:     1 pts, worst     11  pavement rim (the side's lift, G1001)
+  w21 stand                n   1168  p50    0.6  p95     1.6  worst     -2.4 at -8561.2, -19191.3 on apron:sand   apron:sand 889, tier (patch) 279
+  w21 stand (edges)        n   1233  p50   19.2  p95    42.7  worst     60.5 at -8562.2, -19203.8 on apron:sand rim   
+  w21 strip                n  36952  p50    0.2  p95     1.3  worst     16.6 at -8321.8, -18867.5 on strip:sand   strip:sand 36932, apron:sand rim 20   | off 32 creased / stepped points: p95 1.3, worst 14.6 at -8137.5,-18593.2 on apron:sand rim
+      over 10 mm:    32 pts, worst     17  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst     15  pavement rim (the side's lift, G1001)
+  w21 strip rim            n   3114  p50   25.0  p95    52.6  worst     60.0 at -8669.7, -19439.8 on strip:sand rim   strip:sand rim 2468, tier (patch) 593, apron:sand rim 30, apron:sand 22, strip:sand 1   | off 204 creased / stepped points: p95 52.6, worst 57.3 at -8178.7,-18588.2 on strip:sand rim
+      over 10 mm:  1574 pts, worst     57  pavement rim (the side's lift, G1001)
+      over 10 mm:   584 pts, worst    -34  the contact tier (the 1 m lattice)
+      over 10 mm:   204 pts, worst     60  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w21 overrun end          n   4001  p50    0.3  p95     2.4  worst     34.5 at -8697.9, -19473.3 on apron:sand   apron:sand 3609, tier (patch) 391, apron:sand rim 1
+      over 10 mm:    81 pts, worst     35  pavement lattice
+      over 10 mm:     1 pts, worst     31  pavement rim (the side's lift, G1001)
+  w21 overrun end (edges)  n   1150  p50   20.0  p95    51.3  worst     70.6 at -8657.1, -19452.9 on apron:sand rim   
+  w21 overrun start        n   4381  p50    0.4  p95     3.2  worst     34.9 at -8130.4, -18516.7 on apron:sand rim   apron:sand 3744, tier (patch) 635, apron:sand rim 2
+      over 10 mm:    81 pts, worst     32  pavement lattice
+      over 10 mm:     1 pts, worst     35  pavement rim (the side's lift, G1001)
+  w21 overrun start (edges) n    770  p50   20.9  p95    55.2  worst     70.0 at -8137.1, -18523.7 on apron:sand rim   
+  w21 lane                 n    713  p50    0.4  p95     1.8  worst     16.8 at -8524.5, -19211.5 on strip:sand   strip:sand 481, apron:sand 219, tier (patch) 13   | off 4 creased / stepped points: p95 1.7, worst 9.4 at -8526.3,-19214.5 on strip:sand
+      over 10 mm:     4 pts, worst     17  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w21 lane (edges)         n    236  p50   20.0  p95    45.6  worst     55.9 at -8548.5, -19202 on apron:sand rim   
+  w23 stand                n   1162  p50    0.0  p95     1.3  worst     -9.7 at -1560.8, -8143.2 on apron:dirt   apron:dirt 886, tier (patch) 273, apron:dirt rim 3
+  w23 stand (edges)        n   1239  p50   18.9  p95    42.6  worst     67.5 at -1574.8, -8152.2 on apron:dirt rim   
+  w23 strip                n    749  p50    0.4  p95    11.1  worst     24.8 at -1617.5, -7888.5 on apron:concrete   strip:grass 544, apron:concrete 199, apron:concrete rim 6   | off 40 creased / stepped points: p95 7.4, worst -12.9 at -1613.9,-7912.5 on apron:concrete
+      over 10 mm:    40 pts, worst     25  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     6 pts, worst    -13  pavement lattice
+      over 10 mm:     1 pts, worst    -11  pavement rim (the side's lift, G1001)
+  w23 strip rim            n   1129  p50   22.8  p95    53.7  worst     62.0 at -1613.2, -7939.5 on apron:concrete rim   strip:grass rim 656, apron:concrete rim 221, tier (patch) 190, apron:concrete 62   | off 22 creased / stepped points: p95 53.7, worst 62.0 at -1613.2,-7939.5 on apron:concrete rim
+      over 10 mm:   590 pts, worst     62  pavement rim (the side's lift, G1001)
+      over 10 mm:   188 pts, worst    -40  the contact tier (the 1 m lattice)
+      over 10 mm:    22 pts, worst    -22  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:     1 pts, worst     10  pavement lattice
+  w23 overrun end          n   1575  p50    0.0  p95     0.3  worst      4.0 at -1627, -7802.2 on tier (patch)   tier (patch) 1575
+  w23 overrun end (edges)  n     41  p50   15.7  p95    33.5  worst     35.8 at -1619.2, -7829 on road rim   
+  w23 overrun start        n   1413  p50    0.1  p95     1.8  worst     10.2 at -1570.8, -8266.8 on tier (patch)   tier (patch) 1339, road 74   | off 1 creased / stepped points: p95 1.8, worst 8.6 at -1570.7,-8262.1 on tier (patch)
+      over 10 mm:     1 pts, worst     10  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w23 overrun start (edges) n    203  p50   17.3  p95    36.6  worst     59.0 at -1572.1, -8284 on road rim   
+  w23 lane                 n    249  p50    0.0  p95     0.3  worst      1.0 at -1587, -8143.8 on strip:grass   apron:dirt 219, strip:grass 30
+  w23 lane (edges)         n    245  p50   18.9  p95    48.6  worst     60.5 at -1577.4, -8148.7 on apron:dirt rim   
+  w24 stand                n   1200  p50    0.0  p95     0.5  worst      4.8 at -4691.6, -15560 on apron:dirt rim   apron:dirt 887, tier (patch) 311, apron:dirt rim 2
+  w24 stand (edges)        n   1201  p50   19.5  p95    42.6  worst     67.5 at -4691.6, -15561.5 on apron:dirt rim   
+  w24 strip                n    490  p50    0.2  p95     2.3  worst     -8.7 at -4694.2, -15534.7 on strip:grass   strip:grass 490
+  w24 strip rim            n    740  p50   22.3  p95    55.4  worst     62.5 at -4809.6, -15531.2 on strip:grass rim   strip:grass rim 486, road rim 176, tier (patch) 78   | off 130 creased / stepped points: p95 56.4, worst 62.5 at -4809.6,-15531.2 on strip:grass rim
+      over 10 mm:   329 pts, worst     63  pavement rim (the side's lift, G1001)
+      over 10 mm:   130 pts, worst     54  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:    78 pts, worst    -42  the contact tier (the 1 m lattice)
+  w24 overrun end          n   1058  p50    0.1  p95     0.9  worst     15.4 at -4561.1, -15534.2 on tier (patch)   tier (patch) 1058   | off 4 creased / stepped points: p95 0.8, worst 8.8 at -4561.2,-15538.9 on tier (patch)
+      over 10 mm:     4 pts, worst     15  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w24 overrun end (edges)  n    558  p50   19.9  p95    48.8  worst     58.4 at -4571.4, -15543.6 on road rim   
+  w24 overrun start        n   1587  p50    0.1  p95     1.6  worst    -16.9 at -4876.9, -15529.5 on tier (patch)   tier (patch) 1587   | off 5 creased / stepped points: p95 1.5, worst -9.1 at -4876.9,-15536.3 on tier (patch)
+      over 10 mm:     5 pts, worst    -17  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w24 overrun start (edges) n     29  p50   14.1  p95    20.4  worst    -20.7 at -4843.3, -15535.9 on tier (patch)   
+  w24 lane                 n    253  p50    0.0  p95     0.2  worst     -2.4 at -4682.8, -15536 on strip:grass   apron:dirt 219, strip:grass 34
+  w24 lane (edges)         n    254  p50   20.0  p95    54.8  worst     59.1 at -4688.4, -15538.9 on road rim   
+TERRAIN MATCH gamer: 50 of 131 sites within 10 mm (p95 and worst); over: w2 strip 13, w2 overrun start 27, xw_rough strip 23, xw_rough overrun start -25, HOME overrun end 16, HOME overrun start 23, w3 strip 98, w3 overrun end 26, w3 overrun start -3055, w3 lane 18, mn_strip stand 28, mn_strip strip 27, mn_strip overrun end -13, mn_strip overrun start 48, nv_strip stand -76, nv_strip strip 50, nv_strip overrun end -45, nv_strip overrun start -23, nv_strip lane 19, tw_ski stand 26, tw_ski strip 22, tw_ski overrun end 21, tw_ski overrun start 13, tw_ski lane 21, w5 strip 51, w5 overrun end -117, w5 overrun start -13, w6 strip 16, w7 overrun end -21, w4 stand 28, w4 overrun end -35, w4 overrun start 24, w8 strip 21, w8 lane 19, w1 strip -22, w1 overrun start 12, w1 lane 12, mt_strip stand 32, mt_strip strip 22, mt_strip overrun end -29, mt_strip overrun start -45, mt_strip lane 20, w9 strip 13, w11 stand 25, w11 strip -43, w11 overrun end -13, w11 overrun start -47, w11 lane 10, w12 overrun end -23, w12 overrun start -22, w13 strip 12, w14 stand 11, w14 strip 59, w14 overrun end 21, w15 strip -23, w15 overrun end -26, w15 overrun start -36, w16 strip -15, w16 overrun end -14, w16 overrun start 29, w17 stand 12, w17 strip 62, w17 overrun end -26, w17 overrun start 326, w17 lane 40, w18 strip 50, w18 overrun end -4652, w18 overrun start 3800, w18 lane 26, w20 strip 37, w20 overrun end 17, w20 overrun start 18, w20 lane 2 13, w21 strip 17, w21 overrun end 35, w21 overrun start 35, w21 lane 17, w23 strip 25, w23 overrun start 10, w24 overrun end 15, w24 overrun start -17
+  THE WHEELS at the stands (settled 10 s; the drawn ground under each wheel - terrainH, mm):
+    HOME cub             0.0 on apron:concrete  |     0.0 on apron:concrete  |     0.0 on apron:concrete
+    w3 cub               0.0 on tier (patch)  |     0.0 on tier (patch)  |    -0.0 on tier (patch)
+    mn_strip cub         0.0 on apron:gravel  |     0.0 on apron:gravel  |     0.0 on apron:gravel
+    nv_strip cub        -1.6 on apron:grass  |    -1.8 on apron:grass  |    -0.0 on road
+    tw_ski cub           0.0 on apron:grass  |     0.1 on apron:grass  |    -0.0 on apron:grass
+    w5 cub               3.2 on apron:gravel  |     1.4 on apron:gravel  |     0.6 on apron:gravel
+    w6 cub               0.0 on apron:gravel  |     0.0 on apron:gravel  |    -0.0 on apron:gravel
+    w4 cub              -0.2 on apron:gravel  |    -0.3 on apron:gravel  |    -0.2 on apron:gravel
+    w8 cub               0.0 on apron:dirt  |     0.0 on apron:dirt  |     0.0 on apron:dirt
+    w1 cub               0.0 on apron:gravel  |    -0.0 on apron:gravel  |     0.0 on apron:gravel
+    mt_strip cub        -0.1 on apron:snow  |    -0.1 on apron:snow  |    -0.0 on apron:snow
+    w9 cub               1.3 on apron:gravel  |     0.1 on apron:gravel  |     1.1 on apron:gravel
+    w11 cub             -0.0 on apron:dirt  |    -0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w12 cub              0.0 on apron:dirt  |     0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w13 cub              0.0 on apron:dirt  |     0.0 on apron:dirt  |     0.0 on apron:dirt
+    w14 cub              0.0 on apron:concrete  |     0.0 on apron:concrete  |     0.0 on apron:concrete
+    w15 cub             -0.0 on apron:dirt  |    -0.0 on apron:dirt  |     0.0 on apron:dirt
+    w16 cub              0.0 on apron:dirt  |    -1.3 on apron:dirt  |    -2.3 on apron:dirt
+    w17 cub             -0.1 on apron:dirt  |    -0.1 on apron:dirt  |    -0.1 on apron:dirt
+    w18 cub              0.0 on apron:sand  |     0.0 on apron:sand  |     0.0 on apron:sand
+    w20 cub             -0.1 on apron:concrete  |    -0.2 on apron:concrete  |    -0.0 on apron:concrete
+    w21 cub             -0.5 on apron:sand  |    -1.5 on apron:sand  |    -2.2 on apron:sand
+    w23 cub             -0.0 on apron:dirt  |    -0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w24 cub             -0.0 on apron:dirt  |     0.0 on apron:dirt  |    -0.0 on apron:dirt
+    HOME jodel           0.0 on apron:concrete  |     0.0 on apron:concrete  |     0.0 on apron:concrete
+    w3 jodel             0.0 on tier (patch)  |     0.0 on tier (patch)  |    -0.0 on tier (patch)
+    mn_strip jodel       0.0 on apron:gravel  |     0.0 on apron:gravel  |     0.0 on apron:gravel
+    nv_strip jodel      -1.8 on apron:grass  |    -1.2 on apron:grass  |    -0.0 on road rim
+    tw_ski jodel         0.0 on apron:grass  |     0.1 on apron:grass  |     0.0 on apron:grass
+    w5 jodel             1.4 on apron:gravel  |     2.2 on apron:gravel  |    -0.1 on apron:gravel
+    w6 jodel            -0.0 on apron:gravel  |    -0.0 on apron:gravel  |    -0.0 on apron:gravel
+    w4 jodel            -0.2 on apron:gravel  |    -0.3 on apron:gravel  |    -0.2 on apron:gravel
+    w8 jodel             0.0 on apron:dirt  |     0.0 on apron:dirt  |     0.0 on apron:dirt
+    w1 jodel             0.0 on apron:gravel  |    -0.0 on apron:gravel  |    -0.0 on apron:gravel
+    mt_strip jodel      -0.1 on apron:snow  |    -0.1 on apron:snow  |    -0.0 on apron:snow
+    w9 jodel             1.1 on apron:gravel  |     0.1 on apron:gravel  |     0.2 on apron:gravel
+    w11 jodel           -0.0 on apron:dirt  |    -0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w12 jodel            0.0 on apron:dirt  |     0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w13 jodel            0.0 on apron:dirt  |     0.0 on apron:dirt  |     0.0 on apron:dirt
+    w14 jodel            0.0 on apron:concrete  |     0.0 on apron:concrete  |     0.0 on apron:concrete
+    w15 jodel           -0.0 on apron:dirt  |    -0.0 on apron:dirt  |     0.0 on apron:dirt
+    w16 jodel            0.0 on apron:dirt  |    -0.8 on apron:dirt  |    -1.2 on apron:dirt
+    w17 jodel          -19.0 on tier (patch)  |   -20.1 on tier (patch)  |     0.7 on apron:grass
+    w18 jodel            0.0 on apron:sand  |     0.0 on apron:sand  |     0.0 on apron:sand
+    w20 jodel           -0.1 on apron:concrete  |    -0.2 on apron:concrete  |    -0.1 on apron:concrete
+    w21 jodel           -0.7 on apron:sand  |    -1.6 on apron:sand  |    -0.0 on apron:sand
+    w23 jodel           -0.0 on apron:dirt  |    -0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w24 jodel           -0.0 on apron:dirt  |     0.0 on apron:dirt  |    -0.0 on apron:dirt
+    HOME cessna          0.0 on apron:concrete  |     0.0 on apron:concrete  |     0.0 on apron:concrete
+    w3 cessna            0.0 on tier (patch)  |     0.0 on tier (patch)  |     0.1 on tier (patch)
+    mn_strip cessna      0.0 on apron:gravel  |     0.0 on apron:gravel  |     0.0 on road
+    nv_strip cessna     -0.1 on apron:grass  |    -2.6 on apron:grass  |    -1.7 on apron:grass
+    tw_ski cessna       -0.0 on apron:grass  |     0.0 on apron:grass  |    -0.0 on apron:grass
+    w5 cessna            1.3 on apron:gravel  |     1.5 on apron:gravel  |     2.5 on apron:gravel
+    w6 cessna            0.0 on apron:gravel  |     0.0 on apron:gravel  |    -0.0 on apron:gravel
+    w4 cessna           -0.2 on apron:gravel  |    -0.0 on apron:gravel  |    -0.1 on apron:gravel
+    w8 cessna            0.0 on apron:dirt  |     0.0 on apron:dirt  |     0.0 on apron:dirt
+    w1 cessna            0.0 on apron:gravel  |    -0.0 on apron:gravel  |     0.0 on apron:gravel
+    mt_strip cessna     -0.0 on apron:snow  |    -0.1 on apron:snow  |    -0.1 on apron:snow
+    w9 cessna            0.2 on apron:gravel  |     1.9 on apron:gravel  |     0.1 on apron:gravel
+    w11 cessna          -0.0 on apron:dirt  |    -0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w12 cessna          -0.0 on apron:dirt  |    -0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w13 cessna           0.0 on apron:dirt  |     0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w14 cessna           0.0 on apron:concrete  |     0.0 on apron:concrete  |     0.0 on apron:concrete
+    w15 cessna          -0.1 on apron:dirt  |    -0.0 on apron:dirt  |    -0.1 on apron:dirt
+    w16 cessna           0.1 on apron:dirt  |    -0.2 on apron:dirt  |    -1.1 on apron:dirt
+    w17 cessna          -0.1 on apron:dirt  |    -0.1 on apron:dirt  |     0.0 on apron:dirt
+    w18 cessna           0.0 on apron:sand  |     0.0 on apron:sand  |     0.0 on apron:sand
+    w20 cessna          -0.1 on apron:concrete  |    -0.0 on apron:concrete  |    -0.0 on apron:concrete
+    w21 cessna          -1.2 on apron:sand  |    -0.1 on apron:sand  |    -0.2 on apron:sand
+    w23 cessna          -0.0 on apron:dirt  |     0.0 on apron:dirt  |    -0.0 on apron:dirt
+    w24 cessna          -0.0 on apron:dirt  |     0.0 on apron:dirt  |     0.0 on apron:dirt
