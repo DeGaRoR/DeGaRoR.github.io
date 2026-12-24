@@ -1,0 +1,11 @@
+origin/master 9bc7a13a5 (fetched at job start)
+job: ws553-dump
+ref: 47e347e2fa85368f668c22a2cdef81b067ffe432
+sha: 47e347e2fa85368f668c22a2cdef81b067ffe432
+start: 2026-12-24T06:18:28Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/ws553-dump/out && node --max-old-space-size=4096 flyDiy/tools/dash_layout_dump.js ci/ws553-dump/out flyDiy/builds/cub_2026-09-20_corrected.json flyDiy/builds/cessna172r_2026-11-08.json flyDiy/builds/cessna_stol_2026-12-07.json flyDiy/builds/candidates/dc3_2026-10.json; e=$?; echo "##### exit $e"; (cd ci/ws553-dump && ls out/* > extrafiles; { echo "DONE ws553-dump: exit $e, $(ls out/*.json 2>/dev/null | wc -l) json + $(ls out/*.svg 2>/dev/null | wc -l) svg"; echo; echo "ref 47e347e2fa85368f668c22a2cdef81b067ffe432 (claude/ws553-dash-editor), its committed build (master 8dec759d6 built files, current), no build. From the repo root, as sent. A probe: nothing judged."; echo; ls -l out | sed "s/^/  /"; } > summary.txt)
+exit: 0
+end: 2026-12-24T06:18:43Z
+out: claude/ci-results-ws553-dump (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

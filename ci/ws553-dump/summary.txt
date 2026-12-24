@@ -1,0 +1,5 @@
+DONE ws553-dump: exit 1, 0 json + 0 svg
+
+ref 47e347e2fa85368f668c22a2cdef81b067ffe432 (claude/ws553-dash-editor), its committed build (master 8dec759d6 built files, current), no build. From the repo root, as sent. A probe: nothing judged.
+
+  total 0
