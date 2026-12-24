@@ -1,0 +1,8 @@
+# JOB brutus1-tail: perf-tailmerge-1 on the brutus-1 batch (beside ws584's LS4 tail fittings, liveries, heads). CARD vs MASTER by row. Run from flyDiy/. Out: claude/ci-results-brutus1-tail (commit ci/brutus1-tail only; never builds).
+# CARD ref=7facf5224aa320f205dcedd0ef153294cf488045 (claude/a0-brutus-1, SOURCES: build, do not commit). MASTER ref=9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, do not build).
+test "$(git rev-parse HEAD)" = "7facf5224aa320f205dcedd0ef153294cf488045" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/brutus1-tail; node tools/build.js > ci/brutus1-tail/build.log 2>&1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=FIN,HINGE,CLIP,PARTS,SKIN,SKINMAT,LIVERY,LIVERYSET,DMGLOOK,DMGSCAR,ROLLANIM,JOIN,SAVE,ARCHETYPES > ci/brutus1-tail/card.log 2>&1
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST >> ci/brutus1-tail/card.log 2>&1
+# ARCHETYPES timed out at 1200 s on the box: if it ends CUT / NO VERDICT here, re-run it ALONE with --jobs=1 (and, if needed, a copy run_gates_long.js with job.gate.timeout || 1800_000 -> 10800_000, as the brutus1-g jobs do) before the master side.
+# then each red on the card once on MASTER (worktree, HEAD check, --no-build) into master.log; summary.txt: GATE lines + the table BY ROW (NEW / same / only on master), each row word for word; FRAMECOST rows by name.
