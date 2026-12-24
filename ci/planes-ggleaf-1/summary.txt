@@ -1,1 +1,174 @@
-RUNNING planes-ggleaf-1 (dd53e7cda)
+DONE planes-ggleaf-1: dd53e7cda probe exit 0, wall time 4 min 40 s
+
+dd53e7cda (claude/a0-brutus-1) built in a detached worktree (uncommitted, never pushed); _scratch_ggleaf.js (45c2e66eb) + _geargap.js (991ae3bd0) untracked. From flyDiy/: node --max-old-space-size=4096 tools/_scratch_ggleaf.js builds/candidates/mosquito.json "builds/candidates/pawnee (1).json" builds/candidates/electric_trainer.json --top=25
+
+===== the whole output =====
+
+=== builds/candidates/mosquito.json
+  raw    twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels
+  loaded twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+  per block (fwd = the loaded block into raw; back = the raw block into loaded):
+   cage       (108 leaves) | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+   cabin      (1 leaves) | fwd twShare 0.030 cg-mains 0.146 cgX 0.397 mainX 0.251 twX 5.094 m 638.842 NOT ON ITS WHEELS | back twShare 0.027 cg-mains 0.133 cgX 0.387 mainX 0.254 twX 5.092 m 638.203 NOT ON ITS WHEELS
+   controls   (1 leaves) | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.111 m 641.278 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.635 m 635.657 NOT ON ITS WHEELS
+   fuselage   (32 leaves) | fwd twShare 0.034 cg-mains 0.164 cgX 0.413 mainX 0.250 twX 5.089 m 638.286 on wheels | back twShare 0.014 cg-mains 0.067 cgX 0.299 mainX 0.232 twX 5.055 m 638.863 NOT ON ITS WHEELS
+   tail       (11 leaves) | fwd twShare 0.036 cg-mains 0.173 cgX 0.439 mainX 0.265 twX 5.104 m 641.312 on wheels | back twShare -0.177 cg-mains -0.515 cgX -0.022 mainX 0.494 twX 3.403 m 635.724 NOT ON ITS WHEELS
+   engines    (1 leaves) | fwd twShare 0.035 cg-mains 0.171 cgX 0.445 mainX 0.274 twX 5.111 m 641.273 on wheels | back twShare -0.294 cg-mains -0.619 cgX -0.117 mainX 0.502 twX 2.605 m 635.665 NOT ON ITS WHEELS
+   wings      (4 leaves) | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+   bracing    (3 leaves) | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+   cooling    (12 leaves) | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+  blocks that move it: cabin, fuselage, tail
+  block cabin, leaves by effect:
+   cabin.len | 1.31356348 -> 1.0072710800000002 | fwd twShare 0.030 cg-mains 0.146 cgX 0.397 mainX 0.251 twX 5.094 m 638.842 NOT ON ITS WHEELS | back twShare 0.027 cg-mains 0.133 cgX 0.387 mainX 0.254 twX 5.092 m 638.203 NOT ON ITS WHEELS
+  block fuselage, leaves by effect:
+   fuselage.tailArm | 4.674603944999999 -> 4.482582009 | fwd twShare 0.035 cg-mains 0.170 cgX 0.436 mainX 0.266 twX 5.103 m 640.402 on wheels | back twShare -0.194 cg-mains -0.535 cgX -0.032 mainX 0.504 twX 3.259 m 636.504 NOT ON ITS WHEELS
+   fuselage.profile.2.yt | 1.0668818182739683 -> 0.823584933290731 | fwd twShare 0.035 cg-mains 0.171 cgX 0.441 mainX 0.271 twX 5.105 m 640.644 on wheels | back twShare -0.242 cg-mains -0.569 cgX -0.070 mainX 0.499 twX 2.853 m 636.504 NOT ON ITS WHEELS
+   fuselage.profile.0.yt | 1.1008498566271998 -> 0.933665177397632 | fwd twShare 0.037 cg-mains 0.178 cgX 0.442 mainX 0.264 twX 5.106 m 640.310 on wheels | back twShare -0.261 cg-mains -0.594 cgX -0.091 mainX 0.504 twX 2.783 m 636.618 NOT ON ITS WHEELS
+   fuselage.profile.4.yt | 1.0328818182739685 -> 0.8590590211804292 | fwd twShare 0.036 cg-mains 0.172 cgX 0.443 mainX 0.271 twX 5.107 m 640.905 on wheels | back twShare -0.261 cg-mains -0.590 cgX -0.098 mainX 0.492 twX 2.752 m 636.091 NOT ON ITS WHEELS
+   fuselage.profile.0.yb | 0.1849824394273562 -> 0.05460099391446993 | fwd twShare 0.036 cg-mains 0.173 cgX 0.449 mainX 0.277 twX 5.113 m 642.108 on wheels | back twShare -0.309 cg-mains -0.625 cgX -0.127 mainX 0.498 twX 2.519 m 634.994 NOT ON ITS WHEELS
+   fuselage.profile.3.yt | 1.0498818182739684 -> 0.8413219772355802 | fwd twShare 0.036 cg-mains 0.173 cgX 0.442 mainX 0.269 twX 5.106 m 640.781 on wheels | back twShare -0.264 cg-mains -0.593 cgX -0.099 mainX 0.494 twX 2.744 m 636.109 NOT ON ITS WHEELS
+   fuselage.profile.2.yb | 0.28173562827396836 -> 0.19805434634995384 | fwd twShare 0.036 cg-mains 0.173 cgX 0.449 mainX 0.276 twX 5.113 m 641.597 on wheels | back twShare -0.298 cg-mains -0.616 cgX -0.119 mainX 0.498 twX 2.563 m 635.406 NOT ON ITS WHEELS
+   fuselage.profile.5.yt | 1.0158818182739684 -> 0.8767960651252783 | fwd twShare 0.036 cg-mains 0.173 cgX 0.444 mainX 0.271 twX 5.108 m 641.024 on wheels | back twShare -0.274 cg-mains -0.601 cgX -0.104 mainX 0.497 twX 2.694 m 635.904 NOT ON ITS WHEELS
+   fuselage.profile.4.yb | 0.3784943582739683 -> 0.30410401472253845 | fwd twShare 0.036 cg-mains 0.172 cgX 0.449 mainX 0.276 twX 5.113 m 641.457 on wheels | back twShare -0.295 cg-mains -0.613 cgX -0.117 mainX 0.496 twX 2.576 m 635.510 NOT ON ITS WHEELS
+   fuselage.profile.3.yb | 0.3301149932739683 -> 0.2510791805362461 | fwd twShare 0.036 cg-mains 0.172 cgX 0.449 mainX 0.276 twX 5.113 m 641.472 on wheels | back twShare -0.295 cg-mains -0.613 cgX -0.117 mainX 0.495 twX 2.574 m 635.484 NOT ON ITS WHEELS
+   fuselage.profile.5.yb | 0.4268737232739683 -> 0.3571288489088308 | fwd twShare 0.036 cg-mains 0.172 cgX 0.448 mainX 0.276 twX 5.113 m 641.412 on wheels | back twShare -0.294 cg-mains -0.612 cgX -0.117 mainX 0.495 twX 2.579 m 635.532 NOT ON ITS WHEELS
+   fuselage.profile.0.w | 0.3766515881630276 -> 0.347748388590726 | fwd twShare 0.036 cg-mains 0.172 cgX 0.445 mainX 0.273 twX 5.109 m 640.903 on wheels | back twShare -0.276 cg-mains -0.602 cgX -0.107 mainX 0.495 twX 2.672 m 635.994 NOT ON ITS WHEELS
+   fuselage.profile.6.yt | 0.9988818182739685 -> 0.8945331090701273 | fwd twShare 0.036 cg-mains 0.172 cgX 0.445 mainX 0.273 twX 5.109 m 641.115 on wheels | back twShare -0.277 cg-mains -0.603 cgX -0.107 mainX 0.496 twX 2.674 m 635.843 NOT ON ITS WHEELS
+   fuselage.profile.6.yb | 0.4752530882739683 -> 0.410153683095123 | fwd twShare 0.036 cg-mains 0.172 cgX 0.448 mainX 0.276 twX 5.113 m 641.402 on wheels | back twShare -0.293 cg-mains -0.612 cgX -0.116 mainX 0.496 twX 2.587 m 635.546 NOT ON ITS WHEELS
+   fuselage.profile.2.w | 0.28769304000000007 -> 0.2533024571064947 | fwd twShare 0.036 cg-mains 0.173 cgX 0.445 mainX 0.272 twX 5.109 m 641.056 on wheels | back twShare -0.279 cg-mains -0.606 cgX -0.108 mainX 0.498 twX 2.672 m 635.887 NOT ON ITS WHEELS
+   fuselage.profile.3.w | 0.24306624689505923 -> 0.21752463468524053 | fwd twShare 0.036 cg-mains 0.172 cgX 0.446 mainX 0.273 twX 5.110 m 641.160 on wheels | back twShare -0.280 cg-mains -0.606 cgX -0.110 mainX 0.496 twX 2.659 m 635.767 NOT ON ITS WHEELS
+   fuselage.profile.8.yt | 0.9649573111989074 -> 0.9300071969598257 | fwd twShare 0.036 cg-mains 0.172 cgX 0.446 mainX 0.273 twX 5.110 m 641.192 on wheels | back twShare -0.281 cg-mains -0.607 cgX -0.110 mainX 0.497 twX 2.659 m 635.749 NOT ON ITS WHEELS
+   fuselage.profile.4.w | 0.19729396799578375 -> 0.18222864010035786 | fwd twShare 0.036 cg-mains 0.172 cgX 0.446 mainX 0.274 twX 5.111 m 641.213 on wheels | back twShare -0.282 cg-mains -0.607 cgX -0.111 mainX 0.496 twX 2.652 m 635.722 NOT ON ITS WHEELS
+   fuselage.profile.7.yt | 0.9818818182739684 -> 0.9122701530149765 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.111 m 641.256 on wheels | back twShare -0.282 cg-mains -0.607 cgX -0.111 mainX 0.496 twX 2.650 m 635.732 NOT ON ITS WHEELS
+   fuselage.profile.8.yb | 0.5717969771109955 -> 0.5162033514677076 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.338 on wheels | back twShare -0.287 cg-mains -0.610 cgX -0.114 mainX 0.496 twX 2.617 m 635.589 NOT ON ITS WHEELS
+   fuselage.profile.5.w | 0.15210751403272393 -> 0.14702225663989743 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.111 m 641.263 on wheels | back twShare -0.284 cg-mains -0.608 cgX -0.113 mainX 0.496 twX 2.638 m 635.674 NOT ON ITS WHEELS
+   fuselage.profile.7.yb | 0.5236324532739683 -> 0.46317851728141535 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.326 on wheels | back twShare -0.286 cg-mains -0.609 cgX -0.114 mainX 0.496 twX 2.624 m 635.632 NOT ON ITS WHEELS
+   fuselage.profile.6.w | 0.10724341616896611 -> 0.11179669507455466 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.297 on wheels | back twShare -0.286 cg-mains -0.609 cgX -0.114 mainX 0.496 twX 2.625 m 635.641 NOT ON ITS WHEELS
+   fuselage.profile.7.w | 0.06323890444623699 -> 0.07655173609371439 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.292 on wheels | back twShare -0.286 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.628 m 635.646 NOT ON ITS WHEELS
+   fuselage.postGap | 0.11537419999999976 -> 0.19202193599999973 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+  block tail, leaves by effect:
+   tail.vX | 5.2291580982373045 -> 4.596930625394073 | fwd twShare 0.036 cg-mains 0.174 cgX 0.440 mainX 0.266 twX 5.104 m 641.378 on wheels | back twShare -0.192 cg-mains -0.532 cgX -0.031 mainX 0.501 twX 3.279 m 635.655 NOT ON ITS WHEELS
+   tail.vHeight | 1.2084635466258578 -> 1.0335828996637741 | fwd twShare 0.036 cg-mains 0.172 cgX 0.448 mainX 0.276 twX 5.113 m 641.408 on wheels | back twShare -0.291 cg-mains -0.612 cgX -0.116 mainX 0.496 twX 2.595 m 635.561 NOT ON ITS WHEELS
+   tail.vRootDrop | undefined -> 0.12307785997688303 | fwd twShare 0.036 cg-mains 0.172 cgX 0.446 mainX 0.274 twX 5.110 m 641.210 on wheels | back twShare -0.279 cg-mains -0.606 cgX -0.109 mainX 0.496 twX 2.664 m 635.775 NOT ON ITS WHEELS
+   tail.Sv | 0.9579358137696736 -> 0.9371860296074147 | fwd twShare 0.036 cg-mains 0.172 cgX 0.446 mainX 0.274 twX 5.110 m 641.203 on wheels | back twShare -0.280 cg-mains -0.606 cgX -0.110 mainX 0.497 twX 2.661 m 635.738 NOT ON ITS WHEELS
+   tail.vSweep | 0 -> 1.88815255366251 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.284 on wheels | back twShare -0.287 cg-mains -0.609 cgX -0.114 mainX 0.496 twX 2.620 m 635.654 NOT ON ITS WHEELS
+   tail.stabH | 0 -> -0.0255844319697433 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.111 m 641.277 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.634 m 635.661 NOT ON ITS WHEELS
+   tail.vTaper | 0.5779682528747314 -> 0.5871691207535316 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.285 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.630 m 635.654 NOT ON ITS WHEELS
+   tail.vChord | 0.8127547649289317 -> 0.9067352313126334 | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+   tail.ctl | undefined -> null | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+   tail.stabUp | undefined -> null | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+   tail.stabDn | undefined -> null | fwd twShare 0.036 cg-mains 0.172 cgX 0.447 mainX 0.275 twX 5.112 m 641.282 on wheels | back twShare -0.285 cg-mains -0.609 cgX -0.113 mainX 0.496 twX 2.631 m 635.656 NOT ON ITS WHEELS
+
+=== builds/candidates/pawnee (1).json
+  raw    twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS
+  loaded twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+  per block (fwd = the loaded block into raw; back = the raw block into loaded):
+   cage       (987 leaves) | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   controls   (2 leaves) | fwd twShare -0.192 cg-mains -0.398 cgX 0.663 mainX 1.061 twX 3.135 m 451.412 NOT ON ITS WHEELS | back twShare 0.266 cg-mains 1.280 cgX -0.219 mainX -1.499 twX 3.310 m 416.228 on wheels
+   cabin      (6 leaves) | fwd twShare -0.250 cg-mains -0.513 cgX 0.518 mainX 1.031 twX 3.084 m 423.880 NOT ON ITS WHEELS | back twShare 0.314 cg-mains 1.503 cgX -0.040 mainX -1.543 twX 3.244 m 450.760 on wheels
+   gear       (6 leaves) | fwd twShare 0.450 cg-mains 2.109 cgX 0.557 mainX -1.552 twX 3.139 m 453.012 on wheels | back twShare -0.606 cg-mains -1.213 cgX -0.213 mainX 0.999 twX 3.002 m 412.754 NOT ON ITS WHEELS
+   v          (1 leaves) | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   fuselage   (33 leaves) | fwd twShare -0.195 cg-mains -0.404 cgX 0.645 mainX 1.049 twX 3.123 m 449.467 NOT ON ITS WHEELS | back twShare 0.270 cg-mains 1.295 cgX -0.197 mainX -1.492 twX 3.311 m 417.926 on wheels
+   tail       (26 leaves) | fwd twShare -0.278 cg-mains -0.576 cgX 0.466 mainX 1.042 twX 3.114 m 446.383 NOT ON ITS WHEELS | back twShare 0.325 cg-mains 1.559 cgX 0.121 mainX -1.437 twX 3.362 m 432.039 on wheels
+   wings      (11 leaves) | fwd twShare -0.238 cg-mains -0.471 cgX 0.709 mainX 1.180 twX 3.159 m 450.158 NOT ON ITS WHEELS | back twShare 0.266 cg-mains 1.277 cgX -0.214 mainX -1.491 twX 3.317 m 417.403 on wheels
+   bracing    (8 leaves) | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   systems    (14 leaves) | fwd twShare -0.192 cg-mains -0.399 cgX 0.662 mainX 1.061 twX 3.134 m 449.958 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.284 cgX -0.215 mainX -1.499 twX 3.310 m 417.637 on wheels
+   engines    (7 leaves) | fwd twShare -0.380 cg-mains -0.783 cgX 0.273 mainX 1.056 twX 3.116 m 458.777 NOT ON ITS WHEELS | back twShare 0.357 cg-mains 1.727 cgX 0.212 mainX -1.514 twX 3.325 m 410.179 on wheels
+   cooling    (12 leaves) | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+  blocks that move it: cabin, gear, tail, wings, engines
+  block cabin, leaves by effect:
+   cabin.len | 2.19775 -> 0.5364 | fwd twShare -0.248 cg-mains -0.508 cgX 0.521 mainX 1.029 twX 3.081 m 435.602 NOT ON ITS WHEELS | back twShare 0.308 cg-mains 1.475 cgX -0.054 mainX -1.529 twX 3.258 m 434.039 on wheels
+   cabin.seatsKg.0 | undefined -> 4.5 | fwd twShare -0.197 cg-mains -0.409 cgX 0.654 mainX 1.062 twX 3.136 m 438.557 NOT ON ITS WHEELS | back twShare 0.271 cg-mains 1.303 cgX -0.196 mainX -1.500 twX 3.310 m 428.798 on wheels
+   cabin.glazedM2 | undefined -> 1.06 | fwd twShare -0.192 cg-mains -0.399 cgX 0.661 mainX 1.059 twX 3.133 m 446.932 NOT ON ITS WHEELS | back twShare 0.266 cg-mains 1.281 cgX -0.217 mainX -1.498 twX 3.310 m 415.583 on wheels
+   cabin.glazing | "bubble" -> "glass" | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   cabin.canopy.style | undefined -> "screen" | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   cabin.glazingMat | undefined -> "acrylic" | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+  block gear, leaves by effect:
+   gear.x | 0.9626781253125003 -> -1.4206857050000004 | fwd twShare 0.461 cg-mains 2.053 cgX 0.548 mainX -1.505 twX 2.947 m 453.261 on wheels | back twShare -0.628 cg-mains -1.303 cgX -0.236 mainX 1.067 twX 3.142 m 413.995 NOT ON ITS WHEELS
+   gear.y | -0.2315562006234987 -> -0.4722257004906708 | fwd twShare -0.281 cg-mains -0.535 cgX 0.691 mainX 1.227 twX 3.135 m 452.152 NOT ON ITS WHEELS | back twShare 0.257 cg-mains 1.230 cgX -0.215 mainX -1.445 twX 3.340 m 415.447 on wheels
+   gear.twX | 3.1060419556250007 -> 3.3460419556250005 | fwd twShare -0.176 cg-mains -0.406 cgX 0.660 mainX 1.065 twX 3.367 m 449.943 NOT ON ITS WHEELS | back twShare 0.281 cg-mains 1.282 cgX -0.209 mainX -1.491 twX 3.072 m 416.170 on wheels
+   gear.twLeaves | undefined -> 2 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.134 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.283 cgX -0.216 mainX -1.499 twX 3.310 m 416.422 on wheels
+   gear.floats | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   gear.twMode | undefined -> "lock" | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+  block tail, leaves by effect:
+   tail.hX | 6.3333510456504065 -> 3.128525068408413 | fwd twShare -0.253 cg-mains -0.525 cgX 0.511 mainX 1.036 twX 3.109 m 447.388 NOT ON ITS WHEELS | back twShare 0.313 cg-mains 1.504 cgX 0.049 mainX -1.454 twX 3.350 m 429.863 on wheels
+   tail.vX | 6.231950244707031 -> 2.9172014364065357 | fwd twShare -0.214 cg-mains -0.444 cgX 0.611 mainX 1.055 twX 3.130 m 452.029 NOT ON ITS WHEELS | back twShare 0.288 cg-mains 1.383 cgX -0.125 mainX -1.508 twX 3.299 m 421.746 on wheels
+   tail.Sh | undefined -> 2.2936988373873586 | fwd twShare -0.184 cg-mains -0.382 cgX 0.681 mainX 1.063 twX 3.135 m 453.100 NOT ON ITS WHEELS | back twShare 0.268 cg-mains 1.290 cgX -0.208 mainX -1.498 twX 3.310 m 417.569 on wheels
+   tail.Sv | undefined -> 1.2749874346735883 | fwd twShare -0.186 cg-mains -0.386 cgX 0.677 mainX 1.063 twX 3.136 m 452.737 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.284 cgX -0.214 mainX -1.498 twX 3.310 m 416.660 on wheels
+   tail.vHeight | 1.6705453726807462 -> 1.4522115567960514 | fwd twShare -0.197 cg-mains -0.407 cgX 0.656 mainX 1.063 twX 3.134 m 450.470 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.285 cgX -0.212 mainX -1.497 twX 3.311 m 416.698 on wheels
+   tail.stabH | 0.4189986732900722 -> 0.3865926306726598 | fwd twShare -0.193 cg-mains -0.401 cgX 0.661 mainX 1.062 twX 3.134 m 451.101 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.284 cgX -0.214 mainX -1.498 twX 3.311 m 416.615 on wheels
+   tail.vRootDrop | undefined -> 0.1468869184272379 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.262 NOT ON ITS WHEELS | back twShare 0.266 cg-mains 1.278 cgX -0.220 mainX -1.498 twX 3.310 m 415.806 on wheels
+   tail.hTaper | 1 -> 0.9275158346154205 | fwd twShare -0.193 cg-mains -0.401 cgX 0.660 mainX 1.061 twX 3.135 m 451.167 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.283 cgX -0.216 mainX -1.499 twX 3.309 m 416.451 on wheels
+   tail.vTaper | undefined -> 0.613615926196307 | fwd twShare -0.194 cg-mains -0.401 cgX 0.660 mainX 1.061 twX 3.135 m 451.100 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.283 cgX -0.215 mainX -1.498 twX 3.310 m 416.474 on wheels
+   tail.vAngle | 33 -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.hChord | 0.8881990838050844 -> 0.753183178081747 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.vChord | 2.4581734955310823 -> 0.8779626003573029 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.dorsal.area | undefined -> 0.13980406196584969 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.Svt | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.boomX0 | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.boomTaper | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.boomOval | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.boomIncl | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.boomDy | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.stabY | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.ctl | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.stabUp | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.stabDn | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.hInc | undefined -> 0 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   tail.finMaterial | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+  block wings, leaves by effect:
+   wings.0.yRoot | undefined -> 0.1415840767969584 | fwd twShare -0.238 cg-mains -0.471 cgX 0.709 mainX 1.180 twX 3.159 m 450.158 NOT ON ITS WHEELS | back twShare 0.266 cg-mains 1.277 cgX -0.214 mainX -1.491 twX 3.317 m 417.403 on wheels
+   wings.0.plan | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.planAxis | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.cuts.0 | undefined -> 1.006 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.cuts.1 | undefined -> 1.346 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.centreW | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.beam | undefined -> "on" | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.cabaneH | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.tipShape | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.stol | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   wings.0.material | undefined -> null | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+  block engines, leaves by effect:
+   engines.0.x | undefined -> -1.9838188032311788 | fwd twShare -0.383 cg-mains -0.788 cgX 0.271 mainX 1.060 twX 3.120 m 458.793 NOT ON ITS WHEELS | back twShare 0.357 cg-mains 1.727 cgX 0.212 mainX -1.514 twX 3.325 m 410.179 on wheels
+   engines.0.y | undefined -> 0.34671963694455216 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.286 cgX -0.217 mainX -1.503 twX 3.306 m 416.741 on wheels
+   engines.0.sound.cyl | undefined -> 4 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   engines.0.sound.arch | undefined -> "flat" | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   engines.0.sound.twoStroke | undefined -> 0 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   engines.0.sound.dispL | undefined -> 2.8 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+   engines.0.sense | undefined -> 1 | fwd twShare -0.193 cg-mains -0.400 cgX 0.661 mainX 1.061 twX 3.135 m 451.195 NOT ON ITS WHEELS | back twShare 0.267 cg-mains 1.282 cgX -0.216 mainX -1.498 twX 3.310 m 416.422 on wheels
+
+=== builds/candidates/electric_trainer.json
+  raw    twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 505.486 on wheels
+  loaded twShare 0.159 cg-mains -0.224 cgX 0.610 mainX 0.833 twX -0.577 m 579.626 on wheels
+  per block (fwd = the loaded block into raw; back = the raw block into loaded):
+   wings      (20 leaves) | fwd twShare 0.403 cg-mains -0.595 cgX 0.721 mainX 1.317 twX -0.160 m 502.313 on wheels | back twShare 0.162 cg-mains -0.229 cgX 0.602 mainX 0.831 twX -0.578 m 579.654 on wheels
+   controls   (2 leaves) | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 505.529 on wheels | back twShare 0.158 cg-mains -0.223 cgX 0.610 mainX 0.833 twX -0.577 m 579.687 on wheels
+   engines    (2 leaves) | fwd twShare 0.413 cg-mains -0.610 cgX 0.714 mainX 1.324 twX -0.153 m 505.626 on wheels | back twShare 0.151 cg-mains -0.213 cgX 0.622 mainX 0.835 twX -0.575 m 579.580 on wheels
+   cabin      (9 leaves) | fwd twShare 0.416 cg-mains -0.615 cgX 0.708 mainX 1.323 twX -0.155 m 585.849 on wheels | back twShare 0.156 cg-mains -0.219 cgX 0.612 mainX 0.832 twX -0.577 m 497.211 on wheels
+   gear       (8 leaves) | fwd twShare 0.149 cg-mains -0.210 cgX 0.622 mainX 0.832 twX -0.577 m 501.773 on wheels | back twShare 0.422 cg-mains -0.624 cgX 0.697 mainX 1.321 twX -0.157 m 583.459 on wheels
+   energy     (2 leaves) | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 501.241 on wheels | back twShare 0.159 cg-mains -0.224 cgX 0.610 mainX 0.833 twX -0.576 m 583.871 on wheels
+   fuselage   (32 leaves) | fwd twShare 0.398 cg-mains -0.588 cgX 0.740 mainX 1.328 twX -0.148 m 508.621 on wheels | back twShare 0.160 cg-mains -0.226 cgX 0.607 mainX 0.833 twX -0.577 m 577.769 on wheels
+   prop       (1 leaves) | fwd twShare 0.406 cg-mains -0.599 cgX 0.722 mainX 1.321 twX -0.156 m 506.779 on wheels | back twShare 0.157 cg-mains -0.221 cgX 0.612 mainX 0.833 twX -0.576 m 578.332 on wheels
+   tail       (18 leaves) | fwd twShare 0.403 cg-mains -0.595 cgX 0.735 mainX 1.330 twX -0.147 m 504.492 on wheels | back twShare 0.156 cg-mains -0.219 cgX 0.614 mainX 0.834 twX -0.576 m 581.624 on wheels
+   cooling    (3 leaves) | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 505.486 on wheels | back twShare 0.159 cg-mains -0.224 cgX 0.610 mainX 0.833 twX -0.577 m 579.626 on wheels
+   bracing    (1 leaves) | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 505.486 on wheels | back twShare 0.159 cg-mains -0.224 cgX 0.610 mainX 0.833 twX -0.577 m 579.626 on wheels
+  blocks that move it: cabin, gear
+  block cabin, leaves by effect:
+   cabin.noseGap | 1.1398499999999998 -> 0.9275249999999999 | fwd twShare 0.414 cg-mains -0.612 cgX 0.709 mainX 1.321 twX -0.157 m 501.065 on wheels | back twShare 0.151 cg-mains -0.212 cgX 0.619 mainX 0.831 twX -0.577 m 581.303 on wheels
+   cabin.occupied.1 | 0 -> 1 | fwd twShare 0.404 cg-mains -0.596 cgX 0.725 mainX 1.321 twX -0.155 m 585.486 on wheels | back twShare 0.167 cg-mains -0.235 cgX 0.597 mainX 0.832 twX -0.578 m 499.626 on wheels
+   cabin.halfW | 0.41454561324969014 -> 0.5177234286039557 | fwd twShare 0.406 cg-mains -0.599 cgX 0.723 mainX 1.322 twX -0.155 m 510.703 on wheels | back twShare 0.156 cg-mains -0.221 cgX 0.615 mainX 0.836 twX -0.575 m 575.236 on wheels
+   cabin.seatsX.0 | 0.6848499999999997 -> 0.672525 | fwd twShare 0.405 cg-mains -0.598 cgX 0.722 mainX 1.321 twX -0.156 m 505.486 on wheels | back twShare 0.157 cg-mains -0.222 cgX 0.611 mainX 0.833 twX -0.577 m 579.626 on wheels
+   cabin.seatsX.1 | 0.6848499999999997 -> 0.672525 | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 505.486 on wheels | back twShare 0.157 cg-mains -0.222 cgX 0.611 mainX 0.833 twX -0.577 m 579.626 on wheels
+   cabin.h | 1.1405343334563964 -> 1.01469220279406 | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.320 twX -0.156 m 504.019 on wheels | back twShare 0.160 cg-mains -0.225 cgX 0.608 mainX 0.833 twX -0.577 m 581.628 on wheels
+   cabin.glazedM2 | 1.394 -> 1.732 | fwd twShare 0.403 cg-mains -0.595 cgX 0.726 mainX 1.321 twX -0.156 m 506.913 on wheels | back twShare 0.159 cg-mains -0.225 cgX 0.609 mainX 0.833 twX -0.577 m 578.198 on wheels
+   cabin.pilots | 1 -> 2 | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 505.486 on wheels | back twShare 0.159 cg-mains -0.224 cgX 0.610 mainX 0.833 twX -0.577 m 579.626 on wheels
+   cabin.len | 0.14900000000000024 -> 0.08940000000000015 | fwd twShare 0.404 cg-mains -0.596 cgX 0.724 mainX 1.321 twX -0.156 m 505.486 on wheels | back twShare 0.159 cg-mains -0.224 cgX 0.610 mainX 0.833 twX -0.577 m 579.626 on wheels
+  block gear, leaves by effect:
+   gear.x | 1.2934142949999998 -> 0.820214295 | fwd twShare 0.000 cg-mains -0.000 cgX 0.752 mainX 0.752 twX -0.254 m 506.324 NOT ON ITS WHEELS | back twShare 0.362 cg-mains -0.682 cgX 0.602 mainX 1.283 twX -0.600 m 578.850 on wheels
+   gear.twX | -0.17858570500000015 -> -0.5855857050000002 | fwd twShare 0.326 cg-mains -0.614 cgX 0.715 mainX 1.329 twX -0.554 m 506.339 on wheels | back twShare 0.221 cg-mains -0.222 cgX 0.605 mainX 0.827 twX -0.174 m 578.934 on wheels
+   gear.y | -0.33895607918945314 -> -0.41691695417143637 | fwd twShare 0.442 cg-mains -0.651 cgX 0.634 mainX 1.284 twX -0.188 m 505.860 on wheels | back twShare 0.131 cg-mains -0.185 cgX 0.625 mainX 0.809 twX -0.605 m 579.301 on wheels
+   gear.fairing | "spat" -> "none" | fwd twShare 0.408 cg-mains -0.602 cgX 0.715 mainX 1.317 twX -0.160 m 500.324 on wheels | back twShare 0.157 cg-mains -0.222 cgX 0.607 mainX 0.829 twX -0.581 m 584.789 on wheels
+   gear.twFairing | "spat" -> "none" | fwd twShare 0.403 cg-mains -0.595 cgX 0.730 mainX 1.325 twX -0.152 m 504.221 on wheels | back twShare 0.160 cg-mains -0.226 cgX 0.608 mainX 0.834 twX -0.575 m 580.891 on wheels
+   gear.twLegFair | "none" -> "fair" | fwd twShare 0.405 cg-mains -0.597 cgX 0.720 mainX 1.318 twX -0.159 m 506.236 on wheels | back twShare 0.158 cg-mains -0.222 cgX 0.610 mainX 0.833 twX -0.577 m 578.875 on wheels
+   gear.twY | -0.4667927041127641 -> -0.4618626283700782 | fwd twShare 0.406 cg-mains -0.600 cgX 0.720 mainX 1.319 twX -0.157 m 505.468 on wheels | back twShare 0.156 cg-mains -0.220 cgX 0.614 mainX 0.834 twX -0.576 m 579.642 on wheels
+   gear.suspension | "oleo" -> "spring" | fwd twShare 0.404 cg-mains -0.596 cgX 0.726 mainX 1.322 twX -0.155 m 505.486 on wheels | back twShare 0.159 cg-mains -0.224 cgX 0.607 mainX 0.831 twX -0.577 m 579.626 on wheels
