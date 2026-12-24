@@ -1,0 +1,5 @@
+===== EDITFASTEQ shard 3/4 ALONE 2026-12-24T18:00:58Z: (cd flyDiy/tools) node _editfast_eq_check.js --shard=3/4
+  pc6     sliders moved 38 of 38 (every 10th of 373, from 0) | rays checked 331848, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (929 s)
+GATE EDITFASTEQ: PASS
+SHARD 3/4: 1 of 4 heavy jobs
+===== EXIT 0 2026-12-24T18:16:27Z

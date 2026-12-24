@@ -1,0 +1,5 @@
+===== EDITFASTEQ shard 2/4 ALONE 2026-12-24T17:43:56Z: (cd flyDiy/tools) node _editfast_eq_check.js --shard=2/4
+  cessna  sliders moved 40 of 40 (every 11th of 439, from 0) | rays checked 179832, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (1022 s)
+GATE EDITFASTEQ: PASS
+SHARD 2/4: 1 of 4 heavy jobs
+===== EXIT 0 2026-12-24T18:00:58Z
