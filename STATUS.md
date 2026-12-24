@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T01:33:04Z (UTC)
+- updated: 2026-12-24T02:04:54Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1-b B29 HERE (alone; stopped whenever a landing job comes); 7c runs h1f-1 first half
-- last progress: 01:33Z planes-archsm-a1 DONE; wxdmg-c DONE
+- running job: heatnet-h1f-1-b B29 HERE (alone); planes-t1-gates P on 7f / B on 7e; heatnet-h1f-1 first half on 7c
+- last progress: 02:04Z planes-t1-gates dispatched
 - queue: 
 
 ## With helpers / alongside
@@ -15,6 +15,7 @@
 - WORKER-7f session_01RorUqFjAsdcDqrL3Qw17i4: free (heatnet-10 DONE 19:15Z)
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28 (asked to stop after 28), WORKER-7 batches 29-44 HERE since 21:32Z (out claude/ci-results-heatnet-h1f-1-b); 7c alone ETA was ~19 h. Narrowing = the owner's call (* Engines · heat)
+- planes-t1-gates (* Planes, P 22eac83fc / B 9bc7a13a5, 83 gates + 2 selftests): P on WORKER-7f (out -P), B on WORKER-7e (out -B), sent 02:04Z; combined here at the end; out claude/ci-results-planes-t1-gates
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
