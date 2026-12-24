@@ -1,7 +1,7 @@
-RUNNING zones-full-1-d  PASS 177 / FAIL 18 / NO VERDICT 0
+RUNNING zones-full-1-d  PASS 197 / FAIL 22 / NO VERDICT 0
 zones-full-1-d (WORKER-2, a share of zones-full-1, * World's full run of world/zones): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d, built once in flyDiy (node tools/build.js, not committed); each line: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, one line at a time; a gate with no GATE line (or [spawn error] ETIMEDOUT / exit code null) alone: --jobs=1, timeout 1900
 verdicts from each gate's own GATE line(s) only; every gate id checked on the ref first (none missing, so no ENV); DERIVED is not in this share (WORKER-2 runs it by shard)
-lines run: 8 of 10; not run yet: L21 L22
+lines run: 9 of 10; not run yet: L22
 
 L13 FLIGHTREC        PASS  GATE FLIGHTREC: PASS
 L13 STOL             PASS  GATE STOL: PASS
@@ -198,6 +198,30 @@ L20 STAGES           FAIL  GATE STAGES: FAIL (185)
 L20 TUTORLOCK        PASS  GATE TUTORLOCK: PASS
 L20 BIOME            PASS  GATE BIOME: PASS
 L20 HOTHIGH          PASS  GATE HOTHIGH: PASS
+L21 CLOCK            PASS  GATE CLOCK: PASS
+L21 SLOPE            PASS  GATE SLOPE: PASS
+L21 MASS             PASS  GATE MASS: PASS
+L21 UISMOKE          PASS  GATE UISMOKE: PASS
+L21 PHONETAP         FAIL  GATE PHONETAP: FAIL (2)
+L21 DMGGEAR          FAIL  GATE DMGGEAR: FAIL
+L21 WORKSHOP         PASS  GATE WORKSHOP: PASS
+L21 DMGPAGEW         PASS  GATE DMGPAGEW: PASS
+L21 DMGPLOUGH        PASS  GATE DMGPLOUGH: PASS
+L21 DMGDETERMINISM   FAIL  GATE DMGDETERMINISM: FAIL
+L21 UILAYER          PASS  GATE UILAYER: PASS
+L21 LIVERYFRAME      PASS  GATE LIVERYFRAME: PASS
+L21 FRAMES           PASS  GATE FRAMES: PASS
+L21 NACLAG           PASS  GATE NACLAG: PASS
+L21 CGBAND           PASS  GATE CGBAND: PASS
+L21 APHONEST         PASS  GATE APHONEST: PASS
+L21 SITE             PASS  GATE SITE: PASS
+L21 DUST             PASS  GATE DUST: PASS
+L21 AFB0220          FAIL  GATE AFB0220: FAIL (3 of 40)
+L21 ROCKMAP          PASS  GATE ROCKMAP: PASS
+L21 WINGSTRUCT       PASS  GATE WINGSTRUCT: PASS
+L21 PERFBENCH        PASS  GATE PERFBENCH: PASS
+L21 RPM              PASS  GATE RPM: PASS
+L21 AUDIOENG         PASS  GATE AUDIOENG: PASS
 
 FAIL rows, word for word:
   L13 INSTANT:
@@ -528,5 +552,48 @@ FAIL rows, word for word:
     FAIL 2 [lumber:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
     FAIL 2 [lumber:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
     FAIL 3 [lumber:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  L21 PHONETAP:
+    [0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    [1.2s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  L21 DMGGEAR:
+    FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+    FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+    FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+    FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+  L21 DMGDETERMINISM:
+    FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+    FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+    FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+    FAIL  cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+    FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+    FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+    FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+    FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+    FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+    FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+    FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+    FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+    FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+    FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+    FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+    FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+  L21 AFB0220:
+    FAIL the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)
+    FAIL the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ABORT > STOPPED; the CG -24.98 m across, 464 m along from xw_rough's centre - OFF xw_rough; none crashed, 0 members broken)
+    FAIL flown off w2 onto the rough lane, the C172 lands fine (none; none crashed, 0 members broken)
+  L21 PERFBENCH:
+    FAIL 1 the game menu's row "Benchmark"
+    FAIL 1 the resume disarms first (a reload in the run starts nothing)
+    FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+    FAIL 2 until.stoppedAt: STOPPED on that strip
+    FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+    FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+    FAIL 6 cold AND warm: a second launch with the cache kept
 
 SKIPs: none
