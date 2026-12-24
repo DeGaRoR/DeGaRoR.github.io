@@ -1,4 +1,4 @@
-RUNNING lnz-1: z LINEUP FAIL; w LINEUP FAIL; p 1/7/0; m 1/7/0 (P/F/NV); red rows only on p: LINEUP
+DONE lnz-1: z LINEUP FAIL; w LINEUP FAIL; p 1/7/0; m 1/7/0 (P/F/NV); red rows only on p: LINEUP
 lnz-1 (* Pilot, for World WS-541 zones, via WORKER-2): verdicts from each gate's own GATE lines only; no gate or baseline edited; see meta.txt for refs, HEAD checks, builds, skipped ids and reruns
 
 == z (7c72d10ee, w + LINEUP-SHORT) vs w (deced1f6b, World zones, no fix): LINEUP, --jobs=1
