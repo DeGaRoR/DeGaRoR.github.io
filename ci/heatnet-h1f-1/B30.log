@@ -42,3 +42,18 @@ GATE SIMWORKER-FLOAT: PASS
 [run_gates] 6/12 jobs done · running RETRACT 489 s, LODS 12 s
 [run_gates] 6/12 jobs done · running RETRACT 519 s, LODS 42 s
 [run_gates] 10/12 jobs done · running RETRACT 549 s
+[run_gates] 10/12 jobs done · running RETRACT 579 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 15 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 45 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 75 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 105 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 135 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 165 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 195 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 225 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 255 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 285 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 315 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 345 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 375 s
+[run_gates] 11/12 jobs done · running SKIP-AMPHIB 405 s
