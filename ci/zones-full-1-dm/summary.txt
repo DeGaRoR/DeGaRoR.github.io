@@ -1,8 +1,8 @@
-RUNNING zones-full-1-dm: 6 also red on master / 1 branch only / 0 NV   (master: PASS 1 / FAIL 6 / NO VERDICT 0)
+RUNNING zones-full-1-dm: 11 also red on master / 1 branch only / 0 NV   (master: PASS 1 / FAIL 11 / NO VERDICT 0)
 zones-full-1-dm (WORKER-2): the 23 reds of zones-full-1-d (world/zones c383342fa, claude/ci-results-zones-full-1-d 584b1ca5a) run on master 153f9bd52628759ed74b64d65c74163074b49a4d, built once in flyDiy (node tools/build.js, not committed)
 lines: timeout 6000 node tools/run_gates.js --no-build --jobs=<J> --verbose --only=<line> (INSTANT and ROUNDTRIP each alone at --jobs=1, the rest in lines of 5-6 at --jobs=2), one line at a time; a gate with no GATE line (or ETIMEDOUT / exit code null) rerun alone at --jobs=1, timeout 1900; verdicts from each gate's own GATE line(s) only
 lines: D01 INSTANT 1; D02 ROUNDTRIP 1; D03 LAZY,TREESHEETS,TERRAINMATCH,JOINPARITY,MAPBAKE 2; D04 TAILWHEEL,FLIGHTQ,TAXICLEAR,LINEUP,DMGSCAR 2; D05 PILOTPAGE,SKISARDENT,ROUTE,SCENERYED,TUTORFLY 2; D06 STAGES,PHONETAP,DMGGEAR,DMGDETERMINISM,AFB0220,TAKEOFF 2
-not run yet: D04 D05 D06
+not run yet: D05 D06
 
 INSTANT          branch FAIL | master FAIL  (also red on master)   [branch L13: GATE INSTANT: FAIL (4 row(s) differ)] [master D01: GATE INSTANT: FAIL (4 row(s) differ)]
 ROUNDTRIP        branch FAIL | master FAIL  (also red on master)   [branch L16: GATE ROUNDTRIP: FAIL (2)] [master D02: GATE ROUNDTRIP: FAIL (5)]
@@ -11,11 +11,11 @@ TREESHEETS       branch FAIL | master FAIL  (also red on master)   [branch L14: 
 TERRAINMATCH     branch FAIL | master FAIL  (also red on master)   [branch L15: GATE TERRAINMATCH: FAIL] [master D03: GATE TERRAINMATCH: FAIL]
 JOINPARITY       branch FAIL | master FAIL  (also red on master)   [branch L15: GATE JOINPARITY: 3 FAIL] [master D03: GATE JOINPARITY: 3 FAIL]
 MAPBAKE          branch FAIL | master PASS  (branch only)   [branch L16: GATE MAPBAKE: FAIL] [master D03: GATE MAPBAKE: PASS]
-TAILWHEEL        branch FAIL | master NOT RUN  (not run yet)   [branch L17: GATE TAILWHEEL: FAIL (1)] [master D04: ]
-FLIGHTQ          branch FAIL | master NOT RUN  (not run yet)   [branch L17: GATE FLIGHTQ: FAIL (1)] [master D04: ]
-TAXICLEAR        branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE TAXICLEAR: FAIL (17) / GATE TAXICLEAR: FAIL (5) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS] [master D04: ]
-LINEUP           branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE LINEUP: FAIL (9)] [master D04: ]
-DMGSCAR          branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE DMGSCAR: FAIL (2 of 111)] [master D04: ]
+TAILWHEEL        branch FAIL | master FAIL  (also red on master)   [branch L17: GATE TAILWHEEL: FAIL (1)] [master D04: GATE TAILWHEEL: FAIL (1)]
+FLIGHTQ          branch FAIL | master FAIL  (also red on master)   [branch L17: GATE FLIGHTQ: FAIL (1)] [master D04: GATE FLIGHTQ: FAIL (1)]
+TAXICLEAR        branch FAIL | master FAIL  (also red on master)   [branch L18: GATE TAXICLEAR: FAIL (17) / GATE TAXICLEAR: FAIL (5) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS] [master D04: GATE TAXICLEAR: FAIL (9) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS]
+LINEUP           branch FAIL | master FAIL  (also red on master)   [branch L18: GATE LINEUP: FAIL (9)] [master D04: GATE LINEUP: FAIL (6)]
+DMGSCAR          branch FAIL | master FAIL  (also red on master)   [branch L18: GATE DMGSCAR: FAIL (2 of 111)] [master D04: GATE DMGSCAR: FAIL (2 of 111)]
 PILOTPAGE        branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE PILOTPAGE: FAIL (4)] [master D05: ]
 SKISARDENT       branch FAIL | master NOT RUN  (not run yet)   [branch L19: GATE SKISARDENT: FAIL (1)] [master D05: ]
 ROUTE            branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL] [master D05: ]
@@ -96,5 +96,27 @@ red rows, branch vs master (word for word; a row is matched by its text without 
   MAPBAKE: 2 red row(s) on branch, 0 on master; 2 branch only, 0 master only
     branch only: FAIL the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
     branch only: FAIL the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+  TAILWHEEL: the same 1 red row(s) on both
+  FLIGHTQ: the same 1 red row(s) on both
+  TAXICLEAR: 23 red row(s) on branch, 11 on master; 12 branch only, 0 master only
+    branch only: FAIL 3 stock build w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    branch only: FAIL 3 stock build xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    branch only: FAIL 3 stock build w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    branch only: FAIL 3 stock build w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    branch only: FAIL 3 Cessna 172 (F-HCSN) w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    branch only: FAIL 3 Cessna 172 (F-HCSN) xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    branch only: FAIL 3 Cessna 172 (F-HCSN) w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    branch only: FAIL 3 Cessna 172 (F-HCSN) w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    branch only: FAIL 6 Jolene w7 stock build route out[1] keeps 8.00 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+    branch only: FAIL 6 Jolene w7 Cessna 172 (F-HCSN) route out[1] keeps 8.50 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+    branch only: FAIL 6 Jolene w7 the user's Cub route out[1] keeps 8.35 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+    branch only: FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  LINEUP: 9 red row(s) on branch, 6 on master; 4 branch only, 1 master only
+    branch only: FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    branch only: FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    branch only: FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    branch only: FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    master only: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  DMGSCAR: the same 2 red row(s) on both
 
 SKIPs: none
