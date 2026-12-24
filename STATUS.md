@@ -1,14 +1,15 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T20:46:37Z (UTC)
+- updated: 2026-12-24T20:57:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
-- last progress: 20:46Z [run_gates] 491/510 jobs done · running DMGCERT 4 s | totals: 134 PASS, 21 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 20:57Z cubflash-2 FINISHED (12 PASS)
 - queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end)
 2. skinflip-1 (from * Livery; a READY candidate = landing job, so ahead of reds-fulltip-2 by the standing rule): core node battery on claude/skinflip-wip bc4c137c5 and its base a3afe4d99 (skinsurf-1), build each, --jobs=2; 461 gates each tree (identical lists), the 20 browser/timing rows SKIPPED. STARTS HERE when the livery-defmap-gates candidate battery ends; its base side on a helper if a start is allowed.
 3. reds-fulltip-2 (from * A0 REDS with A0's go; ref 88761dc5a, list fulltip/reds-fulltip-2.txt @ e8c6f5ee7 (updated: SKIS, UNIFY, WS109, SLOPE, GLIDE, APSMOOTH moved to another worker), no build, one lane): STARTS on whichever frees first: HERE when the livery-defmap-gates candidate battery ends, or on the parked helper session_01RorUqHfDobXdZ7qLZc12q6 (created 18:38Z, its start refused for the session limit; asked again when the base helper ends) (the sender: "start when your current job ends"). Pre-read: 106 gates + DERIVED 10 of 46. SKIPPED-BROWSER here (W8 is node only; README: "if it can't run there, write SKIPPED-BROWSER"): PRECISE, GARAGEBUGS-PAGE (plane_shot.js), NOCONES (page_rig.js), DMGCERTCOST (its own Chrome) - taken out of their lines; the NOCONES and DMGCERTCOST lines are then empty and not run. CLOUD (hand-checked node) and the node-page gates (ENGHEADS-PAGE, SIMDIVERGE, BOOTLIFT, DMGUPLOAD, GARAGEIDS: tools/_page_node.js) run. tools/run_gates_long.js (an uncommitted runner copy, timer 3 h) is made as the list says and never committed.
+4. topdir-1 (from * Livery; not a ready candidate, so FIFO after reds-fulltip-2, which came first; the sender asked 'after cubflash-2 and skinflip-1'): core node battery on claude/topdir-wip 935e36e34 + base 88761dc5a (no full battery of 88761dc5a held here: reds-fulltip-2 runs only a fifth of it, so the base is run too), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -72,6 +73,7 @@
 - wxbase-3 (from * World; ca43f895e brutus-1 tip, FRAMECOST --verbose; same helper): GATE FRAMECOST: FAIL (17) - the SAME 17 rows as wxwarm-3 word for word (checked by W8): the fix adds no FRAMECOST red. out: claude/ci-results-wxbase-3 @ 4ebdb5b79
 - reds-fcwbis-1 (from * A0 REDS, brutus-1 BLOCKER; be8b84636 bis.sh, p_fcw.sh, df5e50ba9..c6ff5cd98): END 0, 11 steps, none skipped, no kills. stage 1 first bad 6f3555491 'brutus-1: merge planes-cabin-1-2'; stage 2 first bad 8b03a3c53 'CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip' - itself a merge whose two parents are on the good side (16bd96f0b probed good; b1bf1f6a8 an ancestor of the good end). DC-3 lifts off 40.9-54.1 s when good, 'NO lift-off in 75 s' when bad. Stage-1 push made at once. out: claude/ci-results-reds-fcwbis-1 @ 4033829c64a4
 - cubflash-1 (from * Livery; card claude/cubflash-wip 274518b01 vs base 88761dc5a, 12 node gates): card 11 PASS / 1 FAIL, base 12 PASS. SKINMAT card-only: 'FAIL kit: a pattern does not name its colour slots ... — Cub flash'. out: claude/ci-results-cubflash-1 @ 776cd2e61574
+- cubflash-2 (from * Livery; claude/cubflash-wip ffd706396, 12 node gates): 12 PASS / 0 FAIL (SKINMAT's cubflash-1 row gone). out: claude/ci-results-cubflash-2 @ a34697400751
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
@@ -79,3 +81,4 @@
 - ws563-a (from * Garage, WS-563): WITHDRAWN by its sender before it started (moved to WORKER-3 as ws563-b). Not run.
 - livery-census-1 (from * Livery, 03:54Z): DECLINED, not run - jobs/livery_census_1.sh @ 88934e57a runs flyDiy/tools/program_census.js, which spawns headless Chrome (--headless=new --remote-debugging-port, CDP); WORKER-8 is node only (browser/CDP runs refused by its standing rules, gate or measurement). Nothing was checked out, built or pushed. It needs a runner with a browser (the box/page rig, or a session whose rules allow headless Chrome).
 - reds-fullbr-3 (from * A0 REDS, full count of brutus-1's tip c6ff5cd98): WITHDRAWN by its sender before it started ('A0: wx-warm-3 comes first'; another worker takes the list). Nothing was run here, so nothing was pushed to claude/ci-results-reds-fullbr-3.
+- reds-fullb2-3 (from * A0 REDS, brutus-2 3d854a84c): DROPPED by its sender before it started (another worker runs it). Nothing run or pushed.
