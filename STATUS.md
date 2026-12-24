@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 07:09Z
+# WORKER-2 status, 2026-12-24 07:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -904,6 +904,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:07 zones master: IMPSHARE alone on master PASS; DERIVED list:106 (Spitfire WIP) on master FAIL (s1X DIFFER 3): also red on master. Now: IMPSHARE and CLOUDSOFT alone on the branch (main lane, rebuilt at c383342fa)
 - 07:09 URGENT reds-bfc-cp (* A0 REDS, answer within ~75 min): FRAMECOST bisect on brutus-1's first-parent line (43 commits, ~8 probes), bis.sh as given, in a throwaway worktree (wta12) at 352335c33; THRS cub boot/garage compile draws.total 6450 (a count, not a time, so this box is fit). The box is kept for it: zones branch IMPSHARE/CLOUDSOFT alone stopped (rerun later), brutus1-g5 master lines 2-3 held. 'w_brutus1' is not on origin; claude/a0-brutus-1 fetched, both ends present. Partial push at 'stage 1 first bad:', then END
 - 07:09 brutus1-g5 master side so far (9bc7a13a5): DERIVED by plane: list:27 Ultralight twin on floats and list:58 PC-6 on Wiplines PASS on master (NEW on the card); list:126 Baron is not on master (a card-only plane). Gates: FLIGHTQ (1), DMGCLUSTERS, NODUMMY also red on master; SKIS, ENGUNITS, TANKTAIL PASS on master (NEW on the card). ROUNDTRIP and DMGPAGEW on master held until the urgent bisect ends
+- 07:26 zones-full-1-ma DONE (HELPER-A) 158c2c4db: master PASS 2 / FAIL 8: UNIFY (all 4), ENGCONFIG (7), BOOTLIFT (1), DMGDAMP (4), DMGTYRE (5), CONTACT (7), DESIGNSIM (2), RADIALDIV (3) also red on master; CLOUDSOFT PASS, WS109 PASS (branch-only: shard 0 FAIL (1) on the branch). HELPER-A now: zones-full-1-ab (IMPSHARE, CLOUDSOFT alone on the branch c383342fa), then brutus1-g5-am (ROUNDTRIP, DMGPAGEW alone on master 9bc7a13a5); so my main lane drops those reruns and the side lane drops brutus master lines 2-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
