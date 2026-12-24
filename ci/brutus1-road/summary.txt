@@ -1,1 +1,61 @@
-RUNNING brutus1-road (helper 19): card 088e2a387 done (PASS 4 / FAIL 2 / NO VERDICT 0 of 6: FRAMECOST FAIL (23), ROUNDTRIP FAIL (4)); master 9bc7a13a5 running
+DONE brutus1-road: card 4/2/0, master 4/2/0
+(P/F/NV of 6. card = 088e2a387 (claude/a0-brutus-1, built here), master = 9bc7a13a5 (built, not built here); each side run alone at --jobs=1; no SKIPPED gate: FRAMECOST ran in full on SwiftShader software GL and printed its own GATE line, so it counts by that line)
+
+== GATE lines, both sides (word for word) ==
+ROUNDTRIP: card FAIL | master FAIL
+   card: GATE ROUNDTRIP: FAIL (4)
+   master: GATE ROUNDTRIP: FAIL (1)
+ROADLOD: card PASS | master PASS
+   card: GATE ROADLOD: PASS
+   master: GATE ROADLOD: PASS
+PAVEMENT: card PASS | master PASS
+   card: GATE PAVEMENT: PASS
+   master: GATE PAVEMENT: PASS
+MATONCE: card PASS | master PASS
+   card: GATE MATONCE: PASS
+   master: GATE MATONCE: PASS
+FRAMECOST: card FAIL | master FAIL
+   card: GATE FRAMECOST: FAIL (23)
+   master: GATE FRAMECOST: FAIL (15)
+COMMITHYGIENE: card PASS | master PASS
+   card: GATE COMMITHYGIENE: PASS
+   master: GATE COMMITHYGIENE: PASS
+
+== ROUNDTRIP roll-out MB rows (Cub first, then Cessna), word for word ==
+card cub:   ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 17 / 0 (roll-out 2: the new aeroplane's own))
+card cessna:   ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 19 / 0 (roll-out 2: the new aeroplane's own))
+master cub:   ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 14 / 30 / 0 (roll-out 2: the new aeroplane's own))
+master cessna:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+== ROUNDTRIP FAIL rows, word for word ==
+card:   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+card:   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+card:   FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
+card:   FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+master:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+== FRAMECOST FAIL rows by name: NEW (card only) / same (both) / only on master ==
+  [NEW]   card: FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [NEW]   card: FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  [NEW]   card: FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  [NEW]   card: FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  [same]  card: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4192   | master: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  [same]  card: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654   | master: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  [same]  card: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608   | master: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  [same]  card: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480   | master: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+  [same]  card: FAIL cub boot/garage:landing/draws.total rose 12304 -> 13225   | master: FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  [same]  card: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63336   | master: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+  [same]  card: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602   | master: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  [NEW]   card: FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [NEW]   card: FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  [NEW]   card: FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  [NEW]   card: FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  [same]  card: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4841   | master: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  [same]  card: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489   | master: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  [same]  card: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608   | master: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  [same]  card: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736   | master: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+  [same]  card: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15172   | master: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  [same]  card: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70999   | master: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+  [same]  card: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107   | master: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  [same]  card: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962   | master: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+(card 23 rows, master 15 rows; NEW 8, same 15, only on master 0)

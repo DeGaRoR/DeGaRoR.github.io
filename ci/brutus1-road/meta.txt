@@ -1,0 +1,25 @@
+job: brutus1-road (* A0 Assist), helper 19; job file brutus1-road.txt @ 3b6d3df49 followed literally, from flyDiy/ (so the logs were written to flyDiy/ci/brutus1-road/ in each worktree, then copied here)
+CARD 088e2a3870f2b424048a601752156a187cb5ed67: HEAD checked ; build exit 0 (build.log; never committed)
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP,ROADLOD,PAVEMENT,MATONCE,FRAMECOST,COMMITHYGIENE > ci/brutus1-road/card.log 2>&1 ; exit 1 ; UTC 2026-12-24T07:02:17Z -> 2026-12-24T07:34:49Z
+MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44: HEAD checked ; not built (BUILT)
+  same command > ci/brutus1-road/master.log ; exit 1 ; UTC 2026-12-24T07:34:49Z -> 2026-12-24T08:06:38Z
+claim: CLAIMED by helper 19 2026-12-24T07:01:35Z (993a38a05)
+nproc 4 ; node v22.24.0 ; memory 16087 MB ; Chrome: the pre-installed Playwright Chromium, found without CHROME= ; ran beside: nothing
+dmesg kills: [47359.006953] Memory cgroup out of memory: Killed process 17964 (chrome) total-vm:1538829032kB, anon-rss:4565356kB, file-rss:2160kB, shmem-rss:112188kB, UID:0 pgtables:24376kB oom_score_adj:300
+[47705.530683] Memory cgroup out of memory: Killed process 17790 (node) total-vm:116453756kB, anon-rss:10723476kB, file-rss:34336kB, shmem-rss:0kB, UID:0 pgtables:87216kB oom_score_adj:0
+[48227.844779] Memory cgroup out of memory: Killed process 18191 (chrome) total-vm:1536688772kB, anon-rss:5853788kB, file-rss:2068kB, shmem-rss:186556kB, UID:0 pgtables:33516kB oom_score_adj:300
+[60836.350694] Memory cgroup out of memory: Killed process 24396 (node) total-vm:72229780kB, anon-rss:7540120kB, file-rss:36984kB, shmem-rss:0kB, UID:0 pgtables:47996kB oom_score_adj:0
+[61180.807200] Memory cgroup out of memory: Killed process 24472 (node) total-vm:72254628kB, anon-rss:7567416kB, file-rss:37028kB, shmem-rss:0kB, UID:0 pgtables:46608kB oom_score_adj:0
+git status --porcelain (card):
+ D flyDiy/career_core.67203272.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? flyDiy/career_core.51ee2b1b.js
+?? flyDiy/ci/
+git status --porcelain (master):
+?? flyDiy/ci/
