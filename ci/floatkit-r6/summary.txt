@@ -1,0 +1,121 @@
+RUNNING floatkit-r6: REF 30/5/0, B not run (P/F/NV); four leaves: .spec.cage.fltKitPrevDrop file undefined -> bake 0; gates differing REF vs B: n/a; four_rows.diff n/a
+floatkit-r6 (* Planes seaplanes, WS-270, via WORKER-2): REF b6c708cd311e0ab85696e8398aaeb81f729058a5, B c6ff5cd984a9740ffb00f384d63034bfb78b96f5. Verdicts from each gate's own GATE lines only; no gate or baseline edited; nothing committed to either ref.
+NOTE: engconfig_fixtures.js --write also changed tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json, tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json; their leaves were recorded (below, "other files changed by --write") and they were then RESTORED to HEAD, so REF's gates and engconfig ran with only the four re-saved.
+
+== exit codes, HEAD checks, skips, reruns, restores (meta.txt)
+  ref: HEAD checked b6c708cd311e0ab85696e8398aaeb81f729058a5 (status after checkout: 0 changes)
+  ref step build: exit 0  (2026-12-24T12:29:55Z .. 2026-12-24T12:30:01Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/REF_build.log 2>&1
+  ref step efx-before: exit 1  (2026-12-24T12:30:01Z .. 2026-12-24T12:31:27Z)  node tools/engconfig_fixtures.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/efx_before.log 2>&1
+  ref step efx-write: exit 0  (2026-12-24T12:31:27Z .. 2026-12-24T12:31:44Z)  node tools/engconfig_fixtures.js --write > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/efx_write.log 2>&1
+  ref step four-diff: exit 0  (2026-12-24T12:31:44Z .. 2026-12-24T12:31:44Z)  git diff --no-color -- tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/four.diff
+  ref step four-leaves: exit 0  (2026-12-24T12:31:44Z .. 2026-12-24T12:31:44Z)  node -e "const a=require('./'+process.argv[1]),b=JSON.parse(require('child_process').execSync('git show HEAD:flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json'));const out=[];(function w(x,y,p){if(JSON.stringify(x)===JSON.stringify(y))return;if(x&&y&&typeof x=='object'&&typeof y=='object'){for(const k of new Set([...Object.keys(x),...Object.keys(y)]))w(x[k],y[k],p+'.'+k);}else out.push(p+' file '+JSON.stringify(y)+' -> bake '+JSON.stringify(x));})(a,b,'');console.log(out.join('\n')||'none')" tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/four_leaves.txt
+  REF: git status after --write:  D flyDiy/career_core.67203272.js  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/lab/index.html  M flyDiy/lab/sw.js  M flyDiy/sw.js  M flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json  M flyDiy/tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json  M flyDiy/tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json  M flyDiy/tools/flight_core.js  M flyDiy/version.json ?? flyDiy/career_core.eb215d47.js ?? flyDiy/handbook.77c5e16d.js 
+  REF: tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json restored to HEAD (REF runs with ONLY the four re-saved; its leaves in other_leaves.txt)
+  REF: tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json restored to HEAD (REF runs with ONLY the four re-saved; its leaves in other_leaves.txt)
+  REF: status before gates:  D flyDiy/career_core.67203272.js  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/lab/index.html  M flyDiy/lab/sw.js  M flyDiy/sw.js  M flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json  M flyDiy/tools/flight_core.js  M flyDiy/version.json ?? flyDiy/career_core.eb215d47.js ?? flyDiy/handbook.77c5e16d.js 
+  ref: gates start, nproc 4, loadavg 1.62 1.31 0.88 1/152 4255
+  ref step gates: exit 1  (2026-12-24T12:31:45Z .. 2026-12-24T13:33:19Z)  timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATKIT,STARTER,NEWPLANE,NEWPLANE-BUILDS,STARTCHOOSER,ARCHETYPES,DESIGN,DESIGNCHECK,AIDS,PROPCLEAR,PROPFIT,SAVE,BENCH,ENGCONFIG,ENGINEDIALS,FRAMES,PARTS,PROCURE,TECH,TUTORLOCK,TUTORWALK,WATERRAMP,FLOATS,WIPLINE,SEAPLANE,FLOATSCLASSIC,FLOATSCLASSIC-WATER,HYDROTRIM,SIMWORKER-FLOAT,JOINPARITY,ENERGY,BOATLAB,CARDS,FLEET,BUILD > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-floatkit-r6/REF_gates.log 2>&1
+
+== four_leaves.txt (in full)
+  .spec.cage.fltKitPrevDrop file undefined -> bake 0
+
+== other files changed by --write, and their leaves
+  == tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json
+  .spec.cage.fltKitPrevDrop file undefined -> bake 0
+  .spec.cage.eng_cylK file undefined -> bake 1.352
+  .spec.cage.eng_coverStyle file undefined -> bake 1
+  .spec.cooling.headsOut file 0.01672 -> bake 0
+  .spec.cooling.headsAll file 0.26756 -> bake 0.21828
+  == tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json
+  .spec.cage.stSpan file 0.9785904895079652 -> bake 0.9785904895079651
+  .spec.cage.stChord file 0.9785904895079652 -> bake 0.9785904895079651
+  .spec.cage.fltKitPrevDrop file undefined -> bake 0
+  .spec.cage.eng_coverStyle file undefined -> bake 4
+  .spec.controls.elevator.chord file 0.2493838305640188 -> bake 0.2493838305640187
+
+== GATE lines, REF | B
+  FLOATKIT             PASS: PASS  |  not run
+  STARTER              PASS: PASS  |  not run
+  NEWPLANE             PASS: PASS  |  not run
+  NEWPLANE-BUILDS      PASS: PASS  |  not run
+  STARTCHOOSER         PASS: PASS  |  not run
+  ARCHETYPES           FAIL: PASS / PASS / FAIL (3) / PASS  |  not run
+  DESIGN               PASS: PASS  |  not run
+  DESIGNCHECK          FAIL: FAIL  |  not run
+  AIDS                 PASS: PASS  |  not run
+  PROPCLEAR            PASS: 38 cards, each disc >= 0.1 m over the ground braked at rest / PASS  |  not run
+  PROPFIT              PASS: PASS  |  not run
+  SAVE                 PASS: PASS  |  not run
+  BENCH                PASS: PASS  |  not run
+  ENGCONFIG            FAIL: FAIL  |  not run
+  ENGINEDIALS          PASS: PASS  |  not run
+  FRAMES               PASS: PASS  |  not run
+  PARTS                PASS: PASS  |  not run
+  PROCURE              PASS: PASS  |  not run
+  TECH                 PASS: PASS  |  not run
+  TUTORLOCK            PASS: PASS  |  not run
+  TUTORWALK            PASS: PASS  |  not run
+  WATERRAMP            PASS: PASS  |  not run
+  FLOATS               PASS: PASS  |  not run
+  WIPLINE              PASS: PASS  |  not run
+  SEAPLANE             PASS: PASS  |  not run
+  FLOATSCLASSIC        PASS: PASS  |  not run
+  FLOATSCLASSIC-WATER  FAIL: FAIL  |  not run
+  HYDROTRIM            PASS: PASS  |  not run
+  SIMWORKER-FLOAT      PASS: PASS  |  not run
+  JOINPARITY           PASS: PASS  |  not run
+  ENERGY               PASS: PASS  |  not run
+  BOATLAB              PASS: PASS  |  not run
+  CARDS                FAIL: FAIL  |  not run
+  FLEET                PASS: PASS  |  not run
+  BUILD                PASS: PASS  |  not run
+
+== gates differing: (both sides not run yet)
+
+== four_rows.diff (B -> REF): not yet
+
+== four_rows_REF.txt: not yet
+
+== four_rows_B.txt: not yet
+
+== FLOATKIT last 40 lines on REF
+    ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+    ok     ...a saved 1450 floatplane with a land pitch too: no row written, no height fit armed
+  ROWS
+    ok     Wipline 2350: McCauley 1A200/WFA8243 (82 x 43 in) - Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)
+    ok     Wipline 2100: McCauley 1A200/DFA8243 (82 x 43 in) - Cessna 172I-N / 172P on Wipline 2100 (Wipaire's 172 page)
+    ok     EDO 1320: McCauley 1A90CF / 1B90CM (74 in) - Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)
+    ok     their sources are written beside them
+    note   no certified propeller found, the pitch alone: Wipline 1450, Wipline 3000, Wipline 3450, Wipline 3730, Wipline 3900, Wipline 4000, Wipline 6000, Wipline 6100, Wipline 7000, Wipline 8000, Wipline 8750, Wipline 10000, Wipline 13000, EDO 1650, EDO 2000, EDO 2440, EDO 2870, EDO 4580, EDO 7170, EDO 78-28000
+  CARD
+    ok     the card names the propeller and the one it replaces
+    ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+    ok     OK and undo, shown
+    ok     undo puts the floats off and rebuilds
+    ok     a model with no row: the card says the pitch changed, from what, and why
+    ok     ...and the height, from and to
+  HEIGHT
+    ok     the clearance is the design check's own (0.3 m)
+    ok     a disc short of it: the keel goes down to it (0.55 -> 1.00)
+    ok     a disc already clear: not moved (never raised)
+    ok     the bake reads the engine panel's list (77 engines, the Cub's O-200 is no. 1)
+    ok     the page loads the engine list before the float kit (build.js)
+    ok     the new aeroplane's fit reads the same clearance
+    ok     the chooser's Cub on floats: its disc -0.14 m over the water as baked, 0.31 m as born (keel 1 m)
+    ok     ...with the seaplane pitch, its land pitch kept (seaplane)
+    ok     ...and the Cub on wheels is born without them
+    ok     the editor's reading of the disc over the water agrees with the design check's (-0.142 / -0.142 m)
+    ok     and lowers the same Cub to the same height (1 m; the birth 1)
+  SAVED
+    ok     pa18_floats_2026-10-23.json opened: [1.91,"standard",2,1,0,1.91]
+    ok     client_cub_floats_2026-11-13.json opened: [1.91,"seaplane",2,1,0,1.91]
+    ok     cessnaFloatsWOrks.json opened: [2.06,"standard",2,1.08,0,2.06]
+    ok     Twin_busher_floats_4b.json opened: [1.91,"climb",3,0.87,0,1.91]
+    ok     pc6_floats_2026-11-13.json opened: [2.54,"climb",3,1.75,0,2.54]
+  FLOWN
+    ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+    ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+    ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+  
+  FLOATKIT: 51/51 ok
+  GATE FLOATKIT: PASS

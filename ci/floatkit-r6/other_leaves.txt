@@ -1,0 +1,12 @@
+== tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json
+.spec.cage.fltKitPrevDrop file undefined -> bake 0
+.spec.cage.eng_cylK file undefined -> bake 1.352
+.spec.cage.eng_coverStyle file undefined -> bake 1
+.spec.cooling.headsOut file 0.01672 -> bake 0
+.spec.cooling.headsAll file 0.26756 -> bake 0.21828
+== tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json
+.spec.cage.stSpan file 0.9785904895079652 -> bake 0.9785904895079651
+.spec.cage.stChord file 0.9785904895079652 -> bake 0.9785904895079651
+.spec.cage.fltKitPrevDrop file undefined -> bake 0
+.spec.cage.eng_coverStyle file undefined -> bake 4
+.spec.controls.elevator.chord file 0.2493838305640188 -> bake 0.2493838305640187

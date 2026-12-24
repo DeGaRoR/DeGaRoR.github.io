@@ -1,0 +1,12 @@
+diff --git a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+index 1e86cf411..c6581e2d5 100644
+--- a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
++++ b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+@@ -1046,6 +1046,7 @@
+    "fltKitPrevN": 0,
+    "fltKitPrevMat": 0,
+    "fltKitPrevPitch": -1,
++   "fltKitPrevDrop": 0,
+    "acc_fuelCap_sL": 0,
+    "acc_fuelCap_lv": 0,
+    "acc_fuelCapWing_sL": 0,
