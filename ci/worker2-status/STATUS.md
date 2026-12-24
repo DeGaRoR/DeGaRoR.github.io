@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 13:11Z
+# WORKER-2 status, 2026-12-24 13:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -954,6 +954,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:03 zones-fix-3's waiting task stopped before it ran anything (its 2 h cap started at 12:22 and would cut it mid-run); relaunched fresh when the h-trace ends
 - 13:06 skihold-1 PART b DONE (2af05198f, corrected d8827f2e2): b (brutus-1 + SKI-HOLD) and B (brutus-1) the SAME on all 9 gates and every row: SKISARDENT FAIL (2), SKIS FAIL (5), UNIFY, ALTIPORT (3 shards), TAILWHEEL (1), TAKEOFF red on both; SKISFLY, SNOWFLY, PILOT PASS. (The first push listed run_gates' timing table as rows 'only on one side'; corrected.) h-trace running
 - 13:11 skihold-1 PART h-trace DONE (c00128445): h skis_packed take-off traced, exit 0: first yield at t 98.15 in TAXI (2.69 m/s, 30 m off the strip's line); capsized at 99.7 (bank 91 deg, 2.4 m/s); 4786 yields, 27 breaks; ends in FLARE at t 102.5; 8 says in summary. zones-fix-3 started 13:11:48 (fresh task)
+- 13:33 floatkit-r6 REF in (HELPER-A 1ab5f7a4d): four's leaves exactly 'fltKitPrevDrop undefined -> 0'; --write also rewrote pushpull and trimotor (leaves recorded, restored to HEAD); REF 30 PASS / 5 FAIL (ARCHETYPES, DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS), FLOATKIT PASS. engconfig rows, then B running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
