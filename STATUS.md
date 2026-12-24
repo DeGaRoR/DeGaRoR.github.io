@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 16:20Z
+# WORKER-2 status, 2026-12-24 16:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **twin-posewin-2**, started 16:13Z
+- **ef2-gates-1/P1**, started 16:26Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -994,6 +994,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:13 wingfence-g5 DONE (7c43fde32): ANSWER: the branch's engines sit where BASE puts them with NO fence (br vs ba0: x 1.0170318045 vs 1.0170317753, y 2.0600787401 vs 2.0600787692, i.e. within 0.03 um), not where BASE puts them with its fence (1.01535 / 2.05989, the same diff as g3/g4). So BASE's fence moves the nacelles; the branch (which keeps fences out of the probes) matches fence-free BASE. Note the branch's engines value is the same as in g3 and g4, so those branches already placed them fence-free. def br vs ba: still only beams A/c/k; Cessna STOL identical; 6 branch gates all PASS (STOL, FINALCLEAR, CLIP, COMMITHYGIENE, GEOPARITY, JOINPARITY). My box idle
 - 16:14 twin-posewin-2 (* Twin Otter perf via A0 Integration; 44d472cf1 = 10fcee2d8 + 4 commits: GPS repaint skip, the pose read-outs; twin_bisect adds no spawn/exec/writes) running on my box now (box was free)
 - 16:20 ef2-gates-1 (A0 for * Perf Lead; 16272f708 claude/perf-editfast-2) queued after twin-posewin-2: P1 = build + EDITFAST, CAGEFIT, ACCEPT, ROUNDTRIP, FRAMECOST, COMMITHYGIENE at --jobs=2; then EDITFASTEQ's 4 shards each alone (the gate file run as run_gates spawns it, --shard=i/4, 1800 s each), two shards a task to fit the 2 h cap; pushed after each phase, ls-remote checked
+- 16:26 twin-posewin-2 DONE (38f2ee66c): TWIN_BISECT_OK. 10 POSEWIN lines (v2 then v1, 5 arms each). Every tolerance arm says why {"inside":300} and eye-minus-R p50 0 (R ~349 m, cam orbit): the eye sat inside R on every frame. Skipped share: v2 AP 0 / HAND tol+link-only 0.16 / tol no link-only 0.82 / posetol=0 0.75; v1 AP 0 / 0.12 / 0.46 / 0 (that last arm only 145 frames, link move 0.6). link-only 0 everywhere; max skipped px 0. Buffer KB a frame: v2 HAND 802 (tol, no link-only) to 3598 (link-only); AP ~4.4-4.7 MB. ef2-gates-1 P1 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1002,6 +1003,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| twin-posewin-2 | 16:26 | end | DONE twin-posewin-2: TWIN_BISECT_OK; HEAD 44d472cf1862e39f66c44156a133b713611b74b2 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); twin_bisect --mode page --posewin exit 0 16:26:01; -- the POSEWIN lines |
 | wingfence-g5 | 16:13 | end | wingfence-g5: spec br vs ba: .engines[0].x: 1.0170318044861983 / 1.0153461823379826; engines br vs ba0 (no fence): .engines[0].x: 1.0170318044861983 / 1.0170317753047577; branch gates: STOL: PASS FINALCLEAR: PASS CLIP: PASS COMMITHYGIENE: PASS GEOPARITY: PASS JOINPARITY: PASS; br: HEAD 99fedb1003c9039b2b64ccddb27854e9a5e3c123 checked (git rev-parse HEAD in /workspace/wt); ba: HEAD 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 checked (git rev-parse HEAD in /workspace/wtfix); ba: ci_input/ copied in from 99fedb1003c9039b2b64ccddb27854e9a5e3c123 (git archive): ci_input/wingfence-g2/probe2.js ci_input |
 | twin-weld-1 | 16:06 | end | DONE twin-weld-1: v1, v2, v2-WIN; HEAD d8e872ec88ed003bc03075ee02524c49d412da61 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); v1: exit 0 16:00:30; v2: exit 0 16:03:35; v2-WIN: exit 0 16:06:38; -- AIRCRAFT WELD, OWNERS, PAGE and TWIN_BISECT_OK / FAILED lines; 3:PAGE v1 (laptop): frame 63.4 ms (p90 67.38), render 20.19 / draws {"other":581} / tris {"other":6136252} / programs 215 / tex uploads: 1326 calls on 60/60 frames, 1.53 MB / boot 143 s, roll-out 1 s, page errors 108; 6:   OWNERS (draws / tris / verts / geo KB / non-indexed geos / side / attributes):; 44:   |
 | wingfence-g4 | 15:56 | end | wingfence-g4: Twin Otter spec br vs ba: .engines[0].x: 1.0170318044861983 / 1.0153461823379826; def br vs ba: .beams[0].A: 0.0007778922758869888 / 0.0007778939697399239; branch gates: STOL: PASS CLIP: PASS COMMITHYGIENE: PASS GEOPARITY: PASS JOINPARITY: PASS; HEAD 88d9edf186b9ea6613cffc080384d65371bc15c4 checked (git rev-parse HEAD in /workspace/wt); br build exit 0; br spec exit 0; br probe2 exit 0; BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over (the only source file changed: flyDiy/src/core/63_gen_wing.js ); ba build exit 0; ba spec exit 0; ba probe2 |
