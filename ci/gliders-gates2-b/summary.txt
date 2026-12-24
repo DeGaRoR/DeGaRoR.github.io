@@ -130,3 +130,5 @@ B38 PREMCOOK PASS
 B38 COOKRETRY PASS
 B38 TARR PASS
 B38 BC7 PASS
+
+No gate was CUT, so no gate needed a re-run alone. 'FAIL' after JOINPARITY: the gate's line is 'GATE JOINPARITY: 3 FAIL'.
