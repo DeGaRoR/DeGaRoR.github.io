@@ -1,5 +1,5 @@
 reds-fullb2-4a on 3d854a84c27e3d19210c3d96f2d6763cb9284177 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 3 of 14 lines done; updated 23:26:40Z
+RUNNING (WORKER-10, its own container, one lane): 4 of 14 lines done; updated 23:28:55Z
 
 line 00 (node tools/build.js   # brutus-2 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -14,19 +14,19 @@ WINGSPLIT PASS  | GATE WINGSPLIT: PASS
 SURF PASS  | GATE SURF: PASS
 WIRES PASS  | GATE WIRES: PASS
 ANIMALS PASS  | GATE ANIMALS: PASS
-WINDRASTER pending (line 03)
-SOILWET pending (line 03)
-CABIN pending (line 03)
-BAY pending (line 03)
-PATCHFAR pending (line 03)
-MISSIONPROPS pending (line 03)
-CERTGATES pending (line 03)
-MIXLEAD pending (line 03)
-CREWSYM pending (line 03)
-HOUSE pending (line 03)
-PAVEMENT pending (line 03)
-MOUNT pending (line 03)
-NEWPLANE pending (line 03)
+WINDRASTER PASS  | GATE WINDRASTER: PASS
+SOILWET PASS  | GATE SOILWET: PASS
+CABIN PASS  | GATE CABIN: PASS
+BAY PASS  | GATE BAY: PASS
+PATCHFAR PASS  | GATE PATCHFAR: PASS
+MISSIONPROPS PASS  | GATE MISSIONPROPS: PASS
+CERTGATES PASS  | GATE CERTGATES: PASS
+MIXLEAD PASS  | GATE MIXLEAD: PASS
+CREWSYM PASS  | GATE CREWSYM: PASS
+HOUSE PASS  | GATE HOUSE: PASS
+PAVEMENT PASS  | GATE PAVEMENT: PASS
+MOUNT PASS  | GATE MOUNT: PASS
+NEWPLANE PASS  | GATE NEWPLANE: PASS
 GPSFACE pending (line 04)
 BEAMSIMD pending (line 04)
 TRAILER pending (line 04)
@@ -63,4 +63,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   TUTORWALK SKIPPED-BROWSER
 
-counts so far: PASS 11 / FAIL 0 / NO VERDICT 0 / SKIPPED 4
+counts so far: PASS 24 / FAIL 0 / NO VERDICT 0 / SKIPPED 4
