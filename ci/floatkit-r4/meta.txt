@@ -1,0 +1,4 @@
+efx_before exit 1
+efx --write exit 0
+leaves exit 0
+B: HEAD e3848d64a1cbc54881415a11b3e9864f6bde1763 checked; build exit 0 09:21:21 (wtfix; never committed)
