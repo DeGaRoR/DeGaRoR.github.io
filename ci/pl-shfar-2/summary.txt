@@ -1,0 +1,24 @@
+No gate said SKIPPED-BROWSER (Chromium, headless, SwiftShader on this box).
+pl-shfar-2 at b7817350336396c0b9dac6c3ce2ea1d60466c638 (rev-parse b7817350336396c0b9dac6c3ce2ea1d60466c638); local build 5e5de59e3c4c, not committed; alone on the box; command run exactly as given; every gate id exists in this tree
+ref sha: b7817350336396c0b9dac6c3ce2ea1d60466c638
+exit code: 0
+build id: 5e5de59e3c4c
+
+== GATE lines ==
+GATE WORLDRENDER: PASS
+GATE SHADOWSKY: PASS
+GATE LIGHT: PASS
+GATE COMMITHYGIENE: PASS
+GATE PATCHFAR: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+WORLDRENDER PASS     9.0 s
+SHADOWSKY PASS     0.2 s
+LIGHT     PASS     9.2 s
+COMMITHYGIENE PASS     4.0 s
+PATCHFAR  PASS     0.1 s
+total             22.5 s
+BATTERY: PASS

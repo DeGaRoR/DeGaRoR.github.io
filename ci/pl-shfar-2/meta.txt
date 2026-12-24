@@ -1,0 +1,6 @@
+ref: pl-shfar-2
+sha: b7817350336396c0b9dac6c3ce2ea1d60466c638
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=SHADOWSKY,WORLDRENDER,LIGHT,PATCHFAR,COMMITHYGIENE --jobs=1
+start: 2026-12-24T07:46:17Z
+end: 2026-12-24T07:46:42Z
+node: v22.24.0
