@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T16:01:34Z (UTC)
+- updated: 2026-12-24T16:03:02Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (deform-sizedgates2 F + disc-e's PAVEXACT retry here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (deform-sizedgates2 F here, small jobs beside it); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -38,8 +38,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- disc-e (from * World · airfields; 644b09348 built; _liftcut_delta dump/cmp, terrain_match gamer, 8 gates; PREMISES SKIPPED-TIMING - its 9c is an 8 s wall-clock check; probes done; gates: 6 PASS, TERRAINMATCH FAIL, PAVEXACT's child OOM-killed at 14:44 ('the old child: exit null') -> retry alone after base ROUNDTRIP): HERE since 14:17Z. out: claude/ci-results-disc-e
-- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F batch 03 ran 15:18Z-; loop paused again after it for disc-e's PAVEXACT (which needs the box alone: its children take ~7 GB each), resumes by itself after; first started 12:31Z; M STARTED on baron-1 12:41Z -> claude/ci-results-deform-sizedgates2-m. out: claude/ci-results-deform-sizedgates2
+- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F batch 03 ran 15:18Z-; paused 15:50-16:02Z for disc-e's PAVEXACT; resumed at batch 04 16:02Z; first started 12:31Z; M STARTED on baron-1 12:41Z -> claude/ci-results-deform-sizedgates2-m. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
@@ -49,6 +48,7 @@
 - planes-freight-2 (from * Planes; 100f99541 = brutus 88761dc5a + the c172f FREIGHT_CARDS line: FREIGHT measuring, SNAPSHOTS, CONTRACTS, PROCURE, COMMITHYGIENE; and snapshots.js --write on master 9bc7a13a5, moved fields) -> claude/ci-results-planes-freight-2
 
 ## Finished
+- disc-e (from * World · airfields; 644b09348 built; HERE 14:17-16:02Z): DONE. reach.txt and tm_gamer.txt whole; no .bin files. Gates: 7 PASS (PAVEXACT PASS when run truly alone, after two OOM kills of its 7 GB children = NO VERDICT), TERRAINMATCH FAIL (strip p95 6.3-76.9 mm vs <= 5; wheel ground -20.1 mm; over-runs 50.6 m inside the patch; patch+pavement counts above master d1a754b94's), PREMISES SKIPPED-TIMING (an 8 s wall-clock check). out: claude/ci-results-disc-e
 - planes-snapwrite-2 (from * Planes; c6ff5cd98 built; HERE 15:34-15:50Z): DONE.
   - snapshots.js --write exit 0; the SNAPSHOTS-OF stamp is unchanged (the build files didn't move).
   - Written: SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE all PASS. Clean: FREIGHT FAIL (1 of 2570), 'c172f: FREIGHT_CARDS = its build measured off its mesh'; the other three PASS.
