@@ -1,0 +1,399 @@
+14:25:52 4171 39284 _ws109_check.js --shard=0/4
+14:25:52 4178 791768 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:25:52 4188 39236 _ws109_check.js --shard=1/4
+14:25:52 4195 779836 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:26:12 4171 58948 _ws109_check.js --shard=0/4
+14:26:12 4188 39236 _ws109_check.js --shard=1/4
+14:26:12 4195 780276 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:26:12 4243 758240 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:26:32 4171 58948 _ws109_check.js --shard=0/4
+14:26:32 4188 61148 _ws109_check.js --shard=1/4
+14:26:32 4243 794944 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:26:32 4272 563160 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:26:52 4171 58948 _ws109_check.js --shard=0/4
+14:26:52 4188 61148 _ws109_check.js --shard=1/4
+14:26:52 4272 779708 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:26:52 4284 642836 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:27:12 4171 58948 _ws109_check.js --shard=0/4
+14:27:12 4188 61148 _ws109_check.js --shard=1/4
+14:27:12 4272 780432 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:27:12 4284 792292 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:27:32 4171 58948 _ws109_check.js --shard=0/4
+14:27:32 4188 61148 _ws109_check.js --shard=1/4
+14:27:32 4272 780868 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:27:32 4284 793444 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:27:52 4171 58948 _ws109_check.js --shard=0/4
+14:27:52 4188 61148 _ws109_check.js --shard=1/4
+14:27:52 4272 780984 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:27:52 4284 793620 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:28:12 4171 58948 _ws109_check.js --shard=0/4
+14:28:12 4188 61148 _ws109_check.js --shard=1/4
+14:28:12 4272 781052 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:28:12 4284 793988 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:28:32 4171 58948 _ws109_check.js --shard=0/4
+14:28:32 4188 61148 _ws109_check.js --shard=1/4
+14:28:32 4272 781420 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:28:32 4284 794036 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:28:52 4188 61148 _ws109_check.js --shard=1/4
+14:28:52 4272 781980 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:28:52 4324 39256 _ws109_check.js --shard=2/4
+14:28:52 4331 746700 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:29:12 4188 61148 _ws109_check.js --shard=1/4
+14:29:12 4272 781980 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:29:12 4324 39256 _ws109_check.js --shard=2/4
+14:29:12 4331 775592 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:29:32 4188 61148 _ws109_check.js --shard=1/4
+14:29:32 4272 782916 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:29:32 4324 39256 _ws109_check.js --shard=2/4
+14:29:32 4331 775692 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:29:52 4188 61148 _ws109_check.js --shard=1/4
+14:29:52 4272 783116 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:29:52 4324 39256 _ws109_check.js --shard=2/4
+14:29:52 4331 776376 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:30:12 4188 61148 _ws109_check.js --shard=1/4
+14:30:12 4272 783100 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:30:12 4324 39256 _ws109_check.js --shard=2/4
+14:30:12 4331 776440 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:30:32 4188 61148 _ws109_check.js --shard=1/4
+14:30:32 4272 783576 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:30:32 4324 39256 _ws109_check.js --shard=2/4
+14:30:32 4331 776636 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:30:52 4188 61148 _ws109_check.js --shard=1/4
+14:30:52 4272 783928 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:30:52 4324 39256 _ws109_check.js --shard=2/4
+14:30:52 4331 776880 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:31:12 4188 61148 _ws109_check.js --shard=1/4
+14:31:12 4272 784040 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:31:12 4324 39256 _ws109_check.js --shard=2/4
+14:31:12 4331 778644 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:31:32 4188 61148 _ws109_check.js --shard=1/4
+14:31:32 4272 784048 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:31:32 4324 39256 _ws109_check.js --shard=2/4
+14:31:32 4331 778644 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:31:52 4188 75360 _ws109_check.js --shard=1/4
+14:31:52 4324 59344 _ws109_check.js --shard=2/4
+14:31:52 4389 783872 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:31:52 4397 582016 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:32:12 4188 75360 _ws109_check.js --shard=1/4
+14:32:12 4324 59344 _ws109_check.js --shard=2/4
+14:32:12 4389 784460 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:32:12 4397 781296 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:32:32 4188 75360 _ws109_check.js --shard=1/4
+14:32:32 4324 59344 _ws109_check.js --shard=2/4
+14:32:32 4389 784920 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:32:32 4397 781952 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:32:52 4188 75360 _ws109_check.js --shard=1/4
+14:32:52 4324 59344 _ws109_check.js --shard=2/4
+14:32:52 4389 785052 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:32:52 4397 782328 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:33:12 4188 75360 _ws109_check.js --shard=1/4
+14:33:12 4324 59344 _ws109_check.js --shard=2/4
+14:33:12 4389 785104 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:33:12 4397 782424 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:33:32 4188 75360 _ws109_check.js --shard=1/4
+14:33:32 4324 59344 _ws109_check.js --shard=2/4
+14:33:32 4389 785496 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:33:32 4397 782496 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:33:52 4188 75360 _ws109_check.js --shard=1/4
+14:33:52 4324 59344 _ws109_check.js --shard=2/4
+14:33:52 4389 785648 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:33:52 4397 782864 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:34:12 4188 75360 _ws109_check.js --shard=1/4
+14:34:12 4324 59344 _ws109_check.js --shard=2/4
+14:34:12 4389 786832 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:34:12 4397 783336 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:34:32 4188 75360 _ws109_check.js --shard=1/4
+14:34:32 4324 59344 _ws109_check.js --shard=2/4
+14:34:32 4389 786864 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:34:32 4397 783336 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:34:52 4188 75360 _ws109_check.js --shard=1/4
+14:34:52 4324 59344 _ws109_check.js --shard=2/4
+14:34:52 4389 786864 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:34:52 4397 784144 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:35:12 4188 75360 _ws109_check.js --shard=1/4
+14:35:12 4324 59344 _ws109_check.js --shard=2/4
+14:35:12 4389 786868 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:35:12 4397 784188 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:35:32 4188 75360 _ws109_check.js --shard=1/4
+14:35:32 4324 59344 _ws109_check.js --shard=2/4
+14:35:32 4389 786868 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:35:32 4397 784248 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:35:52 4188 75360 _ws109_check.js --shard=1/4
+14:35:52 4324 62888 _ws109_check.js --shard=2/4
+14:35:52 4397 785212 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:35:52 4494 682528 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:36:12 4188 75360 _ws109_check.js --shard=1/4
+14:36:12 4324 62888 _ws109_check.js --shard=2/4
+14:36:12 4397 785212 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:36:12 4494 775760 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:36:32 4188 75360 _ws109_check.js --shard=1/4
+14:36:32 4324 62888 _ws109_check.js --shard=2/4
+14:36:32 4397 785212 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:36:32 4494 776632 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:36:52 4188 75360 _ws109_check.js --shard=1/4
+14:36:52 4324 62888 _ws109_check.js --shard=2/4
+14:36:52 4397 785212 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:36:52 4494 776976 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:37:12 4188 75360 _ws109_check.js --shard=1/4
+14:37:12 4324 62888 _ws109_check.js --shard=2/4
+14:37:12 4397 785244 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:37:12 4494 777104 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:37:32 4324 62888 _ws109_check.js --shard=2/4
+14:37:32 4494 777152 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:37:32 4531 39268 _ws109_check.js --shard=3/4
+14:37:32 4538 755300 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:37:52 4324 62888 _ws109_check.js --shard=2/4
+14:37:52 4494 777608 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:37:52 4531 39268 _ws109_check.js --shard=3/4
+14:37:52 4538 774560 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:38:12 4324 62888 _ws109_check.js --shard=2/4
+14:38:12 4494 778584 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:38:12 4531 39268 _ws109_check.js --shard=3/4
+14:38:12 4538 775104 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:38:33 4324 62888 _ws109_check.js --shard=2/4
+14:38:33 4494 786976 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:38:33 4531 39268 _ws109_check.js --shard=3/4
+14:38:33 4538 776868 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:38:53 4324 62888 _ws109_check.js --shard=2/4
+14:38:53 4494 787124 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:38:53 4531 58880 _ws109_check.js --shard=3/4
+14:38:53 4568 669728 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:39:13 4324 62888 _ws109_check.js --shard=2/4
+14:39:13 4494 787124 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:39:13 4531 58880 _ws109_check.js --shard=3/4
+14:39:13 4568 784536 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:39:33 4531 58880 _ws109_check.js --shard=3/4
+14:39:33 4568 784648 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:39:33 4585 109176 _accept_check.js 
+14:39:33 4592 177676 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:39:33 4593 157752 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:39:33 4599 187400 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubDist
+14:39:33 4610 181048 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubWind
+14:39:53 4531 58880 _ws109_check.js --shard=3/4
+14:39:53 4568 784920 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:39:53 4585 109176 _accept_check.js 
+14:39:53 4592 261636 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:39:53 4593 264028 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:39:53 4599 273772 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubDist
+14:39:53 4610 250492 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubWind
+14:40:13 4531 58880 _ws109_check.js --shard=3/4
+14:40:13 4568 785060 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:40:13 4585 109192 _accept_check.js 
+14:40:13 4592 262956 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:40:13 4593 264872 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:40:13 4599 274572 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubDist
+14:40:13 4610 251088 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubWind
+14:40:33 4531 58880 _ws109_check.js --shard=3/4
+14:40:33 4568 785088 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:40:33 4585 109192 _accept_check.js 
+14:40:33 4592 263312 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:40:33 4593 265192 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:40:33 4599 274964 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubDist
+14:40:33 4610 251104 /tmp/wt-base/flyDiy/tools/_accept_fly.js cubWind
+14:40:53 4531 58880 _ws109_check.js --shard=3/4
+14:40:53 4568 785320 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:40:53 4585 90552 _accept_check.js 
+14:40:53 4592 264756 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:40:53 4593 266400 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:40:53 4639 222972 /tmp/wt-base/flyDiy/tools/_accept_fly.js jodel
+14:40:53 4647 247096 /tmp/wt-base/flyDiy/tools/_accept_fly.js c172
+14:41:13 4531 58880 _ws109_check.js --shard=3/4
+14:41:13 4568 785504 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:41:13 4585 90552 _accept_check.js 
+14:41:13 4592 265092 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:41:13 4593 266772 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:41:13 4639 223068 /tmp/wt-base/flyDiy/tools/_accept_fly.js jodel
+14:41:13 4647 254888 /tmp/wt-base/flyDiy/tools/_accept_fly.js c172
+14:41:33 4531 58880 _ws109_check.js --shard=3/4
+14:41:33 4568 786048 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:41:33 4585 90552 _accept_check.js 
+14:41:33 4592 265460 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:41:33 4593 267140 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:41:33 4639 239444 /tmp/wt-base/flyDiy/tools/_accept_fly.js jodel
+14:41:33 4647 256028 /tmp/wt-base/flyDiy/tools/_accept_fly.js c172
+14:41:53 4531 58880 _ws109_check.js --shard=3/4
+14:41:53 4568 786048 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:41:53 4585 90552 _accept_check.js 
+14:41:53 4592 265780 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:41:53 4593 267428 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:41:53 4639 239536 /tmp/wt-base/flyDiy/tools/_accept_fly.js jodel
+14:41:53 4647 256412 /tmp/wt-base/flyDiy/tools/_accept_fly.js c172
+14:42:13 4531 58880 _ws109_check.js --shard=3/4
+14:42:13 4568 786048 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:42:13 4585 90552 _accept_check.js 
+14:42:13 4592 266116 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub
+14:42:13 4593 251660 /tmp/wt-base/flyDiy/tools/_accept_fly.js cub2
+14:42:13 4639 239536 /tmp/wt-base/flyDiy/tools/_accept_fly.js jodel
+14:42:13 4647 256588 /tmp/wt-base/flyDiy/tools/_accept_fly.js c172
+14:42:33 4531 58880 _ws109_check.js --shard=3/4
+14:42:33 4568 786908 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:42:33 4585 91752 _accept_check.js 
+14:42:33 4639 239536 /tmp/wt-base/flyDiy/tools/_accept_fly.js jodel
+14:42:33 4647 256748 /tmp/wt-base/flyDiy/tools/_accept_fly.js c172
+14:42:33 4682 231288 /tmp/wt-base/flyDiy/tools/_accept_fly.js metal
+14:42:33 4689 222916 /tmp/wt-base/flyDiy/tools/_accept_fly.js page
+14:42:53 4531 58880 _ws109_check.js --shard=3/4
+14:42:53 4568 787056 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:42:53 4585 91752 _accept_check.js 
+14:42:53 4639 239536 /tmp/wt-base/flyDiy/tools/_accept_fly.js jodel
+14:42:53 4647 256844 /tmp/wt-base/flyDiy/tools/_accept_fly.js c172
+14:42:53 4682 270804 /tmp/wt-base/flyDiy/tools/_accept_fly.js metal
+14:42:53 4689 230608 /tmp/wt-base/flyDiy/tools/_accept_fly.js page
+14:43:13 4531 58880 _ws109_check.js --shard=3/4
+14:43:13 4568 787192 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:43:13 4585 92372 _accept_check.js 
+14:43:13 4682 272032 /tmp/wt-base/flyDiy/tools/_accept_fly.js metal
+14:43:13 4705 260508 /tmp/wt-base/flyDiy/tools/_accept_fly.js host
+14:43:33 4531 58880 _ws109_check.js --shard=3/4
+14:43:33 4568 788040 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:43:33 4585 92372 _accept_check.js 
+14:43:33 4682 272528 /tmp/wt-base/flyDiy/tools/_accept_fly.js metal
+14:43:53 4531 58880 _ws109_check.js --shard=3/4
+14:43:53 4568 788040 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:43:53 4585 92372 _accept_check.js 
+14:43:53 4682 272752 /tmp/wt-base/flyDiy/tools/_accept_fly.js metal
+14:44:13 4531 58880 _ws109_check.js --shard=3/4
+14:44:13 4568 788044 --max-old-space-size=3000 /tmp/wt-base/flyDiy/tools/pilot_trace.js
+14:44:13 4585 92372 _accept_check.js 
+14:44:13 4682 272912 /tmp/wt-base/flyDiy/tools/_accept_fly.js metal
+14:44:33 4585 190556 _accept_check.js 
+14:44:33 4759 209684 _candidates_check.js --selftest
+14:44:33 4766 316560 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:44:53 4585 243680 _accept_check.js 
+14:44:53 4759 265756 _candidates_check.js --selftest
+14:44:53 4788 303148 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:45:13 4759 299168 _candidates_check.js --selftest
+14:45:13 4806 324016 _freight_check.js 
+14:45:13 4814 327420 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:45:33 4806 477616 _freight_check.js 
+14:45:33 4833 230428 test_flex.js --shard=0/3
+14:45:53 4806 562444 _freight_check.js 
+14:45:53 4833 229728 test_flex.js --shard=0/3
+14:46:13 4806 633784 _freight_check.js 
+14:46:13 4833 236888 test_flex.js --shard=0/3
+14:46:33 4806 671252 _freight_check.js 
+14:46:33 4833 238248 test_flex.js --shard=0/3
+14:46:53 4833 254036 test_flex.js --shard=0/3
+14:46:53 4858 239544 test_flex.js --shard=1/3
+14:47:13 4833 244268 test_flex.js --shard=0/3
+14:47:13 4858 243672 test_flex.js --shard=1/3
+14:47:33 4833 247004 test_flex.js --shard=0/3
+14:47:33 4858 273680 test_flex.js --shard=1/3
+14:47:53 4833 235572 test_flex.js --shard=0/3
+14:47:53 4858 280568 test_flex.js --shard=1/3
+14:48:13 4833 239404 test_flex.js --shard=0/3
+14:48:13 4858 280580 test_flex.js --shard=1/3
+14:48:33 4858 279996 test_flex.js --shard=1/3
+14:48:33 4892 205628 test_flex.js --shard=2/3
+14:48:53 4892 224600 test_flex.js --shard=2/3
+14:48:53 4903 351892 _lineup_check.js 
+14:49:13 4892 229104 test_flex.js --shard=2/3
+14:49:13 4903 1190996 _lineup_check.js 
+14:49:33 4892 271880 test_flex.js --shard=2/3
+14:49:33 4903 1193816 _lineup_check.js 
+14:49:53 4892 265904 test_flex.js --shard=2/3
+14:49:53 4903 1202460 _lineup_check.js 
+14:50:13 4892 235156 test_flex.js --shard=2/3
+14:50:13 4903 1204552 _lineup_check.js 
+14:50:33 4892 283212 test_flex.js --shard=2/3
+14:50:33 4903 1208024 _lineup_check.js 
+14:50:53 4892 291160 test_flex.js --shard=2/3
+14:50:53 4903 1202920 _lineup_check.js 
+14:51:13 4892 274160 test_flex.js --shard=2/3
+14:51:13 4903 1205252 _lineup_check.js 
+14:51:33 4892 287860 test_flex.js --shard=2/3
+14:51:33 4903 1206900 _lineup_check.js 
+14:51:53 4903 1209824 _lineup_check.js 
+14:51:53 4957 689492 audio/_mixlead_check.js 
+14:52:13 4903 1211588 _lineup_check.js 
+14:52:13 4957 925104 audio/_mixlead_check.js 
+14:52:33 4903 1213460 _lineup_check.js 
+14:52:33 5374 515780 _drag_check.js 
+14:52:53 4903 1245300 _lineup_check.js 
+14:52:53 5413 553672 _ctxrestore_check.js 
+14:53:13 4903 1245944 _lineup_check.js 
+14:53:13 5413 828760 _ctxrestore_check.js 
+14:53:33 4903 1245992 _lineup_check.js 
+14:53:33 5431 92116 _skis_check.js 
+14:53:33 5438 272076 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:53:53 4903 1246012 _lineup_check.js 
+14:53:53 5431 94308 _skis_check.js 
+14:53:53 5458 153260 /tmp/wt-base/flyDiy/tools/_skis_bytes.js builds/cub_2026-09-20_corrected.json
+14:53:53 5459 164932 /tmp/wt-base/flyDiy/tools/_skis_bytes.js builds/jodel_2026-09-20_corrected.json
+14:53:53 5465 91820 /tmp/wt-base/flyDiy/tools/_skis_bytes.js tools/fixtures/test_copies/cessnaMetal
+14:53:53 5466 122472 /tmp/wt-base/flyDiy/tools/_skis_bytes.js bugReports/cessnaFloatsWOrks.json
+14:53:53 5473 156996 /tmp/wt-base/flyDiy/tools/_skis_bytes.js tools/fixtures/build_v7_ultralight_2026-09-05.json
+14:53:53 5479 151176 /tmp/wt-base/flyDiy/tools/_skis_bytes.js tools/fixtures/test_copies/superpetrel_V4_1.json
+14:53:53 5495 146964 /tmp/wt-base/flyDiy/tools/_skis_bytes.js builds/candidates/carbon_cub_ss.json
+14:53:53 5507 158604 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:54:13 4903 1246012 _lineup_check.js 
+14:54:13 5431 89472 _skis_check.js 
+14:54:13 5465 146968 /tmp/wt-base/flyDiy/tools/_skis_bytes.js tools/fixtures/test_copies/cessnaMetal
+14:54:33 4903 1246012 _lineup_check.js 
+14:54:33 5431 228492 _skis_check.js 
+14:54:53 4903 1246012 _lineup_check.js 
+14:54:53 5431 298688 _skis_check.js 
+14:55:13 4903 1246012 _lineup_check.js 
+14:55:13 5431 336440 _skis_check.js 
+14:55:33 4903 1246012 _lineup_check.js 
+14:55:33 5431 416676 _skis_check.js 
+14:55:53 4903 1246096 _lineup_check.js 
+14:55:53 5431 593840 _skis_check.js 
+14:56:13 5557 411284 _dmg_instruments_check.js 
+14:56:13 5565 39344 _terrainmatch_check.js 
+14:56:13 5572 1730808 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:56:33 5557 598816 _dmg_instruments_check.js 
+14:56:33 5565 39344 _terrainmatch_check.js 
+14:56:33 5572 2154020 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:56:53 5557 720504 _dmg_instruments_check.js 
+14:56:53 5565 39344 _terrainmatch_check.js 
+14:56:53 5572 2268888 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:57:13 5557 769184 _dmg_instruments_check.js 
+14:57:13 5565 39344 _terrainmatch_check.js 
+14:57:13 5572 2538900 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:57:33 5557 793148 _dmg_instruments_check.js 
+14:57:33 5565 39344 _terrainmatch_check.js 
+14:57:33 5572 2576096 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:57:53 5557 814572 _dmg_instruments_check.js 
+14:57:53 5565 39344 _terrainmatch_check.js 
+14:57:53 5572 2832052 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:58:13 5557 949748 _dmg_instruments_check.js 
+14:58:13 5565 39344 _terrainmatch_check.js 
+14:58:13 5572 2895560 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:58:33 5565 39344 _terrainmatch_check.js 
+14:58:33 5572 2946872 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:58:33 5618 252228 _cardcorpus_check.js --selftest
+14:58:53 5565 39344 _terrainmatch_check.js 
+14:58:53 5572 3007980 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:58:53 5618 296036 _cardcorpus_check.js --selftest
+14:58:53 5632 196428 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:59:13 5565 39344 _terrainmatch_check.js 
+14:59:13 5572 3006300 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:59:13 5618 296036 _cardcorpus_check.js --selftest
+14:59:13 5651 301108 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:59:33 5565 39344 _terrainmatch_check.js 
+14:59:33 5572 3006300 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:59:33 5618 296036 _cardcorpus_check.js --selftest
+14:59:33 5672 361556 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+14:59:53 5565 39344 _terrainmatch_check.js 
+14:59:53 5572 3006464 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+14:59:53 5683 321220 _angledleg_check.js 
+14:59:53 5691 498704 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:00:13 5565 39344 _terrainmatch_check.js 
+15:00:13 5572 3006524 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+15:00:13 5683 572028 _angledleg_check.js 
+15:00:33 5565 39344 _terrainmatch_check.js 
+15:00:33 5572 3057464 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+15:00:33 5711 194468 _tank_bays_check.js 
+15:00:33 5733 97972 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:00:53 5565 39344 _terrainmatch_check.js 
+15:00:53 5572 3050860 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+15:00:53 5711 195060 _tank_bays_check.js 
+15:00:53 5752 308804 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+15:01:13 5565 39344 _terrainmatch_check.js 
+15:01:13 5572 3050860 /tmp/wt-base/flyDiy/tools/terrain_match.js --preset
+15:01:13 5787 183180 _engconfig_check.js 
+15:01:13 5794 164952 /tmp/wt-base/flyDiy/tools/_engconfig_check.js --cert
+15:01:13 5795 130636 /tmp/wt-base/flyDiy/tools/_engconfig_check.js --cert
+15:01:13 5801 153140 /tmp/wt-base/flyDiy/tools/_engconfig_check.js --cert
+15:01:13 5809 193412 /tmp/wt-base/flyDiy/tools/_engconfig_check.js --cert
