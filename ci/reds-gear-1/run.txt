@@ -5,3 +5,5 @@ da62 gx:  FAIL DA62-alike: the circuit completes — rejected-takeoff |  ok DA62
      flown | half tanks as loaded | tricycle m 893 | cgX 1.013 mainX 1.279 twX 0.076 | cg-mains -0.266 tw-cg -0.937 twShare 0.221 | noseOver -16.6 tipBack 16.6
 da62 gxtw:  FAIL DA62-alike: the circuit completes — rejected-takeoff |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.066 cgX 0.982 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.348,-0.348
      flown | half tanks as loaded | tricycle m 893 | cgX 1.009 mainX 1.277 twX -0.224 | cg-mains -0.268 tw-cg -1.233 twShare 0.179 | noseOver -16.7 tipBack 16.7
+twinBush game:  FAIL Twin bush hauler: the circuit completes — capsized |  FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s | ARCH_SM: designBake SM 0.027 cgX 1.117 | flown spec SM -0.123 cgX 1.406 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.339,-0.339
+     flown | half tanks as loaded | tricycle m 1340 | cgX 1.450 mainX 1.689 twX 0.080 | cg-mains -0.239 tw-cg -1.369 twShare 0.149 | noseOver -9.6 tipBack 9.6

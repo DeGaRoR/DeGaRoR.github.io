@@ -7,7 +7,10 @@ da62_gx.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — rejected-takeoff
 da62_gxtw.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — rejected-takeoff
-twinBush_game.log: (no GATE line)  (running)
+twinBush_game.log: GATE ARCHETYPES: FAIL (2)  (running)
+     FAIL   Twin bush hauler: the circuit completes — capsized
+     FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+twinBush_gx.log: (no GATE line)  (running)
 
 
 totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
