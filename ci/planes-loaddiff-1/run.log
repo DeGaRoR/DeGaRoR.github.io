@@ -3,3 +3,8 @@ HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
 build exit 0
 probe sha256 aa5b364783ad1b0a
 probe exit 1 (17 lines) 03:05:44
+##### brutus start 03:06:02
+HEAD dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+build exit 0
+probe sha256 aa5b364783ad1b0a
+probe exit 0 (141 lines) 04:55:52

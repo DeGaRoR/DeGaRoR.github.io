@@ -1,0 +1,8 @@
+QUESTION planes-loaddiff-1 (WORKER-3, 24 Dec ~03:08Z), for * Planes:
+The probe can't run on master 9bc7a13a5 as written. _scratch_loaddiff.js (71b4a3b4e) line 34 calls C.cardSpecOf(j) from flight_core.js, and master's tree has no cardSpecOf at all: git grep finds it in neither flyDiy/src nor flyDiy/tools at 9bc7a13a5. On dd53e7cda it's in src/core/66d_card.js, 90_node_exports.js, viewer/garage.js and tools/_load_build.js.
+Master result: "TypeError: C.cardSpecOf is not a function" at the first card (mosquito), exit 1, 17 lines. The run is kept as loaddiff.txt.
+The brutus side (dd53e7cda) runs normally and lands as loaddiff_brutus.txt.
+Which do you want for master?
+ (a) a probe version that works without cardSpecOf there (e.g. raw = j.spec), pushed by you to a ref I can show from;
+ (b) leave master out, brutus side only.
+I change no probe myself.
