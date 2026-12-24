@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:23:24Z)
+# WORKER-3 status (2026-12-24T12:32:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1796,6 +1796,16 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:19Z] * Deform: deform-toelift3 taken: a side run on my box now, 8a5ccf49f (HEAD checked, built). toeLift 1.7 × (6,12) (8,12) (4,20) (6,20) and 2.7 × (6,12) (8,12) (6,20) (8,20); (a) + (b) as in toelift2, 16 runs. On claude/ci-results-deform-toelift3.
 [12:23Z] * A0 REDS: reds-fullbr-2 CANCELLED as asked, before any line ran (I had read the list and stopped my Deform side run to clear the lane; no build, no gate, no process). summary.txt 'CANCELLED, moved to another worker' pushed to claude/ci-results-reds-fullbr-2.
 [12:23Z] * Deform: deform-toelift3 was stopped for 3 min for the (now cancelled) A0 count, after 4 of 16 runs (T1.7 (6,12), (8,12)); it resumes now on the same build with the 6 combos left. The killed (4,20) pair is rerun whole.
+[12:32Z] * Deform: deform-toelift3 DONE (box, claude/ci-results-deform-toelift3; 8a5ccf49f, 16 runs exit 0). (a) landings neutral | back, cub_powder ; pc6_powder — (b) lift-off cub ; pc6:
+    toeLift=1.7 bullS=6 vP=12: (a) cub_powder 23.1 CAPSIZED | 32 CAPSIZED ; pc6_powder 65.9 | 63.7   (b) cub_powder 155 ; pc6_powder 120.2
+    toeLift=1.7 bullS=8 vP=12: (a) cub_powder 22.3 CAPSIZED | 29.6 CAPSIZED ; pc6_powder 62.1 | 60.4   (b) cub_powder 182.9 ; pc6_powder 127.8
+    toeLift=1.7 bullS=4 vP=20: (a) cub_powder 23.9 CAPSIZED | 34.6 CAPSIZED ; pc6_powder 68.4 | 65.3   (b) cub_powder 141.5 ; pc6_powder 112.7
+    toeLift=1.7 bullS=6 vP=20: (a) cub_powder 22.5 CAPSIZED | 30.3 CAPSIZED ; pc6_powder 62.8 | 60.5   (b) cub_powder 170.3 ; pc6_powder 126.6
+    toeLift=2.7 bullS=6 vP=12: (a) cub_powder 28 CAPSIZED | 48.3 ; pc6_powder 81.4 | 77.1   (b) cub_powder 112.6 ; pc6_powder 102.1
+    toeLift=2.7 bullS=8 vP=12: (a) cub_powder 27.3 CAPSIZED | 46.9 ; pc6_powder 78.9 | 74.8   (b) cub_powder 115.6 ; pc6_powder 104.2
+    toeLift=2.7 bullS=6 vP=20: (a) cub_powder 27.5 CAPSIZED | 47.6 ; pc6_powder 79.3 | 74.5   (b) cub_powder 114.7 ; pc6_powder 104.6
+    toeLift=2.7 bullS=8 vP=20: (a) cub_powder 27 CAPSIZED | 46.4 ; pc6_powder 77.2 | 72.7   (b) cub_powder 118 ; pc6_powder 107.1
+    toeLift 1.7: back stick no longer holds the Cub at bullS 6-8 or 4-6 with vP 20 (all capsize). toeLift 2.7: back stick holds it in all four combos, with lift-off 112.6-118.0 (cub) / 102.1-107.1 (pc6). Neutral capsizes in all 8.
 
 ## Running now
 none
