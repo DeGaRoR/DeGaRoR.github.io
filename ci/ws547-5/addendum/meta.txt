@@ -1,0 +1,32 @@
+WS547-5 ADDENDUM meta
+Why: WORKER-4's late rerun rule. Rerun alone, labelled, any gate whose GATE line is FAIL but whose section shows a killed browser/child or a page that threw/timed out.
+Picked on A: BETA (probe threw timeout after 300000 ms), CLOUDSOFT, IMPSHARE, NOCONES, TREESHEETS (page/child threw or timed out). On B: CLOUDSOFT, NOCONES, TREESHEETS (same signature). BETA and IMPSHARE were PASS on B.
+Worktrees: A = 5417de930 (git rev-parse HEAD checked), B = 5a71de4a3 (checked). Each side was built with node tools/build.js (logs build_A.log / build_B.log; not committed anywhere).
+Reruns ran one after the other, nothing else running in the container.
+PHONETAP ("not on a real GPU") is the container refusing, not a kill: not rerun.
+
+dmesg OOM kill lines (memory cgroup), word for word, with the UTC each maps to (from boot time + the kernel stamp):
+2026-12-23T01:20:34Z [  207.688232] Memory cgroup out of memory: Killed process 686 (chrome) total-vm:1536656392kB, anon-rss:5485660kB, file-rss:2096kB, shmem-rss:156064kB, UID:0 pgtables:28092kB oom_score_adj:300
+2026-12-23T01:26:35Z [  568.706867] Memory cgroup out of memory: Killed process 665 (chrome) total-vm:1536669284kB, anon-rss:5745428kB, file-rss:2200kB, shmem-rss:175400kB, UID:0 pgtables:33512kB oom_score_adj:300
+2026-12-23T01:26:36Z [  568.820848] Memory cgroup out of memory: Killed process 577 (chrome) total-vm:55347728kB, anon-rss:3047432kB, file-rss:2852kB, shmem-rss:54412kB, UID:0 pgtables:13384kB oom_score_adj:200
+2026-12-23T01:33:24Z [  977.355521] Memory cgroup out of memory: Killed process 1118 (chrome) total-vm:1538829264kB, anon-rss:4847980kB, file-rss:2096kB, shmem-rss:112548kB, UID:0 pgtables:24436kB oom_score_adj:300
+2026-12-23T01:39:54Z [ 1366.717186] Memory cgroup out of memory: Killed process 970 (node) total-vm:63365128kB, anon-rss:10033988kB, file-rss:34376kB, shmem-rss:0kB, UID:0 pgtables:85580kB oom_score_adj:0
+2026-12-23T05:12:15Z [14108.273789] Memory cgroup out of memory: Killed process 6721 (node) total-vm:71910748kB, anon-rss:7194916kB, file-rss:36948kB, shmem-rss:0kB, UID:0 pgtables:43236kB oom_score_adj:0
+2026-12-23T05:14:35Z [14248.094091] Memory cgroup out of memory: Killed process 6736 (node) total-vm:73261464kB, anon-rss:8574944kB, file-rss:36864kB, shmem-rss:0kB, UID:0 pgtables:65148kB oom_score_adj:0
+2026-12-23T07:36:01Z [22733.767237] Memory cgroup out of memory: Killed process 13693 (chrome) total-vm:1534447148kB, anon-rss:5272324kB, file-rss:2080kB, shmem-rss:176112kB, UID:0 pgtables:27352kB oom_score_adj:300
+2026-12-23T07:46:25Z [23357.742612] Memory cgroup out of memory: Killed process 14843 (chrome) total-vm:1536676828kB, anon-rss:5551080kB, file-rss:2200kB, shmem-rss:177832kB, UID:0 pgtables:27820kB oom_score_adj:300
+2026-12-23T08:12:30Z [24923.160966] Memory cgroup out of memory: Killed process 16539 (chrome) total-vm:1534415928kB, anon-rss:5597604kB, file-rss:2248kB, shmem-rss:147084kB, UID:0 pgtables:29488kB oom_score_adj:300
+2026-12-23T08:17:51Z [25244.435581] Memory cgroup out of memory: Killed process 16179 (node) total-vm:115419748kB, anon-rss:9629676kB, file-rss:34376kB, shmem-rss:0kB, UID:0 pgtables:73008kB oom_score_adj:0
+2026-12-23T08:26:21Z [25754.198399] Memory cgroup out of memory: Killed process 16917 (chrome) total-vm:1536676792kB, anon-rss:5794232kB, file-rss:2296kB, shmem-rss:182800kB, UID:0 pgtables:32708kB oom_score_adj:300
+2026-12-23T11:43:10Z [37563.081641] Memory cgroup out of memory: Killed process 23469 (node) total-vm:72441504kB, anon-rss:7649300kB, file-rss:37156kB, shmem-rss:0kB, UID:0 pgtables:48612kB oom_score_adj:0
+2026-12-24T03:39:24Z [94936.750444] Memory cgroup out of memory: Killed process 14903 (chrome) total-vm:1536729584kB, anon-rss:5419148kB, file-rss:2012kB, shmem-rss:228916kB, UID:0 pgtables:31728kB oom_score_adj:300
+2026-12-24T03:45:12Z [95284.868155] Memory cgroup out of memory: Killed process 14801 (node) total-vm:115315900kB, anon-rss:9547548kB, file-rss:34424kB, shmem-rss:0kB, UID:0 pgtables:72660kB oom_score_adj:0
+2026-12-24T03:52:20Z [95712.754090] Memory cgroup out of memory: Killed process 15193 (chrome) total-vm:1534381956kB, anon-rss:5399356kB, file-rss:1996kB, shmem-rss:121472kB, UID:0 pgtables:28624kB oom_score_adj:300
+
+Which run each kill belongs to:
+- 2026-12-23 01:20 to 05:14: earlier jobs in this container, before ws547-5 started (not ws547-5).
+- 2026-12-23 07:36 and 07:46: the two stopped starts of A (before the A run kept, which started 07:55).
+- 2026-12-23 08:12:30 chrome, 08:17:51 node, 08:26:21 chrome: A main run. The job poll lines then show CLOUDSOFT, INSTANT, NOCONES and IMPSHARE running.
+- 2026-12-23 11:43:10 node: A main run, near job 59-61 (PATCHWORKER, COMPSTEPS, GARAGETAPS, PILLAR running).
+- 2026-12-24 03:39:24 chrome, 03:45:12 node, 03:52:20 chrome: B reds run. CLOUDSOFT, INSTANT, NOCONES and IMPSHARE running then.
+- No kill line during any addendum rerun (dmesg checked after each).

@@ -1,0 +1,10 @@
+=== BETA ===
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip","boatlab"], candidates 19)
+GATE BETA: PASS
+
+──────── summary ────────
+BETA      PASS   394.2 s
+total            394.2 s
+
+BATTERY: PASS

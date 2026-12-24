@@ -1,0 +1,30 @@
+WS547-5 ADDENDUM (late rerun rule, alone, --jobs=1): PASS 2 / FAIL 2 / NO VERDICT 1 of 8 (3 still pending - PARTIAL)
+
+side gate        rerun-alone verdict    | original verdict in the same side's main run
+A    BETA        PASS                   | GATE BETA: FAIL
+A    CLOUDSOFT   PASS                   | GATE CLOUDSOFT: FAIL
+A    IMPSHARE    FAIL                   | GATE IMPSHARE: FAIL
+A    NOCONES     FAIL                   | GATE NOCONES: FAIL
+A    TREESHEETS  NO VERDICT             | GATE TREESHEETS: FAIL
+B    CLOUDSOFT   RUNNING                | GATE CLOUDSOFT: FAIL
+B    NOCONES     NOT RUN YET            | GATE NOCONES: FAIL
+B    TREESHEETS  NOT RUN YET            | GATE TREESHEETS: FAIL
+
+A = 5417de930, B = 5a71de4a3. Each rerun: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<GATE>, after node tools/build.js on that side.
+
+== A BETA: PASS (start 2026-12-24T11:28:59Z, end 2026-12-24T11:35:33Z, exit=0)
+== A CLOUDSOFT: PASS (start 2026-12-24T11:35:33Z, end 2026-12-24T12:02:14Z, exit=0)
+== A IMPSHARE: FAIL (start 2026-12-24T12:02:14Z, end 2026-12-24T12:08:47Z, exit=1)
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+== A NOCONES: FAIL (start 2026-12-24T12:08:47Z, end 2026-12-24T12:16:15Z, exit=1)
+  FAIL 10 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"boot":"loading","body":"fl2 mode-ws","holds":{"holdRender":true,"rollHold":false,"craftAway":0,"inGarage":true,"running":true},"uiHolds":[],"visibility":"visible","rafPerS":5,"rafByName":{"tick":21,"loop":7},"rendererFramesPerS":14,"aaRenderPerS":0,"simT":-1,"url":"http://localhost:40299/flyDiy/index.html?gfx=potato","errors":[],"ageS":425}
+== A TREESHEETS: NO VERDICT (start 2026-12-24T12:16:15Z, end 2026-12-24T12:46:15Z, exit=1)
+NO VERDICT: no "GATE TREESHEETS:" line in the log. Reason, word for word:
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code 130)
+TREESHEETS FAIL  1800.1 s
+== B CLOUDSOFT: RUNNING (start 2026-12-24T12:46:18Z, end -, -)
+== B NOCONES: NOT RUN YET (start -, end -, -)
+== B TREESHEETS: NOT RUN YET (start -, end -, -)
+
+WS547E ADDENDUM PARTIAL
