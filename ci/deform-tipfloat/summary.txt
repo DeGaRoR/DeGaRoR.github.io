@@ -18,3 +18,5 @@ EVERY SNAPSHOT MATS KEY CARD vs MASTER (probe/keys_<build>_<side>.txt: sorted ke
   Super Petrel: identical but the one float key above.
 
 THE GATES: queued: CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS --check (every node gate reading the cage join; none launches a browser).
+
+PART 4 (the node join gates, card c6e91e1d6 vs master 8dec759d6), 20:38Z: 5/7 PASS on both; DMGWALL and JOINPARITY FAIL on both. FAIL rows on the card only: none. FAIL rows whose numbers changed: none. Only ok rows changed numbers (CLIP query counts, DMGWALL 2 rows); see part4_gates/numdiff.txt.
