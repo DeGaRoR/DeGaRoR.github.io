@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T15:34:18Z (UTC)
+- updated: 2026-12-24T15:52:15Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (deform-sizedgates2 F + disc-e's PAVEXACT retry here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -38,7 +38,6 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- planes-snapwrite-2 (from * Planes; c6ff5cd98 built; snapshots.js --write, then SNAPSHOTS/CONTRACTS/FREIGHT/PROCURE run directly, written vs clean): HERE since 15:34Z. out: claude/ci-results-planes-snapwrite-2
 - disc-e (from * World · airfields; 644b09348 built; _liftcut_delta dump/cmp, terrain_match gamer, 8 gates; PREMISES SKIPPED-TIMING - its 9c is an 8 s wall-clock check; probes done; gates: 6 PASS, TERRAINMATCH FAIL, PAVEXACT's child OOM-killed at 14:44 ('the old child: exit null') -> retry alone after base ROUNDTRIP): HERE since 14:17Z. out: claude/ci-results-disc-e
 - deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F batch 03 ran 15:18Z-; loop paused again after it for disc-e's PAVEXACT (which needs the box alone: its children take ~7 GB each), resumes by itself after; first started 12:31Z; M STARTED on baron-1 12:41Z -> claude/ci-results-deform-sizedgates2-m. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
@@ -49,6 +48,11 @@
 - planes-c337stance-1 (from * Planes; 686eb8353; the game's stance of the c337 card at 3 loadings, table.js check/compare c337, the manual's CG range in the game frame) -> claude/ci-results-planes-c337stance-1
 
 ## Finished
+- planes-snapwrite-2 (from * Planes; c6ff5cd98 built; HERE 15:34-15:50Z): DONE.
+  - snapshots.js --write exit 0; the SNAPSHOTS-OF stamp is unchanged (the build files didn't move).
+  - Written: SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE all PASS. Clean: FREIGHT FAIL (1 of 2570), 'c172f: FREIGHT_CARDS = its build measured off its mesh'; the other three PASS.
+  - Moved: only c172stol (massKg 1132->1123, emptyKg 780->770, toM 168->165, cruise 172->171, range 747->744, cost 156371->156176) and c172f (CONTRACT_DESIGNS mass 1018->1009, empty 800->791, toM 240->235; FREIGHT_CARDS mass.base.kg 887.85->889.296, cg x 0.838->0.836, mtow 1166.666->1168.099; 4 PROCURE effects +-1).
+  - The source patch is in snap.patch. A full patch with built files' diffs was pushed by mistake and removed in the next commit (no force-push, so it stays in that branch's history). out: claude/ci-results-planes-snapwrite-2
 - perf-garage-3 (from * A0 Assist for * Garage · phone UI; card 708bc9aee8 vs base ca43f895e6, both built; HERE 12:41-15:18Z): DONE.
   - Part A DECLINED (plane_shot.js = headless Chrome).
   - Part B card: 11 PASS (INSTANT PASS on its one retry alone, after an OOM kill = NO VERDICT on the first run). PROGRAMS FAIL (1) and FRAMECOST FAIL (17) = base word for word.
