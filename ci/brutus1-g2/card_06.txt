@@ -1,0 +1,1020 @@
+[run_gates] 0/11 jobs done · running LINEUP 30 s, CTXRESTORE 30 s
+[run_gates] 1/11 jobs done · running LINEUP 60 s, TERRAINMATCH 22 s
+[run_gates] 1/11 jobs done · running LINEUP 90 s, TERRAINMATCH 52 s
+[run_gates] 1/11 jobs done · running LINEUP 120 s, TERRAINMATCH 82 s
+[run_gates] 1/11 jobs done · running LINEUP 150 s, TERRAINMATCH 112 s
+[run_gates] 1/11 jobs done · running LINEUP 180 s, TERRAINMATCH 142 s
+[run_gates] 1/11 jobs done · running LINEUP 210 s, TERRAINMATCH 172 s
+[run_gates] 1/11 jobs done · running LINEUP 240 s, TERRAINMATCH 202 s
+[run_gates] 1/11 jobs done · running LINEUP 270 s, TERRAINMATCH 232 s
+[run_gates] 1/11 jobs done · running LINEUP 300 s, TERRAINMATCH 262 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 292 s, ENGCONFIG 21 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 322 s, ENGCONFIG 51 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 352 s, ENGCONFIG 81 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 382 s, ENGCONFIG 111 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 412 s, ENGCONFIG 141 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 442 s, ENGCONFIG 171 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 472 s, ENGCONFIG 201 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 502 s, ENGCONFIG 231 s
+[run_gates] 2/11 jobs done · running TERRAINMATCH 532 s, ENGCONFIG 261 s
+[run_gates] 3/11 jobs done · running TERRAINMATCH 562 s, LOAD 20 s
+[run_gates] 4/11 jobs done · running LOAD 50 s, BIPLANE 14 s
+[run_gates] 4/11 jobs done · running LOAD 80 s, BIPLANE 44 s
+[run_gates] 5/11 jobs done · running LOAD 110 s, WILGAGEAR 29 s
+[run_gates] 5/11 jobs done · running LOAD 140 s, WILGAGEAR 59 s
+[run_gates] 5/11 jobs done · running LOAD 170 s, WILGAGEAR 89 s
+[run_gates] 5/11 jobs done · running LOAD 200 s, WILGAGEAR 119 s
+[run_gates] 5/11 jobs done · running LOAD 230 s, WILGAGEAR 150 s
+[run_gates] 6/11 jobs done · running LOAD 260 s, HULL 9 s
+[run_gates] 6/11 jobs done · running LOAD 290 s, HULL 39 s
+[run_gates] 7/11 jobs done · running LOAD 320 s, CLOCKBAKE 22 s
+[run_gates] 7/11 jobs done · running LOAD 350 s, CLOCKBAKE 52 s
+[run_gates] 7/11 jobs done · running LOAD 380 s, CLOCKBAKE 82 s
+[run_gates] 7/11 jobs done · running LOAD 410 s, CLOCKBAKE 112 s
+[run_gates] 7/11 jobs done · running LOAD 440 s, CLOCKBAKE 142 s
+[run_gates] 8/11 jobs done · running CLOCKBAKE 172 s
+[run_gates] 8/11 jobs done · running CLOCKBAKE 202 s
+[run_gates] 8/11 jobs done · running CLOCKBAKE 232 s
+=== CLOCKBAKE ===
+ok   the Cub boots into the garage
+  ok   the garage at rest draws  (836 draws a frame)
+  WAIT dusk (sliced): {"out":"wait:dusk","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5641,"worstBy":{"main":800,"shadow":4314,"other":527},"other":"145 527 235 205 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4314 1136 1136 1136 1136 1136 233 233 3227 206 206 206 206 206 206"}
+  WAIT night (sliced): {"out":"wait:night","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5510,"worstBy":{"main":800,"shadow":4314,"other":396},"other":"14 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4314 1136 1136 1136 1136 1136 233 233 3227 206 206 206 206 206 206"}
+  WAIT noon (sliced): {"out":"wait:noon","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5510,"worstBy":{"main":800,"shadow":4314,"other":396},"other":"14 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4314 1136 1136 1136 1136 1136 233 233 3227 206 206 206 206 206 206"}
+  WAIT dusk (the old one-shot path): {"out":"wait:dusk","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16723,"worstBy":{"main":800,"shadow":14247,"other":1676},"other":"14 1676 14 14 14 14 14 14 14 14 14 14 273 14 14 145","shadow":"22 14247 233 233 233 233 233 233 233 3227 206 206 206 206 206 206"}
+  WAIT night (the old one-shot path): {"out":"wait:night","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16723,"worstBy":{"main":800,"shadow":14247,"other":1676},"other":"273 1676 145 273 145 273 145 273 145 273 145 273 145 273 145 273","shadow":"22 14247 233 233 233 233 233 233 233 3227 206 206 206 206 206 206"}
+  WAIT noon (the old one-shot path): {"out":"wait:noon","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16723,"worstBy":{"main":800,"shadow":14247,"other":1676},"other":"273 1676 14 14 14 14 14 14 14 14 14 14 14 14 14 14","shadow":"22 14247 233 233 233 233 233 233 233 3227 206 206 206 206 206 206"}
+  ok   CONTROL: the old path counts two one-shots per mood-crossing wait (the rebake and the mood) and no job  (2/0 2/0 2/0)
+  ok   WAIT dusk (sliced): the wait is a jump on the ground  (wait:dusk)
+  ok   WAIT dusk (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT dusk (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT dusk (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT dusk (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT dusk (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 527, one face 181)
+  ok   WAIT night (sliced): the wait is a jump on the ground  (wait:night)
+  ok   WAIT night (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT night (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT night (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT night (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT night (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 181)
+  ok   WAIT noon (sliced): the wait is a jump on the ground  (wait:noon)
+  ok   WAIT noon (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT noon (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT noon (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT noon (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 181)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== BIPLANE ===
+=== BIPLANE ===
+PARASOL: 89 nodes, 375 beams, cabane 12 members (8 drawn), root 0.500 m above the roof, zRoot 0.560
+  ok   cabane members join a root spar node to the body
+  ok   eight cabane struts drawn (N: post + diagonal per root)  (8)
+  ok   the root stands cabaneH above the roof
+  ok   the roots splay cabaneSplay outboard of the cabin side
+  ok   a parasol keeps its lift struts
+  ok   parasol framework is rigid  (261/261)
+ROOT LOAD at 1 g: cabane 328 N of 1214 N vertical at the root spar nodes (27 %)
+  ok   the drawn cabane carries the wing (>= 25 % of the root load)  (27 %)
+WIRE: rigged strain 5.00e-4 · shortened: wire 9.117e+0 vs beam 9.576e+0 vs none 9.117e+0 · lengthened: -9.633e+0 vs -9.633e+0
+  ok   a rigged wire stands in tension at rest  (5.00e-4)
+  ok   pre-strain shortens the rest length
+  ok   a slack wire pushes nothing (the ordinary member would)
+  ok   a taut wire pulls exactly as an ordinary member
+  ok   parasol static margin 5-40 %  (33.4 %)
+  ok   the parasol flies the circuit to a stop  (STOPPED at 350 s)
+BIPLANE: 155 nodes, 706 beams, planes 2, interplane 6 drawn, wires 8, stations 3.00/3.00, gap 1.60 m
+  ok   two planes built
+  ok   N interplane struts: six drawn members  (6)
+  ok   eight wires  (8)
+  ok   equal planes share the interplane station
+  ok   the lower plane sits its stagger aft
+  ok   both planes are the wired truss; the parasol is the upper
+  ok   no fuselage lift strut on a biplane
+  ok   the biplane framework is rigid  (459/459)
+  ok   every wire stands taut at 1 g  (8/8)
+  ok   the sesquiplane's lower station clamps inboard (the strut leans)  (3.62 vs 3.13)
+  ok   I-strut cantilever: four drawn posts, no wires, boxed planes  (4 / 0)
+  ok   the I-strut cantilever is rigid  (459/459)
+  ok   the truss pays its drag, the cleaner one less  (0.194 / 0.075)
+AUDIT: the pair rule, the second plane’s nudge, its surfaces at their own chord
+  ok   the two planes stand in two bands (genPlanePair over 16 pairs)  (8 coerced, 8 kept, 0 same-band)
+  ok   a parasol asked for over a high wing builds LOW under it (the extra-wing case)  (low · gap 1.20 m)
+  ok   the second plane’s place.dy moves ITS root (plane 0 untouched)  (-0.100 -> 0.200)
+AUDIT: plane 1 aileron chord 0.30 -> strip ail 1.150 (plane 0 1, ailTau 0.350)
+  ok   the second plane’s aileron chord reaches its strips (the chord law’s ratio; plane 0 at 1)  (1.150 vs 1.150)
+  ok   flaps on the lower plane only: a flap record, its strips flapped, plane 0’s not  (dCl0 0.95 · 1.00 / 0)
+  ok   a narrower lower flap flies a smaller fraction of plane 0’s record (the chord law)  (0.789 vs 0.789)
+KERNEL: horseshoe vs a 400 000-element Biot-Savart integral, Munk at 1e-9, the ground image
+  ok   kernel = Biot-Savart integral at [2,-0.3,0.4]
+  ok   kernel = Biot-Savart integral at [0,-1,0]
+  ok   kernel = Biot-Savart integral at [-1,0.5,0.2]
+  ok   Munk: the mutual sum is stagger-invariant to 1e-9  (-0.557390234 / -0.557390234)
+  ok   NEGATIVE: control points off the bound line break it
+  ok   the ground image is the mirrored horseshoe with reversed circulation
+SIGMA: G/b 0.114 model 0.535 Prandtl 0.628 · G/b 0.178 model 0.455 Prandtl 0.517 · G/b 0.246 model 0.390 Prandtl 0.427 · G/b 0.354 model 0.303 Prandtl 0.325
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.114  (0.535 vs 0.628)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.178  (0.455 vs 0.517)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.246  (0.390 vs 0.427)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.354  (0.303 vs 0.325)
+  ok   sigma falls with the gap (0.11 -> 0.18)
+  ok   sigma falls with the gap (0.18 -> 0.25)
+  ok   sigma falls with the gap (0.25 -> 0.35)
+STAGGER: upper share 0.480 / 0.521 / 0.559 at -0.4 / 0 / +0.4 m; drag 709.6 / 711.3 / 712.2 N
+  ok   Diehl: the forward plane carries more as the stagger grows
+  ok   Munk: the total drag at fixed alpha moves under 4 % with stagger
+  ok   Diehl: +2 deg decalage on the upper plane raises its share by > 0.03  (0.085)
+  ok   tail downwash slope in the window on the stock monoplane  (0.328)
+  ok   tail downwash slope in the window on the cantilever monoplane  (0.334)
+  ok   tail downwash slope in the window on the mid wing monoplane  (0.366)
+DOWNWASH d(eps)/d(alpha): stock 0.328 · cantilever 0.334 · mid wing 0.366 · biplane 0.542 (applied on the biplane, a readout on the others; constant 0.40)
+  ok   the biplane's tail sees more downwash than a monoplane's
+LOADING: stock tail slope elliptic 0.328 · uniform control 0.236 (G185 read 0.223 with uniform sources; classical far-field 2a/(pi AR) 0.41)
+  ok   the uniform control reproduces the G185 reading  (0.236)
+  ok   elliptic sources lift the tail slope 1.3x over uniform  (1.39)
+WEIGHTS: centre 1.234 · tip 0.262 of the strip circulation; sum(W dz) -75.893575 vs sum(Gam dz) -75.893575
+  ok   the weights conserve each plane circulation-length
+  ok   the weights are root-heavy and tip-light  (1.23 / 0.26)
+  ok   the probe's circulation converges (residual < 2 %)  (9.46e-3)
+  ok   every build flies the vortex model (the monoplane's constant retired, P5)
+PERF: buildGen stock 28 ms, biplane 49 ms
+  ok   a biplane builds in under 3x the stock (floored at 20 ms)  (1.78x)
+GATE BIPLANE: PASS
+=== CTXRESTORE ===
+PASS the page is on the phone profile (the studio room)
+PASS the garage scene stands in the studio with its baked reflections (scene.environment; bakes 1)
+PASS the renderer's canvas is reachable
+PASS the restore re-baked the studio (STUDIO.restores 0 -> 1)
+PASS the scene's environment is a NEW texture after the restore (the old render target's pixels went with the context)
+PASS the wing span slider exists
+PASS the negative control: right after a move the autosave does NOT hold it yet (wgSpan 10.7, moved to 16.55) - the 400 ms wait is real
+PASS after the pause the autosave holds it (wgSpan 16.55)
+PASS a move followed AT ONCE by pagehide is in the autosave (wgSpan 29.95, moved to 29.95)
+GATE CTXRESTORE: PASS
+=== WILGAGEAR ===
+1. the geometry as researched (GEN_RULES.lever: the Wilga 80 off the Aerofly FS4 model, held to the TCDS)
+  ok    the arm 0.400 m, extended 62 deg below level, full stroke 12 deg (the study §2.2-§3)
+  ok    the wheel travels 270.0 mm on 115.0 mm of strut (the study: 270 / 115 mm)
+  ok    the stroke rises through the whole travel and the linkage toggles 91.5 deg into the swing, 41.5 deg past full stroke (30 at least)
+  ok    the motion ratio falls 0.69 -> 0.29 (the strut sees the wheel's load over it)
+  ok    the host's frame stands the pivot, the horn and the strut's eye on the reference's points (7.9e-17 m)
+  ok    the host stands on the Wilga's 2.83 m track and 500 mm tyres
+2. the static deflection at gross
+  ok    L: at 1009 kg the wheel stands 69.4 mm up from full extension (the study: 70.0 mm +-10), the strut 49.1 mm in
+  ok    R: at 1009 kg the wheel stands 69.9 mm up from full extension (the study: 70.0 mm +-10), the strut 49.3 mm in
+  ok    the charge: 17.3 bar extended, 53.9 bar static on its 45 mm piston (a light oleo's 40-120), stage 2 at 120 bar
+  ok    it stands on its three wheels
+3. a FAR 23.725-style limit drop (the 23.473(d) limit sink 2.53 m/s on this host - the Wilga's own 2.73), no wing lift
+  ok    absorbed without bottoming: the strut 109.2 mm of its 115.0 mm (95 %), its force 38.7 kN at most
+  ok    the reserve drop (1.2 x, 23.727): it bottoms on the steel stop (618 / 635 substeps held) and stands again on its gear, the strut back to 49.1 mm, the arm whole
+4. no pogo after a firm landing (1.5 m/s at 0.8 Vs)
+  ok    the wheels stay on the ground (the longest lift 0 ms, 150 at most)
+  ok    no pogo: after one compression and one rebound the strut turns round 0 times past 1 s (2 at most) and in the last 1.5 s it follows the wing's unloading to 0.3 mm (under 1)
+5. the wheel's path is the trailing arc
+  ok    the axle stays on its circle about the pivot: the arm 0.481 m to 0.0 mm
+  ok    as it rises it moves AFT (trailing: 24 of 24 rising samples)
+  ok    the axle stands where the kinematics put it for the strut's stroke (58 samples, 0.6 mm at worst)
+6. a broken leg drops (damage on, the certificate stamped)
+  ok    each leg is one breakable part (gearL:gear 9, gearR:gear 9, tw:gear 6), no group issue
+  ok    rolling at 15 m/s nothing breaks
+  ok    one joint member let go (AXLEPIL-S0BL): the leg's part comes off, "the landing gear broke"
+  ok    and DROPS: the left tip 2.330 -> -0.002 m (on the ground), the leg 1.690 m away from its fitting
+7. the drawn leg = the physics leg (the game's load chain: the garage draws, the join measures)
+  ok    the Cub with the mains' leg set to the trailing link: the join writes suspension 'lever' and the drawn leg (0 layer errors)
+  ok    the frame stands its pivot, horn and strut eye on the drawn points (6.1e-17 m)
+  ok    the garage turns the drop red when the tyre meets the body at full stroke (a 0.35 m half track: "at full stroke the tyre meets the body (a longer leg, or less swing)") and not on the Cub's own track
+  ok    through a limit drop (72 frames, the strut to 252.8 mm) the drawn arm and horn sit on the physics nodes to 0.4 mm
+7b. the fairing (the user: "an elegant fairing ... that hides a bit of this huge mechanics"; "only a fairing for the leg, not the wheel"; "the little proper cuts so the wheel articulation can move freely")
+  ok    the Cub, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 232 cut edges, 65 screws, chord 0.219 -> 0.661 m; plain root)
+  ok    the Cub, tapered: through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 9.0 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 214 cut edges, 80 screws, tube r 0.114 m; plain root)
+  ok    the Cub, trailing (the default): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 248 cut edges, 67 screws, chord 0.214 -> 0.657 m; plain root)
+  ok    the Wilga-class host, tapered: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: and the boot still hides the strut's cylinder at rest, above its floor, from either side, ahead and behind (100 % of 122 points; below the floor - its foot and gaiter, bare as on the Wilga - 0 of 338 show)
+  ok    the host, flared: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 1, 184 cut edges, 91 screws, chord 0.990 -> 0.215 m; plain root)
+  ok    the host, flared: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 10.4 mm (the arm at 0.25 of the stroke)
+  ok    the host, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 79 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing (the default): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting low (50 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 220 cut edges, 66 screws, tube r 0.103 m; plain root)
+  ok    the host, trailing, fitting low (50 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.4 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting high (110 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 202 cut edges, 85 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing, fitting high (110 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.5 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, the short strut (v1: mount 0.13): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 160 cut edges, 86 screws, tube r 0.109 m; plain root)
+  ok    the host, trailing, the short strut (v1: mount 0.13): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.1 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, the mount half-way (0.40): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 85 screws, tube r 0.108 m; plain root)
+  ok    the host, trailing, the mount half-way (0.40): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.7 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 194 cut edges, 86 screws, tube r 0.101 m; root fitted to the skin on 36/36 columns, strip 39 columns, 50 rivets)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 204 cut edges, 105 screws, tube r 0.114 m; root fitted to the skin on 36/36 columns, strip 39 columns, 76 rivets)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the ground: at full stroke on a tyre flat to 0.6 R, level or 10 deg nose-down, every boot stays 78.9 mm or more above it (the least: the host, trailing, fitting low (50 deg))
+  ok    the boot is cached on its inputs and replayed: a second build draws the same 2233 vertices, to the bit
+  ok    clampSpec: a trailing link asking for a spat flies with none, its leg fairing kept (none / fair)
+7c. the strut's mount up the leg (lvTop, a share of the leg - the user: "how far on the leg does the shock mount ... definitely V2"): the default 0.72, the photographs' long strut, and the slider's range
+  ok    the default (0.72): 1.250 m eye to eye, 268.7 mm of stroke, 7.4 / 24.1 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.19 g at the CG
+  ok    mount 0.13: 0.501 m eye to eye, 123.1 mm of stroke, 16.9 / 52.8 bar; stands 68.1 mm deflected (70 +-10); the limit drop (2.53 m/s) on 91 % of its stroke, no bottoming, 4.57 g at the CG
+  ok    mount 0.40: 0.820 m eye to eye, 237.5 mm of stroke, 8.5 / 27.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 89 % of its stroke, no bottoming, 3.22 g at the CG
+  ok    mount 0.85: 1.430 m eye to eye, 273.6 mm of stroke, 7.2 / 23.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.18 g at the CG
+  ok    the long strut lands softer: 3.19 g against the short strut's 4.57 (its leverage near constant over the stroke; the wheel's 270 mm stays the energy budget)
+  ok    the default: a firm landing (1.5 m/s at 0.8 Vs) does not bounce - 0.00 s off the ground at most
+8. nothing else moved
+  ok    a build without the leg carries no lever key, node or member (its bit-identity: GATE BUILD / JOINPARITY and the study's §8)
+  ok    and its solver runs no oleo pass
+59 ok, 0 failed
+GATE WILGAGEAR: PASS
+[run_gates] 9/11 jobs done · running DMGINTEGRITY 20 s
+[run_gates] 9/11 jobs done · running DMGINTEGRITY 50 s
+[run_gates] 9/11 jobs done · running DMGINTEGRITY 80 s
+=== DMGINTEGRITY ===
+(90 s, 6 builds + the V-tail Cub)
+Cub:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 35 frames with a new break, no live strip on two pieces; 89 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (a fus member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 7 frames with a new break, no live strip on two pieces; 12 broken, 2 strips dropped (the old rule: 2), 0 split; CRASHED (a wing member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 3 frames with a new break, no live strip on two pieces; 15 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a fus member broke)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 404 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.16 (HELD), a flown pull to 4.20 g 1.16, FAR 23.473's drop 1.16
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters CGE 0.34 m into bay 0, MNTBL 0.32 m into bay 0, MNTBR 0.32 m into bay 0, ENGR 0.30 m into bay 0, MNTTL 0.25 m into bay 0, ENGL 0.24 m into bay 0, MNTTR 0.21 m into bay 0; with them none (15 broken, CRASHED, finite)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 404 beams / 97 nodes, 28 strips): 20.1 us
+Jodel:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 5 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a fus member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces; 17 broken, 0 strips dropped (the old rule: 2), 0 split; CRASHED (a tail member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces; 30 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (an impact of 9 g)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 502 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.13 (HELD), a flown pull to 4.09 g 1.13, FAR 23.473's drop 1.13
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTTR 0.40 m into bay 0, MNTBR 0.39 m into bay 0, MNTTL 0.33 m into bay 0, MNTBL 0.27 m into bay 0, CGE 0.24 m into bay 0, ENGL 0.23 m into bay 1, ENGL 0.22 m into bay 0, ENGR 0.15 m into bay 0, MNTTL 0.15 m into bay 1; with them none (30 broken, CRASHED, finite)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 502 beams / 115 nodes, 28 strips): 36.0 us
+metal Cessna:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 33 strips live, none on two pieces
+  ok    92 members a strip holds, each broken alone (no group): 192 of the 192 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (32 / 32 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 19 frames with a new break, no live strip on two pieces; 105 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 8 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 5), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 13 frames with a new break, no live strip on two pieces; 46 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 495 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.08 (HELD — over yield), a flown pull to 4.99 g 1.08, FAR 23.473's drop 1.08
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTBL 0.24 m into bay 0, MNTBR 0.24 m into bay 0, ENGL 0.21 m into bay 0, ENGL 0.19 m into bay 4 (off its mount), MNTTL 0.15 m into bay 0, ENGR 0.13 m into bay 0, MNTBL 0.12 m into bay 4 (off its mount), CGE 0.11 m into bay 5 (off its mount), CGE 0.07 m into bay 0, MNTTL 0.07 m into bay 4 (off its mount), CGE 0.06 m into bay 4 (off its mount); with them none (46 broken, CRASHED, finite)
+  REPORT  the probe elsewhere, with them (not a limiter's: a detached part or a folded panel, §8.2): tw:TW 0.12 m bay 5 off @0.30; wing0L:WF 0.08 m bay 4 off @1.50; stab:HB 0.06 m bay 5 @1.43
+4. the cost
+  REPORT  a break event (12 members, the union-find over 495 beams / 117 nodes, 33 strips): 30.8 us
+Cessna floats:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 27 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 160 of the 160 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a severe float nose-in (150 km/h, 10 m/s, 60 deg): after each of the 10 frames with a new break, no live strip on two pieces; 94 broken, 1 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 543 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.12 (HELD), a flown pull to 4.92 g 1.11, FAR 23.473's drop 1.11
+4. the cost
+  REPORT  a break event (12 members, the union-find over 543 beams / 134 nodes, 27 strips): 34.6 us
+twin floatplane:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, engL:mount 0/0, engR:mount 0/0, stab:attach 0/0, fin:attach 0/0, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a severe float nose-in (150 km/h, 10 m/s, 60 deg): after each of the 11 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 2), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 500 members either way (the limiters are no members)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 500 beams / 123 nodes, 28 strips): 22.1 us
+Super Petrel:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 42 strips live, none on two pieces
+  ok    114 members a strip holds, each broken alone (no group): 242 of the 242 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 14 groups broken alone: no strip on two pieces, no break-up (wing0R:root 0/1, wing0L:root 0/1, wing1R:root 0/1, wing1L:root 0/1, wing1L:interplane 0/0, wing1R:interplane 0/0, eng:mount 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0, wing1L:strut 0/0, wing1R:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (40 / 40 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 18 frames with a new break, no live strip on two pieces; 339 broken, 1 strips dropped (the old rule: 14), 0 split; CRASHED (a gear member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 18 frames with a new break, no live strip on two pieces; 115 broken, 1 strips dropped (the old rule: 16), 0 split; CRASHED (a fus member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 9 frames with a new break, no live strip on two pieces; 58 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a wing member broke)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 51 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (19 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 845 members either way (the limiters are no members)
+4. the cost
+  REPORT  a break event (22 members, the union-find over 845 beams / 184 nodes, 42 strips): 46.3 us
+The V-tail Cub (its tail strips read the body axes: the SPLIT path):
+  ok    stab:attach + tw:gear broken: 2 tail strips split onto the core (they kept 75 %, 75 % of their weight; renormalised to 1.000, 1.000), 2 dropped (50 %, 50 % on the core: under 70 %); none on two pieces
+Broke up (the flight over at once): metal Cessna, a trunk at 30 m/s, the centreline: at 1.29 s (TPB); metal Cessna, a trunk at 30 m/s, the wing 2.5 m out: at 1.43 s (TPB); metal Cessna, a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): at 0.12 s (TPB); Cessna floats, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.15 s (TPB); twin floatplane, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.13 s (TPB)
+  64/64 checks
+GATE DMGINTEGRITY: PASS
+[run_gates] 10/11 jobs done · running DMGSCUFF 20 s
+[run_gates] 10/11 jobs done · running DMGSCUFF 50 s
+=== DMGSCUFF ===
+(78 s, 3 builds, damage on)
+Cub: the skin 11 meshes, 11830 vertices (genWing's groups, every member's tube, two panes)
+  an intact taxi at 5 m/s (nothing touches): 0 broken, 0 yields, 0 J plastic, 0 J slid; 0 payloads, 0 passes; crush 0 / scrape 0 (soil 0) / torn 0 of 0 vertices; panes  [3.6 s]
+  a 3 m/s taxi into a trunk: 0 broken, 0 yields, 0 J plastic, 1152 J slid; 6 payloads, 5 passes; crush 0 / scrape 146 (soil 0) / torn 0 of 11596 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [3.8 s]
+  ok    taxi-3: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    taxi-3: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a wing-low slide (rolled 25 deg or more left onto the tip, 15 m/s): 0 broken, 0 yields, 0 J plastic, 1343 J slid; 14 payloads, 7 passes; crush 0 / scrape 92 (soil 92) / torn 0 of 11596 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [4.9 s]
+  ok    slide-L: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    slide-L: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a nose-over (12 m/s into a 35 cm stump): 16 broken, 2867 yields, 7572 J plastic, 25845 J slid; 65 payloads, 36 passes; crush 1230 / scrape 1921 (soil 1189) / torn 306 of 11596 vertices; panes windscreen 0 clean (hit 0.068, set 0 mm), rearWindow 0 clean (hit 0.036, set 0 mm) [7.5 s]
+  ok    noseover: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 1230)
+  ok    noseover: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    noseover: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  a trunk at 30 m/s, the centreline: 89 broken, 17070 yields, 62365 J plastic, 200601 J slid; 70 payloads, 39 passes; crush 5615 / scrape 3643 (soil 1357) / torn 7045 of 11596 vertices; panes windscreen 1 cracked (hit 1, set 796.3 mm), rearWindow 1 cracked (hit 1, set 371.9 mm) [6 s]
+  ok    trunk-0: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 5615)
+  ok    trunk-0: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    trunk-0: the windscreen cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the rearWindow cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  ok    intact: no payload, no record, nothing drawn
+  ok    the wing-low slide leaves the high (right) wing clean: 92 vertices scraped, 0 beyond 1.17 m right (1343 J slid, rolled 25 deg)
+  ok    the wing-low slide: no scraped vertex faces up (0)
+  ok    the wing-low slide went one way: its scraped vertices' slide coherence along the skin averages 0.92 (streaked; the taxi's rub into a trunk 0.00)
+  ok    the slide on grass stains what it scraped (92 of 92)
+  ok    the slide without a yield crushes nothing
+  ok    a touch shows: the 3 m/s taxi into a trunk marks 146 vertices (1152 J at the bark, 0 yields)
+  ok    the 30 m/s trunk cracks the windscreen (1); the rear window as its nodes say (1 cracked)
+  ok    intact: no pane cracked
+  ok    slide-L: no pane cracked
+  ok    a reset after the crash: a payload, the fields zero, every record byte zero (0 non-zero)
+  ok    deterministic: the 30 m/s trunk twice, the same bytes (4d289d94 / 4d289d94)
+  ok    damage OFF, the 30 m/s trunk: no payload, no record, no slide array (0)
+  cost: 0.233 us a place (11830 places), the worst torn band 2.22 ms, a tick of 2000 places at worst 5.88 ms (8 ticks)
+  DMG-WALL (inherited, K = 8): slide-L crush 0 / scrape 92 / torn 0; noseover crush 711 / scrape 1521 / torn 288; trunk-0 crush 4608 / scrape 3002 / torn 7070
+  ok    cub, DMG-WALL: the records at K = 8 and bound by inheritance at the first break (nose-over, trunk)
+  ok    cub, DMG-WALL: every crushed vertex on an end of a member that took work, through the inherited weights (0 not, of 5319)
+  ok    cub, DMG-WALL: the wing-low slide leaves the high wing clean (92 / 0 on the right wing)
+  ok    cub, DMG-WALL: the torn band only where triangles went
+  ok    cub, DMG-WALL: every record's place list follows its welds after the inheritance split them
+  ok    cub, DMG-WALL: deterministic (53a5c422 / 53a5c422)
+  ok    the pass cut by the frame's time (0.05 ms a tick: 48 ticks) makes the same bytes
+  ok    the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)
+Jodel: the skin 10 meshes, 12562 vertices (genWing's groups, every member's tube, two panes)
+  an intact taxi at 5 m/s (nothing touches): 0 broken, 0 yields, 0 J plastic, 0 J slid; 0 payloads, 0 passes; crush 0 / scrape 0 (soil 0) / torn 0 of 0 vertices; panes  [4.1 s]
+  a 3 m/s taxi into a trunk: 0 broken, 0 yields, 0 J plastic, 1056 J slid; 6 payloads, 5 passes; crush 0 / scrape 146 (soil 0) / torn 0 of 12328 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [5.6 s]
+  ok    taxi-3: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    taxi-3: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a wing-low slide (rolled 25 deg or more left onto the tip, 15 m/s): 0 broken, 0 yields, 0 J plastic, 1318 J slid; 11 payloads, 7 passes; crush 0 / scrape 52 (soil 52) / torn 0 of 12328 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [6.1 s]
+  ok    slide-L: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    slide-L: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a nose-over (12 m/s into a 35 cm stump): 5 broken, 162 yields, 2438 J plastic, 18453 J slid; 22 payloads, 9 passes; crush 151 / scrape 1088 (soil 982) / torn 114 of 12328 vertices; panes windscreen 0.226 cracked (hit 0.226, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [8 s]
+  ok    noseover: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 151)
+  ok    noseover: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    noseover: the windscreen cracks exactly as its nodes and frame say (severity 0.226, the gate's 0.226)
+  ok    noseover: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  a trunk at 30 m/s, the centreline: 32 broken, 5365 yields, 6160 J plastic, 124801 J slid; 42 payloads, 25 passes; crush 1512 / scrape 1271 (soil 398) / torn 802 of 12328 vertices; panes windscreen 1 cracked (hit 1, set 233.7 mm), rearWindow 0 clean (hit 0, set 0 mm) [7.3 s]
+  ok    trunk-0: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 1512)
+  ok    trunk-0: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    trunk-0: the windscreen cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    trunk-0: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  ok    intact: no payload, no record, nothing drawn
+  ok    the wing-low slide leaves the high (right) wing clean: 52 vertices scraped, 0 beyond 0.96 m right (1318 J slid, rolled 25 deg)
+  ok    the wing-low slide: no scraped vertex faces up (0)
+  ok    the wing-low slide went one way: its scraped vertices' slide coherence along the skin averages 0.85 (streaked; the taxi's rub into a trunk 0.00)
+  ok    the slide on grass stains what it scraped (52 of 52)
+  ok    the slide without a yield crushes nothing
+  ok    a touch shows: the 3 m/s taxi into a trunk marks 146 vertices (1056 J at the bark, 0 yields)
+  ok    the 30 m/s trunk cracks the windscreen (1); the rear window as its nodes say (0 clean)
+  ok    intact: no pane cracked
+  ok    slide-L: no pane cracked
+  ok    a reset after the crash: a payload, the fields zero, every record byte zero (0 non-zero)
+  ok    deterministic: the 30 m/s trunk twice, the same bytes (c445e39b / c445e39b)
+  ok    damage OFF, the 30 m/s trunk: no payload, no record, no slide array (0)
+  cost: 0.212 us a place (12562 places), the worst torn band 0.38 ms, a tick of 2000 places at worst 0.71 ms (9 ticks)
+  DMG-WALL (inherited, K = 8): slide-L crush 0 / scrape 52 / torn 0; noseover crush 90 / scrape 318 / torn 90; trunk-0 crush 1178 / scrape 940 / torn 507
+  ok    jodel, DMG-WALL: the records at K = 8 and bound by inheritance at the first break (nose-over, trunk)
+  ok    jodel, DMG-WALL: every crushed vertex on an end of a member that took work, through the inherited weights (0 not, of 1268)
+  ok    jodel, DMG-WALL: the wing-low slide leaves the high wing clean (52 / 0 on the right wing)
+  ok    jodel, DMG-WALL: the torn band only where triangles went
+  ok    jodel, DMG-WALL: every record's place list follows its welds after the inheritance split them
+  ok    jodel, DMG-WALL: deterministic (3ab59d6d / 3ab59d6d)
+  ok    the pass cut by the frame's time (0.05 ms a tick: 36 ticks) makes the same bytes
+  ok    the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)
+metal Cessna: the skin 10 meshes, 12220 vertices (genWing's groups, every member's tube, two panes)
+  an intact taxi at 5 m/s (nothing touches): 0 broken, 0 yields, 0 J plastic, 0 J slid; 0 payloads, 0 passes; crush 0 / scrape 0 (soil 0) / torn 0 of 0 vertices; panes  [4.7 s]
+  a 3 m/s taxi into a trunk: 0 broken, 0 yields, 0 J plastic, 2670 J slid; 8 payloads, 6 passes; crush 0 / scrape 157 (soil 0) / torn 0 of 11986 vertices; panes windscreen 0 clean (hit 0.088, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [5.5 s]
+  ok    taxi-3: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    taxi-3: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a wing-low slide (rolled 25 deg or more left onto the tip, 15 m/s): 0 broken, 0 yields, 0 J plastic, 2876 J slid; 9 payloads, 5 passes; crush 0 / scrape 137 (soil 137) / torn 0 of 11986 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [6.7 s]
+  ok    slide-L: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    slide-L: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a nose-over (12 m/s into a 35 cm stump): 54 broken, 2644 yields, 5785 J plastic, 58156 J slid; 101 payloads, 15 passes; crush 2004 / scrape 2392 (soil 1705) / torn 1293 of 11986 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0.021, set 0 mm) [10.7 s]
+  ok    noseover: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 2004)
+  ok    noseover: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    noseover: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  a trunk at 30 m/s, the centreline: 105 broken, 29584 yields, 72435 J plastic, 280878 J slid; 77 payloads, 45 passes; crush 7020 / scrape 3237 (soil 2019) / torn 7824 of 11986 vertices; panes windscreen 1 cracked (hit 1, set 218.5 mm), rearWindow 1 cracked (hit 1, set 215.3 mm) [8.8 s]
+  ok    trunk-0: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 7020)
+  ok    trunk-0: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    trunk-0: the windscreen cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the rearWindow cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  ok    intact: no payload, no record, nothing drawn
+  ok    the wing-low slide leaves the high (right) wing clean: 137 vertices scraped, 0 beyond 0.83 m right (2876 J slid, rolled 25 deg)
+  ok    the wing-low slide: no scraped vertex faces up (0)
+  ok    the wing-low slide went one way: its scraped vertices' slide coherence along the skin averages 0.83 (streaked; the taxi's rub into a trunk 0.00)
+  ok    the slide on grass stains what it scraped (137 of 137)
+  ok    the slide without a yield crushes nothing
+  ok    a touch shows: the 3 m/s taxi into a trunk marks 157 vertices (2670 J at the bark, 0 yields)
+  ok    the 30 m/s trunk cracks the windscreen (1); the rear window as its nodes say (1 cracked)
+  ok    intact: no pane cracked
+  ok    slide-L: no pane cracked
+  ok    a reset after the crash: a payload, the fields zero, every record byte zero (0 non-zero)
+  ok    deterministic: the 30 m/s trunk twice, the same bytes (b8e1e484 / b8e1e484)
+  ok    damage OFF, the 30 m/s trunk: no payload, no record, no slide array (0)
+  cost: 0.376 us a place (12220 places), the worst torn band 4.49 ms, a tick of 2000 places at worst 4.18 ms (9 ticks)
+  DMG-WALL (inherited, K = 8): slide-L crush 0 / scrape 137 / torn 0; noseover crush 1494 / scrape 1933 / torn 972; trunk-0 crush 6626 / scrape 2849 / torn 8000
+  ok    metal, DMG-WALL: the records at K = 8 and bound by inheritance at the first break (nose-over, trunk)
+  ok    metal, DMG-WALL: every crushed vertex on an end of a member that took work, through the inherited weights (0 not, of 8120)
+  ok    metal, DMG-WALL: the wing-low slide leaves the high wing clean (137 / 0 on the right wing)
+  ok    metal, DMG-WALL: the torn band only where triangles went
+  ok    metal, DMG-WALL: every record's place list follows its welds after the inheritance split them
+  ok    metal, DMG-WALL: deterministic (4dda189c / 4dda189c)
+  ok    the pass cut by the frame's time (0.05 ms a tick: 59 ticks) makes the same bytes
+  ok    the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)
+  ok    asleep: the wrapper hands three the hook's own source (no attribute, no varying, no branch) under its own key (dmg.scuff|asleep|live|own.hook)
+  ok    awake: the key flips, the material it compiled bumped once, the block spliced (dmg.scuff|live|own.hook)
+  ok    the roll-out's prelink holds it awake, and it sleeps again after (a reset sleeps it too)
+  ok    without a waker (the bench's legacy) the wrapper is always awake
+  ok    app.js reaches skin_scuff.js only inside its DMG-SCUFF block (0 outside)
+  ok    buildModel: scuffMat hands back the material it was given unless the layer is on (scuffFor)
+  ok    scuffFrame returns on its first test with the layer off (no model.scuff)
+  ok    the attributes are attached only with the layer on (scuffAttach behind SCUFF)
+  ok    the roll-out links the awake programs (compileCraftLinks -> scuffPrelink, nothing with the layer off); the block wakes with the first damage drawn
+  ok    WS-484: the settings screen in flight re-links the damage's awake programs after the rungs (a running crash prelink waited for, then scuffPrelink again and crashPrelink afresh) - no awake program keyed for the old settings
+  ok    flown_bake.js: the baked band keeps a wrapper only a damage material carries (scuffRe)
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(117/117 checks, 78 s)
+GATE DMGSCUFF: PASS
+=== TERRAINMATCH ===
+ok   the bounds: East Point's over-runs as they were are red, and 40 mm on another strip is red
+  ok   gamer: the sites measured (every land strip with a record: stand, strip, lanes, both over-runs)  (103 sites)
+  ok   gamer w2 strip: |drawn - terrainH| p95 0.7 mm (<= 8), worst 9.9 (<= 85) off 2 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps; AFB39: chaos 0.6, worst 80.9 mm at (723.5, -423.1) on the apron's concrete rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w2_strip_close.png / _wide.png)]  (worst at 920.5,-849 on strip:concrete)
+  ok   gamer w2 overrun end: |drawn - terrainH| p95 0.1 mm (<= 5), worst 6.6 (<= 30) off 0 creased / stepped points  (worst at 245.8,675.3 on strip:concrete)
+  ok   gamer w2 overrun start: |drawn - terrainH| p95 2.8 mm (<= 5), worst 27.4 (<= 30) off 4 creased / stepped points  (worst at 990.2,-1020.6 on apron:concrete)
+  ok   gamer xw_rough strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst 10.7 (<= 30) off 178 creased / stepped points  (worst at 507.1,117.8 on strip:gravel)
+  ok   gamer xw_rough overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -5.5 (<= 30) off 0 creased / stepped points  (worst at 407.9,360.3 on tier (patch))
+  ok   gamer xw_rough overrun start: |drawn - terrainH| p95 1.3 mm (<= 5), worst -9.6 (<= 45) off 5 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7); AFB39: band 12, 43.3 mm there - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: xw_rough_overrun_start_close.png / _wide.png)]  (worst at 874.3,-687 on tier (patch))
+  ok   gamer HOME stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at -152.6,626.6 on apron:concrete)
+  ok   gamer HOME strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 9.7 (<= 30) off 0 creased / stepped points  (worst at 245.8,674.9 on strip:concrete)
+  ok   gamer HOME overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at 645.7,1051.7 on apron:concrete)
+  ok   gamer HOME overrun start: |drawn - terrainH| p95 2.1 mm (<= 5), worst 23.3 (<= 30) off 7 creased / stepped points  (worst at -1227.3,-618.3 on apron:concrete)
+  ok   gamer HOME lane: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.0 (<= 30) off 0 creased / stepped points  (worst at -142.8,394.9 on road)
+  ok   gamer HOME lane 2: |drawn - terrainH| p95 1.2 mm (<= 5), worst -4.8 (<= 30) off 0 creased / stepped points  (worst at 7.1,678 on road)
+  ok   gamer w3 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst -5.6 (<= 30) off 0 creased / stepped points  (worst at -687.6,-2387.6 on tier (patch))
+  ok   gamer w3 strip: |drawn - terrainH| p95 2.5 mm (<= 5), worst -21.9 (<= 30) off 8 creased / stepped points  (worst at -690.9,-2430.9 on road rim)
+  ok   gamer w3 overrun end: |drawn - terrainH| p95 0.4 mm (<= 5), worst 25.8 (<= 30) off 0 creased / stepped points  (worst at -1076.2,-2322.3 on apron:gravel)
+  ok   gamer w3 overrun start: |drawn - terrainH| p95 5.0 mm (<= 5), worst 19.2 (<= 45) off 40 creased / stepped points [ALLOW: r5's rim where r40's square end meets its side: G1001's side lift over a sliver pavedAt names r40's (so the site's edge filter keeps it); the 0.42 m pit under r40's cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)]  (worst at -499,-2476.2 on road rim)
+  ok   gamer w3 lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.5 (<= 30) off 9 creased / stepped points  (worst at -694,-2427.4 on road)
+  ok   gamer mn_strip stand: |drawn - terrainH| p95 1.2 mm (<= 5), worst 28.5 (<= 30) off 0 creased / stepped points  (worst at 7271,-15323.5 on apron:gravel)
+  ok   gamer mn_strip strip: |drawn - terrainH| p95 1.8 mm (<= 5), worst -10.4 (<= 30) off 2 creased / stepped points  (worst at 7265.1,-15308.6 on road)
+  ok   gamer mn_strip overrun end: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.9 (<= 30) off 4 creased / stepped points  (worst at 7227.4,-15648.7 on tier (patch))
+  ok   gamer mn_strip overrun start: |drawn - terrainH| p95 5.9 mm (<= 8), worst -16.1 (<= 30) off 144 creased / stepped points [ALLOW: mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)]  (worst at 7267.4,-15246.1 on road)
+  ok   gamer mn_strip lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.1 (<= 30) off 0 creased / stepped points  (worst at 7264.5,-15337.4 on road)
+  ok   gamer nv_strip stand: |drawn - terrainH| p95 4.1 mm (<= 15), worst -29.0 (<= 50) off 13 creased / stepped points [ALLOW: nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato's count would grow (pavement.js REFINE: grass polygons not refined)]  (worst at 10060.4,-11730.3 on apron:grass)
+  ok   gamer nv_strip strip: |drawn - terrainH| p95 9.4 mm (<= 12), worst -12.8 (<= 30) off 156 creased / stepped points [ALLOW: BUMPINESS: nv_strip at chaos 0.4 (the user 16 Nov) under nv_meadow's 2 m grass grid (as nv_strip stand)]  (worst at 10037.6,-11691.1 on apron:grass)
+  ok   gamer nv_strip overrun end: |drawn - terrainH| p95 4.9 mm (<= 5), worst -11.6 (<= 30) off 16 creased / stepped points  (worst at 10001.5,-11562.9 on apron:grass)
+  ok   gamer nv_strip overrun start: |drawn - terrainH| p95 3.7 mm (<= 5), worst 14.6 (<= 30) off 18 creased / stepped points  (worst at 10057.5,-11752.4 on apron:grass)
+  ok   gamer nv_strip lane: |drawn - terrainH| p95 4.8 mm (<= 10), worst -9.1 (<= 30) off 8 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10048.1,-11726.7 on apron:grass)
+  ok   gamer tw_ski stand: |drawn - terrainH| p95 3.6 mm (<= 5), worst 25.7 (<= 30) off 0 creased / stepped points  (worst at 318,-7850.5 on apron:grass rim)
+  ok   gamer tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 8), worst 9.9 (<= 30) off 30 creased / stepped points [ALLOW: AFB39: the strip moved by the user (Skyline 333.7 m); p95 7.5 mm, worst 9.9 at (255.2, -7711.7) on its grass - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_strip_close.png / _wide.png)]  (worst at 255.2,-7711.7 on strip:grass)
+  ok   gamer tw_ski overrun end: |drawn - terrainH| p95 2.8 mm (<= 5), worst -9.3 (<= 40) off 11 creased / stepped points [ALLOW: its apron's concrete rim at (343, -7877): 34.2 mm, master's own (unmasked by the per-runway sample, AFB-0220)]  (worst at 357.7,-7888.3 on tier (patch))
+  ok   gamer tw_ski overrun start: |drawn - terrainH| p95 0.7 mm (<= 5), worst -9.7 (<= 30) off 7 creased / stepped points  (worst at 127.7,-7511.4 on tier (patch))
+  ok   gamer tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 8.5), worst 21.1 (<= 30) off 2 creased / stepped points [ALLOW: AFB39 (as tw_ski strip): p95 7.8 mm (9.0 in one earlier run of the same tree), worst 21.1 at (332, -7859.8) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_lane_close.png / _wide.png)]  (worst at 332,-7859.8 on apron:dirt)
+  ok   gamer w5 strip: |drawn - terrainH| p95 5.1 mm (<= 6), worst -15.6 (<= 30) off 135 creased / stepped points [ALLOW: BUMPINESS: w5 at chaos 0.4 (the user 16 Nov) under the user's grass apron a11~d at its 2 m grid (as w5 overrun end)]  (worst at 3182.3,-2797.9 on apron:gravel)
+  ok   gamer w5 overrun end: |drawn - terrainH| p95 6.2 mm (<= 15), worst 24.0 (<= 50) off 47 creased / stepped points [ALLOW: a11~d: the user's grass apron across it at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined - translucent, the patch seen through it); its gravel apron within 27 mm (2 Nov, master d1a754b94)]  (worst at 2901.6,-2876.7 on apron:gravel)
+  ok   gamer w5 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.5 (<= 30) off 3 creased / stepped points  (worst at 3247.2,-2767.5 on tier (patch))
+  ok   gamer w6 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.8 (<= 105) off 4 creased / stepped points [ALLOW: BUMPINESS: w6 at chaos 0.8 (the user 16 Nov): 100.9 mm where a road's rim crosses it at (-4248.7, -22120.2) - the road is not draped over the strip's bumps (a visible seam; listed for the roads' owner)]  (worst at -4298.2,-22113.5 on strip:gravel)
+  ok   gamer w6 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 9.0 (<= 30) off 0 creased / stepped points  (worst at -4329.4,-22124.7 on road)
+  ok   gamer w6 overrun start: |drawn - terrainH| p95 0.9 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -3946.2,-22098.4 on tier (patch))
+  ok   gamer w7 strip: |drawn - terrainH| p95 2.1 mm (<= 5), worst 6.4 (<= 30) off 0 creased / stepped points  (worst at -3836.1,-23660.5 on strip:dirt)
+  ok   gamer w7 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst -7.5 (<= 30) off 7 creased / stepped points  (worst at -4060.4,-23608.2 on tier (patch))
+  ok   gamer w7 overrun start: |drawn - terrainH| p95 0.6 mm (<= 5), worst 2.5 (<= 30) off 0 creased / stepped points  (worst at -3049.4,-23835.7 on tier (patch))
+  ok   gamer w4 stand: |drawn - terrainH| p95 0.4 mm (<= 5), worst 28.0 (<= 30) off 0 creased / stepped points  (worst at -1328.5,-17592.2 on apron:gravel)
+  ok   gamer w4 strip: |drawn - terrainH| p95 2.4 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -1470.8,-17776.2 on strip:gravel)
+  ok   gamer w4 overrun end: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.5 (<= 30) off 20 creased / stepped points  (worst at -1527.9,-17836.3 on tier (patch))
+  ok   gamer w4 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 24.4 (<= 30) off 0 creased / stepped points  (worst at -1321.2,-17617.2 on apron:gravel)
+  ok   gamer w4 lane: |drawn - terrainH| p95 1.6 mm (<= 5), worst 6.7 (<= 30) off 0 creased / stepped points  (worst at -1328.1,-17616.9 on apron:gravel)
+  ok   gamer w8 strip: |drawn - terrainH| p95 3.1 mm (<= 5), worst -10.0 (<= 30) off 39 creased / stepped points  (worst at 4412,-16193.6 on strip:dirt)
+  ok   gamer w8 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.3 (<= 30) off 0 creased / stepped points  (worst at 4569.7,-16050.7 on tier (patch))
+  ok   gamer w8 overrun start: |drawn - terrainH| p95 2.9 mm (<= 5), worst 8.5 (<= 30) off 0 creased / stepped points  (worst at 4165.9,-16457 on tier (patch))
+  ok   gamer w1 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 2674.5,-15896.3 on apron:gravel)
+  ok   gamer w1 strip: |drawn - terrainH| p95 3.0 mm (<= 5), worst 10.0 (<= 30) off 42 creased / stepped points  (worst at 2569.8,-16209.8 on strip:gravel)
+  ok   gamer w1 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at 2744.2,-15782.8 on tier (patch))
+  ok   gamer w1 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 7.9 (<= 30) off 1 creased / stepped points  (worst at 2548.8,-16262.6 on tier (patch))
+  ok   gamer w1 lane: |drawn - terrainH| p95 1.1 mm (<= 5), worst 10.0 (<= 30) off 1 creased / stepped points  (worst at 2687.5,-15919.4 on apron:gravel)
+  ok   gamer mt_strip stand: |drawn - terrainH| p95 3.8 mm (<= 5), worst 12.7 (<= 30) off 88 creased / stepped points  (worst at 9224.7,-5961.4 on apron:snow)
+  ok   gamer mt_strip strip: |drawn - terrainH| p95 2.7 mm (<= 5), worst -12.3 (<= 30) off 26 creased / stepped points  (worst at 9241.5,-5963.1 on apron:snow)
+  ok   gamer mt_strip overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 16.0 (<= 30) off 40 creased / stepped points  (worst at 9205.9,-5952.5 on apron:snow rim)
+  ok   gamer mt_strip overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.8 (<= 30) off 35 creased / stepped points  (worst at 9486.3,-5951.2 on tier (patch))
+  ok   gamer mt_strip lane: |drawn - terrainH| p95 4.1 mm (<= 5), worst -10.6 (<= 30) off 9 creased / stepped points  (worst at 9241.5,-5962.8 on apron:snow)
+  ok   gamer w9 strip: |drawn - terrainH| p95 1.0 mm (<= 5), worst 9.4 (<= 30) off 1 creased / stepped points  (worst at 3625.1,-20746.7 on strip:gravel)
+  ok   gamer w9 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -7.4 (<= 30) off 0 creased / stepped points  (worst at 3238.2,-20911.8 on tier (patch))
+  ok   gamer w9 overrun start: |drawn - terrainH| p95 0.1 mm (<= 5), worst 2.1 (<= 30) off 0 creased / stepped points  (worst at 4836.8,-20179.8 on tier (patch))
+  ok   gamer w11 stand: |drawn - terrainH| p95 2.5 mm (<= 5), worst 24.5 (<= 30) off 0 creased / stepped points  (worst at 218.3,-15940.2 on apron:dirt)
+  ok   gamer w11 strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst -16.6 (<= 30) off 17 creased / stepped points  (worst at 209.4,-15824.2 on apron:dirt)
+  ok   gamer w11 overrun end: |drawn - terrainH| p95 2.3 mm (<= 5), worst 12.2 (<= 30) off 1 creased / stepped points  (worst at 205.7,-15807.7 on apron:dirt)
+  ok   gamer w11 overrun start: |drawn - terrainH| p95 1.7 mm (<= 5), worst -9.0 (<= 30) off 5 creased / stepped points  (worst at 170.7,-16071 on tier (patch))
+  ok   gamer w11 lane: |drawn - terrainH| p95 3.4 mm (<= 5), worst 10.2 (<= 30) off 0 creased / stepped points  (worst at 200.4,-15936.3 on apron:dirt)
+  ok   gamer w12 strip: |drawn - terrainH| p95 1.4 mm (<= 5), worst 7.9 (<= 30) off 0 creased / stepped points  (worst at -3869.7,-15774.1 on strip:grass)
+  ok   gamer w12 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -9.9 (<= 30) off 16 creased / stepped points  (worst at -3872.3,-16047.1 on tier (patch))
+  ok   gamer w12 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.7 (<= 30) off 11 creased / stepped points  (worst at -3876,-15562.7 on tier (patch))
+  ok   gamer w13 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at 3379,-6283 on strip:grass)
+  ok   gamer w13 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -5.9 (<= 30) off 0 creased / stepped points  (worst at 3438.7,-6347.7 on tier (patch))
+  ok   gamer w13 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 7.8 (<= 30) off 0 creased / stepped points  (worst at 3105.3,-6012.7 on tier (patch))
+  ok   gamer w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 62) off 6 creased / stepped points [ALLOW: AFB39: the user's micro and approach on w14 (Forest Air Club); worst 58.8 mm at (-5455.5, -13284.2) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w14_strip_close.png / _wide.png)]  (worst at -5455.5,-13284.2 on apron:dirt)
+  ok   gamer w14 overrun end: |drawn - terrainH| p95 2.5 mm (<= 5), worst 12.4 (<= 30) off 4 creased / stepped points  (worst at -4041.5,-13639.5 on apron:dirt)
+  ok   gamer w14 overrun start: |drawn - terrainH| p95 3.3 mm (<= 5), worst 8.4 (<= 30) off 0 creased / stepped points  (worst at -5775.2,-13199 on apron:dirt)
+  ok   gamer w15 strip: |drawn - terrainH| p95 0.9 mm (<= 5), worst -18.2 (<= 30) off 6 creased / stepped points  (worst at 1145.9,-9067.5 on road rim)
+  ok   gamer w15 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 7 creased / stepped points  (worst at 1222,-9074.7 on tier (patch))
+  ok   gamer w15 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst -7.6 (<= 30) off 6 creased / stepped points  (worst at 326.2,-8931.2 on tier (patch))
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  ok   gamer w16 overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at -544,-17084.2 on tier (patch))
+  ok   gamer w16 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst 9.5 (<= 30) off 11 creased / stepped points  (worst at -648.5,-17321.2 on tier (patch))
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  ok   gamer w17 overrun end: |drawn - terrainH| p95 2.7 mm (<= 5), worst -9.7 (<= 30) off 18 creased / stepped points  (worst at 10689.6,-5826.2 on tier (patch))
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  ok   gamer w18 overrun end: |drawn - terrainH| p95 2.0 mm (<= 5), worst 10.0 (<= 30) off 87 creased / stepped points  (worst at 8197.1,20.6 on tier (patch))
+  ok   gamer w18 overrun start: |drawn - terrainH| p95 2.2 mm (<= 5), worst 9.9 (<= 30) off 52 creased / stepped points  (worst at 8041.2,221.3 on tier (patch))
+  ok   gamer w20 stand: |drawn - terrainH| p95 0.5 mm (<= 5), worst -1.8 (<= 30) off 0 creased / stepped points  (worst at -8429,-19258.4 on apron:concrete)
+  ok   gamer w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 40) off 0 creased / stepped points [ALLOW: AFB39, Pacific Airfield: worst 37.0 mm at (-8264.6, -18859.1) under the sand apron a54, 0.5 m from taxiway r59's graded edge - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w20_strip_close.png / _wide.png)]  (worst at -8264.6,-18859.1 on apron:sand)
+  ok   gamer w20 overrun end: |drawn - terrainH| p95 2.6 mm (<= 5), worst 17.0 (<= 30) off 1 creased / stepped points  (worst at -8751.5,-19641.9 on apron:sand)
+  ok   gamer w20 overrun start: |drawn - terrainH| p95 3.0 mm (<= 5), worst 18.5 (<= 30) off 8 creased / stepped points  (worst at -8023.7,-18463.9 on apron:sand)
+  ok   gamer w20 lane: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.0 (<= 30) off 0 creased / stepped points  (worst at -8081.9,-18561.9 on road)
+  ok   gamer w20 lane 2: |drawn - terrainH| p95 1.4 mm (<= 5), worst 13.0 (<= 30) off 0 creased / stepped points  (worst at -8681,-19566.9 on road)
+  ok   gamer w21 strip: |drawn - terrainH| p95 1.3 mm (<= 5), worst 14.6 (<= 30) off 32 creased / stepped points  (worst at -8137.5,-18593.2 on apron:sand rim)
+  ok   gamer w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.5 mm at (-8697.9, -19473.3), 1.5 m inside the sand pads a55 / a56 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_end_close.png / _wide.png)]  (worst at -8697.9,-19473.3 on apron:sand)
+  ok   gamer w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.9 mm at (-8130.4, -18516.7) on the sand pads' rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_start_close.png / _wide.png)]  (worst at -8130.4,-18516.7 on apron:sand rim)
+  ok   gamer w23 strip: |drawn - terrainH| p95 7.4 mm (<= 8), worst -12.9 (<= 30) off 40 creased / stepped points [ALLOW: AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)]  (worst at -1613.9,-7912.5 on apron:concrete)
+  ok   gamer w23 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst 4.0 (<= 30) off 0 creased / stepped points  (worst at -1627,-7802.2 on tier (patch))
+  ok   gamer w23 overrun start: |drawn - terrainH| p95 1.8 mm (<= 5), worst 8.6 (<= 30) off 1 creased / stepped points  (worst at -1570.7,-8262.1 on tier (patch))
+  ok   gamer w24 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst -8.7 (<= 30) off 0 creased / stepped points  (worst at -4694.2,-15534.7 on strip:grass)
+  ok   gamer w24 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at -4561.2,-15538.9 on tier (patch))
+  ok   gamer w24 overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.1 (<= 30) off 5 creased / stepped points  (worst at -4876.9,-15536.3 on tier (patch))
+  ok   the wheels: the Cub, the Jodel and the metal Cessna at every stand  (30 placings)
+  ok   the drawn ground under every wheel within 11 mm of terrainH  (worst -2.5 mm, nv_strip cessna on apron:grass)
+  ok   potato: the sites measured (every land strip with a record: stand, strip, lanes, both over-runs)  (103 sites)
+  ok   potato w2 strip: |drawn - terrainH| p95 0.7 mm (<= 8), worst 9.9 (<= 85) off 2 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps; AFB39: chaos 0.6, worst 80.9 mm at (723.5, -423.1) on the apron's concrete rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w2_strip_close.png / _wide.png)]  (worst at 920.5,-849 on strip:concrete)
+  ok   potato w2 overrun end: |drawn - terrainH| p95 0.1 mm (<= 5), worst 6.6 (<= 30) off 0 creased / stepped points  (worst at 245.8,675.3 on strip:concrete)
+  ok   potato w2 overrun start: |drawn - terrainH| p95 2.8 mm (<= 5), worst 27.4 (<= 30) off 4 creased / stepped points  (worst at 990.2,-1020.6 on apron:concrete)
+  ok   potato xw_rough strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst 10.7 (<= 30) off 178 creased / stepped points  (worst at 507.1,117.8 on strip:gravel)
+  ok   potato xw_rough overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -5.5 (<= 30) off 0 creased / stepped points  (worst at 407.9,360.3 on tier (patch))
+  ok   potato xw_rough overrun start: |drawn - terrainH| p95 1.3 mm (<= 5), worst -9.6 (<= 45) off 5 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7); AFB39: band 12, 43.3 mm there - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: xw_rough_overrun_start_close.png / _wide.png)]  (worst at 874.3,-687 on tier (patch))
+  ok   potato HOME stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at -152.6,626.6 on apron:concrete)
+  ok   potato HOME strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 9.7 (<= 30) off 0 creased / stepped points  (worst at 245.8,674.9 on strip:concrete)
+  ok   potato HOME overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at 645.7,1051.7 on apron:concrete)
+  ok   potato HOME overrun start: |drawn - terrainH| p95 2.1 mm (<= 5), worst 23.3 (<= 30) off 7 creased / stepped points  (worst at -1227.3,-618.3 on apron:concrete)
+  ok   potato HOME lane: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.0 (<= 30) off 0 creased / stepped points  (worst at -142.8,394.9 on road)
+  ok   potato HOME lane 2: |drawn - terrainH| p95 1.2 mm (<= 5), worst -4.8 (<= 30) off 0 creased / stepped points  (worst at 7.1,678 on road)
+  ok   potato w3 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst -5.6 (<= 30) off 0 creased / stepped points  (worst at -687.6,-2387.6 on tier (patch))
+  ok   potato w3 strip: |drawn - terrainH| p95 2.5 mm (<= 5), worst -21.9 (<= 30) off 8 creased / stepped points  (worst at -690.9,-2430.9 on road rim)
+  ok   potato w3 overrun end: |drawn - terrainH| p95 0.4 mm (<= 5), worst 25.8 (<= 30) off 0 creased / stepped points  (worst at -1076.2,-2322.3 on apron:gravel)
+  ok   potato w3 overrun start: |drawn - terrainH| p95 5.0 mm (<= 5), worst 19.2 (<= 45) off 40 creased / stepped points [ALLOW: r5's rim where r40's square end meets its side: G1001's side lift over a sliver pavedAt names r40's (so the site's edge filter keeps it); the 0.42 m pit under r40's cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)]  (worst at -499,-2476.2 on road rim)
+  ok   potato w3 lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.5 (<= 30) off 9 creased / stepped points  (worst at -694,-2427.4 on road)
+  ok   potato mn_strip stand: |drawn - terrainH| p95 1.2 mm (<= 5), worst 28.5 (<= 30) off 0 creased / stepped points  (worst at 7271,-15323.5 on apron:gravel)
+  ok   potato mn_strip strip: |drawn - terrainH| p95 1.8 mm (<= 5), worst -10.4 (<= 30) off 2 creased / stepped points  (worst at 7265.1,-15308.6 on road)
+  ok   potato mn_strip overrun end: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.9 (<= 30) off 4 creased / stepped points  (worst at 7227.4,-15648.7 on tier (patch))
+  ok   potato mn_strip overrun start: |drawn - terrainH| p95 5.9 mm (<= 8), worst -16.1 (<= 30) off 144 creased / stepped points [ALLOW: mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)]  (worst at 7267.4,-15246.1 on road)
+  ok   potato mn_strip lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.1 (<= 30) off 0 creased / stepped points  (worst at 7264.5,-15337.4 on road)
+  ok   potato nv_strip stand: |drawn - terrainH| p95 4.1 mm (<= 15), worst -29.0 (<= 50) off 13 creased / stepped points [ALLOW: nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato's count would grow (pavement.js REFINE: grass polygons not refined)]  (worst at 10060.4,-11730.3 on apron:grass)
+  ok   potato nv_strip strip: |drawn - terrainH| p95 9.4 mm (<= 12), worst -12.8 (<= 30) off 156 creased / stepped points [ALLOW: BUMPINESS: nv_strip at chaos 0.4 (the user 16 Nov) under nv_meadow's 2 m grass grid (as nv_strip stand)]  (worst at 10037.6,-11691.1 on apron:grass)
+  ok   potato nv_strip overrun end: |drawn - terrainH| p95 4.9 mm (<= 5), worst -11.6 (<= 30) off 16 creased / stepped points  (worst at 10001.5,-11562.9 on apron:grass)
+  ok   potato nv_strip overrun start: |drawn - terrainH| p95 3.7 mm (<= 5), worst 14.6 (<= 30) off 18 creased / stepped points  (worst at 10057.5,-11752.4 on apron:grass)
+  ok   potato nv_strip lane: |drawn - terrainH| p95 4.8 mm (<= 10), worst -9.1 (<= 30) off 8 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10048.1,-11726.7 on apron:grass)
+  ok   potato tw_ski stand: |drawn - terrainH| p95 3.6 mm (<= 5), worst 25.7 (<= 30) off 0 creased / stepped points  (worst at 318,-7850.5 on apron:grass rim)
+  ok   potato tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 8), worst 9.9 (<= 30) off 30 creased / stepped points [ALLOW: AFB39: the strip moved by the user (Skyline 333.7 m); p95 7.5 mm, worst 9.9 at (255.2, -7711.7) on its grass - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_strip_close.png / _wide.png)]  (worst at 255.2,-7711.7 on strip:grass)
+  ok   potato tw_ski overrun end: |drawn - terrainH| p95 2.8 mm (<= 5), worst -9.3 (<= 40) off 11 creased / stepped points [ALLOW: its apron's concrete rim at (343, -7877): 34.2 mm, master's own (unmasked by the per-runway sample, AFB-0220)]  (worst at 357.7,-7888.3 on tier (patch))
+  ok   potato tw_ski overrun start: |drawn - terrainH| p95 0.7 mm (<= 5), worst -9.7 (<= 30) off 7 creased / stepped points  (worst at 127.7,-7511.4 on tier (patch))
+  ok   potato tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 8.5), worst 21.1 (<= 30) off 2 creased / stepped points [ALLOW: AFB39 (as tw_ski strip): p95 7.8 mm (9.0 in one earlier run of the same tree), worst 21.1 at (332, -7859.8) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_lane_close.png / _wide.png)]  (worst at 332,-7859.8 on apron:dirt)
+  ok   potato w5 strip: |drawn - terrainH| p95 5.1 mm (<= 6), worst -15.6 (<= 30) off 135 creased / stepped points [ALLOW: BUMPINESS: w5 at chaos 0.4 (the user 16 Nov) under the user's grass apron a11~d at its 2 m grid (as w5 overrun end)]  (worst at 3182.3,-2797.9 on apron:gravel)
+  ok   potato w5 overrun end: |drawn - terrainH| p95 6.2 mm (<= 15), worst 24.0 (<= 50) off 47 creased / stepped points [ALLOW: a11~d: the user's grass apron across it at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined - translucent, the patch seen through it); its gravel apron within 27 mm (2 Nov, master d1a754b94)]  (worst at 2901.6,-2876.7 on apron:gravel)
+  ok   potato w5 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.5 (<= 30) off 3 creased / stepped points  (worst at 3247.2,-2767.5 on tier (patch))
+  ok   potato w6 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.8 (<= 105) off 4 creased / stepped points [ALLOW: BUMPINESS: w6 at chaos 0.8 (the user 16 Nov): 100.9 mm where a road's rim crosses it at (-4248.7, -22120.2) - the road is not draped over the strip's bumps (a visible seam; listed for the roads' owner)]  (worst at -4298.2,-22113.5 on strip:gravel)
+  ok   potato w6 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 9.0 (<= 30) off 0 creased / stepped points  (worst at -4329.4,-22124.7 on road)
+  ok   potato w6 overrun start: |drawn - terrainH| p95 0.9 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -3946.2,-22098.4 on tier (patch))
+  ok   potato w7 strip: |drawn - terrainH| p95 2.1 mm (<= 5), worst 6.4 (<= 30) off 0 creased / stepped points  (worst at -3836.1,-23660.5 on strip:dirt)
+  ok   potato w7 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst -7.5 (<= 30) off 7 creased / stepped points  (worst at -4060.4,-23608.2 on tier (patch))
+  ok   potato w7 overrun start: |drawn - terrainH| p95 0.6 mm (<= 5), worst 2.5 (<= 30) off 0 creased / stepped points  (worst at -3049.4,-23835.7 on tier (patch))
+  ok   potato w4 stand: |drawn - terrainH| p95 0.4 mm (<= 5), worst 28.0 (<= 30) off 0 creased / stepped points  (worst at -1328.5,-17592.2 on apron:gravel)
+  ok   potato w4 strip: |drawn - terrainH| p95 2.4 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -1470.8,-17776.2 on strip:gravel)
+  ok   potato w4 overrun end: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.5 (<= 30) off 20 creased / stepped points  (worst at -1527.9,-17836.3 on tier (patch))
+  ok   potato w4 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 24.4 (<= 30) off 0 creased / stepped points  (worst at -1321.2,-17617.2 on apron:gravel)
+  ok   potato w4 lane: |drawn - terrainH| p95 1.6 mm (<= 5), worst 6.7 (<= 30) off 0 creased / stepped points  (worst at -1328.1,-17616.9 on apron:gravel)
+  ok   potato w8 strip: |drawn - terrainH| p95 3.1 mm (<= 5), worst -10.0 (<= 30) off 39 creased / stepped points  (worst at 4412,-16193.6 on strip:dirt)
+  ok   potato w8 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.3 (<= 30) off 0 creased / stepped points  (worst at 4569.7,-16050.7 on tier (patch))
+  ok   potato w8 overrun start: |drawn - terrainH| p95 2.9 mm (<= 5), worst 8.5 (<= 30) off 0 creased / stepped points  (worst at 4165.9,-16457 on tier (patch))
+  ok   potato w1 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 2674.5,-15896.3 on apron:gravel)
+  ok   potato w1 strip: |drawn - terrainH| p95 3.0 mm (<= 5), worst 10.0 (<= 30) off 42 creased / stepped points  (worst at 2569.8,-16209.8 on strip:gravel)
+  ok   potato w1 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at 2744.2,-15782.8 on tier (patch))
+  ok   potato w1 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 7.9 (<= 30) off 1 creased / stepped points  (worst at 2548.8,-16262.6 on tier (patch))
+  ok   potato w1 lane: |drawn - terrainH| p95 1.1 mm (<= 5), worst 10.0 (<= 30) off 1 creased / stepped points  (worst at 2687.5,-15919.4 on apron:gravel)
+  ok   potato mt_strip stand: |drawn - terrainH| p95 3.8 mm (<= 5), worst 12.7 (<= 30) off 88 creased / stepped points  (worst at 9224.7,-5961.4 on apron:snow)
+  ok   potato mt_strip strip: |drawn - terrainH| p95 2.7 mm (<= 5), worst -12.3 (<= 30) off 26 creased / stepped points  (worst at 9241.5,-5963.1 on apron:snow)
+  ok   potato mt_strip overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 16.0 (<= 30) off 40 creased / stepped points  (worst at 9205.9,-5952.5 on apron:snow rim)
+  ok   potato mt_strip overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.8 (<= 30) off 35 creased / stepped points  (worst at 9486.3,-5951.2 on tier (patch))
+  ok   potato mt_strip lane: |drawn - terrainH| p95 4.1 mm (<= 5), worst -10.6 (<= 30) off 9 creased / stepped points  (worst at 9241.5,-5962.8 on apron:snow)
+  ok   potato w9 strip: |drawn - terrainH| p95 1.0 mm (<= 5), worst 9.4 (<= 30) off 1 creased / stepped points  (worst at 3625.1,-20746.7 on strip:gravel)
+  ok   potato w9 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -7.4 (<= 30) off 0 creased / stepped points  (worst at 3238.2,-20911.8 on tier (patch))
+  ok   potato w9 overrun start: |drawn - terrainH| p95 0.1 mm (<= 5), worst 2.1 (<= 30) off 0 creased / stepped points  (worst at 4836.8,-20179.8 on tier (patch))
+  ok   potato w11 stand: |drawn - terrainH| p95 2.5 mm (<= 5), worst 24.5 (<= 30) off 0 creased / stepped points  (worst at 218.3,-15940.2 on apron:dirt)
+  ok   potato w11 strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst -16.6 (<= 30) off 17 creased / stepped points  (worst at 209.4,-15824.2 on apron:dirt)
+  ok   potato w11 overrun end: |drawn - terrainH| p95 2.3 mm (<= 5), worst 12.2 (<= 30) off 1 creased / stepped points  (worst at 205.7,-15807.7 on apron:dirt)
+  ok   potato w11 overrun start: |drawn - terrainH| p95 1.7 mm (<= 5), worst -9.0 (<= 30) off 5 creased / stepped points  (worst at 170.7,-16071 on tier (patch))
+  ok   potato w11 lane: |drawn - terrainH| p95 3.4 mm (<= 5), worst 10.2 (<= 30) off 0 creased / stepped points  (worst at 200.4,-15936.3 on apron:dirt)
+  ok   potato w12 strip: |drawn - terrainH| p95 1.4 mm (<= 5), worst 7.9 (<= 30) off 0 creased / stepped points  (worst at -3869.7,-15774.1 on strip:grass)
+  ok   potato w12 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -9.9 (<= 30) off 16 creased / stepped points  (worst at -3872.3,-16047.1 on tier (patch))
+  ok   potato w12 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.7 (<= 30) off 11 creased / stepped points  (worst at -3876,-15562.7 on tier (patch))
+  ok   potato w13 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at 3379,-6283 on strip:grass)
+  ok   potato w13 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -5.9 (<= 30) off 0 creased / stepped points  (worst at 3438.7,-6347.7 on tier (patch))
+  ok   potato w13 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 7.8 (<= 30) off 0 creased / stepped points  (worst at 3105.3,-6012.7 on tier (patch))
+  ok   potato w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 62) off 6 creased / stepped points [ALLOW: AFB39: the user's micro and approach on w14 (Forest Air Club); worst 58.8 mm at (-5455.5, -13284.2) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w14_strip_close.png / _wide.png)]  (worst at -5455.5,-13284.2 on apron:dirt)
+  ok   potato w14 overrun end: |drawn - terrainH| p95 2.5 mm (<= 5), worst 12.4 (<= 30) off 4 creased / stepped points  (worst at -4041.5,-13639.5 on apron:dirt)
+  ok   potato w14 overrun start: |drawn - terrainH| p95 3.3 mm (<= 5), worst 8.4 (<= 30) off 0 creased / stepped points  (worst at -5775.2,-13199 on apron:dirt)
+  ok   potato w15 strip: |drawn - terrainH| p95 0.9 mm (<= 5), worst -18.2 (<= 30) off 6 creased / stepped points  (worst at 1145.9,-9067.5 on road rim)
+  ok   potato w15 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 7 creased / stepped points  (worst at 1222,-9074.7 on tier (patch))
+  ok   potato w15 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst -7.6 (<= 30) off 6 creased / stepped points  (worst at 326.2,-8931.2 on tier (patch))
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  ok   potato w16 overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at -544,-17084.2 on tier (patch))
+  ok   potato w16 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst 9.5 (<= 30) off 11 creased / stepped points  (worst at -648.5,-17321.2 on tier (patch))
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  ok   potato w17 overrun end: |drawn - terrainH| p95 2.7 mm (<= 5), worst -9.7 (<= 30) off 18 creased / stepped points  (worst at 10689.6,-5826.2 on tier (patch))
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  ok   potato w18 overrun end: |drawn - terrainH| p95 2.0 mm (<= 5), worst 10.0 (<= 30) off 87 creased / stepped points  (worst at 8197.1,20.6 on tier (patch))
+  ok   potato w18 overrun start: |drawn - terrainH| p95 2.2 mm (<= 5), worst 9.9 (<= 30) off 52 creased / stepped points  (worst at 8041.2,221.3 on tier (patch))
+  ok   potato w20 stand: |drawn - terrainH| p95 0.5 mm (<= 5), worst -1.8 (<= 30) off 0 creased / stepped points  (worst at -8429,-19258.4 on apron:concrete)
+  ok   potato w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 40) off 0 creased / stepped points [ALLOW: AFB39, Pacific Airfield: worst 37.0 mm at (-8264.6, -18859.1) under the sand apron a54, 0.5 m from taxiway r59's graded edge - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w20_strip_close.png / _wide.png)]  (worst at -8264.6,-18859.1 on apron:sand)
+  ok   potato w20 overrun end: |drawn - terrainH| p95 2.6 mm (<= 5), worst 17.0 (<= 30) off 1 creased / stepped points  (worst at -8751.5,-19641.9 on apron:sand)
+  ok   potato w20 overrun start: |drawn - terrainH| p95 3.0 mm (<= 5), worst 18.5 (<= 30) off 8 creased / stepped points  (worst at -8023.7,-18463.9 on apron:sand)
+  ok   potato w20 lane: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.0 (<= 30) off 0 creased / stepped points  (worst at -8081.9,-18561.9 on road)
+  ok   potato w20 lane 2: |drawn - terrainH| p95 1.4 mm (<= 5), worst 13.0 (<= 30) off 0 creased / stepped points  (worst at -8681,-19566.9 on road)
+  ok   potato w21 strip: |drawn - terrainH| p95 1.3 mm (<= 5), worst 14.6 (<= 30) off 32 creased / stepped points  (worst at -8137.5,-18593.2 on apron:sand rim)
+  ok   potato w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.5 mm at (-8697.9, -19473.3), 1.5 m inside the sand pads a55 / a56 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_end_close.png / _wide.png)]  (worst at -8697.9,-19473.3 on apron:sand)
+  ok   potato w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.9 mm at (-8130.4, -18516.7) on the sand pads' rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_start_close.png / _wide.png)]  (worst at -8130.4,-18516.7 on apron:sand rim)
+  ok   potato w23 strip: |drawn - terrainH| p95 7.4 mm (<= 8), worst -12.9 (<= 30) off 40 creased / stepped points [ALLOW: AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)]  (worst at -1613.9,-7912.5 on apron:concrete)
+  ok   potato w23 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst 4.0 (<= 30) off 0 creased / stepped points  (worst at -1627,-7802.2 on tier (patch))
+  ok   potato w23 overrun start: |drawn - terrainH| p95 1.8 mm (<= 5), worst 8.6 (<= 30) off 1 creased / stepped points  (worst at -1570.7,-8262.1 on tier (patch))
+  ok   potato w24 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst -8.7 (<= 30) off 0 creased / stepped points  (worst at -4694.2,-15534.7 on strip:grass)
+  ok   potato w24 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at -4561.2,-15538.9 on tier (patch))
+  ok   potato w24 overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.1 (<= 30) off 5 creased / stepped points  (worst at -4876.9,-15536.3 on tier (patch))
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 232 pavement meshes, 4987 patch chunks
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  ok   render_premises: the near level sinks from SINK0_IN = res[0] x sqrt2 further in under a refined pavement (sinkNear; the town's roads keep the line)
+  ok   ...the near level is drawn from Y1, the coarse levels from Y (G660's sink from the opaque line, unchanged)
+  ok   the deep sink is 0 at a vertex SINK0_IN inside the opaque line (only the edge's 7 cm)  (2.828 m)
+  ok   along every strip's edge (the line, 0.5-3 m out) the near level stands within the edge's 7 + 2 cm of the ground - no pocket of the deep sink (was 5-13 cm, 0.4 m at mn_strip)  (15915 points, the deepest -89.4 mm at w20 1 m out)
+  ok   pavement.js liftOver: 1 off another pavement, 0 from liftIn inside it (its own lift law)
+  ok   pavement.js stripGeometry: a row at liftIn inside each end, the strip at the ground from it in (tw_ski's start: +52 mm 1.5 m in)  (at liftIn 0, past it 0)
+  ok   pavement.js REFINE: a strip on a crest gains rows where it curves (its triangles' centres within the tolerance past liftIn); no sinkD0 (the analytic world): its own rows  (41 -> 77 rows along, worst centre 3.86 mm)
+  ok   render_premises: an aerodrome's roads (along) and its opaque aprons refine - the town's, the harbour's and the grass ones do not (a grass one's cells round a strip alone, below)
+  ok   ...but a grass one's cells round a strip split where they stray from their law (polySpec local: the strip's box, its over-runs, 6 m beside)
+  ok   pavement.js localSplit: no box, or none on the polygon - the arrays byte for byte
+  ok   ...a box on it: cells split, every face up, the same ground covered  (4052 -> 6014 triangles, 0 bad, area 0.0000 m2 off)
+  ok   ...no gap at a split cell's edge (its middle on the whole neighbour's chord)  (112 seams, 0.0002 mm)
+  ok   pavement.js translucent: a grass road alone (its tracks drawn, the grass between them the patch)
+  ok   sinkAt under a grass road: 1 cm, no pre-sink  (0.01)
+  ok   ...and the grass road stands 1 cm over the ground on its middle  (0.009999999776482582)
+  ok   render_premises patchDrop: no 2 cm under a grass road (its own margin is the gap)
+  ok   the tier at w3's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([-680,-2380,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   the tier at mn_strip's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([7280,-15316,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   render_world: the ground hook sinks a vertex under the tier by uTier (a vertex test: no discard, early-Z kept)
+  ok   ...off for every ground program (the ring, the far terrain) but the patch's (opts.tierU) and the fine tiles' (TIER_U.fine)
+  ok   ...the tier's own materials: the same program keys as their layer's, their own uniforms (no sink), a polygon offset over the band they share
+  ok   ...worldUpdate drives it (the aeroplane's position), a live edit of the ground drops it
+  ok   build.js ships ground_tier.js before render_world.js
+  ok   potato's patchTolPx (6) has its base here (master d1a754b94)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+  ok   render_premises: no skirt on an edge two chunks of one block share (one LOD: one row of vertices)
+GATE TERRAINMATCH: FAIL
+[stderr]
+cage float layer: gear modules not loaded
+(exit code 1)
+=== HULL ===
+CAGE
+PASS hull off: 210 cage meshes (70 hull-off builds x 3 steps) identical to the rows' absence (0 differ)
+PASS hull off: no hull row reaches spec.cage (0 builds leak one)
+PASS hull on: every hull-on build (10) keeps hullOn and its rows in spec.cage (0 lose them)
+   default + hull: 14 stations, step at cage z 1.523 (fore keel -0.876, aft -0.800); mesh 164 -> 192 vertices
+PASS the step is a ring pair 0.0420 apart (0.6 x its depth, HULL-B6: room for its loops)
+PASS the afterbody keel is the step depth higher (0.0763 vs 0.0700)
+PASS the chine at the step stands on the deadrise: 22.00 deg (row 22.00)
+PASS every ring: keel <= chine <= gunwale
+PASS the cabin frame's lowest point is the same in both modes (-0.9213 / -0.9213)
+
+BUILD (the Cessna-on-floats build made a boat in the editor - the engine "Over the wing", the nose a bow - and the Hull tile picked, through the game's load chain)
+   the tile's fit: {"hullStepZ":0.735,"tailKeelY":-0.264,"hullTipKg":82,"hullTipY":0.54}; the table's rest {"trim":-0.83,"draft":0.42,"bowDeck":0.324}
+   133 nodes, gross 897.9 kg; the hull: 20 measured stations, L 6.84 m, beam 1.20 m, deadrise 22.0 / 18.0 deg, step 0.052 m at x 1.58 aft of the firewall; displaces 3055 kg to the gunwale (3.40 x gross)
+PASS the join measured the hull (gear.type hull, 20 stations)
+PASS the join files no error (none)
+PASS one centreline hull record and two strut tip floats (3 water records, 3 rigid clusters)
+PASS the water flies the measured rows (worst section difference 0.000000000000 m)
+PASS the hull is closed (|sum n A| 0.000000000)
+PASS the hull displaces 3.40 x the gross to the gunwale (bound 1.5)
+PASS no wheels: no tailwheel, no wheel node
+PASS the tip floats are drawn where they fly: worst station 0.0000 m, length 0.000000 m apart (2 drawn)
+PASS the step stands 12.0 deg aft of the CG (the seaplane's 10-15)
+
+SETTLE (dropped from 0.2 m, throttle 0)
+   at rest: L/W 1.004, draft at the step 0.419 m, trim -2.42 deg, roll 2.40 deg (max 3.16), max beam strain 0.0017
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.004 (bound +-3 %)
+PASS the step keel under the water: draft 0.419 m (bound 0.05-0.60)
+PASS trim -2.42 deg at rest on the fuselage datum (bound -6..8)
+PASS the bow's deck 0.334 m over the water at rest (bound 0.15: the bow is not awash)
+PASS upright: 2.40 deg at rest (a boat rests on one tip float), 3.16 max
+PASS the frame's max strain 0.0017 (bound 0.06)
+
+TAKEOFF (the pilot, the SEA lane, calm air)
+   hump R/W 0.263 at 8.3 m/s; the step ventilated to 1.00; airborne at 25.8 s, 27.9 m/s; on the run: heading swing 0.8 deg, roll 10.9 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.263 at 8.3 m/s (bound 0.05-0.45)
+PASS the step ventilates before lift-off (1.00)
+PASS airborne for real inside 60 s (25.8 s)
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 10.9 deg (bound 15)
+
+GATE HULL: PASS
+=== LOAD ===
+LOAD — the sandbag test. FAR 23 normal category: LIMIT +3.8 g (no permanent
+set), ULTIMATE +5.7 g (no failure). Load laid out over the wing strips in
+proportion to their area, applied against the aeroplane's own inertia, and
+measured from the FREE-FALL jig shape. Deflection is % of semispan.
+
+Real light aircraft, for scale: ~0.3-1 % of semispan at 1 g, ~2-4 % at limit.
+
+airframe                     1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric strut         0.18 %      0.68 %        1.02 %     37% of yield (wing)   ok
+  GEN tubeFabric cantilever    2.86 %     10.85 %       16.25 %    125% of yield (wing)   over yield
+  GEN wood strut               0.22 %      0.82 %        1.23 %     37% of yield (wing)   ok
+  GEN wood cantilever          2.11 %      7.91 %       11.73 %     99% of yield (wing)   ok
+  GEN alloy strut              0.08 %      0.29 %        0.44 %     29% of yield (wing)   ok
+  GEN alloy cantilever         1.01 %      3.81 %        5.70 %     83% of yield (wing)   ok
+  GEN carbon strut             0.08 %      0.32 %        0.48 %      9% of yield (wing)   ok
+  GEN carbon cantilever        1.10 %      4.15 %        6.21 %     24% of yield (wing)   ok
+  GEN aluTube strut            0.52 %      2.00 %        3.01 %     38% of yield (wing)   ok
+  GEN aluTube cantilever       6.90 %     25.32 %       37.26 %    105% of yield (wing)   over yield
+  GEN glass strut              0.09 %      0.36 %        0.54 %     29% of yield (wing)   ok
+  GEN glass cantilever         1.23 %      4.67 %        6.99 %     82% of yield (wing)   ok
+  GEN softShell strut          0.76 %      2.88 %        4.34 %     35% of yield (wing)   ok
+  GEN softShell cantilever    17.22 %     82.19 %       83.11 %     46% of yield (wing)   folds, as built (the soft shell: a cantilever wing on its poles folds (the user 12 Nov: "it should crumble"))
+  GEN tubeFabric biplane       0.23 %      1.16 %        1.79 %    164% of yield (wire)   over yield
+  GEN wood biplane             0.20 %      1.01 %        1.57 %     15% of yield (wing)   ok
+
+OVER YIELD AT ULTIMATE — reported, deliberately NOT gated:
+    GEN tubeFabric cantilever — 125% of yield
+    GEN aluTube cantilever — 105% of yield
+    GEN tubeFabric biplane — 164% of yield
+  The load is right and the force is right (the root bending moment
+  checks out by hand), but the ALLOWABLE is coarse: `A = lin/rho` gives
+  ONE area for the whole wing class, and the worst member here is not a
+  spar cap — it is the 3.4 m LIFT STRUT, which a real aeroplane sizes
+  separately. The wood row is the loud case because it pairs a big
+  section (12.9 cm2) with a small allowable (39 MPa crushing), i.e. a
+  WOODEN lift strut, which nobody builds: wooden aeroplanes use steel
+  struts, and the Jodel is a cantilever precisely to avoid the joint.
+  Gating this would be gating the proxy, not the aeroplane. What it is
+  really saying is that strut sizing wants its own area, and that is a
+  materials-model change, not a load-test result.
+
+STOCK BUILD, right wing seen from the front, root -> tip.
+Full height = 1.02 % of semispan (5.1 cm at the tip).
+  5.7 g ULTIMATE   tip 1.02 % = 5.1 cm
+                         ===
+                     =======
+                  ==========
+               =============
+             ===============
+       =====================
+    ========================
+  3.8 g LIMIT   tip 0.68 % = 3.4 cm
+                            
+                            
+                        ====
+                   =========
+               =============
+         ===================
+    ========================
+  1.0 g level   tip 0.18 % = 0.9 cm
+                            
+                            
+                            
+                            
+                            
+                ============
+    ========================
+
+  spanwise profile (% of semispan), station z in metres:
+    z           0.36   1.91   3.45   5.00
+    1.0 g       0.00   0.04   0.12   0.18
+    3.8 g       0.00   0.15   0.47   0.68
+    5.7 g       0.00   0.23   0.71   1.02
+
+THE TAIL — the stab under bags, the fin on its side, on every material
+airframe                     surface   1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric             stab     1.14 %      4.24 %        6.07 %     25% of yield (tail)   ok
+  GEN tubeFabric             fin     -0.21 %     -0.79 %       -1.18 %      9% of yield (wire)   ok
+  GEN wood                   stab     0.86 %      3.24 %        4.74 %     26% of yield (tail)   ok
+  GEN wood                   fin     -3.11 %    -11.67 %      -17.27 %     20% of yield (tail)   ok
+  GEN alloy                  stab     0.55 %      2.10 %        3.14 %     20% of yield (tail)   ok
+  GEN alloy                  fin     -0.75 %     -2.86 %       -4.28 %      5% of yield (tail)   ok
+  GEN carbon                 stab     0.60 %      2.30 %        3.41 %      6% of yield (tail)   ok
+  GEN carbon                 fin     -0.45 %     -1.69 %       -2.54 %      1% of yield (tail)   ok
+  GEN aluTube                stab     1.90 %      6.58 %        8.83 %     23% of yield (tail)   ok
+  GEN aluTube                fin     -0.51 %     -1.95 %       -2.93 %      1% of yield (tail)   ok
+  GEN glass                  stab     0.68 %      2.58 %        3.82 %     20% of yield (tail)   ok
+  GEN glass                  fin     -2.40 %     -9.04 %      -13.43 %     14% of yield (tail)   ok
+  GEN softShell              stab     1.95 %      6.73 %        9.00 %     21% of yield (tail)   ok
+  GEN softShell              fin     -0.71 %     -2.68 %       -4.02 %      2% of yield (tail)   ok
+  TWIN BOOM tubeFabric       stab    -2.13 %     -6.41 %       -8.30 %     37% of yield (tail)   ok
+  TWIN BOOM tubeFabric       fin     -0.41 %     -1.57 %       -2.35 %      4% of yield (tail)   ok
+  V-TAIL tubeFabric          stab   *** NOT MEASURABLE: no HF/HR spar stations (the stab has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+  V-TAIL tubeFabric          fin    *** NOT MEASURABLE: no VF/VR spar stations (the fin has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+
+THE FIN'S SIDE DEFLECTION IS REPORTED, NOT GATED — the lattice has two
+chords where the real fin has a skin (see the note in this file):
+    tubeFabric fin — -1 % of its height at ultimate
+    wood fin — -17 % of its height at ultimate
+    alloy fin — -4 % of its height at ultimate
+    carbon fin — -3 % of its height at ultimate
+    aluTube fin — -3 % of its height at ultimate
+    glass fin — -13 % of its height at ultimate
+    softShell fin — -4 % of its height at ultimate
+    twin fin — -2 % of its height at ultimate
+  GEN tubeFabric strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+
+  ok    every airframe survived the ultimate load
+  ok    D4: the rig refuses the V-tail's stab and fin, naming the missing tag
+  ok    P4: every tail surface survived its ultimate case
+  ok    P4: the stab stays inside 10 % of its semispan at ultimate
+  ok    deflection grows with load on every airframe
+  ok    deflection scales with load (linear, +/-15%)
+  ok    every case was measured
+GATE LOAD: PASS
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+185 kg for 1 x 121.6 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.214, flyable circuit true (mass 747 kg, Vs 22.3 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.93 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 38.4 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  ok    quad      level, every engine: beta 0.13 deg, roll 1.04 deg, r 0.31 deg/s, -0.6 m in 10 s at 40.3 m/s
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -6.9 m, rudder 0.004, thrust [-238 1261] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.06 deg, r 0.15 deg/s, roll 0.5, hdg 0.06 deg, alt -6.2 m, rudder 0.004, thrust [1270 -236] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 9.03 deg, r 15.27 deg/s, roll 23.4, hdg -48.12 deg, alt -26.0 m, rudder 0.119, thrust [-92] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (9.03 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  ok    quad      cut  0: beta 4.38 deg, r 4.66 deg/s, roll 5.6, hdg -0.93 deg, alt -2.1 m, rudder 0.186, thrust [-264 472 472 472] N - an inner engine out flies
+  ok    quad      cut  2: beta 8.26 deg, r 8.84 deg/s, roll 10.0, hdg 3.24 deg, alt -2.6 m, rudder 0.220, thrust [487 487 -263 487] N - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (30822 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (21480 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (23571 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 48.6 m/s over one disc's 33.5; the nose off: the pusher's own 36.3
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  ok    trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.236 as drawn, 0.149 at the worst corner)
+  ok    four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.222 as drawn, 0.149 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.06 deg, alt -6.3 m, rudder 0.003, thrust [1322 -242] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.3, hdg -0.09 deg, alt -5.7 m, rudder 0.034, thrust [-265 566 566] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.09 deg, r 7.13 deg/s, roll 9.3, hdg 1.48 deg, alt -3.0 m, rudder 0.225, thrust [463 463 -302 463] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+
+──────── summary ────────
+CLOCKBAKE PASS   241.9 s
+LINEUP    FAIL   309.5 s
+BIPLANE   PASS    44.3 s
+CTXRESTORE PASS    38.1 s
+WILGAGEAR PASS   170.2 s
+DMGINTEGRITY PASS    90.5 s
+DMGSCUFF  PASS    78.0 s
+TERRAINMATCH FAIL   578.8 s
+HULL      PASS    47.7 s
+LOAD      PASS   458.2 s
+ENGCONFIG FAIL   271.5 s
+total           2328.7 s
+wall            1289.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
