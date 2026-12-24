@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:40:20Z)
+# WORKER-3 status (2026-12-24T21:43:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1975,6 +1975,19 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Packed trace phase changes: 0.0 TAXI; 31.0 HOLD; 33.1 LINEUP; 71.3 STOP; 72.6 HOLD; 74.6 TAXI; 96.1 LINEUP; 111.5 HOLD; 113.5 LINEUP; 113.9 HOLD; 115.9 LINEUP; 116.3 HOLD; 133.1 ROLL; 139.1 LIFTOFF. Last row: 142.4 LIFTOFF Vg 38.38 s -89.6 off -1.0 ground 1022.47 thr 1.00 brake 0.00 skiSel 1 ski 1.00 skiLoad 0/0/0 yields 0.
   H7 stage 1 is finishing; then B7 stage 2.
 [21:40Z] * Pilot: skihold-3 STAGE 1 DONE (H7/B7) pushed (claude/ci-results-skihold-3 a7b2881c3). H7 (d40d4335b; helper 1, NOT the box M ran on, and side by side with B7's stage 1): SKISARDENT FAIL (1), the packed landing's overrun into the bank, no break, '... 4150 member yields ...' vs M's 4511. The same row in kind, nothing new. POWDER landing, rut 19.3 cm, POWDER take-off (off in 63 m) and PACKED take-off (off in 50 m, 126 m left) are ok. B7 vs B: B's packed TAKE-OFF row is GONE; the packed LANDING row stays (B 5509 vs B7 6073 yields). Direct runs and packed trace phase changes for both are in summary.txt. B7's stage 2 is running alone on helper 1; DONE after it.
+[21:43Z] * World · airfields: disc-g gates DONE on eef30c6a7 (helper 7; claude/ci-results-disc-g 02bc0f53). Step 4 exit 1 (TERRAINMATCH's FAIL verdict), step 5 exit 0. GATE GROUNDQUERY: PASS | GATE TERRAINMATCH: FAIL | GATE MUDLADDER: PASS | GATE PAVEMENT: PASS | GATE MICRO: PASS | GATE AFB0220: PASS | GATE STRIPGROUND: PASS | GATE PAVEXACT: PASS (alone).
+  TERRAINMATCH FAIL rows (the gamer and potato rows are identical for w16/w17/w18):
+  - gamer w16 strip: p95 6.3 mm (<= 5), worst 9.2 (<= 30), off 5 creased/stepped (worst at -607.5,-17215.7 on strip:grass)
+  - gamer w17 strip: p95 9.7 mm (<= 5), worst -19.4 (<= 30), off 252 creased (worst at 10787.2,-5755.2 on apron:grass)
+  - gamer w17 overrun start: p95 76.9 mm (<= 5), worst -187.0 (<= 30), off 115 creased (worst at 10996.3,-5611.9 on patch)
+  - gamer w17 overrun start: none of its points over 10 mm by the construction's old faults (20 x patch 2 m lattice; 92 x patch border's tuck; 35 x far terrain)
+  - gamer w18 strip: p95 9.4 mm (<= 5), worst -10.0 (<= 30), off 130 creased (worst at 8070.7,193.5 on apron:sand)
+  - the drawn ground under every wheel within 11 mm of terrainH (worst -20.1 mm, w17 jodel on tier (patch))
+  - potato w16 / w17 strip / w17 overrun start x2 / w18: the same values as gamer
+  - every over-run (3-100 m past each end) lies 50.6 m and more inside the patch: (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  - budget vs master d1a754b94: potato HOME stand 3362452 -> 3609634; potato HOME taxi 3590962 -> 3836142; gamer HOME stand 4111812 -> 4386674; gamer HOME taxi 4409394 -> 4668478 (pavement 3127970/3372414, tier 8192)
+  (Helper 7's wording; the rows are word for word in summary.txt.)
+  Your 0ef223e53 addendum was missed before DONE: helper 7 is now asked to add the TERRAINMATCH-only run on 0ef223e53 (terrainmatch_0ef223.log) to the same branch, before its next jobs.
 
 ## Running now
 none
