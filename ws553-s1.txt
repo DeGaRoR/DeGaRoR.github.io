@@ -1,0 +1,16 @@
+# JOB ws553-s1: two card-only reds of brutus-1, for * Garage · phone UI (via A0 Assist). Run from flyDiy/. Out: claude/ci-results-ws553-s1 (commit ci/ws553-s1 only; never commit a build or a source file). ~25 min. PARTS A and C only (Part B follows as JOB ws553-s1b once its branch is on origin).
+# PART A - SNAPSHOTS on the brutus-1 tip c361a101f4 (claude/a0-brutus-1): run the ONE writer and hand back its diff (Garage commits it; the diff must be ONLY the SNAPSHOTS-OF stamp line).
+git checkout -q -f c361a101f4 && test "$(git rev-parse --short=10 HEAD)" = "c361a101f4" && echo "HEAD A checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-s1; node tools/build.js > ci/ws553-s1/buildA.log 2>&1
+node tools/snapshots.js --check > ci/ws553-s1/snap_before.log 2>&1
+node tools/snapshots.js --write > ci/ws553-s1/snap_write.log 2>&1
+git diff -- src tools builds > ci/ws553-s1/snap.diff; git diff --stat -- src tools builds > ci/ws553-s1/snap.stat
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=SNAPSHOTS,CONTRACTS,FREIGHT,PROCURE > ci/ws553-s1/snap_gates.log 2>&1
+git checkout -q -f -- src tools builds
+# PART C - GATE POD on the same tip c361a101f4 (A0 via Assist: WS-553 moved the pod-off def by one leaf, systems.layoutV): the pins as they are, then a bless into a COPY - Garage edits the pins by hand from it (--bless drops the note); the 300 flown steps must come out the same.
+git checkout -q -f c361a101f4 && test "$(git rev-parse --short=10 HEAD)" = "c361a101f4" && echo "HEAD C checked" || { echo WRONG HEAD; exit 9; }
+node tools/build.js > ci/ws553-s1/buildC.log 2>&1; cp tools/_pod_base.json ci/ws553-s1/pod_base_old.json
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=POD > ci/ws553-s1/pod_before.log 2>&1
+node tools/_pod_check.js --bless > ci/ws553-s1/pod_bless.log 2>&1; node tools/_pod_check.js --bless-bytes >> ci/ws553-s1/pod_bless.log 2>&1; cp tools/_pod_base.json ci/ws553-s1/pod_base_new.json
+git checkout -q -f -- src tools builds
+# summary.txt: per part, the GATE lines and every FAIL row word for word; Part A also snap.stat and the before/after stamp lines; Part C pod_bless.log.
