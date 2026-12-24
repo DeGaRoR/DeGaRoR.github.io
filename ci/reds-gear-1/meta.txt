@@ -1,0 +1,6 @@
+job reds-gear-1 (from * A0 REDS: 21 single-card _arch_check runs + _gearseat_probe, no build)
+ref 3021bc7d885cb622fd4b4768ed2cb8b97a85c6fa  worktree /workspace/wt-reds-gear-1 (built there only, never committed)
+start 2026-12-24T02:40:43Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): OUT=ci/reds-gear-1 bash ci/reds-ws576/run7.sh
+W8: run as written, no build (the ref's built files); own worktree /workspace/wt-reds-gear-1.

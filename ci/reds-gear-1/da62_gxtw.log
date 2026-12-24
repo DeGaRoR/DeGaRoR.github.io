@@ -1,0 +1,25 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  DA62-alike: flies the rule tail — 
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.066 cgX 0.982 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.348,-0.348
+           designBake | half tanks as loaded     | tricycle m 865 | cgX 1.165 mainX 1.565 twX -0.196 | cg-mains -0.400 tw-cg -1.361 twShare 0.227 | noseOver -21.2 tipBack 21.2
+           designBake | solo · full fuel         | tricycle m 985 | cgX 1.178 mainX 1.586 twX -0.194 | cg-mains -0.408 tw-cg -1.372 twShare 0.229 | noseOver -22.0 tipBack 22.0
+           designBake | solo · reserves          | tricycle m 789 | cgX 1.153 mainX 1.578 twX -0.201 | cg-mains -0.425 tw-cg -1.353 twShare 0.239 | noseOver -21.9 tipBack 21.9
+           designBake | full cabin · full fuel   | tricycle m 1065 | cgX 1.204 mainX 1.592 twX -0.188 | cg-mains -0.388 tw-cg -1.392 twShare 0.218 | noseOver -21.2 tipBack 21.2
+           designBake | full cabin · reserves    | tricycle m 869 | cgX 1.187 mainX 1.585 twX -0.194 | cg-mains -0.398 tw-cg -1.381 twShare 0.224 | noseOver -20.9 tipBack 20.9
+           flown | half tanks as loaded     | tricycle m 893 | cgX 1.009 mainX 1.277 twX -0.224 | cg-mains -0.268 tw-cg -1.233 twShare 0.179 | noseOver -16.7 tipBack 16.7
+           flown | solo · full fuel         | tricycle m 914 | cgX 0.982 mainX 1.242 twX -0.223 | cg-mains -0.260 tw-cg -1.204 twShare 0.178 | noseOver -16.1 tipBack 16.1
+           flown | solo · reserves          | tricycle m 879 | cgX 1.030 mainX 1.242 twX -0.222 | cg-mains -0.212 tw-cg -1.252 twShare 0.145 | noseOver -13.5 tipBack 13.5
+           flown | full cabin · full fuel   | tricycle m 1474 | cgX 1.478 mainX 1.192 twX -0.245 | cg-mains 0.286 tw-cg -1.722 twShare -0.199 | noseOver 22.2 tipBack -22.2 | NOT ON ITS WHEELS
+           flown | full cabin · reserves    | tricycle m 1439 | cgX 1.502 mainX 1.178 twX -0.257 | cg-mains 0.323 tw-cg -1.759 twShare -0.225 | noseOver 25.6 tipBack -25.6 | NOT ON ITS WHEELS
+  ok     DA62-alike: no NaN in flight
+  FAIL   DA62-alike: the circuit completes — rejected-takeoff
+  ok     DA62-alike: full stop inside 700 s
+           8 s  rejected-takeoff  not accelerating (-0.08 m/s^2 at V=0.0) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
