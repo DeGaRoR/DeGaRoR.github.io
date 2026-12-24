@@ -1,0 +1,4 @@
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  ratchet: 2 regressed against pilot_baseline.json; 3 known bad, 6 warn
+GATE PILOTMATRIX: FAIL (2 regressed)

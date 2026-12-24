@@ -1,1 +1,4 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 22 revisions left to test after this (roughly 5 steps)
+[eef9df52617f54401f1428f928288a33ec6957a7] ELEC-SYSTEMS READY: the cable-run harness applied - masses, gates, hand-offs
+running 'bash' '/tmp/reds-bis/step.sh'
