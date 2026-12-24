@@ -135,6 +135,42 @@ function stillRun() {
 }
 
 // ---- page ---------------------------------------------------------------------------------------------------------------
+// --mode boot (24 Dec, the crew question): the PHONE TEST FLIGHT page (?profile=phone&testflight=1 + --query) booted per
+// variant: wall seconds to BOOT gone, the design builds (CAGE_UI.build calls, ms each), the character fetches (ASSET_FETCH
+// urls under chars/, bytes) and the KTX2 loads under chars, the flight log's gedit events (build ms, the crew layer ms)
+async function bootRun() {
+  const { openPage } = require('../_page_node.js');
+  for (const v of VARS) {
+    const t0 = ms(), F = [], K = [], B = [];
+    const P = await openPage({ quiet: true, storage: { 'flydiy.wip': JSON.stringify(variant(v)) }, query: 'profile=phone&testflight=1' + (QX ? '&' + QX : ''), width: 630, height: 1167, hooks: {
+      beforeScript(name, P) {
+        if (name !== 'src/viewer/app.js') return;
+        const W = P.win; let af = W.ASSET_FETCH;
+        const wrapF = f => (typeof f !== 'function' || f.__tb) ? f : Object.assign(function (u) {
+          const t = ms(); const p = f.apply(this, arguments);
+          if (/chars\//.test(String(u))) Promise.resolve(p).then(b => F.push([String(u).split('/').pop(), Math.round(ms() - t), (b && b.byteLength) || 0]), () => F.push([String(u), -1, 0]));
+          return p; }, { __tb: 1 });
+        af = wrapF(af);
+        Object.defineProperty(W, 'ASSET_FETCH', { configurable: true, get: () => af, set: x => { af = wrapF(x); } });
+      } } });
+    const W = P.win;
+    const wrapLate = () => {
+      const U = W.CAGE_UI, KT = W.KTX2;
+      if (U && U.build && !U.build.__tb) { const b0 = U.build; U.build = function () { const t = ms(); try { return b0.apply(this, arguments); } finally { B.push(Math.round(ms() - t)); } }; U.build.__tb = 1; }
+      if (KT && KT.load && !KT.load.__tb) { const k0 = KT.load; KT.load = function (u, w) { if (w === 'chars') K.push(String(u).split('/').pop()); return k0.apply(this, arguments); }; KT.load.__tb = 1; }
+    };
+    let err = null;
+    try { await P.until(() => { wrapLate(); return W.BOOT && W.BOOT.state === 'gone'; }, 900000); } catch (e) { err = e.message; }
+    const tb = ms();
+    try { await P.frames(120); } catch (e) {}
+    const ev = (W.FLIGHT_REC && W.FLIGHT_REC.rec && W.FLIGHT_REC.rec.events) || [];
+    const ge = ev.filter(e => e[1] === 'gedit').map(e => e[3] && (Math.round(e[3].build) + ' ms [' + e[3].layers + ']'));
+    console.log('BOOT ' + v + ' ' + (QX || '(base)') + ': to BOOT gone ' + r2((tb - t0) / 1000) + ' s' + (err ? ' ERROR ' + err : '') +
+      ' | CAGE_UI.build x' + B.length + ' = ' + B.join('+') + ' ms | char fetches ' + F.length + ' (' + r2(F.reduce((q, f) => q + f[2], 0) / 1048576) + ' MB): ' + F.map(f => f[0]).join(' ') +
+      ' | KTX2 chars ' + K.length + ': ' + K.join(' ') + ' | gedit: ' + ge.join(' ; ') + ' | PROFILE.flight ' + !!(W.PROFILE && W.PROFILE.flight));
+    try { if (P.close) P.close(); } catch (e) {}
+  }
+}
 async function pageRun() {
   const { openPage } = require('../_page_node.js'), { Session } = require('inspector');
   const rows = [];
@@ -224,4 +260,4 @@ async function pageRun() {
   for (const r of rows) console.log('  ' + r.v.padEnd(10) + String(r.frameMed).padStart(8) + String(r.renderMed).padStart(8) + String(r.draws.main || 0).padStart(7) + String(r.tris.main || 0).padStart(9) + String(r.programs).padStart(6) + String(r.texUpCalls).padStart(6));
 }
 
-(MODE === 'cards' ? Promise.resolve() : MODE === 'still' ? Promise.resolve(stillRun()) : MODE === 'page' ? pageRun() : Promise.resolve(coreRun())).then(() => { console.log('TWIN_BISECT_OK'); process.exit(0); }, e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
+(MODE === 'cards' ? Promise.resolve() : MODE === 'still' ? Promise.resolve(stillRun()) : MODE === 'boot' ? bootRun() : MODE === 'page' ? pageRun() : Promise.resolve(coreRun())).then(() => { console.log('TWIN_BISECT_OK'); process.exit(0); }, e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
