@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T05:00:22Z (UTC)
+- updated: 2026-12-24T06:19:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1-b B36 HERE; planes-t1-gates P on 7f / B on 7e; heatnet-h1f-1 first half on 7c
-- last progress: 05:00Z rset2 DONE
+- running job: rtfix1 (World, landing) HERE alone; heatnet-h1f-1-b paused at B39; planes-t1-gates on 7f/7e; heatnet-h1f-1 first half on 7c
+- last progress: 06:19Z rtfix1 started
 - queue: 
 
 ## With helpers / alongside
@@ -16,6 +16,7 @@
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28 (asked to stop after 28), WORKER-7 batches 29-44 HERE since 21:32Z (out claude/ci-results-heatnet-h1f-1-b); 7c alone ETA was ~19 h. Narrowing = the owner's call (* Engines · heat)
 - planes-t1-gates (* Planes, P 22eac83fc / B 9bc7a13a5, 83 gates + 2 selftests): P on WORKER-7f (out -P), B on WORKER-7e (out -B), sent 02:04Z; combined here at the end; out claude/ci-results-planes-t1-gates
+- rtfix1 (* World · airfields, brutus-1 c361a101f + ROUNDTRIP edit b92501385; HOUSEWORKER,ROUNDTRIP alone, cap raised): HERE since 06:19Z; heatnet-h1f-1-b stopped at B39 for it
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
