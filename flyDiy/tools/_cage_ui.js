@@ -351,6 +351,32 @@ const colOf = name => new THREE.Color(
 // cannot drift. That is the answer to "the shaders used for the planes should
 // be as consistent as possible".
 const AK = () => (typeof window !== 'undefined' && window.AEROSKIN) || null;
+// ?skinwrap=garage (SKIN-PROGRAMS tier 1, * Livery 24 Dec; OFF by default - a MEASURE, for Perf Lead's 3080 / 1060 / HP
+// A/B and the stills): THE GARAGE DRAWS THE SKIN THROUGH THE FLIGHT'S DAMAGE WRAPPER. The scuff is one-state by default
+// (skin_scuff.js 'liteone'): a flown skin is always the wrapped program. The garage drew the same skin unwrapped, so the
+// garage boot linked each skin twice - its plain program and the flown one (the census: 6 of the 8 flown skin programs had
+// a plain twin, same three parameters, ~200 kB each, some in the garage's first frame). Here the garage's skin takes the
+// same wrapper round the same hook - the same key, the same program - with uniforms of its OWN for the one switch the
+// block reads first: uDmgOn, 0 for good (no record is ever written in the garage; the flight's own flag never reaches it).
+// A wrapped program with uDmgOn 0 draws what the plain one draws (skin_scuff.js: every block behind uDmgOn > 0). Not the
+// glass (its wrapper is two-state) nor the cabin's inside (the flight leaves both unwrapped); only when a flight WOULD wrap
+// this aeroplane (app.js FLYDIY_SCUFF_WOULD) and the scuff is one-state. The material's own hook is kept in
+// userData.garageScuffBase: the flight's copy (app.js scuffMat) wraps that, not this.
+const SKINWRAP_G = (() => { try { return typeof location !== 'undefined' && /[?&]skinwrap=garage(&|$)/.test(location.search); } catch (e) { return false; } })();
+let skinWrapG = null;
+function garageWrap(m) {
+  if (!SKINWRAP_G || !m || !m.isMaterial) return m;
+  const ud = m.userData || {};
+  if (ud.garageScuffBase !== undefined || ud.aeroInside || ud.aeroFinish === 'glass') return m;
+  const S = typeof window !== 'undefined' ? window.SKIN_SCUFF : null;
+  if (!S || !S.OPT || !S.OPT.always || typeof window.FLYDIY_SCUFF_WOULD !== 'function' || !window.FLYDIY_SCUFF_WOULD(null)) return m;
+  if (!skinWrapG) skinWrapG = { U: Object.assign({}, S.uniforms(THREE), { uDmgOn: { value: 0 } }), W: S.waker() };
+  const own = Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : (m._atmoHook || null);
+  ud.garageScuffBase = own; m.userData = ud;
+  m.onBeforeCompile = S.wrap(own, 'live', skinWrapG.U, skinWrapG.W, -1);
+  m.needsUpdate = true;
+  return m;
+}
 const aeroOn = () => !!(AK() && $('mat') && $('mat').value === 'material');
 // metres per unit of the field and of object space: the cage builds in its
 // own units and the mesh is scaled by FS, so this is the one number that puts
@@ -860,7 +886,7 @@ const matOf = (name, sd, surfAt) => {
         side: SIDE_OF(sd), exactSide: sd ? 1 : 0,   // (LINER-BACK: FrontSide is 0 - aeroMaterial's || would make it DoubleSide)
       });
     }
-    return note(matCache[key]);
+    return note(garageWrap(matCache[key]));
   }
   const neutral = !$('color').checked;
   const key = (neutral ? 'n:' : 'c:') + name + ':' + a + (sd ? ':S' + sd : '');
@@ -972,6 +998,7 @@ function secMat(name, g) {
     spin: name === 'spinner' ? 2 : (name === 'prop' ? 1 : 0),
   });
   // G1301: noted for the repaint (a page slice without the note - GATE LIVERY's - answers the same material)
+  garageWrap(m);   // (?skinwrap=garage: off by default)
   return typeof paintRec === 'function' ? paintRec(m, 's', name, g) : m;
 }
 // G1301 (GARAGE-LAG-2): THE PAINT ROWS REPAINT, THEY DO NOT REBUILD. A colour well, a metallic or a dial changes

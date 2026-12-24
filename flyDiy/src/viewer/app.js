@@ -3695,7 +3695,10 @@
       // the material's OWN hook: in the game ATMO turns onBeforeCompile into a prototype accessor that keeps a material's
       // hook in _atmoHook and serves it wrapped (atmo.js install; flown_bake.js hookOf) - an own-property test alone found
       // none, and the copy drew without AEROSKIN's hook (its programs failed to compile: the soft-still run, 2026-10-06)
-      const own = Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : (m._atmoHook || null);
+      // (?skinwrap=garage: a pooled material the garage wrapped keeps its own hook in userData.garageScuffBase - the copy
+      //  wraps THAT, or it would be wrapped twice and keyed apart from the garage's program)
+      const own = ud && ud.garageScuffBase !== undefined ? ud.garageScuffBase
+        : Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : (m._atmoHook || null);
       c.userData.scuffBase = own;
       c.onBeforeCompile = SCUFF.wrap(own, k, SCUFF.U, SCUFF.W, scClass);   // (asleep until the first damage: the plain program)
       c.name = (m.name || 'aeroskin') + ':scuff';
@@ -7943,11 +7946,18 @@
   // The layer: on with the damage layer (the build's params.damage, else ?damage / FLYDIY_DAMAGE, else the default - the
   // solver's own DMG_ON rule), off with ?scuff=0 (FLYDIY_SCUFF = false: the A/B, no wrapper made). null = off: the model
   // carries no scuff state, buildModel wraps nothing, scuffFrame returns on its first test
+  function scuffOn(d) {
+    if (!window.SKIN_SCUFF || window.FLYDIY_SCUFF === false || PHONE_FLY) return false;   // (PHONE-LIGHT: one program a finish, not two)
+    return ((d && d.params && d.params.damage) ?? (typeof window.FLYDIY_DAMAGE === 'boolean' ? window.FLYDIY_DAMAGE
+            : (typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT))) === true;
+  }
+  // ?skinwrap=garage (SKIN-PROGRAMS tier 1, * Livery 24 Dec; OFF by default - a MEASURE for Perf Lead's 3080 / 1060 / HP
+  // A/B): the garage asks whether a flight would wrap this aeroplane's skin - the same rule as below - so the editor can
+  // draw its skin through the same one-state wrapper (_cage_ui.js garageWrap) and share the flown program instead of
+  // linking a plain twin of it (the census: 6 of the 8 flown skin programs had one, all linked at the garage boot)
+  window.FLYDIY_SCUFF_WOULD = d => scuffOn(d);
   function scuffFor(d) {
-    if (!window.SKIN_SCUFF || window.FLYDIY_SCUFF === false || PHONE_FLY) return null;   // (PHONE-LIGHT: one program a finish, not two)
-    const on = ((d && d.params && d.params.damage) ?? (typeof window.FLYDIY_DAMAGE === 'boolean' ? window.FLYDIY_DAMAGE
-               : (typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT))) === true;
-    if (!on) return null;
+    if (!scuffOn(d)) return null;
     const S = window.SKIN_SCUFF;
     return { S, wrap: S.wrap, U: S.uniforms(THREE), W: S.waker() };   // W: this flight's wrappers asleep / awake (skin_scuff.js wrap)
   }
