@@ -1655,7 +1655,7 @@ function genCertDrive(def, item) {
 // unsized and says so (def.parts.sizing.stale): never silent. GEN_SIZE_MAP is the map in force during one genFrame;
 // genSizeMapSet (the probe's, the tools') overrides the card's: a map, null (unsized whatever the card), or undefined
 // (the card's own again)
-const GEN_SIZE_V = 2;
+const GEN_SIZE_V = 3;
 let GEN_SIZE_MAP = null, GEN_SIZE_OVERRIDE;
 function genSizeMapSet(m) { GEN_SIZE_OVERRIDE = m === undefined ? undefined : (m && Object.keys(m).length ? m : null); }
 function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
@@ -1680,6 +1680,12 @@ function genSizeSig(beams, spec, cat) {
   let h = 0x811c9dc5;
   const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };
   mix('size' + GEN_SIZE_V + ':' + beams.length + ':' + (cat || 'normal') + ':' + genSizeSpecKey(spec));
+  // GEN_SIZE_V 3 (A0 25 Dec, after WS-516's nose leg moved the tricycles' drop cases with no stamp moving): THE LOADS' OWN
+  // VERSION - the certificate's version and rules (GEN_CERT_V, GEN_CERT) and the solver's honesty handle (PHYSICS_V), as the
+  // certificate store keys on them (genCertKey): a map cut under other certificate rules or another solver answer is REFUSED
+  // (the build flies unsized and says so), never flown silently. A solver change that does not bump PHYSICS_V is still
+  // invisible here, as it is to the certificate store: PHYSICS_V is the handle, bump it when the loads move
+  mix(':cert' + GEN_CERT_V + JSON.stringify(GEN_CERT) + ':phys' + (typeof PHYSICS_V !== 'undefined' ? PHYSICS_V : ''));
   for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
 }
