@@ -1,4 +1,4 @@
-IN PROGRESS (15 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (16 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -155,16 +155,16 @@ DMGFALL                PASS
 DMGCLUSTERS            FAIL             FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
 DMGINST                PASS
 DMGFPS                 PASS
-DMGINTEGRITY           PENDING
-DMGSKIN                PENDING
-DMGUPLOAD              PENDING
-DMGCRASHUI             PENDING
-DMGSETTLE              PENDING
-DMGDRIVE               PENDING
-DMGNOSEOVER            PENDING
-DMGSKINGPU             PENDING
-DMGPAGEW               PENDING
-DMGWRECK               PENDING
+DMGINTEGRITY           PASS
+DMGSKIN                PASS
+DMGUPLOAD              PASS             [0:PASS 1:PASS 2:PASS]
+DMGCRASHUI             PASS
+DMGSETTLE              FAIL             FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+DMGDRIVE               PASS
+DMGNOSEOVER            PASS
+DMGSKINGPU             PASS
+DMGPAGEW               PASS
+DMGWRECK               PASS
 DMGWALL                PENDING
 DMGLOOK                PENDING
 DMGHEAL                PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 330, PASS: 132, SKIPPED-BROWSER: 23, FAIL: 18, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 320, PASS: 141, SKIPPED-BROWSER: 23, FAIL: 19, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -609,3 +609,6 @@ FAIL PERF     the glider's frame 6.226 ms without the line, 11.252 ms with it (i
   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
   FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+-- DMGSETTLE --
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
