@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T18:53:17Z) - steps run one at a time
+DONE
 JOB ws554d-g3 (from * Planes · fleet fixes). ref 4d485e735fd98e9e1d5803702e141a76563e9e7d (on 72aa4cc9f; g2 dropped at the peer's ask, g3 covers both; PRECISE added), HEAD checked; built in my tree only (build 8bc1c0310462, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from d3/flyDiy)
@@ -138,16 +138,66 @@ GATE INSTANTREL: PASS
   seatH  release: whole (the crew moved in the drag)  (13.6 s)
 
 === STEP 3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED,FLYPOSE,PRECISE,GARAGEBUGS,UISMOKE,UISMOKE-PHONE,COMMITHYGIENE (from d3/flyDiy)
-    2026-12-24T13:40:39Z -> running exit 
+    2026-12-24T13:40:39Z -> 2026-12-24T18:54:01Z exit 1
 --- GATE line(s):
 GATE UISMOKE: PASS
 GATE UISMOKE-PHONE: PASS
 GATE FLYPOSE: PASS
 GATE GARAGEBUGS: PASS
 GATE PRECISE: FAIL
+--- shard 0/18 (1107.4 s) ---
+GATE DERIVED: PASS
+--- shard 1/18 (1021.3 s) ---
+GATE DERIVED: PASS
+--- shard 2/18 (1012.2 s) ---
+GATE DERIVED: PASS
+--- shard 3/18 (895.8 s) ---
+GATE DERIVED: PASS
+--- shard 4/18 (891.2 s) ---
+GATE DERIVED: PASS
+--- shard 5/18 (1102.3 s) ---
+GATE DERIVED: PASS
+--- shard 6/18 (1800.1 s) ---
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 7/18 (1259.5 s) ---
+GATE DERIVED: PASS
+--- shard 8/18 (1800.1 s) ---
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 9/18 (1169.6 s) ---
+GATE DERIVED: PASS
+--- shard 10/18 (1185.5 s) ---
+GATE DERIVED: FAIL
+--- shard 11/18 (555.4 s) ---
+GATE DERIVED: PASS
+--- shard 12/18 (890.4 s) ---
+GATE DERIVED: FAIL
+--- shard 13/18 (772.4 s) ---
+GATE DERIVED: PASS
+--- shard 14/18 (747.7 s) ---
+GATE DERIVED: PASS
+--- shard 15/18 (661.2 s) ---
+GATE DERIVED: PASS
+--- shard 16/18 (768.3 s) ---
+GATE DERIVED: PASS
+--- shard 17/18 (720.6 s) ---
+GATE DERIVED: PASS
+GATE COMMITHYGIENE: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   FAIL PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.009999999999999998, 0.005000000000000001, 0.009999999999999998, 0.0050000000000000044, 0.009999999999999995, 0.0050000000000000044, 0.009999999999999995 vs 0.07398273736128237)
   FAIL PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([true,true,true,true,true,true,true,true,true])
+     the stand   objects 683/683  DIFFER 3  (noise 3)  (spec noise)  layers that read every row: on [access], off [access]
+     engNacAt   -> 0.15     objects 683/683  DIFFER 460  (noise 157)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off planned
+     engNacAt   -> 0.42     objects 683/683  DIFFER 134  (noise 483)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 683/683  DIFFER 591  (noise 26)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  FAIL list:27 Ultralight twin on floats
+     engNacAt   -> 0.15     objects 1278/1278  DIFFER 461  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.42     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  FAIL list:126 Baron
+     the stand   objects 868/868  DIFFER 14  (noise 19)  (spec noise)  layers that read every row: on [], off []
+  FAIL list:58 PC-6 on Wiplines
 --- every "interrupt:" line (word for word) and the row line after it:
   (none)
 --- first diff lines "short only" / "long only":
@@ -260,3 +310,10 @@ PRECISE (red in step 3 on 4d485e735, 2 rows, both "WS-554 E - the Lab's knob ...
 - step 6, 72aa4cc9f (build 3478735b26bf, re-made worktree; run while DERIVED ran with jobs=1): GATE PRECISE: PASS.
 - step 7, 4d485e735 again (same conditions as step 6): GATE PRECISE: FAIL, the same 2 rows -> reproducible, ONLY WITH THE GHOST (not in D1), so the base was not needed.
 - note: while step 3 ran, one connection to redirector.gvt1.com (a Chrome update host) was refused by the proxy; no Chrome/playwright process was seen, and none of the step-3 gate files names a browser; the gates ran to their GATE lines.
+
+STEP 3 DERIVED (closed as it stands, at the peer's ask: no re-runs):
+- 14 shards GATE DERIVED: PASS.
+- shard 10/18 GATE DERIVED: FAIL = list:126 Baron; shard 12/18 GATE DERIVED: FAIL = list:58 PC-6 on Wiplines -> both are BASE TOO (g1 step 3 on 1c53c0eea), not counted as reds.
+- shards 6/18 and 8/18 CUT at 1800 s (ETIMEDOUT, no GATE line) = NO VERDICT, as on g1. Inside shard 6, before the cut, one aeroplane printed "FAIL list:27 Ultralight twin on floats" (settled: NOT the same after 6 builds; the stand DIFFER 3 (noise 3) (spec noise); engNacAt -> 0.15/0.42/0.59 DIFFER 460/134/591 (spec noise); 4 failures). On g1 (fa4d979a7) shard 6 was cut before reaching list:27, so there is no comparison for it; it was NOT re-run on 72aa4cc9f or the base.
+- COMMITHYGIENE PASS (0 findings).
+DONE ws554d-g3
