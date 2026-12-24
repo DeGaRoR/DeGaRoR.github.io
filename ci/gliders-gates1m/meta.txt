@@ -12,3 +12,7 @@ commands:
   git fetch -q origin a6ee965958bdf3d24f2915ca654c11f664f730fb
   git worktree add -q --detach /workspace/wt-gliders-gates1m a6ee965958bdf3d24f2915ca654c11f664f730fb
   cd /workspace/wt-gliders-gates1m && nohup bash -c 'node --max-old-space-size=4096 flyDiy/tools/run_gates.js --all --jobs=2; echo "run_gates exit $?"' > ../gliders-gates1m_run.log 2>&1 &
+UTC end of main run: Thu Dec 24 16:50:00 UTC 2026   (last line of run.log: "run_gates exit 1"; wall 68033.1 s)
+reruns (each NO VERDICT gate once, alone, after the main run; logs rerun_<ID>.log):
+  cd /workspace/wt-gliders-gates1m && for g in STRIPINC INSTANT TREESHEETS; do node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=$g > ../gliders-gates1m_rerun_$g.log 2>&1; done
+UTC end of reruns: Thu Dec 24 17:42:05 UTC 2026

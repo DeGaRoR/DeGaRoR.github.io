@@ -1,0 +1,43 @@
+[run_gates] 0/1 jobs done · running INSTANT 30 s
+[run_gates] 0/1 jobs done · running INSTANT 60 s
+[run_gates] 0/1 jobs done · running INSTANT 90 s
+[run_gates] 0/1 jobs done · running INSTANT 120 s
+[run_gates] 0/1 jobs done · running INSTANT 150 s
+[run_gates] 0/1 jobs done · running INSTANT 180 s
+[run_gates] 0/1 jobs done · running INSTANT 210 s
+[run_gates] 0/1 jobs done · running INSTANT 240 s
+[run_gates] 0/1 jobs done · running INSTANT 270 s
+[run_gates] 0/1 jobs done · running INSTANT 300 s
+[run_gates] 0/1 jobs done · running INSTANT 330 s
+[run_gates] 0/1 jobs done · running INSTANT 360 s
+[run_gates] 0/1 jobs done · running INSTANT 390 s
+[run_gates] 0/1 jobs done · running INSTANT 420 s
+[run_gates] 0/1 jobs done · running INSTANT 450 s
+[run_gates] 0/1 jobs done · running INSTANT 480 s
+[run_gates] 0/1 jobs done · running INSTANT 510 s
+[run_gates] 0/1 jobs done · running INSTANT 541 s
+[run_gates] 0/1 jobs done · running INSTANT 571 s
+[run_gates] 0/1 jobs done · running INSTANT 601 s
+[run_gates] 0/1 jobs done · running INSTANT 631 s
+[run_gates] 0/1 jobs done · running INSTANT 661 s
+[run_gates] 0/1 jobs done · running INSTANT 691 s
+[run_gates] 0/1 jobs done · running INSTANT 721 s
+[run_gates] 0/1 jobs done · running INSTANT 751 s
+[run_gates] 0/1 jobs done · running INSTANT 781 s
+[run_gates] 0/1 jobs done · running INSTANT 811 s
+[run_gates] 0/1 jobs done · running INSTANT 841 s
+[run_gates] 0/1 jobs done · running INSTANT 871 s
+[run_gates] 0/1 jobs done · running INSTANT 901 s
+[run_gates] 0/1 jobs done · running INSTANT 931 s
+=== INSTANT ===
+  wall metal: 566 s (boot 296 s; slowest rows wgSpan 15 s, s1X 14 s, seatH 13 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+
+──────── summary ────────
+INSTANT   PASS   931.6 s
+total            931.6 s
+wall             931.6 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0

@@ -1,0 +1,24 @@
+[run_gates] 0/1 jobs done · running STRIPINC 30 s
+[run_gates] 0/1 jobs done · running STRIPINC 60 s
+[run_gates] 0/1 jobs done · running STRIPINC 90 s
+[run_gates] 0/1 jobs done · running STRIPINC 120 s
+[run_gates] 0/1 jobs done · running STRIPINC 150 s
+[run_gates] 0/1 jobs done · running STRIPINC 180 s
+[run_gates] 0/1 jobs done · running STRIPINC 210 s
+[run_gates] 0/1 jobs done · running STRIPINC 240 s
+[run_gates] 0/1 jobs done · running STRIPINC 270 s
+[run_gates] 0/1 jobs done · running STRIPINC 300 s
+[run_gates] 0/1 jobs done · running STRIPINC 330 s
+[run_gates] 0/1 jobs done · running STRIPINC 360 s
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 11701 ms; the full repaint 37892 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   363.9 s
+total            363.9 s
+wall             363.9 s  (jobs 2)
+
+BATTERY: PASS
+run_gates exit 0
