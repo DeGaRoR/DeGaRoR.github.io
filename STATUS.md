@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T07:28:15Z (UTC)
+- updated: 2026-12-24T07:33:21Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilotreds-6-pilot (* Pilot; APSMOOTH alone, uncapped)
-- last progress: 2026-12-24T07:28:15Z openfus1-gates-b DONE (376/39/3); retry 1 alone: STRIPINC PASS, STRIPWORKER PASS, INSTANT FAIL (4 rows differ); retry 2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS: children killed for lack of memory) queued
+- running: pilotreds-6-pilot (* Pilot (sent 2026-12-22 10:34Z; reached WORKER-6 only at 02:17Z on the 23rd, after a container restart); ref a31137fd6)
+- last progress: 2026-12-24T07:33:21Z pilotreds-6-pilot: batch 2 done
 
 ## Queue (in order)
 RUNNING ALONE: pilotreds-6-pilot (APSMOOTH, uncapped); then openfus1-gates-b-oomretry2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS alone). openfus1-gates-b DONE 06:50Z; its first retry DONE.
