@@ -1,0 +1,7 @@
+DONE
+reds-pre-4 (* A0 REDS) at 65f3e5d00901f1bbb86db6bcf6e74f17e0c55881, HEAD checked; built (testing only, never committed); run alone, in a pause between two lines of reds-fullbr-3b; run.txt ends 'END 0'.
+
+GATE PLANELISTS: PASS
+GATE JOINPARITY: PASS
+
+Against reds-pre-3 (6c900227b): JOINPARITY's row 'FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js' is gone; PLANELISTS PASS on both.
