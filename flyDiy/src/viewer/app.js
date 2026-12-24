@@ -19526,6 +19526,7 @@
 
   window.CAGE_ON_BUILD = () => {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: the phone's still shed draws again
+    if (window.GARAGE_BATCH) window.GARAGE_BATCH.touch();   // GARAGE-BATCH: an edit is live - no new merge until it settles
     placeEditor();
     refreshInterior();
     // THE HALF-AND-HALF SURVIVES A REBUILD (G142). Every slider drag throws
@@ -22921,19 +22922,31 @@
   // highlight overlays. ?gbatch=0 turns it off; window.GARAGE_BATCH.stats() says what it merged.
   const GARAGE_BATCH = (() => {
     const q = (typeof location !== 'undefined' && location.search) ? location.search.match(/[?&]gbatch=([^&]*)/) : null;
+    // (24 Dec, * Garage · phone UI, the HP's A/B: SETTLE / BUDGET / CHUNK_V / geos - see begin() and idleHold)
     const B = { on: !(q && (q[1] === '0' || q[1] === 'off')), STILL: 20, MIN: 2, frame: 0, built: 0, lastMs: 0,
+      SETTLE: 700, BUDGET: 8, CHUNK_V: 24000, editAt: -1e9, geos: 0, deferred: 0,
       root: null, grp: null, per: new Map(), groups: new Map(), hidden: [], active: false,
       stats() { let merged = 0, meshes = 0, solo = 0; for (const g of this.groups.values()) if (g.mesh) { merged++; meshes += g.members.length; }
         for (const e of this.per.values()) if (e.ok && !e.batched) solo++;
         let collapsed = 0; for (const g of this.groups.values()) if (g.ownMat) collapsed++;
-        return { on: this.on, groups: merged, collapsed, meshesMerged: meshes, solo, builds: this.built, lastMs: this.lastMs }; } };
+        return { on: this.on, groups: merged, collapsed, meshesMerged: meshes, solo, builds: this.built, lastMs: this.lastMs, geos: this.geos, deferred: this.deferred }; } };
+    // THE EDIT IN PROGRESS (Perf Lead, 24 Dec: "never re-merge while an edit is in progress"): a slider held or released into
+    // its settle build, or a build less than SETTLE ms ago (CAGE_ON_BUILD calls touch()) - no new merge then; a group whose
+    // members changed is still dropped at once (its parts drawn as they are, live)
+    B.touch = () => { B.editAt = performance.now(); };
+    const editLive = () => { try { const U = window.CAGE_UI; if (U && U.dragging && U.dragging()) return true; } catch (e) {} return performance.now() - B.editAt < B.SETTLE; };
     const STOCK = m => m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial);
     const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
     function eligible(o, rootLayers) {
       if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || (o.userData && o.userData.edHi)) return false;
       const m = o.material, g = o.geometry;
       if (!m || Array.isArray(m) || !STOCK(m) || m.visible === false || m.transparent || m.opacity < 1 || m.alphaHash || m.depthTest === false || m.depthWrite === false) return false;
-      if (own(m, 'onBeforeCompile') || own(m, 'customProgramCacheKey') || m.displacementMap || (m.normalMap && m.normalMapType === 1)) return false;   // (1: THREE.ObjectSpaceNormalMap)
+      // (a hook: since G432.2 atmo.js serves Material.prototype.onBeforeCompile as an ACCESSOR and keeps a material's own hook
+      // on _atmoHook - never an own property. The HP's pixel A/B, 24 Dec: AEROSKIN's skins slipped through and were baked to
+      // world space, but their shader reads OBJECT space (vObjPos = transformed: the detail's triplanar field) and the craft's
+      // rest place (aeroRestP x modelMatrix): the surface detail moved, 1-2 of 255 all over; and collapsed on colour alone, a
+      // glossy black tip took a matte black's finish (its aeroD block rides userData) - up to 80 of 255)
+      if (own(m, 'onBeforeCompile') || m._atmoHook || own(m, 'customProgramCacheKey') || m.displacementMap || (m.normalMap && m.normalMapType === 1)) return false;   // (1: THREE.ObjectSpaceNormalMap)
       if (own(o, 'onBeforeRender') || own(o, 'onAfterRender') || o.morphTargetInfluences || o.layers.mask !== rootLayers || o.customDepthMaterial || o.customDistanceMaterial) return false;
       if (!g || !g.isBufferGeometry || !g.attributes.position || (g.groups && g.groups.length) || (g.morphAttributes && g.morphAttributes.position)) return false;
       const n = g.index ? g.index.count : g.attributes.position.count;
@@ -22964,7 +22977,9 @@
     function matKey(m, f) {
       let r = mkeys.get(m); if (r && f - r.at < 30) return r.k;
       let k; if (m.vertexColors || !m.color) k = 'own:' + m.uuid;
-      else { k = m.type; for (const p of Object.keys(m)) if (!MSKIP.has(p) && p[0] !== '_') k += '|' + p + '=' + mval(m[p]); }
+      else { k = m.type; for (const p of Object.keys(m)) if (!MSKIP.has(p) && p[0] !== '_') k += '|' + p + '=' + mval(m[p]);
+        // (everything the program sees beyond three's fields: its defines by value and its program key - A0 / Perf Lead 24 Dec)
+        k += '|D=' + JSON.stringify(m.defines || null) + '|P=' + (typeof m.customProgramCacheKey === 'function' ? m.customProgramCacheKey() : ''); }
       mkeys.set(m, r = { k, at: f }); return k;
     }
     const collapseKey = (o, f) => o.geometry.attributes.color ? 'own:' + o.material.uuid : matKey(o.material, f);
@@ -23005,7 +23020,7 @@
       out.computeBoundingSphere(); out.computeBoundingBox();
       return out;
     }
-    function drop(g) { if (g.mesh) { if (g.mesh.parent) g.mesh.parent.remove(g.mesh); g.mesh.geometry.dispose(); if (g.ownMat) { g.mesh.material.dispose(); g.ownMat = false; } g.mesh = null; } for (const o of g.members) { const e = B.per.get(o); if (e) e.batched = false; } g.members = []; }
+    function drop(g) { if (g.mesh) { if (g.mesh.parent) g.mesh.parent.remove(g.mesh); g.mesh.geometry.dispose(); B.geos--; if (g.ownMat) { g.mesh.material.dispose(); g.ownMat = false; } g.mesh = null; } for (const o of g.members) { const e = B.per.get(o); if (e) e.batched = false; } g.members = []; }
     function reset() { for (const g of B.groups.values()) drop(g); B.groups.clear(); B.per.clear(); if (B.grp && B.grp.parent) B.grp.parent.remove(B.grp); B.grp = null; }
     // before the garage's render: the merged copies stand in for the still meshes
     B.begin = function (root, drawn) {
@@ -23037,22 +23052,38 @@
       };
       walk(root, false);
       for (const [o, e] of B.per) if (e.seen !== f) B.per.delete(o);
-      // a group is rebuilt when its members changed (one moved, came, went or was swapped); a group of one is drawn as it is
-      for (const [k, g] of B.groups) if (!want.has(k) || want.get(k).length < B.MIN) { drop(g); B.groups.delete(k); }
-      let built = false;
+      // CHUNKS (the HP, 24 Dec: one re-merge of the Cub's groups was 356-395 ms in one go): a key's still meshes are cut, in walk
+      // order, into chunks of at most CHUNK_V vertices; a chunk is merged on its own, so a change rebuilds its chunk only, and the
+      // merges of one render stop past BUDGET ms (at least one a render; the rest at the next drawn frames - never in the
+      // background: an idle-held garage draws nothing and merges nothing). A chunk of one is drawn as it is
+      const wantC = new Map();
       for (const [k, list] of want) {
         if (list.length < B.MIN) continue;
-        let g = B.groups.get(k);
-        const same = g && g.members.length === list.length && g.members.every((o, i) => o === list[i] && B.per.get(o).ver === g.sigs[i]);
-        if (same) continue;
-        if (g) drop(g); else B.groups.set(k, g = { members: [], sigs: [], mesh: null });
+        let c = 0, n = 0, cur = [];
+        for (const o of list) { const nv = o.geometry.attributes.position.count;
+          if (cur.length && n + nv > B.CHUNK_V) { if (cur.length >= B.MIN) wantC.set(k + '#' + c, cur); c++; cur = []; n = 0; }
+          cur.push(o); n += nv; }
+        if (cur.length >= B.MIN) wantC.set(k + '#' + c, cur);
+      }
+      // a chunk is rebuilt when its members changed (one moved, came, went or was swapped): dropped at once, built again when no
+      // edit is live (Perf Lead, 24 Dec)
+      const sameList = (g, list) => g.members.length === list.length && g.members.every((o, i) => o === list[i] && B.per.get(o).ver === g.sigs[i]);
+      for (const [k, g] of B.groups) { const l = wantC.get(k); if (!l || !sameList(g, l)) { drop(g); B.groups.delete(k); } }
+      let built = false; const live = editLive(); B.deferred = 0;
+      for (const [k, list] of wantC) {
+        if (B.groups.has(k)) continue;
+        if (live || (built && performance.now() - t0 > B.BUDGET)) { B.deferred++; continue; }
+        let g; B.groups.set(k, g = { members: [], sigs: [], mesh: null });
         const collapse = list.some(o => o.material !== list[0].material);
         let mat = list[0].material;
         if (collapse) { mat = mat.clone(); mat.color.setRGB(1, 1, 1); mat.vertexColors = true; mat.name = (list[0].material.name || '') + ':garageBatch'; }
         const mesh = new THREE.Mesh(merge(list, collapse), mat); g.ownMat = collapse;
         mesh.matrixAutoUpdate = false; mesh.renderOrder = list[0].renderOrder; mesh.castShadow = list[0].castShadow; mesh.receiveShadow = list[0].receiveShadow;
-        mesh.frustumCulled = list[0].frustumCulled; mesh.name = 'garageBatch:' + (list[0].material.name || list[0].material.type);
-        B.grp.add(mesh); mesh.updateMatrixWorld(true); g.mesh = mesh; g.members = list.slice(); g.sigs = list.map(o => B.per.get(o).ver);
+        // (never culled: drawn in the render that made it, so three counts its geometry at once - B.geos is exactly what the batch
+        // adds to renderer.info.memory.geometries, and idleHold takes it off: a merge or a drop is not "a load landed", the phone's
+        // shed holds again - the HP's A/B, 24 Dec: the idle after an edit drew on and on with the batch on)
+        mesh.frustumCulled = false; mesh.name = 'garageBatch:' + (list[0].material.name || list[0].material.type);
+        B.grp.add(mesh); mesh.updateMatrixWorld(true); g.mesh = mesh; B.geos++; g.members = list.slice(); g.sigs = list.map(o => B.per.get(o).ver);
         for (const o of list) B.per.get(o).batched = true;
         built = true;
       }
@@ -24804,7 +24835,8 @@
     if (typeof BOOT !== 'undefined' && BOOT.state && BOOT.state !== 'gone') { IDLE.wake = perfNow(); return false; }
     if (typeof ROLLANIM !== 'undefined' && ROLLANIM.busy && ROLLANIM.busy()) { IDLE.wake = perfNow(); return false; }
     const gs = garageScene(), mem = renderer.info && renderer.info.memory;
-    const sig = (gs ? gs.children.length : 0) * 1e6 + (mem ? mem.geometries * 1e3 + mem.textures : 0);
+    const gb = typeof window !== 'undefined' && window.GARAGE_BATCH ? window.GARAGE_BATCH.geos : 0;   // (GARAGE-BATCH's own merged copies are not a load)
+    const sig = (gs ? gs.children.length : 0) * 1e6 + (mem ? (mem.geometries - gb) * 1e3 + mem.textures : 0);
     if (sig !== IDLE.sig) { IDLE.sig = sig; IDLE.wake = perfNow(); }
     const h = perfNow() - IDLE.wake >= IDLE_HOLD_MS;
     IDLE.held = h ? IDLE.held + 1 : 0;
