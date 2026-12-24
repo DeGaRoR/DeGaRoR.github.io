@@ -1,0 +1,31 @@
+DONE floatkit-r7: GATE COMMITHYGIENE: PASS; GATE FLOATKIT: PASS; four vs r6: SAME
+
+HEAD 025e51fdf2fb9efecd852388b25129e3e01430b6 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed)
+engconfig_fixtures exit 1
+
+-- GATE lines
+GATE COMMITHYGIENE: PASS
+GATE FLOATKIT: PASS
+
+-- FAIL rows, word for word
+(none)
+
+-- efx.log (node tools/engconfig_fixtures.js)
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: the saved file is the bake
+
+-- cmp.txt (the four vs claude/ci-results-floatkit-r6 6eaff53b2)
+SAME
+
+-- git status after (the working tree: nothing written)
+ D flyDiy/career_core.67203272.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? flyDiy/career_core.eb215d47.js
+?? flyDiy/handbook.77c5e16d.js
