@@ -1,1 +1,36 @@
-RUNNING planes-loaddiff-1: master 9bc7a13a5, then brutus dd53e7cda
+DONE planes-loaddiff-1: master 9bc7a13a5 probe exit 1; brutus dd53e7cda probe exit 0
+
+both sides built in detached worktrees (uncommitted, never pushed); probe _scratch_loaddiff.js from 71b4a3b4e untracked. From flyDiy/: node --max-old-space-size=4096 tools/_scratch_loaddiff.js builds/candidates/mosquito.json "builds/candidates/pawnee (1).json" builds/candidates/electric_trainer.json --top=40
+
+===== loaddiff.txt (master 9bc7a13a5), whole =====
+
+=== builds/candidates/mosquito.json
+/workspace/wt-planes-loaddiff-1-master/flyDiy/tools/_scratch_loaddiff.js:34
+  const raw = (j && j.spec && typeof j.spec === 'object') ? C.cardSpecOf(j) : j;
+                                                              ^
+
+TypeError: C.cardSpecOf is not a function
+    at Object.<anonymous> (/workspace/wt-planes-loaddiff-1-master/flyDiy/tools/_scratch_loaddiff.js:34:63)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+===== loaddiff_brutus.txt (dd53e7cda): its === file / raw / loaded / by block lines =====
+=== builds/candidates/mosquito.json
+  raw    mass 685.922  cgX 0.364  SM 0.189
+  loaded mass 680.296  cgX 0.336  SM 0.210
+  by block: cage 108, fuselage 32, cooling 12, tail 11, wings 4, bracing 3, cabin 1, controls 1, engines 1
+=== builds/candidates/pawnee (1).json
+  raw    mass 457.675  cgX 0.641  SM -0.667
+  loaded mass 422.902  cgX -0.232  SM -0.198
+  by block: cage 987, fuselage 33, tail 26, systems 14, cooling 12, wings 11, bracing 8, engines 7, cabin 6, gear 6, controls 2, v 1
+=== builds/candidates/electric_trainer.json
+  raw    mass 505.486  cgX 0.649  SM 0.059
+  loaded mass 579.626  cgX 0.607  SM 0.201
+  by block: fuselage 32, wings 20, tail 18, cabin 9, gear 8, cooling 3, controls 2, engines 2, energy 2, prop 1, bracing 1
