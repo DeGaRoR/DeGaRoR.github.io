@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 16:51Z
+# WORKER-2 status, 2026-12-24 16:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1003,6 +1003,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:38 check: ef2-gates-1 P1 running ([run_gates] 4/6 jobs done · running ROUNDTRIP 721 s); queue: twin-posewin-3 > EDITFASTEQ S01 > S23 > gb-1. HELPER-A b2reds-1; HELPER-D zones-w17-1 B finishing; HELPER-I archived. No new OOM kill
 - 16:46 hlodrt-1 (* World; 2a9102e6f claude/world-hlodrt vs master side 88761dc5a claude/a0-brutus-1, its ancestor; 10 gates --jobs=2, each side its own task; by-name table NEW / master's; FRAMECOST counts with the recording fake GL, so it runs; any line naming programs quoted for both sides) queued after gb-1 (A0's jobs first; zones-w17-1 is on HELPER-D, so 'after zones-w17-1' holds in queue order)
 - 16:51 ef2-gates-1 PART P1 (607522885, ls-remote checked): CAGEFIT, ACCEPT, ROUNDTRIP, COMMITHYGIENE PASS; EDITFAST FAIL (1 row): '1a the loop's 0.1 s tick lays the flight screen out only outside the garage <- its flLayout calls: flLayout();'; FRAMECOST FAIL (9): the SAME 9 rows as rg-gates-1 on 9fe82293e (cub / cessna boot/garage:landing counters), word for word. EDITFASTEQ shards after twin-posewin-3 (running in wtfix; wt's build kept)
+- 16:55 labw-gates-1 (* A0 Assist, A0's order; job file on claude/a0-hp3-jobs fa1ce9cd0: 21 gates, branch 92415437b claude/ready/lab-workers-1 vs base 2e09b516a, --jobs=2, each side its own task, out under flyDiy/ci/labw-gates-1/) queued after gb-1, ahead of hlodrt-1 (* World)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
