@@ -41,4 +41,5 @@ reds-fch-1 (* A0 REDS) at 11d46f63f9009ea68bd545cc534b2fc6e1891226, HEAD checked
    FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
 
 No OOM kill during the job (dmesg's last kill is 06:31:48Z).
-END 2  (the exit code of the last command as sent, the refused run_gates; FRAMECOST FAIL (20) in the gate run, the --update FAIL (3) and baseline not rewritten, COVER PASS, ROUNDTRIP FAIL (2))
+(END below = the exit code of the last command as sent, the refused run_gates; FRAMECOST FAIL (20) in the gate run, the --update FAIL (3) and baseline not rewritten, COVER PASS, ROUNDTRIP FAIL (2))
+END 2
