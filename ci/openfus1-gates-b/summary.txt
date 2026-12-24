@@ -81,44 +81,44 @@ DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m 
 FINALCLEAR PASS
 ROUTE FAIL [3 shards: PASS,FAIL,FAIL] | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s (+2 more FAIL rows in G5.log)
 VEHICLE PASS
-TRAILER (not run yet)
-STABILATOR (not run yet)
-WINCH (not run yet)
-DEFAULT (not run yet)
-HONEST (not run yet)
-WEIGHT (not run yet)
-DRAG (not run yet)
-MASS (not run yet)
-TREE (not run yet)
-SKIN (not run yet)
-UISMOKE (not run yet)
-UISMOKE-PHONE (not run yet)
-UISMOKE-PHONEFLY (not run yet)
-CTXRESTORE (not run yet)
-GLLOSS (not run yet)
-PHONEFX (not run yet)
-PHONEBENCH (not run yet)
-PHONETRIP (not run yet)
-PHONELAND (not run yet)
-BOOT (not run yet)
-MAPBAKE (not run yet)
-HWCOV (not run yet)
-WORLDRENDER (not run yet)
-PROPS (not run yet)
-LOADS (not run yet)
-TOTEM (not run yet)
-SCENERY (not run yet)
-CARS (not run yet)
-NAVAID (not run yet)
-ASSETBUDGET (not run yet)
-ANIMALS (not run yet)
-ANIMOTION (not run yet)
-CHARS (not run yet)
-CABIN (not run yet)
-SEATS (not run yet)
-TREES (not run yet)
-TREEHIT (not run yet)
-TREECRASH (not run yet)
+TRAILER PASS
+STABILATOR PASS
+WINCH PASS
+DEFAULT PASS
+HONEST PASS
+WEIGHT PASS
+DRAG PASS
+MASS PASS
+TREE PASS
+SKIN PASS
+UISMOKE PASS
+UISMOKE-PHONE PASS
+UISMOKE-PHONEFLY PASS
+CTXRESTORE PASS
+GLLOSS PASS
+PHONEFX PASS
+PHONEBENCH PASS
+PHONETRIP PASS
+PHONELAND PASS
+BOOT PASS
+MAPBAKE PASS
+HWCOV PASS
+WORLDRENDER PASS
+PROPS PASS
+LOADS PASS
+TOTEM PASS
+SCENERY PASS
+CARS PASS
+NAVAID PASS
+ASSETBUDGET PASS
+ANIMALS PASS
+ANIMOTION PASS
+CHARS PASS
+CABIN PASS
+SEATS PASS
+TREES PASS
+TREEHIT PASS
+TREECRASH FAIL [3 shards: PASS,FAIL,FAIL] | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7) (+2 more FAIL rows in G6.log)
 DMGMEMBERS (not run yet)
 DMGCERT (not run yet)
 DMGGEAR (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 70 / FAIL 10 / NO VERDICT 0 / SKIPPED 38 / not run yet 338 of 456
+totals: PASS 107 / FAIL 11 / NO VERDICT 0 / SKIPPED 38 / not run yet 300 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -534,3 +534,10 @@ totals: PASS 70 / FAIL 10 / NO VERDICT 0 / SKIPPED 38 / not run yet 338 of 456
    shard 2: GATE ROUTE: FAIL
       FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
       FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+--- TREECRASH: FAIL
+   shard 0: GATE TREECRASH: PASS
+   shard 1: GATE TREECRASH: FAIL
+      FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+      FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+   shard 2: GATE TREECRASH: FAIL
+      FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
