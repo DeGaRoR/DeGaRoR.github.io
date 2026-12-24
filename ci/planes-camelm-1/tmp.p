@@ -6,7 +6,6 @@
   selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
   selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
   note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
-  FAIL camelm moved, the core changed (3fce445188586285 -> 1efc7a6b12100244): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
-  18 planes in 265 s
-GATE REALBAND: FAIL
-exit 1
+  18 planes in 277 s
+GATE REALBAND: PASS
+exit 0
