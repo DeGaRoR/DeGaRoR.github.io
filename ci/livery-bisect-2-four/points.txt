@@ -1,0 +1,59 @@
+0 c4a7fe190e72895db5b8b677213d94569e679e9a brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, ho
+1 fc0ddf89f4589c378c5a01ab33d2172fbed0d85c brutus-1: merge cut 4 (claude/a0-cut4 65ce3a232: perf-mem-1, perf-transfree-1, perf-wslice-1, road-side-1, roc
+2 3b6a7fe2b8f76076727a6aa411b65ab5a4c0ce8d brutus-1: merge planes-ws556-2 (4783b05d8)
+3 1bd259750761e0fd0024e7f4e8498e34921a4c09 brutus-1: merge stallguard-1 (df891633a)
+4 c7402ddf1a905d471b9846d7f127352dec7287a6 brutus-1: merge ws484-damage-rekey-2 (e1a94b552)
+5 0e0f8a80a45e94a92dbdc26789e73e27dc720be8 brutus-1: merge perf-fetchquiet-1 (065630971)
+6 f8b308afe8404da7136ee0b77f9427cc7f124f22 brutus-1: merge reds-ls4arch-2 (cbe3b5c3d)
+7 12e43fc6900975fe79278ccb014f208ca3a64acd brutus-1: merge deform-certattach-1 (1643d5736)
+8 794bb8122cfa7d029af63e628bc0156bf594a454 brutus-1: merge pilotreds-2own-1 (61477a955)
+9 b99c86aa4547a8495803d63e912adf4416f6d5d2 brutus-1: merge planes-ws498-1 (34c7780b5)
+10 9e1add72941b7ca211c394180d78f46e3e38e33e brutus-1: merge reds-cowlframe-1 (c801f81c2)
+11 cc2114bc8321ea70ceb42a60b2692e55ceea1a3b brutus-1: merge a0-drag-same-1 (18c58410a)
+12 b0a0c57f1a26c80231058a85b102a3ecbde6f968 brutus-1: merge deform-settle-1 (a2a411551)
+13 982eae392c13e506ce66bbae9a8fb927e3d20289 brutus-1: merge planes-thrplate-1 (0685954b4)
+14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)
+15 906537baa952bbd957f4b28a4b68df5e8ccc2fac brutus-1: merge ws519-1 (a77f4aeff)
+16 5716dce2c0ab2d14aa59d4a898165a08f8941108 brutus-1: merge a0-boathull-1 (fe23faa27)
+17 15f0d78e55c028790b4236ae89f972632a0aca0b brutus-1: merge deform-ls4gear-1 (2a7b78bb3)
+18 cd1d529a9d05d1f68d7166fbb9965651a01a3665 brutus-1: merge lab-backtrack-2 (487066681)
+19 e106af800d09be9319814b1daa0be62683d40042 brutus-1: merge deform-wallfold-1 (70b32e492)
+20 453f54181237bf60019d8105c8a2d2b6d7f8d5ac brutus-1: merge deform-benchtorn-1 (011e7bda9)
+21 8710728daa7b4903f378a9d8729bb8d8f99e8a64 brutus-1: merge a0-angled-leg-1 (165b22a63)
+22 d19d345262468df5ea2b6129cbfccc3b42a66dd1 brutus-1: merge r60-smooth-2 (88b4d9a83)
+23 020b98c9964105f72b40954b1755c49cd342d776 brutus-1: merge wx-menu-1 (7ae02843d)
+24 9102a55eab85e2aac6a91c37b20f2e2dc9bbc022 brutus-1: merge planes-ws551-2 (b7660c1a8); 90_node_exports.js: export lists unioned, master's CERT-STRICT blo
+25 9cb61420d54f55417102a212c413a66c1fe2afb1 brutus-1: merge ws547-1 (5417de930); 90_node_exports.js export lists unioned
+26 26d100b1f0b26e51bea716c66184c02c77f9ebd0 brutus-1: merge card-contract-1 (e91248dec); 90_node_exports.js export lists unioned
+27 1201015b9f661f4b3ee0c50c4494a9ff436a7845 brutus-1: merge planes-ws550-1 (6d627e3e3); garage.js loadSpec: card-contract's importNote + WS-550's reopenab
+28 ae3eb36f06e4e5da4172e328d078d558da08df01 brutus-1: merge origin/claude/ready/a0-cockpit-2 (3a02f89b7, rebased on brutus-1 by its owner)
+29 900dfcca25d698c2eae06580b464befa3a355e57 brutus-1: merge origin/claude/ready/a0-dc3-v3-2 (cde977f01, rebased on brutus-1 by its owner)
+30 a08c64eaf9f75377e129e2198746bacbb0771692 brutus-1: merge origin/claude/ready/enggarage-3 (903fb0e19, rebased on brutus-1 by its owner)
+31 50c9b395a7671eb57b460e20f2cc51225bfddf8e brutus-1: merge origin/claude/ready/ws522-2 (830ae0d80, rebased on brutus-1 by its owner)
+32 b3f3f313627a810a525db2ec900396d9fea6b2ea brutus-1: merge origin/claude/ready/perf-flytank-2 (f3692d24d, rebased on brutus-1 by its owner)
+33 a407d3382481efc76af974001466d0922291dddc brutus-1: merge origin/claude/ready/perf-experience-2 (b5c3e8b16, rebased on brutus-1 by its owner)
+34 89b05eb6416b0ef97485943dd2abdc74646531cd brutus-1: merge garage-car-5 (6016e9342, Garage's 25 car commits rebased on brutus-1; replaces car-3/-4)
+35 7dd1884f51e266209919b456008fdf895a4e1f32 brutus-1: merge newcards-7 (bb30bf083, Livery WS-517 Dart 40 row 124 etc.; media indexes unioned by Livery; re
+36 b1bf1f6a8d05f3cac25a79a4e9e0e1033bebaf26 brutus-1: merge ws553-dash-a-3 (343e87c28, Garage phone UI WS-553 Part A rebased; replaces -1/-2)
+37 a516b250adf81b9f963c178fc47155c92d2b3802 brutus-1: merge perf-cubelean-1 (bdd24a862, Perf Lead WS-581 T1: 3080 cold garage -12 s, second visit 52 -> 34
+38 f1be70032278452d230f21193ece668f2e67a57b brutus-1: merge floats (master 9bc7a13a5, build 9a046efa875a). Resolutions: - pavement.js: POINTS36's shoulder
+39 4723332ed764e75bdc9b2c0cc931d47f03639f31 brutus-1: merge planes-foldup-1 (6253e4960)
+40 a024cacc2766f84d0ec513e0ef0b6cd38ce18df8 brutus-1: merge snow-detail-1 (d56b4a8d2)
+41 b926e95d2443f451217e8f9ea2009a0745a670bf brutus-1: merge stone-reach-1 (9e63cdf76)
+42 df5e50ba969b87d2500f7e4d505e6557bae449c3 brutus-1: merge stone-lod-1 (14d3da637)
+43 6f35554915a9ba88fa7156eb83de3ab207616972 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + RE
+44 97d4274d0710e329cf263524bfa1b7ae94aa9929 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, m
+45 c18b35e9cc317e8c132eaecd500d2907ff8e82af brutus-1: merge a0-cockpit-3 (a06692ff6, A0: GATE ENGN's linkage row keeps the base keys to the bit and admits
+46 5f7a51cb39d17959d4c0aaecebe8565dee05bc3b brutus-1: merge ws553-dash-a-4 (d0967a51b, Garage: STOL's build-join record re-taken for cub/jodel/metal's sys
+47 a536267dcc4cd2fe29c4a41d5685be80cce17492 brutus-1: merge garage-ws563-1 (43fb9fd31, Garage WS-563: a headless card bake is a LOAD - no previous card's 
+48 088e2a3870f2b424048a601752156a187cb5ed67 brutus-1: merge perf-roadcull-6 (4567a0745, Perf Lead: the road cull with the uncut layout sharing the cut's b
+49 5d54c002d240e0e056835ab45b85cb220428d638 brutus-1: merge v2-noisetex-1 (5999df581, World rocks, Plateau 30: ?v2noise=1 / ?v2vary=1 baked noise textures
+50 c188bbbbe9d4af2d05ff6ba86d2f4902970b37d8 brutus-1: merge planes-ws554ae-1 (ec9a05964, Planes fleet fixes WS-554 A+E: cockpit rows pose on the drag tick
+51 ad46a4256614e5ab8e5d3c78162bb8141cb9b5f5 brutus-1: merge a0-brutusfix-1 (d945e46e2, A0: SKINMAT - WS-496's tow knob gets plasticScr; PARTS - the angled
+52 138c25653626eaece7162ec0c30b582e9d3597a3 brutus-1: merge glider-ab-1 (36e2fce36, Pilot: GLIDER-AIRBRAKE, LINEUP, WATER dump before landing, TURNIN; con
+53 3470b447332eb9b3420dd2ecb975f97fd5bffb0f brutus-1: merge planes-ws518-2 (8d878d210, Planes WS-518: cowl side scoops; the Dart 40 takes the pair + spinn
+54 edaff242211d1567a75d1eb1a89d137268f95db7 brutus-1: merge ws553-dash-a-5 (ea7bb49b9, Garage: the DC-3 v3's T centred on the pilot around the yoke - PANE
+55 eb1e680a2fd1bdc8c16e9486fec0492eb4371383 brutus-1: merge pav-mask-1 (1ba61d225, World airfields WS-579: the grass strip's 32-bin pass mask, ON by defau
+56 61d1d8b788cf15dbdc006d429048d65d5c0e56d6 brutus-1: merge planes-handbook-7 (769a4c9ac, Planes fleet fixes: the Builder's Handbook back on the loading s
+57 dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 brutus-1: merge wx-menu-2 (46f00cb8f, World airfields WS-549: wx-menu-1 is already in; this brings its 2 gate 
+58 7facf5224aa320f205dcedd0ef153294cf488045 brutus-1: merge perf-tailmerge-1 (85de2e05c, Perf Lead: the tail's same-material section meshes drawn as one, 

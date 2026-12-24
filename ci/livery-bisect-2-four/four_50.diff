@@ -1,0 +1,47 @@
+diff --git a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+index b70411d31..b93cc7476 100644
+--- a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
++++ b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+@@ -1092,2 +1092,3 @@
+    "acc_tieDownTail_lv": 0,
++   "eng_coverStyle": 4,
+    "cw_scoopFollow": 1,
+@@ -1411,3 +1412,3 @@
+   "fuel": {
+-   "litres": 60,
++   "litres": 90,
+    "tank": "nose"
+@@ -1557,27 +1558,11 @@
+      "bay": "nose",
+-     "capacity": 60,
+-     "along": -0.2642,
+-     "lv": 0.7283,
++     "capacity": 90,
++     "along": 0,
++     "lv": 1,
+      "rot": 0,
+-     "form": "deck",
+-     "dims": {
+-      "L": 0.356,
+-      "W": 0.81,
+-      "H": 0.281,
+-      "profile": [
+-       1,
+-       0.988,
+-       0.976,
+-       0.953,
+-       0.916,
+-       0.873,
+-       0.804,
+-       0.707,
+-       0.537
+-      ]
+-     },
++     "form": "box",
++     "dims": null,
+      "finish": null,
+      "hue": null,
+-     "tint": null,
+-     "fit": "auto"
++     "tint": null
+     }

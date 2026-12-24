@@ -1,0 +1,65 @@
+livery-bisect-2 four: caches OFF; 59 points, 0 = c4a7fe190e72895db5b8b677213d94569e679e9a (green), 58 = 7facf5224aa320f205dcedd0ef153294cf488045 (red)
+0 c4a7fe190e72895db5b8b677213d94569e679e9a four diff lines 0: cover=0 tank=0 | brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits
+58 7facf5224aa320f205dcedd0ef153294cf488045 four diff lines 47: cover=1 tank=1 | brutus-1: merge perf-tailmerge-1 (85de2e05c, Perf Lead: the tail's same-material section m
+29 900dfcca25d698c2eae06580b464befa3a355e57 four diff lines 43: cover=0 tank=1 | brutus-1: merge origin/claude/ready/a0-dc3-v3-2 (cde977f01, rebased on brutus-1 by its own
+14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 four diff lines 43: cover=0 tank=1 | brutus-1: merge planes-genfuel-4 (d2924de53)
+7 12e43fc6900975fe79278ccb014f208ca3a64acd four diff lines 0: cover=0 tank=0 | brutus-1: merge deform-certattach-1 (1643d5736)
+10 9e1add72941b7ca211c394180d78f46e3e38e33e four diff lines 0: cover=0 tank=0 | brutus-1: merge reds-cowlframe-1 (c801f81c2)
+12 b0a0c57f1a26c80231058a85b102a3ecbde6f968 four diff lines 0: cover=0 tank=0 | brutus-1: merge deform-settle-1 (a2a411551)
+13 982eae392c13e506ce66bbae9a8fb927e3d20289 four diff lines 0: cover=0 tank=0 | brutus-1: merge planes-thrplate-1 (0685954b4)
+FIRST RED [four]: index 14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)
+43 6f35554915a9ba88fa7156eb83de3ab207616972 four diff lines 43: cover=0 tank=1 | brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and
+50 c188bbbbe9d4af2d05ff6ba86d2f4902970b37d8 four diff lines 47: cover=1 tank=1 | brutus-1: merge planes-ws554ae-1 (ec9a05964, Planes fleet fixes WS-554 A+E: cockpit rows p
+46 5f7a51cb39d17959d4c0aaecebe8565dee05bc3b four diff lines 47: cover=1 tank=1 | brutus-1: merge ws553-dash-a-4 (d0967a51b, Garage: STOL's build-join record re-taken for c
+44 97d4274d0710e329cf263524bfa1b7ae94aa9929 four diff lines 47: cover=1 tank=1 | brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced pla
+FIRST RED [cover]: index 44 97d4274d0710e329cf263524bfa1b7ae94aa9929 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows, GATE ENGHEADS + ENGHEADS-PAGE; enggarage
+FIRST RED [tank]: index 14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)
+== the four's diff at the tip (four_58.diff):
+diff --git a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+index b70411d31..b93cc7476 100644
+--- a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
++++ b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+@@ -1092,2 +1092,3 @@
+    "acc_tieDownTail_lv": 0,
++   "eng_coverStyle": 4,
+    "cw_scoopFollow": 1,
+@@ -1411,3 +1412,3 @@
+   "fuel": {
+-   "litres": 60,
++   "litres": 90,
+    "tank": "nose"
+@@ -1557,27 +1558,11 @@
+      "bay": "nose",
+-     "capacity": 60,
+-     "along": -0.2642,
+-     "lv": 0.7283,
++     "capacity": 90,
++     "along": 0,
++     "lv": 1,
+      "rot": 0,
+-     "form": "deck",
+-     "dims": {
+-      "L": 0.356,
+-      "W": 0.81,
+-      "H": 0.281,
+-      "profile": [
+-       1,
+-       0.988,
+-       0.976,
+-       0.953,
+-       0.916,
+-       0.873,
+-       0.804,
+-       0.707,
+-       0.537
+-      ]
+-     },
++     "form": "box",
++     "dims": null,
+      "finish": null,
+      "hue": null,
+-     "tint": null,
+-     "fit": "auto"
++     "tint": null
+     }
+livery-bisect-2 four DONE
