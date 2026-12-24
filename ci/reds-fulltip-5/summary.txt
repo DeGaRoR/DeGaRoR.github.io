@@ -1,4 +1,4 @@
-IN PROGRESS (2 of 20 lines done) - PASS 14 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+IN PROGRESS (3 of 20 lines done) - PASS 28 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -16,3 +16,17 @@ SAVE             PASS
 WORKBENCH        PASS
 STORAGE          PASS
 FLAPS            PASS
+FLOATLETTERS     PASS
+HYDRO            PASS
+PIERS            PASS
+LOOKS            PASS
+PWA              PASS
+LAKEBED          PASS
+FRAMES           PASS
+DRAG             PASS
+STARTCHOOSER     PASS
+PLANELISTS       PASS
+GAMEPREM         PASS
+HULLWARM         PASS
+POSTFX           PASS
+CHARS            PASS

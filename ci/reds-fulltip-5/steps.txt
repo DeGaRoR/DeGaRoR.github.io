@@ -2,3 +2,5 @@ line 00 start 16:35:15Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 00 exit 0 16:35:15Z
 line 01 start 16:35:18Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,STORAGE,FLAPS
 line 01 exit 0 16:35:25Z
+line 02 start 16:35:27Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,LOOKS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
+line 02 exit 0 16:36:32Z
