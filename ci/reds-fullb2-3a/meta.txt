@@ -1,0 +1,6 @@
+sha: 3d854a84c27e3d19210c3d96f2d6763cb9284177
+HEAD 3d854a84c27e3d19210c3d96f2d6763cb9284177 checked 22:02:16 (git rev-parse HEAD)
+job list: claude/reds-full-jobs 5b8f1acdd9:fullb2/reds-fullb2-3a.txt; README read. Box ALONE (regroup-1 stopped for it).
+line 1 start 22:02:16 (15454 MB free)
+line 1 exit 0 22:02:20
+out: claude/ci-results-reds-fullb2-3a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
