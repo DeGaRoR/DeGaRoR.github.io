@@ -2469,6 +2469,12 @@ body.edGuided #edOpts, body.edGuided #edRows .dfInline, body.edGuided #edPropHea
   font:400 14px/1 sans-serif; cursor:pointer; opacity:0; }
 .ehRow:hover .ehX, html.phone .ehX { opacity:1; }
 .ehX:hover { color:var(--ed-ink); background:rgba(255,248,236,.08); }
+/* LAB-HIST (the user 24 Dec): the history as a view of the column, the Workshop's only (phone.css shows its tab and hides the
+   section under the parts list there); the desktop never shows the tab */
+#edTabHist { display:none; }
+#edWrap.his #edResetPart, #edWrap.his #edExpert, #edWrap.his #edSecAll { display:none; }
+#edHistView .ehLead { padding:10px 14px 8px; font:400 12px/1.4 'IBM Plex Sans', sans-serif; color:var(--ed-dim); }
+#edHistView .ehRows { padding:0 0 10px; }
 #edHistSheet { position:fixed; left:0; right:0; bottom:0; z-index:9000; max-height:55vh; display:flex; flex-direction:column;
   background:var(--ed-panel); border-top:1px solid var(--ed-border); border-radius:12px 12px 0 0;
   box-shadow:0 -8px 28px rgba(0,0,0,.45); padding-bottom:env(safe-area-inset-bottom); }

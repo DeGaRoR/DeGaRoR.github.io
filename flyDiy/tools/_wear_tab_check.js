@@ -25,16 +25,24 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 function run(src) {
   const fails = [], ok = (c, what) => { if (!c) fails.push(what); return !!c; };
-  const { BODY, ED, UI, APP, CSS } = src;
+  const { BODY, ED, UI, APP, CSS, PH } = src;
   // ---- THREE VIEWS
   const tabs = (BODY.match(/<nav id="edViewTabs">([\s\S]*?)<\/nav>/) || [])[1] || '';
-  const ids = (tabs.match(/<button id="(edTab\w+)"/g) || []).map(s => s.slice(12, -1)).filter(id => !/hidden/.test(tabs.split('id="' + id + '"')[1].split('>')[0]));
+  // (LAB-HIST, the user 24 Dec: the Workshop's history tab sits in Wear's place there; the desktop's CSS never shows it - not one of
+  // the desktop's views)
+  const deskHidden = id => id === 'edTabHist' && /#edTabHist \{ display:none; \}/.test(CSS);
+  const ids = (tabs.match(/<button id="(edTab\w+)"/g) || []).map(s => s.slice(12, -1)).filter(id => !/hidden/.test(tabs.split('id="' + id + '"')[1].split('>')[0]) && !deskHidden(id));
   ok(ids.join() === 'edTabShape,edTabFinish,edTabWear', 'three views shown: structure, finish, wear (' + ids.join() + ')');
-  ok(/view = \['finish', 'design', 'wear'\]\.includes\(v\) \? v : 'shape';/.test(ED), 'setView takes wear');
+  ok(/view = \['finish', 'design', 'wear'\]\.includes\(v\) \|\| \(v === 'history' && histView\(\)\) \? v : 'shape';/.test(ED), 'setView takes wear (and history in the Workshop only)');
+  // ---- LAB-HIST (the user 24 Dec: "replace the now defunct wear tab with the history"): the Workshop shows the history tab in Wear's
+  // place and no History section under its parts list; the desktop keeps the section and never shows the tab
+  ok(/html\.phone:where\(:not\(\.phfly\)\) #edTabHist \{ display:block; \}/.test(PH || ''), 'the Workshop shows the history tab');
+  ok(/html\.phone:where\(:not\(\.phfly\)\) #edParts > #edHist \{ display:none !important; \}/.test(PH || ''), 'the Workshop has no History under its parts list');
+  ok(/if \(view === 'history'\) \{/.test(ED) && /window\.EDIT_HISTORY\.into\(h\)/.test(ED), 'render dispatches the history view');
   ok(/let view = \['finish', 'wear'\]\.includes\(pref\(LS_VIEW\)\) \? pref\(LS_VIEW\) : 'shape';/.test(ED), 'a boot restores wear');
   ok(/if \(view === 'wear'\) \{ renderWear\(\); applyVis\(\); reopenFly\(\); return; \}/.test(ED), 'render dispatches the wear view');
   ok(/const t4 = \$\('edTabWear'\); if \(t4\) t4\.onclick = \(\) => setView\('wear'\);/.test(ED), 'the wear tab is wired');
-  ok(/for \(const id of \['edTabShape', 'edTabDesign', 'edTabWear'\]\)/.test(ED), 'the story\'s lock shuts the wear tab');
+  ok(/for \(const id of \['edTabShape', 'edTabDesign', 'edTabWear', 'edTabHist'\]\)/.test(ED), 'the story\'s lock shuts the wear tab (and history)');
   ok(/if \(lockWhy && v !== 'finish'\) \{ lockSync\(\); return; \}/.test(ED), 'the lock still holds the finish view');
   ok(/finish: \(\) => \(\{ allow: '#edWrap', deny: '#edTabShape, #edTabDesign, #edTabWear' \}\)/.test(APP), 'the tutor\'s T0 denies the wear tab');
   // ---- MOVED, SAME KEYS
@@ -99,13 +107,15 @@ function physics() {
 }
 
 const SRC = { BODY: rd('src/viewer/body.html'), ED: rd('src/viewer/editor.js'), UI: rd('tools/_cage_ui.js'),
-              APP: rd('src/viewer/app.js'), CSS: rd('src/viewer/editor.css') };
+              APP: rd('src/viewer/app.js'), CSS: rd('src/viewer/editor.css'), PH: rd('src/viewer/phone.css') };
 if (SELF) {
   const sub = (f, a, b) => Object.assign({}, SRC, { [f]: SRC[f].replace(a, b) });
   const D = [
     ['no wear tab', sub('BODY', 'id="edTabWear" class="edTab"', 'id="edTabWear" class="edTab" hidden')],
     ['setView drops wear', sub('ED', "['finish', 'design', 'wear'].includes(v)", "['finish', 'design'].includes(v)")],
-    ['the lock leaves wear open', sub('ED', "['edTabShape', 'edTabDesign', 'edTabWear']", "['edTabShape', 'edTabDesign']")],
+    ['the lock leaves wear open', sub('ED', "['edTabShape', 'edTabDesign', 'edTabWear', 'edTabHist']", "['edTabShape', 'edTabDesign', 'edTabHist']")],
+    ['the desktop shows history', sub('CSS', '#edTabHist { display:none; }', '')],
+    ['the Workshop keeps History under the parts', sub('PH', 'html.phone:where(:not(.phfly)) #edParts > #edHist { display:none !important; }', '')],
     ['finish keeps the wear rows', sub('ED', 'if (el.dataset && (el.dataset.weather || el.dataset.wear)) continue;', '')],
     ['the prefs lose wearM', sub('UI', 'j.wearM = secWear;', '')],
     ['aging written at zero', sub('ED', "if (y <= 0 && h <= 0 && !care) { if (A0) G.remove('aging'); }", 'if (false) {}')],
