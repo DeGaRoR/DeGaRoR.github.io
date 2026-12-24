@@ -2,3 +2,4 @@ job: deform-skiplough7
 sha: f71c79080c7dd607ce38aee3b2b75d1ff620dd46
 tree: f71c79080c7dd607ce38aee3b2b75d1ff620dd46 (claude/deform-skiplough-chain + SOFT-BACK 4)
 out: claude/ci-results-deform-skiplough7 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+sha2: e9e33eb526aa1a568eb9c733eb63565222c0669d (claude/deform-skiplough-chain + SOFT-BACK 5; every take-off row (A2) here; the f71c79080c A rows superseded)

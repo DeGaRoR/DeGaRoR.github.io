@@ -10,3 +10,13 @@ b_1.log [9.bullS=0,10.bullS=0] exit 0 11:14:41
 b_2.log [9.bullS=2] exit 0 11:16:18
 b_3.log [9.bullS=2,9.vP=15] exit 0 11:17:51
 b_4.log [9.bullS=2.5,9.vP=15] exit 0 11:19:14
+HEAD2 e9e33eb526aa1a568eb9c733eb63565222c0669d
+build2 exit 0
+a2_1.log [9.bullS=0] exit 0 11:20:02 on e9e33eb52
+a2_2.log [9.bullS=2] exit 0 11:20:21 on e9e33eb52
+a2_3.log [9.bullS=2,9.vP=12] exit 0 11:20:39 on e9e33eb52
+a2_4.log [9.bullS=2,9.vP=15] exit 0 11:21:00 on e9e33eb52
+a2_5.log [9.bullS=2.5,9.vP=15] exit 0 11:21:18 on e9e33eb52
+a2_6.log [9.bullS=2,9.vP=20] exit 0 11:21:39 on e9e33eb52
+a2_7.log [9.bullS=2.5,9.vP=20] exit 0 11:22:01 on e9e33eb52
+a2_8.log [9.bullS=3,9.vP=15] exit 0 11:22:21 on e9e33eb52
