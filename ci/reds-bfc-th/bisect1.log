@@ -1,1 +1,7 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[50c9b395a7671eb57b460e20f2cc51225bfddf8e] brutus-1: merge origin/claude/ready/ws522-2 (830ae0d80, rebased on brutus-1 by its owner)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[9cb61420d54f55417102a212c413a66c1fe2afb1] brutus-1: merge ws547-1 (5417de930); 90_node_exports.js export lists unioned
+running 'bash' '/tmp/reds-bis/step.sh'
