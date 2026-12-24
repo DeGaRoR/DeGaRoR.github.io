@@ -1,0 +1,11 @@
+##### P run 1 HEAD fd1af7502cf651051f9069f0218d74db209d7205 START 2026-12-24T10:54:26Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=ROLLANIM (alone)
+##### P run 1 END 2026-12-24T10:54:59Z rc=0 : GATE ROLLANIM: PASS
+##### B run 1 HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 START 2026-12-24T10:54:59Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=ROLLANIM (alone)
+##### B run 1 END 2026-12-24T10:55:33Z rc=0 : GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+##### P run 2 HEAD fd1af7502cf651051f9069f0218d74db209d7205 START 2026-12-24T10:55:33Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=ROLLANIM (alone)
+##### P run 2 END 2026-12-24T10:56:05Z rc=0 : GATE ROLLANIM: PASS
+##### B run 2 HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 START 2026-12-24T10:56:05Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=ROLLANIM (alone)
+##### B run 2 END 2026-12-24T10:56:37Z rc=0 : GATE ROLLANIM: PASS
+kills during: 0
+EXIT CODE 0

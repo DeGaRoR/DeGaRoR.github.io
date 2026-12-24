@@ -1,9 +1,14 @@
-RUNNING planes-t1b-gates: P PASS 36 / FAIL 7 / pending-or-no-verdict 0; B PASS 37 / FAIL 6 / pending-or-no-verdict 0; nothing withheld; verdicts differ on 1 gate(s) (refreshed 10:53Z)
+DONE planes-t1b-gates: P PASS 36 / FAIL 7 / pending-or-no-verdict 0; B PASS 37 / FAIL 6 / pending-or-no-verdict 0; nothing withheld; verdicts differ on 1 gate(s) - ROLLANIM, and it is not the card (below).
+
+READING (WORKER-7): 42 of 43 gates give the same verdict on P and B, with every FAIL row the same on both sides. The 6 reds shared by P and B (TAXICLEAR, UNIFY, TOW, PLANELISTS, WINGFLEX, ARCHETYPES) are on B = brutus-1 9516e068a too, by the same rows (known there). TOW's red row is the PERF row (the glider's frame in ms, a wall-clock figure; its ms differ, P 3.738/6.376, B 4.674/9.083, under different loads).
+ROLLANIM: in the batches P FAIL (1 of 941) "G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64)", B PASS. Run again ALONE here (--jobs=1, P and B worktrees as built, rollanim-alone/): P PASS, B FAIL with the SAME row and figure (64.1 bytes / frame), P PASS, B PASS. So the row flips on both P and B (a heapUsed measure on the bound's edge) = flaky, not from the card.
+Printed figures: with the same verdict on both sides, every gate prints the same figures after stripping timings, dates, pids, paths, whitespace and run_gates' own summary table. The only differing line is COMMITHYGIENE's note of the merge-base it found in each clone (not a figure).
+
 P = fd1af7502cf651051f9069f0218d74db209d7205 (claude/planes-retire-t1-2), B = 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1 9516e068a as the job names it; claude/a0-brutus-1 has since moved to e9e748d82 - B stays at the named SHA). Each built in its own fresh worktree (node tools/build.js, not committed); gates by run_gates_long.js (run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted) --no-build --jobs=2 in batches of ~10. P on WORKER-7f (claude/ci-results-planes-t1b-gates-P), B on WORKER-7e (claude/ci-results-planes-t1b-gates-B), side by side.
 SELECTION (gates_selected.tsv: id, file, why; from P's run_gates.js read as text; git diff --name-only B P = 69 files, diff_B_P.txt): 37 gates whose OWN file is in the diff + WATERTANK, WINCH, COOL, ARCHETYPES, JOINPARITY, COMMITHYGIENE as named (WATERTANK, WINCH, COOL are also in the diff) = 43. All node-only (TOW/WINCH launch() is a local function; ROLLANIM/NACLAG/HITBOX use _page_node.js, node with a fake GL; JOINPARITY's tour_real hits are comments): nothing withheld.
 B side: B01-B05 on WORKER-7e, B06 (ARCHETYPES) and B07 run by WORKER-7 (B-side/). P side: B01-B06 on WORKER-7f, B07 (ARCHETYPES) run by WORKER-7 (P-side/). Same SHAs, the same build 28a7e3981e66 on all three (the 69 diff files are all under tools/), same flags; to land sooner.
 
-== gates where the verdict OR a printed figure differs: ROLLANIM (verdict), RETRACT (printed figures), COMMITHYGIENE (printed figures)
+== gates where the verdict OR a printed figure differs: ROLLANIM (verdict), COMMITHYGIENE (printed figures)
 
 == verdict table (own GATE lines; per shard joined by /):  P | B
   SUBSTEP            PASS                         | PASS
@@ -56,8 +61,8 @@ B side: B01-B05 on WORKER-7e, B06 (ARCHETYPES) and B07 run by WORKER-7 (B-side/)
 == printed figures, every gate with the same verdict on both (PASS or FAIL): do they differ? (logs diffed after stripping timings, dates, pids, paths)
   SUBSTEP: identical (3 lines)
   TAXICLEAR: identical (48 lines)
-  GLIDE: identical (21 lines)
-  UNIFY: identical (55 lines)
+  GLIDE: identical (16 lines)
+  UNIFY: identical (50 lines)
   SLOPE: identical (3 lines)
   SPAWNSEAT: identical (2 lines)
   SIMWORKER-START: identical (2 lines)
@@ -65,7 +70,7 @@ B side: B01-B05 on WORKER-7e, B06 (ARCHETYPES) and B07 run by WORKER-7 (B-side/)
   MONOWHEEL: identical (3 lines)
   HUB: identical (3 lines)
   NACELLE: identical (3 lines)
-  LIGHTWING: identical (17 lines)
+  LIGHTWING: identical (3 lines)
   RODROW: identical (3 lines)
   ULTRALIGHT: identical (3 lines)
   ENGINELESS: identical (3 lines)
@@ -75,7 +80,7 @@ B side: B01-B05 on WORKER-7e, B06 (ARCHETYPES) and B07 run by WORKER-7 (B-side/)
   TRAILER: identical (3 lines)
   WINCH: identical (3 lines)
   DEFAULT: identical (1 lines)
-  BATTPLACE: identical (17 lines)
+  BATTPLACE: identical (3 lines)
   PLANELISTS: identical (41 lines)
   HANDLE: identical (2 lines)
   PILLAR: identical (3 lines)
@@ -84,18 +89,16 @@ B side: B01-B05 on WORKER-7e, B06 (ARCHETYPES) and B07 run by WORKER-7 (B-side/)
   NACLAG: identical (2 lines)
   PROPCLEAR: identical (3 lines)
   COOL: identical (3 lines)
-  RETRACT: DIFFERS (2 lines, "-" = B, "+" = P):
-     -ROLLANIM PASS <T>
-     +ROLLANIM FAIL <T>
+  RETRACT: identical (3 lines)
   DESIGN: identical (3 lines)
   NEWPLANE: identical (3 lines)
   NEWPLANE-BUILDS: identical (3 lines)
-  ARCHETYPES: identical (89 lines)
+  ARCHETYPES: identical (84 lines)
   WIRES: identical (3 lines)
   HITBOX: identical (3 lines)
   TANKMOUNT: identical (3 lines)
   DASH: identical (3 lines)
-  WINGFLEX: identical (85 lines)
+  WINGFLEX: identical (71 lines)
   JOINPARITY: identical (3 lines)
   COMMITHYGIENE: DIFFERS (2 lines, "-" = B, "+" = P):
      -note: 412 commit(s) since origin/master (merge-base 9bc7a13a5)
