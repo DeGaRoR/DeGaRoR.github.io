@@ -1,1 +1,42 @@
-RUNNING since 2026-12-24T08:15:07Z on WORKER-4
+DONE planes-camelthr-2 (2026-12-24T09:03:48Z, WORKER-4): P 968c4dca9 vs B 9516e068a; the two sides read the SAME on every gate; REALBAND FAIL on both with the same camelm row; diff.tsv: 0 differing rows (the Camel loads 85 L on BOTH, not 100 L)
+
+P = 968c4dca9cd8f08ca8cae8555ee9e15606ced4d8 (claude/planes-camelthr-2: WS-366, tools/_cage_crew.js +7, tools/_cage_energy.js +2)
+B = 9516e068ac6240917ac9ffc003ee0818e0265218 (its parent, the brutus tip: "brutus-1: revert the planes-genfuel-4 merge (b184d86b2)")
+Setup: full-depth clone (is-shallow false); per side a fresh detached worktree, HEAD checked, node tools/build.js (exit 0 both, uncommitted);
+each gate file run directly from flyDiy/ with the argv its run_gates.js line lists (read as text), under a 3600 s timeout wrapper. No kernel kills.
+
+gate          | P (verdict, wall)            | B (verdict, wall)
+REALBAND      | FAIL, 297 s                  | FAIL, 310 s
+CREWSKIN      | PASS, 18 s                   | PASS, 19 s
+ENERGY        | PASS, 29 s                   | PASS, 31 s
+PROCURE       | PASS, 153 s                  | PASS, 4 s
+CLIP          | PASS, 35 s                   | PASS, 36 s
+ANGLEDLEG     | PASS, 49 s                   | PASS, 50 s
+COMMITHYGIENE | PASS, 14 s                   | PASS, 12 s
+(PROCURE's 4 s on B: its 33 shakedowns are cached by content and were reused; both print "3170 checks, 33 shakedowns (cached by content)".)
+
+Every FAIL line on P (1):
+  [REALBAND] FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+
+Every FAIL line on B (1):
+  [REALBAND] FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+
+REALBAND's camelm lines:
+  P: FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+  B: FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+  (the same text on both sides, the core hash c3718a886a104c59 included: the fix does not move the core REALBAND reads)
+
+_angledleg_check.js --pins . on B (9516e068a), its three lines as printed:
+    ['cub', '9e384aa7b439', '83930e1c2fc0'],
+    ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+    ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+
+diff.tsv (rows where ANY column differs between fleet_P.tsv and fleet_B.tsv; the worktree path in THREW messages normalised to <wt>/): 0 rows
+  side	row	file	name	raw.litres	raw.vessels	raw.vesselL	load.litres	load.vessels	load.vesselL	def.fuelKg	kgL	startL	startFrac	def.mass
+
+The Camel's row, identical on P and B (so NOT "back to 100 L"):
+  row	file	name	raw.litres	raw.vessels	raw.vesselL	load.litres	load.vessels	load.vesselL	def.fuelKg	kgL	startL	startFrac	def.mass
+  11	builds/candidates/camel_2026-10.json	Camel-alike	136	1	45	85	1	85	61.2	0.720	85	1.000	?
+  raw.litres 136, raw vessel 45 L -> loaded 85 L in one 85 L vessel, def.fuelKg 61.2 = REALBAND's camelm fuelKg 61.2.
+
+Rows that THREW on both sides (the same on P and B): 1: Cessna 172 on floats (draft)
