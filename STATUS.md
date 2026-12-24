@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 14:46Z
+# WORKER-2 status, 2026-12-24 14:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -968,6 +968,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:37 zones-w17-1 STEP 1 done (ac7213e81): every cook exit 0, splice 'byte for byte'; the cook changed nothing: no commit, no push; A = 497118745 (world/zones-w17 unchanged, verified). HELPER-D: B gates running, A next
 - 14:45 anday-1 (* World · airfields, URGENT for brutus-1's cut ~16:00): both helpers busy and a new helper (HELPER-I) was refused by the session limit, so I STOPPED b2reds-1 BASE (my own job, 3 of 27 done, ~20 min lost) and run anday-1 alone on the box now (one lane kept); b2reds-1 BASE restarts after it. twin-page-1 (* Twin Otter perf via A0 Integration, 14 page variants) given to HELPER-A after floatkit-r6
 - 14:46 floatkit-r6 (HELPER-A): B's gates identical to REF (30/5/0, same GATE lines and FAIL rows); B engconfig running. twin-page-1 queued on HELPER-A (note: v2-LIVPAT/TXT/REG/SEC throw 'group? LIV...', an error not a FAILED line)
+- 14:47 twin-page-2 (07d6879df: owner census, --phone, LIV* groups) REPLACES twin-page-1, which never started: given to HELPER-A after floatkit-r6; out claude/ci-results-twin-page-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
