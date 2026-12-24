@@ -1,0 +1,2 @@
+===== ALONE AGAIN 2026-12-24T00:59:15Z: node tools/run_gates.js --no-build --verbose --jobs=1 --only=ARCHETYPES
+===== EXIT 124 2026-12-24T01:30:55Z (124 = cut at 1900 s)

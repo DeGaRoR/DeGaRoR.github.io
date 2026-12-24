@@ -1,0 +1,302 @@
+===== MASTER LINE 4/6 (line 1 redone after a bad lines file: APSMOOTH, DMGSETTLE kept from their alone reruns) 2026-12-24T06:03:35Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=TOW,PILOTMATRIX,WINGFLEX,IMPSHARE,ALTIPORT
+[run_gates] 0/10 jobs done · running IMPSHARE 30 s, TOW/0 30 s
+[run_gates] 0/10 jobs done · running IMPSHARE 60 s, TOW/0 60 s
+[run_gates] 0/10 jobs done · running IMPSHARE 90 s, TOW/0 90 s
+[run_gates] 0/10 jobs done · running IMPSHARE 120 s, TOW/0 120 s
+[run_gates] 0/10 jobs done · running IMPSHARE 150 s, TOW/0 150 s
+[run_gates] 0/10 jobs done · running IMPSHARE 180 s, TOW/0 180 s
+[run_gates] 0/10 jobs done · running IMPSHARE 210 s, TOW/0 210 s
+[run_gates] 0/10 jobs done · running IMPSHARE 240 s, TOW/0 240 s
+[run_gates] 0/10 jobs done · running IMPSHARE 270 s, TOW/0 270 s
+[run_gates] 0/10 jobs done · running IMPSHARE 300 s, TOW/0 300 s
+[run_gates] 1/10 jobs done · running TOW/0 330 s, TOW/1 2 s
+[run_gates] 2/10 jobs done · running TOW/1 32 s, TOW/2 14 s
+[run_gates] 2/10 jobs done · running TOW/1 62 s, TOW/2 44 s
+[run_gates] 2/10 jobs done · running TOW/1 92 s, TOW/2 74 s
+[run_gates] 2/10 jobs done · running TOW/1 122 s, TOW/2 104 s
+[run_gates] 2/10 jobs done · running TOW/1 152 s, TOW/2 134 s
+[run_gates] 2/10 jobs done · running TOW/1 182 s, TOW/2 164 s
+[run_gates] 2/10 jobs done · running TOW/1 212 s, TOW/2 194 s
+[run_gates] 2/10 jobs done · running TOW/1 242 s, TOW/2 224 s
+[run_gates] 3/10 jobs done · running TOW/2 254 s, WINGFLEX 22 s
+[run_gates] 3/10 jobs done · running TOW/2 284 s, WINGFLEX 52 s
+[run_gates] 3/10 jobs done · running TOW/2 315 s, WINGFLEX 82 s
+[run_gates] 4/10 jobs done · running WINGFLEX 112 s, ALTIPORT/0 12 s
+[run_gates] 4/10 jobs done · running WINGFLEX 142 s, ALTIPORT/0 42 s
+[run_gates] 4/10 jobs done · running WINGFLEX 172 s, ALTIPORT/0 72 s
+[run_gates] 4/10 jobs done · running WINGFLEX 202 s, ALTIPORT/0 102 s
+[run_gates] 4/10 jobs done · running WINGFLEX 232 s, ALTIPORT/0 132 s
+[run_gates] 4/10 jobs done · running WINGFLEX 262 s, ALTIPORT/0 162 s
+[run_gates] 4/10 jobs done · running WINGFLEX 292 s, ALTIPORT/0 192 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 222 s, ALTIPORT/1 3 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 252 s, ALTIPORT/1 33 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 282 s, ALTIPORT/1 63 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 312 s, ALTIPORT/1 93 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 342 s, ALTIPORT/1 123 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 372 s, ALTIPORT/1 153 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 402 s, ALTIPORT/1 183 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 432 s, ALTIPORT/1 213 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 462 s, ALTIPORT/1 243 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 492 s, ALTIPORT/1 273 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 522 s, ALTIPORT/1 303 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 552 s, ALTIPORT/1 333 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 582 s, ALTIPORT/1 363 s
+[run_gates] 5/10 jobs done · running ALTIPORT/0 612 s, ALTIPORT/1 393 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 423 s, ALTIPORT/2 26 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 453 s, ALTIPORT/2 56 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 483 s, ALTIPORT/2 86 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 514 s, ALTIPORT/2 116 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 544 s, ALTIPORT/2 146 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 574 s, ALTIPORT/2 176 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 604 s, ALTIPORT/2 206 s
+[run_gates] 6/10 jobs done · running ALTIPORT/1 634 s, ALTIPORT/2 236 s
+[run_gates] 7/10 jobs done · running ALTIPORT/2 266 s, ALTIPORT/3 23 s
+[run_gates] 7/10 jobs done · running ALTIPORT/2 296 s, ALTIPORT/3 53 s
+[run_gates] 7/10 jobs done · running ALTIPORT/2 326 s, ALTIPORT/3 83 s
+[run_gates] 7/10 jobs done · running ALTIPORT/2 356 s, ALTIPORT/3 113 s
+[run_gates] 8/10 jobs done · running ALTIPORT/2 386 s
+[run_gates] 8/10 jobs done · running ALTIPORT/2 416 s
+[run_gates] 8/10 jobs done · running ALTIPORT/2 446 s
+[run_gates] 8/10 jobs done · running ALTIPORT/2 476 s
+[run_gates] 8/10 jobs done · running ALTIPORT/2 506 s
+=== ALTIPORT ===
+--- shard 0/4 (616.8 s) ---
+the user's Cub: ok   HOME > tw_ski          724 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1388 m / 736.3 m, clear 21.7 m (ground) | td sink -0.52 m/s, 15.5 m/s, run 0 m, off 0 m | fuel 26.7 L (268 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1111 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 341.7 m / 405.4 m, clear 44.1 m (ground) | td sink -1.16 m/s, 14.7 m/s, run 0 m, off -0.8 m | fuel 25.9 L (349 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (640.7 s) ---
+doctored: ok   HOME > tw_ski          717 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1201.4 m / 625.2 m, clear 21.6 m (ground) | td sink -0.44 m/s, 15.6 m/s, run 0 m, off 0 m | fuel 26.7 L (271 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.76 m/s, 13.8 m/s, run 46 m, off -0.4 m | fuel 25.8 L | FAULTS yield (190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 2 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (369 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (517.5 s) ---
+the metal Cessna: FAIL HOME > tw_ski         1137 s | dep: turned 294.2 deg (U-turn), roll 109.8 m in, lift-off 165.5 m | final 1666.8 m / 824.6 m, clear 18.8 m (ground) | td - | fuel 16.5 L | warnings lineup-timeout at 284.9 s; go-around at 673.3 s; go-around at 889.2 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1132.1)); dent (the airframe dented); obstacle (a node inside an obstacle on 4 steps (max 9 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (517 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.4 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.5 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.2 m at idle) — slipping it down | go-around: unstabilised approach at 56 m: 17 m off the centreline (attempt 1) | go-around: unstabilised approach at 12 m: high 6 m on the slope (attempt 2) | committed-unstable: unstabilised (high 6 m on the slope) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (4)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (131.9 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 19 m below the top end, 2.5 m up after 159.7 m; the law 209 m (flat 246 m): measured ratio 0.648 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 309.9 m; the law 493 m (flat 580 m): measured ratio 0.534 vs altiK 0.85
+  ([shard 3/4])
+GATE ALTIPORT: PASS
+[stderr]
+SHARD 3/4: 1 of 6 heavy jobs
+=== TOW ===
+--- shard 0/3 (346.0 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+ok   PERF     the glider's frame 3.904 ms without the line, 5.947 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (250.6 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 878 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (332.7 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 909 m in (395 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1307 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+[run_gates] 9/10 jobs done · running PILOTMATRIX 19 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 49 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 79 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 109 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 139 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 169 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 199 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 229 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 259 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 289 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 319 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 349 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 379 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 409 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 439 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 469 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 499 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 529 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 559 s
+[run_gates] 9/10 jobs done · running PILOTMATRIX 589 s
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798094028436.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ok c172:HOME:calm              completed 361.2 s · sink 1.14 · 1.09 Vs · aim 35 · swing 2
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ok c172:HOME:x2                completed 359 s · sink 1.18 · 1.08 Vs · aim 27 · swing 3.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.49 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+  ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.9 · 1.12 Vs · aim 20 · swing 2.3
+  ok c172:HOME:calm:rh           completed 361.6 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.78 · 1.14 Vs · aim 13 · swing 1
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 33 · swing 2.2
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+  c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s   1.14 m/s       1.09       35 m      0.6 m      2 deg          0 361.2
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.18 m/s       1.08       27 m      0.5 m    3.1 deg          1   359
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s   1.49 m/s       1.14       10 m        0 m    3.1 deg          0   293
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s   1.14 m/s       1.09       36 m      0.1 m    2.3 deg          0 361.6
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s    0.9 m/s       1.12       20 m      0.3 m    2.3 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.78 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.78
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       33 m      0.2 m    2.2 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+
+18 cells: 10 good, 4 warn, 4 bad
+wall 612 s
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 4 warn
+GATE PILOTMATRIX: FAIL (6 regressed)
+(exit code 1)
+=== IMPSHARE ===
+ok   1 shared while the sheet waits for its verdict: hidden with it
+  ok   2 the verdict shows both rows, each at its own size (5, 7)
+  ok   3 shared after the verdict: shown; the uniforms name the sheets (row 2 -> 0, row 3 -> 2)
+  ok   4 a bad sheet hides both, the good retry shows both
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:43943/flyDiy/index.html?gfx=potato
+  .    boot gone after 110 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wt/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    328 s
+GATE IMPSHARE: FAIL
+(exit code 1)
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.31 % | 1 g-park 8.3 cm = 1.80 % (band <= 1) | linearity 1.82
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.04 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.86
+  arch savannah                  braced     semi 4.60 m | park-jig -0.09 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.72
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.3 cm = 2.81 % (band <= 2) | linearity 1.82
+  arch radial                    cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.84
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 6.0 cm = 1.33 % (band <= 2) | linearity 1.86
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.30 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.1 cm = 1.28 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.3 cm = 6.04 % (band <= 6) | linearity 1.84
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 15.0 cm = 2.14 % (band <= 2) | linearity 1.70
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.7 cm = 0.71 % (band <= 1) | linearity 1.55
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  arch p38                       cantilever semi 5.50 m | park-jig -0.43 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.73
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.59 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.56
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.5 cm = 0.61 % (band <= 1) | linearity 1.85
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (2): arch ls4|lin; arch fourEngine|settled - run --rebase to drop them
+  39 wings measured, 19 findings: 16 known, 3 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  RED arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+ALTIPORT  FAIL   640.7 s  [4 shards]
+TOW       FAIL   346.0 s  [3 shards]
+PILOTMATRIX FAIL   612.2 s
+IMPSHARE  FAIL   328.4 s
+WINGFLEX  FAIL   318.8 s
+total           2246.1 s
+wall            2425.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T06:44:00Z (124 = cut at 6000 s)

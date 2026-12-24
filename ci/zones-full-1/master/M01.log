@@ -1,0 +1,571 @@
+===== MASTER LINE 1/6 (line 1 redone after a bad lines file: APSMOOTH, DMGSETTLE kept from their alone reruns) 2026-12-24T02:32:07Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=ARCHETYPES,DESTTO,DMGWALL
+[run_gates] 0/8 jobs done · running DMGWALL 30 s
+[run_gates] 0/8 jobs done · running DMGWALL 60 s
+[run_gates] 0/8 jobs done · running DMGWALL 90 s
+[run_gates] 0/8 jobs done · running DMGWALL 120 s
+[run_gates] 0/8 jobs done · running DMGWALL 150 s
+[run_gates] 0/8 jobs done · running DMGWALL 180 s
+[run_gates] 0/8 jobs done · running DMGWALL 210 s
+[run_gates] 0/8 jobs done · running DMGWALL 240 s
+[run_gates] 0/8 jobs done · running DMGWALL 270 s
+[run_gates] 0/8 jobs done · running DMGWALL 300 s
+[run_gates] 0/8 jobs done · running DMGWALL 330 s
+[run_gates] 0/8 jobs done · running DMGWALL 360 s
+[run_gates] 0/8 jobs done · running DMGWALL 390 s
+[run_gates] 0/8 jobs done · running DMGWALL 420 s
+[run_gates] 0/8 jobs done · running DMGWALL 450 s
+[run_gates] 0/8 jobs done · running DMGWALL 480 s
+[run_gates] 0/8 jobs done · running DMGWALL 511 s
+[run_gates] 0/8 jobs done · running DMGWALL 541 s
+[run_gates] 0/8 jobs done · running DMGWALL 571 s
+[run_gates] 0/8 jobs done · running DMGWALL 601 s
+[run_gates] 1/8 jobs done · running DESTTO/0 29 s, DESTTO/1 29 s
+[run_gates] 1/8 jobs done · running DESTTO/0 59 s, DESTTO/1 59 s
+[run_gates] 1/8 jobs done · running DESTTO/0 89 s, DESTTO/1 89 s
+[run_gates] 1/8 jobs done · running DESTTO/0 119 s, DESTTO/1 119 s
+[run_gates] 1/8 jobs done · running DESTTO/0 149 s, DESTTO/1 149 s
+[run_gates] 1/8 jobs done · running DESTTO/0 179 s, DESTTO/1 179 s
+[run_gates] 1/8 jobs done · running DESTTO/0 209 s, DESTTO/1 209 s
+[run_gates] 1/8 jobs done · running DESTTO/0 239 s, DESTTO/1 239 s
+[run_gates] 1/8 jobs done · running DESTTO/0 269 s, DESTTO/1 269 s
+[run_gates] 1/8 jobs done · running DESTTO/0 299 s, DESTTO/1 299 s
+[run_gates] 1/8 jobs done · running DESTTO/0 329 s, DESTTO/1 329 s
+[run_gates] 1/8 jobs done · running DESTTO/0 359 s, DESTTO/1 359 s
+[run_gates] 1/8 jobs done · running DESTTO/0 389 s, DESTTO/1 389 s
+[run_gates] 1/8 jobs done · running DESTTO/0 419 s, DESTTO/1 419 s
+[run_gates] 2/8 jobs done · running DESTTO/1 449 s, DESTTO/2 13 s
+[run_gates] 2/8 jobs done · running DESTTO/1 479 s, DESTTO/2 43 s
+[run_gates] 2/8 jobs done · running DESTTO/1 509 s, DESTTO/2 73 s
+[run_gates] 2/8 jobs done · running DESTTO/1 539 s, DESTTO/2 103 s
+[run_gates] 2/8 jobs done · running DESTTO/1 569 s, DESTTO/2 133 s
+[run_gates] 2/8 jobs done · running DESTTO/1 600 s, DESTTO/2 163 s
+[run_gates] 2/8 jobs done · running DESTTO/1 630 s, DESTTO/2 193 s
+[run_gates] 2/8 jobs done · running DESTTO/1 660 s, DESTTO/2 223 s
+[run_gates] 2/8 jobs done · running DESTTO/1 690 s, DESTTO/2 253 s
+[run_gates] 2/8 jobs done · running DESTTO/1 720 s, DESTTO/2 283 s
+[run_gates] 2/8 jobs done · running DESTTO/1 750 s, DESTTO/2 313 s
+[run_gates] 2/8 jobs done · running DESTTO/1 780 s, DESTTO/2 343 s
+[run_gates] 2/8 jobs done · running DESTTO/1 810 s, DESTTO/2 373 s
+[run_gates] 2/8 jobs done · running DESTTO/1 840 s, DESTTO/2 403 s
+[run_gates] 2/8 jobs done · running DESTTO/1 870 s, DESTTO/2 433 s
+[run_gates] 3/8 jobs done · running DESTTO/1 900 s, ARCHETYPES/0 12 s
+[run_gates] 3/8 jobs done · running DESTTO/1 930 s, ARCHETYPES/0 42 s
+[run_gates] 3/8 jobs done · running DESTTO/1 960 s, ARCHETYPES/0 72 s
+[run_gates] 3/8 jobs done · running DESTTO/1 990 s, ARCHETYPES/0 102 s
+[run_gates] 3/8 jobs done · running DESTTO/1 1020 s, ARCHETYPES/0 132 s
+[run_gates] 3/8 jobs done · running DESTTO/1 1050 s, ARCHETYPES/0 162 s
+[run_gates] 3/8 jobs done · running DESTTO/1 1080 s, ARCHETYPES/0 192 s
+[run_gates] 3/8 jobs done · running DESTTO/1 1110 s, ARCHETYPES/0 222 s
+[run_gates] 3/8 jobs done · running DESTTO/1 1140 s, ARCHETYPES/0 252 s
+[run_gates] 3/8 jobs done · running DESTTO/1 1170 s, ARCHETYPES/0 282 s
+=== DESTTO ===
+--- shard 0/3 (436.7 s) ---
+ltd:cub: ok (240 s) [shard 0/3]
+  air:cub: ok (58 s) [shard 0/3]
+  air:metal: ok (131 s) [shard 0/3]
+DESTTO: 0 failure(s), 436 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1186.6 s) ---
+ltd:metal: ok (751 s) [shard 1/3]
+  ltd:jodel: ok (282 s) [shard 1/3]
+  store:cub: 1 failed (153 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1186 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (451.2 s) ---
+ltd:floats: ok (258 s) [shard 2/3]
+  ltd:twinFloats: ok (193 s) [shard 2/3]
+DESTTO: 0 failure(s), 451 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+=== DMGWALL ===
+cub
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 102.5 [85.4-110.2], pieces 5 [5-6.3]; past 1 mm median 0.000 %, p90 1.396 %, worst 4.654 %; member 0: base 41.73 %, worst leak 0 m
+  ok    cub trunk-0: every member broke something (8/8)
+  ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 1.396 %)
+  ok    cub trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-0: no compact part triangle past 1 % in any member
+  ok    cub trunk-0: every drawn position finite in every member
+  ok    cub trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-0: places past 8 slots, the median 0.589 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 41 [39.7-44], pieces 3 [3-4]; past 1 mm median 0.052 %, p90 0.054 %, worst 0.055 %; member 0: base 15.41 %, worst leak 0.0025 m
+  ok    cub trunk-2.5: every member broke something (8/8)
+  ok    cub trunk-2.5: the wall out past 1 mm, the ensemble's median 0.052 % <= 2 % (p90 0.054 %)
+  ok    cub trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-2.5: no compact part triangle past 1 % in any member
+  ok    cub trunk-2.5: every drawn position finite in every member
+  ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 24 broken, 4 pieces; leak base 0.01 % (worst 0.0029 m) -> 0.001 % (worst 0.0022 m, past 5 cm 0); rigid past 1 % base 407263 -> 0; torn w/o damage base 49 -> 27, w/o strain 365 -> 297; bind 572 ms, over 8 300/50905
+  ok    cub noseover: the wall out past 1 mm 0.001 % <= 2 % (the base 0.01 %)
+  ok    cub noseover: past 1 cm 0 of 1674998 (<= 0.1 %)
+  ok    cub noseover: past 5 cm 0 of 1674998
+  ok    cub noseover: no compact part triangle past 1 % (5266586 triangle-frames)
+  ok    cub noseover: every drawn position finite
+  NOTE  cub noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: fabric (worst per class {"rigid":"1.37 (0.099 m / 0.072 m, group c9aa2ab, never torn)","fabric":"1.598 (0.025 m / 0.016 m, group c39c46a)","wall":"1.024 (0.014 m / 0.014 m, group scloth liner)","tube":"1.148 (0.749 m / 0.652 m, group stube struct, never torn)","keep":"1.07 (0.013 m / 0.012 m, group sdashFace panel)"})
+  ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2963889 triangle-frames)
+  ok    cub noseover: places past 8 slots 300 <= 2 %
+  nosein: 51 broken, 6 pieces; leak base 23.17 % (worst 17.1307 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1422439 -> 0; torn w/o damage base 10 -> 20, w/o strain 4383 -> 1945; bind 399 ms, over 8 300/50905
+  ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 23.17 %)
+  ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
+  ok    cub nosein: past 5 cm 0 of 6425
+  ok    cub nosein: no compact part triangle past 1 % (4209746 triangle-frames)
+  ok    cub nosein: every drawn position finite
+  NOTE  cub nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"6.23 (0.092 m / 0.015 m, group c9aa2ab, never torn)","held":"1.473 (0.05 m / 0.034 m, group sceilingLoop rail)","fabric":"1.888 (0.02 m / 0.011 m, group swaistband rail)","tube":"1.162 (0.073 m / 0.063 m, group stube struct, never torn)","wall":"1.011 (0.011 m / 0.011 m, group scloth liner)","keep":"1.575 (0.028 m / 0.018 m, group sdash pad)"})
+  ok    cub nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 2249854 triangle-frames)
+  ok    cub nosein: places past 8 slots 300 <= 2 %
+
+jodel
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 143 [134.4-150.6], pieces 8 [7.7-8.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 10.29 %, worst leak 0 m
+  ok    jodel trunk-0: every member broke something (8/8)
+  ok    jodel trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-0: no compact part triangle past 1 % in any member
+  ok    jodel trunk-0: every drawn position finite in every member
+  ok    jodel trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-0: places past 8 slots, the median 0.000 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 80.5 [62.5-98.6], pieces 5 [4-5.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 0.00 %, worst leak 0 m
+  ok    jodel trunk-2.5: every member broke something (8/8)
+  ok    jodel trunk-2.5: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-2.5: no compact part triangle past 1 % in any member
+  ok    jodel trunk-2.5: every drawn position finite in every member
+  ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 40026 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 362 ms, over 8 0/47017
+  ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
+  ok    jodel noseover: past 5 cm 0 of 426216
+  ok    jodel noseover: no compact part triangle past 1 % (5233186 triangle-frames)
+  ok    jodel noseover: every drawn position finite
+  ok    jodel noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.042 (0.017 m / 0.016 m, group c3b3d3eY, never torn)","sheet":"1.019 (0.055 m / 0.054 m, group spillarPassenger pillar, never torn)","wall":"1.013 (0.085 m / 0.084 m, group sfireSeal bead)","tube":"1.074 (0.04 m / 0.037 m, group swoodFrame struct, never torn)","keep":"1.006 (0.02 m / 0.02 m, group sdashFace panel)"})
+  ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.197, 1878580 triangle-frames)
+  ok    jodel noseover: places past 8 slots 0 <= 2 %
+  nosein: 140 broken, 8 pieces; leak base 0.56 % (worst 13.4614 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 777476 -> 0; torn w/o damage base 11 -> 4, w/o strain 2208 -> 416; bind 324 ms, over 8 0/47017
+  ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.56 %)
+  ok    jodel nosein: past 1 cm 0 of 59765 (<= 0.1 %)
+  ok    jodel nosein: past 5 cm 0 of 59765
+  ok    jodel nosein: no compact part triangle past 1 % (4155254 triangle-frames)
+  ok    jodel nosein: every drawn position finite
+  NOTE  jodel nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: sheet (worst per class {"rigid":"1.371 (0.016 m / 0.011 m, group c3b3d3eY, never torn)","held":"1.319 (0.799 m / 0.606 m, group c8b95a2, never torn)","sheet":"1.935 (0.052 m / 0.027 m, group c8b95a2, never torn)","wall":"1.03 (0.012 m / 0.012 m, group splywood liner)","tube":"1.347 (0.016 m / 0.012 m, group swoodFrame struct, never torn)","keep":"1.116 (0.078 m / 0.07 m, group sdash pad)"})
+  ok    jodel nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 1334697 triangle-frames)
+  ok    jodel nosein: places past 8 slots 0 <= 2 %
+
+metal
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 140.5 [116.3-175.6], pieces 10.5 [8-13.899999999999999]; past 1 mm median 0.091 %, p90 1.069 %, worst 2.148 %; member 0: base 0.99 %, worst leak 0 m
+  ok    metal trunk-0: every member broke something (8/8)
+  ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.091 % <= 2 % (p90 1.069 %)
+  ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.011 %)
+  ok    metal trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-0: no compact part triangle past 1 % in any member
+  ok    metal trunk-0: every drawn position finite in every member
+  ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-0: places past 8 slots, the median 1.294 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 65.5 [35.4-108.39999999999999], pieces 5.5 [4-8.899999999999999]; past 1 mm median 0.260 %, p90 2.306 %, worst 2.386 %; member 0: base 0.25 %, worst leak 0 m
+  ok    metal trunk-2.5: every member broke something (8/8)
+  ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.260 % <= 2 % (p90 2.306 %)
+  ok    metal trunk-2.5: past 1 cm, the median 0.004 % <= 0.1 % (p90 0.100 %)
+  ok    metal trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-2.5: no compact part triangle past 1 % in any member
+  ok    metal trunk-2.5: every drawn position finite in every member
+  ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-2.5: places past 8 slots, the median 1.294 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0028 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 114742 -> 0; torn w/o damage base 0 -> 0, w/o strain 8 -> 0; bind 605 ms, over 8 853/65902
+  ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    metal noseover: past 1 cm 0 of 2009502 (<= 0.1 %)
+  ok    metal noseover: past 5 cm 0 of 2009502
+  ok    metal noseover: no compact part triangle past 1 % (5278500 triangle-frames)
+  ok    metal noseover: every drawn position finite
+  ok    metal noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.026 (0.011 m / 0.01 m, group c9aa2ab, never torn)","sheet":"1.039 (0.017 m / 0.016 m, group c39c46a, never torn)","wall":"1.006 (0.017 m / 0.017 m, group stoele liner)","keep":"1.013 (0.014 m / 0.014 m, group sdash pad)"})
+  ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal noseover: places past 8 slots 853 <= 2 %
+  nosein: 100 broken, 6 pieces; leak base 0.77 % (worst 1.3389 m) -> 16.657 % (worst 0.0443 m, past 5 cm 0); rigid past 1 % base 1516499 -> 0; torn w/o damage base 0 -> 0, w/o strain 5336 -> 1508; bind 502 ms, over 8 853/65902
+  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 869786
+  ok    metal nosein: no compact part triangle past 1 % (4088250 triangle-frames)
+  ok    metal nosein: every drawn position finite
+  NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"18.507 (0.19 m / 0.01 m, group c9aa2ab, never torn)","sheet":"2.522 (0.026 m / 0.01 m, group saluminium struct, never torn)","held":"1.597 (0.016 m / 0.01 m, group sceilingLoop rail, never torn)","wall":"1.749 (0.018 m / 0.01 m, group sreveal struct)","keep":"1.533 (0.016 m / 0.011 m, group scabWall wall)"})
+  ok    metal nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal nosein: places past 8 slots 853 <= 2 %
+
+floats
+  nosein-water: 59 broken, 4 pieces; leak base 5.60 % (worst 0.454 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 765156 -> 0; torn w/o damage base 0 -> 0, w/o strain 3994 -> 1655; bind 724 ms, over 8 952/63854
+  ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 5.60 %)
+  ok    floats nosein-water: past 1 cm 0 of 933247 (<= 0.1 %)
+  ok    floats nosein-water: past 5 cm 0 of 933247
+  ok    floats nosein-water: no compact part triangle past 1 % (2562672 triangle-frames)
+  ok    floats nosein-water: every drawn position finite
+  NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"19.772 (0.203 m / 0.01 m, group cb9c2cc, never torn)","sheet":"2.683 (0.028 m / 0.01 m, group saluminium struct, never torn)","held":"1.464 (0.066 m / 0.045 m, group sceilingLoop rail, never torn)","wall":"1.353 (0.026 m / 0.019 m, group stoele liner)","keep":"1.388 (0.031 m / 0.022 m, group sdash pad)"})
+  ok    floats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    floats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    floats nosein-water: places past 8 slots 952 <= 2 %
+
+twinFloats
+  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5280163 -> 0; torn w/o damage base 0 -> 0, w/o strain 1839 -> 976; bind 157 ms, over 8 0/38050
+  ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
+  ok    twinFloats nosein-water: past 5 cm 0 of 0
+  ok    twinFloats nosein-water: no compact part triangle past 1 % (7731360 triangle-frames)
+  ok    twinFloats nosein-water: every drawn position finite
+  NOTE  twinFloats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"5.505 (0.063 m / 0.011 m, group c9aa2ab, never torn)","held":"1.56 (0.033 m / 0.021 m, group c8b95a2)","fabric":"1.393 (0.018 m / 0.013 m, group saluminium struct)","tube":"1.357 (0.014 m / 0.01 m, group stube struct, never torn)"})
+  ok    twinFloats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 576743 triangle-frames)
+  ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
+
+112 checks, 2 failed, 602 s
+GATE DMGWALL: FAIL
+(exit code 1)
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 312 s, ARCHETYPES/1 13 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 342 s, ARCHETYPES/1 44 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 372 s, ARCHETYPES/1 74 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 402 s, ARCHETYPES/1 104 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 432 s, ARCHETYPES/1 134 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 462 s, ARCHETYPES/1 164 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 492 s, ARCHETYPES/1 194 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/0 522 s, ARCHETYPES/1 224 s
+[run_gates] 5/8 jobs done · running ARCHETYPES/1 254 s, ARCHETYPES/2 18 s
+[run_gates] 5/8 jobs done · running ARCHETYPES/1 284 s, ARCHETYPES/2 48 s
+[run_gates] 5/8 jobs done · running ARCHETYPES/1 314 s, ARCHETYPES/2 78 s
+[run_gates] 5/8 jobs done · running ARCHETYPES/1 344 s, ARCHETYPES/2 108 s
+[run_gates] 5/8 jobs done · running ARCHETYPES/1 374 s, ARCHETYPES/2 138 s
+[run_gates] 5/8 jobs done · running ARCHETYPES/1 404 s, ARCHETYPES/2 168 s
+[run_gates] 5/8 jobs done · running ARCHETYPES/1 434 s, ARCHETYPES/2 198 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 228 s, ARCHETYPES/3 4 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 258 s, ARCHETYPES/3 34 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 288 s, ARCHETYPES/3 64 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 318 s, ARCHETYPES/3 94 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 348 s, ARCHETYPES/3 124 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 378 s, ARCHETYPES/3 154 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 408 s, ARCHETYPES/3 184 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 439 s, ARCHETYPES/3 214 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 469 s, ARCHETYPES/3 244 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 499 s, ARCHETYPES/3 274 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 529 s, ARCHETYPES/3 304 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 559 s, ARCHETYPES/3 334 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 589 s, ARCHETYPES/3 365 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 619 s, ARCHETYPES/3 395 s
+[run_gates] 6/8 jobs done · running ARCHETYPES/2 649 s, ARCHETYPES/3 425 s
+[run_gates] 7/8 jobs done · running ARCHETYPES/3 455 s
+[run_gates] 7/8 jobs done · running ARCHETYPES/3 485 s
+=== ARCHETYPES ===
+--- shard 0/4 (534.2 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Cub-alike: flies the DRAWN tail
+  ok     Cub-alike: clamp did not bite the declared span
+  ok     Cub-alike: clamp did not bite the declared chord
+  ok     Cub-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 158.0/180 · Vs 16.0/13 · climbGrad 0.1/0.12
+  ok     Cub-alike: no NaN in flight
+  ok     Cub-alike: the circuit completes
+  ok     Cub-alike: full stop inside 700 s
+  Camel-alike: flies the DRAWN tail
+  ok     Camel-alike: clamp did not bite the declared span
+  ok     Camel-alike: clamp did not bite the declared chord
+  ok     Camel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 43.3/50 · LD 7.3/12 · TORun 198.0/420
+  ok     Camel-alike: no NaN in flight
+  ok     Camel-alike: the circuit completes
+  ok     Camel-alike: full stop inside 700 s
+  C172-alike: flies the DRAWN tail
+  ok     C172-alike: clamp did not bite the declared span
+  ok     C172-alike: clamp did not bite the declared chord
+  ok     C172-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.6/50 · LD 8.8/12 · TORun 309.0/420
+  ok     C172-alike: no NaN in flight
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: full stop inside 700 s
+  SKIP   Spitfire-alike (WIP) — WIP: the Spitfire is half-matched (tools/REF_MATCH.md section 10) and not flown
+  SKIP   Boat-tail roadster (car, WIP) — WIP: a car (CAR-1) - it drives on the ground vehicle's physics (tools/car_sheet.js), it does not fly
+  Savannah-alike: flies the DRAWN tail
+  ok     Savannah-alike: clamp did not bite the declared span
+  ok     Savannah-alike: clamp did not bite the declared chord
+  ok     Savannah-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 168.0/180 · Vs 18.6/13 · climbGrad 0.2/0.12
+  ok     Savannah-alike: no NaN in flight
+  ok     Savannah-alike: the circuit completes
+  ok     Savannah-alike: full stop inside 700 s
+  Motorglider: flies the DRAWN tail
+  ok     Motorglider: clamp did not bite the declared span
+  ok     Motorglider: clamp did not bite the declared chord
+  ok     Motorglider: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 10.5/22 · Vs 15.3/16 · wingLoad 23.6/34
+  ok     Motorglider: no NaN in flight
+  ok     Motorglider: the circuit completes
+  ok     Motorglider: full stop inside 900 s
+  V-tail tourer: flies the DRAWN tail
+  ok     V-tail tourer: clamp did not bite the declared span
+  ok     V-tail tourer: clamp did not bite the declared chord
+  ok     V-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.8/50 · LD 8.0/12 · TORun 104.0/420
+  ok     V-tail tourer: no NaN in flight
+  ok     V-tail tourer: the circuit completes
+  ok     V-tail tourer: full stop inside 700 s
+  DA62-alike: flies the DRAWN tail
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+  ok     DA62-alike: no NaN in flight
+  ok     DA62-alike: the circuit completes
+  ok     DA62-alike: full stop inside 700 s
+  Push-pull starter: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Push-pull starter: clamp did not bite the declared span
+  ok     Push-pull starter: clamp did not bite the declared chord
+  ok     Push-pull starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.0/50 · LD 6.5/12 · TORun 103.0/420
+  ok     Push-pull starter: no NaN in flight
+  ok     Push-pull starter: the circuit completes
+  ok     Push-pull starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 0/4: 8 of 32 heavy jobs
+--- shard 1/4 (459.7 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Air Camper-alike: flies the DRAWN tail
+  ok     Air Camper-alike: clamp did not bite the declared span
+  ok     Air Camper-alike: clamp did not bite the declared chord
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 37.7/50 · LD 7.5/12 · TORun 237.0/420
+  ok     Air Camper-alike: no NaN in flight
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: full stop inside 700 s
+  aerobatic biplane: flies the DRAWN tail
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.6/50 · LD 5.2/12 · TORun 206.0/420
+  ok     aerobatic biplane: no NaN in flight
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: full stop inside 700 s
+  Chinook-alike: flies the DRAWN tail
+  ok     Chinook-alike: clamp did not bite the declared span
+  ok     Chinook-alike: clamp did not bite the declared chord
+  ok     Chinook-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.7/15 · TORun 169.0/300 · staticMargin 0.1/0.15
+  ok     Chinook-alike: no NaN in flight
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: full stop inside 700 s
+  Single-seat ultralight: flies the DRAWN tail
+  ok     Single-seat ultralight: clamp did not bite the declared span
+  ok     Single-seat ultralight: clamp did not bite the declared chord
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 16.3/15 · TORun 135.0/300 · staticMargin 0.2/0.15
+  ok     Single-seat ultralight: no NaN in flight
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: full stop inside 700 s
+  Radial tourer: flies the DRAWN tail
+  ok     Radial tourer: clamp did not bite the declared span
+  ok     Radial tourer: clamp did not bite the declared chord
+  ok     Radial tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 46.9/50 · LD 10.1/12 · TORun 147.0/420
+  ok     Radial tourer: no NaN in flight
+  ok     Radial tourer: the circuit completes
+  ok     Radial tourer: full stop inside 700 s
+  ok     Radial tourer at full tanks: no NaN in flight
+  ok     Radial tourer at full tanks: the circuit completes
+  ok     Radial tourer at full tanks: full stop inside 700 s
+  Whittaker-alike: flies the DRAWN tail
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+  ok     Whittaker-alike: no NaN in flight
+  ok     Whittaker-alike: the circuit completes
+  ok     Whittaker-alike: full stop inside 700 s
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+  Trimotor: flies the DRAWN tail
+  ok     Trimotor: clamp did not bite the declared span
+  ok     Trimotor: clamp did not bite the declared chord
+  ok     Trimotor: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 50.0/50 · LD 7.8/12 · TORun 88.0/420
+  ok     Trimotor: no NaN in flight
+  ok     Trimotor: the circuit completes
+  ok     Trimotor: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 1/4: 8 of 32 heavy jobs
+--- shard 2/4 (669.6 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 320.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (512.2 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.6/50 · LD 9.5/12 · TORun 147.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.1/50 · LD 7.9/12 · TORun 109.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — capsized
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+DESTTO    FAIL  1186.6 s  [3 shards]
+DMGWALL   FAIL   601.7 s
+ARCHETYPES FAIL   669.6 s  [4 shards]
+total           2457.9 s
+wall            2760.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T03:18:07Z (124 = cut at 6000 s)

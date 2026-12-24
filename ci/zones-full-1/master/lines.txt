@@ -1,0 +1,6 @@
+node tools/run_gates.js --no-build --verbose --jobs=2 --only=ARCHETYPES,DESTTO,DMGWALL
+node tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR,UISMOKE-PHONEFLY,MICRO,MISSIONFEAS,OBSTACLE
+node tools/run_gates.js --no-build --verbose --jobs=2 --only=OPENORDER,COMPSTEPS,DESIGNCHECK,TREECRASH,DMGCLUSTERS
+node tools/run_gates.js --no-build --verbose --jobs=2 --only=TOW,PILOTMATRIX,WINGFLEX,IMPSHARE,ALTIPORT
+node tools/run_gates.js --no-build --verbose --jobs=2 --only=UNIFY,ENGCONFIG,BOOTLIFT,CLOUDSOFT,DMGDAMP
+node tools/run_gates.js --no-build --verbose --jobs=2 --only=DMGTYRE,WS109,CONTACT,DESIGNSIM,RADIALDIV

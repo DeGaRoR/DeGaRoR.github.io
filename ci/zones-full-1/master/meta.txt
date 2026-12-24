@@ -1,0 +1,13 @@
+build exit 0 2026-12-24T00:59:15Z (in the tree only; never committed)
+M01: HEAD 153f9bd52628759ed74b64d65c74163074b49a4d, checked; start 2026-12-24T00:59:15Z
+M01: DMGWALL left for a later alone rerun (time)
+M01: end 2026-12-24T02:31:33Z
+M01: first try ran no line (the lines file held bare gate lists: exit 127); the alone reruns stand: APSMOOTH FAIL, DMGSETTLE FAIL; ARCHETYPES and DESTTO cut alone (unsharded at --jobs=1), so line 1 is redone with ARCHETYPES,DESTTO,DMGWALL 2026-12-24T02:31:59Z
+M01: HEAD 153f9bd52628759ed74b64d65c74163074b49a4d, checked; start 2026-12-24T02:32:07Z
+M01: end 2026-12-24T03:18:07Z
+M02: HEAD 153f9bd52628759ed74b64d65c74163074b49a4d, checked; start 2026-12-24T03:18:18Z
+M02: end 2026-12-24T03:53:17Z
+M03: HEAD 153f9bd52628759ed74b64d65c74163074b49a4d, checked; start 2026-12-24T03:53:32Z
+M03: end 2026-12-24T05:13:17Z
+M04: HEAD 153f9bd52628759ed74b64d65c74163074b49a4d, checked; start 2026-12-24T06:03:35Z
+M04: end 2026-12-24T06:44:00Z

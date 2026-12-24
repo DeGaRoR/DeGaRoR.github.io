@@ -1,3 +1,84 @@
+RUNNING zones-full-1: all 22 lines + DERIVED 0-17 in on world/zones c383342fa; master side (153f9bd52): 36 also red on master / 6 branch only / 12 not in yet, of 54 reds
+branch: WORKER-2 L01-L08 + DERIVED 0-8 (here), HELPER-A L09-L12 + reruns (a, a2), HELPER-D L13-L22 (d); master 153f9bd52628759ed74b64d65c74163074b49a4d (built, never committed): WORKER-2 (master/), HELPER-A (-ma), HELPER-D (-dm). The parts' own summaries are in parts/ (heads below). FRAMECOST red on the branch is box-only (frame cost on this CPU box): not rerun on master. Verdicts from GATE lines only.
+part counts: WORKER-2 L01-L08 PASS 143 / FAIL 18 / NV 3 before reruns (STRIPINC, PARKED PASS alone; RWYTREES PASS by its shard; UISMOKE-PHONEFLY NO VERDICT: THROW both times); HELPER-A L09-L12 PASS 81 / FAIL 11 / NV 0; HELPER-D L13-L22 PASS 220 / FAIL 23 / NV 0; DERIVED 0-16 PASS, 17 FAIL
+
+=== the reds of L01-L12 and their master side ===
+ARCHETYPES        L01      branch: PASS / PASS / FAIL (3) / FAIL (1) | master: PASS / PASS / FAIL (3) / FAIL (1)  => also red on master
+DMGSETTLE         L02      branch: FAIL | master: FAIL (alone)  => also red on master
+TOUR              L03      branch: FAIL (2) / FAIL (4) / FAIL (1) / PASS | master: FAIL (2) / FAIL (4) / FAIL (1) / PASS  => also red on master
+UISMOKE-PHONEFLY  L04      branch: NO VERDICT (THROW twice: the phone test flight is not on the test field (flat true)) | master: FAIL (alone)  => also red on master
+COMPSTEPS         L04      branch: FAIL in the line, PASS alone | master: PASS  => not a branch red (PASS alone on the branch too; master PASS)
+OPENORDER         L04+a2   branch: FAIL (2) / FAIL (3) / FAIL (1) by shard (a2) + shard 3 FAIL (2) in L04 | master: FAIL (2) / FAIL (3) / FAIL (1) / FAIL (2)  => also red on master
+APSMOOTH          L04      branch: FAIL | master: FAIL (alone)  => also red on master
+MICRO             L04      branch: FAIL | master: FAIL  => also red on master
+TOW               L06      branch: FAIL / PASS / PASS | master: FAIL / PASS / PASS  => also red on master
+DESIGNCHECK       L06      branch: FAIL | master: FAIL  => also red on master
+PILOTMATRIX       L06      branch: FAIL (6 regressed) | master: FAIL (6 regressed)  => also red on master
+WINGFLEX          L06      branch: FAIL (3) | master: FAIL (3)  => also red on master
+ENGCONFIG         L06      branch: FAIL | master: FAIL (HELPER-A, -ma)  => also red on master
+UNIFY             L07      branch: FAIL / FAIL / FAIL / FAIL | master: FAIL / FAIL / FAIL / FAIL (HELPER-A, -ma)  => also red on master
+BOOTLIFT          L07      branch: FAIL (1) | master: FAIL (1) (HELPER-A, -ma)  => also red on master
+CONTACT           L07      branch: FAIL | master: -  => master not run yet
+DESIGNSIM         L07      branch: FAIL | master: -  => master not run yet
+DMGTYRE           L08      branch: FAIL (5) | master: -  => master not run yet
+WS109             L08      branch: FAIL (1) / PASS / PASS / PASS | master: -  => master not run yet
+DESTTO            L09 (A)  branch: PASS / FAIL / PASS | master: PASS / FAIL / PASS  => also red on master
+MISSIONFEAS       L09 (A)  branch: FAIL (2) | master: FAIL (2)  => also red on master
+TREECRASH         L10 (A)  branch: PASS / FAIL / FAIL | master: PASS / FAIL / FAIL  => also red on master
+IMPSHARE          L10 (A)  branch: FAIL (page call over 150 s) | master: PASS (alone)  => branch red was a page timeout; master PASS (to rerun alone on the branch)
+CLOUDSOFT         L11 (A)  branch: FAIL (page call over 150 s) | master: PASS (HELPER-A, -ma)  => branch red was a page timeout; master PASS (to rerun alone on the branch)
+RADIALDIV         L11 (A)  branch: FAIL (3) | master: -  => master not run yet
+DMGDAMP           L11 (A)  branch: FAIL (4) | master: FAIL (4) (HELPER-A, -ma)  => also red on master
+ALTIPORT          L12 (A)  branch: FAIL (2) / FAIL (2) / FAIL (4) / PASS | master: FAIL (2) / FAIL (2) / FAIL (4) / PASS  => also red on master
+DMGCLUSTERS       L12 (A)  branch: FAIL | master: FAIL  => also red on master
+DMGWALL           L12 (A)  branch: FAIL | master: FAIL  => also red on master
+OBSTACLE          L12 (A)  branch: FAIL | master: FAIL  => also red on master
+
+=== the reds of L13-L22 (HELPER-D, -dm) ===
+INSTANT          branch FAIL | master FAIL  (also red on master)   [branch L13: GATE INSTANT: FAIL (4 row(s) differ)] [master D01: GATE INSTANT: FAIL (4 row(s) differ)]
+ROUNDTRIP        branch FAIL | master FAIL  (also red on master)   [branch L16: GATE ROUNDTRIP: FAIL (2)] [master D02: GATE ROUNDTRIP: FAIL (5)]
+LAZY             branch FAIL | master FAIL  (also red on master)   [branch L13: GATE LAZY: FAIL (1)] [master D03: GATE LAZY: FAIL (1)]
+TREESHEETS       branch FAIL | master FAIL  (also red on master)   [branch L14: GATE TREESHEETS: FAIL] [master D03: GATE TREESHEETS: FAIL]
+TERRAINMATCH     branch FAIL | master FAIL  (also red on master)   [branch L15: GATE TERRAINMATCH: FAIL] [master D03: GATE TERRAINMATCH: FAIL]
+JOINPARITY       branch FAIL | master FAIL  (also red on master)   [branch L15: GATE JOINPARITY: 3 FAIL] [master D03: GATE JOINPARITY: 3 FAIL]
+MAPBAKE          branch FAIL | master PASS  (branch only)   [branch L16: GATE MAPBAKE: FAIL] [master D03: GATE MAPBAKE: PASS]
+TAILWHEEL        branch FAIL | master FAIL  (also red on master)   [branch L17: GATE TAILWHEEL: FAIL (1)] [master D04: GATE TAILWHEEL: FAIL (1)]
+FLIGHTQ          branch FAIL | master FAIL  (also red on master)   [branch L17: GATE FLIGHTQ: FAIL (1)] [master D04: GATE FLIGHTQ: FAIL (1)]
+TAXICLEAR        branch FAIL | master FAIL  (also red on master)   [branch L18: GATE TAXICLEAR: FAIL (17) / GATE TAXICLEAR: FAIL (5) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS] [master D04: GATE TAXICLEAR: FAIL (9) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS]
+LINEUP           branch FAIL | master FAIL  (also red on master)   [branch L18: GATE LINEUP: FAIL (9)] [master D04: GATE LINEUP: FAIL (6)]
+DMGSCAR          branch FAIL | master FAIL  (also red on master)   [branch L18: GATE DMGSCAR: FAIL (2 of 111)] [master D04: GATE DMGSCAR: FAIL (2 of 111)]
+PILOTPAGE        branch FAIL | master FAIL  (also red on master)   [branch L18: GATE PILOTPAGE: FAIL (4)] [master D05: GATE PILOTPAGE: FAIL (4)]
+SKISARDENT       branch FAIL | master FAIL  (also red on master)   [branch L19: GATE SKISARDENT: FAIL (1)] [master D05: GATE SKISARDENT: FAIL (1)]
+ROUTE            branch FAIL | master FAIL  (also red on master)   [branch L20: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL] [master D05: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL]
+SCENERYED        branch FAIL | master PASS  (branch only)   [branch L20: GATE SCENERYED: FAIL (1)] [master D05: GATE SCENERYED: PASS]
+TUTORFLY         branch FAIL | master PASS  (branch only)   [branch L20: GATE TUTORFLY: FAIL] [master D05: GATE TUTORFLY: PASS]
+STAGES           branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE STAGES: FAIL (185)] [master D06: ]
+PHONETAP         branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE PHONETAP: FAIL (2)] [master D06: ]
+DMGGEAR          branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE DMGGEAR: FAIL] [master D06: ]
+DMGDETERMINISM   branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE DMGDETERMINISM: FAIL] [master D06: ]
+AFB0220          branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE AFB0220: FAIL (3 of 40)] [master D06: ]
+TAKEOFF          branch FAIL | master NOT RUN  (not run yet)   [branch L22: GATE TAKEOFF: FAIL] [master D06: ]
+
+=== DERIVED ===
+DERIVED shard 0/18  PASS  (exit 0)
+DERIVED shard 1/18  PASS  (exit 0)
+DERIVED shard 2/18  PASS  (exit 0)
+DERIVED shard 3/18  PASS  (exit 0)
+DERIVED shard 4/18  PASS  (exit 0)
+DERIVED shard 5/18  PASS  (exit 0)
+DERIVED shard 6/18  PASS  (exit 0)
+DERIVED shard 7/18  PASS  (exit 0)
+DERIVED shard 8/18  PASS  (exit 0)
+DERIVED shard 17 (list:106 Spitfire (WIP), AEROSKIN_SURF 0 vs 1): master by plane: not run yet
+
+=== part heads ===
+zones-full-1-a 52b303cd1fc8ae2923dc05cffd9e7635086c1f1c
+zones-full-1-a2 f98c1f957c84e37c567e61c467cc016842087035
+zones-full-1-d 584b1ca5af6265c0483f34616bc9ea7cea13942d
+zones-full-1-dm 02db234f59e445ff74cad1607df6e6030221d2e9
+zones-full-1-ma e10a47992e7bc90d43c46b44e0f9b78a677d3fd0
+
+=== WORKER-2 L01-L08 detail (as before) ===
 RUNNING zones-full-1: 8 of 22 lines in (DERIVED by shard and the master side of the reds after)
 zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 8 of 22 lines in
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner

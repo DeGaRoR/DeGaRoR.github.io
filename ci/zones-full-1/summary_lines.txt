@@ -1,0 +1,805 @@
+RUNNING zones-full-1: 8 of 22 lines in (DERIVED by shard and the master side of the reds after)
+zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 8 of 22 lines in
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 NIGHTEXPOSURE  PASS
+L01 PATCHBOUNDS    PASS
+L01 CLOUDGHOST     PASS
+L01 BIPLANE        PASS
+L01 WORLDRENDER    PASS
+L01 GEARFALL       PASS
+L01 COVERGROW      PASS
+L01 SHADOWSKY      PASS
+L01 CABINLAMP      PASS
+L01 FIN            PASS
+L01 DESIGN         PASS
+L01 ARCHETYPES     PASS / PASS / FAIL (3) / FAIL (1)
+L01 GROUNDBOX      PASS
+L01 WETFX          PASS
+L01 ROUTES         PASS
+L01 ENGTORQUE      PASS
+L01 AERO           PASS
+L02 COOKWAIT       PASS
+L02 WEATHERPLAN    PASS
+L02 GEN            PASS / PASS / PASS / PASS
+L02 LEAVES         PASS
+L02 SKIN           PASS
+L02 DMGCERT        PASS
+L02 CERTPACE       PASS
+L02 DMGSETTLE      FAIL
+L02 FRAMECOST      FAIL (15)
+L02 STRIPINC       NO VERDICT (no GATE line)  | alone again --jobs=1: PASS
+L02 PLANETHUMB     PASS
+L02 STICKERFIT     PASS
+L02 LIVERYTEXT     PASS
+L02 INTERIORCUT    PASS
+L02 BRAKEDRAW      PASS
+L02 HOUSE          PASS
+L02 DRAGROWS       PASS
+L02 ZONES          PASS
+L02 SINKVIS        PASS
+L02 STORYPACK      PASS
+L02 DASH           PASS
+L03 FLIGHTEVIDENCE PASS
+L03 SOILWET        PASS
+L03 TOUR           FAIL (2) / FAIL (4) / FAIL (1) / PASS
+L03 WEIGHT         PASS
+L03 GLLOSS         PASS
+L03 SKIS           PASS
+L03 DMGGLASS       PASS
+L03 GFX            PASS
+L03 PATCHWORKER    PASS
+L03 ROLLSND        PASS
+L03 PLANELISTS     PASS
+L03 LIVERYSTROKE   PASS
+L03 DRAFTING       PASS
+L03 BENCH          PASS
+L03 RETRACT        PASS
+L03 LODS           842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5 / PASS
+L03 BLDLIGHT       PASS
+L03 MUDCOAT        PASS
+L03 WHEELSIZE      PASS
+L03 MISSIONPROPS   PASS
+L03 ELEC           PASS
+L04 WINDRASTER     PASS
+L04 FOG            PASS
+L04 UISMOKE-PHONEFLY NO VERDICT (THROW)  | alone again --jobs=1: NO VERDICT (THROW)
+L04 PHONEBENCH     PASS
+L04 DMGINST        PASS
+L04 BACKGUARD      PASS
+L04 COMPSTEPS      FAIL  | alone again --jobs=1: PASS
+L04 REALREFS       PASS
+L04 LIVERY10       PASS
+L04 HANDLE         PASS
+L04 QSCUT          PASS
+L04 PROPCLEAR      38 cards, each disc >= 0.1 m over the ground braked at rest / PASS
+L04 OPENORDER      FAIL (2)
+L04 BAY            PASS
+L04 APSMOOTH       FAIL
+L04 PARKING        PASS
+L04 DEPOSITCOST    PASS
+L04 MICRO          FAIL
+L04 PETRELTRIM     PASS
+L04 MISSIONLIVE    PASS
+L04 WORLD          PASS
+L05 SCENEDETAIL    PASS
+L05 ATMO           PASS
+L05 PHONELAND      PASS
+L05 DMGMEMBERS     PASS
+L05 DMGSKIN        PASS
+L05 PROGRAMS       PASS
+L05 REALBAND       PASS
+L05 CARDDRAG       PASS
+L05 WEATHER        PASS
+L05 WORKBENCH      PASS
+L05 BEACON         PASS
+L05 PIERS          PASS
+L05 PARKED         NO VERDICT (no GATE line)  | alone again --jobs=1: PASS
+L05 HITBOX         PASS
+L05 MIRROWN        PASS
+L05 RWYTREES       PASS / PASS / PASS / PASS
+L05 FLOATSCLASSIC  PASS
+L05 FLOATSCLASSIC-WATER PASS
+L05 DMGPOD         PASS
+L05 STORY          PASS
+L05 HYDRO          PASS
+L06 INTROSCENE     PASS
+L06 PACECADENCE    PASS
+L06 FARSLOTS       PASS
+L06 PILOTACT       PASS
+L06 TOW            FAIL / PASS / PASS
+L06 PROPS          PASS
+L06 COVERBLOCKS    PASS
+L06 LOOKS          PASS
+L06 EDBUGS         40 rows, 0 red / PASS
+L06 COWL           PASS
+L06 TIPROW         PASS
+L06 DESIGNCHECK    FAIL
+L06 CREWSEATS      PASS
+L06 NEWPLANE       PASS
+L06 PILOTMATRIX    FAIL (6 regressed)
+L06 PREMRASTER     PASS
+L06 PAVEMENT       PASS
+L06 CERTGATES      PASS
+L06 TECH           PASS
+L06 PAGERIG        PASS
+L06 WINGFLEX       FAIL (3)
+L06 ENGCONFIG      FAIL
+L07 NIGHTVISIBILITY PASS
+L07 PLOTQUERY      PASS
+L07 CLOUD          PASS
+L07 UNIFY          FAIL / FAIL / FAIL / FAIL
+L07 ULTRALIGHT     PASS
+L07 WATERTANK      PASS
+L07 HWCOV          PASS
+L07 BOOTLIFT       FAIL (1)
+L07 SKISFLY        PASS
+L07 COVER          PASS
+L07 CONTACT        FAIL
+L07 LIGHT          PASS
+L07 QUADWIN        PASS
+L07 DESIGNSIM      FAIL
+L07 SPECFIX        PASS
+L07 SHEETWORKER    PASS
+L07 POSEBACK       the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline / PASS
+L07 SHOULDER       PASS
+L07 PATCHFAR       PASS
+L07 GFXLOOK        PASS
+L07 ACCEPT         PASS
+L07 NAMES          PASS
+L07 SETTLE         PASS
+L08 HYPOT          PASS
+L08 NAV            PASS
+L08 SIMWORKER-START PASS
+L08 SAILPLANE      PASS
+L08 ANIMALS        PASS
+L08 BATTPLACE      PASS
+L08 DMGTYRE        FAIL (5)
+L08 SMALLFAR       PASS
+L08 MATLIB         PASS
+L08 SPLAT          PASS
+L08 GARAGEBUGS-PAGE PASS
+L08 HANGARVIEW     PASS
+L08 ENGID          PASS
+L08 WS109          FAIL (1) / PASS / PASS / PASS
+L08 WIRES          PASS
+L08 PREMCOOK       PASS
+L08 CITYCOOK       PASS
+L08 ROUGHWHEEL     PASS
+L08 PHYSPAGES      PASS
+L08 GAMEPREM       PASS
+L08 CANDIDATES     PASS
+L08 NODUMMY        PASS
+L09 SUBSTEP        not run yet
+L09 FLIGHTSCRIPT   not run yet
+L09 STRIPSURF      not run yet
+L09 DESTTO         not run yet
+L09 UISMOKE-PHONE  not run yet
+L09 PHONEFX        not run yet
+L09 PHONETRIP      not run yet
+L09 CHARS          not run yet
+L09 GARAGEFIRST    not run yet
+L09 ROLLANIM       not run yet
+L09 GROUNDLIB      not run yet
+L09 PILLAR         not run yet
+L09 GARAGEVIEW     not run yet
+L09 ENGINEDIALS    not run yet
+L09 PROPFIT        not run yet
+L09 FENCES         not run yet
+L09 FLOWNBAKE      not run yet
+L09 WS156          not run yet
+L09 MISSIONFEAS    not run yet
+L09 HANGAR         not run yet
+L09 TANKBAYS       not run yet
+L09 GPSFACE        not run yet
+L10 HULLWARM       not run yet
+L10 INPUT          not run yet
+L10 DAY            not run yet
+L10 HONEST         not run yet
+L10 TREEHIT        not run yet
+L10 TREECRASH      not run yet
+L10 DMGSKINGPU     not run yet
+L10 UPDATE         not run yet
+L10 FLOATDUP       not run yet
+L10 TAILSKIN       not run yet
+L10 LIVERY         not run yet
+L10 CAGEFIT        not run yet
+L10 BENCHREPORT    not run yet
+L10 SIMWORKER-FLOAT not run yet
+L10 SPITFIX        not run yet
+L10 REFBLOCK       not run yet
+L10 DRYHULL        not run yet
+L10 MUDFLY         not run yet
+L10 IMPSHARE       not run yet
+L10 CONTRACTS      not run yet
+L10 PROCURE        not run yet
+L10 TANKMOUNT      not run yet
+L10 MOUNT          not run yet
+L11 INTROSTATE     not run yet
+L11 EVENWAIT       not run yet
+L11 CLOUDSOFT      not run yet
+L11 RAIN           not run yet
+L11 PILOT          not run yet
+L11 RADIALDIV      not run yet
+L11 PLAN           not run yet
+L11 SPAWNSEAT      not run yet
+L11 HUB            not run yet
+L11 LOADS          not run yet
+L11 SKISEL         not run yet
+L11 DMGDAMP        not run yet
+L11 WORLDRAIL      not run yet
+L11 RWYKIT         not run yet
+L11 HISTORY        not run yet
+L11 ENGMESH        not run yet
+L11 WS087          not run yet
+L11 FLEET          not run yet
+L11 TARR           not run yet
+L11 ROCKDARK       not run yet
+L11 HULL           not run yet
+L11 ECON           not run yet
+L11 ENGDRAWN       not run yet
+L11 OBSTFRAME      not run yet
+L12 BEAMSIMD       not run yet
+L12 PACE           not run yet
+L12 ALTIPORT       not run yet
+L12 NACELLE        not run yet
+L12 RODROW         not run yet
+L12 PROFILE        not run yet
+L12 VEHICLE        not run yet
+L12 CABIN          not run yet
+L12 DMGCLUSTERS    not run yet
+L12 DMGWALL        not run yet
+L12 DMGSCUFF       not run yet
+L12 HOUSEWORKER    not run yet
+L12 STAND          not run yet
+L12 BUILD          not run yet
+L12 HINGE          not run yet
+L12 STARTER        not run yet
+L12 AIDS           not run yet
+L12 SIMWORKER      not run yet
+L12 IDLEPROP       not run yet
+L12 OBSTACLE       not run yet
+L12 WETFX-PAGE     not run yet
+L12 STORAGE        not run yet
+L12 DERELICT       not run yet
+L13 FLIGHTREC      not run yet
+L13 STOL           not run yet
+L13 GLIDE          not run yet
+L13 DRIVE-TRIP     not run yet
+L13 TRAILER        not run yet
+L13 WINCH          not run yet
+L13 SEATS          not run yet
+L13 DMGCRASHUI     not run yet
+L13 PWA            not run yet
+L13 BOATLAB        not run yet
+L13 SKINMAT        not run yet
+L13 INSTANT        not run yet
+L13 CLIP           not run yet
+L13 FLOATKIT       not run yet
+L13 REF            not run yet
+L13 ROCKS          not run yet
+L13 COOKRETRY      not run yet
+L13 HYDRODYN       not run yet
+L13 MUDDEPOSIT     not run yet
+L13 STOREDRAW      not run yet
+L13 FREIGHT        not run yet
+L13 ENERGYBASE     not run yet
+L13 LAZY           not run yet
+L14 BOOMBOX        not run yet
+L14 SOFTGROUND     not run yet
+L14 LIGHTWING      not run yet
+L14 DEFAULT        not run yet
+L14 GARAGERES      not run yet
+L14 TREES          not run yet
+L14 DMGLOOK        not run yet
+L14 STRIPWORKER    not run yet
+L14 WINGSMITH      not run yet
+L14 LIVERYREACH    not run yet
+L14 LIVERYSTICKERS not run yet
+L14 SHEDSHADOW     not run yet
+L14 WINGSPLIT      not run yet
+L14 CREWSYM        not run yet
+L14 SAVE           not run yet
+L14 BLUEPRINT      not run yet
+L14 WATERRAMP      not run yet
+L14 WATER          not run yet
+L14 COVERBOOT      not run yet
+L14 TREESHEETS     not run yet
+L14 PODEDITOR      not run yet
+L14 MISSIONS       not run yet
+L14 ENERGY         not run yet
+L15 PACKINPUTS     not run yet
+L15 STEADY20       not run yet
+L15 AUDIO          not run yet
+L15 CLOCKBAKE      not run yet
+L15 SWAY           not run yet
+L15 MONOWHEEL      not run yet
+L15 ENGINELESS     not run yet
+L15 TOTEM          not run yet
+L15 DMGNOSE        not run yet
+L15 DMGUPLOAD      not run yet
+L15 TREEPACKJS     not run yet
+L15 TERRAINMATCH   not run yet
+L15 RWYLIGHTS      not run yet
+L15 BUGPILL        not run yet
+L15 GARAGETAPS     not run yet
+L15 JOIN           not run yet
+L15 JOINPARITY     not run yet
+L15 ENGUNITS       not run yet
+L15 STARTCHOOSER   not run yet
+L15 BC7            not run yet
+L15 SNOWFLY        not run yet
+L15 IMPHOLD        not run yet
+L15 PRICE          not run yet
+L15 LINKFLEX       not run yet
+L15 SCENES         not run yet
+L16 SCENERYLIGHTS  not run yet
+L16 RECDIVERGE     not run yet
+L16 MIXLEAD        not run yet
+L16 GE             not run yet
+L16 FINALCLEAR     not run yet
+L16 MAPBAKE        not run yet
+L16 SCENERY        not run yet
+L16 DMGDRIVE       not run yet
+L16 DMGHEAL        not run yet
+L16 GRASSSIDES     not run yet
+L16 CABINFAR       not run yet
+L16 ROUNDTRIP      not run yet
+L16 LAKEBED        not run yet
+L16 GARAGEBUGS     not run yet
+L16 REFLOCK        not run yet
+L16 INSTANTREL     not run yet
+L16 GEOPARITY      not run yet
+L16 NEWPLANE-BUILDS not run yet
+L16 TOWNKIT        not run yet
+L16 MUDLADDER      not run yet
+L16 LIFE           not run yet
+L16 FLOATS         not run yet
+L16 WIPLINE        not run yet
+L16 WEARTAB        not run yet
+L16 STRIPGROUND    not run yet
+L17 AA             not run yet
+L17 FLAPS          not run yet
+L17 CESSNAVREF     not run yet
+L17 TAILWHEEL      not run yet
+L17 FLIGHTQ        not run yet
+L17 DRAG           not run yet
+L17 CARS           not run yet
+L17 ANIMOTION      not run yet
+L17 DMGFLOATTO     not run yet
+L17 GREENGRASS     not run yet
+L17 GAUGECULL      not run yet
+L17 MEDIA          not run yet
+L17 KTX2           not run yet
+L17 FIT            not run yet
+L17 WINGROWS       not run yet
+L17 SIMDIVERGE     not run yet
+L17 VILLAGE        not run yet
+L17 VIEW           not run yet
+L17 KITHOST        not run yet
+L17 FLOATLETTERS   not run yet
+L17 HYDROTRIM      not run yet
+L17 POD            not run yet
+L17 WEARPRICE      not run yet
+L17 FLEX           not run yet
+L17 GENPAIRS       not run yet
+L18 POSTFX         not run yet
+L18 STRESS         not run yet
+L18 TAXICLEAR      not run yet
+L18 LINEUP         not run yet
+L18 NAVAID         not run yet
+L18 DMGNOSEOVER    not run yet
+L18 DMGCOMPOSITE   not run yet
+L18 DMGSCAR        not run yet
+L18 LAWN           not run yet
+L18 ASSETS         not run yet
+L18 FITMANUAL      not run yet
+L18 ROOMMERGE      not run yet
+L18 WALKSKIP       not run yet
+L18 BUGBATCH       not run yet
+L18 QSPARITY       not run yet
+L18 CREWLOAD       not run yet
+L18 PILOTPAGE      not run yet
+L18 STRUT          not run yet
+L18 CITYHOST       not run yet
+L18 PLANEFICHE     not run yet
+L18 STORESPOT      not run yet
+L18 TUTORWALK      not run yet
+L18 SNAPSHOTS      not run yet
+L18 LOAD           not run yet
+L18 BUILT          not run yet
+L19 ATMOS          not run yet
+L19 PILOTCANFLY    not run yet
+L19 STABILATOR     not run yet
+L19 CTXRESTORE     not run yet
+L19 TESTFIELD      not run yet
+L19 ASSETBUDGET    not run yet
+L19 SKISARDENT     not run yet
+L19 DMGFPS         not run yet
+L19 PAVEXACT       not run yet
+L19 ROADLOD        not run yet
+L19 GEO            not run yet
+L19 PRECISE        not run yet
+L19 RAYINDEX       not run yet
+L19 ENGINE         not run yet
+L19 SIMWORKER-PAGE not run yet
+L19 SIMWORKER-EDGES not run yet
+L19 SIMWORKER-PLACE not run yet
+L19 SKIP-AMPHIB    not run yet
+L19 STRUTOPT       not run yet
+L19 HONESTY        not run yet
+L19 METKIT         not run yet
+L19 WATERDAMP      not run yet
+L19 PLAYER         not run yet
+L19 PILOTS         not run yet
+L20 COVERIDLE      not run yet
+L20 GROUNDQUERY    not run yet
+L20 FMIST          not run yet
+L20 ROUTE          not run yet
+L20 BOOT           not run yet
+L20 WILGAGEAR      not run yet
+L20 DMGCERTCOST    not run yet
+L20 DMGWIND        not run yet
+L20 DMGINTEGRITY   not run yet
+L20 DMGFABRIC      not run yet
+L20 CUTFOLD        not run yet
+L20 FADES          not run yet
+L20 SURF           not run yet
+L20 BETA           not run yet
+L20 PANELGEAR      not run yet
+L20 COMMITHYGIENE  not run yet
+L20 COOL           not run yet
+L20 PARTS          not run yet
+L20 SCENERYED      not run yet
+L20 HULLOVER       not run yet
+L20 TUTORFLY       not run yet
+L20 STAGES         not run yet
+L20 TUTORLOCK      not run yet
+L20 BIOME          not run yet
+L20 HOTHIGH        not run yet
+L21 CLOCK          not run yet
+L21 SLOPE          not run yet
+L21 MASS           not run yet
+L21 UISMOKE        not run yet
+L21 PHONETAP       not run yet
+L21 DMGGEAR        not run yet
+L21 WORKSHOP       not run yet
+L21 DMGPAGEW       not run yet
+L21 DMGPLOUGH      not run yet
+L21 DMGDETERMINISM not run yet
+L21 UILAYER        not run yet
+L21 LIVERYFRAME    not run yet
+L21 FRAMES         not run yet
+L21 NACLAG         not run yet
+L21 CGBAND         not run yet
+L21 APHONEST       not run yet
+L21 SITE           not run yet
+L21 DUST           not run yet
+L21 AFB0220        not run yet
+L21 ROCKMAP        not run yet
+L21 WINGSTRUCT     not run yet
+L21 PERFBENCH      not run yet
+L21 RPM            not run yet
+L21 AUDIOENG       not run yet
+L22 CLIMATE        not run yet
+L22 TAKEOFF        not run yet
+L22 ONEWAYLAND     not run yet
+L22 TREE           not run yet
+L22 EXPERIENCE     not run yet
+L22 DMGFALL        not run yet
+L22 DMGWRECK       not run yet
+L22 DMGHULL        not run yet
+L22 DMGOCCUPANT    not run yet
+L22 CARDS          not run yet
+L22 LIVERYSET      not run yet
+L22 POSEHIDDEN     not run yet
+L22 KNIFE          not run yet
+L22 BENCHTIME      not run yet
+L22 GEAR           not run yet
+L22 PREMISES       not run yet
+L22 SNOWMUDFX      not run yet
+L22 NOCONES        not run yet
+L22 SEAPLANE       not run yet
+L22 PROJECTS       not run yet
+L22 HEADING        not run yet
+L22 PANEL          not run yet
+L22 SOAR           not run yet
+L22 SOFTGPU        not run yet
+
+== L01.log: ===== LINE 1/22 2026-12-23T14:58:54Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=NIGHTEXPOSURE,PATCHBOUNDS,CLOUDGHOST,BIPLANE,WORLDRENDER,GEARFALL,COVERGROW,SHADOWSKY,CABINLAMP,FIN,D -> ===== EXIT 1 2026-12-23T15:30:49Z (124 = cut at 6000 s)
+  ARCHETYPES FAIL rows, word for word:
+        FAIL   Caravan-alike: the circuit completes — null
+        FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+        FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+        FAIL   LS4-alike: the circuit completes — capsized
+== L02.log: ===== LINE 2/22 2026-12-23T15:31:02Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=COOKWAIT,WEATHERPLAN,GEN,LEAVES,SKIN,DMGCERT,CERTPACE,DMGSETTLE,FRAMECOST,STRIPINC,PLANETHUMB,STICKER -> ===== EXIT 1 2026-12-23T16:03:19Z (124 = cut at 6000 s)
+  DMGSETTLE FAIL rows, word for word:
+        FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+        FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  FRAMECOST FAIL rows, word for word:
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  BRAKEDRAW FAIL rows, word for word:
+        FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+        FAIL  disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+        FAIL  disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+        FAIL  drum (as drawn) on 8" (R 0.10): no rotor
+        FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+        FAIL  heel drums on 8" (R 0.10): no rotor
+        FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 8" (R 0.10): the rotor turns true (its centroid 3.45 mm off the axle)
+        FAIL  heel drums, cable on 8" (R 0.10): no rotor
+        FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+        FAIL  single discs on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+        FAIL  single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+        FAIL  single discs, cable on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+        FAIL  single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 8" (R 0.10): the rotor turns true (its centroid 23.05 mm off the axle)
+        FAIL  double discs on 8" (R 0.10): the rotor - a turned annulus 41.6 mm thick, 27-72 mm (the rim's seat 51)
+        FAIL  double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): no rotor
+        FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+        FAIL  heel drums on 6.00-6 (R 0.21): no rotor
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 4.78 mm off the axle)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): no rotor
+        FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+        FAIL  single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 37.59 mm off the axle)
+        FAIL  double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 50.0 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): no rotor
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+        FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+        FAIL  heel drums on 26" tundra (R 0.33): no rotor
+        FAIL  heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 5.34 mm off the axle)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): no rotor
+        FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+        FAIL  single discs on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+        FAIL  single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 41.97 mm off the axle)
+        FAIL  double discs on 26" tundra (R 0.33): the rotor - a turned annulus 54.8 mm thick, 34-118 mm (the rim's seat 85)
+        FAIL  double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  disc (as drawn) on 8" (R 0.10): 6132 triangles (budget 2600)
+        FAIL  single discs on 8" (R 0.10): 6132 triangles (budget 2600)
+        FAIL  single discs, cable on 8" (R 0.10): 6132 triangles (budget 2600)
+        FAIL  double discs on 8" (R 0.10): 7044 triangles (budget 4200)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+        FAIL  single discs on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+        FAIL  double discs on 6.00-6 (R 0.21): 7044 triangles (budget 4200)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+        FAIL  single discs on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+        FAIL  single discs, cable on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+        FAIL  double discs on 26" tundra (R 0.33): 7044 triangles (budget 4200)
+        FAIL  disc (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  sailplane drum on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  sailplane drum on 8" (R 0.10): 288 triangles (budget 1400)
+        FAIL  sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+        FAIL  sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): 288 triangles (budget 1400)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  sailplane drum on 26" tundra (R 0.33): 288 triangles (budget 1400)
+        FAIL  sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+        FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+        FAIL  heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (48 mm vs the plate's 48)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (68 mm vs the plate's 68)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (77 mm vs the plate's 77)
+        FAIL  sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre (brakehw 0.3 mm into it, -36 mm across)
+        FAIL  sailplane drum on 8" (R 0.10): the brake's record (sail, its port 1.14 R off the axle, inboard)
+        FAIL  sailplane drum on 8" (R 0.10): hidden in the hub (0.74 R)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.51 R)
+        FAIL  sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.37 R)
+        FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+        FAIL  drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+        FAIL  heel drums on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.56 R off the axle, inboard)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+        FAIL  sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
+        FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+== L03.log: ===== LINE 3/22 2026-12-23T16:10:36Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLIGHTEVIDENCE,SOILWET,TOUR,WEIGHT,GLLOSS,SKIS,DMGGLASS,GFX,PATCHWORKER,ROLLSND,PLANELISTS,LIVERYSTRO -> ===== EXIT 1 2026-12-23T16:55:13Z (124 = cut at 6000 s)
+  TOUR FAIL rows, word for word:
+        FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+        FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; yield: 51 member(s) yielded (first: {"beam":131,"cls":"fus","t":915.3049381909682}); break: 1 member(s) broke; prop-strike: the propeller struck (ground, t 915.3); dent: the airframe dented)
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+        FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+        FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+== L04.log: ===== LINE 4/22 2026-12-23T16:55:22Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=WINDRASTER,FOG,UISMOKE-PHONEFLY,PHONEBENCH,DMGINST,BACKGUARD,COMPSTEPS,REALREFS,LIVERY10,HANDLE,QSCUT -> ===== EXIT 1 2026-12-23T17:50:27Z (124 = cut at 6000 s)
+  COMPSTEPS FAIL rows, word for word:
+      FAIL the steps child: exit null 
+  OPENORDER FAIL rows, word for word:
+        FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+        FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+  APSMOOTH FAIL rows, word for word:
+        FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+        FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+        FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+        FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+        FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+  MICRO FAIL rows, word for word:
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+== L05.log: ===== LINE 5/22 2026-12-23T18:29:15Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=SCENEDETAIL,ATMO,PHONELAND,DMGMEMBERS,DMGSKIN,PROGRAMS,REALBAND,CARDDRAG,WEATHER,WORKBENCH,BEACON,PIE -> ===== EXIT 1 2026-12-23T19:29:45Z (124 = cut at 6000 s)
+== L06.log: ===== LINE 6/22 2026-12-23T20:10:18Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=INTROSCENE,PACECADENCE,FARSLOTS,PILOTACT,TOW,PROPS,COVERBLOCKS,LOOKS,EDBUGS,COWL,TIPROW,DESIGNCHECK,C -> ===== EXIT 1 2026-12-23T20:47:06Z (124 = cut at 6000 s)
+  TOW FAIL rows, word for word:
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+      FAIL PERF     the glider's frame 3.886 ms without the line, 6.473 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  DESIGNCHECK FAIL rows, word for word:
+        FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  WINGFLEX FAIL rows, word for word:
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+        FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+        FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  ENGCONFIG FAIL rows, word for word:
+        FAIL  quad level: never wings-level on the downwind
+        FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+        FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+        FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+        FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+        FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+        FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+== L07.log: ===== LINE 7/22 2026-12-23T20:47:21Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=NIGHTVISIBILITY,PLOTQUERY,CLOUD,UNIFY,ULTRALIGHT,WATERTANK,HWCOV,BOOTLIFT,SKISFLY,COVER,CONTACT,LIGHT -> ===== EXIT 1 2026-12-23T22:09:00Z (124 = cut at 6000 s)
+  UNIFY FAIL rows, word for word:
+      FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+      FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+      FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  BOOTLIFT FAIL rows, word for word:
+        FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+  CONTACT FAIL rows, word for word:
+        FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+        FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+        FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 238460 <= 749)
+        FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 168396 <= 1977)
+        FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13371 of 1473168 <= 8301)
+        FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+        FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+        FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 1290.4/1.5, apron:gravel 1288.3/0.6, apron:gravel 2479.1/0.4)
+        FAIL w17: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:dirt 703.5/2.9, apron:dirt -17.0/-0.0, apron:dirt 22.1/-0.2)
+  DESIGNSIM FAIL rows, word for word:
+        FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+        FAIL   mosquito_3: predicted spiral root -0.0475 /s, flown 0.0175 /s (bank doubling stable vs 39.6 s)
+== L08.log: ===== LINE 8/22 2026-12-23T22:09:12Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=HYPOT,NAV,SIMWORKER-START,SAILPLANE,ANIMALS,BATTPLACE,DMGTYRE,SMALLFAR,MATLIB,SPLAT,GARAGEBUGS-PAGE,H -> ===== EXIT 1 2026-12-23T22:39:03Z (124 = cut at 6000 s)
+  DMGTYRE FAIL rows, word for word:
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  WS109 FAIL rows, word for word:
+        FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)
+
+=== DERIVED by shard (WORKER-2 shards 0-8; HELPER-A 9-17 on claude/ci-results-zones-full-1-a2) ===
+DERIVED shard 0/18  PASS  (exit 0)
+DERIVED shard 1/18  PASS  (exit 0)
+DERIVED shard 2/18  PASS  (exit 0)
+DERIVED shard 3/18  PASS  (exit 0)
+DERIVED shard 4/18  PASS  (exit 0)
+DERIVED shard 5/18  PASS  (exit 0)
+DERIVED shard 6/18  PASS  (exit 0)
+DERIVED shard 7/18  PASS  (exit 0)
+DERIVED shard 8/18  PASS  (exit 0)

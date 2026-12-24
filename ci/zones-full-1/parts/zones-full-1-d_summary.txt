@@ -1,0 +1,625 @@
+DONE zones-full-1-d  PASS 220 / FAIL 23 / NO VERDICT 0
+zones-full-1-d (WORKER-2, a share of zones-full-1, * World's full run of world/zones): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d, built once in flyDiy (node tools/build.js, not committed); each line: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, one line at a time; a gate with no GATE line (or [spawn error] ETIMEDOUT / exit code null) alone: --jobs=1, timeout 1900
+verdicts from each gate's own GATE line(s) only; every gate id checked on the ref first (none missing, so no ENV); DERIVED is not in this share (WORKER-2 runs it by shard)
+lines run: 10 of 10
+
+L13 FLIGHTREC        PASS  GATE FLIGHTREC: PASS
+L13 STOL             PASS  GATE STOL: PASS
+L13 GLIDE            PASS  GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS
+L13 DRIVE-TRIP       PASS  GATE DRIVE-TRIP: PASS
+L13 TRAILER          PASS  GATE TRAILER: PASS
+L13 WINCH            PASS  GATE WINCH: PASS
+L13 SEATS            PASS  GATE SEATS: PASS
+L13 DMGCRASHUI       PASS  GATE DMGCRASHUI: PASS
+L13 PWA              PASS  GATE PWA: PASS
+L13 BOATLAB          PASS  GATE BOATLAB: PASS
+L13 SKINMAT          PASS  GATE SKINMAT: PASS
+L13 INSTANT          FAIL  GATE INSTANT: FAIL (4 row(s) differ)
+L13 CLIP             PASS  GATE CLIP: PASS
+L13 FLOATKIT         PASS  GATE FLOATKIT: PASS
+L13 REF              PASS  GATE REF: PASS
+L13 ROCKS            PASS  GATE ROCKS: PASS
+L13 COOKRETRY        PASS  GATE COOKRETRY: PASS
+L13 HYDRODYN         PASS  GATE HYDRODYN: PASS
+L13 MUDDEPOSIT       PASS  GATE MUDDEPOSIT: PASS
+L13 STOREDRAW        PASS  GATE STOREDRAW: PASS
+L13 FREIGHT          PASS  GATE FREIGHT: PASS
+L13 ENERGYBASE       PASS  GATE ENERGYBASE: PASS
+L13 LAZY             FAIL  GATE LAZY: FAIL (1)
+L14 BOOMBOX          PASS  GATE BOOMBOX: PASS
+L14 SOFTGROUND       PASS  GATE SOFTGROUND: PASS
+L14 LIGHTWING        PASS  GATE LIGHTWING: PASS
+L14 DEFAULT          PASS  GATE DEFAULT: PASS
+L14 GARAGERES        PASS  GATE GARAGERES: PASS
+L14 TREES            PASS  GATE TREES: PASS
+L14 DMGLOOK          PASS  GATE DMGLOOK: PASS
+L14 STRIPWORKER      PASS  GATE STRIPWORKER: PASS
+L14 WINGSMITH        PASS  GATE WINGSMITH: PASS
+L14 LIVERYREACH      PASS  GATE LIVERYREACH: PASS
+L14 LIVERYSTICKERS   PASS  GATE LIVERYSTICKERS: PASS
+L14 SHEDSHADOW       PASS  GATE SHEDSHADOW: PASS
+L14 WINGSPLIT        PASS  GATE WINGSPLIT: PASS
+L14 CREWSYM          PASS  GATE CREWSYM: PASS
+L14 SAVE             PASS  GATE SAVE: PASS
+L14 BLUEPRINT        PASS  GATE BLUEPRINT: PASS
+L14 WATERRAMP        PASS  GATE WATERRAMP: PASS
+L14 WATER            PASS  GATE WATER: PASS
+L14 COVERBOOT        PASS  GATE COVERBOOT: PASS
+L14 TREESHEETS       FAIL  GATE TREESHEETS: FAIL
+L14 PODEDITOR        PASS  GATE PODEDITOR: PASS
+L14 MISSIONS         PASS  GATE MISSIONS: PASS
+L14 ENERGY           PASS  GATE ENERGY: PASS
+L15 PACKINPUTS       PASS  GATE PACKINPUTS: PASS
+L15 STEADY20         PASS  GATE STEADY20: PASS
+L15 AUDIO            PASS  GATE AUDIO: PASS
+L15 CLOCKBAKE        PASS  GATE CLOCKBAKE: PASS
+L15 SWAY             PASS  GATE SWAY: PASS
+L15 MONOWHEEL        PASS  GATE MONOWHEEL: PASS
+L15 ENGINELESS       PASS  GATE ENGINELESS: PASS
+L15 TOTEM            PASS  GATE TOTEM: PASS
+L15 DMGNOSE          PASS  GATE DMGNOSE: PASS
+L15 DMGUPLOAD        PASS  GATE DMGUPLOAD: PASS / GATE DMGUPLOAD: PASS / GATE DMGUPLOAD: PASS
+L15 TREEPACKJS       PASS  GATE TREEPACKJS: PASS
+L15 TERRAINMATCH     FAIL  GATE TERRAINMATCH: FAIL
+L15 RWYLIGHTS        PASS  GATE RWYLIGHTS: PASS
+L15 BUGPILL          PASS  GATE BUGPILL: PASS
+L15 GARAGETAPS       PASS  GATE GARAGETAPS: PASS
+L15 JOIN             PASS  GATE JOIN: PASS
+L15 JOINPARITY       FAIL  GATE JOINPARITY: 3 FAIL
+L15 ENGUNITS         PASS  GATE ENGUNITS: PASS
+L15 STARTCHOOSER     PASS  GATE STARTCHOOSER: PASS
+L15 BC7              PASS  GATE BC7: PASS
+L15 SNOWFLY          PASS  GATE SNOWFLY: PASS
+L15 IMPHOLD          PASS  GATE IMPHOLD: PASS
+L15 PRICE            PASS  GATE PRICE: PASS
+L15 LINKFLEX         PASS  GATE LINKFLEX: PASS
+L15 SCENES           PASS  GATE SCENES: PASS
+L16 SCENERYLIGHTS    PASS  GATE SCENERYLIGHTS: PASS
+L16 RECDIVERGE       PASS  GATE RECDIVERGE: PASS
+L16 MIXLEAD          PASS  GATE MIXLEAD: PASS
+L16 GE               PASS  GATE GE: PASS
+L16 FINALCLEAR       PASS  GATE FINALCLEAR: PASS
+L16 MAPBAKE          FAIL  GATE MAPBAKE: FAIL
+L16 SCENERY          PASS  GATE SCENERY: PASS
+L16 DMGDRIVE         PASS  GATE DMGDRIVE: PASS
+L16 DMGHEAL          PASS  GATE DMGHEAL: PASS
+L16 GRASSSIDES       PASS  GATE GRASSSIDES: PASS
+L16 CABINFAR         PASS  GATE CABINFAR: PASS
+L16 ROUNDTRIP        FAIL  GATE ROUNDTRIP: FAIL (2)
+L16 LAKEBED          PASS  GATE LAKEBED: PASS
+L16 GARAGEBUGS       PASS  GATE GARAGEBUGS: PASS
+L16 REFLOCK          PASS  GATE REFLOCK: PASS
+L16 INSTANTREL       PASS  GATE INSTANTREL: PASS / GATE INSTANTREL: PASS / GATE INSTANTREL: PASS
+L16 GEOPARITY        PASS  GATE GEOPARITY: PASS
+L16 NEWPLANE-BUILDS  PASS  GATE NEWPLANE-BUILDS: PASS
+L16 TOWNKIT          PASS  GATE TOWNKIT: PASS
+L16 MUDLADDER        PASS  GATE MUDLADDER: PASS
+L16 LIFE             PASS  GATE LIFE: PASS
+L16 FLOATS           PASS  GATE FLOATS: PASS
+L16 WIPLINE          PASS  GATE WIPLINE: PASS
+L16 WEARTAB          PASS  GATE WEARTAB: PASS
+L16 STRIPGROUND      PASS  GATE STRIPGROUND: PASS
+L17 AA               PASS  GATE AA: PASS
+L17 FLAPS            PASS  GATE FLAPS: PASS
+L17 CESSNAVREF       PASS  GATE CESSNAVREF: PASS / GATE CESSNAVREF: PASS
+L17 TAILWHEEL        FAIL  GATE TAILWHEEL: FAIL (1)
+L17 FLIGHTQ          FAIL  GATE FLIGHTQ: FAIL (1)
+L17 DRAG             PASS  GATE DRAG: PASS
+L17 CARS             PASS  GATE CARS: PASS
+L17 ANIMOTION        PASS  GATE ANIMOTION: PASS
+L17 DMGFLOATTO       PASS  GATE DMGFLOATTO: PASS
+L17 GREENGRASS       PASS  GATE GREENGRASS: PASS
+L17 GAUGECULL        PASS  GATE GAUGECULL: PASS
+L17 MEDIA            PASS  GATE MEDIA: PASS
+L17 KTX2             PASS  GATE KTX2: PASS
+L17 FIT              PASS  GATE FIT: PASS
+L17 WINGROWS         PASS  GATE WINGROWS: PASS
+L17 SIMDIVERGE       PASS  GATE SIMDIVERGE: PASS
+L17 VILLAGE          PASS  GATE VILLAGE: PASS
+L17 VIEW             PASS  GATE VIEW: PASS
+L17 KITHOST          PASS  GATE KITHOST: PASS
+L17 FLOATLETTERS     PASS  GATE FLOATLETTERS: PASS
+L17 HYDROTRIM        PASS  GATE HYDROTRIM: PASS
+L17 POD              PASS  GATE POD: PASS
+L17 WEARPRICE        PASS  GATE WEARPRICE: PASS
+L17 FLEX             PASS  GATE FLEX: PASS / GATE FLEX: PASS / GATE FLEX: PASS
+L17 GENPAIRS         PASS  GATE GENPAIRS: PASS
+L18 POSTFX           PASS  GATE POSTFX: PASS
+L18 STRESS           PASS  GATE STRESS: PASS
+L18 TAXICLEAR        FAIL  GATE TAXICLEAR: FAIL (17) / GATE TAXICLEAR: FAIL (5) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS
+L18 LINEUP           FAIL  GATE LINEUP: FAIL (9)
+L18 NAVAID           PASS  GATE NAVAID: PASS
+L18 DMGNOSEOVER      PASS  GATE DMGNOSEOVER: PASS
+L18 DMGCOMPOSITE     PASS  GATE DMGCOMPOSITE: PASS
+L18 DMGSCAR          FAIL  GATE DMGSCAR: FAIL (2 of 111)
+L18 LAWN             PASS  GATE LAWN: PASS
+L18 ASSETS           PASS  GATE ASSETS: PASS
+L18 FITMANUAL        PASS  GATE FITMANUAL: PASS
+L18 ROOMMERGE        PASS  GATE ROOMMERGE: PASS
+L18 WALKSKIP         PASS  GATE WALKSKIP: PASS
+L18 BUGBATCH         PASS  GATE BUGBATCH: PASS
+L18 QSPARITY         PASS  GATE QSPARITY: PASS
+L18 CREWLOAD         PASS  GATE CREWLOAD: PASS
+L18 PILOTPAGE        FAIL  GATE PILOTPAGE: FAIL (4)
+L18 STRUT            PASS  GATE STRUT: PASS
+L18 CITYHOST         PASS  GATE CITYHOST: PASS
+L18 PLANEFICHE       PASS  GATE PLANEFICHE: PASS
+L18 STORESPOT        PASS  GATE STORESPOT: PASS
+L18 TUTORWALK        PASS  GATE TUTORWALK: PASS
+L18 SNAPSHOTS        PASS  GATE SNAPSHOTS: PASS
+L18 LOAD             PASS  GATE LOAD: PASS
+L18 BUILT            PASS  GATE BUILT: PASS
+L19 ATMOS            PASS  GATE ATMOS: PASS
+L19 PILOTCANFLY      PASS  GATE PILOTCANFLY: PASS
+L19 STABILATOR       PASS  GATE STABILATOR: PASS
+L19 CTXRESTORE       PASS  GATE CTXRESTORE: PASS
+L19 TESTFIELD        PASS  GATE TESTFIELD: PASS
+L19 ASSETBUDGET      PASS  GATE ASSETBUDGET: PASS
+L19 SKISARDENT       FAIL  GATE SKISARDENT: FAIL (1)
+L19 DMGFPS           PASS  [alone --jobs=1] GATE DMGFPS: PASS
+L19 PAVEXACT         PASS  [alone --jobs=1] GATE PAVEXACT: PASS
+L19 ROADLOD          PASS  [alone --jobs=1] GATE ROADLOD: PASS
+L19 GEO              PASS  [alone --jobs=1] GATE GEO: PASS
+L19 PRECISE          PASS  [alone --jobs=1] GATE PRECISE: PASS
+L19 RAYINDEX         PASS  [alone --jobs=1] GATE RAYINDEX: PASS
+L19 ENGINE           PASS  [alone --jobs=1] GATE ENGINE: PASS
+L19 SIMWORKER-PAGE   PASS  [alone --jobs=1] GATE SIMWORKER-PAGE: PASS
+L19 SIMWORKER-EDGES  PASS  [alone --jobs=1] GATE SIMWORKER-EDGES: PASS
+L19 SIMWORKER-PLACE  PASS  [alone --jobs=1] GATE SIMWORKER-PLACE: PASS
+L19 SKIP-AMPHIB      PASS  [alone --jobs=1] GATE SKIP-AMPHIB: PASS
+L19 STRUTOPT         PASS  [alone --jobs=1] GATE STRUTOPT: PASS
+L19 HONESTY          PASS  [alone --jobs=1] GATE HONESTY: PASS
+L19 METKIT           PASS  [alone --jobs=1] GATE METKIT: PASS
+L19 WATERDAMP        PASS  [alone --jobs=1] GATE WATERDAMP: PASS
+L19 PLAYER           PASS  [alone --jobs=1] GATE PLAYER: PASS
+L19 PILOTS           PASS  [alone --jobs=1] GATE PILOTS: PASS
+L20 COVERIDLE        PASS  GATE COVERIDLE: PASS
+L20 GROUNDQUERY      PASS  GATE GROUNDQUERY: PASS
+L20 FMIST            PASS  GATE FMIST: PASS
+L20 ROUTE            FAIL  GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL
+L20 BOOT             PASS  GATE BOOT: PASS
+L20 WILGAGEAR        PASS  GATE WILGAGEAR: PASS
+L20 DMGCERTCOST      PASS  GATE DMGCERTCOST: PASS
+L20 DMGWIND          PASS  GATE DMGWIND: PASS
+L20 DMGINTEGRITY     PASS  GATE DMGINTEGRITY: PASS
+L20 DMGFABRIC        PASS  GATE DMGFABRIC: PASS
+L20 CUTFOLD          PASS  GATE CUTFOLD: PASS
+L20 FADES            PASS  GATE FADES: PASS
+L20 SURF             PASS  GATE SURF: PASS
+L20 BETA             PASS  GATE BETA: PASS
+L20 PANELGEAR        PASS  GATE PANELGEAR: PASS
+L20 COMMITHYGIENE    PASS  GATE COMMITHYGIENE: PASS
+L20 COOL             PASS  GATE COOL: PASS
+L20 PARTS            PASS  GATE PARTS: PASS
+L20 SCENERYED        FAIL  GATE SCENERYED: FAIL (1)
+L20 HULLOVER         PASS  GATE HULLOVER: PASS
+L20 TUTORFLY         FAIL  GATE TUTORFLY: FAIL
+L20 STAGES           FAIL  GATE STAGES: FAIL (185)
+L20 TUTORLOCK        PASS  GATE TUTORLOCK: PASS
+L20 BIOME            PASS  GATE BIOME: PASS
+L20 HOTHIGH          PASS  GATE HOTHIGH: PASS
+L21 CLOCK            PASS  GATE CLOCK: PASS
+L21 SLOPE            PASS  GATE SLOPE: PASS
+L21 MASS             PASS  GATE MASS: PASS
+L21 UISMOKE          PASS  GATE UISMOKE: PASS
+L21 PHONETAP         FAIL  GATE PHONETAP: FAIL (2)
+L21 DMGGEAR          FAIL  GATE DMGGEAR: FAIL
+L21 WORKSHOP         PASS  GATE WORKSHOP: PASS
+L21 DMGPAGEW         PASS  GATE DMGPAGEW: PASS
+L21 DMGPLOUGH        PASS  GATE DMGPLOUGH: PASS
+L21 DMGDETERMINISM   FAIL  GATE DMGDETERMINISM: FAIL
+L21 UILAYER          PASS  GATE UILAYER: PASS
+L21 LIVERYFRAME      PASS  GATE LIVERYFRAME: PASS
+L21 FRAMES           PASS  GATE FRAMES: PASS
+L21 NACLAG           PASS  GATE NACLAG: PASS
+L21 CGBAND           PASS  GATE CGBAND: PASS
+L21 APHONEST         PASS  GATE APHONEST: PASS
+L21 SITE             PASS  GATE SITE: PASS
+L21 DUST             PASS  GATE DUST: PASS
+L21 AFB0220          FAIL  GATE AFB0220: FAIL (3 of 40)
+L21 ROCKMAP          PASS  GATE ROCKMAP: PASS
+L21 WINGSTRUCT       PASS  GATE WINGSTRUCT: PASS
+L21 PERFBENCH        PASS  GATE PERFBENCH: PASS
+L21 RPM              PASS  GATE RPM: PASS
+L21 AUDIOENG         PASS  GATE AUDIOENG: PASS
+L22 CLIMATE          PASS  GATE CLIMATE: PASS
+L22 TAKEOFF          FAIL  GATE TAKEOFF: FAIL
+L22 ONEWAYLAND       PASS  GATE ONEWAYLAND: PASS
+L22 TREE             PASS  GATE TREE: PASS
+L22 EXPERIENCE       PASS  GATE EXPERIENCE: PASS
+L22 DMGFALL          PASS  GATE DMGFALL: PASS
+L22 DMGWRECK         PASS  GATE DMGWRECK: PASS
+L22 DMGHULL          PASS  GATE DMGHULL: PASS
+L22 DMGOCCUPANT      PASS  GATE DMGOCCUPANT: PASS
+L22 CARDS            PASS  GATE CARDS: PASS
+L22 LIVERYSET        PASS  GATE LIVERYSET: PASS
+L22 POSEHIDDEN       PASS  GATE POSEHIDDEN: PASS
+L22 KNIFE            PASS  GATE KNIFE: PASS
+L22 BENCHTIME        PASS  GATE BENCHTIME: PASS
+L22 GEAR             PASS  GATE GEAR: PASS
+L22 PREMISES         PASS  GATE PREMISES: PASS
+L22 SNOWMUDFX        PASS  GATE SNOWMUDFX: PASS
+L22 NOCONES          PASS  GATE NOCONES: PASS
+L22 SEAPLANE         PASS  GATE SEAPLANE: PASS
+L22 PROJECTS         PASS  GATE PROJECTS: PASS
+L22 HEADING          PASS  GATE HEADING: PASS
+L22 PANEL            PASS  GATE PANEL: PASS
+L22 SOAR             PASS  GATE SOAR: PASS
+L22 SOFTGPU          PASS  GATE SOFTGPU: PASS
+
+FAIL rows, word for word:
+  L13 INSTANT:
+    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (13.7 s)
+    roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.3 s)
+    noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.7 s)
+    dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.7 s)
+  L13 LAZY:
+    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  L14 TREESHEETS:
+    FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+  L15 TERRAINMATCH:
+    FAIL gamer w2 stand: |drawn - terrainH| p95 0.3 mm (<= 5), worst 38.6 (<= 30) off 0 creased / stepped points  (worst at 217.1,637.2 on apron:concrete)
+    FAIL gamer xw_rough stand: |drawn - terrainH| p95 5.7 mm (<= 5), worst 24.6 (<= 30) off 0 creased / stepped points  (worst at 461.1,272.4 on apron:gravel)
+    FAIL gamer w6 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 24.8 (<= 30) off 0 creased / stepped points  (worst at -4127.5,-22125.7 on apron:gravel)
+    FAIL gamer w7 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3079.1,-23807.9 on apron:dirt)
+    FAIL gamer w7 lane: |drawn - terrainH| p95 5.3 mm (<= 5), worst 14.6 (<= 30) off 0 creased / stepped points  (worst at -3088.2,-23809.4 on apron:dirt)
+    FAIL gamer w8 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 4455.3,-16195.2 on apron:dirt)
+    FAIL gamer w9 stand: |drawn - terrainH| p95 7.5 mm (<= 5), worst 26.1 (<= 30) off 0 creased / stepped points  (worst at 4742.9,-20274.8 on apron:gravel)
+    FAIL gamer w12 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3897.7,-15736.8 on apron:dirt)
+    FAIL gamer w13 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 3195.5,-6050.4 on apron:dirt)
+    FAIL gamer w14 stand: |drawn - terrainH| p95 6.4 mm (<= 5), worst 39.5 (<= 30) off 0 creased / stepped points  (worst at -4797.4,-13491.8 on apron:concrete)
+    FAIL gamer w15 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at 1113.2,-9104.9 on apron:dirt)
+    FAIL gamer w16 stand: |drawn - terrainH| p95 7.8 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at -617,-17176.3 on apron:dirt)
+    FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL gamer w16 lane: |drawn - terrainH| p95 11.1 mm (<= 5), worst 29.3 (<= 30) off 0 creased / stepped points  (worst at -604.9,-17188 on apron:dirt)
+    FAIL gamer w17 stand: |drawn - terrainH| p95 5.5 mm (<= 5), worst 39.5 (<= 30) off 1 creased / stepped points  (worst at 10786.5,-5788.1 on apron:dirt)
+    FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL gamer w17 lane: |drawn - terrainH| p95 8.1 mm (<= 5), worst 15.7 (<= 30) off 31 creased / stepped points  (worst at 10774.6,-5769.1 on apron:grass)
+    FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL gamer w23 stand: |drawn - terrainH| p95 7.9 mm (<= 5), worst 39.6 (<= 30) off 2 creased / stepped points  (worst at -1574.8,-8138.7 on apron:dirt)
+    FAIL gamer w23 lane: |drawn - terrainH| p95 6.4 mm (<= 5), worst 18.5 (<= 30) off 0 creased / stepped points  (worst at -1576.5,-8147.6 on apron:dirt)
+    FAIL gamer w24 stand: |drawn - terrainH| p95 7.7 mm (<= 5), worst 39.9 (<= 30) off 0 creased / stepped points  (worst at -4691.6,-15548 on apron:dirt)
+    FAIL gamer w24 lane: |drawn - terrainH| p95 6.1 mm (<= 5), worst 25.6 (<= 30) off 0 creased / stepped points  (worst at -4688,-15545.9 on apron:dirt)
+    FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst -20.1 mm, w17 jodel on tier (patch))
+    FAIL potato w2 stand: |drawn - terrainH| p95 0.3 mm (<= 5), worst 38.6 (<= 30) off 0 creased / stepped points  (worst at 217.1,637.2 on apron:concrete)
+    FAIL potato xw_rough stand: |drawn - terrainH| p95 5.7 mm (<= 5), worst 24.6 (<= 30) off 0 creased / stepped points  (worst at 461.1,272.4 on apron:gravel)
+    FAIL potato w6 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 24.8 (<= 30) off 0 creased / stepped points  (worst at -4127.5,-22125.7 on apron:gravel)
+    FAIL potato w7 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3079.1,-23807.9 on apron:dirt)
+    FAIL potato w7 lane: |drawn - terrainH| p95 5.3 mm (<= 5), worst 14.6 (<= 30) off 0 creased / stepped points  (worst at -3088.2,-23809.4 on apron:dirt)
+    FAIL potato w8 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 4455.3,-16195.2 on apron:dirt)
+    FAIL potato w9 stand: |drawn - terrainH| p95 7.5 mm (<= 5), worst 26.1 (<= 30) off 0 creased / stepped points  (worst at 4742.9,-20274.8 on apron:gravel)
+    FAIL potato w12 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3897.7,-15736.8 on apron:dirt)
+    FAIL potato w13 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 3195.5,-6050.4 on apron:dirt)
+    FAIL potato w14 stand: |drawn - terrainH| p95 6.4 mm (<= 5), worst 39.5 (<= 30) off 0 creased / stepped points  (worst at -4797.4,-13491.8 on apron:concrete)
+    FAIL potato w15 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at 1113.2,-9104.9 on apron:dirt)
+    FAIL potato w16 stand: |drawn - terrainH| p95 7.8 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at -617,-17176.3 on apron:dirt)
+    FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL potato w16 lane: |drawn - terrainH| p95 11.1 mm (<= 5), worst 29.3 (<= 30) off 0 creased / stepped points  (worst at -604.9,-17188 on apron:dirt)
+    FAIL potato w17 stand: |drawn - terrainH| p95 5.5 mm (<= 5), worst 39.5 (<= 30) off 1 creased / stepped points  (worst at 10786.5,-5788.1 on apron:dirt)
+    FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL potato w17 lane: |drawn - terrainH| p95 8.1 mm (<= 5), worst 15.7 (<= 30) off 31 creased / stepped points  (worst at 10774.6,-5769.1 on apron:grass)
+    FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL potato w23 stand: |drawn - terrainH| p95 7.9 mm (<= 5), worst 39.6 (<= 30) off 2 creased / stepped points  (worst at -1574.8,-8138.7 on apron:dirt)
+    FAIL potato w23 lane: |drawn - terrainH| p95 6.4 mm (<= 5), worst 18.5 (<= 30) off 0 creased / stepped points  (worst at -1576.5,-8147.6 on apron:dirt)
+    FAIL potato w24 stand: |drawn - terrainH| p95 7.7 mm (<= 5), worst 39.9 (<= 30) off 0 creased / stepped points  (worst at -4691.6,-15548 on apron:dirt)
+    FAIL potato w24 lane: |drawn - terrainH| p95 6.1 mm (<= 5), worst 25.6 (<= 30) off 0 creased / stepped points  (worst at -4688,-15545.9 on apron:dirt)
+    FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+    FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3917336 (patch 473472, pavement 3435672, tier 8192))
+    FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4143844 (patch 455536, pavement 3680116, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4694376 (patch 1250512, pavement 3435672, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4976180 (patch 1287872, pavement 3680116, tier 8192))
+  L15 JOINPARITY:
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  L16 MAPBAKE:
+    FAIL the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
+    FAIL the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+  L16 ROUNDTRIP:
+    FAIL cub: the page booted and made its five trips  (exit null: )
+    FAIL cessna: the page booted and made its five trips  (exit null: )
+  L17 TAILWHEEL:
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  L17 FLIGHTQ:
+    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+  L18 TAXICLEAR:
+    FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 3 stock build w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 3 stock build xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 3 stock build w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 3 stock build w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 Cessna 172 (F-HCSN) w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 3 Cessna 172 (F-HCSN) xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 3 Cessna 172 (F-HCSN) w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 3 Cessna 172 (F-HCSN) w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+    FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 6 Jolene w7 stock build route out[1] keeps 8.00 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+    FAIL 6 Jolene w7 Cessna 172 (F-HCSN) route out[1] keeps 8.50 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+    FAIL 6 Jolene w7 the user's Cub route out[1] keeps 8.35 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+    FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  L18 LINEUP:
+    FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  L18 DMGSCAR:
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  L18 PILOTPAGE:
+    FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+    FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+    FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+    FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  L19 SKISARDENT:
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  L20 ROUTE:
+    FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+  L20 TUTORFLY:
+    FAIL 0 the run ended well  (T6's job, flown: infeasible - never took off on w3 > HOME (116 s on the ground: HOLD>LINEUP>STOP>HOLD>ROLL>ABORT) - the page ended it as a stop and the career counted it (a step judged on stop.aero alone))
+    FAIL 1 the eight beats, in order  (T0,T1,T2,T3,T4,T5)
+    FAIL 1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | )
+    FAIL 1 the end is the checkpoint: 17 July, 12 000, the one seed  ({})
+    FAIL 1 ...the same state as "New career, no tutorial"
+    FAIL 1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([null,null,null])
+    FAIL 2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+    FAIL 2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},null])
+    FAIL 3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:never took off on w3 > HOME (116 s on the ground: HOLD>LINEUP>STOP>HOLD>ROLL>ABORT) - the page ended it as a stop and the career counted it (a step judged on stop.aero alone))
+    FAIL 3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+    FAIL 3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (undefined s flown)  ()
+    FAIL 3 the one job flown with its load: feasible, 3 flights, 1311 s  (HOME > w3              583 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              116 s  stop w3 (already loaded) | aboard 40 kg + 0 pax | 3059.3 m from the stand | abort || w3 > HOME              612 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the s)
+    FAIL 3 the tutorial's time in the air and on the taxiways  (undefined s)
+    FAIL 4 after the tutorial: the board is the pack's, nothing drawn, projects open
+    FAIL 4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without  | has )
+  L20 STAGES:
+    FAIL 2 [every track at 0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [every track at 0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [every track at 0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [every track at 0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [every track at 0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [field:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [field:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [field:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [field:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [field:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [field:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [field:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [field:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [field:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [field:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [field:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [field:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [field:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [field:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [field:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [minedock:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [minedock:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [minedock:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [minedock:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [minedock:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [minedock:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [minedock:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [minedock:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [minedock:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [minedock:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [minedock:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [minedock:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [minedock:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [minedock:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [minedock:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [minedock:3] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [minedock:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [minedock:3] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [minedock:3] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [minedock:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [resort:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [resort:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [resort:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [resort:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [resort:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [resort:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [resort:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [resort:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [resort:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [resort:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [resort:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [resort:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [resort:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [resort:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [resort:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [survey:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [survey:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [survey:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [survey:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [survey:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [survey:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [survey:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [survey:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [survey:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [survey:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [survey:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [survey:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [survey:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [survey:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [survey:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [clients:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [clients:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [clients:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [clients:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [clients:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [clients:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [clients:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [clients:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [clients:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [clients:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [observatory:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [observatory:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [observatory:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [observatory:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [observatory:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [observatory:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [observatory:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [observatory:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [observatory:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [observatory:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [observatory:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [observatory:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [observatory:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [observatory:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [observatory:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [home:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [home:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [home:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [home:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [home:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [home:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [home:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [home:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [home:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [home:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [home:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [home:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [home:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [home:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [home:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [home:3] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [home:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [home:3] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [home:3] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [home:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [home:4] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [home:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [home:4] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [home:4] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [home:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [home:5] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [home:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [home:5] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [home:5] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [home:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [community:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [community:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [community:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [community:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [community:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [community:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [community:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [community:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [community:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [community:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [community:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [community:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [community:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [community:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [community:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [community:3] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [community:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [community:3] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [community:3] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [community:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [community:4] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [community:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [community:4] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [community:4] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [community:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [community:5] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [community:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [community:5] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [community:5] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [community:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [community:6] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [community:6] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [community:6] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [community:6] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [community:6] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [heritage:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [heritage:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [heritage:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [heritage:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [heritage:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [heritage:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [heritage:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [heritage:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [heritage:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [heritage:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [lumber:0] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [lumber:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [lumber:0] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [lumber:0] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [lumber:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [lumber:1] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [lumber:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [lumber:1] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [lumber:1] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [lumber:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+    FAIL 2 [lumber:2] w2 pattern sound  (route out[0] leaves the flat ground at (211, 643))
+    FAIL 2 [lumber:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+    FAIL 2 [lumber:2] w18 pattern sound  (route out[0] leaves the flat ground at (8064, 171))
+    FAIL 2 [lumber:2] w24 pattern sound  (route out[0] leaves the flat ground at (-4686, -15554))
+    FAIL 3 [lumber:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  L21 PHONETAP:
+    [0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    [1.2s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  L21 DMGGEAR:
+    FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+    FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+    FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+    FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+  L21 DMGDETERMINISM:
+    FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+    FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+    FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+    FAIL  cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+    FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+    FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+    FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+    FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+    FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+    FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+    FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+    FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+    FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+    FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+    FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+    FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+  L21 AFB0220:
+    FAIL the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)
+    FAIL the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ABORT > STOPPED; the CG -24.98 m across, 464 m along from xw_rough's centre - OFF xw_rough; none crashed, 0 members broken)
+    FAIL flown off w2 onto the rough lane, the C172 lands fine (none; none crashed, 0 members broken)
+  L21 PERFBENCH:
+    FAIL 1 the game menu's row "Benchmark"
+    FAIL 1 the resume disarms first (a reload in the run starts nothing)
+    FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+    FAIL 2 until.stoppedAt: STOPPED on that strip
+    FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+    FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+    FAIL 6 cold AND warm: a second launch with the cache kept
+  L22 TAKEOFF:
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+SKIPs: none

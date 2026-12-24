@@ -1,0 +1,16 @@
+===== ALONE AGAIN 2026-12-24T02:01:33Z: node tools/run_gates.js --no-build --verbose --jobs=1 --only=DESTTO
+=== DESTTO ===
+ltd:cub: ok (235 s)
+  ltd:metal: ok (860 s)
+  ltd:floats: ok (290 s)
+  air:cub: ok (61 s)
+  ltd:jodel: ok (290 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+DESTTO    FAIL  1800.2 s
+total           1800.2 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T02:31:33Z (124 = cut at 1900 s)
