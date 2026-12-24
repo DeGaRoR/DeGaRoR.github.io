@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T14:17:51Z (UTC)
+- updated: 2026-12-24T15:09:51Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (perf-garage-3 here; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
