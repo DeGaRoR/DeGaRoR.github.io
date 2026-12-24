@@ -1046,6 +1046,7 @@
    "fltKitPrevN": 0,
    "fltKitPrevMat": 0,
    "fltKitPrevPitch": -1,
+   "fltKitPrevDrop": 0,
    "acc_fuelCap_sL": 0,
    "acc_fuelCap_lv": 0,
    "acc_fuelCapWing_sL": 0,
