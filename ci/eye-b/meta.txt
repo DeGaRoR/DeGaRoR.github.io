@@ -7,3 +7,4 @@ S1-fetch: 2026-12-24T08:48:13Z -> 2026-12-24T08:48:31Z exit 0: git fetch -q orig
 S2-head: 2026-12-24T08:48:31Z -> 2026-12-24T08:48:31Z exit 0: test "$(git rev-parse HEAD)" = "c68b63423c3c3c6645ef14802441e7d3ac8360fa" && echo "HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa, checked" || { echo WRONG HEAD; exit 9; }
 HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa, checked
 S3-build: 2026-12-24T08:48:31Z -> 2026-12-24T08:48:34Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-24T08:48:42Z -> 2026-12-24T09:14:12Z exit 0: cd flyDiy && echo "SIDE branch HEAD $(git rev-parse HEAD)"; for t in drive_trip:trip tow:tow trailer:trailer; do f=${t%%:*}; n=${t##*:}; node tools/_${f}_check.js > /workspace/worker6/eye-b-files/${n}_branch.txt 2>&1; echo "EXIT branch _${f}_check.js $?"; done

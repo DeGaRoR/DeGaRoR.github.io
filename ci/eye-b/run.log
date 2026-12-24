@@ -13,3 +13,11 @@ HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa, checked
 tools/flight_core.js (5347.0 KB), index.html (22030.4 KB), dev.html (156.3 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 42ed976e86f3 (513 named inputs), 2941 ms
 
 ##### S3-build exit 0 (2026-12-24T08:48:34Z)
+
+##### G1 (2026-12-24T08:48:42Z): cd /workspace/wt-eye-b && cd flyDiy && echo "SIDE branch HEAD $(git rev-parse HEAD)"; for t in drive_trip:trip tow:tow trailer:trailer; do f=${t%%:*}; n=${t##*:}; node tools/_${f}_check.js > /workspace/worker6/eye-b-files/${n}_branch.txt 2>&1; echo "EXIT branch _${f}_check.js $?"; done
+SIDE branch HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa
+EXIT branch _drive_trip_check.js 1
+EXIT branch _tow_check.js 1
+EXIT branch _trailer_check.js 0
+
+##### G1 exit 0 (2026-12-24T09:14:12Z)
