@@ -1,0 +1,13 @@
+### B20 2026-12-23T23:58:38Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=LIVERYREACH,LIVERY,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER,SURF,LIGHT,CABINLAMP
+[run_gates] 1/12 jobs done · running STICKERFIT 30 s, LIVERYSET 25 s
+[run_gates] 3/12 jobs done · running STICKERFIT 60 s, LIVERYSTROKE 2 s
+=== LIVERYREACH ===
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+[run_gates] 7/12 jobs done · running STICKERFIT 90 s, WEATHER 2 s
+[run_gates] 10/12 jobs done · running STICKERFIT 120 s, CABINLAMP 14 s
+[run_gates] 10/12 jobs done · running STICKERFIT 150 s, CABINLAMP 44 s
