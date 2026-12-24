@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 3 of 10 in; card 23/4/0 so far; card reds on master: 0 of 4; NEW rows so far 0 (none)
+RUNNING brutus1-g1: card lines 4 of 10 in; card 31/5/0 so far; card reds on master: 0 of 5; NEW rows so far 0 (none)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -29,15 +29,15 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   DAY                  card: GATE DAY: PASS [card_L03.log]  ||  master: -
   CLOUDGHOST           card: GATE CLOUDGHOST: PASS [card_L03.log]  ||  master: -
   FLAPS                card: GATE FLAPS: PASS [card_L03.log]  ||  master: -
-  RODROW               card: not run yet  ||  master: -
-  MASS                 card: not run yet  ||  master: -
-  TOTEM                card: not run yet  ||  master: -
-  ANIMALS              card: not run yet  ||  master: -
-  DMGNOSEOVER          card: not run yet  ||  master: -
-  PROGRAMS             card: not run yet  ||  master: -
-  GRASSSIDES           card: not run yet  ||  master: -
-  MATONCE              card: not run yet  ||  master: -
-  BOATLAB              card: not run yet  ||  master: -
+  RODROW               card: GATE RODROW: PASS [card_L04.log]  ||  master: -
+  MASS                 card: GATE MASS: PASS [card_L04.log]  ||  master: -
+  TOTEM                card: GATE TOTEM: PASS [card_L04.log]  ||  master: -
+  ANIMALS              card: GATE ANIMALS: PASS [card_L04.log]  ||  master: -
+  DMGNOSEOVER          card: GATE DMGNOSEOVER: PASS [card_L04.log]  ||  master: -
+  PROGRAMS             card: GATE PROGRAMS: FAIL (1) [card_L04.log]  ||  master: not run yet
+  GRASSSIDES           card: GATE GRASSSIDES: PASS [card_L04.log]  ||  master: -
+  MATONCE              card: GATE MATONCE: PASS [card_L04.log]  ||  master: -
+  BOATLAB              card: GATE BOATLAB: PASS [card_L04.log]  ||  master: -
   SHADOWSKY            card: not run yet  ||  master: -
   SPLAT                card: not run yet  ||  master: -
   LIVERY               card: not run yet  ||  master: -
@@ -103,8 +103,11 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
       (master not run yet) FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
       (master not run yet) FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
       (master not run yet) FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  PROGRAMS: card GATE PROGRAMS: FAIL (1) | master not run yet
+      (master not run yet) FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
 
 == LOGS
   card_L01.log
   card_L02.log
   card_L03.log
+  card_L04.log
