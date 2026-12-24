@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T04:25:06Z (UTC)
+- updated: 2026-12-24T05:04:40Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (rset1 here). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -31,7 +31,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- rset1 (from * World · airfields, WS-579; 80d6e86d5 = claude/pav-prof-1, no '(built)' commit, so built first; ROADLOD, FRAMECOST, ROUNDTRIP at --jobs=1; all node: FRAMECOST counts on a virtual clock): HERE since 04:25Z. out: claude/ci-results-rset1
+- rset1 (from * World · airfields, WS-579; 80d6e86d5 = claude/pav-prof-1, no '(built)' commit, so built first; ROADLOD, FRAMECOST, ROUNDTRIP at --jobs=1; all node: FRAMECOST counts on a virtual clock): HERE since 04:25Z. FRAMECOST FAIL (23), ROADLOD FAIL (5); ROUNDTRIP CUT at 1800 s (ETIMEDOUT), re-running alone with a 3 h runner copy since 05:05Z. out: claude/ci-results-rset1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
