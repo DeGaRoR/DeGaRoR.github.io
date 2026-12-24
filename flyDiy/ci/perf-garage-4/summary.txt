@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T22:36:42Z) - steps run one at a time
+PARTIAL (2026-12-24T23:00:12Z) - steps run one at a time
 JOB perf-garage-4 (from * A0 Assist via WORKER-9, LANDING; no ready pushed), run by WORKER-9's helper.
 CARD claude/perf-garage-2 46f3f1d9303fa199cd70ba808e6f24fc65ee5fa5 (build ee65cb6085aa); BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada); each in its own fresh worktree, HEAD checked, built there only (never committed); one side after the other; nproc 4, node v22.24.0.
 Run 2 used an untracked copy of run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000' (tools/_run_gates_long.js, deleted after), as WORKER-9 asked.
@@ -24,14 +24,14 @@ POSEHIDDEN     | PASS                                         | pending/not in l
 ROOMMERGE      | PASS                                         | pending/not in log                          
 COMMITHYGIENE  | PASS                                         | pending/not in log                          
 FRAMECOST      | FAIL (17)                                    | pending/not in log                          
-ROUNDTRIP      | pending/not in log                           | pending/not in log                          
+ROUNDTRIP      | FAIL (2)                                     | pending/not in log                          
 INSTANT        | pending/not in log                           | pending/not in log                          
 SHEDSHADOW     | pending/not in log                           | pending/not in log                          
 HANGARVIEW     | pending/not in log                           | pending/not in log                          
 UISMOKE        | PASS                                         | pending/not in log                          
 UISMOKE-PHONE  | PASS                                         | pending/not in log                          
 PHONEBENCH     | PASS                                         | pending/not in log                          
-PLANETHUMB     | pending/not in log                           | pending/not in log                          
+PLANETHUMB     | PASS                                         | pending/not in log                          
 INSTANTREL     | pending/not in log                           | pending/not in log                          
 GARAGEBUGS-PAGE | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 GARAGETAPS     | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
@@ -56,6 +56,8 @@ PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER
   [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
   [FRAMECOST]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
   [FRAMECOST]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+  [ROUNDTRIP]   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  [ROUNDTRIP]   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
 
 === every FAIL/red row on base (word for word; DIFFER rows with their @N short:/long: lines):
   (none)
