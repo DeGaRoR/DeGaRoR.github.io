@@ -6871,10 +6871,30 @@
   }
   const cutOwnHook = m => Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : (m._atmoHook || null);
   const cutFolded = h => !!h && h.toString().indexOf(CUT_FOLD_TAG) >= 0;   // (folded anywhere in the chain: a band or a scuff round it)
+  // ?defmap=1 (SKIN-PROGRAMS parts fold 1, * Livery 24 Dec, plans/MATERIAL-TABLE-2026-12-24.md A1; OFF by default - a
+  // MEASURE for the census, the stills and Perf Lead's A/B): ONE DEFAULT MAP. three keys a program on whether a material
+  // has a map, so a part with a texture and the same part without one link two programs (the census: 3 such pairs a light
+  // tier among the craft's plain part materials). Here a plain part (Standard / Physical / Basic, no hook of its own,
+  // no map) takes one shared 1x1 WHITE texture (sRGB: white decodes to 1): diffuse x 1, alpha x 1 - the same pixels -
+  // and shares the textured part's program. A geometry with no uv reads the attribute's generic value: any uv samples
+  // the one texel. Only the craft's folded materials (this path: a freshly built model, before its first compile)
+  const DEFMAP = LABQ('defmap=1');
+  let defMapTex = null;
+  function brkDefMap(m) {
+    if (!DEFMAP || m.map || !(m.isMeshStandardMaterial || m.isMeshBasicMaterial)) return false;
+    if (!defMapTex) {
+      defMapTex = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+      defMapTex.colorSpace = THREE.SRGBColorSpace; defMapTex.name = 'defmap:white'; defMapTex.needsUpdate = true;
+    }
+    m.map = defMapTex;
+    return true;
+  }
+  if (typeof window !== 'undefined') window.FLYDIY_DEFMAP = () => ({ on: DEFMAP, tex: !!defMapTex });
   function brkCutFoldMat(m) {
     if (!CUTFOLD || !m || !m.isMaterial || m.isShaderMaterial || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey')) return false;
     const own = cutOwnHook(m);
     if (cutFolded(own)) return false;
+    if (!own) brkDefMap(m);   // (?defmap=1: off by default)
     m.onBeforeCompile = brkCutFoldHook(own);   // (no needsUpdate: a material already linked keeps its program; its copy links the folded one, as before)
     return true;
   }
