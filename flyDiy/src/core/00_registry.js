@@ -1498,7 +1498,11 @@ const GROUND_DEF = GROUND_SURF[0];
 // the powder, where real fresh snow takes a ski deeper and then stiffens as it compacts - a two-regime snow is the SKIS
 // session's to add if its gates need it (a row field, absent = this law)
 const GROUND_SOFT = {
-  8:  { k: 3.0e7, n: 1.0, zMax: 0.03, ski: [0.04, 0.08] },   // packed: a little loose on a rolled base, cold (ski: ideal)
+  // SKI-MU (A0 24 Dec, the ski-roll table with Pilot): packed was 0.04 / 0.08 - SKI-REFERENCES 4.6's "ideal, -3 C
+  // 0.03-0.05" optimum, glare-ice slippery for a rolled strip (a PC-6 from 22 m/s on the flat needed ~620 m; real ski
+  // landings on packed run "a few hundred metres"). Now 0.08 / 0.16: between 4.6's ideal (0.03-0.05) and cold dry
+  // (-10 C or colder, 0.10-0.20) bands, at wet's low edge (0.08-0.12), breakout "about 2x kinetic" (4.1)
+  8:  { k: 3.0e7, n: 1.0, zMax: 0.03, ski: [0.08, 0.16] },   // packed: a little loose on a rolled base (ski: a rolled strip's texture)
   // DEEP SNOW (the user, 15 Nov: "model the deep snow wheel effect ... I would expect this to fail without skis. That's the
   // whole point"): powder and wet snow are a VIRGIN layer, not a settled strip - Bekker's own fresh-snow stiffness (Wong's
   // table: n 1.6, kc 4.37 kN/m^2.6, kphi 196.72 kN/m^3.6 -> ~2e5 at a tyre's width; SKIS' sole reads the same), so a tyre
