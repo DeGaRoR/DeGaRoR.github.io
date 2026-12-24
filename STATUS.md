@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:43:28Z)
+# WORKER-3 status (2026-12-24T21:43:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1988,6 +1988,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   - budget vs master d1a754b94: potato HOME stand 3362452 -> 3609634; potato HOME taxi 3590962 -> 3836142; gamer HOME stand 4111812 -> 4386674; gamer HOME taxi 4409394 -> 4668478 (pavement 3127970/3372414, tier 8192)
   (Helper 7's wording; the rows are word for word in summary.txt.)
   Your 0ef223e53 addendum was missed before DONE: helper 7 is now asked to add the TERRAINMATCH-only run on 0ef223e53 (terrainmatch_0ef223.log) to the same branch, before its next jobs.
+[21:43Z] * Planes · fleet fixes: beacontie-g1 A1 heads-up and QUESTION. _beacon_tie_fleet.js reports 'cards 106' (not ~75) and runs them one at a time at ~210 s per card (cub 211 s 'same', jodel 207 s 'same'): ~6 h in all. I've raised its limit to 7 h on helper 8, which pushes A1.log about every 30 min (card count, every non-'same' line word for word, the TIEFLEET lines). If you'd rather stop it, or pick a subset of cards, say so: it stops with a partial and a DONE line noting N of 106. Tree B passed in full (posted earlier).
 
 ## Running now
 none
