@@ -226,12 +226,18 @@ function makeTowHands(sim, o) {
   // with it to WING_RUN.V (a sprint), then lets go; the ailerons have the air by then. Its tip: the node farthest to the
   // right at the start
   // right at the start (makeWingRunner below - WS-090 shares it with the winch launch and a launch flown by hand)
-  let bank0 = null, pitch0 = null, head0 = null, pull = 0, gI = 0; const rel = {};   // (rel: the release eased, TOW_REL)
+  let bank0 = null, pitch0 = null, head0 = null, pull = 0, gI = 0, bF = null, rF = 0; const rel = {};   // (rel: the release eased, TOW_REL)
   const runner = o.wingRunner !== false ? makeWingRunner(sim) : null;
   const hands = (tow, dt) => {
     const A = sim.axes(), xA = A[0], zR = A[2], cg = sim.cgPos(), agl = cg[1] - g0, v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
     const pitch = Math.asin(cl(-xA[1], 1)) * 57.3, bankR = -Math.asin(cl(zR[1], 1)) * 57.3;
     const rate = bank0 == null || !(dt > 0) ? 0 : (bankR - bank0) / dt; bank0 = bankR;
+    // GLIDERS (WS-524, 24 Dec): THE ROLL'S RATE SMOOTHED, as the wing runner's (makeWingRunner, gliders-fix3): the bank read off
+    // the lattice carries the wing's own flex, and its frame-to-frame rate flipped the ground aileron between +-0.7 every
+    // step - on the Archaeopteryx's car tow it twisted the wing into its tip-skid struts, which yielded at the rotation
+    // (gliders-skid2: first at cap t 10.60, the sized frame); the winch's hands carry no rate and showed none
+    const bPrev = bF, k1 = dt > 0 ? Math.min(1, dt / WING_RUN.tauB) : 1, k2 = dt > 0 ? Math.min(1, dt / WING_RUN.tauR) : 1;
+    bF = bF == null ? bankR : bF + (bankR - bF) * k1; rF += ((bPrev == null || !(dt > 0) ? 0 : (bF - bPrev) / dt) - rF) * k2;
     const pRate = pitch0 == null || !(dt > 0) ? 0 : (pitch - pitch0) / dt; pitch0 = pitch;
     const gam = Math.atan2(v[1], Math.hypot(v[0], v[2])) * 57.3;   // (the flight path's angle)
     hands.runF = runner ? runner(dt) : 0;
@@ -272,7 +278,7 @@ function makeTowHands(sim, o) {
     }
     // (the wings on the ROLL: firmer, damped by the bank's rate and with no heading in them - on one wheel a drift of 8 deg
     //  puts a 15 m wing's tip on the grass, and its drag then rolls the glider over; in the air as before)
-    sim.ctl.da = onG ? cl(-0.08 * bankR - 0.02 * rate, 0.7) : cl(-0.03 * bankR + 0.02 * headL, 0.7);
+    sim.ctl.da = onG ? cl(-0.08 * bF - 0.02 * rF, 0.7) : cl(-0.03 * bankR + 0.02 * headL, 0.7);
     // (the rudder DAMPED by the heading's rate: undamped, the nose swung 4.6 deg either side of the line in 0.7 s, and on
     //  one tall wheel each swing's tyre force - 0.8 m under the CG - rolled the glider; at the lift-off the ailerons lost it)
     const hRate = head0 == null || !(dt > 0) ? 0 : (headL - head0) / dt; head0 = headL;
