@@ -6758,11 +6758,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // the ring after a reveal (115 s against more than 120) but a taxiing frame's step went from 4.7 / 12 ms (p50 / p95) to 10.8 / 19, and in
       // low flight, the ring whole, they bought nothing (p95 9 -> 13 ms). Moving (over paceStillMps in the last paceStillS) = budgetMs a frame
       FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = FILL.paceStillMps || 2; FILL.paceStillS = FILL.paceStillS || 1;
-      // TREE-FLAT (Perf Lead 24 Dec, the 1060 / 3080 benches of 23 Dec): THE DEFAULT IS FLAT AGAIN - FILL.budgetMs a frame. TREE-PACE's
+      // TREE-FLAT (Perf Lead 24 Dec, the 1060 / 3080 benches of 23 Dec): FLAT (FILL.budgetMs a frame) IS OFFERED AS THE DEFAULT; the user decides. TREE-PACE's
       // feedback gave a slow frame MORE fill, which kept it slow: 1060 Retro rolling w15 work 31.8-32.9 ms against 25.4-26.1 flat, low
       // over HOME 26-83 against 22.2-22.4, the 3080's steady-30 67 % against 87 %; the woods finish ~10 % later flat (243 -> 266 s).
       // ?treepace=pace (or =1) brings TREE-PACE back; ?treepace=0 (or =flat) is flat, as the old A/B URLs say. TREE_FILL.paceMode(m) live.
-      const TREE_PACE_DEFAULT = 'flat';   // <- THE ONE LINE: 'pace' makes TREE-PACE's feedback the default again
+      const TREE_PACE_DEFAULT = 'pace';   // <- THE ONE LINE, THE USER'S CALL: 'flat' = the flat 4 ms (asked 24 Dec), 'pace' = TREE-PACE (today, until a yes)
       { const q = typeof location !== 'undefined' && /[?&]treepace=([^&]*)/.exec(location.search || ''), v = q ? q[1] : '';
         FILL.paceMode = v === 'pace' || v === '1' ? 'pace' : v === '0' || v === 'flat' ? 'flat' : TREE_PACE_DEFAULT; }
       FILL.pace = FILL.paceMode === 'pace';

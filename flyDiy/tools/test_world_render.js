@@ -499,7 +499,7 @@ for (const m of trees.slice(0, 5))
 //     clock, faked here (the user's 1660 log: the taxi's step went 4.7 / 12 -> 10.8 / 19 ms when every slow frame had them)
 //     (TREE-FLAT, 24 Dec: TREE-PACE is ?treepace=pace now, no longer the default - S5 runs under TREE_FILL.paceMode('pace'))
 //  S6 (TREE-FLAT, Perf Lead 24 Dec) THE DEFAULT STEP IS FLAT AND A STEP KEEPS ITS GRANT:
-//     a the default is 'flat', on ONE line (TREE_PACE_DEFAULT); ?treepace=0 / =flat flat, =pace / =1 TREE-PACE, anything else the default
+//     a the default is 'flat' or 'pace' (the user's call), on ONE line (TREE_PACE_DEFAULT); ?treepace=0 / =flat flat, =pace / =1 TREE-PACE, anything else the default
 //     b flat: the allowance is FILL.budgetMs at every frame rate, standing or moving; 'pace': TREE-PACE's formula exactly
 //       (min(max(budgetMs, paceMaxMs), budgetMs x max(1, min(250, frame ms) x 0.06)), standing); TREE_FILL.stat()'s books are there
 //     c on a fake clock that walks, makes meshes and writes trees at a cost, no step runs past its grant by more than the unit it ended
@@ -580,7 +580,7 @@ for (const m of trees.slice(0, 5))
       // a: the one line, and the URL's word
       const defs = RW.match(/^\s*const TREE_PACE_DEFAULT = '(\w+)';/mg) || [], def = /'(\w+)'/.exec(defs[0] || '');
       const blk = /\{ const q = typeof location !== 'undefined' && \/\[\?&\]treepace=[^\n]*\n[^\n]*TREE_PACE_DEFAULT; \}/.exec(RW);
-      chk(defs.length === 1 && def && def[1] === 'flat', 'S6a the default is not ONE line TREE_PACE_DEFAULT = \'flat\' (' + defs.length + ' lines)');
+      chk(defs.length === 1 && def && (def[1] === 'flat' || def[1] === 'pace'), 'S6a the default is not ONE line TREE_PACE_DEFAULT = \'flat\' or \'pace\' (' + defs.length + ' lines)');
       chk(TF.paceMode() === 'flat' && TF.stat().mode === 'flat', 'S6a the fill does not start flat (' + TF.paceMode() + ')');
       if (blk) {
         const parse = (search, d) => { const F = {}; new Function('location', 'FILL', 'TREE_PACE_DEFAULT', blk[0])(search === null ? undefined : { search }, F, d); return F.paceMode; };
