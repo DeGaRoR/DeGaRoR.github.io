@@ -1,0 +1,33 @@
+tools/flight_core.js (5344.2 KB), index.html (22015.0 KB), dev.html (156.3 KB), career_core.51ee2b1b.js (688.2 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 43340960cfc9 (513 named inputs), 2586 ms
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+(exit code 1)
+
+──────── summary ────────
+ROLLANIM  FAIL    47.9 s
+total             47.9 s
+
+BATTERY: FAIL — never deliver red.
+=== ROLLANIM ===
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    44.0 s
+total             44.0 s
+
+BATTERY: PASS
+=== ROLLANIM ===
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    47.8 s
+total             47.8 s
+
+BATTERY: PASS

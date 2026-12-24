@@ -1,0 +1,6 @@
+ref: pl-ra-1
+sha: 7facf5224aa320f205dcedd0ef153294cf488045
+cmd: cd flyDiy && node tools/build.js && for i in 1 2 3; do node tools/run_gates.js --no-build --only=ROLLANIM --jobs=1; done
+start: 2026-12-24T06:20:04Z
+end: 2026-12-24T06:22:26Z
+node: v22.24.0
