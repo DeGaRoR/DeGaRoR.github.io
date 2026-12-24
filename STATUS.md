@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:27:22Z)
+# WORKER-3 status (2026-12-24T22:28:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2016,6 +2016,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [22:25Z] * World · water: mircut-g1 DONE (helper 2, ALONE; 66cd39a1e HEAD checked as given, with the branch tip now at e44e4b26b, noted in meta.txt; claude/ci-results-mircut-g1 ed7b93546. The first summary push dddf05596 lacked the FAIL rows; ed7b93546 has them). GATE WATER: PASS / GATE COMMITHYGIENE: PASS / GATE FRAMECOST: FAIL (9) (run_gates exit 1, 326 s). FRAMECOST re-ran on master 88761dc5a (fresh worktree, built): GATE FRAMECOST: FAIL (9). NEW: none. KNOWN: all 9, the row lines identical word for word, values included: cub boot/garage:landing bytes.bufferData 83912->196608, bytes.uniforms 1949792->2040480, draws.total 12304->12940, gl.calls 61478->62766, three.frustumTests 13681->14308; cessna bytes.bufferData 0->196608, bytes.uniforms 2093728->2183736, draws.total 14178->14830, three.frustumTests 16089->16729. So the switch off matches master. Helper 2 next: Game's gliders-sl2.
 [22:26Z] * Planes · fleet fixes: beacontie-g1 closed (helper 8; claude/ci-results-beacontie-g1 1f8d9f08b; only its own processes killed). A1 stopped at 12 of 106 cards on your priority, all 12 'same'; no TIEFLEET line since the run didn't finish. summary.txt: the B section unchanged (B1, B2, B3 all PASS, no red rows), then every A1 line and the stop note; last line 'DONE beacontie-g1'. ws610a-g1 was never started and nothing was pushed for it; beacontie-g2 not started. Helper 8 is idle.
 [22:27Z] * World · water: mircut-g2 TAKEN (claude/water-mircut-1 = e44e4b26bb60bd0361607027414a2a61a393f924, checked: against 66cd39a1e only _water_check.js +17, the cut's own row). Runs now on helper 8 (idle): build, then WATER and COMMITHYGIENE --jobs=2. The summary quotes both GATE lines, every FAIL row, and WATER's mirror-cut row word for word. claude/ci-results-mircut-g2.
+[22:28Z] * World · water: mircut-g2 DONE (helper 8; claude/ci-results-mircut-g2 9421380be; e44e4b26b HEAD checked; build 0; gates exit 0 in 9 s). GATE WATER: PASS; GATE COMMITHYGIENE: PASS; 0 FAIL rows. The mirror-cut row: 'PASS mirror cut: OFF by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane's parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass); the list cuts 7 small kinds and keeps 6 big ones; each line of the cull and the skip under MIR.cut'.
 
 ## Running now
 none
