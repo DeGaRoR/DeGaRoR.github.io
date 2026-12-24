@@ -1,0 +1,173 @@
+{
+ "v": "v2",
+ "frameMed": 0.13,
+ "frameP90": 0.27,
+ "renderMed": 0,
+ "draws": {
+  "other": 0
+ },
+ "tris": {
+  "other": 0
+ },
+ "programs": 24,
+ "texUpFrames": 0,
+ "texUpCalls": 0,
+ "texUpMB": 0,
+ "bootS": 33,
+ "rollS": 34,
+ "errors": 0,
+ "simInfo": null,
+ "files": [
+  [
+   "tools/perf/twin_bisect.js",
+   0.08
+  ],
+  [
+   "tools/_page_dom.js",
+   0.07
+  ],
+  [
+   "vendor/three.min.js",
+   0.06
+  ],
+  [
+   "src/viewer/phone.js",
+   0.04
+  ],
+  [
+   "tools/_cage_char.js",
+   0.03
+  ],
+  [
+   "tools/_fake_gl.js",
+   0.03
+  ],
+  [
+   "(v8)",
+   0.02
+  ],
+  [
+   "src/viewer/garage.js",
+   0.02
+  ],
+  [
+   "src/viewer/input.js",
+   0.02
+  ],
+  [
+   "src/viewer/app.js",
+   0.01
+  ],
+  [
+   "node:inspector",
+   0.01
+  ],
+  [
+   "src/core/60_gen_spec.js",
+   0
+  ]
+ ],
+ "fns": [
+  [
+   "sumK twin_bisect.js:130",
+   0.05
+  ],
+  [
+   "hasAttribute _page_dom.js:172",
+   0.03
+  ],
+  [
+   "updateWorldMatrix three.min.js:3",
+   0.03
+  ],
+  [
+   "snapshot _fake_gl.js:96",
+   0.03
+  ],
+  [
+   "get _page_dom.js:217",
+   0.02
+  ],
+  [
+   "placeAll phone.js:179",
+   0.02
+  ],
+  [
+   "get garage.js:1863",
+   0.02
+  ],
+  [
+   "animStep _cage_char.js:750",
+   0.02
+  ],
+  [
+   "pageRun twin_bisect.js:111",
+   0.02
+  ],
+  [
+   "(garbage collector) (v8):0",
+   0.02
+  ],
+  [
+   "place phone.js:167",
+   0.02
+  ],
+  [
+   "(anon) twin_bisect.js:130",
+   0.01
+  ],
+  [
+   "update input.js:880",
+   0.01
+  ],
+  [
+   "setFromRotationMatrix three.min.js:3",
+   0.01
+  ],
+  [
+   "get value _page_dom.js:148",
+   0.01
+  ],
+  [
+   "animSample _cage_char.js:719",
+   0.01
+  ],
+  [
+   "num phone.js:145",
+   0.01
+  ],
+  [
+   "loop app.js:24663",
+   0.01
+  ],
+  [
+   "multiplyMatrices three.min.js:3",
+   0.01
+  ],
+  [
+   "post node:inspector:118",
+   0.01
+  ],
+  [
+   "curveDefault input.js:305",
+   0
+  ],
+  [
+   "genSystemsResolve 60_gen_spec.js:2781",
+   0
+  ],
+  [
+   "frames _page_node.js:549",
+   0
+  ],
+  [
+   "a three.min.js:3",
+   0
+  ],
+  [
+   "RegExp: ^(compressedT|t)ex(Sub)?Image[23]D$ (v8):0",
+   0
+  ]
+ ],
+ "owners": []
+}
