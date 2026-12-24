@@ -1,0 +1,5 @@
+RUNNING zones-full-1-ab: IMPSHARE PASS, CLOUDSOFT NOT RUN yet
+zones-full-1-ab (via WORKER-2): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d; each gate alone; verdicts from each gate's own GATE lines only (see meta.txt)
+
+IMPSHARE PASS  [GATE lines: PASS] [IMPSHARE.log]
+CLOUDSOFT NOT RUN yet

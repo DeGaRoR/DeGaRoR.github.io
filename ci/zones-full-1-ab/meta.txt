@@ -1,0 +1,5 @@
+job: zones-full-1-ab (via WORKER-2). ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d in /workspace/wt; built here with node tools/build.js, never committed; each gate alone, one after the other, from flyDiy/: timeout 1900 node tools/run_gates.js --no-build --verbose --jobs=1 --only=IMPSHARE (gate per run); verdict from the gate's own GATE lines only; exit >= 124 or no GATE line = NO VERDICT
+clean checkout of c383342fa7533b54d4aec1e674dc864f0fbd0a6d in /workspace/wt; status after checkout: clean
+built (exit 0): syntax OK, build 1ed294b1e449, never committed
+IMPSHARE: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d checked; nproc 4, loadavg 0.48 1.31 1.67 1/157 31581, MemAvailable 15740376 kB; start 2026-12-24T07:27:04Z
+IMPSHARE: end 2026-12-24T07:35:51Z, ===== EXIT 0 2026-12-24T07:35:51Z
