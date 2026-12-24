@@ -1,1 +1,1 @@
-RUNNING since 2026-12-24T20:06:34Z on WORKER-4: branch then base
+PAUSED: branch side done (pushed); base side aborted 22:01Z for the urgent reds-fullb2-3b, reruns after it
