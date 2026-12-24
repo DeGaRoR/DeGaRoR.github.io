@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 19:40Z
+# WORKER-2 status, 2026-12-24 19:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1020,6 +1020,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:06 check: labw-gates-1 BR running ([run_gates] 0/21 jobs done · running SIMWORKER-ED); no OOM kill
 - 19:18 zones-w17-1 PART B pushed by HELPER-D at ef9243269: 12 PASS / 9 FAIL / 1 NO VERDICT (RWYTREES under xvfb: 4 shards PASS, 1 shard ETIMEDOUT at 1800 s; rerun alone after A). A (497118745) built, every id exists; line A1 started 19:17
 - 19:40 b2reds-1 BASE complete (HELPER-A): PASS WS109, SKISFLY, SLOPE; FAIL TAKEOFF, RADIALDIV (2), ALTIPORT (shards 1/2/3 + 1 PASS), UNIFY (4 shards), DESTTO (1 of 3), TAILWHEEL (1), ROUTE (2 of 3), TAXICLEAR (9/2/1 + 1 PASS). R building, then TAKEOFF,RADIALDIV and the 3 batches
+- 19:43 HELPER-J archived with the user's OK (it never started; its gliders-ab pair was dropped, the new gliders-ph pair is on my box)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
