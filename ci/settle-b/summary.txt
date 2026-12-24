@@ -1,4 +1,4 @@
-RUNNING settle-b: batch 2 of 2 since 2026-12-24T01:23:22Z
+DONE settle-b on a1b056900: 2 commands run (exit codes below)
 G1 exit 0: cd flyDiy && echo "RUN 1 cost start $(date -u +%FT%TZ) $(date +%s)"; node tools/_settle_cost.js cub pietenpol tigermoth stearman camel pittsAlike sesqui jodel c172 chinook caravan rv spitfire roadster savannah ul1 floatplane pusherPod motorglider radial etrainer ttail vtail mw5 archaeopteryx ls4 da62 twinBush skymaster p38 pushPull trimotor fourEngine beaver > /workspace/worker6/settle-b-files/cost.txt; echo "RUN 1 cost exit $? end $(date -u +%FT%TZ) $(date +%s)"
    RUN 1 cost start 2026-12-24T01:19:04Z 1798075144
    RUN 1 cost exit 0 end 2026-12-24T01:23:17Z 1798075397
@@ -6,4 +6,4 @@ G2 exit 0: cd flyDiy && echo "RUN 2 settle2 start $(date -u +%FT%TZ) $(date +%s)
    RUN 2 settle2 start 2026-12-24T01:23:26Z 1798075406
    RUN 2 settle2 exit 1 end 2026-12-24T02:32:19Z 1798079539
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
-files: ./ (9 files, from /workspace/worker6/settle-b-files)
+files: ./ (10 files, from /workspace/worker6/settle-b-files)
