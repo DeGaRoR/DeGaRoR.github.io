@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 05:52Z
+# WORKER-2 status, 2026-12-24 06:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -894,6 +894,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:13 zones master M03: TREECRASH PASS / FAIL / FAIL, DMGCLUSTERS FAIL, DESIGNCHECK FAIL (also red on master); COMPSTEPS PASS on master (it was FAIL in the branch line, PASS alone there too: flaky, not the branch's); OPENORDER: all 4 shards 'exit code null' after their rows, and alone it was cut at 1800 s (unsharded), as on the branch, so its shards run directly now (then M04). No OOM victim seen in M03
 - 05:37 check: card DERIVED 4, 5 PASS, 6 FAIL (no kill marks), 7 running; the 04:35 OOM victims not in shards 4-6. zones master: OPENORDER s0 FAIL (2) direct, s1-3 running, then M04. HELPER-A brutus1-g5-a 18ede30e8: 8 of 9 shards, 6 P / 2 F (s10 Baron list:126 ...), master side next. HELPER-D zones-full-1-dm 7285ebcc9 (first lines in). flr-3 B not started yet
 - 05:52 brutus1-g5 card DERIVED 0-7: PASS except shard 6 FAIL (list:27 Ultralight twin on floats); no kill marks. Now (side lane): card shard 8, shard 6 on master, then the card reds on master in 3 lines (DMGCLUSTERS,ENGUNITS,FLIGHTQ,NODUMMY,SKIS,TANKTAIL / ROUNDTRIP / DMGPAGEW). flr-3 part B follows in the side lane (~08:00) unless HELPER-D starts it first
+- 06:01 brutus1-g5-a DONE (HELPER-A) 5d7729d70: card DERIVED 9-17 7 P / 2 F (s10 list:126 Baron: engNacAt rows DIFFER; s12 list:58 PC-6 on Wiplines: stand objects DIFFER 19 (noise 8)). HELPER-A's caveat: card and master cut DERIVED shards differently, so a master shard of the same number is no check. So the card's red planes run on master BY LIST NUMBER: --planes list:27,list:58,list:126 (my side-lane chain stopped and relaunched for that: card shard 8 restarted). zones DERIVED shard 17 likewise on master as --planes list:106. HELPER-A now: zones-full-1-ma (zones master lines M05, M06)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
