@@ -956,7 +956,10 @@ float aeroWxKappa(vec3 gN, vec3 P) {
 // is never clipped by its neighbour and one cell per fragment suffices.
 // soft (G345.6): a second, inner ramp of that width — the same disc with
 // a bevelled edge, for the relief's height field; 0 is the crisp mask
-float aeroWxSpots(vec2 uv, float cell, float dens, float rad, float seed, float soft) {
+// (WX-LEAN, 24 Dec: the footprint aa is the caller's in aeroWxSpotsA / aeroWxSpots2 - taken in uniform control flow -
+// so a call can sit in a per-pixel branch that skips the hashes where the layer's weight is zero, as the scratches do;
+// aeroWxSpots2 returns two radii (or two softnesses) off ONE cell's hashes. The arithmetic is the old one's.)
+float aeroWxSpotsA(vec2 uv, float cell, float dens, float rad, float seed, float soft, float aa) {
   vec2 c = floor(uv / cell);
   float r0 = aeroHash(c + seed);
   float r1 = aeroHash(c + seed + 17.3);
@@ -964,8 +967,21 @@ float aeroWxSpots(vec2 uv, float cell, float dens, float rad, float seed, float 
   vec2 ctr = (c + 0.5 + 0.6 * (vec2(r1, r2) - 0.5)) * cell;
   float rr = rad * (0.7 + 0.6 * aeroHash(c + seed + 5.9));
   float d = length(uv - ctr);
-  float aa = max(length(fwidth(uv)), 1e-4) * 0.8;
   return step(r0, dens) * (1.0 - smoothstep(rr - aa - soft, rr + aa, d));
+}
+vec2 aeroWxSpots2(vec2 uv, float cell, float dens, vec2 rad, float seed, vec2 soft, float aa) {
+  vec2 c = floor(uv / cell);
+  float r0 = aeroHash(c + seed);
+  float r1 = aeroHash(c + seed + 17.3);
+  float r2 = aeroHash(c + seed + 41.7);
+  vec2 ctr = (c + 0.5 + 0.6 * (vec2(r1, r2) - 0.5)) * cell;
+  float h = aeroHash(c + seed + 5.9);
+  float d = length(uv - ctr);
+  float rrA = rad.x * (0.7 + 0.6 * h), rrB = rad.y * (0.7 + 0.6 * h);
+  return step(r0, dens) * vec2(1.0 - smoothstep(rrA - aa - soft.x, rrA + aa, d), 1.0 - smoothstep(rrB - aa - soft.y, rrB + aa, d));
+}
+float aeroWxSpots(vec2 uv, float cell, float dens, float rad, float seed, float soft) {
+  return aeroWxSpotsA(uv, cell, dens, rad, seed, soft, max(length(fwidth(uv)), 1e-4) * 0.8);
 }
 // A SCRATCH BY COUNT (G2750, the user: "the weathering produces clear tiled pattern on carbon" - repeating dashes over
 // the fuselage and the fin). Scratches were the grunge sheet read stretched (a 256-px tile spanning 3 cm across and
@@ -1086,7 +1102,8 @@ const AERO_WX_SURF_FS = `
     float wxSp = step(1.5, wxTurn);            // the spinner
     float wxBl = wxProp * (1.0 - wxSp);        // a blade
     vec2 wxPropUV = vec2(wxPr, wxPth * wxPr);
-    vec4 gPr = texture2D(tGrunge, wxPropUV / 0.15);
+    vec4 gPr = vec4(0.0);                     // (WX-LEAN: weighted by wxProp, 0 off a turning part - a uniform)
+    if (wxTurn > 0.5) gPr = texture2D(tGrunge, wxPropUV / 0.15);
     // THE ROTATION IS THE AIRFLOW: a blade meets the air with its LEADING
     // EDGE, at a speed that grows with the radius — so the insects and the
     // stone pits go there, thickest toward the tip; a spinner meets it with
@@ -1174,11 +1191,14 @@ const AERO_WX_SURF_FS = `
     // On a nose or tail face there is no "along" to stretch by, so the read
     // is the plain plane there (the streak layers themselves are gated off
     // those faces by wxSide)
-    float gSa = texture2D(tGrunge, mix(vec2(wxAcross / uWxG.z, wxAlong / uWxG.w),
-                                       vec2(wxAlong, wxAcross) / uWxG.x, wxFA)).b;
+    float gSa = 0.0;                          // (WX-LEAN: read by streakA, the soot and a turning part's fling only)
+    if (wx_streakA > 0.0 || wx_exhaust > 0.0 || (wxTurn > 0.5 && uWxT.w > 0.0 && wx_belly > 0.0))
+      gSa = texture2D(tGrunge, mix(vec2(wxAcross / uWxG.z, wxAlong / uWxG.w),
+                                   vec2(wxAlong, wxAcross) / uWxG.x, wxFA)).b;
     // ...and DOWN the flank for what rain does when the aeroplane is parked
     float wxAcrossH = mix(cP.y, cP.x, wxFA);
-    float gSd = texture2D(tGrunge, vec2(wxAcrossH / uWxG.z + 0.5, cP.z / uWxG.w)).b;
+    float gSd = 0.0;                          // (WX-LEAN: read by streakD and the rust bleed only)
+    if (wx_streakD > 0.0 || wx_rust * uWxSub2.y > 0.0) gSd = texture2D(tGrunge, vec2(wxAcrossH / uWxG.z + 0.5, cP.z / uWxG.w)).b;
     // the curvature, faded at the limb and broken by the blotch so a
     // per-triangle constant never reads as a facet
     float wxKap = aeroWxKappa(nonPerturbedNormal, -vViewPosition);
@@ -1203,6 +1223,7 @@ const AERO_WX_SURF_FS = `
     // axis line in 3-D with the width growing and the plume sagging as it
     // goes — reaches the cowl, the belly, a strut, whatever is near the line
     float wxSoot = 0.0;
+    if (wx_exhaust > 0.0 || uWxDbg > 3.5)     // (WX-LEAN: x wx_exhaust below - a uniform)
     for (int i = 0; i < AEROWX_NE; ++i) {
       if (float(i) >= uWxN.x) break;
       vec3 q = cP - uWxE[i].xyz;
@@ -1229,6 +1250,7 @@ const AERO_WX_SURF_FS = `
     // wheel mud: a cone aft and up from the tyre's contact, as wide as the
     // tyre and spreading, thrown onto what faces down or forward
     float wxMud = 0.0;
+    if (wx_mud > 0.0 || uWxDbg > 3.5)         // (WX-LEAN: x wx_mud below - a uniform)
     for (int j = 0; j < AEROWX_NW; ++j) {
       if (float(j) >= uWxN.y) break;
       vec3 q = cP - uWxW[j].xyz;
@@ -1289,7 +1311,8 @@ const AERO_WX_SURF_FS = `
     // a height read off it bent the normal at every texel edge (measured
     // on the belly: one-pixel sparkles, the very speckle the user refused)
     float wxMudOn = smoothstep(0.02, 0.25, wxMud);
-    float wxSpatH = aeroWxSpots(wxUV, 0.03, 0.5 * wxMudOn, 0.006, 31.0, 0.009) * wxMudOn;
+    float wxSpatH = 0.0;                      // (WX-LEAN: x wxMudOn, 0 with the mud layer off - a uniform)
+    if (wx_mud > 0.0) wxSpatH = aeroWxSpots(wxUV, 0.03, 0.5 * wxMudOn, 0.006, 31.0, 0.009) * wxMudOn;
     aeroWxLay(col, cov, flo, 0.75 * wxMud * (0.55 + 0.45 * gC.a) + 0.6 * wxSpat, uWxC[2]);
     aeroWxLay(col, cov, flo, wxWheelDust, uWxC[0]);
     // what the rotation flings: oil and dirt in radial streaks from the hub
@@ -1313,8 +1336,11 @@ const AERO_WX_SURF_FS = `
       // by COUNT: at full, one 5 cm cell in twelve carries one 3-8 mm splat
       // (a third of them put seventy on the cowl front; the ask is VERY sparse)
       vec2 wxBuv = vec2(wxAlong, wxAcross);
-      float body = aeroWxSpots(wxBuv, 0.05, 0.08 * wxDens, 0.0035, 3.0, 0.0) * step(0.02, wxDens);
-      float halo = aeroWxSpots(wxBuv, 0.05, 0.08 * wxDens, 0.0065, 3.0, 0.0) * step(0.02, wxDens) - body;
+      float wxBaa = max(length(fwidth(wxBuv)), 1e-4) * 0.8;   // (WX-LEAN: the footprint in uniform flow)
+      vec2 wxBH = vec2(0.0);
+      if (wxDens >= 0.02) wxBH = aeroWxSpots2(wxBuv, 0.05, 0.08 * wxDens, vec2(0.0035, 0.0065), 3.0, vec2(0.0), wxBaa);
+      float body = wxBH.x;
+      float halo = wxBH.y - body;
       col = mix(col, vec3(0.55, 0.50, 0.34), 0.35 * clamp(halo, 0.0, 1.0));
       aeroWxLay(col, cov, flo, body, uWxC[4]);
     }
@@ -1347,7 +1373,8 @@ const AERO_WX_SURF_FS = `
     // rides a musgrave field at half a metre, so a dusty panel is matte in
     // patches and merely dull between them — no fetch, the grammar's own
     // noise, evaluated in the part's frame
-    float wxRV = 0.80 + 0.36 * clamp(aeroMusgrave(wxUV / 0.55) * 0.5 + 0.5, 0.0, 1.0);
+    float wxRV = 0.80;                        // (WX-LEAN: weighted by wxMat = sqrt(cov) below; no noise where cov is 0)
+    if (cov > 0.0) wxRV = 0.80 + 0.36 * clamp(aeroMusgrave(wxUV / 0.55) * 0.5 + 0.5, 0.0, 1.0);
     // THE DIRT MATTES BEFORE IT COLOURS (DIRT-MATTE, the user 9 Nov: "the dirt is still too shiny. It looks flat
     // when viewed in low angle with the sun, while it should show higher roughness exactly in these circumstances"):
     // a film of dust breaks the microsurface long before it hides the paint, so the roughness rides the cover's
@@ -1363,9 +1390,11 @@ const AERO_WX_SURF_FS = `
     // where it has gone the surface is the paint's own, dull and a shade
     // chalky, and the clear lobe is gone with it (spent in AERO_WX_CC_FS)
     {
-      float wxPm = 0.55 * gC.a + 0.45 * clamp(aeroMusgrave(wxUV / 0.9 + vec2(0.31, 0.77)) * 0.5 + 0.5, 0.0, 1.0);
       // PATCHES, not a blanket: at full strength a third of the field peels
       float thrP = 1.0 - 0.36 * wx_peel * wxOut;
+      float wxPm = 0.0;                       // (WX-LEAN: the noise only where the peel can be > 0 - exact)
+      if (wx_peel >= 0.02 && 0.55 * gC.a + 0.45 > thrP - 0.03)
+        wxPm = 0.55 * gC.a + 0.45 * clamp(aeroMusgrave(wxUV / 0.9 + vec2(0.31, 0.77)) * 0.5 + 0.5, 0.0, 1.0);
       aeroWxPeel = smoothstep(thrP - 0.03, thrP + 0.02, wxPm) * step(0.02, wx_peel);
       float wxPR = 0.62 + 0.25 * gF.b;
       roughnessFactor = mix(roughnessFactor, max(roughnessFactor, wxPR), aeroWxPeel);
@@ -1388,16 +1417,19 @@ const AERO_WX_SURF_FS = `
       // aeroWxSpots; G345.6 dropped the fine noise from it — a texel's
       // gradient is discontinuous and the bevel below showed the grid)
       float wxChR = 0.008;
-      float ch = aeroWxSpots(wxUV, 0.06, 0.06 * wxChipP, wxChR, 11.0, 0.0) * step(0.01, wxChipP);
+      float wxCaa = max(length(fwidth(wxUV)), 1e-4) * 0.8;    // (WX-LEAN: the footprint in uniform flow)
+      vec2 wxCh2 = vec2(0.0), wxIm2 = vec2(0.0);   // x the mask, y the relief (soft), as the four calls were
+      if (wxChipP >= 0.01) wxCh2 = aeroWxSpots2(wxUV, 0.06, 0.06 * wxChipP, vec2(wxChR), 11.0, vec2(0.0, 0.5 * wxChR), wxCaa);
+      float ch = wxCh2.x;
       // stone chips on the forward faces: small round pits, sparser still
       float wxImpP = wx_impact * uWxSub2.z * pow(wxFwd, 2.0) * wxOut;
-      ch = max(ch, aeroWxSpots(wxUV, 0.04, 0.05 * wxImpP, 0.0025, 23.0, 0.0) * step(0.01, wxImpP));
+      if (wxImpP >= 0.01) wxIm2 = aeroWxSpots2(wxUV, 0.04, 0.05 * wxImpP, vec2(0.0025), 23.0, vec2(0.0, 0.0012), wxCaa);
+      ch = max(ch, wxIm2.x);
       // THE PITS' HEIGHT (G345.6): the same discs with a bevel 0.4 radius
       // wide — a crisp edge is one pixel of rim at any distance (measured:
       // 0.03 % of the frame changed with the lip on), a bevel is a ring the
       // light can find; a scratch is too thin for either
-      float wxChipH = max(aeroWxSpots(wxUV, 0.06, 0.06 * wxChipP, wxChR, 11.0, 0.5 * wxChR) * step(0.01, wxChipP),
-                          aeroWxSpots(wxUV, 0.04, 0.05 * wxImpP, 0.0025, 23.0, 0.0012) * step(0.01, wxImpP));
+      float wxChipH = max(wxCh2.y, wxIm2.y);
       // scratches along the flanks: the stretched read, thresholded high
       // A SCRATCH IS SHORT AND RARE (G345.3, the user: "scratches should be
       // a lot more parsimonious"): its own read at a 0.45 m period, not the
