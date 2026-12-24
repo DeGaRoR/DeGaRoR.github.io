@@ -9,3 +9,5 @@ archae_winch start 20:55:14: node --max-old-space-size=4096 tools/glider_probe.j
 archae_winch exit 0 21:03:43
 ls4_winch start 21:03:45: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch
 ls4_winch exit 0 21:13:23
+ls4_cartow start 21:13:25: node --max-old-space-size=4096 tools/glider_probe.js ls4 cartow
+ls4_cartow exit 0 21:23:49
