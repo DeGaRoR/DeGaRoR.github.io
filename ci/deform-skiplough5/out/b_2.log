@@ -1,0 +1,23 @@
+--set 9.bullS=3,9.vP=20
+SET GROUND_SOFT[9].bullS = 3
+SET GROUND_SOFT[9].vP = 20
+SKIROLL {"case":"pc6_powder_to","surf":"powder","ski":1,"mass":1460,"to":{"d":218.4,"t":15.1,"V":27.3},"sheetTORun":89,"muTable":[0.12,0.24],"says":[],"drag":[{"band":"0-5","V":3.2,"a":3.64,"loadPct":75,"soleN":1287,"soleG":0.09,"ploughN":1283,"ploughG":0.09,"sinkCm":12.5,"pitchDeg":5.4,"netFN":0,"elev":0.02,"perPct":[31,37,7]},{"band":"5-10","V":7.7,"a":3.1,"loadPct":65,"soleN":1118,"soleG":0.078,"ploughN":2819,"ploughG":0.197,"sinkCm":8.5,"pitchDeg":4.9,"netFN":0,"elev":0.03,"perPct":[27,35,3]},{"band":"10-15","V":12.7,"a":1.91,"loadPct":54,"soleN":920,"soleG":0.064,"ploughN":4561,"ploughG":0.318,"sinkCm":4.7,"pitchDeg":3.9,"netFN":0,"elev":0.06,"perPct":[22,31,1]},{"band":"15-20","V":17.7,"a":1.04,"loadPct":43,"soleN":741,"soleG":0.052,"ploughN":5812,"ploughG":0.406,"sinkCm":2.9,"pitchDeg":2.6,"netFN":0,"elev":0.1,"perPct":[17,26,0]},{"band":"20-25","V":21.9,"a":1.56,"loadPct":24,"soleN":417,"soleG":0.029,"ploughN":4951,"ploughG":0.346,"sinkCm":1.9,"pitchDeg":2.9,"netFN":0,"elev":0.14,"perPct":[8,17,0]},{"band":"25-99","V":26.2,"a":4.33,"loadPct":0,"soleN":7,"soleG":0,"ploughN":237,"ploughG":0.017,"sinkCm":0.6,"pitchDeg":4.5,"netFN":0,"elev":0.15,"perPct":[0,0,0]}]}
+  DRAG pc6_powder (mass 1460 kg, mu 0.12)
+    0-5     V 3.2 a 3.64 m/s2 | skis carry 75 % | sole 1287 N (0.09 g) | plough 1283 N (0.09 g) | sink 12.5 cm | pitch 5.4 deg | elev 0.02 | prop netF 0 N | per ski % 31/37/7
+    5-10    V 7.7 a 3.1 m/s2 | skis carry 65 % | sole 1118 N (0.078 g) | plough 2819 N (0.197 g) | sink 8.5 cm | pitch 4.9 deg | elev 0.03 | prop netF 0 N | per ski % 27/35/3
+    10-15   V 12.7 a 1.91 m/s2 | skis carry 54 % | sole 920 N (0.064 g) | plough 4561 N (0.318 g) | sink 4.7 cm | pitch 3.9 deg | elev 0.06 | prop netF 0 N | per ski % 22/31/1
+    15-20   V 17.7 a 1.04 m/s2 | skis carry 43 % | sole 741 N (0.052 g) | plough 5812 N (0.406 g) | sink 2.9 cm | pitch 2.6 deg | elev 0.1 | prop netF 0 N | per ski % 17/26/0
+    20-25   V 21.9 a 1.56 m/s2 | skis carry 24 % | sole 417 N (0.029 g) | plough 4951 N (0.346 g) | sink 1.9 cm | pitch 2.9 deg | elev 0.14 | prop netF 0 N | per ski % 8/17/0
+    25-99   V 26.2 a 4.33 m/s2 | skis carry 0 % | sole 7 N (0 g) | plough 237 N (0.017 g) | sink 0.6 cm | pitch 4.5 deg | elev 0.15 | prop netF 0 N | per ski % 0/0/0
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":609,"to":{"d":null,"moved":130.2,"t":32.6,"ph":"ABORT"},"sheetTORun":88,"muTable":[0.12,0.24],"says":["rejected-takeoff: will not reach Vr: 0.19 m/s^2 needs 639 m more, 941 m left"],"drag":[{"band":"0-5","V":2.3,"a":0.24,"loadPct":75,"soleN":540,"soleG":0.09,"ploughN":565,"ploughG":0.095,"sinkCm":9.1,"pitchDeg":10.7,"netFN":0,"elev":0.04,"perPct":[35,38,3]},{"band":"5-10","V":7.2,"a":0.28,"loadPct":61,"soleN":439,"soleG":0.073,"ploughN":1257,"ploughG":0.21,"sinkCm":4.8,"pitchDeg":6.2,"netFN":0,"elev":0.14,"perPct":[28,33,0]}]}
+  DRAG cub_powder (mass 609 kg, mu 0.12)
+    0-5     V 2.3 a 0.24 m/s2 | skis carry 75 % | sole 540 N (0.09 g) | plough 565 N (0.095 g) | sink 9.1 cm | pitch 10.7 deg | elev 0.04 | prop netF 0 N | per ski % 35/38/3
+    5-10    V 7.2 a 0.28 m/s2 | skis carry 61 % | sole 439 N (0.073 g) | plough 1257 N (0.21 g) | sink 4.8 cm | pitch 6.2 deg | elev 0.14 | prop netF 0 N | per ski % 28/33/0
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| pc6_powder_to | 1460 | 218.4 | 15.1 | 27.3 | 89 | 0.12 |  |
+| cub_powder_to | 609 | none: ABORT moved 130.2 | 32.6 | - | 88 | 0.12 | rejected-takeoff: will not reach Vr: 0.19 m/s^2 needs 639 m more, 941 m left |
