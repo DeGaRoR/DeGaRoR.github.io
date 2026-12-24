@@ -1,0 +1,83 @@
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":1.1465058,"onUs":1.2623329333333326,"deltaUs":0.11582713333333272,"off":[1.1049783666666675,1.113956666666665,1.1465058,1.155979366666668,1.2813168999999998],"on":[1.1788009000000026,1.244992099999998,1.2623329333333326,1.2780701000000003,1.329399833333334]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the PACE block and the loop's head are in app.js
+PASS the fault is there with the switch off: 13.3 % late, 5.2 % short
+PASS switched on, the same work: 0.0 % late, 0.0 % short (1311 timers)
+PASS the mean stays 30 (30.05) and the game keeps the wall's time (0.010 s)
+PASS light work at 60 Hz: no timer, the same frames
+PASS light work at 120 Hz: no timer, the same frames
+PASS light work at 144 Hz: no timer, the same frames
+PASS fps 60: no timer
+PASS fps off: no timer
+PASS work past 33 ms is not made worse (24.7 to 24.7 fps)
+PASS a rig's clock is never touched
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+  ok   2 ...three in four missed goes to the even 20
+  ok   3 once the frame fits (25 ms) the next trial keeps 30 and every interval is 33 ms again
+  ok   3 ...with a 'pace' event { to: 30 }
+  ok   4 a frame that fits 33 ms never goes to 20 (120 s)
+  ok   5 auto / 60 / uncapped never take the even 20
+  ok   5 ...nor ?steady=0
+  ok   5 ...and FLYDIY_PACE.steady(false) (the menu's row) turns it off and drops a 20 at once
+  ok   6 stalls (400 ms frames) are no reading: no even 20 from them
+  ok   6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)
+  ok   6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":50}
+
+──────── summary ────────
+SCENEDETAIL PASS     0.7 s
+GROUNDQUERY PASS     3.9 s
+PLOTQUERY PASS     5.5 s
+PATCHBOUNDS PASS     1.3 s
+PACECADENCE PASS     0.5 s
+EVENWAIT  PASS     0.1 s
+STEADY20  PASS     0.1 s
+SCENERYLIGHTS PASS     0.0 s
+AA        PASS     0.1 s
+POSTFX    PASS     0.2 s
+total             12.4 s
+wall               6.3 s  (jobs 2)
+
+BATTERY: PASS
