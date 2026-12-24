@@ -1170,10 +1170,24 @@ function buildViewer(core) {
   const MUSIC_BOOT = fs.existsSync(path.join(VIEW_DIR, 'audio', 'music_catalogue.json')) ? JSON.stringify(JSON.parse(fs.readFileSync(path.join(VIEW_DIR, 'audio', 'music_catalogue.json'), 'utf8'))).replace(/</g, '\\u003c') : '[]';
   const menuMusicArt = menuMusicJs ? `\n<script>window.FLYDIY_MUSIC=${MUSIC_BOOT};\n${menuMusicJs}</script>` : '';
   const menuMusicDev = menuMusicJs ? `\n<script>window.FLYDIY_MUSIC=${MUSIC_BOOT};</script>\n<script src="src/viewer/audio/menu_music.js?v=${sha(menuMusicJs).slice(0, 8)}"></script>` : '';
-  const bodyArt = fill(bodyHtml, 'BOOT', BUILD_MARK + `\n<script>\n${namesJs}\n${cardsJs}\n${bootJs}</script>`
+  // THE BOOT DEFAULT IS THE DEFAULT LIST'S PIPER CUB (the archetypes retired, the user 24 Dec 2026: "only new plane, or pick a
+  // plane from the default list"): row 1 of builds/lists/plane_lists.json, its card read here and inlined in BOTH pages'
+  // BOOT slot as window.PLAYER_DEFAULT_CARD = { n, file, card } - the garage's boot is synchronous (app.js
+  // playerDefaultSpec), so the card rides in the page (~20 KB) instead of a fetch; the first visit still opens row 1 through
+  // the list's door (garage.js GARAGE_FIRST_CUB), the same card. A list without row 1 or its file fails the build
+  const DEFAULT_CARD = (() => {
+    const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8'));
+    const p = (L.planes || []).find(q => q && q.n === 1);
+    if (!p || !p.file) throw new Error('build: the default list has no row 1 with a file (the boot default)');
+    const card = JSON.parse(fs.readFileSync(path.join(ROOT, p.file), 'utf8'));
+    if (!card || !card.spec || !card.spec.cage) throw new Error('build: row 1\'s card ' + p.file + ' carries no spec.cage');
+    return JSON.stringify({ n: 1, file: p.file, card }).replace(/</g, '\\u003c');
+  })();
+  const defaultCardTag = `\n<script>window.PLAYER_DEFAULT_CARD=${DEFAULT_CARD};</script>`;
+  const bodyArt = fill(bodyHtml, 'BOOT', BUILD_MARK + defaultCardTag + `\n<script>\n${namesJs}\n${cardsJs}\n${bootJs}</script>`
     + (hbLoaderJs ? `\n<script>window.FLYDIY_HB_SRC = ${JSON.stringify(HB.name)};\n${hbLoaderJs}</script>` : '')
     + (updateJs ? `\n<script>\n${updateJs}</script>` : '') + (profileJs ? `\n<script>\n${profileJs}</script>` : '') + menuMusicArt + (welcomeJs ? `\n<script>\n${welcomeJs}</script>` : ''));
-  const bodyDev = fill(bodyHtml, 'BOOT', BUILD_MARK + '\n' + (namesJs ? `<script src="src/core/01_names.js?v=${sha(namesJs).slice(0, 8)}"></script>\n` : '')
+  const bodyDev = fill(bodyHtml, 'BOOT', BUILD_MARK + defaultCardTag + '\n' + (namesJs ? `<script src="src/core/01_names.js?v=${sha(namesJs).slice(0, 8)}"></script>\n` : '')
     + (cardsJs ? `<script src="src/viewer/${V.bootCards}?v=${sha(cardsJs).slice(0, 8)}"></script>\n` : '')
     + `<script src="src/viewer/${V.boot}?v=${sha(bootJs).slice(0, 8)}"></script>`
     + hbFiles.map((f, i) => `\n<script src="src/viewer/${f}?v=${sha(hbJs[i]).slice(0, 8)}"></script>`).join('')

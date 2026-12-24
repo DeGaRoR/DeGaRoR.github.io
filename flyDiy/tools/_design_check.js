@@ -43,7 +43,14 @@
 //              value the drop-down did.
 //   ARCHETYPES every archetype selects real rows and real options, a LIVE
 //              archetype touches no inactive option, and designApply resolves
-//              its whole selection with nothing missing.
+//              its whole selection with nothing missing. (The table is the
+//              TEST PLANES since the archetypes retired - tools/_test_planes.js.)
+//   PRODUCT    (the archetypes retired, the user 24 Dec 2026: "only new plane, or
+//              pick a plane from the default list. Nothing in between."): no
+//              file under src/ and nothing in index.html names ARCHETYPES,
+//              TEST_PLANES, archInactive or an 'arch:' key in its CODE (comments
+//              are prose) - the legacy alias table, ARCH_TO_LIST, excepted by
+//              name (an old save's 'arch:<k>' is read, never written).
 //
 // NEGATIVE-VERIFIED: --selftest breaks each rule in turn and requires the
 // matching check to go red. A check on an observable that cannot change is
@@ -691,7 +698,7 @@ if (process.argv.includes('--selftest')) {
     for (const r of rows.concat(birth)) byKey[r.key] = r;
     return {
       DESIGN_ROWS: rows, BIRTH_ROWS: birth, DESIGN_GROUPS: D.DESIGN_GROUPS,
-      ARCHETYPES: JSON.parse(JSON.stringify(
+      TEST_PLANES: JSON.parse(JSON.stringify(
         TPL.of(D).TEST_PLANES.map(a => ({ key: a.key, sel: a.sel })))),
       rowByKey: byKey,
       rowOptions: r => (typeof r.options === 'function' ? r.options()
@@ -701,7 +708,7 @@ if (process.argv.includes('--selftest')) {
         if (!r || r.kind === 'field') return null;
         return (r.options || []).find(o => o.value === v) || null;
       },
-      designApply: D.designApply, archInactive: TPL.of(D).testInactive,
+      designApply: D.designApply, testInactive: TPL.of(D).testInactive,
       designBake: D.designBake,
       designPresetIndex: D.designPresetIndex,
     };
@@ -858,6 +865,38 @@ const nRows = D.DESIGN_ROWS.length;
   if (had.ls === undefined) delete W.localStorage; else W.localStorage = had.ls;
   if (had.loc === undefined) delete global.location; else global.location = had.loc;
   console.log('  RETRACT-LAB: node ' + (S && S.node.lab) + ', a page ' + (S && S.page.lab) + ', ?retract=lab ' + (S && S.q.lab) + ', dev ' + (S && S.dev.lab));
+}
+
+// PRODUCT: the archetypes left the game (T2). Code only: a line comment (// not after ':' - a URL), a block comment and an
+// html comment are prose and dropped first; the legacy alias table (ARCH_TO_LIST = { ... }) is dropped by its name
+const PRODUCT_RE = /\bARCHETYPES\b|\bTEST_PLANES\b|\barchInactive\b|['"`]arch:/;
+function productNames(files) {
+  const bad = [];
+  for (const [name, text] of files) {
+    const code = String(text).replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/(^|[^:\\'"`])\/\/[^\n]*/g, '$1').replace(/\bARCH_TO_LIST\s*=\s*\{[\s\S]*?\}/g, 'ARCH_TO_LIST = {}');
+    const lines = code.split('\n');
+    for (let i = 0; i < lines.length; i++) if (PRODUCT_RE.test(lines[i])) { bad.push(name + ': ' + lines[i].trim().slice(0, 100)); if (bad.length > 40) return bad; }
+  }
+  return bad;
+}
+{
+  const ROOT = path.join(__dirname, '..'), files = [];
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p); else if (/\.(js|json|html|css)$/.test(e.name)) files.push([path.relative(ROOT, p).replace(/\\/g, '/'), fs.readFileSync(p, 'utf8')]);
+  } };
+  walk(path.join(ROOT, 'src'));
+  const idx = path.join(ROOT, 'index.html');
+  if (check(fs.existsSync(idx), 'PRODUCT: index.html is built (node tools/build.js)')) files.push(['index.html', fs.readFileSync(idx, 'utf8')]);
+  const bad = productNames(files);
+  check(!bad.length, 'PRODUCT: the game names no archetype (ARCHETYPES / TEST_PLANES / archInactive / \'arch:\') in its code - ' + files.length + ' files', bad.join(' | '));
+  // NEGATIVE-VERIFIED, always (cheap): each name in code goes red; the same in a comment, a URL or the alias table does not
+  const red = [['a.js', 'const t = D.ARCHETYPES;'], ['b.js', "k = 'arch:' + a.key;"], ['c.js', 'if (D.archInactive(a)) x();'], ['d.json', '{"arch:cub": 1}'], ['e.html', '<script>window.TEST_PLANES = [];</script>']];
+  const quiet = [['f.js', '// the ARCHETYPES retired; archInactive is gone'], ['g.js', "/* 'arch:cub' */ const u = 'https://x//ARCHETYPES';"], ['h.js', "const ARCH_TO_LIST = { 'arch:cub': 'list:1', 'arch:c172': 'list:50' };"], ['i.html', '<!-- ARCHETYPES -->']];
+  check(red.every(f => productNames([f]).length === 1), 'PRODUCT selftest: a name in code goes red', red.filter(f => productNames([f]).length !== 1).map(f => f[0]).join(','));
+  check(quiet.every(f => productNames([f]).length === 0), 'PRODUCT selftest: a comment, a URL and the alias table stay quiet', quiet.filter(f => productNames([f]).length).map(f => f[0]).join(','));
+  console.log('  PRODUCT: ' + files.length + ' files of the game read, ' + bad.length + ' naming an archetype');
 }
 
 const nOpts = D.DESIGN_ROWS.reduce((n, r) =>

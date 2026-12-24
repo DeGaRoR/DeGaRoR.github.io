@@ -25,10 +25,10 @@ function init() {
     try { importScripts(BASE + f + (self.DT_VERSION ? '?v=' + self.DT_VERSION : '')); }
     catch (e) { errors.push(f + ': ' + (e && e.message)); }
   }
-  const D = self.CAGE_DESIGN;
+  const D = self.CAGE_DESIGN, T = D && self.CAGE_TEST_PLANES ? self.CAGE_TEST_PLANES.of(D) : null;   // (dt_manifest OWN)
   READY = { op: 'ready', ms: Math.round(performance.now() - t0), errors,
     rows: DT_BUILD.rowDefs(self),
-    cards: D ? D.ARCHETYPES.filter(a => !a.blocked).map(a => ({ key: a.key, name: a.name, kind: a.kind, sel: a.sel })) : [] };
+    cards: T ? T.TEST_PLANES.filter(a => !a.blocked).map(a => ({ key: a.key, name: a.name, kind: a.kind, sel: a.sel })) : [] };
   return READY;
 }
 
@@ -42,7 +42,7 @@ self.onmessage = ev => {
       let spec;
       if (m.key && !m.sel) spec = DT_BUILD.birth(self, m.key);
       else {
-        const a = m.key ? D.ARCHETYPES.find(x => x.key === m.key) : null;
+        const a = m.key ? self.CAGE_TEST_PLANES.of(D).testPlane(m.key) : null;
         spec = D.designBake(Object.assign({}, a ? a.sel : {}, m.sel || {}), m.over || (a ? a.over : undefined));
       }
       self.postMessage({ op: 'spec', id: m.id, spec });
