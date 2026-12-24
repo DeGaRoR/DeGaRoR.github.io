@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 06:29Z
+# WORKER-2 status, 2026-12-24 06:38Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -897,6 +897,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:52 brutus1-g5 card DERIVED 0-7: PASS except shard 6 FAIL (list:27 Ultralight twin on floats); no kill marks. Now (side lane): card shard 8, shard 6 on master, then the card reds on master in 3 lines (DMGCLUSTERS,ENGUNITS,FLIGHTQ,NODUMMY,SKIS,TANKTAIL / ROUNDTRIP / DMGPAGEW). flr-3 part B follows in the side lane (~08:00) unless HELPER-D starts it first
 - 06:01 brutus1-g5-a DONE (HELPER-A) 5d7729d70: card DERIVED 9-17 7 P / 2 F (s10 list:126 Baron: engNacAt rows DIFFER; s12 list:58 PC-6 on Wiplines: stand objects DIFFER 19 (noise 8)). HELPER-A's caveat: card and master cut DERIVED shards differently, so a master shard of the same number is no check. So the card's red planes run on master BY LIST NUMBER: --planes list:27,list:58,list:126 (my side-lane chain stopped and relaunched for that: card shard 8 restarted). zones DERIVED shard 17 likewise on master as --planes list:106. HELPER-A now: zones-full-1-ma (zones master lines M05, M06)
 - 06:29 ws553-s1 (* A0 Assist for * Garage, ~25 min) running in a throwaway worktree (wta10) on c361a101f4: Part A SNAPSHOTS writer diff + 4 gates; Part C POD pins then a bless into a copy. Out claude/ci-results-ws553-s1. A0 Assist can't be messaged from here: the result goes in STATUS
+- 06:38 check: zones master OPENORDER by shard directly: s0 FAIL (2), s1 FAIL (3), s2 FAIL (1), s3 FAIL (2) (the branch's counts: rows compared in the final). OOM at 06:06:34 killed a chrome (~5.4 GB), during zones master M04 (IMPSHARE is a page gate) and card DERIVED 8: shard 8 PASS clean; M04 checked when it ends. brutus1-g5: the red planes on master running; ws553-s1 running (A done, C running). HELPER-D zones-full-1-dm f5ed64695 (1 P / 11 F so far); HELPER-A zones-full-1-ma started
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
