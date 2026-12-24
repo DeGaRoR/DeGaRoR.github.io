@@ -9,3 +9,8 @@ L1 pushed: 8cc64c0179 CI gliders-phA: 88761dc5a: 1 pass 3 fail 0 nv (lines in: L
 ids missing (line L2): none
 line L2 start 2026-12-24T21:49:25Z: --jobs=2 --only=GLIDE,WINCH,SAILPLANE,ENGINELESS,WATERTANK,SOAR
 line L2 end ===== EXIT 0 2026-12-24T22:03:38Z; to rerun alone: none
+L2 pushed: e417ef7f73 CI gliders-phA: 88761dc5a: 7 pass 3 fail 0 nv (lines in: L1 L2) 22:03:41
+88761dc5ad6603124e130cdbaa07d5c7babbafe1 already checked out (HEAD verified) 2026-12-24T22:03:49Z
+ids missing (line L3): none
+line L3 start 2026-12-24T22:03:49Z: --jobs=2 --only=PILOTMATRIX
+line L3 end ===== EXIT 1 2026-12-24T22:14:15Z; to rerun alone: none
