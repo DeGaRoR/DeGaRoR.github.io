@@ -1,0 +1,7 @@
+HEAD c361a101f40f192c15f08f699682815e434c046b (want c361a101f40f192c15f08f699682815e434c046b; c361a101f4 resolved from claude/a0-brutus-1's tip - origin has no w_brutus1)
+start 2026-12-24T06:21:10Z
+nproc 4; node v22.23.5; NO BUILD as sent: the commit's built files are master 9bc7a13a5's '(built)' commit, with 276 commits touching flyDiy/src after it; alone on this machine
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=PLANELISTS,JOINPARITY,CANDIDATES,MEDIA,BOATLAB,DERIVED,OPENORDER,MISSIONFEAS,PLANEFICHE,JOIN,BETA,COCKPITCTL,ENGINEDIALS,ENGUNITS,GENFUEL,LIVERYFRAME,PERFBENCH,STICKERFIT,TAILSKIN,TIPROW
+run_gates exit 1 end 2026-12-24T09:08:44Z
+[Thu Dec 24 05:10:34 2026] Memory cgroup out of memory: Killed process 862 (node) total-vm:60618180kB, anon-rss:7408352kB, file-rss:33200kB, shmem-rss:0kB, UID:0 pgtables:77088kB oom_score_adj:0
+[Thu Dec 24 06:31:48 2026] Memory cgroup out of memory: Killed process 20268 (node) total-vm:60864908kB, anon-rss:7671780kB, file-rss:33176kB, shmem-rss:0kB, UID:0 pgtables:79516kB oom_score_adj:0
