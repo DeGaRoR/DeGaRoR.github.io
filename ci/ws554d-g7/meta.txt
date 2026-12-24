@@ -1,0 +1,1 @@
+sha: cef6956661268195621fdd1a1e846476670a44fc (claude/ci-input-ws554d-g7), HEAD cef6956661268195621fdd1a1e846476670a44fc checked; fresh detached worktree; node only, alone in the container
