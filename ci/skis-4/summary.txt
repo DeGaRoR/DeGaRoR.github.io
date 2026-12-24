@@ -1,4 +1,133 @@
-RUNNING skis-4
+DONE
 
-r c425d96c0b2fcde4f20a2969057d5fa88ba00f76 (claude/pilot-probe-physki), HEAD checked, built (uncommitted)
-s 9f727b1bb5523f4ddbe3661622e8dd8050cba8f7 (claude/pilot-skisfuel-1), HEAD checked, built (uncommitted)
+r c425d96c0b2fcde4f20a2969057d5fa88ba00f76 (claude/pilot-probe-physki: master + genfuel-4 + SKIS-FUEL 1+2 + ALTI-UPRUN 1+2), HEAD checked, built (uncommitted)
+s 9f727b1bb5523f4ddbe3661622e8dd8050cba8f7 (claude/pilot-skisfuel-1: master + SKIS-FUEL 1+2), HEAD checked, built (uncommitted)
+
+== r: gate (run_gates): SKISARDENT rows, word for word ==
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  the fuel, skis_powder land: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  the fuel, skis_powder to: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  the fuel, skis_packed land: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  the fuel, skis_packed to: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 28 m in at 22.4 m/s, run 93 m, stopped with 36 m left, no damage
+  ok   ...the skis in powder: a 20.7 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 42 m (137 m of the strip left), 15 m over the lift-off point at 285 m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 3874 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+
+== s: gate (run_gates): SKISARDENT rows, word for word ==
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  the fuel, skis_powder land: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  the fuel, skis_powder to: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  the fuel, skis_packed land: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  the fuel, skis_packed to: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 21.7 m/s, run 84 m, stopped with 36 m left, no damage
+  ok   ...the skis in powder: a 19.2 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 66 m (116 m of the strip left), 15 m over the lift-off point at 254 m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 3694 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+
+== r: --gate --fuel card (the card's litres): SKISARDENT rows, word for word ==
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  the fuel, skis_powder land: the card's 492 L (no plan), 1838 kg
+  the fuel, skis_powder to: the card's 492 L (no plan), 1838 kg
+  the fuel, skis_packed land: the card's 492 L (no plan), 1838 kg
+  the fuel, skis_packed to: the card's 492 L (no plan), 1838 kg
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 32 m in at 24.5 m/s, run 139 m, stopped with 39 m left, no damage
+  ok   ...the skis in powder: a 23 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip - REPORTED: run null m, 9364 m PAST THE END (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (3)
+
+== every "the fuel, <case> <leg>" line ==
+  [r_skis.log] the fuel, skis_powder land: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  [r_skis.log] the fuel, skis_powder to: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  [r_skis.log] the fuel, skis_packed land: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  [r_skis.log] the fuel, skis_packed to: 92 L planned of the card's 492 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1518 kg
+  [s_skis.log] the fuel, skis_powder land: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  [s_skis.log] the fuel, skis_powder to: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  [s_skis.log] the fuel, skis_packed land: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  [s_skis.log] the fuel, skis_packed to: 93 L planned of the card's 144 L (11.4 km: 11 min block + 30 min reserve at 135 L/h), 1419 kg
+  [r_cardfuel.log] the fuel, skis_powder land: the card's 492 L (no plan), 1838 kg
+  [r_cardfuel.log] the fuel, skis_powder to: the card's 492 L (no plan), 1838 kg
+  [r_cardfuel.log] the fuel, skis_packed land: the card's 492 L (no plan), 1838 kg
+  [r_cardfuel.log] the fuel, skis_packed to: the card's 492 L (no plan), 1838 kg
+
+== each leg: final phase, t, damage ==
+  [r_skis.log] skis_powder land: phase STOPPED t 1049.6 | damage yields 0 breaks 0 over False reason None | mass 1518 fuel 92
+  [r_skis.log] skis_powder to: phase CLIMB t 73.4 | damage yields 0 breaks 0 over False reason None | mass 1518 fuel 92
+  [r_skis.log] skis_packed land: phase ROLLOUT t 1054.1 | damage yields 3874 breaks 23 over True reason a fus member broke | mass 1518 fuel 92
+  [r_skis.log] skis_packed to: phase TAXI t 150 | damage yields 0 breaks 0 over False reason None | mass 1518 fuel 92
+  [s_skis.log] skis_powder land: phase STOPPED t 1021.5 | damage yields 0 breaks 0 over False reason None | mass 1419 fuel 93
+  [s_skis.log] skis_powder to: phase CLIMB t 72.2 | damage yields 0 breaks 0 over False reason None | mass 1419 fuel 93
+  [s_skis.log] skis_packed land: phase ROLLOUT t 1026.4 | damage yields 3694 breaks 18 over True reason a fus member broke | mass 1419 fuel 93
+  [s_skis.log] skis_packed to: phase TAXI t 150 | damage yields 0 breaks 0 over False reason None | mass 1419 fuel 93
+  [r_cardfuel.log] skis_powder land: phase STOPPED t 1078.5 | damage yields 0 breaks 0 over False reason None | mass 1838 fuel 492
+  [r_cardfuel.log] skis_powder to: phase TAXI t 17.9 | damage yields 230 breaks 16 over True reason a tail member broke | mass 1838 fuel 492
+  [r_cardfuel.log] skis_packed land: phase STOPPED t 3 | damage yields 0 breaks 0 over False reason None | mass 1838 fuel 492
+  [r_cardfuel.log] skis_packed to: phase TAXI t 150 | damage yields 0 breaks 0 over False reason None | mass 1838 fuel 492
+  [r_direct.log] skis_packed land: phase ROLLOUT t 1054.1 | damage yields 3874 breaks 23 over True reason a fus member broke | mass 1518 fuel 92
+  [r_direct.log] skis_packed to: phase TAXI t 150 | damage yields 0 breaks 0 over False reason None | mass 1518 fuel 92
+  [r_direct.log] skis_powder land: phase STOPPED t 1049.6 | damage yields 0 breaks 0 over False reason None | mass 1518 fuel 92
+  [r_direct.log] skis_powder to: phase CLIMB t 73.4 | damage yields 0 breaks 0 over False reason None | mass 1518 fuel 92
+  [s_direct.log] skis_packed land: phase ROLLOUT t 1026.4 | damage yields 3694 breaks 18 over True reason a fus member broke | mass 1419 fuel 93
+  [s_direct.log] skis_packed to: phase TAXI t 150 | damage yields 0 breaks 0 over False reason None | mass 1419 fuel 93
+  [s_direct.log] skis_powder land: phase STOPPED t 1021.5 | damage yields 0 breaks 0 over False reason None | mass 1419 fuel 93
+  [s_direct.log] skis_powder to: phase CLIMB t 72.2 | damage yields 0 breaks 0 over False reason None | mass 1419 fuel 93
+
+== direct runs: each leg's first 6 'says' lines ==
+  [r_direct.log] skis_packed land:
+     53.9 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     490.6 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+     544.6 strip-short: 210 m of strip for a 202 m landing run — landing short-field, no margin
+     937.7 slip: high on energy on the short final (+12.7 m at idle) — slipping it down
+  [r_direct.log] skis_packed to:
+     1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     57.1 replan: not lined up with a run ahead (175 m, 10.9 m off) — planning the departure again
+     100.0 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+     123.8 backtrack: the run needs 122 m, 177 m ahead of the hold - back along the strip to its end (24 m more): the whole strip
+  [r_direct.log] skis_powder land:
+     53.9 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     490.6 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+     544.6 strip-short: 210 m of strip for a 202 m landing run — landing short-field, no margin
+     937.7 slip: high on energy on the short final (+12.7 m at idle) — slipping it down
+     1037.0 slope: rolling up a 8.7 % grade - power on to the top, 55 m
+     1046.6 slope-top: at the top of the strip
+  [r_direct.log] skis_powder to:
+     1.4 pivot: a turn of 49 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     59.6 committed-takeoff: past the point of stopping at V=10.8 with 158 m left — Vr in 62 m, continuing
+  [s_direct.log] skis_packed land:
+     53.8 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     460.2 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+     512.5 strip-short: 210 m of strip for a 190 m landing run — landing short-field, no margin
+     906.5 slip: high on energy on the short final (+12.3 m at idle) — slipping it down
+  [s_direct.log] skis_packed to:
+     1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     47.9 replan: not lined up with a run ahead (174 m, 5.1 m off) — planning the departure again
+     111.8 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+     143.6 replan: not lined up with a run ahead (150 m, 6.8 m off) — planning the departure again
+  [s_direct.log] skis_powder land:
+     53.8 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     460.2 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+     512.5 strip-short: 210 m of strip for a 190 m landing run — landing short-field, no margin
+     906.5 slip: high on energy on the short final (+12.3 m at idle) — slipping it down
+     1008.1 slope: rolling up a 9.5 % grade - power on to the top, 65 m
+     1018.5 slope-top: at the top of the strip
+  [s_direct.log] skis_powder to:
+     1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+     59.4 committed-takeoff: past the point of stopping at V=11.0 with 160 m left — Vr in 53 m, continuing
+
+== "no fuel plan" lines ==
+  [r_cardfuel.log]   the fuel, skis_powder land: the card's 492 L (no plan), 1838 kg
+  [r_cardfuel.log]   the fuel, skis_powder to: the card's 492 L (no plan), 1838 kg
+  [r_cardfuel.log]   the fuel, skis_packed land: the card's 492 L (no plan), 1838 kg
+  [r_cardfuel.log]   the fuel, skis_packed to: the card's 492 L (no plan), 1838 kg
+  NOTE: no line reads "no fuel plan" word for word; the "(no plan)" lines above are from r_cardfuel (--fuel card), fuelPlan null in its JSON. The gate runs and direct runs all show a plan (92 L r, 93 L s).
+  NOTE: r_cardfuel packed land ends STOPPED at t 3 with mass 1838 (yet its row reads 9364 m past the end); the packed take-off ends TAXI at t 150; the powder take-off took 230 yields in the TAXI from t 17.4.
+
+Trace .tsv files committed (1.7 MB in all). Built files never committed or pushed; no gate or baseline edited.
