@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T17:43:23Z (UTC)
+- updated: 2026-12-24T18:12:07Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -8,7 +8,7 @@
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
   - heads-1: B1-B24 -> claude/ci-results-gliders-gates2 (at batch 14).
-  - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b (6 of 14 done, all PASS so far).
+  - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b. At 18:07Z, B25-B32 done: 66 PASS, 4 FAIL (DESIGNCHECK '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)'; PROPCLEAR 'archaeopteryx disc 0.097 m over the ground ... needs >= 0.1'; JOINPARITY 3 rows, metal Cessna node/page mass; ENGINEDIALS 'MISSING: ruppert_e105'), 0 CUT, 0 NO VERDICT. B33 running.
   - nine63-d: B39-B51 -> ...-c. It went idle and disconnected before starting, so B39-B51 have NOT run; re-sent to it at 16:42Z.
   - WORKER-9 merges the three into claude/ci-results-gliders-gates2's summary.txt, first line DONE when complete. No 6th helper can be made (the user's limit of 5); if nine63-d doesn't wake, WORKER-9 runs B39-B51 here after reds-fulltip-5.
  (13:07Z; I can't message PC sessions, so the answer is here)
