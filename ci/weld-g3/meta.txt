@@ -5,3 +5,5 @@ note: at fetch time (16:59) claude/weld-wip's tip was already c31e18edb, past e1
 run base exit 0 17:01:25
 run weld start 17:01:28 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'weld=1'
 run weld exit 0 17:03:43
+run verify start 17:03:46 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'weld=1&weldverify=1'
+run verify exit 0 17:05:50

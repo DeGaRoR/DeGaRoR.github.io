@@ -1,0 +1,210 @@
+{
+ "v": "v2",
+ "frameMed": 0.16,
+ "frameP90": 0.3,
+ "renderMed": 0,
+ "draws": {
+  "other": 0
+ },
+ "tris": {
+  "other": 0
+ },
+ "programs": 24,
+ "texUpFrames": 0,
+ "texUpCalls": 0,
+ "texUpMB": 0,
+ "bootS": 31,
+ "rollS": 32,
+ "errors": 0,
+ "simInfo": null,
+ "files": [
+  [
+   "src/viewer/phone.js",
+   0.09
+  ],
+  [
+   "tools/perf/twin_bisect.js",
+   0.09
+  ],
+  [
+   "vendor/three.min.js",
+   0.07
+  ],
+  [
+   "tools/_cage_char.js",
+   0.05
+  ],
+  [
+   "tools/_fake_gl.js",
+   0.04
+  ],
+  [
+   "tools/_page_dom.js",
+   0.04
+  ],
+  [
+   "src/viewer/input.js",
+   0.03
+  ],
+  [
+   "src/viewer/flight_recorder.js",
+   0.02
+  ],
+  [
+   "src/viewer/garage.js",
+   0.01
+  ],
+  [
+   "node:inspector",
+   0.01
+  ],
+  [
+   "tools/_page_node.js",
+   0.01
+  ],
+  [
+   "src/viewer/card_drag.js",
+   0.01
+  ]
+ ],
+ "fns": [
+  [
+   "sumK twin_bisect.js:193",
+   0.07
+  ],
+  [
+   "placeAll phone.js:179",
+   0.05
+  ],
+  [
+   "snapshot _fake_gl.js:96",
+   0.04
+  ],
+  [
+   "animSample _cage_char.js:728",
+   0.03
+  ],
+  [
+   "setFromRotationMatrix three.min.js:3",
+   0.02
+  ],
+  [
+   "num phone.js:145",
+   0.02
+  ],
+  [
+   "place phone.js:167",
+   0.02
+  ],
+  [
+   "updateWorldMatrix three.min.js:3",
+   0.02
+  ],
+  [
+   "curveDefault input.js:305",
+   0.01
+  ],
+  [
+   "get max _page_dom.js:145",
+   0.01
+  ],
+  [
+   "fistAt _cage_char.js:483",
+   0.01
+  ],
+  [
+   "get _page_dom.js:217",
+   0.01
+  ],
+  [
+   "update input.js:880",
+   0.01
+  ],
+  [
+   "(anon) twin_bisect.js:193",
+   0.01
+  ],
+  [
+   "get garage.js:1863",
+   0.01
+  ],
+  [
+   "post node:inspector:118",
+   0.01
+  ],
+  [
+   "hasAttribute _page_dom.js:172",
+   0.01
+  ],
+  [
+   "close flight_recorder.js:559",
+   0.01
+  ],
+  [
+   "a three.min.js:3",
+   0.01
+  ],
+  [
+   "animStep _cage_char.js:759",
+   0.01
+  ],
+  [
+   "multiplyMatrices three.min.js:3",
+   0.01
+  ],
+  [
+   "updateMatrixWorld three.min.js:3",
+   0.01
+  ],
+  [
+   "end flight_recorder.js:552",
+   0.01
+  ],
+  [
+   "begin flight_recorder.js:530",
+   0.01
+  ],
+  [
+   "tick _page_node.js:517",
+   0.01
+  ]
+ ],
+ "owners": [],
+ "bufCalls": 0,
+ "bufKB": 0,
+ "updates": [],
+ "heapMB": 767.81,
+ "weld": {
+  "on": true,
+  "attached": true,
+  "damaged": false,
+  "spaces": 220,
+  "soupV": 1980249,
+  "twinV": 465275,
+  "ratio": 0.235,
+  "twinMB": 36.642,
+  "mapMB": 19.554,
+  "heapAddMB": 56.197,
+  "soupMB": 83.097,
+  "weldMs": 2.23,
+  "frames": 321,
+  "copyMsMed": 12.97,
+  "copyMsP95": 12.97,
+  "copyMsMax": 12.97,
+  "verifyMsMed": 12.97,
+  "verifyMsP95": 12.97,
+  "verifyMsMax": 12.97,
+  "copyKBMed": 20275.398,
+  "copyKBMax": 20275.398,
+  "checked": 9737829,
+  "mismatches": 0,
+  "reslots": 0,
+  "reslotMs": 0,
+  "switchMaxMB": 0,
+  "switchMaxN": 0,
+  "switchedAfterDmg": 0,
+  "switchedMBAfterDmg": 0,
+  "killed": [],
+  "verifyAll": true
+ }
+}

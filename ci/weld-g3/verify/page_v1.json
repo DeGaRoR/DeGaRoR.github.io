@@ -1,0 +1,182 @@
+{
+ "v": "v1",
+ "frameMed": 0.09,
+ "frameP90": 0.15,
+ "renderMed": 0,
+ "draws": {
+  "other": 0
+ },
+ "tris": {
+  "other": 0
+ },
+ "programs": 21,
+ "texUpFrames": 0,
+ "texUpCalls": 0,
+ "texUpMB": 0,
+ "bootS": 26,
+ "rollS": 31,
+ "errors": 0,
+ "simInfo": null,
+ "files": [
+  [
+   "tools/perf/twin_bisect.js",
+   0.12
+  ],
+  [
+   "src/viewer/phone.js",
+   0.05
+  ],
+  [
+   "vendor/three.min.js",
+   0.05
+  ],
+  [
+   "tools/_page_dom.js",
+   0.03
+  ],
+  [
+   "(v8)",
+   0.02
+  ],
+  [
+   "src/viewer/input.js",
+   0.01
+  ],
+  [
+   "src/viewer/garage.js",
+   0.01
+  ],
+  [
+   "tools/_fake_gl.js",
+   0.01
+  ],
+  [
+   "node:inspector",
+   0.01
+  ],
+  [
+   "src/viewer/app.js",
+   0.01
+  ]
+ ],
+ "fns": [
+  [
+   "sumK twin_bisect.js:193",
+   0.06
+  ],
+  [
+   "placeAll phone.js:179",
+   0.04
+  ],
+  [
+   "(anon) twin_bisect.js:193",
+   0.04
+  ],
+  [
+   "updateMatrixWorld three.min.js:3",
+   0.02
+  ],
+  [
+   "(garbage collector) (v8):0",
+   0.02
+  ],
+  [
+   "updateWorldMatrix three.min.js:3",
+   0.02
+  ],
+  [
+   "update input.js:880",
+   0.01
+  ],
+  [
+   "get garage.js:1863",
+   0.01
+  ],
+  [
+   "snapshot _fake_gl.js:96",
+   0.01
+  ],
+  [
+   "get min _page_dom.js:144",
+   0.01
+  ],
+  [
+   "pageRun twin_bisect.js:174",
+   0.01
+  ],
+  [
+   "get value _page_dom.js:148",
+   0.01
+  ],
+  [
+   "post node:inspector:118",
+   0.01
+  ],
+  [
+   "loop app.js:24746",
+   0.01
+  ],
+  [
+   "snap twin_bisect.js:192",
+   0.01
+  ],
+  [
+   "qsa _page_dom.js:321",
+   0.01
+  ],
+  [
+   "multiplyMatrices three.min.js:3",
+   0.01
+  ],
+  [
+   "post twin_bisect.js:194",
+   0.01
+  ],
+  [
+   "place phone.js:167",
+   0.01
+  ],
+  [
+   "get _page_dom.js:217",
+   0.01
+  ]
+ ],
+ "owners": [],
+ "bufCalls": 0,
+ "bufKB": 0,
+ "updates": [],
+ "heapMB": 400.27,
+ "weld": {
+  "on": true,
+  "attached": true,
+  "damaged": false,
+  "spaces": 196,
+  "soupV": 1581822,
+  "twinV": 373358,
+  "ratio": 0.236,
+  "twinMB": 31.092,
+  "mapMB": 15.712,
+  "heapAddMB": 46.804,
+  "soupMB": 68.797,
+  "weldMs": 1.99,
+  "frames": 321,
+  "copyMsMed": 11.81,
+  "copyMsP95": 11.81,
+  "copyMsMax": 11.81,
+  "verifyMsMed": 11.81,
+  "verifyMsP95": 11.81,
+  "verifyMsMax": 11.81,
+  "copyKBMed": 17091.859,
+  "copyKBMax": 17091.859,
+  "checked": 8226492,
+  "mismatches": 0,
+  "reslots": 0,
+  "reslotMs": 0,
+  "switchMaxMB": 0,
+  "switchMaxN": 0,
+  "switchedAfterDmg": 0,
+  "switchedMBAfterDmg": 0,
+  "killed": [],
+  "verifyAll": true
+ }
+}
