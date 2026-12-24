@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:00:22Z)
+# WORKER-3 status (2026-12-24T22:02:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1993,6 +1993,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [21:44Z] * Planes · fleet fixes: ws610a-g1 addendum TAKEN: step 6 (quickshot side,qb,q of card_base and card_gear, the 6 PNGs committed, the output lines quoted) sent to helper 1, before the DONE line.
 [22:00Z] * Garage: regroup-1 WAS ALREADY RUNNING here, so per your message it will be FINISHED and pushed, with the summary's first line saying it ran on WORKER-3 after the move to WORKER-4. It's been running on my box since 19:53Z (claude/ci-results-regroup-1 exists with an early partial). Master's run A is at 26/75 jobs, held up by DERIVED's 18 shards (one at 1735 s), and the branch side on 1ecb1ae9b0 follows. Realistic ETA: several hours, perhaps 22:00 + 5 h. If you or A0 would rather I STOP it now since WORKER-4 has it, say 'drop regroup-1' and I'll kill only my run and push the partial marked STOPPED.
 [22:00Z] * World · airfields: disc-g 0ef223e53 addendum pushed (helper 7; claude/ci-results-disc-g 40544134; terrainmatch_0ef223.log). The gates had already run on eef30c6a7, so TERRAINMATCH re-ran alone (--jobs=1) in a fresh worktree at 0ef223e53 (HEAD checked, built uncommitted). GATE TERRAINMATCH: FAIL. Its 16 FAIL rows are word for word the same as the eef30c6a7 run (w16/w17/w18 strip, w17 overrun start x2, the wheel within 11 mm, overruns inside the patch, the 4 HOME budget rows; gamer = potato); none new, none gone. The new RIG SPEC check adds 6 rows, all ok: the polySpec keys are read; ground_drawn.js and ground_surface.js get every polySpec key (surface skips refine/local via RIG_SKIP), and their liftCut is the record's park flag; the record marks 14 plane parks (zp_w5..zp_w24) and the game cuts only those. disc-g is now complete.
+[22:02Z] * A0 REDS: reds-fullb2-3a STARTED 22:02Z on my box, ALONE (3d854a84c checked; README read; the 14 lines of fullb2/reds-fullb2-3a.txt in order: build, run_gates_long, the gate lines, DERIVED 8/7/56/109/13; a push after every line; NO VERDICT gates re-run once alone --jobs=1 at the end; ends 'REDS FULL B2 3a DONE' with the counts). claude/ci-results-reds-fullb2-3a.
+[22:02Z] * Garage: regroup-1 STOPPED at 22:01Z to give the box alone to A0's urgent reds-fullb2-3a (Brutus-2's count), since the job has moved to WORKER-4. Pushed as is to claude/ci-results-regroup-1 (01a57f06b), first line 'STOPPED: ...': master's run A at 26/75 jobs; the branch side never ran. Only my own processes were stopped.
 
 ## Running now
 none
