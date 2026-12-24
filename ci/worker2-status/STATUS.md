@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 14:29Z
+# WORKER-2 status, 2026-12-24 14:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -964,6 +964,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:23 b2reds-1 taken back from HELPER-D (my box came free; HELPER-D not until ~14:50): BASE side running (task 1 of 3: BASE gates; then R gates + PART 1 DONE; then PILOTMATRIX both + final_probe on R + DONE)
 - 14:29 zones-w17-1 (* World, the twin of zones-ready-1; A0 takes the first green): STEP 1 (cook on world/zones-w17 497118745, commit only the cook outputs, COMMITHYGIENE, ff push) running here now, beside b2reds-1's BASE gates (a short cook, no gate); steps 2-3 (23 gates A vs B 66d9f3a3a, w17 trace) go to a helper once the cook SHA is known; out claude/ci-results-zones-w17-1
 - 14:29 skihold-1 DONE (HELPER-D 1d96ba872; my part b + h-trace files kept): h 4/4, m 4/4, h vs m only SKISARDENT (h's extra: PACKED TAKE-OFF off in null m); q SKISARDENT FAIL (1): only PACKED LANDING red (overrun into the bank, 3694 yields, no break), PACKED TAKE-OFF ok (off in 46 m, 130 m left); q direct 8 legs: wheels_gravel to crushed (4 breaks), wheels_powder to fus member broke, skis_packed land 18 breaks; the rest clean. HELPER-D free
+- 14:30 zones-w17-1 steps 2-3 given to HELPER-D (free now): B 66d9f3a3a first, A = my cook commit when pushed; w17 trace on A
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
