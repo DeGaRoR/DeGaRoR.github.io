@@ -1,2 +1,52 @@
-RUNNING
-sha: 64dae7eb6cf8d9d588a944ab16d3cc80ce7b87ab
+DONE
+sha: 64dae7eb6cf8d9d588a944ab16d3cc80ce7b87ab (HEAD checked, fresh worktree; built uncommitted, build rc=0)
+run_gates rc=1 (--jobs=2); terrain_match --preset gamer exit code 0 (whole table in tm_gamer.txt, 506 lines)
+
+== runner table ==
+GROUNDQUERY PASS     2.7 s
+PAVEXACT  PASS   534.4 s
+TERRAINMATCH FAIL  1204.3 s
+PREMISES  PASS    96.7 s
+PAVEMENT  PASS    69.2 s
+MICRO     PASS   204.4 s
+STRIPGROUND PASS     8.3 s
+BATTERY: FAIL — never deliver red.
+
+== GROUNDQUERY: GATE line(s) and red rows, word for word ==
+GATE GROUNDQUERY: PASS
+
+== PAVEXACT: GATE line(s) and red rows, word for word ==
+GATE PAVEXACT: PASS
+
+== TERRAINMATCH: GATE line(s) and red rows, word for word ==
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst -20.1 mm, w17 jodel on tier (patch))
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3616214 (patch 473472, pavement 3134550, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3843122 (patch 455536, pavement 3379394, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4393254 (patch 1250512, pavement 3134550, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4675458 (patch 1287872, pavement 3379394, tier 8192))
+GATE TERRAINMATCH: FAIL
+
+== PREMISES: GATE line(s) and red rows, word for word ==
+GATE PREMISES: PASS
+
+== PAVEMENT: GATE line(s) and red rows, word for word ==
+GATE PAVEMENT: PASS
+
+== MICRO: GATE line(s) and red rows, word for word ==
+GATE MICRO: PASS
+
+== STRIPGROUND: GATE line(s) and red rows, word for word ==
+GATE STRIPGROUND: PASS
+
+Built files never committed or pushed; no gate or baseline edited.
