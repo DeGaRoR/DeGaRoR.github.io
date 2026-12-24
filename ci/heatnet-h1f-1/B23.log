@@ -19,3 +19,29 @@
 [run_gates] 1/3 jobs done · running INSTANTREL/1 540 s, INSTANTREL/2 75 s
 [run_gates] 2/3 jobs done · running INSTANTREL/2 105 s
 [run_gates] 2/3 jobs done · running INSTANTREL/2 135 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 165 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 195 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 225 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 255 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 285 s
+=== INSTANTREL ===
+--- shard 0/3 (465.4 s) ---
+  wall dc3: 465 s (boot 274 s; slowest rows seatH 24 s, wgSpan 23 s, wgChord 21 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+--- shard 1/3 (559.8 s) ---
+  wall petrel: 560 s (boot 307 s; slowest rows wgSpan 47 s, s1Z 26 s, seatH 25 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+--- shard 2/3 (312.7 s) ---
+  wall cub: 313 s (boot 232 s; slowest rows s1Z 10 s, seatH 10 s, wgSpan 9 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+
+──────── summary ────────
+INSTANTREL PASS   559.8 s  [3 shards]
+total            559.8 s
+wall             778.1 s  (jobs 2)
+
+BATTERY: PASS
+### B23 END 2026-12-24T00:34:39Z rc=0
