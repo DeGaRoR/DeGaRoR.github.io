@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T20:36:31Z
+2026-12-24T20:47:40Z
 RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
-QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: deform-sz2core F (9b2a3586f full core --jobs=2, built) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built)
+QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f full core --jobs=2, built) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 5 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built) / 6 helper 26: phys-stabtie-1 (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- wxwarm-6 (* World · airfields ~13:10Z): 1ecd0440e HONESTY,MICRO --jobs=2 built -> helper 20 after fcmaster-1
 - ws547-5 addendum FINAL (helper 20, d5fdbf8e8): PASS 4 / FAIL 3 / NV 1 of 8 alone reruns: A BETA PASS, A CLOUDSOFT PASS, A IMPSHARE FAIL, A NOCONES FAIL, A TREESHEETS NV (1800 s cut; uncapped rerun queued), B CLOUDSOFT PASS, B NOCONES PASS, B TREESHEETS FAIL; the 3 FAILs are page_rig 'page call took over 150 s' in boot
 - deform-sizedgates M side DONE (helper 8, 40c4689ef, checked): 9bc7a13a5 PASS 424 / FAIL 38 / NV 0 (STRIPINC, INSTANT exit null in the core run, PASS alone uncapped; 3 OOM kills); 38 FAIL incl. JOINPARITY '2 FAIL'; told helper 19 (F side, joint summary)
 - reds-pre-2 PARTIAL pushed by WORKER-4 (from helper 23's reds-pre-1-built main run d426d1195, built, END 1): PLANELISTS PASS; JOINPARITY 1 FAIL 'no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js'; of the 19: FAIL MEDIA (3 rows: index.html +0.60 MiB, 2 untracked chunks), BETA, ENGUNITS (3), JOINPARITY, MISSIONFEAS (2); OPENORDER shard 0/4 OOM -> rerun; others PASS
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - t2-joint-2 (* Garage with * World ~19:45Z): branch claude/garage-t2-joint-2 187143573 vs base fd1af7502 (T1); 29 gates --jobs=2 (literal, no --no-build) + UISMOKE --jobs=1; WORKER-4 since 19:47Z
 - deform-sz2core (* Deform ~19:55Z): full core tier --jobs=2 --verbose, F 9b2a3586f (deform-sizing-2) vs M 4d0145d13 (gliders-wip), built; F -> helper 9, M -> helper 23 in parallel, same branch; joint summary by WORKER-4. Named gates: BENCH/BENCHTORN/BENCHTIME/BENCHREPORT, STOL, REALBAND, SIZING, SIZECORE on F (SIZINGRULE not on F; SIZING/SIZECORE/SIZINGRULE not on M)
 - 20:36Z deform-sz2core F claimed by helper 9 (4315a4115, 20:35Z), running; M not claimed by helper 23 (session disconnected, never took the 19:55Z brief): interrupted and re-sent at 20:37Z
+- phys-stabtie-1 (* A0 Assist ~20:44Z; job file claude/a0-hp3-jobs @ b24f1e2df phys-stabtie-1.txt): 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, results under flyDiy/ci/phys-stabtie-1 -> new helper 26 (session_01RorUqGEHq5T4ysk8Bsgayc); idle helper 8 archived (no unpushed work) to free its slot
