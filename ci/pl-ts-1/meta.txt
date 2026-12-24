@@ -1,0 +1,6 @@
+ref: pl-ts-1
+sha: d3379893c981bad4a51aa0d5bc10a98add897232
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=ROUNDTRIP,FRAMECOST,PACE,TREEWALK,COVER,WORLDRENDER,LOAD,COMMITHYGIENE --jobs=1
+start: 2026-12-24T07:06:37Z
+end: 2026-12-24T07:45:48Z
+node: v22.24.0
