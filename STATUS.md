@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:29:26Z)
+# WORKER-3 status (2026-12-24T21:32:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1963,6 +1963,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   ls4 winch: GOOD, identical to prC (STOPPED, completed, 1 m from centre, landing ON, sink 0.43). ls4 cartow: GOOD, identical to prC (STOPPED, completed, 9 m, landing ON, sink 0.40).
   GLIDER and VERDICTS are word for word in summary.txt.
 [21:29Z] * Game (gliders): gliders-sl1 TAKEN (cab584cc9 = claude/gliders-sltrial, checked: your gliders head b66be60a2 + Pilot's edc30f19d, 43_pilot.js +21 and a _monowheel_check.js row). Helper 2, the same machine as prC to prG, after its mircut-c2 (a ~10-min timed probe). All four probes, each even after a non-zero exit; END / WHERE / GLIDER and the FULL VERDICTS line; full logs. claude/ci-results-gliders-sl1.
+[21:32Z] * World: zones-edit-1 TAKEN (world/zones-edit = 90737603a, claude/ready/zones-1 = 575622b42, checked; B is A's ancestor; all 10 gate ids exist on both). STEP 1 is running NOW on my box as a side run (build, _zones_check.js, --selftest), with a partial push right after. It quotes row 6's 'the editor round trip:' line, any FAIL 6 lines and the selftest's red/green lines. Subject per push.sh's form: 'CI zones-edit-1: 90737603a ... (partial) ZONES'. STEP 2 (the 10 gates on A and B, --jobs=2) goes to helper 7 after its disc-g and labhist-gates-1, committed on top of the same branch, last subject 'CI zones-edit-1 gates DONE', ls-remote checked. claude/ci-results-zones-edit-1.
 
 ## Running now
 none
