@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T06:31:55Z (UTC)
+- updated: 2026-12-24T06:37:44Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (livery-pod-2 here; gliders-gates2 on heads-1, ~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE. Nothing running HERE; gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -21,6 +21,7 @@
 
 - For "* Planes · fleet fixes", from the roster-cards helper (more jobs sent to it directly):
   - ws554b-g3 DONE on f97af3b3 -> claude/ci-results-ws554b-g3 (016571cc3). Both steps (--nopose; with the hold) 'GATE DIAG: FAIL (1 row(s) differ)': gearRetFrac DIFFER 48, 'AS A MULTISET: 51 object(s) only the short way holds, 51 only the long way; the resolved spec DIFFERS'. 'SPEC DIFFERS at 13 path(s)', the same in both: spec.gear.retract.lift.mains (short 1.0038 vs long 1.2243), and wells 0/1 x.0/x.1, lv.1, span.0/span.1, wingL (short 30.598 vs long 98.056). The short way writes from republishCrew (_cage_ui.js:5159), the long way from footwellSet (_cage_crew.js:3499).
+  - ws554b3-g1 DONE on 1c53c0eea (build 1d84ed0fca43) -> claude/ci-results-ws554b3-g1 (4da847303): DIAG dc3 gearRetFrac --specdiff PASS ('same (noise 3)', 1249 objects); INSTANTREL (jobs=2) 3/3 PASS; INSTANT, GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, GARAGEBUGS, COMMITHYGIENE PASS. JOINPARITY 1 FAIL 'no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js', the same row word for word on the base c361a101f (base, not branch-only).
   - ws554b-g6 DONE on aaf921ff3 (build d818d1613457) -> claude/ci-results-ws554b-g6 (50419ffef): THE FIX WORKS, all green. DIAG gearRetFrac --nopose --specdiff 'GATE DIAG: PASS' (gearRetFrac 'same (noise 3)', the cowl table ok); INSTANTREL (jobs=2) 3/3 shards PASS; GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, GARAGEBUGS, COMMITHYGIENE PASS. No red rows. (The helper's first partial push carried master's tree by mistake; a follow-up commit, not a force-push, left only ci/ws554b-g6/.)
   - ws554b-g5 DONE on fa712a150 (build 8b33697f19a8) -> claude/ci-results-ws554b-g5 (794704420). The fix does NOT clear the DC-3 gearRetFrac difference:
     - DIAG (--nopose --specdiff): 'GATE DIAG: FAIL (1 row(s) differ)', gearRetFrac DIFFER 48, the same spec f97d38500836abce vs 4b77c1f054050da2 and the same 13 paths as g3/g4. The cowl table is ok.
@@ -31,14 +32,14 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- livery-pod-2 (from * Livery; jobs/livery_pod_2.sh + pod_dump.js @9fba60bae, UNEDITED; POD's pod-off defs at 97d4274d0 and its parent, the key diff, then GATE POD --show on the brutus tip c3e527099, built; node): HERE since 06:31Z. out: claude/ci-results-livery-pod-2
-- gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): sent to heads-1 at 06:23Z. out: claude/ci-results-gliders-gates2
+- gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- livery-pod-2 (from * Livery; jobs/livery_pod_2.sh @9fba60bae unedited; HERE 06:31-06:37Z): DONE. 97d4274d0 = its parent (no def moves). POD on the tip FAIL (11). See For A0. out: claude/ci-results-livery-pod-2
 - livery-pod-1 (from * Livery; jobs/livery_pod_1.sh @7cf85df2a unedited; HERE 06:22-06:24Z): DONE. First moving merge b1bf1f6a8 (ws553-dash-a-3): spec.systems.layoutV absent -> 2 in cub, jodel, c172. See For A0. out: claude/ci-results-livery-pod-1
 - rset3 (from * World · airfields, WS-579; bc8deeaea = claude/pav-prof-1, built; HERE 05:40-06:02Z): DONE. ROADLOD PASS; FRAMECOST FAIL (23). The base 61d1d8b78 (brutus-1, built) gives FRAMECOST FAIL (23) with the 23 rows word for word the same, so that red is the base's (ci/rset3/base/). out: claude/ci-results-rset3
 - rset1 (from * World · airfields, WS-579; 80d6e86d5 = claude/pav-prof-1, built; HERE 04:24-05:37Z): DONE. 0 PASS / 3 FAIL.
