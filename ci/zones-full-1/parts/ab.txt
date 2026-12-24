@@ -1,0 +1,1 @@
+zones-full-1-ab (HELPER-A, 3183ef4d9): alone at --jobs=1 on the branch c383342fa, IMPSHARE PASS and CLOUDSOFT PASS, no 'page call took over 150 s': their line reds were page_rig slowness under --jobs=2 load, not branch faults

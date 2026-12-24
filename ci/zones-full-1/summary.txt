@@ -1,7 +1,7 @@
-RUNNING zones-full-1: all 22 lines + DERIVED 0-17 in on world/zones c383342fa; master side (153f9bd52): 45 also red on master / 9 branch only / 0 not in yet, of 54 reds
+DONE zones-full-1: all 22 lines + DERIVED 0-17 in on world/zones c383342fa; of 54 reds, on master 153f9bd52: 45 also red on master / 6 branch only / 3 not branch reds (PASS alone on the branch too) / 0 not in
 branch: WORKER-2 L01-L08 + DERIVED 0-8 (here), HELPER-A L09-L12 + reruns (a, a2), HELPER-D L13-L22 (d); master 153f9bd52628759ed74b64d65c74163074b49a4d (built, never committed): WORKER-2 (master/), HELPER-A (-ma), HELPER-D (-dm). The parts' own summaries are in parts/ (heads below). FRAMECOST red on the branch is box-only (frame cost on this CPU box): not rerun on master. Verdicts from GATE lines only.
 part counts: WORKER-2 L01-L08 PASS 143 / FAIL 18 / NV 3 before reruns (STRIPINC, PARKED PASS alone; RWYTREES PASS by its shard; UISMOKE-PHONEFLY NO VERDICT: THROW both times); HELPER-A L09-L12 PASS 81 / FAIL 11 / NV 0; HELPER-D L13-L22 PASS 220 / FAIL 23 / NV 0; DERIVED 0-16 PASS, 17 FAIL
-notes: ROUNDTRIP's branch FAIL (2) is its two pages dying with exit null in the L16 batch (memory beside heavy gates?), so the branch run says little; master alone FAIL (5) (roll-out step/link and buffer-upload rows). The DERIVED master check is by plane (card and master cut shards differently). IMPSHARE and CLOUDSOFT: their branch reds were page timeouts; their alone reruns on the branch are with HELPER-A (zones-full-1-ab)
+notes: ROUNDTRIP's branch FAIL (2) is its two pages dying with exit null in the L16 batch (memory beside heavy gates?), so the branch run says little; master alone FAIL (5) (roll-out step/link and buffer-upload rows). The DERIVED master check is by plane (card and master cut shards differently). IMPSHARE and CLOUDSOFT: their branch reds were page timeouts; zones-full-1-ab (HELPER-A, 3183ef4d9): alone at --jobs=1 on the branch c383342fa, IMPSHARE PASS and CLOUDSOFT PASS, no 'page call took over 150 s': their line reds were page_rig slowness under --jobs=2 load, not branch faults
 
 === the reds of L01-L12 and their master side ===
 ARCHETYPES        L01      branch: PASS / PASS / FAIL (3) / FAIL (1) | master: PASS / PASS / FAIL (3) / FAIL (1)  => also red on master
@@ -26,8 +26,8 @@ WS109             L08      branch: FAIL (1) / PASS / PASS / PASS | master: PASS 
 DESTTO            L09 (A)  branch: PASS / FAIL / PASS | master: PASS / FAIL / PASS  => also red on master
 MISSIONFEAS       L09 (A)  branch: FAIL (2) | master: FAIL (2)  => also red on master
 TREECRASH         L10 (A)  branch: PASS / FAIL / FAIL | master: PASS / FAIL / FAIL  => also red on master
-IMPSHARE          L10 (A)  branch: FAIL (page call over 150 s) | master: PASS (alone)  => branch red was a page timeout; master PASS (to rerun alone on the branch)
-CLOUDSOFT         L11 (A)  branch: FAIL (page call over 150 s) | master: PASS (HELPER-A, -ma)  => branch red was a page timeout; master PASS (to rerun alone on the branch)
+IMPSHARE          L10 (A)  branch: FAIL (page call over 150 s), PASS alone (zones-full-1-ab) | master: PASS (alone)  => not a branch red (PASS alone on the branch too; master PASS)
+CLOUDSOFT         L11 (A)  branch: FAIL (page call over 150 s), PASS alone (zones-full-1-ab) | master: PASS (HELPER-A, -ma)  => not a branch red (PASS alone on the branch too; master PASS)
 RADIALDIV         L11 (A)  branch: FAIL (3) | master: FAIL (3) (HELPER-A, -ma)  => also red on master
 DMGDAMP           L11 (A)  branch: FAIL (4) | master: FAIL (4) (HELPER-A, -ma)  => also red on master
 ALTIPORT          L12 (A)  branch: FAIL (2) / FAIL (2) / FAIL (4) / PASS | master: FAIL (2) / FAIL (2) / FAIL (4) / PASS  => also red on master
@@ -78,6 +78,7 @@ zones-full-1-a2 f98c1f957c84e37c567e61c467cc016842087035
 zones-full-1-d 584b1ca5af6265c0483f34616bc9ea7cea13942d
 zones-full-1-dm 92f1150a78cc31a1b591406bcfbc60f4e2dfafef
 zones-full-1-ma 158c2c4db8d5cf36a103e283563fcff69eab06cc
+zones-full-1-ab 3183ef4d9c5f378ba30c2328ff63d323224bda40
 
 === WORKER-2 L01-L08 detail (as before) ===
 RUNNING zones-full-1: 8 of 22 lines in (DERIVED by shard and the master side of the reds after)
