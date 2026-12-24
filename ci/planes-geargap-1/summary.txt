@@ -1,4 +1,4 @@
-RUNNING planes-geargap-1: 52 cards so far
+DONE planes-geargap-1: 56 cards
 
 == every card (half tanks as loaded from both specs; gear.x read straight from the two specs):
 n    | name                           | list         | gear.x raw -> loaded      | HALF TANKS  raw: mainX cgX cg-mains twShare | loaded: mainX cgX cg-mains twShare | NOT ON WHEELS (raw / loaded corners)
@@ -54,12 +54,16 @@ n    | name                           | list         | gear.x raw -> loaded     
 116  | Boat lab: Pylon tractor        | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.118 ? ?                                | ? 1.118 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
 117  | Boat lab: Twin on the hull     | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.584 ? ?                                | ? 1.589 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
 118  | Boat lab: Tandem pylon push-pu | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.242 ? ?                                | ? 1.242 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+119  | Boat lab: Rod boat             | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.280 ? ?                                | ? 1.280 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+120  | Boat lab: Two-step hull        | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.464 ? ?                                | ? 1.464 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+121  | Boat lab: Four bare engines    | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.112 ? ?                                | ? 1.112 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+122  | Boat lab: Twin-boom pusher     | boatlab      |    1.472 -> 1.472    d +0.000 | ? 1.431 ? ?                                | ? 1.431 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
 
 == gear.x moved at load by more than 2 cm (2):
   61 Electric trainer: gear.x 1.293 -> 0.820 (-0.473 m)
   24 Pawnee: gear.x 0.963 -> -1.421 (-2.383 m)
 
-== NOT ON ITS WHEELS at any corner (loaded) (13 cards):
+== NOT ON ITS WHEELS at any corner (loaded) (17 cards):
   25 PA-18 on floats: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
   6 Twin busher floats 4b: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
   18 mosquito: half tanks as loaded, solo · reserves, full cabin · reserves
@@ -73,6 +77,10 @@ n    | name                           | list         | gear.x raw -> loaded     
   116 Boat lab: Pylon tractor: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
   117 Boat lab: Twin on the hull: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
   118 Boat lab: Tandem pylon push-pull: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  119 Boat lab: Rod boat: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  120 Boat lab: Two-step hull: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  121 Boat lab: Four bare engines: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  122 Boat lab: Twin-boom pusher: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
 
 == twShare outside 0.05-0.30 (loaded), every corner (52 rows):
   85 Archaeopteryx-alike | half tanks as loaded: twShare 0.351
@@ -127,3 +135,5 @@ n    | name                           | list         | gear.x raw -> loaded     
   111 Risen | full cabin · reserves: twShare 0.445
   56 Skymaster | full cabin · full fuel: twShare 0.028
   56 Skymaster | full cabin · reserves: twShare 0.028
+
+ref dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 (claude/a0-brutus-1 dd53e7cda), built in a detached worktree (uncommitted, never pushed); tools/_geargap.js from 991ae3bd0 untracked. Per card: (a) node tools/_geargap.js --file=<file> --json; (b) the file's .spec (or the file) to a temp json, node tools/_geargap.js --spec=<temp> --json; (c) gear.x read straight from the raw spec and from _load_build.loadBuild(file).spec. Cards: official_planes.json rows, then plane_lists.json rows with list reproduction/story/original/wip/boatlab, not hidden, file present. Raw rows in geargap.json.
