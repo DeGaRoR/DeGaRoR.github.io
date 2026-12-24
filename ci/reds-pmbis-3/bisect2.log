@@ -8,3 +8,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 2 revisions left to test after this (roughly 1 step)
 [ea671edaf1bc6ce499dc092f8236373d70ebdee3] PHYSICS-AUDIT step 3 (built): flight_core.js, index.html, dev.html, sw.js, version.json
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[4183eb68758e934c58397592970b25761fc75144] PHYSICS-AUDIT step 4 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+running 'bash' '/tmp/reds-bis/step.sh'
