@@ -215,7 +215,7 @@ function makeGL(opts) {
     // gives back { cover, mean } (its n / (N x N) with N = R x K) - unless this is a planted read (zeros: EMPTY)
     getBufferSubData: (t, off, dst) => { if (N.get(t) !== 'PIXEL_PACK_BUFFER' || !SS.pack) return; const s = SS.src.get(SS.pack); if (!s) return;
       const i = SS.reads++; if (SS.plant.has(i)) { SS.planted++; if (dst && dst.fill) dst.fill(0); return; }
-      if (!(dst instanceof Float32Array)) return;   // the reduce is a float target; any other copy is not the sheet's
+      if (Object.prototype.toString.call(dst) !== '[object Float32Array]') return;   // the reduce is a float target; any other copy is not the sheet's (not instanceof: the page's typed arrays are its vm realm's)
       const n = SS.cover * s.K * s.K, sum = n * SS.mean * 3;
       for (let j = 0; j + 3 < dst.length; j += 4) { dst[j] = n; dst[j + 1] = sum; dst[j + 2] = 0; dst[j + 3] = 1; }
       SS.answered++; },
