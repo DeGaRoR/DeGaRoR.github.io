@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T05:45:31Z) - steps run one at a time
+DONE
 JOB ws554b3-g1 (from * Planes · fleet fixes). ref 1c53c0eea2c63742fb8c89365b77d1349c4ebe71 (claude/planes-ws554b-3; parent = base c361a101f40f192c15f08f699682815e434c046b), HEAD checked; built in my tree only (build 1d84ed0fca43, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --specdiff (from c1/flyDiy/tools)
@@ -40,7 +40,25 @@ GATE INSTANTREL: PASS
   gm1Ang       (no visible slider)
 
 === STEP 3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,GEAR,RETRACT,COWL,PANELGEAR,GEARFALL,GARAGEBUGS,JOINPARITY,COMMITHYGIENE (from c1/flyDiy)
-    2026-12-24T05:45:26Z -> running exit 
+    2026-12-24T05:45:26Z -> 2026-12-24T06:24:29Z exit 1
 --- GATE line(s):
+GATE GEARFALL: PASS
+GATE GARAGEBUGS: PASS
+GATE INSTANT: PASS
+GATE PANELGEAR: PASS
+GATE COMMITHYGIENE: PASS
+GATE COWL: PASS
+GATE JOINPARITY: 1 FAIL
+GATE GEAR: PASS
+GATE RETRACT: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
-  (none)
+FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+
+=== STEP 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY (from c1b/flyDiy = base c361a101f, built in my tree, build build c24b82cb5fbd)
+    2026-12-24T06:26:11Z -> 2026-12-24T06:26:55Z exit 1
+--- GATE line(s):
+GATE JOINPARITY: 1 FAIL
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+
+STEP 4 verdict: JOINPARITY is red on the BASE too (c361a101f, build build c24b82cb5fbd) with the same FAIL row word for word: 'FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js' -> base too, NOT branch-only. (A first try of step 4 overlapped the end of step 3's RETRACT by mistake; it gave the same result and was re-run alone - the reported step 4 is the alone run; the overlapped one is kept as step4_concurrent.log.)
