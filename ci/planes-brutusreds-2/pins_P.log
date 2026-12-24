@@ -1,0 +1,5 @@
+$ node tools/_angledleg_check.js --pins .
+  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+(exit code 0)

@@ -1,0 +1,5 @@
+$ node tools/_angledleg_check.js --pins /workspace/wt_M2/flyDiy
+  ['cub', 'ce63164cd629', '83930e1c2fc0'],
+  ['c172r', 'b8d1931e43b6', '2f48ef863f1c'],
+  ['c172r-retract', '1298a6a49630', '6c9ace20333a'],
+(exit code 0)
