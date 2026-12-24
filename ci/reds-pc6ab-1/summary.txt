@@ -1,0 +1,21 @@
+DONE
+reds-pc6ab-1 (* A0 REDS): before = 77f32de9ea04c0f50d62c893732f788797208089 (HEAD checked), after = 1b9c6913e04e613f9c04b07826baf5f06607a526 (head_after.txt); each built in the same throwaway worktree (testing only, never committed); run alone, in a pause between lines 11 and 12 of reds-fullbr-3b.
+
+derived58_before.txt (node tools/_derived_check.js --planes 58, exit 1):
+   == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+   the stand   objects 883/883  DIFFER 19  (noise 8)  (spec noise)  layers that read every row: on [], off []
+   1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 0
+   FAIL list:58 PC-6 on Wiplines
+   GATE DERIVED: FAIL
+
+derived58_after.txt (same command after the checkout, exit 1):
+   == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+   the stand   objects 883/883  DIFFER 19  (noise 8)  (spec noise)  layers that read every row: on [], off []
+   1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 0
+   FAIL list:58 PC-6 on Wiplines
+   GATE DERIVED: FAIL
+
+The two files differ only in the timing line ('(491 s, peak memory 5.4 GB)' vs '(519 s, peak memory 5.4 GB)'): every other line is identical, DIFFER 19 (noise 8) on both.
+
+(END below = the exit code of the last command as sent, _derived_check.js after)
+END 1

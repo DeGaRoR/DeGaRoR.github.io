@@ -1,0 +1,5 @@
+HEAD 77f32de9ea04c0f50d62c893732f788797208089 (want 77f32de9ea04c0f50d62c893732f788797208089)
+start 2026-12-24T15:43:48Z
+nproc 4; node v22.23.5; alone (a pause between two lines of reds-fullbr-3b); both builds testing only, in a throwaway worktree (its in-place checkout is that worktree's own), never committed
+cmd (as sent): cd flyDiy && node tools/build.js && node tools/_derived_check.js --planes 58 > ../derived58_before.txt 2>&1 ; git checkout -f 1b9c6913e0 && git rev-parse HEAD > ../head_after.txt && node tools/build.js && node tools/_derived_check.js --planes 58 > ../derived58_after.txt 2>&1   (build outputs captured in build_before.log / build_after.log)
+end 2026-12-24T16:00:45Z; before exit 1; last command exit 1
