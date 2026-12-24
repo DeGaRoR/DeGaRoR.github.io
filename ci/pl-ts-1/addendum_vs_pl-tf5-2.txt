@@ -1,0 +1,23 @@
+pl-ts-1 vs control pl-tf5-2, row by row (FAIL rows compared with every number masked to #); both alone on this box, --jobs=1
+
+GATE           | card pl-ts-1               | control pl-tf5-2
+ROUNDTRIP      | FAIL (4)                   | (not in the control run)
+FRAMECOST      | FAIL (17)                  | FAIL (19)
+PACE           | PASS                       | (not in the control run)
+TREEWALK       | PASS                       | (not in the control run)
+COVER          | PASS                       | (not in the control run)
+WORLDRENDER    | PASS                       | (not in the control run)
+LOAD           | PASS                       | (not in the control run)
+COMMITHYGIENE  | PASS                       | (not in the control run)
+
+== FAIL rows on the card only ==
+FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-#)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
+FAIL the first # frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links # / # / #)
+FAIL the first # frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links # / # / #)
+FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+== FAIL rows on the control only ==
+FAIL cessna stand/world.grHeight rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+FAIL cub stand/world.grHeight rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+== FAIL rows on both: 17 ==
+
+card-only FAIL rows: 4
