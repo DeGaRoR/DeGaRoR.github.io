@@ -64,6 +64,8 @@ for (const g of ROWS) {
     if (CW.P[r.k] !== undefined && !(g.id === 'g_aft' && NACELLE_SKIP.has(r.k)))
       SHOWN.push(r.k);
 }
+// WS-518: scoop 2's keys with no slider of their own (the angle, the size and length factors: the generator still reads them)
+for (const k of ['scoop2On', 'scoop2Az', 'scoop2K', 'scoop2Rev', 'scoop2Z', 'scoop2Depth', 'scoop2L', 'scoop2Y']) if (CW.P[k] !== undefined && !SHOWN.includes(k)) SHOWN.push(k);
 // SEALED BY DEFAULT (G213, the user: "the match to the nose cone section
 // should be deactivated by default"): the firewall SIZE is always the
 // fuselage's, the SECTION is the builder's — so every section row is live
@@ -77,7 +79,7 @@ for (const g of ROWS) {
 // G3914: the nacelle inlet's rows too - absent at their defaults (no saved build gains a key)
 const ABSENT_AT = { apLift: 0, wAftTop: 1, wAftBot: 1, inletOn: 0, inletW: 0.42, inletH: 0.42, inletLip: 0.014, inletDuct: 0.22, inletY: 0,
   faceRing: 0, waistF: null,
-  exitGap: 0, exitSpan: 140, exitLen: 0.45, exitHold: 0, keelShoulder: null, keelRound: null, deckShoulder: null, deckRound: null, scoopFollow: 0, scoopDepth: null, scoopHold: 0, scoopWFit: 0, scoopTaperH: 1, scoopTaperW: 1, scoopRev: 0, scoopTop: 0, scoopAft: 0, lobeCount: 0, lobeT2: null, lobeStream: 0, lobeNose: 0.94, lobeTail: 0.04, partArc: 0, podFit: 0, cylOn: 0, cylAz: 0, cylOff: 0.3, cylR: 0.12, cylZ0: 0.1, cylZ1: 0.4, cylNose: 0.1, cylTail: 0.15, cylRin: 0, cylOffIn: null, cylBlend: 0.025, cylOgive: 0, cylProfile: 0, cylFront: 0.7, cylInlet: 0, cylVert: 1, cylSq: 0.5, cylLipT: null, cylDuctLen: null, cylDuctEnd: null, cylDuctBack: null, lidRW: null, lidRTop: null, lidRBot: null, exRampH: 0.04, exCut: 0, exCutSpan: 50, exCutLen: 0.12, exCutAz: 270,
+  exitGap: 0, exitSpan: 140, exitLen: 0.45, exitHold: 0, keelShoulder: null, keelRound: null, deckShoulder: null, deckRound: null, scoopFollow: 0, scoopDepth: null, scoopHold: 0, scoopWFit: 0, scoopTaperH: 1, scoopTaperW: 1, scoopRev: 0, scoopTop: 0, scoopAft: 0, scoop2On: 0, scoop2Az: 90, scoop2K: 1, scoop2Rev: 0, scoop2Z: null, scoop2Depth: 1 / 6, scoop2L: 1, scoop2Y: null, scoop2Len: null, scoop2W: null, scoop2H: null, scoop2Hold: null, scoop2TaperH: null, scoop2TaperW: null, scoop2Sq: null, scoop2Ap: null, scoop2Follow: null, scoop2Rake: null, scoop2LipH: null, scoop2LipDepth: null, scoop2Duct: null, lobeCount: 0, lobeT2: null, lobeStream: 0, lobeNose: 0.94, lobeTail: 0.04, partArc: 0, podFit: 0, cylOn: 0, cylAz: 0, cylOff: 0.3, cylR: 0.12, cylZ0: 0.1, cylZ1: 0.4, cylNose: 0.1, cylTail: 0.15, cylRin: 0, cylOffIn: null, cylBlend: 0.025, cylOgive: 0, cylProfile: 0, cylFront: 0.7, cylInlet: 0, cylVert: 1, cylSq: 0.5, cylLipT: null, cylDuctLen: null, cylDuctEnd: null, cylDuctBack: null, lidRW: null, lidRTop: null, lidRBot: null, exRampH: 0.04, exCut: 0, exCutSpan: 50, exCutLen: 0.12, exCutAz: 270,
   gillOn: 0, gillN: 6, gillZ: 0.35, gillY: 0.5, gillL: 0.22, gillH: 0.12, gillSlant: 25, gillLip: 0.012, gillT: 0.004, tailHold: 0, inletBand: 0, gillUp: null,
   holeN: 0, holeShape: 0, holeProj: 0, holeZ: 0.25, holePitch: 0.15, holeY: 0, holeW: 0.14, holeH: 0.10, holeR: 0.02, holeTopK: 1, holeSkew: 0,   // WS-522: the cut-outs
   grilleOn: 0, grilleN: 9, grilleBar: 0.012, grilleSet: 0.03, grilleHBar: 1, capOn: 0, capR: 0.032, capBack: 0.07,
@@ -125,6 +127,12 @@ const groupItems = g => g.rows
       o.follow = () => (LP() ? (+LP().cw_lidMode === 1 ? +LP().cw_spinR + +LP().cw_lidGap : +LP().cw_lidR) : null);
     if (r.k === 'cylOffIn') o.follow = () => (LP() && LP().cw_cylOff != null ? +LP().cw_cylOff : null);
     if (r.k === 'lobeT2') o.follow = () => (LP() && LP().cw_lobeT != null ? +LP().cw_lobeT : null);
+    // WS-518: the side pair's mouth station follows the chin scoop's stretch while its key is absent (the generator says where)
+    if (r.k === 'scoop2Z') o.follow = () => (CW.scoop2Station ? CW.scoop2Station() : null);
+    if (r.k === 'scoop2Y') o.follow = () => (CW.scoop2Height ? CW.scoop2Height() : null);
+    // (the side pair's shape rows: the chin scoop's value while absent)
+    { const m = /^scoop2(Len|W|H|Hold|TaperH|TaperW|Sq|Ap|Follow|Rake|LipH|LipDepth|Duct)$/.exec(r.k);
+      if (m) o.follow = () => (LP() && LP()['cw_scoop' + m[1]] != null ? +LP()['cw_scoop' + m[1]] : (CW.P['scoop' + m[1]] != null ? +CW.P['scoop' + m[1]] : null)); }
     if (r.k === 'keelShoulder') o.follow = () => (LP() && LP().cw_lidShoulder != null ? +LP().cw_lidShoulder : null);
     if (r.k === 'keelRound') o.follow = () => (LP() && LP().cw_lidRound != null ? +LP().cw_lidRound : null);
     if (r.k === 'deckShoulder') o.follow = () => (LP() && LP().cw_lidShoulder != null ? +LP().cw_lidShoulder : null);
@@ -145,7 +153,7 @@ const GROUP = ['2b · cowl', [
    { when: P => +P.cowlOn && [2, 3, 5, 6, 7, 8].includes(Math.round(+P.engMount || 0)) }],
 ].concat(ROWS.filter(g => !SKIP_GROUPS.has(g.id))
              .map(g => [g.id === 'g_aft' ? 'nacelle' : g.name.toLowerCase(), groupItems(g),
-                        g.id === 'g_barrel' || g.id === 'g_bowl' || g.id === 'g_scoop' ? 'open' : undefined,
+                        g.id === 'g_barrel' || g.id === 'g_bowl' || g.id === 'g_scoop' || g.id === 'g_scoop2' ? 'open' : undefined,
                         // the nacelle rows only mean something off the body
                         g.id === 'g_aft'
                           ? { when: P => +P.cowlOn && [2, 3, 5, 6, 7, 8].includes(Math.round(P.engMount || 0)) }

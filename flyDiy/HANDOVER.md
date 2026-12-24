@@ -323524,3 +323524,35 @@ physics should follow. These are arbitrary limits."), then "Cabin update and rod
 - E (_cage_ui.js, editor.css, phone.js): the PC rows already had Shift = x0.1 (EDITOR-WINS 1b, 6 Dec). New: the knob turns amber while Shift holds it fine (the phone's fine colour), pressed or let go mid-drag too; the Lab on a computer (phone profile, mouse on the knob) gets the same Shift, integrated (no jump). Arrow keys stay one step.
 - GATES: INSTANT + thrX, stickX (a pose row must pose on all four ticks and its release must end on the plain build's scene; wall 1200 -> 1400); INSTANT/INSTANTREL gearPos is a pose row and the wheels must move at least 1 mm during the drag, before the release (A0); PRECISE: Shift pressed and let go mid-drag moves by each move's own share, the cue only while Shift holds, the same on the Lab's knob.
 - Not in this ready: B (the fold's own rows - gearRetFrac, gm*Ang, g*Twist, gearShort* - hold on a tick) waits on REDS' COWL-FRAME; on this base GATE DIAG dc3 gearRetFrac already DIFFERs (48 objects + spec) against a fresh build, before B; that is B's to fix. C (a deformed drag's release as a plan) and D (a release that does not freeze) later.
+## WS-518: SIDE SCOOPS ON THE COWL; THE DART 40 TAKES THE PAIR AND CERTIFIES ON ITS COOLING (22-23 Dec 2026, * Planes)
+- The user, 22 Dec: "Add 2 side inlets to the dart 40 as proof of the new dev and show me", "we need to be able to move
+  them on the side", "control up, down and lateral individually ... separate for the bottom scoop and the lateral
+  ones", "Replace the dart with your middle version, and I'll move the scoops later", "Pair forward is OK"; ~23:15:
+  "Dart 40, you can enlarge the spinner inlet so you get it to certify".
+- THE ROWS (tools/_cowl_rows.js, a new group "Side scoops", g_scoop2): a mirrored pair of the chin scoop turned to the
+  flanks - on, facing (as the chin scoop / the propeller / the firewall), fore / aft (the mouth's station, reaching
+  past the firewall to 1.2), up / down (the mouth's height on the flank, -1 bottom line to +1 top line), in / out (sunk,
+  or proud on a skirt), and its own length, half-width, half-height, held section, tapers, angularity, mouth opening,
+  hug / rake, lip and duct. EVERY ROW ABSENT AT ITS DEFAULT: no saved build gains a key; each shape row shows the chin's
+  value until moved. tools/_cowl_gen.js: buildScoop1 (the chin) is the old buildScoop byte for byte and reads none of
+  the pair's keys; the pair reads only its own key, else the chin's.
+- THE COOLING: coolOpenings counts the pair's open mouths (x 2) - facing as the chin into scoop / scoopAlt, facing the
+  other way into scoopOpp / scoopOppAlt (62_gen_aero genCoolOpen: on a pusher whose chin faces the air, an outlet);
+  _cage_join writes scoopOpp / scoopOppAlt / scoopN into spec.cooling only when present.
+- THE DART 40 (row 124, builds/player/blue_plane_4_2026-12-20.json, the user's asks only): the pair on, facing into the
+  air (the firewall end, this pusher's flight), the approved middle version to the vertex (headless mesh signature and
+  openings MATCH the same card with the pair rows absent); up / down left ABSENT (written as a height the solved angle
+  is 1.6e-9 rad, not 0, and the skin projection's branch at 0 moves a few vertices: to fix for the slider later). The
+  spinner inlet (the pusher's outlet) cw_apW / cw_apH 0.17 -> 0.215 (0.058 -> 0.112 m2); spec.cooling re-measured from
+  the card's rows. cool.climb 0.70 FAIL -> 1.23 PASS, cool.taxi 0.74 WARN -> 1.30 PASS (the outlet still the limit).
+  PLAQUE WITHDRAWN: the card changed, the garage re-certifies on the user's stand. The demo card stays out.
+- GATE COWL: 4 rows - no chin row moves the pair (19 rows), no pair row moves the chin (17), every pair row moves the
+  pair, the pair off draws and counts nothing.
+- GATES (cloud, 23 Dec): planes-ws518-a3 on 8d13e3a57 vs planes-ws518-m1 on master 8dec759d6, both whole after worker
+  restarts: the same 78 verdicts and the same 216 FAIL lines by name - no slice-only red. Stacked on Livery's
+  newcards-5 (row 124 is its card).
+- ON BRUTUS-1 (23 Dec eve, claude/ready/planes-ws518-2): the seven commits replayed onto claude/a0-brutus-1 7dd1884f5 (Livery's
+  newcards-7 carries row 124), sources only. Merged with WS-519 (cw_scoopDepth): the defaults keep scoopDepth: null, the
+  chin's buildScoop1 is brutus-1's buildScoop with its scoopIn (the pair does not follow the line, so no depth of its
+  own); with WS-522 (cut-outs): coolOpenings' rounding and the cut-outs both kept, COWL_API the union; the pair's follow
+  reads go through LP() (the unit-aware rows), as the batch's own.
