@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 4 revisions left to test after this (roughly 2 steps)
 [4c1444526167f539770eb4d55e2a9d0d94b51b42] PHYSICS-AUDIT steps 3-4: REALBAND re-written with its reason (the propeller: thirteen live planes' figures)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[ea671edaf1bc6ce499dc092f8236373d70ebdee3] PHYSICS-AUDIT step 3 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+running 'bash' '/tmp/reds-bis/step.sh'
