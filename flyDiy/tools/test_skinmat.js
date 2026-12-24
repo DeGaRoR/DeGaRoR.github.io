@@ -1966,6 +1966,35 @@ function patternGate() {
   check(A.AERO_KIT_FIELDS.indexOf('Clr') >= 0 && A.AERO_KIT_FIELDS.indexOf('Fit') >= 0
         && 'm3S' in A.AERO_DEC_DEF && 'm2Clr' in A.AERO_DEC_DEF,
     'patterns: a new field never reaches AERO_DEC_DEF — the save door walks it, so it would not persist');
+  // TOP-DIR (24 Dec, the user: a longitudinal option from the top): absent = across = today's numbers exactly; ALONG from the
+  // top turns the page a quarter (left end forward: rot -pi/2 in the plan box, x lateral / y aft); the side and the field
+  // ignore it; the panel offers it and the fit measures an along layer's length nose to tail
+  {
+    const lay = (o) => A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: Object.assign({ m1On: 1, m1Pat: 0, m1Rot: 0.1 }, o) } }))[0];
+    const p0 = lay({ m1Mode: 2 }), pa = lay({ m1Mode: 2, m1Dir: 1 }), pc = lay({ m1Mode: 2, m1Dir: 0 });
+    const ps = lay({ m1Mode: 1, m1Dir: 1 }), pf = lay({ m1Mode: 0, m1Dir: 1 });
+    check(A.AERO_KIT_FIELDS.indexOf('Dir') >= 0 && A.AERO_KIT_LDEF.Dir === 0 && 'm1Dir' in A.AERO_DEC_DEF && A.AERO_DEC_DEF.m1Dir === 0,
+      'top-dir: the direction is a layer field, 0 (across) by default, and it reaches AERO_DEC_DEF (so it persists, and is absent when across)');
+    check(JSON.stringify(p0.place) === JSON.stringify(pc.place) && Math.abs(p0.place.rot - 0.1) < 1e-12 && !('along' in p0.place),
+      'top-dir: absent or ACROSS, a layer from the top is placed exactly as before (its own turn only)', JSON.stringify(p0.place.rot));
+    check(pa.place.along === 1 && Math.abs(pa.place.rot - (0.1 - Math.PI / 2)) < 1e-12 && pa.place.mode === 'plan'
+          && pa.place.sL === p0.place.sL && pa.place.sC === p0.place.sC && pa.place.w === p0.place.w && pa.place.h === p0.place.h,
+      'top-dir: ALONG from the top turns the page a quarter (-pi/2: its left end forward) on top of the builder\'s turn, the station and size kept',
+      JSON.stringify([pa.place.rot, pa.place.along]));
+    check(!('along' in ps.place) && Math.abs(ps.place.rot - 0.1) < 1e-12 && !('along' in pf.place) && Math.abs(pf.place.rot - 0.1) < 1e-12,
+      'top-dir: from the side or round the body the direction is ignored (it is a top-view choice)');
+    // the shader's own arithmetic at the turn: dd = (x - L, y - C) rotated by rot, q = dd / (w/2, h/2) * 0.5 + 0.5 (paint: sign 1)
+    const qOf = (pl, x, y) => { const dx = x - pl.sL, dy = y - pl.sC, c = Math.cos(pl.rot - 0.1), s = Math.sin(pl.rot - 0.1);
+      return [(dx * c - dy * s) / (pl.w / 2) * 0.5 + 0.5, (dx * s + dy * c) / (pl.h / 2) * 0.5 + 0.5]; };
+    const fwd = qOf(pa.place, pa.place.sL, pa.place.sC - pa.place.w / 2), aft = qOf(pa.place, pa.place.sL, pa.place.sC + pa.place.w / 2);
+    check(Math.abs(fwd[0]) < 1e-9 && Math.abs(aft[0] - 1) < 1e-9 && Math.abs(fwd[1] - 0.5) < 1e-9,
+      'top-dir: ALONG, the page\'s left edge lands W/2 FORWARD of the station and its right edge W/2 aft (craft y is aft)',
+      JSON.stringify([fwd, aft]));
+    check(UI.indexOf("pick('from the top', q + 'Dir', ['across the aeroplane', 'along the aeroplane'],") >= 0
+          && UI.indexOf("dirRow.style.display = (+DEC[q + 'Mode'] || 0) === 2 ? '' : 'none'") >= 0
+          && UI.indexOf("DEC[q + 'W'] = r3(Math.max(0.02, al ? b[3] - b[2] : b[1] - b[0]));") >= 0,
+      'top-dir: the panel offers across / along only from the top, and the fit measures an along layer\'s length nose to tail');
+  }
 
   // 6 — THE PANEL OFFERS WHAT THE TABLE DECLARES: four knobs, a transparent
   //     tick per colour, the fit — and the fit is lazy (the 43.1 lesson:

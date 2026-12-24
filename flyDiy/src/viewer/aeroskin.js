@@ -2539,6 +2539,11 @@ const AERO_KIT_LDEF = {
   // aeroplane the moment it is switched on, which is what "ready to apply"
   // means; decReframe converts the placement for a builder who wants a box.
   Rot: 0, Tgt: 0, Mode: 0, Flip: 0,
+  // TOP-DIR (24 Dec, the user: "when projecting from the top ... right now it's perpendicular to the plane, we need a
+  // longitudinal option, in the direction of the plane"): 0 ACROSS (the page's length runs span-wise, as every layer saved
+  // before this one), 1 ALONG (it runs nose to tail, its left end forward as in the side view). Read only from the top/below
+  // (the plan box serves both faces); the side and the field ignore it.
+  Dir: 0,
   // G2870 (LIVERY-PATTERNS): two more knobs for the patterns that need four
   // (a gradient's angle + start/middle/end, a sunburst's rays + width +
   // origin), the TRANSPARENT stops as a bit per colour slot (1 = A, 2 = B,
@@ -3562,12 +3567,18 @@ function aeroKitKnob(pat, j, v) {
 // that decides which page a layer owns, what its knobs mean and where it lands
 // can be proven in node, where there is no canvas. The draw is the half that
 // needs one, and it is separate for exactly that reason.
+// TOP-DIR: is this kit layer projected from the top (or below) AND set to run along the aeroplane? The one test the layer list and
+// the panel's fit share.
+function aeroKitAlong(D, q) {
+  return AERO_DEC_MODES[Math.max(0, Math.min(2, +D[q + 'Mode'] || 0))] === 'plan' && Math.round(+D[q + 'Dir'] || 0) === 1 ? 1 : 0;
+}
 function aeroKitLayers(D) {
   const out = [];
   if (!D) return out;
   const onOf = t => AERO_DEC_ON[Math.max(0, Math.min(AERO_DEC_ON.length - 1, +t || 0))];
   const modeOf = m => AERO_DEC_MODES[Math.max(0, Math.min(2, +m || 0))];
   const places = aeroKitPlaces(D); let at = 0;
+  const TOPDIR_ALONG = -Math.PI / 2;                       // TOP-DIR: an ALONG layer's quarter turn (see Dir in AERO_KIT_LDEF)
   for (let i = 0; i < AERO_KIT_LAYERS; i++) {
     const q = 'm' + (i + 1);
     if (!D[q + 'On']) continue;
@@ -3599,7 +3610,9 @@ function aeroKitLayers(D) {
         page, ...(cell >= 0 ? { rect: aeroKitRect(page, cell) } : null),
         sL: +D[q + 'L'] || 0, sC: +D[q + 'C'] || 0,
         w, h,
-        rot: +D[q + 'Rot'] || 0,
+        // TOP-DIR: from the top, ALONG turns the page a quarter (the builder's own turn still adds); `along` says so to the fit
+        ...(aeroKitAlong(D, q) ? { along: 1 } : null),     // (absent when across: an across layer is the very object it was)
+        rot: (+D[q + 'Rot'] || 0) + (aeroKitAlong(D, q) ? TOPDIR_ALONG : 0),
         // a painted stripe is paint on paint: smoother than the weave under
         // it, and by less than a registration's ink is
         rough: -0.05,
@@ -6673,7 +6686,7 @@ if (typeof window !== 'undefined')
                       aeroAtlas, aeroPageRect, AERO_MAXD, AERO_ATLAS_N, aeroDecPack, aeroDecUnpack,
                       AERO_DEC_FONTS, AERO_DEC_FONT_FACE,
                       AERO_TXT_FACES, AERO_TXT_N, AERO_TXT_OFFER, AERO_TXT_MAX, AERO_TXT_PAGES, AERO_TXT_LDEF, AERO_TXT_FIELDS, aeroTxtClean, aeroTxtStyle, aeroTxtFont,   // LIVERY-TEXT
-                      AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, aeroKitPlaces, aeroKitBox, aeroKitRect, AERO_FLAGS,
+                      AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, aeroKitPlaces, aeroKitAlong, aeroKitBox, aeroKitRect, AERO_FLAGS,
                       AERO_KIT_LDEF, AERO_KIT_FIELDS, AERO_KIT_KNOBS, aeroKitKey, aeroFxParse, aeroStrokeGeom, aeroStrokeCurve, AERO_STROKE_CURVES, aeroStrokeArea,
                       aeroKitKnob, aeroKitLayers, aeroKitDraw, aeroKitArgs, AERO_KIT_CLEAR,
                       // LIVERY-STICKERS
@@ -6707,7 +6720,7 @@ if (typeof module !== 'undefined')
                      // reason: which page a layer owns, what its knobs resolve
                      // to and where it lands are all arithmetic, and node has
                      // no canvas to draw the other half with.
-                     AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, aeroKitPlaces, aeroKitBox, aeroKitRect, AERO_FLAGS,
+                     AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, aeroKitPlaces, aeroKitAlong, aeroKitBox, aeroKitRect, AERO_FLAGS,
                      AERO_KIT_LDEF, AERO_KIT_FIELDS, AERO_KIT_KNOBS, aeroKitKey, aeroFxParse, aeroStrokeGeom, aeroStrokeCurve, AERO_STROKE_CURVES, aeroStrokeArea,
                      aeroKitKnob, aeroKitLayers, aeroKitArgs, AERO_KIT_CLEAR,
                      // LIVERY-STICKERS: the placement half (the draw needs a canvas)

@@ -5154,8 +5154,10 @@ function decFitApply(A) {
     if (!(b[1] > b[0] && b[3] > b[2])) continue;     // nothing of it drawn
     const r3 = x => +x.toFixed(3);
     DEC[q + 'L'] = r3((b[0] + b[1]) / 2); DEC[q + 'C'] = r3((b[2] + b[3]) / 2);
-    DEC[q + 'W'] = r3(Math.max(0.02, b[1] - b[0]));
-    DEC[q + 'H'] = r3(Math.max(0.02, b[3] - b[2]));
+    // TOP-DIR: an ALONG layer's length runs nose to tail - the plan box's second axis - and its depth span-wise
+    const al = A.aeroKitAlong ? A.aeroKitAlong(DEC, q) : 0;
+    DEC[q + 'W'] = r3(Math.max(0.02, al ? b[3] - b[2] : b[1] - b[0]));
+    DEC[q + 'H'] = r3(Math.max(0.02, al ? b[1] - b[0] : b[3] - b[2]));
     for (const k of ['L', 'C', 'W', 'H']) if (SYNC[q + k]) SYNC[q + k]();
   }
 }
@@ -6146,7 +6148,15 @@ function buildDecPanel() {
            'a kit layer lands on BOTH flanks by construction, like every ' +
            'decal in this panel', null, det);
       pick('projected as', q + 'Mode', MODE_NAMES, MODE_HELP,
-           (was, now) => decReframe(was, now, { l: q + 'L', c: q + 'C' }), det);
+           (was, now) => { decReframe(was, now, { l: q + 'L', c: q + 'C' }); showDir(); }, det);
+      // TOP-DIR (24 Dec, the user): from the top, the pattern runs ACROSS the aeroplane (span-wise, every layer saved before)
+      // or ALONG it (nose to tail, the left end forward as from the side). Shown only while the layer is projected from the top
+      const dirRow = pick('from the top', q + 'Dir', ['across the aeroplane', 'along the aeroplane'],
+           'which way the pattern runs seen from above (and below): ACROSS, span-wise, wing tip to wing tip; ALONG, nose to ' +
+           'tail, its left end forward as from the side. Length is then measured the way it runs',
+           () => { decFitStale = true; }, det);
+      const showDir = () => { dirRow.style.display = (+DEC[q + 'Mode'] || 0) === 2 ? '' : 'none'; };
+      refresh.push(showDir); showDir();
       refresh.push(() => decFitGrey(q));
       redo();
     }
