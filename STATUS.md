@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T03:51:39Z
-RUNNING: idle since 03:07Z
+2026-12-24T04:09:09Z
+RUNNING: flr-1 since 04:09Z (Pilot: part A probe on 21e1738d8, then part B p side on 0bc4cab21)
 QUEUE PLACES: 1 reds-fcland-2 (A0 REDS for Garage; bisect 7da4f5836..790154f72 on Cub garage landing draws.total>12865; helper 9) / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: FREE / 8 by claim / 9 / 25, by claim / 10 by claim, before heatfix-2 / 11 9 / 12 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
