@@ -1,0 +1,5 @@
+job: zones-full-1-dm (WORKER-2), master 153f9bd52628759ed74b64d65c74163074b49a4d checked out in /workspace/wt (HEAD verified), gate-written evidence files restored to the ref, build exit 0 2026-12-24T04:54:29Z
+every gate id of the 23 known on master (made-up-id check)
+D01 main: start 2026-12-24T04:54:38Z
+D01 main: end 2026-12-24T05:13:29Z ===== EXIT 1 2026-12-24T05:13:29Z
+D01: to rerun alone: none

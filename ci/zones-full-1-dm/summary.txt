@@ -1,0 +1,44 @@
+RUNNING zones-full-1-dm: 1 also red on master / 0 branch only / 0 NV   (master: PASS 0 / FAIL 1 / NO VERDICT 0)
+zones-full-1-dm (WORKER-2): the 23 reds of zones-full-1-d (world/zones c383342fa, claude/ci-results-zones-full-1-d 584b1ca5a) run on master 153f9bd52628759ed74b64d65c74163074b49a4d, built once in flyDiy (node tools/build.js, not committed)
+lines: timeout 6000 node tools/run_gates.js --no-build --jobs=<J> --verbose --only=<line> (INSTANT and ROUNDTRIP each alone at --jobs=1, the rest in lines of 5-6 at --jobs=2), one line at a time; a gate with no GATE line (or ETIMEDOUT / exit code null) rerun alone at --jobs=1, timeout 1900; verdicts from each gate's own GATE line(s) only
+lines: D01 INSTANT 1; D02 ROUNDTRIP 1; D03 LAZY,TREESHEETS,TERRAINMATCH,JOINPARITY,MAPBAKE 2; D04 TAILWHEEL,FLIGHTQ,TAXICLEAR,LINEUP,DMGSCAR 2; D05 PILOTPAGE,SKISARDENT,ROUTE,SCENERYED,TUTORFLY 2; D06 STAGES,PHONETAP,DMGGEAR,DMGDETERMINISM,AFB0220,TAKEOFF 2
+not run yet: D02 D03 D04 D05 D06
+
+INSTANT          branch FAIL | master FAIL  (also red on master)   [branch L13: GATE INSTANT: FAIL (4 row(s) differ)] [master D01: GATE INSTANT: FAIL (4 row(s) differ)]
+ROUNDTRIP        branch FAIL | master NOT RUN  (not run yet)   [branch L16: GATE ROUNDTRIP: FAIL (2)] [master D02: ]
+LAZY             branch FAIL | master NOT RUN  (not run yet)   [branch L13: GATE LAZY: FAIL (1)] [master D03: ]
+TREESHEETS       branch FAIL | master NOT RUN  (not run yet)   [branch L14: GATE TREESHEETS: FAIL] [master D03: ]
+TERRAINMATCH     branch FAIL | master NOT RUN  (not run yet)   [branch L15: GATE TERRAINMATCH: FAIL] [master D03: ]
+JOINPARITY       branch FAIL | master NOT RUN  (not run yet)   [branch L15: GATE JOINPARITY: 3 FAIL] [master D03: ]
+MAPBAKE          branch FAIL | master NOT RUN  (not run yet)   [branch L16: GATE MAPBAKE: FAIL] [master D03: ]
+TAILWHEEL        branch FAIL | master NOT RUN  (not run yet)   [branch L17: GATE TAILWHEEL: FAIL (1)] [master D04: ]
+FLIGHTQ          branch FAIL | master NOT RUN  (not run yet)   [branch L17: GATE FLIGHTQ: FAIL (1)] [master D04: ]
+TAXICLEAR        branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE TAXICLEAR: FAIL (17) / GATE TAXICLEAR: FAIL (5) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS] [master D04: ]
+LINEUP           branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE LINEUP: FAIL (9)] [master D04: ]
+DMGSCAR          branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE DMGSCAR: FAIL (2 of 111)] [master D04: ]
+PILOTPAGE        branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE PILOTPAGE: FAIL (4)] [master D05: ]
+SKISARDENT       branch FAIL | master NOT RUN  (not run yet)   [branch L19: GATE SKISARDENT: FAIL (1)] [master D05: ]
+ROUTE            branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL] [master D05: ]
+SCENERYED        branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE SCENERYED: FAIL (1)] [master D05: ]
+TUTORFLY         branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE TUTORFLY: FAIL] [master D05: ]
+STAGES           branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE STAGES: FAIL (185)] [master D06: ]
+PHONETAP         branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE PHONETAP: FAIL (2)] [master D06: ]
+DMGGEAR          branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE DMGGEAR: FAIL] [master D06: ]
+DMGDETERMINISM   branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE DMGDETERMINISM: FAIL] [master D06: ]
+AFB0220          branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE AFB0220: FAIL (3 of 40)] [master D06: ]
+TAKEOFF          branch FAIL | master NOT RUN  (not run yet)   [branch L22: GATE TAKEOFF: FAIL] [master D06: ]
+
+red rows, branch vs master (word for word; a row is matched by its text without the [n.ns] timing):
+  INSTANT: 4 red row(s) on branch, 6 on master; 4 branch only, 6 master only
+    branch only: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (13.7 s)
+    branch only: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.3 s)
+    branch only: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.7 s)
+    branch only: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.7 s)
+    master only: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (11.2 s)
+    master only: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.2 s)
+    master only: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.2 s)
+    master only: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (12.4 s)
+    master only: INSTANT   FAIL  1130.5 s
+    master only: BATTERY: FAIL — never deliver red.
+
+SKIPs: none
