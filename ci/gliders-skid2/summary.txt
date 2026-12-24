@@ -1,0 +1,13 @@
+gliders-skid2 DONE - 4 flights, all rc=0 (each flight's whole log beside this file; run.log = the job's own echo/grep output, the YIELDS and 'W ... SK' watch rows included)
+ref 62897fa6f33dd41ad77d8fa8fb0c2e21d40fc592 (claude/gliders-size-trial9), HEAD checked
+
+flight | outcome (END line) | breaks
+  archae_cartow_none_T15     | phase ROLL, outcome null | breaks 0, yields 41, crashed false, gPeak 1.5
+  archae_cartow_sym_T15      | phase ROLL, outcome null | breaks 0, yields 1561, crashed false, gPeak 1.5
+  archae_cartow_none_T900    | phase ROLL, outcome null | breaks 2, yields 53027, crashed true (a fus member broke), gPeak 1.5
+  archae_cartow_sym_T900     | phase STOPPED, outcome completed | breaks 0, yields 1561, crashed false, gPeak 1.8
+
+BREAK rows (word for word):
+  == archae_cartow_none_T900:   50.5 BREAK x2 (total 2) agl 227.4 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.47366666712832,"seam":null,"grp":-1,"how":"kink"}
+
+The two T15 flights end in ROLL at t 15 by their own --T (outcome null is the time limit, not a crash). sym_archae 53 of 53 on both sym flights.
