@@ -1,0 +1,210 @@
+{
+ "v": "v2",
+ "frameMed": 0.12,
+ "frameP90": 0.36,
+ "renderMed": 0,
+ "draws": {
+  "other": 0
+ },
+ "tris": {
+  "other": 0
+ },
+ "programs": 24,
+ "texUpFrames": 0,
+ "texUpCalls": 0,
+ "texUpMB": 0,
+ "bootS": 35,
+ "rollS": 35,
+ "errors": 0,
+ "simInfo": null,
+ "files": [
+  [
+   "tools/perf/twin_bisect.js",
+   0.09
+  ],
+  [
+   "vendor/three.min.js",
+   0.05
+  ],
+  [
+   "src/viewer/phone.js",
+   0.05
+  ],
+  [
+   "(v8)",
+   0.04
+  ],
+  [
+   "tools/_fake_gl.js",
+   0.04
+  ],
+  [
+   "tools/_page_dom.js",
+   0.04
+  ],
+  [
+   "node:inspector",
+   0.02
+  ],
+  [
+   "tools/_cage_char.js",
+   0.02
+  ],
+  [
+   "src/viewer/garage.js",
+   0.01
+  ],
+  [
+   "src/viewer/input.js",
+   0.01
+  ],
+  [
+   "tools/_page_node.js",
+   0.01
+  ],
+  [
+   "src/viewer/flight_recorder.js",
+   0.01
+  ]
+ ],
+ "fns": [
+  [
+   "sumK twin_bisect.js:193",
+   0.07
+  ],
+  [
+   "snapshot _fake_gl.js:96",
+   0.04
+  ],
+  [
+   "(garbage collector) (v8):0",
+   0.03
+  ],
+  [
+   "place phone.js:167",
+   0.02
+  ],
+  [
+   "getAttribute _page_dom.js:171",
+   0.02
+  ],
+  [
+   "post node:inspector:118",
+   0.02
+  ],
+  [
+   "(anon) twin_bisect.js:193",
+   0.02
+  ],
+  [
+   "updateWorldMatrix three.min.js:3",
+   0.02
+  ],
+  [
+   "num phone.js:145",
+   0.02
+  ],
+  [
+   "animStep _cage_char.js:759",
+   0.01
+  ],
+  [
+   "RegExp: ^(compressedT|t)ex(Sub)?Image[23]D$ (v8):0",
+   0.01
+  ],
+  [
+   "multiplyMatrices three.min.js:3",
+   0.01
+  ],
+  [
+   "get garage.js:1863",
+   0.01
+  ],
+  [
+   "update input.js:880",
+   0.01
+  ],
+  [
+   "updateMatrixWorld three.min.js:3",
+   0.01
+  ],
+  [
+   "setFromRotationMatrix three.min.js:3",
+   0.01
+  ],
+  [
+   "get _page_dom.js:217",
+   0.01
+  ],
+  [
+   "placeAll phone.js:179",
+   0.01
+  ],
+  [
+   "tick _page_node.js:517",
+   0.01
+  ],
+  [
+   "end flight_recorder.js:552",
+   0.01
+  ],
+  [
+   "a three.min.js:3",
+   0.01
+  ],
+  [
+   "tick _cage_char.js:835",
+   0.01
+  ],
+  [
+   "loop app.js:24746",
+   0.01
+  ],
+  [
+   "(anon) phone.js:550",
+   0.01
+  ],
+  [
+   "get max _page_dom.js:145",
+   0.01
+  ]
+ ],
+ "owners": [],
+ "bufCalls": 0,
+ "bufKB": 0,
+ "updates": [],
+ "heapMB": 764.96,
+ "weld": {
+  "on": false,
+  "attached": true,
+  "damaged": false,
+  "spaces": 0,
+  "soupV": 0,
+  "twinV": 0,
+  "ratio": null,
+  "twinMB": 0,
+  "mapMB": 0,
+  "heapAddMB": 0,
+  "soupMB": 0,
+  "weldMs": 0,
+  "frames": 323,
+  "copyMsMed": 0,
+  "copyMsP95": 0,
+  "copyMsMax": 0,
+  "verifyMsMed": 0,
+  "verifyMsP95": 0,
+  "verifyMsMax": 0,
+  "copyKBMed": 0,
+  "copyKBMax": 0,
+  "checked": 0,
+  "mismatches": 0,
+  "reslots": 0,
+  "reslotMs": 0,
+  "switchMaxMB": 0,
+  "switchMaxN": 0,
+  "switchedAfterDmg": 0,
+  "switchedMBAfterDmg": 0,
+  "killed": [],
+  "verifyAll": false
+ }
+}

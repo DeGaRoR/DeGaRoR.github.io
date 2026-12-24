@@ -1,0 +1,5 @@
+sha: e1d9bbe047531a8673788199a4a3ad0f944cf3db (claude/weld-wip, the amended tip; fast-forward of d5f85464d, which was never run), HEAD e1d9bbe047531a8673788199a4a3ad0f944cf3db checked; fresh detached worktree; node only, alone in the container (4 cpu, 15 GB)
+build exit 0 16:59:14
+run base start 16:59:14 cwd /tmp/claude-0/s/571582303081/scratchpad/wg query 'none'
+note: at fetch time (16:59) claude/weld-wip's tip was already c31e18edb, past e1d9bbe04; the job's amended ref e1d9bbe04 was kept as given
+run base exit 0 17:01:25

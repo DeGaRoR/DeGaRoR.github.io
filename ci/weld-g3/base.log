@@ -1,0 +1,23 @@
+GROUPS WIN(12) LIVPAT(74) LIVTXT(8) LIVREG(12) LIVSEC(2) COCK(17) PAX(3) WING(14) PROP(3) PIL(2) SHAPE(33)
+  SHAPE = cage.pilotLen cage.tailRoofY cage.tailKeelY cage.wsRun cage.wsBaseBow cage.wsCeilBow cage.crNoseCap cage.botRound cage.noseCrown cage.noseDroop cage.cowlEase cage.cowlBulge cage.boomMidOn cage.boomMidPinch cage.crSillNose cage.ringCowl2W cage.frNoseTopW cage.frWinBotY cage.frWinWaistW cage.frPostBotY cage.frCabBotY cage.frPaxProfile cage.frPaxBulgeH cage.s1Z cage.s2Z cage.noseDome cage.boomMidPinchW cage.noseBotRound cage.noseTopRound fuselage gear controls.elevator controls.rudder
+   HEAP 399.15 MB (after a GC: run node --expose-gc)
+PAGE v1 (phone profile, [object Object] scale [object Object]): frame 0.09 ms (p90 0.18), render 0 | draws {"other":0} | tris {"other":0} | programs 21 | tex uploads: 0 calls on 0/60 frames, 0 MB | boot 28 s, roll-out 32 s, page errors 0
+   by file (ms a frame): tools/perf/twin_bisect.js 0.08 | vendor/three.min.js 0.07 | tools/_page_dom.js 0.05 | tools/_fake_gl.js 0.04 | src/viewer/phone.js 0.03 | (v8) 0.02 | node:inspector 0.01 | src/viewer/input.js 0.01 | src/viewer/app.js 0.01 | src/viewer/garage.js 0.01 | tools/_page_node.js 0.01 | tools/_cage_char.js 0.01
+   by function: 0.04 sumK twin_bisect.js:193 | 0.04 snapshot _fake_gl.js:96 | 0.03 updateWorldMatrix three.min.js:3 | 0.03 (anon) twin_bisect.js:193 | 0.02 (garbage collector) (v8):0 | 0.02 updateMatrixWorld three.min.js:3 | 0.02 placeAll phone.js:179 | 0.02 hasAttribute _page_dom.js:172 | 0.01 pageRun twin_bisect.js:174 | 0.01 post node:inspector:118 | 0.01 get _page_dom.js:217 | 0.01 place phone.js:167 | 0.01 get garage.js:1863 | 0.01 get max _page_dom.js:145 | 0.01 get value _page_dom.js:148 | 0.01 update input.js:880 | 0.01 setFromRotationMatrix three.min.js:3 | 0.01 tick _page_node.js:517 | 0.01 animStep _cage_char.js:759 | 0.01 curveDefault input.js:305 | 0.01 loop app.js:24746 | 0.01 multiplyMatrices three.min.js:3 | 0.01 (anon) app.js:23542 | 0.01 end flight_recorder.js:552
+   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):
+   AIRCRAFT WELD: verts 0, unique by all attributes 0, by pos+nrm+uv 0, by pos 0; tris 0, geo MB 0
+   OWNERS TOTAL: draws 0, tris 0, geo MB 0
+   BUFFER UPLOADS a frame (median): 0 calls, 0 KB; attributes updated on the census frame, by owner: 
+   HEAP 764.96 MB (after a GC: run node --expose-gc)
+PAGE v2 (phone profile, [object Object] scale [object Object]): frame 0.12 ms (p90 0.36), render 0 | draws {"other":0} | tris {"other":0} | programs 24 | tex uploads: 0 calls on 0/60 frames, 0 MB | boot 35 s, roll-out 35 s, page errors 0
+   by file (ms a frame): tools/perf/twin_bisect.js 0.09 | vendor/three.min.js 0.05 | src/viewer/phone.js 0.05 | (v8) 0.04 | tools/_fake_gl.js 0.04 | tools/_page_dom.js 0.04 | node:inspector 0.02 | tools/_cage_char.js 0.02 | src/viewer/garage.js 0.01 | src/viewer/input.js 0.01 | tools/_page_node.js 0.01 | src/viewer/flight_recorder.js 0.01
+   by function: 0.07 sumK twin_bisect.js:193 | 0.04 snapshot _fake_gl.js:96 | 0.03 (garbage collector) (v8):0 | 0.02 place phone.js:167 | 0.02 getAttribute _page_dom.js:171 | 0.02 post node:inspector:118 | 0.02 (anon) twin_bisect.js:193 | 0.02 updateWorldMatrix three.min.js:3 | 0.02 num phone.js:145 | 0.01 animStep _cage_char.js:759 | 0.01 RegExp: ^(compressedT|t)ex(Sub)?Image[23]D$ (v8):0 | 0.01 multiplyMatrices three.min.js:3 | 0.01 get garage.js:1863 | 0.01 update input.js:880 | 0.01 updateMatrixWorld three.min.js:3 | 0.01 setFromRotationMatrix three.min.js:3 | 0.01 get _page_dom.js:217 | 0.01 placeAll phone.js:179 | 0.01 tick _page_node.js:517 | 0.01 end flight_recorder.js:552 | 0.01 a three.min.js:3 | 0.01 tick _cage_char.js:835 | 0.01 loop app.js:24746 | 0.01 (anon) phone.js:550 | 0.01 get max _page_dom.js:145
+   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):
+   AIRCRAFT WELD: verts 0, unique by all attributes 0, by pos+nrm+uv 0, by pos 0; tris 0, geo MB 0
+   OWNERS TOTAL: draws 0, tris 0, geo MB 0
+   BUFFER UPLOADS a frame (median): 0 calls, 0 KB; attributes updated on the census frame, by owner: 
+
+PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+  v1            0.09       0      0        0    21     0
+  v2            0.12       0      0        0    24     0
+TWIN_BISECT_OK
