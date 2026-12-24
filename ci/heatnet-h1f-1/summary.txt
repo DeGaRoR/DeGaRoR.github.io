@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 318 PASS / 41 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 360 of 481 gates, 33 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 325 PASS / 41 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 368 of 481 gates, 33 of 44 batches
 
-COUNTS: PASS 318, FAIL 41, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 325, FAIL 41, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -645,6 +645,15 @@ PREMRASTER             PASS       B33   GATE PREMRASTER: PASS
 PREMCOOK               PASS       B33   GATE PREMCOOK: PASS
 COOKRETRY              PASS       B33   GATE COOKRETRY: PASS
 TARR                   PASS       B33   GATE TARR: PASS
+BC7                    PASS       B34   GATE BC7: PASS
+TOWNKIT                PASS       B34   GATE TOWNKIT: PASS
+KITHOST                PASS       B34   GATE KITHOST: PASS
+CITYHOST               PASS       B34   GATE CITYHOST: PASS
+METKIT                 PASS       B34   GATE METKIT: PASS
+CITYCOOK               PASS       B34   GATE CITYCOOK: PASS
+PARKED                 NO VERDICT B34   NO VERDICT (no GATE line)
+      (exit code null)
+FLOWNBAKE              PASS       B34   GATE FLOWNBAKE: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
