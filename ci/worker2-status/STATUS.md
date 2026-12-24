@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 15:11Z
+# WORKER-2 status, 2026-12-24 15:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **anday-1**, started 14:44Z: RUNNING anday-1 (partial at 15:11): 9 of 10 run_gates jobs done, CLOUD still running; GATE lines printed so far below (run_gates prints the rest as their batch ends); HEAD b6a8bc8f08c28e676a81161d496b6605e527675f checked (git rev-parse HEAD in /workspace/wt); build exit 0 14:44:41 (never committed);
+- **floatkit-r7**, started 15:13Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -976,6 +976,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:56 twin-page-2 STOPPED after v1 (HELPER-A dd9fd6556; v2 partial removed): v1 --phone, v2 --phone, v1 TWIN_BISECT_OK; BOTH --phone runs drew NOTHING (render 0, draws 0, tex 0; header prints '[object Object]' for the profile) - the phone profile seems not to render in node; v1 laptop: frame 88.35 ms, draws 580, tris 6.1 M, programs 215, 2652 tex uploads (3.05 MB), 108 page errors. twin-page-3 batch 1 running
 - 14:59 twin-weld-1 (* Twin Otter perf via A0 Integration, d8e872ec8: weld statistics; v1 v2 v2-WIN, 60 frames) queued on my box after twin-still-1; out claude/ci-results-twin-weld-1. Queue here: anday-1 (running) > floatkit-r7 > twin-still-1 > twin-weld-1 > b2reds-1 BASE, R, PM
 - 15:11 anday-1 partial pushed: 9 of 10 jobs done (NIGHTVISIBILITY, CLOCK, CLOCKBAKE, WXMENU PASS printed so far), CLOUD running 16 min. No OOM since 08:03
+- 15:13 anday-1 DONE (c053a4c4d, before the ~16:00 cut): ALL 10 PASS (CLOCK, CLOCKBAKE, WXMENU, HONESTY, FLYTANK, CTXRESTORE, PHONEFX, NIGHTVISIBILITY, CLOUD, MICRO), no reruns. twin-pose-gates-1 (* Twin Otter perf via A0 Integration: branch 6a81dc17e vs base brutus-1 2e09b516a, 12 gates each incl. FRAMECOST) put BEFORE twin-weld-1 as asked (twin-weld-1 had not started). Queue here: floatkit-r7 (running) > twin-still-1 > twin-pose-gates-1 branch, base > twin-weld-1 > b2reds-1 BASE, R, PM
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -984,6 +985,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| anday-1 | 15:13 | end | DONE anday-1: 10 PASS / 0 FAIL / 0 NO VERDICT (by gate, the last verdict where a gate ran alone again); HEAD b6a8bc8f08c28e676a81161d496b6605e527675f checked (git rev-parse HEAD in /workspace/wt); build exit 0 14:44:41 (never committed); -- GATE lines; GATE CLOCK: PASS; GATE CLOCKBAKE: PASS; GATE WXMENU: PASS; GATE HONESTY: PASS; GATE FLYTANK: PASS; GATE CTXRESTORE: PASS; GATE PHONEFX: PASS; GATE NIGHTVISIBILITY: PASS; GATE CLOUD: PASS; GATE MICRO: PASS; -- FAIL rows, word for word |
 | zones-w17-1/step1 | 14:37 | end |  |
 | zones-fix-3 | 14:21 | end | DONE zones-fix-3: cook 66a33f74e7451ebfc6cd3061080c567f18d5729f; gates PASS 13 / not PASS 5 of 12; NOTE: world/zones-fix is now at FETCH_HEAD, not 7b41bee1c6da50fe690f3468513d7aa9290c7ccf; build exit 0; premises_cook exit 0; city_cook exit 0; fleet_spots --cook exit 0; map_bake exit 0; afb0220_splice --check exit 0 : AFB0220 SPLICE: the shipped files are the part, byte for byte; cook commit 66a33f74e7451ebfc6cd3061080c567f18d5729f: 3 files ( 3 files changed, 5 insertions(+), 5 deletions(-)); hygiene: GATE COMMITHYGIENE: PASS; pushed 66a33f74e7451ebfc6cd3061080c567f18d5729f to world/zones-fix ( |
 | skihold-1/h-trace | 13:11 | end |  |
