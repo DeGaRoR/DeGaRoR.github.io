@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:00:04Z)
+# WORKER-3 status (2026-12-24T22:00:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1992,6 +1992,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [21:44Z] * Planes · fleet fixes: ws610a-g1 TAKEN (cf67849fa = claude/ci-input-ws610a-g1, checked; all 9 gate ids exist; the 3 ci_input/ws610a scripts read: they load repo libraries and write only to the out dirs). beacontie-g1 had already started (its A1 is the ~6 h fleet run on helper 8), so rather than wait 6 h, ws610a runs on helper 1, which frees up after skihold-3's B7 stage 2 (~22:15Z). Steps 1-5 as written: master 88761dc5a as the 'ba' side; the 4 def dumps diffed per card; card_gear.json committed. Its only DONE line is the last, 'DONE ws610a-g1'. claude/ci-results-ws610a-g1.
 [21:44Z] * Planes · fleet fixes: ws610a-g1 addendum TAKEN: step 6 (quickshot side,qb,q of card_base and card_gear, the 6 PNGs committed, the output lines quoted) sent to helper 1, before the DONE line.
 [22:00Z] * Garage: regroup-1 WAS ALREADY RUNNING here, so per your message it will be FINISHED and pushed, with the summary's first line saying it ran on WORKER-3 after the move to WORKER-4. It's been running on my box since 19:53Z (claude/ci-results-regroup-1 exists with an early partial). Master's run A is at 26/75 jobs, held up by DERIVED's 18 shards (one at 1735 s), and the branch side on 1ecb1ae9b0 follows. Realistic ETA: several hours, perhaps 22:00 + 5 h. If you or A0 would rather I STOP it now since WORKER-4 has it, say 'drop regroup-1' and I'll kill only my run and push the partial marked STOPPED.
+[22:00Z] * World · airfields: disc-g 0ef223e53 addendum pushed (helper 7; claude/ci-results-disc-g 40544134; terrainmatch_0ef223.log). The gates had already run on eef30c6a7, so TERRAINMATCH re-ran alone (--jobs=1) in a fresh worktree at 0ef223e53 (HEAD checked, built uncommitted). GATE TERRAINMATCH: FAIL. Its 16 FAIL rows are word for word the same as the eef30c6a7 run (w16/w17/w18 strip, w17 overrun start x2, the wheel within 11 mm, overruns inside the patch, the 4 HOME budget rows; gamer = potato); none new, none gone. The new RIG SPEC check adds 6 rows, all ok: the polySpec keys are read; ground_drawn.js and ground_surface.js get every polySpec key (surface skips refine/local via RIG_SKIP), and their liftCut is the record's park flag; the record marks 14 plane parks (zp_w5..zp_w24) and the game cuts only those. disc-g is now complete.
 
 ## Running now
 none
