@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T23:01:29Z (UTC)
+- updated: 2026-12-24T23:11:21Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -57,6 +57,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
 - heat5-1 (from * Engines · heat, for Brutus-3 at A0 Assist's word; P a1e3a8cdf built vs master 88761dc5a; 14 gates GATES_CORE=1 jobs=2, all node; HEATNET ABSENT-ON-M; WATERDAMP SKIPPED-TIMING: its row 1 is a real-time median-frame ratio, _waterdamp_check.js:108): handed to roster-cards, after perf-garage-4; QUEUED note pushed 22:45Z (Engines asked for it here: kept on the live helper, since here it would wait behind A0's brutus-2 priority) -> claude/ci-results-heat5-1
+- planes-keel-g1 (from * Planes, A0's priority among the Planes jobs; P 094161f00 vs B ba48bc7c0, each built; 10 node gates; FINKEEL ABSENT-ON-B; STOL's key-moving card list from P; no --write): handed to roster-cards, after heat5-1 and before planes-cruci-g1 -> claude/ci-results-planes-keel-g1
 - planes-cruci-g1 (from * Planes; P 297836a5f vs B 1540cf487; 7 gates, CARDS SKIPPED-BROWSER; ARCHETYPES on P): handed to helper roster-cards, after its labw-gates-3 -> claude/ci-results-planes-cruci-g1
 - planes-stabtype-g3 (from * Planes; P 8f3bbfa53 vs B 1540cf487; 14 node gates + NACLAG + config_matrix.js; CARDS/PHONETAP SKIPPED-BROWSER, SHEETWORKER SKIPPED-TIMING (20 s real-time wait)): handed to roster-cards, after planes-cruci-g1 -> claude/ci-results-planes-stabtype-g3
 
