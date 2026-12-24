@@ -1,0 +1,21 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 35 revisions left to test after this (roughly 5 steps)
+[add5fc65535fe6a1756483a60e9810cd5fe2a5dc] GATE WORLDRENDER: the three.js stub has a Vector2 (the world build threw since a2b66ea82); HANDOVER: hotfix 206's gates
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 17 revisions left to test after this (roughly 4 steps)
+[0e6cd340a067229507a475dbfa5d8302de1c7272] LOOKS of 19 Dec, the user from the pictures: five grounds, shadow defaults, the shade's edge, logs, trunks, bushes and flowers
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 8 revisions left to test after this (roughly 3 steps)
+[227d73544b400fe0f957762de115e2c602b11ad3] PHONE-LIGHT + PHYSICS-FAST (built): index.html, dev.html, sw.js, version.json, flight_core.js
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[bf467732754b0c7d68b1dd7748c4ed13c9b37c70] PHYSICS-FAST (WS-391): the solver's loops on flat arrays, two members at a time (WebAssembly), readouts once a frame - the same bits, ~40 % less time a step; the fps meter shows the physics' core
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[7ddf3c941ecda3215c58b1845a4e704fd85f861c] SLOW-EVEN (WS-391): physics slower than real time is drawn as even slow motion - every step published, the drawn clock at the host's own pace
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[0611353b46a332101c2ee79da978d56f0656111d] PHONE-LIGHT (built): index.html, dev.html, sw.js, version.json, flight_core.js
+running 'bash' '/tmp/reds-bis/step.sh'
+0611353b46a332101c2ee79da978d56f0656111d is the first bad commit
+bisect found first bad commit
