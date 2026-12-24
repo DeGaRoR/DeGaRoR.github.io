@@ -1,4 +1,4 @@
-RUNNING brutus1-g1: card lines 10 of 10 in; card 76/10/0 so far; card reds on master: 10 of 10; NEW rows so far 17 (TOW, BETA, STOL, SHADOWSKY, BENCHTORN, POD, SNAPSHOTS)
+DONE brutus1-g1: card 76/10/0, NEW rows 17 (TOW, BETA, STOL, SHADOWSKY, BENCHTORN, POD, SNAPSHOTS)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -138,3 +138,5 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   card_L09.log
   card_L10.log
   master_L01.log
+
+run_gates_long.js deleted from both worktrees (meta.txt)

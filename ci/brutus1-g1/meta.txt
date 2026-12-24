@@ -30,3 +30,5 @@ master: checkout 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; git status --porcelai
 master: run_gates_long.js written
 master_L01.log: HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, checked; nproc 4, loadavg 1.60 2.55 2.50 1/160 25637; start 2026-12-24T03:09:53Z
 master_L01.log: end 2026-12-24T03:41:18Z
+/workspace/wt: run_gates_long.js deleted, build outputs restored; status: ?? flyDiy/career_core.98c7191e.js 
+/workspace/wtfix: run_gates_long.js deleted, build outputs restored; status: 
