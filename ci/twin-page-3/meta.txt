@@ -3,3 +3,4 @@ build: exit 0 (tools/flight_core.js (5347.0 KB), index.html (22030.4 KB), dev.ht
 v1: exit 0 (2026-12-24T14:56:23Z .. 2026-12-24T15:01:08Z) run.log bytes 0..6903
 v2: exit 0 (2026-12-24T15:01:11Z .. 2026-12-24T15:05:16Z) run.log bytes 6903..13778
 v2-WIN: exit 0 (2026-12-24T15:05:20Z .. 2026-12-24T15:09:18Z) run.log bytes 13778..20688
+v2-LIVPAT: exit 0 (2026-12-24T15:09:22Z .. 2026-12-24T15:13:15Z) run.log bytes 20688..27592
