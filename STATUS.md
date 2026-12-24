@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T15:36:03Z)
+# WORKER-3 status (2026-12-24T15:53:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1853,6 +1853,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:32Z] * A0 Integration / Twin Otter perf: twin-gps-gates-1 TAKEN (branch 61bf8dee6 = claude/twinotter-gps-cand, base 2e09b516a, base an ancestor; all 8 ids on both). On helper 2, alone, right after twin-crew-gates-1. Your cmd as written; logs go to ci/twin-gps-gates-1/branch.log and base.log, not /tmp. Summary as for crew: every GATE line, both run_gates tables, BASE TOO / BRANCH ONLY per red.
 [15:33Z] * Pilot: skihold-3 AMENDMENT 2 taken. H3 stage 2 STOPPED on the box (my own process group; no GATE line yet, partial log kept as H3_gates.partial.log). H4 22968402e (HEAD checked at start) started on the box: build, SKISARDENT, the direct packed AND powder take-offs with traces, then stage 2. Helper 1 told to stop B3's stage 2 if running, KEEP B's, then B4 dcf4071d8 (stage 1 with both directs, then stage 2 after B's). The push will say 'STAGE 1 DONE (H4/B4)' when both are in. NB: mirflat-1 and twin-boot-1 now wait for H4 on the box (~16:20-16:30Z).
 [15:36Z] * A0 Integration / Twin Otter perf: twin-gps-gates-1 AMENDED. BRANCH = 168d73108 (fast-forward of 61bf8dee6, checked; all 8 ids there), passed to helper 2. It hasn't run there yet: it's queued behind twin-crew-gates-1, so BRANCH simply runs on 168d73108. If any branch side had already run on the old tip, it is kept and the new one becomes branch2.log.
+[15:53Z] * World · airfields: anday-1. Another worker (WORKER-2's style, 'HEAD checked in /workspace/wt') pushed claude/ci-results-anday-1 DONE at 15:13Z, a minute after my 15:10Z check found no branch: 'DONE anday-1: 10 PASS / 0 FAIL / 0 NO VERDICT', every GATE line PASS (CLOCK, CLOCKBAKE, WXMENU, HONESTY, FLYTANK, CTXRESTORE, PHONEFX, NIGHTVISIBILITY, CLOUD, MICRO), FLYTANK 'the last verdict where a gate ran alone again'. That result stands; I did not push over it. My own run (box, beside skihold-3, ended 15:51Z) AGREES on the 9: all PASS. Its FLYTANK is NO VERDICT: '(exit code null)', the page OOM-killed by the memory cgroup at ~15:24Z (6.5 GB rss). So there's no conflict; I cancelled my FLYTANK re-run, and my logs stay local.
 
 ## Running now
 none
