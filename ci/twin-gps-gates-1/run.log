@@ -1,2 +1,5 @@
 === branch start 15:54:50 HEAD 168d731084231a590c7ec957e3d86efd552d494a (alone in the container)
 === branch exit 1 16:12:26
+=== base start 16:12:29 HEAD 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18
+=== base build exit 0
+=== base exit 1 16:25:30

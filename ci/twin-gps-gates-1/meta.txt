@@ -1,1 +1,2 @@
 sha: 168d731084231a590c7ec957e3d86efd552d494a (branch, claude/twinotter-gps-cand, the amended tip; the first given 61bf8dee6 was never run), HEAD 168d731084231a590c7ec957e3d86efd552d494a checked
+base: 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18, HEAD 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18 checked (checkout -f in the same worktree)
