@@ -1,0 +1,8 @@
+HEAD 123b8cd796f722dbbf372bf45436965f4771871d (want 123b8cd796f722dbbf372bf45436965f4771871d)
+start 2026-12-24T03:01:11Z
+build exit 0 (never committed)
+DERIVED start 2026-12-24T03:01:13Z
+DERIVED run_gates exit 1 end 2026-12-24T05:00:04Z
+[Thu Dec 24 00:12:46 2026] Memory cgroup out of memory: Killed process 23098 (node) total-vm:59292404kB, anon-rss:5997804kB, file-rss:34064kB, shmem-rss:0kB, UID:0 pgtables:58552kB oom_score_adj:0
+OPENORDER start 2026-12-24T05:00:04Z
+nproc 4; node v22.23.5; 123b8cd79 built in its own worktree (node tools/build.js from flyDiy/), never committed; each gate alone on this machine (nothing beside it), one gate per run, --jobs=2, --verbose; from flyDiy/

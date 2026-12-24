@@ -1,0 +1,15 @@
+cards-a4 rerun (WORKER-5's decision) - RUNNING: DERIVED done, OPENORDER running
+Why: in cards-a4 (cfb81b8, its helper's whole battery on 123b8cd79) DERIVED had shards 6/18 and 8/18 NO VERDICT (ETIMEDOUT, exit code null) and OPENORDER shard 0/4 NO VERDICT (exit code null). WORKER-5 reran them, one gate per run, alone (A0 default 3). A first try at 21:50Z was OOM-killed beside other work and stopped; a second at 01:48Z was stopped at 02:24Z for an A0 REDS FRAMECOST job (partial kept: DERIVED_stopped_0224.log, no GATE line).
+
+DERIVED (DERIVED.log): every shard has its own GATE line; no crash, kill or timeout marker.
+  GATE DERIVED: PASS x17; GATE DERIVED: FAIL x1 (shard 0/18)
+  FAIL rows (shard 0/18), word for word:
+      FAIL list:106 Spitfire (WIP)
+  its block's closing lines:
+      1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures;
+      FAIL list:106 Spitfire (WIP)
+      3 aeroplanes here: 2 the same in both modes, 1 differ (list:106), 0 without a verdict
+    GATE DERIVED: FAIL
+  (the differing rows above it: meshes whose AEROSKIN_SURF is 0 'on' and 1 'off' - see DERIVED.log)
+
+OPENORDER: running (started 2026-12-24T05:00:04Z)
