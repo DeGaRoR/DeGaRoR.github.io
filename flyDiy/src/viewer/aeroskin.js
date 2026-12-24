@@ -2138,7 +2138,11 @@ function aeroLite() {
 //   decals     the decal loop (no marking drawn)                                    weather the weathering chunks
 //   cabin      the cabin's darkness + footwell                                      cc      the clear coat (clearcoat 0)
 //   all        every one of them
-const AERO_PROF_LAYERS = ['structure', 'field', 'detail', 'flake', 'decals', 'weather', 'cabin', 'cc'];
+//   wxnoise    the weather ON, its noise math off: the two Musgraves 0, the spot discs (insects, chips, pits, mud) 0
+//   wxreads    the weather ON, its grunge-sheet reads a constant 0.5 (the 6 tGrunge fetches)
+//   wxkappa    the weather ON, its curvature (aeroWxKappa: 12 derivatives) 0
+// (the three wx* split the weather's ~1.6 ms on the 1060: math vs bandwidth vs derivatives - Perf Lead 24 Dec)
+const AERO_PROF_LAYERS = ['structure', 'field', 'detail', 'flake', 'decals', 'weather', 'cabin', 'cc', 'wxnoise', 'wxreads', 'wxkappa'];
 let AERO_PROF_V = null;
 function aeroProf() {
   if (AERO_PROF_V) return AERO_PROF_V;
@@ -2164,6 +2168,17 @@ function aeroProfFS(fs, P) {
   }
   if (P.has('flake')) fs = cut(fs, 'float aeroFl = texture2D(tDetail, aeroST * 12.0).b;', 'float aeroFl = 0.80;');
   if (P.has('decals')) fs = cut(fs, 'if (di >= uDecN || uDecOk < 0.25) break;', 'break;');
+  if (P.has('wxnoise')) {
+    fs = cut(fs, 'aeroMusgrave(wxUV / 0.55)', '0.0');
+    fs = cut(fs, 'aeroMusgrave(wxUV / 0.9 + vec2(0.31, 0.77))', '0.0');
+    fs = cut(fs, 'float aeroWxSpots(vec2 uv', 'float aeroWxSpotsZ(vec2 uv, float cell, float dens, float rad, float seed, float soft) { return 0.0; }\nfloat aeroWxSpots(vec2 uv');
+    fs = cut(fs, 'aeroWxSpots(wx', 'aeroWxSpotsZ(wx');
+  }
+  if (P.has('wxreads')) {
+    fs = cut(fs, 'float aeroWxSpots(vec2 uv', 'vec4 aeroGZ(vec2 uv) { return vec4(0.5); }\nfloat aeroWxSpots(vec2 uv');
+    fs = cut(fs, 'texture2D(tGrunge,', 'aeroGZ(');
+  }
+  if (P.has('wxkappa')) fs = cut(fs, 'aeroWxKappa(nonPerturbedNormal, -vViewPosition)', '0.0');
   return fs;
 }
 // the lite tier's two cuts in the skin's fragment text (the calls' own lines, AERO_SURFACE_FS)
