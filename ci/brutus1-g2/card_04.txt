@@ -1,0 +1,778 @@
+[run_gates] 0/11 jobs done · running PAVEXACT 30 s, COMPSTEPS 30 s
+[run_gates] 0/11 jobs done · running PAVEXACT 60 s, COMPSTEPS 60 s
+[run_gates] 0/11 jobs done · running PAVEXACT 90 s, COMPSTEPS 90 s
+[run_gates] 0/11 jobs done · running PAVEXACT 120 s, COMPSTEPS 120 s
+[run_gates] 0/11 jobs done · running PAVEXACT 150 s, COMPSTEPS 150 s
+=== PAVEXACT ===
+FAIL the old child: exit null 
+GATE PAVEXACT: FAIL
+(exit code 1)
+=== COMPSTEPS ===
+FAIL the inline child: exit null 
+GATE COMPSTEPS: FAIL
+(exit code 1)
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (46..183)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (28..127)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (19..87)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (69..208)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (43..144)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (29..99)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.083)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (316676 / 315284)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (1295 1424 1512)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  ok   4 planted in the open: every block instance carries aBorn = its birth  (16 meshes, 7872 instances)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+[run_gates] 3/11 jobs done · running PILLAR 2 s, LAKEBED 1 s
+=== LAKEBED ===
+GATE LAKEBED
+  ok   1 the island ground hook found (islandGroundHookFor(side, rock): no `dry` twin)
+  ok   1 no ground program discards for the lake field
+  ok   1 the hook's only discards are the fine disc's (the near ring inside it, a fine tile outside it)  (4 discard(s))
+  ok   1 the far terrain is one material (the lake-free twin and its quadrant split are gone)
+  ok   1 the far terrain's patches take the carved bed (the asset is the raw DEM)
+  ok   1 the near ring and the fine tiles sample world.terrainH (the carved ground)
+  ok   1 the fine tiles are the carved surface at a shore too (no blend back to the ring's 17.6 m chords within 30 m of a lake)
+  ok   2 Jolene composed with its premises (island_node)
+  ok   2 the renderer's lake field, quad rules and quad level found in render_world.js (lakeR, lakeTexels .. isSea, lakeY)
+  ok   2 the island carries the bed and its law  (edge 0.5 m at the line, 3 m by 12 m in, the bank to 30 m out)
+  (drawn lakes 254, filled by the premises 63, left to the sea 0; 178034 field texels a metre or more inside a drawn line)
+  (THE OLD CUT: the raw ground stood over the drawn water at 3882 of them, in 165 lakes, up to 21.93 m - the gap the cut showed)
+  ok   2 every texel a metre inside a drawn lake has its ground under the drawn water  (0 over; 0 a premises modifier holds over it)
+  ok   2 no lake is drawn over ground the premises hold above its level (a runway's graded side in a pond)  (37 of 4577904 points (<= 50), 7 at 02/20's pond (<= 10))
+  ok   2 02/20's pond: no more water than the user accepted (rev 28: 28 texels left - the user's ruling, 14 Oct)  (texels 25)
+  ok   2 the bed only ever lowers the ground (every ceiling the codec gives still holds)
+  ok   3 the walk crosses every drawn lake's line  (9856 line points)
+  ok   3 the ground is continuous across every line (no jump over the raw DEM's own + 0.5 m on a 0.1 m walk)  (0 steps; worst +0.42 m at 3097, -17955)
+  ok   3 two metres in, the ground is under the drawn water  (0 dry)
+  ok   3 ...and the physics has water there (the floats ride what is drawn)  (0 without)
+  (the bank: 54049 texels within 30 m out of a lake line; the shelf 2-4 m out under a bank: 1192 of 1192 within 1.5 m of the water)
+  ok   4 the bank never cuts more than `cap` (6 m) under the LAKE-HOLES bank (s + s^2/16)  (0 over)
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.30 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+  FAIL crew: 1 material(s) with no finish — tow
+GATE SKINMAT: FAIL
+(exit code 1)
+=== SURF ===
+GATE SURF: PASS
+[run_gates] 9/11 jobs done · running PILLAR 32 s
+[run_gates] 9/11 jobs done · running PILLAR 62 s
+[run_gates] 9/11 jobs done · running PILLAR 92 s
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 239 mm · 2.81 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 30
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 30
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.466 1.466 | strut: snap 198 mm · 2.63 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+=== WINGSPLIT ===
+13 wings frozen, 8 groups each, 30914 skin vertices
+GATE WINGSPLIT: PASS
+=== COWL ===
+ok   the original tool is available to compare against  /workspace/wt-brutus1-g2/flyDiy/tools/_cowl_orig.html
+  ok   no sample came back undefined on either side
+  ok   the ported surface is the original surface  504 points, max deviation 0.00e+0
+  ok   the preset table came across whole  11 presets
+  ok   every parameter of the original survived the port  104 original, 230 now
+  ok   the cowl has length  zEnd 0.490
+  ok   every sampled point is finite
+  ok   every section closes on itself  worst gap 2.88e-7
+  ok   the apertures resolve  3 apertures
+
+THE COWL, FITTED TO REAL ENGINES (metres)
+engine                 eng w   eng h  eng len   cowl w   cowl h  cowl len
+-------------------------------------------------------------------------
+Continental A-65       0.750   0.242    0.471    0.810    0.344     0.526
+  ok     Continental A-65: the engine fits INSIDE the drawn section  cowl 0.810 x 0.344 vs engine 0.750 x 0.242
+  ok     Continental A-65: and the cowl is not absurdly oversized  0.810 vs 0.750
+  ok     Continental A-65: the cowl clears the engine in length  0.526 >= 0.471
+  ok     Continental A-65: fitting twice changes nothing
+Lycoming IO-360        0.959   0.305    0.553    1.019    0.420     0.608
+  ok     Lycoming IO-360: the engine fits INSIDE the drawn section  cowl 1.019 x 0.420 vs engine 0.959 x 0.305
+  ok     Lycoming IO-360: and the cowl is not absurdly oversized  1.019 vs 0.959
+  ok     Lycoming IO-360: the cowl clears the engine in length  0.608 >= 0.553
+  ok     Lycoming IO-360: fitting twice changes nothing
+Inline six             0.195   0.534    0.995    0.255    0.880     1.050
+  ok     Inline six: the engine fits INSIDE the drawn section  cowl 0.255 x 0.880 vs engine 0.195 x 0.534
+  ok     Inline six: and the cowl is not absurdly oversized  0.255 vs 0.195
+  ok     Inline six: the cowl clears the engine in length  1.050 >= 0.995
+  ok     Inline six: fitting twice changes nothing
+Radial nine            1.111   1.094    0.397    1.171    1.201     0.452
+  ok     Radial nine: the engine fits INSIDE the drawn section  cowl 1.171 x 1.201 vs engine 1.111 x 1.094
+  ok     Radial nine: and the cowl is not absurdly oversized  1.171 vs 1.111
+  ok     Radial nine: the cowl clears the engine in length  0.452 >= 0.397
+  ok     Radial nine: fitting twice changes nothing
+V8 90 inverted         0.831   0.547    0.839    0.891    0.873     0.894
+  ok     V8 90 inverted: the engine fits INSIDE the drawn section  cowl 0.891 x 0.873 vs engine 0.831 x 0.547
+  ok     V8 90 inverted: and the cowl is not absurdly oversized  0.891 vs 0.831
+  ok     V8 90 inverted: the cowl clears the engine in length  0.894 >= 0.839
+  ok     V8 90 inverted: fitting twice changes nothing
+
+  ok   a flat four gives a WIDE shallow cowl  0.810 x 0.344
+  ok   an inline gives a NARROW deep cowl  0.255 x 0.880
+  ok   a radial gives a ROUND cowl  1.171 x 1.201
+  ok   a radial cowl is shorter than an inline six's  0.452 vs 1.050
+  ok   a loose cowl on a small engine is left alone
+  ok     ...and reports that it already fits
+  ok   the oil door is built at all  120 tris, 73 pts
+  ok   no zero-area face on the door  0 degenerate of 120
+  ok   the roundness row is not inert  box fill 0.944 > 0.868 > 0.656
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and none of them is degenerate
+  ok   outline at roundness 0 is a diamond  0.500 vs 0.500
+  ok   outline at roundness 0.5 is a true ellipse  0.785 vs 0.785
+  ok   outline at roundness 1 is a rectangle to within 2%  0.986 vs 1.000
+  ok   the firewall lip is built at all  1560 tris in 2 mesh(es)
+  ok   the band is painted skin and dark interior, not one material  skin + inner
+  ok   nothing is aft of the firewall plane  z min 0.00e+0
+  ok   ...and the fold reaches it exactly  z min 0.00e+0
+  ok   the lip spans the lap, the fold and the return  z max 0.0290 vs 0.0290
+  ok   ...and you can see a couple of centimetres in past the fold  29 mm
+  ok   the lip starts where the skin now stops  first ring at z 0.0130, offset 0.00000
+  ok   ...with no offset anywhere round it
+  ok   the return is a fold thickness inboard of the lap  0.0080 m of wall
+  ok   ...and it faces INBOARD (the DoubleSide trap)
+  ok   the lap faces OUTBOARD and forward
+  ok   every profile normal is a unit vector
+  ok   no triangle with area is wound against its own shading normals  0 of 1560
+  ok     ...and the slivers are a handful, not a pattern  0 of 1560
+  ok     ...fwLipR moves the lip
+  ok     ...fwLipRise moves the lip
+  ok     ...fwLipIn moves the lip
+  ok   with no lap nothing stands proud of the barrel  max offset 0.0e+0
+  ok   ...and the fold starts on the skin, one radius forward  4.0 mm of barrel given to the fold
+  ok   a lip too big for a short cowl is scaled, not clamped flat  fold 2.8 mm, lap 3.2 mm in 13 mm of barrel
+  ok     ...and it still reaches the firewall plane exactly
+  ok   off means no lip, and the skin starts at the firewall again
+  ok   every skin mesh of every preset is wound outward — the BackSide interior twin has no holes  57 skin meshes over 11 presets
+  ok   the cowl layer publishes its engine rule
+  ok   the cowl layer publishes the nose face
+  ok   a nose face is found on the fixture
+  ok     ...at the cap plane, not the dome  z 1.0000
+  ok     ...sized by the cap
+  ok   THE SEAT IS THE DOME, LESS THE TUCK  4.50 mm forward
+  ok     ...and it clears the fold it exists for  4.5 mm vs a 4.0 mm fold
+  ok   a flat nose gets no seat
+  ok   a boxer keeps the bench default (the user's own ruling, restated 2026-09-04)
+  ok   ...and so do inline and electric
+  ok   a radial gets a cowl
+  ok   it is SEALED, not fitted — a fitted cowl takes the fuselage section and would square the round cowl being asked for
+  ok   its section is round at both ends
+  ok   one annular inlet on the axis, not the boxer's pair
+  ok   a rolled lip, and no chin scoop
+  ok   it does not touch the firewall size — that is fitNose's
+  ok   it leaves the CUT-OUT alone: an engine implies a size, not a style
+  ok   THE BARREL CLEARS THE ENGINE  1.029 m across vs 1.017 needed
+  ok   ...with a real clearance over the heads, not a hug  0.509 vs 0.480
+  ok   no note when it fits
+  ok   a turboprop gets a cowl
+  ok   turboprop: sealed and round, like the radial
+  ok   turboprop: a CLOSED nose — one small annulus, well under a radial's ring  0.219 of the barrel vs the radial's 0.579
+  ok   turboprop: the chin scoop is ON and AT THE FIREWALL (a PT6 breathes at the back)
+  ok   turboprop: no lobes, and the cut-out left alone
+  ok   turboprop: THE BARREL CLEARS THE PLENUM AND THE GEARBOX  0.521 m across vs 0.509 needed
+  ok   turboprop: the nacelle runs the engine's own length  1.604 m for a 1.458 m engine
+  ok   turboprop: no note when it fits
+  ok   a bigger radial takes a wider barrel off the same firewall  taper 0.83 -> 1.15
+  ok   ...and a longer one  0.401 -> 0.522
+  ok   the approved radial preset is still in the table
+  ok   proportion holds: inlet / barrel  0.579 vs the preset's 0.577
+  ok   proportion holds: lid radius / barrel  0.229 vs the preset's 0.231
+  ok   proportion holds: lid length / cowl length  0.299 vs the preset's 0.306
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+  ok   cut-outs absent (holeN 0 or no hole keys at all): every cowl draws the same triangles, no cutouts key (18 cowls)
+  ok   a cut-out from the side (a mirrored pair): the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.01919 m2, A 0.00962 x 2, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0.39857,0.03227,0.20102],"normal":[0.9669,-0.1107,0.23],"offSkin":0.0002}
+  ok   a cut-out from the top: the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.00930 m2, A 0.00931 x 1, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0,0.29192,0.19935],"normal":[0,0.9999,0.0146],"offSkin":0}
+  ok   a cut-out from below: the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.00993 m2, A 0.01002 x 1, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0,-0.22316,0.19997],"normal":[0,-0.94,0.3412],"offSkin":0}
+  ok   two cut-outs at a pitch: two entries, items 0 and 1, the second a pitch forward  [[0,0.00642,0.12011],[1,0.00714,0.27072]]
+  ok   a cut-out drawn off the cowl is no opening (no entry, no cutouts key)
+  ok   the split line and camlocs in a cut-out are dropped (none without one)  1172,1172 / 1172,1088
+  ok   heads: no cut-out = the object it always was ({ out, all } only)  {"out":0,"all":0.088}
+  ok   heads: the front pair in a cut-out is in the wind (headsCut > 0, out grows by no more than it, cylinders 0-1 name hole 0, 2-3 none)  {"out":0.044,"cut":0.044,"cyl":[[0.022,0],[0.022,0],[0,null],[0,null]]}
+  ok   the garage: the Cut-outs rows, every key ABSENT at the generator's default (old cards keep their bytes), listed in the cowl part  11 rows
+GATE COWL: PASS
+=== ENGINE ===
+THERMO + PRICE over every registry row
+  ok     a65_sensenich74: family 'four' declared
+  ok     a65_sensenich74: cooling 'air' declared
+  ok     a65_sensenich74: coolKW finite (21.8)
+  ok     a65_sensenich74: piston burns (14.5 kg/h), draws nothing
+  ok     a65_sensenich74: price law 13520 inside the band of 11000 (x1.23)
+  ok     r1830_hs23e50: family 'four' declared
+  ok     r1830_hs23e50: cooling 'air' declared
+  ok     r1830_hs23e50: coolKW finite (402.8)
+  ok     r1830_hs23e50: piston burns (268.5 kg/h), draws nothing
+  ok     r1830_hs23e50: price law 95698 inside the band of 78000 (x1.23)
+  ok     io360_mccauley: family 'four' declared
+  ok     io360_mccauley: cooling 'air' declared
+  ok     io360_mccauley: coolKW finite (60.3)
+  ok     io360_mccauley: piston burns (40.2 kg/h), draws nothing
+  ok     io360_mccauley: price law 49233 inside the band of 52000 (x0.95)
+  ok     rotax277_pusher: family 'two' declared
+  ok     rotax277_pusher: cooling 'air' declared
+  ok     rotax277_pusher: coolKW finite (11.6)
+  ok     rotax277_pusher: piston burns (10.5 kg/h), draws nothing
+  ok     rotax277_pusher: price law 4476 inside the band of 5300 (x0.84)
+  ok     rotax185_direct: family 'two' declared
+  ok     rotax185_direct: cooling 'air' declared
+  ok     rotax185_direct: coolKW finite (3.9)
+  ok     rotax185_direct: piston burns (3.5 kg/h), draws nothing
+  ok     rotax185_direct: price law 1265 inside the band of 1200 (x1.05)
+  ok     pioneer55_chainsaw: family 'two' declared
+  ok     pioneer55_chainsaw: cooling 'air' declared
+  ok     pioneer55_chainsaw: coolKW finite (2.3)
+  ok     pioneer55_chainsaw: piston burns (2.0 kg/h), draws nothing
+  ok     pioneer55_chainsaw: price law 684 inside the band of 450 (x1.52)
+  ok     hirthf33_belt: family 'two' declared
+  ok     hirthf33_belt: cooling 'air' declared
+  ok     hirthf33_belt: coolKW finite (11.5)
+  ok     hirthf33_belt: piston burns (10.4 kg/h), draws nothing
+  ok     hirthf33_belt: price law 4451 inside the band of 5900 (x0.75)
+  ok     thor202_belt: family 'two' declared
+  ok     thor202_belt: cooling 'air' declared
+  ok     thor202_belt: coolKW finite (13.5)
+  ok     thor202_belt: piston burns (12.3 kg/h), draws nothing
+  ok     thor202_belt: price law 5369 inside the band of 5700 (x0.94)
+  ok     thor250_belt: family 'two' declared
+  ok     thor250_belt: cooling 'liquid' declared
+  ok     thor250_belt: coolKW finite (13.4)
+  ok     thor250_belt: piston burns (13.4 kg/h), draws nothing
+  ok     thor250_belt: price law 5925 inside the band of 6750 (x0.88)
+  ok     thor303_belt: family 'two' declared
+  ok     thor303_belt: cooling 'liquid' declared
+  ok     thor303_belt: coolKW finite (14.2)
+  ok     thor303_belt: piston burns (14.2 kg/h), draws nothing
+  ok     thor303_belt: price law 6308 inside the band of 7800 (x0.81)
+  ok     simonini_mini3: family 'two' declared
+  ok     simonini_mini3: cooling 'air' declared
+  ok     simonini_mini3: coolKW finite (13.5)
+  ok     simonini_mini3: piston burns (12.3 kg/h), draws nothing
+  ok     simonini_mini3: price law 5369 inside the band of 6750 (x0.80)
+  ok     vw2180_wood: family 'four' declared
+  ok     vw2180_wood: cooling 'air' declared
+  ok     vw2180_wood: coolKW finite (19.8)
+  ok     vw2180_wood: piston burns (13.2 kg/h), draws nothing
+  ok     vw2180_wood: price law 11913 inside the band of 8700 (x1.37)
+  ok     rotax582_ivo: family 'two' declared
+  ok     rotax582_ivo: cooling 'liquid' declared
+  ok     rotax582_ivo: coolKW finite (24.0)
+  ok     rotax582_ivo: piston burns (24.0 kg/h), draws nothing
+  ok     rotax582_ivo: price law 11581 inside the band of 8800 (x1.32)
+  ok     jabiru2200_std: family 'four' declared
+  ok     jabiru2200_std: cooling 'air' declared
+  ok     jabiru2200_std: coolKW finite (28.4)
+  ok     jabiru2200_std: piston burns (18.9 kg/h), draws nothing
+  ok     jabiru2200_std: price law 18996 inside the band of 21800 (x0.87)
+  ok     rotax912_warp: family 'four' declared
+  ok     rotax912_warp: cooling 'liquid' declared
+  ok     rotax912_warp: coolKW finite (25.0)
+  ok     rotax912_warp: piston burns (17.9 kg/h), draws nothing
+  ok     rotax912_warp: price law 17674 inside the band of 22000 (x0.80)
+  ok     rotax912is_warp: family 'four' declared
+  ok     rotax912is_warp: cooling 'liquid' declared
+  ok     rotax912is_warp: coolKW finite (30.9)
+  ok     rotax912is_warp: piston burns (22.1 kg/h), draws nothing
+  ok     rotax912is_warp: price law 23211 inside the band of 22000 (x1.06)
+  ok     o200_eprops: family 'four' declared
+  ok     o200_eprops: cooling 'air' declared
+  ok     o200_eprops: coolKW finite (33.6)
+  ok     o200_eprops: piston burns (22.4 kg/h), draws nothing
+  ok     o200_eprops: price law 23664 inside the band of 43000 (x0.55)
+  ok     r985_hs2b20: family 'four' declared
+  ok     r985_hs2b20: cooling 'air' declared
+  ok     r985_hs2b20: coolKW finite (151.2)
+  ok     r985_hs2b20: piston burns (100.8 kg/h), draws nothing
+  ok     r985_hs2b20: price law 67918 inside the band of 52000 (x1.31)
+  ok     verner7u_wood: family 'four' declared
+  ok     verner7u_wood: cooling 'air' declared
+  ok     verner7u_wood: coolKW finite (41.0)
+  ok     verner7u_wood: piston burns (27.3 kg/h), draws nothing
+  ok     verner7u_wood: price law 30639 inside the band of 31900 (x0.96)
+  ok     clerget9b_wood: family 'four' declared
+  ok     clerget9b_wood: cooling 'air' declared
+  ok     clerget9b_wood: coolKW finite (43.6)
+  ok     clerget9b_wood: piston burns (29.1 kg/h), draws nothing
+  ok     clerget9b_wood: price law 33291 inside the band of 37700 (x0.88)
+  ok     merlin66_rotol4: family 'four' declared
+  ok     merlin66_rotol4: cooling 'liquid' declared
+  ok     merlin66_rotol4: coolKW finite (538.9)
+  ok     merlin66_rotol4: piston burns (384.9 kg/h), draws nothing
+  ok     merlin66_rotol4: price law 108554 inside the band of 261000 (x0.42)
+  ok     rotec3600_std: family 'four' declared
+  ok     rotec3600_std: cooling 'air' declared
+  ok     rotec3600_std: coolKW finite (50.4)
+  ok     rotec3600_std: piston burns (33.6 kg/h), draws nothing
+  ok     rotec3600_std: price law 40133 inside the band of 43500 (x0.92)
+  ok     rotax912uls_3blade: family 'four' declared
+  ok     rotax912uls_3blade: cooling 'liquid' declared
+  ok     rotax912uls_3blade: coolKW finite (30.9)
+  ok     rotax912uls_3blade: piston burns (22.1 kg/h), draws nothing
+  ok     rotax912uls_3blade: price law 23211 inside the band of 24500 (x0.95)
+  ok     c85_wood: family 'four' declared
+  ok     c85_wood: cooling 'air' declared
+  ok     c85_wood: coolKW finite (28.5)
+  ok     c85_wood: piston burns (19.0 kg/h), draws nothing
+  ok     c85_wood: price law 19153 inside the band of 19200 (x1.00)
+  ok     c90_wood: family 'four' declared
+  ok     c90_wood: cooling 'air' declared
+  ok     c90_wood: coolKW finite (31.9)
+  ok     c90_wood: piston burns (21.2 kg/h), draws nothing
+  ok     c90_wood: price law 22109 inside the band of 22100 (x1.00)
+  ok     o235_mccauley: family 'four' declared
+  ok     o235_mccauley: cooling 'air' declared
+  ok     o235_mccauley: coolKW finite (39.6)
+  ok     o235_mccauley: piston burns (26.4 kg/h), draws nothing
+  ok     o235_mccauley: price law 29332 inside the band of 29300 (x1.00)
+  ok     o360_sensenich: family 'four' declared
+  ok     o360_sensenich: cooling 'air' declared
+  ok     o360_sensenich: coolKW finite (60.4)
+  ok     o360_sensenich: piston burns (40.3 kg/h), draws nothing
+  ok     o360_sensenich: price law 49258 inside the band of 49300 (x1.00)
+  ok     cc363i_catto: family 'four' declared
+  ok     cc363i_catto: cooling 'air' declared
+  ok     cc363i_catto: coolKW finite (62.4)
+  ok     cc363i_catto: piston burns (41.6 kg/h), draws nothing
+  ok     cc363i_catto: price law 49830 inside the band of 49800 (x1.00)
+  ok     aeio360_mt3: family 'four' declared
+  ok     aeio360_mt3: cooling 'air' declared
+  ok     aeio360_mt3: coolKW finite (67.0)
+  ok     aeio360_mt3: piston burns (44.7 kg/h), draws nothing
+  ok     aeio360_mt3: price law 51095 inside the band of 51100 (x1.00)
+  ok     io390_hartzell: family 'four' declared
+  ok     io390_hartzell: cooling 'air' declared
+  ok     io390_hartzell: coolKW finite (70.7)
+  ok     io390_hartzell: piston burns (47.1 kg/h), draws nothing
+  ok     io390_hartzell: price law 52039 inside the band of 52000 (x1.00)
+  ok     io540ab_hartzell3: family 'four' declared
+  ok     io540ab_hartzell3: cooling 'air' declared
+  ok     io540ab_hartzell3: coolKW finite (77.2)
+  ok     io540ab_hartzell3: piston burns (51.4 kg/h), draws nothing
+  ok     io540ab_hartzell3: price law 53673 inside the band of 53700 (x1.00)
+  ok     io540d_hartzell3: family 'four' declared
+  ok     io540d_hartzell3: cooling 'air' declared
+  ok     io540d_hartzell3: coolKW finite (87.3)
+  ok     io540d_hartzell3: piston burns (58.2 kg/h), draws nothing
+  ok     io540d_hartzell3: price law 56030 inside the band of 56000 (x1.00)
+  ok     io540k_hartzell3: family 'four' declared
+  ok     io540k_hartzell3: cooling 'air' declared
+  ok     io540k_hartzell3: coolKW finite (100.7)
+  ok     io540k_hartzell3: piston burns (67.1 kg/h), draws nothing
+  ok     io540k_hartzell3: price law 58905 inside the band of 58900 (x1.00)
+  ok     aeio540_mt3: family 'four' declared
+  ok     aeio540_mt3: cooling 'air' declared
+  ok     aeio540_mt3: coolKW finite (100.8)
+  ok     aeio540_mt3: piston burns (67.2 kg/h), draws nothing
+  ok     aeio540_mt3: price law 58932 inside the band of 58900 (x1.00)
+  ok     aeio580_mt4: family 'four' declared
+  ok     aeio580_mt4: cooling 'air' declared
+  ok     aeio580_mt4: coolKW finite (105.8)
+  ok     aeio580_mt4: piston burns (70.5 kg/h), draws nothing
+  ok     aeio580_mt4: price law 59929 inside the band of 59900 (x1.00)
+  ok     io360c_mccauley: family 'four' declared
+  ok     io360c_mccauley: cooling 'air' declared
+  ok     io360c_mccauley: coolKW finite (70.7)
+  ok     io360c_mccauley: piston burns (47.1 kg/h), draws nothing
+  ok     io360c_mccauley: price law 52039 inside the band of 52000 (x1.00)
+  ok     ai14ra_us122: family 'four' declared
+  ok     ai14ra_us122: cooling 'air' declared
+  ok     ai14ra_us122: coolKW finite (87.3)
+  ok     ai14ra_us122: piston burns (58.2 kg/h), draws nothing
+  ok     ai14ra_us122: price law 56030 inside the band of 56000 (x1.00)
+  ok     asz62ir_aw4: family 'four' declared
+  ok     asz62ir_aw4: cooling 'air' declared
+  ok     asz62ir_aw4: coolKW finite (324.4)
+  ok     asz62ir_aw4: piston burns (216.3 kg/h), draws nothing
+  ok     asz62ir_aw4: price law 88724 inside the band of 88700 (x1.00)
+  ok     scarab_wood: family 'four' declared
+  ok     scarab_wood: cooling 'air' declared
+  ok     scarab_wood: coolKW finite (41.9)
+  ok     scarab_wood: piston burns (28.0 kg/h), draws nothing
+  ok     scarab_wood: price law 31605 inside the band of 31600 (x1.00)
+  ok     superscarab165_wood: family 'four' declared
+  ok     superscarab165_wood: cooling 'air' declared
+  ok     superscarab165_wood: coolKW finite (58.7)
+  ok     superscarab165_wood: piston burns (39.1 kg/h), draws nothing
+  ok     superscarab165_wood: price law 48779 inside the band of 48800 (x1.00)
+  ok     mikron3_wood: family 'four' declared
+  ok     mikron3_wood: cooling 'air' declared
+  ok     mikron3_wood: coolKW finite (21.6)
+  ok     mikron3_wood: piston burns (14.4 kg/h), draws nothing
+  ok     mikron3_wood: price law 13339 inside the band of 23200 (x0.57)
+  ok     gipsymajor1_wood: family 'four' declared
+  ok     gipsymajor1_wood: cooling 'air' declared
+  ok     gipsymajor1_wood: coolKW finite (43.6)
+  ok     gipsymajor1_wood: piston burns (29.1 kg/h), draws nothing
+  ok     gipsymajor1_wood: price law 33291 inside the band of 55000 (x0.61)
+  ok     hirth508_wood: family 'four' declared
+  ok     hirth508_wood: cooling 'air' declared
+  ok     hirth508_wood: coolKW finite (94.0)
+  ok     hirth508_wood: piston burns (62.7 kg/h), draws nothing
+  ok     hirth508_wood: price law 57520 inside the band of 58000 (x0.99)
+  ok     argus10c_wood: family 'four' declared
+  ok     argus10c_wood: cooling 'air' declared
+  ok     argus10c_wood: coolKW finite (79.2)
+  ok     argus10c_wood: piston burns (52.8 kg/h), draws nothing
+  ok     argus10c_wood: price law 54162 inside the band of 55100 (x0.98)
+  ok     o320_mccauley: family 'four' declared
+  ok     o320_mccauley: cooling 'air' declared
+  ok     o320_mccauley: coolKW finite (50.4)
+  ok     o320_mccauley: piston burns (33.6 kg/h), draws nothing
+  ok     o320_mccauley: price law 40133 inside the band of 52000 (x0.77)
+  ok     o540_hartzell: family 'four' declared
+  ok     o540_hartzell: cooling 'air' declared
+  ok     o540_hartzell: coolKW finite (78.8)
+  ok     o540_hartzell: piston burns (52.5 kg/h), draws nothing
+  ok     o540_hartzell: price law 54054 inside the band of 64000 (x0.84)
+  ok     io550_hartzell3: family 'four' declared
+  ok     io550_hartzell3: cooling 'air' declared
+  ok     io550_hartzell3: coolKW finite (104.0)
+  ok     io550_hartzell3: piston burns (69.3 kg/h), draws nothing
+  ok     io550_hartzell3: price law 59570 inside the band of 60900 (x0.98)
+  ok     io720_hartzell3: family 'four' declared
+  ok     io720_hartzell3: cooling 'air' declared
+  ok     io720_hartzell3: coolKW finite (134.1)
+  ok     io720_hartzell3: piston burns (89.4 kg/h), draws nothing
+  ok     io720_hartzell3: price law 65124 inside the band of 65300 (x1.00)
+  ok     rotax915_carbon: family 'four' declared
+  ok     rotax915_carbon: cooling 'liquid' declared
+  ok     rotax915_carbon: coolKW finite (44.1)
+  ok     rotax915_carbon: piston burns (31.5 kg/h), draws nothing
+  ok     rotax915_carbon: price law 36903 inside the band of 51600 (x0.72)
+  ok     rotax916_carbon: family 'four' declared
+  ok     rotax916_carbon: cooling 'liquid' declared
+  ok     rotax916_carbon: coolKW finite (49.1)
+  ok     rotax916_carbon: piston burns (35.1 kg/h), draws nothing
+  ok     rotax916_carbon: price law 42478 inside the band of 55300 (x0.77)
+  ok     ranger440_wood: family 'four' declared
+  ok     ranger440_wood: cooling 'air' declared
+  ok     ranger440_wood: coolKW finite (67.0)
+  ok     ranger440_wood: piston burns (44.7 kg/h), draws nothing
+  ok     ranger440_wood: price law 51095 inside the band of 50800 (x1.01)
+  ok     w670_hs2b: family 'four' declared
+  ok     w670_hs2b: cooling 'air' declared
+  ok     w670_hs2b: coolKW finite (73.8)
+  ok     w670_hs2b: piston burns (49.2 kg/h), draws nothing
+  ok     w670_hs2b: price law 52840 inside the band of 52200 (x1.01)
+  ok     r755_hs2b: family 'four' declared
+  ok     r755_hs2b: cooling 'air' declared
+  ok     r755_hs2b: coolKW finite (100.8)
+  ok     r755_hs2b: piston burns (67.2 kg/h), draws nothing
+  ok     r755_hs2b: price law 58932 inside the band of 59500 (x0.99)
+  ok     m14p_v530: family 'four' declared
+  ok     m14p_v530: cooling 'air' declared
+  ok     m14p_v530: coolKW finite (120.6)
+  ok     m14p_v530: piston burns (80.4 kg/h), draws nothing
+  ok     m14p_v530: price law 62750 inside the band of 62400 (x1.01)
+  ok     r1340_hs12d40: family 'four' declared
+  ok     r1340_hs12d40: cooling 'air' declared
+  ok     r1340_hs12d40: coolKW finite (201.2)
+  ok     r1340_hs12d40: piston burns (134.1 kg/h), draws nothing
+  ok     r1340_hs12d40: price law 75054 inside the band of 75400 (x1.00)
+  ok     rotax503_wood: family 'two' declared
+  ok     rotax503_wood: cooling 'air' declared
+  ok     rotax503_wood: coolKW finite (20.4)
+  ok     rotax503_wood: piston burns (18.5 kg/h), draws nothing
+  ok     rotax503_wood: price law 8586 inside the band of 4700 (x1.83)
+  ok     emrax268_carbon: family 'electric' declared
+  ok     emrax268_carbon: cooling 'air' declared
+  ok     emrax268_carbon: coolKW finite (7.0)
+  ok     emrax268_carbon: electric draws > shaft, burns nothing
+  ok     emrax268_carbon: price law 19200 inside the band of 32000 (x0.60)
+  ok     outrunner2212_9x47: family 'electric' declared
+  ok     outrunner2212_9x47: cooling 'air' declared
+  ok     outrunner2212_9x47: coolKW finite (0.0)
+  ok     outrunner2212_9x47: electric draws > shaft, burns nothing
+  ok     outrunner2212_9x47: price law 13 inside the band of 25 (x0.52)
+  ok     outrunner3548_12x6: family 'electric' declared
+  ok     outrunner3548_12x6: cooling 'air' declared
+  ok     outrunner3548_12x6: coolKW finite (0.1)
+  ok     outrunner3548_12x6: electric draws > shaft, burns nothing
+  ok     outrunner3548_12x6: price law 49 inside the band of 55 (x0.89)
+  ok     outrunner6374_18x10: family 'electric' declared
+  ok     outrunner6374_18x10: cooling 'air' declared
+  ok     outrunner6374_18x10: coolKW finite (0.2)
+  ok     outrunner6374_18x10: electric draws > shaft, burns nothing
+  ok     outrunner6374_18x10: price law 122 inside the band of 130 (x0.94)
+  ok     eppg_direct_130: family 'electric' declared
+  ok     eppg_direct_130: cooling 'air' declared
+  ok     eppg_direct_130: coolKW finite (1.3)
+  ok     eppg_direct_130: electric draws > shaft, burns nothing
+  ok     eppg_direct_130: price law 3600 inside the band of 3800 (x0.95)
+  ok     jobyjm1_direct: family 'electric' declared
+  ok     jobyjm1_direct: cooling 'air' declared
+  ok     jobyjm1_direct: coolKW finite (1.1)
+  ok     jobyjm1_direct: electric draws > shaft, burns nothing
+  ok     jobyjm1_direct: price law 3000 inside the band of 3000 (x1.00)
+  ok     fes_folding_100: family 'electric' declared
+  ok     fes_folding_100: cooling 'air' declared
+  ok     fes_folding_100: coolKW finite (2.4)
+  ok     fes_folding_100: electric draws > shaft, burns nothing
+  ok     fes_folding_100: price law 6600 inside the band of 9500 (x0.69)
+  ok     emrax228_3blade: family 'electric' declared
+  ok     emrax228_3blade: cooling 'air' declared
+  ok     emrax228_3blade: coolKW finite (5.3)
+  ok     emrax228_3blade: electric draws > shaft, burns nothing
+  ok     emrax228_3blade: price law 14400 inside the band of 11000 (x1.31)
+  ok     e811_velis: family 'electric' declared
+  ok     e811_velis: cooling 'liquid' declared
+  ok     e811_velis: coolKW finite (8.6)
+  ok     e811_velis: electric draws > shaft, burns nothing
+  ok     sp260d_class: family 'electric' declared
+  ok     sp260d_class: cooling 'air' declared
+  ok     sp260d_class: coolKW finite (28.6)
+  ok     sp260d_class: electric draws > shaft, burns nothing
+  ok     sp260d_class: price law 78000 inside the band of 90000 (x0.87)
+  ok     pt6a114a_hartzell3: family 'turbine' declared
+  ok     pt6a114a_hartzell3: cooling 'air' declared
+  ok     pt6a114a_hartzell3: coolKW finite (25.2)
+  ok     pt6a114a_hartzell3: piston burns (176.0 kg/h), draws nothing
+  ok     pt6a114a_hartzell3: price law 365418 inside the band of 390000 (x0.94)
+  ok     pt6a34_hartzell4: family 'turbine' declared
+  ok     pt6a34_hartzell4: cooling 'air' declared
+  ok     pt6a34_hartzell4: coolKW finite (28.0)
+  ok     pt6a34_hartzell4: piston burns (196.0 kg/h), draws nothing
+  ok     pt6a34_hartzell4: price law 411217 inside the band of 420000 (x0.98)
+  ok     pt6a42_hartzell4: family 'turbine' declared
+  ok     pt6a42_hartzell4: cooling 'air' declared
+  ok     pt6a42_hartzell4: coolKW finite (31.7)
+  ok     pt6a42_hartzell4: piston burns (221.9 kg/h), draws nothing
+  ok     pt6a42_hartzell4: price law 471371 inside the band of 455000 (x1.04)
+  ok     pt6a60a_hartzell4: family 'turbine' declared
+  ok     pt6a60a_hartzell4: cooling 'air' declared
+  ok     pt6a60a_hartzell4: coolKW finite (39.2)
+  ok     pt6a60a_hartzell4: piston burns (274.0 kg/h), draws nothing
+  ok     pt6a60a_hartzell4: price law 594569 inside the band of 590000 (x1.01)
+  ok     pt6a27_hartzell3: family 'turbine' declared
+  ok     pt6a27_hartzell3: cooling 'air' declared
+  ok     pt6a27_hartzell3: coolKW finite (20.5)
+  ok     pt6a27_hartzell3: piston burns (143.5 kg/h), draws nothing
+  ok     pt6a27_hartzell3: price law 291934 inside the band of 410000 (x0.71)
+  ok     pt6a20_hartzell3: family 'turbine' declared
+  ok     pt6a20_hartzell3: cooling 'air' declared
+  ok     pt6a20_hartzell3: coolKW finite (20.5)
+  ok     pt6a20_hartzell3: piston burns (143.5 kg/h), draws nothing
+  ok     pt6a20_hartzell3: price law 291906 inside the band of 291900 (x1.00)
+  ok     pt6a135a_hartzell3: family 'turbine' declared
+  ok     pt6a135a_hartzell3: cooling 'air' declared
+  ok     pt6a135a_hartzell3: coolKW finite (28.0)
+  ok     pt6a135a_hartzell3: piston burns (195.6 kg/h), draws nothing
+  ok     pt6a135a_hartzell3: price law 410410 inside the band of 386000 (x1.06)
+  ok     pt6a140_hartzell3: family 'turbine' declared
+  ok     pt6a140_hartzell3: cooling 'air' declared
+  ok     pt6a140_hartzell3: coolKW finite (32.4)
+  ok     pt6a140_hartzell3: piston burns (226.4 kg/h), draws nothing
+  ok     pt6a140_hartzell3: price law 482014 inside the band of 646000 (x0.75)
+  ok     pt6a25c_hartzell3: family 'turbine' declared
+  ok     pt6a25c_hartzell3: cooling 'air' declared
+  ok     pt6a25c_hartzell3: coolKW finite (28.0)
+  ok     pt6a25c_hartzell3: piston burns (195.8 kg/h), draws nothing
+  ok     pt6a25c_hartzell3: price law 410652 inside the band of 410700 (x1.00)
+  ok     legacy piston dict infers four/air
+  ok     legacy electric dict infers electric
+clampSpec: the custom row is bounded or dead
+  ok     garbage custom row dies at the door
+  ok     a smuggled giant is clamped to the envelope
+  ok     unknown enums fall back the legacy way
+  ok     an unpriced row takes the market curve
+  ok     the default spec carries no custom row
+  ok     no-custom resolve is deterministic
+  ok     engBox still sizes off the engine mass
+resolveSpec + genFrame: the custom engine flies
+  ok     resolveSpec flies the custom mass (S.pplant)
+  ok     Tstatic follows the custom watts on the P^(2/3) curve
+  ok     the engine's node moves by the installed delta (-20.34 kg = -20.34: dry -18 + install -2.34)
+  ok     frame mass moves by the installed delta and the gauge's follow (-23.8 kg in [-25.4, -20.3])
+  ok     a lighter nose moves the CG aft, never forward
+  ok     the def carries params.engine (solver + plaque read it)
+  ok     and it is the named custom engine
+  ok     an electric custom row keeps its aspiration into the def
+  ok     a turbocharged custom row keeps aspiration + critAlt into the def
+  ok     an NA row cannot smuggle a critAlt
+  ok     at 3 000 m the turbo still makes rated power (1), the NA one 71 %
+  ok     a turbine custom row keeps both keys through the clamp
+  ok     and its flat-rating margin and length ride with it
+  ok     the clamp put Jet-A in a turbine that asked for avgas
+  ok     the engine box has no cylinders and runs the declared length
+  ok     the def carries the turbine aspiration and its margin to the solver
+  ok     a piston cannot smuggle a flat-rating margin
+  ok     and the clamp took the kerosene out of it
+  ok     a registry PT6 flies as a turbine and burns Jet-A
+  ok     the turbine price curve sits on its own rows
+  ok     a custom cgAft survives the clamp and is the spec's reading
+  ok     a custom row without one reads the registry table's (912: 0.23)
+  ok     0.5 m more engine arm moves the CG aft by 7.8 cm (m_inst·0.5/M = 7.8, m_inst 67.8)
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+[run_gates] 10/11 jobs done · running APHONEST 4 s
+[run_gates] 10/11 jobs done · running APHONEST 34 s
+[run_gates] 10/11 jobs done · running APHONEST 64 s
+[run_gates] 10/11 jobs done · running APHONEST 94 s
+[run_gates] 10/11 jobs done · running APHONEST 124 s
+[run_gates] 10/11 jobs done · running APHONEST 154 s
+[run_gates] 10/11 jobs done · running APHONEST 185 s
+[run_gates] 10/11 jobs done · running APHONEST 215 s
+=== APHONEST ===
+1 THE WORDS (src/viewer/ap_why.js against 43_pilot.js's own reasons)
+  high on the slope                    -> too high on the approach
+  off the centreline by                -> not lined up with the runway (14 m to the side)
+  terrain under the approach           -> the ground under the approach is too close
+  past the aim at                      -> still 9 m up over the touchdown point
+  final took                           -> the final approach took too long (241 s)
+  fast on the short final:             -> too fast for the short strip (112 km/h, it wants 99)
+  unstabilised approach at             -> the approach was not steady at 85 m: too fast (112 km/h, it wants 97)
+  under the strip                      -> too low, 420 m short of the strip
+  floating with                        -> it floated too long: only 95 m of strip left
+  floating on the short field with     -> it floated too long: 80 m of strip left, 120 m needed to stop
+  flown off the flare:                 -> it flew off the end of the strip in the flare (47 m up)
+  bounced                              -> it bounced 2.4 m back up off the touchdown (87 km/h)
+  divert: Diverting to Strip 13 | Jumbo Mine Street is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left
+2 THE PAGE UNDER THE PHYSICS WORKER (dev.html?simw=1, the default build)
+  start: {"from":"HOME","to":"HOME"} in TAXI, plan CIRCUIT by boot; T1 Jolene AFB 02/20, T2 Jolene AFB 02R/20L
+  A route after the worker's To: {"from":"HOME","to":"w2"} (copies 1), rows ["New destination: Jolene AFB 02/20"]
+  B manual on true, off true; plan {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}} -> {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}}; rows ["Autopilot on: flying to Jolene AFB 02/20, as planned"]
+  C go-around rows ["Going around at Jolene AFB 02/20: too high on the approach"]
+  C divert rows ["Diverting to Jolene AFB 02R/20L: Jolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left"]; route {"from":"w2","to":"xw_rough"}; trip "Jolene AFB 13/31 → Jolene AFB 02R/20L · diverted"
+  C #apWhy {"hidden":false,"text":"Diverting to Jolene AFB 02R/20LJolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are leftGoing around at Jolene AFB 02/20too high on the approachAutopilot onflying to Jolene AFB 02/20, as planned","inTop":true,"fl2":true,"fold":true,"dot":true}
+  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+  (234 s, 7651 MB)
+GATE APHONEST: PASS
+
+──────── summary ────────
+PAVEXACT  FAIL   178.1 s
+COMPSTEPS FAIL   178.1 s
+FADES     PASS     0.6 s
+LAKEBED   PASS    11.7 s
+SKINMAT   FAIL     3.6 s
+SURF      PASS     0.8 s
+PILLAR    PASS   117.8 s
+WINGSPLIT PASS     1.1 s
+COWL      PASS     1.1 s
+ENGINE    PASS     0.6 s
+APHONEST  PASS   234.6 s
+total            728.1 s
+wall             530.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
