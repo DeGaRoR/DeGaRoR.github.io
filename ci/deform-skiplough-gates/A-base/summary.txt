@@ -1,7 +1,7 @@
 RUNNING dsk-a-base: batch 4 of 11 since 2026-12-24T13:13:44Z
 SKIS PASS
 SKISFLY PASS
-SKISEL (not run yet)
+SKISEL PASS
 SKISARDENT (not run yet)
 SNOWFLY (not run yet)
 SOFTGROUND (not run yet)
@@ -11,4 +11,4 @@ SLOPE (not run yet)
 ROUGHWHEEL (not run yet)
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here) [its row E: 'the frame's simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111]
 
-totals: PASS 2 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 8 of 11
+totals: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 7 of 11
