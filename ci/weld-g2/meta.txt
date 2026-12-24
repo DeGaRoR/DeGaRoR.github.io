@@ -7,3 +7,4 @@ amended by * WELD: ref e1d9bbe04 (tip) instead of 4f6fb54cf (not yet run)
 HEAD e1d9bbe047531a8673788199a4a3ad0f944cf3db checked 17:02:39
 build exit 0 17:02:43
 step1 exit 1 GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) GATE DMGUPLOAD: FAIL  17:34:07
+step2a exit 0 GATE WELD: PASS (114 checks, 0 failed) 17:34:10
