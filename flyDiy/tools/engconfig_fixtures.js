@@ -46,6 +46,11 @@
 //     energy layer's own default tank, which the physics never declared; the 3 Nov nose auto-shape applies only to a nose tank
 //     with NO station of its own, and the lifted one has the core's, so it is drawn as a plain box
 // No other field of the four moved.
+// REBAKED 24 Dec 2026 (* Planes - seaplanes, WS-270 float kit, floatkit-props-3 on brutus-1 e3848d64a): THE FOUR ONLY, one
+// leaf: cage.fltKitPrevDrop 0 added - the float kit's new undo memory (_cage_float.js PAGE.defaults: the keel height it gives
+// back when the floats come off), written into every card at its default as fltKitPrevPitch already is. Leaf diff and the
+// file from cloud JOB floatkit-r4 (claude/ci-results-floatkit-r4 8561be15b). The push-pull and the trimotor still differ as
+// on brutus-1 (not rewritten here).
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname;
