@@ -2,3 +2,30 @@ row  off list          name                          | SM     worst  circ | flow
 1    *  reproduction  Piper Cub                     |   17.0    2.8  ok  | completed 359 s | 0 | builds/cub_2026-09-20_corrected.json
 2    *  reproduction  Jodel D112                    |    5.5    3.2  ok  | completed 375 s | 0 | builds/jodel_2026-09-20_corrected.json
 8    *  original      Chinook                       |    8.3    2.7  ok  | completed 367 s | 0 | builds/player/chinook_modified_2026-12-04.json
+9    *  reproduction  Stearman-alike                |    3.4    1.7  ok  | completed 304 s | 0 | builds/candidates/stearman_2026-10.json
+10   *  reproduction  Tiger Moth-alike              |    3.4    0.4  ok  | completed 356 s | 0 | builds/candidates/tigermoth_2026-10.json
+12   *  reproduction  DC-3-alike                    |   12.4    4.7  ok  | completed 277 s | 0 | builds/candidates/dc3_2026-10.json
+25   *  reproduction  PA-18 on floats               |   16.7    9.1  ok  | completed 343 s | 0 | builds/pa18_floats_2026-10-23.json
+41   *  reproduction  Super Petrel LS               |   11.5    1.1  ok  | completed 446 s | 0 | builds/candidates/superpetrel_V4_2.json
+47   *  reproduction  Carbon Cub SS                 |   24.6   13.9  ok  | completed 285 s | 0 | builds/candidates/carbon_cub_ss.json
+50   *  reproduction  Cessna 172                    |   21.2   14.3  ok  | completed 360 s | 0 | builds/cessna172r_2026-11-08.json
+53   *  reproduction  Ruckus Solo 103               |   15.5   14.8  ok  | completed 386 s | 0 | builds/candidates/ruckus_std_2026-11-09.json
+54   *  reproduction  Ruckus Back-Country           |   26.5   25.9  ok  | completed 307 s | 0 | builds/candidates/ruckus_2026-11-09.json
+61   *  reproduction  Electric trainer              |   20.1   19.1  ok  | completed 366 s | 0 | builds/candidates/electric_trainer.json
+85   *  reproduction  Archaeopteryx-alike           |   21.8   21.8  ok  | completed 518 s | 0 | builds/archaeopteryx_2026-11-10.json
+97   *  reproduction  LS4-alike                     |   34.0   34.0  NO  | RED rejected-takeoff STOPPED 8 s rejected-takeoff not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere | 0 | builds/candidates/ls4_2026-11.json
+6    *  original      Twin busher floats 4b         |   27.6   14.3  ok  | completed 346 s | 0 | builds/candidates/Twin_busher_floats_4b.json
+13   *  original      STOL Cub                      |   17.8    6.1  ok  | completed 307 s | 1 | builds/candidates/stol_cub_showcase.json
+17   *  original      ugly bi                       |   12.7   10.1  ok  | completed 352 s | 0 | builds/candidates/ugly_bi.json
+18   *  original      mosquito                      |   21.0   21.0  ok  | RED rejected-takeoff STOPPED 5 s rejected-takeoff nose-over: 45 deg nose-down on the wheels at V=0.0 — the thrust line i | 0 | builds/candidates/mosquito.json
+21   *  original      pusherLight                   |   -4.4   -7.7  ok  | completed 384 s | 0 | builds/candidates/build_v8_pusher_2026-09-11.json
+22   *  original      twinBoomFail                  |   -0.4   -0.4  ok  | RED forced-landing STOPPED 242 s  | 0 | builds/candidates/flydiy-build (4).json
+23   *  original      B-ITES                        |   33.9   32.2  ok  | completed 320 s | 0 | builds/candidates/B-ITES.json
+27   *  original      Ultralight twin on floats     |   10.2   10.2  ok  | completed 354 s | 0 | builds/candidates/build_v7_ultralight_2026-09-05_floats.json
+26   *  story         Client Cub                    |   17.0    2.8  ok  | completed 359 s | 0 | builds/cub_2026-09-20.json
+57   *  wip           PC-6 Turbo Porter             |   11.4    0.6  ok  | completed 309 s | 0 | builds/candidates/pc6_drafting_2026-11-11.json
+58   *  wip           PC-6 on Wiplines              |   22.2   13.4  ok  | completed 390 s | 0 | builds/candidates/pc6_floats_2026-11-13.json
+102  *  original      Beaver                        |   26.7   20.3  ok  | completed 301 s | 0 | builds/player/beaver_2026-12-04.json
+103  *  original      Christen Eagle                |    4.8    1.4  ok  | completed 256 s | 0 | builds/player/christen_eagle_2026-12-04.json
+104  *  original      Lazair                        |   13.4   13.4  ok  | RED rejected-takeoff STOPPED 15 s rotate-pull the nose will not come up at 19.0 m/s on the stop - full back stick | 0 | builds/player/lazair_2026-12-04.json
+105  *  original      Mini-Max                      |   13.0   10.4  ok  | completed 278 s | 0 | builds/player/minimax_2026-12-04.json

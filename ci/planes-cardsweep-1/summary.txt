@@ -1,1 +1,1 @@
-RUNNING planes-cardsweep-1 (started 01:55:09): claude/a0-brutus-1 dd53e7cda, built (never committed), _scratch_cardsweep.js from 075c05b42 (never committed); smoke --rows=1 first, then --fly
+RUNNING planes-cardsweep-1: the --fly sweep at 30 cards (02:47Z), sweep.txt as it stands is committed
