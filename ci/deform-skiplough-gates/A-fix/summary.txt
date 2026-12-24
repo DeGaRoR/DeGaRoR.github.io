@@ -1,0 +1,14 @@
+RUNNING dsk-a-fix
+SKIS (not run yet)
+SKISFLY (not run yet)
+SKISEL (not run yet)
+SKISARDENT (not run yet)
+SNOWFLY (not run yet)
+SOFTGROUND (not run yet)
+MUDFLY (not run yet)
+MUDLADDER (not run yet)
+SLOPE (not run yet)
+ROUGHWHEEL (not run yet)
+SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here) [its row E: 'the frame's simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111]
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 10 of 11
