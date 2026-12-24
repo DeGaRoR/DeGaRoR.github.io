@@ -37,3 +37,54 @@ GATE RETRACT: PASS
 [run_gates] 2/15 jobs done · running STORESPOT 696 s, HITBOX 156 s
 [run_gates] 2/15 jobs done · running STORESPOT 726 s, HITBOX 186 s
 [run_gates] 2/15 jobs done · running STORESPOT 756 s, HITBOX 216 s
+[run_gates] 2/15 jobs done · running STORESPOT 786 s, HITBOX 246 s
+[run_gates] 2/15 jobs done · running STORESPOT 816 s, HITBOX 276 s
+[run_gates] 2/15 jobs done · running STORESPOT 846 s, HITBOX 306 s
+[run_gates] 2/15 jobs done · running STORESPOT 876 s, HITBOX 336 s
+[run_gates] 2/15 jobs done · running STORESPOT 906 s, HITBOX 366 s
+[run_gates] 2/15 jobs done · running STORESPOT 936 s, HITBOX 396 s
+[run_gates] 3/15 jobs done · running HITBOX 426 s, PHYSPAGES 1 s
+[run_gates] 3/15 jobs done · running HITBOX 456 s, PHYSPAGES 31 s
+[run_gates] 4/15 jobs done · running PHYSPAGES 61 s, PETRELTRIM 8 s
+[run_gates] 4/15 jobs done · running PHYSPAGES 91 s, PETRELTRIM 38 s
+[run_gates] 4/15 jobs done · running PHYSPAGES 121 s, PETRELTRIM 68 s
+[run_gates] 5/15 jobs done · running PETRELTRIM 98 s, DESIGN 11 s
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+[run_gates] 7/15 jobs done · running NEWPLANE 25 s, NEWPLANE-BUILDS 24 s
+[run_gates] 7/15 jobs done · running NEWPLANE 55 s, NEWPLANE-BUILDS 54 s
+=== NEWPLANE ===
+  ok     random 20811#4: composed and built (eab pushPull electric mid floats, empty 384 kg)
+  71 ok, 0 failed, 62.8 s
+GATE NEWPLANE: PASS
+[run_gates] 9/15 jobs done · running NEWPLANE-BUILDS 84 s
+=== NEWPLANE-BUILDS ===
+  ok     random 20811#4: composed and built (eab pushPull electric mid floats, empty 384 kg)
+  11 ok, 0 failed, 102.9 s
+GATE NEWPLANE-BUILDS: PASS
+=== WIRES ===
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+[run_gates] 10/15 jobs done · running RWYTREES/0 11 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 41 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 71 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 101 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 131 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 162 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 192 s
+[run_gates] 10/15 jobs done · running RWYTREES/0 222 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 25 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 55 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 85 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 115 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 145 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 175 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 205 s
+[run_gates] 11/15 jobs done · running RWYTREES/1 235 s
