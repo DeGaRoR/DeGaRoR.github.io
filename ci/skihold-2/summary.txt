@@ -1,4 +1,4 @@
-STAGE 1 DONE (all four SKISARDENT tables below, word for word; stage 2 running: M then H on the box, B then B2 on helper 1).
+STAGE 1 DONE; stage 2: M and B gates logs in (pushed), H (box) and B2 (helper 1) running.
   M 9bc7a13a5 (master): GATE SKISARDENT: FAIL (1): PACKED, LANDING (4511 member yields). Packed take-off ok: off in 49 m.
   H 3f3f9b5e5 (master + SKI-HOLD 1+2): GATE SKISARDENT: FAIL (1): the same PACKED, LANDING row (4511). Packed take-off ok: off in 50 m (tRoll 93.2 -> 68.4 s); powder take-off 63 -> 64 m (holdSlide 14.5 -> 7.8 m).
   B c6ff5cd98 (brutus-1 tip): GATE SKISARDENT: FAIL (2): PACKED, TAKE-OFF 'off in null m (null m left)' (the JSON: phase TAXI at t 150, no roll) + PACKED, LANDING (5509 member yields).
