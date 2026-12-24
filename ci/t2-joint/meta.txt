@@ -1,0 +1,5 @@
+job t2-joint from * Garage + * World (throwaway merge: cooks then gates)
+ref 2bedc5ec08305c8d73f847fde19502746a7acdf9 (claude/garage-t2-joint; built and cooked here, NOTHING committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T12:14:42Z
+NOTE: Order: build (S3); snapshot of git status hashes; premises_cook --island jolene; fleet_spots --cook; git status --short > cook_status.txt, git diff --stat > cook_stat.txt (both include the first build's own built files); every file whose content the COOKS changed (hash differs from the post-build snapshot) copied under cook/ at its repo path; build again; run_gates with --verbose added (full output of passing gates too; each gate's FULL log cut into gates/<ID>.log). NOT RUN: CARDS SKIPPED-BROWSER (_cards_check.js lays the cards out in headless Chrome); SCENERYED SKIPPED-TIMING (_scenery_ed_check.js row 9 'the times hold their budgets: compose < .. ms' on hrtime wall clock). This node-only worker runs neither.
