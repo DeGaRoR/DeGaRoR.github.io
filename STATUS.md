@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T12:24:11Z (UTC)
+- updated: 2026-12-24T12:24:15Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-a-fix (alone; deform-skiplough-gates)
-- last progress: 2026-12-24T12:24:11Z dsk-a-fix starts (alone)
+- running: dsk-a-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
+- last progress: 2026-12-24T12:24:15Z dsk-a-fix: started
 
 ## Queue (in order)
 (queue empty: every job received so far is DONE; the last order is kept in the worker's history)
