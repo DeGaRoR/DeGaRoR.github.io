@@ -80,4 +80,44 @@ GATE INSTANT: FAIL (4 row(s) differ)
   4 row(s) differ
 GATE INSTANT: FAIL (4 row(s) differ)
 
+######## R3 --intrflush exit 1 wall 485 s 19:53:32
+  DIAG --intrflush: the interrupt's slices flushed before the press
+  interrupt: stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off
+  interrupt: not judged beyond the hold - stSpan's release left no structural slice
+  wgSpan       previews 8/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.9 s)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.1 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (9.7 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.1 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  DIFFER 2  (noise 3)  release: whole (the crew moved in the drag)  (10.6 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+  paxLen       previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (9.2 s)
+  halfW        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19456, ..@113: 8089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+  roofY        previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (10.2 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19429, ..@113: 8094,0,0,-0.98094,0.19429,0,0,0,0.93601,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+  noseDroop    previews 4/4 (deformed 4)  objects 686/686  DIFFER 2  (noise 3)  release: whole (a deformed drag)  (11.0 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+  rimW         previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng gear float fin stab access light energy hinge pod] in 13 task(s)  (13.0 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (8.9 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [cowl eng wing brace gear float fin stab access light energy hinge pod] in 14 task(s)  (12.1 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (8.6 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (7.9 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (8.1 s)
+  wall cub: 485 s (boot 245 s; slowest rows halfW 14 s, rimW 13 s, dashBack 12 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
+
 (partial: more runs to come)

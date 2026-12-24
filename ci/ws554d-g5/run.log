@@ -1,2 +1,3 @@
 R1 --slice0 exit 1 wall 464 s 19:37:10
 R2 --sliceall0 exit 1 wall 493 s 19:45:25
+R3 --intrflush exit 1 wall 485 s 19:53:32
