@@ -1,51 +1,51 @@
 RUNNING dsk-b-base: batch 1 of 18 since 2026-12-24T13:53:06Z
-COVERIDLE (not run yet)
-NIGHTVISIBILITY (not run yet)
-NIGHTEXPOSURE (not run yet)
-INTROSCENE (not run yet)
-INTROSTATE (not run yet)
-PACKINPUTS (not run yet)
-HULLWARM (not run yet)
-COOKWAIT (not run yet)
-FLIGHTEVIDENCE (not run yet)
-WINDRASTER (not run yet)
-GROUNDQUERY (not run yet)
-PLOTQUERY (not run yet)
-PATCHBOUNDS (not run yet)
-PACECADENCE (not run yet)
-EVENWAIT (not run yet)
-STEADY20 (not run yet)
-SCENERYLIGHTS (not run yet)
-AA (not run yet)
-POSTFX (not run yet)
-INPUT (not run yet)
-ATMOS (not run yet)
-HYPOT (not run yet)
-BEAMSIMD (not run yet)
-SUBSTEP (not run yet)
-PACE (not run yet)
-FLIGHTREC (not run yet)
-AUDIO (not run yet)
-BOOMBOX (not run yet)
-MIXLEAD (not run yet)
-DAY (not run yet)
-CLOCK (not run yet)
-CLOCKBAKE (not run yet)
-WEATHERPLAN (not run yet)
-FOG (not run yet)
-ATMO (not run yet)
-FMIST (not run yet)
-CLOUD (not run yet)
-CLOUDGHOST (not run yet)
-FARSLOTS (not run yet)
-RAIN (not run yet)
-SWAY (not run yet)
-GE (not run yet)
-FLAPS (not run yet)
-STOL (not run yet)
-STRESS (not run yet)
-FLIGHTSCRIPT (not run yet)
-GEN (not run yet)
+COVERIDLE PASS
+NIGHTVISIBILITY PASS
+NIGHTEXPOSURE PASS
+INTROSCENE PASS
+INTROSTATE PASS
+PACKINPUTS PASS
+HULLWARM PASS
+COOKWAIT PASS
+FLIGHTEVIDENCE PASS
+WINDRASTER PASS
+GROUNDQUERY PASS
+PLOTQUERY PASS
+PATCHBOUNDS PASS
+PACECADENCE PASS
+EVENWAIT PASS
+STEADY20 PASS
+SCENERYLIGHTS PASS
+AA PASS
+POSTFX PASS
+INPUT PASS
+ATMOS PASS
+HYPOT PASS
+BEAMSIMD PASS
+SUBSTEP PASS
+PACE PASS
+FLIGHTREC PASS
+AUDIO PASS
+BOOMBOX PASS
+MIXLEAD PASS
+DAY PASS
+CLOCK PASS
+CLOCKBAKE PASS
+WEATHERPLAN PASS
+FOG PASS
+ATMO PASS
+FMIST PASS
+CLOUD PASS
+CLOUDGHOST PASS
+FARSLOTS PASS
+RAIN PASS
+SWAY PASS
+GE PASS
+FLAPS PASS
+STOL PASS
+STRESS PASS
+FLIGHTSCRIPT PASS
+GEN PASS [4 shards: PASS,PASS,PASS,PASS]
 PILOTCANFLY (not run yet)
 NAV (not run yet)
 STRIPSURF (not run yet)
@@ -462,4 +462,4 @@ AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (mea
 SCENEDETAIL SKIPPED SKIPPED-TIMING (_scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 38 / not run yet 424 of 462
+totals: PASS 47 / FAIL 0 / NO VERDICT 0 / SKIPPED 38 / not run yet 377 of 462
