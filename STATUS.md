@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T02:22:47Z
+2026-12-24T02:42:38Z
 RUNNING: stone-master-1-b since 02:06Z (re-runs alone --jobs=1 on master dfbb58b97: CLOUDSOFT,UISMOKE-PHONEFLY,PHONETAP,STRIPINC,INSTANT)
 QUEUE PLACES: 1 reds-fcland-2 (A0 REDS for Garage; bisect 7da4f5836..790154f72 on Cub garage landing draws.total>12865; helper 9) / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 6 helper 23: gamer-medium-1 follow-ups (TREESHEETS uncapped alone since 02:24Z; folds in WORKER-4 part b) / 7 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 8 by claim / 9 / 25, by claim / 10 by claim, before heatfix-2 / 11 9 / 12 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-glidercut UPDATE (* Deform ~19:05Z): ref 53514145a (merges deform-stabtie-wip, the Archaeopteryx stab tie stTieK 10, on c5f3993ca; checked) for all four cuts; not started yet; helpers 8 + 25 told
 - deform-glidercut FINAL ref (* Deform ~19:10Z): ad589128a = claude/gliders-size-trial2 (contains 53514145a, +15; cards + --cut checked) for all four cuts; old-ref cuts (if any) to out/old/; helpers 8 + 25 told
 - heatfix-1 (* Engines · heat (cooling revamp) ~19:15Z; fa4ae30c8 = claude/engines-heat-fix-wip tip, checked; all 6 ids exist; ENGUNITS A/B reads base c1d0e0def via git show) -> first free of helpers 9 / 8 / 25 by claim
 - ws547-5 (helper 20, sent 19:29Z): A 469/510, serial tail
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-master-1 DONE (WORKER-4; pushed 2fbfc4355, read in the log): master dfbb58b97 stones PASS 4 / FAIL 1 (CONTACT); core 459 gates, closing table PASS 419 / FAIL 40, 'CORE BATTERY: FAIL'; by own GATE lines PASS 418 / FAIL 37 / NO VERDICT 4 (CLOUDSOFT, UISMOKE-PHONEFLY (its section prints GATE UISMOKE: FAIL), STRIPINC, INSTANT). Wall 43673 s at --jobs=2; 13 kernel OOM kills in all. Part b started 02:06Z: alone uncapped CLOUDSOFT,UISMOKE-PHONEFLY,PHONETAP,STRIPINC,INSTANT. Helper 23 told to compare gamer-medium-1 now
 - gamer-medium-1 DONE (helper 23; read on the branch ba6d26544, master side = WORKER-4's 2fbfc4355): 2987fa673 GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT 2 of 459. Red on the branch only: REALREFS, its one row 'FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final' = an environment gap (ref origin/claude/cessna-final not fetched); with it fetched, alone PASS. Master only: COMPSTEPS, PAVEXACT. CLOUDSOFT NV master / branch PASS alone; STRIPINC + INSTANT NV both (branch alone PASS / FAIL 4 rows). TREESHEETS same row both sides (page call >150 s). 34 others both sides, by row. Helper 23 free
 - gamer-medium-1 follow-ups (helper 23, 02:22Z; my 17:30/19:37/22:53Z messages reached it only at 02:20Z): TREESHEETS rerun alone uncapped since 02:24Z (same build 7559dc7ec4f0); summary b1e6db9b marks 5 gates 'master rerun pending'; will fold in part b
+- reds-fcland-2 run 2 partial (helper 9; read on the branch: top level holds only run 2, run.log 'start 2026-12-24T02:01:10Z HEAD 810773782', plus run1_shallow_INVALID/): 7da4f5836 good (12-08); bad so far 37972fc95 (12-16), ae8135964 (12-12), a0938c032 (12-10, hotfix 152). Still bisecting
