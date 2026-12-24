@@ -1,0 +1,3 @@
+job: rset2 (* World · airfields, WS-579)
+ref: 758eeb769ba888504c3a5fe3541142d38c7674c4
+utc start 2026-12-24T04:59:58Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)

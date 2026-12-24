@@ -1,0 +1,90 @@
+DONE rset2: PASS 0 / FAIL 1 / NO VERDICT 0 of 1 - GATE ROADLOD: FAIL (5): rows 8k, 10b, 11a, 11c, 11d (quoted below)
+card: 758eeb769ba888504c3a5fe3541142d38c7674c4 (WS-579 ROAD-SETTLE: GATE ROADLOD 11f; 2 commits on master 9bc7a13a5, sources only), HEAD checked, built here (node tools/build.js, not committed)
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=ROADLOD (gates.log whole). It ran beside another battery (heatnet-h1f-1-b, batch 36) on one 4-CPU / 15 GB container; no process was killed during it (dmesg count unchanged). No master side was asked for; ask if you want ROADLOD on 9bc7a13a5.
+
+FAIL lines:
+  FAIL 8k. a 'rollanim' camera over 60 frames: 60 fallbacks, 2437440 triangles (60 x the uncut layout's 40624), versions 1/1/0 -> 2/2/0 (no upload), 0 holes; the main camera counted under road:main (500 draws)
+  FAIL 10b. the roll-out, 40 frames, the main camera still + rollanim's 80 fallback draws: 0 bytes of bufferData, 228960 of bufferSubData, 0 stale draws (want 0 / 0 / 0)
+  FAIL 11a. still 32 ticks: settled once (6); drawn at 675576 (= 2 x lb), 22512 triangles = the zero cut's 22512 non-zero ones in its order, 0 zeroed (the zero cut drew 46256)
+  FAIL 11c. a 12 deg turn: the zero cut drawn on that tick (start 0, 27376 triangles = the near chunks + the new wedge), then settled again on the new view in its order (27376)
+  FAIL 11d. three turns, each settled (0 settles): 0 stale draws, 0 ranged sends, 1 buffer made (the first draw)
+
+the gate's lines:
+  === ROADLOD ===
+  GATE ROADLOD
+  PASS pavement.js exports ROADLOD, roadLod and roadLodTick
+  PASS the two roads merge into one mesh (1 meshes)
+  PASS the merged mesh carries its two parts' grids (2)
+  PASS 1. roadLod registers it and holds no far index while off (far null, chunks null)
+  PASS 2. full: the mesh's own index (80420 triangles), its draw range whole, still no far index built
+  PASS 1b. the first tick that turns it on builds it: 126 chunks, far index 32176 of 80420 triangles
+  PASS 3a. coarse, 20 km off: the far index alone, 32176 of 80420 triangles (0 far triangles missing, 0 chunks without far triangles)
+  PASS 3b. coarse on the crossing, 450 m: 22 of 126 chunks full, the rest far - 40624 triangles drawn, exactly the near chunks' full ones and the others' far ones (40624)
+  PASS 4a. a longer distance, 900 m (auto's view factor 2 over 450 m) with the eye unmoved: composed at once, 39 chunks full (450 m: 22), ROADLOD.dist 900
+  PASS 4b. back to 450 m: the coarse step's index again (40624 triangles)
+  PASS 4c. a 7 m move at the same distance composes nothing (the 40 m wait)
+  PASS 5. full again: the mesh's own index and draw range
+  PASS 6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near; the view camera passed (ROAD-CULL)
+  PASS 6b. ...from dayApply, before the strips' apply
+  PASS 6c. the row reads 'far strips and roads', auto by default
+  PASS 6d. ROADLOD.near 450 m, ROADLOD.auto 450 m (THE USER 13 Dec via A0, "seem to look ok, do it": coarse past 450 m x the view's factor under auto, on every preset - the row is free, auto its default), and 'full' still a step of the row
+  PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+  PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+  PASS 7. ROADLOD.cull on by default, zero (a turn sends only the chunks that change) (margin 35 deg, a turn past 10 deg composes at once: inside the margin)
+  PASS 7a [compact]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+  PASS 7b [compact]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+  PASS 7c [compact]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+  PASS 7f [compact]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+  PASS 7d [compact]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+  PASS 7e [compact]. no camera (a node rig, the old callers): the layout as before
+  PASS 7a [zero]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+  PASS 7b [zero]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+  PASS 7c [zero]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+  PASS 7f [zero]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+  PASS 7d [zero]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+  PASS 7e [zero]. no camera (a node rig, the old callers): the layout as before
+  PASS 7g [zero]. a 12 deg turn sends only the chunks that changed state: 25152 indices, under half of what compact sends for it (81936)
+  PASS 8a. roadCullView's span = the brute-force sweep's widest ray in 14 of 14 views (level, down to the nadir, UP to the zenith, roll, zoom, portrait, 5K, a jitter, a tile: exact; the nadir on the bottom edge: never narrower)
+  PASS 8b. the composing camera (east, level, 30 m): its culled index (18112 far triangles cut), 34 chunks in view, 0 drawn empty
+  PASS 8d. THE WHIP: turned 180 deg in one frame, no compose yet: that draw takes the UNCUT LAYOUT (master's; its range 138768 = layW, never the full index) (fallbacks 0 -> 1), 33 chunks in view, 0 empty; the culled index back after the draw
+  PASS 8d2. the next tick composes at once (the throttle aside) and the draw is culled again: 33 chunks in view, 0 empty
+  PASS 8c. the checker's selftest: a guard fooled (the wedge claimed whole) drawing the east cut to a north view -> 26 chunks in view drawn EMPTY (red, as it must); a far chunk in view zeroed by hand -> 1 empty; put back -> 0
+  PASS 8e. a 6 deg turn + 3 deg nod + 20 m move with no compose, and a sub-pixel jitter: the culled index both times, no hole (0, 0 empty)
+  PASS 8f. a clone of the main camera (identical matrices) and an orthographic top view take the uncut layout (identity first), no hole; the main camera itself its culled one
+  PASS 8g. the sweep: 288 views (30 m and 2.5 km; heading x pitch x roll), 0 with a hole after the compose, 0 fell back, 0 holes when whipped 180 deg; 144 views cut, 42 % of their far triangles on average
+  PASS 8j. the fallback = master's layout at that eye: 40624 triangles drawn, the cut-off layout 40624 (the same set), layLive 40624 = 40624
+  PASS 8j2. no draw took the full-resolution index while the LOD was on (0)
+  FAIL 8k. a 'rollanim' camera over 60 frames: 60 fallbacks, 2437440 triangles (60 x the uncut layout's 40624), versions 1/1/0 -> 2/2/0 (no upload), 0 holes; the main camera counted under road:main (500 draws)
+  PASS 8l. a 12 deg turn composes the cut (1 compose) and sends 0 indices to the uncut layout
+  PASS 8l2. a 60 m move: 1 chunks came or left near, 41088 indices sent to the uncut layout = their places + the near part (41088)
+  PASS 8h. the under copy links to its road (roadCullUnderLink, underMerged's)
+  PASS 8h2. east: 71 runs of the copy zeroed (9056 triangles), every chunk's run as its chunk stands (0 wrong), every run its own chunk's triangles (0 wrong)
+  PASS 8h3. whipped west with no compose, the copy's draw takes its own index (fallbacks 0 -> 1); after the compose the runs follow the west wedge (0 wrong)
+  PASS 8h4. cull off: the copy's own index; on again: its culled one
+  PASS 8i. render_premises passes the road mesh to roadLod; underMerged records the copy's source triangles and links it
+  PASS 8i2. the off switch: ?roadcull=0 -> false, sessionStorage flydiy.roadcull=0 -> false, neither -> true
+  PASS 9a. at the setup: the road's own index untouched (80420 triangles, no copy of it, nothing made for it); the under copy primed [itself | its cut copy], drawn 0..48252; 1 attribute made (want 1, the copy's)
+  PASS 9b. the first cut compose (18112 far triangles cut) makes 1 attribute: ONE buffer [the cut 0..138768 of 337788 | the uncut layout 337788.. (138768)], the main camera drawing its cut half - so its first draw sends both; the copy drawn on its cut half
+  PASS 9c. a whip with no compose: the road draws the SAME buffer's layout half (337788, 138768), 33 chunks in view, 0 holes; the copy draws its own half (0, 48252); the cut half back after
+  PASS 9d. 24 composes after it (turns, nods, moves up to 920 m): 0 attributes made, the cut + layout buffer and the copy the same objects
+  PASS 9e. 'full': the road its own index, the copy its own first half; on again: no attribute made, the cut + layout buffer and the copy's cut half again
+  PASS 9f. ?roadcull=0 (cull off at the setup) primes nothing: the mesh's own index untouched, no layout made, the copy would keep its own index (master's path)
+  PASS 10a. the load: 2.87 MB made on the card (own indices, the copies, the cut + layout buffers); the short road's layout F + n = 24216 > its N 20040 (-5's room too small: its own buffer then), both roads cut (6656, 512 far triangles)
+  FAIL 10b. the roll-out, 40 frames, the main camera still + rollanim's 80 fallback draws: 0 bytes of bufferData, 228960 of bufferSubData, 0 stale draws (want 0 / 0 / 0)
+  PASS 10c. a slow flight, 240 frames (144 m, 60 deg) + rollanim's draws: 0 bytes of bufferData; 6 frames wrote, 234 wrote nothing and sent 0 bytes; 833.0 KB sent for 4430.5 KB written (3.47 KB a frame); 0 stale draws
+  PASS 10d. the short road undrawn over 8 composes (turns + 45 m moves), then drawn: 0 stale draws (every range written while it was out of view sent), 138.8 KB sent for it, under its whole buffers (368.7 KB), no buffer made
+  FAIL 11a. still 32 ticks: settled once (6); drawn at 675576 (= 2 x lb), 22512 triangles = the zero cut's 22512 non-zero ones in its order, 0 zeroed (the zero cut drew 46256)
+  PASS 11b. 30 more still ticks: no second write (0), 0 indices sent, the settled range kept
+  FAIL 11c. a 12 deg turn: the zero cut drawn on that tick (start 0, 27376 triangles = the near chunks + the new wedge), then settled again on the new view in its order (27376)
+  FAIL 11d. three turns, each settled (0 settles): 0 stale draws, 0 ranged sends, 1 buffer made (the first draw)
+  PASS 11e. the switch: ?roadsettle=0 -> false, sessionStorage flydiy.roadsettle=0 -> false, neither -> true; off: no third region (hc 0), drawn at 0
+  PASS 11f. settled (675576, 81936), whipped 180 deg with no compose: the draw fell back (cull.fb 769 -> 770, range at 337788 = layBase, 138768 = layW), the settled range back after it
+  PASS 11g. L.far / L.full / L.ch written 1 / 1 / 1 time(s), all in roadLodBuild, called once per road (if (!L.far))
+  GATE ROADLOD: FAIL (5)
+  (exit code 1)
+  
+  ──────── summary ────────
+  ROADLOD   FAIL     1.8 s
+  total              1.8 s
+  
+  BATTERY: FAIL — never deliver red.
