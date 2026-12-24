@@ -1,0 +1,10 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  selftest MISSED  a declared span the clamp bites
+  selftest caught  a shakedown that refuses the circuit
+  selftest caught  a negative static margin at the drawn loading
+  selftest caught  a static margin that is not a number
+  selftest holds   a margin exactly at the band edge passes
+  selftest caught  a flight that never completes
+  selftest caught  a flight that went NaN
+  FAIL   a rule cannot be broken — that check is inert
+GATE ARCHETYPES: FAIL (1)

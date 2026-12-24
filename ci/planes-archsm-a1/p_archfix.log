@@ -1,0 +1,121 @@
+ARCHETYPE Archaeopteryx-alike - DRAWN tail
+BASE (the card as drawn)                     SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+  cgX 0.839 npX 0.719 cBar 0.913 xLEmac 0.176 noseX -0.175 | CG 72.59 % MAC, NP 59.42 % MAC
+  for +5 % the CG must move 16.6 cm forward, a moment of 32.0 kg.m
+
+A. ENERGY battery vessels [{"bay":"cabin","capacity":1,"along":0.85,"lv":0.35},{"bay":"cabin","capacity":1,"along":0.85,"lv":0.35}]
+A vessel 0 -> nose along 0                   SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> nose along 0.5                 SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> nose along 1                   SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> cabin along 0                  SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> cabin along 0.5                SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> cabin along 1                  SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> underFloor along 0             SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> underFloor along 0.5           SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> underFloor along 1             SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> aftCabin along 0               SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> aftCabin along 0.5             SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> aftCabin along 1               SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wingRoot along 0               SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wingRoot along 0.5             SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wingRoot along 1               SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wingPanel along 0              SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wingPanel along 0.5            SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wingPanel along 1              SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2Root along 0              SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2Root along 0.5            SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2Root along 1              SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2Panel along 0             SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2Panel along 0.5           SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2Panel along 1             SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2LE along 0                SM  -11.47 % | worst  -22.72 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2LE along 0.5              SM  -11.50 % | worst  -22.75 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> wing2LE along 1                SM  -11.52 % | worst  -22.77 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> strut along 0                  SM  -14.00 % | worst  -24.42 % full cabin · full fuel       | climb 2.00 m/s | TO 107 m | mass 185.2 kg | circuit cleared
+A vessel 0 -> strut along 0.5                SM  -14.00 % | worst  -24.42 % full cabin · full fuel       | climb 2.00 m/s | TO 107 m | mass 185.2 kg | circuit cleared
+A vessel 0 -> strut along 1                  SM  -14.00 % | worst  -24.42 % full cabin · full fuel       | climb 2.00 m/s | TO 107 m | mass 185.2 kg | circuit cleared
+A vessel 0 -> podAft along 0                 SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> podAft along 0.5               SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> podAft along 1                 SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> boom along 0                   SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> boom along 0.5                 SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> boom along 1                   SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> aeroAft along 0                SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> aeroAft along 0.5              SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> aeroAft along 1                SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> aeroNose along 0               SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 0 -> aeroNose along 0.5             SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 0 -> aeroNose along 1               SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> nose along 0                   SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> nose along 0.5                 SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> nose along 1                   SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> cabin along 0                  SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> cabin along 0.5                SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> cabin along 1                  SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> underFloor along 0             SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> underFloor along 0.5           SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> underFloor along 1             SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> aftCabin along 0               SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> aftCabin along 0.5             SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> aftCabin along 1               SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wingRoot along 0               SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wingRoot along 0.5             SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wingRoot along 1               SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wingPanel along 0              SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wingPanel along 0.5            SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wingPanel along 1              SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2Root along 0              SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2Root along 0.5            SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2Root along 1              SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2Panel along 0             SM  -12.56 % | worst  -23.46 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2Panel along 0.5           SM  -12.59 % | worst  -23.49 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2Panel along 1             SM  -12.61 % | worst  -23.51 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2LE along 0                SM  -11.47 % | worst  -22.72 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2LE along 0.5              SM  -11.50 % | worst  -22.75 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> wing2LE along 1                SM  -11.52 % | worst  -22.77 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> strut along 0                  SM  -14.00 % | worst  -24.42 % full cabin · full fuel       | climb 2.00 m/s | TO 107 m | mass 185.2 kg | circuit cleared
+A vessel 1 -> strut along 0.5                SM  -14.00 % | worst  -24.42 % full cabin · full fuel       | climb 2.00 m/s | TO 107 m | mass 185.2 kg | circuit cleared
+A vessel 1 -> strut along 1                  SM  -14.00 % | worst  -24.42 % full cabin · full fuel       | climb 2.00 m/s | TO 107 m | mass 185.2 kg | circuit cleared
+A vessel 1 -> podAft along 0                 SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> podAft along 0.5               SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> podAft along 1                 SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> boom along 0                   SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> boom along 0.5                 SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> boom along 1                   SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> aeroAft along 0                SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> aeroAft along 0.5              SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> aeroAft along 1                SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> aeroNose along 0               SM   -9.37 % | worst  -21.06 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.0 kg | circuit cleared
+A vessel 1 -> aeroNose along 0.5             SM  -11.67 % | worst  -22.62 % full cabin · full fuel       | climb 1.90 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+A vessel 1 -> aeroNose along 1               SM  -13.86 % | worst  -24.18 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+
+B. 12 V battery (systems.battPlace) null | elec null
+B battPlace st 0                             SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+B battPlace st 0.1                           SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+B battPlace st 0.2                           SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+B battPlace st 0.3                           SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+B battPlace st 0.5                           SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+B battPlace st 0.85                          SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+
+C. the wing station, cage.wgDx (drawn 0.3 ) - moves the drawing
+C wgDx 0                                     SM    9.48 % | worst    2.52 % full cabin · full fuel       | climb 1.93 m/s | TO 121 m | mass 194.3 kg | circuit cleared
+C wgDx 0.1                                   SM    1.31 % | worst   -7.01 % full cabin · full fuel       | climb 1.93 m/s | TO 119 m | mass 193.5 kg | circuit cleared
+C wgDx 0.2                                   SM   -4.99 % | worst  -14.76 % full cabin · full fuel       | climb 1.91 m/s | TO 119 m | mass 193.3 kg | circuit cleared
+C wgDx 0.3                                   SM  -13.17 % | worst  -23.71 % full cabin · full fuel       | climb 1.89 m/s | TO 119 m | mass 193.1 kg | circuit cleared
+C wgDx 0.4                                   SM  -21.53 % | worst  -32.73 % full cabin · full fuel       | climb 1.87 m/s | TO 119 m | mass 192.6 kg | circuit cleared
+C wgDx 0.6                                   SM  -37.79 % | worst  -50.74 % full cabin · full fuel       | climb 1.82 m/s | TO 120 m | mass 192.5 kg | circuit cleared
+C wgDx 0.7                                   SM  -45.89 % | worst  -59.74 % full cabin · full fuel       | climb 1.82 m/s | TO 120 m | mass 192.2 kg | circuit cleared
+C wgDx 0.8                                   SM  -56.27 % | worst  -70.45 % full cabin · full fuel       | climb 1.79 m/s | TO 123 m | mass 193.8 kg | circuit cleared
+
+D. a point mass 5 cm inside the nose (x -0.125 ): 40.1 kg for +5 % (no ballast row: the water tanks replaced it, 15 Nov)
+   climb, roughly: the climb rate scales as excess power over weight - 1.57 m/s if the excess power held (it falls further with the induced drag)
+
+WINNERS (>= +5 % drawn): C wgDx 0
+
+FLIGHTS (the gate's circuit, 900 s bound for a glider role):
+  BASE -> rejected-takeoff STOPPED 27 s 
+      17.7 s rotate-pull the nose will not come up at 14.4 m/s on the stop - full back stick
+      22.1 s rejected-takeoff not accelerating (-0.91 m/s^2 at V=10.4) — thrust is going nowhere
+  C wgDx 0 -> rejected-takeoff STOPPED 32 s 
+      18.6 s rotate-pull the nose will not come up at 14.7 m/s on the stop - full back stick
+      27.7 s rejected-takeoff not accelerating (-1.02 m/s^2 at V=10.4) — thrust is going nowhere
