@@ -11,3 +11,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 24 revisions left to test after this (roughly 5 steps)
 [e194dd69ae1140d7b593f1144d546e53268d7b33] train L40M: merge origin/claude/ready/user-fixes-1121-2
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 11 revisions left to test after this (roughly 4 steps)
+[2ec561921ace9539fcbcfd15cc305482824e39e2] train L40K: the water-ballast material declares its owner (GATE PROGRAMS 7)
+running 'bash' '/tmp/reds-bis/step.sh'
