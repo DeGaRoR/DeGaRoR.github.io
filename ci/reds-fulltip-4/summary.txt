@@ -1,17 +1,17 @@
 reds-fulltip-4 on 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (WORKER-10). One row per gate from its own GATE line(s).
 
 line 00 (node -e "const f=require('fs');const a=f): exit 0
-WORLDRAIL pending (line 01)
-CAGEFIT pending (line 01)
-SWAY pending (line 01)
-REFBLOCK pending (line 01)
-CARDDRAG pending (line 01)
-SCENERY pending (line 01)
-ROADLOD pending (line 01)
-WINGSPLIT pending (line 01)
-SURF pending (line 01)
-WIRES pending (line 01)
-ANIMALS pending (line 01)
+WORLDRAIL PASS  | GATE WORLDRAIL: PASS
+CAGEFIT PASS  | GATE CAGEFIT: PASS
+SWAY PASS  | GATE SWAY: PASS
+REFBLOCK PASS  | GATE REFBLOCK: PASS
+CARDDRAG PASS  | GATE CARDDRAG: PASS
+SCENERY PASS  | GATE SCENERY: PASS
+ROADLOD PASS  | GATE ROADLOD: PASS
+WINGSPLIT PASS  | GATE WINGSPLIT: PASS
+SURF PASS  | GATE SURF: PASS
+WIRES PASS  | GATE WIRES: PASS
+ANIMALS PASS  | GATE ANIMALS: PASS
 GROUNDLIB pending (line 02)
 PLANETHUMB pending (line 02)
 BUILD pending (line 02)
@@ -111,4 +111,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   HBPHONE SKIPPED-BROWSER
   DMGDETERMINISM SKIPPED-BROWSER
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 11 / FAIL 0 / NO VERDICT 0 / SKIPPED 9

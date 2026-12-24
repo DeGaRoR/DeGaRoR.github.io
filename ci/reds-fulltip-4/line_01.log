@@ -1,0 +1,239 @@
+=== SWAY ===
+ok    1a the one law (trees.js SWAY_DECL) is the text this gate transcribes: the phase a hash of the foot's 0.25 m cell, the lean 0.012 x gain x metres above the foot x (0.6 + 0.4 sin)
+  ok    1b the mesh asks the law in the WORLD (its foot = the model x instance (or batch) origin, its height the metres above it) and takes the lean back through the placement's columns
+  ok    1c and bends the POSITION only (G484: a cover tuft shades with the ground's normal)
+  ok    1d both mesh hooks (the leaf / bark and the fade) splice the ONE swayVS once and declare the ONE law once (G508)  (2 splices, 2 declarations)
+  ok    1e no sway reads a DRAW'S order (gl_InstanceID, the batch's indirect index, aRand): the cover ring re-sorts a rebuilt block (G2561)
+  ok    1f the impostor card calls the same law with the same foot (the instance's, in the world) and height (metres above it), times its fade; the stand card alone divides by its size
+  ok    1g and no law of the card's own is left (0.010 x card height / size, 0.8 + 0.2 sin: the LOD jump)
+  ok    1h trees.js hands the law to the card (TREE_LEAF.swayGlsl)
+  ok    2a0 the phase (climate_link.js) is integrated and wrapped at ONE period, 2 pi (it wrapped at 1e6, not a multiple)
+  ok    2a across the wrap (and 10 minutes of it) the phase steps exactly its integral, and the canopy at 20 m in a 25 m/s wind never moves more in a frame than the law's own rate  (phase residual 2.4e-7 rad, worst move 59.84 cm a frame, bound 63.00 cm)
+  ok    2a' (the detector: at the old 1e6 wrap the phase jumps - a wrap that is not a multiple of 2 pi, on a float32 phase)  (old residual 0.37 rad in one frame)
+  ok    2b a rebuilt block (its 400 instances re-sorted by aRand, as the ring does) leaves every tree where it was  (worst 0 m)
+  ok    2b' (the detector: the old instance-id phase jumps the re-sorted trees)  (old worst 1.41 m)
+  ok    3 at the LOD edge the mesh and its card move together: canopy 12-18 m, winds to 35 m/s, random yaw / scale / chunk origins, float32 sums  (300 trees, worst 0.000 mm)
+  ok    3' (the detector: the old mesh law (its own frame) against the old card law)  (old worst 8.56 m)
+  ok    4a the tail flaps where it can be read: across the wind, peak to peak over 3 s in a steady wind  (10 kt 50 cm, 25 kt 79 cm (the old law: ~5 cm))
+  ok    4b continuous: no 60 Hz step of the tail past the law's own rate  (worst 10.0 cm a frame, bound 22.1)
+  ok    4c the flap's phase is the mast's place in the world (the same mast at another heading: the same phase; another mast: its own)
+  ok    4d a sock within 400 m of the eye is written every frame (the flap runs at 1-3 Hz; every third frame stuttered it)
+  ok    4e the garage's sock flaps too (written each drawn frame at the wall clock; it was written once at t 0)
+  ok    5a every rock, debris and cliff collection stands still and every plant sways, at the loader's hook (a placed piece) and under the fade  (16 rigid, 32 plants)
+  ok    5b nothing named a rock, stick, log, branch heap, trunk, stump or cliff is filed under a kind that sways
+  ok    5c the cover ring's plain copy of a rock (userData.still) stands still, a flower's card sways
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== SCENERY ===
+17 rows, 21 levels, 227967 L0 tris
+GATE SCENERY: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== WORLDRAIL ===
+ok   vegetation builds  ()
+  ok   the forest edge rows are there (the outward band, the old inside ramp, the band)
+  ok   the outward band reach moves  (edgeReach 25)
+  ok   a forest edge slider moves the knob and replants  (edgeYoung 10, replants 2)
+  ok   types builds  ()
+  ok   the subalpine panel is on code 19  (its header)
+  ok   the subalpine ramp moves  (subH0 400)
+  ok   the shaped species' rows on its card
+  ok   the cut moves the pack row and re-builds the cards  (alpha 0.2, reshaped alp_x)
+  ok   the split moves the splat and the planters read it  (cliffLo 20, code at 25 deg, r 0.1: 12)
+  ok   the look saves the knobs and the card rows  ({"edgeYoung":10,"subH0":400} {"alp_x":{"alpha":0.2,"size":1.1,"bend":0.22,"lean":0.18,"tilt":70,"upright":0.85}})
+  ok   an untouched biome map is not saved
+  ok   a saved look puts them back
+  ok   a code set to none saves as null  ({"2":"heath","7":"scrub","18":null,"19":"subalpine"})
+  ok   the null comes back as none (18 was never restored before)
+  ok   a look without code 19 leaves the subalpine alone
+  ok   a full import without them resets to the shipped  (subH0 420, alpha 0.3)
+  ok   the export names where they go  (2 changes)
+GATE WORLDRAIL: PASS
+=== ROADLOD ===
+GATE ROADLOD
+PASS pavement.js exports ROADLOD, roadLod and roadLodTick
+PASS the two roads merge into one mesh (1 meshes)
+PASS the merged mesh carries its two parts' grids (2)
+PASS 1. roadLod registers it and holds no far index while off (far null, chunks null)
+PASS 2. full: the mesh's own index (80420 triangles), its draw range whole, still no far index built
+PASS 1b. the first tick that turns it on builds it: 126 chunks, far index 32176 of 80420 triangles
+PASS 3a. coarse, 20 km off: the far index alone, 32176 of 80420 triangles (0 far triangles missing, 0 chunks without far triangles)
+PASS 3b. coarse on the crossing, 450 m: 22 of 126 chunks full, the rest far - 40624 triangles drawn, exactly the near chunks' full ones and the others' far ones (40624)
+PASS 4a. a longer distance, 900 m (auto's view factor 2 over 450 m) with the eye unmoved: composed at once, 39 chunks full (450 m: 22), ROADLOD.dist 900
+PASS 4b. back to 450 m: the coarse step's index again (40624 triangles)
+PASS 4c. a 7 m move at the same distance composes nothing (the 40 m wait)
+PASS 5. full again: the mesh's own index and draw range
+PASS 6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near; the view camera passed (ROAD-CULL)
+PASS 6b. ...from dayApply, before the strips' apply
+PASS 6c. the row reads 'far strips and roads', auto by default
+PASS 6d. ROADLOD.near 450 m, ROADLOD.auto 450 m (THE USER 13 Dec via A0, "seem to look ok, do it": coarse past 450 m x the view's factor under auto, on every preset - the row is free, auto its default), and 'full' still a step of the row
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+PASS 7. ROADLOD.cull on by default, zero (a turn sends only the chunks that change) (margin 35 deg, a turn past 10 deg composes at once: inside the margin)
+PASS 7a [compact]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+PASS 7b [compact]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+PASS 7c [compact]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+PASS 7f [compact]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [compact]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [compact]. no camera (a node rig, the old callers): the layout as before
+PASS 7a [zero]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+PASS 7b [zero]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+PASS 7c [zero]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+PASS 7f [zero]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [zero]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [zero]. no camera (a node rig, the old callers): the layout as before
+PASS 7g [zero]. a 12 deg turn sends only the chunks that changed state: 25152 indices, under half of what compact sends for it (81936)
+PASS 8a. roadCullView's span = the brute-force sweep's widest ray in 14 of 14 views (level, down to the nadir, UP to the zenith, roll, zoom, portrait, 5K, a jitter, a tile: exact; the nadir on the bottom edge: never narrower)
+PASS 8b. the composing camera (east, level, 30 m): its culled index (18112 far triangles cut), 34 chunks in view, 0 drawn empty
+PASS 8d. THE WHIP: turned 180 deg in one frame, no compose yet: that draw takes the UNCUT LAYOUT (master's; its range 138768 = layW, never the full index) (fallbacks 0 -> 1), 33 chunks in view, 0 empty; the culled index back after the draw
+PASS 8d2. the next tick composes at once (the throttle aside) and the draw is culled again: 33 chunks in view, 0 empty
+PASS 8c. the checker's selftest: a guard fooled (the wedge claimed whole) drawing the east cut to a north view -> 26 chunks in view drawn EMPTY (red, as it must); a far chunk in view zeroed by hand -> 1 empty; put back -> 0
+PASS 8e. a 6 deg turn + 3 deg nod + 20 m move with no compose, and a sub-pixel jitter: the culled index both times, no hole (0, 0 empty)
+PASS 8f. a clone of the main camera (identical matrices) and an orthographic top view take the uncut layout (identity first), no hole; the main camera itself its culled one
+PASS 8g. the sweep: 288 views (30 m and 2.5 km; heading x pitch x roll), 0 with a hole after the compose, 0 fell back, 0 holes when whipped 180 deg; 144 views cut, 42 % of their far triangles on average
+PASS 8j. the fallback = master's layout at that eye: 40624 triangles drawn, the cut-off layout 40624 (the same set), layLive 40624 = 40624
+PASS 8j2. no draw took the full-resolution index while the LOD was on (0)
+PASS 8k. a 'rollanim' camera over 60 frames: 60 fallbacks, 2437440 triangles (60 x the uncut layout's 40624), versions 1/1/0 -> 1/1/0 (no upload), 0 holes; the main camera counted under road:main (500 draws)
+PASS 8l. a 12 deg turn composes the cut (1 compose) and sends 0 indices to the uncut layout
+PASS 8l2. a 60 m move: 1 chunks came or left near, 41088 indices sent to the uncut layout = their places + the near part (41088)
+PASS 8h. the under copy links to its road (roadCullUnderLink, underMerged's)
+PASS 8h2. east: 71 runs of the copy zeroed (9056 triangles), every chunk's run as its chunk stands (0 wrong), every run its own chunk's triangles (0 wrong)
+PASS 8h3. whipped west with no compose, the copy's draw takes its own index (fallbacks 0 -> 1); after the compose the runs follow the west wedge (0 wrong)
+PASS 8h4. cull off: the copy's own index; on again: its culled one
+PASS 8i. render_premises passes the road mesh to roadLod; underMerged records the copy's source triangles and links it
+PASS 8i2. the off switch: ?roadcull=0 -> false, sessionStorage flydiy.roadcull=0 -> false, neither -> true
+PASS 9a. at the setup: the road's own index untouched (80420 triangles, no copy of it, nothing made for it); the under copy primed [itself | its cut copy], drawn 0..48252; 1 attribute made (want 1, the copy's)
+PASS 9b. the first cut compose (18112 far triangles cut) makes 1 attribute: ONE buffer [the cut 0..138768 of 337788 | the uncut layout 337788.. (138768)], the main camera drawing its cut half - so its first draw sends both; the copy drawn on its cut half
+PASS 9c. a whip with no compose: the road draws the SAME buffer's layout half (337788, 138768), 33 chunks in view, 0 holes; the copy draws its own half (0, 48252); the cut half back after
+PASS 9d. 24 composes after it (turns, nods, moves up to 920 m): 0 attributes made, the cut + layout buffer and the copy the same objects
+PASS 9e. 'full': the road its own index, the copy its own first half; on again: no attribute made, the cut + layout buffer and the copy's cut half again
+PASS 9f. ?roadcull=0 (cull off at the setup) primes nothing: the mesh's own index untouched, no layout made, the copy would keep its own index (master's path)
+PASS 10a. the load: 2.08 MB made on the card (own indices, the copies, the cut + layout buffers); the short road's layout F + n = 24216 > its N 20040 (-5's room too small: its own buffer then), both roads cut (6656, 512 far triangles)
+PASS 10b. the roll-out, 40 frames, the main camera still + rollanim's 80 fallback draws: 0 bytes of bufferData, 0 of bufferSubData, 0 stale draws (want 0 / 0 / 0)
+PASS 10c. a slow flight, 240 frames (144 m, 60 deg) + rollanim's draws: 0 bytes of bufferData; 3 frames wrote, 237 wrote nothing and sent 0 bytes; 458.3 KB sent for 2065.0 KB written (1.91 KB a frame); 0 stale draws
+PASS 10d. the short road undrawn over 8 composes (turns + 45 m moves), then drawn: 0 stale draws (every range written while it was out of view sent), 138.8 KB sent for it, under its whole buffers (256.5 KB), no buffer made
+GATE ROADLOD: PASS
+=== CARDDRAG ===
+C census: 235 files, 34 card-like ids - 18 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+GATE CARDDRAG: PASS
+=== SURF ===
+GATE SURF: PASS
+=== WINGSPLIT ===
+13 wings frozen, 8 groups each, 30914 skin vertices
+GATE WINGSPLIT: PASS
+=== CAGEFIT ===
+=== STEP 0 vs templatePlaneProcedural_0 ===
+  verts: gen 56 / ref 56  unmatched gen 0, unhit ref 0  maxDev 0.000001 at (0.053,0.091,-4.162)
+  faces: gen 54 / ref 54  matched 54, geomBad 0, matDiff 0  refLeftover 0
+
+=== STEP 1 vs templatePlaneProcedural_1 ===
+  verts: gen 164 / ref 164  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 162 / ref 162  matched 159, geomBad 0, matDiff 3  refLeftover 0
+  mat: 2 x body -> pasengerWindow
+  mat: 1 x body -> ceilingLoop
+
+=== STEP 2 vs templatePlaneProcedural_2 ===
+  verts: gen 320 / ref 320  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 318 / ref 318  matched 318, geomBad 0, matDiff 0  refLeftover 0
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (0a63223e)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== REFBLOCK ===
+ok   table -> desk -> table, the PC-6 as fitted: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 tilted 4.8 deg: every pixel at the same metres (worst 3.1e-15 m)
+  ok   table -> desk -> table, the PC-6 stretched 3 % down the sheet: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 mirrored: every pixel at the same metres (worst 8.3e-17 m)
+  ok   table -> desk -> table, the PC-6 turned a quarter more: every pixel at the same metres (worst 8.9e-16 m)
+  ok   desk -> table: 360 sheet pixels over every turn and mirror map where the desk maps them (worst 4.0e-15 m)
+  ok   a view's paper is its extent, straight in its own metres at any cut angle (worst 0.10 mm)
+  ok   the fixture's three views each have a table projection
+  ok   the side view's origin is its nose, mid-height (0.0e+0,0.0e+0)
+  ok   the side view's tail is the desk's own length aft (6.9840 vs 6.9840 m)
+  ok   the front view's hub stands as high over its ground as the side view's origin (0.6888 vs 0.6888 m)
+  ok   the nudge moves the drawing by its metres (0.037000, -0.052000)
+  ok   a figure typed: a number, a decimal comma, nothing
+  ok   a range, and its middle
+  ok   words are kept as typed
+  ok   a new figure takes the form's unit and says who typed it
+  ok   an emptied box takes the figure away (partial, never a guess)
+  ok   the PC-6's basic operating mass answers for its empty mass
+  ok   an edited figure keeps its own unit and source
+  ok   the plaque: a figure matched is a match
+  ok   the plaque: 5 % long is red on a length (2 % plain, 5 % amber)
+  ok   the plaque: the empty mass read off its alias (the basic operating mass)
+  ok   the plaque: a figure the comparison has no number for is left out
+  ok   the plaque: feet and knots converted, a range matched inside, words never compared
+  ok   the plaque: an unknown unit is left out, never guessed
+  ok   the plaque: no reference, no rows
+  ok   collect in the mount's frame reads the parked aeroplane as the one at rest (worst 9.4e-16 m)
+  ok   the read in 14 slices is the whole read, byte for byte (4461 triangles)
+  ok   the raster in slices of 97 triangles is the whole raster
+  ok   the edges in bands of 13 rows are the whole edges
+  ok   the guide names its rows for the side, top and front steps
+  ok   the guide's side step: 25 rows, each a row of the part table
+  ok   the guide's top step: 17 rows, each a row of the part table
+  ok   the guide's front step: 7 rows, each a row of the part table
+  ok   the guide's 9 quick figures are the form's own
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  ok   WS-551 parked: the plane menu has no "new from ref" button (no #gNewRef in body.html)
+  ok   WS-551 parked: ref_wizard.js stays, REF_WIZARD_PARKED is true and open() refuses while it is
+  ok   WS-551 parked: the only caller of REF_WIZARD.open is garage.js's handler on the absent #gNewRef (garage.js)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+
+──────── summary ────────
+SWAY      PASS     0.2 s
+SCENERY   PASS     0.4 s
+ANIMALS   PASS     2.9 s
+WORLDRAIL PASS     0.1 s
+ROADLOD   PASS     2.1 s
+CARDDRAG  PASS     0.2 s
+SURF      PASS     1.0 s
+WINGSPLIT PASS     1.5 s
+CAGEFIT   PASS     0.1 s
+WIRES     PASS     1.2 s
+REFBLOCK  PASS     0.3 s
+total             10.0 s
+wall               5.1 s  (jobs 2)
+
+BATTERY: PASS
