@@ -1,0 +1,11 @@
+br: HEAD 99fedb1003c9039b2b64ccddb27854e9a5e3c123 checked (git rev-parse HEAD in /workspace/wt)
+ba: HEAD 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 checked (git rev-parse HEAD in /workspace/wtfix)
+ba: ci_input/ copied in from 99fedb1003c9039b2b64ccddb27854e9a5e3c123 (git archive): ci_input/wingfence-g2/probe2.js ci_input/wingfence-g2/Twin_Otter_v2.json 
+br build exit 0
+br spec exit 0 
+br probe2 exit 0
+ba build exit 0
+ba spec exit 0 
+ba probe2 exit 0
+ba0: the scratch card (outside the repo): spec.wings[0].stol.fences 1 -> 0; spec.cage.wgFence 1 -> 0
+ba0 spec exit 0 

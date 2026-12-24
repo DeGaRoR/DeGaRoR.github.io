@@ -1,0 +1,77 @@
+wingfence-g5: spec br vs ba: .engines[0].x: 1.0170318044861983 | 1.0153461823379826; engines br vs ba0 (no fence): .engines[0].x: 1.0170318044861983 | 1.0170317753047577; branch gates: STOL: PASS FINALCLEAR: PASS CLIP: PASS COMMITHYGIENE: PASS GEOPARITY: PASS JOINPARITY: PASS 
+
+br: HEAD 99fedb1003c9039b2b64ccddb27854e9a5e3c123 checked (git rev-parse HEAD in /workspace/wt)
+ba: HEAD 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 checked (git rev-parse HEAD in /workspace/wtfix)
+ba: ci_input/ copied in from 99fedb1003c9039b2b64ccddb27854e9a5e3c123 (git archive): ci_input/wingfence-g2/probe2.js ci_input/wingfence-g2/Twin_Otter_v2.json 
+br build exit 0
+br spec exit 0 
+br probe2 exit 0
+ba build exit 0
+ba spec exit 0 
+ba probe2 exit 0
+ba0: the scratch card (outside the repo): spec.wings[0].stol.fences 1 -> 0; spec.cage.wgFence 1 -> 0
+ba0 spec exit 0 
+
+-- 1. the Twin Otter's loaded spec, spec_br.json vs spec_ba.json (every differing path: br | ba)
+.engines[0].x: 1.0170318044861983 | 1.0153461823379826
+.engines[0].y: 2.0600787400979303 | 2.0598865185252304
+.engines[1].x: 1.0170318044861983 | 1.0153461823379826
+.engines[1].y: 2.0600787400979303 | 2.059886518525227
+
+-- 2. spec_br.json vs spec_ba0.json (BASE, the card with no fence), the engines paths only (br | ba0)
+.engines[0].x: 1.0170318044861983 | 1.0170317753047577
+.engines[0].y: 2.0600787400979303 | 2.060078769230275
+.engines[1].x: 1.0170318044861983 | 1.0170317753047577
+.engines[1].y: 2.0600787400979303 | 2.060078769230282
+
+-- 3. probe2, br, word for word
+{"card":"Twin_Otter_v2.json","label":"br","def":"8ca477fc1db7","sh":"7715e5f7d217","mass":3801.1467302384654,"cgX":3.2734205205986684,"Vs":28.82959546608213,"skin":[3034,5712],"stolV":[],"nf":1,"fences":[]}
+{"card":"cessna_stol_2026-12-07.json","label":"br","def":"4a5fc30278c7","sh":"c472d9fb44eb","mass":1124.4223172162567,"cgX":1.0564166914178739,"Vs":21.273464873396975,"skin":[6004,10520],"stolV":[],"nf":2,"fences":[]}
+-- probe2, ba, word for word
+{"card":"Twin_Otter_v2.json","label":"ba","def":"3eb51bab4e94","sh":"818b38938a6e","mass":3801.156514199649,"cgX":3.273245805383704,"Vs":28.829632568611924,"skin":[2914,5652],"stolV":[],"nf":1,"fences":[]}
+{"card":"cessna_stol_2026-12-07.json","label":"ba","def":"4a5fc30278c7","sh":"c472d9fb44eb","mass":1124.4223172162567,"cgX":1.0564166914178739,"Vs":21.273464873396975,"skin":[5764,10400],"stolV":[],"nf":2,"fences":[]}
+-- the Twin Otter's def_br vs def_ba (first 30 paths: br | ba)
+.beams[0].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[0].c: 1823.1497624997212 | 1823.1537512906532
+.beams[0].k: 2917039.619999554 | 2917046.002065045
+.beams[1].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[1].c: 1823.1497624997212 | 1823.1537512906532
+.beams[1].k: 2917039.619999554 | 2917046.002065045
+.beams[2].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[2].c: 1823.1497624997212 | 1823.1537512906532
+.beams[2].k: 2917039.619999554 | 2917046.002065045
+.beams[3].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[3].c: 1823.1497624997212 | 1823.1537512906532
+.beams[3].k: 2917039.619999554 | 2917046.002065045
+.beams[4].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[4].c: 1823.1497624997212 | 1823.1537512906532
+.beams[4].k: 2917039.619999554 | 2917046.002065045
+.beams[5].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[5].c: 1823.1497624997212 | 1823.1537512906532
+.beams[5].k: 2917039.619999554 | 2917046.002065045
+.beams[6].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[6].c: 1823.1497624997212 | 1823.1537512906532
+.beams[6].k: 2917039.619999554 | 2917046.002065045
+.beams[7].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[7].c: 1823.1497624997212 | 1823.1537512906532
+.beams[7].k: 2917039.619999554 | 2917046.002065045
+.beams[8].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[8].c: 1823.1497624997212 | 1823.1537512906532
+.beams[8].k: 2917039.619999554 | 2917046.002065045
+.beams[9].A: 0.0007778922758869888 | 0.0007778939697399239
+.beams[9].c: 1823.1497624997212 | 1823.1537512906532
+.beams[9].k: 2917039.619999554 | 2917046.002065045
+-- the Cessna STOL def_br vs def_ba: identical (byte for byte)
+
+-- 4. BRANCH gates: GATE lines
+GATE STOL: PASS
+GATE FINALCLEAR: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE COMMITHYGIENE: PASS
+GATE GEOPARITY: PASS
+GATE JOINPARITY: PASS
+-- FAIL lines, word for word
+(none)
+
+DONE wingfence-g5
