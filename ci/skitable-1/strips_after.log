@@ -1,0 +1,26 @@
+| strip | len m | grade % | pc6_skis packed | pc6_skis powder | cub_skis packed | cub_skis powder |
+|---|---|---|---|---|---|---|
+| East Point Clearing (nv_strip) | 150 | -0.1 | no 342 | no 177 | no 204 | go |
+| Sand Bar (w18) | 151 | 0 | no 342 | no 177 | no 204 | go |
+| Top of the World Strip (w16) alti | 176 | 4.8 | no 217 | go | go | go |
+| Ardent Altiport (mt_strip) alti | 210 | 9 | go | go | go | go |
+| Mountainside Strip (w4) alti | 216 | -21.1 | go | go | go | go |
+| Barely A Strip (w17) | 217 | 19 | no 342 | go | go | go |
+| Cabin Lake Meadow (w11) alti | 235 | 5 | go | go | go | go |
+| Deer's Bar (w24) | 248 | 2.2 | no 342 | go | go | go |
+| Copperhead Mine Street (mn_strip) | 250 | 0 | no 342 | go | go | go |
+| Old Community Runway (w6) | 294 | 2.2 | no 342 | go | go | go |
+| Cannery Runway (w5) | 310 | 0 | no 342 | go | go | go |
+| The Ridge (w12) | 324 | 0.6 | no 342 | go | go | go |
+| Skyline Altiport (tw_ski) alti | 334 | 6.7 | go | go | go | go |
+| Bear Hilltop (w13) | 344 | 0 | go | go | go | go |
+| Glider Field (w23) | 378 | 2.1 | go | go | go | go |
+| Cabin Strip (w1) | 383 | 4 | go | go | go | go |
+| Hiking Strip (w8) | 390 | 0 | go | go | go | go |
+| Fishing Village Strip (w3) | 543 | 2.6 | go | go | go | go |
+| Plateau Wild Strip (w15) | 746 | 1.6 | go | go | go | go |
+pc6_skis packed: goes to 10 of 19
+pc6_skis powder: goes to 17 of 19
+cub_skis packed: goes to 17 of 19
+cub_skis powder: goes to 19 of 19
+SKISTRIPS [{"id":"nv_strip","name":"East Point Clearing","len":150,"grade":-0.1,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"no 177","cub_skis_8":"no 204","cub_skis_9":"go"},{"id":"w18","name":"Sand Bar","len":151,"grade":0,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"no 177","cub_skis_8":"no 204","cub_skis_9":"go"},{"id":"w16","name":"Top of the World Strip","len":176,"grade":4.8,"altiport":true,"pc6_skis_8":"no 217","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"mt_strip","name":"Ardent Altiport","len":210,"grade":9,"altiport":true,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w4","name":"Mountainside Strip","len":216,"grade":-21.1,"altiport":true,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w17","name":"Barely A Strip","len":217,"grade":19,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w11","name":"Cabin Lake Meadow","len":235,"grade":5,"altiport":true,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w24","name":"Deer's Bar","len":248,"grade":2.2,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"mn_strip","name":"Copperhead Mine Street","len":250,"grade":0,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w6","name":"Old Community Runway","len":294,"grade":2.2,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w5","name":"Cannery Runway","len":310,"grade":0,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w12","name":"The Ridge","len":324,"grade":0.6,"altiport":false,"pc6_skis_8":"no 342","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"tw_ski","name":"Skyline Altiport","len":334,"grade":6.7,"altiport":true,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w13","name":"Bear Hilltop","len":344,"grade":0,"altiport":false,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w23","name":"Glider Field","len":378,"grade":2.1,"altiport":false,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w1","name":"Cabin Strip","len":383,"grade":4,"altiport":false,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w8","name":"Hiking Strip","len":390,"grade":0,"altiport":false,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w3","name":"Fishing Village Strip","len":543,"grade":2.6,"altiport":false,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"},{"id":"w15","name":"Plateau Wild Strip","len":746,"grade":1.6,"altiport":false,"pc6_skis_8":"go","pc6_skis_9":"go","cub_skis_8":"go","cub_skis_9":"go"}]
