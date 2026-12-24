@@ -110,3 +110,54 @@ total            153.6 s
 BATTERY: FAIL — never deliver red.
 
 ##### G2 exit 1 (2026-12-24T12:27:23Z)
+
+##### G3 (2026-12-24T12:27:31Z): cd /workspace/wt-dsk-a-fix && cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKISFLY
+=== SKISFLY ===
+the Carbon Cub on straight skis, off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.3 x=0 skis=1.00
+  t=  36.0 LIFTOFF   V=19.6 alt=1.5 x=-232 skis=1.00
+  t=  41.5 CLIMB     V=27.0 alt=17.4 x=-365 skis=1.00
+  t=  65.0 CROSSWIND V=27.5 alt=184.4 x=-1002 skis=1.00
+  t=  95.2 DOWNWIND  V=27.5 alt=305.3 x=-1241 skis=1.00
+  t= 185.9 BASE      V=26.8 alt=200.9 x=1107 skis=1.00
+  t= 221.5 FINAL     V=23.8 alt=136.8 x=1294 skis=1.00
+  t= 290.8 FLARE     V=20.7 alt=8.7 x=-44 skis=1.00
+  t= 298.9 ROLLOUT   V=17.1 alt=1.5 x=-189 skis=1.00
+  t= 303.1 STOPPED   V=0.3 alt=0.8 x=-219 skis=1.00
+  touchdown 0.73 m/s, deepest ski 16.7 cm, brake asked 0.26, crashed false
+  ok   the Carbon Cub: a circuit on skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis down), off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.4 x=0 skis=1.00
+  t=   8.8 LIFTOFF   V=28.0 alt=1.6 x=-112 skis=1.00
+  t=  13.2 CLIMB     V=39.0 alt=20.5 x=-263 skis=1.00
+  t=  25.5 CROSSWIND V=41.0 alt=184.5 x=-735 skis=1.00
+  t=  67.0 DOWNWIND  V=33.1 alt=307.0 x=-1273 skis=1.00
+  t= 152.4 BASE      V=32.8 alt=222.0 x=1407 skis=1.00
+  t= 195.9 FINAL     V=29.1 alt=125.8 x=1694 skis=1.00
+  t= 269.5 FLARE     V=25.4 alt=7.5 x=-34 skis=1.00
+  t= 274.7 ROLLOUT   V=22.7 alt=1.6 x=-156 skis=1.00
+  t= 282.9 STOPPED   V=0.4 alt=1.4 x=-243 skis=1.00
+  touchdown 0.45 m/s, deepest ski 19.1 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis up: on its wheels), off and onto the grass
+  t=   0.0 ROLL      V=0.0 alt=1.5 x=0 skis=0.00
+  t=   6.3 LIFTOFF   V=28.1 alt=1.6 x=-78 skis=0.00
+  t=  10.7 CLIMB     V=39.2 alt=20.5 x=-232 skis=0.00
+  t=  23.0 CROSSWIND V=41.0 alt=184.5 x=-702 skis=0.00
+  t=  64.4 DOWNWIND  V=33.1 alt=307.0 x=-1240 skis=0.00
+  t= 148.8 BASE      V=32.8 alt=222.1 x=1408 skis=0.00
+  t= 192.4 FINAL     V=29.1 alt=125.9 x=1694 skis=0.00
+  t= 265.9 FLARE     V=25.4 alt=7.6 x=-34 skis=0.00
+  t= 270.4 ROLLOUT   V=22.6 alt=1.6 x=-139 skis=0.00
+  t= 291.4 STOPPED   V=0.4 alt=1.5 x=-389 skis=0.00
+  touchdown 1.27 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+
+──────── summary ────────
+SKISFLY   PASS   167.8 s
+total            167.8 s
+
+BATTERY: PASS
+
+##### G3 exit 0 (2026-12-24T12:30:19Z)

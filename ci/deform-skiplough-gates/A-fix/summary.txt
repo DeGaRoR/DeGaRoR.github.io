@@ -1,6 +1,6 @@
 RUNNING dsk-a-fix: batch 3 of 11 since 2026-12-24T12:27:27Z
 SKIS FAIL | FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
-SKISFLY (not run yet)
+SKISFLY PASS
 SKISEL (not run yet)
 SKISARDENT (not run yet)
 SNOWFLY (not run yet)
@@ -11,7 +11,7 @@ SLOPE (not run yet)
 ROUGHWHEEL (not run yet)
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here) [its row E: 'the frame's simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111]
 
-totals: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 / not run yet 9 of 11
+totals: PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 / not run yet 8 of 11
 
 == every FAIL / NO VERDICT row, word for word:
 --- SKIS: FAIL

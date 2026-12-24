@@ -9,3 +9,4 @@ HEAD f57a00a72dd39c6bc598bf44d7f41a776159ae7b, checked
 S3-build: 2026-12-24T12:24:31Z -> 2026-12-24T12:24:33Z exit 0: node flyDiy/tools/build.js
 G1: 2026-12-24T12:24:41Z -> 2026-12-24T12:24:41Z exit 0: cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 G2: 2026-12-24T12:24:50Z -> 2026-12-24T12:27:23Z exit 1: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKIS
+G3: 2026-12-24T12:27:31Z -> 2026-12-24T12:30:19Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKISFLY
