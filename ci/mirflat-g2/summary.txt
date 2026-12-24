@@ -4,7 +4,7 @@ WATER: the branch's OWN new row fails (the other WATER rows pass), word for word
 FAIL mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (14 nodes, same order) and lists m1 G1 m5 Lt LOD m9 (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)
 
 FRAMECOST FAIL (9): the SAME 9 rows as the base 2e09b516a in twin-crew-gates-1 (my cmp2 by gate name: rows on both 9, none only here): KNOWN (base too).
-PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)', the row seen in earlier runs (a0-190a, a0-lights-1 logs; perf-garage-3b called it master's own red): KNOWN.
+PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)', the SAME row, word for word, on both sides of ground-ab-1 (b 55082706b and m 6a2fe4595, today 14:56Z): KNOWN.
 
 == GATE lines and FAIL rows:
 GATE PROGRAMS
