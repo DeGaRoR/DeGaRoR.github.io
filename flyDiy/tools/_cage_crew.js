@@ -958,7 +958,7 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   // edge and stand 1 mm proud of its face. Read the innermost wall (the exact A.wallIn, else wallAt) at the plate's
   // corners and at every stop; where that is inboard of the centre's reading, seat the plate so the stops' faces sit
   // 1 mm inside it. A quadrant that cleared its wall is not moved (bit-exact).
-  if (plated && (A.wallIn || A.wallAt)) {
+  if (false && plated && (A.wallIn || A.wallAt)) {   // PROBE A: the seating off
     const sd = wx > 0 ? 1 : -1;
     const foot = [[0, 0], [-0.065, -0.10], [-0.065, 0.10], [0.045, -0.10], [0.045, 0.10], [0.065, -0.06], [0.065, 0.06]]
       .concat(stops.map(([dy, dz]) => [dy - 0.01, dz - 0.04]));
