@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T10:01:24Z
+2026-12-24T10:01:45Z
 RUNNING: skiroll-2 since 10:01Z (Pilot: ski roll + take-off probe, a mu 0.04 / b mu 0.10)
-QUEUE PLACES: 1 WORKER-4: idle since 09:5xZ / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
+QUEUE PLACES: 1 WORKER-4: skiroll-2 (Pilot: _skiroll_probe --back --to on a a91c2d3bb mu 0.04 and b a78a81136 mu 0.10) since 10:01Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- gamer-medium-1 follow-ups (helper 23, 02:22Z; my 17:30/19:37/22:53Z messages reached it only at 02:20Z): TREESHEETS rerun alone uncapped since 02:24Z (same build 7559dc7ec4f0); summary b1e6db9b marks 5 gates 'master rerun pending'; will fold in part b
 - reds-fcland-2 run 2 partial (helper 9; read on the branch: top level holds only run 2, run.log 'start 2026-12-24T02:01:10Z HEAD 810773782', plus run1_shallow_INVALID/): 7da4f5836 good (12-08); bad so far 37972fc95 (12-16), ae8135964 (12-12), a0938c032 (12-10, hotfix 152). Still bisecting
 - livery-bisect-2-four (Build livery stroke shapes / * Livery ~02:45Z, for A0 Assist's ~07:30 publish): script jobs/livery_bisect_2.sh on claude/livery-jobs efc9cd444 read (forced checkouts, HEAD check, build, engconfig_fixtures --write, never commits); queued on WORKER-4 alone after part b (livery-four.sh waiting)
 - brutus1-g3 DONE (helper 25; read on the branch 3e95672ac): card df5e50ba9 71 PASS / 16 FAIL / 0 NV of 87, no CUT/SKIPPED; NEW rows 18 in TAXICLEAR TOUR TAILWHEEL DMGSKINGPU PATCHWORKER CONTACT ASSETS JOINPARITY PILOTPAGE NOCONES. Master 9bc7a13a5 on the 15 reds: 11 FAIL, 4 PASS (DMGSKINGPU PATCHWORKER ASSETS NOCONES); PANELRULES card only. Caveats: card NOCONES + PATCHWORKER NEW rows came from OOM-hit runs (page call >150 s / inline child exit null) and both PASS alone; PILOTPAGE 'no page target' on both sides, alone too. Helper 25 free
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-pre-1 main run (helper 25; read on the branch 1b08a4870): END 1, PASS 1 / FAIL 5 / NV 14 of 20. Run with NO build per the job, but the ref's flight_core.js is STALE (body 296e0f0e76d814d3 vs src/core 617659acd0e922f4): 13 gates threw before a GATE line (PLANELISTS BOATLAB TAILSKIN STICKERFIT COCKPITCTL JOIN TIPROW JOINPARITY ENGINEDIALS ENGUNITS MISSIONFEAS CANDIDATES GENFUEL). FAIL: MEDIA (no handbook.<h8>.js), LIVERYFRAME (3, stale core), BETA (pictures), DERIVED (Baron, PC-6 on Wiplines; 2 shards null), PLANEFICHE (fiche_mass.js or the core is not there); PASS PERFBENCH; OPENORDER NV (OOM). Built rerun -> helper 23 (claude/ci-results-reds-pre-1-built); helper 25 skips the 4 h no-build DERIVED rerun
 - reds-pre-2 (* A0 REDS ~09:50Z): the same 20 gates minus DERIVED, BUILT first, on 6c900227b, out claude/ci-results-reds-pre-2 -> helper 23 (replaces my reds-pre-1-built)
 - skiroll-1 DONE (WORKER-4 09:40-09:44Z, pushed): 11 cases; cub packed run 167.5 m mu_eff 0.102 (table 0.04), cub powder capsized at 52.2 m (back 89 m, 0.192), pc6 packed 323.1 m 0.079, powder 173.7 m 0.147, wet 193.8 m 0.132, grass wheels 80.5 m 0.318
+- skiroll-2 (* Pilot ~09:58Z): a a91c2d3bb (master + probe, packed mu 0.04) and b a78a81136 (Deform skimu-wip 2880d6603 + probe, mu 0.10); build + _skiroll_probe.js --back --to each; WORKER-4 since 10:01Z
