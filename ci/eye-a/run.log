@@ -19,3 +19,9 @@ RUN branch c68b63423 start 2026-12-24T08:38:12Z 1798101492 HEAD c68b63423c3c3c66
 RUN branch c68b63423 exit 0 end 2026-12-24T08:40:52Z 1798101652
 
 ##### G1 exit 0 (2026-12-24T08:40:52Z)
+
+##### G2 (2026-12-24T08:41:00Z): cd /workspace/wt-eye-a && git checkout -f -q 86a4399bc7e28b6cef6085d689854f232e634338 && echo "BASE HEAD $(git rev-parse HEAD)" && cd flyDiy && node tools/build.js > /workspace/worker6/eye-a-files/base-build.txt 2>&1; echo "BASE build exit $?"
+BASE HEAD 86a4399bc7e28b6cef6085d689854f232e634338
+BASE build exit 0
+
+##### G2 exit 0 (2026-12-24T08:41:04Z)
