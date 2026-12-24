@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T12:46:59Z) - steps run one at a time
+PARTIAL (2026-12-24T13:01:34Z) - steps run one at a time
 JOB ws554d-g3 (from * Planes · fleet fixes). ref 4d485e735fd98e9e1d5803702e141a76563e9e7d (on 72aa4cc9f; g2 dropped at the peer's ask, g3 covers both; PRECISE added), HEAD checked; built in my tree only (build 8bc1c0310462, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from d3/flyDiy)
@@ -97,8 +97,14 @@ GATE INSTANT: FAIL (6 row(s) differ)
   stickX  release: whole (the crew moved in the drag)  (13.2 s)
 
 === STEP 2: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from d3/flyDiy)
-    2026-12-24T12:45:14Z -> running exit 
+    2026-12-24T12:45:14Z -> 2026-12-24T13:01:15Z exit 0
 --- GATE line(s):
+--- shard 0/3 (611.9 s) ---
+GATE INSTANTREL: PASS
+--- shard 1/3 (649.8 s) ---
+GATE INSTANTREL: PASS
+--- shard 2/3 (348.7 s) ---
+GATE INSTANTREL: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   (none)
 --- every "interrupt:" line (word for word) and the row line after it:
@@ -106,3 +112,37 @@ GATE INSTANT: FAIL (6 row(s) differ)
 --- first diff lines "short only" / "long only":
   (no line says short only / long only; the first diff lines, @N short: / long:, are under each red row above)
 --- every INSTANT/INSTANTREL row's release: text (all rows;):
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  wgSpan  release: whole (the wing moved under its engines)  (24.9 s)
+  wgChord  release: whole (the wing moved under its engines)  (24.4 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (21.5 s)
+  s1X  release: whole (the crew moved in the drag)  (25.0 s)
+  s1Z  release: whole (the sit turned under the crew)  (25.3 s)
+  seatH  release: whole (the crew moved in the drag)  (33.5 s)
+  gearPos  release: whole (the crew moved in the drag)  (26.7 s)
+  gearRetFrac  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [eng gear float fin stab access light energy hinge pod] in 11 task(s)  (23.8 s)
+== petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  wgSpan  release: whole (the wing moved under its engines)  (51.9 s)
+  wgChord  release: whole (the wing moved under its engines)  (34.2 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (21.8 s)
+  s1Z  release: whole (the crew moved in the drag)  (28.2 s)
+  seatH  release: whole (the crew moved in the drag)  (27.7 s)
+  gearPos  release: whole (the crew moved in the drag)  (21.8 s)
+  gearRetFrac  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [eng gear float fin stab access light energy hinge pod] in 11 task(s)  (20.6 s)
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  wgSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.2 s)
+  wgChord  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.8 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.4 s)
+  s1X  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.0 s)
+  s1Z  release: whole (the sit turned under the crew)  (13.0 s)
+  seatH  release: whole (the crew moved in the drag)  (13.6 s)
+
+=== STEP 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from d2/flyDiy)
+    2026-12-24T13:01:19Z -> running exit 
+--- GATE line(s):
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  (none)
+--- every "interrupt:" line (word for word) and the row line after it:
+  (none)
+--- first diff lines "short only" / "long only":
+  (no line says short only / long only; the first diff lines, @N short: / long:, are under each red row above)
