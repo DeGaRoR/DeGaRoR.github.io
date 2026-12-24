@@ -22,6 +22,18 @@ const BUILDS = { cub: null, cessna: 'builds/cessna172r_2026-11-08.json' };
       ud: Object.keys(o.userData || {}).sort().join(','), mat: mt ? mt.uuid.slice(0, 8) : null, mk: matKey(mt), mname: mt ? mt.name : null, tris: g && g.index ? g.index.count / 3 : g && g.attributes.position ? g.attributes.position.count / 3 : 0,
       attrs: g ? Object.keys(g.attributes).sort().join(',') : '', idx: !!(g && g.index), groups: g && g.groups ? g.groups.length : 0, morph: !!(g && g.morphAttributes && Object.keys(g.morphAttributes).length), rig: rigSet.has(o), obr: o.onBeforeRender && o.onBeforeRender.toString().length > 30 });
   });
-  process.stdout.write(JSON.stringify({ build: BUILD, n: out.length, rigs: (m.rigs || []).length, list: out }));
+  // v2: WHAT IS ACTUALLY DRAWN - every craft object's onBeforeRender counted over 4 frames, split by pass (a render target = shadow/other, none = main)
+  const R = W.FLYDIY_RENDERER, drawn = new Map(), objs = [];
+  const idx = new Map(); { let i = 0; grp.traverse(o => { if (o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isLine || o.isPoints) idx.set(o, i++); }); }
+  grp.traverse(o => { if (!(o.isMesh || o.isSkinnedMesh)) return; objs.push([o, Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') ? o.onBeforeRender : null]);
+    const own = o.onBeforeRender; o.onBeforeRender = function () { const rt = R && R.getRenderTarget ? R.getRenderTarget() : null; const k = rt ? 'rt' : 'main'; let d = drawn.get(o); if (!d) drawn.set(o, d = { main: 0, rt: 0 }); d[k]++; return own.apply(this, arguments); }; });
+  await P.frames(4);
+  for (const [o, was] of objs) { if (was) o.onBeforeRender = was; else delete o.onBeforeRender; }
+  let main = 0, rt = 0;
+  for (const [o, d] of drawn) { const i = idx.get(o); if (i != null && out[i]) out[i].dr = [d.main / 4, d.rt / 4]; main += d.main / 4; rt += d.rt / 4; }
+  let cf = null; try { cf = W.CABIN_FAR && W.CABIN_FAR.stats ? W.CABIN_FAR.stats() : null; } catch (e) { cf = String(e); }
+  let cam = null; try { const c = W.FLIGHT_PROBE.camera(); const p = c.position, q = m.grp.getWorldPosition(new c.position.constructor()); cam = { d: +p.distanceTo(q).toFixed(1), mode: W.FLIGHT_PROBE.camMode ? W.FLIGHT_PROBE.camMode() : null }; } catch (e) { cam = String(e); }
+  const gfx = W.GFX && W.GFX.get ? W.GFX.get().preset : null;
+  process.stdout.write(JSON.stringify({ build: BUILD, n: out.length, rigs: (m.rigs || []).length, drawnMain: main, drawnRt: rt, cabinFar: cf, cam, gfx, list: out }));
   process.exit(0);
 })().catch(e => { console.error(e && e.stack || e); process.exit(1); });
