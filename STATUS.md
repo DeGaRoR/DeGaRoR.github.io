@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:38:31Z)
+# WORKER-3 status (2026-12-24T21:40:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1974,6 +1974,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Direct runs: | skis_packed | packed | 1472 | take-off | off | 52 | 55 | 219 | 127 | 1 / 1 | 0.98 | 0 y / 0 b | and | skis_powder | powder | 1472 | take-off | off | 62 | 45 | 267 | 119 | 19.2 / 19.2 | 0.98 | 0 y / 0 b |.
   Packed trace phase changes: 0.0 TAXI; 31.0 HOLD; 33.1 LINEUP; 71.3 STOP; 72.6 HOLD; 74.6 TAXI; 96.1 LINEUP; 111.5 HOLD; 113.5 LINEUP; 113.9 HOLD; 115.9 LINEUP; 116.3 HOLD; 133.1 ROLL; 139.1 LIFTOFF. Last row: 142.4 LIFTOFF Vg 38.38 s -89.6 off -1.0 ground 1022.47 thr 1.00 brake 0.00 skiSel 1 ski 1.00 skiLoad 0/0/0 yields 0.
   H7 stage 1 is finishing; then B7 stage 2.
+[21:40Z] * Pilot: skihold-3 STAGE 1 DONE (H7/B7) pushed (claude/ci-results-skihold-3 a7b2881c3). H7 (d40d4335b; helper 1, NOT the box M ran on, and side by side with B7's stage 1): SKISARDENT FAIL (1), the packed landing's overrun into the bank, no break, '... 4150 member yields ...' vs M's 4511. The same row in kind, nothing new. POWDER landing, rut 19.3 cm, POWDER take-off (off in 63 m) and PACKED take-off (off in 50 m, 126 m left) are ok. B7 vs B: B's packed TAKE-OFF row is GONE; the packed LANDING row stays (B 5509 vs B7 6073 yields). Direct runs and packed trace phase changes for both are in summary.txt. B7's stage 2 is running alone on helper 1; DONE after it.
 
 ## Running now
 none
