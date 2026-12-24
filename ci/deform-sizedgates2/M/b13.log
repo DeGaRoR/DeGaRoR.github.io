@@ -1,0 +1,332 @@
+[run_gates] 0/15 jobs done · running STRIPINC 30 s, PATCHWORKER 30 s
+[run_gates] 0/15 jobs done · running STRIPINC 60 s, PATCHWORKER 60 s
+[run_gates] 0/15 jobs done · running STRIPINC 90 s, PATCHWORKER 90 s
+[run_gates] 0/15 jobs done · running STRIPINC 120 s, PATCHWORKER 120 s
+[run_gates] 0/15 jobs done · running STRIPINC 150 s, PATCHWORKER 150 s
+[run_gates] 0/15 jobs done · running STRIPINC 180 s, PATCHWORKER 180 s
+[run_gates] 1/15 jobs done · running STRIPINC 210 s, COMPSTEPS 10 s
+[run_gates] 1/15 jobs done · running STRIPINC 240 s, COMPSTEPS 40 s
+[run_gates] 1/15 jobs done · running STRIPINC 270 s, COMPSTEPS 70 s
+[run_gates] 1/15 jobs done · running STRIPINC 300 s, COMPSTEPS 100 s
+[run_gates] 2/15 jobs done · running COMPSTEPS 130 s, ROLLSND 16 s
+[run_gates] 2/15 jobs done · running COMPSTEPS 160 s, ROLLSND 46 s
+[run_gates] 2/15 jobs done · running COMPSTEPS 190 s, ROLLSND 76 s
+[run_gates] 3/15 jobs done · running COMPSTEPS 220 s, BOATLAB 11 s
+[run_gates] 3/15 jobs done · running COMPSTEPS 250 s, BOATLAB 41 s
+[run_gates] 3/15 jobs done · running COMPSTEPS 280 s, BOATLAB 71 s
+[run_gates] 3/15 jobs done · running COMPSTEPS 311 s, BOATLAB 101 s
+[run_gates] 3/15 jobs done · running COMPSTEPS 341 s, BOATLAB 131 s
+[run_gates] 3/15 jobs done · running COMPSTEPS 371 s, BOATLAB 161 s
+[run_gates] 4/15 jobs done · running COMPSTEPS 401 s, ROLLANIM 24 s
+=== SMALLFAR ===
+GATE SMALLFAR
+  ok   the block stands in render_premises.js
+  ok   1. the rail is drawn near, to 1512 m, and gone past it (its whole run would still be 112 px)
+  ok   1. each run of a rail as guardrail.js builds it carries its beam (0.312, 0.312 m)
+  ok   2. a 1 m box is drawn to 734 m; a 10 cm one to 600 m, never less
+  ok   3. an eye trembling at the limit changes nothing (0 changes in 60); the box is back at 612 m
+  ok   5. the layer is emptied and comes back as it was (5 -> 0 -> 5), visible untouched
+  ok   4. a view eight times narrower has the four groups back in one tick; the animals are never asked
+  ok   5. an instanced mesh (its things stand anywhere) is left alone
+  ok   6. the dial off, ?smallfar=0 and the editor draw everything
+  ok   7. the surroundings' tick calls it, every 7th frame
+GATE SMALLFAR: PASS
+=== STRIPINC ===
+GATE STRIPINC - build 9a046efa875a; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+(exit code null)
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+  FAIL the inline child: exit null 
+GATE PATCHWORKER: FAIL
+(exit code 1)
+[run_gates] 12/15 jobs done · running COMPSTEPS 431 s, PLANELISTS 6 s
+[run_gates] 14/15 jobs done · running COMPSTEPS 461 s
+[run_gates] 14/15 jobs done · running COMPSTEPS 491 s
+=== COMPSTEPS ===
+GATE COMPSTEPS - build 9a046efa875a; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      697569     1352440   335f5fc6fdba6e0e   335f5fc6fdba6e0e
+   pavement             56     2004425     2142351   7fb7234a9934aa35   7fb7234a9934aa35
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   a5649bfb9e1b0eb1   a5649bfb9e1b0eb1
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965201     2159100   016abc343149a5dd   016abc343149a5dd
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 780b59d99cbde72f, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 25808215dbf012ea, 3095x3920 48529600 4f1e60d510fe5e2b)
+4. REPORT (node ms): inline, the one task 9567.1 ms | in steps: 572 steps, 8482 ms in all, the longest 281 ms (the roads), 94 over 20 ms, 19 over 50 ms
+   by label (n, sum, longest): the roads 1 / 281 / 281 | a site 153 / 1834 / 253 | a station 6 / 951 / 244 | the shelves 1 / 158 / 158 | the swap 1 / 138 / 138 | a wood 209 / 3457 / 98 | plots 186 / 1554 / 50 | the runways 1 / 21 / 21 | the overlay 1 / 16 / 16 | the built links 7 / 52 / 15 | the renderer (make) 1 / 12 / 12 | the records 1 / 7 / 7 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (7 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the side hangars
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+  ok   WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone's own profile are not  ([true,false,false,false,false,false])
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 94.4 s
+GATE ROLLSND: PASS
+=== PWA ===
+38 checks ok
+GATE PWA: PASS
+=== WINGSMITH ===
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+  PASS 1 GAME_NAMES.game is the game's name ("Wingsmith"), written once (01_names.js)
+  PASS 2 no player-facing "flyDiy" left; the 8 places read GAME_NAMES.game
+  PASS 3 the built pages' <title> and loading brand are the name (build.js fills them from GAME_NAMES.game)
+  PASS 4 the installed app: name and short_name are the name; id, start_url and scope stay "./" (the install and its data stay)
+  PASS 5 the saves untouched: flydiy.player, flydiy.build.*, the flydiy-build tag, the flydiy-media-v1 cache, the /^flydiy/ cache test
+SELFTEST (each break must go red)
+  caught the Back box says flyDiy again
+  caught the sticker's ring written by hand
+  caught the name emptied
+  caught the built page's title stale
+  caught the manifest id changed
+  caught the player's save key renamed
+  selftest: 6 of 6 caught
+GATE WINGSMITH: PASS
+=== UPDATE ===
+67 checks ok
+GATE UPDATE: PASS
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+=== PLANETHUMB ===
+36 checks
+GATE PLANETHUMB: PASS
+=== PLANELISTS ===
+GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
+  NAMED 52 Cessna 172 on floats (draft): builds/cessna172r_floats_2026-11-08.json rides claude/cessna-final
+  selftest a sheet number deleted: red (ok)
+  selftest a file not there: red (ok)
+  selftest a reproduction names another file: red (ok)
+  selftest a test plane back on a player class: red (ok)
+  selftest a reproduction off to legacy: red (ok)
+  selftest one plane on two rows: red (ok)
+  selftest a hidden next version back on the rack: red (ok)
+  selftest the Client Cub row off the story (bare again): red (ok)
+  selftest a player plane reading review/: red (ok)
+  selftest a Market file gone: red (ok)
+  selftest the filter shows internal to a player: red (ok)
+  selftest the stock shelf back: red (ok)
+  selftest the Fleet without its All planes tab: red (ok)
+  selftest the chooser without its official group: red (ok)
+  selftest R1 undone: red (ok)
+  selftest R2 undone: red (ok)
+  selftest canon (a): a reproduction REAL-FIGURES does not test: red (ok)
+  selftest canon (a): a pending Ruckus is named, not red: ok
+  selftest canon (a): a plane REAL-FIGURES tests on no row: red (ok)
+  selftest canon (b): two player planes, one registration: red (ok)
+  selftest canon (b): a player plane without its registration: red (ok)
+  selftest canon (c): "Metal" back on a player plane: red (ok)
+  selftest canon (c): a test plane not called a test copy: red (ok)
+  selftest chooser: a shape opening two rows: red (ok)
+  selftest chooser: a real plane without its shape: red (ok)
+  selftest chooser: an alike on the wrong plane: red (ok)
+  selftest chooser: a shape row of a shape that does not exist: red (ok)
+  selftest chooser: a shape row with a file too: red (ok)
+  selftest chooser: the shape tile builds the shape again: red (ok)
+  selftest files: a plane file on no row: red (ok)
+  selftest files: two files, one aeroplane: red (ok)
+  selftest files: a test plane outside test_copies: red (ok)
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 775 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 841 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.49 m over the water, roll 2.8 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 903 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.31 m over the water, roll 2.5 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1007 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 841 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.3 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 746 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.41 m over the water, roll 1.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 902 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.997)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.4 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 766 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+BOATLAB: 78 ok, 0 failed
+GATE BOATLAB: PASS
+
+──────── summary ────────
+SMALLFAR  PASS     0.1 s
+STRIPINC  FAIL   314.3 s
+PATCHWORKER FAIL   199.9 s
+COMPSTEPS PASS   492.5 s
+GARAGEFIRST PASS     0.2 s
+STAND     PASS     0.1 s
+ROLLANIM  PASS    45.2 s
+ROLLSND   PASS    94.9 s
+PWA       PASS     0.4 s
+WINGSMITH PASS     0.4 s
+UPDATE    PASS     0.2 s
+UILAYER   PASS     1.5 s
+PLANETHUMB PASS     0.0 s
+PLANELISTS PASS     8.1 s
+BOATLAB   PASS   166.9 s
+total           1324.7 s
+wall             692.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
