@@ -1,0 +1,13 @@
+side=branch sha=ba48bc7c08a1150ea1980c9c004dacf84d338406
+HEAD check: rev-parse --short=10 HEAD = ba48bc7c08 (expected ba48bc7c08)
+shallow: false
+nproc: 4
+kills_before: 0
+start_utc: 2026-12-24T21:39:37Z
+cmd_build: (cd flyDiy && node tools/build.js > <results>/branch_build.log 2>&1)
+build_exit: 0
+cmd_gates: (cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GEN,GENPAIRS,JOIN,JOINPARITY,PARTS,ARCHETYPES,CARDS,DESIGNCHECK,CAGEFIT,SPECFIX,STABILATOR,TAILSKIN,CERTGATES,ENERGY,COMMITHYGIENE > <results>/branch.log 2>&1)
+run_gates_exit: 1
+end_utc: 2026-12-24T22:59:30Z
+kills_after: 0
+worktree removed
