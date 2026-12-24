@@ -1,0 +1,46 @@
+PARTIAL (2026-12-24T06:51:30Z) - steps run one at a time
+JOB ws554d-g1 (from * Planes · fleet fixes). ref fa4d979a7b51b807d4b220f9df7d77456a2c3a70 (claude/planes-ws554d-1; on 1c53c0eea), HEAD checked; built in my tree only (build 8bc593f400ad, never committed); each step alone; nproc 4, node v22.24.0
+
+=== STEP 1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from d1/flyDiy)
+    2026-12-24T06:35:36Z -> 2026-12-24T06:50:49Z exit 0
+--- GATE line(s):
+--- shard 0/3 (611.5 s) ---
+GATE INSTANTREL: PASS
+--- shard 1/3 (644.1 s) ---
+GATE INSTANTREL: PASS
+--- shard 2/3 (300.8 s) ---
+GATE INSTANTREL: PASS
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  (none)
+--- every INSTANT/INSTANTREL row's release: text (all rows; wgSpan, s1Z, gearRetFrac, seatH, dashBack among them):
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  wgSpan  release: whole (the wing moved under its engines)  (28.8 s)
+  wgChord  release: whole (the wing moved under its engines)  (24.2 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (20.2 s)
+  s1X  release: whole (the crew moved in the drag)  (24.9 s)
+  s1Z  release: whole (the sit turned under the crew)  (26.0 s)
+  seatH  release: whole (the crew moved in the drag)  (34.8 s)
+  gearPos  release: whole (the crew moved in the drag)  (26.4 s)
+  gearRetFrac  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [eng gear float fin stab access light energy hinge pod] in 11 task(s)  (25.0 s)
+== petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  wgSpan  release: whole (the wing moved under its engines)  (47.1 s)
+  wgChord  release: whole (the wing moved under its engines)  (33.7 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (21.7 s)
+  s1Z  release: whole (the crew moved in the drag)  (29.3 s)
+  seatH  release: whole (the crew moved in the drag)  (25.7 s)
+  gearPos  release: whole (the crew moved in the drag)  (24.0 s)
+  gearRetFrac  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [eng gear float fin stab access light energy hinge pod] in 11 task(s)  (20.1 s)
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  wgSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+  wgChord  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.5 s)
+  s1X  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.6 s)
+  s1Z  release: whole (the sit turned under the crew)  (9.3 s)
+  seatH  release: whole (the crew moved in the drag)  (10.3 s)
+
+=== STEP 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,DERIVED,FLYPOSE,GARAGEBUGS,UISMOKE,UISMOKE-PHONE,GEAR,RETRACT,COMMITHYGIENE (from d1/flyDiy)
+    2026-12-24T06:50:49Z -> running exit 
+--- GATE line(s):
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  (none)
+--- every INSTANT/INSTANTREL row's release: text (all rows; wgSpan, s1Z, gearRetFrac, seatH, dashBack among them):

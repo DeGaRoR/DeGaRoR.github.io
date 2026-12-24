@@ -1,0 +1,94 @@
+[run_gates] 0/3 jobs done · running INSTANTREL/0 30 s, INSTANTREL/1 30 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 60 s, INSTANTREL/1 60 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 90 s, INSTANTREL/1 90 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 120 s, INSTANTREL/1 120 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 150 s, INSTANTREL/1 150 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 180 s, INSTANTREL/1 180 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 210 s, INSTANTREL/1 210 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 240 s, INSTANTREL/1 240 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 270 s, INSTANTREL/1 270 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 300 s, INSTANTREL/1 300 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 330 s, INSTANTREL/1 330 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 360 s, INSTANTREL/1 360 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 390 s, INSTANTREL/1 390 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 420 s, INSTANTREL/1 420 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 450 s, INSTANTREL/1 450 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 480 s, INSTANTREL/1 480 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 510 s, INSTANTREL/1 510 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 540 s, INSTANTREL/1 540 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 570 s, INSTANTREL/1 570 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 601 s, INSTANTREL/1 601 s
+[run_gates] 1/3 jobs done · running INSTANTREL/1 631 s, INSTANTREL/2 19 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 49 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 79 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 109 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 139 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 169 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 199 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 229 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 259 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 289 s
+=== INSTANTREL ===
+--- shard 0/3 (611.5 s) ---
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  wgSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (28.8 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (24.2 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (20.2 s)
+  s1X          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (24.9 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the sit turned under the crew)  (26.0 s)
+  seatH        previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (34.8 s)
+  gearPos      the wheels moved 44.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (26.4 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [eng gear float fin stab access light energy hinge pod] in 11 task(s)  (25.0 s)
+  gm1Ang       (no visible slider)
+  wall dc3: 611 s (boot 299 s; slowest rows seatH 35 s, wgSpan 29 s, gearPos 26 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (644.1 s) ---
+== petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (47.1 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (33.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (21.7 s)
+  s1X          (no visible slider)
+  s1Z          previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (29.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (25.7 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (24.0 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1018/1018  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [eng gear float fin stab access light energy hinge pod] in 11 task(s)  (20.1 s)
+  gm1Ang       (no visible slider)
+  wall petrel: 644 s (boot 329 s; slowest rows wgSpan 47 s, wgChord 34 s, s1Z 29 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (300.8 s) ---
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.5 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the sit turned under the crew)  (9.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (10.3 s)
+  gearPos      (no visible slider)
+  gearRetFrac  (no visible slider)
+  gm1Ang       (no visible slider)
+  wall cub: 301 s (boot 222 s; slowest rows seatH 10 s, s1Z 9 s, wgSpan 8 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+
+──────── summary ────────
+INSTANTREL PASS   644.1 s  [3 shards]
+total            644.1 s
+wall             912.3 s  (jobs 2)
+
+BATTERY: PASS
