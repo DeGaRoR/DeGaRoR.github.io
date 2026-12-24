@@ -1,0 +1,7 @@
+DONE
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+FAIL rows: 0
+mirror-cut row:
+PASS mirror cut: OFF by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane's parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass); the list cuts 7 small kinds and keeps 6 big ones; each line of the cull and the skip under MIR.cut
+wall: gates exit 0 (9 s)
