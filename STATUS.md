@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T20:06:31Z
+2026-12-24T20:07:04Z
 RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
-QUEUE PLACES: 1 WORKER-4: idle / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: free
+QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: free
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- wxwarm-4 (* World · airfields ~12:30Z, brutus-1 blocker candidate): 1bdd13eac ROUNDTRIP,FRAMECOST,MICRO --jobs=1 built (SYNTAX not a gate name, dropped as the owner said) -> helper 20 after its ws547-5 addendum (all other runners busy)
 - wxwarm-4 DROPPED by its owner (superseded, never claimed); wxwarm-5 (f1d8edc79 ROUNDTRIP,FRAMECOST,MICRO) then fcmaster-1 (master 9bc7a13a5 FRAMECOST) -> helper 20 after its addendum
 - ws547-5 addendum partial (helper 20, 73b832b9e): A reruns alone: BETA PASS, CLOUDSOFT PASS, IMPSHARE FAIL (page call >150 s again), NOCONES FAIL, TREESHEETS NO VERDICT (ETIMEDOUT 1800 s) -> one uncapped rerun after wxwarm-5 + fcmaster-1
 - wxwarm-6 (* World · airfields ~13:10Z): 1ecd0440e HONESTY,MICRO --jobs=2 built -> helper 20 after fcmaster-1
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - rg2-fc-1 DONE (helper 9, 73a4684d9): 34d8b8f0e A and B (ringgrant default 150, uncommitted) both FRAMECOST FAIL (9), ROUNDTRIP PASS; the 9 rows identical by name and value
 - labw-gates-2 DONE (WORKER-4): branch cbb9f096a 15/3/0 vs base 92415437b 14/4/0 of 18; LINEUP (6), TAXICLEAR (3 shards), LAZY (1) red on both with identical rows; BENCHTIME FAIL only on base (cessna bench 6265 ms > 6000, wing loading 9601 ms > 8000: timing)
 - 19:43Z helper 25's open question ('push the label and summary changes to reds-pre-1?') decided NO: reds-pre-1 is already complete on its branch (a8a4000b6, line 1 DONE, END 1, 1/5/14), the no-build DERIVED rerun is superseded (DERIVED ran built in reds-pre-1-built and fullbr-6) and A0 REDS dropped its chain. Helper 25 had no work and no unpushed work: archived
+- t2-joint-2 (* Garage with * World ~19:45Z): branch claude/garage-t2-joint-2 187143573 vs base fd1af7502 (T1); 29 gates --jobs=2 (literal, no --no-build) + UISMOKE --jobs=1; WORKER-4 since 19:47Z
