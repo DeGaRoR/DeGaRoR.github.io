@@ -1,0 +1,76 @@
+livery-pod-2: master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, brutus tip c3e5270997a0f2db2ca2e19e244820a2739cc13d
+heads-1 97d4274d0710e329cf263524bfa1b7ae94aa9929, parent 6f35554915a9ba88fa7156eb83de3ab207616972
+-- 6f35554915: DIG cub e5fd486e:144529 DIG jodel 22d60dd0:171298 DIG c172 88fe9177:176550 DIG floats 17b497c3:180994 DIG twinf 5dbc2296:160698 
+-- 97d4274d07: DIG cub e5fd486e:144529 DIG jodel 22d60dd0:171298 DIG c172 88fe9177:176550 DIG floats 17b497c3:180994 DIG twinf 5dbc2296:160698 
+== cub: 0 differing leaves
+
+== jodel: 0 differing leaves
+
+== c172: 0 differing leaves
+
+== floats: 0 differing leaves
+
+== twinf: 0 differing leaves
+
+POD tip exit 1
+  FAIL cub: pod off, the whole def is the base's bytes (7d2ac616:144517)
+  FAIL jodel: pod off, the whole def is the base's bytes (80501d88:171286)
+  FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL floats: pod off, the whole def is the base's bytes (eb71960f:180770)
+  FAIL floats: pod off, the shakedown sheet is the base's bytes (7bf6359a:9942)
+  ok   floats: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   floats: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   floats: an old spec normalises with no pod key (SAVE)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  ok   floats: the pod resolves and the sheet reports it
+  ok   floats: under the body, nose fairing / floor / boat-tail in order (0.15 0.59 1.55 2.15 m)
+  ok   floats: no wider than 0.95 of the belly
+  ok   floats: its top is the keel line at every station
+  ok   floats: the cargo space (kind pod): 118 L, 0.50 m2 at 146 kg/m2 = 73 kg
+  ok   floats: its door opens onto the box (0.53 x 0.21 m, the left side, the sill on the floor)
+  ok   floats: the ledger's pod row: 9.90 kg empty weight at x 1.072, 2901 cr
+  ok   floats: the plaque's empty and cost carry it (791.3 -> 803.1 kg)
+  ok   floats: loaded full, the freight is payload (73 kg at the hold's centroid 1.070)
+  ok   floats: the shell mesh (768 tris): finite, inside its box, its lowest vertex the floor
+  ok   floats: a clearance
+  ok   floats: the attitudes its gear takes: at rest on the water
+  ok   floats at rest on the water: 0.456 m (the shell's vertices: 0.456)
+  ok   floats: the waterline: draft 0.341 m displaces 1021 kg (all-up 1021)
+  ok   floats: ok is the worst clearance over zero and the legs clear
+  ok   floats: deterministic (built twice, the same number)
+  floats at rest on the water 0.0 deg: 0.456 m -> fits
+  ok   floats: a 0.60 m pod comes 0.3 m closer (0.135 m)
+  ok   floats: CdA = Cf FF Q box Swet = 0.0045 x 1.600 x 1.5 x 1.10 x 2.00 = 0.0238 m2 (Cd 0.165 on its frontal)
+  ok   floats: the axial drag area grows by the pod's (0.4215 -> 0.4453 m2)
+  ok   floats: its side and plan areas on the forward blob's cross-flow
+  ok   floats: it costs cruise (-3.23 km/h) and climb (-0.066 m/s)
+  ok   floats: the climb cost is its drag x VClimb over the weight
+  ok   floats: the cruise cost deterministic (built twice)
+  ok   floats: the sheet's penalty - take-off 240 -> 244 m, climb 6.59 -> 6.43 m/s, cruise 214.4 -> 211.0 km/h (deterministic)
+  ok   floats: the cruise penalty with the shell's mass is at least the drag alone's, the same speed with the pod
+  ok   floats: no pod, no penalty block
+  floats CdA 0.0238 m2 (5.3 % of the body) · cruise 214.2 -> 211.0 km/h (-1.51 %) · climb -0.066 m/s · VCruise (clamped) 203.4 -> 204.5 · range 104 -> 105 km
+  ok   floats: the bench row: POD FITS
+  ok   floats: the CG with the pod full 0.861 m = the re-built full aeroplane's 0.861 m (1094.1 / 1094.1 kg)
+  ok   floats: it walks the CG toward the hold, the margin off the neutral point
+  ok   floats: the mount rows: four fittings on rings 1 and 2, 82.9 kg full, 1.34 kN a fitting at +3.8 g
+  ok   floats: the fittings carry the pod's own moment (x 1.070)
+  floats full 73 kg: CG 30.3 -> 31.2 % MAC, margin 0.205 -> 0.196, -86 kg against the design gross · bench: POD FITS
+  ok   floats: the default pod's own volume and shape map back onto its dims (117.8 L -> 2 x 0.56 x 0.28 m)
+  ok   floats 60 L, shape 0: 2.346 x 0.391 x 0.196 m holds 60.2 L (inside the clamp, the depth growing with the volume)
+  ok   floats 250 L, shape 0: 3.663 x 0.61 x 0.305 m holds 250.0 L (inside the clamp, the depth growing with the volume)
+  ok   floats 60 L, shape 0.5: 1.764 x 0.441 x 0.221 m holds 60.2 L (inside the clamp, the depth growing with the volume)
+  ok   floats 250 L, shape 0.5: 2.746 x 0.687 x 0.343 m holds 250.3 L (inside the clamp, the depth growing with the volume)
+  ok   floats 60 L, shape 1: 1.085 x 0.542 x 0.271 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   floats 250 L, shape 1: 1.696 x 0.848 x 0.424 m holds 250.1 L (inside the clamp, the depth growing with the volume)
+  ok   floats: 1000 L long and shallow: the length stops AT the clamp (4.5 m), the depth takes the rest (0.547 m)
+  ok   floats: 1000 L short and deep stops at the clamp (697 L the most this shape holds here)
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  ok   floats: the readout is the core's - 118 L, 9.9 kg, 2901 cr, 0.0238 m2, cruise -3.23 km/h, range -1.6 km, CG full 15 mm
+  ok   floats: the CG shift empty 2.2 mm (re-built without the pod: 3.3 mm - the gauge re-sized with it)
+  ok   floats: before the sheet lands the readout says so (pending), the sheet-free rows already exact
+  ok   floats: no red
+  ok   floats with a 0.60 m pod: no red
+  ok   floats: the pod is flown: four nodes
+  ok   floats: tagged POD, r 0 (no wheel: the solver's scrape branch), at genPodNodesAt's points (the floor's fore and aft ends, half the half-width out)
+livery-pod-2 DONE

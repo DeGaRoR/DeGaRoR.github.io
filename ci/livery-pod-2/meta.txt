@@ -1,0 +1,8 @@
+JOB livery-pod-2 (from * Livery), run by [CLOUD] WORKER-9
+script: jobs/livery_pod_2.sh + jobs/pod_dump.js on claude/livery-jobs @9fba60bae2a08f3850b3579bb33b58f70e904995, run UNEDITED from the full clone's root as: bash <dir>/jobs/livery_pod_2.sh (pod_dump.js beside it)
+clone: /workspace/DeGaRoR.github.io (full); its worktree ../livery-pod2-wt
+start 2026-12-24T06:31:54Z
+exit 0 end 2026-12-24T06:36:43Z
+nproc 4, node v22.24.0; alone on the box
+
+Note (WORKER-9, read off summary.txt): 97d4274d0 and its parent 6f3555491 have the SAME five digests (0 differing leaves); the floats is already 17b497c3:180994 at the parent. So the floats def moves at a merge between b1bf1f6a8 (eb71960f, livery-pod-1) and 6f3555491, not at 97d4274d0. GATE POD on the tip c3e527099: GATE POD: FAIL (pod_tip.log has every row).

@@ -1,0 +1,451 @@
+  ok   the baseline tools/_pod_base.json exists (the base core's digests)
+  FAIL cub: pod off, the whole def is the base's bytes (7d2ac616:144517)
+  ok   cub: pod off, the shakedown sheet is the base's bytes (c8320aa1:10201)
+  ok   cub: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   cub: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   cub: an old spec normalises with no pod key (SAVE)
+  FAIL jodel: pod off, the whole def is the base's bytes (80501d88:171286)
+  ok   jodel: pod off, the shakedown sheet is the base's bytes (7fc5c51e:10185)
+  ok   jodel: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   jodel: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   jodel: an old spec normalises with no pod key (SAVE)
+  FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  ok   c172: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+  ok   c172: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   c172: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   c172: an old spec normalises with no pod key (SAVE)
+  FAIL floats: pod off, the whole def is the base's bytes (eb71960f:180770)
+  FAIL floats: pod off, the shakedown sheet is the base's bytes (7bf6359a:9942)
+  ok   floats: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   floats: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   floats: an old spec normalises with no pod key (SAVE)
+  ok   twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+  ok   twinf: pod off, the shakedown sheet is the base's bytes (3359bf8b:9926)
+  ok   twinf: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   twinf: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   twinf: an old spec normalises with no pod key (SAVE)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  ok   metal: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+  ok   metal: no pod, no pod key anywhere (parts, sheet, ledger)
+  ok   metal: pod { on: 0 } builds the same lattice, aero and ledger as no pod
+  ok   metal: an old spec normalises with no pod key (SAVE)
+  ok   cub: the pod resolves and the sheet reports it
+  ok   cub: under the body, nose fairing / floor / boat-tail in order (1.07 1.51 2.47 3.07 m)
+  ok   cub: no wider than 0.95 of the belly
+  ok   cub: its top is the keel line at every station
+  ok   cub: the cargo space (kind pod): 120 L, 0.50 m2 at 146 kg/m2 = 73 kg
+  ok   cub: its door opens onto the box (0.53 x 0.22 m, the left side, the sill on the floor)
+  ok   cub: the ledger's pod row: 9.90 kg empty weight at x 2.028, 2901 cr
+  ok   cub: the plaque's empty and cost carry it (353.7 -> 364.8 kg)
+  ok   cub: loaded full, the freight is payload (73 kg at the hold's centroid 1.991)
+  ok   cub: the shell mesh (768 tris): finite, inside its box, its lowest vertex the floor
+  ok   jodel: the pod resolves and the sheet reports it
+  ok   jodel: under the body, nose fairing / floor / boat-tail in order (0.15 0.59 1.55 2.15 m)
+  ok   jodel: no wider than 0.95 of the belly
+  ok   jodel: its top is the keel line at every station
+  ok   jodel: the cargo space (kind pod): 114 L, 0.50 m2 at 146 kg/m2 = 73 kg
+  ok   jodel: its door opens onto the box (0.53 x 0.21 m, the left side, the sill on the floor)
+  ok   jodel: the ledger's pod row: 9.97 kg empty weight at x 1.088, 2922 cr
+  ok   jodel: the plaque's empty and cost carry it (341.4 -> 352.9 kg)
+  ok   jodel: loaded full, the freight is payload (73 kg at the hold's centroid 1.069)
+  ok   jodel: the shell mesh (768 tris): finite, inside its box, its lowest vertex the floor
+  ok   c172: the pod resolves and the sheet reports it
+  ok   c172: under the body, nose fairing / floor / boat-tail in order (0.15 0.59 1.55 2.15 m)
+  ok   c172: no wider than 0.95 of the belly
+  ok   c172: its top is the keel line at every station
+  ok   c172: the cargo space (kind pod): 105 L, 0.50 m2 at 146 kg/m2 = 73 kg
+  ok   c172: its door opens onto the box (0.53 x 0.17 m, the left side, the sill on the floor)
+  ok   c172: the ledger's pod row: 9.92 kg empty weight at x 1.093, 2906 cr
+  ok   c172: the plaque's empty and cost carry it (653.4 -> 665.4 kg)
+  ok   c172: loaded full, the freight is payload (73 kg at the hold's centroid 1.068)
+  ok   c172: the shell mesh (768 tris): finite, inside its box, its lowest vertex the floor
+  ok   floats: the pod resolves and the sheet reports it
+  ok   floats: under the body, nose fairing / floor / boat-tail in order (0.15 0.59 1.55 2.15 m)
+  ok   floats: no wider than 0.95 of the belly
+  ok   floats: its top is the keel line at every station
+  ok   floats: the cargo space (kind pod): 118 L, 0.50 m2 at 146 kg/m2 = 73 kg
+  ok   floats: its door opens onto the box (0.53 x 0.21 m, the left side, the sill on the floor)
+  ok   floats: the ledger's pod row: 9.90 kg empty weight at x 1.072, 2901 cr
+  ok   floats: the plaque's empty and cost carry it (791.3 -> 803.1 kg)
+  ok   floats: loaded full, the freight is payload (73 kg at the hold's centroid 1.070)
+  ok   floats: the shell mesh (768 tris): finite, inside its box, its lowest vertex the floor
+  ok   twinf: the pod resolves and the sheet reports it
+  ok   twinf: under the body, nose fairing / floor / boat-tail in order (0.15 0.59 1.55 2.15 m)
+  ok   twinf: no wider than 0.95 of the belly
+  ok   twinf: its top is the keel line at every station
+  ok   twinf: the cargo space (kind pod): 118 L, 0.50 m2 at 146 kg/m2 = 72 kg
+  ok   twinf: its door opens onto the box (0.53 x 0.22 m, the left side, the sill on the floor)
+  ok   twinf: the ledger's pod row: 9.91 kg empty weight at x 1.076, 2907 cr
+  ok   twinf: the plaque's empty and cost carry it (382.9 -> 395.0 kg)
+  ok   twinf: loaded full, the freight is payload (72 kg at the hold's centroid 1.070)
+  ok   twinf: the shell mesh (768 tris): finite, inside its box, its lowest vertex the floor
+  ok   metal: the pod resolves and the sheet reports it
+  ok   metal: under the body, nose fairing / floor / boat-tail in order (0.15 0.59 1.55 2.15 m)
+  ok   metal: no wider than 0.95 of the belly
+  ok   metal: its top is the keel line at every station
+  ok   metal: the cargo space (kind pod): 105 L, 0.50 m2 at 146 kg/m2 = 73 kg
+  ok   metal: its door opens onto the box (0.53 x 0.17 m, the left side, the sill on the floor)
+  ok   metal: the ledger's pod row: 9.92 kg empty weight at x 1.093, 2906 cr
+  ok   metal: the plaque's empty and cost carry it (653.4 -> 665.4 kg)
+  ok   metal: loaded full, the freight is payload (73 kg at the hold's centroid 1.068)
+  ok   metal: the shell mesh (768 tris): finite, inside its box, its lowest vertex the floor
+  -- the clearance, per build and attitude (the default pod: 2.0 x 0.56 x 0.28 m) --
+  ok   cub: a clearance
+  ok   cub: the attitudes its gear takes: level, tail up, three-point, at rest
+  ok   cub level, tail up: 0.459 m (the shell's vertices: 0.459)
+  ok   cub three-point, at rest: 0.190 m (the shell's vertices: 0.190)
+  ok   cub: the three-point attitude is the plaque's deck angle (11.21 deg)
+  ok   cub: ok is the worst clearance over zero and the legs clear
+  ok   cub: deterministic (built twice, the same number)
+  cub    level, tail up 0.0 deg: 0.459 m | three-point, at rest 11.2 deg: 0.190 m | mains 0.000 -> fits
+  ok   cub: a 0.60 m pod comes 0.3 m closer (-0.124 m)
+  ok   jodel: a clearance
+  ok   jodel: the attitudes its gear takes: level, tail up, three-point, at rest
+  ok   jodel level, tail up: 0.504 m (the shell's vertices: 0.504)
+  ok   jodel three-point, at rest: 0.222 m (the shell's vertices: 0.222)
+  ok   jodel: the three-point attitude is the plaque's deck angle (13.11 deg)
+  ok   jodel: ok is the worst clearance over zero and the legs clear
+  ok   jodel: deterministic (built twice, the same number)
+  jodel  level, tail up 0.0 deg: 0.504 m | three-point, at rest 13.1 deg: 0.222 m | mains 0.211 -> fits
+  ok   jodel: a 0.60 m pod comes 0.3 m closer (-0.081 m)
+  ok   c172: a clearance
+  ok   c172: the attitudes its gear takes: level, at rest, rotated to the tail strike
+  ok   c172 level, at rest: 0.197 m (the shell's vertices: 0.197)
+  ok   c172 rotated to the tail strike: 0.268 m (the shell's vertices: 0.268)
+  ok   c172: rotated to the tail strike at 15.8 deg
+  ok   c172: ok is the worst clearance over zero and the legs clear
+  ok   c172: deterministic (built twice, the same number)
+  c172   level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  ok   c172: a 0.60 m pod comes 0.3 m closer (-0.123 m)
+  ok   floats: a clearance
+  ok   floats: the attitudes its gear takes: at rest on the water
+  ok   floats at rest on the water: 0.456 m (the shell's vertices: 0.456)
+  ok   floats: the waterline: draft 0.341 m displaces 1021 kg (all-up 1021)
+  ok   floats: ok is the worst clearance over zero and the legs clear
+  ok   floats: deterministic (built twice, the same number)
+  floats at rest on the water 0.0 deg: 0.456 m -> fits
+  ok   floats: a 0.60 m pod comes 0.3 m closer (0.135 m)
+  ok   twinf: a clearance
+  ok   twinf: the attitudes its gear takes: at rest on the water
+  ok   twinf at rest on the water: 0.297 m (the shell's vertices: 0.297)
+  ok   twinf: the waterline: draft 0.279 m displaces 489 kg (all-up 489)
+  ok   twinf: ok is the worst clearance over zero and the legs clear
+  ok   twinf: deterministic (built twice, the same number)
+  twinf  at rest on the water 0.0 deg: 0.297 m -> fits
+  ok   twinf: a 0.60 m pod comes 0.3 m closer (-0.024 m)
+  ok   metal: a clearance
+  ok   metal: the attitudes its gear takes: level, at rest, rotated to the tail strike
+  ok   metal level, at rest: 0.197 m (the shell's vertices: 0.197)
+  ok   metal rotated to the tail strike: 0.268 m (the shell's vertices: 0.268)
+  ok   metal: rotated to the tail strike at 15.8 deg
+  ok   metal: ok is the worst clearance over zero and the legs clear
+  ok   metal: deterministic (built twice, the same number)
+  metal  level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  ok   metal: a 0.60 m pod comes 0.3 m closer (-0.123 m)
+  ok   the Cub with a 0.60 m pod STRIKES three-point: -0.124 m
+  ok   the bench refuses it WITH the number: "POD REFUSED — it strikes three-point, at rest (-0.12 m)"
+  -- the drag and its cost (measured on each aeroplane's own probe) --
+  ok   cub: CdA = Cf FF Q box Swet = 0.0045 x 1.607 x 1.5 x 1.10 x 2.00 = 0.0239 m2 (Cd 0.165 on its frontal)
+  ok   cub: the axial drag area grows by the pod's (0.5568 -> 0.5807 m2)
+  ok   cub: its side and plan areas on the forward blob's cross-flow
+  ok   cub: it costs cruise (-1.02 km/h) and climb (-0.036 m/s)
+  ok   cub: the climb cost is its drag x VClimb over the weight
+  ok   cub: the cruise cost deterministic (built twice)
+  ok   cub: the sheet's penalty - take-off 161 -> 166 m, climb 2.99 -> 2.84 m/s, cruise 112.9 -> 111.9 km/h (deterministic)
+  ok   cub: the cruise penalty with the shell's mass is at least the drag alone's, the same speed with the pod
+  ok   cub: no pod, no penalty block
+  cub    CdA 0.0239 m2 (4.1 % of the body) · cruise 112.9 -> 111.9 km/h (-0.90 %) · climb -0.036 m/s · VCruise (clamped) 112.7 -> 112.0 · range 375 -> 372 km
+  ok   jodel: CdA = Cf FF Q box Swet = 0.0045 x 1.596 x 1.5 x 1.10 x 2.03 = 0.0241 m2 (Cd 0.168 on its frontal)
+  ok   jodel: the axial drag area grows by the pod's (0.3806 -> 0.4047 m2)
+  ok   jodel: its side and plan areas on the forward blob's cross-flow
+  ok   jodel: it costs cruise (-3.21 km/h) and climb (-0.058 m/s)
+  ok   jodel: the climb cost is its drag x VClimb over the weight
+  ok   jodel: the cruise cost deterministic (built twice)
+  ok   jodel: the sheet's penalty - take-off 217 -> 224 m, climb 2.55 -> 2.37 m/s, cruise 126.9 -> 122.5 km/h (deterministic)
+  ok   jodel: the cruise penalty with the shell's mass is at least the drag alone's, the same speed with the pod
+  ok   jodel: no pod, no penalty block
+  jodel  CdA 0.0241 m2 (5.9 % of the body) · cruise 125.8 -> 122.5 km/h (-2.55 %) · climb -0.058 m/s · VCruise (clamped) 127.4 -> 122.4 · range 424 -> 407 km
+  ok   c172: CdA = Cf FF Q box Swet = 0.0045 x 1.590 x 1.5 x 1.10 x 2.01 = 0.0237 m2 (Cd 0.167 on its frontal)
+  ok   c172: the axial drag area grows by the pod's (0.3231 -> 0.3467 m2)
+  ok   c172: its side and plan areas on the forward blob's cross-flow
+  ok   c172: it costs cruise (-3.94 km/h) and climb (-0.066 m/s)
+  ok   c172: the climb cost is its drag x VClimb over the weight
+  ok   c172: the cruise cost deterministic (built twice)
+  ok   c172: the sheet's penalty - take-off 356 -> 362 m, climb 4.00 -> 3.86 m/s, cruise 193.9 -> 189.5 km/h (deterministic)
+  ok   c172: the cruise penalty with the shell's mass is at least the drag alone's, the same speed with the pod
+  ok   c172: no pod, no penalty block
+  c172   CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  ok   floats: CdA = Cf FF Q box Swet = 0.0045 x 1.600 x 1.5 x 1.10 x 2.00 = 0.0238 m2 (Cd 0.165 on its frontal)
+  ok   floats: the axial drag area grows by the pod's (0.4215 -> 0.4453 m2)
+  ok   floats: its side and plan areas on the forward blob's cross-flow
+  ok   floats: it costs cruise (-3.23 km/h) and climb (-0.066 m/s)
+  ok   floats: the climb cost is its drag x VClimb over the weight
+  ok   floats: the cruise cost deterministic (built twice)
+  ok   floats: the sheet's penalty - take-off 240 -> 244 m, climb 6.59 -> 6.43 m/s, cruise 214.4 -> 211.0 km/h (deterministic)
+  ok   floats: the cruise penalty with the shell's mass is at least the drag alone's, the same speed with the pod
+  ok   floats: no pod, no penalty block
+  floats CdA 0.0238 m2 (5.3 % of the body) · cruise 214.2 -> 211.0 km/h (-1.51 %) · climb -0.066 m/s · VCruise (clamped) 203.4 -> 204.5 · range 104 -> 105 km
+  ok   twinf: CdA = Cf FF Q box Swet = 0.0045 x 1.596 x 1.5 x 1.10 x 2.01 = 0.0238 m2 (Cd 0.166 on its frontal)
+  ok   twinf: the axial drag area grows by the pod's (0.9631 -> 0.9869 m2)
+  ok   twinf: its side and plan areas on the forward blob's cross-flow
+  ok   twinf: it costs cruise (-1.10 km/h) and climb (-0.037 m/s)
+  ok   twinf: the climb cost is its drag x VClimb over the weight
+  ok   twinf: the cruise cost deterministic (built twice)
+  ok   twinf: the sheet's penalty - take-off 55 -> 56 m, climb 7.96 -> 7.72 m/s, cruise 141.5 -> 140.2 km/h (deterministic)
+  ok   twinf: the cruise penalty with the shell's mass is at least the drag alone's, the same speed with the pod
+  ok   twinf: no pod, no penalty block
+  twinf  CdA 0.0238 m2 (2.4 % of the body) · cruise 141.3 -> 140.2 km/h (-0.78 %) · climb -0.037 m/s · VCruise (clamped) 130.0 -> 131.4 · range 111 -> 112 km
+  ok   metal: CdA = Cf FF Q box Swet = 0.0045 x 1.590 x 1.5 x 1.10 x 2.01 = 0.0237 m2 (Cd 0.167 on its frontal)
+  ok   metal: the axial drag area grows by the pod's (0.3231 -> 0.3467 m2)
+  ok   metal: its side and plan areas on the forward blob's cross-flow
+  ok   metal: it costs cruise (-3.94 km/h) and climb (-0.066 m/s)
+  ok   metal: the climb cost is its drag x VClimb over the weight
+  ok   metal: the cruise cost deterministic (built twice)
+  ok   metal: the sheet's penalty - take-off 356 -> 362 m, climb 4.00 -> 3.86 m/s, cruise 193.9 -> 189.5 km/h (deterministic)
+  ok   metal: the cruise penalty with the shell's mass is at least the drag alone's, the same speed with the pod
+  ok   metal: no pod, no penalty block
+  metal  CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  ok   the bench's pod row: instant, advisory, shown for a build with a pod only
+  ok   cub: the bench row: POD FITS
+  ok   cub: the CG with the pod full 0.863 m = the re-built full aeroplane's 0.863 m (560.2 / 560.2 kg)
+  ok   cub: it walks the CG toward the hold, the margin off the neutral point
+  ok   cub: the mount rows: four fittings on rings 1 and 2, 82.9 kg full, 1.18 kN a fitting at +3.8 g
+  ok   cub: the fittings carry the pod's own moment (x 1.995)
+  cub    full 73 kg: CG 24.1 -> 34.0 % MAC, margin 0.163 -> 0.064, the corners' range 24.1-38.5 % (inside), -7 kg against the design gross · bench: POD FITS
+  ok   jodel: the bench row: POD REFUSED — full, its static margin is -0.01
+  ok   jodel: the CG with the pod full 0.529 m = the re-built full aeroplane's 0.529 m (548.3 / 548.3 kg)
+  ok   jodel: it walks the CG toward the hold, the margin off the neutral point
+  ok   jodel: the mount rows: four fittings on rings 1 and 2, 83.0 kg full, 0.99 kN a fitting at +3.8 g
+  ok   jodel: the fittings carry the pod's own moment (x 1.071)
+  jodel  full 73 kg: CG 27.4 -> 32.4 % MAC, margin 0.035 -> -0.015, -7 kg against the design gross · bench: POD REFUSED — full, its static margin is -0.01
+  ok   c172: the bench row: POD FITS
+  ok   c172: the CG with the pod full 0.957 m = the re-built full aeroplane's 0.957 m (1091.0 / 1091.0 kg)
+  ok   c172: it walks the CG toward the hold, the margin off the neutral point
+  ok   c172: the mount rows: four fittings on rings 0 and 2, 82.9 kg full, 0.92 kN a fitting at +3.8 g
+  ok   c172: the fittings carry the pod's own moment (x 1.071)
+  c172   full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  ok   floats: the bench row: POD FITS
+  ok   floats: the CG with the pod full 0.861 m = the re-built full aeroplane's 0.861 m (1094.1 / 1094.1 kg)
+  ok   floats: it walks the CG toward the hold, the margin off the neutral point
+  ok   floats: the mount rows: four fittings on rings 1 and 2, 82.9 kg full, 1.34 kN a fitting at +3.8 g
+  ok   floats: the fittings carry the pod's own moment (x 1.070)
+  floats full 73 kg: CG 30.3 -> 31.2 % MAC, margin 0.205 -> 0.196, -86 kg against the design gross · bench: POD FITS
+  ok   twinf: the bench row: POD FITS
+  ok   twinf: the CG with the pod full 0.964 m = the re-built full aeroplane's 0.961 m (560.7 / 565.0 kg)
+  ok   twinf: it walks the CG toward the hold, the margin off the neutral point
+  ok   twinf: the mount rows: four fittings on rings 1 and 2, 81.9 kg full, 1.21 kN a fitting at +3.8 g
+  ok   twinf: the fittings carry the pod's own moment (x 1.071)
+  twinf  full 72 kg: CG 31.0 -> 32.1 % MAC, margin 0.145 -> 0.134, 76 kg against the design gross · bench: POD FITS
+  ok   metal: the bench row: POD FITS
+  ok   metal: the CG with the pod full 0.957 m = the re-built full aeroplane's 0.957 m (1091.0 / 1091.0 kg)
+  ok   metal: it walks the CG toward the hold, the margin off the neutral point
+  ok   metal: the mount rows: four fittings on rings 0 and 2, 82.9 kg full, 0.92 kN a fitting at +3.8 g
+  ok   metal: the fittings carry the pod's own moment (x 1.071)
+  metal  full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  ok   the Cub: the full CG reported against the four corners' range
+  ok   a REAL certificate of the Cub, pod full: every fitting's node carries certified members (22 members 15.68 kN, 22 members 15.68 kN, 11 members 8.42 kN, 11 members 8.42 kN)
+  ok   the pod full raises the certified envelope at its fittings (its 22 members after the aeroplane's own): +1.565 kN, +1.565 kN, +1.747 kN, +1.747 kN
+  ok   the certificate is the normal category's (+3.8 / 5.7 g)
+  the Cub, pod full (73 kg), certified in 43.1 s: the fittings carry 9.7 kg / 9.7 kg / 31.7 kg / 31.7 kg; pod limit share of the node's certified envelope 2 % / 2 % / 14 % / 14 %
+  -- the acceptance leg (5 min, 75 % throttle, HOME + 300 m, calm) --
+  ok   cub: three legs flown
+  ok   cub: every leg valid (ok | ok | ok)
+  ok   cub: the pod flies slower (127.1 -> 124.7 -> 121.8 km/h full)
+  ok   cub: the full leg carries the load (73 kg)
+  cub    TAS 127.1 / 124.7 / 121.8 km/h · flow 10.89 / 10.89 / 10.89 · range 347 / 340 / 332 km (off / on / full)
+  ok   jodel: three legs flown
+  ok   jodel: every leg valid (ok | ok | ok)
+  ok   jodel: the pod flies slower (137.7 -> 133.6 -> 125.2 km/h full)
+  ok   jodel: the full leg carries the load (73 kg)
+  jodel  TAS 137.7 / 133.6 / 125.2 km/h · flow 10.89 / 10.89 / 10.89 · range 376 / 364 / 342 km (off / on / full)
+  ok   c172: three legs flown
+  ok   c172: every leg valid (ok | ok | ok)
+  ok   c172: the pod flies slower (195.9 -> 192 -> 189.2 km/h full)
+  ok   c172: the full leg carries the load (73 kg)
+  c172   TAS 195.9 / 192 / 189.2 km/h · flow 26.57 / 26.57 / 26.57 · range 1076 / 1055 / 1040 km (off / on / full)
+  ok   build.js: 60d_gen_pod.js between the energy and the frame
+  ok   app.js: the bench's bridge (hasPod, podToggle)
+  ok   app.js: the plaque prints the pod's rows
+  ok   plaque.js: every pod row explained, the section its line
+  ok   plaque.js: the clearance judged (amber under 0.08 m, red at a strike)
+  ok   bench.js: the fit / remove door
+  -- BELLY-POD-2: the volume the editor sets, mapped by the core (genPodFromVolume) --
+  ok   the shape: length / depth 12 (long, shallow) to 4 (short, deep), and back
+  ok   cub: the default pod's own volume and shape map back onto its dims (120.1 L -> 2 x 0.56 x 0.28 m)
+  ok   cub 60 L, shape 0: 2.322 x 0.387 x 0.194 m holds 60.1 L (inside the clamp, the depth growing with the volume)
+  ok   cub 250 L, shape 0: 3.666 x 0.611 x 0.306 m holds 250.6 L (inside the clamp, the depth growing with the volume)
+  ok   cub 60 L, shape 0.5: 1.754 x 0.439 x 0.219 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   cub 250 L, shape 0.5: 2.714 x 0.678 x 0.339 m holds 250.0 L (inside the clamp, the depth growing with the volume)
+  ok   cub 60 L, shape 1: 1.082 x 0.541 x 0.271 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   cub 250 L, shape 1: 1.843 x 0.921 x 0.461 m holds 250.0 L (inside the clamp, the depth growing with the volume)
+  ok   cub: 1000 L long and shallow: the length stops AT the clamp (4.5 m), the depth takes the rest (0.6 m)
+  ok   cub: 1000 L short and deep stops at the clamp (435 L the most this shape holds here)
+  cub    60 L @0 2.322x0.387x0.194 | 250 L @0 3.666x0.611x0.306 | 60 L @0.5 1.754x0.439x0.219 | 250 L @0.5 2.714x0.678x0.339 | 60 L @1 1.082x0.541x0.271 | 250 L @1 1.843x0.921x0.461
+  ok   jodel: the default pod's own volume and shape map back onto its dims (113.9 L -> 2 x 0.56 x 0.28 m)
+  ok   jodel 60 L, shape 0: 2.43 x 0.405 x 0.203 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   jodel 250 L, shape 0: 3.774 x 0.629 x 0.315 m holds 250.5 L (inside the clamp, the depth growing with the volume)
+  ok   jodel 60 L, shape 0.5: 1.772 x 0.443 x 0.222 m holds 60.2 L (inside the clamp, the depth growing with the volume)
+  ok   jodel 250 L, shape 0.5: 2.79 x 0.698 x 0.349 m holds 250.3 L (inside the clamp, the depth growing with the volume)
+  ok   jodel 60 L, shape 1: 1.085 x 0.543 x 0.271 m holds 60.1 L (inside the clamp, the depth growing with the volume)
+  ok   jodel 250 L, shape 1: 1.7 x 0.85 x 0.425 m holds 250.0 L (inside the clamp, the depth growing with the volume)
+  ok   jodel: 1000 L long and shallow: the length stops AT the clamp (4.5 m), the depth takes the rest (0.6 m)
+  ok   jodel: 1000 L short and deep stops at the clamp (602 L the most this shape holds here)
+  jodel  60 L @0 2.43x0.405x0.203 | 250 L @0 3.774x0.629x0.315 | 60 L @0.5 1.772x0.443x0.222 | 250 L @0.5 2.79x0.698x0.349 | 60 L @1 1.085x0.543x0.271 | 250 L @1 1.7x0.85x0.425
+  ok   c172: the default pod's own volume and shape map back onto its dims (104.5 L -> 2 x 0.56 x 0.28 m)
+  ok   c172 60 L, shape 0: 2.477 x 0.413 x 0.206 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   c172 250 L, shape 0: 3.587 x 0.598 x 0.299 m holds 250.0 L (inside the clamp, the depth growing with the volume)
+  ok   c172 60 L, shape 0.5: 1.836 x 0.459 x 0.23 m holds 60.3 L (inside the clamp, the depth growing with the volume)
+  ok   c172 250 L, shape 0.5: 2.781 x 0.695 x 0.348 m holds 250.1 L (inside the clamp, the depth growing with the volume)
+  ok   c172 60 L, shape 1: 1.102 x 0.551 x 0.275 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   c172 250 L, shape 1: 1.723 x 0.862 x 0.431 m holds 250.2 L (inside the clamp, the depth growing with the volume)
+  ok   c172: 1000 L long and shallow: the length stops AT the clamp (4.5 m), the depth takes the rest (0.555 m)
+  ok   c172: 1000 L short and deep stops at the clamp (601 L the most this shape holds here)
+  c172   60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  ok   floats: the default pod's own volume and shape map back onto its dims (117.8 L -> 2 x 0.56 x 0.28 m)
+  ok   floats 60 L, shape 0: 2.346 x 0.391 x 0.196 m holds 60.2 L (inside the clamp, the depth growing with the volume)
+  ok   floats 250 L, shape 0: 3.663 x 0.61 x 0.305 m holds 250.0 L (inside the clamp, the depth growing with the volume)
+  ok   floats 60 L, shape 0.5: 1.764 x 0.441 x 0.221 m holds 60.2 L (inside the clamp, the depth growing with the volume)
+  ok   floats 250 L, shape 0.5: 2.746 x 0.687 x 0.343 m holds 250.3 L (inside the clamp, the depth growing with the volume)
+  ok   floats 60 L, shape 1: 1.085 x 0.542 x 0.271 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   floats 250 L, shape 1: 1.696 x 0.848 x 0.424 m holds 250.1 L (inside the clamp, the depth growing with the volume)
+  ok   floats: 1000 L long and shallow: the length stops AT the clamp (4.5 m), the depth takes the rest (0.547 m)
+  ok   floats: 1000 L short and deep stops at the clamp (697 L the most this shape holds here)
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  ok   twinf: the default pod's own volume and shape map back onto its dims (117.8 L -> 2 x 0.56 x 0.28 m)
+  ok   twinf 60 L, shape 0: 2.373 x 0.396 x 0.198 m holds 60.1 L (inside the clamp, the depth growing with the volume)
+  ok   twinf 250 L, shape 0: 4.146 x 0.691 x 0.346 m holds 250.8 L (inside the clamp, the depth growing with the volume)
+  ok   twinf 60 L, shape 0.5: 1.76 x 0.44 x 0.22 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   twinf 250 L, shape 0.5: 3.124 x 0.781 x 0.391 m holds 250.2 L (inside the clamp, the depth growing with the volume)
+  ok   twinf 60 L, shape 1: 1.084 x 0.542 x 0.271 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   twinf 250 L, shape 1: 2.101 x 1.05 x 0.525 m holds 250.1 L (inside the clamp, the depth growing with the volume)
+  ok   twinf: 1000 L long and shallow: the length stops AT the clamp (4.5 m), the depth takes the rest (0.6 m)
+  ok   twinf: 1000 L short and deep stops at the clamp (327 L the most this shape holds here)
+  twinf  60 L @0 2.373x0.396x0.198 | 250 L @0 4.146x0.691x0.346 | 60 L @0.5 1.76x0.44x0.22 | 250 L @0.5 3.124x0.781x0.391 | 60 L @1 1.084x0.542x0.271 | 250 L @1 2.101x1.05x0.525
+  ok   metal: the default pod's own volume and shape map back onto its dims (104.5 L -> 2 x 0.56 x 0.28 m)
+  ok   metal 60 L, shape 0: 2.477 x 0.413 x 0.206 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   metal 250 L, shape 0: 3.587 x 0.598 x 0.299 m holds 250.0 L (inside the clamp, the depth growing with the volume)
+  ok   metal 60 L, shape 0.5: 1.836 x 0.459 x 0.23 m holds 60.3 L (inside the clamp, the depth growing with the volume)
+  ok   metal 250 L, shape 0.5: 2.781 x 0.695 x 0.348 m holds 250.1 L (inside the clamp, the depth growing with the volume)
+  ok   metal 60 L, shape 1: 1.102 x 0.551 x 0.275 m holds 60.0 L (inside the clamp, the depth growing with the volume)
+  ok   metal 250 L, shape 1: 1.723 x 0.862 x 0.431 m holds 250.2 L (inside the clamp, the depth growing with the volume)
+  ok   metal: 1000 L long and shallow: the length stops AT the clamp (4.5 m), the depth takes the rest (0.555 m)
+  ok   metal: 1000 L short and deep stops at the clamp (601 L the most this shape holds here)
+  metal  60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  ok   cub: the readout is the core's - 120 L, 9.9 kg, 2901 cr, 0.0239 m2, cruise -1.02 km/h, range -3.4 km, CG full 169 mm
+  ok   cub: the CG shift empty 27.7 mm (re-built without the pod: 30.0 mm - the gauge re-sized with it)
+  ok   cub: before the sheet lands the readout says so (pending), the sheet-free rows already exact
+  ok   cub: no red
+  ok   cub with a 0.60 m pod: RED - it strikes three-point, at rest (-0.12 m)
+  ok   jodel: the readout is the core's - 114 L, 10.0 kg, 2922 cr, 0.0241 m2, cruise -3.21 km/h, range -10.7 km, CG full 83 mm
+  ok   jodel: the CG shift empty 13.7 mm (re-built without the pod: 16.1 mm - the gauge re-sized with it)
+  ok   jodel: before the sheet lands the readout says so (pending), the sheet-free rows already exact
+  ok   jodel: RED - full, its static margin is -0.01 (unstable)
+  ok   jodel with a 0.60 m pod: RED - it strikes three-point, at rest (-0.08 m)
+  ok   c172: the readout is the core's - 105 L, 9.9 kg, 2906 cr, 0.0237 m2, cruise -3.94 km/h, range -25.4 km, CG full 8 mm
+  ok   c172: the CG shift empty 1.4 mm (re-built without the pod: 2.7 mm - the gauge re-sized with it)
+  ok   c172: before the sheet lands the readout says so (pending), the sheet-free rows already exact
+  ok   c172: no red
+  ok   c172 with a 0.60 m pod: RED - it strikes level, at rest (-0.12 m)
+  ok   floats: the readout is the core's - 118 L, 9.9 kg, 2901 cr, 0.0238 m2, cruise -3.23 km/h, range -1.6 km, CG full 15 mm
+  ok   floats: the CG shift empty 2.2 mm (re-built without the pod: 3.3 mm - the gauge re-sized with it)
+  ok   floats: before the sheet lands the readout says so (pending), the sheet-free rows already exact
+  ok   floats: no red
+  ok   floats with a 0.60 m pod: no red
+  ok   twinf: the readout is the core's - 118 L, 9.9 kg, 2907 cr, 0.0238 m2, cruise -1.10 km/h, range -0.9 km, CG full 16 mm
+  ok   twinf: the CG shift empty 2.7 mm (re-built without the pod: 3.7 mm - the gauge re-sized with it)
+  ok   twinf: before the sheet lands the readout says so (pending), the sheet-free rows already exact
+  ok   twinf: no red
+  ok   twinf with a 0.60 m pod: RED - it strikes at rest on the water (-0.02 m)
+  ok   metal: the readout is the core's - 105 L, 9.9 kg, 2906 cr, 0.0237 m2, cruise -3.94 km/h, range -25.4 km, CG full 8 mm
+  ok   metal: the CG shift empty 1.4 mm (re-built without the pod: 2.7 mm - the gauge re-sized with it)
+  ok   metal: before the sheet lands the readout says so (pending), the sheet-free rows already exact
+  ok   metal: no red
+  ok   metal with a 0.60 m pod: RED - it strikes level, at rest (-0.12 m)
+  ok   the red rules: 0.05 m clear -> red "under 0.08 m"; 0.09 m -> none; margin full -0.01 -> red "unstable"; 0.03 -> amber; -0.01 m -> red "strikes"
+  -- the flown pod (61_gen_frame G2678): its nodes, its mass, its members, the step --
+  ok   cub: the pod is flown: four nodes
+  ok   cub: tagged POD, r 0 (no wheel: the solver's scrape branch), at genPodNodesAt's points (the floor's fore and aft ends, half the half-width out)
+  ok   cub: the shell's 9.90 kg on them, its moment the shell's centroid (x 2.028)
+  ok   cub: full, the freight on them too (82.9 kg, at the hold's centroid)
+  ok   cub: hung on the fittings (rings 1 / 2, lower longerons) by 16 hangers, braced by 6: 4 nodes and 22 members more, nothing else
+  ok   cub level, tail up: the lowest pod node 0.463 m, the shell's lowest 0.459 m (on the shell, within 6 mm)
+  ok   cub three-point, at rest: the lowest pod node 0.192 m, the shell's lowest 0.190 m (on the shell, within 6 mm)
+  ok   cub: no substep paid to the pod - 75 without, 75 with; the pod's members never set the step (omega 487 / c/m 269 under the airframe's 2024 / 1864, full and deep too)
+  ok   jodel: the pod is flown: four nodes
+  ok   jodel: tagged POD, r 0 (no wheel: the solver's scrape branch), at genPodNodesAt's points (the floor's fore and aft ends, half the half-width out)
+  ok   jodel: the shell's 9.97 kg on them, its moment the shell's centroid (x 1.088)
+  ok   jodel: full, the freight on them too (83.0 kg, at the hold's centroid)
+  ok   jodel: hung on the fittings (rings 1 / 2, lower longerons) by 16 hangers, braced by 6: 4 nodes and 22 members more, nothing else
+  ok   jodel level, tail up: the lowest pod node 0.508 m, the shell's lowest 0.504 m (on the shell, within 6 mm)
+  ok   jodel three-point, at rest: the lowest pod node 0.223 m, the shell's lowest 0.222 m (on the shell, within 6 mm)
+  ok   jodel: no substep paid to the pod - 120 without, 120 with; the pod's members never set the step (omega 1552 / c/m 1166 under the airframe's 3240 / 4680, full and deep too)
+  ok   c172: the pod is flown: four nodes
+  ok   c172: tagged POD, r 0 (no wheel: the solver's scrape branch), at genPodNodesAt's points (the floor's fore and aft ends, half the half-width out)
+  ok   c172: the shell's 9.92 kg on them, its moment the shell's centroid (x 1.093)
+  ok   c172: full, the freight on them too (82.9 kg, at the hold's centroid)
+  ok   c172: hung on the fittings (rings 0 / 2, lower longerons) by 16 hangers, braced by 6: 4 nodes and 22 members more, nothing else
+  ok   c172 level, at rest: the lowest pod node 0.201 m, the shell's lowest 0.197 m (on the shell, within 6 mm)
+  ok   c172 rotated to the tail strike: the lowest pod node 0.269 m, the shell's lowest 0.268 m (on the shell, within 6 mm)
+  ok   c172: no substep paid to the pod - 131 without, 132 with (the airframe re-gauged for the rated load: omega 3564, its own); the pod's members never set the step (omega 1557 / c/m 762 under the airframe's 3564 / 3920, full and deep too)
+  ok   floats: the pod is flown: four nodes
+  ok   floats: tagged POD, r 0 (no wheel: the solver's scrape branch), at genPodNodesAt's points (the floor's fore and aft ends, half the half-width out)
+  ok   floats: the shell's 9.90 kg on them, its moment the shell's centroid (x 1.072)
+  ok   floats: full, the freight on them too (82.9 kg, at the hold's centroid)
+  ok   floats: hung on the fittings (rings 1 / 2, lower longerons) by 16 hangers, braced by 6: 4 nodes and 22 members more, nothing else
+  ok   floats at rest on the water: the lowest pod node 0.461 m, the shell's lowest 0.456 m (on the shell, within 6 mm)
+  ok   floats: no substep paid to the pod - 120 without, 120 with; the pod's members never set the step (omega 1525 / c/m 731 under the airframe's 3240 / 4385, full and deep too)
+  ok   twinf: the pod is flown: four nodes
+  ok   twinf: tagged POD, r 0 (no wheel: the solver's scrape branch), at genPodNodesAt's points (the floor's fore and aft ends, half the half-width out)
+  ok   twinf: the shell's 9.91 kg on them, its moment the shell's centroid (x 1.076)
+  ok   twinf: full, the freight on them too (81.9 kg, at the hold's centroid)
+  ok   twinf: hung on the fittings (rings 1 / 2, lower longerons) by 16 hangers, braced by 6: 4 nodes and 22 members more, nothing else
+  ok   twinf at rest on the water: the lowest pod node 0.301 m, the shell's lowest 0.297 m (on the shell, within 6 mm)
+  ok   twinf: no substep paid to the pod - 120 without, 120 with; the pod's members never set the step (omega 696 / c/m 300 under the airframe's 2245 / 5286, full and deep too)
+  ok   metal: the pod is flown: four nodes
+  ok   metal: tagged POD, r 0 (no wheel: the solver's scrape branch), at genPodNodesAt's points (the floor's fore and aft ends, half the half-width out)
+  ok   metal: the shell's 9.92 kg on them, its moment the shell's centroid (x 1.093)
+  ok   metal: full, the freight on them too (82.9 kg, at the hold's centroid)
+  ok   metal: hung on the fittings (rings 0 / 2, lower longerons) by 16 hangers, braced by 6: 4 nodes and 22 members more, nothing else
+  ok   metal level, at rest: the lowest pod node 0.201 m, the shell's lowest 0.197 m (on the shell, within 6 mm)
+  ok   metal rotated to the tail strike: the lowest pod node 0.269 m, the shell's lowest 0.268 m (on the shell, within 6 mm)
+  ok   metal: no substep paid to the pod - 131 without, 132 with (the airframe re-gauged for the rated load: omega 3564, its own); the pod's members never set the step (omega 1557 / c/m 762 under the airframe's 3564 / 3920, full and deep too)
+  ok   c172: a 0.60 m pod RESTS on its nodes (-0.031 m over the mains' ground) and SLIDES: 10 m/s loses 4.20 m/s in 1 s (the wheels alone 0.55, the default pod clear of the ground 0.55 - its lowest node 0.268 m up, the gear settled)
+  ok   cub: a 0.60 m pod RESTS on its nodes (-0.018 m over the mains' ground) and SLIDES: 10 m/s loses 1.58 m/s in 1 s (the wheels alone 0.71, the default pod clear of the ground 0.71 - its lowest node 0.148 m up, the gear settled)
+  FAIL cub: no pod - the certificate (b71b79dd:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (80c9b708:502401) and 300 flown steps (b6cc1a20) are the base core's, to the bit
+  ok   twinf: no pod - the certificate (819b9867:473031) and 300 flown steps (75894bbb) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+  ok   a bought Scout (the Cub): factory-certified, signed
+  ok   a pod fitted and saved: the certificate UNTOUCHED - still factory-certified, its fingerprint the signed one, nothing withdrawn
+  ok   billed its own line, the pod: 2901 cr, charged as an `upgrade`
+  ok   the pod removed and saved: the certificate untouched, nothing billed or refunded
+  ok   refitted: the certificate untouched, the pod paid again (2901 cr)
+  ok   a pod AND another edit: the edit is a modification (dm11, 10290 cr, never the pod's re-gauging) + the pod's own line (13191 cr)
+  ok   a scratch Cub: the pod fitted is paid (2901 cr, an `upgrade`), enlarged the difference (174), removed nothing, refitted again (2901)
+  ok   a NEW design with a pod: its first save's price holds the pod, the same save bills nothing more
+  ok   the page hands the pod in the price to econMaterialise (app.js econMaterialiseNow)
+  ok   fitted and removed before a save: the spec WITHOUT the key is the signed aeroplane (not modified)
+  ok   ...and a pod key of any value never reaches the certificate (`{ on: 0 }` saved: the signed aeroplane)
+  ok   the sandbox: no career, nothing withdrawn or billed (procureOnSave hands the document back; app.js asks only under CAREER_DEV)
+  ok   cub without a pod: NOTHING - no group, no mesh, no material, no snapshot bucket, 0 draws, the same programs
+  ok   cub with a pod: one group (cageLayer:pod), ONE mesh (edPod: the moulding in the livery's section `pod`, its stainless and its rubber the hardware's - G3470), 16890 triangles
+  ok   cub: along the run its skids on the physics' floor (0.000 mm), nothing under it (0.000 mm); its shell's normals out, its walls 2.0 cm inside the drawn belly
+  ok   cub: its datums are the join's (zFw 2.2981, yD -0.6249)
+  ok   cub: the join's snapshot (CAGE_VISUAL) carries it as its own bucket, section `pod` (the flown model, the bake, the parked capture)
+  ok   cub: the pod costs 6 draws (its three material groups, each + its shadow) and 1 program(s) of its own here (the fake-GL census; the node rig's fallback materials)
+  ok   c172 with a pod: one group (cageLayer:pod), ONE mesh (edPod: the moulding in the livery's section `pod`, its stainless and its rubber the hardware's - G3470), 16970 triangles
+  ok   c172: along the run its skids on the physics' floor (0.000 mm), nothing under it (0.000 mm); its shell's normals out, its walls 2.0 cm inside the drawn belly
+  ok   c172: its datums are the join's (zFw 3.1259, yD -0.4879)
+  ok   c172: the join's snapshot (CAGE_VISUAL) carries it as its own bucket, section `pod` (the flown model, the bake, the parked capture)
+  ok   c172: the pod costs 6 draws (its three material groups, each + its shadow) and 1 program(s) of its own here (the fake-GL census; the node rig's fallback materials)
+  ok   floats with a pod: one group (cageLayer:pod), ONE mesh (edPod: the moulding in the livery's section `pod`, its stainless and its rubber the hardware's - G3470), 17010 triangles
+  ok   floats: along the run its skids on the physics' floor (0.000 mm), nothing under it (0.000 mm); its shell's normals out, its walls 2.0 cm inside the drawn belly
+  ok   floats: its datums are the join's (zFw 2.4554, yD -0.7497)
+  ok   floats: the join's snapshot (CAGE_VISUAL) carries it as its own bucket, section `pod` (the flown model, the bake, the parked capture)
+  ok   floats: the pod costs 6 draws (its three material groups, each + its shadow) and 0 program(s) of its own here (the fake-GL census; the node rig's fallback materials)
+  the drawn pod: cub 0 draws · cub 6 draws, 16890 tris · c172 6 draws, 16970 tris · floats 6 draws, 17010 tris (25485 ms headless)
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 11 failed (243 s)
+GATE POD: FAIL
