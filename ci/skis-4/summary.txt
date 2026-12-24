@@ -1,0 +1,4 @@
+RUNNING skis-4
+
+r c425d96c0b2fcde4f20a2969057d5fa88ba00f76 (claude/pilot-probe-physki), HEAD checked, built (uncommitted)
+s 9f727b1bb5523f4ddbe3661622e8dd8050cba8f7 (claude/pilot-skisfuel-1), HEAD checked, built (uncommitted)
