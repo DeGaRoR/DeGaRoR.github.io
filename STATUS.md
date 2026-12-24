@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T12:23:10Z
+2026-12-24T12:23:33Z
 RUNNING: skichain-1 since 10:10Z (Pilot: ski chain step 2, x mu 0.04 / y mu 0.10)
-QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/ / 6 helper 23: reds-pre-1-built (built, 20 gates on 6c900227b, 20/41 jobs at 12:17Z) = answers A0 REDS reds-pre-2; partial asked; WORKER-4 copies the result to claude/ci-results-reds-pre-2 / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
+QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 addendum (page-timeout reds rerun alone: BETA, IMPSHARE, CLOUDSOFT, NOCONES, TREESHEETS on A; CLOUDSOFT, NOCONES, TREESHEETS on B) -> ci/ws547-5/addendum/ / 6 helper 23: reds-pre-1-built (built, 20 gates on 6c900227b, 20/41 jobs at 12:17Z) = answers A0 REDS reds-pre-2; partial asked; WORKER-4 copies the result to claude/ci-results-reds-pre-2 / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- flr-1-m DONE (helper 23; claude/ci-results-flr-1-m): master 9bc7a13a5 14 gates PASS 7 / FAIL 7; APSMOOTH uncapped alone FAIL (5 level-test rows: cub h rms 1.33 m, jodel 50.9, c172 1.35, rufus 0.97, mosquito 24.98). Helper 23 free. Waiting on WORKER-4's p APSMOOTH, then the joint summary
 - flr-1 part A + B p side ended 06:19Z on WORKER-4 (see ci/flr-1)
 - deform-ulretract (* Deform ~06:15Z): FIX 8437f04d4 (only _ultralight_check.js row G) vs BASE c361a101f, build both, ULTRALIGHT,COMMITHYGIENE --jobs=1 -> helper 23. reds-pre-1 (* A0 REDS ~06:15Z): 6c900227b (parent c361a101f), no build per the job, 20 gates --jobs=2, run.txt ending END n -> helper 25
 - flr-1 DONE (Pilot; claude/ci-results-flr-1 summary.txt): p 0bc4cab21 7/8/0 vs m 9bc7a13a5 7/8/0 (15 gates); 23 red rows identical on both; NEW on p none; only on m 2 PILOTMATRIX rows (hamfist sink 0.82->2.04, swing 2.6->8.2): PILOTMATRIX 4 regressed on p vs 6 on m. Part A: pushPull fitted FAIL (2) (circuit null, BASE at 700 s); others PASS
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-snowstands4 DONE (helper 9, d8e89db5b): SNOWSTANDS {"n":1,"over8":[]}; 1 line: PAST BREAKOUT mt_strip x 9209 z -5946 code 8 grade 13.5 % (~21 m from the stand)
 - stone-park-2 DONE (helper 9 logs 93cfc2f3a; out.txt by WORKER-4, pushed): b cdf7ae722 10/1/0 vs m 6a2fe4595 (reused) 10/1/0; only PROGRAMS row 3 red, same on both; NEW on b: none; MATLIB, ROCKDARK PASS now. ROCKMAP row 5 b 0.70 ms vs m 0.76 ms
 - reds-fullbr-6 (* A0 REDS ~12:20Z): FULL COUNT list 6 (88 gates + DERIVED 7 of 46) on brutus-1 tip c6ff5cd98, not built (list builds), per fullbr/README.txt on claude/reds-full-jobs b870d6f99; summary pushed after every line -> helper 9 (WORKER-4 busy with skichain-1 for hours; one lane). reds-pre-2: helper 23 never got my change and runs reds-pre-1-built (built, same ref, + DERIVED), at 20/41 jobs; it answers reds-pre-2
+- reds-fullbr-2b (* A0 REDS ~12:25Z): FULL COUNT list 2 (88 gates + DERIVED 8 of 46) on c6ff5cd98, after fullbr-6 in A0 REDS' order -> helper 25 in parallel on its own machine (after it closes reds-pre-1)
