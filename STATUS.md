@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-24 04:22Z
+# WORKER-2 status, 2026-12-24 04:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **zones-full-1/master-M03**, started 03:53Z
+- **flr-3/A**, started 04:28Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -886,6 +887,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:53 zones master M02: TOUR FAIL (2) / (4) / (1) / PASS (the same shards as the branch), UISMOKE-PHONEFLY FAIL with the same error ('the phone test flight is not on the test field (flat true)'), MICRO FAIL, MISSIONFEAS FAIL (2), OBSTACLE FAIL: all also red on master. 10 gates checked so far, all red on master too. M03 running
 - 04:19 flr-2 (* Pilot, probe, ~15 min) running in a throwaway worktree (wta8) at 3d3d87238: build, flr-1's two page shapes, _pp_probe.js pushPull 700 fit / nofit; out claude/ci-results-flr-2
 - 04:22 flr-2 DONE 78c07cb85 (claude/ci-results-flr-2): fit: APPR 27.4 (Vref 29.6, flap 0.85), go-around floating at 255 s (534 m left) and 518.3 s (535 m left), no STOPPED in 700 s; nofit: APPR 27.3 (Vref 29, flap 1), STOPPED 262.6. Both exit 0; wta8 removed
+- 04:28 flr-3 (* Pilot): part A (probe, 416ab4f5d) running here in a throwaway worktree (wta9); part B (14 p-side gates + APSMOOTH alone, 50670a7e2) offered to HELPER-E (idle) as 3 lines + APSMOOTH; if it declines, it runs here when a lane frees. Out claude/ci-results-flr-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
