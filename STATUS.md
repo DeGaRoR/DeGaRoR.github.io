@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T12:21:55Z (UTC)
+- updated: 2026-12-24T12:24:11Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-skiplough-gates (* Deform; FIX f57a00a72 vs BASE master 9bc7a13a5): building both trees
-- last progress: 2026-12-24T12:21:55Z deform-skiplough-gates received; worktrees made, builds running
+- running: dsk-a-fix (alone; deform-skiplough-gates)
+- last progress: 2026-12-24T12:24:11Z dsk-a-fix starts (alone)
 
 ## Queue (in order)
 (queue empty: every job received so far is DONE; the last order is kept in the worker's history)
