@@ -3176,7 +3176,13 @@ function makePilot(sim, def, world, opts) {
         // is the elevator's alone
         const cap = highThrust ? 0 : cap0;
         const tight = ap.shortFld && flLeft < stopDistShort(V) + 40, sinkNow = -vcg[1];
-        pAsst = clamp(pAsst + (sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
+        // FLARE-RISE (Planes' reds-shapefit-1, 24 Dec: the Skymaster-alike's game birth, 1009 kg, Vs 27.1, a push-pull twin): THE
+        // CUSHION NEVER HOLDS THE AEROPLANE UP. Its hold-off sat on 0.22-0.29 of elevator - neither past 0.30 nor under 0.22 - at
+        // 31.4 m/s, on the 1.15 Vs0 floor, so the assist wound up to its 0.30 and nothing took it off: two IO-360s at 0.30 climbed
+        // it +0.3 to +1.0 m/s from 1.4 m and it floated to 'go-around floating with 428 m left', twice. Rising in the flare the
+        // assist comes off (1/s), as on a tight strip
+        const rising = vcg[1] > 0.15;
+        pAsst = clamp(pAsst + (rising ? -1.0 : sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
         if (pAsst > 0) c.thr = clamp(c.thr + pAsst, 0, 1);
       } else pAsst = 0;
       AF.fd = { pitch: SV.thCA, bank: SV.phCA };
