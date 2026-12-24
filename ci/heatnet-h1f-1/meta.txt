@@ -6,3 +6,12 @@ UTC start: 2026-12-23T13:21:46Z; nproc 4; node v22.24.0; mem 15 GB
 gates: 504 rows (core 460 + full 44) parsed as text from tools/run_gates.js; 22 SKIPPED-BROWSER + 1 SKIPPED-TIMING withheld (summary.txt); 481 run in 44 batches (batches.txt), INSTANT / INSTANTREL / DERIVED each alone
 per batch Bnn (from flyDiy/): node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batch line>
 a Chrome watchdog kills any chrome/chromium process during the runs and logs it (chrome_watch.log); CLOUD, ASSETS, SHEETWORKER were flagged by the scan but only mention a browser tool (existsSync / comments / a --browser option), so they run under the watchdog
+card batches ended: 2026-12-24T10:48:21Z (B01..B44)
+reruns alone, once each (memory kills in B16/B17/B34), from wth/flyDiy, HEAD checked: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=<G> -> R-<G>.log: ROUNDTRIP FAIL (5), STRIPWORKER PASS, STRIPINC PASS, PARKED PASS; the rerun's verdict is the counted one
+master side: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (origin master, committed build, no build), worktree wtm/flyDiy, HEAD checked before every batch = expected
+  per batch Mnn (mbatches.txt; the 46 card FAIL gates plus STRIPWORKER, which was in the list before its rerun passed; INSTANT and DERIVED each alone): node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batch line>
+  M05's ROUNDTRIP had a row "exit null" (memory) -> rerun alone once on master: --jobs=1 --only=ROUNDTRIP -> MR-ROUNDTRIP.log: FAIL (5), the same rows; the comparison uses it
+  comparison: master.txt (by FAIL row: NEW / same / same~ (only numbers or hashes differ) / only on master); ROUNDTRIP's "only on master" rows are the same two rows printed one more time in the master log
+  timing-flavoured rows in the list (not withheld, since the gate's verdict is not only a wall-clock limit): WATERDAMP's NEW row (a median frame ms ratio), TOW's only-on-master PERF row (frame ms)
+UTC end: 2026-12-24T21:48:27Z
+no browser process was seen by the watchdog during the runs (chrome_watch.log holds only the note on the first watchdog)

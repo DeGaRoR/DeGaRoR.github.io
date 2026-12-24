@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 435 PASS / 46 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 481 of 481 gates, 44 of 44 batches
+DONE heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 435 PASS / 46 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING)
 
 COUNTS: PASS 435, FAIL 46, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
