@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 433 PASS / 46 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 481 of 481 gates, 44 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 434 PASS / 46 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 481 of 481 gates, 44 of 44 batches
 
-COUNTS: PASS 433, FAIL 46, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 434, FAIL 46, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -421,8 +421,7 @@ PAVEXACT               PASS       B16   GATE PAVEXACT: PASS
 STRIPWORKER            PASS       B17   GATE STRIPWORKER: FAIL  [first run FAIL (B17); rerun alone --jobs=1: PASS]
 ROADLOD                PASS       B17   GATE ROADLOD: PASS
 SMALLFAR               PASS       B17   GATE SMALLFAR: PASS
-STRIPINC               NO VERDICT B17   NO VERDICT (no GATE line)
-      (exit code null)
+STRIPINC               PASS       B17   NO VERDICT (no GATE line)  [first run NO VERDICT (B17); rerun alone --jobs=1: PASS]
 PATCHWORKER            PASS       B17   GATE PATCHWORKER: PASS
 COMPSTEPS              PASS       B17   GATE COMPSTEPS: PASS
 GARAGEFIRST            PASS       B17   GATE GARAGEFIRST: PASS

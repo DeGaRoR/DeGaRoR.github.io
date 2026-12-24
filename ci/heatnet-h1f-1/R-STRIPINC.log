@@ -1,0 +1,12 @@
+### R-STRIPINC 2026-12-24T11:24:16Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=STRIPINC
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13476 ms; the full repaint 42953 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   396.2 s
+total            396.2 s
+
+BATTERY: PASS
+### R-STRIPINC END 2026-12-24T11:30:52Z rc=0
