@@ -1,6 +1,10 @@
 RUNNING t2-b: batch 1 of 3 since 2026-12-24T11:44:30Z
-G1 (not run yet)
+G1 exit 0: cd flyDiy && echo "SIDE branch HEAD $(git rev-parse HEAD)"; node tools/_framecost_check.js > /workspace/worker6/t2-b-files/framecost_branch.txt 2>&1; echo "EXIT branch framecost $?"; node tools/_framecost_check.js --census cub > /workspace/worker6/t2-b-files/census_cub_branch.json 2>&1; echo "EXIT branch census cub $?"; node tools/_framecost_check.js --census cessna > /workspace/worker6/t2-b-files/census_cessna_branch.json 2>&1; echo "EXIT branch census cessna $?"
+   SIDE branch HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb
+   EXIT branch framecost 1
+   EXIT branch census cub 0
+   EXIT branch census cessna 0
 G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(SIDE |EXIT |BASE ))
-files: ./ (6 files, from /workspace/worker6/t2-b-files)
+files: ./ (9 files, from /workspace/worker6/t2-b-files)

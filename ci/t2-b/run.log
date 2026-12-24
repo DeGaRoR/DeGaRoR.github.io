@@ -13,3 +13,11 @@ HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb, checked
 tools/flight_core.js (5347.0 KB), index.html (21906.8 KB), dev.html (175.6 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build aef35f481ac7 (513 named inputs), 2767 ms
 
 ##### S3-build exit 0 (2026-12-24T11:44:26Z)
+
+##### G1 (2026-12-24T11:44:34Z): cd /workspace/wt-t2-b && cd flyDiy && echo "SIDE branch HEAD $(git rev-parse HEAD)"; node tools/_framecost_check.js > /workspace/worker6/t2-b-files/framecost_branch.txt 2>&1; echo "EXIT branch framecost $?"; node tools/_framecost_check.js --census cub > /workspace/worker6/t2-b-files/census_cub_branch.json 2>&1; echo "EXIT branch census cub $?"; node tools/_framecost_check.js --census cessna > /workspace/worker6/t2-b-files/census_cessna_branch.json 2>&1; echo "EXIT branch census cessna $?"
+SIDE branch HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb
+EXIT branch framecost 1
+EXIT branch census cub 0
+EXIT branch census cessna 0
+
+##### G1 exit 0 (2026-12-24T11:59:25Z)
