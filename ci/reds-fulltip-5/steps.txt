@@ -33,3 +33,5 @@ line 16 start 23:03:16Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 16 exit 0 23:05:51Z
 line 17 start 23:05:54Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
 line 17 exit 1 23:19:48Z
+line 18 start 23:19:50Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
+line 18 exit 0 23:35:46Z
