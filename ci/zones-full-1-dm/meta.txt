@@ -3,3 +3,7 @@ every gate id of the 23 known on master (made-up-id check)
 D01 main: start 2026-12-24T04:54:38Z
 D01 main: end 2026-12-24T05:13:29Z ===== EXIT 1 2026-12-24T05:13:29Z
 D01: to rerun alone: none
+D01 main pushed: 40e538efb7 CI zones-full-1-dm 05:13:32
+D02 main: start 2026-12-24T05:13:53Z
+D02 main: end 2026-12-24T05:34:37Z ===== EXIT 1 2026-12-24T05:34:37Z
+D02: to rerun alone: none
