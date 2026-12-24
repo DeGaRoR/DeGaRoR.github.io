@@ -1,0 +1,4 @@
+RUNNING
+JOB labw-gates-4 (partial: branch side only). Results live in ci/labw-gates-4/ at the top level (WORKER-5's owner's rule), not flyDiy/ci/labw-gates-4 as the job file says.
+Branch cb742a7272 first run: UISMOKE PASS, LABEND PASS, BOOT PASS, BOOTLIFT FAIL (1), FLYPOSE PASS, INSTANT FAIL (1 row(s) differ), INSTANTREL NO VERDICT ([spawn error] ETIMEDOUT after 1800000 ms; rerun alone pending), COMMITHYGIENE PASS, CREWLOAD PASS, CREWSEATS PASS, STAGES PASS, LAZY FAIL (1).
+Base not yet run.
