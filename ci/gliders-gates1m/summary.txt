@@ -26,38 +26,38 @@ BEAMSIMD  GATE BEAMSIMD: PASS
 SUBSTEP  GATE SUBSTEP: PASS
 PACE  GATE PACE: PASS
 FLIGHTREC  GATE FLIGHTREC: PASS
-RECDIVERGE  not run yet
-AUDIO  not run yet
-BOOMBOX  not run yet
-MIXLEAD  not run yet
-DAY  not run yet
-CLOCK  not run yet
-CLOCKBAKE  not run yet
-CLIMATE  not run yet
-WEATHERPLAN  not run yet
-SOILWET  not run yet
-FOG  not run yet
-ATMO  not run yet
-FMIST  not run yet
-CLOUD  not run yet
-CLOUDSOFT  not run yet
-CLOUDGHOST  not run yet
-FARSLOTS  not run yet
-RAIN  not run yet
-SWAY  not run yet
-GE  not run yet
-FLAPS  not run yet
-STOL  not run yet
-STRESS  not run yet
-FLIGHTSCRIPT  not run yet
-GEN  not run yet
-PILOT  not run yet
-PILOTCANFLY  not run yet
-NAV  not run yet
-STRIPSURF  not run yet
-SOFTGROUND  not run yet
-TAKEOFF  not run yet
-RADIALDIV  not run yet
+RECDIVERGE  GATE RECDIVERGE: PASS
+AUDIO  GATE AUDIO: PASS
+BOOMBOX  GATE BOOMBOX: PASS
+MIXLEAD  GATE MIXLEAD: PASS
+DAY  GATE DAY: PASS
+CLOCK  GATE CLOCK: PASS
+CLOCKBAKE  GATE CLOCKBAKE: PASS
+CLIMATE  GATE CLIMATE: PASS
+WEATHERPLAN  GATE WEATHERPLAN: PASS
+SOILWET  GATE SOILWET: PASS
+FOG  GATE FOG: PASS
+ATMO  GATE ATMO: PASS
+FMIST  GATE FMIST: PASS
+CLOUD  GATE CLOUD: PASS
+CLOUDSOFT  GATE CLOUDSOFT: FAIL
+CLOUDGHOST  GATE CLOUDGHOST: PASS
+FARSLOTS  GATE FARSLOTS: PASS
+RAIN  GATE RAIN: PASS
+SWAY  GATE SWAY: PASS
+GE  GATE GE: PASS
+FLAPS  GATE FLAPS: PASS
+STOL  GATE STOL: PASS
+STRESS  GATE STRESS: PASS
+FLIGHTSCRIPT  GATE FLIGHTSCRIPT: PASS
+GEN  GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS
+PILOT  GATE PILOT: PASS | GATE PILOT: PASS | GATE PILOT: PASS
+PILOTCANFLY  GATE PILOTCANFLY: PASS
+NAV  GATE NAV: PASS
+STRIPSURF  GATE STRIPSURF: PASS
+SOFTGROUND  GATE SOFTGROUND: PASS
+TAKEOFF  GATE TAKEOFF: FAIL
+RADIALDIV  GATE RADIALDIV: FAIL (3)
 PILOTACT  not run yet
 TAXICLEAR  not run yet
 TOUR  not run yet
@@ -504,5 +504,20 @@ GENPAIRS  not run yet
 BUILT  not run yet
 LAZY  not run yet
 
-totals: PASS 27 / FAIL 0 / NO VERDICT 0 / not run yet 477  (of 504 gates)
+totals: PASS 56 / FAIL 3 / NO VERDICT 0 / not run yet 445  (of 504 gates)
+
+--- CLOUDSOFT FAIL rows ---
+  FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+GATE CLOUDSOFT: FAIL
+
+--- TAKEOFF FAIL rows ---
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+
+--- RADIALDIV FAIL rows ---
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
 

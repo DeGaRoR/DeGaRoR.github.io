@@ -1976,3 +1976,316 @@ GATE FLIGHTREC: PASS
 [run_gates] 529/569 jobs done · running SKIP-AMPHIB 358 s
 [run_gates] 529/569 jobs done · running SKIP-AMPHIB 388 s
 [run_gates] 529/569 jobs done · running SKIP-AMPHIB 418 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 448 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 478 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 508 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 538 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 568 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 598 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 628 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 658 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 688 s
+[run_gates] 529/569 jobs done · running SKIP-AMPHIB 719 s
+[run_gates] 530/569 jobs done · running APSMOOTH 19 s
+[run_gates] 530/569 jobs done · running APSMOOTH 49 s
+[run_gates] 530/569 jobs done · running APSMOOTH 79 s
+[run_gates] 530/569 jobs done · running APSMOOTH 109 s
+[run_gates] 530/569 jobs done · running APSMOOTH 139 s
+[run_gates] 530/569 jobs done · running APSMOOTH 169 s
+[run_gates] 530/569 jobs done · running APSMOOTH 199 s
+[run_gates] 530/569 jobs done · running APSMOOTH 229 s
+[run_gates] 530/569 jobs done · running APSMOOTH 259 s
+[run_gates] 530/569 jobs done · running APSMOOTH 289 s
+[run_gates] 530/569 jobs done · running APSMOOTH 319 s
+[run_gates] 530/569 jobs done · running APSMOOTH 349 s
+[run_gates] 530/569 jobs done · running APSMOOTH 379 s
+[run_gates] 530/569 jobs done · running APSMOOTH 409 s
+[run_gates] 530/569 jobs done · running APSMOOTH 439 s
+[run_gates] 530/569 jobs done · running APSMOOTH 469 s
+[run_gates] 530/569 jobs done · running APSMOOTH 499 s
+[run_gates] 530/569 jobs done · running APSMOOTH 529 s
+[run_gates] 530/569 jobs done · running APSMOOTH 560 s
+[run_gates] 530/569 jobs done · running APSMOOTH 590 s
+[run_gates] 530/569 jobs done · running APSMOOTH 620 s
+[run_gates] 530/569 jobs done · running APSMOOTH 650 s
+[run_gates] 530/569 jobs done · running APSMOOTH 680 s
+[run_gates] 530/569 jobs done · running APSMOOTH 710 s
+[run_gates] 530/569 jobs done · running APSMOOTH 740 s
+[run_gates] 530/569 jobs done · running APSMOOTH 770 s
+[run_gates] 530/569 jobs done · running APSMOOTH 800 s
+[run_gates] 530/569 jobs done · running APSMOOTH 830 s
+[run_gates] 530/569 jobs done · running APSMOOTH 860 s
+[run_gates] 530/569 jobs done · running APSMOOTH 890 s
+[run_gates] 530/569 jobs done · running APSMOOTH 920 s
+[run_gates] 530/569 jobs done · running APSMOOTH 950 s
+[run_gates] 530/569 jobs done · running APSMOOTH 980 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1010 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1040 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1070 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1100 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1130 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1160 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1190 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1220 s
+[run_gates] 530/569 jobs done · running APSMOOTH 1250 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 16 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 46 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 76 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 106 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 136 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 166 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 196 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 226 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 256 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 286 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 317 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 347 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 377 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 407 s
+[run_gates] 531/569 jobs done · running TREECRASH/0 437 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 16 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 46 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 76 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 106 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 136 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 166 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 196 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 226 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 256 s
+[run_gates] 532/569 jobs done · running TREECRASH/1 286 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 18 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 48 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 78 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 108 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 138 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 168 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 198 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 229 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 259 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 289 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 319 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 349 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 379 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 409 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 439 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 469 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 499 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 529 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 559 s
+[run_gates] 533/569 jobs done · running TREECRASH/2 589 s
+[run_gates] 534/569 jobs done · running DMGTYRE 16 s
+[run_gates] 534/569 jobs done · running DMGTYRE 46 s
+[run_gates] 534/569 jobs done · running DMGTYRE 76 s
+[run_gates] 534/569 jobs done · running DMGTYRE 106 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 4 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 34 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 64 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 94 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 124 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 154 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 184 s
+[run_gates] 535/569 jobs done · running RECDIVERGE 214 s
+=== RECDIVERGE ===
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"09dedb4c","chars":23082,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":538.9796332623828,"t":0.01666666666666668,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 7.6 s
+GATE WEATHERPLAN: PASS
+=== SOILWET ===
+  ok   a cold hour under 60 ms (1.6 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.3 s
+GATE SOILWET: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:41905/flyDiy/index.html?gfx=potato
+  .    boot gone after 102 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain sink"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Glider Field"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 6 / 147"}
+  .    the cover is up (128 s): {"up":true,"state":"loading","busy":true,"current":"first light 289 / 289"}
+  .    fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+  .    Go pressed (2 of 8), the cover up 132 s so far
+  .    fly check after press 2: sim t 0.06666666666666639 -> 0.11666666666666609, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.22]; in the chase frame true {"x":0,"y":0,"z":0.0259,"front":true,"dist":19.31}
+  ok   [potato] 4 the boot and fly(): flying, the AA rendering
+  ok   [potato] 5 the scene target at zero samples with a depth texture (before null, after {"tier":"msaa4","mark":0,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [potato] 6 the clouds live, the zero-sample copy ran 14 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":53,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":67,"err":0,"rebind":0,"dc":1})
+  ok   [potato] 7 no page exception from the load through the frames (0)
+  .    [potato] 629 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:42699/flyDiy/index.html?gfx=potato
+  .    boot gone after 79 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground fields"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Glider Field"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Glider Field"}
+  FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/workspace/wt-gliders-gates1m/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [aaoff] 684 s
+GATE CLOUDSOFT: FAIL
+(exit code 1)
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== FLIGHTSCRIPT ===
+  ok   5 a sample a second, each with its phase, height and speed  (669 samples for 669.5 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== GEN ===
+--- shard 0/4 (232.3 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (256.2 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 2/4 (244.7 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 3/4 (248.3 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== PILOT ===
+--- shard 0/3 (144.4 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 22 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (127.6 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (174.0 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (15.8 s)
+GATE PILOTCANFLY: PASS
+=== NAV ===
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== STRIPSURF ===
+(15.1 s)
+GATE STRIPSURF: PASS
+=== SOFTGROUND ===
+(90 s)
+GATE SOFTGROUND: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 16.0 s CPU, 15.6 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 536/569 jobs done · running DMGFPS 8 s
