@@ -1,0 +1,8 @@
+# JOB labw-bootlift-1: a BOOTLIFT diagnosis for * Garage · phone UI via A0 Assist. Node page, no browser, --jobs=1. Out: claude/ci-results-labw-bootlift-1 (commit flyDiy/ci/labw-bootlift-1 only; never a build or a source file). ~30-45 min.
+# For each SIDE: s1 = claude/ready/lab-workers-3 e8a37d976a, s2 = claude/ready/lab-workers-2 cbb9f096ae, one after the other:
+#   git fetch -q origin claude/ready/lab-workers-3 claude/ready/lab-workers-2 && git checkout -q -f <sha> && test "$(git rev-parse --short=10 HEAD)" = "<sha>" || exit 9
+#   O=flyDiy/ci/labw-bootlift-1; mkdir -p $O; (cd flyDiy && node tools/build.js > ci/labw-bootlift-1/<side>_build.log 2>&1)
+#   (cd flyDiy && node tools/_bootlift_check.js --child hard > ci/labw-bootlift-1/<side>.log 2>&1)
+#   s1 ONLY, also: (cd flyDiy && BOOTLIFT_QUERY='seedwarm=0' node tools/_bootlift_check.js --child hard > ci/labw-bootlift-1/s1_seedwarm0.log 2>&1)
+#   move $O aside; git checkout -q -f -- . ; restore it before the next side
+# summary.txt: per run, its LAST stdout line word for word (the child's JSON: end.state, fails, steps, vS, looks); the logs whole beside it.
