@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T07:14:14Z (UTC)
+- updated: 2026-12-24T07:23:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, brutus-1 9bc7a13a5..df5e50ba9, ROUNDTRIP first-40-frames row)
-- last progress: 07:14Z steps 3; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
-- queue: 1. livery-skinsurf-1 (from * Livery; jobs/livery_skinsurf_1.sh @ 7cf85df2a, A efe3a75c9 / B c3e527099, 31 node gates): RUNNING ON HELPER session_01RorUqGk9w8urMmDoVeHLQq (started 06:23Z). DMGGLASS removed from the script's list = SKIPPED-BROWSER (it launches headless Chrome; W8 is node only); BENCH, ASSETS, LIVERYFRAME checked node-only and kept.
+- last progress: 07:23Z steps 3; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
+- queue: 1. livery-skinsurf-2 (from * Livery; jobs/livery_skinsurf_2.sh @ d9aff3a0a, A a3afe4d99, 31 node gates + SKINMAT --selftest): RUNNING ON HELPER session_01RorUqGk9w8urMmDoVeHLQq (sent 07:2xZ); DMGGLASS = SKIPPED-BROWSER.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -59,6 +59,7 @@
 - reds-ws582-4 (from * A0 REDS; 4262ee989 run6.sh, 7 cards x 4 modes, no build): END 0, 28 runs, none cut; GATE ARCHETYPES 13 PASS / 15 FAIL. 'all' mode completes the circuit on 6 of 7 cards (mw5 rejected-takeoff in every mode); 'game' fails on 6 of 7 (p38 passes all four). Grid in summary.txt. out: claude/ci-results-reds-ws582-4 @ acbf4b521699
 - reds-gg-1 (from * A0 REDS; 991ae3bd0 ci/reds-gg/run.sh, _geargap.js, no build): END 0, both node runs exit 0, geargap.json 19 specs, .err empty. NOT ON ITS WHEELS: skymaster:game 5/5, pittsAlike:game 5/5, twinBush:game 2/5 (full cabin), floats and twinFloats 5/5 (no wheel stations read: mainX ?). out: claude/ci-results-reds-gg-1 @ 36cebc462004
 - reds-gear-1 (from * A0 REDS; 3021bc7d8 run7.sh, 7 cards x game/gx/gxtw + _gearseat_probe, no build): END 0, 21 runs none cut, GATE ARCHETYPES 5 PASS / 16 FAIL; with gear.x removed pittsAlike flies (ok/ok), skymaster's mains move from 0.81 behind to 1.92 (onto its wheels, still FAIL null/FAIL), p38 still flies but reads NOT ON ITS WHEELS; probe exit 0. out: claude/ci-results-reds-gear-1 @ de40cdf48a12
+- livery-skinsurf-1 (from * Livery; jobs/livery_skinsurf_1.sh @ 7cf85df2a, one change: DMGGLASS removed = SKIPPED-BROWSER): run by W8's helper session_01RorUqGk9w8urMmDoVeHLQq. A efe3a75c9 vs B c3e527099, 31 gates each: same verdicts except SKINMAT (A FAIL, B PASS); FAIL on both: ASSETS, MEDIA, PARTS, PROGRAMS. Fold-only rows: 2 SKINMAT rows (defines carries something other than AEROSKIN_SURF; projector field/box choice not a mix). out: claude/ci-results-livery-skinsurf-1 @ 3cb48998ea9c
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
