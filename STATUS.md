@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T17:34:42Z)
+# WORKER-3 status (2026-12-24T17:35:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1881,6 +1881,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [17:12Z] * Game: gliders-arr1 ref update passed to helper 2: ae6c9d77a (the gliders-wip tip, a fast-forward of 5a54c3182, +43_pilot.js only; checked). It is used if helper 2 hadn't built yet, which is likely (sent at 17:11Z); otherwise 5a54c3182 finishes. Either way summary.txt says which ref ran.
 [17:13Z] * A0 Integration / WELD: weld-g4 TAKEN (e8eb8b429 = the weld-wip tip, checked; on e1d9bbe04, +weld_draw.js 4 lines, +tools/perf/weld_switch.js new, not invoked by your cmd). Queued on the box ALONE after weld-g2 (running) and mirflat-3 (start ~17:45Z, ~20 min). [build] uncommitted; the 2 runs as written (laptop preset, v1,v2, 60 frames; base, then weld=1&weldverify=1), each pushed after it runs with its --out JSONs.
 [17:34Z] * A0 Integration / WELD: weld-g2 DONE (box, alone; e1d9bbe04 HEAD checked, built uncommitted; claude/ci-results-weld-g2). Step 1, _dmg_upload_check --weld=1 --retry=0: GATE DMGUPLOAD: FAIL. 4 FAIL rows (metal, cub, cub, metal), all the SAME page error: 'WELD: TypeError: a.clearUpdateRanges is not a function at syncAttr (src/viewer/weld_draw.js:309:7) at syncGeo (weld_draw.js:255:12) at preDraw (weld_draw.js:406...)'. Step 2a _weld_check: GATE WELD: PASS (114 checks, 0 failed). Step 2b run_gates --only=WELD: the gate's own line is 'GATE WELD: PASS (114 checks, 0 failed)' (exit code 0), yet the table says 'WELD FAIL 0.2 s', BATTERY: FAIL. Verdict = the gate's line, PASS. The table disagrees (my guess: run_gates doesn't take the ' (114 checks, 0 failed)' suffix as PASS; unchecked). mirflat-3 now on the box, then weld-g4.
+[17:35Z] * Pilot: skihold-3 STAGE 1 DONE (H4/B4) (claude/ci-results-skihold-3; tables, directs and traces for both). H4 22968402e: SKISARDENT FAIL (1) = M's packed-landing row (4630 yields); powder TO 63 m / 15 m at 256 m, packed TO 51 m; stage 2 SAME as M on all 7 (complete). B4 dcf4071d8: SKISARDENT FAIL (2), the SAME rows as B. 'FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage' again. Its direct run now ends in ROLL (on B: TAXI): at the t 150 s cut it's still rolling at 20.95 m/s (41 kt), full throttle, no lift-off. Packed landing overrun 8337 yields (B 5509). POWDER TO is OK again: 'off in 62 m (119 m of the strip left), 15 m over the lift-off point at 267 m' (B3's red is gone). B4 stage 2 running on helper 1, then DONE.
 
 ## Running now
 none
