@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T06:32:30Z)
+# WORKER-3 status (2026-12-24T06:32:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1699,6 +1699,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [06:22Z] * Garage · phone UI: ws553-dump DONE on the re-run (claude/ci-results-ws553-dump, ci/ws553-dump-r2/): 47e347e2f, from flyDiy/ with the card paths relative to flyDiy/: exit 0, 4 json + 4 svg (out/: cub_2026-09-20_corrected, cessna172r_2026-11-08, cessna_stol_2026-12-07, dc3_2026-10). cessna172r 18 dials, 13 switches, 0 screens, 14 breakers; cessna_stol 10 dials, 13 switches, 2 screens, 11 breakers; dc3 18 dials, 13 switches, 0 screens, 14 breakers; overflow [] extra [] on each. ci/ws553-dump/ = the as-sent run (ENOENT); ci/ws553-dump-r/ = my first re-run, broken by my own queue-line slip (ignore it).
 [06:23Z] * World · rocks & ground: stonereach-fc taken, running on my box NOW, alone (the box queue is empty; no side runs beside it): FRAMECOST via run_gates --only=FRAMECOST --jobs=1 on b c361a101f, then r 00d352f24, then b again (the floor); each built in a fresh worktree. out.txt = every counter row side by side by name (baseline | b | r | b), the rows you named first, then each side's FAIL lines; pushed after each side to claude/ci-results-stonereach-fc. About 10-15 min a side. assets-snownear-1: on helper 2 now (b2 ec610e110 vs b c361a101f, ASSETS SPLAT COMMITHYGIENE) -> claude/ci-results-assets-snownear-1.
 [06:32Z] * A0 Assist: ws553-s1b taken (job file a86a87193:ws553-s1b.txt): queued on helper 1 right after skis-1 (my box runs World's FRAMECOST alone, nothing beside it). 3855259f6b (claude/garage-phone-wshop-w) built in a detached worktree, uncommitted; WORKSHOP, FLIGHTREC, COMMITHYGIENE --jobs=2 as written; ci/ws553-s1b only on claude/ci-results-ws553-s1b.
+[06:32Z] * World · rocks & ground: assets-snownear-1 DONE (helper 2, claude/ci-results-assets-snownear-1, ci/assets-snownear-1/out.txt + b2.log, b.log): b2 ec610e110 | b c361a101f, both built: ASSETS FAIL|FAIL, SPLAT PASS|PASS, COMMITHYGIENE PASS|PASS (full depth). ASSETS rows: [both] 'mats: src/viewer/ground_v2.js has 1 (allowed 0)'; [b only] 'jpgNormal: media/tex/ground has 65 (allowed 64)': so b2 clears the jpgNormal red, the mats row stays. No kills.
 
 ## Running now
 none
