@@ -1,0 +1,10 @@
+### B30 2026-12-24T05:54:28Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SIMWORKER-FLOAT,SKIP-AMPHIB,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 30 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 60 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 90 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 120 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 150 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 180 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 210 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 240 s
+[run_gates] 0/12 jobs done · running SIMWORKER-FLOAT 270 s
