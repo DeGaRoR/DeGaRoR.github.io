@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 66 PASS / 6 FAIL / 0 NO VERDICT / 109 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 78 PASS / 6 FAIL / 0 NO VERDICT / 97 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -75,18 +75,18 @@ per gate:
   B34 HITBOX: PASS
   B34 HYDRODYN: PASS
   B34 WATER: PASS
-  B35 DRYHULL: PENDING
-  B35 DUST: PENDING
-  B35 SNOWMUDFX: PENDING
-  B35 SINKVIS: PENDING
-  B35 MUDCOAT: PENDING
-  B35 DEPOSITCOST: PENDING
-  B35 MIRROWN: PENDING
-  B35 HULLOVER: PENDING
-  B35 MUDDEPOSIT: PENDING
-  B35 GFXLOOK: PENDING
-  B35 MUDFLY: PENDING
-  B35 SNOWFLY: PENDING
+  B35 DRYHULL: PASS
+  B35 DUST: PASS
+  B35 SNOWMUDFX: PASS
+  B35 SINKVIS: PASS
+  B35 MUDCOAT: PASS
+  B35 DEPOSITCOST: PASS
+  B35 MIRROWN: PASS
+  B35 HULLOVER: PASS
+  B35 MUDDEPOSIT: PASS
+  B35 GFXLOOK: PASS
+  B35 MUDFLY: PASS
+  B35 SNOWFLY: PASS
   B36 WHEELSIZE: PENDING
   B36 ROUGHWHEEL: PENDING
   B36 MUDLADDER: PENDING
@@ -237,4 +237,6 @@ B33 START 2026-12-24T04:29:26Z PARKING,FENCES,ROCKS,WATERRAMP,PIERS,SCENERYED,PA
 B33 END 2026-12-24T04:39:31Z rc=0
 B34 START 2026-12-24T04:39:33Z BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN,WATER
 B34 END 2026-12-24T04:50:02Z rc=0
+B35 START 2026-12-24T04:50:05Z DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,MUDFLY,SNOWFLY
+B35 END 2026-12-24T04:56:15Z rc=0
 

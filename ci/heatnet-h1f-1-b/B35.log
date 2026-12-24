@@ -1,0 +1,74 @@
+[run_gates] 0/12 jobs done · running MUDFLY 30 s, SNOWFLY 30 s
+[run_gates] 0/12 jobs done · running MUDFLY 60 s, SNOWFLY 60 s
+[run_gates] 0/12 jobs done · running MUDFLY 90 s, SNOWFLY 90 s
+[run_gates] 0/12 jobs done · running MUDFLY 120 s, SNOWFLY 120 s
+[run_gates] 0/12 jobs done · running MUDFLY 150 s, SNOWFLY 150 s
+[run_gates] 0/12 jobs done · running MUDFLY 180 s, SNOWFLY 180 s
+[run_gates] 0/12 jobs done · running MUDFLY 210 s, SNOWFLY 210 s
+[run_gates] 0/12 jobs done · running MUDFLY 240 s, SNOWFLY 240 s
+[run_gates] 0/12 jobs done · running MUDFLY 270 s, SNOWFLY 270 s
+[run_gates] 0/12 jobs done · running MUDFLY 300 s, SNOWFLY 300 s
+[run_gates] 1/12 jobs done · running MUDFLY 330 s, MUDDEPOSIT 23 s
+=== DRYHULL ===
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+[run_gates] 5/12 jobs done · running MIRROWN 3 s, HULLOVER 1 s
+=== DUST ===
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 4.4 s
+GATE DUST: PASS
+=== SNOWMUDFX ===
+(1 s)
+GATE SNOWMUDFX: PASS
+=== SINKVIS ===
+(2 s)
+GATE SINKVIS: PASS
+=== MUDCOAT ===
+(4 s)
+GATE MUDCOAT: PASS
+=== DEPOSITCOST ===
+PASS a cell of 0.17 m, 67 x 50 x 17: 20 updates, 0 numbers differ, 0 bytes
+PASS the control, the runs a cell short: 4791 numbers differ - the comparison does see it
+GATE DEPOSITCOST: PASS
+=== MIRROWN ===
+PASS and in parts again
+PASS a capture's frames by the eye's step: 0.01 m: 5, 0.1 m: 5, 0.5 m: 5, 0.9 m: 3, 1.2 m: 2 (5 at the most)
+GATE MIRROWN: PASS
+=== HULLOVER ===
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 140 ms, 20 s run 258 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 153 ms, 20 s run 204 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== GFXLOOK ===
+(13 ms)
+GATE GFXLOOK: PASS
+=== MUDFLY ===
+  PC-6 (drafting, wheels)       54      57      60      68      84      95   gets off at every f          4.6 cm, 4.8 cm, 9.9 cm
+  (360 s)
+GATE MUDFLY: PASS
+=== SNOWFLY ===
+  FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
+  (308 s)
+GATE SNOWFLY: PASS
+
+──────── summary ────────
+DRYHULL   PASS     9.5 s
+DUST      PASS     4.4 s
+SNOWMUDFX PASS     0.6 s
+SINKVIS   PASS     1.8 s
+MUDCOAT   PASS     4.6 s
+DEPOSITCOST PASS     3.9 s
+MIRROWN   PASS     9.2 s
+HULLOVER  PASS     0.9 s
+MUDDEPOSIT PASS    35.4 s
+GFXLOOK   PASS     0.0 s
+MUDFLY    PASS   359.7 s
+SNOWFLY   PASS   307.8 s
+total            737.8 s
+wall             370.8 s  (jobs 2)
+
+BATTERY: PASS
