@@ -1,0 +1,6 @@
+sha: 90737603af05606e7d2873afb2d120113bfa992d
+HEAD 90737603af05606e7d2873afb2d120113bfa992d checked 21:31:53
+build exit 0 21:31:57
+zones_check exit 1 21:32:05
+zones_selftest exit 1 21:32:16
+out: claude/ci-results-zones-edit-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
