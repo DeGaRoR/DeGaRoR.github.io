@@ -79,7 +79,9 @@ const PAVEMENT = (() => {
   // strip's sections by difference (1 the base set, the macro, the damp; 2 + the mix / coarse sets, the passes, the lanes, the scour;
   // 3 + the wheel / tread blends, the marks; 4 + the edges, the side bands and grass, the wet; 5 + the tundra; the full page + the lights
   // and the blend). Own program key, set at load as pavceil
-  const PROF_N = (() => { const m = typeof location !== 'undefined' && /[?&]pavprof=([1-5])(?:&|$)/.exec(location.search || ''); return m ? +m[1] : 0; })();
+  // (?pavprof=r1..r5: the same exits for a ROAD's pixels - road:merged, 24 Dec: 2.9-3.7 ms at w15 rolling on the 1060)
+  const PROF_M = typeof location !== 'undefined' && /[?&]pavprof=(r?)([1-5])(?:&|$)/.exec(location.search || '');
+  const PROF_N = PROF_M ? +PROF_M[2] : 0, PROF_ROAD = !!(PROF_M && PROF_M[1]);
   const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
   // PAV-MASK (WS-579, 23 Dec; ON BY DEFAULT since the 1060 A/B (A0 24 Dec: exact, cheap) - w15 taxi ~0.9 ms, low ~1.4 ms, the strip's
   // pixels as two control loads differ; ?pavmask=0 is the A/B, the shipped text byte for byte). The 1060 split the passes' loop at w15 (gc1060, GPU ms): ~2 ms, all of it the
@@ -2392,7 +2394,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       ['    vec3 T = normalize(vPavT), Ng = normalize(vPavNg), Bv = normalize(cross(Ng, T));', 'dot(col, vec3(1.0)) + rough + nT.x + nT.y + wPav + wGrass + wBand + pudA'],
       ['    diffuseColor.rgb = col; diffuseColor.a = gPavA;', 'dot(col, vec3(1.0)) + rough + gPavA + gPavR + dot(gPavN, vec3(1.0))']][PROF_N];
     if (GLSL.map.split(EX[0]).length !== 2) throw new Error('PAV-PROF: exit ' + PROF_N + ' moved');
-    GLSL.map = GLSL.map.replace(EX[0], '    if (grassy && uPavDbg < 0.5 && (' + EX[1] + ') > -1e30) discard;   // PAV-PROF ' + PROF_N + '\n' + EX[0]);
+    GLSL.map = GLSL.map.replace(EX[0], '    if (' + (PROF_ROAD ? 'road && !isPoly' : 'grassy') + ' && uPavDbg < 0.5 && (' + EX[1] + ') > -1e30) discard;   // PAV-PROF ' + (PROF_ROAD ? 'r' : '') + PROF_N + '\n' + EX[0]);
   }
   if (ZERO_ON) {
     const k = '    diffuseColor.rgb = col; diffuseColor.a = gPavA;\n';
@@ -2912,7 +2914,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + PROF_N : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3193,7 +3195,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       return tableMat(THREE);
     }
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + PROF_N : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
