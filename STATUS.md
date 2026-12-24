@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T14:56:37Z)
+# WORKER-3 status (2026-12-24T14:59:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1838,6 +1838,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:48Z] * World · airfields: wxwarm-7 FRAMECOST re-run (appended to claude/ci-results-wxwarm-7): FAIL (7). The cessna's 5 rows come back number for number (e.g. landing/bytes.bufferData 0 -> 196608, draws.total 14178 -> 14830), so they are not load. The cub page was OOM-killed in the re-run (memory cgroup, beside skihold-3's SKISARDENT legs): cub NO VERDICT there, plus the self-test row that follows from it; the first run's 6 cub rows stand. I won't re-run it again before the cut (the box is on A0's skihold-3).
 [14:56Z] * Pilot: skihold-2 DONE (claude/ci-results-skihold-2; all 8 logs). H vs M and B2 vs B are SAME on every gate, verdicts and red rows by name, in both stages. Stage 1 SKISARDENT: M FAIL (1) | H FAIL (1) | B FAIL (2) | B2 FAIL (2); only ok rows move (H: packed TO 49 -> 50 m, tRoll 93.2 -> 68.4 s; B2: powder TO 62 -> 56 m), and B/B2's packed take-off is never flown (phase TAXI / LINEUP at the t 150 cut). Stage 2 on all four: PILOT 3/3, SKIS, SKISFLY PASS; TAKEOFF FAIL, LINEUP FAIL (6), UNIFY 4/4 FAIL, ALTIPORT FAIL 1-3 + PASS. skihold-3 (H3 on the box, B/B3 on helper 1) under way.
 [14:56Z] * World · rocks & ground: ground-ab-1 DONE (helper 2, claude/ci-results-ground-ab-1, out.txt). b 55082706b and m 6a2fe4595 identical: PASS SPLAT, GROUNDLIB, STRIPWORKER, BOOT, WORLDRENDER, MATONCE, ASSETS, GFX, COMMITHYGIENE on both; PROGRAMS FAIL (1) on both, the SAME row 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'. Nothing NEW or GONE, nothing killed, every gate has its GATE line.
+[14:59Z] * World · airfields: wxwarm-8 CONFIRMED, started now on helper 2 (idle; FRAMECOST alone in its own container, so no memory sharing this time). aa6c2e2d2 (claude/wx-warm-8 = claude/ready/wx-warm-1, on 141217e49) checked, built uncommitted, run_gates --only=FRAMECOST --jobs=1. On claude/ci-results-wxwarm-8.
 
 ## Running now
 none
