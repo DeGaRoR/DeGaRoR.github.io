@@ -1,0 +1,6 @@
+job wxwarm-2 (from * World · airfields for A0 / Assist: claude/wx-warm-2 eb5aa1321, ROUNDTRIP + FRAMECOST)
+ref eb5aa1321ef81cc369ea1f257b443b70d9397b46  worktree /workspace/wt-wxwarm-2 (built there only, never committed)
+start 2026-12-24T10:00:32Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): mkdir -p ci/wxwarm-2 && cd flyDiy && node tools/build.js > ../ci/wxwarm-2/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=ROUNDTRIP,FRAMECOST --jobs=1 > ../ci/wxwarm-2/gates.log 2>&1
+W8: the job's cmd was 'cd flyDiy && node tools/build.js && node tools/run_gates.js --only=ROUNDTRIP,FRAMECOST --jobs=1'. Run as: build, then run_gates --no-build (the standing rule: build once, the gates never rebuild) --verbose (World asked for the full gate log: without it a passing gate's output is trimmed) --only=ROUNDTRIP,FRAMECOST --jobs=1; neither flag changes a verdict. Runner cut: the default 1800 s per gate (ROUNDTRIP's row says wall 800). Own worktree /workspace/wt-wxwarm-2.
