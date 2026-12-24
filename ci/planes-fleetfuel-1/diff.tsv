@@ -1,0 +1,12 @@
+row	file	name	M.startL	Z.startL	M.startFrac	Z.startFrac	M.mass	Z.mass	M.load.vesselL	Z.load.vesselL
+11	builds/candidates/camel_2026-10.json	Camel-alike	100	85	1.000	1.000	?	?	100	85
+12	builds/candidates/dc3_2026-10.json	DC-3-alike	3110	4028	1.000	1.000	?	?	3110	4028
+38	builds/candidates/sailPlane.json	sailPlane	45	50	1.000	1.000	?	?	45	50
+56	builds/player/skymaster_2026-12-21.json	Skymaster	(absent)	90	(absent)	1.000	(absent)	?	(absent)	90
+95	tools/fixtures/test_copies/pc6_skis.json	Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)	144	492	1.000	1.000	?	?	144	492
+65	tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json	Test copy: four-engine starter	60	90	1.000	1.000	?	?	60	90
+123	builds/player/blue_plane_2026-12-20.json	Dart 20	(absent)	115	(absent)	1.000	(absent)	?	(absent)	115
+124	builds/player/blue_plane_4_2026-12-20.json	Dart 40	(absent)	143	(absent)	1.000	(absent)	?	(absent)	143
+125	builds/player/the_bee_2026-12-21.json	The Bee	(absent)	31	(absent)	1.000	(absent)	?	(absent)	31
+126	builds/player/baron_2026-12-20.json	Baron	(absent)	148	(absent)	1.000	(absent)	?	(absent)	148
+x	tools/fixtures/test_copies/pc6_skis.json	test copy	144	492	1.000	1.000	?	?	144	492

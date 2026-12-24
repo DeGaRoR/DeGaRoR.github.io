@@ -1,1 +1,23 @@
-RUNNING - planes-fleetfuel-1 (from * Planes), started 07:35:52Z by [CLOUD] WORKER-9
+DONE - planes-fleetfuel-1 (from * Planes, for A0), run by [CLOUD] WORKER-9.
+M = master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, Z = brutus c9e3d86e01d62af0eebc1b68d4d600085f6fcece. Each in a fresh detached worktree, HEAD checked, built (not committed); the SAME probe (be6eae4a1's tools/_scratch_fleetfuel.js, copied in untracked); run from flyDiy/.
+Row counts: M 102 rows, Z 107 rows; differing (startL, startFrac or def.mass) 11; THREW: M 1, Z 1.
+THREW on both sides, the same row: 52 builds/cessna172r_floats_2026-11-08.json Cessna 172 on floats (draft) -> ENOENT (that file is not in either tree).
+Notes (WORKER-9):
+- def.mass is '?' on EVERY row of both sides (the probe's f(def.mass) gives '?' when buildGen's def has no finite .mass), so no row differs on mass. startL/startFrac drive every diff row.
+- pc6_skis.json is in the list twice on both sides (plane-list row 95 and the probe's extra row 'x'). The join keys on file + its occurrence, so both rows show.
+- Z has 5 cards M has not (row 56 Skymaster, 123-126 Dart 20, Dart 40, The Bee, Baron): '(absent)' on M.
+- M's probe exit code was not recorded (its parent script was stopped so Z could start beside it). Its node process ran to its end: fleet_M.tsv ends with the same last row as Z's, and stderr is empty.
+
+diff.tsv:
+row	file	name	M.startL	Z.startL	M.startFrac	Z.startFrac	M.mass	Z.mass	M.load.vesselL	Z.load.vesselL
+11	builds/candidates/camel_2026-10.json	Camel-alike	100	85	1.000	1.000	?	?	100	85
+12	builds/candidates/dc3_2026-10.json	DC-3-alike	3110	4028	1.000	1.000	?	?	3110	4028
+38	builds/candidates/sailPlane.json	sailPlane	45	50	1.000	1.000	?	?	45	50
+56	builds/player/skymaster_2026-12-21.json	Skymaster	(absent)	90	(absent)	1.000	(absent)	?	(absent)	90
+95	tools/fixtures/test_copies/pc6_skis.json	Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)	144	492	1.000	1.000	?	?	144	492
+65	tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json	Test copy: four-engine starter	60	90	1.000	1.000	?	?	60	90
+123	builds/player/blue_plane_2026-12-20.json	Dart 20	(absent)	115	(absent)	1.000	(absent)	?	(absent)	115
+124	builds/player/blue_plane_4_2026-12-20.json	Dart 40	(absent)	143	(absent)	1.000	(absent)	?	(absent)	143
+125	builds/player/the_bee_2026-12-21.json	The Bee	(absent)	31	(absent)	1.000	(absent)	?	(absent)	31
+126	builds/player/baron_2026-12-20.json	Baron	(absent)	148	(absent)	1.000	(absent)	?	(absent)	148
+x	tools/fixtures/test_copies/pc6_skis.json	test copy	144	492	1.000	1.000	?	?	144	492

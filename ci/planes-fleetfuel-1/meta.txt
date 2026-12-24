@@ -1,0 +1,9 @@
+start 2026-12-24T07:35:52Z
+M HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 want 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+M build exit 0
+Z HEAD c9e3d86e01d62af0eebc1b68d4d600085f6fcece want c9e3d86e01d62af0eebc1b68d4d600085f6fcece
+Z build exit 0
+Z probe exit 0 08:20:33Z
+cmds (each tree, in flyDiy/): node tools/build.js ; git show be6eae4a1:flyDiy/tools/_scratch_fleetfuel.js > tools/_scratch_fleetfuel.js ; node tools/_scratch_fleetfuel.js > fleet_<M|Z>.tsv
+end 2026-12-24T08:21:22Z
+nproc 4, node v22.24.0; beside reds-bfc-th (bis.sh, node)
