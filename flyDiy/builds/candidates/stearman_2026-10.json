@@ -1363,6 +1363,7 @@
    "tank": "nose"
   },
   "systems": {
+   "layoutV": 2,
    "fit": "basic",
    "units": "aviation",
    "items": null,

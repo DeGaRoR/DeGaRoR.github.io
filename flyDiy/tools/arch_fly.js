@@ -28,6 +28,7 @@
 // three electric cards' negative margins, the Whittaker's 76 s roll.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 function loadPanel() {
   const CORE = require(path.join(T, 'flight_core.js'));
@@ -46,9 +47,9 @@ const C = require(path.join(T, 'flight_core.js'));
 
 const key = process.argv[2];
 const ONLY = (process.argv[3] || '').split(',').filter(Boolean); // a subset of the tests
-const a = D.ARCHETYPES.find(x => x.key === key);
+const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
 if (!a) {
-  console.log('no such archetype: ' + key + '\n  keys: ' + D.ARCHETYPES.map(x => x.key).join(' '));
+  console.log('no such archetype: ' + key + '\n  keys: ' + TPL.of(D).TEST_PLANES.map(x => x.key).join(' '));
   process.exit(1);
 }
 const out = { key, name: a.name, tests: {} };
@@ -56,7 +57,7 @@ const t0 = Date.now();
 const wall = () => Math.round((Date.now() - t0) / 1000);
 const want = t => !ONLY.length || ONLY.includes(t);
 
-const inactive = D.archInactive(a);
+const inactive = TPL.of(D).testInactive(a);
 if (inactive) { out.skipped = inactive; console.log(JSON.stringify(out)); process.exit(0); }
 
 const spec = D.designBake(a.sel, a.over);

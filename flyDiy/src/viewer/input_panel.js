@@ -26,6 +26,7 @@
   let inp = null, host = null, built = false, rafOn = false, rafId = 0, opts = {};
   let tuneFor = null;             // { id, dev } whose tuning row is open
   let curveFor = null;            // HOTAS-3: the action id whose curve editor is open
+  let tab = 'plane';              // CARS: 'plane' | 'car' - the tab shown (driving opens on the Cars tab)
   const $ = id => document.getElementById(id);
   const el = (tag, cls, txt) => {
     const e = document.createElement(tag);
@@ -65,6 +66,9 @@
     x.onclick = close; head.appendChild(x);
     host.appendChild(head);
     const devs = el('div', null); devs.id = 'ctlDevs'; host.appendChild(devs);
+    // CARS (the user 23 Dec: "the same interface as for planes ... but a new tab 'cars'"): two tabs over the rows - the plane's
+    // actions and the car's (input.js a.car) - the same rows, chips, listening, curves and save
+    const tabs = el('nav', null); tabs.id = 'ctlTabs'; if (tabs.setAttribute) tabs.setAttribute('role', 'tablist'); host.appendChild(tabs);
     const body = el('div', null); body.id = 'ctlBody'; host.appendChild(body);
     const foot = el('footer', null); foot.id = 'ctlFoot';
     const b1 = el('button', 'act', 'defaults'); b1.type = 'button';
@@ -135,7 +139,10 @@
   // readers stay as they were); an action the map does not name falls back to its model group's panel group
   const GROUPS = [['flying', 'Flying'], ['engine', 'Engine & electrics'], ['gearBrakes', 'Gear & brakes · on the ground and the water'],
                   ['flapsTrim', 'Flaps & trim'], ['lights', 'Lights'], ['viewHead', 'View & head (a tracker as a gamepad)'],
-                  ['cabin', 'Cabin'], ['apSim', 'Autopilot & sim']];
+                  ['cabin', 'Cabin'], ['apSim', 'Autopilot & sim'],
+                  ['carDrive', 'Driving'], ['carMore', 'The wheel & the view']];   // (CARS: the Cars tab's)
+  const CAR_G = new Set(['carDrive', 'carMore']);
+  const TABS = [['plane', 'Planes'], ['car', 'Cars']];
   const PG_OF = {
     throttle: 'engine', eng1: 'engine', eng2: 'engine', eng3: 'engine', eng4: 'engine', master: 'engine', alt: 'engine',
     avionics: 'engine', keyNext: 'engine', keyPrev: 'engine', fuelSel: 'engine',
@@ -151,7 +158,7 @@
   let gOpen = null;
   const gState = () => {
     if (gOpen) return gOpen;
-    gOpen = { flying: true };
+    gOpen = { flying: true, carDrive: true, carMore: true };
     try { const r = JSON.parse(window.localStorage.getItem(G_KEY) || 'null'); if (r && typeof r === 'object') gOpen = r; } catch (e) {}
     return gOpen;
   };
@@ -197,7 +204,9 @@
     }
     while (body.firstChild) body.removeChild(body.firstChild);
     const L = inp.state().listening, open = gState();
+    renderTabs();
     for (const [g, title] of GROUPS) {
+      if (CAR_G.has(g) !== (tab === 'car')) continue;   // (CARS: this tab's groups)
       // GEAR-LEVER: the gear handle is listed off the lab too whenever the aeroplane flown has a gear that retracts
       // (app.js hudGear publishes it: out.gear is a number) - a fixed build keeps the old list
       const acts = inp.ACTIONS.filter(a => panelGroup(a) === g && (!a.lab || labOn() || (a.id === 'gear' && window.FLYDIY_GEAR_RETRACTS === true)));
@@ -222,6 +231,17 @@
       const t = els[Math.min(Math.max(0, fI), els.length - 1)];
       if (t && typeof t.focus === 'function') { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
     }
+  }
+  function renderTabs() {
+    const nav = $('ctlTabs'); if (!nav) return;
+    while (nav.firstChild) nav.removeChild(nav.firstChild);
+    for (const [k, label] of TABS) {
+      const b = el('button', k === tab ? 'on' : null, label); b.type = 'button'; if (b.dataset) b.dataset.tab = k;
+      if (b.setAttribute) { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === tab ? 'true' : 'false'); }
+      b.onclick = () => { if (tab === k) return; if (inp && inp.listening()) inp.cancelListen(); tab = k; tuneFor = null; curveFor = null; renderRows(); };
+      nav.appendChild(b);
+    }
+    nav.appendChild(el('i', null, tab === 'car' ? 'read while you drive' : 'read while you fly'));
   }
   function chip(txt, title, onPick, onX) {
     const c = el('span', 'chip');
@@ -447,6 +467,7 @@
   function open(model, o) {
     inp = model || inp || (typeof window !== 'undefined' && window.FLYDIY_INPUT) || null;
     opts = o || opts || {};
+    tab = (o && o.tab) || (typeof window !== 'undefined' && window.DRIVE_MODE && window.DRIVE_MODE.on ? 'car' : tab === 'car' ? 'car' : 'plane');   // (CARS)
     build();
     if (!host || !inp) return false;
     host.hidden = false;

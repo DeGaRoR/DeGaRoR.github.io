@@ -132,7 +132,12 @@ var SKY_GLARE = (function () {
     renderer.render(scene, cam);
     renderer.setRenderTarget(rt); renderer.autoClear = ac;
   }
-  const API = { S, init, update, render, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, get visible() { return vis; }, get ndc() { return ndc; } };
+  // warmList() (WX-WARM, brutus-1 ROUNDTRIP, 24 Dec): the glare's quads draw to the canvas (render: setRenderTarget(null)) in their
+  // own scene, which the world's compile never meets; they first drew when the sun came into the roll-out's frame (WS-549: the
+  // showcase evening, the sun 6 deg up) and linked in flight - the third of ROUNDTRIP's first-40-frames links. One program for all
+  // the quads (one shader pair); warmed whether or not the glare is on now, so turning it on later links nothing either
+  function warmList() { return ready ? quads.map(g => ({ m: g.m, to: null })) : []; }
+  const API = { S, init, update, render, warmList, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, get visible() { return vis; }, get ndc() { return ndc; } };
   if (typeof window !== 'undefined') window.SKY_GLARE = API;
   return API;
 })();

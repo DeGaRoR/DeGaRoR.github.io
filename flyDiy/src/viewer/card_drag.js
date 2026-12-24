@@ -38,7 +38,8 @@
     ['#arrCard', 'arrival', ''],      // the end of a flight and its crash form; the career's line (body.html, app.js)
     ['#bRun', 'benchRun', ''],        // the bench's run card (bench.js)
     ['#bAward', 'benchAward', ''],    // the bench's award / certificate (bench.js)
-    ['#pfBoard', 'fiche', '.pfHead'], // PLANE-RENDERS R3: the fiche's board, by its header (fiche_board.js)
+    // (#pfBoard, the fiche's board, is FULL SCREEN since WS-550 - the user, 23 Dec: "the fiche should be a full screen thing,
+    // not a tiny windowed thing" - so no longer a card to drag)
     ['#pfNote', 'ficheNote', ''],     // ...and its corner line: the drawing, then the open (its buttons stay buttons)
     ['#stCard', 'story', ''],         // the story's beat card (app.js)
     ['#gEmptyCard', 'emptyStand', ''],   // EMPTY-STAND: the empty stand's card (app.js standEmptyCard; its buttons stay buttons)
@@ -52,6 +53,7 @@
     ['#edPopCard', 'quickPop', '.edPopHead'],   // G3722 (PHONE-GARAGE): the garage top bar's card - the explode slider, the time menu (editor.js)
     ['#flFly', 'flyout', '#flFlyHead'],   // TIME-CONTROLS: the flight's flyout (the career's time menu, the top row's cards): by its head; dragged, flPlaceFly keeps the place
     ['#updNote', 'updNote', ''],    // G3910 (PHONE-1b): the update / clean-download note (update_now.js)
+    ['#gImpNote', 'importNote', ''],   // CARD CONTRACT: the garage's import note (garage.js importNote; its x stays a button)
     ['#gImpCard', 'importCard', ''],   // HOTFIX 3 (11 Nov): the phone garage's import card (garage.js impOpen; its file control, paste box and buttons stay controls)
     ['#scSheet', 'startSheet', '.scH'],
     ['#edHistSheet', 'histSheet', '.ehHead'],   // EDITOR-WINS: the phone's History sheet (edit_history.js, the long press on undo), by its title line (its rows swipe, its x stays a button)

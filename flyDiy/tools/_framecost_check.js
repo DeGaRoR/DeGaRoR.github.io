@@ -563,7 +563,23 @@ const ALLOW = [
   // perObjectFrustumCulled (G585) - each uploads its visible-instance list at every draw, per camera (main + cascades):
   // taxi ~588 K -> ~779 K bytes a frame (Cub, 23:55 fold measure); upTo = measured + 5 %. The fix is ticket debris-batch-uploads
   { key: 'taxi/bytes.texSubImage2D', build: 'cub', upTo: 818000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
-  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' }
+  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
+  // GATE ROUNDTRIP (22 Dec, A0): THE SIDE HANGARS AT THEIR STAGES IN THE BOOT - MOVED, NOT ADDED. The roll-out's 'restore' trip step
+  // (RESTORE, 13 Nov: restoreSettleNow, WF.setPlayerSheds, shedTexWarm) joined TRIP_STEPS but never the old boot's list (garage-first's
+  // GF_IDS - the real page's default - always ran it before the first roll-out), so roll-out 1 after the boot ran it: ROUNDTRIP's
+  // 'runs NO step' red. The boot now runs it (step 'hangars', a new row: 244 GL calls). Measured on W4 a0-rt-fix-2, c4c17a7b0 vs
+  // master 8dec759d6, both sides of this gate: every other boot/garage row equal (firstFrame 4180 / 4840 draws, landing 13189 / 15169
+  // draws on BOTH - those reds are master's own) and the garage landing's GL calls LOWER (68405 -> 63431 Cub, 77141 -> 71200
+  // Cessna); roll-out 1's restore (116 GL calls) and landing (90 draws, 1162 GL calls) fall to 0
+  { key: 'boot/garage:hangars/gl.calls', build: '*', upTo: 260, why: 'the side hangars at their stages, run by the boot - moved from roll-out 1\'s restore step (its landing gl.calls fall by more); PERF-LEAD yes 22 Dec', g: 'ROUNDTRIP' },
+  // WS-549 (brutus-1, 24 Dec, A0 Assist's go: * World airfields' wx-warm ready): the rows REDS bisected to wx-menu-1 (ca8a19153), red on the bare
+  // brutus-1 tip ca43f895e6 (W8 wxbase-3) and on the pre-warm (wxwarm-3) to the count: cub/cessna stand/world.terrainH 137.5->149.5; cub garage:compile bytes.uniforms 990844->1024952, draws.total 6367->6636; cessna 990844->1023700, 6367->6634. (FRAMECOST's garage:landing rows are master's own red - not re-pinned here)
+  { key: 'stand/world.terrainH', build: '*', rise: 12, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/bytes.uniforms', build: 'cub', rise: 34108, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/bytes.uniforms', build: 'cessna', rise: 32856, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/draws.total', build: 'cub', rise: 269, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/draws.total', build: 'cessna', rise: 267, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/three.frustumTests', build: '*', rise: 225, why: 'WS-549: the game boots into the showcase evening the user asked for (green on master 9bc7a13a5 - fcmaster-1 - and red by +225 on the brutus-1 tip 3456d75dfa in wx-warm-7, cub and cessna alike: brutus-1\'s own compile, A0 Assist\'s standing go)', g: 'WS-549' },
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------
@@ -777,6 +793,9 @@ async function census(build) {
     await P.frames(2); r.heldAfterReupload = held();
     return r;
   })();
+  // TRANS-FREE (PERF-LEAD 15 Dec): the shed glass's transmission target (three's, the drawing buffer's size, 4x, half float, mipmapped) holds
+  // no storage in flight - freed at the roll-out's reveal (app.js freeShedTransmission)
+  const transFree = (() => { const T = W.FLYDIY_TRANSFREE; if (!T) return null; return { seen: T.seen, freed: T.freed, px: T.px, err: T.err || null, liveInFlight: typeof T.live === 'function' ? T.live() : 'no live()' }; })();
   craft.taxi = await craftCensus(W, P, FP, C);
   rtraceWrite();
   // THE HYBRID'S CROSSING (flown_bake.js, 2026-09-30): at the taxi's frame the flown model forced near (the live meshes),
@@ -879,7 +898,7 @@ async function census(build) {
     return { on: !!(W.PARKED && W.PARKED.fleetOn()), stood: S ? S.holders.length : 0, filled: S ? S.holders.filter(h => h.children.length).length : 0, held: S && S.plan ? S.plan.held.length : null,
       miss: S && S.plan ? S.plan.miss.length : null, decodes: F ? F.stats.decodes : 0, captures: F ? F.stats.captures : 0, queued: F ? F.stats.queued : 0, store: W.__fcFleetStore ? { gets: W.__fcFleetStore.gets, made: W.__fcFleetStore.made } : null,
       levels: S ? S.holders.map(h => { const l = h.children[0]; return h.userData.fleetSlot + ':' + (l ? l.levels.findIndex(v => v.object.visible) : 'empty'); }) : [] }; })() : undefined;
-  return { build, health, release, ktx2, crew, frames: FRAMES, warm: WARM, views, eyes, craft, detail, settled, boot: bootMark.rows, selftest, fleet, mem: { rollout: memRoll, end: mem() }, programsTotal: W.FLYDIY_RENDERER.info.programs.length,
+  return { build, health, release, transFree, ktx2, crew, frames: FRAMES, warm: WARM, views, eyes, craft, detail, settled, boot: bootMark.rows, selftest, fleet, mem: { rollout: memRoll, end: mem() }, programsTotal: W.FLYDIY_RENDERER.info.programs.length,
     wall: { garage: tGarage, rollout: tRoll, total: Date.now() - t0 }, errors: P.errors.slice(0, 20), errorsN: P.errors.length };
 }
 // the page's hooks for a census (B9: shared with GATE ROUNDTRIP): the three counters, the boot's step marks, the
@@ -1456,6 +1475,9 @@ async function main() {
     const RL = r.release;
     ok(RL && RL.n >= 4 && RL.heldAfterRollout === 0 && RL.classWeights === false && RL.rederived === RL.n && RL.heldAfterRestore === RL.n && RL.heldAfterReupload === 0,
        r.build + ': the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)', JSON.stringify(RL));
+    { const TF = r.transFree;
+      ok(TF && TF.seen >= 1 && TF.freed >= 1 && TF.px > 1 && TF.liveInFlight === false && !TF.err,
+         r.build + ": the shed glass's transmission target (three's: drawing-buffer size, 4x, half float, mipmapped) is freed when the flight shows and holds no storage in flight (TRANS-FREE)", JSON.stringify(TF)); }
     ok(!(H.thrown || []).length, r.build + ': no script, timer or frame of the page threw', (H.thrown || []).join(' | ') || undefined);
     ok(H.feedbacks === 0, r.build + ': no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)',
        H.feedbacks === undefined ? 'no count' : H.feedbacks + ' feedback draws, first ' + JSON.stringify(H.feedback));

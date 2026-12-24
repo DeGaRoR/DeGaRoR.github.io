@@ -86,6 +86,21 @@ const COWL_ROWS = [
     { k: 'gillLip', label: 'hood height (m)', lo: 0.003, hi: 0.03, step: 0.0005, when: 'P.gillOn>0' },
     { k: 'gillT', label: 'panel thickness (m)', lo: 0.0015, hi: 0.012, step: 0.0005, when: 'P.gillOn>0' },
   ] },
+  // ---- WS-522 (the user, 22 Dec): CUT-OUTS - the drawn windows' outline cut through the cowl, no frame, no glass;
+  // every hole counted as an opening for the cooling air, a head standing in one cooled in the wind ----
+  { id: 'g_hole', name: 'Cut-outs', rows: [
+    { k: 'holeN', label: 'cut-outs (holes in the skin, no frame)', lo: 0, hi: 6, step: 1 },
+    { k: 'holeShape', label: 'shape', lo: 0, hi: 1, step: 1, names: ['rounded', 'oval'], when: 'P.holeN>0' },
+    { k: 'holeProj', label: 'drawn', lo: 0, hi: 2, step: 1, names: ['from the side (both flanks)', 'from the top', 'from below'], when: 'P.holeN>0' },
+    { k: 'holeZ', label: 'first station (m from the firewall)', lo: 0, hi: 2.5, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holePitch', label: 'pitch (m)', lo: 0.02, hi: 1, step: 0.005, when: 'P.holeN>1' },
+    { k: 'holeY', label: 'centre: height (side) / off the centreline (top, below) (m)', lo: -0.8, hi: 0.8, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holeW', label: 'width, along the cowl (m)', lo: 0.01, hi: 1.2, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holeH', label: 'height (m)', lo: 0.01, hi: 0.8, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holeTopK', label: 'top width ×', lo: 0, hi: 2, step: 0.01, when: 'P.holeN>0 && !(P.holeShape>0)' },
+    { k: 'holeSkew', label: 'top shift (m)', lo: -0.4, hi: 0.4, step: 0.005, when: 'P.holeN>0 && !(P.holeShape>0)' },
+    { k: 'holeR', label: 'corner radius (m)', lo: 0, hi: 0.3, step: 0.002, when: 'P.holeN>0 && !(P.holeShape>0)' },
+  ] },
   // ---- PROPER-COWLS: the way out at the bottom of the aft edge ----
   { id: 'g_exit', name: 'Air and exhaust exit', rows: [
     { k: 'exitGap', label: 'bottom lowered under the firewall\'s (m)', lo: 0, hi: 0.08, step: 0.002 },
@@ -283,12 +298,42 @@ const COWL_ROWS = [
     { k: 'scoopTaperH', label: 'taper: aft-end height (× the mouth)', lo: 0.2, hi: 1.5, step: 0.01, when: 'P.scoopOn>0' },
     { k: 'scoopTaperW', label: 'taper: aft-end width (× the mouth)', lo: 0.2, hi: 1.5, step: 0.01, when: 'P.scoopOn>0' },
     { k: 'scoopSq', label: 'angularity (round → box)', lo: 0, hi: 1, step: 0.01, when: 'P.scoopOn>0' },
-    { k: 'scoopDrop', label: 'distance from the axis', lo: 0.2, hi: 1.2, step: 0.02, when: 'P.scoopOn>0' },
+    // WS-519: a scoop that rides the bottom line takes its height from the line, not the axis - there the distance
+    // from the axis moves nothing, and the row in its place sets the depth into the fuselage (absent: a third of the
+    // scoop's half-height inside the skin, as every following scoop was drawn)
+    { k: 'scoopDrop', label: 'distance from the axis', lo: 0.2, hi: 1.2, step: 0.02, when: 'P.scoopOn>0 && !(P.scoopFollow>0)' },
+    { k: 'scoopDepth', label: 'depth into the fuselage (× its half-height)', lo: 0, hi: 2, step: 0.01, when: 'P.scoopOn>0 && P.scoopFollow>0' },
     { k: 'scoopRake', label: 'mouth rake', lo: 0, hi: 1.2, step: 0.02, when: 'P.scoopOn>0' },
     { k: 'scoopAp', label: 'mouth opening', lo: 0.2, hi: 0.95, step: 0.02, when: 'P.scoopOn>0' },
     { k: 'scoopLipH', label: 'lip height', lo: 0.002, hi: 0.05, step: 0.001, when: 'P.scoopOn>0' },
     { k: 'scoopLipDepth', label: 'lip roll depth', lo: 0, hi: 0.15, step: 0.002, when: 'P.scoopOn>0' },
     { k: 'scoopDuct', label: 'duct length inside', lo: 0, hi: 0.3, step: 0.005, when: 'P.scoopOn>0' },
+  ] },
+  // ---- Side scoops (WS-518) ----
+  // the user 22 Dec: "we need to be able to move them on the side", "control up, down and lateral individually",
+  // "control separate for the bottom scoop and the lateral ones". A MIRRORED PAIR with its own place and its own shape:
+  // every row ABSENT at its default (no saved build gains a key) - off; facing as the chin scoop; its place the chin
+  // scoop's mouth on the flanks; every shape row the chin scoop's value while absent (the follow box shows it), its own
+  // once moved - so a pair with its rows written never moves with the chin scoop, and the chin scoop reads none of these
+  { id: 'g_scoop2', name: 'Side scoops', rows: [
+    { k: 'scoop2On', label: 'side scoops (a mirrored pair)', lo: 0, hi: 1, step: 1 },
+    { k: 'scoop2Rev', label: 'mouths face', lo: 0, hi: 2, step: 1, names: ['as the chin scoop', 'the propeller', 'the firewall (a pusher: into the air)'], when: 'P.scoop2On>0' },
+    { k: 'scoop2Z', label: 'fore / aft: the mouth (lid end 0 \u2192 firewall 1; past 1 behind it)', lo: 0, hi: 1.2, step: 0.001, when: 'P.scoop2On>0' },
+    { k: 'scoop2Y', label: 'up / down on the side (bottom line -1 \u2192 top line +1)', lo: -0.95, hi: 0.95, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2Depth', label: 'in / out (+ sunk into the skin, \u2212 standing proud; share of the height)', lo: -0.8, hi: 0.6, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2Len', label: 'length', lo: 0.05, hi: 2.2, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2W', label: 'half-width', lo: 0.03, hi: 0.6, step: 0.005, when: 'P.scoop2On>0' },
+    { k: 'scoop2H', label: 'half-height', lo: 0.02, hi: 0.3, step: 0.002, when: 'P.scoop2On>0' },
+    { k: 'scoop2Hold', label: 'full section held (share of the length)', lo: 0, hi: 1, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2TaperH', label: 'taper: aft-end height (\u00d7 the mouth)', lo: 0.2, hi: 1.5, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2TaperW', label: 'taper: aft-end width (\u00d7 the mouth)', lo: 0.2, hi: 1.5, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2Sq', label: 'angularity (round \u2192 box)', lo: 0, hi: 1, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2Ap', label: 'mouth opening', lo: 0.2, hi: 0.95, step: 0.02, when: 'P.scoop2On>0' },
+    { k: 'scoop2Follow', label: 'hugs the skin (no rake stand-off)', lo: 0, hi: 1, step: 1, when: 'P.scoop2On>0' },
+    { k: 'scoop2Rake', label: 'mouth rake', lo: 0, hi: 1.2, step: 0.02, when: 'P.scoop2On>0' },
+    { k: 'scoop2LipH', label: 'lip height', lo: 0.002, hi: 0.05, step: 0.001, when: 'P.scoop2On>0' },
+    { k: 'scoop2LipDepth', label: 'lip roll depth', lo: 0, hi: 0.15, step: 0.002, when: 'P.scoop2On>0' },
+    { k: 'scoop2Duct', label: 'duct length inside', lo: 0, hi: 0.3, step: 0.005, when: 'P.scoop2On>0' },
   ] },
   // ---- Panel joint ----
   { id: 'g_seam', name: 'Panel joint', rows: [

@@ -24,8 +24,8 @@
 //   developer's until it lands.
 //
 // THE CHOOSER (the user 10 Nov, Q5): the 8 types with a real plane are opened by their chooser shape (a row's alike: the
-//   archetype's key, each on its one real row, a player plane with a file); a shape row (shape, no file: the Spitfire and the
-//   Skymaster, WIP) is a chooser shape that exists, its registration given at its birth; new_plane.js opens both (GATE NEWPLANE
+//   archetype's key, each on its one real row, a player plane with a file); a shape row (shape, no file: the Spitfire, WIP; the
+//   Skymaster was one until the user's card took its row, 22 Dec) is a chooser shape that exists, its registration given at its birth; new_plane.js opens both (GATE NEWPLANE
 //   runs the flow).
 //
 // THE FILES (CANON-CLEAN, the user 12 Nov ~23:59: "get rid of the other copies ... once and for all"): every tracked plane
@@ -63,7 +63,7 @@ const CLASSES = {
   "Super Petrel LS": ["reproduction", "builds/candidates/superpetrel_V4_2.json", "PU-PTL"],
   "Ruckus Solo 103": ["reproduction", "builds/candidates/ruckus_std_2026-11-09.json", "103"],
   "Ruckus Back-Country": ["reproduction", "builds/candidates/ruckus_2026-11-09.json", "N103RB"],
-  "DC-3-alike": ["reproduction", "builds/candidates/dc3_2026-10.json", "B-DAKO"],
+  "DC-3-alike": ["reproduction", "builds/candidates/dc3_2026-10.json", "NC-5604"],   // (DC3-V3, the user 22 Dec: "update the DC3 with the last one I uploaded": the card's own registration, and "Keep the NC number"; B-DAKO was the old card's)
   "Stearman-alike": ["reproduction", "builds/candidates/stearman_2026-10.json", "40-1749"],
   "Tiger Moth-alike": ["reproduction", "builds/candidates/tigermoth_2026-10.json", "T7230"],
   "Camel-alike": ["reproduction", "builds/candidates/camel_2026-10.json", "B6313"],
@@ -74,6 +74,10 @@ const CLASSES = {
   "Client Cub": ["story", "builds/cub_2026-09-20.json", "N1938J"],
   // ("Cessna 172 (career)", list:40 B-CESS: retired by the user 13 Nov, "one official Cessna" - list:50; now a test copy)
   "Cessna 172 floats (career)": ["story", "bugReports/cessnaFloatsWOrks.json", "B-CESF"],
+  "Dart 20": ["original", "builds/player/blue_plane_2026-12-20.json", "DART20"],        // (the user 20 Dec: their own design, not a recreation; named "Dart 20" 22 Dec)
+  "Dart 40": ["original", "builds/player/blue_plane_4_2026-12-20.json", "DART40"],      // (the user 20 Dec: its four-seat sister; named "Dart 40" 22 Dec, WS-517)
+  "The Bee": ["original", "builds/player/the_bee_2026-12-21.json", "D-BEPE"],         // (the user 21 Dec: their own, after the bumblebee)
+  "Baron": ["original", "builds/player/baron_2026-12-20.json", "W670NR"],           // (the user 22 Dec: "push it in the roster"; reg = the one painted on the card, name = default until the user names it)
   "Cessna STOL": ["story", "builds/cessna_stol_2026-12-07.json", "C-STOL"],   // (the user 7 Dec, WS-233: "Yes, add it" - the short-strip Cessna, CONTRACT_DESIGNS c172stol)
   "Twin busher floats 4b": ["original", "builds/candidates/Twin_busher_floats_4b.json", "F-FORE"],
   "Ultralight twin on floats": ["original", "builds/candidates/build_v7_ultralight_2026-09-05_floats.json", "F-JTWF"],
@@ -87,17 +91,17 @@ const CLASSES = {
   "sailPlane": ["wip", "builds/candidates/sailPlane.json", "F-CSWS"],
   "Cessna 172 on floats (draft)": ["wip", "builds/cessna172r_floats_2026-11-08.json", "F-HCSF"],
   "Spitfire": ["wip", "shape:spitfire", ""],
-  "Skymaster": ["wip", "shape:skymaster", ""],
+  "Skymaster": ["wip", "builds/player/skymaster_2026-12-21.json", "S-MAST"],   // (the user 22 Dec: "replace the skymaster with the latest I provided": their own card on the row, its registration; the row was a shape row until then)
   "PC-6 Turbo Porter": ["wip", "builds/candidates/pc6_drafting_2026-11-11.json", "HB-FDY"],
   "PC-6 on Wiplines": ["wip", "builds/candidates/pc6_floats_2026-11-13.json", "PT-ZPO"],
   // (the Ruckus x2 join as reproductions with REAL-FIGURES' cards - Solo 103 = ruckus_std, Back-Country = ruckus_2026-11-09;
-  //  the Spitfire and the Skymaster: shape rows, the chooser's shapes - no file, a registration at birth)
+  //  the Spitfire: a shape row, the chooser's shape - no file, a registration at birth; the Skymaster has the user's card since 22 Dec)
 };
 // THE CHOOSER'S REAL PLANES (the user 10 Nov, Q5): archetype key -> the row its "-alike" tile opens
 const ALIKES = { cub: 'Piper Cub', jodel: 'Jodel D112', c172: 'Cessna 172', chinook: 'Chinook', tigermoth: 'Tiger Moth-alike',
   stearman: 'Stearman-alike', camel: 'Camel-alike', floatplane: 'Ultralight twin on floats', ls4: 'LS4-alike',
   archaeopteryx: 'Archaeopteryx-alike' };
-const ARCH_KEYS = require('./_cage_design.js').ARCHETYPES.map(a => a.key);
+const ARCH_KEYS = require('./_test_planes.js').TEST_PLANES.map(a => a.key);
 const PLAYER = ['reproduction', 'story', 'original', 'wip'], ALL = PLAYER.concat(['next', 'legacy', 'boatlab', 'archive']);   // (boatlab: BOAT-LAB, the boat lab's uncertified prototypes - the normal game shows them, the beta never; off the canon's player table, GATE BOATLAB holds them)
 const named = [];
 // REAL-FIGURES' set (tools/real_refs.js PLANES): a known entry is not dropped, a live one is not superseded either
@@ -193,7 +197,13 @@ function pageRows(S) {
   // user's "wait feedback when loading a plane") - the same load, the same arguments; the wrapper is allowed between them
   need('garage', /for \(const k in p\.over \|\| \{\}\) g\.spec\[k\] = Object\.assign\(\{\}, g\.spec\[k\], p\.over\[k\]\);\s*(?:w\.go\(\(\) => \{\s*)?loadSpec\(g\.spec, '', null, null, null, lvOf\(g\), g\.ref\)/, 'a row opens unnamed, no plaque, its sections laid over, with the file\'s own liveries and reference (PC6-LIVERIES, REF-WIZARD)');
   need('fleet', /g\.planeLists\(\)\.then\(l => \{ lists = l/, 'the Fleet reads the lists through the garage');
-  need('fleet', /if \(t\.kind === 'list'\) \{ if \(t\.why\) return; return loadNow\(\(\) => g\.openListed\(t\.p\)\)/, 'a list tile opens through the garage (openListed), behind the spinner');
+  // WS-498 (22 Dec, the cockpit census: row 52's floats C172 failed to load in the dev's list): a row whose file rides another
+  // branch has no file here - the garage's door refuses it without a fetch, and the Fleet greys it with its branch named
+  need('garage', /if \(p\.rides\) \{ alert\(p\.name \+ ': its file waits on branch ' \+ p\.rides[^\n]*return; \}\n    const w = waitOn\(p\.name\);/, "the garage's list door refuses a row whose file rides another branch, before any fetch (WS-498)");
+  need('fleet', /if \(p\.rides\) why = 'Waits on branch ' \+ p\.rides/, 'the Fleet greys a row whose file rides another branch, its branch named (WS-498)');
+  // RE-PINNED (WS-550, 23 Dec): the load may sit inside fleet_screen.js guarded() - ONE question over unsaved work on the stand
+  // (A0: "losing a build silently is a bug"; GATE FLEET runs the question, Cancel and go on) - the same load, behind the spinner
+  need('fleet', /if \(t\.kind === 'list'\) \{ if \(t\.why\) return; return (?:guarded\(t, 'Load', \(\) => )?loadNow\(\(\) => g\.openListed\(t\.p\)\)/, 'a list tile opens through the garage (openListed), behind the spinner');
   need('fleet', /const CLASSES = \[\['reproduction', 'Reproductions'\], \['story', 'Story'\], \['original', 'Originals'\], \['wip', 'Work in progress'\],/, "the player's four classes first, in the list's order");
   if (/plane_lists/.test(S.core)) bad.push('core: the career, the Market and the contracts must not read the lists');
   // internal + notes: the dev's, the garage's own filter on stubs
@@ -288,6 +298,8 @@ function canonFiles(L, files, read) {
     await red('a player plane reading review/', rows(edit(o => { o.planes.find(p => p.n === 38).file = 'builds/candidates/review/stol_cub_kit.json'; })));
     await red('a Market file gone', listRows(lists, index, thumbs, f => f !== contractFiles[0] && exists(f), contractFiles));
     await red('the filter shows internal to a player', pageRows(Object.assign({}, S, { garage: S.garage.replace("(dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides))", 'true') })));
+    await red('the garage fetches a rides row again (WS-498)', pageRows(Object.assign({}, S, { garage: S.garage.replace(/    if \(p\.rides\) \{[^\n]*\n/, '') })));
+    await red('the Fleet offers a rides row as loadable (WS-498)', pageRows(Object.assign({}, S, { fleet: S.fleet.replace(/      if \(p\.rides\) why = [^\n]*\n/, '') })));
     await red('the stock shelf back', pageRows(Object.assign({}, S, { garage: S.garage + '\n<div class="gfStock"></div>' })));
     await red('the Fleet without its All planes tab', pageRows(Object.assign({}, S, { fleet: S.fleet.replace('data-tab="all">All planes<', 'data-tab="all"><') })));
     await red('the chooser without its official group', pageRows(Object.assign({}, S, { np: S.np.replace("poolCards(g0.officialPool, 'official', 'official')", '0') })));
@@ -310,7 +322,7 @@ function canonFiles(L, files, read) {
     await red('chooser: a real plane without its shape', rows(edit(o => { delete o.planes.find(p => p.n === 9).alike; })), /^chooser: the stearman shape opens 0 rows/);
     await red('chooser: an alike on the wrong plane', rows(edit(o => { o.planes.find(p => p.n === 10).alike = 'camel'; o.planes.find(p => p.n === 11).alike = 'tigermoth'; })), /alike camel is not the chooser/);
     await red('chooser: a shape row of a shape that does not exist', rows(edit(o => { o.planes.find(p => p.n === 55).shape = 'nope'; })), /shape nope is not a WIP row/);
-    await red('chooser: a shape row with a file too', rows(edit(o => { o.planes.find(p => p.n === 56).file = 'builds/cub_2026-09-20.json'; })), /^56 Skymaster: not exactly one door/);
+    await red('chooser: a shape row with a file too', rows(edit(o => { o.planes.find(p => p.n === 55).file = 'builds/cub_2026-09-20.json'; })), /^55 Spitfire: not exactly one door/);   // (row 56, the Skymaster, has the user's file since 22 Dec: the Spitfire is the shape row left)
     await red('chooser: the shape tile builds the shape again', pageRows(Object.assign({}, S, { np: S.np.replace('else realTile(b, a, real, () => generateCard(a));', "else b.addEventListener('click', () => generateCard(a));") })), /authored shape with a real plane/);
     { const L0 = JSON.parse(lists), plain = TRACKED.filter(fl => !/^reports\//.test(fl));
       const tc = L0.planes.find(r => r.file && r.file.startsWith(TEST_COPIES));

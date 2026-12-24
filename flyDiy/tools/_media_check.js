@@ -216,6 +216,11 @@ const CAREER_BUDGET_KB = 720;   // was 640 (512 before 2 Nov)
 // boot for an armed route), measured beside index.html and never counted in it. Its tripwire: 31 KB at the split (12
 // Oct, route_draw.js as train 44 landed it); past this, something heavy is riding the drawing.
 const ROUTE_BUDGET_KB = 64;
+// HANDBOOK-5 (20 Dec, A0: index.html at 7.03 MiB gzipped with the handbook inline, against the 7 above): the builder's
+// handbook is its own file too (handbook.<h8>.js, asked for by an async tag, never while the lessons are hidden),
+// measured beside index.html and never counted in it. Its tripwire: 153 KB at the split (30 chapters); past this,
+// something heavy is riding the lessons (its pictures are media/handbook/, fetched per chapter, never in it).
+const HB_BUDGET_KB = 224;
 
 // ---------------------------------------------------------------------------
 // the manifests that may reference media/ — one list, so a new externalized
@@ -369,13 +374,18 @@ function manifestFiles() {
   // GARAGE-VIEW (22 Nov): tools/garage_view/install.js owns media/garage_view; the pack list names every file of every cooked scene
   // (its row's `files`), and install prunes what a scene no longer names
   const gviewp = path.join(ROOT, 'src', 'core', 'garage_view_packs.json'), gview = fs.existsSync(gviewp) ? [gviewp] : [];
-  return v.concat(packs, pier, totems, panelhw, cabin, loads, scenery, cars, camp, infra, models, chars, animals, trees, shots, worlds, townkit, sound, maps, people, faces, gview);
+  // THE BUILDER'S HANDBOOK (BUILDERS-HANDBOOK-1, 16 Dec): the loading screen's chapters name their pictures BARE
+  // (boot_hb.js prefixes media/handbook/), so collectRefs reads them through BARE_DIRS below; GATE HANDBOOK checks the rest
+  const hbDir = path.join(ROOT, 'src', 'viewer', 'handbook');
+  const hb = fs.existsSync(hbDir) ? fs.readdirSync(hbDir).filter(f => /^page\d.*\.js$/.test(f)).sort().map(f => path.join(hbDir, f)) : [];
+  return v.concat(packs, pier, totems, panelhw, cabin, loads, scenery, cars, camp, infra, models, chars, animals, trees, shots, worlds, townkit, sound, maps, people, faces, gview, hb);
 }
 
 const REF_RE = /media\/[A-Za-z0-9_\-./]+?\.(?:jpg|png|webp|bin|ktx2|mp3|ogg|json|woff2|woff|txt)/g;   // webp: LOADING S4's texture prep; ktx2: AS3's (G916); mp3: the sound (G1636); json: Radio Jolene's broadcast script (G1701); ogg: the story's opening (G3380); woff2/woff/txt: LIVERY-TEXT's faces and their licences
 
 // the manifests that name their files bare, under one media directory (the generated table: '<key>': '<file>')
 const BARE_DIRS = { '72_people_faces.js': 'media/people/', '72_people_bgs.js': 'media/people/', 'trees.js': 'media/tex/trees/' };
+for (const f of manifestFiles()) if (/[\\/]handbook[\\/]page\d[^\\/]*\.js$/.test(f)) BARE_DIRS[path.basename(f)] = 'media/handbook/';   // the handbook's chapters
 const BARE_RE = /'([A-Za-z0-9_\-.]+?\.(?:jpg|png|webp))'/g;
 
 function collectRefs(files) {
@@ -519,7 +529,15 @@ function checkArtifact() {
     route = { name: rn[0], kb: c.length / 1024, gzKb: zlib.gzipSync(c).length / 1024 };
     check(route.kb <= ROUTE_BUDGET_KB, `${rn[0]} is ${route.kb.toFixed(1)} KB against the route drawing's ${ROUTE_BUDGET_KB} KB`);
   }
-  return { mib, gz: MiB(gz), base, step: base.bytes != null ? MiB(page.length - base.bytes) : null, kb, bytes: page.length, gzBytes: gz, career, route };
+  // HANDBOOK-5: the handbook's file, separately (one file, this build's)
+  const hn = fs.readdirSync(ROOT).filter(n => /^handbook\.[0-9a-f]{8}\.js$/.test(n));
+  let hb = null;
+  if (check(hn.length === 1, `one handbook.<h8>.js beside index.html (${hn.join(', ') || 'none'})`)) {
+    const c = noCR(fs.readFileSync(path.join(ROOT, hn[0])));
+    hb = { name: hn[0], kb: c.length / 1024, gzKb: zlib.gzipSync(c).length / 1024 };
+    check(hb.kb <= HB_BUDGET_KB, `${hn[0]} is ${hb.kb.toFixed(1)} KB against the handbook's ${HB_BUDGET_KB} KB`);
+  }
+  return { mib, gz: MiB(gz), base, step: base.bytes != null ? MiB(page.length - base.bytes) : null, kb, bytes: page.length, gzBytes: gz, career, route, hb };
 }
 
 // ---------------------------------------------------------------------------
@@ -740,7 +758,8 @@ console.log(`  ${refs.size} references from ${files.length} manifests, ` +
          `data: ${art.kb.toFixed(0)} KB (budget ${DATA_BUDGET_KB})` : ''));
 if (art) console.log(`  index.html ${art.bytes} B (${(art.bytes / 1024).toFixed(1)} KB, ${(art.gzBytes / 1024).toFixed(1)} KB gzipped)` +
   (art.career ? ` · the career core ${art.career.name} ${art.career.kb.toFixed(1)} KB (${art.career.gzKb.toFixed(1)} KB gzipped; budget ${CAREER_BUDGET_KB} KB), fetched by a career / ?map=1 / ?freight=1 boot alone` : '') +
-  (art.route ? ` · the route drawing ${art.route.name} ${art.route.kb.toFixed(1)} KB (${art.route.gzKb.toFixed(1)} KB gzipped; budget ${ROUTE_BUDGET_KB} KB), fetched when the drawing is opened or a route is armed` : ''));
+  (art.route ? ` · the route drawing ${art.route.name} ${art.route.kb.toFixed(1)} KB (${art.route.gzKb.toFixed(1)} KB gzipped; budget ${ROUTE_BUDGET_KB} KB), fetched when the drawing is opened or a route is armed` : '') +
+  (art.hb ? ` · the handbook ${art.hb.name} ${art.hb.kb.toFixed(1)} KB (${art.hb.gzKb.toFixed(1)} KB gzipped; budget ${HB_BUDGET_KB} KB), fetched by an async tag on the loading screen, never while the lessons are hidden` : ''));
 if (fail.length) {
   for (const f of fail) console.log('  FAIL ' + f);
   console.log('GATE MEDIA: FAIL');

@@ -208,6 +208,16 @@ function checkPage(over) {
   const offF = (search, fam) => { const c = { console, location: { search }, localStorage: { getItem: () => null }, Worker: function () {}, WebAssembly }; c.window = c; c.FLYDIY_RENDERER = R;
     vm.runInNewContext(src + '\nthis.W = KTX2.off(' + JSON.stringify(fam) + ');', c); return c.W; };
   if (offF('?ktx2=pier,props', 'ground') === null || offF('?ktx2=pier,props', 'pier') !== null || offF('?ktx2=ground', 'ground') !== null) bad.push('?ktx2=<families> does not pick the families');
+  if (offF('', 'animals') === null || offF('', 'pier') !== null) bad.push('a trial family (PERF-MEM, animals) is on without ?mem=tex');
+  // MEM-PRESETS (20 Dec 2026): THE MEMORY SAVINGS ARE ON FOR '1 laptop' AND '2 retro' AND NO OTHER PRESET, ?mem=0 turns them off, ?mem=<names> picks
+  // them anywhere, and a page with no GFX has none. The law is lifted from assets.js, the table from gfx_settings.js
+  { const aj = fs.readFileSync(path.join(ROOT, 'src/viewer/assets.js'), 'utf8'), gj = fs.readFileSync(path.join(ROOT, 'src/viewer/gfx_settings.js'), 'utf8');
+    const law = (/const MEM_TRIAL = \(\(\) => \{[\s\S]*?\n\}\)\(\);/.exec(aj) || [''])[0], of = (/const MEM_OF = (\{[^}]*\});/.exec(gj) || [])[1];
+    if (!law || !of) bad.push('MEM_TRIAL or MEM_OF not found'); else {
+      const mem = (search, build, name) => { const c = { location: { search } }; c.window = build === null ? {} : { GFX: { mem: () => !!vm.runInNewContext('(' + of + ')')[build] } }; vm.runInNewContext(law + '\nthis.Z = MEM_TRIAL(' + JSON.stringify(name) + ');', c); return c.Z; };
+      for (const p of ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra']) { const want = p === 'potato' || p === 'retro';
+        if (mem('', p, 'tex') !== want) bad.push('memory savings on ' + p + ': ' + !want); if (mem('?mem=0', p, 'tex')) bad.push('?mem=0 ignored on ' + p); if (!mem('?mem=index,tex', p, 'tex') || mem('?mem=index', p, 'tex')) bad.push('?mem=<names> does not pick on ' + p); }
+      if (mem('', null, 'tex')) bad.push('memory savings on without GFX'); if (!/BOOT_MEM = memRung\(\)/.test(gj)) bad.push('the load does not fix its memory choice'); } }
   return { bad, src };
 }
 // GROUND_LIB's two paths, run (a stub fetch and a stub transcoder; the real three): the KTX2 pack stacks each layer's
@@ -280,21 +290,21 @@ async function checkTwins(over) {
   const fams = [...new Set(Object.values(T).map(r => r.fam))];
   // coverage per (family, kind) the table carries at all (tools/ktx2_twins.js --kinds may leave a kind to its images)
   const has = new Set(Object.entries(T).map(([k, r]) => r.fam + '|' + k.split('|')[1]));
-  for (const fam of Object.keys(TW.FAMILIES)) for (const w of TW.wanted(fam)) if (has.has(fam + '|' + w.kind) && !T[w.rel + '|' + w.kind]) miss.push(w.rel + ' (' + w.kind + ')');
+  for (const fam of Object.keys(TW.FAMILIES)) for (const w of TW.wanted(fam)) if (has.has(fam + '|' + w.kind) && !T[TW.keyOf(w)]) miss.push(w.rel + ' (' + w.kind + ')');
   const rows = Object.entries(T);
   let dec;
   try { dec = require('./_media_lib.js').decodeRGBA(rows.map(([k]) => abs(k.split('|')[0]))); }
   catch (e) { out.push('SKIP 9 the twins: the maps need python + Pillow to decode (' + String(e.message).slice(0, 80) + ') - ' + rows.length + ' twins not held'); return null; }
   let wire = 0, src = 0, gpu = 0, rgba = 0, worst = [99, ''], etc = 0, ua = 0;
   for (let i = 0; i < rows.length; i++) {
-    const [k, r] = rows[i], rel = k.split('|')[0], kind = k.split('|')[1], im = dec[i];
+    const [k, r] = rows[i], rel = k.split('|')[0], kind = k.split('|')[1], im = k.split('|')[2] === 'f' ? TW.flipRows(dec[i]) : dec[i];   // ('|f': a twin whose rows are turned over, PERF-MEM)
     if (!fs.existsSync(abs(r.twin))) { bad.push(r.twin + ' not on disk'); continue; }
     // the name's hash is the map's texels + role (a twin two maps of the same texels share keeps the first one's stem)
     if (!path.basename(r.twin).endsWith('.' + K.ktx2Hash(im.data, im.w, im.h, r.role, r.opts) + '.ktx2')) { bad.push(k + ': the name is not its map\'s texels + role'); continue; }
     let bytes = fs.readFileSync(abs(r.twin));
     if (over && over.twinBytes) bytes = over.twinBytes(k, bytes) || bytes;
     let m;
-    try { m = await TW.meets(bytes, im.data, im.w, im.h, kind === 'color'); } catch (e) { bad.push(k + ': ' + e.message); continue; }
+    try { m = await TW.meets(bytes, im.data, im.w, im.h, kind === 'color', kind === 'color' && (TW.FAMILIES[r.fam] || {}).strength); } catch (e) { bad.push(k + ': ' + e.message); continue; }
     const d = await K.decode(bytes, { levels: 1 });
     if (d.width !== im.w || d.height !== im.h || d.levels !== Math.floor(Math.log2(Math.max(im.w, im.h))) + 1) bad.push(k + ': ' + d.width + 'x' + d.height + ', ' + d.levels + ' levels');
     if (!m.ok) bad.push(`${k}: rgb ${m.rgb.toFixed(1)} a ${m.a.toFixed(1)} dB, mean ${m.mean0.toFixed(2)}, mips ${m.meanM.toFixed(2)}`);

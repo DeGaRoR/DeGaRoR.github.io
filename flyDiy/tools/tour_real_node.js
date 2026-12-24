@@ -71,6 +71,7 @@ if (GAME) {
   sim = H.sim;
   console.log('  the game\'s flight: ' + JSON.stringify(H.game));
 } else {
+  { const CT = require(path.join(T, '_cert.js')); if (CT.wantCert()) CT.attachCert(C, def); }   // WS-548: the certificate, as the game stamps it (opt-in; null with damage off)
   sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
   const st0 = C.siteOf(a0.id) && C.siteOf(a0.id).stand;
   if (st0) C.placeAtStand(sim, a0, st0); else C.placeAtAerodrome(sim, a0);

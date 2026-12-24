@@ -234,6 +234,25 @@ function cageTailCuts(P, M, CORE) {
   }
   return out;
 }
+// CABIN-1 (21 Dec): THE CABIN'S AND THE TAIL ARM'S CUTS SPEAK too, as the wing's and the tail's do: one line for each
+// measured value the flown UPPER bound cuts - the core's own (genFieldClamp on a DRAWN value: LIMITS-UP's and CABIN-1's big
+// bounds at any span). PURE, for GATE JOIN. CORE null (no core loaded): nothing is said. The FLOORS are not said here: a
+// cabin or arm drawn under its floor (the Rod boat's 0.26 m cabin, the twin-boom pusher's 1.85 m arm) is cut as on master,
+// and an ERRS line makes the bench refuse the build - the lower limits are FLOWN-LIMITS' step 2, said there
+function cageCabinCuts(M, CORE) {
+  const out = [];
+  if (!CORE || typeof CORE.genFieldClamp !== 'function' || !M) return out;
+  for (const [mk, path, what] of [['halfW', 'cabin.halfW', 'cabin half-width'], ['cabH', 'cabin.h', 'cabin height'],
+      ['cabLen', 'cabin.len', 'cabin length'], ['tailArm', 'fuselage.tailArm', 'tail arm']]) {
+    const v = M[mk];
+    if (!(v > 0)) continue;
+    const c = CORE.genFieldClamp(path, v, null, false);
+    if (c < v - 1e-6)
+      out.push(`cabin: the drawn ${what} ${v.toFixed(3)} m flies at ${c.toFixed(3)} m, the flown bound - the drawn ` +
+               `${path.startsWith('cabin') ? 'cabin' : 'fuselage'} is not the flown one`);
+  }
+  return out;
+}
 // a V tail, by the join's own rule (cageJoinSpec: a cant of 20 deg or more either way)
 function cageTailIsV(M) { return typeof M.tailCant === 'number' && Math.abs(M.tailCant) >= 20; }
 
@@ -473,11 +492,51 @@ function cageJoinSpec(P, M, T) {
         ...(mk === 'wing' && Math.round(+P.engNacOver || 0) === 2 ? { pylonAt: 'body' } : {}),
         // HULL-B17: the pylon on the fuselage behind the cabin (engPylonAt 1) - absent on the wing
         ...(mk === 'wingTop' && Math.round(+P.engPylonAt || 0) === 1 ? { pylonAt: 'roof' } : {}),
+        // ENGUNITS E1m: where that pylon, or the rear stub, is DRAWN on the body (the engine layer's mountZ): the frame braces
+        // the engine to the rings round it. Measured like x; absent on every other mount
+        ...(EU[i] && isFinite(EU[i].mountX) && ((mk === 'wingTop' && Math.round(+P.engPylonAt || 0) === 1) || (mk === 'wing' && Math.round(+P.engNacOver || 0) === 2)) ? { mountX: EU[i].mountX } : {}),
         // HULL-B52: the roof pylon's feet that far forward of the engine (m; the frame stands it on the rings there)
         ...(mk === 'wingTop' && Math.round(+P.engPylonAt || 0) === 1 && +P.engPylonFwd ? { pylonFwd: Math.max(-0.6, Math.min(0.8, +P.engPylonFwd)) } : {}),
         sense: mk === 'wing' && Math.round(P.engRotate || 0)
           ? (((LAY ? wingK(i) % 2 : i) === 0) === (Math.round(P.engRotate) === 1) ? 1 : -1) : 1,
       });
+      // ENGUNITS E2: THE FREE LIST - an entry per engine the list's units DRAW, each on its own rows (Q: the unit's P, so
+      // `one`'s rows below are read off it), at the station the engine layer measured for it (u.list: the unit it belongs
+      // to; a pair starboard first: the frame's -z). Nothing drawn (a spec built with no page) = every engine the list states, at
+      // the spec's own stations
+      const PTF = typeof window !== 'undefined' && window.CAGE_PARTS;
+      if (PTF && PTF.unitsFree && PTF.unitsFree(P) && !(P.engOn != null && !+P.engOn)) {
+        const out = [], UL = PTF.engUnitsOf(P), hasNose = UL.some(u => u.kind === 'nose'), any = EU.length > 0;
+        UL.forEach((u, i) => {
+          const Q = PTF.unitP(P, u.n), mine = EU.filter(e => (e.list || 0) === u.n);
+          const mt = { 0: 'nose', 1: 'pusher', 2: 'wingTop', 3: 'wing', 8: 'fin' }[u.src.mount] || 'nose';
+          const base = { type, mount: mt, unit: i, place: { dx: 0, dy: 0 },
+            ...(Math.abs(+Q.engTilt || 0) > 0.01 ? { tilt: +Q.engTilt } : {}),
+            ...(mt === 'wingTop' ? { pylon: Math.max(0.05, +Q.engPylonH || 0.30) } : {}),
+            ...(M.engineFacts ? { custom: M.engineFacts } : {}),
+            ...(M.engineSound ? { sound: Object.assign({}, M.engineSound) } : {}),
+            ...(mt === 'wingTop' && Math.round(+Q.engPylonForm || 0) === 1 ? { pylonForm: 'blade' } : {}),
+            ...(mt === 'wing' && u.kind === 'pylonBody' ? { pylonAt: 'body' } : mt === 'wingTop' && u.kind === 'pylonBody' ? { pylonAt: 'roof' } : {}),
+            ...(mt === 'wingTop' && u.kind === 'pylonBody' && +Q.engPylonFwd ? { pylonFwd: Math.max(-0.6, Math.min(0.8, +Q.engPylonFwd)) } : {}) };
+          const entry = (e, o) => Object.assign({}, base, o,
+            e ? Object.assign({ x: e.x, y: e.y }, mt === 'nose' ? {} : { z: Math.abs(e.z) }, isFinite(e.mountX) && base.pylonAt ? { mountX: e.mountX } : {}) : {});
+          const rot = Math.round(+Q.engRotate || 0), aimOf = e => e ? (e.aft ? 'pusher' : 'puller') : (u.stack === 'push' ? 'pusher' : 'puller');
+          if (mt === 'wing') {
+            // (the layer draws a pair's two sides next to each other)
+            const pairs = []; for (let k = 0; k + 1 < mine.length; k += 2) pairs.push(mine[k]);
+            const todo = any ? pairs : Array.from({ length: Math.max(1, (PTF.unitEngines(u) / 2)) }, () => null);
+            // (two in line on one pod: the rear one turns the other way round, as the body's push-pull)
+            const inLine = e => u.stack === 'both' && e && e.aft ? -1 : 1;
+            for (const e of todo) for (const sd of [-1, 1])
+              out.push(entry(e, { aim: aimOf(e), side: sd, sense: inLine(e) * (rot ? ((sd < 0) === (rot === 1) ? 1 : -1) : 1) }));
+          } else {
+            const todo = any ? mine : Array.from({ length: PTF.unitEngines(u) }, () => null);
+            todo.forEach((e, k) => out.push(entry(e, Object.assign(mt === 'nose' || mt === 'pusher' ? {} : { aim: !e && u.stack === 'both' ? (k ? 'pusher' : 'puller') : aimOf(e) },
+              { sense: (mt === 'pusher' && hasNose) || (u.stack === 'both' && k === 1) ? -1 : 1 }))));
+          }
+        });
+        if (out.length) return out;
+      }
       const wingK = i => LAY ? LAYM.slice(0, i).filter(m => m === 'wing').length : i;
       // ENGINELESS (the LS4): the engine page's switch off (engOn 0) is a sailplane - one nose entry flagged `none`
       // (60_gen_spec GEN_NO_POWERPLANT: no mass, no power, no propeller, no tank)
@@ -501,7 +560,10 @@ function cageJoinSpec(P, M, T) {
       Math.round(P.cw_bladeN) >= 2
         ? { blades: Math.round(P.cw_bladeN) } : {},
       CAGE_JOIN_PROP_MATS[Math.round(P.cw_material)]
-        ? { material: CAGE_JOIN_PROP_MATS[Math.round(P.cw_material)] } : {}),
+        ? { material: CAGE_JOIN_PROP_MATS[Math.round(P.cw_material)] } : {},
+      // ENGINE ROWS (the user, 21 Dec: "variable pitch under the propeller items"): the propeller's governor, its own
+      // choice once the row was moved (propCs 0 / 1); no choice, no key - the engine's cs, as every saved card
+      P.propCs != null && P.propCs !== '' ? { governed: +P.propCs > 0 } : {}),
   };
   // ---- MEASURED: the built cage through its contracts. SECTIONED keys
   // only (G48): `cab`/`fuse`/`seating`/`pilots` are DERIVED aliases that
@@ -610,10 +672,10 @@ function cageJoinSpec(P, M, T) {
     // (the gear layer's GEAR_RETRACTABLE; clampSpec drops it on any type but a tricycle); written only when chosen, so a
     // fixed build's spec is what it was, to the bit
     // (TAIL-RETRACT: a taildragger's mains retract too, its tailwheel stays down)
-    if (+P.gearRetract && (M.gearType === 'tricycle' || (M.gearType === 'taildragger' && !M.mono) || (M.mono && +P.s1Ul)) && !+P.gearFloats) {        // (GR: any wing - the Catalina's hull; the ultralight monowheel, its main alone)
+    if (+P.gearRetract && (M.gearType === 'tricycle' || M.gearType === 'taildragger' || M.mono) && !+P.gearFloats) {   // (WS-558: any monowheel)        // (GR: any wing - the Catalina's hull; the ultralight monowheel, its main alone)
       // (the ultralight monowheel's is a sailplane's - the pilot's lever, an over-centre link and a gas strut: manual,
       // ~3 s, no user choice; GEN_RULES.ulGear.retractKg)
-      const ulR = M.gearType !== 'tricycle' && M.mono && +P.s1Ul;
+      const ulR = M.gearType !== 'tricycle' && M.mono;   // (WS-558: a sailplane's monowheel, built light or not)
       spec.gear.retract = { time: ulR ? 3 : +P.gearRetT || 6,
                             act: ulR ? 'manual' : ['electric', 'hydraulic', 'manual'][Math.round(+P.gearRetAct || 0)] || 'hydraulic' };
       // G1: the fraction, and the LIFT the gear layer MEASURED (foldChain: the stowed wheel's lowest point over the
@@ -697,6 +759,9 @@ function cageJoinSpec(P, M, T) {
     const s1leg = spec.gear.retract ? 2 : Math.round(P.s1Leg);
     spec.gear.suspension =
       s1leg === 0 ? 'spring' : s1leg === 2 ? 'oleo' : s1leg === 4 ? 'lever' :
+      // ANGLED-LEG (WS-482): the angled leg flies its OUTER SECTION's suspension (agSusp: 0 the telescopic oleo, the one
+      // kind for now - the retract week's blade and rotating kinds slot in here, WS-483)
+      s1leg === 5 ? (['oleo'][Math.round(+P.s1_agSusp || 0)] || 'oleo') :
       ['spring', 'bungee', 'oleo', 'oleo'][Math.round(P.s1_shockKind)] || 'bungee';   // (12 Nov: 3, the piston, an oleo)
     // (WILGA-GEAR: the trailing link wears no wheel fairing - the gear layer draws none, clampSpec says so too)
     if (spec.gear.suspension === 'lever') spec.gear.fairing = 'none';
@@ -846,10 +911,19 @@ function cageJoinSpec(P, M, T) {
     // writes its heads alone (all in the wind: the bare engine's own figure)
     const hd = typeof window !== 'undefined' ? window.CAGE_COOL_HEADS : null;
     const heads = hd && typeof hd === 'object' ? { headsOut: +hd.out || 0, headsAll: +hd.all || 0 } : { headsOut: null, headsAll: null };
+    // (WS-522: a card that had cut-outs, before this join replaces its cooling - the garage merges per key, so a hole
+    // taken away must write its keys back as null)
+    const hadCut = !!(spec.cooling && (spec.cooling.openings != null || spec.cooling.headsCut != null));
     if (co && typeof co === 'object')
       spec.cooling = Object.assign({ face: +co.face || 0, scoop: +co.scoop || 0, scoopAlt: +co.scoopAlt || 0, scoopRev: co.scoopRev ? 1 : 0,
                        nacInlet: +co.nacInlet || 0, exit: +co.exit || 0, gills: +co.gills || 0,
-                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads);
+                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0,
+                         ...(u.bare ? { bare: 1 } : u.own ? { own: { face: +u.own.face || 0, scoop: +u.own.scoop || 0, scoopAlt: +u.own.scoopAlt || 0, scoopRev: u.own.scoopRev ? 1 : 0,
+                           nacInlet: +u.own.nacInlet || 0, exit: +u.own.exit || 0, gills: +u.own.gills || 0 } } : {}) })) : null }, heads,   // (ENGUNITS E1)
+                       // WS-518: the scoop list's other-way mouths and the mouth count, written only when there are some
+                       // (every card before it keeps its bytes)
+                       co.scoopOpp > 0 || co.scoopOppAlt > 0 ? { scoopOpp: +co.scoopOpp || 0, scoopOppAlt: +co.scoopOppAlt || 0 } : {},
+                       co.scoopN > 1 ? { scoopN: co.scoopN } : {});
     else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
       spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
     // HEAT-NET H1b (WS-520 1/1b): the ring (the cowl outside its firewall) and the band (aft perimeter x the gap), for the
@@ -860,6 +934,21 @@ function cageJoinSpec(P, M, T) {
       if (+co.gillsPlate > 0) spec.cooling.gillsPlate = +co.gillsPlate;   // (H1e: the gill plates' whole area, the network's gills)
       if (Array.isArray(spec.cooling.units) && Array.isArray(co.units))
         spec.cooling.units.forEach((u, i) => { const c = co.units[i] || {}; u.ring = +c.ring || 0; u.band = +c.band || 0; });
+    }
+    // WS-522 (the interface agreed with * Engines · heat): the cut-outs as openings, one entry per hole ({ what: 'cutout',
+    // A m2 of one hole, n 1 / 2 mirrored, pos / normal in the cowl frame, end, item }) - on the shared cowl, or on a
+    // unit wearing its own; the heads standing in a hole (headsCut, m2 of headsOut). Written only when a hole opens the
+    // skin, so every card without one keeps its bytes
+    if (spec.cooling && co && typeof co === 'object') {
+      const ent = L => L.map(e => ({ what: 'cutout', A: +e.A || 0, n: e.n === 2 ? 2 : 1, pos: e.pos.slice(), normal: e.normal.slice(), end: e.end || 'side', item: e.item | 0 }));
+      if (Array.isArray(co.cutouts) && co.cutouts.length) spec.cooling.openings = ent(co.cutouts);
+      if (Array.isArray(co.units) && Array.isArray(spec.cooling.units))
+        co.units.forEach((u, k) => { const c = u && u.own && u.own.cutouts; if (Array.isArray(c) && c.length && spec.cooling.units[k]) spec.cooling.units[k].openings = ent(c); });
+      if (hd && typeof hd === 'object' && hd.cut != null && (spec.cooling.openings || hd.cut > 0)) spec.cooling.headsCut = +hd.cut || 0;
+    }
+    if (hadCut && spec.cooling) {
+      if (spec.cooling.openings == null) spec.cooling.openings = null;
+      if (spec.cooling.headsCut == null) spec.cooling.headsCut = null;
     }
   }
   // G52: the wing's fore-aft station, from the wing layer's own anchor
@@ -1095,6 +1184,27 @@ function cageJoinSpec(P, M, T) {
   if (M.systems !== undefined) spec.systems = M.systems;
   // WEIGHT STUDY: the instrument pod (the cage's instPod) - no dash, the dials on a pod (GEN_INSTR_POD)
   if (+P.instPod) spec.systems = Object.assign({}, spec.systems || {}, { mount: 'pod' });
+  // PROPELLER n (the user, 21 Dec: "propeller 2 still can't get updated on its own"): an engine with its own propeller
+  // (_cage_parts.js propOwns, on it or up the engines it copies) flies it - engines[k].prop carries what differs from the
+  // aeroplane's (D, blades, material: the rows the thrust model reads, as spec.prop above; and the pitch - Propeller 1's is
+  // the pitch row, a view of spec.prop.pitch, a further one's its own eu<n>_propPitch). The entries stand in the
+  // engines' order (engNodes). No engine with its own propeller: no key, every spec as it was
+  { const PTJ = typeof window !== 'undefined' && window.CAGE_PARTS;
+    if (PTJ && PTJ.propOwns && Array.isArray(spec.engines) && spec.engines.length > 1 && !spec.engines[0].none) {
+      const mats = q => CAGE_JOIN_PROP_MATS[Math.round(q.cw_material)], PK = window.CAGE_PROP_PITCH && window.CAGE_PROP_PITCH.KEYS;
+      const phys = q => Object.assign({}, +q.cw_propD > 0 ? { D: +q.cw_propD } : {}, Math.round(q.cw_bladeN) >= 2 ? { blades: Math.round(q.cw_bladeN) } : {},
+                                      mats(q) ? { material: mats(q) } : {},
+                                      PK && PK[Math.round(+q.propPitch)] ? { pitch: PK[Math.round(+q.propPitch)] } : {},
+                                      q.propCs != null && q.propCs !== '' ? { governed: +q.propCs > 0 } : {});   // (ENGINE ROWS, 21 Dec)
+      const base = phys(P), n = Math.min(spec.engines.length, PTJ.engineCount(P));
+      for (let k = 1; k < n; k++) {
+        let own = 0; for (let w = PTJ.wears(P, k); w > 0; w = PTJ.wears(P, PTJ.copyOf(P, w))) if (PTJ.propOwns(P, w)) { own = w; break; }
+        if (!own) continue;
+        const q = phys(PTJ.unitP(P, k)), d = {};
+        for (const key in q) if (q[key] !== base[key]) d[key] = q[key];
+        if (Object.keys(d).length) spec.engines[k] = Object.assign({}, spec.engines[k], { prop: d });
+      }
+    } }
   return spec;
 }
 
@@ -1428,7 +1538,7 @@ function cageSurfHinge(pts, surf, opts) {
 }
 
 if (typeof module !== 'undefined' && module.exports)
-  module.exports = { cageJoinSpec, cageWingCuts, cageWingStationCut, cageTailCuts, CAGE_JOIN_ENGINES, CAGE_JOIN_PROP_MATS, CAGE_JOIN_FIXED,
+  module.exports = { cageJoinSpec, cageWingCuts, cageWingStationCut, cageTailCuts, cageCabinCuts, CAGE_JOIN_ENGINES, CAGE_JOIN_PROP_MATS, CAGE_JOIN_FIXED,
                      VIEW_STATE, VIEW_KEEP, cageSurfHinge, cageSurfLine, cageSurfPlane, cagePartMatch };
 // the pure hinge trio for a page that loads the layer without a mount (the
 // headless poser reads them off the window in the browser bench)
@@ -1858,7 +1968,10 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
                        ...(+P.hullSpon ? { spon: { on: 1, mode: Math.round(+P.hullSpon) === 1 ? 'stub' : Math.round(+P.hullSpon) === 3 ? 'root' : 'float', kg: +P.hullSponKg, y: +P.hullSponY, x: +P.hullSponX, w: +P.hullSponW,
                                                    c: +P.hullSponC, k: +P.hullSponK, t: +P.hullSponT } } : {}) };
             const sF = TB.sta.find(s => s.x === 0) || TB.sta[0];
-            window.CAGE_HULL = { zStep: TB.zStep * FSh, keelY: TB.yStep * FSh, chineY: TB.yStep * FSh + sF.yc };
+            // A0-BOATHULL (the user, 22 Dec: the lab's boats "hover 1 m over the water in game"): the frame's mains on a hull are
+            // the step's GUNWALES (61_gen_frame.js: DL[2]/DR[2] at yS + yd), so the calibration's point is the gunwale (deckY);
+            // pairing them with the chine (yc) drew every pure hull yd - yc (~0.59 m) over its flown keel. chineY stays for the record
+            window.CAGE_HULL = { zStep: TB.zStep * FSh, keelY: TB.yStep * FSh, chineY: TB.yStep * FSh + sF.yc, deckY: TB.yStep * FSh + sF.yd };
           } else NOTES.push(TB ? 'hull: no firewall anchor - the hull cannot be placed' : 'hull: no lines to measure');
         } catch (e) { ERRS.push('the boat hull would not measure: ' + e.message); }
       } else window.CAGE_HULL = null;
@@ -1896,11 +2009,11 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         const EL = window.CAGE_ENG_LOST;
         if (EL && EL.got < EL.want)
           ERRS.push('engine: ' + (EL.want - EL.got) + ' of ' + EL.want + ' not drawn — ' + EL.why +
-                    '; it flies where nothing is drawn');
+                    (EL.free ? '; it is not flown' : '; it flies where nothing is drawn'));
         const CE = window.CAGE_ENG;
         if (CE && Array.isArray(CE.units) && CE.units.length) {
           M.engUnits = CE.units.map(u =>
-            ({ x: zFw - u.at[2], y: u.at[1] - yD, z: u.at[0] }));
+            (Object.assign({ x: zFw - u.at[2], y: u.at[1] - yD, z: u.at[0] }, isFinite(u.mountZ) && u.mountZ !== null ? { mountX: zFw - u.mountZ } : {}, { list: u.list || 0, aft: !!u.aft })));
           // G477: the propeller's clearance, said where every other fit is
           // (measured now, after every layer: the wing's skin and the aft
           // skin are final here)
@@ -2306,6 +2419,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         }
       }
     }
+    ERRS.push(...cageCabinCuts(M, typeof genFieldClamp === 'function' ? { genFieldClamp } : null));   // (CABIN-1)
     // CREW, PASSENGERS AND HOW MANY SEATS THERE ARE (2026-08-31). The cage
     // has always had PAX BAYS (`paxCount`, 0-4) and the join has always
     // thrown all but the first of them away: `seating` could only ever come
@@ -2553,11 +2667,22 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
            g.parent.parent && !g.parent.parent.isScene) g = g.parent;
     return g;                        // edSitP: the inner (pitch) mount
   };
+  // FLY-POSE's switch, read once; SNAP_POSE.n: the instances the last capture put on their dressed pose (window.FLYDIY_SNAP_POSE)
+  let FLY_POSE = null;
+  const flyPoseOn = () => { if (FLY_POSE == null) { FLY_POSE = true;
+    try { if (/[?&]flypose=0(&|$)/.test(location.search || '')) FLY_POSE = false; } catch (e) {}
+    try { if (window.sessionStorage && window.sessionStorage.getItem('flydiy.flypose') === '0') FLY_POSE = false; } catch (e) {} }
+    return FLY_POSE; };
+  const SNAP_POSE = { n: 0, on: () => flyPoseOn() };
+  if (typeof window !== 'undefined') window.FLYDIY_SNAP_POSE = SNAP_POSE;
   const snapshotAt = spec => {
     const mount = joinMount();
     if (!mount) return null;
     // R5 (2a): a release's detail layers still waiting for their own tasks are built now - the snapshot is the whole aeroplane
     try { const U = window.CAGE_UI; if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
+    // FLY-POSE (23 Dec 2026): the crew in its dressed pose, not the idle clip's moment (_cage_char.js restPose says why).
+    // OFF: ?flypose=0 or sessionStorage 'flydiy.flypose' = '0'. GATE FLYPOSE
+    try { const C = window.CAGE_CHAR; if (C && typeof C.restPose === 'function' && flyPoseOn()) SNAP_POSE.n = C.restPose(); } catch (e) {}
     // calibration: rest-lattice main axles vs cage mains. The sim's body
     // frame is CG-RELATIVE (makeSkinBinding subtracts defCG; the pose
     // adds cg back), so the lattice axle must be taken RELATIVE TO THE
@@ -2583,12 +2708,13 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       // between physical and 3d model", the tail nowhere near the frame's).
       const FLT = window.CAGE_FLOAT;
       const onFloats = !cm.length && FLT && FLT.zStep != null && FLT.keelY != null;
-      // HULL-B3: ON A HULL THE STEP'S CHINES ARE THE MAINS (the frame's refs.mains, 61_gen_frame.js): their mean is
-      // the step's station at the chine's height, which the hull measurement published in the cage frame
+      // HULL-B3: ON A HULL THE STEP'S GUNWALES ARE THE MAINS (the frame's refs.mains, 61_gen_frame.js DL[2]/DR[2]): their
+      // mean is the step's station at the gunwale's height, which the hull measurement published in the cage frame (deckY)
       const HUL = window.CAGE_HULL;
-      const onHull = !cm.length && !onFloats && HUL && HUL.zStep != null && HUL.chineY != null;
+      // (A0-BOATHULL: at the GUNWALE, the frame's refs.mains on a hull - not the chine, which floated the drawn boat 0.59 m)
+      const onHull = !cm.length && !onFloats && HUL && HUL.zStep != null && HUL.deckY != null;
       const cz = onFloats ? FLT.zStep : onHull ? HUL.zStep : cm.reduce((s, c) => s + c.p[2], 0) / cm.length,
-            cy = onFloats ? FLT.keelY : onHull ? HUL.chineY : cm.reduce((s, c) => s + c.p[1], 0) / cm.length;
+            cy = onFloats ? FLT.keelY : onHull ? HUL.deckY : cm.reduce((s, c) => s + c.p[1], 0) / cm.length;
       // G54.2 THE PITCH CALIBRATION (user: "it's like the plane has
       // rotated... would you get confused with the plane's resting
       // position?" — yes, for three rounds). poseModel maps the visual's
@@ -3804,6 +3930,20 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     // RETRACT GM3 (WYSIWYG): THE ONE KINEMATICS' RECORD as the gear layer posed it (its frame: the cage's metres) and
     // the capture's map of that frame (rotP, linear: Mp p = rotP(-p.z, p.y, p.x)) - app.js poses every part with the
     // core's gearMechPose and carries each matrix through Mp (T' = Mp T Mp^-1), the very function the garage ran
+    // WS-493: THE STATIC CONTROLS' GRIPS (the crew layer's spots: the hand brake lever, drawn into the cabin's bags), each
+    // point off its own object's world matrix into the cage frame (the cockpit controls' pivots' road, axleC), then into
+    // the model frame as a pivot is (rotP) - the flight puts an unseen pick pad there. None, no row (old payloads as they were)
+    const ctlSpots = [];
+    try {
+      for (const sp of ((window.CAGE_CREW && window.CAGE_CREW.spots) || [])) {
+        if (!sp || !sp.obj || !sp.obj.matrixWorld) continue;
+        let vis = true; for (let q = sp.obj; q && q !== mount; q = q.parent) if (q.visible === false) vis = false;
+        if (!vis) continue;
+        sp.obj.updateWorldMatrix(true, false);
+        const q = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().multiplyMatrices(inv, sp.obj.matrixWorld));
+        ctlSpots.push({ key: sp.key, p: rotP(-q.z, q.y, q.x).map(u => +u.toFixed(4)) });
+      }
+    } catch (e) {}
     let gearMech = null;
     try {
       const GM = window.CAGE_GEAR && window.CAGE_GEAR.mech;
@@ -3821,6 +3961,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
              ...(window.CAGE_CREW && window.CAGE_CREW.job ? { crewJob: window.CAGE_CREW.job } : {}),
              ...(gearSwing ? { gearSwing } : {}),
              ...(gearMech ? { gearMech } : {}),          // RETRACT GM3
+             ...(ctlSpots.length ? { ctlSpots } : {}),   // WS-493: the hand brake lever's grip (a pick)
              debris,                     // G1860: the static merge's non-member parts ([tag, bucket, v0, v1])
              ...(seatIds.length ? { seatFar } : {}),   // CABIN-FAR: the low seats, and which objects are seats
              layers,                     // G1859: the static vertices' layers and objects ([layer, bucket, v0, v1, object])

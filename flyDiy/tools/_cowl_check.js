@@ -783,6 +783,169 @@ ok('  ...and reports that it already fits', big.fits);
   }
 }
 
+// ---- WS-518: THE CHIN SCOOP AND THE SIDE PAIR ARE INDEPENDENT -------------
+// The user 22 Dec: "control separate for the bottom scoop and the lateral ones". With the pair's own rows written
+// (place, facing, every shape row), moving ANY chin-scoop row leaves the pair's meshes and its share of the openings
+// exactly as they were; moving ANY pair row leaves the chin scoop's meshes and openings exactly as they were. And a
+// cowl with the pair off is bit for bit the cowl with no pair rows at all (absent = nothing drawn, nothing counted).
+{
+  const V3 = function (x, y, z) { this.x = x; this.y = y; this.z = z; };
+  const built = [];
+  global.THREE = {
+    Vector3: V3,
+    BufferGeometry: function () { this.attributes = {}; this.index = null; this.setAttribute = (k, a) => { this.attributes[k] = a; };
+      this.setIndex = i => { this.index = i; }; this.computeVertexNormals = () => {}; },
+    Float32BufferAttribute: function (arr, s) { this.array = arr; this.itemSize = s; this.count = arr.length / s; },
+    Mesh: function (geo, mat) { built.push({ geo, mat }); this.geometry = geo; },
+    DoubleSide: 2,
+  };
+  const grp = { add: () => {} }, mats = { skin: 'skin', steel: 'steel', dark: 'dark', inner: 'inner', lip: 'lip' };
+  const ROWS = new Function(fs.readFileSync(path.join(__dirname, '_cowl_rows.js'), 'utf8') + '\nreturn COWL_ROWS;')();
+  const rowsOf = id => ROWS.find(g => g.id === id).rows.filter(r => !/On$/.test(r.k));
+  const meshSig = fn => {
+    built.length = 0; if (C.prepareLid) C.prepareLid(); fn(grp, mats);
+    let s = 0, n = 0;
+    for (const b of built) { const a = b.geo.attributes.position && b.geo.attributes.position.array; if (!a) continue;
+      for (let i = 0; i < a.length; i++) { s += a[i] * (1 + (i % 7) * 0.13); n++; } }
+    return n + ':' + s.toFixed(7);
+  };
+  // (the openings BY THE WAY THEY FACE, not by key: the pair is filed beside the chin scoop's keys when both face the
+  // same way and in its own when not, so the chin's facing moves the label, never the air the core counts each way)
+  const open = () => { const o = C.coolOpenings(), r = !!o.scoopRev, g = k => +(o[k] || 0);
+    const T = (r ? g('scoop') : g('scoopAlt')) + (r ? g('scoopOppAlt') : g('scoopOpp'));   // mouths facing the firewall end
+    const F = (r ? g('scoopAlt') : g('scoop')) + (r ? g('scoopOpp') : g('scoopOppAlt'));   // mouths facing the propeller
+    return [T, F]; };
+  const pairOpen = () => { const on = open(); C.P.scoop2On = 0; const off = open(); C.P.scoop2On = 1; return on.map((v, i) => (v - off[i]).toFixed(7)).join(','); };
+  const chinOpen = () => { C.P.scoop2On = 0; const o = open().map(v => v.toFixed(7)).join(','); C.P.scoop2On = 1; return o; };
+  const save = Object.assign({}, C.P);
+  const base = () => { for (const k in C.P) delete C.P[k]; Object.assign(C.P, save, C.PRESETS['Working default'].p, {
+    scoopOn: 1, scoopW: 0.09, scoopH: 0.06, scoopLen: 0.3, scoopZ: 0.4,
+    scoop2On: 1, scoop2Rev: 2, scoop2Z: 0.5, scoop2Y: 0.2, scoop2Depth: 0.1, scoop2Len: 0.25, scoop2W: 0.06, scoop2H: 0.045,
+    scoop2Hold: 0.3, scoop2TaperH: 0.9, scoop2TaperW: 0.9, scoop2Sq: 0.3, scoop2Ap: 0.7, scoop2Follow: 0, scoop2Rake: 0.3,
+    scoop2LipH: 0.008, scoop2LipDepth: 0.03, scoop2Duct: 0.08 }); };
+  const nudge = r => { const v = +C.P[r.k], st = r.step || 0.01;
+    if (r.lo === 0 && r.hi === 1 && st === 1) return v > 0.5 ? 0 : 1;
+    const up = Math.min(r.hi, v + st * 5); return up !== v ? up : Math.max(r.lo, v - st * 5); };
+  base();
+  const P0 = meshSig(C.buildScoopPair), PO0 = pairOpen(), C0 = meshSig(C.buildScoop1), CO0 = chinOpen();
+  const chinMoved = [], pairMoved = [];
+  for (const r of rowsOf('g_scoop')) { base(); C.P[r.k] = nudge(r);
+    if (meshSig(C.buildScoopPair) !== P0 || pairOpen() !== PO0) chinMoved.push(r.k); }
+  for (const r of rowsOf('g_scoop2')) { base(); C.P[r.k] = nudge(r);
+    if (meshSig(C.buildScoop1) !== C0 || chinOpen() !== CO0) pairMoved.push(r.k); }
+  ok('WS-518: no chin-scoop row moves or resizes the side pair (' + rowsOf('g_scoop').length + ' rows each moved)',
+     chinMoved.length === 0, chinMoved.length ? 'moved it: ' + chinMoved.join(', ') : '');
+  ok('WS-518: no side-pair row moves or resizes the chin scoop (' + rowsOf('g_scoop2').length + ' rows each moved)',
+     pairMoved.length === 0, pairMoved.length ? 'moved it: ' + pairMoved.join(', ') : '');
+  // and the pair's rows really do something (a check that can't fail by drawing nothing)
+  base(); const live = rowsOf('g_scoop2').filter(r => { base(); C.P[r.k] = nudge(r); return meshSig(C.buildScoopPair) !== P0; });
+  ok('WS-518: every side-pair row moves the pair itself', live.length === rowsOf('g_scoop2').length,
+     'dead: ' + rowsOf('g_scoop2').filter(r => !live.includes(r)).map(r => r.k).join(', '));
+  // the pair off draws nothing and counts nothing
+  base(); C.P.scoop2On = 0; const offSig = meshSig(C.buildScoopPair), offOpen = C.coolOpenings();
+  ok('WS-518: the pair off draws nothing and adds no opening', offSig === '0:0.0000000' && offOpen.scoopOpp == null && offOpen.scoopN == null,
+     offSig);
+  for (const k in C.P) delete C.P[k]; Object.assign(C.P, save);
+  delete global.THREE;
+}
+
+// ---- WS-522: THE CUT-OUTS ------------------------------------------------
+// The user, 22 Dec: "reuse the drawn windows mechanism without the joint to cut into cowls and properly account for
+// that ... any such opening would be accounted for". Held here on the REAL three.js (the stub above draws nothing):
+// absent = the same triangles; a hole takes out of the skin what cutOpenings reports; the entry's fields; a hole off
+// the skin is no opening; the panel lines in a hole go; a head in a hole is in the wind (headsCut, per cylinder).
+{
+  const T0 = global.THREE, P0 = Object.assign({}, C.P);
+  global.THREE = require('../vendor/three.min.js');
+  const HK = ['holeN', 'holeShape', 'holeProj', 'holeZ', 'holePitch', 'holeY', 'holeW', 'holeH', 'holeR', 'holeTopK', 'holeSkew'];
+  const mat = new THREE.MeshBasicMaterial(), M = new Proxy({}, { get: () => mat });
+  const skin = () => { C.prepareLid(); C.prepareMesh(); const g = new THREE.Group();
+    C.buildSurface(g, M, C.apertureList()); return g.children[0].geometry.attributes.position.array; };
+  const areaOf = a => { let s = 0;
+    for (let i = 0; i < a.length; i += 9) { const u = [a[i + 3] - a[i], a[i + 4] - a[i + 1], a[i + 5] - a[i + 2]], v = [a[i + 6] - a[i], a[i + 7] - a[i + 1], a[i + 8] - a[i + 2]];
+      s += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2; }
+    return s; };
+  const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+  try {
+    // the cowls: the tool's presets and the open-pit fleet's own (Moth, Stearman, Camel, roadster) plus the Cub
+    const cowls = Object.keys(C.PRESETS).map(n => [n, C.PRESETS[n].p]);
+    for (const f of ['candidates/tigermoth_2026-10.json', 'candidates/stearman_2026-10.json', 'candidates/camel_2026-10.json', 'candidates/roadster_2026-11.json', 'cub_2026-09-20.json', 'cessna172r_2026-11-08.json', 'candidates/carbon_cub_ss.json']) {
+      // (JOINPARITY, A0 24 Dec: each card read through the game's load door, tools/_load_build.js - the cowl rows the game
+      // flies, as the game loads the card; one child per build, cached by content)
+      try { if (!fs.existsSync(path.join(__dirname, '..', 'builds', f))) continue;
+        const j = require('./_load_build.js').loadBuild('builds/' + f);
+        const cg = (j.spec && j.spec.cage) || {}, p = {};
+        for (const k in cg) if (/^cw_/.test(k) && cg[k] != null) p[k.slice(3)] = cg[k];
+        if (Object.keys(p).length) cowls.push([f, p]); } catch (e) { /* not on this checkout */ }
+    }
+    let absBad = [];
+    for (const [n, p] of cowls) {
+      Object.assign(C.P, P0, p); for (const k of HK) delete C.P[k];
+      const a0 = skin();
+      Object.assign(C.P, { holeN: 0, holeZ: 0.2, holeW: 0.3, holeH: 0.2 });
+      const a1 = skin();
+      if (!same(a0, a1) || C.coolOpenings(C.apertureList()).cutouts !== undefined) absBad.push(n);
+    }
+    ok('cut-outs absent (holeN 0 or no hole keys at all): every cowl draws the same triangles, no cutouts key (' + cowls.length + ' cowls)',
+       absBad.length === 0, absBad.join(', '));
+
+    // a hole, each way it can be drawn, on the default cowl
+    for (const [proj, name] of [[0, 'from the side (a mirrored pair)'], [1, 'from the top'], [2, 'from below']]) {
+      Object.assign(C.P, P0); for (const k of HK) delete C.P[k];
+      const a0 = skin();
+      Object.assign(C.P, { holeN: 1, holeProj: proj, holeZ: 0.2, holeY: proj ? 0 : C.spineY(0.2), holeW: 0.12, holeH: 0.08, holeR: 0.02 });
+      const a1 = skin(), took = areaOf(a0) - areaOf(a1), op = C.cutOpenings(), e = op[0], HL = C.holeList();
+      const drawn = C.holesDrawn()[0], want = proj ? 1 : 2;
+      ok('a cut-out ' + name + ': the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline\'s own area',
+         !!e && e.n === want && Math.abs(took - e.A * e.n) < 0.03 * took && Math.abs(drawn - took) < 0.01 * took && e.A >= 0.99 * HL[0].area,
+         e ? 'took ' + f(took, 5) + ' m2, A ' + e.A + ' x ' + e.n + ', outline ' + f(HL[0].area, 5) : '(no entry)');
+      // on the skin: its distance to the real surface at its station (surfPoint, cheeks included - sectF leaves the lobes out)
+      const n = e && e.normal, s = e && (() => { let b = Infinity; for (let t = 0; t < 2880; t++) { const p = C.surfPoint(2 * Math.PI * t / 2880, e.pos[2]); b = Math.min(b, Math.hypot(p[0] - e.pos[0], p[1] - e.pos[1])); } return b; })();
+      const faces = n && (proj === 0 ? n[0] > 0.5 : proj === 1 ? n[1] > 0.5 : n[1] < -0.5);
+      ok('...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view',
+         !!e && e.what === 'cutout' && e.end === 'side' && e.item === 0 && s < 0.002 && faces && Math.abs(Math.hypot(...n) - 1) < 1e-3,
+         e ? JSON.stringify({ pos: e.pos, normal: e.normal, offSkin: +f(s, 4) }) : '');
+    }
+    // a row of two at a pitch: two entries; a hole off the skin: none at all
+    Object.assign(C.P, P0, { holeN: 2, holeProj: 0, holeZ: 0.12, holePitch: 0.15, holeY: C.spineY(0.2), holeW: 0.08, holeH: 0.08, holeR: 0.01 });
+    const two = C.cutOpenings();
+    ok('two cut-outs at a pitch: two entries, items 0 and 1, the second a pitch forward',
+       two.length === 2 && two[0].item === 0 && two[1].item === 1 && Math.abs(two[1].pos[2] - two[0].pos[2] - 0.15) < 0.01,
+       JSON.stringify(two.map(e => [e.item, e.A, e.pos[2]])));
+    Object.assign(C.P, { holeN: 1, holeZ: 3.0 });
+    ok('a cut-out drawn off the cowl is no opening (no entry, no cutouts key)',
+       C.cutOpenings().length === 0 && C.coolOpenings(C.apertureList()).cutouts === undefined);
+    // the split line and its camlocs where a hole crosses them go with the skin; none without
+    Object.assign(C.P, P0); for (const k of HK) delete C.P[k];
+    const tris = g => { let t = 0; g.traverse(o => { if (o.isMesh) { const G = o.geometry; t += G.index ? G.index.count / 3 : G.attributes.position.count / 3; } }); return t; };
+    const det = () => { C.prepareLid(); C.prepareMesh(); const g = new THREE.Group(); C.buildDetail(g, M); const a = tris(g); C.trimHoles(g, 0); return [a, tris(g)]; };
+    const d0 = det(), yS = C.surfPoint(C.P.partY * Math.PI * 0.5, 0.2)[1];
+    Object.assign(C.P, { holeN: 1, holeProj: 0, holeZ: 0.2, holeY: yS, holeW: 0.1, holeH: 0.1, holeR: 0.02 });
+    const d1 = det();
+    ok('the split line and camlocs in a cut-out are dropped (none without one)', d0[0] === d0[1] && d1[1] < d1[0], d0 + ' / ' + d1);
+    // the heads: a flat-four's cylinders along the flanks at the spine's height
+    const L = { ang: [Math.PI / 2, -Math.PI / 2, Math.PI / 2, -Math.PI / 2], stn: [0, 0, 1, 1], zOf: s => 0.12 + 0.15 * s, r0: 0.12, cylLen: 0.22, headR: 0.05 };
+    const yc = C.spineY(0.2), id = (x, y, z) => [x, y + yc, z];
+    Object.assign(C.P, P0); for (const k of HK) delete C.P[k];
+    const h0 = C.coolHeads({ place: L }, id);
+    Object.assign(C.P, { holeN: 1, holeProj: 0, holeZ: 0.12, holeY: yc, holeW: 0.12, holeH: 0.12, holeR: 0.02 });
+    const h1 = C.coolHeads({ place: L }, id);
+    ok('heads: no cut-out = the object it always was ({ out, all } only)', Object.keys(h0).join() === 'out,all', JSON.stringify(h0));
+    ok('heads: the front pair in a cut-out is in the wind (headsCut > 0, out grows by no more than it, cylinders 0-1 name hole 0, 2-3 none)',
+       h1.cut > 0 && h1.out >= h0.out && h1.out - h0.out <= h1.cut + 1e-6 && h1.cyl.length === 4 && h1.cyl[0].item === 0 && h1.cyl[1].item === 0 && h1.cyl[2].item === null && h1.cyl[3].cut === 0,
+       JSON.stringify({ out: h1.out, cut: h1.cut, cyl: h1.cyl.map(c => [c.cut, c.item]) }));
+    // the garage: the rows, absent at their defaults, and the cut-outs part
+    const rows = require('./_cowl_rows.js').COWL_ROWS.find(g => g.id === 'g_hole');
+    const cc = fs.readFileSync(path.join(__dirname, '_cage_cowl.js'), 'utf8'), pa = fs.readFileSync(path.join(__dirname, '_cage_parts.js'), 'utf8');
+    const absLine = (cc.match(/^const ABSENT_AT = \{[\s\S]*?\};/m) || [''])[0];
+    ok('the garage: the Cut-outs rows, every key ABSENT at the generator\'s default (old cards keep their bytes), listed in the cowl part',
+       !!rows && HK.every(k => rows.rows.some(r => r.k === k)) && HK.every(k => new RegExp('\\b' + k + ': ').test(absLine) && pa.includes("'cw_" + k + "'")),
+       rows ? rows.rows.length + ' rows' : '(no group)');
+  } catch (e) { ok('WS-522 cut-outs block ran', false, String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
+  Object.keys(C.P).forEach(k => { if (!(k in P0)) delete C.P[k]; }); Object.assign(C.P, P0);
+  global.THREE = T0;
+}
+
 // THE VERDICT CONTRACT (G67.1): this checker joins the battery, and the
 // runner requires BOTH signals — the line and the exit code.
 if (fail) console.log('\n  ' + fail + ' check(s) failed');

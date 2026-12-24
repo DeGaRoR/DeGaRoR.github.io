@@ -120,13 +120,46 @@ async function run(S) {
   ok(/window\.BENCH_CERTIFIED\(\); \} catch \(e\) \{\} \}\n[^\n]*\n\s*if \(!wasPassed && passed\(\) && window\.FICHE_BOARD\) \{ try \{ window\.FICHE_BOARD\.certified\(\); \} catch \(e\) \{\} \}/.test(BE), 'bench.js awards the fiche beside BENCH_CERTIFIED');
   ok(!/BENCH_CERTIFIED\s*=/.test(FB), 'the story\'s slot is not taken');
   ok(/PLANE_THUMB\.saved\(name\); \} catch \(e\) \{\}\n[^\n]*\n\s*try \{ if \(window\.FICHE_BOARD\) window\.FICHE_BOARD\.saved\(name\)/.test(G), 'garage.js: a save tells the fiche (an unsaved plane\'s waits for its name)');
+  // WS-551-2 (A0, 23 Dec): THE GARAGE MENU'S FICHE (garage.js ficheMenu, pure, run here on its own): an official plane
+  // opened untouched from the list opens the game's baked fiche; a saved plane opens its own when certified or kept;
+  // greyed with its reason otherwise (a certificate that no longer holds said as such). And the doors: the baked key is
+  // the list row on the stand's (listedRow, only while it is the plane opened), the click opens it through FICHE_BOARD.show
+  {
+    const m = /\n  const ficheMenu = (o => \{[\s\S]*?\n  \});\n/.exec(G);
+    let fm = null; try { fm = m ? vm.runInNewContext('(' + m[1] + ')', {}) : null; } catch (e) { fm = null; }
+    ok(typeof fm === 'function', 'garage.js: the menu fiche\'s rule (ficheMenu) is there and pure');
+    if (typeof fm === 'function') {
+      const at = o => fm(Object.assign({ door: true, slot: '', passed: false, stored: false, plaque: false, baked: null }, o));
+      const r1 = at({ baked: 'list:7' });
+      ok(r1.open === 'baked' && r1.key === 'list:7', 'MENU an official plane opened from the list: its Fiche opens the baked fiche (' + JSON.stringify(r1) + ')');
+      ok(!!at({}).off && /Save it first/.test(at({}).off), 'MENU an unsaved build with no list row: greyed, "Save it first"');
+      ok(at({ slot: 'Mine', passed: true }).open === 'mine' && at({ slot: 'Mine', stored: true }).open === 'mine', 'MENU a saved plane, certified or with a kept fiche: opens its own');
+      ok(at({ slot: 'Mine', baked: 'list:7', passed: true }).open === 'mine', 'MENU a saved plane is the player\'s: its own fiche, never the baked one');
+      ok(/Changed since its certificate/.test(at({ slot: 'Mine', plaque: true }).off || '') && /No airworthiness certificate/.test(at({ slot: 'Mine' }).off || ''),
+        'MENU a certificate that no longer holds is said as such, not "no certificate"');
+      ok(!!at({ door: false, baked: 'list:7' }).off, 'MENU greyed until the full-screen fiche (WS-550) is there');
+    }
+    ok(/row = listedRow && listedRow\.spec === spec \? listedRow\.row : null/.test(G), 'garage.js: the menu\'s baked key is the list row on the stand\'s, only while it is the plane opened');
+    ok(/at\.open === 'baked' && !slotName && typeof FB\.show === 'function'\) FB\.show\(at\.key\)/.test(G), 'garage.js: the menu opens the baked fiche through the board\'s door');
+  }
   // FLEET (13 Nov): Delete and Sell end in ONE door (garage.js forgetSlot), which forgets the fiche; the Fleet's tiles carry
   // the fiche's door (fleet_screen.js: a tile's Fiche opens FICHE_BOARD with the plane's own key)
   const FLT = rd('src/viewer/fleet_screen.js');
   ok((G.match(/window\.FICHE_BOARD\.forget\(n\)/g) || []).length === 1 && /const forgetSlot = n => \{[\s\S]{0,300}window\.FICHE_BOARD\.forget\(n\)/.test(G) &&
      /del: n => \{ forgetSlot\(n\);/.test(G) && /forgetSlot\(n\);\n      return r \|\| \{ ok: true \};/.test(G), 'garage.js: both deletes (Delete, Sell) forget the fiche, through forgetSlot');
   ok(/W\.FICHE_BOARD\.show\(t\.fiche\)/.test(FLT), 'fleet_screen.js: the Fleet\'s tiles carry the fiche\'s door');
-  ok(/\['#pfBoard', 'fiche', '\.pfHead'\]/.test(CD) && /\['#pfNote', 'ficheNote', ''\]/.test(CD), 'card_drag.js: the board and its line are draggable');
+  // WS-550 (the user, 23 Dec: "the fiche should be a full screen thing, not a tiny windowed thing"): the board covers the
+  // screen (no longer a card: card_drag.js leaves it), Back first in its header and Escape close it; its line stays a card
+  ok(!/\['#pfBoard'/.test(CD) && /\['#pfNote', 'ficheNote', ''\]/.test(CD), 'card_drag.js: the full-screen board is not a dragged card; its line still is');
+  ok(/#pfBoard \{ position:fixed; inset:0;/.test(FB) && /class="pfHead"><button type="button" class="pfClose"/.test(FB) && /e\.key === 'Escape'\) \{ e\.stopPropagation\(\); e\.preventDefault\(\); close\(\);/.test(FB),
+     'WS-550 the board is full screen, Back first in its header, Escape closes it');
+  ok(/swipe = d => \{ const i = ids\.indexOf\(pageId\) \+ d;/.test(FB) && /html\.phone #pfBoard \.pfTabs \{ flex-wrap:nowrap; overflow-x:auto;/.test(FB) && /layout = \{ screen: 'phone', theme: 'cream'/.test(FB),
+     'WS-550 the phone: the pages a sideways strip of tabs, a swipe turns them, FICHE_KIT\'s phone layout handed to every page');
+  // WS-550 (the user, 23 Dec: "On the phone, all my fiches are greyed out. Why can't I get them for my planes?"): a tile's
+  // Fiche is live for a certified plane with no fiche on this device, and its open draws it; greyed only without a certificate
+  ok(/draw: mineFiches && !mineFiches\.has\(r\.slot\) && r\.cert === 'certified' && !r\.away \? r\.slot : null/.test(FLT) &&
+     /if \(!t\.r\.cur && g && g\.fleetDo\) g\.fleetDo\.load\(t\.r\.slot\); W\.FICHE_BOARD\.drawOpen\(t\.r\.slot\);/.test(FLT) &&
+     (FLT.match(/ficheBtn\(t, '(Open fiche|Fiche)'\)/g) || []).length === 2, 'WS-550 fleet_screen.js: a certified plane without a fiche here keeps a live Fiche (tile and peek), its open loads it and draws');
   ok(/'plane_fiche\.js', 'fiche_board\.js'/.test(B), 'build.js loads fiche_board.js after plane_fiche.js');
   ok(/navigator\.canShare\(\{ files: \[file\] \}\) && navigator\.share/.test(FB) && /a\.download = fname/.test(FB), 'the share: the device\'s sheet with the file, else a saved file');
   // the award in a stub page: timers by hand
@@ -162,6 +195,59 @@ async function run(S) {
       sb.garage = true; guard = 0; while (timers.length && gens === 1 && guard++ < 20) await tick();
       ok(gens === 2, 'the award: drawn when it is back on the stand');
     }
+  }
+  // WS-550 in a stub page with a small DOM: a certified plane with NO stored fiche gets one on its first open
+  {
+    const mk = tag => {
+      const e = { tagName: String(tag).toUpperCase(), children: [], className: '', id: '', hidden: false, style: {}, attrs: {}, _t: '', onclick: null,
+        appendChild(c) { this.children.push(c); c.parent = this; return c; }, prepend(c) { this.children.unshift(c); return c; }, remove() {},
+        addEventListener() {}, setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return this.attrs[k]; },
+        get textContent() { return this._t + this.children.map(c => c.textContent).join(''); }, set textContent(v) { this._t = String(v); this.children = []; },
+        get clientWidth() { return 360; }, classList: { contains: () => false },
+        set innerHTML(v) { this.children = []; this._t = ''; for (const m of String(v).matchAll(/<(\w+)[^>]*?class="([^"]+)"[^>]*>(?:<\/\1>)?/g)) { const c = mk(m[1]); c.className = m[2]; this.appendChild(c); }
+          for (const m of String(v).matchAll(/<div class="pfHead">(<button[^>]*>[^<]*<\/button>)?<b>/g)) { void m; const b = mk('b'); this.children[0] && this.children[0].appendChild(b); } },
+        querySelector(sel) { const last = sel.trim().split(/\s+/).pop(), cls = last[0] === '.' ? last.slice(1) : null, tg = cls ? null : last.toUpperCase();
+          const walk = n => { for (const c of n.children) { if (cls ? String(c.className).split(' ').includes(cls) : (/^\[/.test(last) ? false : c.tagName === tg)) return c; const r = walk(c); if (r) return r; } return null; };
+          return walk(this); } };
+      return e;
+    };
+    const body = mk('body'), head = mk('head');
+    const D = { createElement: mk, getElementById: () => null, body, head, hidden: false, documentElement: { classList: { contains: () => false } } };
+    const timers = [], store = {}, sb = { name: 'Other', cert: true, garage: true }; let gens = 0;
+    const Wd = {
+      FLYDIY_HOLDS: () => ({ inGarage: sb.garage, craftAway: false, holdRender: false, rollHold: false }),
+      BENCH_STATE: () => ({ passed: sb.cert }), BENCH_FP: () => 'fp', CAGE_UI_SCENE: { parent: {} },
+      GARAGE_SPEC: { name: () => sb.name, get: () => ({ a: 1 }) }, dispatchEvent() {}, addEventListener() {},
+      PLANE_FICHE: { get: n => Promise.resolve(store[n] || null), names: () => Promise.resolve(Object.keys(store)), _hashOf: () => 'h', stale: () => null,
+        generate: o => { gens++; const r = { name: o.name, hash: 'h', fp: 'fp', data: { name: o.name }, pics: {} }; store[o.name] = r; return Promise.resolve(r); } },
+    };
+    let clock = 1e6;
+    const ctx = { window: Wd, document: D, console, setTimeout: f => { timers.push(f); return timers.length; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, Promise, URL: { revokeObjectURL() {} }, CustomEvent: function () {},
+                  Date: { now: () => clock } };
+    let A = null; try { vm.runInNewContext(FB, ctx); A = Wd.FICHE_BOARD; } catch (e) { fails.push('WS-550 fiche_board.js does not load in the small DOM: ' + e.message); }
+    if (A && A.drawOpen) {
+      const mounted = []; A.pages.add({ id: 'main', label: 'Main', mount: (sh, r) => { mounted.push(r.name); } });
+      const settle = async () => { for (let i = 0; i < 6; i++) await new Promise(r => setImmediate(r)); };
+      const tick = async () => { const f = timers.shift(); if (f) f(); await settle(); };
+      const board = () => body.children.find(c => c.id === 'pfBoard');
+      const msg = () => { const b = board(); const m = b && b.querySelector('.pfBody .pfMsg'); return m ? m.textContent : ''; };
+      A.drawOpen('Cubby'); await settle();
+      ok(board() && !board().hidden && gens === 0 && /(Drawing|Opening) the fiche of Cubby/.test(msg()), 'WS-550 the open: the board up at once on its "drawing" line, nothing drawn before the plane is on the stand (' + JSON.stringify(msg()) + ')');
+      await tick(); await tick();
+      ok(gens === 0 && A.waiting === 'Cubby', 'WS-550 the open: still waiting while the stand holds another plane');
+      sb.name = 'Cubby'; let g = 0; while (timers.length && gens === 0 && g++ < 10) await tick(); await settle();
+      ok(gens === 1 && store.Cubby && mounted.includes('Cubby') && !A.waiting, 'WS-550 a certified plane with no stored fiche gets one on open: drawn once, stored, shown on the board (' + gens + ' draws, shown ' + JSON.stringify(mounted) + ')');
+      A.close(); A.drawOpen('Cubby'); g = 0; while (timers.length && g++ < 10) await tick(); await settle();
+      ok(gens === 1, 'WS-550 its next open shows the stored fiche: no second draw (' + gens + ')');
+      store.Cubby.hash = 'old'; store.Cubby.fp = 'old'; mounted.length = 0; A.close(); A.drawOpen('Cubby'); g = 0; while (timers.length && g++ < 10) await tick(); await settle();
+      ok(gens === 1 && mounted.includes('Cubby') && !A.waiting, 'WS-550 an out-of-date stored fiche opens as it is, never redrawn by an open (the 7 Nov rule: Update is the player\'s)');
+      A.close(); sb.name = 'Other'; A.drawOpen('Pipit'); await settle(); A.close(); g = 0; while (timers.length && g++ < 10) await tick(); sb.name = 'Pipit'; g = 0; while (timers.length && g++ < 10) await tick();
+      ok(gens === 1 && !store.Pipit && !A.waiting, 'WS-550 closed before the draw starts: nothing is drawn');
+      // (settled first: the stored-fiche read answers before the step's timer is queued - without it the loop found no timer
+      // and the board still read its first line)
+      sb.cert = false; A.drawOpen('Pipit'); await settle(); g = 0; while (timers.length && g++ < 30) { clock += 500; await tick(); }
+      ok(gens === 1 && !store.Pipit && /certificate does not hold/.test(msg()), 'WS-550 its certificate not holding on the stand: nothing drawn, the board says why (' + JSON.stringify(msg()) + '; ' + g + ' ticks, waiting ' + JSON.stringify(A.waiting || null) + ')');
+    } else if (A) fails.push('WS-550 FICHE_BOARD.drawOpen is missing');
   }
   // THE USER'S RULES, run: the board's helpers (the real baked index), the wing line on a known silhouette
   {
@@ -281,7 +367,7 @@ async function run(S) {
       ok(br && br.listRow === 'list:7' && br.listFile === 'builds/rufus.json' && br.pics.hero === 'media/fiches/list_7/hero.webp', 'PAGES the baked record carries listRow and listFile');
     }
     ok(/if \(!ids\.includes\(pageId\)\) pageId = ids\.includes\('main'\) \? 'main'/.test(FB), 'PAGES an open page no longer visible falls back to Main');
-    ok(/return \{ spec, title, propOff, listFile: r\.listFile \|\| '', listRow: r\.listRow \|\| '', urlOf \};/.test(FB) && /const p = pg\.mount\(sh, r, ctx\);/.test(FB), 'PAGES ctx goes whole to the page');
+    ok(/return \{ spec, title, propOff, listFile: r\.listFile \|\| '', listRow: r\.listRow \|\| '', urlOf, layout \};/.test(FB) && /const p = pg\.mount\(sh, r, ctx\);/.test(FB), 'PAGES ctx goes whole to the page');
     ok(/listed: \(\) => \(listedRow && listedRow\.spec === spec \?/.test(S.G) && /listedRow = \{ file: p\.file, row: p\.thumb \|\| /.test(S.G), 'PAGES garage.js: the listed row only while the plane on the stand is the one opened from it');
     ok(/'plane_fiche\.js', 'fiche_board\.js', 'fiche_mass\.js'/.test(B), 'PAGES build.js loads fiche_mass.js after fiche_board.js');
   }
@@ -395,6 +481,9 @@ async function run(S) {
     ['MASS: the gear in one piece', 'M', S.M.replace("if (k === 'gear' && Array.isArray(e.nodeM) && e.nodeM.length) {", 'if (0) {')],
     ['MASS: the callouts not pushed apart', 'M', S.M.replace('if (hit(Pl[i], Pl[j])) { L2[i].th -= 0.012; L2[j].th += 0.012; moved = true; }', 'if (0) moved = true;')],
     ['MASS: the seats check without the fuel', 'M', S.M.replace('base = emptyKg + (D.fuelFull || 0)', 'base = emptyKg')],
+    ['MENU: an official plane\'s fiche greyed', 'G', S.G.replace("if (o.baked) return { open: 'baked', key: o.baked, title: 'The fiche of this aeroplane' };", '')],
+    ['MENU: a saved plane gets the baked fiche', 'G', S.G.replace("    if (o.slot) {\n      if (o.passed", "    if (o.slot && !o.baked) {\n      if (o.passed")],
+    ['MENU: the old "no certificate" for a changed plane', 'G', S.G.replace("o.plaque ? 'Changed since its certificate: certify it again and its fiche is drawn' : ", '')],
   ]);
   let bad = 0;
   for (const [nm, k, f2] of BREAKS) { if (f2 === S[k]) { console.log('  selftest ' + nm + ': the break did not apply'); bad++; continue; } const r = await run(Object.assign({}, S, { [k]: f2 })); if (!r.fails.length) { console.log('  selftest ' + nm + ': NOT caught'); bad++; } }

@@ -86,6 +86,9 @@
     if (HIDDEN.test(s)) return cleanGpu(s.replace(HIDDEN, '')) + ', or similar';   // (its own key: who was given the old answer is asked once more)
     const m = /^ANGLE \((.*)\)$/.exec(s);
     if (m) { const parts = m[1].split(', '); s = parts.length >= 2 ? parts[1] : parts[0]; }
+    // WS-574 (MAC-GPU): Chrome / Edge on a Mac name the chip inside ANGLE's Metal label - "ANGLE (Apple, ANGLE Metal Renderer:
+    // Apple M1 Pro, Unspecified Version)" - and the API strip below took " Metal Renderer: Apple M1 Pro" with it ('ANGLE')
+    s = s.replace(/^ANGLE \w+ Renderer:\s*/i, '');
     return s.replace(/\s*\(0x[0-9a-f]+\)/ig, '').replace(/\s+(Direct3D|D3D1|OpenGL|Vulkan|Metal)\S*.*$/i, '').replace(/\s+/g, ' ').trim();
   };
   // -> { cls, why }. Ordered: the software renderers and the integrated parts first, then the families by number;
@@ -113,10 +116,38 @@
     if (gpuHidden(s) && /GTX [4-8]\d\d|GeForce 8800|Radeon HD/i.test(s)) return { cls: 'potato', why: 'an older card' };
     // G1524 (POTATO-DEEP): the integrated parts and the phones take the LAPTOP rung (the user's EliteBook: an Intel HD 620, ~1/3
     // of the GTX 660 potato was cut for); Intel's Iris Xe (96 EU, about a GTX 660) stays potato
-    if (/Mali|Adreno|PowerVR|Apple A\d|Videocore/i.test(s)) return { cls: 'laptop', why: 'a phone or tablet graphics part' };
+    // WS-574b (the user testing on phones, 23 Dec): Samsung's Xclipse and ARM's Immortalis are phone parts too - a big Android
+    // tablet (no "Mobile" in its name, a screen over 1100 px) is found by its graphics part alone
+    if (/Mali|Adreno|PowerVR|Apple A\d|Videocore|Xclipse|Immortalis/i.test(s)) return { cls: 'laptop', why: 'a phone or tablet graphics part' };
     if (/Intel/i.test(s) && /\bIris\b/i.test(s) && /\bXe\b/i.test(s)) return { cls: 'potato', why: 'Intel Iris Xe graphics' };
     if (/Intel/i.test(s) && /\b(HD|UHD|Iris)\b/i.test(s)) return { cls: 'laptop', why: 'Intel integrated graphics' };
     if (/Radeon\(TM\) Graphics|Radeon Graphics|Radeon Vega \d+ Graphics|Vega \d+ Graphics/i.test(s)) return { cls: 'laptop', why: 'AMD integrated graphics' };
+    // WS-574 (MAC-GPU, A0 23 Dec with the user: "I was expecting the game to steer him directly, like it does my HP laptop"):
+    // APPLE SILICON. Safari names every Mac "Apple GPU" and Firefox every one "Apple M1, or similar": unknowable, so the safe
+    // class. The base M1 / M2 / M3 take the integrated rung as the HP's Intel does (the Lab first, Story / Sandbox greyed); the
+    // M4 base (3DMark Wild Life Extreme ~9,100, an M3's ~8,300 + 10 %) the 1 Laptop rung; the Pro, Max and Ultra by their
+    // published scores against the table's own anchors (an M4 Pro ~ an RTX 4070 Laptop GPU: current). A later number reads
+    // as the newest row known. Intel Macs: the Iris / UHD fall to the Intel rows above, the Radeon Pro parts below
+    if (/^Apple GPU$/i.test(s) || (gpuHidden(s) && /^Apple\b/i.test(s))) return { cls: 'laptop', why: 'this browser hides the Apple chip\'s name: the safe choice' };
+    if ((m = /^Apple M(\d+)(?:\s+(Pro|Max|Ultra))?\b/i.exec(s))) {
+      const gen = +m[1], kind = (m[2] || '').toLowerCase();
+      if (!kind) return gen <= 3 ? { cls: 'laptop', why: 'an Apple M' + gen + ' (the base chip): integrated graphics' } : { cls: 'potato', why: 'an Apple M' + gen + ' (the base chip)' };
+      if (kind === 'pro') return gen <= 3 ? { cls: 'retro', why: 'an Apple M' + gen + ' Pro (GTX 1650-1660 class)' } : { cls: 'current', why: 'an Apple M' + gen + ' Pro (RTX 4070 Laptop class)' };
+      if (kind === 'max') return { cls: 'current', why: 'an Apple M' + gen + ' Max' };
+      return gen <= 1 ? { cls: 'current', why: 'an Apple M1 Ultra' } : { cls: 'gamer', why: 'an Apple M' + gen + ' Ultra (RTX 3080 class or stronger)' };
+    }
+    // the Intel Macs' AMD parts ("AMD Radeon Pro 5500M"): the 5300M-5600M and the iMacs' 5300-5500 XT, 570X-580X and Vega 48-64
+    // are the GTX 1650 / RX 580 class (retro); the 5700 and the Mac Pro's W5700X current, a W6800X and up gamer; the older
+    // 450-560X and the Vega 16 / 20 the entry class (potato)
+    if ((m = /Radeon Pro\s+W?(\d{3,4})/i.exec(s))) {
+      const n = +m[1];
+      if (n >= 6800 && n < 8000) return { cls: 'gamer', why: 'a Radeon Pro W6800 or stronger' };
+      if (n >= 5700 && n < 8000) return { cls: 'current', why: 'a Radeon Pro 5700 / W5700X / W6600' };
+      if (n >= 5000 && n < 5700) return { cls: 'retro', why: 'a Radeon Pro 5000 (GTX 1650 class)' };
+      if (n >= 570 && n <= 580) return { cls: 'retro', why: 'a Radeon Pro 570-580 (RX 580 class)' };
+      if (n >= 400 && n < 570) return { cls: 'potato', why: 'an older Radeon Pro (the entry class)' };
+    }
+    if ((m = /Radeon Pro\s+Vega\s*(\d+)/i.exec(s))) return +m[1] >= 48 ? { cls: 'retro', why: 'a Radeon Pro Vega 48-64' } : { cls: 'potato', why: 'a Radeon Pro Vega 16 / 20' };
     if ((m = /RTX\s*(\d{2})(\d{2})/i.exec(s))) {
       const series = +m[1], tier = +m[2];
       if (series === 20) return { cls: 'current', why: 'an RTX 20 series card' };
@@ -617,7 +648,9 @@
   const NAMES = () => (W.PROFILE && W.PROFILE.EXP) || { phone: 'the light experience', desktop: 'the full game' };
   // the row maker, shared by the menu and the Story screen (one look, one data-mode per row: the gates press them by it)
   const rowMaker = (list, BETA) => (k, ico, label, sub, tag, on) => {
-    if (BETA && k !== 'sandbox' && k !== 'settings') return el('button', 'wmode');
+    // BETA-MENU (the user 23 Dec: "Hotfix the beta. The rule is that it's the normal menu minus the story button"; was the 3 Dec
+    // Sandbox + Settings only): the beta hides the Story row alone (its careers' screen is only reached through it)
+    if (BETA && k === 'story') return el('button', 'wmode');
     const b = el('button', 'wmode'); b.type = 'button'; b.dataset.mode = k; b.setAttribute('role', 'menuitem');
     b.appendChild(el('span', 'wico', ico));
     const t = el('span', null, label); if (sub) t.appendChild(el('small', null, sub)); b.appendChild(t);
@@ -665,7 +698,8 @@
     card.classList.add('wmenu');
     const list = el('div', 'wmodes'); list.setAttribute('role', 'menu');
     // BETA (the user 3 Dec: 'a test version with only sandbox accessible from the menu ... keep the graphic setting option'):
-    // beta.html (or ?beta=1, remembered) shows Sandbox and Settings only; the other rows are never added
+    // beta.html (or ?beta=1) showed Sandbox and Settings only; since the user's 23 Dec ruling it is the normal menu minus Story
+    // (rowMaker), the below-minimum warning and greying included
     let BETA = false;
     // (?beta=0 leaves it: the remembered flag cleared - a browser that opened beta.html once is the game again)
     // (the user 4 Dec, 'stuck in beta test mode': the address alone - ?beta=1 - makes the beta; the old remembered flag is cleared)
@@ -701,7 +735,7 @@
       });
     });
     card.appendChild(list);
-    if (fit.level && !BETA) card.appendChild(el('div', 'wwarn', fit.level === 'below'
+    if (fit.level) card.appendChild(el('div', 'wwarn', fit.level === 'below'
       ? 'Below ' + N.desktop + '\'s minimum here (' + fit.why + '): ' + N.phone + ' is the one made for this computer. Story and Sandbox still open, after a warning.'
       : 'A light computer for ' + N.desktop + ' (' + fit.why + '): the island loads slowly and flies on the lightest pictures. ' + N.phone + ' is quick here.'));
     // AUDIO-ROBUST 5 (the user 22 Nov): the music, on by default from the menu on - its switch and what plays (a station,

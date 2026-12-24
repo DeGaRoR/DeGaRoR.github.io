@@ -73,7 +73,7 @@ let IN = null; try { IN = require(path.join(ROOT, 'tools', 'island_node.js')); }
 const fx = fs.readFileSync(path.join(ROOT, 'tools', 'fixtures', 'island_jolene.json'), 'utf8');
 let W = null; try { W = IN && IN.islandWorld('jolene', { premises: fx }); } catch (e) { console.log('  (island: ' + e.message + ')'); }
 ok(!!W, '2 Jolene composed with its premises (island_node)');
-const blkR = lift(RW, '    const lakeR = (() => {', '    let islandTex = null');
+const blkR = lift(RW, '    const LAKE_DRY = ', '    let lakeRPre = null;') + lift(RW, '    const lakeR = (() => {', '    let islandTex = null');
 const blkS = lift(RW, '        const lakeTexels = L => {', '        let filled = 0;');
 const blkY = lift(RW, '          const cx = (L.x0 + L.x1) / 2, cz = (L.z0 + L.z1) / 2, qx = (L.x1 - L.x0) / 4, qz = (L.z1 - L.z0) / 4;', '          g.translate(cx, lakeY, cz);');
 ok(!!blkR && !!blkS && !!blkY, '2 the renderer\'s lake field, quad rules and quad level found in render_world.js (lakeR, lakeTexels .. isSea, lakeY)');
@@ -115,6 +115,23 @@ if (W && blkR && blkS && blkY) {
   console.log('  (drawn lakes ' + drawn + ', filled by the premises ' + filled + ', left to the sea ' + sea + '; ' + tex + ' field texels a metre or more inside a drawn line)');
   console.log('  (THE OLD CUT: the raw ground stood over the drawn water at ' + oldGap + ' of them, in ' + oldLakes + ' lakes, up to ' + oldWorst.toFixed(2) + ' m - the gap the cut showed)');
   ok(over === 0, '2 every texel a metre inside a drawn lake has its ground under the drawn water', over + ' over' + (over ? ', worst ' + worstOver.toFixed(2) + ' m' : '') + '; ' + prem + ' a premises modifier holds over it');
+  // (A0 20 Dec: the pond beside 02/20 ended in a flat green wedge with a saw-tooth edge) NO LAKE IS DRAWN OVER GROUND THE PREMISES HOLD
+  // ABOVE ITS LEVEL - 13/31's graded side stood 4-20 cm over the pond inside its own line. The drawn field on a 2 m grid, where the water
+  // shows (the shader's fade over 0.15), over every lake's box: 471 points before render_world's lakeShoreSteps, up to 3.7 m; 37 with it, at the
+  // fade's thin end. The pond itself held apart: 63 before, 7
+  {
+    let on = 0, atPond = 0, read = 0;
+    for (const [L, y] of drawnL) {
+      const here = Math.hypot((L.x0 + L.x1) / 2 - 241, (L.z0 + L.z1) / 2 - 599) < 15;
+      for (let x = L.x0 - 4; x <= L.x1 + 4; x += 2) for (let z = L.z0 - 4; z <= L.z1 + 4; z += 2) {
+        const t = Math.max(0, Math.min(1, (env.lakeRsd(x, z) + 3) / 4)); if (t * t * (3 - 2 * t) <= 0.15) continue;
+        const own = I.lakeBed.levelAt(x, z); if (own !== -Infinity && own !== y) continue;
+        read++; const h = W.terrainH(x, z); if (h <= y - 0.02 || h <= B.terrainH(x, z) + 0.02) continue;
+        on++; if (here) atPond++;
+      }
+    }
+    ok(read > 10000 && on <= 50 && atPond <= 10, '2 no lake is drawn over ground the premises hold above its level (a runway\'s graded side in a pond)', on + ' of ' + read + ' points (<= 50), ' + atPond + ' at 02/20\'s pond (<= 10)');
+  }
   const pond = I.lakes.find(L => Math.hypot((L.x0 + L.x1) / 2 - 241, (L.z0 + L.z1) / 2 - 599) < 15);
   // (DECLARED EXCEPTION, the user 14 Oct 02:15 via A0, as _looks_check.js section 2 holds it: rev 28 moved / shortened 02/20 - its grade fills only
   //  the part of the pond under it, 28 field texels stay water, ACCEPTED AS MEASURED. G753's "no texel" was the old runway's; more is red)

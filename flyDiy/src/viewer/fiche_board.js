@@ -10,7 +10,8 @@
 //               corner line ("Drawing the fiche - hero, 1 of 6"), and a corner note that opens the board.
 //               Never at a save, never on a load: a fiche is drawn at its certificate or by its Update button.
 //   THE BOARD   #pfBoard: cream, the hero on top, the cutaway where it fits (cutFit), a strip cycling side / front / top with
-//               its dimension lines, the measured numbers (the plaque's call). Draggable (card_drag.js, by its header).
+//               its dimension lines, the measured numbers (the plaque's call). FULL SCREEN since WS-550 (the user, 23 Dec):
+//               Back in the header and Escape close it; the phone's pages a sideways strip of tabs and a swipe.
 //               Out of date: "changed since its certificate" / "repainted since" - the fiche stays (the user: "a plane having
 //               received one does not lose it"); Update redraws it when the plane on the stand holds its certificate now.
 //   THE SHARE   one composed picture (2400 x 1600 PNG) through navigator.share (files); a browser without it saves the file.
@@ -59,15 +60,14 @@
   border-radius:999px; padding:6px 10px; cursor:pointer; }
 #pfNote button:hover, #pfBoard .pfHead button:hover { border-color:rgba(255,255,255,.35); }
 #pfNote button:disabled, #pfBoard .pfHead button:disabled { opacity:.45; cursor:default; }
-#pfBoard { position:fixed; right:18px; top:64px; z-index:64; width:min(760px, calc(100vw - 36px)); max-height:calc(100vh - 84px);
-  display:flex; flex-direction:column; background:var(--ed-panel,#1d1f22); border:1px solid var(--ed-border,rgba(255,255,255,.14));
-  border-radius:10px; box-shadow:0 10px 40px rgba(0,0,0,.45); font:400 12px/1.35 'IBM Plex Sans', sans-serif; color:var(--ed-ink,#e8e6e1); }
-#pfBoard .pfHead { display:flex; gap:8px; align-items:center; padding:9px 10px 9px 14px; border-bottom:1px solid var(--ed-hair,rgba(255,255,255,.08)); cursor:grab; }
+#pfBoard { position:fixed; inset:0; z-index:64; height:100%; height:100dvh;
+  display:flex; flex-direction:column; background:var(--ed-panel,#1d1f22); font:400 12px/1.35 'IBM Plex Sans', sans-serif; color:var(--ed-ink,#e8e6e1); }
+#pfBoard .pfHead { display:flex; gap:8px; align-items:center; padding:9px 14px; padding-top:max(9px, env(safe-area-inset-top)); border-bottom:1px solid var(--ed-hair,rgba(255,255,255,.08)); }
 #pfBoard .pfHead b { font-weight:600; font-size:13px; letter-spacing:.02em; }
 #pfBoard .pfHead .pfReg { color:var(--ed-dim,#9a978f); }
 #pfBoard .pfHead .pfStale { color:var(--ed-warn,#e0a040); font-size:11px; }
 #pfBoard .pfHead .pfSp { flex:1; }
-#pfBoard .pfSheet { position:relative; overflow:auto; margin:10px; border-radius:6px; background:#f3ede0; color:#2b2924; padding:14px 16px 16px; }
+#pfBoard .pfSheet { position:relative; overflow:auto; max-width:1480px; margin:12px auto; border-radius:6px; background:#f3ede0; color:#2b2924; padding:14px 16px 16px; }
 #pfBoard .pfFrame { position:relative; border:1px solid #d8cdb8; border-radius:10px; padding:10px 12px 8px; }
 #pfBoard .pfSig { text-align:right; font:400 10px/1 'IBM Plex Sans', sans-serif; color:#9a9283; margin-top:6px; }
 #pfBoard .pfTop { position:relative; min-height:220px; }
@@ -83,7 +83,17 @@
 #pfBoard .pfSpecs dt { color:#6d675b; } #pfBoard .pfSpecs dd { margin:0; text-align:right; font-weight:500; }
 #pfBoard .pfName { font:600 15px/1.2 'IBM Plex Sans', sans-serif; letter-spacing:.02em; margin:0 0 4px; }
 #pfBoard .pfMsg { padding:10px 14px; color:var(--ed-dim,#9a978f); }
-#pfBoard .pfTabs { display:flex; flex-wrap:wrap; gap:6px; padding:8px 10px 0 12px; }
+#pfBoard .pfTabs { display:flex; flex-wrap:wrap; gap:6px; padding:8px 14px 0; }
+#pfBoard .pfBody { flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:0 12px 12px; padding-bottom:max(12px, env(safe-area-inset-bottom)); }
+#pfBoard .pfHead .pfClose { font-size:12px; letter-spacing:.04em; padding:8px 14px; }
+html.phone #pfBoard .pfHead { gap:6px; padding-left:10px; padding-right:10px; flex-wrap:wrap; }
+html.phone #pfBoard .pfHead button { min-height:40px; padding:8px 12px; }
+html.phone #pfBoard .pfTabs { flex-wrap:nowrap; overflow-x:auto; padding:8px 10px 6px; scrollbar-width:none; }
+html.phone #pfBoard .pfTabs button { flex:0 0 auto; min-height:36px; }
+html.phone #pfBoard .pfBody { padding:0 6px 6px; }
+html.phone #pfBoard .pfSheet { margin:6px 0; padding:10px 10px 12px; }
+html.phone #pfBoard .pfLow { flex-direction:column; align-items:stretch; }
+html.phone #pfBoard .pfSpecs { width:auto; }
 #pfBoard .pfTabs[hidden] { display:none; }
 #pfBoard .pfTabs button { font:500 10px/1 'IBM Plex Sans', sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--ed-dim,#9a978f);
   background:transparent; border:1px solid var(--ed-btn-bd,rgba(255,255,255,.18)); border-radius:999px; padding:6px 10px; cursor:pointer; }
@@ -189,21 +199,66 @@
     const P = F(); if (!P || drawing) return null;
     drawing = true;
     const title = titleOf(name, await baked().catch(() => ({})));
-    note('Drawing the fiche of ' + title + ' …');
+    const line = t => { note(t); if (waitFor === name) waitMsg(t); };   // (WS-550: the open board says it too)
+    line('Drawing the fiche of ' + title + ' …');
     let out = null;
     try {
       const had = why === 'update' ? null : await P.get(name).catch(() => null);
       if (had && had.hash === P._hashOf(W.GARAGE_SPEC.get()) && had.fp === (W.BENCH_FP ? W.BENCH_FP() : null)) out = had;
-      else out = await P.generate({ name, title, onStep: (v, i, n) => note('Drawing the fiche of ' + title + ' — ' + v + ', ' + (i + 1) + ' of ' + n) });
+      else out = await P.generate({ name, title, onStep: (v, i, n) => line('Drawing the fiche of ' + title + ' — ' + v + ', ' + (i + 1) + ' of ' + n) });
       has.add(name);
       try { W.dispatchEvent(new CustomEvent('plane-fiche', { detail: { name } })); } catch (e) {}
-      if (board && !board.hidden && boardName === name) show(name);
+      if (waitFor === name) waitFor = null;
+      if (board && !board.hidden && boardName === name) { noteOff(); show(name); }
       else note((why === 'update' ? 'The fiche of ' : 'Certified — the fiche of ') + title + ' is ready', 'open', () => { noteOff(); show(name); });
     } catch (e) {
       console.warn('flyDiy (fiche):', e && e.message);
-      note('The fiche could not be drawn: ' + String(e && e.message || e).slice(0, 90));
+      line('The fiche could not be drawn: ' + String(e && e.message || e).slice(0, 90));
+      if (waitFor === name) waitFor = null;
     } finally { drawing = false; }
     return out;
+  }
+  // ---- WS-550: A CERTIFIED PLANE WITH NO FICHE ON THIS DEVICE (the user, 23 Dec: "On the phone, all my fiches are greyed
+  // out. Why can't I get them for my planes?"): a fiche is drawn and kept per device (IndexedDB), at the certificate - a plane
+  // built or certified on another device, or before fiches, had none here and its Fiche stayed grey. Now its first open draws
+  // it: the board opens at once on a "drawing" line, the plane is put on the stand by the caller (fleet_screen.js loads it),
+  // and the ONE draw runs as soon as the stand holds that plane with its certificate (drawFor: the award's own path, stored).
+  // A stored fiche, out of date or not, is shown as it is: its Update stays the player's choice (the user, 7 Nov).
+  // Closed before the draw starts: nothing is drawn. The certificate not holding on the stand: the board says so.
+  let waitFor = null, waitTimer = null, waitT0 = 0, waitLine = '';
+  const WAIT_MAX = 90000, WAIT_CERT = 4000;
+  function waitMsg(text) {
+    waitLine = text;
+    if (board && !board.hidden) { const m = board.querySelector('.pfBody .pfMsg'); if (m) m.textContent = text; }
+  }
+  function drawOpen(name) {
+    const P = F(); if (!P || !name) return false;
+    if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
+    waitFor = name; waitT0 = Date.now(); waitLine = 'Opening the fiche of ' + titleOf(name, bakedIdx) + ' …';
+    show(name);
+    // ONE DOOR FOR "OPEN THIS PLANE'S FICHE": a stored one (current or out of date) is shown as it is - never redrawn here
+    // (the 7 Nov rule: its Update is the player's); only a plane with none waits for the stand and draws
+    const P0 = P;
+    Promise.resolve(P0.get(name)).catch(() => null).then(had => {
+      if (waitFor !== name) return;
+      if (had) { waitFor = null; if (board && !board.hidden && boardName === name) show(name, had); return; }
+      waitMsg(waitLine = 'Drawing the fiche of ' + titleOf(name, bakedIdx) + ' …');
+      waitTimer = setTimeout(step, 300);
+    });
+    const step = () => {
+      waitTimer = null;
+      if (waitFor !== name) return;
+      if (!board || board.hidden || boardName !== name) { waitFor = null; return; }   // closed (or another fiche opened) before the draw
+      if (drawing) { waitTimer = setTimeout(step, 500); return; }                     // the award's own draw first
+      const onStand = standName() === name, free = standFree(), cert = certNow(), t = Date.now() - waitT0;
+      if (onStand && free && cert) { drawFor(name, 'open'); return; }
+      if (onStand && free && !cert && t > WAIT_CERT) {
+        waitFor = null; waitMsg('Its certificate does not hold on the stand now (the bench reads a change since): certify it again and its fiche is drawn.'); return;
+      }
+      if (t > WAIT_MAX) { waitFor = null; waitMsg('The stand did not come free to draw the fiche: open it again from the garage.'); return; }
+      waitTimer = setTimeout(step, 400);
+    };
+    return true;
   }
   // ---- the fleet's door ----------------------------------------------------------------------------------------------
   const has = new Set(); let hasRead = null;
@@ -257,7 +312,7 @@
     shown(rec, ctx) { return pages.ids().filter(id => { const p = PAGES[id]; if (!p || p.hidden) return false; if (!p.visible) return true; try { return !!p.visible(rec, ctx); } catch (e) { return false; } }); },
   };
   // ---- the board -----------------------------------------------------------------------------------------------------
-  let board = null, boardName = '', boardRec = null, pageId = 'main', cycle = null, urls = [];
+  let board = null, boardName = '', boardRec = null, pageId = 'main', cycle = null, urls = [], swipe = null;
   const freeUrls = () => { for (const u of urls) URL.revokeObjectURL(u); urls = []; };
   const urlOf = b => { if (!b) return ''; if (typeof b === 'string') return b; const u = URL.createObjectURL(b); urls.push(u); return u; };
   const kmh = v => (v != null && isFinite(v) ? Math.round(v * 3.6) + ' km/h' : '—');
@@ -288,19 +343,34 @@
     style();
     if (!board) {
       board = $('div'); board.id = 'pfBoard'; board.hidden = true;
-      board.innerHTML = '<div class="pfHead"><b></b><span class="pfReg"></span><span class="pfStale"></span><span class="pfSp"></span>' +
-        '<button type="button" class="pfUpd">update</button><button type="button" class="pfShare">share</button><button type="button" class="pfClose">close</button></div>' +
+      // WS-550 (the user, 23 Dec: "the fiche should be a full screen thing, not a tiny windowed thing"): the board covers the
+      // whole screen, desktop and phone alike - Back first in its header (and Escape), the pages as tabs (on the phone a
+      // strip that scrolls sideways, and a swipe across the sheet turns the page). No longer a card: card_drag.js leaves it.
+      board.innerHTML = '<div class="pfHead"><button type="button" class="pfClose" aria-label="Back">‹ back</button><b></b><span class="pfReg"></span><span class="pfStale"></span><span class="pfSp"></span>' +
+        '<button type="button" class="pfUpd">update</button><button type="button" class="pfShare">share</button></div>' +
         '<div class="pfTabs" hidden></div><div class="pfBody"></div>';
       board.querySelector('.pfClose').onclick = close;
       document.body.appendChild(board);
+      W.addEventListener('keydown', e => { if (board && !board.hidden && e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } }, true);
+      const bd = board.querySelector('.pfBody'); let t0 = null;
+      bd.addEventListener('touchstart', e => { const t = e.touches && e.touches[0]; t0 = t && e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+      bd.addEventListener('touchend', e => {
+        const t = e.changedTouches && e.changedTouches[0], a = t0; t0 = null; if (!t || !a || !swipe) return;
+        const dx = t.clientX - a.x, dy = t.clientY - a.y; if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+        swipe(dx < 0 ? 1 : -1);
+      }, { passive: true });
     }
     if (boardName !== name) pageId = 'main';
     boardName = name; boardRec = rec || null;
     const body = board.querySelector('.pfBody'), tabs = board.querySelector('.pfTabs');
     const paint = r => {
       freeUrls(); if (cycle) { clearInterval(cycle); cycle = null; }
-      body.innerHTML = ''; tabs.innerHTML = ''; tabs.hidden = true;
-      if (!r) { const m = $('div', 'pfMsg'); m.textContent = 'No fiche yet: it is drawn when this aeroplane takes its airworthiness certificate.'; body.appendChild(m); return; }
+      body.innerHTML = ''; tabs.innerHTML = ''; tabs.hidden = true; swipe = null;
+      if (!r) {
+        board.querySelector('.pfHead b').textContent = titleOf(name, bakedIdx); board.querySelector('.pfReg').textContent = ''; board.querySelector('.pfStale').textContent = '';
+        board.querySelector('.pfUpd').disabled = true; board.querySelector('.pfShare').onclick = null;
+        const m = $('div', 'pfMsg'); m.textContent = waitFor === name ? waitLine : 'No fiche yet: it is drawn when this aeroplane takes its airworthiness certificate.'; body.appendChild(m); return;
+      }
       // the plane on the stand: its list row while it is the one opened from the list (garage.js listed())
       if (!r.baked && standName() === name && W.GARAGE_SPEC && W.GARAGE_SPEC.listed) { try { const l = W.GARAGE_SPEC.listed(); if (l) { r.listFile = l.file; r.listRow = l.row; } } catch (e) {} }
       const d = r.data || {}, st = P.stale && standName() === name ? P.stale(r) : null, nmS = titleOf(d.name || name, bakedIdx);
@@ -317,6 +387,8 @@
         tabs.hidden = false;
         for (const id of ids) { const b = $('button'); b.type = 'button'; b.textContent = PAGES[id].label; b.setAttribute('aria-pressed', id === pageId ? 'true' : 'false');
           b.onclick = () => { if (pageId !== id) { pageId = id; paint(r); } }; tabs.appendChild(b); }
+        swipe = d => { const i = ids.indexOf(pageId) + d; if (i >= 0 && i < ids.length) { pageId = ids[i]; paint(r); } };
+        const on = tabs.querySelector('[aria-pressed="true"]'); try { if (on && on.scrollIntoView && document.documentElement.classList.contains('phone')) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
       }
       const sh = $('div', 'pfSheet'); body.appendChild(sh);
       const pg = PAGES[pageId];
@@ -335,7 +407,12 @@
     const onStand = !r.baked && standName() === name;
     let spec = null; try { spec = onStand && W.GARAGE_SPEC && W.GARAGE_SPEC.get ? W.GARAGE_SPEC.get() : null; } catch (e) { spec = null; }
     let propOff = null; try { propOff = onStand && typeof genAidPropOff === 'function' ? genAidPropOff(W.CAGE_ENG) : null; } catch (e) { propOff = null; }
-    return { spec, title, propOff, listFile: r.listFile || '', listRow: r.listRow || '', urlOf };
+    // WS-550: on the phone the pages get FICHE_KIT's phone layout (one column, w wide, as tall as it needs - fiche_kit.js);
+    // the desktop's stays unset (its pages unchanged)
+    let layout; try { if (document.documentElement.classList.contains('phone')) {
+      const bw = board && board.querySelector('.pfBody') ? board.querySelector('.pfBody').clientWidth : 0;
+      layout = { screen: 'phone', theme: 'cream', w: Math.max(320, Math.min(480, (bw || 360) - 32)), h: null }; } } catch (e) { layout = undefined; }
+    return { spec, title, propOff, listFile: r.listFile || '', listRow: r.listRow || '', urlOf, layout };
   }
   // MAIN: today's fiche (the hero, the cutaway where it fits, the strip of views with their dimensions, the numbers)
   function mountMain(sh, r, ctx) {
@@ -377,7 +454,7 @@
   pages.add({ id: 'cutaway', label: 'Cutaway', visible: r => !!(r && r.pics && r.pics.cutaway),
     mount: (sh, r) => { const fr = $('div', 'pfFrame'), im = $('img', 'pfCutBig'); im.alt = ''; im.src = urlOf(r.pics.cutaway); fr.appendChild(im);
       const sg = $('div', 'pfSig'); sg.textContent = sig(); fr.appendChild(sg); sh.appendChild(fr); } });
-  function close() { if (board) board.hidden = true; if (cycle) { clearInterval(cycle); cycle = null; } freeUrls(); boardRec = null; }
+  function close() { if (board) board.hidden = true; if (waitFor && !drawing) { waitFor = null; if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; } } if (cycle) { clearInterval(cycle); cycle = null; } freeUrls(); boardRec = null; }
   // ---- the share: one composed picture ---------------------------------------------------------------------------------
   const bitmap = b => (typeof b === 'string' ? fetch(b).then(r => r.blob()) : Promise.resolve(b)).then(x => createImageBitmap(x));
   async function compose(r) {
@@ -433,5 +510,5 @@
     const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
-  W.FICHE_BOARD = { certified, saved, show, close, rowButton, tileDoor, forget, compose, drawFor, titleOf, cutSpot, sig, pages, bakedRec, get pending() { return pending; }, get drawing() { return drawing; } };
+  W.FICHE_BOARD = { certified, saved, show, drawOpen, close, rowButton, tileDoor, forget, compose, drawFor, titleOf, cutSpot, sig, pages, bakedRec, get pending() { return pending; }, get drawing() { return drawing; }, get waiting() { return waitFor; } };
 })();

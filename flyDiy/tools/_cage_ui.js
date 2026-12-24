@@ -770,8 +770,15 @@ const paintNote = (m, name) => typeof paintRec === 'function' ? paintRec(m, PAIN
 // LINER-BACK (9 Nov): sd is the group's side - 'f' a skin face a liner lines (its front only), 'b' the liner on it (its
 // back only), none the two-sided default every other face keeps (_cage_gen.js linerBack)
 const SIDE_OF = sd => sd === 'f' ? THREE.FrontSide : sd === 'b' ? THREE.BackSide : THREE.DoubleSide;
-const matOf = (name, sd) => {
+const matOf = (name, sd, surfAt) => {
   const a = alphaOf(name);
+  // THE SURFACE BRANCH IS IN THE KEY (8 Dec, GATE DERIVED's Spitfire WIP): the branch was read from matSurf (meshFrom's
+  // groups) when the material was MADE and the key ignored it, so the first asker won for good - the wheel well's material
+  // made for the wing's own well mesh (edWellWing, a knife cut with no aStruct: branch 0) dressed the cage mesh's fielded
+  // wheelWell slot too, or the other way round, by build order: the derived reads (a layer not re-run) flipped it. A
+  // caller whose geometry has no field (the wells' own meshes) says so with surfAt = 0; every other caller follows matSurf
+  const sf = surfAt != null ? (surfAt ? 1 : 0) : (matSurf[name] ? 1 : 0);
+  const note = m => surfAt != null ? (typeof paintRec === 'function' ? paintRec(m, PAINT_KIND, name, { surf: sf }) : m) : paintNote(m, name);
   if (aeroOn()) {
     const A = AK();
     // THE SECTION WEARS ITS MATERIAL UNTIL YOU PICK A COLOUR. The SEC palette
@@ -801,8 +808,8 @@ const matOf = (name, sd) => {
                 (A.AERO_GLASS.has(name)
                   ? ':G' + [GLASS.opacity, GLASS.scratch, GLASS.wipe,
                             GLASS.grime, GLASS.refl, GLASS.rainbow, P.glazeMat || 0].join(',')
-                  : '') + (sd ? ':S' + sd : '');
-    if (matCache[key]) return paintNote(matCache[key], name);
+                  : '') + (sd ? ':S' + sd : '') + ':F' + sf;
+    if (matCache[key]) return note(matCache[key]);
     if (A.AERO_GLASS.has(name)) {
       // the VIEW alpha still wins when it is asking for less: `glass a` is a
       // way of LOOKING at the build and must be able to see through it
@@ -849,11 +856,11 @@ const matOf = (name, sd) => {
         memF: memFOf(),
         // the field is per-SECTION and pure (see _surf_check): the mesh
         // publishes which groups carry it, and meshFrom passes it in
-        surf: matSurf[name] ? 1 : 0,
+        surf: sf,
         side: SIDE_OF(sd), exactSide: sd ? 1 : 0,   // (LINER-BACK: FrontSide is 0 - aeroMaterial's || would make it DoubleSide)
       });
     }
-    return paintNote(matCache[key], name);
+    return note(matCache[key]);
   }
   const neutral = !$('color').checked;
   const key = (neutral ? 'n:' : 'c:') + name + ':' + a + (sd ? ':S' + sd : '');
@@ -1026,7 +1033,7 @@ function repaint() {
       let nu = null;
       for (const [kind, name, g] of q.values()) {
         if (kind === 'm' && ownSlots) continue;          // the cage mesh's own slots: answered above
-        const x = kind === 's' ? secMat(name, g) : matOf(name);
+        const x = kind === 's' ? secMat(name, g) : matOf(name, undefined, g && g.surf != null ? g.surf : undefined);
         if (!x || (nu && x !== nu)) { ok = false; clash = [...q.values()].map(v => v[0] + ':' + v[1]).join(' '); break; }
         nu = x;
       }
@@ -1877,7 +1884,57 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 let SHEET_KEY = null, SHEET_VAL = null, SHEET_MEMB;
 // G1442: the sheet the stand's fuselage was last built from (a preview needs it on the stand), the previews counted
 let LAST_SHEET = null;
-const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '' };
+const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '', pose: 0 };
+// WS-554 A (the user, 23 Dec: "some sliders do not directly trigger a big recalculation, and those are the best. They
+// simply size the part, everything recompiled afterwards"): A POSE ROW'S DRAG TICK. A cockpit control's place - the stick
+// (and the yoke on it), the throttle, the parking brake, the fuel selector, the trim wheel - is a group whose position IS
+// the row's value (_cage_crew.js ctlShift, the 3-axis offsets). The tick sets that group where the row now says and
+// re-aims the occupants' grips with the build's own solver on the build's own jobs (CAGE_CREW.regrip); nothing is built.
+// The census (tools/perf/slider_census.js, the DC-3 in the Lab on the HP) had these rows rebuilding the crew layer on
+// every tick: 350-680 ms, ~1 fps. The release is the WHOLE build, as after a crew that moved in the drag (POSE_DRAG,
+// releaseWhy's crew rule below): the aeroplane that stands after it is the plain build's
+const POSE_KEY = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos|gm[12]Ang|gn[12]Ang|gmTwist|gnTwist|gearRetFrac|gearShort|gearShortNose)$/;
+// WS-554 B (the user, 23 Dec: "try playing with retractable wheels. I think these ones recompute all the time"): THE FOLD'S
+// OWN ROWS HOLD. The fold's turns and twists, the share of it that retracts, the legs' shortening shape the gear only as it
+// folds: with the gear shown DOWN (gearPos 1) no drawn part reads them but the wells and their doors, and the wells wait for
+// the release already (RETRACT G4). Their drag tick holds the aeroplane as it stands; the release's plan builds the gear
+// they moved, as after any drag (no whole build: these rows never moved the crew). With the gear part-way up they build
+const HOLD_KEY = /^(gm[12]Ang|gn[12]Ang|gmTwist|gnTwist|gearRetFrac|gearShort|gearShortNose)$/;
+let POSE_DRAG = false, POSE_CACHE = null, POSE_HOW = null;
+function poseTick(k) {
+  const CH = window.CAGE_CHAIN, seq = CH && CH.seqNow ? CH.seqNow() : -1;
+  if (!POSE_CACHE || POSE_CACHE.seq !== seq || POSE_CACHE.scene !== scene) {
+    const objs = [];
+    const gears = [];
+    scene.traverse(o => { if (o.userData && o.userData.poseKeys) objs.push(o); if (o.userData && o.userData.gearPose) gears.push(o); });
+    POSE_CACHE = { seq, scene, objs, gears };
+  }
+  // the gear position (a retractable build's preview row): the units, the brace, the actuator and the doors posed by the one
+  // kinematics the build and the flight pose them by (src/core/62c_gear_mech.js gearMechPose, _cage_gear.js GM3)
+  if (HOLD_KEY.test(k)) {
+    if (!(P.gearPos == null || +P.gearPos >= 1)) { PREVIEW.deformWhy = 'the gear is part-way up: ' + k + ' moves what is drawn'; return false; }
+    return 'hold';
+  }
+  if (k === 'gearPos') {
+    const gs = POSE_CACHE.gears.filter(o => o.parent);
+    if (!gs.length) { PREVIEW.deformWhy = 'no posed gear'; return false; }
+    const g = Math.max(0, Math.min(1, P.gearPos == null ? 1 : +P.gearPos));
+    for (const grp of gs) {
+      const GP = grp.userData.gearPose, T = GP.CM.gearMechPose(GP.R, g);
+      grp.traverse(o => { const t = o.name && T[o.name]; if (!t) return;
+        o.matrix.set(t[0], t[1], t[2], t[3], t[4], t[5], t[6], t[7], t[8], t[9], t[10], t[11], 0, 0, 0, 1);
+        o.matrix.decompose(o.position, o.quaternion, o.scale); });
+      grp.updateMatrixWorld(true);
+    }
+    return true;
+  }
+  const hit = POSE_CACHE.objs.filter(o => o.parent && o.userData.poseKeys.includes(k));
+  if (!hit.length) { PREVIEW.deformWhy = 'no posed control for ' + k; return false; }
+  for (const o of hit) { const q = o.userData.poseKeys; o.position.set(P[q[0]] || 0, P[q[1]] || 0, P[q[2]] || 0); o.updateMatrixWorld(true); }
+  const CR = window.CAGE_CREW;
+  if (CR && CR.regrip) for (const f of CR.regrip) { try { f(); } catch (e) { PREVIEW.deformWhy = 'regrip threw: ' + (e && e.message); } }
+  return true;
+}
 let DEFORMED = false;                   // a deformed tick since the last whole build (its sit is the stand's)
 const PREVIEW_OFF = () => /(^|[?&])garage=old(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
 // ?eye=off: G3713's eye sheet held off on this page (GARAGE-LAG's before, one tree; _cage_cowl reads it too)
@@ -2010,7 +2067,7 @@ function wingWellApply() {
     const r = KG.knifeWellsGeo(THREE, g0, mine, (ud.wingPlane || 0) ? null : tops, inBody);
     if (!r.skin) continue;
     o.geometry = r.skin; ud.wellCutGeo = r.skin;
-    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell')); wm.name = 'edWellWing'; o.add(wm); ud.wellMesh = wm; }
+    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell', undefined, 0)); wm.name = 'edWellWing'; o.add(wm); ud.wellMesh = wm; }
     n++;
   }
   WELL_STATS.wing = n;
@@ -2039,7 +2096,7 @@ function nacWellApply() {
     const r = KG.knifeWellsMesh(THREE, ud.wellGeo0, rel, cuts, ud.nacSkin !== 'skin');   // (twins and shells: the hole only)
     if (!r.skin) continue;
     o.geometry = r.skin; ud.wellCutGeo = r.skin;
-    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell')); wm.name = 'edWellNac'; o.add(wm); ud.wellMesh = wm; }
+    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell', undefined, 0)); wm.name = 'edWellNac'; o.add(wm); ud.wellMesh = wm; }
     n++;
   }
   WELL_STATS.nac = n;
@@ -2529,6 +2586,8 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     floor, ms: +(performance.now() - t0).toFixed(1) };
 }
 function* buildSteps() {
+  // (ENGUNITS E2: an engine tile was picked over a free list: the list gives way to it)
+  if (+P.engFree && window.CAGE_PARTS) window.CAGE_PARTS.unitsReconcile(P);
   // T2.1: a retired row (a preset written against the ring editor, a class
   // seed's taperW) is lifted into the frames' rows the moment it lands in P
   if (G.cageHasLegacy && G.cageHasLegacy(P)) {
@@ -2607,6 +2666,17 @@ function* buildSteps() {
       return;
     }
   }
+  // WS-554 A: a pose row's drag tick poses the control where it stands (poseTick, above)
+  if (previewOk && LAST_SHEET && meshObj && GE.key && POSE_KEY.test(GE.key) && !(window.CAGE_UI && window.CAGE_UI.poseOn === false) &&
+      sheetKeyOf(P, { step, level: L }) === SHEET_KEY && (POSE_HOW = poseTick(GE.key))) {
+    GE.path = POSE_HOW === 'hold' ? 'hold' : 'pose';
+    yield 'post';
+    DRAG_LATE = true;
+    if (DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
+    PREVIEW.n++; PREVIEW.pose++; PREVIEW.last = null; if (POSE_HOW !== 'hold') POSE_DRAG = true;
+    previewDraw();
+    return;
+  }
   const tSheet = geNow();
   const built = sheetKept(P, { step, level: L });
   GE.sheet += geNow() - tSheet;
@@ -2654,7 +2724,7 @@ function* buildSteps() {
     // the derived read spares the ticks, not the release - GATE DERIVED found the plan's release on those aeroplanes not
     // the whole build's (the DC-3's nacelle wells cut 6 vertices apart, the Super Petrel's float group out of order)
     const derCrew = !!(rplan && CH.derivedMoved && CH.derivedMoved(P).includes('crew'));
-    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
+    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew || POSE_DRAG) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE WING THAT MOVED IN THE DRAG CARRIES THE ENGINES. A preview runs the wing at the hand's
     // last value, so the release's plan finds the wing's reads as they stand and runs neither it nor its release edge to the
     // engine layer (CAGE_CHAIN REL_FEEDS wing > eng, cowl): the DC-3's wing span ended with its nacelle engines one build
@@ -2666,7 +2736,7 @@ function* buildSteps() {
     // to the wing's early readers); a nose or pusher engine keeps the plan (GATE INSTANT's rows on the Cub and the metal
     // Cessna). GATE INSTANTREL holds it (the DC-3-alike, the Super Petrel).
     const wingL = CH.layers.find(l => l.name === 'wing'), eM = Math.round(+P.engMount || 0);
-    const wingMoved = !!(rplan && wingL && wingL.seq > WHOLE_SEQ && ([2, 3, 5, 6, 7].includes(eM) || (eM === 1 && +P.hangOn)) &&
+    const wingMoved = !!(rplan && wingL && wingL.seq > WHOLE_SEQ && (window.CAGE_PARTS.unitsOnWing(P) || (eM === 1 && +P.hangOn)) &&
       !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE SIT TURNED UNDER A CREW THAT IS KEPT. The crew is posed under the mount as the last
     // draw stood it (the sit follows the gear), and its limbs are aimed along the WORLD's axes (_cage_crew.js solveGripJob:
@@ -2967,6 +3037,7 @@ function* buildSteps() {
   // crew's floor, cut round the other layers' meshes), in this same task
   if (!drainLate()) LATE_SECS = new Set();
   if (CH && CH.seqNow) WHOLE_SEQ = CH.seqNow();
+  POSE_DRAG = false;                     // WS-554 A: a whole build stands
   for (const k in SEC_LIVE)
     if (SEC_LIVE[k] !== SEC_EPOCH) { delete SEC_LIVE[k]; delete SEC_CTX[k]; }
   try { buildMatPanel(); } catch (e) {}
@@ -3258,6 +3329,20 @@ function markRange(meta, v) {
   if (meta.vf) meta.vf.title = t;
   meta.row.dataset.out = t;
 }
+// ENGUNITS E1: THE ROWS' SCOPE. With an engine unit selected that has its own look (_cage_parts.js unitOwns), the look's
+// rows - the cowl part's, the very same widgets - read and write THAT unit's values ('eu2_<row>'), and the rules that
+// ask P (when, note, follow) are answered for it. UNIT 0 is Engine 1: every read and write is P's own, as before.
+let UNIT = 0, UNIT_LOOK = null;
+const unitScope = () => UNIT > 0 && !!window.CAGE_PARTS && window.CAGE_PARTS.unitOwns(P, UNIT);
+// (ENGUNITS E2: in a free list the placement rows are the selected engine's own, Engine 1's included)
+const unitFree = () => !!window.CAGE_PARTS && window.CAGE_PARTS.unitsFree(P);
+const unitPlaced = k => (UNIT > 0 || unitFree()) && !!window.CAGE_PARTS && window.CAGE_PARTS.UNIT_PLACE_SET.has(k);
+// (PROPELLER n: with its own propeller, the propeller's rows are that engine's too - _cage_parts.js propOwns)
+let PROP_LOOK = null;
+const propScope = k => UNIT > 0 && !!window.CAGE_PARTS && window.CAGE_PARTS.propOwns(P, UNIT) && (PROP_LOOK = PROP_LOOK || new Set(window.CAGE_PARTS.propLook())).has(k);
+const rowKey = k => (unitPlaced(k) ? window.CAGE_PARTS.unitKey(window.CAGE_PARTS.leadOf(P, UNIT), k) : unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : propScope(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
+const rowVal = k => { const r = rowKey(k); return P[r !== k && P[r] === undefined ? k : r]; };
+const rowP = () => (UNIT > 0 || unitFree() ? window.CAGE_PARTS.unitRowsP(P, UNIT) : P);
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   opts = opts || {};
   const d = document.createElement('div'); d.className = 'r';
@@ -3271,7 +3356,13 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   const rel = k === 'planeScale';
   // G3570: `absent` - the value a row shows while its key is absent from P (a row the defaults table does not
   // carry, so a build that never moved it saves no key: the cabin floor height)
-  if (val == null && opts.absent != null) val = opts.absent;
+  // (WS-006: `absent` may be a function of P - the value the build draws while the key is absent, read live: the round
+  // body front's bottom roundness is the shell's own until it is set, and read NaN)
+  if (val == null && opts.absent != null) val = absentOf(opts);
+  // ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"):
+  // `shown(P, val)` - what the row shows while its key holds no choice of its own (a catalogue engine's own gearbox
+  // ratio, the engine's governor on a propeller); null = the key's value, as every other row
+  if (typeof opts.shown === 'function') { try { const s = opts.shown(P, val); if (s != null) val = s; } catch (e) {} }
   if (opts.follow && val == null) {
     const fv = frameVal(opts.follow);
     val = fv != null ? fv : lo;
@@ -3355,7 +3446,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     inp.onchange = () => {
       const v = parseFloat(inp.value);
       if (Number.isFinite(v)) put(lo + Math.round((v - lo) / st) * st);
-      else inp.value = String(P[k] != null ? P[k] : val);
+      else inp.value = String(rowVal(k) != null ? rowVal(k) : val);
     };
     widget = meta.el = inp;
   } else {                               // ---- slider + typed value ----
@@ -3417,10 +3508,17 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
       if (!e.shiftKey && Math.abs(e.clientX - thumbX) > TH) { val = mn + (e.clientX - r.left - TH / 2) / w * span; val = Math.max(mn, Math.min(mx, val)); push(val); }
       try { rng.setPointerCapture(e.pointerId); } catch (er) {}
       try { rng.focus({ preventScroll: true }); } catch (er) {}   // (the arrow keys step it next)
+      // WS-554 E (the user, 23 Dec: "the PC interface needs a precision mode like the lab, holding maj for example when
+      // dragging sliders"): THE CUE - the knob amber while Shift holds it fine (the phone's R9 colour), Shift pressed or let
+      // go with the mouse still as well as moving; the value integrates the travel, so the switch never jumps it
+      const rowEl = rng.closest('.r'), cue = on => { if (rowEl) rowEl.classList.toggle('edFine', !!on); };
+      const key = ev => { if (ev.key === 'Shift') cue(ev.type === 'keydown'); };
+      cue(e.shiftKey); window.addEventListener('keydown', key, true); window.addEventListener('keyup', key, true);
       const mv = ev => { val += (ev.clientX - lastX) / w * span * (ev.shiftKey ? 0.1 : 1); lastX = ev.clientX;
-        val = Math.max(mn, Math.min(mx, val)); push(val); };
+        cue(ev.shiftKey); val = Math.max(mn, Math.min(mx, val)); push(val); };
       const up = () => { rng.removeEventListener('pointermove', mv); rng.removeEventListener('pointerup', up);
-        rng.removeEventListener('lostpointercapture', up); rng.dispatchEvent(new Event('change', { bubbles: true })); };
+        rng.removeEventListener('lostpointercapture', up); window.removeEventListener('keydown', key, true); window.removeEventListener('keyup', key, true);
+        cue(false); rng.dispatchEvent(new Event('change', { bubbles: true })); };
       rng.addEventListener('pointermove', mv); rng.addEventListener('pointerup', up); rng.addEventListener('lostpointercapture', up);
     });
     rng.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); });   // (the native drag never starts beside ours)
@@ -3456,7 +3554,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     kSpan.ondblclick = () => {
       if (opts.follow) { oninput(null); syncSliders(); return; }   // back to follow
       if (widget.disabled) return;
-      const bv = BASELINE[k] != null ? BASELINE[k] : DEFAULTS[k];
+      const rk = rowKey(k), bv = BASELINE[rk] != null ? BASELINE[rk] : BASELINE[k] != null ? BASELINE[k] : DEFAULTS[k];   // (E1: the unit's own loaded value, else Engine 1's)
       if (bv == null) return;
       oninput(rel ? bv : bv);
       syncSliders();
@@ -3488,7 +3586,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     meta.linkEl = lc;
     lc.onchange = () => {
       if (lc.checked) oninput(opts.link.sentinel);
-      else oninput(P[opts.link.from] != null ? P[opts.link.from]
+      else oninput(rowVal(opts.link.from) != null ? rowVal(opts.link.from)
                                              : Math.max(lo, 0));
       syncSliders();
     };
@@ -3501,8 +3599,8 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     b.style.flex = 'none';
     d.appendChild(b);
     b.onclick = () => {
-      if (P[opts.copyFrom] == null) return;
-      oninput(P[opts.copyFrom]);
+      if (rowVal(opts.copyFrom) == null) return;
+      oninput(rowVal(opts.copyFrom));
       syncSliders();
     };
   }
@@ -4354,7 +4452,15 @@ const renderItems = (parent, items, path) => {
       }, names, o2);
       continue;
     }
-    mkRow(parent, k, label, lo, hi, st, P[k], v => { P[k] = v; build(); },
+    // WS-009: a reference-section row carries the SET frame rows with it (cageRefRide: each keeps its deviation; a chine
+    // under the keel rides the keel), and their sliders show where they went; every other row writes its key alone, as before
+    const ride = G.cageRefRide && G.CAGE_REF_ROWS && G.CAGE_REF_ROWS.indexOf(k) >= 0;
+    mkRow(parent, k, label, lo, hi, st, P[k], ride ? v => {
+      const was = JSON.stringify(G.CAGE_FRAME_ORDER.map(fk => Object.values(G.CAGE_FRAME_KEYS[fk]).map(pk => P[pk])).concat(P.floorY));
+      G.cageRefRide(P, k, v);
+      if (JSON.stringify(G.CAGE_FRAME_ORDER.map(fk => Object.values(G.CAGE_FRAME_KEYS[fk]).map(pk => P[pk])).concat(P.floorY)) !== was) syncSliders();
+      build();
+    } : v => { if (unitPlaced(k) && !unitFree()) window.CAGE_PARTS.unitsMake(P); P[rowKey(k)] = v; build(); },
           names, o2);
   }
 };
@@ -4390,6 +4496,7 @@ function applyRowVis() {
   const LABR = window.CAGE_LAB_ROWS || null;
   let labOn = true;
   if (LABR && typeof window.CAGE_RETRACT_LAB === 'function') { try { labOn = !!window.CAGE_RETRACT_LAB(); } catch (e) {} }
+  const PR = rowP();                     // (ENGUNITS E1: the selected unit's rows, P itself for Engine 1)
   for (const meta of ROWMETA) {
     const o = meta.opts;
     { const why = BAD && BAD[meta.k];
@@ -4403,11 +4510,11 @@ function applyRowVis() {
     if (labRow && (P[meta.k] == null || +P[meta.k] === LABR[meta.k])) meta.row.style.display = 'none';
     else if (o && (o.when || o.level)) {
       let vis = !(o.level === 'expert' && !EXPERT.on);
-      if (vis && o.when) { try { vis = !!o.when(P); } catch (e) {} }
+      if (vis && o.when) { try { vis = !!o.when(PR); } catch (e) {} }
       meta.row.style.display = vis ? '' : 'none';
     } else if (labRow) meta.row.style.display = '';
     if (meta.noteEl && o && o.note) {
-      let t = ''; try { t = o.note(P) || ''; } catch (e) {}
+      let t = ''; try { t = o.note(PR) || ''; } catch (e) {}
       meta.noteEl.textContent = t;
       meta.noteEl.style.display = t ? '' : 'none';
       meta.row.classList.toggle('noted', !!t);
@@ -4418,7 +4525,7 @@ function applyRowVis() {
     // the other layouts' catalogue away.
     if (meta.kind === 'select' && o && o.optHide && meta.el) {
       let hide = null;
-      try { hide = o.optHide(P); } catch (e) {}
+      try { hide = o.optHide(PR); } catch (e) {}
       if (hide)
         Array.from(meta.el.options).forEach(op => {
           // by VALUE, not position: optOrder may have reordered the options
@@ -4428,7 +4535,7 @@ function applyRowVis() {
     }
     if (meta.mu) {
       // a follow row reads the value the generator derived (T2.1)
-      const pv = P[meta.k] == null && meta.opts.follow ? frameVal(meta.opts.follow) : P[meta.k];
+      const pv = rowVal(meta.k) == null && meta.opts.follow ? frameVal(meta.opts.follow) : rowVal(meta.k);
       // WS-047: CAGE2.cageLenReadout - a half-width row reads out the whole width, both sides ("≈ 0.52 m wide")
       meta.mu.textContent = G.cageLenReadout ? G.cageLenReadout(pv, meta.opts.dim, meta.label, FS)
         : pv == null ? '' : '≈ ' + (pv * (meta.opts.dim === 'm' ? 1 : FS)).toFixed(2) + ' m';
@@ -5090,6 +5197,18 @@ function republishCrew(holes = true) {
     if (A.aeroSetFootwell) A.aeroSetFootwell(THREE, crew ? (C.footwell || null) : null);
     if (holes && A.aeroSetHoles) A.aeroSetHoles(THREE, crew ? (C.holes || null) : null);
   } catch (e) { console.error('republish: crew', e); }
+}
+// WS-260b: the room lifted the mount outside a build (app.js sitOnFloor): the craft frame from where it stands now, as a
+// build measures it (else every world-read of the skin's craft space is off by the lift, and the next repaint is a build)
+function sitMoved() {
+  if (CRAFT_KEY == null || craftKey() === CRAFT_KEY) return;
+  const A = AK();
+  if (!A || !A.aeroSetCraft) return;
+  const mnt = (window.CAGE_JOIN && window.CAGE_JOIN.mount && window.CAGE_JOIN.mount()) || window.CAGE_UI_SCENE;
+  if (!mnt) return;
+  mnt.updateWorldMatrix(true, false);
+  A.aeroSetCraft(THREE, mnt.matrixWorld, { lateral: 'x', along: 'z', up: 'y', aft: true });
+  CRAFT_KEY = craftKey();
 }
 function republish() {
   republishCrew();
@@ -5880,6 +5999,10 @@ function buildDecPanel() {
           // (LIVERY-5: a flag keeps its hand placement - `fit: 0`; a pattern's ground arrives transparent - `clr0`)
           if (patOf(q + 'Pat').asp && patOf(q + 'Pat').fit !== 0) DEC[q + 'Fit'] = 1;
           if (patOf(q + 'Pat').clr0 != null) DEC[q + 'Clr'] = patOf(q + 'Pat').clr0;
+          // THE SHARK MOUTH (21 Dec): a pattern may arrive with its own colours and size (`pick`: the user's "Warbird,
+          // shark mouth" - black, red and white at a P-40's size), sized and moved by hand after like any layer
+          const pk = patOf(q + 'Pat').pick;
+          if (pk) for (const f in pk) if ((q + f) in DEC) DEC[q + f] = pk[f];
           redo();
         }, det);
       refresh.push(() => {
@@ -6719,7 +6842,7 @@ function rowLock(meta, locked) {
 function syncFollow() {
   for (const meta of ROWMETA) {
     if (!meta.followEl || !meta.el) continue;
-    const on = P[meta.k] == null;
+    const on = rowVal(meta.k) == null;
     meta.followEl.checked = on;
     rowLock(meta, on);                   // REF-LOCK
     if (!on) continue;
@@ -6729,13 +6852,33 @@ function syncFollow() {
     if (meta.vf) meta.vf.value = fmtV(+v);
   }
 }
+// ONE ID A ROW (A0, 21 Dec): a key drawn in more than one engine family's group (_cage_eng.js opts.fam) gives its
+// element ids - 'p_' and 'v_' + key - to the copy of the family flown; the other copies carry '~n'. So
+// getElementById, the gates and the hosts read the row on screen, never the hidden one.
+function rowIds() {
+  const by = {};
+  for (const m of ROWMETA) if (m.el && m.opts && typeof m.opts.fam === 'function') (by[m.k] = by[m.k] || []).push(m);
+  for (const k in by) {
+    const L = by[k];
+    let live = L.findIndex(m => { try { return !!m.opts.fam(rowP()); } catch (e) { return false; } });
+    if (live < 0) live = 0;
+    L.forEach((m, i) => { const s = i === live ? '' : '~' + i; m.el.id = 'p_' + k + s; const v = m.vf || m.vs; if (v) v.id = 'v_' + k + s; });
+  }
+}
+// (heads-4) a row's `absent` is a number, or a function of the build (the engine's plate rows: the catalogue engine's own)
+function absentOf(opts) {
+  if (typeof opts.absent !== 'function') return opts.absent;
+  try { const v = opts.absent(P); return v == null ? null : v; } catch (e) { return null; }
+}
 function syncSliders() {
+  rowIds();
   for (const meta of ROWMETA) {
     const { k, kind, names, opts } = meta;
     const el = meta.el;
     if (!el) continue;
-    let v = k === 'planeScale' ? relSize() : P[k];
-    if (v == null && opts && opts.absent != null) v = opts.absent;   // G3570: an absent key shows its row's own value
+    let v = k === 'planeScale' ? relSize() : rowVal(k);
+    if (v == null && opts && opts.absent != null) v = absentOf(opts);   // G3570: an absent key shows its row's own value (WS-006: or a function of P)
+    if (opts && typeof opts.shown === 'function') { try { const s = opts.shown(P, v); if (s != null) v = s; } catch (e) {} }   // (ENGINE ROWS, 21 Dec)
     if (meta.followEl) {
       const on = v == null;
       meta.followEl.checked = on;
@@ -6758,7 +6901,7 @@ function syncSliders() {
       const t = (opts.link && opts.link.test) ||
         (x => x === opts.link.sentinel);
       let on = false;
-      try { on = !!t(P[k]); } catch (e) {}
+      try { on = !!t(rowVal(k)); } catch (e) {}
       meta.linkEl.checked = on;
       // while linked the number is the layer's to resolve — hidden (REF-LOCK: the one rule)
       rowLock(meta, on);
@@ -6885,7 +7028,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)
@@ -6921,6 +7064,11 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush,
   // readout, the `when` hiding) is the same code in both places and cannot
   // drift. Everything below is a handle on state this file already keeps.
   ROWMETA, GROUPMETA, SEC, DEFAULTS, EXPERT, applyRowVis,
+  // ENGUNITS E1: which engine unit the look's rows speak for (0 = Engine 1), and P as that unit reads it
+  get unit() { return unitScope() ? UNIT : 0; },
+  setUnit: i => { i = Math.max(0, Math.round(+i || 0)); if (i === UNIT) return; UNIT = i; syncSliders();
+                  if (window.CAGE_COWL_ROWSTATE) window.CAGE_COWL_ROWSTATE(); },
+  rowKey, rowP,
   // EDITOR-WINS 1b: the rows standing outside their tested range (a typed value accepted), for the bench check's list
   outOfRange: () => ROWMETA.filter(m => m.out && m.k in P).map(m => ({ k: m.k, label: m.label, v: P[m.k], lo: m.lo, hi: m.hi })),
   // the materials panel's own two bodies, for the same reason: the FINISH view

@@ -35,6 +35,22 @@
 //   more, on the merged tree 461b19197 - the dry O-540-B2C5 row AND width-1-2's cylK 1.352 (the heads' reach in the wind,
 //   riding in the joined cage) together; it supersedes width-1-3's own floats record (taken there on the old 182 kg row).
 //   Every other record kept (/_tmp/engrows/scripts/stol_merge_floats.js).
+// RE-PINNED 22 Dec (LIMITS-1a + CABIN-1, * Planes; the USER 21 Dec: "cabin update ... ship ASAP"): 7 cards and the build
+//   floats re-taken (tools/_scratch_stol_retake.js on claude/planes-cabin1-wip, WORKER-7 job planes-cabin1-retake,
+//   ci-results ff09e66a5). Proof first, for each: master 8dec759d6's built core flies the old stored spec to the
+//   recorded bits ("old core = recorded: YES" on all 8), and the only differences are the values the old bounds cut,
+//   now kept as drawn (60_gen_spec cabin.h 1.45 -> 3.60, cabin.len 2.60 -> 14.0, fuselage.tailArm 6.5 -> 26):
+//     c172, floats (build)   cabin.h 1.45 -> 1.5103
+//     spitfire               cabin.h 1.45 -> 1.523
+//     caravan, twinBush      fuselage.tailArm 6.5 -> 7.6988, cabin.len 2.6 -> 3.2035
+//     vtail, da62, beaver    fuselage.tailArm 6.5 -> 6.9166
+//   Only the moved rows written (def, fly, draw; floats also its check: Vref 113.99 -> 114.04 km/h, TO 211 -> 210 m);
+//   the bench / parked / certificate-store / procurement keys did not move, so no certificate is withdrawn. Every
+//   other card and build untouched.
+// RE-TAKEN 23 Dec (WS-553, the dash's v2 layout, A0's "layout-only release"): the builds cub, jodel and metal - their
+//   stored spec only, systems.layoutV 2 (the roster's cards moved to the v2 dash layout: where the instruments stand on
+//   the plate; buildGen the same with and without it, ws553_roster_v2.js --digest 36/36). tools/ws553_stol_rec.js writes
+//   the join's spec only when it is the old record to the bit with the key taken out; def / fly / draw / check unchanged.
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //

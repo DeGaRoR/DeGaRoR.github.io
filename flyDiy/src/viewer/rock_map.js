@@ -42,6 +42,7 @@ var ROCK_MAP = (() => {
     const STAT = { planned: 0, rocks: 0, renders: 0, sprites: 0, lastPlanMs: 0 };
     const plans = new Map();          // 'cx,cz' -> records | null
     let cx0 = NaN, cz0 = NaN, dirty = false, ready = false, complete = false;
+    let bakeAt = 0, bakeChecked = false;   // (BLACK ON A WARM RELOAD: the one re-bake's time, and whether the atlas was looked at)
 
     // ---- the sprites: each subject's top view in a slot ----------------------------------
     const ATLAS = new THREE.WebGLRenderTarget(S.atlasPx, S.atlasPx, { depthBuffer: true, stencilBuffer: false });
@@ -96,6 +97,23 @@ var ROCK_MAP = (() => {
       for (const m of kinds.values()) m.dispose();
       renderer.setRenderTarget(old); renderer.setViewport(oldVp); renderer.setScissor(oldSc); renderer.setScissorTest(oldSt); renderer.setClearColor(oldCol, oldA);
       STAT.sprites = k;
+    }
+
+    // ONE LOOK AT THE ATLAS after the first bake (BLACK ON A WARM RELOAD): a sprite is black when nine tenths of its opaque texels are under
+    // 6/255 in every channel (the pack's darkest rock is ~11/255 lit flat); more than a quarter of them black -> one re-bake 2 s on
+    function lookAtAtlas() {
+      const n = STAT.sprites | 0, N = S.atlasPx; if (!n || typeof renderer.readRenderTargetPixelsAsync !== 'function') return;
+      const buf = new Uint8Array(N * N * 4);
+      let p; try { p = renderer.readRenderTargetPixelsAsync(ATLAS, 0, 0, N, N, buf); } catch (e) { return; }
+      Promise.resolve(p).then(() => {
+        let seen = 0, black = 0;
+        for (let k = 0; k < n; k++) { const x0 = (k % perRow) * S.slot, y0 = Math.floor(k / perRow) * S.slot; let op = 0, dk = 0;
+          for (let y = y0; y < y0 + S.slot; y += 2) for (let x = x0; x < x0 + S.slot; x += 2) { const i = (y * N + x) * 4; if (buf[i + 3] < 128) continue; op++; if (buf[i] < 6 && buf[i + 1] < 6 && buf[i + 2] < 6) dk++; }
+          if (op > 20) { seen++; if (dk > 0.9 * op) black++; } }
+        STAT.blackSprites = black; STAT.seenSprites = seen;
+        if (seen && black > 0.25 * seen) { console.warn('rock map: ' + black + ' of ' + seen + ' sprites baked black - once more in 2 s');
+          ready = false; bakeAt = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 2000; STAT.rebakes = (STAT.rebakes | 0) + 1; plans.clear(); dirty = true; complete = false; }
+      }).catch(() => {});
     }
 
     // ---- the map ---------------------------------------------------------------------------
@@ -172,10 +190,21 @@ var ROCK_MAP = (() => {
       if (!S.on || S.off || asleep()) { gU.uRockRect.value.w = 0; if (asleep()) cx0 = cz0 = NaN; return; }
       // A BAKE BEFORE ITS MAPS IS BLACK (G437's trap, met again here: the first atlas was black blobs on the shore):
       // the sprites bake once every rock subject's texture has an image, not before
-      if (!ready) { const protos = cover.rockProtos(); if (!protos.length) return;
-        const loaded = protos.every(({ P }) => P.every(p => p.parts.every(part => !part.mat.map || (part.mat.map.image && (part.mat.map.image.width || part.mat.map.image.complete)))));
-        if (!loaded) return;
-        try { bakeSprites(); } catch (e) { console.warn('rock map: the sprites did not bake', e); S.on = false; return; } gU.uRockMap.value = MAP.texture; ready = true; }
+      // BLACK ON A WARM RELOAD (airfields' stills 23 Dec, w13's threshold: the far boulders flat black blobs on the second load, ~14 s after
+      // the teleport - the first load was right): 'has an image' let a reload whose pictures come from the cache bake before they were USABLE
+      // (a 1 px stand-in, or not yet on the GPU). Now: every map's image is a real picture (over 1 px; a compressed one has its mips), each is
+      // put on the GPU first (renderer.initTexture), and the atlas is LOOKED AT once after the bake (an async read, no stall): if most of the
+      // baked sprites are black, it is baked once more 2 s later and the map redrawn
+      if (!ready) { if (bakeAt && (typeof performance !== 'undefined' ? performance.now() : Date.now()) < bakeAt) return;
+        const protos = cover.rockProtos(); if (!protos.length) return;
+        const maps = []; for (const { P } of protos) for (const p of P) for (const part of p.parts) { const m = part.mat.map; if (m && !maps.includes(m)) maps.push(m); }
+        const usable = m => { const im = m.image; if (!im || !(m.version > 0)) return false;   // (version 0: needsUpdate never set - three would bind an empty texture)
+          if (m.isCompressedTexture) return !!(m.mipmaps && m.mipmaps.length);
+          const w = im.naturalWidth || im.videoWidth || im.width || 0; return w > 1 && im.complete !== false; };
+        if (!maps.every(usable)) return;
+        if (renderer.initTexture) for (const m of maps) { try { renderer.initTexture(m); } catch (e) {} }
+        try { bakeSprites(); } catch (e) { console.warn('rock map: the sprites did not bake', e); S.on = false; return; } gU.uRockMap.value = MAP.texture; ready = true;
+        if (!bakeChecked) { bakeChecked = true; lookAtAtlas(); } }
       const ex = camera.position.x, ez = camera.position.z;
       if (!(Math.hypot(ex - cx0, ez - cz0) <= S.recentre)) {
         cx0 = ex; cz0 = ez; dirty = true; complete = false;

@@ -23,12 +23,23 @@ var DAY_CLOCK = (function () {
   // The legacy v2 migration keeps the original light breeze.
   const LEGACY_WIND = { kts: 8, dirDeg: 250, gust: 0.15, refH: 10, breeze: 1 };
   // USER 4 Dec: Showcase evening, shared by first boot and the weather picker.
+  // USER 23 Dec (WX-MENU): "the perfect golden evening no wind showcase evening, that we will use for loading, based on the
+  // golden evening ... with no wind but maybe a few clouds": the weather menu's `showcase` preset (weather_ui.js) on the
+  // game's date - the sun 6° up at 20:30, no wind, the golden evening's air, a few altocumulus at 4.2 km. GATE WXMENU
+  // holds this literal and that preset to one day.
   const GAME_DAY = {
-    date: '2026-06-21', localHours: 17, rate: 1, cloudType: 'cu', cloudCover: 0.25, cloudUpper: null,
-    cloudSeed: 1, turbidity: 2.8, wind: { kts: 1, dirDeg: 131, gust: 0, refH: 10 },
-    oatC: 22, qnhPa: 101800, dewC: 8, diurnalC: 8, lapse: 'mixed', mixH: 1900,
-    inversion: { dT: 3, thick: 200 }, storm: null, plan: null,
+    date: '2026-06-21', localHours: 20.5, rate: 1, cloudType: 'cuh', cloudCover: 0,
+    cloudUpper: [{ cover: 0.14, type: 'ac', base: 4200 }],
+    cloudSeed: 1, turbidity: 2.8, wind: { kts: 0, dirDeg: 131, gust: 0, refH: 10 },
+    oatC: 16, qnhPa: 102100, dewC: 7, diurnalC: null, lapse: 'mixed', mixH: 100,
+    inversion: null, storm: null, plan: null, fogHold: null, fogWhere: null, rain: null, auroraKp: null,
   };
+  // ANALYTIC-DAY (A0 24 Dec, brutus-1 - the Lab test flight's sky blown white under the showcase evening's low sun): the ANALYTIC
+  // worlds (?world=none, the test field: the Lab's and the phone's test flight, the phone garage) boot at a DAY hour on the game's date
+  // unless the URL sets the day, and the conditions' showcase row says that hour. Their day is not saved: an hour set there never
+  // becomes the island's. The analytic worlds' own low-sun sky is its own item
+  const ANALYTIC_HOURS = 17;
+  const analytic = () => !!W && (W.FLYDIY_WORLD === 'none' || W.FLYDIY_WORLD === 'testfield');
   const RATES = [0, 1, 10, 60, 600];
   const PRESETS = ['dawn', 'morning', 'noon', 'afternoon', 'golden', 'sunset', 'dusk', 'night'];
   let world = null, day = null, sinceSave = 0;
@@ -58,7 +69,7 @@ var DAY_CLOCK = (function () {
   // (G2650) in the career the instant is the document's: the pref keeps the sandbox's own date / hour / rate
   // (written back as they were) and the career's instant goes to the page (careerHook.put)
   const fin = (v, w) => (typeof jsonFinite === 'function' ? jsonFinite(v, w) : JSON.stringify(v));
-  const save = () => { if (!day) return; try { const sp = day.spec(), keep = careerHook ? (read() || {}) : null;
+  const save = () => { if (!day || (analytic() && !careerHook)) return; try { const sp = day.spec(), keep = careerHook ? (read() || {}) : null;
     if (careerHook) try { careerHook.put({ date: day.date, utc: day.utc }); } catch (e) {}
     const j = fin({ date: keep ? keep.date : day.date, utc: keep ? keep.utc : Math.round(day.utc), rate: keep ? keep.rate : day.rate,
     // (WEATHER-SEASON) the DECLARED decks, never the getters: under the career's plan those are the plan's, and the pref
@@ -67,7 +78,13 @@ var DAY_CLOCK = (function () {
     cloudUpper: Array.isArray(sp.cloudUpper) && sp.cloudUpper.length ? sp.cloudUpper : null,
     wind: sp.wind || null, storm: sp.storm || null, diurnalC: sp.diurnalC || null,
     oatC: sp.oatC != null ? sp.oatC : null, qnhPa: sp.qnhPa != null ? sp.qnhPa : null, dewC: sp.dewC != null ? sp.dewC : null,
-    lapse: sp.lapse || null, mixH: sp.mixH != null ? sp.mixH : null, inversion: sp.inversion || null }, 'the day');
+    lapse: sp.lapse || null, mixH: sp.mixH != null ? sp.mixH : null, inversion: sp.inversion || null,
+    // WX-MENU (23 Dec): the sandbox's fog, rain and aurora, and THE PLAN it plays (a moment or a story day) - before, a reload or a
+    // new world dropped the plan and the weather snapped back to the sandbox's (the user's 'calm evening' report). In the career
+    // the plan is the career's: the pref keeps the sandbox's own (keep.plan)
+    fogHold: sp.fogHold || null, fogWhere: sp.fogWhere || null, rain: sp.rain || null, auroraKp: sp.auroraKp || null,
+    turbidity: sp.turbidity != null ? sp.turbidity : GAME_DAY.turbidity,   // WX-MENU: the visibility is the player's now (the saved one wins over the boot's)
+    plan: keep ? (keep.plan || null) : (sp.plan || null) }, 'the day');
     if (j != null) localStorage.setItem(PREF, j); } catch (e) {} sinceSave = 0; };
   // ?wind=<kt>,<deg from>[,<gust>][,<terrain>]   e.g. ?wind=20,270,0.3,1 - a ridge day
   // ?storm=<hours from now>[,<intensity>]        e.g. ?storm=1 - a front an hour out
@@ -161,13 +178,17 @@ var DAY_CLOCK = (function () {
       else w.setDay({ cloudSeed: GAME_DAY.cloudSeed, turbidity: GAME_DAY.turbidity });   // not player-saved: the game's air and sky seed always
       if (url) { if (url.preset) api.preset(url.preset); else w.setDay(url); }
       else if (pref && pref.date) w.setDay({ date: pref.date, utc: pref.utc, rate: pref.rate != null ? pref.rate : 1 });
+      if (!url && analytic()) {   // ANALYTIC-DAY: a day hour, and the showcase row says it
+        w.setDay({ date: GAME_DAY.date, localHours: ANALYTIC_HOURS, rate: 1 });
+        try { const o = document.querySelector('#selCond option[value="showcase"]'); if (o) o.textContent = o.textContent.replace(/\bevening\b/, 'afternoon').replace(/\b\d\d:\d\d\b/, String(ANALYTIC_HOURS).padStart(2, '0') + ':00'); } catch (e) {}
+      }
       // the saved weather comes back with the day (a ?cloud= on the URL, below, wins over it)
       if (pref && pref.cloudCover != null) w.setDay({ cloudCover: pref.cloudCover, cloudType: pref.cloudType || 'cu', cloudUpper: Array.isArray(pref.cloudUpper) ? pref.cloudUpper : null });
       // ...and so does the WEATHER (CLIMATE K2): the wind, the air, the column, a front. Only the
       // keys the pref actually carries are set, so a pref written before this session changes nothing.
       if (pref) {
         const o = {};
-        for (const k of ['wind', 'storm', 'diurnalC', 'oatC', 'qnhPa', 'dewC', 'lapse', 'mixH', 'inversion'])
+        for (const k of ['wind', 'storm', 'diurnalC', 'oatC', 'qnhPa', 'dewC', 'lapse', 'mixH', 'inversion', 'fogHold', 'fogWhere', 'rain', 'auroraKp', 'plan', 'turbidity'])
           if (Object.hasOwn(pref, k)) o[k] = pref[k];
         if (Object.keys(o).length) w.setDay(o);
       }

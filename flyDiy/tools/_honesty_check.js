@@ -126,12 +126,18 @@ const ok = (cond, msg) => { checks++; if (!cond) fails.push(msg); return !!cond;
   const patches = [];
   box.DAY_CLOCK.bind({ day: {}, setDay: p => patches.push(p) });
   const game = patches[0], wind = game && game.wind;
+  // USER 23 Dec (WX-MENU) replaced USER 4 Dec's showcase (17:00, scattered cumulus, 1 kt along 131): "the perfect golden
+  // evening no wind showcase evening, that we will use for loading ... with no wind but maybe a few clouds"
   const showcase = box.WEATHER_UI.PRESETS.find(p => p.k === 'showcase');
-  ok(!!wind && wind.kts > 0 && wind.kts * 1.852 <= 2 && wind.dirDeg === 131 && wind.gust === 0,
-     'USER 4 Dec: the fresh day has a steady wind within 2 km/h from runway heading 131°');
-  ok(!!game && game.localHours === 17 && game.cloudType === 'cu' && game.cloudCover === 0.25,
-     'USER 4 Dec: the fresh day starts at 17:00 with scattered cumulus');
-  ok(!!showcase && showcase.day === game, 'the weather picker and fresh day share Showcase evening');
+  const keeper = (box.WEATHER_UI.CONDS || []).find(p => p.k === 'showcase');
+  ok(!!wind && wind.kts === 0 && wind.dirDeg === 131 && wind.gust === 0,
+     'USER 23 Dec: the fresh day has no wind (its direction kept on runway heading 131°)');
+  const up = game && Array.isArray(game.cloudUpper) ? game.cloudUpper : [];
+  ok(!!game && game.localHours === 20.5 && game.cloudCover === 0 && up.length === 1 && up[0].type === 'ac' && up[0].cover > 0 && up[0].cover <= 0.25,
+     'USER 23 Dec: the fresh day is the golden evening at 20:30, the low sky clear, a few altocumulus');
+  ok(!!keeper && keeper.day === game, '#selCond\'s showcase is the fresh day itself');
+  ok(!!showcase && box.WEATHER_UI.same(box.WEATHER_UI.valuesOf({ spec: () => game }), box.WEATHER_UI.full(showcase.v)),
+     'the weather menu\'s showcase evening holds the fresh day\'s every value (its hour: GATE WXMENU)');
   const warmed = { wind, oatC: game.oatC + 3, spec: () => game };
   ok(box.WEATHER_UI.presetOf(warmed) === 'showcase', 'the daily temperature swing retains the Showcase evening selection');
   const breeze = ev(lit(src('weather_ui.js'), /k: 'breeze'[\s\S]*?wind: (\{[^}]*\})/));

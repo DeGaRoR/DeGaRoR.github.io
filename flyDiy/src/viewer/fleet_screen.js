@@ -109,7 +109,9 @@
   function tilesMine() {
     const m = model || readModel(), out = [];
     for (const r of m.rows) out.push({ k: 'mine:' + r.slot, kind: 'mine', r, name: r.name, reg: r.reg, thumb: r.thumb, car: r.kind && r.kind !== 'plane',
-      state: r.cert, fiche: mineFiches && mineFiches.has(r.slot) ? r.slot : null });
+      state: r.cert, fiche: mineFiches && mineFiches.has(r.slot) ? r.slot : null,
+      // WS-550: certified, no fiche on THIS device (built or certified elsewhere, or before fiches): its first open draws it
+      draw: mineFiches && !mineFiches.has(r.slot) && r.cert === 'certified' && !r.away ? r.slot : null });
     for (const b of m.bring) out.push({ k: 'bring:' + b.slot, kind: 'bring', r: b, name: b.name, reg: '', thumb: b.thumb, state: null, fiche: null });
     return out;
   }
@@ -120,6 +122,8 @@
       // CHOOSER-ALIKES (FLAGSHIP): a SHAPE row (a design card, no file) the build cannot make here says why, greyed (NEW_PLANE.shapeWhy:
       // null = it builds; its Load goes through openListed -> NEW_PLANE.openShape like any row)
       let why = null; try { why = p.shape && W.NEW_PLANE && W.NEW_PLANE.shapeWhy ? W.NEW_PLANE.shapeWhy(p.shape) : null; } catch (e) { why = null; }
+      // WS-498: a row whose file rides another branch (the dev's list only) is greyed the same way, its branch named
+      if (p.rides) why = 'Waits on branch ' + p.rides + ': its file has not landed';
       // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
       // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
       // thumb_bake bakes it as 'list:<n>' (THUMBS-ROUND3) - the row's own key now)
@@ -240,6 +244,8 @@
       if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); if (ask || menu) { ask = null; menu = null; render(); } else if (sheet) { sheet = false; render(); } else close(); }
     }, true);
     W.addEventListener('plane-thumb', () => { if (isOpen()) soon(); });
+    // a fiche drawn (the certificate's award or WS-550's first open): its tile's button is a plain open from now on
+    W.addEventListener('plane-fiche', e => { const n = e && e.detail && e.detail.name; if (n && mineFiches) mineFiches.add(n); if (isOpen()) soon(); });
     W.addEventListener('plane-fiche', () => { ficheAsked = false; if (isOpen()) { askFiches(); soon(); } });
     document.body.appendChild(el);
   }
@@ -287,10 +293,24 @@
         : t.why ? '<button type="button" class="flBtn flPri" data-a="load" disabled title="' + esc(t.why) + '">Load</button>'
         : '<button type="button" class="flBtn flPri" data-a="load"' + (r.away ? ' title="at ' + esc(r.place && (typeof placeWord === 'function' ? placeWord(r.place.aero) : r.place.aero)) + ': fly from there?"' : '')   /* (WS-232: the field's name) */ + '>' + (t.car ? 'Drive' : 'Load') + '</button>';
       h += '<div class="flActs">' + load +
-        (t.kind === 'bring' ? '' : '<button type="button" class="flBtn" data-a="fiche"' + (t.fiche ? '' : ' disabled title="No fiche yet: it is drawn at its airworthiness certificate"') + '>Fiche</button>') +
+        (t.kind === 'bring' ? '' : ficheBtn(t, 'Fiche')) +
         (moreRows(t).length ? '<button type="button" class="flBtn flMore" data-a="more" aria-label="More">⋯</button>' : '') + '</div>';
     }
     return h + '</div>';
+  }
+  // THE FICHE'S BUTTON (WS-550): live with a fiche, or for a certified plane that has none here yet (drawn at its open);
+  // greyed only when there is nothing to draw, saying why
+  function ficheBtn(t, label) {
+    let why = '';
+    if (!t.fiche && !t.draw) {
+      if (t.kind !== 'mine') why = 'No fiche yet';
+      else if (!mineFiches) why = 'Reading the fiches…';
+      else if (t.state === 'grounded') why = 'Broken, grounded: repaired and certified again, its fiche is drawn';
+      else if (t.state === 'changed') why = 'Changed since its certificate: certified again, its fiche is drawn';
+      else if (t.state === 'certified' && t.r && t.r.away) why = 'Away' + (t.r.place && t.r.place.text ? ' (' + t.r.place.text + ')' : '') + ': its fiche is drawn on the stand - bring it home or fly from there first';
+      else why = 'No airworthiness certificate yet: the fiche is drawn at the certificate';
+    }
+    return '<button type="button" class="flBtn" data-a="fiche"' + (why ? ' disabled title="' + esc(why) + '"' : t.draw ? ' title="Draws its fiche now, on the stand (a few seconds)"' : '') + '>' + esc(label) + '</button>';
   }
   function moreRows(t) {
     if (t.kind !== 'mine') return [];
@@ -358,7 +378,7 @@
       } else if ((t.kind === 'cand' || t.kind === 'list') && t.note) rows.push(['Note', t.note]);
     }
     h += '<dl class="flFacts">' + rows.map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>';
-    h += '<div class="flPeekActs" data-k="' + esc(t.k) + '"><button type="button" class="flBtn" data-a="fiche"' + (t.fiche ? '' : ' disabled title="No fiche yet"') + '>Open fiche</button>' +
+    h += '<div class="flPeekActs" data-k="' + esc(t.k) + '">' + ficheBtn(t, 'Open fiche') +
       (t.kind === 'bring' ? '<button type="button" class="flBtn flPri" data-a="buy">Buy in</button>'
         : '<button type="button" class="flBtn flPri" data-a="load"' + (r.cur ? ' disabled' : '') + '>' + (r.cur ? 'On the stand' : t.car ? 'Drive' : 'Load') + '</button>') + '</div>';
     return h;
@@ -453,12 +473,21 @@
     if (t.kind === 'bring') { if (t.r.price != null) buyIn(t); return; }
     if (t.kind === 'mine') {
       if (t.r.cur) return;
-      if (t.r.away) return askOn(t, '“' + t.name + '” is ' + t.r.place.text + '. Fly from there?', 'Fly from there', () => loadNow(() => g.fleetDo.load(t.r.slot)));
-      return loadNow(() => g.fleetDo.load(t.r.slot));
+      if (t.r.away) return askOn(t, '“' + t.name + '” is ' + t.r.place.text + '. Fly from there?' + (standUnsaved() ? ' That replaces ' + lossText() + '.' : ''), 'Fly from there', () => loadNow(() => g.fleetDo.load(t.r.slot)));
+      return guarded(t, 'Load', () => loadNow(() => g.fleetDo.load(t.r.slot)));
     }
-    if (t.kind === 'cand') return loadNow(() => (g.openCandidate ? g.openCandidate(t.c) : g.fleetDo.candidate(t.c)));
-    if (t.kind === 'list') { if (t.why) return; return loadNow(() => g.openListed(t.p)); }
-    if (t.kind === 'veh') return loadNow(() => (g.openVehicle ? g.openVehicle(t.v) : g.openListed(t.v)));
+    if (t.kind === 'cand') return guarded(t, 'Load', () => loadNow(() => (g.openCandidate ? g.openCandidate(t.c) : g.fleetDo.candidate(t.c))));
+    if (t.kind === 'list') { if (t.why) return; return guarded(t, 'Load', () => loadNow(() => g.openListed(t.p))); }
+    if (t.kind === 'veh') return guarded(t, 'Drive', () => loadNow(() => (g.openVehicle ? g.openVehicle(t.v) : g.openListed(t.v))));
+  }
+  // NO BUILD LOST SILENTLY (A0, 23 Dec: "losing a build silently is a bug"): every load onto the stand from this screen -
+  // Load, Drive, and a fiche drawn on the stand (WS-550) - asks ONE question on the tile when the stand holds unsaved work
+  // (garage.js GARAGE_SPEC.unsaved: no save yet, or changed since its last load / save): Cancel, or go on
+  function standUnsaved() { try { const g = GS(); return !!(g && g.unsaved && g.unsaved()); } catch (e) { return false; } }
+  function lossText() { const st = model && model.stand; return st ? 'the changes to “' + st + '” since its last save' : 'the unsaved build on the stand'; }
+  function guarded(t, verb, go, lead) {
+    if (!standUnsaved()) return go();
+    return askOn(t, (lead || verb + 'ing “' + t.name + '”') + ' replaces ' + lossText() + '. Save it first, or go on?', verb + ' now', go);
   }
   // ONE PRESS, BEHIND A SPINNER: painted first (two frames), then the load, then the screen closes; the load's own
   // failures say so through their own doors (garage.js), and the screen closes either way
@@ -473,8 +502,18 @@
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(go)); else go();
   }
   function fiche(t) {
-    if (!t.fiche || !W.FICHE_BOARD || !W.FICHE_BOARD.show) return;
-    try { W.FICHE_BOARD.show(t.fiche); } catch (e) { console.warn('flyDiy (fleet): the fiche -', e && e.message); }
+    if (!W.FICHE_BOARD) return;
+    if (t.fiche && W.FICHE_BOARD.show) { try { W.FICHE_BOARD.show(t.fiche); } catch (e) { console.warn('flyDiy (fleet): the fiche -', e && e.message); } return; }
+    // WS-550: drawn at its first open - the plane onto the stand (the Load's own verb, as its Load button), the screen
+    // closes, the full-screen board says "drawing" and shows the fiche once drawn (fiche_board.js drawOpen)
+    if (t.draw && W.FICHE_BOARD.drawOpen) {
+      const g = GS();
+      const go = () => loadNow(() => { if (!t.r.cur && g && g.fleetDo) g.fleetDo.load(t.r.slot); W.FICHE_BOARD.drawOpen(t.r.slot); });
+      // the draw needs the plane on the stand (the fiche is the stand's own picture - it cannot be drawn off it): the
+      // plane already there loads nothing; another one asks over unsaved work (guarded, the Load's own question)
+      if (t.r.cur) return go();
+      return guarded(t, 'Draw', go, 'Drawing “' + t.name + '”’s fiche puts it on the stand: that');
+    }
   }
   function setTab(t) {
     if (TABS.indexOf(t) < 0) return;
@@ -511,7 +550,7 @@
 
   W.FLEET_SCREEN = { open, close, isOpen, refresh, LOG,
     _state: () => ({ tab, sel: Object.assign({}, sel), ask: ask && { k: ask.k, text: ask.text }, menu, ui: JSON.parse(JSON.stringify(ui)), busy }),
-    _tiles: () => sorted(shown()).map(t => ({ k: t.k, kind: t.kind, name: t.name, reg: t.reg, state: t.state || null, cls: t.cls || null, fiche: t.fiche || null })),
+    _tiles: () => sorted(shown()).map(t => ({ k: t.k, kind: t.kind, name: t.name, reg: t.reg, state: t.state || null, cls: t.cls || null, fiche: t.fiche || null, draw: t.draw || null })),
     // GATE FLEET's hands (tools/_fleet_check.js): a press on a tile's button (or on the tile: a = null), a filter, the tab, the search,
     // the sort - through the same handlers the clicks reach
     _act: (k, a, pic) => onGrid({ target: { closest: s => (s === 'button' ? (a ? { dataset: { a }, disabled: false } : null) : s === '[data-k]' ? { dataset: { k } } : s === '.flPic' ? (pic ? {} : null) : null) } }),

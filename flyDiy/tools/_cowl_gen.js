@@ -73,7 +73,7 @@ const P={
   // "very often there is a cut in the cowl at the bottom aft part, so that the exhaust can go through ... they make
   // the cowl a bit bigger at the bottom, so that there is a gap there"). All off (0) by default: every cowl drawn
   // before them is drawn to the bit.
-  exitGap:0, exitSpan:140, exitLen:0.45, exitHold:0, keelShoulder:null, keelRound:null, keelLevel:0, deckLevel:0, deckFall:0, deckShoulder:null, deckRound:null, scoopFollow:0, scoopHold:0, scoopWFit:0, scoopTaperH:1, scoopTaperW:1, exRampH:0.04, exCut:0, exCutSpan:50, exCutLen:0.12, exCutAz:270,
+  exitGap:0, exitSpan:140, exitLen:0.45, exitHold:0, keelShoulder:null, keelRound:null, keelLevel:0, deckLevel:0, deckFall:0, deckShoulder:null, deckRound:null, scoopFollow:0, scoopDepth:null, scoopHold:0, scoopWFit:0, scoopTaperH:1, scoopTaperW:1, exRampH:0.04, exCut:0, exCutSpan:50, exCutLen:0.12, exCutAz:270,
   // PROPER-COWLS: the side gills (the Carbon Cub's): off by default
   // PROPER-COWLS: a radial's helmets as the engine draws them - how many (0 = lobeN) and every other one's station (a
   // two-row radial's rear row; null = lobeT)
@@ -85,12 +85,21 @@ const P={
   lidRW:null, lidRTop:null, lidRBot:null,
   // PROPER-COWLS: the head cylinders, merged into the skin (cylOn 0 = none)
   cylOn:0, cylAz:0, cylOff:0.3, cylR:0.12, cylZ0:0.1, cylZ1:0.4, cylNose:0.1, cylTail:0.15, cylRin:0, cylOffIn:null, cylBlend:0.025, cylOgive:0, cylProfile:0, cylFront:0.7, cylInlet:0, cylVert:1, cylSq:0.5, cylLipT:null, cylDuctLen:null, cylDuctEnd:null, cylDuctBack:null,
+  // WS-522: the cut-outs (holeN 0 = none; the drawn windows' outline, no frame and no glass - THE CUT-OUTS, below)
+  holeN:0, holeShape:0, holeProj:0, holeZ:0.25, holePitch:0.15, holeY:0, holeW:0.14, holeH:0.10, holeR:0.02, holeTopK:1, holeSkew:0,
   gillOn:0, gillN:6, gillZ:0.35, gillY:0.5, gillL:0.22, gillH:0.12, gillSlant:25, gillLip:0.012, gillT:0.004, gillUp:null,   // (CAR-1: null = centred; gillUp, the car's height, wins over gillY when set)
   grilleOn:0, grilleN:9, grilleBar:0.012, grilleSet:0.03, grilleHBar:1, capOn:0, capR:0.032, capBack:0.07, grilleNum:0, grilleNumH:0.5, grilleRows:0, lampOn:0, lampR:0.085, lampGap:0.06, lampY:0.05, lampBack:0.10, lampIn:0, blinkOn:0, blinkY:0,   // CAR-1: the grille, the radiator cap (off)
   // chin scoop
   // ENGINE-COOLING: scoopRev 1 turns the mouth round (faces -z: the flight, on a pusher)
   // ENGINE-COOLING (12 Nov, the user: "let's have at least a top scoop"): scoopTop 1 puts it on the cowl's TOP
-  scoopOn:1, scoopRev:0, scoopTop:0, scoopAft:0, scoopZ:0, scoopW:0.065, scoopH:0.055, scoopLen:0.22, scoopDrop:0.7,
+  scoopOn:1, scoopRev:0, scoopTop:0, scoopAft:0,
+  // WS-518 (the scoop list, the user 22 Dec: "several chin scoops ... on both sides, mirrored"): scoop 2, a mirrored pair
+  // of today's scoop turned round the cowl's axis - scoop2Az degrees from the bottom (90 the flanks), scoop2K its size
+  // (x the width and height), scoop2Rev its facing (null: as scoop 1's). Absent / scoop2On 0: no pair, bit for bit
+  // (the user 22 Dec: "move them on the side"): scoop2Z the pair's station (null: scoop 1's scoopZ), scoop2Depth the
+  // share of its height sunk into the skin (1/6: the two-thirds-out rule scoop 1 rides by), scoop2L its length (x scoop 1's); scoop2Rev 0 as scoop 1's
+  // facing, 1 the propeller, 2 the firewall
+  scoop2On:0, scoop2Az:90, scoop2K:1, scoop2Rev:0, scoop2Z:null, scoop2Depth:1/6, scoop2L:1, scoop2Y:null, scoop2Len:null, scoop2W:null, scoop2H:null, scoop2Hold:null, scoop2TaperH:null, scoop2TaperW:null, scoop2Sq:null, scoop2Ap:null, scoop2Follow:null, scoop2Rake:null, scoop2LipH:null, scoop2LipDepth:null, scoop2Duct:null, scoopZ:0, scoopW:0.065, scoopH:0.055, scoopLen:0.22, scoopDrop:0.7,
   scoopAp:0.68, scoopSq:0.5, scoopRake:0.18,
   scoopLipH:0.011, scoopLipDepth:0.032, scoopDuct:0.125,
   // aft — the fuselage is a given; the cowl inherits its section by default
@@ -830,11 +839,71 @@ function buildSurface(group,mats,aps){
   const V=(i,j)=>[px[i][j],py[i][j],pz[i][j],nx[i][j],ny[i][j],nz[i][j]];
   const mix=(A,B,t)=>A.map((v,k)=>v+(B[k]-v)*t);
 
+  // WS-522 THE CUT-OUTS: a grid cell a hole may reach is drawn as a finer grid on the same surface (surfPoint), every
+  // small cell clipped by the apertures and then by each hole; no hole (holeN absent) = not one cell differs
+  const HL=holeList(); HOLES_DRAWN=HL.map(()=>0);
+  const polyArea=pg=>{ let a=0;
+    for(let q=1;q+1<pg.length;q++){ const A=pg[0],B=pg[q],C=pg[q+1];
+      const u=[B[0]-A[0],B[1]-A[1],B[2]-A[2]], v=[C[0]-A[0],C[1]-A[1],C[2]-A[2]];
+      a+=Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])/2; }
+    return a; };
+  const clipBy=(poly,gf)=>{
+    const N=poly.length; if(!N) return poly;
+    const gs=poly.map(gf);
+    if(gs.every(v=>v>=0)) return poly;
+    if(gs.every(v=>v<0)) return [];
+    const out=[];
+    for(let q=0;q<N;q++){ const A=poly[q], B=poly[(q+1)%N], ga=gs[q], gb=gs[(q+1)%N];
+      if(ga>=0) out.push(A);
+      if((ga>=0)!==(gb>=0)) out.push(mix(A,B,ga/(ga-gb))); }
+    return out; };
+  const nearHoles=(i,j,j2)=>{
+    if(i>=NROW-1) return null;
+    let hit=null;
+    for(let k=0;k<HL.length;k++){ const o=HL[k];
+      let u0=Infinity,u1=-Infinity,w0=Infinity,w1=-Infinity,any=false;
+      for(const [a,b] of [[i,j],[i,j2],[i+1,j2],[i+1,j]]){
+        const uv=holeUV(o,px[a][b],py[a][b],pz[a][b],nx[a][b],ny[a][b]); if(!uv) continue; any=true;
+        u0=Math.min(u0,uv[0]); u1=Math.max(u1,uv[0]); w0=Math.min(w0,uv[1]); w1=Math.max(w1,uv[1]); }
+      if(!any) continue;
+      const m=2*o.step;
+      if(u1<o.z0-m||u0>o.z1+m||w1<o.v0-m||w0>o.v1+m) continue;
+      (hit=hit||[]).push(k);
+    }
+    return hit;
+  };
+  const emitFine=(i,j,j2,ks)=>{
+    const c=[V(i,j),V(i,j2),V(i+1,j2),V(i+1,j)];
+    let edge=0; for(let q=0;q<4;q++){ const A=c[q],B=c[(q+1)%4]; edge=Math.max(edge,Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2])); }
+    const st=Math.min(...ks.map(k=>HL[k].step))*1.5, m=clamp(Math.ceil(edge/st),1,32);
+    const dth=angDiff(AZ[j2],AZ[j]), z0=pz[i][j], z1=pz[i+1][j];
+    const S=[];
+    for(let a=0;a<=m;a++){ const t=a/m, row=[];
+      for(let b=0;b<=m;b++){ const s=b/m, th=AZ[j]+dth*s, z=z0+(z1-z0)*t, p=surfPoint(th,z);
+        // the normal: the four corners' blended (the coarse cell's own shading, carried across it)
+        const w=[(1-s)*(1-t),s*(1-t),s*t,(1-s)*t];
+        let n=[0,1,2].map(e=>w[0]*c[0][3+e]+w[1]*c[1][3+e]+w[2]*c[2][3+e]+w[3]*c[3][3+e]);
+        const L=Math.hypot(n[0],n[1],n[2])||1; n=n.map(v=>v/L);
+        row.push([p[0],p[1],z,n[0],n[1],n[2]]); }
+      S.push(row); }
+    for(let a=0;a<m;a++) for(let b=0;b<m;b++){
+      let poly=[S[a][b],S[a][b+1],S[a+1][b+1],S[a+1][b]];
+      for(let k=0;k<aps.length&&poly.length;k++) poly=clipBy(poly,v=>apG(aps[k],v[0],v[1]));
+      for(const k of ks){ if(!poly.length) break;
+        const before=polyArea(poly), o=HL[k];
+        poly=clipBy(poly,v=>holeG(o,v[0],v[1],v[2],v[3],v[4]));
+        HOLES_DRAWN[k]+=before-polyArea(poly); }
+      for(let q=1;q+1<poly.length;q++)
+        for(const v of [poly[0],poly[q],poly[q+1]]){ pos.push(v[0],v[1],v[2]); nor.push(v[3],v[4],v[5]); }
+    }
+  };
+
   for(let i=0;i<R-1;i++){
     for(let j=0;j<SEG;j++){
       if(cutA>0 && Math.abs(angDiff(AZ[j]+angDiff(AZ[(j+1)%SEG],AZ[j])/2,cutC))<cutA/2) continue;
       if(Math.round(P.exCut)===1 && inExCut(AZ[j]+angDiff(AZ[(j+1)%SEG],AZ[j])/2, 0.5*(pz[i][j]+pz[i+1][j]))) continue;
       const j2=(j+1)%SEG;
+      if(HL.length){ const ks=nearHoles(i,j,j2); if(ks){ emitFine(i,j,j2,ks); continue; } }
       let poly=[V(i,j),V(i,j2),V(i+1,j2),V(i+1,j)];
       let gv=[[i,j],[i,j2],[i+1,j2],[i+1,j]];
       for(let k=0;k<aps.length && poly.length;k++){
@@ -1112,7 +1181,10 @@ function fan(ring,center,flip,skip){
 }
 
 /* ============================ CHIN SCOOP ============================ */
-function buildScoop(group,mats){
+// WS-519: how deep a FOLLOWING scoop's top sits inside the skin, for a half-height h: scoopDepth x h, or (absent) h/3
+function scoopIn(h){ const k=P.scoopDepth; return (k==null||k===''||!isFinite(+k))?h/3:clamp(+k,0,2)*h; }
+function buildScoop(group,mats){ buildScoop1(group,mats); buildScoopPair(group,mats); }
+function buildScoop1(group,mats){
   if(!P.scoopOn) return;
   const d=clamp(P.detail,0.35,2), ze=zEnd(), rings=[], inside=[];
   const NS=Math.max(9,Math.round(14*d)), SS=Math.max(18,Math.round(32*d));
@@ -1153,7 +1225,12 @@ function buildScoop(group,mats){
     // V5 scoopFollow: the scoop rides the keel - its top a third of its height inside the skin at every station, so a
     // keel that rounds up into the face carries it (absent / 0: the straight raked line it always was)
     let y=top?baseY+P.scoopH*P.scoopRake*e:baseY-P.scoopH*P.scoopRake*e;
-    if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(z,0,ze)); y=top?(sk.cy+sk.bT)-b/3+b:(sk.cy-sk.bB)+b/3-b; }
+    // WS-519 (the user, 22 Dec: "the useful distance from axis is disabled when I choose for the chin to follow the
+    // profile ... I can't set how deep it gets into the fuselage"): scoopDepth, how far the scoop's top sits INSIDE the
+    // followed skin, as a share of its half-height (0 the scoop hangs from the skin, 2 it is buried whole). Absent: the
+    // third it always had, the same expression, bit for bit. One scoop's own key, so a list of scoops (WS-518) carries it
+    // per scoop
+    if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(z,0,ze)), inB=scoopIn(b); y=top?(sk.cy+sk.bT)-inB+b:(sk.cy-sk.bB)+inB-b; }
     yC.push(y);
     const ring=[],ins=[];
     for(let j=0;j<SS;j++){
@@ -1202,6 +1279,147 @@ function buildScoop(group,mats){
   group.add(new THREE.Mesh(fan(last,new THREE.Vector3(0,cyF,zc),false,null),innerMat(mats)));
 }
 
+/* ---- WS-518: SCOOP 2, THE MIRRORED PAIR (the user 22 Dec: "Add 2 side inlets to the dart 40") ---------------------------
+   Today's scoop (scoop 1's shape rows: length, station, hold, taper, angularity, lip, duct), scaled by scoop2K and turned
+   round the cowl's axis to scoop2Az (degrees from the bottom: 90 = the flanks), riding the cowl's own line there the way
+   scoop 1 rides the keel (its centre two thirds of its height outside the skin). Drawn on the starboard side, the port
+   mouth its exact mirror (x negated, each ring reversed so the skin's winding stays outward). Like scoop 1 it is a
+   blister on the closed skin with a dark duct: nothing is cut. */
+// THE PAIR'S OWN SHAPE (the user 22 Dec: "control separate for the bottom scoop and the lateral ones"): every shape row
+// the pair reads is its own key scoop2<Row>; absent, the chin scoop's value (the follow box shows it). So a pair with
+// its rows written never moves when a chin row does, and no pair row is read by the chin scoop (buildScoop1)
+function s2(k){ const v=P['scoop2'+k]; return v==null?P['scoop'+k]:+v; }
+function scoop2Q(){
+  const K=P.scoop2K==null?1:Math.max(0.05,+P.scoop2K), az=P.scoop2Az==null?90:+P.scoop2Az;
+  const r=Math.round(+P.scoop2Rev||0), zs=P.scoop2Z==null?null:clamp(+P.scoop2Z,0,1.2);
+  const dep=P.scoop2Depth==null?1/6:clamp(+P.scoop2Depth,-1,0.9), Lk=P.scoop2L==null?1:clamp(+P.scoop2L,0.1,2);
+  const Q={ K, th:(clamp(az,5,175)-90)*Math.PI/180, rev:r===1?false:r===2?true:!!P.scoopRev, zs, dep, Lk };
+  // UP / DOWN on its own (the user 22 Dec: "control up, down and lateral individually"): scoop2Y the mouth's height on
+  // the flank, a share of the section's half-height at the mouth (-1 its bottom line, 0 half-way, +1 its top line); the
+  // scoop slides straight up or down on the skin there. Absent: the angle (scoop2Az, 90 the flanks) as before
+  if(P.scoop2Y!=null) Q.th=scoop2ThAtY(clamp(+P.scoop2Y,-0.95,0.95),scoop2MouthZ(Q));
+  return Q;
+}
+// the mouth's station (the end of the stretch its facing picks), clamped onto the cowl
+function scoop2MouthZ(Q){ const S=scoop2Span(Q,Q.rev); return clamp(Q.rev?S.z0:S.z1,0,zEnd()); }
+// the section's half-height frame at z: its bottom and top lines' heights
+function secYSpan(z){ const b=secBase(-Math.PI/2,z)[1], t=secBase(Math.PI/2,z)[1]; return { mid:(t+b)/2, half:Math.max(1e-6,(t-b)/2) }; }
+// the angle on the starboard flank whose skin point sits at height share Y (bisection: the flank rises with th)
+function scoop2ThAtY(Y,z){
+  const F=secYSpan(z), yT=F.mid+Y*F.half; let lo=-Math.PI/2+1e-3, hi=Math.PI/2-1e-3;
+  for(let i=0;i<40;i++){ const m=(lo+hi)/2; if(secBase(m,z)[1]<yT) lo=m; else hi=m; }
+  return (lo+hi)/2;
+}
+// the height share the up / down slider reads while scoop2Y is absent (the panel's follow box)
+function scoop2Height(){
+  const Q=scoop2Q(), z=scoop2MouthZ(Q), F=secYSpan(z);
+  return +clamp((secBase(Q.th,z)[1]-F.mid)/F.half,-1,1).toFixed(4);
+}
+// THE PAIR'S STRETCH [z0, z1] along the cowl, its mouth at z1 (facing the propeller) or at z0 (turned: facing the
+// firewall end). Station absent: scoop 1's own stretch (the mouth at the end its facing picks), the length x scoop2L
+// from the mouth. Station set (scoop2Z, the user's "move them on the side"): THE MOUTH placed from the cowl's lid end
+// (0) to the firewall (1), whatever the length - so a scoop as long as the cowl still slides (and may hang over an end)
+function scoop2Span(Q,rev){
+  const zM0=P.cowlLen+P.lidLen*0.35, L=s2('Len')*Q.Lk;
+  if(Q.zs==null){
+    // (station absent: the mouth at scoop 1's mouth - its stretch read from scoop 1's own rows, the length the pair's)
+    const z1s=zM0-(P.scoopZ||0)*(zM0-P.scoopLen), z0s=z1s-P.scoopLen;
+    return rev ? { z0:z0s, z1:z0s+L } : { z0:z1s-L, z1:z1s };
+  }
+  const zm=zM0*(1-Q.zs);
+  return rev ? { z0:zm, z1:zm+L } : { z0:zm-L, z1:zm };
+}
+// the pair's mouth station as the fore / aft slider reads it (the panel's follow box while scoop2Z is absent)
+function scoop2Station(){
+  const Q=scoop2Q(), S=scoop2Span(Object.assign({},Q,{zs:null}),Q.rev), zM0=P.cowlLen+P.lidLen*0.35;
+  // (past 1: the mouth behind the firewall plane, off the cowl's skin - where a scoop as long as the cowl puts it)
+  return +clamp(1-(Q.rev?S.z0:S.z1)/Math.max(1e-6,zM0),0,1.2).toFixed(4);
+}
+// the section's own point at th (no lobes, ramps or exit: the clean line the scoop rides) and its outward normal there
+function secBase(th,z){ const s=sectionAtZ(z), p=sectPt(th,s); return [p[0], s.cy+p[1]]; }
+function secNorm(th,z){
+  const e=1e-3, p=secBase(th-e,z), q=secBase(th+e,z), c=secBase(th,z), s=sectionAtZ(z);
+  let nx=q[1]-p[1], ny=-(q[0]-p[0]); const L=Math.hypot(nx,ny)||1; nx/=L; ny/=L;
+  if(nx*c[0]+ny*(c[1]-s.cy-s.yw)<0){ nx=-nx; ny=-ny; }
+  return [nx,ny];
+}
+// the pair's centre at station z for a scoop of local half-height b (e: the held share, for an unfollowed rake)
+function scoop2Centre(th,z,b,K,e,dep){
+  // (dep: the share of the scoop's full height 2b inside the skin - 1/6 puts its centre 2b/3 out, scoop 1's rule)
+  const d=dep==null?1/6:dep;
+  const B=secBase(th,z), N=secNorm(th,z), off=b*(1-2*d)+(s2('Follow')>0?0:s2('H')*K*s2('Rake')*e);
+  return { C:[B[0]+N[0]*off, B[1]+N[1]*off], N, T:[-N[1],N[0]] };
+}
+function buildScoopPair(group,mats){
+  if(!(+P.scoop2On>0)) return;
+  const Q=scoop2Q(), K=Q.K, th=Q.th;
+  const d=clamp(P.detail,0.35,2), ze=zEnd(), rings=[], inside=[], cen=[];
+  const NS=Math.max(9,Math.round(14*d)), SS=Math.max(18,Math.round(32*d));
+  const n=sqExp(s2('Sq')), rev=Q.rev, sg=rev?-1:1, SP=scoop2Span(Q,rev), z0=SP.z0, z1=SP.z1;
+  const hold=clamp(+s2('Hold')||0,0,1);
+  const tH=s2('TaperH')==null?1:+s2('TaperH'), tW=s2('TaperW')==null?1:+s2('TaperW');
+  for(let i=0;i<NS;i++){
+    const t=i/(NS-1), e=hold>0?(t>=1-hold?1:smooth(t/(1-hold))):smooth(t);
+    const z=rev?lerp(z1,z0,t):lerp(z0,z1,t), zc=clamp(z,0,ze);
+    const a0=s2('W')*K*lerp(0.5,1,e), b0=s2('H')*K*lerp(0.30,1,e);
+    const a=tW===1?a0:a0*lerp(tW,1,t), b=tH===1?b0:b0*lerp(tH,1,t);
+    const F=scoop2Centre(th,zc,b,K,e,Q.dep); cen.push(F.C);
+    const ring=[],ins=[];
+    for(let j=0;j<SS;j++){
+      const [x,yy]=superPt(j/SS*TAU,a,b,n);
+      // (the scoop's own frame turned to th: x along the section, yy towards the axis)
+      let vx=F.C[0]+F.T[0]*x-F.N[0]*yy, vy=F.C[1]+F.T[1]*x-F.N[1]*yy;
+      const f=sectF(vx,vy,z), isIn=(f<1 && z>=0 && z<=ze);
+      if(isIn){
+        const s=sectionAtZ(z), dy=vy-s.cy-s.yw, nn=dy<0?s.nB:s.nT;
+        const k=Math.pow(Math.max(f,1e-6),-1/nn)*1.003;
+        vx*=k; vy=s.cy+s.yw+dy*k;
+      } else if(Q.dep<0 && yy>0 && z>=0 && z<=ze){
+        // STANDING PROUD (scoop2Depth below 0): the inner half carried in along the normal to the skin - a skirt, so a
+        // scoop stood off the cowl never floats (the inner half only: the mouth's outer half keeps its shape)
+        let lo=0, hi=Math.abs(Q.dep)*2*b+2*b;
+        if(sectF(vx-F.N[0]*hi,vy-F.N[1]*hi,z)<1){
+          for(let it=0;it<24;it++){ const m=(lo+hi)/2; if(sectF(vx-F.N[0]*m,vy-F.N[1]*m,z)<1) hi=m; else lo=m; }
+          const w=Math.min(1,yy/Math.max(1e-6,b)), m=hi*w;
+          vx-=F.N[0]*m; vy-=F.N[1]*m;
+        }
+      }
+      ins.push(isIn); ring.push(new THREE.Vector3(vx,vy,z));
+    }
+    if(rev){ ring.reverse(); ins.reverse(); }
+    rings.push(ring); inside.push(ins);
+  }
+  const Cm=cen[NS-1];
+  emitScoop(group,mats,rings,inside,SS,Cm[0],Cm[1],sg,K);
+  // the port mouth: the starboard one mirrored, every ring reversed (the winding stays outward)
+  const mir=r=>r.map(v=>new THREE.Vector3(-v.x,v.y,v.z)).reverse();
+  emitScoop(group,mats,rings.map(mir),inside.map(r=>r.slice().reverse()),SS,-Cm[0],Cm[1],sg,K);
+}
+// a scoop's skin, its mouth lip, the throat and the dark duct end (buildScoop1's own, its mouth centred on (cx, cy))
+function emitScoop(group,mats,rings,inside,SS,cx,cy,sg,K){
+  const d=clamp(P.detail,0.35,2);
+  const skip=(i,j)=>{const j2=(j+1)%SS; return inside[i][j]&&inside[i][j2]&&inside[i+1][j]&&inside[i+1][j2];};
+  group.add(new THREE.Mesh(loftRings(rings,skip),mats.skin));
+  const mouth=rings[rings.length-1];
+  const off=(dd,dz)=>mouth.map(v=>{
+    const dx=v.x-cx, dy=v.y-cy, r=Math.hypot(dx,dy)||1e-6, f=Math.max(0.06,(r-dd)/r);
+    return new THREE.Vector3(cx+dx*f, cy+dy*f, v.z+sg*dz);
+  });
+  const H=s2('H')*K, th0=Math.max(0.002,s2('LipH'));
+  const inset=Math.max(0,(1-clamp(s2('Ap'),0.05,0.99))*H-th0);
+  const dep=Math.max(0.002,s2('LipDepth'));
+  const KL=Math.max(5,Math.round(6*d)), lipP=[{d:0,dz:0}];
+  for(let k=1;k<KL;k++){const a=k/(KL-1)*Math.PI; lipP.push({d:th0*0.5*(1-Math.cos(a)), dz:th0*0.55*Math.sin(a)});}
+  group.add(new THREE.Mesh(loftRings(lipP.map(s=>off(s.d,s.dz)),null),mats.skin));
+  const inP=[lipP[lipP.length-1]], KI=Math.max(3,Math.round(5*d));
+  for(let k=1;k<=KI;k++){const u=k/KI; inP.push({d:th0+inset*Math.pow(u,1.4), dz:-dep*u});}
+  inP.push({d:th0+inset, dz:-dep-Math.max(0.005,s2('Duct'))});
+  const innerR=inP.map(s=>off(s.d,s.dz));
+  group.add(new THREE.Mesh(loftRings(innerR,null),innerMat(mats)));
+  const last=innerR[innerR.length-1], zc=last.reduce((s2,v)=>s2+v.z,0)/last.length;
+  group.add(new THREE.Mesh(fan(last,new THREE.Vector3(cx,cy,zc),false,null),innerMat(mats)));
+}
+
 /* ==================== FASTENERS, PARTING LINE, OIL DOOR ====================
    A COWL IS A PANEL YOU TAKE OFF, and until now nothing here said so. This
    generator could draw the shape of a cowl in twelve ways and every one of
@@ -1231,6 +1449,154 @@ function cowlNormalAt(th,z){
   const p=surfPoint(th,z);
   const out=(p[0]*n[0]+(p[1]-spineY(z))*n[1])>=0?1:-1;   // point it outward
   return [out*n[0]/L,out*n[1]/L,out*n[2]/L];
+}
+
+/* ======================== THE CUT-OUTS (WS-522) ========================
+   The user, 22 Dec: "reuse the drawn windows mechanism without the joint to cut into cowls and properly account for
+   that. That would allow sticking cylinders outside of the cowl ... any such opening would be accounted for".
+   A row of holeN holes in the skin, each the DRAWN WINDOW's own outline (KNIFE_GEN.knifeOutline: rounded quad with its
+   top width and top shift, or an oval) - no frame, no glass, no joint: the skin is opened. Laid like the cage's drawn
+   windows: from the side (holeProj 0: station z, height y, both flanks mirrored), from the top (1) or from below (2)
+   (station z, lateral centre x = holeY: centred = one hole, else a mirrored pair). Cowl frame, metres (x starboard,
+   y up, z 0 at the firewall end). A hole is cut where the skin FACES the view it was drawn in (the near flank), so a
+   side hole never goes through the roof. holeN 0 (absent) = none: not one point of any cowl moves.
+   The skin (buildSurface) is refined round each hole so a small one has a clean edge; the panel lines and camlocs in
+   a hole go (trimHoles); cutOpenings() measures each hole on the surface for the heat network (spec.cooling.openings,
+   the interface agreed with * Engines · heat: { what:'cutout', A, n, pos, normal, end, item }); coolHeads counts a
+   head in a hole as in the wind (headsCut). */
+function knifeLib(){
+  if(typeof KNIFE_GEN!=='undefined') return KNIFE_GEN;
+  if(typeof window!=='undefined'&&window.KNIFE_GEN) return window.KNIFE_GEN;
+  try{ return typeof require==='function'?require('./_knife_gen.js'):null; }catch(e){ return null; }
+}
+function holeList(){
+  const n=Math.max(0,Math.min(6,Math.round(+P.holeN||0)));
+  if(!n) return [];
+  const K=knifeLib(); if(!K||!K.knifeOutline) return [];
+  const proj=clamp(Math.round(+P.holeProj||0),0,2);
+  const W=Math.max(0.01,+P.holeW||0), H=Math.max(0.01,+P.holeH||0), vC=+P.holeY||0;
+  const mir=proj===0||Math.abs(vC)>1e-6, step=clamp(Math.min(W,H)/24,0.0015,0.008);
+  const out=[];
+  for(let i=0;i<n;i++){
+    const w={ shape:Math.round(+P.holeShape||0)===1?'ellipse':'rect', z:(+P.holeZ||0)+i*(+P.holePitch||0), y:vC, w:W, h:H,
+              r:Math.max(0,+P.holeR||0), rr:null, topK:P.holeTopK==null?1:Math.max(0,+P.holeTopK), skew:+P.holeSkew||0, step };
+    const pts=K.knifeOutline(w);
+    if(!pts||pts.length<3) continue;
+    let z0=Infinity,z1=-Infinity,v0=Infinity,v1=-Infinity,a2=0;
+    for(let k=0;k<pts.length;k++){ const p=pts[k], q=pts[(k+1)%pts.length];
+      z0=Math.min(z0,p[0]); z1=Math.max(z1,p[0]); v0=Math.min(v0,p[1]); v1=Math.max(v1,p[1]); a2+=p[0]*q[1]-q[0]*p[1]; }
+    out.push({ item:i, proj, mir, n:mir?2:1, pts, z0, z1, v0, v1, area:Math.abs(a2)/2, step });
+  }
+  return out;
+}
+// the point in the hole's drawing plane, or null where the skin faces away from that view (n: the outward normal)
+function holeUV(o,x,y,z,nx,ny){
+  if(o.proj===0) return (x*nx>0&&Math.abs(nx)>0.05)?[z,y]:null;
+  if(o.proj===1) return ny>0.05?[z,o.mir?Math.abs(x):x]:null;
+  return ny<-0.05?[z,o.mir?Math.abs(x):x]:null;
+}
+// signed distance to the outline (negative inside)
+function polySD(pts,u,v){
+  let inside=false, d2=Infinity;
+  for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+    const a=pts[j], b=pts[i];
+    if(((a[1]>v)!==(b[1]>v)) && (u<(b[0]-a[0])*(v-a[1])/(b[1]-a[1])+a[0])) inside=!inside;
+    const ex=b[0]-a[0], ey=b[1]-a[1], L=ex*ex+ey*ey;
+    let t=L>0?((u-a[0])*ex+(v-a[1])*ey)/L:0; t=t<0?0:t>1?1:t;
+    const dx=a[0]+t*ex-u, dy=a[1]+t*ey-v; d2=Math.min(d2,dx*dx+dy*dy);
+  }
+  const d=Math.sqrt(d2); return inside?-d:d;
+}
+const HOLE_FAR=0.05;
+function holeG(o,x,y,z,nx,ny){
+  const uv=holeUV(o,x,y,z,nx,ny);
+  if(!uv) return HOLE_FAR;
+  if(uv[0]<o.z0-HOLE_FAR||uv[0]>o.z1+HOLE_FAR||uv[1]<o.v0-HOLE_FAR||uv[1]>o.v1+HOLE_FAR) return HOLE_FAR;
+  return polySD(o.pts,uv[0],uv[1]);
+}
+// which hole a point of the engine sits in (its projection inside an outline, on the hole's own side of the spine for
+// a top / bottom hole; a side hole is on both flanks): the hole's index in the list, else -1
+function holeAtPt(HL,x,y,z){
+  for(let k=0;k<HL.length;k++){
+    const o=HL[k];
+    let uv;
+    if(o.proj===0) uv=[z,y];
+    else { const up=y>spineY(z); if(up!==(o.proj===1)) continue; uv=[z,o.mir?Math.abs(x):x]; }
+    if(uv[0]<o.z0||uv[0]>o.z1||uv[1]<o.v0||uv[1]>o.v1) continue;
+    if(polySD(o.pts,uv[0],uv[1])<0) return k;
+  }
+  return -1;
+}
+// what each hole took out of the drawn skin, m2 (both flanks), set by buildSurface: the check's other side of cutOpenings
+let HOLES_DRAWN=[];
+function holesDrawn(){ return HOLES_DRAWN.slice(); }
+// THE OPENINGS: each hole measured on the surface itself (a fine (theta, z) scan of surfPoint over the hole's stations):
+// A = one hole's open area (the starboard one of a mirrored pair), pos its area centre on the skin, normal the skin's
+// there. A hole that misses the skin (drawn off the cowl) is no opening and is not listed.
+function cutOpenings(){
+  const HL=holeList(); if(!HL.length) return [];
+  const ze=zEnd(), out=[];
+  for(const o of HL){
+    const za=Math.max(aftStart(),o.z0), zb=Math.min(ze,o.z1);
+    if(!(zb>za)) continue;
+    const NT=480, NZ=clamp(Math.ceil((zb-za)/0.003),12,200);
+    const G=[];
+    for(let a=0;a<=NZ;a++){ const z=za+(zb-za)*a/NZ, r=[];
+      for(let t=0;t<=NT;t++){ const th=TAU*t/NT, p=surfPoint(th,z); r.push([p[0],p[1],z]); }
+      G.push(r); }
+    let A=0, sx=0, sy=0, sz=0;
+    for(let a=0;a<NZ;a++) for(let t=0;t<NT;t++){
+      const p00=G[a][t], p01=G[a][t+1], p10=G[a+1][t], p11=G[a+1][t+1];
+      const d1=[p11[0]-p00[0],p11[1]-p00[1],p11[2]-p00[2]], d2=[p01[0]-p10[0],p01[1]-p10[1],p01[2]-p10[2]];
+      let n=[d1[1]*d2[2]-d1[2]*d2[1], d1[2]*d2[0]-d1[0]*d2[2], d1[0]*d2[1]-d1[1]*d2[0]];
+      const L=Math.hypot(n[0],n[1],n[2]); if(!(L>0)) continue;
+      const cx=(p00[0]+p01[0]+p10[0]+p11[0])/4, cy=(p00[1]+p01[1]+p10[1]+p11[1])/4, cz=(p00[2]+p01[2]+p10[2]+p11[2])/4;
+      if(n[0]*cx+n[1]*(cy-spineY(cz))<0) n=[-n[0],-n[1],-n[2]];
+      if(o.mir&&!(cx>0)) continue;                     // the starboard hole of a pair
+      if(holeG(o,cx,cy,cz,n[0]/L,n[1]/L)>=0) continue;
+      const dA=L/2; A+=dA; sx+=cx*dA; sy+=cy*dA; sz+=cz*dA;
+    }
+    if(!(A>1e-7)) continue;
+    // the centre, put back on the skin: the surface point nearest the area centre (its own theta, at its station)
+    const zc=sz/A;
+    let thc=0, best=Infinity;
+    for(let t=0;t<720;t++){ const th=TAU*t/720, p=surfPoint(th,zc), d=(p[0]-sx/A)**2+(p[1]-sy/A)**2; if(d<best){ best=d; thc=th; } }
+    for(let h=TAU/1440;h>1e-6;h/=2) for(const th of [thc-h,thc+h]){ const p=surfPoint(th,zc), d=(p[0]-sx/A)**2+(p[1]-sy/A)**2; if(d<best){ best=d; thc=th; } }
+    const pc=surfPoint(thc,zc), nc=cowlNormalAt(thc,zc), r5=v=>+v.toFixed(5), r4=v=>+v.toFixed(4);
+    out.push({ what:'cutout', A:r5(A), n:o.n, pos:[r5(pc[0]),r5(pc[1]),r5(zc)], normal:nc.map(r4), end:'side', item:o.item });
+  }
+  return out;
+}
+// the panel lines, camlocs and oil door that fell in a hole go with it: every triangle of the meshes added from child
+// `from` on whose centre lies in a hole (the skin's facing read at that point) is dropped
+function trimHoles(group,from){
+  const HL=holeList(); if(!HL.length||!group) return;
+  const kids=group.children.slice(from||0);
+  const inHole=(x,y,z)=>{
+    const th=Math.atan2(y-spineY(z),x), n=cowlNormalAt(th,clamp(z,0,zEnd()));
+    for(const o of HL) if(holeG(o,x,y,z,n[0],n[1])<0) return true;
+    return false;
+  };
+  for(const root of kids) root.traverse(m=>{
+    const g=m.isMesh&&m.geometry; if(!g||!g.attributes||!g.attributes.position) return;
+    const P3=g.attributes.position.array, I=g.index?g.index.array:null;
+    const nT=I?I.length/3:P3.length/9;
+    const keep=[]; let drop=0;
+    for(let t=0;t<nT;t++){
+      const a=I?I[3*t]:3*t, b=I?I[3*t+1]:3*t+1, c=I?I[3*t+2]:3*t+2;
+      const x=(P3[3*a]+P3[3*b]+P3[3*c])/3, y=(P3[3*a+1]+P3[3*b+1]+P3[3*c+1])/3, z=(P3[3*a+2]+P3[3*b+2]+P3[3*c+2])/3;
+      if(inHole(x,y,z)) drop++; else keep.push(a,b,c);
+    }
+    if(!drop) return;
+    if(I) g.setIndex(keep);
+    else {
+      for(const name of Object.keys(g.attributes)){
+        const at=g.attributes[name], k=at.itemSize, src=at.array, dst=new Float32Array(keep.length*k);
+        for(let q=0;q<keep.length;q++) for(let e=0;e<k;e++) dst[q*k+e]=src[keep[q]*k+e];
+        g.setAttribute(name,new THREE.Float32BufferAttribute(dst,k));
+      }
+    }
+  });
 }
 
 /* ---- THE SIDE GILLS (PROPER-COWLS, the user, 8 Nov: "little side shark fins ... like the Carbon Cub's ... real 3D,
@@ -2029,6 +2395,13 @@ function buildDetail(group,mats){
   }
 }
 
+/* ENGUNITS E1: the shell's outline at its firewall (n points round, [x, y] in the cowl's own frame) - what a nacelle that
+   joins two engines back to back is lofted between (_cage_cowl.js joinNacelle) */
+function fireRing(n){
+  const s=sectionAtZ(0),out=[];
+  for(let j=0;j<n;j++){const p=sectPt(2*Math.PI*j/n,s);out.push([p[0],s.cy+p[1]]);}
+  return out;
+}
 /* ============================ AFT ============================ */
 function buildAft(group,mats){
   const s0=sectionAtZ(0);
@@ -2345,7 +2718,7 @@ function coolOpenings(aps,fw){
       const skM=wFit>0?sectionAtZ(clamp(zm,0,ze)):null, aM=wFit>0?wFit*skM.a*(skM.wB||1):P.scoopW;
       const aI=Math.max(0,aM-th0-inset), A0=area(aI,bI,nn);
       let cy;
-      if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(zm,0,ze)); cy=top?(sk.cy+sk.bT)-H/3+H:(sk.cy-sk.bB)+H/3-H; }
+      if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(zm,0,ze)), inH=scoopIn(H); cy=top?(sk.cy+sk.bT)-inH+H:(sk.cy-sk.bB)+inH-H; }   // (WS-519: buildScoop's depth)
       else cy=top?spineY(ze*0.6)+sm.bT*P.scoopDrop+H*P.scoopRake:spineY(ze*0.6)-sm.bB*P.scoopDrop-H*P.scoopRake;
       const inSkin=zm>=0&&zm<=ze, G=48; let tot=0, open=0;
       for(let i=0;i<G;i++) for(let j=0;j<G;j++){
@@ -2356,6 +2729,29 @@ function coolOpenings(aps,fw){
       return A0*(tot?open/tot:0);
     };
     out.scoop=openAt(!!P.scoopRev); out.scoopAlt=openAt(!P.scoopRev);
+  }
+  // WS-518: SCOOP 2, the mirrored pair - each mouth's open part outside the skin, sampled as scoop 1's is, x 2. Facing as
+  // scoop 1: added to its keys; facing the other way: its own (scoopOpp / scoopOppAlt, the core counts it the other way)
+  if(+P.scoop2On>0){
+    const Q=scoop2Q(), K=Q.K, Hk=s2('H')*K, ze=zEnd();
+    const th0=Math.max(0.002,s2('LipH')), inset=Math.max(0,(1-clamp(s2('Ap'),0.05,0.99))*Hk-th0);
+    const aI=Math.max(0,s2('W')*K-th0-inset), bI=Math.max(0,Hk-th0-inset), nn=sqExp(s2('Sq')), A0=area(aI,bI,nn);
+    // (each facing's mouth where buildScoopPair draws it: the stretch's z0 turned, z1 not)
+    const pairAt=rev=>{
+      const SP=scoop2Span(Q,rev), zm=rev?SP.z0:SP.z1, inSkin=zm>=0&&zm<=ze, F=scoop2Centre(Q.th,clamp(zm,0,ze),Hk,K,1,Q.dep), G=48;
+      let tot=0, open=0;
+      for(let i=0;i<G;i++) for(let j=0;j<G;j++){
+        const u=(i+0.5)/G*2-1, v=(j+0.5)/G*2-1;
+        if(Math.pow(Math.abs(u),nn)+Math.pow(Math.abs(v),nn)>1) continue;
+        tot++;
+        const x=F.C[0]+F.T[0]*u*aI-F.N[0]*v*bI, y=F.C[1]+F.T[1]*u*aI-F.N[1]*v*bI;
+        if(!inSkin||sectF(x,y,zm)>=1) open++;
+      }
+      return 2*A0*(tot?open/tot:0);
+    };
+    if(Q.rev===!!P.scoopRev){ out.scoop+=pairAt(Q.rev); out.scoopAlt+=pairAt(!Q.rev); }
+    else { out.scoopOpp=pairAt(Q.rev); out.scoopOppAlt=pairAt(!Q.rev); }
+    out.scoopN=(P.scoopOn?1:0)+2;
   }
   if(Math.round(P.aftMode)===1&&P.inletOn){
     const s0=sectionAtZ(0);
@@ -2378,6 +2774,9 @@ function coolOpenings(aps,fw){
   }
   for(const k of ['face','scoop','scoopAlt','nacInlet','exit','gills','cylInlet']) out[k]=+out[k].toFixed(5);
   Object.assign(out, coolRing(fw));
+  // WS-522: the cut-outs, one entry each (the key only when a hole opens the skin: every cowl before keeps its object)
+  if(+P.holeN>0){ const cuts=cutOpenings(); if(cuts.length) out.cutouts=cuts; }
+  for(const k of ['scoopOpp','scoopOppAlt']) if(out[k]!=null) out[k]=+out[k].toFixed(5);
   return out;
 }
 
@@ -2435,8 +2834,11 @@ function coolHeads(R, toCowl){
   const L=R&&R.place;
   if(!L||!L.ang||!L.ang.length||!(L.cylLen>0)||!(L.headR>0)) return null;
   const ze=toCowl?zEnd():0, NR=12, NT=6;
-  let out=0, all=0;
+  // WS-522: a head in a cut-out is in the wind (its frontal counted out, and apart as `cut`, per cylinder in `cyl`)
+  const HL=toCowl?holeList():[], cyl=HL.length?[]:null;
+  let out=0, all=0, cut=0;
   for(let i=0;i<L.ang.length;i++){
+    const cy=cyl?{ i, out:0, cut:0, item:null }:null;
     const a=L.ang[i], s=Math.sin(a), c=Math.cos(a), px=Math.cos(a), py=-Math.sin(a), z=L.zOf(L.stn[i]);
     const dA=(L.cylLen/NR)*(2*L.headR/NT);
     for(let u=0;u<NR;u++) for(let v=0;v<NT;v++){
@@ -2445,12 +2847,17 @@ function coolHeads(R, toCowl){
       if(!toCowl){ out+=dA; continue; }
       const q=toCowl(s*r+px*t, c*r+py*t, z);
       if(q[2]<0) continue;
-      if(q[2]>ze||sectF(q[0],q[1],q[2])>=1) out+=dA;
+      if(!cyl){ if(q[2]>ze||sectF(q[0],q[1],q[2])>=1) out+=dA; continue; }
+      const hk=q[2]<=ze?holeAtPt(HL,q[0],q[1],q[2]):-1;
+      if(hk>=0||q[2]>ze||sectF(q[0],q[1],q[2])>=1){ out+=dA; cy.out+=dA;
+        if(hk>=0){ cut+=dA; cy.cut+=dA; if(cy.item==null) cy.item=HL[hk].item; } }
     }
+    if(cy) cyl.push({ i, out:+cy.out.toFixed(5), cut:+cy.cut.toFixed(5), item:cy.item });
   }
+  if(cyl) return { out:+out.toFixed(5), all:+all.toFixed(5), cut:+cut.toFixed(5), cyl };
   return { out:+out.toFixed(5), all:+all.toFixed(5) };
 }
 
-const COWL_API = { cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolRing, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine };
+const COWL_API = { holeList, holeAtPt, cutOpenings, holesDrawn, trimHoles, fireRing, loftRings, cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine, buildScoop1, buildScoopPair, scoop2Q, scoop2Span, scoop2Station, scoop2Height, coolRing };
 if (typeof module !== 'undefined') module.exports = COWL_API;
 if (typeof window !== 'undefined') window.COWL_GEN = COWL_API;

@@ -21,6 +21,7 @@
 //   node tools/_wires_check.js  -> "GATE WIRES: PASS|FAIL"   (seconds)
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const C = require(path.join(__dirname, 'flight_core.js'));
 const bad = [];
 const check = (c, m) => { console.log((c ? '  ok     ' : '  FAIL   ') + m); if (!c) bad.push(m); return c; };
@@ -97,7 +98,7 @@ check(cg1.stBrace === 2 && cg1.bpWireSec === 1, '5. ...and keeps them when set')
   }
   // the join does state them (so the garage's merge can take a row back off): the three biplane cards say streamline
   const D = require(path.join(__dirname, '_cage_design.js'));
-  const cards = (D.ARCHETYPES || []).filter(a => a.over && a.over.cage && Math.round(+a.over.cage.bpWireSec || 0) === 1).map(a => a.key);
+  const cards = (TPL.of(D).TEST_PLANES || []).filter(a => a.over && a.over.cage && Math.round(+a.over.cage.bpWireSec || 0) === 1).map(a => a.key);
   check(['tigermoth', 'stearman', 'camel'].every(k => cards.includes(k)), '6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: ' + cards.join(' ') + ')');
 }
 

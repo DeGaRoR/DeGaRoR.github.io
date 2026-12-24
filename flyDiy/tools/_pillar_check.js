@@ -28,6 +28,7 @@
 //     reported, not bounded (the user decides per build; tools/door_swing_survey.js is the repo-wide table).
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const crypto = require('crypto');
 const T = __dirname;
 let fails = 0;
@@ -135,7 +136,7 @@ for (const key of Object.keys(LB.VALIDATED)) {
 const born = key => {
   const BJ = require(path.join(T, '_bake_joined.js'));
   const { D } = BJ.loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const s0 = D.designBake(a.sel, a.over);
   return { s0, spec: LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec };
 };

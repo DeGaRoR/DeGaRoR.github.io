@@ -15,6 +15,11 @@
 //      station is DECLARED page-timed (the CG handshake's worker answer, see check 1): held to 5 mm, then carried.
 //   2. THE OLD PATH WAS WRONG, AND THIS GATE WOULD SAY SO: the file as written (buildGen on it, the pre-G1985 loaders)
 //      must differ from the page on the metal Cessna's engine station and the Cub's tank, the two findings.
+//      G1985 fixed at the source by CESSNA-REFIT 5a34dcfca4 (16 Nov); A0 23 Dec: the refit wrote the join's engine
+//      station into builds/cessna172r_2026-11-08.json (engines[0].x -1.1015 -> -0.6035), so the metal half of the
+//      demonstration flies the FROZEN pre-refit file (tools/fixtures/test_copies/cessna172r_pre_refit_2026-11-08.json, the file as
+//      at 6925fc91e, verbatim - and the selftest's "flown as written" with it), and a GUARD row holds today's file as
+//      written at the game's station within 0.3 m, so a regression of the refit turns it red. Both directions held.
 //   3. THE CHAIN IS A PURE FUNCTION: computed afresh (no cache) it equals the cached answer, twice.
 //   4. A SAVE IS A FIXED POINT (the finding's question 4): the game's spec, saved and opened again, flies the same
 //      def, and carries the engine station the join measured (engines[0].x) - the old saves lack it only because they
@@ -24,6 +29,9 @@
 //      validated file and flies it raw fails here.
 //   6. A BATTERY PLACED BY HAND (WS-252, spec.systems.battPlace) RIDES THE CHAIN: on the Super Petrel (unplaced node =
 //      page) the placed build is node = page outright, to TOL; the metal Cessna's placed line is a report (see check 6).
+//   7. THE PAGE'S CG HANDSHAKE WHATEVER THE WORKER'S TIMING (WS-552): the energy layer's own handshake, replayed on the
+//      twin floatplane with a stand-in worker answering at once (FAST) and an older aeroplane's answer arriving after the
+//      load (SLOW), stands the floats where node's handshake does, to FLOAT_TOL (tools/_floatcg_race_probe.js).
 //
 //   node tools/_joinparity_check.js [--selftest] [--show]
 // NEGATIVE-VERIFIED: --selftest feeds check 1 the file as written (must FAIL), plants a raw loader in the census (must
@@ -86,6 +94,11 @@ const PAGE = (() => { try { return JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
 const KEYS = Object.keys(LB.VALIDATED);
 const rawSpec = k => { const B = LB.VALIDATED[k]; let j = JSON.parse(fs.readFileSync(path.join(FLY, B.build), 'utf8'));
   if (B.patch) j = B.patch(j); return C.genMigrateSpec(j.spec || j); };
+// (the metal Cessna's file BEFORE CESSNA-REFIT 5a34dcfca4 - the finding's file, frozen: check 2's demonstration and the
+//  selftest fly it; today's file carries the join's station - see the header's check 2)
+const PRE_REFIT = path.join(T, 'fixtures', 'test_copies', 'cessna172r_pre_refit_2026-11-08.json');   // (PLANELISTS: a test copy lives in test_copies/ with its row, list:127)
+const rawPreRefit = () => { const B = LB.VALIDATED.metal; let j = JSON.parse(fs.readFileSync(PRE_REFIT, 'utf8'));
+  if (B.patch) j = B.patch(j); return C.genMigrateSpec(j.spec || j); };
 
 // ---- 1. the game's own answer ---------------------------------------------------------------------------------------
 console.log('== 1. node\'s load path against the page\'s own spec (tools/fixtures/join_parity_page.json) ==');
@@ -122,7 +135,7 @@ if (PAGE) {
       }
     }
     let dn = C.buildGen(ns);
-    if (SELF && k === 'metal') { dn = C.buildGen(rawSpec(k)); console.log('     (selftest: the metal Cessna flown as written)'); }
+    if (SELF && k === 'metal') { dn = C.buildGen(rawPreRefit()); console.log('     (selftest: the metal Cessna flown as written, the pre-refit file)'); }
     if (SELF && k === 'cub') { dn.beams[0] = Object.assign({}, dn.beams[0], { k: dn.beams[0].k * (1 + 1e-6) }); console.log('     (selftest: one member of the Cub 1e-6 stiffer)'); }
     const d = defDiff(dn, C.buildGen(clone(P.spec)));
     ok(same(d), LB.VALIDATED[k].label.padEnd(16) + ' node = page: ' + fmtD(d) + (r.cached ? '' : '  [chain computed]'));
@@ -133,10 +146,15 @@ if (PAGE) {
 console.log('== 2. the file as written is NOT the game\'s aeroplane (the pre-G1985 loaders) ==');
 if (PAGE) {
   const engX = d => { const e = d.refs.engine || []; return e.length ? d.nodes[e[0]].p[0] : null; };
-  const dRaw = C.buildGen(rawSpec('metal')), dPage = C.buildGen(clone(PAGE.builds.metal.spec));
+  // (G1985 fixed at the source by CESSNA-REFIT 5a34dcfca4 (16 Nov); A0 23 Dec: the demonstration flies the frozen
+  //  pre-refit file, and today's file is guarded to stay at the game's station)
+  const dRaw = C.buildGen(rawPreRefit()), dNow = C.buildGen(rawSpec('metal')), dPage = C.buildGen(clone(PAGE.builds.metal.spec));
   ok(Math.abs(engX(dRaw) - engX(dPage)) > 0.3,
-    'metal Cessna: the engine nodes as written at x ' + engX(dRaw).toFixed(3) + ' m, in the game at ' + engX(dPage).toFixed(3) +
+    'metal Cessna: the engine nodes as written (the pre-refit file) at x ' + engX(dRaw).toFixed(3) + ' m, in the game at ' + engX(dPage).toFixed(3) +
     ' (the join\'s engines[0].x = ' + (PAGE.builds.metal.spec.engines[0].x != null ? PAGE.builds.metal.spec.engines[0].x.toFixed(4) : 'none') + ')');
+  ok(Math.abs(engX(dNow) - engX(dPage)) <= 0.3,
+    'metal Cessna: GUARD - today\'s file as written holds the game\'s engine station: x ' + engX(dNow).toFixed(3) + ' m, in the game at ' +
+    engX(dPage).toFixed(3) + ' (within 0.3 m; CESSNA-REFIT 5a34dcfca4 wrote it)');
   const tag = (d, t) => d.nodes.find(n => n.tag === t);
   const vy = d => { const v = tag(d, 'VSNL'), b = tag(d, 'S0BL'); return v && b ? v.p[1] - b.p[1] : null; };
   const cRaw = C.buildGen(rawSpec('cub')), cPage = C.buildGen(clone(PAGE.builds.cub.spec));
@@ -192,6 +210,10 @@ const DOORS = {
   page: ['_framecost_check', '_instant_check', '_roundtrip_check', '_sheyes_probe', '_simworker_edges_check',
     '_simworker_page_check', '_simworker_place_check', 'craft_order_probe', 'master_bench', 'rollout_perf',
     'rollout_ratchet', 'dmg_skin_stills', 'surface_shot', 'join_parity_page',
+    // (CARD CONTRACT 22 Dec: GATES CARDFUTURE / CARDFUZZ / CARDNAME hand the Cub's FILE to the garage's own import door
+    // (garage.js readFile booted by tools/_card_shelf.js: cardRead, the trial build, loadSpec) and judge the door - what
+    // a player's file becomes there; the poisoned copies are made from it. Never flown)
+    '_cardfuture_check', '_cardfuzz_check', '_cardname_check',
     // G2034 (DMG-RECAL): the bundle's (DMG-WALL's census drives the real page through tools/live_driver.js)
     'dmg_wall_census',
     // G2365 (DMG-BUNDLE-GREEN): DMG-WALL's GATE DMGWALLPATH (merged with claude/dmg-wall-cowl) boots the page under node
@@ -387,6 +409,47 @@ if (PAGE && PAGE.builds.metal) {
   catch (e) { line = 'ERR ' + e.message; }
   console.log('     (REPORT, not judged - the unplaced build\'s own gap is check 1\'s) metal Cessna, battery placed by hand ' +
     JSON.stringify(BPX) + ': ' + line);
+}
+
+// ---- 7. the page's CG handshake whatever the worker's timing (WS-552) -----------------------------------------------------
+// REDS (reds-jp6-bis-1): the page's float station for the twin floatplane came out at 1.219 or 1.292 m (once 1.208) from
+// the SAME build, node always 1.219 - the energy layer's balance handshake acted on whichever worker answer arrived, an
+// answer about a spec the page had already left included. The page's own code (_cage_energy.js balanceRequest /
+// balanceAnswer / balanceApply) is replayed here with a stand-in worker (tools/_floatcg_race_probe.js, on node's load
+// with its own handshake left out: FLYDIY_LOAD_HANDSHAKE=page): FAST, the load's answer comes back at once; SLOW, an
+// older aeroplane's job is still out when the load commits and its answer comes back after the load. Both stand the
+// floats where node's handshake (3c) does, to the declared FLOAT_TOL.
+console.log('== 7. the page\'s CG handshake whatever the worker\'s timing (WS-552) ==');
+{
+  const ENVK = ['FLYDIY_JOIN_PROBE', 'FLYDIY_LOAD_HANDSHAKE', 'FLYDIY_PROBE_CASE'], env0 = ENVK.map(k => process.env[k]);
+  const pageRun = c => {
+    process.env.FLYDIY_JOIN_PROBE = path.join(T, '_floatcg_race_probe.js'); process.env.FLYDIY_LOAD_HANDSHAKE = 'page'; process.env.FLYDIY_PROBE_CASE = c;
+    try { return LB.loadValidated('twinFloats').probe || { error: 'no probe answer' }; }
+    catch (e) { return { error: e.message }; }
+    finally { ENVK.forEach((k, i) => { if (env0[i] == null) delete process.env[k]; else process.env[k] = env0[i]; }); }
+  };
+  const nf = ((NODE.twinFloats || LB.loadValidated('twinFloats')).spec.gear || {}).floats;
+  const f5 = s => s ? s[0].toFixed(5) + ' / ' + s[1].toFixed(5) : 'none';
+  const R = { fast: pageRun('fast'), slow: pageRun('slow') };
+  for (const c of ['fast', 'slow']) {
+    const r = R[c], s = r.station;
+    ok(!r.error && !!s && !!nf && Math.abs(s[0] - nf.x) <= FLOAT_TOL && Math.abs(s[1] - nf.y) <= FLOAT_TOL,
+      'twin floatplane, the worker ' + (c === 'fast' ? 'FAST (the load\'s answer at once)' : 'SLOW (an older aeroplane\'s answer after the load)') +
+      ': the page\'s float station x/y ' + f5(s) + ' vs node ' + (nf ? f5([nf.x, nf.y]) : 'none') + ' (within ' + (FLOAT_TOL * 1000) + ' mm; ' +
+      r.answers + ' answers, ' + r.builds + ' builds, stood on ' + JSON.stringify(r.stood) + ')' + (r.error ? ' ERR ' + r.error : ''));
+  }
+  // (...and builds nothing on it: the older answer is about another aeroplane - master stood the twin on its CG and
+  // built once more, 4 answers / 2 builds, landing on the same station only because the next answer corrected it)
+  // (...and A SAVE OR A FLY IN THE WINDOW, on the real page: tools/join_parity_page.js saves at once after the load - garage.js
+  // saveAs's settleFloatCg, then the join's export - and that station is node's. Before WS-552 a save there wrote the
+  // load's first station, x 1.292, which the next load then held, G3700. A capture from before the row has no `early`:
+  // re-capture, as every row of check 1 asks)
+  { const P = PAGE && PAGE.builds.twinFloats, e = P && P.early, s = e && e.floats;
+    ok(!!s && !!nf && Math.abs(s[0] - nf.x) <= FLOAT_TOL && Math.abs(s[1] - nf.y) <= FLOAT_TOL,
+      'twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y ' +
+      f5(s) + ' vs node ' + (nf ? f5([nf.x, nf.y]) : 'none') + ' (within ' + (FLOAT_TOL * 1000) + ' mm; ' +
+      (e ? 'the handshake settled with ' + e.settled + ' build(s)' + (e.why ? ', ' + e.why : '') : 'no early capture: re-capture with node tools/join_parity_page.js') + ')'); }
+  ok(R.slow.answers >= 2 && R.slow.builds === 1, 'twin floatplane, SLOW: the older aeroplane\'s answer was handed in (' + R.slow.answers + ' answers) and built nothing (' + R.slow.builds + ' build, the load\'s own CG rebuild only) - the row tests the race');
 }
 
 if (SHOW && PAGE) for (const k of KEYS) {

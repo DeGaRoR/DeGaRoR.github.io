@@ -517,6 +517,17 @@ function storageChecks() {
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'storage_ui.js'), 'utf8'), ctx, { filename: 'storage_ui.js' });
   if (!W.STORAGE_UI) throw new Error('storage_ui.js published no STORAGE_UI');
+  // WS-551 PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"): the core's
+  // moves above still hold (the game's own hangar placement); the PANEL is parked - no button binds, open() refuses. The
+  // panel's rows below stay for the day STORAGE_PARKED goes back to false
+  if (W.STORAGE_UI.parked) {
+    shelfBtn.fire('click');
+    if (body.querySelector('#hsStore')) throw new Error('storage is parked (WS-551), but a #gStore click opened the panel');
+    if (W.STORAGE_UI.open() !== null || body.querySelector('#hsStore')) throw new Error('storage is parked (WS-551), but STORAGE_UI.open() opened the panel');
+    PL.set(d0);
+    console.log('STORAGE: the view (inside 1/2, outside 1/6, long-term 1) and a refusal with its reason; the panel PARKED (WS-551): no button binds, open() refuses');
+    return;
+  }
   shelfBtn.fire('click');
   const root = body.querySelector('#hsStore');
   if (!root || root.hidden) throw new Error('#gStore did not open the storage panel');
@@ -581,13 +592,17 @@ function phoneFlyChecks() {
   frames(10);
   if (G.inGarage()) throw new Error('the phone test flight is still in the garage after its start');
   const wd = P && P.world && P.world();
-  if (!wd || wd.flat !== true || wd.aerodromes.length !== 1) throw new Error('the phone test flight is not on the test field (flat ' + (wd && wd.flat) + ')');
+  // (LAB WATER 59a9e51c6, WS-476, the user 22 Dec: the flat field carries the Lab's water lane SEA beside HOME; GATE
+  // TESTFIELD pins the same registry, HOME then SEA (kind water), and nothing else)
+  const ids = wd && (wd.aerodromes || []).map(a => a && a.id).join(',');
+  const sea = wd && (wd.aerodromes || [])[1];
+  if (!wd || wd.flat !== true || ids !== 'HOME,SEA' || !sea || sea.kind !== 'water') throw new Error('the phone test flight is not on the test field (flat ' + (wd && wd.flat) + ', aerodromes ' + ids + ')');
   if (!W.TEST_FLIGHT || !W.TEST_FLIGHT.armed()) throw new Error('the phone test flight is not armed (the bench certificate would not follow the arrival)');
   P.setManual(true, 'rig');
   if (P.manual()) throw new Error('the hand took the phone test flight (no hand flying in v1)');
   const de = W.document && W.document.documentElement;   // (the sandbox's document may carry none: then profile.js set none)
   if (de && de.classList && !de.classList.contains('phfly')) throw new Error('html.phfly is not set on the flight page');
-  console.log('the phone test flight: out on the test field (flat, HOME alone), armed, the hand refused, html.phfly');
+  console.log('the phone test flight: out on the test field (flat, HOME + the water lane SEA alone), armed, the hand refused, html.phfly');
   // the way back: the shed button -> PROFILE.flyEnd -> the garage page (the URL without ?testflight=1)
   let went = null;
   W.location = { search: '?profile=phone&testflight=1', pathname: '/flyDiy/', hash: '', replace: u => { went = u; }, reload: () => { went = 'reload'; } };
@@ -685,6 +700,23 @@ function phoneChecks() {
   if (!G.inGarage()) throw new Error('Roll out left the phone garage (profile.js fly none: there is no world)');
   if (W.FLYDIY_TRIPS && W.FLYDIY_TRIPS.some(t => t && t.kind === 'rollout')) throw new Error('a roll-out trip ran on the phone');
   console.log('the phone garage: no sim worker, preset laptop, roll-out refused (still in the garage after ' + 10 + ' frames)');
+  // TANK-TAIL (PERF-LEAD 23 Dec): a balance answer that moves nothing builds nothing - the posts stand (a geometry made
+  // and disposed wakes the phone's still shed for five seconds of frames); a moved answer builds them again
+  {
+    const S = W.FLYDIY_IND_STAT, L = W.BALANCE_LISTENERS;
+    if (!S || !Array.isArray(L) || !L.length) throw new Error('TANK-TAIL: no FLYDIY_IND_STAT / BALANCE_LISTENERS on the phone garage');
+    const b = { cgX: 1.0123, npX: 1.2345, staticMargin: 0.123, cBar: 1.5, xLEmac: 0.61, gearX: 0.3, mass: 612.5, cgMX: 0.52, cgMY: 0.11 };
+    let msN = 0; const tell = r => { for (const f of L) f(Object.assign({ kind: 'balance', ms: ++msN }, r)); };
+    const n0 = S.builds; tell(b);
+    const n1 = S.builds, k1 = S.kept, read1 = JSON.stringify(W.CG_READ); tell(b);
+    const n2 = S.builds, k2 = S.kept, read2 = JSON.stringify(W.CG_READ); tell(Object.assign({}, b, { cgX: 1.0623 }));
+    const n3 = S.builds;
+    if (!(n1 === n0 + 1)) throw new Error('TANK-TAIL: a new balance answer did not build the posts (builds ' + n0 + ' -> ' + n1 + ')');
+    if (!(n2 === n1 && k2 === k1 + 1)) throw new Error('TANK-TAIL: the same answer again built the posts (builds ' + n1 + ' -> ' + n2 + ', kept ' + k1 + ' -> ' + k2 + ')');
+    if (read1 !== read2) throw new Error('TANK-TAIL: the kept posts read otherwise (' + read1 + ' vs ' + read2 + ')');
+    if (!(n3 === n2 + 1)) throw new Error('TANK-TAIL: a moved answer (cgX +5 cm) did not build the posts (builds ' + n2 + ' -> ' + n3 + ')');
+    console.log('TANK-TAIL: the posts built on a new answer, kept on the same one (CG_READ ' + read1 + '), built on a moved one');
+  }
   phoneFlyAskChecks();
   // phone.css: every rule under html.phone, or a default that HIDES one of the phone's own elements
   const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'phone.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -797,9 +829,11 @@ try {
     // one loading (the roll-out screen's steps, then the aeroplane's programs in its light, the world drawn once)
     const want = PHONE   // G2100: the phone garage boots the garage alone (profile.js boot 'garage': the study's §1.2 table)
       ? ['treeBins', 'aircraft', 'garage', 'editor', 'seed', 'snapshot', 'spec', 'restore', 'compile', 'firstFrame', 'recheck']
-      : ['treeBins', 'aircraft', 'garage', 'editor', 'seed', 'world', 'town', 'parking', 'trees', 'ring', 'settle', 'parked',
+      : ['treeBins', 'aircraft', 'garage', 'editor', 'seed', 'world', 'town', 'parking', 'trees', 'ring', 'settle', 'hangars', 'parked',
       'snapshot', 'bake', 'spec', 'restore', 'images', 'upload', 'worldCompile', 'compile', 'firstFrame', 'frames', 'craft', 'recheck']
         .filter(id => !(PHONEFLY && id === 'parked'));   // (G3791: the phone's test field parks no aeroplane)   // compile: LOADING S2 (sync here: the stub renderer has no compileAsync); parked: G411 (a no-op without the world pack); treeBins: S3 (the world scene builds under the roll-out screen); seed: G995 (the editor's seed in its own tasks - a no-op here, openEditor seeds inline without the screen)
+    // (RE-PINNED 22 Dec, GATE ROUNDTRIP: 'hangars' = the roll-out's 'restore' trip step - the side hangars at their stages - now run
+    //  by the boot after the world's steps, as garage-first's GF_IDS always did; roll-out 1 found it unrecorded and ran it)
     if (steps.join(',') !== want.join(',')) throw new Error('boot steps ran as ' + steps.join(',') + ', expected ' + want.join(','));
     if (B.log.some(e => e.k === 'error')) throw new Error('a boot step threw: ' + JSON.stringify(B.log.filter(e => e.k === 'error')));
     if (B.log.some(e => e.k === 'fail')) throw new Error('the loading screen gave up: ' + JSON.stringify(B.log.filter(e => e.k === 'fail')));
@@ -1591,7 +1625,8 @@ try {
       console.log('the graphics screen: ' + G.OPTIONS.length + ' options, every one on a page (' + SCR.pages().map(c => c.k).join(' ') + ')');
     }
     // AN OLD NAME OPENS ITS NEW HOME, its fold open (the day panel's door to the clouds, the refreshes)
-    for (const [old, home] of [['clouds', 'sky'], ['camera', 'view'], ['engines', 'fly'], ['air', 'sky'], ['world', 'dev']]) {
+    // (WX-MENU 23 Dec: the clouds' render look lives in DEV - the decks are the weather menu's rows)
+    for (const [old, home] of [['clouds', 'dev'], ['camera', 'view'], ['engines', 'fly'], ['air', 'sky'], ['world', 'dev']]) {
       R.open(old);
       const sec = old === 'air' ? 'weather' : old;
       if (R.current() !== home || !R.shown().includes(sec)) throw new Error('open(' + old + ') opened ' + R.current() + ' with ' + R.shown().join(',') + ', not ' + home + ' > ' + sec);

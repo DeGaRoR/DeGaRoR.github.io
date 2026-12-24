@@ -1,8 +1,8 @@
 // born_ls4.js <out-prefix> [cageJSON] : the LS4 prototype - the motorglider, the cage page's 'sailplane' preset (the mirrored
 // pod), the aero nose, the LS4's sizing in metres; writes <out>.json (the joined spec) and <out>_page.json (the page's save)
 const T = '/workspace/DeGaRoR.github.io/flyDiy/tools/';
-const BJ = require(T + '_bake_joined.js'), LB = require(T + '_load_build.js');
-const { D } = BJ.loadPanel(); const A = D.ARCHETYPES.find(x => x.key === 'motorglider');
+const BJ = require(T + '_bake_joined.js'), LB = require(T + '_load_build.js'), TPL = require(T + '_test_planes.js');
+const { D } = BJ.loadPanel(); const A = TPL.of(D).TEST_PLANES.find(x => x.key === 'motorglider');
 const PRE = (global.window && window.CAGE_PAGE && window.CAGE_PAGE.presets && window.CAGE_PAGE.presets.sailplane) || null;
 if (!PRE) throw new Error('no sailplane preset');
 const extra = process.argv[3] ? JSON.parse(process.argv[3]) : {};

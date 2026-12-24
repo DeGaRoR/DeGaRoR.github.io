@@ -54,15 +54,31 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
   //  tw_ski 0.2 -> 0.55, w2 0.4 -> 0.6, w15 0.25 -> 0.6, and six strips new to the list: w9 0.45, w14 0.25, w20 0.05, w21 0.4, w22 0.4, w23
   //  0.25. HOME stays off it: the save has 0.05 there, the user, 10 Dec via A0: 'Leave the home runway flat' (scenery_ship_afb39.json). w22
   //  Long Lake is WATER (surface 4): its bumps are in the record and none is built - so the published list is the record's less the water strips)
-  const VET = { w1: 0.6, w2: 0.6, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.55, mt_strip: 0.2, xw_rough: 0.55,
-                w11: 0.45, w12: 0.49, w13: 0.39, w15: 0.6, w16: 0.67, w17: 0.64, w18: 0.7,
-                w9: 0.45, w14: 0.25, w20: 0.05, w21: 0.4, w22: 0.4, w23: 0.25 }, WET = ['w22'];   // (+ w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
+  // (w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
+  // (THE LIST IS READ FROM THE USER'S SAVES since 20 Dec, A0's map-save pins step 1 - it was typed here and went red on every save: rev 40's
+  //  w24 Deer's Bar, 0.75, AFB (41), 79d33e265. From rev 39 on, every ship manifest (fixtures/scenery_ship_afb<N>.json, in order) is laid
+  //  over the one before: the runways of the save it names, under the names it gives them (renames), then its fieldPatches, each of which
+  //  has its reason written beside it (HOME: micro null, 'Leave the home runway flat'). A strip a save does not have keeps its value from
+  //  the save before ('kept'). The record must say exactly that; a bump nobody saved, or one lost on the way, is red)
+  const VET = {}, WET = [];
+  { const D = path.join(T, 'fixtures'), surf = {};
+    const ships = fs.readdirSync(D).map(n => /^scenery_ship_afb(\d+)\.json$/.exec(n)).filter(m => m && +m[1] >= 39).sort((a, b) => a[1] - b[1]);
+    for (const m of ships) {
+      const man = JSON.parse(fs.readFileSync(path.join(D, m[0]), 'utf8')), save = JSON.parse(fs.readFileSync(path.join(D, 'scenery_user_jolene_afb' + m[1] + '.json'), 'utf8'));
+      const put = (id, q) => { if ('micro' in q) { if (q.micro) VET[id] = q.micro.chaos; else delete VET[id]; } if ('surface' in q) surf[id] = +q.surface; };
+      for (const q of save.premises.layers.runways) { const id = (man.renames || {})[q.id] || q.id; put(id, { micro: q.micro || null, surface: q.surface }); }
+      const ids = new Set(FIX.layers.runways.map(q => q.id));
+      for (const id in man.fieldPatches || {}) if (ids.has(id)) put(id, man.fieldPatches[id]);
+    }
+    for (const id in VET) if (surf[id] === 4) WET.push(id);
+    console.log('  the saves read: ' + ships.map(m => 'AFB (' + m[1] + ')').join(', '));
+  }
   const recs = FIX.layers.runways.filter(r => r.micro).map(r => r.id + ':' + r.micro.chaos).sort().join(', ');
   world(FIX); const pub = [...SM.live.values()].flat().map(s => s.id).sort().join(', ');
   // (the pairs sorted as the record's are - 'w11:0.4' sorts before 'w1:0.6' as text, as w11 before w1 never does by id)
   const want = Object.keys(VET).map(k => k + ':' + VET[k]).sort().join(', ');
   const wet = FIX.layers.runways.filter(r => r.micro && +r.surface === 4).map(r => r.id).sort().join(', ');
-  verdict(recs === want && wet === WET.join(', ') && pub === Object.keys(VET).filter(k => !WET.includes(k)).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published, none on the water (${wet || 'none'}); the mine strip and the rest flat`);
+  verdict(recs === want && wet === WET.join(', ') && pub === Object.keys(VET).filter(k => !WET.includes(k)).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (the saves) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published, none on the water (${wet || 'none'}); the mine strip and the rest flat`);
 }
 const FIX0 = JSON.parse(JSON.stringify(FIX)); for (const r of FIX0.layers.runways) delete r.micro;
 const withMicro = (id, micro) => { const J = JSON.parse(JSON.stringify(FIX0)); const r = J.layers.runways.find(q => q.id === id); r.micro = micro; return J; };
@@ -410,6 +426,135 @@ const W8 = world(withMicro('w7', MICRO8));
   }
   delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
   verdict(!bad.length && keys.size === 5 && rest.table.size === 1 && rest.strip.size === 1, `exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (${rest.table.size} / ${rest.strip.size} texts without the switches), ${keys.size} program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''}`);
+}
+// ---- 9d. PAV-PASS (WS-579, 23 Dec: the 1060 at Plateau, w15 15 ms; the passes' loop made up to ~128 sin() a pixel) ---------------------
+// A soft strip's 16 passes' hashes made once per strip on the CPU (pavement.js passHashes, pack) and read from the row - ON BY DEFAULT (USER 23 Dec:
+// "yes reshuffle the grass tracks"; the 1060 retro MSAA4 w15: 19.0 -> 15.7 ms). Pinned: under ?pavpass=0 the table's text is the shipped one, byte for byte; on, the loop reads the two texels of its pass and makes no hash, its own
+// program key, and nothing else of the text moves; the old per-strip path (?pave=old's hook) never changes; the CPU's values are the shader's
+// formula fract(sin(x 127.1 + y 311.7) 43758.5453) in the loop's order, 128 of them in [0, 1)
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const got = {}, bad = [];
+  for (const q of ['?pavpass=0', '?pavmask=0']) {   // (the pass change alone: PAV-MASK, on by default on top of it, is row 9h's)
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
+    got[q] = { key: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P };
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  const D = got['?pavpass=0'], O = got['?pavmask=0'], loop = t => { const a = t.indexOf('for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {'), b = t.indexOf('// THE LANES:', a); return a < 0 || b < 0 ? null : [a, b]; };
+  const LD = loop(D.t), LO = loop(O.t);
+  if (!LD || !LO) bad.push('the passes loop not found');
+  else {
+    const inD = D.t.slice(LD[0], LD[1]), inO = O.t.slice(LO[0], LO[1]);
+    if (!/vec4 h = vec4\(pvHash\(vec2\(fk, sd \+ 1\.0\)\)/.test(inD) || /PAV-PASS/.test(D.t)) bad.push('off: the loop is not the shipped one');
+    if (/pvHash\(/.test(inO)) bad.push('on: the loop still makes a hash');
+    if (!/vec4 h = PVT\(\d+ \+ 2 \* int\(fk\)\), h2 = PVT\(\d+ \+ 2 \* int\(fk\) \+ 1\);/.test(inO)) bad.push('on: the loop does not read its two texels');
+    if (D.t.slice(0, LD[0]) !== O.t.slice(0, LO[0]) || D.t.slice(LD[1]) !== O.t.slice(LO[1])) bad.push('on: the text moved outside the loop');
+  }
+  if (/:pass/.test(D.key) || !/:pass/.test(O.key) || D.key === O.key) bad.push('the program keys: ' + D.key.slice(-24) + ' / ' + O.key.slice(-24));
+  if (D.s !== O.s) bad.push('the old per-strip path changed');
+  const H = D.P.passHashes ? D.P.passHashes(0.42) : null, fr = x => x - Math.floor(x), h = (x, y) => fr(Math.sin(x * 127.1 + y * 311.7) * 43758.5453), sd = Math.floor(0.42 * 37 + 0.5);
+  const want = []; for (let fk = 0; fk < 16; fk++) want.push(h(fk, sd + 1), h(fk + 0.37, sd + 2), h(fk + 0.61, sd + 3), h(fk + 0.13, sd + 4), h(fk + 0.83, sd + 5), h(fk + 0.29, sd + 6), h(fk + 0.71, sd + 7), h(fk + 0.47, sd + 8));
+  if (!H || H.length !== 128 || want.some((w, i) => Math.abs(H[i] - Math.fround(w)) > 0) || [...H].some(x => !(x >= 0 && x < 1))) bad.push('passHashes is not the shader formula in the loop\'s order');
+  if (D.P.PASS() || !O.P.PASS()) bad.push('the switch: on by default, off under ?pavpass=0');
+  verdict(!bad.length, 'pav-pass (USER 23 Dec): on by default, reading each pass from its two texels (no hash in the loop), its own key, nothing else moved, the old path unchanged, the CPU hashes the shader formula' + (bad.length ? ' - ' + bad.join('; ') : ''));
+}
+// ---- 9e. PAV-ZERO (WS-579, 23 Dec: 72 % of w15's pixels end at alpha 0, and MSAA doubled the strip's cost) ---------------------------
+// ?pavzero=1: a pixel whose final alpha is exactly 0 is discarded where its alpha is set, before the lights and the samples. Pinned: off by default
+// with no such line; on, the one line right after the alpha (both paths), not under a debug view, a key of its own on both materials, nothing else
+// of either text moved; and its exactness: the material blends normally, not premultiplied (a 0 alpha left the target as it was)
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const got = {}, bad = [], LINE = '    if (gPavA <= 0.0 && uPavDbg < 0.5) discard;   // PAV-ZERO: nothing to blend - no lights, no samples\n', A = '    diffuseColor.rgb = col; diffuseColor.a = gPavA;\n';
+  for (const q of ['', '?pavzero=1']) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
+    const tm = P.tableMat(THREE);
+    got[q] = { kt: tm.customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P, tm };
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  const D = got[''], O = got['?pavzero=1'];
+  for (const k of ['t', 's']) {
+    if (D[k].indexOf('PAV-ZERO') >= 0) bad.push(k + ' off: the line is there');
+    if (O[k].split(A + LINE).length !== 2) bad.push(k + ' on: not one line right after the alpha');
+    if (O[k].replace(LINE, '') !== D[k]) bad.push(k + ' on: the text moved elsewhere');
+  }
+  if (/:zero/.test(D.kt) || !/:zero/.test(O.kt)) bad.push('the table key');
+  if (O.tm.blending !== THREE.NormalBlending || O.tm.premultipliedAlpha || !O.tm.transparent) bad.push('the blend is not normal and straight (blending ' + O.tm.blending + ', premultiplied ' + O.tm.premultipliedAlpha + ')');
+  if (D.P.ZERO() || !O.P.ZERO()) bad.push('the switch');
+  verdict(!bad.length, 'pav-zero: off by default with no line; ?pavzero=1 discards an exact-0 alpha right where it is set (both paths, never under a debug view), its own key, nothing else moved, the blend normal and straight' + (bad.length ? ' - ' + bad.join('; ') : ''));
+}
+// ---- 9f. PAV-CEIL (WS-579, 23 Dec: a measurement - the most a mesh trim could save) -------------------------------------------------
+// ?pavceil=1 sends every grass pixel out at the early exit. Pinned: never in the default text; on, that one condition on both paths, a key of its own
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const got = {}, bad = [], A = '    if (out0) { diffuseColor = vec4(0.0);', B = '    if (out0 || grassy) { diffuseColor = vec4(0.0);';
+  for (const q of ['', '?pavceil=1']) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
+    got[q] = { k: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook) };
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  const D = got[''], O = got['?pavceil=1'];
+  for (const k of ['t', 's']) {
+    if (D[k].indexOf(B) >= 0 || D[k].split(A).length !== 2) bad.push(k + ' off: not the shipped exit');
+    if (O[k].split(B).length !== 2 || O[k].replace(B, A) !== D[k]) bad.push(k + ' on: not the one condition');
+  }
+  if (/:ceil/.test(D.k) || !/:ceil/.test(O.k)) bad.push('the key');
+  verdict(!bad.length, 'pav-ceil: never in the default text; ?pavceil=1 sends every grass pixel out at the exit (both paths), its own key, nothing else moved' + (bad.length ? ' - ' + bad.join('; ') : ''));
+}
+// ---- 9h. PAV-MASK (WS-579, 23 Dec: the 1060 w15, the passes' loop ~2 ms of GPU time, all of it the visit) -----------------------------------
+// ON BY DEFAULT (A0 24 Dec, the 1060 A/B: w15 ~1-1.5 ms, the strip's pixels unmoved; ?pavmask=0 the A/B): per strip, 32 bins across v, a 16-bit mask of the passes whose LEAN reach can touch the bin; a clear bit skips
+// the pass before its read. Pinned: under ?pavmask=0 the text is the shipped one, no trace; by default, the mask read once before the loop and the skip right after the count test (LEAN only),
+// its own key, the old path unchanged; and EXACTNESS: on 400 strips (seeds, widths, rut bands, counts) x 400 v each, every pass the shader's own
+// LEAN test would keep (its line for line, at the row's float32 hashes, the pass turned or not) has its bit set in that v's bin - so a skipped
+// pass is one the loop would have dropped anyway, and the pixels cannot move
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const got = {}, bad = [];
+  for (const q of ['?pavmask=0', '']) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
+    got[q] = { k: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P };
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  const D = got['?pavmask=0'], O = got[''];
+  if (/pvMask|PAV-MASK/.test(D.t) || /:mask/.test(D.k) || D.P.MASK()) bad.push('off: a trace of it');
+  if (!O.P.MASK()) bad.push('on: the switch');
+  const a = O.t.indexOf('for (int ka = 0; ka < 4; ka++)'), m = O.t.indexOf('int pvMask = 65535;');
+  if (m < 0 || a < 0 || m > a || O.t.split('int pvMask = 65535;').length !== 2) bad.push('on: the mask not read once before the loop');
+  if (!/if \(fk >= uRoad\.x\) continue;\n\s+if \(PV_LEAN && \(\(pvMask >> int\(fk\)\) & 1\) == 0\) continue;/.test(O.t)) bad.push('on: the skip not right after the count test');
+  if (O.t.replace(/\n[^\n]*PAV-MASK[^\n]*/g, '') !== D.t) bad.push('on: the text moved elsewhere');
+  if (!/:mask/.test(O.k) || D.k === O.k) bad.push('the key');
+  if (D.s !== O.s) bad.push('the old per-strip path changed');
+  // exactness: the shader's LEAN test in float32 (Math.fround at each step), the row's hashes; every kept pass's bit set
+  const f = Math.fround, cl = (x, lo, hi) => Math.min(Math.max(x, lo), hi), FL = [[0.89, 0.10], [0.98, 0.09], [1.27, 0.085]];
+  let rnd = 12345; const r = () => (rnd = (rnd * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let checks = 0, miss = 0, firstMiss = '';
+  for (let s = 0; s < 400 && !miss; s++) {
+    const seed = Math.floor(r() * 37 * 20) / 37, halfW = f(3 + r() * 20), band = r() < 0.3 ? f(2 + r() * 12) : 0, n = 4 + Math.floor(r() * 13);
+    const H = O.P.passHashes(seed), M = O.P.passMask(seed, halfW, band, n);
+    const sig = f(0.35 + 0.05 * halfW), base = f(1.098 + sig), hb = Math.min(band * 0.5, halfW);
+    const RL = band > 0 ? [hb < base ? f(base / Math.max(hb, 0.05)) : 1, Math.max(f(hb - base), 0), hb] : [1, 0, base];
+    const vb = f(halfW + 6);
+    for (let i = 0; i < 400; i++) {
+      const v = f((r() * 2 - 1) * (halfW + 8)); if (!(Math.abs(v) < vb)) continue;
+      const b = Math.min(Math.max(Math.floor(f(f(f(v + vb) / f(2 * vb)) * 32)), 0), 31), mask = M[b];
+      for (let fk = 0; fk < n; fk++) {
+        const k = fk * 8, hx = H[k], hy = H[k + 1], hz = H[k + 2], h2z = H[k + 6], Fl = FL[h2z < 0.3 ? 0 : (h2z < 0.5 ? 1 : 2)], ht = Fl[0];
+        let lim = Math.max(f(f(halfW - ht) - Fl[1] - 0.5), 0); if (band > 0) lim = Math.min(lim, Math.max(f(RL[2] - ht - Fl[1]), 0));
+        const cb = f((hx - 0.5) * f(f(halfW * (hy < 0.7 ? 0.35 : 0.8)) / RL[0] + 2 * RL[1]));
+        const kept = hz < 0.3 || !(v < f(cl(f(cb - 0.66), -lim, lim) - ht - 1.01) || v > f(cl(f(cb + 0.66), -lim, lim) + ht + 1.01));
+        checks++; if (kept && !((mask >> fk) & 1)) { miss++; if (!firstMiss) firstMiss = 'seed ' + seed + ' halfW ' + halfW + ' band ' + band + ' v ' + v + ' pass ' + fk; }
+      }
+    }
+  }
+  if (miss) bad.push('NOT EXACT: ' + miss + ' kept passes with a clear bit (first: ' + firstMiss + ')');
+  verdict(!bad.length, 'pav-mask (A0 24 Dec): on by default, ?pavmask=0 the shipped text with no trace; on, it reads its bin\'s mask once and skips a clear pass before its read (LEAN only), its own key, nothing else moved, the old path unchanged; exact - ' + checks + ' pass x pixel checks, every pass the LEAN test keeps has its bit' + (bad.length ? ' - ' + bad.join('; ') : ''));
 }
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the

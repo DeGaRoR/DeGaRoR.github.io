@@ -1378,6 +1378,7 @@
       "tank": "nose"
     },
     "systems": {
+      "layoutV": 2,
       "fit": "custom",
       "elec": {
         "battery": "none",

@@ -51,6 +51,7 @@ var AUDIO_SPACE = (function () {
 
   let G = null;                               // the graph on the current context
   let def = null, cab = null, refD = 12, sideDone = 0, exits = 0;
+  let engLists = null; const slotWas = new Int32Array(4);   // E3: the engine each of the four groups stands at
   const grpNodes = new Array(NG).fill(null);  // per group: Int32Array of the solver's node indices
   let noseN = null, tailN = null;
   // the frame's typed state
@@ -215,15 +216,17 @@ var AUDIO_SPACE = (function () {
     const R = (d && d.refs) || {}, P = (d && d.params) || {};
     const avgOf = a => (a && a.length ? Int32Array.from(a.filter(x => x >= 0)) : null);
     noseN = avgOf(R.noseFrame); tailN = avgOf(R.tailMid);
-    const nE = Math.max(0, Math.min(4, P.nEngines || 1));
-    for (let i = 0; i < 4; i++) {
+    const nAll = Math.max(0, P.nEngines || 1), nE = Math.min(4, nAll);
+    engLists = nAll > 4 ? [] : null;   // ENGUNITS E3: every engine's nodes, for the slots that change engine (audio_params.js)
+    for (let i = 0; i < Math.max(4, nAll); i++) {
       let list = null;
-      if (i < nE && R.engine && R.engine.length) {
+      if (i < nAll && R.engine && R.engine.length) {
         const eo = R.engineOf || R.engine.map(() => 0), sel = [];
         for (let j = 0; j < R.engine.length; j++) if ((eo[j] | 0) === i) sel.push(R.engine[j]);
         if (sel.length) list = Int32Array.from(sel);
       }
-      grpNodes[i] = list || (i < nE ? noseN : null);
+      if (engLists) engLists.push(list || noseN);
+      if (i < 4) { grpNodes[i] = list || (i < nE ? noseN : null); slotWas[i] = i; }
     }
     grpNodes[GAF] = avgOf(R.origin) || noseN;
     refD = Math.max(6, Math.min(20, +P.viewDist || 12));
@@ -341,6 +344,8 @@ var AUDIO_SPACE = (function () {
       FWD[0] = fx / fl; FWD[1] = fy / fl; FWD[2] = fz / fl;
       if (!sideDone && G) sides(p);
     }
+    // E3: a slot given to another engine: its group stands there now, its past forgotten (no doppler across the jump)
+    if (engLists && P && P.slot) for (let k = 0; k < 4; k++) if (P.slot[k] !== slotWas[k]) { slotWas[k] = P.slot[k]; grpNodes[k] = engLists[slotWas[k]] || noseN; SC.ringReset(rings[k]); }
     let lagT = 0, haveMain = 0;
     for (let gi = 0; gi < NG; gi++) {
       const gr = G.groups[gi], list = grpNodes[gi];

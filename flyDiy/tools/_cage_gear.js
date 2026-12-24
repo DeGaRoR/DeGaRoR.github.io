@@ -127,6 +127,8 @@ const sOn = i => ({ when: P => +P['s' + i + 'On'] });
 // all — no cue, in the one place where the cue is the difference between a
 // 15-inch wheel and an 11-inch one. `sOnM` is `sOn` that says so.
 const sOnM = i => ({ when: P => +P['s' + i + 'On'], dim: 'm' });
+// ANGLED-LEG (WS-482): the mains' leg 5, the angled leg (its rows: _gear_page.js LEG_ROWS[5]; its retraction: lFold below)
+const angLeg = P => +P.s1On && Math.round(+P.s1Leg || 0) === 5;
 // RETRACT-1 (the user, 3 Nov: "wheels with fairings - a strange choice for retractable wheels"): a retracting gear
 // wears no spat, no trouser and no leg shroud - its doors will be its fairing (step 4) - so the fairing rows step aside
 const noRet = P => !GEAR_RETRACTABLE(P);
@@ -166,10 +168,13 @@ const station = (i, name) => [name, [
   // G3503 (DC3-BUILD): the half track to 3.2 m, the wheel to 0.65 m and the leg drop to
   // 1.6 m (metres, unscaled: a DC-3's 2.82 m half track and 1.14 m tyres under the nacelles)
   // DC3-EDITABLE: to the big box's 8 m track (4 m), 0.90 m wheel and 1.80 m leg (gear.legDrop's clampBig)
-  ['s' + i + 'X',     'in / out (half track)',   0, 4.0, 0.01, sOnM(i)],
+  // (ANGLED-LEG, WS-482: on the mains' angled leg the half track is SET BY THE SECTIONS - the layer writes it - so the row
+  // steps aside)
+  ['s' + i + 'X',     'in / out (half track)',   0, 4.0, 0.01, i === 1 ? { when: P => +P.s1On && !angLeg(P), dim: 'm' } : sOnM(i)],
   // RETRACT GM1: a retracting gear's legs are oleos on trunnions, whatever this row holds (it is kept for the gear down)
-  ['s' + i + 'Leg',   'leg',          0, i === 1 ? 4 : 3, 1, GP.LEGS, Object.assign({}, sOn(i), {   // (WILGA-GEAR: 4 the mains')
-    note: P => GEAR_RETRACTABLE(P) && Math.round(+P['s' + i + 'Leg']) !== 2 ? 'retractable: drawn and flown as an oleo on a trunnion' : '' })],
+  ['s' + i + 'Leg',   'leg',          0, i === 1 ? 5 : 3, 1, GP.LEGS, Object.assign({}, sOn(i), {   // (WILGA-GEAR: 4, ANGLED-LEG: 5 the mains')
+    note: P => i === 1 && angLeg(P) ? (GEAR_RETRACTABLE(P) ? 'the whole bent leg turns up about its root, one piece; the half track is set by its sections' : 'the half track is set by its sections')
+      : GEAR_RETRACTABLE(P) && Math.round(+P['s' + i + 'Leg']) !== 2 ? 'retractable: drawn and flown as an oleo on a trunnion' : '' })],
   ['s' + i + 'R',     i === 2 ? 'third wheel radius' : 'main wheel radius', 0.05, 0.90, 0.005, sOnM(i)],
   ['s' + i + 'Drop',  'up / down (leg drop)',     0.05, 1.80, 0.01, sOnM(i)],
   // the wheel's fore/aft FROM the fitting — the leg's rake, on every family;
@@ -295,9 +300,12 @@ const fNrm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / 
 const topOf = C => C.top || C.hinge;
 // (P2: the side-stowed folds - the Catalina's and the folding knee's: a round recess in the side, the wheel half out)
 const SIDE_FOLDS = new Set(['catalina', 'knee']);
-const sideFold = P => SIDE_FOLDS.has(FOLD_KEYS[Math.round(+P.gearFold || 0)]);
-const kneeFold = P => FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'knee';
-const lFold = P => FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'lfold';
+// (ANGLED-LEG: the angled leg's retraction is the rigid L's whatever the fold row holds - never the Catalina's or the knee's)
+const sideFold = P => !angLeg(P) && SIDE_FOLDS.has(FOLD_KEYS[Math.round(+P.gearFold || 0)]);
+const kneeFold = P => !angLeg(P) && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'knee';
+// ANGLED-LEG (WS-482): the mains' leg 5 - its retraction IS the rigid L's (the whole bent leg turns about its root, one
+// piece), whatever the fold row holds
+const lFold = P => FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'lfold' || angLeg(P);
 // THE FOLDING KNEE'S GEOMETRY, solved once per side at the station (the leg is drawn to it) and read by the fold:
 //   the down axle A0 (the station's rows: half track, drop under the keel); the hub `hub` outboard of the leg;
 //   the stowed wheel centred ON the side line at its height (half out), the wheel's top 20 mm under the lowest wing over
@@ -376,9 +384,11 @@ function kneeGeom(AF, st, sgn, full) {
 //   to be; the horn at P (as the knee's), 120 deg round from the arm, inside the hull; the piston's fitting F higher up
 //   inside, inboard, under the wing
 const LFOLD = {};
+const AGEO = {};          // ANGLED-LEG (WS-482): a fixed angled leg's geometry per side, this build (CAGE_GEAR.angled)
 const lowestPlane = () => { const W0 = window.CAGE_WING; if (!W0) return null;
   const pl = W0.planes && W0.planes.length ? (W0.planes[W0.lowest] || W0.planes[0]) : W0; return pl && pl.underAt && pl.overAt ? pl : null; };
 function lGeom(AF, st, sgn) {
+  if (st.ag) return agGeom(AF, st, sgn, true);      // ANGLED-LEG (WS-482): the sections are rows, nothing solved
   const z = st.z + (st.axZ || 0), R = st.R, hub = R * 0.40 + 0.020, hw = 0.38 * R, A0 = [sgn * st.x, AF.keelAt(st.z) - st.drop, z];
   const sideX = y => { let best = null;
     for (let d = 0; d < 180; d += 1) { const a = AF.surf(st.z, d * D2R), b = AF.surf(st.z, (d + 1) * D2R);
@@ -423,6 +433,67 @@ function lGeom(AF, st, sgn) {
   // (the stowed tyre's top and the leg against the wing: the corner's top under the wing at the pivot)
   if (wRoot && Py + a + 0.022 > wRoot.y - 0.01) why.push('the stowed corner stands ' + Math.round((Py + a + 0.032 - wRoot.y) * 1000) + ' mm into the lower wing at the hull (a shorter arm: narrow the track)');
   return { A0, hub, a, b, knee0, P, F: Fp, ratio: F ? F.r[0] : null, ang: sgn * Math.PI / 2, xc, yc, wantU, why };
+}
+// ANGLED-LEG (WS-482, the user 22 Dec: "This angled leg should be considered the leg and be a new option in the leg types,
+// with settings for the length of both section before and after the angle. Then the whole assembly moves"): THE ANGLED
+// LEG'S GEOMETRY, from its rows (st.ag: a the inner section, b the outer, bend the angle between them, tilt the inner
+// section's lean above level), in the station's frame (x out, y up), sgn the side:
+//   the inner section from the ROOT P outboard at tilt, a long, to the bend (knee0); the outer section on from the bend,
+//   turned down by 180 - bend, b long, to the axle's inner end (axIn); the hub `hub` outboard of it (the wheel beside the
+//   leg, as every leg); the axle's height is the station's drop (the ride height), so the sections' vertical runs put
+//   the root's height, and the root sits ON the body's side there (a retracting leg's 30 mm off it, the rigid L's rule:
+//   the inner section, turned up, stays outside the side) - the HALF TRACK FOLLOWS (x: the gear layer writes s1X);
+//   RETRACTING (ret): the whole leg turns as one piece about the root's fore-aft axis by 180 - bend - tilt, the outer
+//   section ending level outboard (the rigid L's 90 deg at bend 90, tilt 0); the stowed tyre, the corner under the wing
+//   and the piston are read here as the rigid L's are (lGeom), each a red with how much to change when it does not fit -
+//   the rigid L's SOLVE (the track set the inner section, the wing the outer) is what the rows replaced
+function agGeom(AF, st, sgn, ret) {
+  const G = st.ag, z = st.z + (st.axZ || 0), R = st.R, hub = R * 0.40 + 0.020, hw = 0.38 * R;
+  const a = G.a, b = G.b, tau = G.tilt * D2R, phi = tau - (Math.PI - G.bend * D2R);
+  const cs = t => { const v = Math.cos(t); return Math.abs(v) < 1e-12 ? 0 : v; }, sn = t => { const v = Math.sin(t); return Math.abs(v) < 1e-12 ? 0 : v; };
+  const dI = [cs(tau), sn(tau)], dO = [cs(phi), sn(phi)];   // (out, up; exact at the right angles: an L is the rigid L to the bit)
+  const yA = AF.keelAt(st.z) - st.drop, Py = yA - b * dO[1] - a * dI[1];
+  const sideX = y => { let best = null;
+    for (let d = 0; d < 180; d += 1) { const p = AF.surf(st.z, d * D2R), q = AF.surf(st.z, (d + 1) * D2R);
+      if ((p[1] - y) * (q[1] - y) <= 0 && p[1] !== q[1]) { const t = (y - p[1]) / (q[1] - p[1]), x = Math.abs(p[0] + (q[0] - p[0]) * t); if (best == null || x > best) best = x; } }
+    return best; };
+  const pX = (y0, aa) => { let m = 0; for (let y = y0 - 0.02; y <= y0 + Math.max(0.02, aa) + 1e-9; y += 0.01) m = Math.max(m, sideX(y) || 0); return m + 0.03; };
+  const s0 = sideX(Py), Px = ret ? pX(Py, a) : (s0 || 0);
+  const kx = Px + a * dI[0], ky = Py + a * dI[1], xL = kx + b * dO[0], ax = xL + hub;
+  const A0 = [sgn * ax, yA, z], P = [sgn * Px, Py, z], knee0 = [sgn * kx, ky, z], axIn = [sgn * xL, yA, z];
+  const ang = sgn * (Math.PI - G.bend * D2R - tau);
+  const why = [];
+  if (s0 == null) why.push('the root falls off the body\'s side (' + (Py * 1000).toFixed(0) + ' mm high): the outer section shorter or the drop smaller');
+  if (b < R + 0.03) why.push('the outer section is ' + Math.round((R + 0.03 - b) * 1000) + ' mm too short for its wheel (agOut)');
+  if (a < 0.06) why.push('the inner section is ' + Math.round(a * 1000) + ' mm long - the leg needs 60 (agIn)');
+  if (ax - hub < Px + 0.02) why.push('the bend brings the axle back under the root (the angle or the lean)');
+  const out = { ag: true, A0, hub, a, b, knee0, P, axIn, ang, bend: G.bend, tilt: G.tilt, x: ax, why };
+  if (!ret) return out;
+  // (the turn about P, in the station's plane)
+  const rot = (p, t) => { const c = Math.cos(t), sn = Math.sin(t), x = p[0] - P[0], y = p[1] - P[1]; return [P[0] + x * c - y * sn, P[1] + x * sn + y * c, p[2]]; };
+  const cS = rot(A0, ang), kS = rot(knee0, ang), xc = Math.abs(cS[0]), yc = cS[1];
+  const WL = lowestPlane();
+  const yT = x => { if (!WL) return null; const u = WL.underAt(sgn * x, z), o = u ? WL.overAt(sgn * x, z) : null;
+    return u && o ? Math.min(u.y, o.y - 0.012 - hw) : u ? u.y : null; };
+  if (!WL) why.push('no lower wing over the mains - the angled leg stows into a wing\'s underside');
+  else { const y = yT(xc);
+    if (y == null) why.push('the stowed tyre has no wing over it (shorter sections)');
+    else if (y - yc > 0.015) why.push('the stowed tyre hangs ' + Math.round((y - yc) * 1000) + ' mm under the lower wing (the outer section that much longer, or the drop that much smaller)'); }
+  // (THE PISTON, the rigid L's: from a fitting inside the hull to the bend, the stroke a real piston makes - lGeom's search
+  // over the bend's own arc)
+  const wRoot = WL ? WL.underAt(sgn * Px, z) : null, cOf = t => rot(knee0, ang * t);
+  const ratioAt = (x, y) => { let mx = 0, mn = Infinity; for (let i = 0; i <= 18; i++) { const c = cOf(i / 18), d = Math.hypot(c[0] - x, c[1] - y); mx = Math.max(mx, d); mn = Math.min(mn, d); } return [mx / mn, mn, mx]; };
+  let F = null, best = null;
+  for (let fy = 0.30; fy >= -0.06; fy -= 0.02) for (let fx = 0.08; fx <= 0.40; fx += 0.02) {
+    const y = Py + fy; if (wRoot && y > wRoot.y - 0.06) continue;
+    const xs = sideX(y), x = Px - 0.03 - fx; if (xs == null || x > xs - 0.04 || x < 0.05) continue;
+    const r = ratioAt(sgn * x, y);
+    if (!best || r[0] < best.r[0]) best = { p: [sgn * x, y, z], r };
+    if (!F && r[0] <= 1.7) F = { p: [sgn * x, y, z], r }; }
+  if (!F) F = best;
+  if (F && F.r[0] > 1.8) why.push('the piston to the bend would need a stroke ' + F.r[0].toFixed(1) + ' times its shortest length - no piston does (a longer inner section)');
+  if (wRoot && kS[1] + 0.022 > wRoot.y - 0.01) why.push('the stowed bend stands ' + Math.round((kS[1] + 0.032 - wRoot.y) * 1000) + ' mm into the lower wing at the hull (a shorter inner section)');
+  return Object.assign(out, { F: F ? F.p : [sgn * Math.max(0.05, Px - 0.2), Py, z], ratio: F ? F.r[0] : null, xc, yc, wantU: yc });
 }
 // every wing plane's skins (a biplane's or a sesquiplane's two; else the one), for the Catalina's clearances
 const wingPlanes = () => { const W0 = window.CAGE_WING; if (!W0) return [];
@@ -519,7 +590,7 @@ function foldChain(u, key, P, SP) {
   // wheel's radius and the clearance over the turn of the bilge), its centre 40 mm inside the hull's side (the tyre
   // about half out, as the PBY's); the whole unit rises (the slide, done 60 % of the way up) and turns by the preset's
   // small angle, its head INWARD, about the pole that lands the wheel there)
-  const catF = key !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina';
+  const catF = key !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P);
   if (catF && C.turns.length === 1 && SP) {
     const T = C.turns[0], sg = Math.sign(ax[0]) || 1, c0 = ax;
     // (P2, the Super Petrel - the user: "the mechanism needs to be small and the wheel should fit below the wing"): A
@@ -646,7 +717,12 @@ function nacellesOf(scene) {
     const V = [], F = [];
     for (const o of skins) {
       M.multiplyMatrices(inv, o.matrixWorld);
-      const pa = o.geometry.attributes.position, ix = o.geometry.index, base = V.length;
+      // WS-554 B: THE SKIN AS THE COWL MADE IT (userData.wellGeo0), never the one nacWellApply (_cage_ui.js) cut in place
+      // with the LAST build's wells: a release that did not run the cowl again (a gear row's plan) measured the nacelle
+      // with the old wells in it, the whole build a fresh one - the DC-3's mains folded, stowed and cut other than the plain
+      // build's (GATE INSTANTREL gearRetFrac: the lift 1.0038 vs 1.2243 m, the wells' wing litres 30.6 vs 98.1)
+      const g = o.userData.wellGeo0 || o.geometry;
+      const pa = g.attributes.position, ix = g.index, base = V.length;
       for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M); V.push([v.x, v.y, v.z]); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); }
       const n = ix ? ix.count : pa.count;
       for (let t = 0; t + 2 < n; t += 3) F.push([0, 1, 2].map(q => base + (ix ? ix.getX(t + q) : t + q)));
@@ -1470,7 +1546,9 @@ const fitNote = () => { const B = window.CAGE_ROW_BAD ? window.CAGE_ROW_BAD() : 
 // (GR: any wing - a low wing's mains root on the wing, any other's on the body: the Catalina's hull)
 // (the ULTRALIGHT MONOWHEEL's retraction, the LS4's: one centreline main with the ultralight wheel (s1Ul) swings up into
 //  the belly; the tail wheel stays down - its own unit is not in the swing)
-const MONO_UL = P => !!(+P.s1On && !(+P.s1X > 0.01) && +P.s1Ul);
+// (WS-558: ...or ANY monowheel that retracts - a full-weight sailplane's (the LS4's, 525 kg) swings up the same way; a fixed
+//  full-weight monowheel draws as before)
+const MONO_UL = P => !!(+P.s1On && !(+P.s1X > 0.01) && (+P.s1Ul || +P.gearRetract));
 // TAIL-RETRACT (2026-11-09, the user: "lift the restriction on tail draggers"): a taildragger retracts its MAINS (the DC-3
 // into its nacelles, partly); its tailwheel (s2Leg 3) stays down and fixed, as the DC-3's, the Spitfire's, the Bf 109's
 const GEAR_TAIL = P => Math.round(+P.s2Leg) === 3;
@@ -1722,7 +1800,10 @@ function mechBuild(P, swing, group, KT, CM, SP) {
     // lugs at P and F)
     if (k !== 'T' && C.lfold) { const K = C.lfold, kn = K.knee0, sg = kn[0] >= 0 ? 1 : -1, pn = [0, 0, 1];
       const dA = nrm(sub3(kn, K.P));
-      R.parts.push({ name: 'edMech' + k + '_arm', rule: 'rigid', unit: k });
+      // (WS-482, the user 22 Dec: "the petrel still has the horizontal part of its angle leg not moving with retract ... I
+      // reported that many times": the arm went out WITHOUT its rest base o0, and the join flies a mechanism part only with
+      // one (_cage_join: `mp.o0`) - it fell into the static merge and stayed down while the leg folded; the shed posed it)
+      R.parts.push({ name: 'edMech' + k + '_arm', rule: 'rigid', unit: k, o0: C.hinge.slice() });
       partGroup('edMech' + k + '_arm', b => {
         KT.boxIn(b.alloy, lerp(K.P, kn, 0.5), [dist(K.P, kn) / 2 + 0.02, 0.022, 0.030], dA, nrm(crs(pn, dA)), pn);
         for (const q of [K.P, kn]) KT.revolve(b.steel, KT.off(q, pn, -0.040), pn, [[0.020, 0], [0.020, 0.080]], 14, true);
@@ -1786,7 +1867,7 @@ function mechBuild(P, swing, group, KT, CM, SP) {
       return { Lp, S, D, bend: best.B, worst: best.worst };
     };
     let br = null;
-    const catM = k !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina';
+    const catM = k !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P);
     if (catM && SP) {
       // P2 v3 - THE PBY-5A's SIDE STRUT (the Canso handbook, Fig 12-13): from a fitting INSIDE the hull to the leg near
       // its head, straight and locked gear down, folding its knee DOWN as the leg rises and comes in. Its hull pivot is
@@ -2124,7 +2205,9 @@ function doorBuild(P, fit, mech, swing, ctx, group, FS, AF, KT, CM) {
       wingF.push(f);
     }
   });
-  const darkM = (window.CAGE_MAT_OF && window.CAGE_MAT_OF('wheelWell')) || GG.gearMat('dark');
+  // (the doors' dark backs are a Bag mesh with no aStruct: the well's material on the surface branch 0, asked by name -
+  //  _cage_ui.js matOf, 8 Dec: the branch is in the key, or the cage's fielded wheelWell slot and this one swap by build order)
+  const darkM = (window.CAGE_MAT_OF && window.CAGE_MAT_OF('wheelWell', undefined, 0)) || GG.gearMat('dark');
   // each unit's LEG DOOR SHARE, its stowed plan footprint (u, v) = (z, -x): the leg from its trunnion and the wheel's half
   // on the trunnion's side of the axle, short of it by a fifth of the radius (GR, the user: "you put the whole part of
   // the cut on top of the wheel, of course, then the wheel wouldn't be able to roll because that would hit the ground ...
@@ -3315,24 +3398,76 @@ const dispose = o => {
 // (window.CAGE_COWL_SHELLS, built by _cage_cowl.js's post just before this one): every mesh under them, in the scene's
 // frame (metres, the frame the body table is in), sliced like the body (GEAR_GEN.meshAirframe). The composite answers
 // with the cowl for a station ahead of the body's front, the body otherwise; null pieces give the body back unchanged.
-function cowlTable() {
-  const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
-  if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
-  const V = [], F = [], q = new THREE.Vector3();
+// COWL-FRAME (REDS, 23 Dec; GATE JOINPARITY's metal Cessna): THE SHELLS ARE READ IN THE LAYERS' FRAME (ctx.scene, where
+// the cowl layer adds its group and the body table lives), NOT the scene root's. On a page the layers' scene hangs under the
+// garage stand (a quarter turn, the lift, the sit's pitch): read through matrixWorld alone, the metal Cessna's cowl came out
+// turned 90 degrees (its z span -0.51..0.51 m, behind the body's front at 3.13), withCowl kept the body alone, and the join
+// measured the cowl deck 2 cm aft of the body's closing end (cowlDeck 0.6847 against node's 0.6781, 1069.586 vs 1069.480 kg).
+// Without a stand (node's load, the headless builds) the layers' frame is the identity and the table is the same to the bit.
+// THE MATRIX IS BUILT FROM THE LOCAL MATRICES between the layers' scene and the mesh, top-down from the identity - THREE's own
+// matrixWorld sums with the scene at the identity - so nothing of the stand or the sit's pitch enters it, not even its
+// rounding: read as inverse(scene's matrixWorld) x the mesh's, GATE INSTANT's metal wgSpan row (* Planes · fleet fixes,
+// ws554b-g1) measured cowlDeck one ulp apart the short way and the long way (0.6780604099799512 / ...511, the drag had moved
+// the sit's pitch). A mesh not under the layers' scene (no post yet) is read through its matrixWorld, as before the fix.
+let cowlRef = null;                                  // the layers' frame, set by this layer's post (ctx.scene)
+// WS-554 B: THE TABLE KEPT WHILE THE COWL STANDS. The census (DC-3, Lab, HP) found this slice in every gear build - ~60 ms
+// a build there, the gear layer's largest single cost, on every drag tick of a gear row - while the cowl layer had not run
+// (its shells the same meshes, the same geometry, the same place). ONE READER, cowlMeshes, gives each shell mesh and the
+// matrix it is read through (COWL-FRAME's inverse(layers' frame) x matrixWorld); the key is built from exactly that - each
+// mesh's geometry (uuid, position and index versions and counts) and its matrix, in order - and the slice applies the same
+// matrices, so the key cannot miss what the slice reads. A stand move leaves the matrices in the layers' frame unchanged
+// (the table there IS the same: it stays); a cowl or body move changes them (it slices again). The table is read-only
+// (meshAirframe's closures over its own arrays), so the kept one answers to the bit
+let COWL_TAB = null;
+function cowlMeshes(sh) {
+  const out = [], chain = [];
   for (const s of sh) {
     if (!s || !s.traverse) continue;
     let root = s; while (root.parent) root = root.parent;
     root.updateMatrixWorld(true);
     s.traverse(o => {
-      if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
-      const pos = o.geometry.attributes.position, base = V.length, idx = o.geometry.index;
-      for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); V.push([q.x, q.y, q.z]); }
-      if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
-      else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
+      // WS-554 B: THE SKIN AS THE COWL MADE IT, never the wells' cut. nacWellApply (_cage_ui.js) re-cuts the nacelles'
+      // skins in place with the gear's LAST wells (userData.wellGeo0 keeps the first geometry); a release that did not run
+      // the cowl again (a gear row's plan) read the shells cut by the wells of the build before, the whole build fresh
+      // ones: the DC-3's nacelle wells and the mains' lift came out of the drag other than the plain build's (GATE INSTANTREL
+      // gearRetFrac: lift 1.0038 vs 1.2243, the wells' wing litres 30.6 vs 98.1). The doors and the nacelles' points read
+      // wellGeo0 already
+      const g = (o.isMesh && o.userData && o.userData.wellGeo0) || o.geometry;
+      if (!o.isMesh || !g || !g.attributes || !g.attributes.position) return;
+      const M = new THREE.Matrix4();
+      chain.length = 0; let p = o; while (p && p !== cowlRef) { chain.push(p); p = p.parent; }
+      if (cowlRef && p === cowlRef) { for (let i = chain.length - 1; i >= 0; i--) M.multiply(chain[i].matrix); }
+      else M.copy(o.matrixWorld);
+      out.push({ o, M, g });
     });
+  }
+  return out;
+}
+function cowlTable() {
+  const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
+  if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
+  const ms = cowlMeshes(sh);
+  let key = '';
+  for (const { M, g } of ms) {
+    key += g.uuid + ':' + g.attributes.position.version + ':' + g.attributes.position.count + ':' + (g.index ? g.index.version + '/' + g.index.count : '-') + ':' + M.elements.join(',') + ';'; }
+  if (COWL_TAB && COWL_TAB.key === key) return COWL_TAB.AF;
+  const AF = cowlSlice(ms);
+  COWL_TAB = { key, AF };
+  return AF;
+}
+function cowlSlice(ms) {
+  const V = [], F = [], q = new THREE.Vector3();
+  for (const { M, g } of ms) {
+    const pos = g.attributes.position, base = V.length, idx = g.index;
+    for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
+    if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
+    else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
   }
   return F.length ? GG.meshAirframe(V, F) : null;
 }
+// (WS-554 B: GATE INSTANT reads the kept table beside a fresh slice - the same matrices, read again)
+if (typeof window !== 'undefined') window.CAGE_COWL_TAB = { table: () => cowlTable(), kept: () => (COWL_TAB ? COWL_TAB.AF : null),
+  fresh: () => { const sh = window.CAGE_COWL_SHELLS; return sh && sh.length && typeof THREE !== 'undefined' ? cowlSlice(cowlMeshes(sh)) : null; } };
 let cowlAF = null;
 function withCowl(AF) {
   if (!AF) return AF;
@@ -3367,6 +3502,7 @@ PAGE.post = ctx => {
   const { scene, mesh, P, stat } = ctx;
   dispose(group); group = null;
   cowlAF = null;                                     // (NOSE-ON-COWL: this build's cowl, read fresh)
+  cowlRef = scene || null;                           // (COWL-FRAME: the shells are read in this frame)
   if (!P.gearOn) return;
 
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
@@ -3468,6 +3604,18 @@ PAGE.post = ctx => {
   // the row's offset from there (s1AxZ)
   const HG = +P.hangOn && P.wingOn && typeof window !== 'undefined' ? window.CAGE_HANG : null;
   if (HG) for (const st of stations) if (st.id === 1 && st.leg !== 3 && !(st.x > 0.01)) st.z = HG.zc;
+  // ANGLED-LEG (WS-482): THE SECTIONS SET THE HALF TRACK - the mains' leg 5 reads its rows (st.ag), and its wheel's half
+  // track is where they put it (agGeom); written back into the row (as the wing layer writes rodY), unless it is the
+  // row's own within a micron (a card saved by this layer opens exactly as it was saved)
+  for (const k in AGEO) delete AGEO[k];
+  for (const st of stations) if (st.id === 1 && st.leg === 5 && !st.single) {
+    st.ag = { a: +st.P.agIn, b: +st.P.agOut, bend: +st.P.agBend, tilt: +st.P.agTilt, susp: Math.round(+st.P.agSusp || 0) };
+    const x = agGeom(AF, st, 1, GEAR_RETRACTABLE(P)).x;
+    if (Math.abs(x - (+P.s1X || 0)) > 1e-6) {
+      st.x = x; P.s1X = +x.toFixed(6);
+      if (typeof setTimeout === 'function') setTimeout(() => { const U = window.CAGE_UI; if (U && U.syncSliders) U.syncSliders(); }, 0);
+    } else st.x = +P.s1X;
+  }
   // G3800: THE INVERTED V (the stab layer's mount 4): the tail's contacts at the panel tips - x the gap's half, y the
   // boom's centre less the panel's drop (cant, the booms' half-track less the half gap), z the tip the stab layer drew
   // on the last build (window.CAGE_IV_TIPS, metres; it draws after this layer) or a quarter metre ahead of the boom end
@@ -3733,7 +3881,7 @@ PAGE.post = ctx => {
     if (m && m.nac) { const A = m.nac.AF, z = Math.max(m.nac.z0 + 0.06, Math.min(m.nac.z1 - 0.06, st.z));
       return Math.max(0.04, 0.45 * (A.surf(z, Math.PI)[1] - A.keelAt(z))); }
     // (the Catalina's mains pivot on an EXTERNAL fitting, just outside the hull's skin)
-    if (!st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina') return -(0.009 + (+st.P.oleoDia || 0.06) * 0.42);
+    if (!st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P)) return -(0.009 + (+st.P.oleoDia || 0.06) * 0.42);
     const W = window.CAGE_WING;
     if (m && W && W.overAt && W.underAt) {
       const q = m(0, 0), o = W.overAt(q.p[0], q.p[2]), u = W.underAt(q.p[0], q.p[2]);
@@ -3761,7 +3909,7 @@ PAGE.post = ctx => {
   // GR (the Catalina): THE MAINS' PIVOT HIGH ENOUGH ON THE HULL'S SIDE - the leg's root angle round the section raised
   // till the stowed wheel (level with the pin) and its recess clear the turn of the bilge: the pin at least a wheel's
   // radius and the clearance over the lowest point of the side whose outward normal is mostly lateral (|nx| >= 0.85)
-  if (RETR && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina') for (const st of stations) {
+  if (RETR && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P)) for (const st of stations) {
     if (st.single || st.leg === 3) continue;
     let yLo = Infinity;
     for (let a = 10; a <= 170; a += 2) { const n = AF.nrmAt(st.z, a * D2R), q = AF.surf(st.z, a * D2R); if (Math.abs(n[0]) >= 0.85) yLo = Math.min(yLo, q[1]); }
@@ -3971,17 +4119,28 @@ PAGE.post = ctx => {
         // not retract; the join flies it as an oleo) - the pin along the fold's first axis, its point the wing's mid-
         // depth over the leg's root (a low wing's mains) or 45 % of the way from the keel to the cabin floor (a body
         // leg, 50-160 mm); its lugs and fitting plate are the static structure's
-        if (RETR) { const catS = !st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina';
+        if (RETR) { const catS = !st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P);
                     // (P2: the folding knee - its geometry solved here, the leg drawn to it: its head the knee)
                     const lS = !st.single && lFold(P), kneeS = !st.single && (kneeFold(P) || lS);
                     const KG = lS ? (LFOLD[sgn > 0 ? 'L' : 'R'] = lGeom(AF, st, sgn)) : kneeS ? (KNEE[sgn > 0 ? 'L' : 'R'] = kneeGeom(AF, st, sgn, kneeDoor(P))) : null;
-                    st.ret = { in: retIn(st, m), pin: retPin(st), fix: bags, free: catS || kneeS, flip: catS, kneeB: KG ? KG.b : null, fits: catS || kneeS ? null : retFits };
+                    if (KG && KG.ag) AGEO[sgn > 0 ? 'L' : 'R'] = KG;      // (ANGLED-LEG: the rows' geometry, CAGE_GEAR.angled)
+                    st.ret = { in: retIn(st, m), pin: retPin(st), fix: bags, free: catS || kneeS, flip: catS, kneeB: KG ? KG.b : null, fits: catS || kneeS ? null : retFits,
+                               ...(KG && KG.ag ? { knee: KG.knee0.slice() } : {}) };   // (ANGLED-LEG: the oleo from the bend, whatever its angle)
                     st.leg = 2;
                     // GR: a shortening leg - its piston's own bags (they slide), its cylinder shortened for the travel
                     // (P2: a Catalina's oleo telescopes to tuck its wheel under a wing: its piston drawn apart, its cylinder 42 %)
                     if (catS) { st.ret.low = allBags(); st.P = Object.assign({}, st.P, { oleoCyl: Math.min(+st.P.oleoCyl || 0.55, 0.42) }); }
                     else if (shortRow(P, !!st.single) > 0) { st.ret.low = allBags(); st.P = Object.assign({}, st.P, { oleoCyl: cylFOf(st.P.oleoCyl, P, !!st.single) }); }
                     retMounts.push({ key: st.single ? 'T' : (sgn > 0 ? 'L' : 'R'), wing: !!m, depth: 2 * st.ret.in, z: st.z }); }
+        // ANGLED-LEG (WS-482): A FIXED ANGLED LEG - its inner section is structure (the static bags: the airframe's, it does
+        // not move), the oleo telescopes in the outer section from the bend (a knuckle pin there)
+        if (!RETR && st.ag && !st.single) { const KA = agGeom(AF, st, sgn, false), KT = window.GEAR_KIT, pn = [0, 0, 1];
+          const e = [KA.knee0[0] - KA.P[0], KA.knee0[1] - KA.P[1], 0], L = Math.hypot(e[0], e[1]) || 1, dA = [e[0] / L, e[1] / L, 0];
+          st.ret = { in: 0, pin: pn, fix: bags, free: true, flip: false, kneeB: null, knee: KA.knee0.slice(), fits: null };
+          KT.boxIn(bags.alloy, [(KA.P[0] + KA.knee0[0]) / 2, (KA.P[1] + KA.knee0[1]) / 2, KA.P[2]], [L / 2 + 0.02, 0.022, 0.030], dA, [-dA[1], dA[0], 0], pn);
+          KT.revolve(bags.steel, KT.off(KA.P, pn, -0.040), pn, [[0.020, 0], [0.020, 0.080]], 14, true);
+          for (const s2 of [-1, 1]) KT.lug(bags.alloy, KT.off(KA.P, pn, s2 * 0.045), pn, [sgn, 0, 0], 0.022, 0.008, 0.040);
+          AGEO[sgn > 0 ? 'L' : 'R'] = KA; }
         if (st.sink > 0 && (!RETR || MONO_UL(P))) r = sunkFork(lb, st, sgn);   // MONOWHEEL: the sunk wheel's fork (the ultralight monowheel retracts on it: its pivot up in the belly)
         else if (st.leg === 0) r = GG.legBeam(lb, AFx, st.P, st, sgn);
         else if (st.leg === 1) r = GG.legLink(lb, AFx, st.P, st, sgn);
@@ -4417,7 +4576,7 @@ PAGE.post = ctx => {
         const bx = new THREE.BoxGeometry(w.max[0] - w.min[0], w.max[1] - w.min[1], w.max[2] - w.min[2]);
         const ls = new THREE.LineSegments(new THREE.EdgesGeometry(bx), lm);
         ls.position.set((w.min[0] + w.max[0]) / 2, (w.min[1] + w.max[1]) / 2, (w.min[2] + w.max[2]) / 2);
-        ls.renderOrder = 999; wg.add(ls); bx.dispose();
+        ls.renderOrder = 999; ls.userData.noPick = true; wg.add(ls); bx.dispose();   // WS-556: a design aid drawn over everything, never a click target
       }
       group.add(wg);
     }
@@ -4435,6 +4594,9 @@ PAGE.post = ctx => {
         o.matrix.decompose(o.position, o.quaternion, o.scale);
       });
     }
+    // WS-554 A: the same kinematics for the gear position row's drag tick (_cage_ui.js poseTick): the stand's gear posed
+    // where the row says, nothing built (the release is the whole build)
+    if (mech) group.userData.gearPose = { R: mech.R, CM };
   }
   // WILGA-GEAR: THE PREVIEW ROW (gearLvPos 0 extended .. 1 full stroke - the editor's slider, never saved): the arm, the
   // strut's halves and the wheel posed by the core's GEAR_LEVER (62c), the very arithmetic the flight poses them by
@@ -4484,6 +4646,7 @@ PAGE.post = ctx => {
     ...(vtExtra.length ? { vtExtra } : {}),                         // LAZAIR: the V tips' extra wheels as drawn (axles, metres)
     ...(VTg ? { vtTips: vtTips.map(q => q.slice()), vtMode: vtTailSt ? 'tail' : 'extra' } : {}),   // LAZAIR: the tips they hang from
     ...(leverBad ? { leverBad } : {}),
+    ...(Object.keys(AGEO).length ? { angled: Object.assign({}, AGEO) } : {}),   // ANGLED-LEG (WS-482): the angled leg as drawn, per side
     ...(swing ? { swing } : {}),
     ...(fit ? { fit } : {}),            // G2: does the fold fit (foldFit; the rows it turns red: CAGE_ROW_BAD)
     ...(mech ? { mech: mech.R, mechInfo: mech.info } : {}),   // GM2/GM3: the mechanism's record (gearMechPose) and its numbers

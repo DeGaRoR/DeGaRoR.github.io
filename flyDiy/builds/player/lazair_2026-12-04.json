@@ -748,6 +748,7 @@
       "engFinFwd": 0,
       "engNacOver": 0,
       "engNacLift": 0,
+      "engSparMount": 1,
       "engBlockZ": -0.31,
       "engBlockY": -0.05,
       "engAim": 0,
@@ -1431,6 +1432,7 @@
       "tank": "wing"
     },
     "systems": {
+      "layoutV": 2,
       "fit": "custom",
       "units": "aviation",
       "items": [

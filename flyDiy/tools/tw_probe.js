@@ -40,6 +40,15 @@ PRESET.lazair = { stCant: -25, stSpan: 0.7, stMount: 1, stX: 0, stY: 0, stZ: 0, 
 FILES.lazair = 'builds/chinook_2026-09-21_corrected.json';
 FILES.pc6 = 'builds/candidates/pc6_drafting_2026-11-11.json';   // (WS-076: the oleo tail wheel - the axis case)
 const BUILD = opt('build', 'cub'), FILE = FILES[BUILD] || BUILD;
+// PILOT-REDS (A0's call via the Pilot coordinator, 22 Dec): THE TWIN-BOOM FIXTURE FLIES ITS PRE-L40H MOTOR. The fixture's
+// e811_velis became the E-811 AS INSTALLED in the train L40H (6976b6cf0, ELECTRIC-TRAINER: 30 -> 53 kg, air -> liquid); on
+// the inverted V's tip wheels (GATE TAILWHEEL I 'down & out': it rests nose-down, -6.3 deg) the pusher then rode the
+// elevator's stop from Vr to 40.9 m/s with its attitude never off the stance, and not even the stick's whole travel rotated
+// it (the bisect: 66f09c7e2 lifts off, 6976b6cf0 does not). These rows test the PILOT on the twin-boom layouts, so this
+// process holds the motor's mass and cooling at the fixture's own day (30 kg, air); the airframe question (every list
+// card with the E-811 or this layout must rotate) is A0's, filed for Planes - fleet. Only this file's builds see it
+if (FILE === FILES.twin && C.POWERPLANTS && C.POWERPLANTS.e811_velis)
+  C.POWERPLANTS.e811_velis.engine = Object.assign({}, C.POWERPLANTS.e811_velis.engine, { mass: 30.0, cooling: 'air' });
 // raw:tb / raw:iv / raw:tbpush - the generator's own default as a twin boom (a tailwheel a boom), as the inverted V on
 // twin booms (its tip wheels), or as a twin-boom pusher on its tailwheels - no drawing, no join (the spec as the
 // GATE GEN matrix writes it); --iv deg sets the inverted V's angle

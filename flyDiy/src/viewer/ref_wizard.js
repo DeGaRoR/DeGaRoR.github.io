@@ -157,7 +157,12 @@ function finish() {
   });
 }
 
+// PARKED (WS-551, 23 Dec 2026): the user, "Get rid of new from ref under the plane menu, and Park that whole functionality,
+// it did not work well". The file stays in the tree and in the build, unreachable: no button opens it (body.html), and
+// open() refuses while this is true. The drafting table's page (drafting.html) and tools/drafting/ are not parked.
+var REF_WIZARD_PARKED = true;
 function open() {
+  if (REF_WIZARD_PARKED) return false;
   if (!build()) return false;
   W.open = true; strip.hidden = false;
   go(0);
@@ -178,6 +183,6 @@ setInterval(function () { if (W.open && NUMS[STEPS[W.i][0]] && document.visibili
   if (n && n.textContent !== t) n.textContent = t; } }, 700);
 
 window.REF_WIZARD = { open: open, close: close, go: go, isOpen: function () { return W.open; }, state: W, STEPS: STEPS,
-  ROWS: ROWS, QUICK: QUICK, shots: shots };
+  ROWS: ROWS, QUICK: QUICK, shots: shots, parked: REF_WIZARD_PARKED };
 
 })();

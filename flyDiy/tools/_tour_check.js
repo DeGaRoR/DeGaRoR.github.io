@@ -280,10 +280,10 @@ if (!STRIPS) {
     const R = TR.flyTour(C, TW.W, def, order, Object.assign({ game: {}, log: SHOW ? (L2 => console.log(TR.fmtLeg(L2))) : null }, J.b === 'cub' ? EP_DIVERT : {}));
     console.log('  ' + B.name + ': ' + order.join(' > ') + ' - ' + (R.done ? 'DONE' : 'NOT DONE') + ', ' + R.legs.length + ' legs, fuel left ' + R.fuel + ' L (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
     check(def.params.damage === true && R.game && R.game.damage === true, '5 ' + B.name + ': the damage is ON');
-    // the flight is the game's: DAY_CLOCK's day (the 8 kt breeze), the garage's shakedown behind the pilot, the aeroplane the
+    // the flight is the game's: DAY_CLOCK's day (read from it, whatever the default is), the garage's shakedown behind the pilot, the aeroplane the
     // load door makes (pilot_trace specOf -> tools/_load_build.js: the Cub's tank 27 L, not the file's 45 L)
     const GW = R.game && R.game.day && R.game.day.wind;
-    check(!!(GW && GW.kts === 8 && GW.dirDeg === 250 && R.game.shake), '5 ' + B.name + ': the game\'s flight - the game\'s day and the page\'s pilot', JSON.stringify(R.game && { wind: GW, shake: R.game.shake, stand: R.game.stand }));
+    check(!!(TR.onGameDay(C, R.game) && R.game.shake), '5 ' + B.name + ': the game\'s flight - the game\'s day and the page\'s pilot', JSON.stringify(R.game && { wind: GW, shake: R.game.shake, stand: R.game.stand }));
     const raw = JSON.parse(fs.readFileSync(B.key, 'utf8')), rawFuel = ((raw.spec || raw).fuel || {}).litres;
     // (the game's spec straight from JOIN-PARITY's one load path - not through the loader the tour used)
     const gsp = require(path.join(T, '_load_build.js')).gameSpec(raw);
