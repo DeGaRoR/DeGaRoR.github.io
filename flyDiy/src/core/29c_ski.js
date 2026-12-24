@@ -74,6 +74,10 @@ const SKI_ALU_MU = [0.35, 0.40], SKI_WATER_MU = [0.05, 0.08];
 
 // THE RULES (sizing, mass, price, drag). Every number labelled; [EST] are fits to SKI-REFERENCES §2.1's table.
 const SKI_RULES = {
+  // SKI-CHOCK (A0's proposal to the user, 24 Dec): the parking brake set on a ski plane holds it as if chocked (ice anchors,
+  // a chock under the sole: chockMu x its load before it moves); OFF until the user says - false is the soles' own breakout
+  // (on a packed grade past 8 % a parked ski plane slides: SKI-SLOPE)
+  chock: false, chockMu: 1.0,
   pDesign: 8000,       // Pa: the static pressure a ski is sized at by default (the references' 1.0-1.5 psi, 7-10 kPa)
   mainShare: 0.46,     // of the gross on each main ski (the third unit carries ~8 %)
   thirdShare: 0.08,

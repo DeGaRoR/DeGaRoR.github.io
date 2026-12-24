@@ -1951,7 +1951,10 @@ function makeSim(def, world) {
     // Coulomb limit: the tyre's own law, G1844, with a ski's slope; a bang-bang edge gave no yaw damping on a take-off)
     let kL = lS * fS / Math.max(Math.abs(vq), 0.15, avr * lS / SKI_RULES.cn) + 0.5 * Rp / Math.max(avr, 0.3);
     if (kL > m[i] / dt) kL = m[i] / dt;
-    if (flat) {
+    // SKI-CHOCK (A0 24 Dec, OFF until the user says: SKI_RULES.chock): the parking brake set on a ski plane holds it as if
+    // chocked - under 0.3 m/s the hold below at SKI_RULES.chockMu, flat ground too; released, the soles' own breakout
+    const chk = SKI_RULES.chock === true && ctl.brake >= 0.5 && avr < 0.3;
+    if (flat && !chk) {
     f[i3]   -= kR*vr*hx + kL*vq*lx;
     f[i3+2] -= kR*vr*hz + kL*vq*lz;
     } else {
@@ -1960,7 +1963,7 @@ function makeSim(def, world) {
       // creep damper alone would walk a parked ski plane downhill. Parked on a grade under the breakout it stays; over it, it slides
       let Fr = -kR * vr, Fl = -kL * vq;
       if (avr < 0.3) {
-        const lr = mS * fS, ll = lS * fS;
+        const lr = (chk ? SKI_RULES.chockMu : mS) * fS, ll = (chk ? SKI_RULES.chockMu : lS) * fS;
         const ft = f[i3] * tx + f[i3+1] * ty + f[i3+2] * tz, fq = f[i3] * ux + f[i3+1] * uy + f[i3+2] * uz;
         Fr = Math.max(-lr, Math.min(lr, Fr - ft)); Fl = Math.max(-ll, Math.min(ll, Fl - fq));
       }
