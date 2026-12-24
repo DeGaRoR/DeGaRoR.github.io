@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-24 07:50Z
+# WORKER-2 status, 2026-12-24 07:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **reds-bfc-cp**, started 07:08Z
+- **skis-3**, started 07:50Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -908,6 +909,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:32 skis-3 (* Pilot, ~30 min: SKISARDENT on 4 refs f/g/h/m + f direct) queued: starts in a throwaway worktree (wta13) as soon as the urgent bisect prints its stage 1 result; out claude/ci-results-skis-3
 - 07:39 check: reds-bfc-cp 5 probes in (bad df5e50ba9 exit 1, good 9bc7a13a5 exit 0; 453f54181 good, 50c9b395a bad, 9cb61420d bad), ~2-3 steps to stage 1. HELPER-D -dm 3 P / 14 F (D06 running); flr-3 part B not started yet (only A/ on the branch). No OOM since 06:06
 - 07:50 zones-full-1-dm DONE (HELPER-D) 92f1150a7: 18 also red on master / 5 branch only (MAPBAKE, SCENERYED, TUTORFLY, STAGES (185), AFB0220 (3 of 40)). zones-full-1 merged 0ac9a36fd: master side 54 of 54 in: 45 also red on master / 9 branch only (COMPSTEPS (PASS alone), IMPSHARE + CLOUDSOFT (page timeouts; alone on the branch with HELPER-A), WS109, MAPBAKE, SCENERYED, TUTORFLY, STAGES, AFB0220). DONE once HELPER-A's zones-full-1-ab is in. HELPER-D now on flr-3 part B
+- 07:53 floatkit-r3 (* Planes · seaplanes): 37 gates on REF bd9e2c38a and B e3848d64a + _floatkit_check on REF; split into 7 lines a side (SIMWORKER-FLOAT alone); REF in the main lane, B in the side lane, starting when the urgent bisect and skis-3 free the box (~08:30); out claude/ci-results-floatkit-r3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
