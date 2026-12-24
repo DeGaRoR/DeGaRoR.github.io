@@ -4887,3 +4887,58 @@ wall             189.2 s  (jobs 2)
 
 BATTERY: PASS
 ### B20 END 2026-12-24T00:01:47Z rc=0
+### B21 2026-12-24T00:01:49Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=EDBUGS,HISTORY,BUGPILL,REFLOCK,FIT,HANDLE,PILLAR,FITMANUAL,RAYINDEX
+[run_gates] 0/9 jobs done · running HANDLE 30 s, PILLAR 30 s
+[run_gates] 0/9 jobs done · running HANDLE 60 s, PILLAR 60 s
+[run_gates] 0/9 jobs done · running HANDLE 90 s, PILLAR 90 s
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+[run_gates] 2/9 jobs done · running PILLAR 120 s, FIT 1 s
+=== HISTORY ===
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+=== BUGPILL ===
+ok   the bug pill: zero cost at load, one mark a click + its note, the meter and the export, hidden without a recorder, wired
+  ok   self-test: 14 of 14 breaks caught
+GATE BUGPILL: PASS
+=== REFLOCK ===
+  ok     3 mkRow gives every `link` row its linkEl (the rule's link key)
+  ok     3 the pages declare locked rows: 46 follow, 18 link - all drawn by mkRow, all locked by rowLock
+GATE REFLOCK: PASS
+=== FIT ===
+field index: 7080 samples, 38094 hits, walked both ways, 0 differ
+  332 fittings measured on 6 builds (fuselage against the mesh, cowl against its own surface), 50 on the wing checked as declarations and drawn in the page
+GATE FIT: PASS
+=== HANDLE ===
+49 builds and cards, 86 handles (72 on doors), none on the glass; ALL GLASS -> the frame (2), NO ROOM -> unplaced (0)
+GATE HANDLE: PASS
+=== PILLAR ===
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+=== FITMANUAL ===
+  (19.1 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+=== RAYINDEX ===
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+
+──────── summary ────────
+EDBUGS    PASS     2.4 s
+HISTORY   PASS     0.1 s
+BUGPILL   PASS     0.1 s
+REFLOCK   PASS     0.1 s
+FIT       PASS     9.0 s
+HANDLE    PASS   117.0 s
+PILLAR    PASS   126.9 s
+FITMANUAL PASS    19.2 s
+RAYINDEX  PASS     1.0 s
+total            275.8 s
+wall             146.1 s  (jobs 2)
+
+BATTERY: PASS
+### B21 END 2026-12-24T00:04:15Z rc=0
