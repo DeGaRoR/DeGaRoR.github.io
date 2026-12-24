@@ -12,3 +12,4 @@ L11 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
 L12 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
 L13 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
 L14 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+L15 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
