@@ -4167,11 +4167,19 @@ function makePilot(sim, def, world, opts) {
           //  glide meets the ground - the way the height must cover ends that far short of the aim: 534 m long without it)
           //  - a clean glider's: the float bleeds the approach speed at g/E, so a draggy one floats less: x E/14, the
           //  motorglider's ratio; the C172-alike gliding at 6.5 floated 280 m in the plan and came in 16 m short)
-          const floatD = G.abk ? 3 * Vap * (G.floatK || 1) : 10 * Math.max(ap.VAppr || 0, A.VAppr || 0, 18) * clamp(G.E / 14, 0.3, 1) * (G.floatK || 1);
+          // GLIDER-NOBRAKE 3 (A0's question, gliders-sl1's figures: the Archaeopteryx's flare began at 3 m about 295 m into w23 at
+          // 14.5 m/s, ~1.2 Vs, and floated only 65 m - the speed was right, the PLAN was long: the base turned where the clean glide
+          // plus a 20 m margin plus a 200 m float met the aim, and at 15:1 the margin alone is 300 m that no brake takes back). A
+          // BRAKELESS GLIDER ON A FIELD UNDER 700 m plans its circuit on the glide it will fly on the final - the flap's, 0.75 of the
+          // ratio flown (Game's polar) until the final measures its own - with the flare's float (5 s at the approach speed) and an
+          // 8 m margin: the flap whole (NOBRAKE 2) is then the plan, not a correction
+          const nbS = !G.abk && glideKind === 'glider' && fLDG > 0 && (G.len || 1e9) < 700;
+          const floatD = nbS ? 5 * Vap : G.abk ? 3 * Vap * (G.floatK || 1) : 10 * Math.max(ap.VAppr || 0, A.VAppr || 0, 18) * clamp(G.E / 14, 0.3, 1) * (G.floatK || 1);
           // (GLIDER-AIRBRAKE: the ratio with the handle full out, for the path the brakes can still take down - a quarter of the
           //  clean polar's best, the LS4's ~27 down to ~7, the sailplane's full-brake approach of 7-8 deg)
           const Ecl = 0.9 * (G.LD || 12), Efull = Math.max(4, Ecl / 4);
-          const need = d => Math.max(0, d - floatD) / G.E + (G.margin || 20);
+          const Epl = nbS && G.stage !== 'final' ? 0.75 * G.E : G.E;
+          const need = d => Math.max(0, d - floatD) / Epl + (nbS ? 8 : (G.margin || 20));
           const sKey = G.sAim + 0.8 * G.W, cD = G.side * G.W, dMin = 0.8 * G.W + G.W + 2 * Rt;
           const next = st => { if (st !== G.stage) { G.log.push({ t: +ap.t.toFixed(1), stage: st, h: Math.round(h) }); G.stage = st; say('glider-circuit', st + ' at ' + Math.round(h) + ' m over the aim'); } };
           let trk = null, hdg = null, ias = vbg, flap = 0;
