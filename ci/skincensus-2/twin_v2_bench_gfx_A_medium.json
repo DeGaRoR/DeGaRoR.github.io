@@ -1,0 +1,67 @@
+{
+ "build": "twin_v2_bench.json",
+ "gfx": "gfx_A_medium.json",
+ "cam": "default",
+ "t": {
+  "garage": 258020,
+  "rollout": 57374,
+  "stir": 9212,
+  "total": 328837
+ },
+ "errors": [],
+ "live": true,
+ "patched": 1,
+ "lib": "ok",
+ "flap0": 0,
+ "frames": 451,
+ "census": {
+  "meshes": 343,
+  "visible": 147,
+  "famSkin": 91,
+  "reasons": {
+   "see-through": 8,
+   "highlight": 4,
+   "other layer": 131,
+   "skinned/instanced": 4
+  },
+  "reasonsSkin": {
+   "other layer": 91
+  },
+  "moved": {},
+  "keys": 0,
+  "mergeKeys": 0,
+  "members": 0,
+  "saved": 0,
+  "savedSkin": 0,
+  "F": 0,
+  "W": 0,
+  "top": [],
+  "famOfMerged": {},
+  "famVisible": {
+   "aircraft / glass": 8,
+   "aircraft / skin": 91,
+   "aircraft / characters": 5,
+   "aircraft / model": 6,
+   "aircraft / lights": 21,
+   "aircraft / fuel tanks and batteries": 4,
+   "aircraft / landing gear": 6,
+   "aircraft / propeller": 2,
+   "aircraft / shadow fold": 3,
+   "aircraft / instrument panel": 1
+  },
+  "stillSkip": [
+   {
+    "from": 4,
+    "to": 2,
+    "skip": {
+     "clear": 9,
+     "lamp": 13,
+     "crew": 4,
+     "moves": 22
+    }
+   }
+  ],
+  "craftChildren": 212
+ },
+ "mem": 8049
+}
