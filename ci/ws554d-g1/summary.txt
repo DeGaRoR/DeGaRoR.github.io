@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T11:25:53Z) - steps run one at a time
+PARTIAL (2026-12-24T12:06:28Z) - steps run one at a time
 JOB ws554d-g1 (from * Planes · fleet fixes). ref fa4d979a7b51b807d4b220f9df7d77456a2c3a70 (claude/planes-ws554d-1; on 1c53c0eea), HEAD checked; built in my tree only (build 8bc593f400ad, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from d1/flyDiy)
@@ -39,15 +39,61 @@ GATE INSTANTREL: PASS
   seatH  release: whole (the crew moved in the drag)  (10.3 s)
 
 === STEP 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,DERIVED,FLYPOSE,GARAGEBUGS,UISMOKE,UISMOKE-PHONE,GEAR,RETRACT,COMMITHYGIENE (from d1/flyDiy)
-    2026-12-24T06:50:49Z -> running exit 
+    2026-12-24T06:50:49Z -> 2026-12-24T12:06:11Z exit 1
 --- GATE line(s):
 GATE UISMOKE: PASS
 GATE UISMOKE-PHONE: PASS
 GATE FLYPOSE: PASS
 GATE GARAGEBUGS: PASS
 GATE INSTANT: PASS
+--- shard 0/18 (906.9 s) ---
+GATE DERIVED: PASS
+--- shard 1/18 (841.7 s) ---
+GATE DERIVED: PASS
+--- shard 2/18 (829.7 s) ---
+GATE DERIVED: PASS
+--- shard 3/18 (860.7 s) ---
+GATE DERIVED: PASS
+--- shard 4/18 (751.9 s) ---
+GATE DERIVED: PASS
+--- shard 5/18 (927.5 s) ---
+GATE DERIVED: PASS
+--- shard 6/18 (1800.1 s) ---
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 7/18 (1133.1 s) ---
+GATE DERIVED: PASS
+--- shard 8/18 (1800.1 s) ---
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 9/18 (1043.8 s) ---
+GATE DERIVED: PASS
+--- shard 10/18 (1186.9 s) ---
+GATE DERIVED: FAIL
+--- shard 11/18 (656.2 s) ---
+GATE DERIVED: PASS
+--- shard 12/18 (846.8 s) ---
+GATE DERIVED: FAIL
+--- shard 13/18 (694.7 s) ---
+GATE DERIVED: PASS
+--- shard 14/18 (663.4 s) ---
+GATE DERIVED: PASS
+--- shard 15/18 (658.3 s) ---
+GATE DERIVED: PASS
+--- shard 16/18 (706.9 s) ---
+GATE DERIVED: PASS
+--- shard 17/18 (571.3 s) ---
+GATE DERIVED: PASS
+GATE COMMITHYGIENE: PASS
+GATE GEAR: PASS
+GATE RETRACT: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
-  (none)
+     engNacAt   -> 0.15     objects 1278/1278  DIFFER 461  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.42     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  FAIL list:126 Baron
+     the stand   objects 868/868  DIFFER 14  (noise 19)  (spec noise)  layers that read every row: on [], off []
+  FAIL list:58 PC-6 on Wiplines
 --- every INSTANT/INSTANTREL row's release: text (all rows; wgSpan, s1Z, gearRetFrac, seatH, dashBack among them):
 == cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
   wgSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.9 s)
@@ -80,3 +126,9 @@ GATE INSTANT: PASS
   shoulderT  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (12.6 s)
   thrX  release: whole (the crew moved in the drag)  (11.3 s)
   stickX  release: whole (the crew moved in the drag)  (11.4 s)
+
+=== STEP 3: node --max-old-space-size=6144 tools/_derived_check.js --planes 126,58 (from d1b/flyDiy = base 1c53c0eea, built in my tree, build 1d84ed0fca43) - only the two aeroplanes that failed on the branch, not all 18 shards
+    2026-12-24T12:06:25Z -> running exit 
+--- GATE line(s):
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  (none)
