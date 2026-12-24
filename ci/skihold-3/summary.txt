@@ -1,4 +1,4 @@
-STAGE 1 PARTIAL (H4 in; B4 running on helper 1). H3/B3 below are SUPERSEDED (Pilot amendment 2).
+H4 COMPLETE (stage 1 + stage 2: H4 vs M SAME on every stage-2 gate, verdicts and red rows by name). B4 running on helper 1. H3/B3 below are SUPERSEDED (Pilot amendment 2).
 
 ######## H4 22968402e (amendment 2) STAGE 1: SKISARDENT FAIL (1) vs M FAIL (1)
 --- SKISARDENT: H4 FAIL (1) | M FAIL (1)  [DIFFERS]
@@ -87,3 +87,19 @@ GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), 
   ok   PACKED, TAKE-OFF: off in 51 m (125 m left), no damage
   FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4630 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 GATE SKISARDENT: FAIL (1)
+
+######## H4 STAGE 2 vs M by gate name
+--- ALTIPORT: H4 FAIL (1) / FAIL (2) / FAIL (3) / PASS | M FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
+    rows on both: 8
+--- LINEUP: H4 FAIL (6) | M FAIL (6)  [SAME]
+    rows on both: 6
+--- PILOT: H4 PASS / PASS / PASS | M PASS / PASS / PASS  [SAME]
+    rows on both: 0
+--- SKIS: H4 PASS | M PASS  [SAME]
+    rows on both: 0
+--- SKISFLY: H4 PASS | M PASS  [SAME]
+    rows on both: 0
+--- TAKEOFF: H4 FAIL | M FAIL  [SAME]
+    rows on both: 1
+--- UNIFY: H4 FAIL / FAIL / FAIL / FAIL | M FAIL / FAIL / FAIL / FAIL  [SAME]
+    rows on both: 5
