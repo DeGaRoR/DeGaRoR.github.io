@@ -32,6 +32,9 @@ const CASES = {
   wheels_powder: { build: PC6, snow: 9, label: 'PC-6 on wheels, powder (no skis)' },
   skis_packed:   { build: PC6_SKIS, snow: 8, label: 'PC-6 on wheel-skis + tail ski, packed snow' },
   skis_powder:   { build: PC6_SKIS, snow: 9, label: 'PC-6 on wheel-skis + tail ski, powder' },
+  // (PROBE, never to land: Deform's Cub capsize - the Cub on its wheel-skis landed FROM THE APPROACH, no parked trench)
+  cub_powder:    { build: path.join(T, 'fixtures', 'test_copies', 'carbon_cub_ss_skis.json'), snow: 9, label: 'Carbon Cub SS on wheel-skis, powder' },
+  cub_packed:    { build: path.join(T, 'fixtures', 'test_copies', 'carbon_cub_ss_skis.json'), snow: 8, label: 'Carbon Cub SS on wheel-skis, packed' },
 };
 const SNOW_NAMES = { 6: 'gravel', 8: 'packed', 9: 'powder', 10: 'wet' };
 const SNOW_ALT = 960, SNOW_R = 600;           // the summit's snowfield: the strip, its platform, the approach's last metres
