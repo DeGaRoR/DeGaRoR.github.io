@@ -1,0 +1,4 @@
+### B41 2026-12-24T10:08:10Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE
+[run_gates] 0/12 jobs done · running FREIGHT 30 s, TANKBAYS 30 s
+[run_gates] 1/12 jobs done · running FREIGHT 60 s, ENGTORQUE 6 s
+[run_gates] 1/12 jobs done · running FREIGHT 90 s, ENGTORQUE 36 s
