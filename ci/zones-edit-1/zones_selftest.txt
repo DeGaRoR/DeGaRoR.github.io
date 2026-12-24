@@ -16,7 +16,6 @@ the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
   selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
   selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
 the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
-  FAIL 6 zc_w2: its spot did not go with its centre
 the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 254)
 
-GATE ZONES: FAIL
+GATE ZONES: PASS

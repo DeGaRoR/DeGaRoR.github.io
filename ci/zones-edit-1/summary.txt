@@ -1,9 +1,8 @@
-PARTIAL (step 1: _zones_check.js and --selftest on 90737603af05606e7d2873afb2d120113bfa992d; step 2 gates follow)
+PARTIAL 2 (step 1: _zones_check.js and --selftest on 284a114f5541c732ab53ab6ec25c171af0bb3131; step 2 gates follow)
 
 == _zones_check.js (GATE / row 6 / FAIL lines)
 the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
-  FAIL 6 zc_w2: its spot did not go with its centre
-GATE ZONES: FAIL
+GATE ZONES: PASS
 
 == --selftest (GATE / red / green lines)
   selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
@@ -22,5 +21,4 @@ GATE ZONES: FAIL
   selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
   selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
   selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
-  FAIL 6 zc_w2: its spot did not go with its centre
-GATE ZONES: FAIL
+GATE ZONES: PASS

@@ -1,6 +1,5 @@
 the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
 the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
-  FAIL 6 zc_w2: its spot did not go with its centre
 the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 254)
 
-GATE ZONES: FAIL
+GATE ZONES: PASS
