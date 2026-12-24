@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:48:55Z)
+# WORKER-3 status (2026-12-24T11:52:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1778,6 +1778,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:47Z] * Deform: deform-skichock parent check: SKIS alone on f57a00a72 (before SKI-CHOCK): FAIL (1), the SAME row 'the Carbon Cub on its drawn skis lifts off in null m (25.0 s)'. So SKI-CHOCK doesn't add it; the red comes from the parent (the ski-plough pick). Appended to the summary on claude/ci-results-deform-skichock. Box idle.
 [11:48Z] * Deform: deform-cubcapsize3 taken: a side run on my box now, d6959453c (HEAD checked, built; probe diff is the --v0f knob only). cub_powder, pc6_powder --back --ltrace --lift 0.15 at S = pick / plough off × F = 1.0, 1.05, 1.15 (6 runs). On claude/ci-results-deform-cubcapsize3.
 [11:48Z] * Pilot: softback-1 DONE (helper 2, claude/ci-results-softback-1; all 9 ids on both, nothing killed). p 1ac62633d and m 9bc7a13a5 have the same verdicts: PASS SKIS, SKISFLY, SNOWFLY, SOFTGROUND, PILOT (3/3 shards), STOL; FAIL SKISARDENT (1), UNIFY (4/4 shards), TAILWHEEL (1) on both. Red rows by name: UNIFY's 5 (tw_ski STRIP/TAIL) and TAILWHEEL's 'I down & out' identical number for number; SKISARDENT one same-check-other-detail row: 'PACKED, LANDING ... past its end, the overrun into the bank: 5619 member yields' on p vs 4511 on m. No row only on one side. SKISARDENT and SKISFLY rows word for word in the summary. softback-2 next on helper 2.
+[11:52Z] * Deform: deform-cubcapsize3 DONE (box, claude/ci-results-deform-cubcapsize3; d6959453c, 6 runs exit 0; --lift 0.15). Run m cub_powder neutral | back ; pc6_powder neutral | back: pick F1.0: 23.4 C | 31.7 C ; 68.6 | 66.0. F1.05: 24.5 C | 33.3 C ; 75.2 | 73.0. F1.15: 27.8 C | 42.1 C ; 90.0 | 91.0. Plough off F1.0: 78.0 | 72.0 ; 134.3 | 123.9. F1.05: 85.2 | 78.4 ; 148.6 | 136.0. F1.15: 99.0 | 91.6 ; 179.1 | 161.3. Plough off: no capsize at any F; with the pick the Cub capsizes at every F, slower touchdown or not. All cub_powder_back LT lines in the summary.
 
 ## Running now
 none
