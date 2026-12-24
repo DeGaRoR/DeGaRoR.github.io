@@ -5,3 +5,4 @@ IMPSHARE: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d checked; nproc 4, loadav
 IMPSHARE: end 2026-12-24T07:35:51Z, ===== EXIT 0 2026-12-24T07:35:51Z
 CLOUDSOFT: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d checked; nproc 4, loadavg 1.29 1.95 1.95 1/153 31995, MemAvailable 15430284 kB; start 2026-12-24T07:35:54Z
 CLOUDSOFT: end 2026-12-24T07:54:10Z, ===== EXIT 0 2026-12-24T07:54:10Z
+finish: run_gates_long.js (if any) deleted, build outputs restored; status: 
