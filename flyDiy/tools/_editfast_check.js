@@ -23,7 +23,8 @@ const app = rd('src/viewer/app.js');
   const m = app.match(/if \(hudAcc >= 5\.999\) \{([\s\S]*?)\n    \}/);
   const blk = m ? m[1] : '';
   const calls = blk.match(/[^\n]*flLayout\(\)[^\n]*/g) || [];
-  const guarded = calls.length === 1 && /if \(!inGarage\) flLayout\(\);/.test(calls[0]);
+  // the call alone behind the guard, or first in the guard's block (WS-469's form on master: if (!inGarage) { flLayout(); drawMap... })
+  const guarded = calls.length === 1 && (/if \(!inGarage\) flLayout\(\);/.test(calls[0]) || /if \(!inGarage\) \{\s*flLayout\(\);/.test(blk));
   row('1a', !!m && /\bhud\(\);/.test(blk) && guarded, "the loop's 0.1 s tick lays the flight screen out only outside the garage",
     !m ? "the loop's HUD tick (hudAcc >= 5.999) was not found" : 'its flLayout calls: ' + (calls.map(s => s.trim()).join(' | ') || 'none'));
 }
