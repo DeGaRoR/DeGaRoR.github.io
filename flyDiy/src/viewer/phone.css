@@ -93,6 +93,13 @@ html.phone:where(:not(.phfly)) #phTabs button.on { color:#f4efe6; background:rgb
 
 /* ---- THE HEADS: bigger targets, wrapping instead of ellipsising (R17) ---- */
 html.phone:where(:not(.phfly)) #edViewTabs .edTab { min-height:40px; font-size:12px; }
+/* LAB-HIST (the user 24 Dec: "replace the now defunct wear tab with the history ... too crowded to share its space with the part
+   list"): the history tab in Wear's place (Wear is hidden here, profile.js WORKSHOP), the History section gone from the parts
+   sheet, the view's lines at a finger's size (the bottom sheet's own: 40 px) */
+html.phone:where(:not(.phfly)) #edTabHist { display:block; }
+html.phone:where(:not(.phfly)) #edParts > #edHist { display:none !important; }
+html.phone:where(:not(.phfly)) #edHistView .ehRow { min-height:40px; font-size:13px; padding-left:14px; }
+html.phone:where(:not(.phfly)) #edHistView .ehX { width:40px; height:40px; font-size:18px; }
 html.phone:where(:not(.phfly)) #edPropHead { flex-wrap:wrap; row-gap:6px; }
 html.phone:where(:not(.phfly)) #edPropHead .pill, html.phone:where(:not(.phfly)) #edPartsHead .pill { min-height:36px; padding:0 10px; font-size:11px; }
 html.phone:where(:not(.phfly)) #edPartName { font-size:15px; }

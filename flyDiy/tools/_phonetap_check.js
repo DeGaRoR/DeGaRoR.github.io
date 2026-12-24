@@ -201,17 +201,20 @@ async function one(build, fail) {
       if (!r.ok) fail(name, 'the sheet tab ' + t + ' did not switch the sheet' + (r.cause ? ' (' + r.cause + ')' : ''));
     }
     // 2 the editor's views, and 3 each view's controls
-    const VIEWS = [['shape', 'edTabShape', ''], ['finish', 'edTabFinish', 'fin'], ['design', 'edTabDesign', 'des'], ['wear', 'edTabWear', 'wea']];
-    const order = [VIEWS[1], VIEWS[3], VIEWS[2], VIEWS[0]];   // away from the view the build opened on first
+    // (LAB-HIST, the user 24 Dec: the history view in the hidden Wear tab's place - its tab switches it; its lines are not tapped
+    // here, a tap jumps the design back)
+    const VIEWS = [['shape', 'edTabShape', ''], ['finish', 'edTabFinish', 'fin'], ['design', 'edTabDesign', 'des'], ['wear', 'edTabWear', 'wea'], ['history', 'edTabHist', 'his']];
+    const order = [VIEWS[1], VIEWS[3], VIEWS[4], VIEWS[2], VIEWS[0]];   // away from the view the build opened on first
     for (const [v, id, cls] of order) {
       if (!(await C.ev('__tap.vis(document.getElementById("' + id + '"))'))) { O.views.push({ what: 'view ' + v, hidden: true }); log(name, 'hidden', 'view ' + v); continue; }
       const r = await press('document.getElementById("' + id + '")', 'view ' + v);
       r.ok = await C.ev('(() => { const t = document.getElementById("' + id + '"), w = document.getElementById("edWrap"); if (!t || !w || !t.classList.contains("on")) return false;' +
-        ' return ["fin", "wea", "des"].every(c => w.classList.contains(c) === (c === ' + JSON.stringify(cls) + ')); })()');
+        ' return ["fin", "wea", "des", "his"].every(c => w.classList.contains(c) === (c === ' + JSON.stringify(cls) + ')); })()');
       O.views.push(r);
       if (!r.ok) fail(name, 'the view tab ' + v + ' did not switch the view' + (r.cause ? ' (' + r.cause + ')' : ''));
       // the view's controls
       if (!r.ok && !SWEEP) continue;
+      if (v === 'history') { O.chips[v] = []; continue; }
       const list = await C.ev('__tap.pick("#edProps", ' + (SWEEP ? 40 : PER) + ', ' + JSON.stringify(SKIP.source) + ')');
       const res = [];
       for (const c of list) {
@@ -228,7 +231,7 @@ async function one(build, fail) {
     // 3b the doors that switch the view by themselves (design_flow, new_plane, ref_wizard, the bench: window.EDITOR_SET_VIEW)
     O.setView = await C.ev('(() => { const w = document.getElementById("edWrap"), out = {}; if (typeof window.EDITOR_SET_VIEW !== "function") return { missing: true };' +
       ' for (const [v, id, cls] of ' + JSON.stringify(VIEWS) + ') { let threw = null; try { window.EDITOR_SET_VIEW(v); } catch (e) { threw = String(e.message || e); }' +
-      ' const t = document.getElementById(id); out[v] = { threw, ok: !threw && !!t && t.classList.contains("on") && ["fin", "wea", "des"].every(c => w.classList.contains(c) === (c === cls)) }; } return out; })()');
+      ' const t = document.getElementById(id); out[v] = { threw, ok: !threw && !!t && t.classList.contains("on") && ["fin", "wea", "des", "his"].every(c => w.classList.contains(c) === (c === cls)) }; } return out; })()');
     log(name, 'EDITOR_SET_VIEW', JSON.stringify(O.setView));
     if (O.setView.missing) fail(name, 'window.EDITOR_SET_VIEW is gone');
     else for (const v in O.setView) if (!O.setView[v].ok) fail(name, 'EDITOR_SET_VIEW(' + v + ') did not switch the view' + (O.setView[v].threw ? ' (threw ' + O.setView[v].threw + ')' : ''));
