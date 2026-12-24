@@ -16,3 +16,12 @@ L02 AFB0220                PASS
 L02 LABEND                 the Lab test field, the take-off way from the stand / PASS
 L02 FLIGHTQ                FAIL (1)
 L02 PROCURE                PASS
+L03 COVERIDLE              PASS
+L03 INTROSCENE             PASS
+L03 FLIGHTEVIDENCE         PASS
+L03 EVENWAIT               PASS
+L03 ATMOS                  PASS
+L03 CLIMATE                PASS
+L03 CLOUD                  PASS
+L03 STRESS                 PASS
+L03 HUB                    PASS
