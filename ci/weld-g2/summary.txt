@@ -1,1 +1,27 @@
-QUEUED on the box: right after weld-g1 (~17:00Z), alone; step 1 ~30 min.
+DONE weld-g2 (e1d9bbe04): step 1 GATE DMGUPLOAD: FAIL (4 FAIL rows, the SAME page error on every run: 'WELD: TypeError: a.clearUpdateRanges is not a function at syncAttr (src/viewer/weld_draw.js:309:7)'); step 2a GATE WELD: PASS (114 checks, 0 failed); step 2b run_gates --only=WELD: the gate's own line 'GATE WELD: PASS (114 checks, 0 failed)' (exit code 0), BUT run_gates' table says 'WELD FAIL 0.2 s' / BATTERY: FAIL.
+ref e1d9bbe047531a8673788199a4a3ad0f944cf3db (amended from 4f6fb54cf; never run on it), HEAD checked, built uncommitted (build 0); box, alone, 17:02-17:34Z.
+
+NOTE on step 2b: the verdict here is the gate's own GATE line, PASS. The table's FAIL disagrees with it. My guess, not checked: run_gates does not accept the ' (114 checks, 0 failed)' suffix as a PASS.
+
+== step 1, upload_weld.log: GATE line(s) and FAIL rows word for word:
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
+  FAIL  metal: errors: page ["WELD: TypeError: a.clearUpdateRanges is not a function\n    at syncAttr (src/viewer/weld_draw.js:309:7)\n    at syncGeo (src/viewer/weld_draw.js:255:12)\n    at preDraw (src/viewer/weld_draw.js:406:54)\n    at sc.onBeforeRender (src/viewer/weld_draw.js:413:84)\n    at Jd.render (vendor/three.min.j, worker []
+  FAIL  cub: errors: page ["WELD: TypeError: a.clearUpdateRanges is not a function\n    at syncAttr (src/viewer/weld_draw.js:309:7)\n    at syncGeo (src/viewer/weld_draw.js:255:12)\n    at preDraw (src/viewer/weld_draw.js:406:54)\n    at sc.onBeforeRender (src/viewer/weld_draw.js:413:84)\n    at Jd.render (vendor/three.min.j, worker []
+  FAIL  cub: errors: page ["WELD: TypeError: a.clearUpdateRanges is not a function\n    at syncAttr (src/viewer/weld_draw.js:309:7)\n    at syncGeo (src/viewer/weld_draw.js:255:12)\n    at preDraw (src/viewer/weld_draw.js:406:54)\n    at sc.onBeforeRender (src/viewer/weld_draw.js:413:84)\n    at Jd.render (vendor/three.min.j, worker [] (bake off)
+  FAIL  metal: errors: page ["WELD: TypeError: a.clearUpdateRanges is not a function\n    at syncAttr (src/viewer/weld_draw.js:309:7)\n    at syncGeo (src/viewer/weld_draw.js:255:12)\n    at preDraw (src/viewer/weld_draw.js:406:54)\n    at sc.onBeforeRender (src/viewer/weld_draw.js:413:84)\n    at Jd.render (vendor/three.min.j, worker [] (bake off)
+GATE DMGUPLOAD: FAIL
+
+== step 2a weld.log GATE line:
+GATE WELD: PASS (114 checks, 0 failed)
+
+== step 2b run.log:
+=== WELD ===
+GATE WELD: PASS (114 checks, 0 failed)
+(exit code 0)
+
+──────── summary ────────
+WELD      FAIL     0.2 s
+total              0.2 s
+wall               0.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
