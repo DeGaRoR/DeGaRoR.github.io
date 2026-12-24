@@ -1,0 +1,25 @@
+DONE
+reds-fch-3 (* A0 REDS) at 4011e0c534975c8b458711f626df9b2ddb344dc2, HEAD checked; built in a throwaway worktree (testing only, never committed); run alone in a pause of reds-fullbr-3b. (The correction to drop it came after it had started, so it was finished, as told.)
+
+fch3_gate.txt - FRAMECOST (--jobs=1):
+   GATE FRAMECOST: FAIL (8)
+   FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+   FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+   FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+   FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+   FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+   FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+   (the same 8 rows, word for word, as reds-fch-2 at 0e181757f)
+
+fch3_others.txt - COVER,ROUNDTRIP (--jobs=2):
+   GATE COVER: PASS
+   GATE ROUNDTRIP: FAIL (2)
+   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+   (ROUNDTRIP's 2 rows are the same, word for word, as reds-fch-1's at 11d46f63f)
+
+No OOM kill during the job.
+(END below = the exit code of the last command as sent, run_gates COVER,ROUNDTRIP)
+END 1
