@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T02:04:54Z (UTC)
+- updated: 2026-12-24T05:00:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1-b B29 HERE (alone); planes-t1-gates P on 7f / B on 7e; heatnet-h1f-1 first half on 7c
-- last progress: 02:04Z planes-t1-gates dispatched
+- running job: heatnet-h1f-1-b B36 HERE; planes-t1-gates P on 7f / B on 7e; heatnet-h1f-1 first half on 7c
+- last progress: 05:00Z rset2 DONE
 - queue: 
 
 ## With helpers / alongside
@@ -85,6 +85,7 @@
 - wxprobe-c, wxre3-c, wxre3-m (* World · airfields, WS-549; HERE 23:13Z-00:30Z, in sequence, alone): DONE probe 3/3 PASS; card 3f9e86ede DMGPAGEW FAIL + HOUSEWORKER FAIL (3) + GPSFACE PASS; master 3/3 PASS: both reds card-only and gone with the old default day; outs claude/ci-results-wxprobe-c / wxre3-c / wxre3-m
 - wxdmg-c (* World · airfields, WS-549; HERE 00:50Z-01:0xZ): DONE DMGPAGEW PASS (rerun alone after an OOM kill beside heatnet-h1f-1-b); out claude/ci-results-wxdmg-c
 - planes-archsm-a1 (* Planes; HERE 00:30Z-01:33Z): DONE ARCHETYPES P FAIL (4) vs B FAIL (3): P-only = the new margin row on the Archaeopteryx-alike (SM -13.2 %); P selftest FAIL (1) MISSED 'a declared span the clamp bites'; probe winner only C wgDx 0 (+9.5 %), still rejected-takeoff; out claude/ci-results-planes-archsm-a1
+- rset2 (* World · airfields, WS-579; HERE 04:59Z-05:00Z): DONE ROADLOD FAIL (5) (8k, 10b, 11a, 11c, 11d); out claude/ci-results-rset2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
