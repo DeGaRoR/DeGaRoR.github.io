@@ -1,0 +1,6 @@
+build exit 0
+flr-1 shapes from 297ed11dfad53e769b1ef1e655887e3d434ad592
+== fit start 04:19:17
+== fit exit 0 04:21:26
+== nofit start 04:21:26
+== nofit exit 0 04:22:19

@@ -1,0 +1,14 @@
+DONE flr-2 (* Pilot, probe): claude/pilot-probe-flarerise 3d3d87238, built here (never committed); shapes from claude/ci-results-flr-1 297ed11df ci/flr-1/A/; node --max-old-space-size=3072 tools/_pp_probe.js pushPull 700 <shape> (no FLYDIY_STALE_OK needed); both exit 0
+fit: 129 s, 659 lines; nofit: 53 s, 259 lines (logs whole beside this)
+
+== pushPull fit (GEN / APPR / V / STOPPED lines)
+GEN Vs 26.313476752795626 flaps {"to":0.25,"ldg":0.85,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 1001.4112416809342 engines 2
+APPR 27.4 {"technique":"normal","Vref":29.6,"Vbase":29.6,"gust":0,"aimIn":155,"flap":0.85,"len":1100,"surface":0,"runNeed":262,"gs":0.089,"reqGs":0.028,"gsWhy":"type","obst":{"d":550,"h":15.6}}
+V 255 go-around floating with 534 m left (attempt 1)
+V 518.3 go-around floating with 535 m left (attempt 2)
+
+== pushPull nofit (GEN / APPR / V / STOPPED lines)
+GEN Vs 26.286798249857906 flaps {"to":0.25,"ldg":1,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 999.381622829412 engines 2
+APPR 27.3 {"technique":"normal","Vref":29,"Vbase":29,"gust":0,"aimIn":155,"flap":1,"len":1100,"surface":0,"runNeed":253,"gs":0.094,"reqGs":0.028,"gsWhy":"type","obst":{"d":550,"h":15.6}}
+STOPPED 262.6
+
