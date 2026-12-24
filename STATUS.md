@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 06:43Z
+# WORKER-2 status, 2026-12-24 06:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-full-1/master-M04**, started 06:03Z
+- **zones-full-1/master-extras**, started 06:44Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -898,6 +898,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:29 ws553-s1 (* A0 Assist for * Garage, ~25 min) running in a throwaway worktree (wta10) on c361a101f4: Part A SNAPSHOTS writer diff + 4 gates; Part C POD pins then a bless into a copy. Out claude/ci-results-ws553-s1. A0 Assist can't be messaged from here: the result goes in STATUS
 - 06:38 check: zones master OPENORDER by shard directly: s0 FAIL (2), s1 FAIL (3), s2 FAIL (1), s3 FAIL (2) (the branch's counts: rows compared in the final). OOM at 06:06:34 killed a chrome (~5.4 GB), during zones master M04 (IMPSHARE is a page gate) and card DERIVED 8: shard 8 PASS clean; M04 checked when it ends. brutus1-g5: the red planes on master running; ws553-s1 running (A done, C running). HELPER-D zones-full-1-dm f5ed64695 (1 P / 11 F so far); HELPER-A zones-full-1-ma started
 - 06:43 ws553-s1 DONE fb32e16c1 (claude/ci-results-ws553-s1) for * A0 Assist / * Garage: Part A: the SNAPSHOTS writer's diff is NOT only the stamp line: 3 src files, 58 changed lines (stamp e48e81015a72c8e4 -> 78f57a0df9712358 + CONTRACT_DESIGNS c172stol/c172f numbers, a FREIGHT c172f card, PROCURE eff rows: c172f numbers and '{cost' -> '{ cost' spacing); after it SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE PASS. Part C: POD FAIL (11) before; the bless into a copy keeps the 300 flown steps for cub, jodel, c172, metal but floats' steps CHANGE (sim ce59c216 -> b6cc1a20). wta10 removed
+- 06:44 zones master M04: ALTIPORT FAIL (2)/(2)/(4)/PASS, TOW FAIL/PASS/PASS, PILOTMATRIX FAIL (6 regressed), WINGFLEX FAIL (3), IMPSHARE FAIL (page call over 150 s, near the 06:06 chrome OOM kill): all also red on master; IMPSHARE runs alone now on master, then DERIVED on master for list:106 (zones shard 17's plane). M05, M06 with HELPER-A
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -907,6 +908,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | job | ended | how | summary |
 |---|---|---|---|
 | ws553-s1 | 06:42 | end | DONE ws553-s1: Part A SNAPSHOTS --write diff is NOT only the stamp line: 3 source files, 58 changed lines (stamp e48e81015a72c8e4 -> 78f57a0df9712358, plus CONTRACT_DESIGNS c172stol and c172f numbers, a FREIGHT c172f card, PROCURE eff rows: c172f numbers and '{cost' -> '{ cost' spacing); after the write SNAPSHOTS, CONTRACTS, FREIGHT, PROCURE all PASS; Part C POD before: FAIL (11 rows); blessed into a copy: def/cert/sheet pins move for cub, jodel, c172, metal, floats; the 300 flown steps (sim) unchanged for cub, jodel, c172, metal; floats' sim changed (ce59c216 -> b6cc1a20), its cert length 501 |
+| zones-full-1/master-M04 | 06:44 | end |  |
 | zones-full-1/master-OPENORDER-shards | 06:03 | end |  |
 | flr-3/A | 04:34 | end |  |
 | flr-2 | 04:22 | end | DONE flr-2 (* Pilot, probe): claude/pilot-probe-flarerise 3d3d87238, built here (never committed); shapes from claude/ci-results-flr-1 297ed11df ci/flr-1/A/; node --max-old-space-size=3072 tools/_pp_probe.js pushPull 700 <shape> (no FLYDIY_STALE_OK needed); both exit 0; fit: 129 s, 659 lines; nofit: 53 s, 259 lines (logs whole beside this); GEN Vs 26.313476752795626 flaps {"to":0.25,"ldg":0.85,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 1001.4112416809342 engines 2; APPR 27.4 {"technique":"normal","Vref":29.6,"Vbase":29.6,"gust":0,"aimIn":155,"flap":0.85,"len":1100,"surf |
