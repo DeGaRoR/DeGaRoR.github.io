@@ -16,13 +16,40 @@ GATE WATER: PASS
 GATE FRAMECOST: FAIL (9)
 
 == FAIL rows, 66cd39a1e (word for word)
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
 
 == FAIL rows, master (word for word)
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
 
 == NEW (only on 66cd39a1e), by name:
   (none)
 == known (on both), by name:
-   (the values match word for word too: the rows are identical lines)
+  cessna boot/garage:landing/bytes.bufferData
+  cessna boot/garage:landing/bytes.uniforms
+  cessna boot/garage:landing/draws.total
+  cessna boot/garage:landing/three.frustumTests
+  cub boot/garage:landing/bytes.bufferData
+  cub boot/garage:landing/bytes.uniforms
+  cub boot/garage:landing/draws.total
+  cub boot/garage:landing/gl.calls
+  cub boot/garage:landing/three.frustumTests
+   (the FAIL row lines are identical word for word, values included)
 
 == run_gates summary table, 66cd39a1e
 ──────── summary ────────
