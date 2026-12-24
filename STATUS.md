@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T16:13:46Z
+2026-12-24T16:14:10Z
 RUNNING: fc-prof-1 since 16:13Z (A0 Integration / Perf Lead, urgent; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: skichain-1 z (Pilot), its Ardent trace resumed 15:34Z after ring-ab-1 / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
+QUEUE PLACES: 1 WORKER-4: fc-prof-1 (A0 Integration / Perf Lead, urgent: E D H profiled, H0 fillhold=0, alone) since 16:13Z; skichain-1 z PAUSED (5 of 8 legs) until it ends / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- skiroll-1 (* Pilot ~09:38Z, for A0's ski check): 514248299 (claude/pilot-probe-skiroll = master + _skiroll_probe.js), build + _skiroll_probe.js --back; WORKER-4 since 09:40Z
 - reds-pre-1 main run (helper 25; read on the branch 1b08a4870): END 1, PASS 1 / FAIL 5 / NV 14 of 20. Run with NO build per the job, but the ref's flight_core.js is STALE (body 296e0f0e76d814d3 vs src/core 617659acd0e922f4): 13 gates threw before a GATE line (PLANELISTS BOATLAB TAILSKIN STICKERFIT COCKPITCTL JOIN TIPROW JOINPARITY ENGINEDIALS ENGUNITS MISSIONFEAS CANDIDATES GENFUEL). FAIL: MEDIA (no handbook.<h8>.js), LIVERYFRAME (3, stale core), BETA (pictures), DERIVED (Baron, PC-6 on Wiplines; 2 shards null), PLANEFICHE (fiche_mass.js or the core is not there); PASS PERFBENCH; OPENORDER NV (OOM). Built rerun -> helper 23 (claude/ci-results-reds-pre-1-built); helper 25 skips the 4 h no-build DERIVED rerun
 - reds-pre-2 (* A0 REDS ~09:50Z): the same 20 gates minus DERIVED, BUILT first, on 6c900227b, out claude/ci-results-reds-pre-2 -> helper 23 (replaces my reds-pre-1-built)
 - skiroll-1 DONE (WORKER-4 09:40-09:44Z, pushed): 11 cases; cub packed run 167.5 m mu_eff 0.102 (table 0.04), cub powder capsized at 52.2 m (back 89 m, 0.192), pc6 packed 323.1 m 0.079, powder 173.7 m 0.147, wet 193.8 m 0.132, grass wheels 80.5 m 0.318
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 15:57Z: backgrade-1 was never claimed by helper 8 (idle since 14:28Z) -> interrupted and re-sent. Helper 25 had been waiting since 14:05Z on 'steps 1-4 then reds-fullbr-2b?' -> told yes
 - twin-posewin-1 DONE (helper 23, d5ea38158): 10fcee2d8 exit 0, TWIN_BISECT_OK, SwiftShader. PAGE v2 62.52 ms (p90 91.01), v1 91.04 ms (p90 110.84), page errors 108 each. 10 POSEWIN lines; v1 HAND no-link-only 185 frames, v1 HAND posetol=0 0 frames
 - 16:12Z: backgrade-1 still unclaimed (helper 8 silent) -> also sent to helper 23, the first claim runs it. reds-fullbr-2b still unclaimed (helper 25 silent since 14:05Z)
+- fc-prof-1 (A0 Integration for * Perf Lead ~16:12Z, urgent): E c3e527099 / D c361a101f / H f3ef1baac --cpu-prof + _cpuprof_top 40 render_world and 25 28c_biomes; H0 f3ef1baac fillhold=0; WORKER-4 since 16:13Z alone, z paused again; profiles kept in /workspace/fc-prof-1-profiles
