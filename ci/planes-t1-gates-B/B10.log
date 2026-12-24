@@ -185,3 +185,55 @@ GATE HITBOX: PASS
 [run_gates] 13/15 jobs done · running RWYTREES/3 180 s
 [run_gates] 13/15 jobs done · running RWYTREES/3 210 s
 [run_gates] 13/15 jobs done · running RWYTREES/3 240 s
+[run_gates] 13/15 jobs done · running RWYTREES/3 270 s
+[run_gates] 14/15 jobs done · running RWYTREES/4 16 s
+[run_gates] 14/15 jobs done · running RWYTREES/4 46 s
+[run_gates] 14/15 jobs done · running RWYTREES/4 76 s
+[run_gates] 14/15 jobs done · running RWYTREES/4 106 s
+=== RWYTREES ===
+--- shard 0/5 (312.4 s) ---
+  w23       today - | 81.2 | -3.3   map - | 35.8 | -3.3   mapx - | 35.8 | -3.3
+  w24       today - | 54.6 | -93.7   map - | 52.5 | -108.0   mapx - | 52.5 | -108.0
+GATE RWYTREES: PASS
+--- shard 1/5 (2188.0 s) ---
+  apron       visible  today   6.8 | map   1.9 | mapx   1.9
+  road        visible  today   7.2 | map   2.0 | mapx   2.0
+GATE RWYTREES: PASS
+--- shard 2/5 (425.6 s) ---
+ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+--- shard 3/5 (284.2 s) ---
+ok   8 map: the Cub flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 639 s, highest 314 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 75.8 m, climb 69.1 m, circuit none within 64 m, final none within 64 m, landing 70.1 m)
+GATE RWYTREES: PASS
+--- shard 4/5 (125.0 s) ---
+ok   8 map: the Cub flies East Point Clearing's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 250 s, highest 242 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 70.0 m, roll 74.3 m, climb 21.5 m, circuit none within 64 m, final none within 64 m, landing 43.0 m)
+GATE RWYTREES: PASS
+=== PETRELTRIM ===
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== PHYSPAGES ===
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (162 s)
+GATE PHYSPAGES: PASS
+=== STORESPOT ===
+(1068 s)
+GATE STORESPOT: PASS
+
+──────── summary ────────
+COOL      PASS   126.9 s
+RETRACT   PASS   756.2 s
+DESIGN    PASS    23.4 s
+NEWPLANE  PASS    85.2 s
+NEWPLANE-BUILDS PASS   150.5 s
+WIRES     PASS     1.2 s
+HITBOX    PASS   449.5 s
+RWYTREES  PASS  2188.0 s  [5 shards]
+PETRELTRIM PASS   134.9 s
+PHYSPAGES PASS   161.7 s
+STORESPOT PASS  1082.0 s
+total           5159.5 s
+wall            4853.1 s  (jobs 2)
+
+BATTERY: PASS
+## EXIT CODE 0 at 2026-12-24T07:46:03Z
