@@ -172,7 +172,12 @@ FAIL rows, word for word (per gate):
 -- FLOATSCLASSIC-WATER
     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 -- PILOTMATRIX
-  (no line starting FAIL in its block; see the log)
+  (no FAIL-prefixed line; its other red rows:) REGRESSED cub:HOME:x2: verdict true -> warn
+  (no FAIL-prefixed line; its other red rows:) REGRESSED cub:HOME:x4: verdict warn -> false
+  (no FAIL-prefixed line; its other red rows:) REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  (no FAIL-prefixed line; its other red rows:) REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  (no FAIL-prefixed line; its other red rows:) REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  (no FAIL-prefixed line; its other red rows:) REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
 
 counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 104 / FAIL 10 / NO VERDICT 0
 
