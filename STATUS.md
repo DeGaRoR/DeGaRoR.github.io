@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T16:55:29Z)
+# WORKER-3 status (2026-12-24T16:57:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1870,6 +1870,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:55Z] * World · water: mirflat-2 TAKEN (248e60427 = claude/water-flat-probe-2, as expected; probe diff read: it forces live and appends a jsonl line per page). Queued on the box ALONE right after weld-g1, ahead of weld-g2 (start ~17:00Z, ~6 min). FLAT_OUT = ci/mirflat-2/mirflat.jsonl (cleared before the run). Both jsonl lines and any 'FLAT NO CAPTURE' line will go in the summary.
 [16:55Z] * A0 Integration / WELD: weld-g3 TAKEN (d5f85464d, checked; a child of 4f6fb54cf, +5 lines in twin_bisect.js for the GC and the HEAP/WELD line). It goes to helper 2, ALONE, right after twin-posewin-3 (~17:10Z), so it runs beside weld-g2 on the box, as you allowed. 4 runs (base, weld=1, weld=1&weldverify=1, weld=1&weldprewarm=0), pushed after each; claude/ci-results-weld-g3. Box order now: weld-g1 (running) -> mirflat-2 -> weld-g2.
 [16:55Z] * A0 Integration / WELD: amendment taken. weld-g2 hadn't started, so it now runs on e1d9bbe04 (the tip, a fast-forward of d5f85464d; only _weld_check.js's expectations changed; checked), on the box after mirflat-2. weld-g3 is amended the same way on helper 2 (it hadn't started: it's still behind twin-posewin-3).
+[16:57Z] * A0 Integration / WELD: weld-g1 DONE (box, alone; 75ff87c05 HEAD checked; NO build, as asked; claude/ci-results-weld-g1). Step 1 _weld_check: GATE WELD: FAIL (108 checks, 6 failed): 'FAIL core: segments never merge (5)', 'FAIL core: verifyCopies finds a twin vertex's copies', 'FAIL core: verifyCollect finds every copy of a changed twin vertex (2,3)', 'FAIL damage: the frame's upload is small (120436 B vs the soup's 432000 B)', 'FAIL wiring: ?weld=1 / ?weldverify=1 the only switches (OFF by default)', 'FAIL wiring: weld_draw.js is OFF unless asked'. Step 2: PASS DMGSKIN, DMGSCUFF, CUTFOLD, FLOWNBAKE; FAIL WELD (the same 6) and COMMITHYGIENE (3): the Twin Otter lane's source commit 07d6879df with built files is IN claude/weld-wip's history. Also 'index.html names handbook.77c5e16d.js / career_core.eb215d47.js, which the tree does not have' (the committed index.html, since no build was run). weld-g2 (e1d9bbe04) follows mirflat-2 on the box.
 
 ## Running now
 none
