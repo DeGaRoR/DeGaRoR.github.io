@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b-oomretry: batch 2 of 3 since 2026-12-24T06:49:40Z
+RUNNING openfus1-gates-b-oomretry: batch 3 of 3 since 2026-12-24T06:59:40Z
 STRIPINC PASS
 STRIPWORKER PASS
 INSTANT (not run yet)
