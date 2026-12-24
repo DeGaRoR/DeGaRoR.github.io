@@ -1,7 +1,7 @@
-C: 121 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 13; NO VERDICT: 1
-gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW
-gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW SNOWMUDFX
-NO VERDICT: PHONETRIP (fix PASS, base NO VERDICT (KILLED, 0 s))
+C: 142 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 14; NO VERDICT: 3
+gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE
+gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE SNOWMUDFX
+NO VERDICT: PHONETRIP (fix PASS, base NO VERDICT (KILLED, 580 s)); DMGGEAR (fix NO VERDICT (CUT, 1800 s), base NO VERDICT (CUT, 1800 s)); DMGWIND (fix NO VERDICT (CUT, 1800 s), base NO VERDICT (CUT, 1800 s))
 
 FIX-ONLY RED ROWS (word for word):
 
@@ -59,6 +59,19 @@ DIFFERING LINES (base -, fix +; timings masked):
     +S3 the eye 6 km from the aircraft: its cell ready after 14 frames
     -S4 60 m/s for 4 km: nearest unready chunk 3355 m (dense band 2500 m), near parts' worst wait 12 frames / <t>, parts 60, urgent false
     +S4 60 m/s for 4 km: nearest unready chunk 3352 m (dense band 2500 m), near parts' worst wait 10 frames / <t>, parts 60, urgent false
+  == DMGCERT (6)
+    -  ok    computed once per build (<t> in node: flight cases 1626.56, bench 7.50, the dynamic ones 10747.22); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 1775.60, bench 5.31, the dynamic ones 12816.59); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 2415.72, bench 26.80, the dynamic ones 17154.96); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 2163.89, bench 37.13, the dynamic ones 22446.56); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 1943.99, bench 19.80, the dynamic ones 21730.49); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 1929.97, bench 28.05, the dynamic ones 26999.69); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 1954.02, bench 32.82, the dynamic ones 44120.88); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 1816.17, bench 27.17, the dynamic ones 43401.41); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 3850.44, bench 45.73, the dynamic ones 25876.21); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 4392.15, bench 50.16, the dynamic ones 24253.58); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 11664.88, bench 87.74, the dynamic ones 71095.78); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 11782.97, bench 84.57, the dynamic ones 62019.52); a second build of the same spec takes it from the cache in <t>
   == SNOWMUDFX (4)
     -FAIL E the cost on powder: the frame's simulation p99 under <t> (node), the batch within the pools - median <t>, p99 <t>, 315 instances
     -  (<t>)
@@ -165,7 +178,7 @@ CTXRESTORE         fix PASS                         base PASS                   
 GLLOSS             fix PASS                         base PASS                         differ 0
 PHONEFX            fix PASS                         base PASS                         differ 0
 PHONEBENCH         fix PASS                         base PASS                         differ 0
-PHONETRIP          fix PASS                         base NO VERDICT (KILLED, 0 s)     differ 2
+PHONETRIP          fix PASS                         base NO VERDICT (KILLED, 580 s)   differ 2
 PHONELAND          fix PASS                         base PASS                         differ 0
 TESTFIELD          fix PASS                         base PASS                         differ 1
 BOOT               fix PASS                         base PASS                         differ 0
@@ -185,28 +198,28 @@ CABIN              fix PASS                         base PASS                   
 SEATS              fix PASS                         base PASS                         differ 0
 TREES              fix PASS                         base PASS                         differ 0
 TREEHIT            fix PASS                         base PASS                         differ 0
-TREECRASH          NOT RUN YET
-DMGMEMBERS         NOT RUN YET
-DMGCERT            NOT RUN YET
-DMGGEAR            NOT RUN YET
-GEARFALL           NOT RUN YET
-WILGAGEAR          NOT RUN YET
+TREECRASH          fix PASS / FAIL / FAIL           base PASS / FAIL / FAIL           differ 0
+DMGMEMBERS         fix PASS                         base PASS                         differ 0
+DMGCERT            fix PASS                         base PASS                         differ 6
+DMGGEAR            fix NO VERDICT (CUT, 1800 s)     base NO VERDICT (CUT, 1800 s)     differ 0
+GEARFALL           fix PASS                         base PASS                         differ 0
+WILGAGEAR          fix PASS                         base PASS                         differ 0
 SKIS               fix PASS                         base PASS                         differ 0
-WORKSHOP           NOT RUN YET
-EXPERIENCE         NOT RUN YET
-CERTPACE           NOT RUN YET
-DMGWIND            NOT RUN YET
-DMGNOSE            NOT RUN YET
-DMGFALL            NOT RUN YET
-DMGCLUSTERS        NOT RUN YET
-DMGINST            NOT RUN YET
-DMGFPS             NOT RUN YET
-DMGINTEGRITY       NOT RUN YET
-DMGSKIN            NOT RUN YET
-DMGSETTLE          NOT RUN YET
-DMGDRIVE           NOT RUN YET
-DMGNOSEOVER        NOT RUN YET
-DMGSKINGPU         NOT RUN YET
+WORKSHOP           fix PASS                         base PASS                         differ 0
+EXPERIENCE         fix PASS                         base PASS                         differ 0
+CERTPACE           fix PASS                         base PASS                         differ 0
+DMGWIND            fix NO VERDICT (CUT, 1800 s)     base NO VERDICT (CUT, 1800 s)     differ 0
+DMGNOSE            fix PASS                         base PASS                         differ 0
+DMGFALL            fix PASS                         base PASS                         differ 0
+DMGCLUSTERS        fix FAIL                         base FAIL                         differ 0
+DMGINST            fix PASS                         base PASS                         differ 0
+DMGFPS             fix PASS                         base PASS                         differ 0
+DMGINTEGRITY       fix PASS                         base PASS                         differ 0
+DMGSKIN            fix PASS                         base PASS                         differ 0
+DMGSETTLE          fix FAIL                         base FAIL                         differ 0
+DMGDRIVE           fix PASS                         base PASS                         differ 0
+DMGNOSEOVER        fix PASS                         base PASS                         differ 0
+DMGSKINGPU         fix PASS                         base PASS                         differ 0
 DMGPAGEW           NOT RUN YET
 DMGWRECK           NOT RUN YET
 DMGWALL            NOT RUN YET
