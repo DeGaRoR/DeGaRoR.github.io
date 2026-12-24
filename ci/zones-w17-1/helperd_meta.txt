@@ -9,3 +9,10 @@ B: gates end ===== EXIT 137 2026-12-24T18:28:00Z
 B: 2026-12-24T18:28:03Z run_gates had ended (its BATTERY line written, pid 11481 left a zombie under the stopped wrapper); the stopped timeout wrapper pid 11480 killed by hand (SIGKILL) - the EXIT 137 below is this kill, not a gate's; the cap was lifted by the SIGSTOP
 B: RWYTREES (xvfb-run -a) end ===== EXIT 1 2026-12-24T19:13:11Z
 B: to rerun alone: RWYTREES
+B gates pushed: ef9243269f CI zones-w17-1: steps 2-3: A -, B 12 pass 9 fail 1 nv 19:14:24
+A: tracked changes left in /workspace/wt:  D flyDiy/career_core.67203272.js  - not run
+A: 497118745d5f415bd374390d1e85d3a39899316f checked out (HEAD verified), build exit 0 2026-12-24T19:16:59Z
+A: unknown-id check: run_gates: unknown gate id(s) in --only: ZZ-NO-SUCH-GATE
+A: ids missing on this side: none
+A: line A1 start 2026-12-24T19:16:59Z: --jobs=2 --only=TUTORFLY,SKISARDENT,TERRAINMATCH,TAILWHEEL,UNIFY
+A: line A1 end ===== EXIT 1 2026-12-24T20:00:34Z; to rerun alone: none
