@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T07:23:56Z
-RUNNING: planes-camelm-1 since 07:21Z (Planes: bisect 43 first-parent merges for REALBAND's camelm row)
+2026-12-24T08:00:08Z
+RUNNING: idle since 08:00Z
 QUEUE PLACES: 1 WORKER-4: planes-camelm-1 (Planes: bisect 43 first-parent merges 9bc7a13a5..df5e50ba9 for REALBAND camelm) since 07:20Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -56,3 +56,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - planes-pc6f-flap-1 ended 07:16Z on WORKER-4 (see ci/planes-pc6f-flap-1)
 - planes-pc6f-flap-1 DONE (WORKER-4 07:09-07:16Z; read on the branch ee3282af4): first bad merge 6f3555491 'brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a ...)'; parent df5e50ba9 (probed: flaps.ldg 0.00, landsFlapless true, VsFlap 26.46, LDGrun 329.6) -> bad 0.70 / false / 23.44 / 277.3; touched 60_gen_spec.js +28/-, _cage_join.js, _join_check, _specfix_check, _stol_check, stol_baseline, realband_baseline; 8 probes, all builds exit 0
 - planes-camelm-1 (* Planes ~07:19Z): bisect first-parent 9bc7a13a5..df5e50ba9 (43), BAD = FAIL line naming camelm in _realband_check.js --selftest --jobs=2; card builds/candidates/camel_2026-10.json (real_refs.js camelm), its fuel/energy blocks identical on both ends; WORKER-4 since 07:20Z
+- planes-camelm-1 ended 08:00Z on WORKER-4 (see ci/planes-camelm-1)
