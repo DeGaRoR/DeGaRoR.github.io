@@ -1,0 +1,3 @@
+start 2026-12-24T07:08:57Z HEAD 352335c3335bce538c1fb224671295286c8e507c
+PROBE: bash /tmp/reds-bis/p_fcrow.sh
+BAD end df5e50ba969b87d2500f7e4d505e6557bae449c3 probe exit 1
