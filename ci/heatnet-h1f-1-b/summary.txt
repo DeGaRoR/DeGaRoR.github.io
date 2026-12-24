@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 43 PASS / 5 FAIL / 0 NO VERDICT / 133 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 55 PASS / 5 FAIL / 0 NO VERDICT / 121 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -51,18 +51,18 @@ per gate:
   B32 HONESTY: PASS
   B32 PREMISES: PASS
   B32 BLDLIGHT: PASS
-  B33 PARKING: PENDING
-  B33 FENCES: PENDING
-  B33 ROCKS: PENDING
-  B33 WATERRAMP: PENDING
-  B33 PIERS: PENDING
-  B33 SCENERYED: PENDING
-  B33 PATCHFAR: PENDING
-  B33 GROUNDBOX: PENDING
-  B33 PREMRASTER: PENDING
-  B33 PREMCOOK: PENDING
-  B33 COOKRETRY: PENDING
-  B33 TARR: PENDING
+  B33 PARKING: PASS
+  B33 FENCES: PASS
+  B33 ROCKS: PASS
+  B33 WATERRAMP: PASS
+  B33 PIERS: PASS
+  B33 SCENERYED: PASS
+  B33 PATCHFAR: PASS
+  B33 GROUNDBOX: PASS
+  B33 PREMRASTER: PASS
+  B33 PREMCOOK: PASS
+  B33 COOKRETRY: PASS
+  B33 TARR: PASS
   B34 BC7: PENDING
   B34 TOWNKIT: PENDING
   B34 KITHOST: PENDING
@@ -231,4 +231,6 @@ B31 START 2026-12-24T03:36:05Z SHOULDER,DESIGN,SPITFIX,NEWPLANE,FLEET,STARTCHOOS
 B31 END 2026-12-24T04:27:40Z rc=0
 B32 START 2026-12-24T04:27:42Z STRUTOPT,WIRES,PROPFIT,IDLEPROP,DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY,PREMISES,BLDLIGHT
 B32 END 2026-12-24T04:29:24Z rc=0
+B33 START 2026-12-24T04:29:26Z PARKING,FENCES,ROCKS,WATERRAMP,PIERS,SCENERYED,PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR
+B33 END 2026-12-24T04:39:31Z rc=0
 

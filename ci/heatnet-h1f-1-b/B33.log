@@ -1,0 +1,83 @@
+[run_gates] 0/12 jobs done · running PREMCOOK 30 s, COOKRETRY 30 s
+[run_gates] 0/12 jobs done · running PREMCOOK 60 s, COOKRETRY 60 s
+[run_gates] 0/12 jobs done · running PREMCOOK 90 s, COOKRETRY 90 s
+[run_gates] 0/12 jobs done · running PREMCOOK 120 s, COOKRETRY 120 s
+[run_gates] 0/12 jobs done · running PREMCOOK 150 s, COOKRETRY 150 s
+[run_gates] 1/12 jobs done · running PREMCOOK 180 s, FENCES 7 s
+[run_gates] 3/12 jobs done · running PREMCOOK 210 s, WATERRAMP 11 s
+[run_gates] 3/12 jobs done · running PREMCOOK 240 s, WATERRAMP 41 s
+=== PARKING ===
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+=== FENCES ===
+  ok   no issue
+  ok   the site's inspector has the fences row, each item its lot's fence
+GATE FENCES: PASS
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.3 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== PIERS ===
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+[run_gates] 6/12 jobs done · running PREMCOOK 270 s, SCENERYED 6 s
+[run_gates] 6/12 jobs done · running PREMCOOK 300 s, SCENERYED 36 s
+=== SCENERYED ===
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.0 s)
+  318 checks
+GATE SCENERYED: PASS
+=== PATCHFAR ===
+20 checks
+GATE PATCHFAR: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+[run_gates] 9/12 jobs done · running PREMCOOK 330 s, PREMRASTER 4 s
+[run_gates] 9/12 jobs done · running PREMCOOK 360 s, PREMRASTER 34 s
+[run_gates] 9/12 jobs done · running PREMCOOK 390 s, PREMRASTER 64 s
+[run_gates] 9/12 jobs done · running PREMCOOK 420 s, PREMRASTER 94 s
+[run_gates] 9/12 jobs done · running PREMCOOK 450 s, PREMRASTER 124 s
+[run_gates] 9/12 jobs done · running PREMCOOK 480 s, PREMRASTER 154 s
+[run_gates] 9/12 jobs done · running PREMCOOK 510 s, PREMRASTER 184 s
+[run_gates] 9/12 jobs done · running PREMCOOK 540 s, PREMRASTER 214 s
+[run_gates] 9/12 jobs done · running PREMCOOK 570 s, PREMRASTER 244 s
+[run_gates] 11/12 jobs done · running PREMRASTER 274 s
+=== PREMRASTER ===
+  surfaceAt 182 -> 31 ms, excludeAt 563 -> 23 ms (90 k points, 4 m round the stand)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMRASTER: PASS
+=== PREMCOOK ===
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+=== COOKRETRY ===
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+
+──────── summary ────────
+PARKING   PASS     7.4 s
+FENCES    PASS     6.6 s
+ROCKS     PASS    18.6 s
+WATERRAMP PASS    51.8 s
+PIERS     PASS     6.1 s
+SCENERYED PASS    61.9 s
+PATCHFAR  PASS     0.1 s
+GROUNDBOX PASS     0.3 s
+PREMRASTER PASS   278.5 s  [1 row PARKED]
+PREMCOOK  PASS   573.8 s  [1 row PARKED]
+COOKRETRY PASS   173.6 s
+TARR      PASS     0.9 s
+total           1179.6 s
+wall             604.9 s  (jobs 2)
+
+BATTERY: PASS
