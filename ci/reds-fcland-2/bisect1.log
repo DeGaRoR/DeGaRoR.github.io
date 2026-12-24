@@ -1,0 +1,7 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 90 revisions left to test after this (roughly 7 steps)
+[ae8135964e9f3a7ea5c3f5a2989385e22f075768] PLANE-MAT + ROCK-CLIFF: the graphics menu rows - aircraft detail (auto / full / balanced / simple, Display) and rock texture (cliff / scans, Ground); a change reloads; GFX and SKIN run them
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 44 revisions left to test after this (roughly 6 steps)
+[a0938c032bc56136a919ae8fe3155298e75f101e] hotfix 152 - perf-lead-mist-1 (15962de47): a first visit on potato or retro takes the cloud-pass mist
+running 'bash' '/tmp/reds-bis/step.sh'

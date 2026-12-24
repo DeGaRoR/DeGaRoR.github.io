@@ -1,0 +1,7 @@
+start 2026-12-24T02:01:10Z HEAD 810773782e9abe83910fa4d0efa37381870a43cc
+PROBE: bash /tmp/reds-bis/p_fcrow.sh
+BAD end 790154f72e85d7fe1420a704dd7f0cf6c40cad35 probe exit 1
+GOOD candidate 7da4f58361d2d56ef89652f01003b087883bf652 probe exit 0
+== stage 1: first-parent 7da4f58361d2d56ef89652f01003b087883bf652..790154f72e85d7fe1420a704dd7f0cf6c40cad35
+Bisecting: 180 revisions left to test after this (roughly 8 steps)
+[37972fc95b41772f64416248bcedbd83b89070e5] Merge commit '008d91cf1' into claude/approach-least

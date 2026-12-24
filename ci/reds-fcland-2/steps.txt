@@ -1,0 +1,4 @@
+790154f72 exit 1 | 2026-12-23 reds-3c (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+7da4f5836 exit 0 | 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
+37972fc95 exit 1 | 2026-12-16 Merge commit '008d91cf1' into claude/approach-least
+ae8135964 exit 1 | 2026-12-12 PLANE-MAT + ROCK-CLIFF: the graphics menu rows - aircraft detail (auto / full / balanced / simple, Display) a

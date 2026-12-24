@@ -1,0 +1,28 @@
+GATE FRAMECOST: FAIL (20)
+ROW cessna boot/garage:firstFrame/draws.total 4726 4840 RED
+ROW cessna boot/garage:firstFrame/gl.calls 49052 49894 ALLOW
+ROW cessna boot/garage:firstFrame/three.frustumTests 5363 5489 RED
+ROW cessna boot/garage:landing/bytes.bufferData 0 196608 RED
+ROW cessna boot/garage:landing/bytes.uniforms 2093728 2169208 RED
+ROW cessna boot/garage:landing/draws.total 14178 14913 RED
+ROW cessna boot/garage:landing/gl.calls 69641 73969 RED
+ROW cessna boot/garage:landing/three.frustumTests 16089 16851 RED
+ROW cessna boot/garage:landing/three.updateMatrixWorld 9804 11037 ALLOW
+ROW cessna boot/garage:restore/gl.calls 0 0 
+ROW cessna boot/garage:restore/three.updateMatrixWorld 944 962 RED
+ROW cessna stand/world.terrainH 137.5 135 down
+ROW cub boot/garage:firstFrame/bytes.bufferData 12962792 13135484 ALLOW
+ROW cub boot/garage:firstFrame/bytes.uniforms 676536 686252 RED
+ROW cub boot/garage:firstFrame/draws.total 4098 4180 RED
+ROW cub boot/garage:firstFrame/gl.calls 41889 43006 ALLOW
+ROW cub boot/garage:firstFrame/three.frustumTests 4557 4654 RED
+ROW cub boot/garage:landing/bytes.bufferData 83912 196608 RED
+ROW cub boot/garage:landing/bytes.uniforms 1949792 2030484 RED
+ROW cub boot/garage:landing/draws.total 12304 12933 RED
+ROW cub boot/garage:landing/gl.calls 61478 65263 RED
+ROW cub boot/garage:landing/three.frustumTests 13681 14346 RED
+ROW cub boot/garage:landing/three.updateMatrixWorld 10104 9309 down
+ROW cub boot/garage:restore/gl.calls 0 0 
+ROW cub boot/garage:restore/three.updateMatrixWorld 684 703 ALLOW
+ROW cub stand/world.terrainH 137.5 135 down
+THR cub boot/garage:landing/draws.total = 12933 > 12865 BAD
