@@ -8,3 +8,9 @@ card fuel {"litres": 492, "tank": "wing"} energy null
 A pc6mac exit 0
 A skistance exit 0
 A skis exit 0 08:16:51
+##### B 08:16:54
+ 1 file changed, 5271 insertions(+), 1 deletion(-)
+card fuel {"litres": 144, "tank": "wing"} energy null
+B pc6mac exit 0
+B skistance exit 0
+B skis exit 0 08:44:54
