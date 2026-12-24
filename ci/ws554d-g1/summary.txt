@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T07:07:22Z) - steps run one at a time
+PARTIAL (2026-12-24T07:30:44Z) - steps run one at a time
 JOB ws554d-g1 (from * Planes · fleet fixes). ref fa4d979a7b51b807d4b220f9df7d77456a2c3a70 (claude/planes-ws554d-1; on 1c53c0eea), HEAD checked; built in my tree only (build 8bc593f400ad, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from d1/flyDiy)
@@ -45,6 +45,38 @@ GATE UISMOKE: PASS
 GATE UISMOKE-PHONE: PASS
 GATE FLYPOSE: PASS
 GATE GARAGEBUGS: PASS
+GATE INSTANT: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   (none)
 --- every INSTANT/INSTANTREL row's release: text (all rows; wgSpan, s1Z, gearRetFrac, seatH, dashBack among them):
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  wgSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.9 s)
+  wgChord  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (6.9 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.1 s)
+  s1X  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.2 s)
+  seatH  release: whole (the crew moved in the drag)  (9.8 s)
+  paxLen  release: whole (a deformed drag)  (7.5 s)
+  halfW  release: whole (a deformed drag)  (9.7 s)
+  roofY  release: whole (a deformed drag)  (9.9 s)
+  noseDroop  release: whole (a deformed drag)  (10.4 s)
+  rimW  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng gear float fin stab access light energy hinge pod] in 13 task(s)  (9.6 s)
+  dashDepth  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (8.5 s)
+  dashBack  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [cowl eng wing brace gear float fin stab access light energy hinge pod] in 14 task(s)  (9.9 s)
+  shoulderT  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (8.8 s)
+  thrX  release: whole (the crew moved in the drag)  (7.9 s)
+  stickX  release: whole (the crew moved in the drag)  (11.2 s)
+  wgSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (14.7 s)
+  wgChord  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.9 s)
+  stSpan  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (11.2 s)
+  s1X  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.2 s)
+  seatH  release: whole (the crew moved in the drag)  (13.9 s)
+  paxLen  release: whole (a deformed drag)  (12.6 s)
+  halfW  release: whole (a deformed drag)  (12.4 s)
+  roofY  release: whole (a deformed drag)  (13.1 s)
+  noseDroop  release: whole (a deformed drag)  (12.9 s)
+  rimW  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng gear float fin stab access light energy hinge pod] in 13 task(s)  (14.5 s)
+  dashDepth  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (19.2 s)
+  dashBack  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [cowl eng wing brace gear float fin stab access light energy hinge pod] in 14 task(s)  (14.7 s)
+  shoulderT  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (12.6 s)
+  thrX  release: whole (the crew moved in the drag)  (11.3 s)
+  stickX  release: whole (the crew moved in the drag)  (11.4 s)
