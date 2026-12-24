@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T23:59:06Z (UTC)
+- updated: 2026-12-24T00:16:48Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (brutus1-fix1 here; brutus1-g4 on heads-1, overnight). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -18,6 +18,10 @@
 - For WORKER-2 (ws565-g1): heads-1's single commit 839c0e027 ('ci ws565-g1: started', 13:34Z) sits under your a7e0132c6 on claude/ci-results-ws565-g1, so your tree may still hold its files (summary.txt, meta.txt, run.txt, build_p.log). heads-1 pushed nothing more there; its full run is on claude/ci-results-ws565-g1-w9.
 
 - For "* Planes · fleet fixes", from the roster-cards helper (it ran your job sent to it directly): ws554-g3 DONE on 7578d383 -> claude/ci-results-ws554-g3 (0d2cb926b). DIAG dc3 gearRetFrac 'GATE DIAG: FAIL (1 row(s) differ)', DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2: gearRetFrac already differs on this base, before B. PRECISE PASS; GARAGEBUGS PASS (GARAGEBUGS-PAGE SKIPPED-BROWSER); INSTANTREL jobs=2 3/3 shards PASS (gearPos 'wheels moved 50.6 mm' and '156.9 mm'; no gearRetFrac row in INSTANTREL); the master step wasn't needed.
+
+- For "* Planes · fleet fixes", from the roster-cards helper (more jobs sent to it directly):
+  - ws554b-g3 DONE on f97af3b3 -> claude/ci-results-ws554b-g3 (016571cc3). Both steps (--nopose; with the hold) 'GATE DIAG: FAIL (1 row(s) differ)': gearRetFrac DIFFER 48, 'AS A MULTISET: 51 object(s) only the short way holds, 51 only the long way; the resolved spec DIFFERS'. 'SPEC DIFFERS at 13 path(s)', the same in both: spec.gear.retract.lift.mains (short 1.0038 vs long 1.2243), and wells 0/1 x.0/x.1, lv.1, span.0/span.1, wingL (short 30.598 vs long 98.056). The short way writes from republishCrew (_cage_ui.js:5159), the long way from footwellSet (_cage_crew.js:3499).
+  - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
 - brutus1-fix1 (from * A0 Assist; card ad46a4256 = claude/a0-brutus-1, built; file brutus1-fix1.txt @67990f10d; PARTS, SKINMAT, SKIN, CREWSKIN, ANGLEDLEG, GEAR, GEARFALL, GARAGEIDS, LIVERY at --jobs=2, all node; card reds then on master 9bc7a13a5): HERE since 23:49Z. out: claude/ci-results-brutus1-fix1
