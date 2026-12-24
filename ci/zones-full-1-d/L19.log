@@ -1,0 +1,474 @@
+===== L19 2026-12-23T22:38:54Z: cd flyDiy && timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=ATMOS,PILOTCANFLY,STABILATOR,CTXRESTORE,TESTFIELD,ASSETBUDGET,SKISARDENT,DMGFPS,PAVEXACT,ROADLOD,GEO,PRECISE,RAYINDEX,ENGINE,SIMWORKER-PAGE,SIMWORKER-EDGES,SIMWORKER-PLACE,SKIP-AMPHIB,STRUTOPT,HONESTY,METKIT,WATERDAMP,PLAYER,PILOTS
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 30 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 60 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 90 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 120 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 150 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 180 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 210 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 240 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 270 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 300 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 330 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 360 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 390 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 420 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 450 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 480 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 510 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 541 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 571 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 601 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 631 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 661 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 691 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 721 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 751 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 781 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 811 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 841 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 871 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 901 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 931 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 961 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 991 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1021 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1051 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1081 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1111 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1141 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1171 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1201 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1231 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1261 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1291 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1321 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1351 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1381 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1411 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1441 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1471 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1501 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1531 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1562 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1592 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1622 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1652 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1682 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1712 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1742 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1772 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1802 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1832 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1862 s
+[run_gates] 0/24 jobs done · running SIMWORKER-EDGES 1892 s
+[run_gates] 1/24 jobs done · running SKISARDENT 7 s, PAVEXACT 7 s
+[run_gates] 1/24 jobs done · running SKISARDENT 37 s, PAVEXACT 37 s
+[run_gates] 1/24 jobs done · running SKISARDENT 67 s, PAVEXACT 67 s
+[run_gates] 1/24 jobs done · running SKISARDENT 97 s, PAVEXACT 97 s
+[run_gates] 1/24 jobs done · running SKISARDENT 127 s, PAVEXACT 127 s
+[run_gates] 1/24 jobs done · running SKISARDENT 157 s, PAVEXACT 157 s
+[run_gates] 1/24 jobs done · running SKISARDENT 187 s, PAVEXACT 187 s
+[run_gates] 1/24 jobs done · running SKISARDENT 217 s, PAVEXACT 217 s
+[run_gates] 1/24 jobs done · running SKISARDENT 247 s, PAVEXACT 247 s
+[run_gates] 1/24 jobs done · running SKISARDENT 277 s, PAVEXACT 277 s
+[run_gates] 1/24 jobs done · running SKISARDENT 307 s, PAVEXACT 307 s
+[run_gates] 1/24 jobs done · running SKISARDENT 337 s, PAVEXACT 337 s
+[run_gates] 1/24 jobs done · running SKISARDENT 367 s, PAVEXACT 367 s
+[run_gates] 1/24 jobs done · running SKISARDENT 397 s, PAVEXACT 397 s
+[run_gates] 1/24 jobs done · running SKISARDENT 427 s, PAVEXACT 427 s
+[run_gates] 1/24 jobs done · running SKISARDENT 457 s, PAVEXACT 457 s
+[run_gates] 1/24 jobs done · running SKISARDENT 487 s, PAVEXACT 487 s
+[run_gates] 1/24 jobs done · running SKISARDENT 517 s, PAVEXACT 517 s
+[run_gates] 1/24 jobs done · running SKISARDENT 547 s, PAVEXACT 547 s
+[run_gates] 1/24 jobs done · running SKISARDENT 577 s, PAVEXACT 577 s
+[run_gates] 1/24 jobs done · running SKISARDENT 607 s, PAVEXACT 607 s
+[run_gates] 2/24 jobs done · running SKISARDENT 637 s, CTXRESTORE 4 s
+[run_gates] 2/24 jobs done · running SKISARDENT 667 s, CTXRESTORE 34 s
+[run_gates] 3/24 jobs done · running SKISARDENT 697 s, TESTFIELD 19 s
+[run_gates] 3/24 jobs done · running SKISARDENT 727 s, TESTFIELD 49 s
+[run_gates] 3/24 jobs done · running SKISARDENT 757 s, TESTFIELD 79 s
+[run_gates] 3/24 jobs done · running SKISARDENT 787 s, TESTFIELD 109 s
+[run_gates] 3/24 jobs done · running SKISARDENT 817 s, TESTFIELD 139 s
+[run_gates] 5/24 jobs done · running SKISARDENT 847 s, PRECISE 7 s
+[run_gates] 5/24 jobs done · running SKISARDENT 877 s, PRECISE 37 s
+[run_gates] 5/24 jobs done · running SKISARDENT 907 s, PRECISE 67 s
+[run_gates] 5/24 jobs done · running SKISARDENT 937 s, PRECISE 97 s
+[run_gates] 6/24 jobs done · running PRECISE 127 s, HONESTY 15 s
+=== ATMOS ===
+--- 1. ISA table (published vs computed, tol 0.2%) ---
+  ok   T   @0 m: 288.1500 vs 288.15 (0.0000%)
+  ok   p   @0 m: 101325.0 vs 101325 (0.0000%)
+  ok   rho @0 m: 1.225000 vs 1.225 (0.0000%)
+  ok   a   @0 m: 340.2939 vs 340.294 (0.0000%)
+  ok   T   @1000 m: 281.6500 vs 281.65 (0.0000%)
+  ok   p   @1000 m: 89874.56 vs 89876.3 (0.0019%)
+  ok   rho @1000 m: 1.111642 vs 1.11164 (0.0002%)
+  ok   a   @1000 m: 336.4339 vs 336.435 (0.0003%)
+  ok   T   @2000 m: 275.1500 vs 275.15 (0.0000%)
+  ok   p   @2000 m: 79495.20 vs 79501.4 (0.0078%)
+  ok   rho @2000 m: 1.006490 vs 1.00655 (0.0060%)
+  ok   a   @2000 m: 332.5291 vs 332.529 (0.0000%)
+  ok   T   @5000 m: 255.6500 vs 255.65 (0.0000%)
+  ok   p   @5000 m: 54019.88 vs 54048.3 (0.0526%)
+  ok   rho @5000 m: 0.7361154 vs 0.736429 (0.0426%)
+  ok   a   @5000 m: 320.5294 vs 320.545 (0.0049%)
+  ok   T   @8000 m: 236.1500 vs 236.15 (0.0000%)
+  ok   p   @8000 m: 35599.78 vs 35651.6 (0.1454%)
+  ok   rho @8000 m: 0.5251670 vs 0.525786 (0.1177%)
+  ok   a   @8000 m: 308.0625 vs 308.063 (0.0002%)
+  ok   T   @11000 m: 216.6500 vs 216.65 (0.0000%)
+  ok   p   @11000 m: 22632.03 vs 22632.1 (0.0003%)
+  ok   rho @11000 m: 0.3639175 vs 0.363918 (0.0001%)
+  ok   a   @11000 m: 295.0695 vs 295.07 (0.0002%)
+--- 2. the sea-level identity (exact, not approximate) ---
+  ok   rho(0): 1.225 === 1.225
+  ok   RHO0 is the declared datum: 1.225 === 1.225
+  ok   sigma(0): 1 === 1
+  ok   densityAlt(0): 0 === 0
+  ok   pressureAlt(0): 0 === 0
+  ok   ISA offset: 0 === 0
+  ok   sqrt(sigma(0)) — the EAS factor: 1 === 1
+  ok   propScale.kT at sigma=1 (na): 1 === 1
+  ok   propScale.kV at sigma=1 (na): 1 === 1
+  ok   powerRatio at sigma=1 (na): 1 === 1
+  ok   propScale.kT at sigma=1 (electric): 1 === 1
+  ok   propScale.kV at sigma=1 (electric): 1 === 1
+  ok   powerRatio at sigma=1 (electric): 1 === 1
+  ok   propScale.kT at sigma=1 (turbine): 1 === 1
+  ok   propScale.kV at sigma=1 (turbine): 1 === 1
+  ok   powerRatio at sigma=1 (turbine): 1 === 1
+  ok   propScale.kT at sigma=1 (turbo): 1 === 1
+  ok   propScale.kV at sigma=1 (turbo): 1 === 1
+  ok   powerRatio at sigma=1 (turbo): 1 === 1
+  ok   propScale.kT at sigma=1 (super): 1 === 1
+  ok   propScale.kV at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (turbine, margin 1.6): 1 === 1
+  ok   makeAtmos() with no argument is ISA: 1.225 === 1.225
+--- 3. shape ---
+  ok   T strictly falls to the tropopause
+  ok   p strictly falls to the tropopause
+  ok   rho strictly falls to the tropopause
+  ok   isothermal above 11 km: 216.6500 vs 216.64999999999998 (0.0000%)
+  ok   p keeps falling above the tropopause
+  ok   measured lapse rate: 0.006500000 vs 0.0065 (0.0000%)
+--- 4. density altitude round-trip ---
+  ok   DA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   DA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   DA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   DA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   DA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+  ok   PA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   PA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   PA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   PA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   PA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+--- 5. the offset day ---
+  ok   oatC 35 is ISA+20: 20.00000 vs 20 (0.0000%)
+  ok   hot day is thinner (sigma 0.9351)
+  ok   cold day is denser (sigma 1.0549)
+  ok   hot sea level has a positive DA (694 m)
+  ok   cold sea level has a negative DA (-560 m)
+  ok   temperature alone leaves PA at 0: 0.000000 vs 0 (0.0000%)
+  ok   10 hPa low reads 83.6 m of pressure altitude (~8.4 m/hPa)
+  ok   low QNH is thinner air
+  ok   420 m strip at 35 C flies like 1133 m
+--- 6. the power lapse ---
+  ok   piston power rises monotonically with density ratio
+  ok   an electric motor does not care about the air
+  ok   piston at sigma 0.8 makes 77.4% power
+  ok   Gagg-Ferrar is WORSE than linear in sigma (that is why it is carried)
+  ok   the lapse clamps at zero, never negative
+  ok   a turbine at sigma 1 is exactly rated
+  ok   flat-rated: sigma 0.85 still makes rated power on a 1.26 margin
+  ok   above the flat band the core lapses with sigma (0.6 x 1.26 = 0.756)
+  ok   and a turbine beats a piston in the same thin air
+  ok   with no margin declared a turbine lapses like its core from sea level
+  ok   a margin below 1 reads as 1 — a rating above the core is not a thing
+  ok   the prop scaling is the same three lines with the turbine's own power ratio
+  ok   a blown engine at sigma 1 is exactly rated
+  ok   and still rated AT its critical altitude (sigma 0.864 for 1 500 m)
+  ok   above it the lapse is the piston's own from the critical air — and beats an NA engine
+  ok   the law above the critical altitude is Gagg-Ferrar in sigma / sigmaCrit
+  ok   a ground-boosted blower (critSig 1) is the NA law exactly
+  ok   and so is a blown row that declares no ceiling
+  ok   continuous through the critical altitude
+  ok   the prop scaling passes the blower's ceiling through
+--- 7. the prop scaling is the synthesis, re-derived ---
+  ok   Tstatic  sigma 1 na: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 na: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 1 electric: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 electric: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 0.93 na: 1162.242 vs 1162.2422917353704 (0.0000%)
+  ok   kV2      sigma 0.93 na: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.93 electric: 1228.002 vs 1228.0019177115098 (0.0000%)
+  ok   kV2      sigma 0.93 electric: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.8 na: 984.1902 vs 984.1901900745825 (0.0000%)
+  ok   kV2      sigma 0.8 na: 0.1179349 vs 0.11793492394248208 (0.0000%)
+  ok   Tstatic  sigma 0.8 electric: 1167.889 vs 1167.888524562035 (0.0000%)
+  ok   kV2      sigma 0.8 electric: 0.1179349 vs 0.11793492394248202 (0.0000%)
+  ok   Tstatic  sigma 0.65 na: 778.5227 vs 778.5226522355825 (0.0000%)
+  ok   kV2      sigma 0.65 na: 0.09582213 vs 0.09582212570326674 (0.0000%)
+  ok   Tstatic  sigma 0.65 electric: 1089.789 vs 1089.7892369616577 (0.0000%)
+  ok   kV2      sigma 0.65 electric: 0.09582213 vs 0.09582212570326666 (0.0000%)
+  ok   kV2 scales as sigma for BOTH families (sigma 0.93)
+  ok   electric keeps more static thrust (0.976 vs 0.924) at sigma 0.93
+  ok   kV2 scales as sigma for BOTH families (sigma 0.8)
+  ok   electric keeps more static thrust (0.928 vs 0.782) at sigma 0.8
+  ok   kV2 scales as sigma for BOTH families (sigma 0.65)
+  ok   electric keeps more static thrust (0.866 vs 0.619) at sigma 0.65
+--- 8. every powerplant declares what it breathes ---
+  ok   all 75 rows declare an aspiration
+  ok   every value is 'na', 'turbo', 'super', 'electric' or 'turbine'; only a turbine carries flatK, only a blown row a critAlt
+  ok   the table has both kinds (10 electric, 65 breathing)
+  ok   and 9 turbine row(s) since 2026-09-05
+  ok   and 8 blown row(s) since the blower model (2026-09-05)
+  ok   RHO and ATM.RHO0 are the same datum: 1.225 === 1.225
+--- 9. the surface layer ---
+  ok   no wind set is exactly zero at every height
+  ok   a wind with no reference height is the same at every height
+  ok   the reported wind IS the wind at 10 m: 3.000000 vs 3 (0.0000%)
+  ok   it shears: 2.17 / 3.00 / 3.76 / 4.56 m/s at 1 / 10 / 50 / 200 m
+  ok   and it stops shearing above the surface layer
+  ok   the power law is floored rather than allowed to reach zero
+  ok   rougher ground shears more (5.46 vs 4.05 m/s at 200 m)
+  ok   gusts are milder near the ground (1.73 vs 3.29 m/s of spread)
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+[run_gates] 8/24 jobs done · running HONESTY 45 s, PILOTCANFLY 24 s
+=== PILOTCANFLY ===
+THE SAME JUDGE (the expert vs makePilot departFrom, 4 builds x 18 strips)
+  72 pairs
+THE GEAR
+THE ROW (CONTRACT_FIELDS vs the aerodrome record)
+  396 answers
+THE TECHNIQUE (every PILOT_PROFILES person + the roster as signed on)
+THE WIND
+THE BOUNDARY
+THE WORDS + PURE
+THE TABLE (what each would refuse, strips under 700 m; - = flies it)
+  pilot / build                   w3  mn_strip  nv_strip    tw_ski        w5        w6        w4        w8        w1  mt_strip       w11       w12       w13       w16       w17       w18       w23       w24
+  expert / cub                     -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  expert / jodel                   -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  expert / c172                    -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  expert / c172w                   -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  student / cub                    -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  student / jodel                  -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  student / c172                   -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  student / c172w                  -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:brian / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:brian / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:brian / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:brian / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:bryce / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:bryce / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:bryce / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:bryce / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:remy / cub                -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  roster:remy / jodel              -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  roster:remy / c172               -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  roster:remy / c172w              -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:megan / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:megan / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:megan / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (18.3 s)
+GATE PILOTCANFLY: PASS
+=== STABILATOR ===
+ok   A        the Cub with tail.ctl absent / null / 'elevator' / junk: the same def to the byte; elevTau 0.5077, no elevTauDn (none)
+ok   B        up 50 -> 30, down 0 -> 4 (the default); none stated -> 14 / 4; off: every key gone
+ok   C        a stabilator at 20.94 deg each way flies elevTau 0.500000 (the 40 % elevator: 0.5); pitch moment per stick -5496.2 against -5515.6 N m (0.35 %)
+ok   D        a 16 / 4 stabilator: nose-up -4210.0 and nose-down -1060.4 N m per unit of stick, 3.970 x (4 wanted)
+ok   E        the tail section 16.092 -> 19.553 kg: +3.461 (the pivot tube, bearings and balance: 3.430 on 2.48 m2)
+ok   F        stAllMove 1: tail.ctl stabilator, 16 up / 3 down; off: {"ctl":null,"stabUp":null,"stabDn":null}
+ok   G        all-moving: elevR quarter 16.0 deg at 27 % of the chord, elevL quarter 16.0 deg at 27 % of the chord; fixed stab skins 0, elevator hinge hardware 0, layer errors 0
+ok   G        stab + elevator (as before): elevR declared 28.0 deg, elevL declared 28.0 deg; fixed stab skins 8
+GATE STABILATOR: PASS
+=== CTXRESTORE ===
+PASS the page is on the phone profile (the studio room)
+PASS the garage scene stands in the studio with its baked reflections (scene.environment; bakes 1)
+PASS the renderer's canvas is reachable
+PASS the restore re-baked the studio (STUDIO.restores 0 -> 1)
+PASS the scene's environment is a NEW texture after the restore (the old render target's pixels went with the context)
+PASS the wing span slider exists
+PASS the negative control: right after a move the autosave does NOT hold it yet (wgSpan 10.7, moved to 16.55) - the 400 ms wait is real
+PASS after the pause the autosave holds it (wgSpan 16.55)
+PASS a move followed AT ONCE by pagehide is in the autosave (wgSpan 29.95, moved to 29.95)
+GATE CTXRESTORE: PASS
+=== TESTFIELD ===
+THE WORLD
+  made in 7 ms, 0.4 MB of heap (the analytic world: 5064 ms)
+  ok   world.flat: true on the test field, false on the analytic world
+  ok   the test field is made in < 100 ms (7)
+  ok   the test field takes < 8 MB of heap (0.4)
+  ok   the ground is 0 at the strip, the old peak, the old sea, the corners and past them
+  ok   no water off the Lab's lane: the strip, the old peak, the old sea, the corners (waterH -Infinity)
+  ok   HOME and the Lab's water lane (SEA) alone in the registry (HOME, SEA)
+  ok   HOME is the analytic record at its apron end (place, line, heading, width, elevation), 2325 m long (13/31), touchdown 20 % in (1100 -> 2325 m)
+  ok   HOME is paved on the test field (surface 5)
+  ok   its site: the hangar, the one building
+  ok   no tree (0)
+  ok   no settlement, road or building box
+  ok   no generated strip, no river, no bake lake (the Lab's lane is its own rectangle)
+  ok   grass everywhere off the strip, paved on it
+THE WATER
+  the lane: 2000 x 200 m, centre -1100, -320, spawn -135,-320, touchdown target -1700,-320
+  ok   its middle: water at 0 over a bed under 2 m, surface WATER
+  ok   its spawn on the water, over 2 m deep
+  ok   the water is the rectangle 2040 x 212 m at level 0 exactly (25083 points)
+  ok   water to its registry box's margin (20 m ends, 6 m sides)
+  ok   dry grass at 0 just past it
+  ok   clear of HOME and of the painted name (its band to 110 m off the centreline; the water's edge 214 m off)
+  ok   on the side away from the apron
+THE TRUNK
+  ok   without the switch the analytic world stands whole (SEA, 24686 trees, 528 reaches, the peak)
+  ok   makeWorld(0, {}) is the analytic world
+THE PAGE
+  ok   the loader publishes the Test field in FLYDIY_WORLDS
+  ok   the loader boots the test field (no island fetched)
+  ok   the world's boot passes flat on the test field
+  ok   the physics worker makes the same flat world
+  ok   the phone's flight variant boots the test field (the sessionStorage intent)
+THE CIRCUITS
+  cub: STOPPED completed at HOME, 356 s, touchdown 0.96 m/s at 56 km/h (75 s wall)
+  ok   cub flies the circuit on the test field and arrives
+  jodel: STOPPED completed at HOME, 384 s, touchdown 1.38 m/s at 67 km/h (117 s wall)
+  ok   jodel flies the circuit on the test field and arrives
+  c172: STOPPED completed at HOME, 367 s, touchdown 1.13 m/s at 85 km/h (128 s wall)
+  ok   c172 flies the circuit on the test field and arrives
+  c172f (floats, the water lane): STOPPED completed at SEA, 377 s; run on the water 347.7 m (23.5 s), touch -554.1, -318.9 (3 m deep) at 0.39 m/s, stop -921.4,-320, widest 1.3 m off the centreline afloat, top 307 m
+  ok   the Cessna on floats flies the water circuit off the Lab's lane and stops on it
+  cub on the analytic world: STOPPED completed at HOME, 363 s
+  cub on the test field, analytic strip: STOPPED completed at HOME, 366 s
+  ok   the Cub flies the same circuit on the analytic world as on the flat field, same strip (363 s vs 366 s, the same phases)
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  33 checks, 0 failed
+GATE TESTFIELD: PASS
+=== ASSETBUDGET ===
+camp 10 props + levels, infra 15 props + levels
+  8 report scenery: 17 props, worst L0 heating_plant 59999 tris, 6 without levels, 0 / 35 map slots without a KTX2 twin
+  8 report cars: 8 props, worst L0 car_conquer_body 17013 tris, 5 without levels, 0 / 13 map slots without a KTX2 twin
+  8 report pier: 101 props, worst L0 car_buick 94500 tris, 1 without levels, 0 / 317 map slots without a KTX2 twin
+  8 report props: 48 props, worst L0 cart_tool_cab 80112 tris, 8 without levels, 0 / 204 map slots without a KTX2 twin
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":918}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.3,"holdSlide":14.5,"to15m":272,"stripLeftAtLiftoff":119,"wallS":255}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4511,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":900}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":134.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":418}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+[run_gates] 15/24 jobs done · running HONESTY 75 s, METKIT 15 s
+[run_gates] 15/24 jobs done · running HONESTY 105 s, METKIT 45 s
+[run_gates] 18/24 jobs done · running HONESTY 135 s
+[run_gates] 18/24 jobs done · running HONESTY 165 s
+[run_gates] 18/24 jobs done · running HONESTY 195 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 18 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 48 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 78 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 108 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 138 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 168 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 198 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 228 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 258 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 289 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 319 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 349 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 379 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 409 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 439 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 469 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 499 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 529 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 559 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 589 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 619 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 649 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 679 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 709 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 739 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 769 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 799 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 829 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 859 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 889 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 919 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 949 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 979 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1009 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1039 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1069 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1099 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1129 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1159 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1189 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1219 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1249 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1279 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1310 s
+[run_gates] 19/24 jobs done · running SIMWORKER-PAGE 1340 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 17 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 47 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 77 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 107 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 137 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 167 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 197 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 227 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 257 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 287 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 317 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 347 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 377 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 407 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 438 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 468 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 498 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 528 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 558 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 588 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 618 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 648 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 678 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 708 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 738 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 768 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 798 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 828 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 858 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 888 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 918 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 948 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 978 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 1008 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 1038 s
+[run_gates] 20/24 jobs done · running SIMWORKER-PLACE 1068 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 0 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 30 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 60 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 90 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 120 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 150 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 180 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 210 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 241 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 271 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 301 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 331 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 361 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 391 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 421 s
+[run_gates] 21/24 jobs done · running SKIP-AMPHIB 451 s
+===== EXIT 124 2026-12-24T00:18:54Z

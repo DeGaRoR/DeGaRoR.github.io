@@ -1,7 +1,7 @@
-RUNNING zones-full-1-d  PASS 133 / FAIL 13 / NO VERDICT 0
+RUNNING zones-full-1-d  PASS 139 / FAIL 14 / NO VERDICT 17
 zones-full-1-d (WORKER-2, a share of zones-full-1, * World's full run of world/zones): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d, built once in flyDiy (node tools/build.js, not committed); each line: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, one line at a time; a gate with no GATE line (or [spawn error] ETIMEDOUT / exit code null) alone: --jobs=1, timeout 1900
 verdicts from each gate's own GATE line(s) only; every gate id checked on the ref first (none missing, so no ENV); DERIVED is not in this share (WORKER-2 runs it by shard)
-lines run: 6 of 10; not run yet: L19 L20 L21 L22
+lines run: 7 of 10; not run yet: L20 L21 L22
 
 L13 FLIGHTREC        PASS  GATE FLIGHTREC: PASS
 L13 STOL             PASS  GATE STOL: PASS
@@ -149,6 +149,30 @@ L18 TUTORWALK        PASS  GATE TUTORWALK: PASS
 L18 SNAPSHOTS        PASS  GATE SNAPSHOTS: PASS
 L18 LOAD             PASS  GATE LOAD: PASS
 L18 BUILT            PASS  GATE BUILT: PASS
+L19 ATMOS            PASS  GATE ATMOS: PASS
+L19 PILOTCANFLY      PASS  GATE PILOTCANFLY: PASS
+L19 STABILATOR       PASS  GATE STABILATOR: PASS
+L19 CTXRESTORE       PASS  GATE CTXRESTORE: PASS
+L19 TESTFIELD        PASS  GATE TESTFIELD: PASS
+L19 ASSETBUDGET      PASS  GATE ASSETBUDGET: PASS
+L19 SKISARDENT       FAIL  GATE SKISARDENT: FAIL (1)
+L19 DMGFPS           NO VERDICT  (cut; alone run pending) 
+L19 PAVEXACT         NO VERDICT  (cut; alone run pending) 
+L19 ROADLOD          NO VERDICT  (cut; alone run pending) 
+L19 GEO              NO VERDICT  (cut; alone run pending) 
+L19 PRECISE          NO VERDICT  (cut; alone run pending) 
+L19 RAYINDEX         NO VERDICT  (cut; alone run pending) 
+L19 ENGINE           NO VERDICT  (cut; alone run pending) 
+L19 SIMWORKER-PAGE   NO VERDICT  (cut; alone run pending) 
+L19 SIMWORKER-EDGES  NO VERDICT  (cut; alone run pending) 
+L19 SIMWORKER-PLACE  NO VERDICT  (cut; alone run pending) 
+L19 SKIP-AMPHIB      NO VERDICT  (cut; alone run pending) 
+L19 STRUTOPT         NO VERDICT  (cut; alone run pending) 
+L19 HONESTY          NO VERDICT  (cut; alone run pending) 
+L19 METKIT           NO VERDICT  (cut; alone run pending) 
+L19 WATERDAMP        NO VERDICT  (cut; alone run pending) 
+L19 PLAYER           NO VERDICT  (cut; alone run pending) 
+L19 PILOTS           NO VERDICT  (cut; alone run pending) 
 
 FAIL rows, word for word:
   L13 INSTANT:
@@ -271,5 +295,7 @@ FAIL rows, word for word:
     FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
     FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
     FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  L19 SKISARDENT:
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 
 SKIPs: none
