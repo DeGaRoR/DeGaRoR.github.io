@@ -15,3 +15,6 @@ card L06 start 2026-12-24T02:46:18Z
 card L06 end 2026-12-24T02:47:30Z
 card L07 start 2026-12-24T02:47:45Z
 card L07 end 2026-12-24T03:07:19Z
+L01: IMPSHARE added to the alone reruns: its 'page call took over 150 s' came during L01 with a cgroup OOM kill of a chrome at 00:13:31 (and a node at 00:29:57); kept FAIL until the alone run says otherwise 2026-12-24T03:08:02Z
+card L08 start 2026-12-24T03:08:05Z
+card L08 end 2026-12-24T03:13:20Z

@@ -61,3 +61,12 @@ L07 FRAMECOST              FAIL (23)
 L07 AUDIO                  PASS
 L07 DMGPAGEW               FAIL
 L07 ROUGHWHEEL             PASS
+L08 WXMENU                 PASS
+L08 GEARFALL               PASS
+L08 BENCHTIME              PASS
+L08 CERTGATES              PASS
+L08 BENCH                  PASS
+L08 VILLAGE                PASS
+L08 STAGES                 PASS
+L08 SPITFIX                PASS
+L08 TANKTAIL               FAIL
