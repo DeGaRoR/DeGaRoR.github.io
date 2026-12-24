@@ -1,1 +1,13 @@
-RUNNING deform-skisbis2-a
+RUNNING deform-skisbis2-a: control (a) in; the four pairs running
+
+== control (a), e3848d64a1cbc54881415a11b3e9864f6bde1763 (claude/a0-brutus-1 tip), HEAD checked, built (uncommitted) ==
+plain (no hook, own worktree):
+| skis_packed | packed | 1850 | landing | STOPPED, td - m in | - | - | sink - m/s | -9364 | 0 / 0 | 0 | 0 y / 0 b |
+  mass 1850 kg, fuel 492 L, td -, touchdown speed -, sink -, run -, speed at the top end -, phase STOPPED (t 3), damage 0 yields / 0 breaks
+  the pilot's first word, t 0.0: "strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there"
+FUEL_L=144 (temporary hook in a scratch worktree, fuel_hook.diff, never committed):
+| skis_packed | packed | 1850 | landing | STOPPED, td - m in | - | - | sink - m/s | -9364 | 0 / 0 | 0 | 0 y / 0 b |
+  mass 1850 kg, fuel 492 L: THE HOOK DID NOT MOVE MASS OR FUEL. It sets spec.fuel.litres (the card's fuel is {"litres":492,"tank":"wing"}), but the sim's fuel comes from the built nodes' mFuel (src/viewer/sim_host.js), so the forced total never reached the sim.
+  the same refusal at t 0.0: "strip-too-short: ... 210 m of strip for a 246 m landing run - not going there"
+
+READING: in this container, on the brutus-1 tip, the PACKED LANDING is never flown. The pilot refuses the strip at t 0 and the aircraft stays STOPPED at HOME (the trace: s 9469 m, ground 30.6 m), so neither the BAD run past the top end at 10.8 m/s nor master's 1.1 m/s slide appears here. The same was seen on c361a101f in skis-1.
