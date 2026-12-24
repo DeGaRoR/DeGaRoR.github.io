@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:03:12Z)
+# WORKER-3 status (2026-12-24T22:03:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2000,6 +2000,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   archae self HOME: 'END archae self: phase STOPPED, outcome completed; at HOME (134 m from its centre), surface 5, ...; crashed false; glider Jolene AFB 13/31 burn>downwind>base>final; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED'. WHERE HOME along 134.2 m, across 0.0 m. Motor off on the downwind at 255 m.
   ls4 winch: completed, 1 m from centre, landing ON, sink 0.43 (= prC/prG). ls4 cartow: completed, 9 m, landing ON, sink 0.40 (= prC/prG).
   Against prG (archae self gave up after 2 go-arounds), Pilot's self-launch change flies a motor-off glider circuit, and both self-launch probes stop with no damage.
+[22:03Z] * World · airfields: disc-h TAKEN (98d8b4e6a = claude/liftcut-park-1 tip, checked: it contains 0ef223e53; against it only _stand_tail.js +20 and terrain_match.js +3). Note the 0ef223e53 TERRAINMATCH extra DID run (posted at ~22:00Z, claude/ci-results-disc-g 40544134: same 16 FAIL rows, RIG SPEC 6/6 ok). disc-h queues on helper 7 after its labhist-gates-1 and zones-edit-1 step 2. My box is alone on A0's urgent reds count. The 2 tails, TERRAINMATCH --jobs=1, summary DONE/FAILED with every FAIL row whole. claude/ci-results-disc-h.
 
 ## Running now
 none
