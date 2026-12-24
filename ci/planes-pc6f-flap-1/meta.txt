@@ -5,3 +5,4 @@ first-parent commits: 63
 end GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 flaps.ldg 0.00
 end BAD d5a14527c8 flaps.ldg 0.70
 probe index 30 a08c64eaf flaps.ldg 0.00
+probe index 46 5f7a51cb3 flaps.ldg 0.70
