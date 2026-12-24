@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 16:46Z
+# WORKER-2 status, 2026-12-24 16:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **ef2-gates-1/P1**, started 16:26Z
+- **twin-posewin-3**, started 16:51Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1002,6 +1002,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:36 gb-1 (A0 for * Perf Lead; 31114ef1a, _grp_bounds.js gamer: garage, Cessna roll-out, Twin Otter v2 roll-out) queued after ef2-gates-1. The Twin Otter v2 card is tools/perf/twinotter/v2.json on claude/twinotter-perf-wip (no Twin_Otter_v2 / twin_v2 file there); it is used for arm 3 and the summary says so
 - 16:38 check: ef2-gates-1 P1 running ([run_gates] 4/6 jobs done · running ROUNDTRIP 721 s); queue: twin-posewin-3 > EDITFASTEQ S01 > S23 > gb-1. HELPER-A b2reds-1; HELPER-D zones-w17-1 B finishing; HELPER-I archived. No new OOM kill
 - 16:46 hlodrt-1 (* World; 2a9102e6f claude/world-hlodrt vs master side 88761dc5a claude/a0-brutus-1, its ancestor; 10 gates --jobs=2, each side its own task; by-name table NEW / master's; FRAMECOST counts with the recording fake GL, so it runs; any line naming programs quoted for both sides) queued after gb-1 (A0's jobs first; zones-w17-1 is on HELPER-D, so 'after zones-w17-1' holds in queue order)
+- 16:51 ef2-gates-1 PART P1 (607522885, ls-remote checked): CAGEFIT, ACCEPT, ROUNDTRIP, COMMITHYGIENE PASS; EDITFAST FAIL (1 row): '1a the loop's 0.1 s tick lays the flight screen out only outside the garage <- its flLayout calls: flLayout();'; FRAMECOST FAIL (9): the SAME 9 rows as rg-gates-1 on 9fe82293e (cub / cessna boot/garage:landing counters), word for word. EDITFASTEQ shards after twin-posewin-3 (running in wtfix; wt's build kept)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1010,6 +1011,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ef2-gates-1/P1 | 16:51 | end |  |
 | twin-posewin-2 | 16:26 | end | DONE twin-posewin-2: TWIN_BISECT_OK; HEAD 44d472cf1862e39f66c44156a133b713611b74b2 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); twin_bisect --mode page --posewin exit 0 16:26:01; -- the POSEWIN lines |
 | wingfence-g5 | 16:13 | end | wingfence-g5: spec br vs ba: .engines[0].x: 1.0170318044861983 / 1.0153461823379826; engines br vs ba0 (no fence): .engines[0].x: 1.0170318044861983 / 1.0170317753047577; branch gates: STOL: PASS FINALCLEAR: PASS CLIP: PASS COMMITHYGIENE: PASS GEOPARITY: PASS JOINPARITY: PASS; br: HEAD 99fedb1003c9039b2b64ccddb27854e9a5e3c123 checked (git rev-parse HEAD in /workspace/wt); ba: HEAD 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 checked (git rev-parse HEAD in /workspace/wtfix); ba: ci_input/ copied in from 99fedb1003c9039b2b64ccddb27854e9a5e3c123 (git archive): ci_input/wingfence-g2/probe2.js ci_input |
 | twin-weld-1 | 16:06 | end | DONE twin-weld-1: v1, v2, v2-WIN; HEAD d8e872ec88ed003bc03075ee02524c49d412da61 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); v1: exit 0 16:00:30; v2: exit 0 16:03:35; v2-WIN: exit 0 16:06:38; -- AIRCRAFT WELD, OWNERS, PAGE and TWIN_BISECT_OK / FAILED lines; 3:PAGE v1 (laptop): frame 63.4 ms (p90 67.38), render 20.19 / draws {"other":581} / tris {"other":6136252} / programs 215 / tex uploads: 1326 calls on 60/60 frames, 1.53 MB / boot 143 s, roll-out 1 s, page errors 108; 6:   OWNERS (draws / tris / verts / geo KB / non-indexed geos / side / attributes):; 44:   |
