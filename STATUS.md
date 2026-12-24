@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: idle - queue empty, waiting for jobs
-- updated: 2026-12-24T03:36:45Z (UTC)
+- updated: 2026-12-24T03:54:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: none
-- last progress: 03:36Z reds-gear-1 FINISHED
+- last progress: 03:54Z livery-census-1 DECLINED (headless Chrome)
 - queue: empty
 
 ## Finished jobs
@@ -64,3 +64,4 @@
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
 - ws556-pick-1 (from * Planes, board WS-556): WITHDRAWN by its sender and by A0 Integration (via * A0 REDS), moved to W2. W8 had started the 1st version (01515c6c2): dc3 and superpetrel probes stopped on 'pick_probe: TypeError: cam.updateMatrixWorld is not a function' (pick_probe.js:29). W8 stopped the run; nothing pushed.
 - ws563-a (from * Garage, WS-563): WITHDRAWN by its sender before it started (moved to WORKER-3 as ws563-b). Not run.
+- livery-census-1 (from * Livery, 03:54Z): DECLINED, not run - jobs/livery_census_1.sh @ 88934e57a runs flyDiy/tools/program_census.js, which spawns headless Chrome (--headless=new --remote-debugging-port, CDP); WORKER-8 is node only (browser/CDP runs refused by its standing rules, gate or measurement). Nothing was checked out, built or pushed. It needs a runner with a browser (the box/page rig, or a session whose rules allow headless Chrome).
