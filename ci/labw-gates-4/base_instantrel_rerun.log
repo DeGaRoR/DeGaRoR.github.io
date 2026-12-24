@@ -1,0 +1,115 @@
+[run_gates] 0/3 jobs done · running INSTANTREL/0 30 s, INSTANTREL/1 30 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 60 s, INSTANTREL/1 60 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 90 s, INSTANTREL/1 90 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 120 s, INSTANTREL/1 120 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 150 s, INSTANTREL/1 150 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 180 s, INSTANTREL/1 180 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 210 s, INSTANTREL/1 210 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 240 s, INSTANTREL/1 240 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 270 s, INSTANTREL/1 270 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 300 s, INSTANTREL/1 300 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 330 s, INSTANTREL/1 330 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 360 s, INSTANTREL/1 360 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 390 s, INSTANTREL/1 390 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 420 s, INSTANTREL/1 420 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 450 s, INSTANTREL/1 450 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 480 s, INSTANTREL/1 480 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 511 s, INSTANTREL/1 511 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 541 s, INSTANTREL/1 541 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 571 s, INSTANTREL/1 571 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 601 s, INSTANTREL/1 601 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 631 s, INSTANTREL/1 631 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 661 s, INSTANTREL/1 661 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 691 s, INSTANTREL/1 691 s
+[run_gates] 0/3 jobs done · running INSTANTREL/0 721 s, INSTANTREL/1 721 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 24 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 54 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 84 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 114 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 144 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 174 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 204 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 234 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 264 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 294 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 324 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 354 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 384 s
+[run_gates] 2/3 jobs done · running INSTANTREL/2 415 s
+=== INSTANTREL ===
+--- shard 0/3 (726.6 s) ---
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  wgSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (34.9 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (32.3 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (26.2 s)
+  s1X          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (31.8 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the sit turned under the crew)  (30.8 s)
+  seatH        previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (39.5 s)
+  gearPos      the wheels moved 44.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (30.2 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (29.2 s)
+  gm1Ang       (no visible slider)
+  wall dc3: 726 s (boot 344 s; slowest rows seatH 40 s, wgSpan 35 s, wgChord 32 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (750.4 s) ---
+== petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (63.1 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (26.2 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (26.9 s)
+  s1X          (no visible slider)
+  s1Z          previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (33.8 s)
+  seatH        previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (29.7 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (24.2 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1018/1018  same  (noise 5)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (25.9 s)
+  gm1Ang       (no visible slider)
+  wall petrel: 750 s (boot 389 s; slowest rows wgSpan 63 s, s1Z 34 s, seatH 30 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (416.5 s) ---
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.7 s)
+     @104 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @121 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5197:30) < releaseSteps (_cage_ui.js:2577:34) < releaseSteps.next (<anonymous>)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5197:30) < releaseSteps (_cage_ui.js:2577:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.3 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.0 s)
+  s1Z          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the sit turned under the crew)  (12.2 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (16.8 s)
+  gearPos      (no visible slider)
+  gearRetFrac  (no visible slider)
+  gm1Ang       (no visible slider)
+  wall cub: 416 s (boot 303 s; slowest rows seatH 17 s, s1Z 12 s, wgSpan 12 s)
+  1 row(s) differ
+GATE INSTANTREL: FAIL (1 row(s) differ)
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+INSTANTREL FAIL   750.4 s  [3 shards]
+total            750.4 s
+wall            1143.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

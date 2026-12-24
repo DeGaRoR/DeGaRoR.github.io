@@ -1,0 +1,18 @@
+JOB labw-gates-4 (job file labw-gates-4.txt @ 6f367acd124706159337313529b98553c95d1171)
+BRANCH = cb742a7272a150e9f4f817688fc543ed135aeeb5 (claude/ready/lab-workers-4); worktree HEAD check: git rev-parse HEAD = cb742a7272a150e9f4f817688fc543ed135aeeb5 (OK)
+BASE   = e8a37d976ab271f36f4ba03f912349c94c5ddc6c (claude/ready/lab-workers-3); worktree HEAD check: git rev-parse HEAD = e8a37d976ab271f36f4ba03f912349c94c5ddc6c (OK)
+UTC start: Thu Dec 24 18:07:22 UTC 2026
+UTC end:   Thu Dec 24 22:33:06 UTC 2026
+nproc: 4
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+node -v: v22.24.0
+Per-side times: branch_times.txt, base_times.txt, *_instantrel_rerun_times.txt
+Commands (each side in its own detached worktree: git worktree add --detach /workspace/w/<side> <sha>; run from /workspace/w/<side>/flyDiy; logs kept outside the worktrees):
+  node tools/build.js > <side>_build.log 2>&1
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,INSTANTREL,FLYPOSE,UISMOKE,BOOT,BOOTLIFT,CREWLOAD,CREWSEATS,STAGES,LAZY,LABEND,COMMITHYGIENE > <side>.log 2>&1
+  (INSTANTREL rerun alone, sharded gate, after the side's run, nothing else running:)
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL > <side>_instantrel_rerun.log 2>&1
+Sides run one after the other: branch (gates 18:07-20:00, rerun 20:05-20:24), base (gates 20:25-22:07, rerun 22:09-22:28). Container timing.
