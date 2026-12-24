@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T00:40:09Z (UTC)
+- updated: 2026-12-24T00:44:09Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (wxhw-probe2 here; brutus1-pav on heads-1). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE. Nothing running HERE; brutus1-pav on heads-1. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -25,13 +25,13 @@
 
 ## Running
 - brutus1-pav (from * A0 Assist; card eb1e680a2 = claude/a0-brutus-1, built; file brutus1-pav.txt @0e3155621; MICRO, PAVEMENT, WORLDRENDER, ROADLOD, PROGRAMS, ROUNDTRIP, COMMITHYGIENE at --jobs=1, all node; card reds then on master 9bc7a13a5): first queued on roster-cards (busy ~40 min more on a Planes job), moved at 00:4xZ to heads-1, which is free; roster-cards drops its copy. out: claude/ci-results-brutus1-pav
-- wxhw-probe2 (from * World · airfields, WS-549, a PROBE; f70831e6e = claude/wx-hw-probe2, built; _hw_diff_probe.js through its own gate copy _hw_probe_gate.js, node only): HERE since 00:29Z. out: claude/ci-results-wxhw-probe2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- wxhw-probe2 (from * World · airfields, WS-549, a PROBE; f70831e6e, built; HERE): DONE 00:44Z. The whole stdout is in probe_stdout.log. The gate copy gave 'GATE HOUSEWORKER: FAIL (1)'; 38 entries, 228 differing parts. In EVERY differing part the ONLY material difference is the uniform FSMOKE_U.uSmokeLit: 0.5412686252532005 (local) vs 0.541622887908555 (cold), the same pair everywhere. out: claude/ci-results-wxhw-probe2
 - brutus1-g4 (from * A0 Assist; card df5e50ba9 built vs master 9bc7a13a5; heads-1 helper, 21:46Z-00:25Z): DONE. Card 74 PASS / 5 FAIL / 0 NV of the 79 node gates; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP, DMGDETERMINISM, DMGGLASS, LAZY, FLOATDUP). All 5 reds PASS on master, so all 9 rows are NEW:
   - HOUSEWORKER (3): cold/warm/partial '470 / 508 ... differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut'.
   - MEDIA (2): 'index.html grew 0.50 MiB over HEAD against the 0.3 MiB one build may add'; 'index.html names career_core.98c7191e.js: not tracked by git'. heads-1 notes both may come from building the sources locally, not from the code (not verified).
