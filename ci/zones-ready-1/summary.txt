@@ -15,3 +15,5 @@ STEP 1 COOK on world/zones-ready ec59d82fc4a5cdc7d1ba06f0b3c5d41f4603d98a (fresh
   COOK COMMIT c880f32d88e1c3262fa364e21f28b5cf03e66d40 "zones-ready-1 cook (WORKER-3)"
   COMMITHYGIENE: GATE COMMITHYGIENE: PASS
   pushed fast-forward ec59d82fc..c880f32d8 -> world/zones-ready (no force)
+
+STEP 2 side A (c880f32d8, built) done: runner exit 1, every gate has its GATE line(s), no kill; side B running.
