@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 13:03Z
+# WORKER-2 status, 2026-12-24 13:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **skihold-1/b**, started 11:04Z
+- **skihold-1/h-trace**, started 13:05Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -951,6 +951,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:54 skihold-1 add (* Pilot): h 3f0b1e95b, _skis_ardent --case skis_packed --legs to --trace (built here, throwaway wta16) right after part b and before zones-fix-3; pushes h_direct.log + the tsv + summary 'PART h-trace DONE' (final phase/t, ALL says) add-only to claude/ci-results-skihold-1
 - 13:02 skihold-1 part b: my 2 h task cap cut run.sh at 13:01:37 (two sides of ~55 min each did not fit; my misjudgement); B's run_gates ran on (16 of 17, TAILWHEEL); the tail (reruns, B in, PART b DONE) finishes in a new task. h-trace and zones-fix-3 follow it
 - 13:03 check: part b's B on its last job (TAILWHEEL); tail, h-trace and zones-fix-3 queued in order. HELPER-A floatkit-r6; HELPER-D skihold-1 q. No OOM since 08:03
+- 13:03 zones-fix-3's waiting task stopped before it ran anything (its 2 h cap started at 12:22 and would cut it mid-run); relaunched fresh when the h-trace ends
+- 13:06 skihold-1 PART b DONE (2af05198f, corrected d8827f2e2): b (brutus-1 + SKI-HOLD) and B (brutus-1) the SAME on all 9 gates and every row: SKISARDENT FAIL (2), SKIS FAIL (5), UNIFY, ALTIPORT (3 shards), TAILWHEEL (1), TAKEOFF red on both; SKISFLY, SNOWFLY, PILOT PASS. (The first push listed run_gates' timing table as rows 'only on one side'; corrected.) h-trace running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -959,6 +961,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| skihold-1/b | 13:05 | end |  |
 | deform-skimu | 10:56 | end | DONE FIX: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS / BASE: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS; FINDING: the same verdicts on both sides (8 PASS, SKISARDENT FAIL (1)), but SKISARDENT trades one red row for another. FIX passes the PACKED LANDING (run 224 m, 41 m past the end, REPORTED; BASE: the overrun into the bank, 4511 yields) and FAILS the PACKED TAKE-OFF: "off in null m (null m left)" - the PC-6 on skis never leaves TAXI in  |
 | floatkit-r5 | 09:50 | end | DONE floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 1 of 8, B 2 of 8; FINDING: ROLLANIM is flaky on BOTH sides, the same way - 3 FAILs in 16 alternating runs, REF 1 / B 2, with two failure modes: (1) G1037 THE CHECK 96.1 B/frame when the bound's "linkage snap" measured 0.0 (B run 4; as in r3 and r4's REF run 3), and (2) G1115 THE FIXED ROLL 64.1 B/frame against a bound of 64 (B run 6, REF run 7) - a 0.1 B/frame overshoot. Neither is REF's: the four card re-bake fixed "four" (efx: the saved file is the bake); ENGCONFIG still FAILs on pushpu |
 | floatkit-r4 | 09:26 | end | DONE floatkit-r4: four.json leaves + ROLLANIM alone 3 runs a side; FINDING: THE CHECK is 96.1 bytes / frame on EVERY run, both sides (and THE ROLL 16.1). What moves is the BOUND: 64 + "the linkage's snap", measured each run - 98.0 or 96.9 in the passing runs, 0.0 in the one FAILING run (REF run 3, as in r3's line). So ROLLANIM's red is the snap allowance measuring 0.0 on that run, not REF allocating more; B can hit it the same way (its six runs here all measured the snap). run_gates prints a check's row only when it fails, so the passing runs above show "(no G1037 line)"; the six runs of the g |
