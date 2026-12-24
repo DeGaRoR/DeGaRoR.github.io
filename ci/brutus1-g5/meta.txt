@@ -11,3 +11,12 @@ a_card_DERIVED_s11.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; 
 a_card_DERIVED_s11.log: end 2026-12-24T04:30:10Z, ===== EXIT 0 2026-12-24T04:30:10Z
 a_card_DERIVED_s12.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 1.63 1.64 1.61 1/150 27791; start 2026-12-24T04:30:10Z
 a_card_DERIVED_s12.log: end 2026-12-24T04:43:31Z, ===== EXIT 1 2026-12-24T04:43:31Z
+NOTE (runner bug, fixed at 2026-12-24T04:43:59Z): the first task named each log one shard behind (a bash 'local n=... f=...$n' expanded f before n was set), and the meta lines above for that task carry the wrong names. Each log was renamed to the shard its own first line (--shard=i/18) and its own 'SHARD i/18' line name: s.log->s09, s09->s10, s10->s11, s11->s12. Log contents untouched (their '=====' header lines still show the old file name).
+a_card_DERIVED_s13.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 0.70 1.29 1.48 2/156 28057; start 2026-12-24T04:44:05Z
+a_card_DERIVED_s13.log: end 2026-12-24T04:55:18Z, ===== EXIT 0 2026-12-24T04:55:18Z
+a_card_DERIVED_s14.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 1.03 1.35 1.46 1/150 28167; start 2026-12-24T04:55:18Z
+a_card_DERIVED_s14.log: end 2026-12-24T05:07:06Z, ===== EXIT 0 2026-12-24T05:07:06Z
+a_card_DERIVED_s15.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 1.18 1.34 1.41 1/151 28210; start 2026-12-24T05:07:06Z
+a_card_DERIVED_s15.log: end 2026-12-24T05:18:47Z, ===== EXIT 0 2026-12-24T05:18:47Z
+a_card_DERIVED_s16.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 1.39 1.48 1.45 1/149 28254; start 2026-12-24T05:18:47Z
+a_card_DERIVED_s16.log: end 2026-12-24T05:30:48Z, ===== EXIT 0 2026-12-24T05:30:48Z
