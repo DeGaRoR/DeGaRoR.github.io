@@ -9,7 +9,7 @@ grep -E "GATE FRAMECOST" /tmp/reds-bis/fc.log | tail -1
 awk '
 /^  (cub|cessna) · / { split($0, h, " "); plane = h[1] }
 { line = $0; sub(/^ +/, "", line); n = split(line, f, /  +/) }
-f[1] ~ /^boot\/garage:(firstFrame|landing|restore)\/(draws\.total|three\.frustumTests|gl\.calls|bytes\.bufferData|bytes\.uniforms|three\.updateMatrixWorld)$/ ||
+f[1] ~ /^boot\/garage:(firstFrame|compile|landing|restore)\/(draws\.total|three\.frustumTests|gl\.calls|bytes\.bufferData|bytes\.uniforms|three\.updateMatrixWorld)$/ ||
 f[1] == "stand/world.terrainH" { printf "ROW %s %s %s %s %s\n", plane, f[1], f[2], f[3], f[4] }
 ' /tmp/reds-bis/fc.log | sort -u > /tmp/reds-bis/rows.txt
 cat /tmp/reds-bis/rows.txt
