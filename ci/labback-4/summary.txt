@@ -1,4 +1,4 @@
-RUNNING labback-4: batch 1 of 1 since 2026-12-23T23:30:42Z
+DONE labback-4 on 487066681: PASS 4 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 of 10; red: LINEUP,TAXICLEAR,TOUR,ALTIPORT,UNIFY
 LABEND PASS
 LINEUP FAIL | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s (+5 more FAIL rows in G1.log)
 TAXICLEAR FAIL [4 shards: FAIL,FAIL,FAIL,PASS] | FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2) (+10 more FAIL rows in G1.log)
