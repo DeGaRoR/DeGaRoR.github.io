@@ -1,0 +1,3 @@
+build exit 0 wall 3 s
+R1 start 20:01:50
+R1 exit 1 wall 323 s 20:07:13

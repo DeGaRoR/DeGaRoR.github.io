@@ -1,0 +1,1 @@
+sha: a802c012eb85a1afa9aa20b3179b4357cdebe60b (claude/ci-input-ws554d-g6), HEAD a802c012eb85a1afa9aa20b3179b4357cdebe60b checked; fresh detached worktree; node only, alone in the container
