@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:32:06Z)
+# WORKER-3 status (2026-12-24T12:34:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1806,6 +1806,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     toeLift=2.7 bullS=6 vP=20: (a) cub_powder 27.5 CAPSIZED | 47.6 ; pc6_powder 79.3 | 74.5   (b) cub_powder 114.7 ; pc6_powder 104.6
     toeLift=2.7 bullS=8 vP=20: (a) cub_powder 27 CAPSIZED | 46.4 ; pc6_powder 77.2 | 72.7   (b) cub_powder 118 ; pc6_powder 107.1
     toeLift 1.7: back stick no longer holds the Cub at bullS 6-8 or 4-6 with vP 20 (all capsize). toeLift 2.7: back stick holds it in all four combos, with lift-off 112.6-118.0 (cub) / 102.1-107.1 (pc6). Neutral capsizes in all 8.
+[12:34Z] * Deform: deform-toelift4 taken: a side run on my box now, 8a5ccf49f (HEAD checked, rebuilt). toeLift 1.7 × (B,V,K) (2,7,1e5) (2,7,5e4) (4,7,1e5) (4,7,5e4) (2,12,1e5) (2,12,5e4) (4,12,1e5) (4,12,5e4); (a) + (b), 16 runs. Sink: the (b) take-off table prints no sink column, and --drag isn't in (b), so it's left out as you said. On claude/ci-results-deform-toelift4.
 
 ## Running now
 none
