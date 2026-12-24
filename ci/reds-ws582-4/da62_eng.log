@@ -1,0 +1,18 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  DA62-alike: flies the rule tail — 
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM -0.148 cgX 1.259 | wings.0.xLE ? / 0.375 | engines x ?,? / ?,?
+  ok     DA62-alike: no NaN in flight
+  FAIL   DA62-alike: the circuit completes — capsized
+  ok     DA62-alike: full stop inside 700 s
+           9.1 s  capsized  on its back in LIFTOFF at 20.8 m/s (bank -90 deg)
+           12.5 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 30.2 m/s until clear
+           15.1 s  out-of-energy  the engine seized at t=15 s, 0 m up — an emergency: gliding straight ahead for a forced landing
+           16.9 s  off-the-strip  touched 943 m in, stopped -157 m past the end of 1100 m (65 m off the centreline)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

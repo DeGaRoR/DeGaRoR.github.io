@@ -1,0 +1,5 @@
+HEAD 4262ee989420f15852d79205ee59f43ce834ff95
+da62 game:  FAIL DA62-alike: the circuit completes — capsized |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.059 cgX 0.992 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.348,-0.348
+da62 all:  ok DA62-alike: the circuit completes |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.137 cgX 1.716 | wings.0.xLE ? / ? | engines x ?,? / ?,?
+da62 wing:  FAIL DA62-alike: the circuit completes — rejected-takeoff |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.292 cgX 1.058 | wings.0.xLE ? / ? | engines x ?,? / -0.348,-0.348
+da62 eng:  FAIL DA62-alike: the circuit completes — capsized |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM -0.148 cgX 1.259 | wings.0.xLE ? / 0.375 | engines x ?,? / ?,?

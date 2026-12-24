@@ -1,0 +1,14 @@
+reds-ws582-4 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+
+build: none (built files as committed)
+da62_all.log: GATE ARCHETYPES: PASS  (running)
+da62_eng.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   DA62-alike: the circuit completes — capsized
+da62_game.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   DA62-alike: the circuit completes — capsized
+da62_wing.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   DA62-alike: the circuit completes — rejected-takeoff
+twinBush_game.log: (no GATE line)  (running)
+
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
