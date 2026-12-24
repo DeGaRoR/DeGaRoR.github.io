@@ -19607,6 +19607,7 @@
     if (edSeeded || !E || !E.applySpecSteps || !genSpec || !genSpec.cage || !Object.keys(genSpec.cage).length) { seedEditor(); return; }
     edSeeded = true;
     try {
+      if (E.armSeedCut) E.armSeedCut();   // LAB-WORKERS 4: its whole build leaves the detail layers to the slices (the seed step runs them)
       let g; try { garageFloodArm(slotOnStand() || ''); g = E.applySpecSteps(genSpec); } finally { garageFloodArm(null); }   // (G3358)
       yield* g;
     }
@@ -25345,7 +25346,10 @@
       const g = seedEditorSteps();
       function* held() { for (;;) { const r = H.run(() => g.next()); if (r.done) return r.value; yield r.value; } }
       return sliced(held(), 'seed', 'your aeroplane on the stand');
-    }).then(() => { H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
+    })
+      // LAB-WORKERS 4: ...then the detail layers it left, a task each (CAGE_UI.seedCutRun), still under the hold
+      .then(() => { const U = window.CAGE_UI; return U && U.seedCutRun ? U.seedCutRun(8000) : null; })
+      .then(() => { H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
   });
   // ...AND THE AEROPLANE BEHIND THE CAGE IS THE CAGE. Until now the first
   // build of a session had no snapshot, so `buildModel('gen')` fell back to

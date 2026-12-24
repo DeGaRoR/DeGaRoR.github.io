@@ -160,6 +160,34 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     if (argv.includes('--afmemo0') && W.CAGE_CHAIN && W.CAGE_CHAIN.afMemo) { W.CAGE_CHAIN.afMemo.on = false; log('the airframe memo off on both ways (--afmemo0)'); }
     if (NOKEEP) { W.CAGE_UI.sheetKeep = false; log('sheetKeep off on both ways (--nokeep)'); }
     const U = W.CAGE_UI, Ev = W.Event, PE = W.PointerEvent || W.Event;
+    // LAB-WORKERS 4 (A0 24 Dec, item 3 of the HP Lab profile): THE BOOT'S SEED ENDS ON THE PLAIN BUILD'S AEROPLANE. The garage
+    // boot's seed builds without its crew and its four detail layers (CAGE_CHAIN.DEFERS) and runs them after it, a task
+    // each, through the release's own slices (_cage_ui.js armSeedCut / seedCutRun). The row: the scene and the resolved
+    // spec the boot left against the same parameters built the long way twice (a line that differs between the two long
+    // builds is the page's own noise, as on every row). An armed seed that sliced nothing is red too (the row saw nothing).
+    { const si = U.seedCutInfo ? U.seedCutInfo() : null;
+      if (!si || !si.armed) log('seed         not armed (' + (si ? '?relslice=0 or no seed step' : 'no CAGE_UI.seedCutInfo') + ') - not judged');
+      else if (!si.sliced || !si.done) { bad++; log('seed         ARMED BUT ' + (!si.sliced ? 'NOTHING SLICED' : 'ITS SLICES NEVER FINISHED (' + si.sliced + ')')); }
+      else {
+        await noseSettled();
+        const hA = hash(), A = JSON.parse(run(FP));
+        const longS = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; } };
+        longS(); await noseSettled();
+        const hB = hash(), B = JSON.parse(run(FP));
+        longS(); await noseSettled();
+        const C = JSON.parse(run(FP));
+        const diffs = []; let noise = 0;
+        for (let i = 0; i < Math.max(A.out.length, B.out.length); i++) {
+          if (A.out[i] === B.out[i]) continue;
+          if (A.out.length === B.out.length && B.out.length === C.out.length && (B.out[i] !== C.out[i] || A.out[i] === C.out[i])) { noise++; continue; }
+          diffs.push(i);
+        }
+        const same = !diffs.length && hA === hB;
+        if (!same) bad++;
+        log('seed         sliced [' + si.sliced + ']  objects ' + A.out.length + '/' + B.out.length + '  ' + (same ? 'same' : 'DIFFER ' + diffs.length + (hA !== hB ? ', the resolved spec too' : '')) + (noise ? '  (noise ' + noise + ')' : ''));
+        for (const i of diffs.slice(0, 3)) log('   @' + i + ' seed: ' + String(A.out[i] || '(none)').slice(0, 240) + '\n     long: ' + String(B.out[i] || '(none)').slice(0, 240));
+      }
+    }
     // PERF-SLIDERS (23 Nov): --budget held|lite - THE DRAG BUDGET's two ways of a tick over the budget (_cage_ui.js BUDGET:
     // a held tick builds nothing, a lite one the row's own layers; the layers owed and the release's build), forced on
     // every tick whatever the clock says; --budget-rest: the hand rests 200 ms before the release (the rest's preview runs).

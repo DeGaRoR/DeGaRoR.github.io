@@ -1834,6 +1834,31 @@ function sliceRun(S, now) {
   if (!now) sliceNext(S);
 }
 function sliceFlush() { const S = SLICE; let k = 0; while (S && SLICE === S && !S.done && k++ < 16) sliceRun(S, true); }
+// LAB-WORKERS 4 (A0 24 Dec, item 3 of the HP Lab profile): THE SEED'S DETAIL LAYERS AFTER IT, ONE A TASK. The garage boot's seed is
+// the page's first whole build, and its chain ran in ONE task: 3.7 s on the HP (crew 1.05, access 0.74, gear 0.45 ...), the
+// worst long task of the Lab's load. armSeedCut() (app.js, just before the seed's applySpecSteps) makes the NEXT build that
+// takes the whole path leave the four detail layers (CAGE_CHAIN.DEFERS: nothing reads them, FEEDS) to the release's own
+// slices (R5 (2a) above: each layer in a task of its own, then the last slice with the tail - the floor cut round them, the
+// weathering, the rows, the draw), and seedCutRun(maxMs) runs those slices, a task each, resolving when the last has run (or
+// at maxMs, the rest flushed in that task). The boot waits for it under its screen and its hold, so the garage opens on the
+// whole aeroplane. Off with the release's slicing (?relslice=0, CAGE_UI.releaseSlice = false): the seed as before.
+let SEED_CUT = false;
+const SEED_INFO = { armed: 0, sliced: '', done: false };   // (GATE INSTANT's seed row reads it: CAGE_UI.seedCutInfo())
+function armSeedCut() { SEED_CUT = !sliceOff(); if (SEED_CUT) SEED_INFO.armed++; return SEED_CUT; }
+function seedCutRun(maxMs) {
+  const S = SLICE;
+  if (!S || !S.seed || S.done) return Promise.resolve(false);
+  const t0 = geNow();
+  return new Promise(res => {
+    const step = () => {
+      if (S.done || SLICE !== S) { SEED_INFO.done = true; res(true); return; }
+      if (geNow() - t0 > (maxMs || 8000)) { sliceFlush(); SEED_INFO.done = true; res(true); return; }
+      sliceRun(S, true);
+      setTimeout(step, 0);
+    };
+    setTimeout(step, 0);
+  });
+}
 function releaseFlushAll() { releaseFlush(); sliceFlush(); }
 let BUSY_EL = null;
 function busySpin(on) {
@@ -2586,6 +2611,7 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     floor, ms: +(performance.now() - t0).toFixed(1) };
 }
 function* buildSteps() {
+  const seedCut = SEED_CUT; SEED_CUT = false;   // LAB-WORKERS 4: armed for this one build (armSeedCut)
   // (ENGUNITS E2: an engine tile was picked over a free list: the list gives way to it)
   if (+P.engFree && window.CAGE_PARTS) window.CAGE_PARTS.unitsReconcile(P);
   // T2.1: a retired row (a preset written against the ring editor, a class
@@ -3024,11 +3050,17 @@ function* buildSteps() {
   const defer = DRAG_TICK && !(window.CAGE_UI && window.CAGE_UI.dragDefer === false);
   DRAG_LATE = defer;
   if (!defer && DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
+  // LAB-WORKERS 4: the seed's whole build leaves the detail layers stale, to the slices that follow it (seedCutRun)
+  const seedPlan = seedCut && !DRAG_TICK && CH && CH.on && CH.only && CH.DEFERS && PAGE.post
+    ? CH.only(CH.layers.filter(l => !CH.DEFERS.has(l.name) && l.name !== 'crew').map(l => l.name)) : null;
+  // (the crew too - ~1 s on the HP, the chain's heaviest: only the light and the tanks read it (FEEDS), and they come after it)
+  const seedLeft = seedPlan ? CH.layers.filter((l, i) => !seedPlan.run[i]).map(l => l.name) : null;
   if (PAGE.post) try {
     const ctx = { scene, spec, mesh: sFix, P, stat: $('stat'), defer };
     // G1441: the chain records what each layer reads (the preview's plan is made from it)
-    if (CH && CH.run) CH.run(ctx, P, null); else PAGE.post(ctx);
+    if (CH && CH.run) CH.run(ctx, P, seedPlan); else PAGE.post(ctx);
     BUDGET.owed.clear();                 // (PERF-SLIDERS: every layer ran)
+    if (seedPlan) for (const l of CH.layers) if (seedLeft.includes(l.name)) l.stale = true;   // (LAB-WORKERS 4: theirs is the slices' turn)
   }
   catch (e) { console.error('page post hook:', e); }
   if (!DRAG_TICK) try { wellApply(); wingWellApply(); nacWellApply(); } catch (e) { console.error('wells:', e); }   // RETRACT G4/G5: the wells, as the gear says
@@ -3040,6 +3072,7 @@ function* buildSteps() {
   POSE_DRAG = false;                     // WS-554 A: a whole build stands
   for (const k in SEC_LIVE)
     if (SEC_LIVE[k] !== SEC_EPOCH) { delete SEC_LIVE[k]; delete SEC_CTX[k]; }
+  if (seedPlan) yield 'post';            // LAB-WORKERS 4: the seed's tail (panels, weather, rows: ~1.2 s on the HP) in a task of its own, under the boot's screen
   try { buildMatPanel(); } catch (e) {}
   // THE WEATHERING'S SOURCES ARE MEASURED AFTER THE LAYERS, and have to be:
   // the exhausts and the wheels do not exist until the engine and gear
@@ -3068,6 +3101,9 @@ function* buildSteps() {
       }
     } catch (e) {}
   }
+  // LAB-WORKERS 4: the detail layers this seed left, for seedCutRun (the boot runs them, a task each, before the garage shows)
+  if (seedPlan) SEED_INFO.sliced = seedLeft.join(' ');
+  if (seedPlan && seedLeft.length) SLICE = { built, left: seedLeft.slice(), all: seedLeft.slice(), done: false, waits: 0, seed: true };
 }
 
 // G1442: a preview's draw - the room keeps the orbit's centre (app.js placeEditor reads CAGE_UI.previewTick)
@@ -7028,7 +7064,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, armSeedCut, seedCutRun, seedCutInfo: () => SEED_INFO, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)
