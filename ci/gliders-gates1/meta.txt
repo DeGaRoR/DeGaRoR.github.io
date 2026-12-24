@@ -14,3 +14,5 @@ commands:
   cd /workspace/gg2 && nohup bash -c 'node --max-old-space-size=4096 flyDiy/tools/run_gates.js --all --jobs=2; echo "run_gates exit $?"' > ../gliders-gates1_run.log 2>&1 &
 
 earlier run: run on ca483cf15 stopped at Wed Dec 23 22:57:06 UTC 2026 at the owner's word (ref replaced by 300aaca18); not a result. Its partial log: stopped_ca483cf15_run.log (started Wed Dec 23 21:08:29 UTC 2026, 16/569 jobs done, no gate block printed; the kernel OOM-killed at least one child process during it).
+
+STOPPED at the owner's word, not a result. Run on 300aaca18 stopped at Thu Dec 24 06:38:50 UTC 2026; reached: [run_gates] 145/569 jobs done
