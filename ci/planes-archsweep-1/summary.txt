@@ -1,5 +1,8 @@
-RUNNING planes-archsweep-1 (48b207c45): 28 archetype lines so far at 01:38Z; sweep.txt so far:
+DONE planes-archsweep-1 at 48b207c45: sweep exit 0 (35 archetype lines)
 
+ref 48b207c45e0cd1c33335d4f24a7d265e2e135c58 (claude/planes-archsm-1), built in a detached worktree (uncommitted, never pushed); tools/_scratch_archsweep.js v3 from 6724474fa (claude/scratch-ws561, replacing v2 7d2b6b788 (stopped at 3 archetypes, kept as sweep_v2.txt; v1 279d43e15 never ran a line) at the request of Planes; one child process per card), untracked, never committed. From flyDiy/: node --max-old-space-size=4096 tools/_scratch_archsweep.js --fly > ../ci/planes-archsweep-1/sweep.txt 2>&1.
+
+== sweep.txt, whole:
 key              | PRE  SM  worst  circ  xLE     pdx     engX    | JOINED SM worst circ  xLE     pdx     engX    | dSM   | joined errs | fly(joined)
 cub              |   17.5    3.1  ok    0.285   0.000  -0.892 |   17.5    3.1  ok    0.285   0.000  -0.892 |    0.0 |   0  | completed 359 s
 pietenpol        |   17.6   14.2  ok        -       -       - |   20.1   14.0  ok    0.480   0.000  -0.881 |    2.4 |   0  | completed 359 s
@@ -31,3 +34,13 @@ da62             |    8.0    6.4  ok        -  -0.100       - |   -2.1  -82.8  o
 twinBush         |    2.7   -2.2  ok        -  -0.040       - |  -18.1  -71.1  ok    0.375   0.000  -0.339 |  -20.8 |   0  | RED capsized FLARE 700 s rotate-pull the nose will not come up at 27.2 m/s on the stop - full back stick (settled at bake 3)
 skymaster        |   29.4   28.1  ok        -   0.500       - |   11.0    8.0  ok    0.968   0.000  -0.985 |  -18.4 |   0  | RED null FINAL 700 s go-around floating with 428 m left (attempt 1) (settled at bake 3)
 p38              |    2.0   -6.4  ok        -       -       - |    5.6    0.2  ok    0.475   0.000   0.060 |    3.6 |   0  | completed 275 s (settled at bake 3)
+pushPull         |   34.3   27.8  ok        -   0.450       - |   12.0    5.8  ok    0.918   0.000  -0.985 |  -22.4 |   0  | completed 263 s (settled at bake 3)
+trimotor         |   20.2   11.6  ok        -   0.150       - |   20.6    5.5  ok    0.618   0.000  -0.870 |    0.4 |   0  | completed 284 s (settled at bake 3)
+fourEngine       |   14.3    7.3  ok        -   0.200       - |   19.2    6.3  ok    0.668   0.000   0.061 |    4.9 |   0  | completed 280 s (settled at bake 3)
+beaver           |   36.7   26.9  ok        -       -       - |   17.5  -46.0  ok    0.469   0.000  -0.828 |  -19.2 |   0  | completed 334 s
+
+SUMMARY archetypes 32 | pre-join negative: archaeopteryx
+JOINED negative (FAIL under the margin row): caravan -0.3, floatplane -2.3, pusherPod -12.5, vtail -9.3, da62 -2.1, twinBush -18.1
+JOINED under +5 % (WARN): camel 0.2, jodel 3.0, mw5 0.3
+JOINED circuit RED (the gate flying what players fly): pittsAlike caravan mw5 ls4 da62 twinBush skymaster
+ERRORS: none
