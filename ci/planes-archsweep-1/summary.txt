@@ -1,4 +1,4 @@
-RUNNING planes-archsweep-1 (48b207c45): 26 archetype lines so far at 01:23Z; sweep.txt so far:
+RUNNING planes-archsweep-1 (48b207c45): 26 archetype lines so far at 01:28Z; sweep.txt so far:
 
 key              | PRE  SM  worst  circ  xLE     pdx     engX    | JOINED SM worst circ  xLE     pdx     engX    | dSM   | joined errs | fly(joined)
 cub              |   17.5    3.1  ok    0.285   0.000  -0.892 |   17.5    3.1  ok    0.285   0.000  -0.892 |    0.0 |   0  | completed 359 s
