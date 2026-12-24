@@ -1,0 +1,5 @@
+sha: 0897f7f6c1e7717a4185ff7114d35e7bf012b10c
+ref: claude/perf-garage-2
+build: 488271ac421a
+runner: HELPER 6 of WORKER-3
+browser: Chrome/159.0.8154.112 SwiftShader

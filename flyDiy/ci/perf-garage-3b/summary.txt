@@ -1,0 +1,68 @@
+perf-garage-3b (HELPER 6 of WORKER-3) - Part A + 6 node gates
+CARD claude/perf-garage-2 0897f7f6c1e7717a4185ff7114d35e7bf012b10c (fresh worktree, HEAD checked = full SHA), built: build exit 0 (build 488271ac421a), never committed.
+
+NOTE (deviation, narrowest fix): the job's plane_shot lines run from the repo ROOT but name builds relative to flyDiy/
+(builds/candidates/...). Run literally, the desktop line fails at once: "FAIL no such build file: builds/candidates/electric_trainer.json"
+(PLANE_SHOT code 3). Both lines were therefore run with each --build path prefixed "flyDiy/", every other argument unchanged.
+
+PART A, one browser at a time, SwiftShader (soft), Chrome 159:
+  desktop: plane_shot exit 6 (20/20 builds loaded, 20/20 probes written; exit 6 = framing only: q still cut off for
+           pc6_drafting_2026-11-11 (left), pc6_floats_2026-11-13 (bottom, left), dc3_2026-10 (bottom, left, right), ls4_2026-11 (left)). boot 40.6 s, all 1068.8 s.
+  phone:   plane_shot exit 6 (20/20 builds loaded, 20/20 probes written; exit 6 = framing only: 16 q stills cut off at the edges in the
+           phone studio room, see shot_phone.log "fails"). No PNG stills are committed.
+
+== probe verdicts, profile desktop (garage_batch_same.js; 'identical' or ON/OFF px per view, ON/ON floor px in brackets when non-zero)
+  electric_trainer: 1 view(s) NOT identical - close-merged(100) 1 px (beyond1 1, max 81)
+  pc6_drafting_2026-11-11: identical
+  pc6_floats_2026-11-13: identical
+  cub_2026-09-20_corrected: 1 view(s) NOT identical - highlight 1 px (beyond1 1, max 7)
+  jodel_2026-09-20_corrected: identical
+  pa18_floats_2026-10-23: identical
+  ruckus_std_2026-11-09: identical
+  ruckus_2026-11-09: identical
+  dc3_2026-10: 1 view(s) NOT identical - shadow 1 px (beyond1 1, max 21)
+  chinook_modified_2026-12-04: identical
+  tigermoth_2026-10: 1 view(s) NOT identical - whole-b 1 px (beyond1 0, max 1)
+  camel_2026-10: identical
+  stearman_2026-10: identical
+  ls4_2026-11: identical
+  archaeopteryx_2026-11-10: identical
+  superpetrel_V4_2: identical
+  carbon_cub_ss: identical
+  cessna172r_2026-11-08: identical
+  cessnaFloatsWOrks: identical
+  Twin_busher_floats_4b: identical
+== probe verdicts, profile phone (garage_batch_same.js; 'identical' or ON/OFF px per view, ON/ON floor px in brackets when non-zero)
+  electric_trainer: 1 view(s) NOT identical - close-merged(100) 1 px (beyond1 1, max 81)
+  pc6_drafting_2026-11-11: identical
+  pc6_floats_2026-11-13: identical
+  cub_2026-09-20_corrected: 1 view(s) NOT identical - highlight 1 px (beyond1 1, max 7)
+  jodel_2026-09-20_corrected: identical
+  pa18_floats_2026-10-23: identical
+  ruckus_std_2026-11-09: identical
+  ruckus_2026-11-09: identical
+  dc3_2026-10: 1 view(s) NOT identical - shadow 1 px (beyond1 1, max 21)
+  chinook_modified_2026-12-04: identical
+  tigermoth_2026-10: 1 view(s) NOT identical - whole-b 1 px (beyond1 0, max 1)
+  camel_2026-10: identical
+  stearman_2026-10: identical
+  ls4_2026-11: identical
+  archaeopteryx_2026-11-10: identical
+  superpetrel_V4_2: identical
+  carbon_cub_ss: identical
+  cessna172r_2026-11-08: identical
+  cessnaFloatsWOrks: identical
+  Twin_busher_floats_4b: identical
+
+PROBE TALLY: per profile 16 identical, 4 NOT identical by 1 px in one view each (electric_trainer, cub_2026-09-20_corrected, dc3_2026-10, tigermoth_2026-10), the same rows on desktop and phone; every ON/ON floor 0 px.
+
+GATES (cd flyDiy; run_gates.js --no-build --jobs=2 --verbose; card.log), from each gate's own GATE line (no gate is sharded here):
+  MATONCE       GATE MATONCE: PASS
+  PROGRAMS      GATE PROGRAMS: FAIL (1)
+                  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+                  -> PROGRAMS row 3 is MASTER'S OWN RED (per the job); the only red row.
+  GARAGEBUGS    GATE GARAGEBUGS: PASS
+  EDBUGS        GATE EDBUGS: 40 rows, 0 red / GATE EDBUGS: PASS
+  POSEHIDDEN    GATE POSEHIDDEN: PASS
+  COMMITHYGIENE GATE COMMITHYGIENE: PASS
+  runner exit 1 (BATTERY: FAIL, from PROGRAMS row 3 only). No kill, no timeout, no re-run.
