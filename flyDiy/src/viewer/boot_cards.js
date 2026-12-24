@@ -141,7 +141,7 @@
     { k: 'garage', set: 'garage', t: 'Roll out untested',
       x: 'You can always roll out, tested or not - the button just says so. Untested is a word on a button, not a lock.' },
     { k: 'garage', set: 'garage', t: 'Start a new aeroplane',
-      x: 'Design one in fourteen short choices - or surprise me - or pick a plane from the default list, as built. Every value stays yours to change.' },
+      x: 'Design one in fourteen short choices, or pick a plane from the default list, as built. Every value stays yours to change.' },
     { k: 'garage', set: 'garage', t: 'Materials',
       x: 'Steel tube and fabric is the cheap way to build. Spruce and ply fails in compression and at its glue joints. Alloy sheet is flush-riveted and clean; carbon is the smoothest, and the dearest.' },
     { k: 'garage', set: 'garage', t: 'Weathervane',
