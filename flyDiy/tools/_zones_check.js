@@ -24,8 +24,13 @@
 //   5 THE BUILT GAME SEES THEM (A0 23 Dec, * Garage's find): the island composed as the page composes it (island_node.js
 //     islandWorld, the built core) hands out a record with its areas folded (expandAreas); zonesOf(world.premises.rec, type,
 //     overlay) must give every zone of the record, type by type (O.areas, the key the car reads too), and the same answer again.
+//   6 THE USER EDITS IT AND IT LANDS (ZONES-EDIT, the user via A0 24 Dec: "Ensure I can manually modify using the editor and land"):
+//     the editor module headless places, names, moves, resizes a car park, adds / drags / types / deletes its spots, moves another
+//     (its spot with it), deletes a third; the save (the town put back and an entry's keys reordered, as the page saves) is
+//     shipped by tools/scenery_ship.js and verified; the shipped record's zones and
+//     the car's places read every edit, nothing else ships, the cooks' hash is unchanged (editRoundTrip below).
 // `--selftest`: doctored records, each must go red (an unknown type, a lost hangar, a duplicate name, a field without its
-// zone, a car place without one, a legacy lot, a zone that composes, a cook hash that reads a zone).
+// zone, a car place without one, a legacy lot, a zone that composes, a cook hash that reads a zone, a spot of no known kind).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -164,7 +169,131 @@ if (SELF) {
   doc('a hangar spawn at a plot nobody holds', r => { r.layers.areas.push({ id: 'zt_w3', name: 'w3 shed', round: { c: [0, 0], r: 10 }, props: { zone: { type: 'hangar_spawn', cat: 'airfield', hangar: 'w3' } } }); });
   doc('a strip without its taxi path', r => { const w = r.layers.runways.find(q => q.id === 'w6'); w.taxiOut = null; });
   doc('a strip without its stand', r => { const w = r.layers.runways.find(q => q.id === 'w6'); w.stand = null; });
+  doc('a spot of no known kind', r => { const a = firstZ(r, 'car_park'); a.props.zone.spots = [{ x: 0, z: 0, yaw: 0, kind: 'boat' }]; });
+  doc('a spot with a field it has no use for', r => { const a = firstZ(r, 'car_park'); a.props.zone.spots = [{ x: 0, z: 0, yaw: 0, car: 'red' }]; });
   doc('a STANDLESS strip given a stand back', r => { const w = r.layers.runways.find(q => q.id === 'w7'); w.stand = { x: -3085.11, z: -23801.87, hdg: null }; });
+}
+// 6 THE USER EDITS IT AND IT LANDS (ZONES-EDIT, the user via A0 24 Dec: "Ensure I can manually modify using the editor and land"):
+//   the editor module itself (premises_ui.js, headless: a DOM stub, a renderer stub whose discs are render_premises' keys) opens the
+//   island as the game's editor does (the town cut), and by its own commands and its inspector's own buttons: a car park placed (two
+//   clicks), named, moved and resized by its discs, two spots added and one dragged, one said an aeroplane, a third added and deleted;
+//   an existing car park moved by its centre (its spots with it); another deleted. The save (the editor's envelope) is shipped with
+//   tools/scenery_ship.js (the deletion confirmed by --remove), its ops applied as tools/scenery_ship.py applies them, and
+//   scenery_ship --verify says the shipped record is the save; then the shipped record's zonesOf and the car's places (vehicle_island
+//   viCarParks) read every edit, nothing else is shipped (three ops, all areas), and the cooks' record hash is unchanged (no cook).
+function editRoundTrip() {
+  const out = [], ok = (c, t) => { if (!c) out.push('6 ' + t); return c; };
+  const os = require('os'), cp = require('child_process');
+  function El(tag) { this.tagName = String(tag).toUpperCase(); this.children = []; this.style = { cssText: '', display: '' }; this.attrs = {}; this._text = ''; this.listeners = {};
+    const cls = new Set(); this.classList = { add: c => cls.add(c), remove: c => cls.delete(c), toggle: (c, on) => { if (on === undefined ? !cls.has(c) : on) cls.add(c); else cls.delete(c); }, contains: c => cls.has(c) }; }
+  El.prototype.appendChild = function (c) { this.children.push(c); return c; };
+  El.prototype.setAttribute = function (k, v) { this.attrs[k] = v; };
+  El.prototype.addEventListener = function (k, f) { (this.listeners[k] = this.listeners[k] || []).push(f); };
+  El.prototype.querySelector = function () { return null; };
+  El.prototype.blur = function () {};
+  Object.defineProperty(El.prototype, 'innerHTML', { get() { return ''; }, set() { this.children = []; } });
+  Object.defineProperty(El.prototype, 'textContent', { get() { return this._text; }, set(v) { this._text = String(v); } });
+  const document = { createElement: t => new El(t), createElementNS: (ns, t) => new El(t), head: new El('head'), body: new El('body') };
+  const flat = { id: 'flat', terrainH: () => 0, waterH: () => -6 };
+  // the renderer stub: the record composed once (the frame), every handle by render_premises' keys (a zone's spots 'zs<i>' first)
+  let rec = PG.normalise(PG.DEF()), O = null, sel = null;
+  const R = {
+    stats: {}, get overlay() { return O; },
+    setRecord(r) { rec = PG.normalise(r); if (!O) O = PG.compose(rec, flat, { raster: false }); },
+    rebuild() { if (!O) O = PG.compose(rec, flat, { raster: false }); return R.stats; },
+    objectEdit() { return true; }, select(id) { sel = id; }, corner() { return null; }, ghost() {}, preview() {}, previewEnd() {}, pickHandle() { return null; },
+    handles(id) { const f = PG.findById(rec, id); if (!f) return []; const e = f.entry, o = [];
+      const Z = e.props && e.props.zone; if (Z && Array.isArray(Z.spots)) Z.spots.forEach((s, i) => o.push({ key: 'zs' + i, p: [+s.x, 0, +s.z] }));
+      if (PG.roundOk(e.round)) o.push({ key: 'rc', p: [e.round.c[0], 0, e.round.c[1]] }, { key: 'rr', p: [e.round.c[0] + e.round.r, 0, e.round.c[1]], mid: true });
+      else if (PG.rectOk(e.rect)) o.push({ key: 'qc', p: [e.rect.c[0], 0, e.rect.c[1]] });
+      return o; },
+    hit() { return null; }, hitAll() { return []; }, ghostModel() {}, grabAt() { return null; }, heightAt: () => 0,
+    plots: () => (O ? O.records.plots : []), links: () => [], aerodromes: () => [], patternOf: () => null,
+  };
+  // the inspector's own rows: each button and select kept by its label, so the gate presses what the user presses
+  const BTN = {}, SEL = {};
+  const rows = { slider() {}, check() {}, note() {}, section() {}, pills() {}, select: (h, t, opts, get, set) => { SEL[t] = set; }, button: (h, t, f) => { BTN[t] = f; } };
+  const win = { PREMISES_GEN: PG, addEventListener() {}, console };
+  const G = { window: win, document, console, Math, JSON, Object, Array, Set, Map, Number, String, isFinite, Date, Error, parseInt, parseFloat, setTimeout: () => 0, clearTimeout: () => {}, addEventListener: () => {} };
+  G.globalThis = G; vm.createContext(G);
+  vm.runInContext(UI_SRC, G, { filename: 'premises_ui.js' });
+  const UI = win.PREMISES_UI;
+  if (!ok(UI && UI.mount, 'the editor module does not mount headless')) return out;
+  const ed = UI.mount(new El('div'), { THREE: null, world: flat, R, rows, els: { chk: null, plaque: null, strip: new El('div') }, viewEl: new El('div'), storage: null, fresh: true, camera: () => null, redraw() {} });
+  // the island as the game's editor opens it: master, the town cut (app.js prep, PG.TOWN_OFF)
+  const J = PG.unwrap(fs.readFileSync(FIX, 'utf8')).rec, dropped = PG.dropPlaces(J, PG.TOWN_OFF.drop, PG.TOWN_OFF.keep), cut = dropped.rec;
+  ed.load(PG.envelope('master', cut));
+  const find = id => PG.findById(ed.record(), id), zone = id => { const f = find(id); return f && f.entry.props && f.entry.props.zone; };
+  const press = (id, label) => { BTN[label] = null; ed.select(id); const f = BTN[label]; if (!ok(typeof f === 'function', 'the inspector of ' + id + ' has no "' + label + '"')) return false; f(); return true; };
+  const pick = (id, label, v) => { SEL[label] = null; ed.select(id); const f = SEL[label]; if (!ok(typeof f === 'function', 'the inspector of ' + id + ' has no "' + label + '"')) return false; f(v); return true; };
+  const drag = (id, key, x, z) => { ed.select(id); if (!ok(ed.cmd('dragStart', { key }), id + ': no disc ' + key + ' to drag')) return; ed.cmd('dragMove', { x, z }); ed.cmd('dragEnd'); };
+  // a car park placed: its centre, its rim; named; moved by its centre, resized by its rim
+  const C0 = [-1180, -8240], C1 = [-1150, -8230];
+  ed.setSection('areas'); ed.cmd('tool', { name: 'parkzone' }); ed.cmd('point', { x: C0[0], z: C0[1] }); ed.cmd('point', { x: C0[0] + 8, z: C0[1] });
+  const nid = ed.cmd('commit'); ed.cmd('tool', { name: 'select' });
+  if (!ok(nid && zone(nid) && zone(nid).type === 'car_park', 'the parkzone tool placed no car park (' + nid + ')')) return out;
+  ed.cmd('set', { id: nid, patch: { name: 'Round-trip test park' } });
+  drag(nid, 'rc', C1[0], C1[1]); drag(nid, 'rr', C1[0] + 14, C1[1]);
+  const nr = find(nid).entry.round;
+  ok(nr && Math.hypot(nr.c[0] - C1[0], nr.c[1] - C1[1]) < 0.01 && Math.abs(nr.r - 14) < 0.01, 'the new car park did not move to its centre disc / take its rim disc\'s radius (' + JSON.stringify(nr) + ')');
+  // its spots: two added, the first dragged, the second said an aeroplane; a third added and deleted
+  press(nid, '+ add a spot'); press(nid, '+ add a spot');
+  ok(zone(nid).spots && zone(nid).spots.length === 2, 'two "+ add a spot" gave ' + ((zone(nid).spots || []).length) + ' spots');
+  const SP0 = [C1[0] - 5, C1[1] + 4];
+  drag(nid, 'zs0', SP0[0], SP0[1]);
+  pick(nid, 'spot 2 is for', 'plane');
+  press(nid, '+ add a spot'); press(nid, 'delete spot 3');
+  const ns = zone(nid).spots || [];
+  ok(ns.length === 2 && Math.hypot(ns[0].x - SP0[0], ns[0].z - SP0[1]) < 0.01 && ns[1].kind === 'plane' && ns[0].kind === undefined, 'the spots are not as placed (' + JSON.stringify(ns) + ')');
+  // an existing car park moved by its centre (a spot given first, so it must move with it); another one deleted
+  const Zs = PG.zonesOf(ed.record(), 'car_park').filter(z => z.id !== nid && /^z/.test(z.id) && (z.shape === 'round' || z.shape === 'rect'));
+  const mv = Zs[0], dl = Zs[1];
+  if (!ok(mv && dl, 'the island has no two editable car parks to move and delete')) return out;
+  press(mv.id, '+ add a spot'); const s0 = Object.assign({}, zone(mv.id).spots[0]), d = [6, -4];   // (a copy: the drag moves the record's own spot)
+  drag(mv.id, mv.shape === 'round' ? 'rc' : 'qc', mv.centre[0] + d[0], mv.centre[1] + d[1]);
+  const s1 = zone(mv.id).spots[0];
+  ok(Math.hypot(s1.x - s0.x - d[0], s1.z - s0.z - d[1]) < 0.02, mv.id + ': its spot did not go with its centre');
+  ed.cmd('delete', { id: dl.id });
+  ok(!find(dl.id), dl.id + ' was not deleted');
+  // the save, shipped as the landing ships it
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'zones-rt-')), saveF = path.join(tmp, 'save.json'), patchF = path.join(tmp, 'patch.json'), fixF = path.join(tmp, 'island.json');
+  try {
+    // (saved as the page saves it - the browser proof, 24 Dec: app.js storage G590 puts the places the town switch cut back into every
+    //  save, PG.restorePlaces - and with an entry's keys in another order, as the editor wrote tw_m_terrace back: neither is an edit)
+    const saved = PG.restorePlaces(ed.record(), dropped.cut), rk = (saved.layers.material || []).findIndex(e => e && e.id === 'tw_m_terrace');
+    ok(Object.keys(dropped.cut).length > 0 && rk >= 0, 'the page\'s save shape could not be made (no town cut, or no tw_m_terrace)');
+    if (rk >= 0) { const e0 = saved.layers.material[rk], e1 = {}; for (const k of Object.keys(e0).reverse()) e1[k] = e0[k]; saved.layers.material = saved.layers.material.slice(); saved.layers.material[rk] = e1; }
+    fs.writeFileSync(saveF, PG.envelope('round-trip', saved));
+    const ship = args => cp.execFileSync(process.execPath, [path.join(ROOT, 'tools', 'scenery_ship.js'), saveF].concat(args), { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    ship(['--remove', dl.id, '--out', patchF]);
+    const P = JSON.parse(fs.readFileSync(patchF, 'utf8'));
+    const opsTxt = P.ops.map(o => o.op + ' ' + o.layer + ' ' + (o.id || o.entry.id)).sort().join(', ');
+    ok(P.ops.length === 3 && P.ops.every(o => o.layer === 'areas'), 'the ship is not the three edits (' + P.ops.length + ' ops: ' + opsTxt.slice(0, 300) + ')');
+    // (tools/scenery_ship.py's application: a set replaces the entry of its id in place or appends it, a del removes it)
+    const raw = JSON.parse(fs.readFileSync(FIX, 'utf8')), L = (raw.premises || raw).layers;
+    for (const o of P.ops) { const arr = L[o.layer] = L[o.layer] || [], k = arr.findIndex(x => x && x.id === (o.op === 'set' ? o.entry.id : o.id)); if (o.op === 'set') { if (k < 0) arr.push(o.entry); else arr[k] = o.entry; } else if (k >= 0) arr.splice(k, 1); }
+    fs.writeFileSync(fixF, JSON.stringify(raw, null, 1) + '\n');
+    let vout = ''; try { vout = ship(['--remove', dl.id, '--fixture', fixF, '--verify']); } catch (e) { vout = String(e.stdout || '') + String(e.message || ''); }
+    ok(/SHIP VERIFY: the shipped record is the sav/.test(vout), 'scenery_ship --verify: ' + vout.split('\n').filter(q => /VERIFY|differ|not shipped/.test(q)).slice(0, 4).join(' | '));
+    // the shipped record read as the game reads it
+    const S = PG.unwrap(fs.readFileSync(fixF, 'utf8')).rec, SZ = PG.zonesOf(S), n = SZ.find(z => z.id === nid), m = SZ.find(z => z.id === mv.id);
+    ok(n && n.name === 'Round-trip test park' && n.type === 'car_park' && Math.abs(n.r - 14) < 0.01 && Math.hypot(n.centre[0] - C1[0], n.centre[1] - C1[1]) < 0.01, 'the shipped record has not the new car park as edited');
+    ok(n && n.spots.length === 2 && n.spots[0].kind === 'car' && n.spots[1].kind === 'plane' && Math.hypot(n.spots[0].x - SP0[0], n.spots[0].z - SP0[1]) < 0.01, 'the shipped car park\'s spots are not the edited ones');
+    ok(m && Math.hypot(m.centre[0] - mv.centre[0] - d[0], m.centre[1] - mv.centre[1] - d[1]) < 0.02 && m.spots.length === 1 && Math.hypot(m.spots[0].x - s0.x - d[0], m.spots[0].z - s0.z - d[1]) < 0.02, mv.id + ' is not shipped moved, with its spot moved with it');
+    ok(!SZ.some(z => z.id === dl.id), dl.id + ' is still shipped');
+    const car = VI.viCarParks(S, {}).find(p => p.id === 'park:' + nid);
+    ok(car && car.name === 'Round-trip test park' && car.lot && Array.isArray(car.lot.spots) && car.lot.spots.length === 2, 'the car does not list the new car park with its spots (' + JSON.stringify(car || null).slice(0, 160) + ')');
+    ok(!VI.viCarParks(S, {}).some(p => p.id === 'park:' + dl.id), 'the car still lists ' + dl.id);
+    const H = r => JSON.stringify(PG.recordForCook(r));
+    ok(H(S) === H(J), 'the shipped edits change the cooks\' record hash: a cook would have to run');
+    console.log('the editor round trip: placed ' + nid + ' (moved, r 14 m, 2 spots), moved ' + mv.id + ' with its spot, deleted ' + dl.id + '; shipped as ' + P.ops.length + ' ops (' + opsTxt + ')');
+  } finally { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {} }
+  return out;
+}
+{
+  let o6 = null; try { o6 = editRoundTrip(); } catch (e) { o6 = ['6 the editor round trip threw: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')]; }
+  for (const t of o6) console.log('  FAIL ' + t);
+  if (o6.length) fail = true;
 }
 // 5 the built game (the core as built: tools/flight_core.js via island_node.js)
 {

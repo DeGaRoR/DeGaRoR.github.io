@@ -2867,6 +2867,12 @@ const PARK_ZONE_MARK = { car_park: 'parking', plane_park: 'parking', pax: 'hatch
 const PARK_ZONE_CATS = ['airfield', 'town', 'harbour', 'utilities', 'landmark'];
 const zoneCatOf = z => (z && PARK_ZONE_CATS.indexOf(z.cat) >= 0 ? z.cat : z && (z.type === 'plane_park' || z.type === 'hangar_spawn') ? 'airfield' : null);
 const PARK_ZONE_R = 10;   // m: a new zone's circle (the editor's default)
+// A ZONE'S SPOTS (ZONES-EDIT, the user via A0 24 Dec: "Ensure I can manually modify using the editor"): { x, z, yaw, kind? } in the
+// record's frame, placed and dragged in the editor; `kind` says what stands there - a car or an aeroplane - and is left out when it
+// is the zone type's own (zoneSpotKind: a plane park's and a hangar spawn's are aeroplanes, every other zone's cars)
+const PARK_ZONE_SPOT_KINDS = ['car', 'plane'];
+const zoneSpotKind = type => (type === 'plane_park' || type === 'hangar_spawn' ? 'plane' : 'car');
+const PARK_ZONE_SPOT_GAP = { car: 3, plane: 12 };   // m: the editor's next spot from the last (then dragged where it belongs)
 const zoneOfArea = a => {
   const P = (a && a.props) || {}, z = P.zone;
   if (z && typeof z === 'object' && PARK_ZONE_TYPES.indexOf(z.type) >= 0) return z;
@@ -2900,7 +2906,7 @@ function zonesFrom(areas, type) {
     const z = a && zoneOfArea(a); if (!z || (type && z.type !== type)) continue;
     const shape = roundOk(a.round) ? 'round' : rectOk(a.rect) ? 'rect' : 'poly';
     const centre = shape === 'round' ? [+a.round.c[0], +a.round.c[1]] : shape === 'rect' ? [+a.rect.c[0], +a.rect.c[1]] : polyCentroid(a.poly);
-    const spots = Array.isArray(z.spots) ? z.spots.filter(s => s && isFinite(+s.x) && isFinite(+s.z)).map(s => ({ x: +s.x, z: +s.z, yaw: +s.yaw || 0 })) : [];
+    const spots = Array.isArray(z.spots) ? z.spots.filter(s => s && isFinite(+s.x) && isFinite(+s.z)).map(s => ({ x: +s.x, z: +s.z, yaw: +s.yaw || 0, kind: PARK_ZONE_SPOT_KINDS.indexOf(s.kind) >= 0 ? s.kind : zoneSpotKind(z.type) })) : [];
     out.push({ id: a.id, name: typeof a.name === 'string' && a.name.trim() ? a.name.trim() : null, type: z.type, cat: zoneCatOf(z), shape, poly: a.poly, centre,
       r: shape === 'round' ? +a.round.r : null, rect: shape === 'rect' ? a.rect : null, marks: !!(a.props.marks && a.props.draw), spots,
       hangar: z.type === 'hangar_spawn' ? (z.hangar || null) : null, legacy: !!z.legacy });
@@ -2933,7 +2939,12 @@ function zoneIssues(recA) {
     // (a lone area checked by the editor's inspector has no runways or sites: its hangar is checked only against a record that has some)
     if (z.type === 'hangar_spawn' && !(typeof z.hangar === 'string' && (H.has(z.hangar) || (!H.size && z.hangar)))) out.push(w + ': a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar site)');
     if (z.type !== 'hangar_spawn' && z.hangar !== undefined) out.push(w + ': only a hangar spawn names a hangar');
-    if (z.spots !== undefined && (!Array.isArray(z.spots) || z.spots.some(s => !s || !isFinite(+s.x) || !isFinite(+s.z)))) out.push(w + ': spots are [{ x, z, yaw }]');
+    if (z.spots !== undefined && (!Array.isArray(z.spots) || z.spots.some(s => !s || !isFinite(+s.x) || !isFinite(+s.z)))) out.push(w + ': spots are [{ x, z, yaw, kind? }]');
+    else if (Array.isArray(z.spots)) for (const s of z.spots) {
+      for (const k of Object.keys(s)) if (['x', 'z', 'yaw', 'kind'].indexOf(k) < 0) out.push(w + ': a spot has no field `' + k + '` (x, z, yaw, kind)');
+      if (s.kind !== undefined && PARK_ZONE_SPOT_KINDS.indexOf(s.kind) < 0) out.push(w + ': a spot is for ' + PARK_ZONE_SPOT_KINDS.join(' | ') + ', not ' + JSON.stringify(s.kind));
+      if (s.yaw !== undefined && !isFinite(+s.yaw)) out.push(w + ': a spot\'s yaw is a number');
+    }
     if (a.name !== undefined && !(typeof a.name === 'string' && a.name.trim())) out.push(w + ': its name is a word or none');
     if (typeof a.name === 'string' && a.name.trim()) { const k = z.type + '|' + a.name.trim().toLowerCase(); if (seen.has(k)) out.push(w + ': the name "' + a.name.trim() + '" is ' + seen.get(k) + '\'s already (one ' + z.type + ' a name)'); else seen.set(k, a.id); }
   }
@@ -5300,7 +5311,7 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   laneOff, laneFits, polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
-  PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues,
+  PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, PARK_ZONE_SPOT_KINDS, zoneSpotKind, PARK_ZONE_SPOT_GAP, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
   frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };

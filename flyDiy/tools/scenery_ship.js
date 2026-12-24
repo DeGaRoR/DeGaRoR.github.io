@@ -36,7 +36,10 @@ const trimmed = (e) => { const w = TRIM.get(e.id); if (!w) return e; const S = (
 const rawSave = JSON.parse(fs.readFileSync(SAVE, 'utf8')), RS = (rawSave.premises || rawSave).layers;
 const B = PG.unwrap(fs.readFileSync(SAVE, 'utf8')).rec;
 const rawFix = JSON.parse(fs.readFileSync(FIX, 'utf8')), RF = (rawFix.premises || rawFix).layers;
-const N = e => JSON.stringify(e);
+// (ZONES-EDIT, the browser proof 24 Dec) compared with its keys in order: an entry the editor wrote back with its keys in another order
+// (tw_m_terrace: id, look, ..., poly) is the same entry - shipped as 'changed' it rewrote the record and staled the cooks for nothing
+const canon = v => (Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => { o[k] = canon(v[k]); return o; }, {}) : v);
+const N = e => JSON.stringify(canon(e));
 const cutId = id => CUTP.some(p => String(id || '').startsWith(p)) && !KEEP.includes(String(id || ''));
 const normEntry = (layer, e) => { const r = PG.DEF(); r.layers[layer] = [JSON.parse(JSON.stringify(e))]; return N(PG.normalise(r).layers[layer][0]); };
 // an entry without its stages (its own and its items'): what the sandbox's view of it is
@@ -67,11 +70,19 @@ const devary = (saved0, fx) => {
 };
 const staged = e => !!(e && (e.stage ||(Array.isArray(e.items) && e.items.some(it => it && it.stage)) || /^sg_/.test(String(e.id || ''))));
 
+// (ZONES-EDIT) an area's `src` is the migration's bookkeeping (its sources' indexes move with whatever the town cut took out before them): compared
+// without it, as the ship itself compares areas
+const unsrc = (L, e) => { if (L !== 'areas' || !e || e.src === undefined) return e; const c = Object.assign({}, e); delete c.src; return c; };
+// (ZONES-EDIT) a save's area the record holds as its v1 sources (a staged material kept a material, tw_m_terrace): shipped when
+// every entry it makes is the record's own, as the ship compares it
+const asSources = (L, e) => { if (L !== 'areas' || !e.src || !Object.keys(e.src).length) return false;
+  const made = PG.areaEntries(e); return made.length > 0 && made.every(q => { const old = (RF[q.layer] || []).find(x => x && x.id === q.entry.id); return old && normEntry(q.layer, unstage(old)) === normEntry(q.layer, q.entry); }); };
 function verify() {
-  const A = PG.dropPlaces(PG.unwrap(fs.readFileSync(FIX, 'utf8')).rec, CUTP, KEEP).rec, bad = [];
+  // (ZONES-EDIT: against the whole record - a save carrying the town back is compared place by place, never 'not shipped')
+  const A = PG.unwrap(fs.readFileSync(FIX, 'utf8')).rec, bad = [];
   for (const L of PG.LAYERS) {
     const a = new Map((A.layers[L] || []).map(e => [e.id, e])), b = new Map((B.layers[L] || []).filter(e => !EXCEPT.has(e.id)).map(e => [e.id, e]));
-    for (const [id, e] of b) if (!a.has(id)) bad.push(L + ' ' + id + ': not shipped'); else if (N(unstage(a.get(id))) !== N(unstage(e))) bad.push(L + ' ' + id + ': differs');
+    for (const [id, e] of b) if (!a.has(id)) { if (!asSources(L, e)) bad.push(L + ' ' + id + ': not shipped'); } else if (N(unsrc(L, unstage(a.get(id)))) !== N(unsrc(L, unstage(e)))) bad.push(L + ' ' + id + ': differs');
     for (const [id, e] of a) if (!b.has(id) && REMOVE.has(id)) bad.push(L + ' ' + id + ': confirmed removed, still shipped');
   }
   return bad;
@@ -84,8 +95,12 @@ const del = (layer, id, note) => { ops.push({ layer, op: 'del', id }); why.push(
 // 1. the layers a v1 record holds as a v2 one does
 for (const L of ['roads', 'runways', 'sites', 'zones', 'objects', 'links', 'junctions']) {
   const sv = (RS[L] || []).filter(e => e && !EXCEPT.has(e.id) && !(L === 'zones' && e.kind === 'clear'));
-  const fx = new Map((RF[L] || []).filter(e => e && !cutId(e.id) && !(L === 'zones' && e.kind === 'clear')).map(e => [e.id, e]));
-  for (const e1 of sv) { const e0 = devary(e1, fx.get(e1.id)), e = L === 'roads' ? trimmed(e0) : e0, f = fx.get(e.id); if (!f) set(L, e, 'new' + (e !== e0 ? ', stopped at ' + TRIM.get(e.id) + ' (' + e0.pts.length + ' -> ' + e.pts.length + ' points)' : '')); else if (normEntry(L, unstage(f)) !== normEntry(L, unstage(e))) set(L, restage(e, f), 'changed' + (staged(f) ? ', its stages kept' : '')); }
+  // (ZONES-EDIT) the page puts the places its town switch cut back into every save (app.js storage, G590): a save's entry of a cut place
+  // is compared with the record's own - the same is nothing to ship (it read as 185 'new' entries); one the user changed ships as changed.
+  // Only the removals still look at the uncut places alone: a cut place the save does not carry is kept, as before
+  const fxAll = new Map((RF[L] || []).filter(e => e && !(L === 'zones' && e.kind === 'clear')).map(e => [e.id, e]));
+  const fx = new Map(Array.from(fxAll).filter(([id]) => !cutId(id)));
+  for (const e1 of sv) { const e0 = devary(e1, fxAll.get(e1.id)), e = L === 'roads' ? trimmed(e0) : e0, f = fxAll.get(e.id); if (!f) set(L, e, 'new' + (e !== e0 ? ', stopped at ' + TRIM.get(e.id) + ' (' + e0.pts.length + ' -> ' + e.pts.length + ' points)' : '')); else if (normEntry(L, unstage(f)) !== normEntry(L, unstage(e))) set(L, restage(e, f), 'changed' + (staged(f) ? ', its stages kept' : '')); }
   const ids = new Set(sv.map(e => e.id));
   for (const [id, f] of fx) if (!ids.has(id) && !EXCEPT.has(id)) { if (staged(f)) why.push('stage ' + L + ' ' + id + ' (not in the sandbox view: kept)'); else if (REMOVE.has(id)) del(L, id, 'removed by the user, confirmed'); else why.push('REMOVED IN THE SAVE, kept until confirmed: ' + L + ' ' + id); }
 }

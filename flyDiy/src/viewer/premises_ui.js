@@ -1018,6 +1018,8 @@ function mount(host, ctx) {
           return true;
         }
         if (found.layer === 'sites') { drag = { id: selected, layer: 'sites', site: h.key, before, F }; if (h.key.indexOf('i:') === 0) ITEM_FOCUS = h.key.slice(2); return true; }
+        // (ZONES-EDIT) a zone's spot disc ('zs<i>'): the spot alone moves
+        if (found.layer === 'areas' && /^zs[0-9]+$/.test(h.key) && e.props && e.props.zone && Array.isArray(e.props.zone.spots) && e.props.zone.spots[+h.key.slice(2)]) { drag = { id: selected, layer: found.layer, zspot: +h.key.slice(2), before, F }; return true; }
         // G2890: a round pad's centre / rim, a spline road's handle (keys 'rc' / 'rr', 'h<i>')
         if (PG.roundOk(e.round) && (h.key === 'rc' || h.key === 'rr')) { drag = { id: selected, layer: found.layer, round: h.key, before, F }; return true; }
         if (PG.rectOk(e.rect) && (h.key === 'qc' || h.key === 'qs')) { drag = { id: selected, layer: found.layer, rect: h.key, before, F }; return true; }   // (G2910: a rectangle's centre, its corner)
@@ -1060,6 +1062,8 @@ function mount(host, ctx) {
     if (!g) return true;
     return moveDrag(g);
   }
+  // (ZONES-EDIT) a zone carried by its centre carries its spots
+  function zoneSpotsBy(e, dx, dz) { const S = e && e.props && e.props.zone && e.props.zone.spots; if (Array.isArray(S)) for (const s of S) if (s && isFinite(+s.x) && isFinite(+s.z)) { s.x = +(+s.x + dx).toFixed(2); s.z = +(+s.z + dz).toFixed(2); } }
   // the drag's hand: the WORLD ground point moves the handle's record
   function moveDrag(g) {
     const tm = PERF.now(); try { return moveDrag0(g); } finally { if (drag) { const d = PERF.now() - tm; drag.mvN = (drag.mvN || 0) + 1; drag.mvSum = (drag.mvSum || 0) + d; drag.mvMax = Math.max(drag.mvMax || 0, d); } }
@@ -1119,17 +1123,18 @@ function mount(host, ctx) {
         if (len >= 1) { e.c = [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)]; e.hdg = +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4); e.len = +len.toFixed(1); }
       }
     }
+    else if (drag.zspot !== undefined) { const S = found.entry.props && found.entry.props.zone && found.entry.props.zone.spots, s = S && S[drag.zspot]; if (s) { s.x = +L[0].toFixed(2); s.z = +L[1].toFixed(2); } }
     else if (drag.round) {
       // a round pad: the centre carries it, the rim disc is its radius; the polygon is the circle's again
       const e = found.entry;
-      if (drag.round === 'rc') e.round.c = [+L[0].toFixed(2), +L[1].toFixed(2)];
+      if (drag.round === 'rc') { zoneSpotsBy(e, L[0] - e.round.c[0], L[1] - e.round.c[1]); e.round.c = [+L[0].toFixed(2), +L[1].toFixed(2)]; }   // (ZONES-EDIT: a zone's spots go with it)
       else e.round.r = +Math.max(3, Math.hypot(L[0] - e.round.c[0], L[1] - e.round.c[1])).toFixed(2);
       e.poly = PG.roundPoly(e.round);
     }
     else if (drag.rect) {
       // a rectangle: the centre carries it, the corner disc sizes it in its own frame; the polygon is the rectangle's again
       const e = found.entry, Q = e.rect;
-      if (drag.rect === 'qc') Q.c = [+L[0].toFixed(2), +L[1].toFixed(2)];
+      if (drag.rect === 'qc') { zoneSpotsBy(e, L[0] - Q.c[0], L[1] - Q.c[1]); Q.c = [+L[0].toFixed(2), +L[1].toFixed(2)]; }   // (ZONES-EDIT: a zone's spots go with it)
       else { const cs = Math.cos(+Q.yaw || 0), sn = Math.sin(+Q.yaw || 0), dx = L[0] - Q.c[0], dz = L[1] - Q.c[1]; Q.hw = +Math.max(1.5, Math.abs(dx * cs + dz * sn)).toFixed(2); Q.hd = +Math.max(1.5, Math.abs(-dx * sn + dz * cs)).toFixed(2); }
       e.poly = PG.rectPoly(Q);
     }
@@ -2198,6 +2203,23 @@ function mount(host, ctx) {
       const mk = PG.PARK_ZONE_MARK[Z.type];
       if (mk) rows.check(insp, 'markings (' + mk + ')', () => !!P.marks, v => { if (v && !P.marks) { addProp(id, 'marks'); edP('marks', q => { q.kind = mk; }, 'markings', 'zm'); } else if (!v && P.marks) removeProp(id, 'marks'); });
       if (!a.name) rows.note(insp, 'no name: the menus list it without one - type its name at the top', 'warn');
+      // THE SPOTS (ZONES-EDIT, the user via A0 24 Dec: "Ensure I can manually modify using the editor"): where a car or an aeroplane
+      // stands - added here, dragged by their lime discs on the ground, each turned, said car or aeroplane, deleted; none = the zone alone
+      const SP = Array.isArray(Z.spots) ? Z.spots : [], dk = PG.zoneSpotKind(Z.type), KW = { car: 'a car', plane: 'an aeroplane' };
+      rows.note(insp, SP.length ? SP.length + ' spot' + (SP.length > 1 ? 's' : '') + ': drag their lime discs on the ground' : 'no spots: the place is its zone alone - add one where a car or an aeroplane stands');
+      const spEd = (i, f, label) => edP('zone', q => { q.spots = (q.spots || []).map((t, j) => (j === i ? f(Object.assign({}, t)) : t)); }, label, 'zs' + i + label);
+      SP.forEach((s, i) => {
+        rows.select(insp, 'spot ' + (i + 1) + ' is for', PG.PARK_ZONE_SPOT_KINDS.map(k => [k, KW[k] + (k === dk ? ' (its type\'s)' : '')]), () => s.kind || dk, v => spEd(i, t => { if (v === dk) delete t.kind; else t.kind = v; return t; }, 'spot kind'));
+        rows.slider(insp, 'spot ' + (i + 1) + ' turned (\u00b0)', -180, 180, 5, () => (+s.yaw || 0) * 180 / Math.PI, v => spEd(i, t => { t.yaw = +(v * Math.PI / 180).toFixed(4); return t; }, 'spot turn'), v => (+v).toFixed(0) + '\u00b0');
+        rows.button(insp, 'delete spot ' + (i + 1), () => edP('zone', q => { q.spots = (q.spots || []).filter((t, j) => j !== i); if (!q.spots.length) delete q.spots; }, 'delete spot'));
+      });
+      rows.button(insp, '+ add a spot', () => edP('zone', q => {
+        // the next spot: half way out from the centre for the first (off the centre's disc), then a gap on from the last - dragged where it belongs
+        const S = q.spots || [], last = S[S.length - 1], k = dk, gap = (PG.PARK_ZONE_SPOT_GAP || {})[k] || 3;
+        const c = PG.roundOk(a.round) ? a.round.c : PG.rectOk(a.rect) ? a.rect.c : PG.polyCentroid(a.poly), r0 = PG.roundOk(a.round) ? a.round.r / 2 : 2;
+        const p = last ? [+last.x + gap, +last.z] : [+c[0] + r0, +c[1]];
+        q.spots = S.concat([{ x: +p[0].toFixed(2), z: +p[1].toFixed(2), yaw: 0 }]);
+      }, 'add spot'));
       rm('zone');
     }
     if (P.cover) {
