@@ -1,0 +1,155 @@
+#!/usr/bin/env node
+// twin_bisect.js - TWIN-OTTER PERF (24 Dec 2026, the user's phone: Twin Otter v1 flies 30 fps near real time, v2 - drawn
+// windows, a livery, a custom panel, passengers, a Fowler wing - flies ~20 fps at 50-70 % real time). A STUDY rig, nothing
+// shipped: which change of the card costs what.
+//
+// The two cards (tools/perf/twinotter/v1.json, v2.json - the user's, not private) and HYBRIDS between them: v1 with one
+// GROUP of v2's spec fields copied in ("v1+WIN"), and v2 with one group of v1's put back ("v2-WIN"). The game's own load
+// chain (tools/_load_build.js gameSpecFull: the join re-derives what the cage drives) turns each into the flown spec.
+//   --mode core   per variant: the solver's size (nodes, members, clusters), its substeps (params.substeps / substepsTrue),
+//                 the members that set the step (omega and damping a substep, the top 6), and the step timed: the pilot
+//                 flying the build over the flat world, 1/60 a step, the median / p90 ms of sim.step and of the pilot
+//   --mode page   per variant: the page in node (tools/_page_node.js) on --preset (laptop: the phone's), the garage booted
+//                 on the card, rolled out, the flight RUNNING (not paused) for --frames frames: the median ms of a whole
+//                 page frame and of renderer.render (node's JS, a ceiling, no driver), draws and triangles by pass, the
+//                 programs, the texture uploads a frame (calls, bytes) and the V8 profile's busiest files
+//   node tools/perf/twin_bisect.js --mode core|page [--variants v1,v2,v1+WIN,...|all] [--steps 900] [--frames 240]
+//        [--preset laptop] [--out dir]
+// GROUPS: WIN LIV COCK PAX WING PROP PIL (the pillars' widths) SHAPE (the rest of the cage's shape, fuselage, gear).
+'use strict';
+const fs = require('fs'), path = require('path');
+const T = path.join(__dirname, '..'), ROOT = path.join(T, '..');
+const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
+const MODE = opt('mode', 'core'), STEPS = +opt('steps', 900), FRAMES = +opt('frames', 240), PRESET = opt('preset', 'laptop');
+const OUT = path.resolve(opt('out', path.join(ROOT, '..', '_twin_out')));
+const ms = () => Number(process.hrtime.bigint()) / 1e6;
+const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : NaN; };
+const pct = (a, q) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : NaN; };
+const r2 = v => Math.round(v * 100) / 100;
+const V1 = JSON.parse(fs.readFileSync(path.join(__dirname, 'twinotter', 'v1.json'), 'utf8'));
+const V2 = JSON.parse(fs.readFileSync(path.join(__dirname, 'twinotter', 'v2.json'), 'utf8'));
+
+// ---- the groups: spec paths (a cage key list, or a whole block) --------------------------------------------------------
+const CG = ks => ks.map(k => 'cage.' + k);
+const GROUPS = {
+  WIN: CG(['paxWinN', 'paxWinShape', 'paxWinZ', 'paxWinPitch', 'paxWinY', 'paxWinW', 'win2N', 'win2Shape', 'win2Z', 'win2Y', 'doorOn']).concat(['cabin.glazedM2']),
+  LIV: ['finish', 'paint'],
+  COCK: ['systems'].concat(CG(['ctlStick', 'ctlThr', 'ctlPed', 'trimX', 'trimY', 'fselY', 'fselZ', 'thrX', 'thrY', 'thrZ', 'pedalZ', 'pedalH', 'dashBack', 'dashDepth', 'dashLegs', 'seatH'])),
+  PAX: ['cabin.pax', 'cabin.occupied'].concat(CG(['paxOcc4'])),
+  WING: ['wings', 'bracing', 'controls.flap', 'engines'].concat(CG(['wgDihedral', 'wgCentre', 'wgCrankAt', 'wgDx', 'wgStrutZ', 'wgStrutX', 'wgFlapType', 'wgFence', 'wgFowlerGrow', 'stY'])),
+  PROP: ['prop'].concat(CG(['cw_bladeStation', 'cw_material'])),
+  PIL: CG(['cabPillarW', 'pillarW']),
+};
+{ // SHAPE: every other cage key that differs, and the derived blocks the cage drives
+  const used = new Set([].concat(...Object.values(GROUPS)));
+  const ks = new Set([...Object.keys(V1.spec.cage), ...Object.keys(V2.spec.cage)]);
+  GROUPS.SHAPE = [...ks].filter(k => JSON.stringify(V1.spec.cage[k]) !== JSON.stringify(V2.spec.cage[k]) && !used.has('cage.' + k)).map(k => 'cage.' + k)
+    .concat(['fuselage', 'gear', 'controls.elevator', 'controls.rudder']);
+}
+const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split('.'), last = ks.pop(); const t = ks.reduce((a, k) => a[k] == null ? (a[k] = {}) : a[k], o); if (v === undefined) delete t[last]; else t[last] = JSON.parse(JSON.stringify(v)); };
+function variant(name) {
+  if (name === 'v1') return JSON.parse(JSON.stringify(V1));
+  if (name === 'v2') return JSON.parse(JSON.stringify(V2));
+  const m = /^(v1|v2)([+-])([A-Z+]+)$/.exec(name); if (!m) throw new Error('variant? ' + name);
+  const base = JSON.parse(JSON.stringify(m[1] === 'v1' ? V1 : V2)), from = m[1] === 'v1' ? V2 : V1;
+  for (const g of m[3].split('+')) { if (!GROUPS[g]) throw new Error('group? ' + g); for (const p of GROUPS[g]) setP(base.spec, p, getP(from.spec, p)); }
+  base.name = name; return base;
+}
+const ALL = ['v1', 'v2'].concat(...Object.keys(GROUPS).map(g => ['v1+' + g, 'v2-' + g]));
+const VARS = opt('variants', 'all') === 'all' ? ALL : opt('variants').split(',');
+fs.mkdirSync(OUT, { recursive: true });
+for (const v of VARS) fs.writeFileSync(path.join(OUT, 'card_' + v.replace(/[+]/g, 'P').replace(/-/g, 'M') + '.json'), JSON.stringify(variant(v)));
+console.log('GROUPS ' + Object.entries(GROUPS).map(([g, ps]) => g + '(' + ps.length + ')').join(' ') + '\n  SHAPE = ' + GROUPS.SHAPE.join(' '));
+
+// ---- core ---------------------------------------------------------------------------------------------------------------
+function coreRun() {
+  const C = require('../_treecrash_lib.js').core(), { loadBuild } = require('../_load_build.js');
+  const rows = [];
+  for (const v of VARS) {
+    const t0 = ms(); const lb = loadBuild(variant(v)); const def = C.buildGen(C.genMigrateSpec(lb.spec)), tb = ms() - t0;
+    const N = def.nodes, B = def.beams || def.members || [], P = def.params || {};
+    const dry = i => ((N[i].mFuel || N[i].mWater) ? Math.max(0.5, N[i].m - (N[i].mFuel || 0) - (N[i].mWater || 0)) : N[i].m);
+    const nm = b => (b.name || b.id || b.tag || ((N[b.a].name || N[b.a].id || b.a) + '~' + (N[b.b].name || N[b.b].id || b.b))) + (b.cls ? ' [' + b.cls + ']' : '');
+    const W = B.map(b => { const inv = 1 / dry(b.a) + 1 / dry(b.b); return { b, w: Math.sqrt(b.k * inv) / (60 * 0.45), c: b.c * inv / (60 * 0.65), ma: dry(b.a), mb: dry(b.b) }; });
+    const topW = W.slice().sort((x, y) => y.w - x.w).slice(0, 6).map(e => nm(e.b) + ' w' + Math.ceil(e.w) + ' (k ' + Math.round(e.b.k) + ', m ' + r2(e.ma) + '/' + r2(e.mb) + ')');
+    const topC = W.slice().sort((x, y) => y.c - x.c).slice(0, 6).map(e => nm(e.b) + ' c' + Math.ceil(e.c) + ' (c ' + Math.round(e.b.c) + ', m ' + r2(e.ma) + '/' + r2(e.mb) + ')');
+    // the step timed: the pilot flying over the flat world
+    const Wd = C.makeWorld(0, { flat: true }), sim = C.makeSim(def, Wd); sim.reset(0);
+    for (let i = 0; i < 120; i++) sim.step(1 / 60);
+    const ap = C.makePilot(sim, def, Wd), st = [], pt = [];
+    for (let i = 0; i < STEPS; i++) { let t = ms(); ap.update(1 / 60); pt.push(ms() - t); t = ms(); sim.step(1 / 60); st.push(ms() - t); }
+    const o = sim.out || {};
+    const row = { v, nodes: N.length, beams: B.length, clusters: (def.clusters || []).length, substeps: P.substeps, substepsTrue: P.substepsTrue || P.substeps, aeroStep: P.aeroStep,
+      stepMed: r2(med(st.slice(200))), stepP90: r2(pct(st.slice(200), 0.9)), pilotMed: r2(med(pt.slice(200))), buildMs: Math.round(tb), mass: r2(N.reduce((s, n) => s + n.m, 0)),
+      ias: r2(o.Veas || o.ias || 0), alt: r2(o.alt || o.y || 0), errors: (lb.errors || []).length, panels: (def.strips || def.panels || []).length };
+    rows.push(row);
+    console.log('CORE ' + v + ': nodes ' + row.nodes + ', members ' + row.beams + ', clusters ' + row.clusters + ', substeps ' + row.substeps + ' (true ' + row.substepsTrue + '), strips ' + row.panels +
+      ', mass ' + row.mass + ' kg | step ' + row.stepMed + ' ms (p90 ' + row.stepP90 + '), pilot ' + row.pilotMed + ' ms | build ' + row.buildMs + ' ms, join errors ' + row.errors + ', ias ' + row.ias);
+    console.log('   step set by omega: ' + topW.join(' | ')); console.log('   by damping: ' + topC.join(' | '));
+    if (v === VARS[0]) console.log('   (a member\'s fields: ' + Object.keys(B[0] || {}).join(',') + '; a node\'s: ' + Object.keys(N[0] || {}).join(',') + ')');
+  }
+  console.log('\nCORE TABLE: variant | nodes | members | substeps | step ms | pilot ms | members x substeps');
+  for (const r of rows) console.log('  ' + r.v.padEnd(10) + String(r.nodes).padStart(6) + String(r.beams).padStart(8) + String(r.substeps).padStart(6) + String(r.stepMed).padStart(8) + String(r.pilotMed).padStart(8) + String(r.beams * r.substeps).padStart(9));
+  fs.writeFileSync(path.join(OUT, 'core.json'), JSON.stringify(rows, null, 1));
+}
+
+// ---- page ---------------------------------------------------------------------------------------------------------------
+async function pageRun() {
+  const { openPage } = require('../_page_node.js'), { Session } = require('inspector');
+  const rows = [];
+  for (const v of VARS) {
+    const t0 = ms(), rec = { on: false, t: 0, n: 0 }; let R = null;
+    const P = await openPage({ quiet: true, storage: { 'flydiy.wip': JSON.stringify(variant(v)) }, query: 'gfx=' + PRESET, width: 630, height: 561, hooks: {
+      afterScript(name, P) { const W = P.win; if (name === 'src/viewer/gfx_settings.js' && W.GFX) W.GFX.set('preset', PRESET); },
+      beforeScript(name, P) { if (name !== 'src/viewer/app.js') return;
+        Object.defineProperty(P.win, 'FLYDIY_RENDERER', { configurable: true, get: () => R, set: x => { R = x; if (!x || x.__tb) return; x.__tb = true; const r0 = x.render;
+          x.render = function __timedRender(a, b) { if (!rec.on) return r0.call(this, a, b); const t = ms(); try { return r0.call(this, a, b); } finally { rec.t += ms() - t; rec.n++; } }; } }); } } });
+    const W = P.win;
+    await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
+    const tg = ms(); W.document.getElementById('bGo').click();
+    const done = () => { const Tr = W.FLYDIY_TRIPS, t = Tr && Tr[Tr.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); };
+    await P.until(done, 900000);
+    const tr = ms();
+    await P.frames(300);   // the flight runs (not paused): the pilot on the stand, the panel ticking
+    const frame = [], rend = [], draws = [], tris = [], up = [], upB = [];
+    const snap = () => P.rec.snapshot();
+    const sumK = (o, re) => Object.entries(o).filter(([k]) => re.test(k)).reduce((s, [, n]) => s + n, 0);
+    const sess = new Session(); sess.connect(); const post = (m, p) => new Promise((ok, no) => sess.post(m, p, (e, r) => e ? no(e) : ok(r)));
+    await post('Profiler.enable'); await post('Profiler.setSamplingInterval', { interval: 250 }); await post('Profiler.start');
+    rec.on = true;
+    for (let i = 0; i < FRAMES; i++) {
+      const a = snap(); rec.t = 0; rec.n = 0; const t = ms(); await P.frames(1); frame.push(ms() - t); rend.push(rec.t); const b = snap();
+      const d = {}; for (const k in b.draws) d[k] = b.draws[k] - (a.draws[k] || 0); draws.push(d); const tt = {}; for (const k in b.tris) tt[k] = b.tris[k] - (a.tris[k] || 0); tris.push(tt);
+      up.push(sumK(b.calls, /^(compressedT|t)ex(Sub)?Image[23]D$/) - sumK(a.calls, /^(compressedT|t)ex(Sub)?Image[23]D$/));
+      upB.push(sumK(b.bytes, /^(compressedT|t)ex(Sub)?Image[23]D$/) - sumK(a.bytes, /^(compressedT|t)ex(Sub)?Image[23]D$/));
+    }
+    rec.on = false;
+    const prof = (await post('Profiler.stop')).profile;
+    // the profile by file (self time), and the top functions
+    const byFile = {}, byFn = {}; { const nodes = new Map(prof.nodes.map(n => [n.id, n])); const dts = prof.timeDeltas;
+      for (let i = 0; i < prof.samples.length; i++) { const n = nodes.get(prof.samples[i]), cf = n.callFrame, f = (cf.url || '(v8)').replace(/^.*flyDiy[\\/]/, '').split('?')[0], dt = (dts[i + 1] || dts[i]) / 1000;
+        if (cf.functionName === '(idle)' || cf.functionName === '(program)') continue; byFile[f] = (byFile[f] || 0) + dt; const k = (cf.functionName || '(anon)') + ' ' + f.split(/[\\/]/).pop() + ':' + (cf.lineNumber + 1); byFn[k] = (byFn[k] || 0) + dt; } }
+    const passes = {}; for (const d of draws) for (const k in d) (passes[k] = passes[k] || []).push(d[k]);
+    const tpass = {}; for (const d of tris) for (const k in d) (tpass[k] = tpass[k] || []).push(d[k]);
+    const info = R && R.info ? R.info : null, progs = info && info.programs ? info.programs.length : null;
+    const FP = W.FLIGHT_PROBE; let simInfo = null; try { const s = W.FLYDIY_SIM || (FP && FP.sim && FP.sim()); if (s && s.def) simInfo = { substeps: s.def.params.substeps, beams: s.def.beams.length }; } catch (e) {}
+    const row = { v, frameMed: r2(med(frame)), frameP90: r2(pct(frame, 0.9)), renderMed: r2(med(rend)), draws: Object.fromEntries(Object.entries(passes).map(([k, a]) => [k, med(a)])),
+      tris: Object.fromEntries(Object.entries(tpass).map(([k, a]) => [k, med(a)])), programs: progs, texUpFrames: up.filter(x => x > 0).length, texUpCalls: up.reduce((s, x) => s + x, 0), texUpMB: r2(upB.reduce((s, x) => s + x, 0) / 1048576),
+      bootS: Math.round((tg - t0) / 1000), rollS: Math.round((tr - tg) / 1000), errors: P.errors.length, simInfo,
+      files: Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, x]) => [k, r2(x / FRAMES)]),
+      fns: Object.entries(byFn).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, x]) => [k, r2(x / FRAMES)]) };
+    rows.push(row);
+    console.log('PAGE ' + v + ' (' + PRESET + '): frame ' + row.frameMed + ' ms (p90 ' + row.frameP90 + '), render ' + row.renderMed + ' | draws ' + JSON.stringify(row.draws) + ' | tris ' + JSON.stringify(row.tris) +
+      ' | programs ' + progs + ' | tex uploads: ' + row.texUpCalls + ' calls on ' + row.texUpFrames + '/' + FRAMES + ' frames, ' + row.texUpMB + ' MB | boot ' + row.bootS + ' s, roll-out ' + row.rollS + ' s, page errors ' + row.errors);
+    console.log('   by file (ms a frame): ' + row.files.map(([k, x]) => k + ' ' + x).join(' | '));
+    console.log('   by function: ' + row.fns.map(([k, x]) => x + ' ' + k).join(' | '));
+    if (P.errors.length) console.log('   errors: ' + P.errors.slice(0, 3).join(' | ').slice(0, 500));
+    fs.writeFileSync(path.join(OUT, 'page_' + v.replace(/[+]/g, 'P').replace(/-/g, 'M') + '.json'), JSON.stringify(row, null, 1));
+    try { P.close && P.close(); } catch (e) {}
+  }
+  console.log('\nPAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls');
+  for (const r of rows) console.log('  ' + r.v.padEnd(10) + String(r.frameMed).padStart(8) + String(r.renderMed).padStart(8) + String(r.draws.main || 0).padStart(7) + String(r.tris.main || 0).padStart(9) + String(r.programs).padStart(6) + String(r.texUpCalls).padStart(6));
+}
+
+(MODE === 'page' ? pageRun() : Promise.resolve(coreRun())).then(() => { console.log('TWIN_BISECT_OK'); process.exit(0); }, e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
