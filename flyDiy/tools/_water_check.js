@@ -353,21 +353,24 @@ console.log('\n3. THE LAWS');
           && /try \{ renderer\.render\(scene, mc\); \} finally \{ if \(kids\) mirrorUnflat\(scene, kids, n0\);/.test(mp5),
           'mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (' + seen.length + ' nodes, same order) and lists ' + list.join(' ') + ' (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)'); }
       // MIRROR CUT (WS-575, A0 24 Dec; Perf Lead: the mirror at 15-22 ms CPU a frame on the 3080, Cessna floats taxiing; the mirror stays every frame): a LOOK CHANGE,
-      // OFF BY DEFAULT for the user's stills. ?mircut=1: the small things (animals, life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover
-      // ring and the grass, anything under cutPx and the aeroplane's parts under cutCraftPx out of the capture; ?mircut=2 keeps the cover and the grass (the user's
-      // rule of 20 Oct). The far LODs and the big shapes stay. Off, the cull is as before (each line under MIR.cut). The node A/B: tools/_mircut_ab.js (scratch)
+      // ON BY DEFAULT (THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI ... priority to smoothness'). ?mircut=1: the small things (animals, life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover
+      // ring and the grass, anything under cutPx and the aeroplane's parts under cutCraftPx out of the capture; ?mircut=2 keeps the cover and the grass (= the menu's
+      // 'plants in lake reflections: on', gfx_settings mirPlants, live; a URL's ?mircut= wins over it), ?mircut=0 = before. The far LODs and the big shapes stay. Off, the cull is as before (each line under MIR.cut). The node A/B: tools/_mircut_ab.js (scratch)
       { const M = W.mirror, mp6 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip(')), cu = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorUncull('));
         const R = (/MIR_CUT = (\/\^\([^)]*\)\/)/.exec(w) || [])[1], CUT = R ? eval(R) : null;
         const names = ['animal:bird:x', 'animalFar:elk_l2', 'life:drum_steel#0', 'kit:buoys SEA:1', 'propInst:pole_b_l2#0', 'contact:blobs', 'poles:r39:cable0'], kept = ['premises:patchfar', 'houses:far', 'rocks:HOME', 'roads:batch', 'treeRung', 'cover:shrub'];
-        verdict(M.cut === false && M.cutCover === true && M.cutPx === 6 && M.cutCraftPx === 2 && M.culled.length === 5
-          && /\{ const c = \(\/\[\?&\]mircut=\(\[12\]\)\(\?:&\|\$\)\/\.exec\(S\) \|\| \[\]\)\[1\]; MIR\.cut = !!c; MIR\.cutCover = c !== '2'; \}/.test(w)
+        const c0 = M.cutCover, q0 = M.cutQ; W.set({ mirPlants: 'on' }); const on = M.cutCover; W.set({ mirPlants: 'off' }); const off = M.cutCover; W.set({ mirror: M.mode }); const keep = M.cutCover;
+        M.cutQ = true; W.set({ mirPlants: 'on' }); const named = M.cutCover; M.cutQ = q0; M.cutCover = c0;
+        verdict(M.cut === true && c0 === true && q0 === false && on === false && off === true && keep === true && named === true && M.cutPx === 6 && M.cutCraftPx === 2 && M.culled.length === 5
+          && /\{ const c = \(\/\[\?&\]mircut=\(\[012\]\)\(\?:&\|\$\)\/\.exec\(S\) \|\| \[\]\)\[1\]; MIR\.cutQ = c != null; MIR\.cut = c !== '0'; MIR\.cutCover = c !== '2'; \}/.test(w)
+          && /if \('mirPlants' in o && !MIR\.cutQ\) MIR\.cutCover = o\.mirPlants !== 'on';/.test(w)
           && !!CUT && names.every(n => CUT.test(n)) && !kept.some(n => CUT.test(n))
           && /if \(MIR\.cut && MIR\.cutCover && !skipLean && !\(RG && MIR\.ringSkip\)\) for \(const o of scene\.children\) if \(o\.visible && \/\^\(coverRing\|patternVis\|grassField\|grass\)\/\.test\(o\.name \|\| ''\)\) \{ o\.visible = false; skipped\.push\(o\); \}/.test(mp6)
           && /cut: MIR_CUT\.test\(o\.name\) \|\| !!o\.userData\.rwyLight \}\);/.test(cu) && /if \(MIR\.cut && K\.cut\) return out\(o, 4\);/.test(cu)
           && /const CRAFT = \(L && MIR\.perLake\) \|\| MIR\.cut \? new Set\(\) : null;/.test(cu)
           && /if \(!o\.frustumCulled\) \{ if \(own && MIR\.cut\) \{ [^}]*MIR\.cutCraftPx \* [^}]*out\(o, 4\); \} return; \}/.test(cu)
           && /\(MIR\.cut \? Math\.max\(MIR\.smallPx, MIR\.cutPx\) : MIR\.smallPx\)/.test(cu),
-          'mirror cut: OFF by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass); the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
+          'mirror cut: ON by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass, ?mircut=0 = before); the menu\'s plants row moves the cover alone, live, and leaves a URL\'s ?mircut= alone; the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
       }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;

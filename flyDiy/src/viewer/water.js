@@ -1284,12 +1284,14 @@ const WATER = (() => {
     // the cull's own cost unchanged): no look change. ?mirflat=0 = before
     flat: true, flatE: 0, flatN: 0,
     // MIRROR CUT (WS-575, A0 24 Dec: Perf Lead read the mirror at 15-22 ms of CPU a frame on the 3080, Cessna floats taxiing; the user rules the mirror refreshes
-    // EVERY frame, so the capture's own draw list is the lever). A LOOK CHANGE: a SWITCH, OFF BY DEFAULT, for the user's stills. ?mircut=1 leaves out of the capture
+    // EVERY frame, so the capture's own draw list is the lever). ON BY DEFAULT - THE USER, 25 Dec 00:1x, after the stills: 'get rid of the plant's reflections for now,
+    // behind an option in the UI, so we can change later, but priority to smoothness' (it replaces the rule of 20 Oct below). ?mircut=1 leaves out of the capture
     // the small things (MIR_CUT: animals, the life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover ring and the grass (as the sea
     // ring's skip does), anything under cutPx of the capture's pixels (smallPx's test, raised), and the aeroplane's parts under cutCraftPx (they are never
-    // frustum-culled, so no size test reached them). ?mircut=2: the same, the cover and the grass KEPT (the user's rule of 20 Oct: a lake keeps them in its mirror).
+    // frustum-culled, so no size test reached them). ?mircut=2: the same, the cover and the grass KEPT (= the menu's 'plants in lake reflections: on'); ?mircut=0 = before.
+    // cutCover follows the menu row (gfx_settings mirPlants, WATER.set) unless the URL names ?mircut= (cutQ: a rig's word wins).
     // The far LODs and the big shapes stay: terrain patches and rings, far terrain, tree rungs and impostors, buildings, roads, rocks. culled[4]: the cut's count
-    cut: false, cutCover: true, cutPx: 6, cutCraftPx: 2,
+    cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1307,7 +1309,7 @@ const WATER = (() => {
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
-    { const c = (/[?&]mircut=([12])(?:&|$)/.exec(S) || [])[1]; MIR.cut = !!c; MIR.cutCover = c !== '2'; }   // MIRROR CUT (WS-575, mirrorCull + the skip, below): off by default
+    { const c = (/[?&]mircut=([012])(?:&|$)/.exec(S) || [])[1]; MIR.cutQ = c != null; MIR.cut = c !== '0'; MIR.cutCover = c !== '2'; }   // MIRROR CUT (WS-575, mirrorCull + the skip, below): ON by default
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
@@ -2380,6 +2382,7 @@ const WATER = (() => {
     if (!o) return;
     if ('tier' in o) setTier(o.tier);
     // (G2830: an unknown value is OFF - the menu offers off / auto / live ('on'); 'periodic' only when a rig names it)
+    if ('mirPlants' in o && !MIR.cutQ) MIR.cutCover = o.mirPlants !== 'on';   // MIRROR CUT: the menu's 'plants in lake reflections' (gfx_settings), live
     if ('lakeReach' in o && !MIR.lakeInQ) MIR.lakeIn = o.lakeReach === 'far' ? MIR.ringIn : Math.min(MIR.ringIn, MIR.lakeNear);   // LAKE-REACH (gfx_settings)
     if ('mirror' in o) { const m0 = MIR.mode; MIR.mode = o.mirror === 'live' || o.mirror === 'auto' || o.mirror === 'periodic' ? o.mirror : 'off';
       if (MIR.mode === 'off' || MIR.mode !== m0) mirrorOff();   // (a change of mode starts from no capture, no plane)
