@@ -1,0 +1,11 @@
+pl-fs-1 addendum: the passing runs of the main job print no 'bytes / frame' value (a passing gate shows its last 3 lines), so ROLLANIM was re-run 3 times with --verbose on the same tree 136365f10ba2a47e29d64f9c4ccd943acde30d31, alone on the box:
+  cd flyDiy && node tools/build.js && for i in 1 2 3; do node tools/run_gates.js --no-build --only=ROLLANIM --jobs=1 --verbose; done
+
+run 1: GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+run 1: GATE ROLLANIM: PASS
+run 2: GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+run 2:   FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+run 2: GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+run 2: GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+run 3: GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+run 3: GATE ROLLANIM: PASS
