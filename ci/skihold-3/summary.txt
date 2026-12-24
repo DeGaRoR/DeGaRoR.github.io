@@ -1,4 +1,58 @@
-STAGE 1 H6 IN (B6 pending on helper 1, after B5's stage 2). Round 4: H6 11e9e77f9 (9bc7a13a5 + SKI-HOLD 1-6) vs skihold-2 M. Earlier rounds below, SUPERSEDED.
+STAGE 1 DONE (H6/B6). B6's stage 2 is running on helper 1; H6 has no stage 2 (as asked). Older rounds below, SUPERSEDED.
+H6 11e9e77f9 (box; 9bc7a13a5 + SKI-HOLD 1-6) vs skihold-2 M 9bc7a13a5; B6 025482e37 (helper 1, claude/ci-results-skihold-3b 03bb4d2; 88761dc5a + SKI-HOLD 1-6) vs B 3456d75df. The base move 3456d75df..88761dc5a touches NOTHING in flyDiy/src/core (git diff --name-only: 0 files).
+
+######## STAGE 1 SKISARDENT: H6 FAIL (2) | M FAIL (1) | B6 FAIL (2) | B FAIL (2)
+-- H6 vs M:
+--- SKISARDENT: H6 FAIL (2) | M FAIL (1)  [DIFFERS]
+    H6 only: FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+    rows on both: 1
+-- B6 vs B:
+--- SKISARDENT: B6 FAIL (2) | B FAIL (2)  [SAME]
+    rows on both: 2
+
+######## DIRECT take-offs
+H6 packed: | skis_packed | packed | 1460 | take-off | FLARE | - | - | - | - | 0.7 / 0.7 |  | OVER broke up: the fuselage parted (TPB off the core) |
+H6 powder: | skis_powder | powder | 1460 | take-off | off | 63 | 48 | 256 | 118 | 18.9 / 18.9 | 0.98 | 0 y / 0 b |
+B6 packed: | skis_packed | packed | 1472 | take-off | FLARE | - | - | - | - | 0.8 / 0.8 |  | OVER broke up: the fuselage parted (TPB off the core) |
+B6 powder: | skis_powder | powder | 1472 | take-off | off | 62 | 45 | 267 | 119 | 19.2 / 19.2 | 0.98 | 0 y / 0 b |
+
+######## PACKED trace phase changes (t phase)
+H6: 0.0 TAXI; 32.1 HOLD; 34.1 TAXI; 50.4 FLARE;   last row: 51.7	FLARE	5.17	61.0	38.6	1013.84	0.09	0.60	0	0.00	0/0/0	5350
+B6: 0.0 TAXI; 31.0 HOLD; 33.1 TAXI; 47.8 FLARE;   last row: 48.7	FLARE	3.80	67.4	36.1	1014.98	0.11	0.60	0	0.00	0/0/0	1237
+Both: no LINEUP and no ROLL. After the HOLD it TAXIES sideways off the strip and down the side slope (H6: off -3.0 m at 36 s -> 38.6 m, ground 1038.7 -> 1013.8 m; B6: |off| > 12 m at 38.9 s, 24.3 m at the first yield 44.2 s, ground 1038.9 -> 1015.0 m), then breaks up: 'OVER broke up: the fuselage parted (TPB off the core)'. The gate's own packed TO row reads 'off in null m (null m left), no damage' on both.
+Powder trace phase changes: H6: 0.0 TAXI; 28.2 STOP; 28.3 HOLD; 30.3 LINEUP; 34.9 STOP; 35.4 HOLD; 52.1 ROLL; 58.9 LIFTOFF;  | B6: 0.0 TAXI; 26.1 STOP; 26.3 HOLD; 28.3 LINEUP; 38.0 STOP; 38.5 HOLD; 55.3 ROLL; 61.9 LIFTOFF; 
+
+######## H6 SKISARDENT table
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":945}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":68.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":24.8,"tRoll":29.9,"holdSlide":2.6,"to15m":256,"stripLeftAtLiftoff":118,"wallS":203}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4511,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":901}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":47.87,"ph":"TAXI","V":1.81,"tail":{"s":58.5,"off":22.3,"clr":2.92,"ground":1033.3},"cg":{"s":60.1,"off":26.2},"reason":null},"damage":{"yields":5350,"breaks":29,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"FLARE","t":51.7,"maxSkiSinkCm":0.7,"maxSoftZcm":0.7,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":166}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (118 m of the strip left), 15 m over the lift-off point at 256 m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+
+######## B6 SKISARDENT table
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":809.7,"maxSkiSinkCm":19.6,"maxSoftZcm":19.6,"skiPos":[1,1],"landing":{"run":81,"sink":-1.62,"V":21.8,"offCentre":0,"pastAim":18,"k":1,"three":true,"onStrip":true,"tdIn":30,"stopLeft":99},"stopLeft":36,"wallS":899}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":72,"maxSkiSinkCm":19.2,"maxSoftZcm":19.2,"skiPos":[0.98],"roll":62,"vLiftoff":23.3,"tRoll":34.8,"holdSlide":9.4,"to15m":267,"stripLeftAtLiftoff":119,"wallS":278}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144,"persona":"expert","firstYield":{"t":811.8,"ph":"ROLLOUT","V":5.27,"tail":{"s":196.7,"off":1.4,"clr":0.18,"ground":1055.3},"cg":{"s":203,"off":2.3},"reason":null},"damage":{"yields":5509,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":816.7,"maxSkiSinkCm":1,"maxSoftZcm":1,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":902}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144,"persona":"expert","firstYield":{"t":44.22,"ph":"TAXI","V":1.89,"tail":{"s":64.1,"off":18.9,"clr":0.42,"ground":1035.7},"cg":{"s":65.5,"off":24.3},"reason":null},"damage":{"yields":1821,"breaks":27,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"FLARE","t":48.8,"maxSkiSinkCm":0.8,"maxSoftZcm":0.8,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":195}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 30 m in at 21.8 m/s, run 81 m, stopped with 36 m left, no damage
+  ok   ...the skis in powder: a 19.6 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 62 m (119 m of the strip left), 15 m over the lift-off point at 267 m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5509 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+
+################ EARLIER ROUNDS:
 
 ######## H6 STAGE 1 SKISARDENT vs M:
 --- SKISARDENT: H6 FAIL (2) | M FAIL (1)  [DIFFERS]

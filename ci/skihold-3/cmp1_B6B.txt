@@ -1,0 +1,2 @@
+--- SKISARDENT: B6 FAIL (2) | B FAIL (2)  [SAME]
+    rows on both: 2
