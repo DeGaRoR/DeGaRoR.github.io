@@ -1,0 +1,23 @@
+PASS cub_2026-09-20_corrected                 first break 6.009 -> 6.009 (rated 5.7)
+PASS jodel_2026-09-20_corrected               first break 6.009 -> 6.009 (rated 5.7)
+PASS cessna172r_2026-11-08                    first break 6.460 -> 6.982 (rated 5.7)
+PASS dc3_2026-10                              first break 5.708 -> 5.700 (rated 5.7) - holds, USER 23 Dec
+PASS stearman_2026-10                         first break 4.037 -> 6.096 (rated 5.7)
+PASS camel_2026-10                            first break 6.555 -> 6.175 (rated 5.7) - holds, USER 23 Dec
+PASS tigermoth_2026-10                        first break 5.439 -> 6.080 (rated 5.7)
+PASS archaeopteryx_2026-11-10                 first break 6.017 -> 6.017 (rated 5.7)
+PASS pc6_drafting_2026-11-11                  first break 6.127 -> 6.120 (rated 5.7) - holds, USER 23 Dec
+PASS ls4_2026-11                              first break 3.135 -> unsized (rated 7.95)
+PASS beaver_2026-12-04                        first break 6.025 -> 6.025 (rated 5.7)
+PASS chinook_modified_2026-12-04              first break 6.238 -> 5.937 (rated 5.7) - holds, USER 23 Dec
+PASS chinook_stol_2026-12-04                  first break 6.135 -> 6.120 (rated 5.7) - holds, USER 23 Dec
+PASS christen_eagle_2026-12-04                first break 6.325 -> 9.350 (rated 9)
+PASS garage_touring_prototype_2026-12-04      first break 5.716 -> 5.850 (rated 5.7)
+PASS lazair_2026-12-04                        first break 5.201 -> 5.201 (rated 4.5)
+PASS minimax_2026-12-04                       first break 7.616 -> 7.616 (rated 5.7)
+PASS pa28_cherokee_2026-12-04                 first break 6.492 -> 6.515 (rated 5.7)
+PASS pipistrel_starter_2026-12-04             first break 5.795 -> 5.795 (rated 5.7)
+PASS risen_2026-12-04                         first break 6.032 -> 6.072 (rated 5.7)
+PASS spitfire_wip_2026-12-04                  first break 5.415 -> 9.516 (rated 9)
+SIZINGRULE PASS 21
+exit 0

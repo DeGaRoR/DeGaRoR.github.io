@@ -1,0 +1,7 @@
+  note: the DC-3 stands 5.64 m high, 0.48 m over the book's 5.16 m (tail down; WS-237 counts its four tail leaves)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL etrainer moved, the core changed (3fce445188586285 -> a989400a7516045a): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+  FAIL ls4 moved, the core changed (3fce445188586285 -> a989400a7516045a): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+  18 planes in 170 s
+GATE REALBAND: FAIL
+exit 1

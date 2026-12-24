@@ -1,0 +1,19 @@
+  note: the DC-3 stands 5.66 m high, 0.50 m over the book's 5.16 m (tail down; WS-237 counts its four tail leaves)
+  selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.5203 -> 41.330706
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 82.9055 -> 87.9055
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.8383 -> 20.8383
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL pc6 moved, its build file changed (c5557d3fd -> a52e94b6d): empty 1178.39 -> 1196.11; min mass 1346.79 -> 1364.51; min cgMAC 35.9274 -> 38.5955; min sm 13.5807 -> 10.8929; typ mass 1455.19 -> 1472.91; typ cgMAC 35.577 -> 38.0529; typ sm 14.1579 -> 11.6602; mtow cgMAC 34.9463 -> 36.5115; mtow sm 20.3488 -> 18.5969
+  FAIL etrainer moved, the core changed (3fce445188586285 -> a989400a7516045a): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+  FAIL dc3r moved, its build file changed (4d2aa9820 -> 7d2a9c3b9): empty 7418.53 -> 7464.8; min mass 8048.33 -> 8094.6; min cgMAC 52.5202 -> 53.5913; min sm 15.0439 -> 14.0235; typ mass 8618.13 -> 8664.4; typ cgMAC 51.856 -> 52.8602; typ sm 14.7649 -> 13.8243
+  FAIL camelm moved, its build file changed (f4919ced3 -> 6f526c35e): empty 557.178 -> 576.812; min mass 645.178 -> 664.812; min Vs 64.5303 -> 65.4892; min roc 5.29576 -> 5.06715; min TOgrass 88 -> 95; min cgMAC 28.1931 -> 28.9752; min sm 2.03722 -> 1.34726; typ mass 673.178 -> 692.812; typ Vs 65.9157 -> 66.8541; typ roc 4.97147 -> 4.75597; typ TOgrass 97 -> 104; typ cgMAC 28.0081 -> 28.7639; typ sm 2.34403 -> 1.68057; mtow mass 675.178 -> 694.812; mtow Vs 66.0136 -> 66.9505; mtow roc 4.94891 -> 4.73498; mtow TOgrass 98 -> 105; mtow cgMAC 30.2685 -> 30.9582; mtow sm 0.22225 -> -0.371923
+  FAIL stearman moved, its build file changed (4a5a43859 -> 8f9515f7e): empty 881.988 -> 888.623; min mass 983.308 -> 989.943; min cgMAC 26.1379 -> 27.2303; min sm 7.66782 -> 6.60292; typ mass 1024.63 -> 1031.26; typ cgMAC 26.6979 -> 27.743; typ sm 7.10158 -> 6.08121; mtow cgMAC 31.1692 -> 32.1446; mtow sm 3.2519 -> 2.32583
+  FAIL archaeo moved, its build file changed (7164d86bb -> eb7b483bf): empty 81.1626 -> 82.9055; min mass 160.076 -> 161.693; min Vs 39.9428 -> 40.5203; typ mass 166.163 -> 167.906; typ Vs 40.6951 -> 41.2914
+  FAIL ls4 moved, the core changed (3fce445188586285 -> a989400a7516045a): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+  FAIL c172v2 moved, its build file changed (9d37d4caf -> 514a3ed07): empty 716.973 -> 723.689; min mass 841.835 -> 848.534; min cgMAC 27.7199 -> 29.2863; min sm 24.8693 -> 23.3349; typ mass 886.365 -> 893.064; typ cgMAC 28.5437 -> 30.0258; typ sm 24.1555 -> 22.7086; mtow mass 1115.13 -> 1121.85; mtow cgMAC 40.5135 -> 41.6206; mtow sm 14.4033 -> 13.3479
+  18 planes in 320 s
+GATE REALBAND: FAIL
+exit 1

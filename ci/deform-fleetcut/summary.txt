@@ -40,3 +40,50 @@ Mirror: each map key vs its mirror pair (C.genCertMirrorAll on the unsized build
 (HB-HB, HF-HF, HR-HR, WF-WF, ...: out/mirror.txt).
 Files: out/cuts/sizing_<card>.json (+ .report.json), out/logs/cut_<card>.log, out/into.txt (the real --into, refused), out/into_probe.txt, out/probe_into.diff, out/check.txt,
 out/sizecore.txt, out/mirror.txt, out/cards/, out/cards_REFORMATTED/, perCard.txt, runcut.sh, mirror.js, meta.txt.
+
+=== ADDITION (3b / 3c), run on the tree with the 20 cards written by the probe --into (byte-identical to out/cards + out/cards_REFORMATTED) ===
+3b. GATE SIZINGRULE (tools/_sizing_rule_check.js --jobs=2, out/sizingrule.txt): SIZINGRULE PASS 21, exit 0. NO pin moves (all within PIN_TOL 0.02 g).
+   card                                 unsized: pin / measured     sized: pin / measured      rated   note
+   cub_2026-09-20_corrected               6.01 / 6.009               6.01 / 6.009               5.7   PASS 
+   jodel_2026-09-20_corrected             6.01 / 6.009               6.01 / 6.009               5.7   PASS 
+   cessna172r_2026-11-08                  6.46 / 6.460               6.98 / 6.982               5.7   PASS 
+   dc3_2026-10                           5.708 / 5.708              5.700 / 5.700               5.7   PASS holds, USER 23 Dec
+   stearman_2026-10                       4.04 / 4.037               6.10 / 6.096               5.7   PASS 
+   camel_2026-10                         6.555 / 6.555              6.175 / 6.175               5.7   PASS holds, USER 23 Dec
+   tigermoth_2026-10                      5.44 / 5.439               6.08 / 6.080               5.7   PASS 
+   archaeopteryx_2026-11-10               6.02 / 6.017               6.02 / 6.017               5.7   PASS 
+   pc6_drafting_2026-11-11               6.127 / 6.127              6.120 / 6.120               5.7   PASS holds, USER 23 Dec
+   ls4_2026-11                            3.13 / 3.135               unsz / unsized            7.95   PASS 
+   beaver_2026-12-04                      6.02 / 6.025               6.02 / 6.025               5.7   PASS 
+   chinook_modified_2026-12-04           6.238 / 6.238              5.937 / 5.937               5.7   PASS holds, USER 23 Dec
+   chinook_stol_2026-12-04               6.135 / 6.135              6.120 / 6.120               5.7   PASS holds, USER 23 Dec
+   christen_eagle_2026-12-04              6.33 / 6.325               9.35 / 9.350                 9   PASS 
+   garage_touring_prototype_2026-12-04    5.72 / 5.716               5.85 / 5.850               5.7   PASS 
+   lazair_2026-12-04                      5.20 / 5.201               5.20 / 5.201               4.5   PASS 
+   minimax_2026-12-04                     7.62 / 7.616               7.62 / 7.616               5.7   PASS 
+   pa28_cherokee_2026-12-04               6.49 / 6.492               6.52 / 6.515               5.7   PASS 
+   pipistrel_starter_2026-12-04           5.79 / 5.795               5.79 / 5.795               5.7   PASS 
+   risen_2026-12-04                       6.03 / 6.032               6.08 / 6.072               5.7   PASS 
+   spitfire_wip_2026-12-04                5.41 / 5.415               9.52 / 9.516                 9   PASS 
+
+3c. GATE REALBAND (tools/_realband_check.js --selftest --jobs=2, out/realband.txt): GATE REALBAND: FAIL, exit 1. The selftest reds fire as designed (6/6). 18 planes, 8 rows move vs their pins (baseline):
+   pc6       its build file changed (c5557d3fd -> a52e94b6d) | empty 1178.39 -> 1196.11
+             pinned -> measured: min mass 1346.79 -> 1364.51; min cgMAC 35.9274 -> 38.5955; min sm 13.5807 -> 10.8929; typ mass 1455.19 -> 1472.91; typ cgMAC 35.577 -> 38.0529; typ sm 14.1579 -> 11.6602; mtow cgMAC 34.9463 -> 36.5115; mtow sm 20.3488 -> 18.5969
+   etrainer  the core changed (3fce445188586285 -> a989400a7516045a) | empty 419.626 -> 411.051
+             pinned -> measured: min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+   dc3r      its build file changed (4d2aa9820 -> 7d2a9c3b9) | empty 7418.53 -> 7464.8
+             pinned -> measured: min mass 8048.33 -> 8094.6; min cgMAC 52.5202 -> 53.5913; min sm 15.0439 -> 14.0235; typ mass 8618.13 -> 8664.4; typ cgMAC 51.856 -> 52.8602; typ sm 14.7649 -> 13.8243
+   camelm    its build file changed (f4919ced3 -> 6f526c35e) | empty 557.178 -> 576.812
+             pinned -> measured: min mass 645.178 -> 664.812; min Vs 64.5303 -> 65.4892; min roc 5.29576 -> 5.06715; min TOgrass 88 -> 95; min cgMAC 28.1931 -> 28.9752; min sm 2.03722 -> 1.34726; typ mass 673.178 -> 692.812; typ Vs 65.9157 -> 66.8541; typ roc 4.97147 -> 4.75597; typ TOgrass 97 -> 104; typ cgMAC 28.0081 -> 28.7639; typ sm 2.34403 -> 1.68057; mtow mass 675.178 -> 694.812; mtow Vs 66.0136 -> 66.9505; mtow roc 4.94891 -> 4.73498; mtow TOgrass 98 -> 105; mtow cgMAC 30.2685 -> 30.9582; mtow sm 0.22225 -> -0.371923
+   stearman  its build file changed (4a5a43859 -> 8f9515f7e) | empty 881.988 -> 888.623
+             pinned -> measured: min mass 983.308 -> 989.943; min cgMAC 26.1379 -> 27.2303; min sm 7.66782 -> 6.60292; typ mass 1024.63 -> 1031.26; typ cgMAC 26.6979 -> 27.743; typ sm 7.10158 -> 6.08121; mtow cgMAC 31.1692 -> 32.1446; mtow sm 3.2519 -> 2.32583
+   archaeo   its build file changed (7164d86bb -> eb7b483bf) | empty 81.1626 -> 82.9055
+             pinned -> measured: min mass 160.076 -> 161.693; min Vs 39.9428 -> 40.5203; typ mass 166.163 -> 167.906; typ Vs 40.6951 -> 41.2914
+   ls4       the core changed (3fce445188586285 -> a989400a7516045a) | empty 231.706 -> 219.269
+             pinned -> measured: min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+   c172v2    its build file changed (9d37d4caf -> 514a3ed07) | empty 716.973 -> 723.689
+             pinned -> measured: min mass 841.835 -> 848.534; min cgMAC 27.7199 -> 29.2863; min sm 24.8693 -> 23.3349; typ mass 886.365 -> 893.064; typ cgMAC 28.5437 -> 30.0258; typ sm 24.1555 -> 22.7086; mtow mass 1115.13 -> 1121.85; mtow cgMAC 40.5135 -> 41.6206; mtow sm 14.4033 -> 13.3479
+   The 6 card-driven moves (pc6, dc3r, camelm, stearman, archaeo, c172v2) are the sizing: each empty-kg rise equals its card's sizing kg (+17.72, +46.27*, +19.63, +6.64, +1.74, +6.72),
+   and the CG moves aft with it (static margin down 0.7 to 2.7 points; the Camel min sm 2.04 -> 1.35). *dc3r's baseline empty 7418.53 vs the cut's unsized 7417.12.
+   etrainer (-8.58 kg) and ls4 (-12.44 kg, unsized) move with "the core changed" (3fce4451 -> a989400a): not from these cards (the LS4 carries no sizing, etrainer is not a sized card).
+   VERIFIED: REALBAND on the clean 173e62d788 tree (no cards sized, out/realband_unsized.txt) FAILs on exactly these two, same numbers. !! camelm mtow sm 0.22 -> -0.37 (NEGATIVE) with sizing. Planes sized here that do NOT move past tolerance: cub, jodel and the player builds without a PLANES row.
