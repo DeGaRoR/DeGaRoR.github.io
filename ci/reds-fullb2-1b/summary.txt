@@ -1,4 +1,4 @@
-RUNNING reds-fullb2-1b: batch 2 of 14 since 2026-12-24T22:31:51Z
+RUNNING reds-fullb2-1b: batch 3 of 14 since 2026-12-24T22:31:59Z
 BOOT (not run yet)
 STAND (not run yet)
 BEACON (not run yet)
