@@ -18157,6 +18157,14 @@
       setTimeout(tick, 100);
     };
     setTimeout(tick, 100);
+    // (5b) the state at a link: called by the tape from inside linkProgram, i.e. inside the render that keys the program
+    window.FLYDIY_LIGHTSTATE = () => { try {
+      const gs = garageScene(), g = LSI.by.get(gs), L = [];
+      if (model && model.grp) model.grp.traverse(o => { if (o.isPointLight || o.isSpotLight) L.push((o.isPointLight ? 'p' : 's') + (o.visible ? '' : '!vis') + (drawnIn(o, gs) ? '' : '!drawn') + ((o.layers.mask & 1) ? '' : '!L0') + ':' + (o.name || '')); });
+      return { shed: cnt(gs), si: g ? (g.parent === gs ? 'in' : g.parent ? 'elsewhere' : 'out') + '/' + (g.visible ? 'shown' : 'hidden') + '/' + g.children.filter(c => c.isLight).map(c => c.visible ? 1 : 0).join('') : 'none',
+        craftLights: L.join(' '), grp: model && model.grp ? (model.grp.visible ? 'shown' : 'hidden') + (craftLightsDrawnIn(gs) ? '/drawn' : '/not-drawn') : 'no model',
+        cage: cageLampsIn(gs).join(','), cageVis: edSit ? !!edSit.visible : null, craft: craft && craft.parent ? (craft.parent === gs ? 'shed' : craft.parent === scene ? 'world' : (craft.parent.name || craft.parent.type)) : 'none' };
+    } catch (e) { return { err: String(e && e.message) }; } };
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
