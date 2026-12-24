@@ -1,1 +1,58 @@
 ##### RERUN STRIPINC alone (first run: no GATE line, '(exit code null)'): (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC   [run_gates_long.js = local copy, only the STRIPINC row given timeout: 10800_000; never committed] start 2026-12-24T13:05:52Z
+=== STRIPINC ===
+GATE STRIPINC - build 9a046efa875a; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 11586 ms; the full repaint 46540 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 15329 ms; the full repaint 45121 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   430.2 s
+total            430.2 s
+
+BATTERY: PASS
+##### END STRIPINC exit 0 2026-12-24T13:05:52Z -> 2026-12-24T13:13:02Z
+##### RERUN INSTANT alone (first run: no GATE line, '(exit code null)'): (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT   [run_gates_long.js = local copy, only the INSTANT row given timeout: 10800_000; never committed] start 2026-12-24T13:13:02Z
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.1 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.1 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.3 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.5 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (9.4 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (8.4 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (9.2 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (9.2 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (9.2 s)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (7.8 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.1 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (9.2 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (7.2 s)
+  wall cub: 409 s (boot 232 s; slowest rows seatH 9 s, roofY 9 s, noseDroop 9 s)
+  == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (16.2 s)
+  wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (13.5 s)
+  stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (13.7 s)
+  s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (16.1 s)
+  paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+  halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (13.6 s)
+  roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (13.5 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (13.1 s)
+  rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (16.5 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.4 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (17.8 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (16.1 s)
+  wall metal: 627 s (boot 309 s; slowest rows dashBack 18 s, rimW 16 s, wgSpan 16 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+
+──────── summary ────────
+INSTANT   PASS  1036.1 s
+total           1036.1 s
+
+BATTERY: PASS
+##### END INSTANT exit 0 2026-12-24T13:13:02Z -> 2026-12-24T13:30:18Z
