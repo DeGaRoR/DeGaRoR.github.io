@@ -1,0 +1,40 @@
+DONE rg2-fc-1: A FRAMECOST FAIL (9) ROUNDTRIP PASS | B FRAMECOST FAIL (9) ROUNDTRIP PASS
+
+A = ref 34d8b8f0e as committed (RING_GRANT default 0); B = the same + the uncommitted probe edit (B_edit.diff: app.js 18771 default 0 -> 150; the built index.html carries "return 150; })();").
+
+FAIL rows, matched by row name (plane + counter): baseline -> now on A | on B
+on both sides (9):
+  cub boot/garage:landing/bytes.bufferData         A 83912 -> 196608 | B 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms           A 1949792 -> 2040480 | B 1949792 -> 2040480
+  cub boot/garage:landing/draws.total              A 12304 -> 12940 | B 12304 -> 12940
+  cub boot/garage:landing/gl.calls                 A 61478 -> 62766 | B 61478 -> 62766
+  cub boot/garage:landing/three.frustumTests       A 13681 -> 14308 | B 13681 -> 14308
+  cessna boot/garage:landing/bytes.bufferData      A 0 -> 196608 | B 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms        A 2093728 -> 2183736 | B 2093728 -> 2183736
+  cessna boot/garage:landing/draws.total           A 14178 -> 14830 | B 14178 -> 14830
+  cessna boot/garage:landing/three.frustumTests    A 16089 -> 16729 | B 16089 -> 16729
+only in A (0):
+only in B (0):
+
+the FAIL rows word for word, A:
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+the FAIL rows word for word, B:
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+FRAMECOST FAIL row count: A 9, B 9 (A0 expected A = master 88761dc5a's 9).

@@ -1,0 +1,23 @@
+job: rg2-fc-1 (A0 Integration for * Perf Lead)   helper 9   out: claude/ci-results-rg2-fc-1 (claim 2026-12-24T18:38:35Z, from origin/master)
+ref 34d8b8f0e145bf24e31ef11fa15320f7990a45f2 (claude/perf-ringgrant-2)   git rev-parse HEAD: 34d8b8f0e145bf24e31ef11fa15320f7990a45f2   is-shallow: false
+one throwaway detached worktree of a fresh full-history clone (git clone --filter=blob:none); run alone, detached; CHROME=/opt/pw-browsers/chromium exported. Nothing committed from it (no build, no edit); the worktree is removed after.
+UTC and exits:
+  A build start 2026-12-24T18:43:19Z
+  A build end 2026-12-24T18:43:22Z exit 0
+  A gates start 2026-12-24T18:43:22Z
+  A gates end 2026-12-24T19:04:46Z exit 1
+  B checkout -- . exit 0 2026-12-24T19:04:50Z
+  B build start 2026-12-24T19:04:50Z
+  B build end 2026-12-24T19:04:53Z exit 0
+  B gates start 2026-12-24T19:04:53Z
+  B gates end 2026-12-24T19:24:58Z exit 1
+commands (from flyDiy/):
+  A: node tools/build.js > ../ci/rg2-fc-1/A_build.log 2>&1
+     node tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,ROUNDTRIP > ../ci/rg2-fc-1/A.log 2>&1
+  B: git checkout -- .
+     sed -i '18771s/return 0; })();/return 150; })();/' src/viewer/app.js
+     git diff --stat: " flyDiy/src/viewer/app.js | 2 +-  1 file changed, 1 insertion(+), 1 deletion(-) "; git diff saved as B_edit.diff
+     node tools/build.js > ../ci/rg2-fc-1/B_build.log 2>&1
+     node tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,ROUNDTRIP > ../ci/rg2-fc-1/B.log 2>&1
+Every gate printed its GATE line on both runs, so no reruns. dmesg kills during the job: none
+nproc: 4   node -v: v22.24.0
