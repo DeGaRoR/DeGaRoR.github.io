@@ -185,3 +185,22 @@
 [run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1365 s
 [run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1395 s
 [run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1425 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1455 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1485 s
+[run_gates] 4/15 jobs done · running COOL 16 s, WS109/0 16 s
+[run_gates] 4/15 jobs done · running COOL 46 s, WS109/0 46 s
+[run_gates] 4/15 jobs done · running COOL 76 s, WS109/0 76 s
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+[run_gates] 5/15 jobs done · running WS109/0 106 s, WS109/1 8 s
+[run_gates] 5/15 jobs done · running WS109/0 136 s, WS109/1 38 s
+[run_gates] 5/15 jobs done · running WS109/0 166 s, WS109/1 68 s
+[run_gates] 5/15 jobs done · running WS109/0 196 s, WS109/1 98 s
+[run_gates] 5/15 jobs done · running WS109/0 226 s, WS109/1 128 s
+[run_gates] 5/15 jobs done · running WS109/0 256 s, WS109/1 158 s
+[run_gates] 5/15 jobs done · running WS109/0 286 s, WS109/1 188 s
+[run_gates] 6/15 jobs done · running WS109/1 218 s, WS109/2 15 s
+[run_gates] 6/15 jobs done · running WS109/1 248 s, WS109/2 45 s
+[run_gates] 6/15 jobs done · running WS109/1 278 s, WS109/2 75 s
