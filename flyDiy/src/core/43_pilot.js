@@ -951,7 +951,7 @@ function makePilot(sim, def, world, opts) {
   let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
   let stabPk = 0, stabWhy = null;                              // G2460: this final's longest dwell and its reason (the tolerated, named)
   let starvedSaid = false, glideTo = null, glideHdg = 0;      // G435: the forced landing
-  let gcirc = null, glideKind = null, unpowT = 0, powerT = 0;   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
+  let gcirc = null, glideKind = null, unpowT = 0, powerT = 0, abUsed = false;   // (abUsed: GLIDERS WS-524, the final held on the airbrakes - ROLLOUT opens them, DEPART stows them)   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
   let finalLevel = null;
@@ -4037,6 +4037,15 @@ function makePilot(sim, def, world, opts) {
         // speed on the elevator once the (dead) throttle saturates.
         const vbg = Math.max(A.VAppr || 18, (SH && SH.Vbg > 0) ? SH.Vbg : 0) || 20;
         const tec = { vs: -tSinkIdle, alt: null, gs: null, vsUp: null, vsDn: null, ias: vbg, deadThr: true };
+        // WATER BALLAST (GLIDERS WS-524; the user, 23 Dec: "launch full, the autopilot dumps water before landing, like the
+        // real thing"; A0: a local circuit dumps before the downwind): on the glide in - the circuit or a forced landing -
+        // the valve opens, and shuts once the tanks are empty (a 4 cm outlet ~1.7 kg/s: the LS4's in the circuit's first
+        // minute). Its own rule, before the circuit's stages: nothing of the airbrake below reads the mass. A build without
+        // water has no dump key (30_solver WDEF): nothing runs
+        if ('dump' in c && sim.water) {
+          if (sim.water.kg > 0.05) { if (!c.dump) { c.dump = 1; say('water-dump', 'dumping the water ballast (' + Math.round(sim.water.kg) + ' kg) before the landing'); } }
+          else if (c.dump) { c.dump = 0; say('water-dump', 'the water ballast is gone - the valve shut'); }
+        }
         if (gcirc) {
           // TOW-LAUNCH: THE GLIDER'S CIRCUIT, flown on energy - no throttle to hold a height, so the PATH is what the height
           // buys: every stage asks whether the height over the aim covers the way still to fly at the circuit's glide
@@ -4144,6 +4153,25 @@ function makePilot(sim, def, world, opts) {
             //  height, it cut the C172-alike's glide 500 m out and it came down 127 m short; taken only in the last 25 m,
             //  the flare met it and it touched at 3.7 m/s)
             flap = (fLDG > 0 && h > Math.max(0, dAim - floatD) / (0.6 * G.E) + 5) ? fLDG : 0;
+            // THE AIRBRAKES HOLD THE PATH (GLIDERS WS-524, 24 Dec; GATE GLIDE ARRIVES): the final had no way to lose height
+            // but the go-round from the key below - the LS4-alike over Jolene from 360 m floated 468 m past the aim on
+            // master and, its laminar wing flown (WS-558), 604 m past and 295 m off the end. As its pilots fly it: the
+            // handle is the path's servo. The path: a line to the touchdown point at 3/4 of the clean ratio the final
+            // began on (G.Ef: held from there, as the ratio measured with the brakes out falls), so on it the handle rests
+            // near 0.4 - the room to open for a gust or to close for sink; the touchdown point is the aim less the float
+            // the glide flown NOW holds off for (floatD, on G.E: the brakes out cut it). A build without airbrakes has no
+            // handle key (30_solver P_.airbrake): nothing here runs. The handle out is held through the flare (FLARE does
+            // not touch it - closing it balloons a glider) and opened full on the roll-out (ROLLOUT)
+            if ('airbrake' in c) {
+              if (G.Ef == null) G.Ef = G.E;
+              const hPath = Math.max(0, dAim - floatD) / (0.75 * G.Ef) + 3;
+              const want = clamp(0.4 + (h - hPath) / 15, 0, 1);
+              c.airbrake = clamp((c.airbrake || 0) + clamp(want - (c.airbrake || 0), -0.5 * dt, 0.5 * dt), 0, 1);
+              abUsed = true;
+            }
+          } else if (abUsed && 'airbrake' in c && c.airbrake > 0) {
+            // (the go-round from the final to the key: the handle in, slewed; the next final takes its ratio afresh)
+            c.airbrake = Math.max(0, c.airbrake - 0.5 * dt); G.Ef = null;
           }
           if (trk) engage('TRK', 'TECS', 'TECS', Object.assign(tec, { trk, ias, bank: bkT }));
           else engage('HDG', 'TECS', 'TECS', Object.assign(tec, { hdg, ias, bank: bkT }));
@@ -4177,6 +4205,8 @@ function makePilot(sim, def, world, opts) {
         // the hand turned off comes back on when the pilot takes over
         if (sim.setEngine && sim.eng)
           for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+        // (GLIDERS WS-524: the airbrakes a landing left out go in before the next departure)
+        if (abUsed && 'airbrake' in c) { c.airbrake = 0; abUsed = false; }
         let next;
         if (ap.atHold) {
           const H = ap.atHold; ap.atHold = null;
@@ -6198,6 +6228,9 @@ function makePilot(sim, def, world, opts) {
           feelS = { Vtd: Math.max(V, 1), Vmt: (A.feelVmtK ?? 0.6) * Math.max(V, 1), de0, de: de0, b: 0, light: false, lastT: 0 };
         }
         if (feelS) feelS.lastT = phaseT;
+        // (GLIDERS WS-524: a glider that held its final on the airbrakes opens them full on the ground - the lift spoilt,
+        //  the weight on the wheel; the LS4's wheel brake is the handle's end stop. Only once the final used them)
+        if (abUsed && 'airbrake' in c) c.airbrake = Math.min(1, (c.airbrake || 0) + dt);
         if (flatRoll) {
           // G630.1: the slow roll to the level part (see the stop below)
           const dRem = (flatRoll.x - cg[0]) * flatRoll.ux + (flatRoll.z - cg[2]) * flatRoll.uz;
