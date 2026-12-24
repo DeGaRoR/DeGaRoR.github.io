@@ -102,9 +102,30 @@
     for (let i = a; i < b; i++) { const s = i * k, d = Wm[i] * k; for (let j = 0; j < k; j++) if (soup[s + j] !== twin[d + j]) { if (n < max) out.push(i); n++; break; } }
     return n;
   }
+  // the soup vertices of each twin vertex (CSR: st nW + 1, cn nS) - a copied twin vertex's other copies are checked too
+  // (a first occurrence that moved while a copy outside the soup's ranges stayed is a divergence the ranges alone miss)
+  function inverse(Wm, nS, nW) {
+    const st = new Int32Array(nW + 1), cn = new Int32Array(nS);
+    for (let i = 0; i < nS; i++) st[Wm[i] + 1]++;
+    for (let w = 0; w < nW; w++) st[w + 1] += st[w];
+    const at = st.slice(0, nW);
+    for (let i = 0; i < nS; i++) cn[at[Wm[i]]++] = i;
+    return { st, cn };
+  }
+  // the copies of twin vertices [w0, w1) (still on them: a re-slotted one is not) against them, at step -> the first soup
+  // vertex that differs, or -1; with out: every one (at most max), -> how many
+  function verifyCopies(soup, twin, k, Wm, inv, w0, w1, step, phase, out, max) {
+    const st = inv.st, cn = inv.cn; let n = 0;
+    for (let w = w0 + (step > 1 ? (((phase - w0) % step) + step) % step : 0); w < w1; w += step) {
+      const d = w * k;
+      for (let p = st[w]; p < st[w + 1]; p++) { const i = cn[p]; if (Wm[i] !== w) continue; const s = i * k;
+        for (let j = 0; j < k; j++) if (soup[s + j] !== twin[d + j]) { if (!out) return i; if (n < max) out.push(i); n++; break; } }
+    }
+    return out ? n : -1;
+  }
   // an index against the soup's through W: the first entry that differs, or -1
   function verifyIndex(twinIx, soupIx, Wm, i0, i1) { for (let i = i0; i < i1; i++) if (twinIx[i] !== Wm[soupIx ? soupIx[i] : i]) return i; return -1; }
-  const CORE = { weld, lowerBound, gather, mapIndex, verify, verifyCollect, verifyIndex, SLACK, intView, intK, MIN_V, MAX_RATIO, SAMPLE };
+  const CORE = { weld, lowerBound, gather, mapIndex, verify, verifyCollect, inverse, verifyCopies, verifyIndex, SLACK, intView, intK, MIN_V, MAX_RATIO, SAMPLE };
   if (typeof module !== 'undefined' && module.exports) module.exports = CORE;
   if (typeof window === 'undefined') return;
 
@@ -164,7 +185,7 @@
     for (const k in g.attributes) { const a = g.attributes[k]; cols.push({ v: intView(a.array), k: intK(a.array, a.itemSize) }); }
     const r = weld(cols, nS, seg);
     const cap = r.nW + SLACK(r.nW);
-    const sp = { pos: pa, nS, W: r.W, F: r.F, nW: r.nW, cap, n: r.nW, E: new Int32Array(cap - r.nW), attrs: new Map(), idx: new Map(), geos: new Set(),
+    const sp = { pos: pa, nS, W: r.W, F: r.F, nW: r.nW, cap, n: r.nW, inv: r.nW > MAX_RATIO * nS ? null : inverse(r.W, nS, r.nW), E: new Int32Array(cap - r.nW), attrs: new Map(), idx: new Map(), geos: new Set(),
                  dead: r.nW > MAX_RATIO * nS, why: null, name: (m.name || g.name || '') + '', fold: views ? m : null, phase: 0, reslots: 0 };
     if (sp.dead) sp.why = 'ratio';
     S.st.weldMs += now() - t0;
@@ -207,6 +228,9 @@
     sp.geos.add(g);
     const t = { twin, sp, soup: g };
     S.geos.set(g, t);
+    // (a skinned mesh's own sphere is three's from the geometry it first draws: the soup's, as without the weld - the twin's
+    // spare tail would add its unused vertices)
+    if (m.isSkinnedMesh && m.boundingSphere === null && m.computeBoundingSphere) m.computeBoundingSphere();
     if (syncGeo(t)) hook(m);
   }
   // the twin geometry follows its soup's shape: its attributes (one added since - the rest bake's, the scuff's pair -
@@ -228,7 +252,8 @@
     if (T.index !== ir.T) T.setIndex(ir.T);
     if (I && !syncIndex(sp, I, ir)) return false;
     T.groups = g.groups; T.drawRange = g.drawRange;
-    if (g.boundingSphere) T.boundingSphere = g.boundingSphere;
+    if (!g.boundingSphere) g.computeBoundingSphere();   // (three's at the first draw, from the soup, as without the weld)
+    T.boundingSphere = g.boundingSphere;
     if (g.boundingBox) T.boundingBox = g.boundingBox;
     T.userData = g.userData;
     return true;
@@ -243,10 +268,10 @@
     if (full || !R.length) parts.push([0, sp.nS]);
     else for (const r of R) parts.push([Math.floor(r.start / it), Math.min(sp.nS, Math.ceil((r.start + r.count) / it))]);
     const all = parts.length === 1 && parts[0][0] === 0 && parts[0][1] >= sp.nS;
-    let ints = 0;
+    let ints = 0; const wr = [];
     if (all) { gather(rec.tv, src, k, F, 0, sp.nW); T.clearUpdateRanges(); rec.wholeFid = S.fid; ints = sp.nW * k; }
     else for (const [a0, b0] of parts) { const w0 = lowerBound(F, a0), w1 = lowerBound(F, b0); if (w1 <= w0) continue;
-      gather(rec.tv, src, k, F, w0, w1); T.addUpdateRange(w0 * it, (w1 - w0) * it); ints += (w1 - w0) * k; }
+      gather(rec.tv, src, k, F, w0, w1); T.addUpdateRange(w0 * it, (w1 - w0) * it); ints += (w1 - w0) * k; wr.push([w0, w1]); }
     rec.ver = a.version; rec.arr = a.array;
     // the re-slotted tail: each spare vertex from its own soup vertex (a few, after damage)
     const nx = sp.n - sp.nW;
@@ -259,11 +284,13 @@
     const step = checkStep(), ph = (sp.phase = (sp.phase + 1) % SAMPLE);
     let bad = -1;
     for (const [a0, b0] of parts) { bad = verify(src, rec.tv, k, sp.W, a0, b0, step, ph); S.st.checked += Math.ceil((b0 - a0) / step); if (bad >= 0) break; }
+    if (bad < 0) for (const [w0, w1] of wr) { bad = verifyCopies(src, rec.tv, k, sp.W, sp.inv, w0, w1, step, ph, null, 0); S.st.checked += Math.ceil((w1 - w0) / step); if (bad >= 0) break; }
     let ok = true;
     if (bad >= 0) {
-      const list = [], max = sp.cap - sp.n + 1;
-      let n = 0;
-      for (const [a0, b0] of parts) { n += verifyCollect(src, rec.tv, k, sp.W, a0, b0, list, max); if (n > max) break; }
+      const L = [], max = sp.cap - sp.n + 1;
+      for (const [a0, b0] of parts) { verifyCollect(src, rec.tv, k, sp.W, a0, b0, L, max); if (L.length >= max) break; }
+      for (const [w0, w1] of wr) { if (L.length >= max) break; verifyCopies(src, rec.tv, k, sp.W, sp.inv, w0, w1, 1, 0, L, max); }
+      const list = Array.from(new Set(L)), n = list.length;
       S.st.mismatches += n;
       if (!S.dmg) console.warn('WELD: copies differ intact, re-slotted', n, (a.name || '?'), sp.name);
       ok = reslot(sp, list, n, (a.name || '?'));
