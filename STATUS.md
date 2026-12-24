@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T19:34:17Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.63 1.67 1.72
+- State: ALIVE. Updated: 2026-12-24T20:39:05Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.00 1.01 1.11
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (fly) now: deform-join-gates (19:34Z, moved from my queue: CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS on the tipfloat card c6e91e1d6 and master 8dec759d6; out claude/ci-results-deform-join-gates). I then fold it, with the monomain card's run from here, into deform-monomain / deform-tipfloat part 4.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (fly) now: skincensus-1 (A0 Integration for * Perf Lead, 20:3xZ: 6 node census pages on b63b34577, no build; out claude/ci-results-skincensus-1). Its deform-join-gates is done.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
 - RUNNING HERE (16:31Z, 24 Dec): reds-fulltip-4 (* A0 REDS, with A0's go: the FULL COUNT on brutus-1's built tip 88761dc5a, list 4, line by line, ALONE, no build). summary.txt is pushed after every line to claude/ci-results-reds-fulltip-4.
@@ -86,6 +86,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-monomain part 4 and deform-tipfloat part 4 (the node join gates, card vs master 8dec759d6) -> their own out branches, part4_gates/: DONE 20:38Z. No card-only red on either. CLIP, DMGSKIN, CAGEFIT, JOIN and SNAPSHOTS PASS on all three trees; DMGWALL FAIL and JOINPARITY 3 FAIL on all three, with the same rows word for word. Tipfloat moves only ok rows' numbers (CLIP query counts, DMGWALL 2 rows). The tipfloat and master sides were run by the fly helper (claude/ci-results-deform-join-gates).
 - pl-cube-2 (fly helper, the base of pl-cube-1) -> claude/ci-results-pl-cube-2: DONE. 4 PASS, 1 FAIL: ROUNDTRIP (5), the same verdicts as pl-cube-1. PROGRAMS SKIPPED-BROWSER.
 - pl-cube-1 (fly helper) -> claude/ci-results-pl-cube-1: DONE. 4 PASS, 1 FAIL: ROUNDTRIP (5). PROGRAMS SKIPPED-BROWSER.
 - reds-fullbr-5 (* A0 REDS) -> claude/ci-results-reds-fullbr-5: STOPPED 16:31Z after line 16 of 17, as A0 REDS asked (c6ff5cd98 obsolete; the rest dropped). 75 PASS / 8 FAIL / 0 NO VERDICT, 7 SKIPPED (6 browser, BENCHTIME timing). FAIL: PLANELISTS, DMGTYRE (5), DMGDAMP (4), DESIGNCHECK, SKISARDENT (2), ALTIPORT (3 shards), DESTTO (1 shard), ARCHETYPES (3). All 7 DERIVED aeroplanes PASS. Line 17 (CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP) was not run. reds-fullbr-1b was dropped before it started.
