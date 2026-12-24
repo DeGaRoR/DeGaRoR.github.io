@@ -1,0 +1,210 @@
+[run_gates] 0/3 jobs done · running TREEWALK 30 s
+[run_gates] 0/3 jobs done · running TREEWALK 60 s
+[run_gates] 0/3 jobs done · running TREEWALK 90 s
+[run_gates] 0/3 jobs done · running TREEWALK 120 s
+[run_gates] 0/3 jobs done · running TREEWALK 150 s
+[run_gates] 0/3 jobs done · running TREEWALK 180 s
+[run_gates] 0/3 jobs done · running TREEWALK 210 s
+[run_gates] 0/3 jobs done · running TREEWALK 240 s
+[run_gates] 0/3 jobs done · running TREEWALK 270 s
+[run_gates] 0/3 jobs done · running TREEWALK 300 s
+[run_gates] 0/3 jobs done · running TREEWALK 330 s
+[run_gates] 0/3 jobs done · running TREEWALK 360 s
+[run_gates] 0/3 jobs done · running TREEWALK 390 s
+[run_gates] 0/3 jobs done · running TREEWALK 420 s
+[run_gates] 0/3 jobs done · running TREEWALK 450 s
+[run_gates] 0/3 jobs done · running TREEWALK 480 s
+[run_gates] 0/3 jobs done · running TREEWALK 510 s
+[run_gates] 2/3 jobs done · running ENGHEADS 15 s
+=== ENGHEADS ===
+PASS the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS lycoming IO-360: 2 the plate stands its shape's depth
+  PASS lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-320: 2 the plate is its shape's box across x along
+  PASS lycoming O-320: 2 the plate stands its shape's depth
+  PASS lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-540: 2 the plate is its shape's box across x along
+  PASS lycoming O-540: 2 the plate stands its shape's depth
+  PASS lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  PASS continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS continental IO-550: 2 the plate is its shape's box across x along
+  PASS continental IO-550: 2 the plate stands its shape's depth
+  PASS continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS lycoming IO-720: 2 the plate stands its shape's depth
+  PASS lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS rotax 915 iS: 2 the plate stands its shape's depth
+  PASS rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS rotax 916 iS: 2 the plate stands its shape's depth
+  PASS rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS rotax 912 iS: 2 the plate stands its shape's depth
+  PASS rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-360: 2 the editor's plate width row moves the plate
+  PASS lycoming O-320: the preset is there
+  PASS lycoming O-320: 1 the dressed width is the maker's
+  PASS lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-360: the preset is there
+  PASS lycoming IO-360: 1 the dressed width is the maker's
+  PASS lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming O-540: the preset is there
+  PASS lycoming O-540: 1 the dressed width is the maker's
+  PASS lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS continental IO-550: the preset is there
+  PASS continental IO-550: 1 the dressed width is the maker's
+  PASS continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-720: the preset is there
+  PASS lycoming IO-720: 1 the dressed width is the maker's
+  PASS lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS 5 absent: the heads and their fins wear their own colours, as before
+  PASS 5 absent: the head fins' own colour is the fins' (as they were drawn)
+  PASS 6 the cylinders set, the heads absent: the heads follow the cylinders
+  PASS 7 the heads set: the heads and their fins wear it
+  PASS 7 the heads set: the barrels and the covers keep the cylinders'
+  PASS selftest: the heads' row under the crankcase is caught by 6
+  (selftest: the mesh checks on the generic cover, FAILs expected)
+  PASS selftest generic cover: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest generic cover: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest generic cover: lycoming O-320: the preset is there
+  PASS selftest generic cover: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-360: the preset is there
+  PASS selftest generic cover: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming O-540: the preset is there
+  PASS selftest generic cover: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: continental IO-550: the preset is there
+  PASS selftest generic cover: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest generic cover: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-720: the preset is there
+  PASS selftest generic cover: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: the generic cover is caught by 2
+  (selftest: the parallel-valve plate off its axis, FAILs expected)
+  PASS selftest off axis: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest off axis: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS selftest off axis: lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-360: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-320: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-320: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  PASS selftest off axis: lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-540: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-540: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS selftest off axis: continental IO-550: 2 the plate is its shape's box across x along
+  PASS selftest off axis: continental IO-550: 2 the plate stands its shape's depth
+  PASS selftest off axis: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS selftest off axis: lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-720: 2 the plate stands its shape's depth
+  PASS selftest off axis: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 915 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 916 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: the preset is there
+  PASS selftest off axis: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-360: the preset is there
+  PASS selftest off axis: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming O-540: the preset is there
+  PASS selftest off axis: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: continental IO-550: the preset is there
+  PASS selftest off axis: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest off axis: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-720: the preset is there
+  PASS selftest off axis: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: a plate off its cylinder's axis is caught by A
+GATE ENGHEADS: PASS
+=== CARDFUTURE ===
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+  ok     a file of format 11 opens with a banner naming both formats; Save asks; no = nothing written; yes = written, asked once
+  ok     an unknown engine / material / shape / covering / gear / wing, fin, tailplane material: each opens, named with its stand-in (the game’s real one), and Save asks
+  ok     NO FALSE ALARM: 100 current-format files of the corpus raise no banner; the Cub through the door: no banner, Save asks nothing
+  ok     the banner leaves with its plane (a clean import clears it), and a part named as markup lands as letters (textContent)
+  selftest the door without the card contract: red (ok) - e.g. format 11: the banner does not say "newer" with both formats (no banner); format 11: Save did not ask
+GATE CARDFUTURE: PASS
+=== TREEWALK ===
+ok   1 the same trees round HOME, as shipped and the old way  [24 parts, 184868 trees, 0 differ ]
+ok   2 the same trees after edits (code 6 conifer_steep -> conifer_scrub, a no-trees square, a polygon of conifer_scrub)  [18 parts, 135396 trees, 0 differ ]
+ok   3a a stale point answer (planted) changes the trees  [18 of 18 parts differ]
+ok   3b the edge field reading the wrong tile (planted) changes the trees  [18 of 18 parts differ]
+GATE TREEWALK: PASS
+
+──────── summary ────────
+ENGHEADS  PASS    14.7 s
+CARDFUTURE PASS     3.0 s
+TREEWALK  PASS   525.9 s
+total            543.6 s
+wall             540.6 s  (jobs 2)
+
+BATTERY: PASS

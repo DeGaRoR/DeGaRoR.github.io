@@ -112,9 +112,9 @@ DERIVED list:126 FAIL  | GATE DERIVED: FAIL
     FAIL list:126 Baron
 DERIVED list:27 FAIL  | GATE DERIVED: FAIL
     FAIL list:27 Ultralight twin on floats
-CARDFUTURE pending (line 19)
-ENGHEADS pending (line 19)
-TREEWALK pending (line 19)
+CARDFUTURE PASS  | GATE CARDFUTURE: PASS
+ENGHEADS PASS  | GATE ENGHEADS: PASS
+TREEWALK PASS  | GATE TREEWALK: PASS
 GEARFALL pending (line 20)
 WATERRAMP pending (line 20)
 DMGSKINGPU pending (line 20)
@@ -145,4 +145,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   HBPHONE SKIPPED-BROWSER
   DMGDETERMINISM SKIPPED-BROWSER
 
-counts so far: PASS 77 / FAIL 8 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 80 / FAIL 8 / NO VERDICT 0 / SKIPPED 9
