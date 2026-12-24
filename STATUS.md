@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T17:22:28Z
+2026-12-24T18:04:54Z
 RUNNING: labw-gates-2 since 17:21Z (* A0 Assist)
-QUEUE PLACES: 1 WORKER-4: labw-gates-2 (* A0 Assist: 18 gates, branch cbb9f096a vs base 92415437b, built, --jobs=2) since 17:21Z / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: free / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+QUEUE PLACES: 1 WORKER-4: labw-gates-2 (* A0 Assist: 18 gates, branch cbb9f096a vs base 92415437b, built, --jobs=2) since 17:21Z / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-snowstands4 (* Deform ~11:50Z): _snow_stands.js --grid on a55b84b23 (prints PAST BREAKOUT cells) -> helper 9
 - stone-park-2 (* World · rocks & ground ~11:55Z): b cdf7ae722 (72ec91764 + 1-line fix) 11 gates, m 6a2fe4595 reused from stone-park-1, no FRAMECOST -> helper 9 after snowstands4; WORKER-4 writes out.txt
 - deform-snowstands4 DONE (helper 9, d8e89db5b): SNOWSTANDS {"n":1,"over8":[]}; 1 line: PAST BREAKOUT mt_strip x 9209 z -5946 code 8 grade 13.5 % (~21 m from the stand)
 - stone-park-2 DONE (helper 9 logs 93cfc2f3a; out.txt by WORKER-4, pushed): b cdf7ae722 10/1/0 vs m 6a2fe4595 (reused) 10/1/0; only PROGRAMS row 3 red, same on both; NEW on b: none; MATLIB, ROCKDARK PASS now. ROCKMAP row 5 b 0.70 ms vs m 0.76 ms
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - skichain-1 DONE (WORKER-4, Pilot): x/y/z all 8 Ardent legs; SKISARDENT x FAIL (2), y FAIL (1), z FAIL (2): z same 2 packed rows as x. Legs: skis_packed land x ROLLOUT 16 breaks, y STOPPED run 138, z ROLLOUT 16 breaks; skis_packed to x LINEUP 33 breaks, y LINEUP 0, z STOP 18; the other 6 legs identical on all three
 - labw-gates-2 (* A0 Assist ~17:20Z; list claude/a0-hp3-jobs @ 370a5647c): 18 gates, branch claude/ready/lab-workers-2 cbb9f096a vs base lab-workers-1 92415437b, built, --jobs=2; results under flyDiy/ci/labw-gates-2; WORKER-4 since 17:21Z
 - gliders-ul2 DONE (helper 9, 6af5045ea): ed9c9c1c8 GATE ULTRALIGHT: PASS, 18 ok, 0 FAIL
+- flr-b2 (* Pilot ~17:55Z, 'right after backgrade-1'): BASE 3456d75df (pinned; brutus-1 now 88761dc5a) vs F 77c44c164, 10 gates + APSMOOTH -> helper 20 now (free; backgrade-1 still on helper 23)
