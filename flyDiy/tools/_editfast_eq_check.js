@@ -75,6 +75,7 @@ const log = s => console.log('  ' + s);
     if (CK.first) log('   first difference: ' + CK.first);
     P.close();
   }
-  console.log('GATE EDITFASTEQ' + SHD.tag + ': ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
+  // the runner reads the line exactly (^GATE EDITFASTEQ: PASS$): no shard tag in it - the aeroplane lines above say which shard ran what
+  console.log('GATE EDITFASTEQ: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
   process.exit(bad ? 1 : 0);
-})().catch(e => { console.error(e); console.log('GATE EDITFASTEQ' + SHD.tag + ': FAIL (' + e.message + ')'); process.exit(1); });
+})().catch(e => { console.error(e); console.log('GATE EDITFASTEQ: FAIL (' + e.message + ')'); process.exit(1); });
