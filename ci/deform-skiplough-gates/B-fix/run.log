@@ -4266,3 +4266,188 @@ wall            2598.0 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### G12 exit 1 (2026-12-24T21:06:41Z)
+
+##### G13 (2026-12-24T21:06:51Z): cd /workspace/wt-dsk-b-fix && cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILLAR,FITMANUAL,RAYINDEX,INSTANT,DERIVED
+[run_gates] 0/22 jobs done · running INSTANT 30 s, PILLAR 30 s
+[run_gates] 0/22 jobs done · running INSTANT 60 s, PILLAR 60 s
+[run_gates] 0/22 jobs done · running INSTANT 90 s, PILLAR 90 s
+[run_gates] 0/22 jobs done · running INSTANT 120 s, PILLAR 120 s
+=== PILLAR ===
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+[run_gates] 1/22 jobs done · running INSTANT 150 s, DERIVED/0 18 s
+[run_gates] 1/22 jobs done · running INSTANT 180 s, DERIVED/0 48 s
+[run_gates] 1/22 jobs done · running INSTANT 210 s, DERIVED/0 78 s
+[run_gates] 1/22 jobs done · running INSTANT 240 s, DERIVED/0 108 s
+[run_gates] 1/22 jobs done · running INSTANT 270 s, DERIVED/0 138 s
+[run_gates] 1/22 jobs done · running INSTANT 300 s, DERIVED/0 168 s
+[run_gates] 1/22 jobs done · running INSTANT 330 s, DERIVED/0 198 s
+[run_gates] 1/22 jobs done · running INSTANT 360 s, DERIVED/0 228 s
+[run_gates] 1/22 jobs done · running INSTANT 390 s, DERIVED/0 258 s
+[run_gates] 1/22 jobs done · running INSTANT 420 s, DERIVED/0 288 s
+[run_gates] 1/22 jobs done · running INSTANT 450 s, DERIVED/0 318 s
+[run_gates] 1/22 jobs done · running INSTANT 480 s, DERIVED/0 348 s
+[run_gates] 1/22 jobs done · running INSTANT 510 s, DERIVED/0 378 s
+[run_gates] 1/22 jobs done · running INSTANT 540 s, DERIVED/0 408 s
+[run_gates] 1/22 jobs done · running INSTANT 570 s, DERIVED/0 438 s
+[run_gates] 1/22 jobs done · running INSTANT 601 s, DERIVED/0 468 s
+[run_gates] 2/22 jobs done · running DERIVED/0 498 s, DERIVED/1 5 s
+[run_gates] 2/22 jobs done · running DERIVED/0 528 s, DERIVED/1 35 s
+[run_gates] 2/22 jobs done · running DERIVED/0 558 s, DERIVED/1 65 s
+[run_gates] 2/22 jobs done · running DERIVED/0 588 s, DERIVED/1 95 s
+[run_gates] 2/22 jobs done · running DERIVED/0 618 s, DERIVED/1 125 s
+[run_gates] 2/22 jobs done · running DERIVED/0 648 s, DERIVED/1 155 s
+[run_gates] 2/22 jobs done · running DERIVED/0 678 s, DERIVED/1 185 s
+[run_gates] 2/22 jobs done · running DERIVED/0 708 s, DERIVED/1 215 s
+[run_gates] 2/22 jobs done · running DERIVED/0 738 s, DERIVED/1 245 s
+[run_gates] 2/22 jobs done · running DERIVED/0 768 s, DERIVED/1 275 s
+[run_gates] 2/22 jobs done · running DERIVED/0 798 s, DERIVED/1 305 s
+[run_gates] 2/22 jobs done · running DERIVED/0 828 s, DERIVED/1 335 s
+[run_gates] 2/22 jobs done · running DERIVED/0 858 s, DERIVED/1 365 s
+[run_gates] 19/22 jobs done · running DERIVED/1 395 s, FITMANUAL 3 s
+=== FITMANUAL ===
+  (23.1 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+=== RAYINDEX ===
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.2 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.1 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.2 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.5 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (9.9 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (10.8 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (10.9 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (10.4 s)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.8 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.5 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.9 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.4 s)
+  wall cub: 448 s (boot 243 s; slowest rows dashBack 12 s, roofY 11 s, halfW 11 s)
+(exit code null)
+[run_gates] 21/22 jobs done · running DERIVED/1 425 s
+[run_gates] 21/22 jobs done · running DERIVED/1 455 s
+[run_gates] 21/22 jobs done · running DERIVED/1 485 s
+[run_gates] 21/22 jobs done · running DERIVED/1 516 s
+[run_gates] 21/22 jobs done · running DERIVED/1 546 s
+[run_gates] 21/22 jobs done · running DERIVED/1 576 s
+[run_gates] 21/22 jobs done · running DERIVED/1 606 s
+[run_gates] 21/22 jobs done · running DERIVED/1 636 s
+[run_gates] 21/22 jobs done · running DERIVED/1 666 s
+[run_gates] 21/22 jobs done · running DERIVED/1 696 s
+[run_gates] 21/22 jobs done · running DERIVED/1 726 s
+[run_gates] 21/22 jobs done · running DERIVED/1 756 s
+[run_gates] 21/22 jobs done · running DERIVED/1 786 s
+[run_gates] 21/22 jobs done · running DERIVED/1 816 s
+[run_gates] 21/22 jobs done · running DERIVED/1 846 s
+[run_gates] 21/22 jobs done · running DERIVED/1 876 s
+[run_gates] 21/22 jobs done · running DERIVED/1 906 s
+[run_gates] 21/22 jobs done · running DERIVED/1 936 s
+[run_gates] 21/22 jobs done · running DERIVED/1 966 s
+[run_gates] 21/22 jobs done · running DERIVED/1 996 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1026 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1056 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1086 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1116 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1146 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1176 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1206 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1236 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1266 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1296 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1326 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1356 s
+[run_gates] 21/22 jobs done · running DERIVED/1 1386 s
+=== DERIVED ===
+--- shard 0/18 (885.0 s) ---
+  list:12 DC-3-alike: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 1/18 (1412.6 s) ---
+  list:41 Super Petrel LS: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 2/18 (0.0 s) ---
+GATE DERIVED [shard 2/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 3/18 (0.0 s) ---
+GATE DERIVED [shard 3/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 4/18 (0.0 s) ---
+GATE DERIVED [shard 4/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 5/18 (0.0 s) ---
+GATE DERIVED [shard 5/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 6/18 (0.0 s) ---
+GATE DERIVED [shard 6/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 7/18 (0.0 s) ---
+GATE DERIVED [shard 7/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 8/18 (0.0 s) ---
+GATE DERIVED [shard 8/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 9/18 (0.0 s) ---
+GATE DERIVED [shard 9/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 10/18 (0.0 s) ---
+GATE DERIVED [shard 10/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 11/18 (0.0 s) ---
+GATE DERIVED [shard 11/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 12/18 (0.0 s) ---
+GATE DERIVED [shard 12/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 13/18 (0.0 s) ---
+GATE DERIVED [shard 13/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 14/18 (0.0 s) ---
+GATE DERIVED [shard 14/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 15/18 (0.0 s) ---
+GATE DERIVED [shard 15/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 16/18 (0.0 s) ---
+GATE DERIVED [shard 16/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 17/18 (0.0 s) ---
+GATE DERIVED [shard 17/18]: 2 aeroplanes, a process each
+  0 aeroplanes here: 0 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+
+──────── summary ────────
+PILLAR    PASS   132.5 s
+FITMANUAL PASS    23.2 s
+RAYINDEX  PASS     1.1 s
+INSTANT   FAIL   625.5 s
+DERIVED   PASS  1412.6 s  [18 shards]
+total           2194.9 s
+wall            2038.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+##### G13 exit 1 (2026-12-24T21:40:49Z)
