@@ -1,0 +1,7 @@
+id: reds-fullb2-5a
+ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177
+list: claude/reds-full-jobs 832337700dc8dd0353474b9bbe43562e567b64a2 fullb2/reds-fullb2-5a.txt
+start UTC: 2026-12-24T23:36:02Z
+nproc: 4
+runner: [CLOUD] WORKER-9, worktree w_fb2, every line run with bash from flyDiy/
+skipped by the node-only rule: BENCHTIME (SKIPPED-TIMING), GARAGETAPS, PILOTPAGE (SKIPPED-BROWSER)
