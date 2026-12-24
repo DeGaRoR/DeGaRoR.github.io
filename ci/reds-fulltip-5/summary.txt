@@ -1,4 +1,4 @@
-IN PROGRESS (5 of 20 lines done) - PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+IN PROGRESS (6 of 20 lines done) - PASS 54 / FAIL 3 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -60,3 +60,6 @@ DMGDAMP          FAIL   | GATE DMGDAMP: FAIL (4)
     FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
 PREMRASTER       PASS
 ROLLSND          PASS
+DESIGNCHECK      FAIL   | GATE DESIGNCHECK: FAIL
+    FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+TANKMOUNT        PASS

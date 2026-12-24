@@ -8,3 +8,5 @@ line 03 start 16:36:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 03 exit 0 16:40:29Z
 line 04 start 16:40:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CANDIDATES,DMGTYRE,DMGDAMP,PREMRASTER,ROLLSND
 line 04 exit 1 17:10:46Z
+line 05 start 17:10:49Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
+line 05 exit 1 17:20:53Z
