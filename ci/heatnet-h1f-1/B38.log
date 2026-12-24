@@ -1,0 +1,5 @@
+### B38 2026-12-24T09:14:44Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=FLOATSCLASSIC-WATER,SEAPLANE,HYDROTRIM,PLAYER,GAMEPREM,WS156,STORAGE,STORESPOT,STOREDRAW,ACCEPT,POD,PODEDITOR
+[run_gates] 0/12 jobs done · running SEAPLANE 30 s, STORESPOT 30 s
+[run_gates] 0/12 jobs done · running SEAPLANE 60 s, STORESPOT 60 s
+[run_gates] 0/12 jobs done · running SEAPLANE 90 s, STORESPOT 90 s
+[run_gates] 0/12 jobs done · running SEAPLANE 120 s, STORESPOT 120 s
