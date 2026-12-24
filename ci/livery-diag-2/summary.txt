@@ -1,3 +1,15 @@
+WORKER-9 NOTE, read first:
+- Sides A (master 9bc7a13a5) and B (c4a7fe190) ran as the script says, UNEDITED; their files are as it wrote them.
+- The script's SIDE C DID NOT RUN ON C. Its 'git checkout -q --detach 7facf5224' aborted, because B's build had left modified built files in the worktree (stdout.log: 'Your local changes to the following files would be overwritten by checkout: flyDiy/dev.html, index.html, lab/index.html, lab/sw.js, sw.js, version.json ... Aborting'). So its 'side C' (HEAD c4a7fe190, as summary_script.txt shows) is B again. Those files are renamed *_C_INVALID_ran_on_B.*.
+- Side C was then run by WORKER-9 with the script's own loop-body commands, unchanged, in a FRESH worktree at 7facf5224aa320f205dcedd0ef153294cf488045, with the same env (FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1) and .joincache removed: sideC_rerun/ (ld2_sideC.sh is the exact script used).
+
+RESULT, caches off:
+  A master 9bc7a13a5: PROCURE PASS (io360 toM 21); fixtures: pushpull and trimotor DIFFER, four = the saved file.
+  B c4a7fe190:        PROCURE PASS (io360 toM 21); fixtures: pushpull and trimotor DIFFER, four = the saved file. B = A.
+  C 7facf5224:        PROCURE FAIL (1 of 3170): 'meridian|c172f|engine=io360: eff.toM 21 is the measured 25'; fixtures: pushpull, trimotor AND four DIFFER (four's diff: eng_coverStyle 4 added, fuel litres 60 -> 90, the nose bay capacity 60 -> 90 and its deck form/dims dropped; 53 diff lines).
+  So with every cache off, the two reds are NOT on B; they appear between B c4a7fe190 and C 7facf5224.
+
+================ the script's own summary (sides A, B; its side C = B, invalid) ================
 livery-diag-2: caches OFF (FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1); sides A=9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 B=c4a7fe190e72895db5b8b677213d94569e679e9a C=7facf5224aa320f205dcedd0ef153294cf488045
 side A HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
 procure A exit 0
@@ -41,4 +53,21 @@ four: the saved file is the bake
  .../fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json  | 6 +++---
  2 files changed, 6 insertions(+), 5 deletions(-)
 -- four diff lines: 0
+================ side C, re-run in a fresh worktree at 7facf5224 ================
+side C HEAD 7facf5224aa320f205dcedd0ef153294cf488045
+procure C exit 1
+fixtures compare C exit 1
+== side C
+  EFF meridian|c172f|engine=io360 {"cost":-13137,"emptyKg":-66,"massKg":-66,"toM":25,"cruiseKmh":-8,"rangeKm":27,"tankL":0,"seats":0}
+  FAIL  meridian|c172f|engine=io360: eff.toM 21 is the measured 25
+GATE PROCURE: FAIL (1 of 3170)
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: DIFFERS from the saved file (run --write after a deliberate change)
+-- fixtures stat:
+ .../build_v10_engcfg_four_2026-10-22.json          | 31 +++++-------------
+ .../build_v10_engcfg_pushpull_2026-10-22.json      | 36 ++++++++-------------
+ .../build_v10_engcfg_trimotor_2026-10-22.json      | 37 ++++++++--------------
+ 3 files changed, 34 insertions(+), 70 deletions(-)
+-- four diff lines: 53
 livery-diag-2 DONE
