@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-24 06:01Z
+# WORKER-2 status, 2026-12-24 06:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-full-1/master-OPENORDER-shards**, started 05:13Z
+- **zones-full-1/master-M04**, started 06:03Z
+- **ws553-s1**, started 06:29Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -895,6 +896,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:37 check: card DERIVED 4, 5 PASS, 6 FAIL (no kill marks), 7 running; the 04:35 OOM victims not in shards 4-6. zones master: OPENORDER s0 FAIL (2) direct, s1-3 running, then M04. HELPER-A brutus1-g5-a 18ede30e8: 8 of 9 shards, 6 P / 2 F (s10 Baron list:126 ...), master side next. HELPER-D zones-full-1-dm 7285ebcc9 (first lines in). flr-3 B not started yet
 - 05:52 brutus1-g5 card DERIVED 0-7: PASS except shard 6 FAIL (list:27 Ultralight twin on floats); no kill marks. Now (side lane): card shard 8, shard 6 on master, then the card reds on master in 3 lines (DMGCLUSTERS,ENGUNITS,FLIGHTQ,NODUMMY,SKIS,TANKTAIL / ROUNDTRIP / DMGPAGEW). flr-3 part B follows in the side lane (~08:00) unless HELPER-D starts it first
 - 06:01 brutus1-g5-a DONE (HELPER-A) 5d7729d70: card DERIVED 9-17 7 P / 2 F (s10 list:126 Baron: engNacAt rows DIFFER; s12 list:58 PC-6 on Wiplines: stand objects DIFFER 19 (noise 8)). HELPER-A's caveat: card and master cut DERIVED shards differently, so a master shard of the same number is no check. So the card's red planes run on master BY LIST NUMBER: --planes list:27,list:58,list:126 (my side-lane chain stopped and relaunched for that: card shard 8 restarted). zones DERIVED shard 17 likewise on master as --planes list:106. HELPER-A now: zones-full-1-ma (zones master lines M05, M06)
+- 06:29 ws553-s1 (* A0 Assist for * Garage, ~25 min) running in a throwaway worktree (wta10) on c361a101f4: Part A SNAPSHOTS writer diff + 4 gates; Part C POD pins then a bless into a copy. Out claude/ci-results-ws553-s1. A0 Assist can't be messaged from here: the result goes in STATUS
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -903,6 +905,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| zones-full-1/master-OPENORDER-shards | 06:03 | end |  |
 | flr-3/A | 04:34 | end |  |
 | flr-2 | 04:22 | end | DONE flr-2 (* Pilot, probe): claude/pilot-probe-flarerise 3d3d87238, built here (never committed); shapes from claude/ci-results-flr-1 297ed11df ci/flr-1/A/; node --max-old-space-size=3072 tools/_pp_probe.js pushPull 700 <shape> (no FLYDIY_STALE_OK needed); both exit 0; fit: 129 s, 659 lines; nofit: 53 s, 259 lines (logs whole beside this); GEN Vs 26.313476752795626 flaps {"to":0.25,"ldg":0.85,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 1001.4112416809342 engines 2; APPR 27.4 {"technique":"normal","Vref":29.6,"Vbase":29.6,"gust":0,"aimIn":155,"flap":0.85,"len":1100,"surf |
 | zones-full-1/master-M03 | 05:13 | end |  |
