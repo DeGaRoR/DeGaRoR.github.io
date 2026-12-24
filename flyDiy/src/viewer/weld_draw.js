@@ -21,8 +21,8 @@
 // switch would upload the soups, ~80-96 MB on the Twin Otter, in the crash frame): THE TWIN KEEPS DRAWING WHAT IT STILL
 // DRAWS EXACTLY, and only a geometry that stops matching goes back to its soup. The wreck's work is done once a PLACE
 // (skin_break.js rep, skin_scuff.js plOf): the copies of one twin vertex are written alike, a torn triangle is a collapsed
-// index (mapped through W like any other). So from the model's first damage event (app.js: the damage state's vB, vF or a
-// broken member) EVERY copied vertex is checked against its twin before the frame is drawn (not a sixteenth), and a soup
+// index (mapped through W like any other). So from the model's first BREAK (app.js: the damage state's vB or a broken
+// member; a scrape's sets and scuffs write a place's copies alike, so the sampled net below stays) EVERY copied vertex is checked against its twin before the frame is drawn (not a sixteenth), and a soup
 // vertex whose values left its twin's (a torn edge's turned normal, a piece's own position) is RE-SLOTTED: it gets a twin
 // vertex of its own from a spare tail kept on every twin (SLACK), gathered in every attribute, and its index entries point
 // there - a few hundred bytes uploaded, never the model. Only a space whose shape changes (an attribute that is no longer
