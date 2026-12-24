@@ -28,6 +28,11 @@ const GS = () => window.GARAGE_SPEC;
 // Fleet's every-plane list). The shed's designs, the candidate pools, the authored recreations, the "-alike" tiles and the
 // door that built a shape row left with the archetypes; the random-choices tile went too (the user 24 Dec, asked whether
 // it stays: "Remove it" - the generator's randomChoices stays for the gates).
+// THE NEW SCREEN IS THE LIST (the user 24 Dec: "on the new screen, we need to directly show the available planes, rather
+// than a button 'choose existing'. We have room there."): open() with no offer forwards to the Fleet's NEW screen
+// (fleet_screen.js open({ design: true }): the default list drawn, its first tile the design door), which opens this
+// panel at its first step (open({ design: true })); back from that step returns to the list. The empty stand's offer page
+// (and a page without the Fleet: a bench) still draws the start page here.
 
 function svgFor(icon) {
   if (!icon) return '<svg viewBox="0 0 64 40" aria-hidden="true"></svg>';
@@ -43,6 +48,7 @@ let el = null, choices = {}, page = 'start', stepI = 0, busy = false, regText = 
 // EMPTY-STAND (the user 4 Nov: an empty garage opens the choice, "either existing or new"): the host's offer on the first
 // screen - { title, line, rows: [{ name, where }], bring(name), buy() or null } (app.js standEmptyChoose); none = the NEW button
 let offer = null;
+let fromList = false;   // opened by the NEW screen's design door: back from the first step returns to the list
 // what the panel did, for the flow check (GATE NEWPLANE): renders, builds asked, the spec handed over
 const LOG = { opened: 0, renders: 0, generated: 0, lastSpec: null };
 
@@ -53,9 +59,13 @@ function open(opts) {
   if (busy) return false;
   // ALL PLANES moved to the Fleet screen (FLEET, the user 13 Nov: one full-screen place to pick a plane): this door forwards
   if (opts && opts.all) return !!(window.FLEET_SCREEN && window.FLEET_SCREEN.open({ tab: 'all' }));
+  // THE NEW SCREEN: the NEW button's open (no offer, no design) is the list with its design door
+  if (!(opts && (opts.offer || opts.design)) && window.FLEET_SCREEN && window.FLEET_SCREEN.open) return !!window.FLEET_SCREEN.open({ tab: 'all', design: true });
   if (!el) build();
   choices = {}; page = 'start'; stepI = 0; regText = '';
   offer = (opts && opts.offer) || null;
+  fromList = !!(opts && opts.design) && !offer;
+  if (fromList) page = 'step';
   el.querySelector('.npTitle').textContent = offer ? 'CHOOSE AN AEROPLANE' : 'NEW AEROPLANE';
   el.hidden = false;
   document.documentElement.classList.add('npOpen');
@@ -67,7 +77,7 @@ function open(opts) {
 }
 function close() {
   if (!el) return;
-  el.hidden = true; offer = null;
+  el.hidden = true; offer = null; fromList = false;
   document.documentElement.classList.remove('npOpen');
   document.documentElement.classList.remove('npOffer');
   hold(false);
@@ -115,7 +125,11 @@ function stepDone(s) { return s.rows.every(r => choices[r.key] != null); }
 function back() {
   if (busy) return;
   if (page === 'summary') { page = 'step'; stepI = steps().length - 1; }
-  else if (page === 'step') { if (stepI > 0) stepI--; else page = 'start'; }
+  else if (page === 'step') {
+    if (stepI > 0) stepI--;
+    else if (fromList && window.FLEET_SCREEN && window.FLEET_SCREEN.open) { close(); window.FLEET_SCREEN.open({ tab: 'all', design: true }); return; }
+    else page = 'start';
+  }
   render();
 }
 function skip() {
@@ -218,15 +232,16 @@ function renderStart(body) {
   big('Design a new aeroplane', 'fourteen short choices, then one build', () => { page = 'step'; stepI = 0; render(); }, 'npLit');
   body.appendChild(row);
   // THE DEFAULT LIST (the archetypes retired, the user 24 Dec: "It's only new plane, or pick a plane from the default list.
-  // Nothing in between."): the second entry opens the Fleet's list of every plane (fleet_screen.js, its 'all' tab: the
-  // default list, each row its picture, Load and Fiche) - no shed designs, candidate pools or recreations here
+  // Nothing in between."): on the empty stand's offer page, the second entry opens the NEW screen (the Fleet's default
+  // list drawn, open({ design: true })) - no shed designs, candidate pools or recreations here; none without the Fleet
+  if (!(window.FLEET_SCREEN && window.FLEET_SCREEN.open)) return;
   body.insertAdjacentHTML('beforeend', '<div class="npSecH">or a ready-made one</div>');
   const row2 = document.createElement('div');
   row2.className = 'npGrid npStartGrid';
   const pickB = document.createElement('button');
   pickB.type = 'button'; pickB.className = 'npTile npBig'; pickB.dataset.start = 'list';
   pickB.innerHTML = '<b>Pick from the default list</b><small>every plane the game offers, as built - load it and fly</small>';
-  pickB.addEventListener('click', () => { close(); if (window.FLEET_SCREEN && window.FLEET_SCREEN.open) window.FLEET_SCREEN.open({ tab: 'all' }); });
+  pickB.addEventListener('click', () => { close(); window.FLEET_SCREEN.open({ tab: 'all', design: true }); });
   row2.appendChild(pickB);
   body.appendChild(row2);
 }

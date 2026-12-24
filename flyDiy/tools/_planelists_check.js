@@ -188,7 +188,12 @@ function pageRows(S) {
   // Nothing in between."): the chooser has no shape tile, no "-alike" tile (Q5's real planes) and no pool; its second door is
   // the Fleet's every-plane list. A shape row (55 Spitfire) has no door: the garage and the Fleet say why, greyed
   need('np', /^(?![\s\S]*realTile)(?![\s\S]*openShape)(?![\s\S]*officialPool)(?![\s\S]*\.alike\b)/, 'the chooser has no shape tile, no "-alike" tile and no pool');
-  need('np', /dataset\.start = 'list';[\s\S]{0,300}?window\.FLEET_SCREEN\.open\(\{ tab: 'all' \}\)/, "the chooser's second door: Pick from the default list opens the Fleet's every-plane list");
+  // (the user 24 Dec: "on the new screen, we need to directly show the available planes, rather than a button"): the NEW
+  // button's screen is the list itself - the Fleet's open({ design: true }), the design door its first tile (GATE FLEET)
+  need('np', /if \(!\(opts && \(opts\.offer \|\| opts\.design\)\) && window\.FLEET_SCREEN && window\.FLEET_SCREEN\.open\) return !!window\.FLEET_SCREEN\.open\(\{ tab: 'all', design: true \}\);/,
+    'the NEW button opens the default list directly (the Fleet\'s NEW screen), no button to it');
+  need('np', /dataset\.start = 'list';[\s\S]{0,300}?window\.FLEET_SCREEN\.open\(\{ tab: 'all', design: true \}\)/, "the empty stand's offer page: its list door opens the same NEW screen");
+  need('fleet', /if \(mode === 'new'\) h = designHtml\(\) \+ h;/, "the NEW screen draws the design door first, then the list");
   need('garage', /if \(p\.shape\) \{ alert\(p\.name \+ ': ' \+ SHAPE_WHY\); return; \}/, "the garage's list door opens no shape row: it says why");
   need('fleet', /let why = p\.shape \? 'No card yet - a shape only, not openable' : null;/, 'the Fleet greys a shape row with its reason');
   // FLEET (13 Nov): the All planes tab of the full-screen Fleet; the chooser's old door forwards to it
