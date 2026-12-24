@@ -1585,14 +1585,8 @@ function garageInit(api) {
   if ($('gNew')) $('gNew').addEventListener('click', () => {
     if (window.DESIGN_FLOW) window.DESIGN_FLOW.openBirth();
   });
-  // NEW FROM REF (the user 22 Nov: "the start reference plane should actually not be its own option in the start menu. It should be
-  // when you push on the little disk there, it should say new or new from ref"): the drafting table, its own light page
-  // REF-WIZARD 2 (the user 28 Nov: "the new plane from reference is crap. It expects a json starting file"): the guided
-  // flow in the garage (ref_wizard.js); the light page stays for sessions and for a plane file (drafting.html)
-  // PARKED (WS-551, the user 23 Dec: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did
-  // not work well"): body.html has no #gNewRef any more, so this never binds; kept for the day the wizard is un-parked
-  if ($('gNewRef')) $('gNewRef').addEventListener('click', () => {
-    try { if (window.REF_WIZARD) window.REF_WIZARD.open(); else location.href = 'drafting.html'; } catch (e) {} });
+  // (NEW FROM REF, parked 23 Dec by WS-551, was RETIRED on 24 Dec 2026 - the user: "The method is now: do a new plane, then import
+  // blueprints, and that's it": ref_wizard.js and its rig are in archive/2026-12-24-retired/ref_wizard/)
   if ($('gLoad')) $('gLoad').addEventListener('click', () => openFleet('mine'));
   if ($('gSave')) $('gSave').addEventListener('click', () =>
     saveAs(slotName || (prompt('Name this aeroplane:', 'My aeroplane') || '').trim()));

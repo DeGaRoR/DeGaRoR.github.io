@@ -22,9 +22,8 @@
 //                            an alias answering (the PC-6's basic operating mass for its empty mass), partial blocks
 //   THE ROOT FRAME           dt_build.collect read in a group's frame (the game's mount, pitched and parked in the
 //                            shed) gives the triangles collect gives with the group at rest
-//   THE GUIDE'S SUBSETS      (REF-WIZARD 4) every row key ref_wizard.js shows on a step is a row of the part table
-//                            (tools/_cage_parts.js), every figure it asks is one of the form's, and the panel's own
-//                            visibility pass is the one that cuts the column (editor.js EDITOR_GUIDE, applyVis)
+//   THE WIZARD RETIRED       (24 Dec 2026; its guide's-subsets rows went with it, archive/2026-12-24-retired/ref_wizard/)
+//                            ref_wizard.js is not back by any door: the file, the bundle, a REF_WIZARD caller, #gNewRef
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -201,46 +200,31 @@ function run(api, report) {
   return { worst, n };
 }
 
-// THE GUIDE'S SUBSETS: the lists read out of ref_wizard.js's source (the file is a page script: it is not run here)
-function guideLists(src) {
-  const grab = name => { const m = src.match(new RegExp('var ' + name + ' = ([\\[{][\\s\\S]*?[\\]}]);')); return m ? Function('return ' + m[1])() : null; };
-  return { ROWS: grab('ROWS'), QUICK: grab('QUICK') };
+// THE WIZARD IS RETIRED (WS-551 parked it 23 Dec; the user 24 Dec: "The method is now: do a new plane, then import blueprints,
+// and that's it"): ref_wizard.js and its rig moved to archive/2026-12-24-retired/ref_wizard/ - the guide's lists and the park
+// rows that held it went with it. What holds now: it is not back in the page by any door (the file, the bundle, a caller, the
+// button)
+function retiredCheck(src, ok) {
+  ok(!src.wizFile, 'RETIRED: no src/viewer/ref_wizard.js (it is in archive/2026-12-24-retired/ref_wizard/)');
+  ok(!/'ref_wizard\.js'/.test(src.build), 'RETIRED: tools/build.js bundles no ref_wizard.js');
+  ok(!/id="gNewRef"/.test(src.body), 'RETIRED: the plane menu has no "new from ref" button (no #gNewRef in body.html)');
+  ok(!src.callers.length, 'RETIRED: nothing in src/viewer names REF_WIZARD (' + (src.callers.join(', ') || 'none') + ')');
 }
-function guideCheck(wizSrc, edSrc, ok) {
-  const PT = require(path.join(ROOT, 'tools', '_cage_parts.js'));
-  const L = guideLists(wizSrc), owner = {};
-  for (const p of PT.CAGE_PARTS) for (const g of (p.groups || [])) for (const k of g[1]) (owner[k] = owner[k] || []).push(p.key);
-  ok(L.ROWS && L.ROWS.side && L.ROWS.top && L.ROWS.front, 'the guide names its rows for the side, top and front steps');
-  if (L.ROWS) for (const v of Object.keys(L.ROWS)) {
-    const lost = L.ROWS[v].filter(k => !owner[k]);
-    ok(!lost.length && L.ROWS[v].length > 3, `the guide's ${v} step: ${L.ROWS[v].length} rows, each a row of the part table` + (lost.length ? ` - not there: ${lost.join(', ')}` : ''));
-  }
-  const figs = new Set(R.FIGS.map(f => f[0]));
-  ok(L.QUICK && L.QUICK.length && L.QUICK.every(k => figs.has(k)), `the guide's ${L.QUICK ? L.QUICK.length : 0} quick figures are the form's own`);
-  ok(/window\.EDITOR_GUIDE\s*=/.test(edSrc) && /guideOnly \? \(partOk && !g\.expert && guideOnly\.has\(m\.k\)\)/.test(edSrc),
-    'the column is cut by the panel\'s own visibility pass (editor.js applyVis reads the guide\'s set)');
+function retiredSrc() {
+  const dir = path.join(ROOT, 'src', 'viewer'), callers = [];
+  const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f);
+    if (fs.statSync(p).isDirectory()) walk(p); else if (/\.(js|html)$/.test(f) && /\bREF_WIZARD\b/.test(fs.readFileSync(p, 'utf8'))) callers.push(path.relative(dir, p)); } };
+  walk(dir);
+  return { wizFile: fs.existsSync(path.join(dir, 'ref_wizard.js')), callers,
+           build: fs.readFileSync(path.join(ROOT, 'tools', 'build.js'), 'utf8'),
+           body: fs.readFileSync(path.join(dir, 'body.html'), 'utf8') };
 }
-const WIZ = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'ref_wizard.js'), 'utf8');
-const EDS = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'editor.js'), 'utf8');
+const RET = retiredSrc();
 
 let fails = 0;
 const report = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
 const res = run(R, report);
-guideCheck(WIZ, EDS, report);   // (the guide's lists are the PARKED wizard's, WS-551: they still hold, for the day it comes back)
-// WS-551: THE WIZARD IS PARKED (the user 23 Dec: "Get rid of new from ref under the plane menu, and Park that whole
-// functionality, it did not work well"): no button opens it, open() refuses, and nothing else in the page calls it
-function parkCheck(wizSrc, ok) {
-  const body = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'body.html'), 'utf8');
-  ok(!/id="gNewRef"/.test(body), 'WS-551 parked: the plane menu has no "new from ref" button (no #gNewRef in body.html)');
-  ok(/var REF_WIZARD_PARKED = true;/.test(wizSrc) && /function open\(\) \{\s*if \(REF_WIZARD_PARKED\) return false;/.test(wizSrc),
-    'WS-551 parked: ref_wizard.js stays, REF_WIZARD_PARKED is true and open() refuses while it is');
-  const dir = path.join(ROOT, 'src', 'viewer'), callers = [];
-  const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f);
-    if (fs.statSync(p).isDirectory()) walk(p); else if (/\.(js|html)$/.test(f) && f !== 'ref_wizard.js' && /REF_WIZARD\.open\(/.test(fs.readFileSync(p, 'utf8'))) callers.push(path.relative(dir, p)); } };
-  walk(dir);
-  ok(callers.length === 1 && callers[0] === 'garage.js', 'WS-551 parked: the only caller of REF_WIZARD.open is garage.js\'s handler on the absent #gNewRef (' + (callers.join(', ') || 'none') + ')');
-}
-parkCheck(WIZ, report);
+retiredCheck(RET, report);
 
 if (process.argv.includes('--selftest')) {
   // the conversions broken the ways they could be: a turn's sign, a forgotten size, a nudge the wrong way
@@ -254,13 +238,13 @@ if (process.argv.includes('--selftest')) {
     ['an emptied figure kept', Object.assign({}, R, { setFig: (r, k, v, u) => (v == null ? r : R.setFig(r, k, v, u)) })],
   ];
   let bad = 0;
-  // the guide's lists: a row renamed in the part table (the step loses it unseen), a figure the form does not have
-  for (const [name, src, ed] of [
-    ['a guide row the part table does not have', WIZ.replace("'boomLen'", "'boomLength'"), EDS],
-    ['a quick figure the form does not have', WIZ.replace("'specs.mtow'", "'specs.mtowKg'"), EDS],
-    ['the column cut somewhere else than applyVis', WIZ, EDS.replace('guideOnly ? (partOk && !g.expert && guideOnly.has(m.k))', 'false ? 0')]]) {
+  // the retired wizard: back in the bundle, back as a caller, its button back
+  for (const [name, src] of [
+    ['ref_wizard.js bundled again', Object.assign({}, RET, { build: RET.build + "\n'bp_view.js', 'ref_wizard.js'," })],
+    ['a REF_WIZARD caller again', Object.assign({}, RET, { callers: RET.callers.concat(['garage.js']) })],
+    ['the #gNewRef button again', Object.assign({}, RET, { body: RET.body + '<button id="gNewRef">' })]]) {
     let red = 0;
-    try { guideCheck(src, ed, c => { if (!c) red++; }); } catch (e) { red++; }
+    try { retiredCheck(src, c => { if (!c) red++; }); } catch (e) { red++; }
     console.log(`  selftest ${red ? 'caught ' : 'MISSED '} ${name}${red ? ` (${red} red)` : ''}`);
     if (!red) bad++;
   }
