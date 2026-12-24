@@ -8161,7 +8161,7 @@
     let job;
     try {
       job = compileSliced(CG, tgt, scene, false, inW)
-        .then(() => warmDrawSliced(scene, tgt, null, only, inW));
+        .then(() => { lateBgPh('crash-warm'); return warmDrawSliced(scene, tgt, null, only, inW); });
     } catch (e) { job = Promise.reject(e); }
     const CP = model.crashPre = { n: CG.children.length, gatherMs: +(performance.now() - t0).toFixed(1), prog0, at: inGarage ? 'garage' : 'world', t0 };
     CP.job = shaderProgress(job.then(done, e => { done(); console.warn('crash prelink:', e && e.message); })
@@ -17789,6 +17789,14 @@
     if (BOOT.state === 'gone' || (BOOT.set && BOOT.set !== 'garage')) { B.revealed = true; B.revealAt = performance.now(); }
     return B.revealed;
   }
+  // SLICED LATE LINKS (Livery, 24 Dec), step 1 - THE ATTRIBUTION: the background run's 2.2-2.4 s long task in the live garage
+  // (Perf Lead's 4-arm A/B, 3080 cold) named before it is cut. The run's phases marked (LAB.bg.marks: [t, phase], on the page's
+  // clock - a long task's startTime joins them), and each task of compileSliced (its compile slices, its link poll) and of
+  // warmDrawSliced, longest and summed by phase (LAB.bg.taskMax['<phase>:compile|poll|warm']). Nothing outside ?latelinks=bg's
+  // own run records (B.running).
+  function lateBgPh(p) { const B = LAB.bg; if (!B.running) return; B.ph = p; (B.marks = B.marks || []).push([Math.round(performance.now()), p]); }
+  function lateBgTask(kind, ms) { const B = LAB.bg; if (!B.running) return; const T = B.taskMax = B.taskMax || {}, k = (B.ph || '?') + ':' + kind;
+    const r = T[k] = T[k] || { n: 0, max: 0, sum: 0 }; r.n++; r.sum = Math.round(r.sum + ms); if (ms > r.max) r.max = Math.round(ms); }
   function lateBgArm() {
     const B = LAB.bg; if (B.armed) return; B.armed = true;
     const wait = () => {
@@ -17806,9 +17814,10 @@
     B.running = true; B.startedAt = performance.now();
     const progs = () => (renderer.info && renderer.info.programs ? renderer.info.programs.length : 0), n0 = progs();
     B.xrayRun = true;
+    lateBgPh('xray');
     Promise.resolve().then(() => compileXrayVariants())
-      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; return Promise.resolve(lateBgScuff()).then(() => crashPrelink(craftInWorldNow)); })   // (ROW 14: the crash's programs after the scuff's, here too)
-      .then(() => { B.ms = Math.round(performance.now() - B.startedAt); B.scuffLinks = progs() - n0 - B.xrayLinks; B.done = true; B.running = false; },
+      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
+      .then(() => { B.ms = Math.round(performance.now() - B.startedAt); B.scuffLinks = progs() - n0 - B.xrayLinks; lateBgPh('done'); B.done = true; B.running = false; },
             e => { B.xrayRun = false; B.running = false; B.err = String(e && e.message); console.warn('late links (background):', e && e.message); });
   }
   function lateBgScuff() {
@@ -25667,11 +25676,12 @@
             }
           } finally { renderer.setRenderTarget(prev); if (fogless) litScene.fog = fog; }
         });
+        lateBgTask('compile', performance.now() - t0);   // (SLICED LATE LINKS step 1: no-op outside ?latelinks=bg's run)
         if (i < reps.length) { setTimeout(tick, PACE_N && linkingNow() >= PACE_N ? 25 : 0); return; }
         // the link: compileAsync's own poll - over EVERY program of the material (G992: compileAsync reads only its
         // currentProgram, the last one keyed; a material met as two object kinds, or lit and fogless, has one program
         // per key, and the ones still linking made the settings screen's first frame wait 1.1 s in getProgramInfoLog)
-        const poll = () => {
+        const poll = () => { const tp = performance.now();
           // Many materials share a program. Query each pending program once
           // per tick, including currentProgram's duplicate in programs. Keep
           // this cache local to the tick: a false result must be polled again.
@@ -25684,6 +25694,7 @@
           for (const m of mats) { const pr = renderer.properties.get(m); let ok = ready(pr.currentProgram);
             if (ok && pr.programs) for (const p of pr.programs.values()) if (!ready(p)) { ok = false; break; }
             if (ok) mats.delete(m); }
+          lateBgTask('poll', performance.now() - tp);
           if (!mats.size) res(sc); else setTimeout(poll, 10);
         };
         poll();
@@ -25832,6 +25843,7 @@
           renderer.setRenderTarget(prevRT);
         }
         if (typeof BOOT !== 'undefined' && BOOT.phase && label) BOOT.phase('frames', label, reps.length ? i / reps.length : 1);
+        lateBgTask('warm', performance.now() - t0);   // (SLICED LATE LINKS step 1)
         if (i < reps.length) { setTimeout(tick, 0); return; }
         scratchFree();
         if (window.FLYDIY_LOG_COMPILE) console.log('warm draw: ' + drawn + ' stand-ins of ' + reps.length + (shadowW ? ' (shadow pass, ' + shadowLs.length + ' lights)' : ''));
