@@ -1,0 +1,463 @@
+C: 52 of 423 core NODE gates run on both sides; FIX-only red rows: 0 (in 0 gates); gates with differing lines: 6; NO VERDICT: 0
+gates red on FIX: TOW
+gates red on BASE: TOW SNOWMUDFX
+NO VERDICT: none
+
+FIX-ONLY RED ROWS (word for word):
+
+DIFFERING LINES (base -, fix +; timings masked):
+  == SCENEDETAIL (1)
+    -{"sampled":4,"offUs":1.250425766666666,"onUs":1.3935548000000002,"deltaUs":0.14312903333333415,"off":[0.7741664000000014,0.7793668666666652,1.250425766666666,2.169661133333334,2.186234666666667],"on":[0.8702282333333339,1.366411233333334,1.3935548000000002,2.2074012,2.5666636333333335]}
+    +{"sampled":4,"offUs":2.2131125666666662,"onUs":1.4506544666666685,"deltaUs":-0.7624580999999977,"off":[1.2635756333333348,1.370821433333333,2.2131125666666662,2.7262008999999994,4.00931613333333],"on":[1.2210616333333368,1.252056666666666,1.4506544666666685,2.486151300000002,3.475125333333335]}
+  == POSTFX (1)
+    -catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":57}
+    +catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":45}
+  == AUDIO (5)
+    -  info the INLINE solver (the Cub): 1110.5 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+    +  info the INLINE solver (the Cub): 1112.9 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+    -  info airframe process(): every layer on <t> per 128-frame block (1.67 % of real time), heap 0.02 B a block, 0 GC
+    +  info airframe process(): every layer on <t> per 128-frame block (1.32 % of real time), heap 0.02 B a block, 0 GC
+    -  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +5208 B over 10 000 frames (0.52 B a frame), 0 GC, <t> a frame (with the test's own node shift), 7.9 params scheduled a frame
+    -  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176616 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process
+    +  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +6856 B over 10 000 frames (0.69 B a frame), 0 GC, <t> a frame (with the test's own node shift), 7.9 params scheduled a frame
+    +  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176616 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process
+    -  info the animals: the reader <t> for 47 rows, 0.00 B a read over a loop doing nothing; the model with them <t> a frame vs <t> without (+<t>), -0.16 B a frame over the twin, 2 calls
+    +  info the animals: the reader <t> for 47 rows, 0.00 B a read over a loop doing nothing; the model with them <t> a frame vs <t> without (+<t>), 0.37 B a frame over the twin, 2 calls
+  == MIXLEAD (1)
+    -  info idleChase       e+p -38.6 LUFS (<t>), airframe null (<t>) / null (<t>), ambience -47.2 | master peak -23.4 dBFS, GR max 0 dB
+    +  info idleChase       e+p -38.6 LUFS (<t>), airframe null (<t>) / null (<t>), ambience -47.8 | master peak -23.5 dBFS, GR max 0 dB
+  == TOW (1)
+    -FAIL PERF     the glider's frame <t> without the line, <t> with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car <t> (GATE DRIVE-TRIP)
+    +ok   PERF     the glider's frame <t> without the line, <t> with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car <t> (GATE DRIVE-TRIP)
+  == SNOWMUDFX (4)
+    -FAIL E the cost on powder: the frame's simulation p99 under <t> (node), the batch within the pools - median <t>, p99 <t>, 315 instances
+    -  (<t>)
+    -GATE SNOWMUDFX: FAIL (1)
+    -(exit code 1)
+    +(<t>)
+    +GATE SNOWMUDFX: PASS
+
+PER GATE:
+COVERIDLE          fix PASS                         base PASS                         differ 0
+NIGHTVISIBILITY    fix PASS                         base PASS                         differ 0
+NIGHTEXPOSURE      fix PASS                         base PASS                         differ 0
+INTROSCENE         fix PASS                         base PASS                         differ 0
+INTROSTATE         fix PASS                         base PASS                         differ 0
+PACKINPUTS         fix PASS                         base PASS                         differ 0
+HULLWARM           fix PASS                         base PASS                         differ 0
+FLIGHTEVIDENCE     fix PASS                         base PASS                         differ 0
+WINDRASTER         fix PASS                         base PASS                         differ 0
+SCENEDETAIL        fix PASS                         base PASS                         differ 1
+GROUNDQUERY        fix PASS                         base PASS                         differ 0
+PLOTQUERY          fix PASS                         base PASS                         differ 0
+PATCHBOUNDS        fix PASS                         base PASS                         differ 0
+PACECADENCE        fix PASS                         base PASS                         differ 0
+EVENWAIT           fix PASS                         base PASS                         differ 0
+STEADY20           fix PASS                         base PASS                         differ 0
+SCENERYLIGHTS      fix PASS                         base PASS                         differ 0
+AA                 fix PASS                         base PASS                         differ 0
+POSTFX             fix PASS                         base PASS                         differ 1
+INPUT              fix PASS                         base PASS                         differ 0
+ATMOS              fix PASS                         base PASS                         differ 0
+HYPOT              fix PASS                         base PASS                         differ 0
+BEAMSIMD           fix PASS                         base PASS                         differ 0
+SUBSTEP            fix PASS                         base PASS                         differ 0
+PACE               fix PASS                         base PASS                         differ 0
+AUDIO              fix PASS                         base PASS                         differ 5
+BOOMBOX            fix PASS                         base PASS                         differ 0
+MIXLEAD            fix PASS                         base PASS                         differ 1
+DAY                fix PASS                         base PASS                         differ 0
+CLOCK              fix PASS                         base PASS                         differ 0
+CLOCKBAKE          fix PASS                         base PASS                         differ 0
+CLIMATE            fix PASS                         base PASS                         differ 0
+WEATHERPLAN        fix PASS                         base PASS                         differ 0
+SOILWET            fix PASS                         base PASS                         differ 0
+FOG                fix PASS                         base PASS                         differ 0
+ATMO               fix PASS                         base PASS                         differ 0
+FMIST              fix PASS                         base PASS                         differ 0
+CLOUDGHOST         fix PASS                         base PASS                         differ 0
+FARSLOTS           fix PASS                         base PASS                         differ 0
+RAIN               fix PASS                         base PASS                         differ 0
+SWAY               fix PASS                         base PASS                         differ 0
+GE                 fix PASS                         base PASS                         differ 0
+FLAPS              fix PASS                         base PASS                         differ 0
+STOL               fix PASS                         base PASS                         differ 0
+STRESS             fix PASS                         base PASS                         differ 0
+GEN                NOT RUN YET
+PILOT              NOT RUN YET
+PILOTCANFLY        NOT RUN YET
+NAV                NOT RUN YET
+STRIPSURF          NOT RUN YET
+SOFTGROUND         fix PASS                         base PASS                         differ 0
+TAKEOFF            NOT RUN YET
+RADIALDIV          NOT RUN YET
+PILOTACT           NOT RUN YET
+TAXICLEAR          NOT RUN YET
+ALTIPORT           NOT RUN YET
+GLIDE              NOT RUN YET
+UNIFY              NOT RUN YET
+PLAN               NOT RUN YET
+LINEUP             NOT RUN YET
+SLOPE              fix PASS                         base PASS                         differ 0
+SPAWNSEAT          NOT RUN YET
+ONEWAYLAND         NOT RUN YET
+TAILWHEEL          NOT RUN YET
+LEAVES             NOT RUN YET
+MONOWHEEL          NOT RUN YET
+HUB                NOT RUN YET
+NACELLE            NOT RUN YET
+LIGHTWING          NOT RUN YET
+RODROW             NOT RUN YET
+ULTRALIGHT         NOT RUN YET
+ENGINELESS         NOT RUN YET
+WATERTANK          NOT RUN YET
+FLIGHTQ            NOT RUN YET
+SAILPLANE          NOT RUN YET
+PROFILE            NOT RUN YET
+DESTTO             NOT RUN YET
+FINALCLEAR         NOT RUN YET
+ROUTE              NOT RUN YET
+VEHICLE            NOT RUN YET
+TOW                fix FAIL / PASS / PASS           base FAIL / PASS / PASS           differ 1
+TRAILER            NOT RUN YET
+STABILATOR         NOT RUN YET
+WINCH              NOT RUN YET
+DEFAULT            NOT RUN YET
+HONEST             NOT RUN YET
+WEIGHT             NOT RUN YET
+DRAG               NOT RUN YET
+BIPLANE            NOT RUN YET
+MASS               NOT RUN YET
+TREE               NOT RUN YET
+SKIN               NOT RUN YET
+UISMOKE            NOT RUN YET
+CTXRESTORE         NOT RUN YET
+GLLOSS             NOT RUN YET
+PHONEFX            NOT RUN YET
+PHONEBENCH         NOT RUN YET
+PHONETRIP          NOT RUN YET
+PHONELAND          NOT RUN YET
+TESTFIELD          NOT RUN YET
+BOOT               NOT RUN YET
+MAPBAKE            NOT RUN YET
+HWCOV              NOT RUN YET
+WORLDRENDER        NOT RUN YET
+PROPS              NOT RUN YET
+LOADS              NOT RUN YET
+TOTEM              NOT RUN YET
+SCENERY            NOT RUN YET
+CARS               NOT RUN YET
+NAVAID             NOT RUN YET
+ANIMALS            NOT RUN YET
+ANIMOTION          NOT RUN YET
+CHARS              NOT RUN YET
+CABIN              NOT RUN YET
+SEATS              NOT RUN YET
+TREES              NOT RUN YET
+TREEHIT            NOT RUN YET
+TREECRASH          NOT RUN YET
+DMGMEMBERS         NOT RUN YET
+DMGCERT            NOT RUN YET
+DMGGEAR            NOT RUN YET
+GEARFALL           NOT RUN YET
+WILGAGEAR          NOT RUN YET
+SKIS               fix PASS                         base PASS                         differ 0
+WORKSHOP           NOT RUN YET
+EXPERIENCE         NOT RUN YET
+CERTPACE           NOT RUN YET
+DMGWIND            NOT RUN YET
+DMGNOSE            NOT RUN YET
+DMGFALL            NOT RUN YET
+DMGCLUSTERS        NOT RUN YET
+DMGINST            NOT RUN YET
+DMGFPS             NOT RUN YET
+DMGINTEGRITY       NOT RUN YET
+DMGSKIN            NOT RUN YET
+DMGSETTLE          NOT RUN YET
+DMGDRIVE           NOT RUN YET
+DMGNOSEOVER        NOT RUN YET
+DMGSKINGPU         NOT RUN YET
+DMGPAGEW           NOT RUN YET
+DMGWRECK           NOT RUN YET
+DMGWALL            NOT RUN YET
+DMGLOOK            NOT RUN YET
+DMGHEAL            NOT RUN YET
+DMGDAMP            NOT RUN YET
+DMGTYRE            NOT RUN YET
+DMGFABRIC          NOT RUN YET
+DMGCOMPOSITE       NOT RUN YET
+DMGSCAR            NOT RUN YET
+DMGOCCUPANT        NOT RUN YET
+DMGSCUFF           NOT RUN YET
+GFX                NOT RUN YET
+BACKGUARD          NOT RUN YET
+PROGRAMS           NOT RUN YET
+CUTFOLD            NOT RUN YET
+COVER              NOT RUN YET
+COVERGROW          NOT RUN YET
+COVERBLOCKS        NOT RUN YET
+WORLDRAIL          NOT RUN YET
+TREEPACKJS         NOT RUN YET
+GRASSSIDES         NOT RUN YET
+GREENGRASS         NOT RUN YET
+LAWN               NOT RUN YET
+FRAMECOST          NOT RUN YET
+CABINFAR           NOT RUN YET
+GAUGECULL          NOT RUN YET
+ROUNDTRIP          NOT RUN YET
+HOUSEWORKER        NOT RUN YET
+PAVEXACT           NOT RUN YET
+STRIPWORKER        NOT RUN YET
+ROADLOD            NOT RUN YET
+MATONCE            NOT RUN YET
+SMALLFAR           NOT RUN YET
+STRIPINC           NOT RUN YET
+PATCHWORKER        NOT RUN YET
+COMPSTEPS          NOT RUN YET
+GARAGEFIRST        NOT RUN YET
+FLYPOSE            NOT RUN YET
+STAND              NOT RUN YET
+ROLLSND            NOT RUN YET
+PWA                NOT RUN YET
+WINGSMITH          NOT RUN YET
+UPDATE             NOT RUN YET
+PLANETHUMB         NOT RUN YET
+PLANELISTS         NOT RUN YET
+BOATLAB            NOT RUN YET
+REALREFS           NOT RUN YET
+REALBAND           NOT RUN YET
+CARDDRAG           NOT RUN YET
+FADES              NOT RUN YET
+CONTACT            NOT RUN YET
+TERRAINMATCH       NOT RUN YET
+SHADOWSKY          NOT RUN YET
+RWYKIT             NOT RUN YET
+RWYLIGHTS          NOT RUN YET
+LAKEBED            NOT RUN YET
+MEDIA              NOT RUN YET
+MATLIB             NOT RUN YET
+GEO                NOT RUN YET
+GROUNDLIB          NOT RUN YET
+KTX2               NOT RUN YET
+BUILD              NOT RUN YET
+SKINMAT            NOT RUN YET
+TAILSKIN           NOT RUN YET
+LIVERYREACH        NOT RUN YET
+LIVERY             NOT RUN YET
+STICKERFIT         NOT RUN YET
+LIVERYSET          NOT RUN YET
+LIVERYTEXT         NOT RUN YET
+LIVERYSTICKERS     NOT RUN YET
+LIVERYSTROKE       NOT RUN YET
+LIVERY10           NOT RUN YET
+WEATHER            NOT RUN YET
+SURF               NOT RUN YET
+LIGHT              NOT RUN YET
+CABINLAMP          NOT RUN YET
+EDBUGS             NOT RUN YET
+HISTORY            NOT RUN YET
+BUGPILL            NOT RUN YET
+REFLOCK            NOT RUN YET
+FIT                NOT RUN YET
+HANDLE             NOT RUN YET
+PILLAR             NOT RUN YET
+FITMANUAL          NOT RUN YET
+RAYINDEX           NOT RUN YET
+INSTANT            NOT RUN YET
+DERIVED            NOT RUN YET
+PANELGEAR          NOT RUN YET
+SHEDSHADOW         NOT RUN YET
+ROOMMERGE          NOT RUN YET
+HANGARVIEW         NOT RUN YET
+GARAGEVIEW         NOT RUN YET
+HINGE              NOT RUN YET
+CLIP               NOT RUN YET
+WINGSPLIT          NOT RUN YET
+CAGEFIT            NOT RUN YET
+FRAMES             NOT RUN YET
+KNIFE              NOT RUN YET
+INTERIORCUT        NOT RUN YET
+BUGBATCH           NOT RUN YET
+DRAFTING           NOT RUN YET
+QSPARITY           NOT RUN YET
+QSCUT              NOT RUN YET
+WORKBENCH          NOT RUN YET
+COMMITHYGIENE      NOT RUN YET
+QUADWIN            NOT RUN YET
+FIN                NOT RUN YET
+COWL               NOT RUN YET
+NACLAG             NOT RUN YET
+ENGMESH            NOT RUN YET
+JOIN               NOT RUN YET
+GEOPARITY          NOT RUN YET
+WINGROWS           NOT RUN YET
+TIPROW             NOT RUN YET
+DESIGNCHECK        NOT RUN YET
+PROPCLEAR          NOT RUN YET
+SPECFIX            NOT RUN YET
+JOINPARITY         NOT RUN YET
+CREWLOAD           NOT RUN YET
+CREWSEATS          NOT RUN YET
+CREWSYM            NOT RUN YET
+ENGINE             NOT RUN YET
+ENGID              NOT RUN YET
+ENGINEDIALS        NOT RUN YET
+STARTER            NOT RUN YET
+FLOATKIT           NOT RUN YET
+SAVE               NOT RUN YET
+BENCH              NOT RUN YET
+BENCHREPORT        NOT RUN YET
+CGBAND             NOT RUN YET
+AIDS               NOT RUN YET
+COOL               NOT RUN YET
+SIMWORKER          NOT RUN YET
+POSEBACK           NOT RUN YET
+APHONEST           NOT RUN YET
+WS087              NOT RUN YET
+WS109              NOT RUN YET
+GEAR               NOT RUN YET
+BRAKEDRAW          NOT RUN YET
+RETRACT            NOT RUN YET
+HOUSE              NOT RUN YET
+LODS               NOT RUN YET
+VILLAGE            NOT RUN YET
+BAY                NOT RUN YET
+BEACON             NOT RUN YET
+PARTS              NOT RUN YET
+ENGUNITS           NOT RUN YET
+SHOULDER           NOT RUN YET
+DESIGN             NOT RUN YET
+SPITFIX            NOT RUN YET
+NEWPLANE           NOT RUN YET
+FLEET              NOT RUN YET
+STARTCHOOSER       NOT RUN YET
+VIEW               NOT RUN YET
+STRUT              NOT RUN YET
+STRUTOPT           NOT RUN YET
+WIRES              NOT RUN YET
+PROPFIT            NOT RUN YET
+IDLEPROP           NOT RUN YET
+DRAGROWS           NOT RUN YET
+REF                NOT RUN YET
+BLUEPRINT          NOT RUN YET
+REFBLOCK           NOT RUN YET
+SITE               NOT RUN YET
+HONESTY            NOT RUN YET
+BLDLIGHT           NOT RUN YET
+PARKING            NOT RUN YET
+FENCES             NOT RUN YET
+ROCKS              NOT RUN YET
+WATERRAMP          NOT RUN YET
+PIERS              NOT RUN YET
+SCENERYED          NOT RUN YET
+PATCHFAR           NOT RUN YET
+GROUNDBOX          NOT RUN YET
+PREMRASTER         NOT RUN YET
+PREMCOOK           NOT RUN YET
+COOKRETRY          NOT RUN YET
+TARR               NOT RUN YET
+BC7                NOT RUN YET
+TOWNKIT            NOT RUN YET
+KITHOST            NOT RUN YET
+METKIT             NOT RUN YET
+CITYCOOK           NOT RUN YET
+PARKED             NOT RUN YET
+FLOWNBAKE          NOT RUN YET
+OBSTACLE           NOT RUN YET
+HITBOX             NOT RUN YET
+HYDRODYN           NOT RUN YET
+WATER              NOT RUN YET
+DRYHULL            NOT RUN YET
+DUST               NOT RUN YET
+SNOWMUDFX          fix PASS                         base FAIL (1)                     differ 4
+SINKVIS            NOT RUN YET
+MUDCOAT            NOT RUN YET
+DEPOSITCOST        NOT RUN YET
+MIRROWN            NOT RUN YET
+HULLOVER           NOT RUN YET
+MUDDEPOSIT         NOT RUN YET
+GFXLOOK            NOT RUN YET
+WHEELSIZE          NOT RUN YET
+ROUGHWHEEL         fix PASS                         base PASS                         differ 0
+MUDLADDER          NOT RUN YET
+WATERDAMP          NOT RUN YET
+WETFX              NOT RUN YET
+PAVEMENT           NOT RUN YET
+MICRO              fix PASS                         base PASS                         differ 0
+AFB0220            NOT RUN YET
+RWYTREES           NOT RUN YET
+COVERBOOT          NOT RUN YET
+ROCKDARK           NOT RUN YET
+IMPHOLD            NOT RUN YET
+LIFE               NOT RUN YET
+FLOATS             NOT RUN YET
+WIPLINE            NOT RUN YET
+HULL               NOT RUN YET
+FLOATSCLASSIC      NOT RUN YET
+PETRELTRIM         NOT RUN YET
+FLOATLETTERS       NOT RUN YET
+PLANEFICHE         NOT RUN YET
+WINGSTRUCT         NOT RUN YET
+PLAYER             NOT RUN YET
+GAMEPREM           NOT RUN YET
+WS156              NOT RUN YET
+STORAGE            NOT RUN YET
+STOREDRAW          NOT RUN YET
+POD                NOT RUN YET
+PODEDITOR          NOT RUN YET
+DMGPOD             NOT RUN YET
+CONTRACTS          NOT RUN YET
+MISSIONS           NOT RUN YET
+PERFBENCH          NOT RUN YET
+PROJECTS           NOT RUN YET
+STORYPACK          NOT RUN YET
+MISSIONPROPS       NOT RUN YET
+MISSIONLIVE        NOT RUN YET
+STAGES             NOT RUN YET
+STORY              NOT RUN YET
+CANDIDATES         NOT RUN YET
+CERTGATES          NOT RUN YET
+NAMES              NOT RUN YET
+ROUTES             NOT RUN YET
+TECH               NOT RUN YET
+ECON               NOT RUN YET
+PRICE              NOT RUN YET
+WEARTAB            NOT RUN YET
+WEARPRICE          NOT RUN YET
+PROCURE            NOT RUN YET
+SNAPSHOTS          NOT RUN YET
+FREIGHT            NOT RUN YET
+PILOTS             NOT RUN YET
+NODUMMY            NOT RUN YET
+HANGAR             NOT RUN YET
+DERELICT           NOT RUN YET
+ENERGYBASE         NOT RUN YET
+ENERGY             NOT RUN YET
+TANKTAIL           NOT RUN YET
+TANKMOUNT          NOT RUN YET
+TANKBAYS           NOT RUN YET
+RPM                NOT RUN YET
+ENGTORQUE          NOT RUN YET
+HEADING            NOT RUN YET
+PANEL              NOT RUN YET
+DASH               NOT RUN YET
+ELEC               NOT RUN YET
+GPSFACE            NOT RUN YET
+WORLD              NOT RUN YET
+HYDRO              NOT RUN YET
+BIOME              NOT RUN YET
+SETTLE             NOT RUN YET
+AERO               NOT RUN YET
+FLEX               NOT RUN YET
+LOAD               NOT RUN YET
+WINGFLEX           NOT RUN YET
+LINKFLEX           NOT RUN YET
+MOUNT              NOT RUN YET
+ENGCONFIG          NOT RUN YET
+ENGDRAWN           NOT RUN YET
+AUDIOENG           NOT RUN YET
+OBSTFRAME          NOT RUN YET
+SCENES             NOT RUN YET
+STRIPGROUND        NOT RUN YET
+GENPAIRS           NOT RUN YET
+BUILT              NOT RUN YET
