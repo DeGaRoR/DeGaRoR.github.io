@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-24 14:30Z
+# WORKER-2 status, 2026-12-24 14:37Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **zones-w17-1/step1**, started 14:29Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -965,6 +964,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:29 zones-w17-1 (* World, the twin of zones-ready-1; A0 takes the first green): STEP 1 (cook on world/zones-w17 497118745, commit only the cook outputs, COMMITHYGIENE, ff push) running here now, beside b2reds-1's BASE gates (a short cook, no gate); steps 2-3 (23 gates A vs B 66d9f3a3a, w17 trace) go to a helper once the cook SHA is known; out claude/ci-results-zones-w17-1
 - 14:29 skihold-1 DONE (HELPER-D 1d96ba872; my part b + h-trace files kept): h 4/4, m 4/4, h vs m only SKISARDENT (h's extra: PACKED TAKE-OFF off in null m); q SKISARDENT FAIL (1): only PACKED LANDING red (overrun into the bank, 3694 yields, no break), PACKED TAKE-OFF ok (off in 46 m, 130 m left); q direct 8 legs: wheels_gravel to crushed (4 breaks), wheels_powder to fus member broke, skis_packed land 18 breaks; the rest clean. HELPER-D free
 - 14:30 zones-w17-1 steps 2-3 given to HELPER-D (free now): B 66d9f3a3a first, A = my cook commit when pushed; w17 trace on A
+- 14:37 zones-w17-1 STEP 1 done (ac7213e81): every cook exit 0, splice 'byte for byte'; the cook changed nothing: no commit, no push; A = 497118745 (world/zones-w17 unchanged, verified). HELPER-D: B gates running, A next
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -973,6 +973,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| zones-w17-1/step1 | 14:37 | end |  |
 | zones-fix-3 | 14:21 | end | DONE zones-fix-3: cook 66a33f74e7451ebfc6cd3061080c567f18d5729f; gates PASS 13 / not PASS 5 of 12; NOTE: world/zones-fix is now at FETCH_HEAD, not 7b41bee1c6da50fe690f3468513d7aa9290c7ccf; build exit 0; premises_cook exit 0; city_cook exit 0; fleet_spots --cook exit 0; map_bake exit 0; afb0220_splice --check exit 0 : AFB0220 SPLICE: the shipped files are the part, byte for byte; cook commit 66a33f74e7451ebfc6cd3061080c567f18d5729f: 3 files ( 3 files changed, 5 insertions(+), 5 deletions(-)); hygiene: GATE COMMITHYGIENE: PASS; pushed 66a33f74e7451ebfc6cd3061080c567f18d5729f to world/zones-fix ( |
 | skihold-1/h-trace | 13:11 | end |  |
 | skihold-1/b | 13:05 | end |  |
