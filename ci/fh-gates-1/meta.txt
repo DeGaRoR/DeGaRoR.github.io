@@ -1,0 +1,6 @@
+ref: fh-gates-1
+sha: 343d5f78fd5373701437b3b7fce9b2f1fdab5593
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,TREEWALK,PACE,SETTLE,ROUNDTRIP,WORLDRENDER,COVER,TREE,TREES,COMMITHYGIENE
+start: 2026-12-24T19:45:58Z
+end: 2026-12-24T20:22:28Z
+node: v22.24.0
