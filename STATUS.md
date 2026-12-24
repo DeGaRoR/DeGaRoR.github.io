@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T08:17:33Z (UTC)
+- updated: 2026-12-24T08:17:36Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b-oomretry2 (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035 | WORKER-6's retry of the gates killed for lack of memory; ref 392d1499e)
-- last progress: 2026-12-24T08:17:33Z openfus1-gates-b-oomretry2: DONE
+- running: none
+- last progress: 2026-12-24T08:17:36Z openfus1-gates-b-oomretry2 finished
 
 ## Queue (in order)
 RUNNING ALONE: pilotreds-6-pilot (APSMOOTH, uncapped); then openfus1-gates-b-oomretry2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS alone). openfus1-gates-b DONE 06:50Z; its first retry DONE.
@@ -80,6 +80,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - openfus1-gates-b-oomretry: DONE openfus1-gates-b-oomretry on 392d1499e: PASS 2 / FAIL 1 / NO VERDICT 0 of 3; red: INSTANT -> claude/ci-results-openfus1-gates-b
 - pilotreds-6-pilot: DONE pilotreds-6-pilot on a31137fd6: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-pilotreds-6-pilot
 - pilotreds-6-pilot (* Pilot, sent 22 Dec 10:34Z, reached here 23 Dec 02:17Z; a31137fd6, local build; REDUCED to APSMOOTH, the one gate of 17 with no verdict on this SHA in claude/ci-results-pilotreds-6-all{,-1,-2,-3}; ALONE, uncapped): DONE 07:3xZ. APSMOOTH FAIL, 2 rows: 'jodel level HOME,HOME: completed, h rms 51.65 m (peak 121.94)...' and 'mosquito level HOME,w3: completed, h rms 26.62 m (peak 111.42)...'. (With no memory pressure here, no rufus row appears.) -> claude/ci-results-pilotreds-6-pilot
+- openfus1-gates-b-oomretry2: DONE openfus1-gates-b-oomretry2 on 392d1499e: PASS 3 / FAIL 1 / NO VERDICT 0 of 4; red: ROUNDTRIP -> claude/ci-results-openfus1-gates-b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
