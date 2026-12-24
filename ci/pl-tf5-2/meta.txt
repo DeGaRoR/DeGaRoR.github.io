@@ -1,0 +1,6 @@
+ref: pl-tf5-2
+sha: c361a101f40f192c15f08f699682815e434c046b
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1
+start: 2026-12-24T06:12:18Z
+end: 2026-12-24T06:18:00Z
+node: v22.24.0
