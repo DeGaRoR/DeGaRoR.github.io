@@ -1,0 +1,39 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=COOL,RETRACT,DESIGN,NEWPLANE,NEWPLANE-BUILDS,WIRES,HITBOX,RWYTREES,PETRELTRIM,PHYSPAGES,STORESPOT
+start 2026-12-24T04:16:21Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+[run_gates] 0/15 jobs done · running RETRACT 30 s, COOL 30 s
+[run_gates] 0/15 jobs done · running RETRACT 60 s, COOL 60 s
+[run_gates] 0/15 jobs done · running RETRACT 90 s, COOL 90 s
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+[run_gates] 1/15 jobs done · running RETRACT 120 s, STORESPOT 5 s
+[run_gates] 1/15 jobs done · running RETRACT 150 s, STORESPOT 35 s
+[run_gates] 1/15 jobs done · running RETRACT 180 s, STORESPOT 65 s
+[run_gates] 1/15 jobs done · running RETRACT 210 s, STORESPOT 95 s
+[run_gates] 1/15 jobs done · running RETRACT 240 s, STORESPOT 125 s
+[run_gates] 1/15 jobs done · running RETRACT 270 s, STORESPOT 155 s
+[run_gates] 1/15 jobs done · running RETRACT 300 s, STORESPOT 185 s
+[run_gates] 1/15 jobs done · running RETRACT 330 s, STORESPOT 215 s
+[run_gates] 1/15 jobs done · running RETRACT 360 s, STORESPOT 245 s
+[run_gates] 1/15 jobs done · running RETRACT 390 s, STORESPOT 275 s
+[run_gates] 1/15 jobs done · running RETRACT 420 s, STORESPOT 305 s
+[run_gates] 1/15 jobs done · running RETRACT 450 s, STORESPOT 335 s
+[run_gates] 1/15 jobs done · running RETRACT 480 s, STORESPOT 365 s
+[run_gates] 1/15 jobs done · running RETRACT 510 s, STORESPOT 395 s
+[run_gates] 1/15 jobs done · running RETRACT 541 s, STORESPOT 425 s
+[run_gates] 1/15 jobs done · running RETRACT 571 s, STORESPOT 455 s
+[run_gates] 1/15 jobs done · running RETRACT 601 s, STORESPOT 485 s
+[run_gates] 1/15 jobs done · running RETRACT 631 s, STORESPOT 515 s
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+[run_gates] 2/15 jobs done · running STORESPOT 545 s, HITBOX 5 s
+[run_gates] 2/15 jobs done · running STORESPOT 576 s, HITBOX 35 s
+[run_gates] 2/15 jobs done · running STORESPOT 606 s, HITBOX 65 s
+[run_gates] 2/15 jobs done · running STORESPOT 636 s, HITBOX 96 s
+[run_gates] 2/15 jobs done · running STORESPOT 666 s, HITBOX 126 s
+[run_gates] 2/15 jobs done · running STORESPOT 696 s, HITBOX 156 s
+[run_gates] 2/15 jobs done · running STORESPOT 726 s, HITBOX 186 s
+[run_gates] 2/15 jobs done · running STORESPOT 756 s, HITBOX 216 s
