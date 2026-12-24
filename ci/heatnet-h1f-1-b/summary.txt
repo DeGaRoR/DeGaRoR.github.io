@@ -1,4 +1,4 @@
-RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 12 PASS / 0 FAIL / 0 NO VERDICT / 169 PENDING
+RUNNING heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 22 PASS / 2 FAIL / 0 NO VERDICT / 157 PENDING
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 
@@ -15,18 +15,18 @@ per gate:
   B29 WS109: PASS
   B29 SIMWORKER-EDGES: PASS
   B29 SIMWORKER-PLACE: PASS
-  B30 SIMWORKER-FLOAT: PENDING
-  B30 SKIP-AMPHIB: PENDING
-  B30 GEAR: PENDING
-  B30 BRAKEDRAW: PENDING
-  B30 RETRACT: PENDING
-  B30 HOUSE: PENDING
-  B30 LODS: PENDING
-  B30 VILLAGE: PENDING
-  B30 BAY: PENDING
-  B30 BEACON: PENDING
-  B30 PARTS: PENDING
-  B30 ENGUNITS: PENDING
+  B30 SIMWORKER-FLOAT: PASS
+  B30 SKIP-AMPHIB: PASS
+  B30 GEAR: PASS
+  B30 BRAKEDRAW: PASS
+  B30 RETRACT: PASS
+  B30 HOUSE: PASS
+  B30 LODS: PASS
+  B30 VILLAGE: PASS
+  B30 BAY: PASS
+  B30 BEACON: PASS
+  B30 PARTS: FAIL
+  B30 ENGUNITS: FAIL (1)
   B31 SHOULDER: PENDING
   B31 DESIGN: PENDING
   B31 SPITFIX: PENDING
@@ -186,6 +186,14 @@ per gate:
   B44 BUILT: PENDING
 
 FAIL lines per failing gate (first 6 each):
+  -- PARTS (B30):
+     FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+     FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+     FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 527 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
+  -- ENGUNITS (B30):
+     FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+     FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+     FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 527 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
 
 progress:
 B29 START 2026-12-23T21:32:24Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
@@ -196,4 +204,6 @@ B29 STOPPED 2026-12-24T00:56:47Z by WORKER-7: a landing job (wxdmg-c) lost a chi
 B29 RESTART 2026-12-24T01:13:29Z (whole; beside archsm B only)
 B29 START 2026-12-24T01:13:29Z COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
 B29 END 2026-12-24T03:03:39Z rc=0
+B30 START 2026-12-24T03:03:41Z SIMWORKER-FLOAT,SKIP-AMPHIB,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS
+B30 END 2026-12-24T03:36:03Z rc=0
 
