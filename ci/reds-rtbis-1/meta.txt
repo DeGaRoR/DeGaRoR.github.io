@@ -1,7 +1,5 @@
-job reds-rtbis-1 (from * A0 REDS (first-parent bisect of master, ROUNDTRIP 'no background loading in flight'))
-ref edb0ab1265227aafe75be25e154fc486d9d9eb3e  worktree /workspace/wt-reds-rtbis-1 (built there only, never committed)
-start 2026-12-23T06:13:56Z; nproc 4; node v22.24.0
+job reds-rtbis-1 (from * A0 REDS: bisect, brutus-1 first-parent, ROUNDTRIP 'first 40 frames ... link nothing')
+ref ae126828ec0d9e368335903dd10e9c5c5914279e  worktree /workspace/wt-reds-rtbis-1 (built there only, never committed)
+start 2026-12-24T06:22:20Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
-cmd (repo root): OUT=ci/reds-rtbis-1 GOODS="4162234b1cae1a1ed91526ac5019a6035a3f330e c956af2e7803 6c43b5db8a6f 9349a62c1cbe" BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 PROBE="bash /tmp/reds-bis/p_rt.sh" bash ci/reds-bis/bis.sh
-own worktree /workspace/wt-reds-rtbis-1, nothing else commits in it. Builds stay in the worktree (not committed). The whole ci/reds-rtbis-1 folder is committed.
-end 2026-12-23T11:28:39Z
+cmd (repo root): git fetch origin w_brutus1 claude/a0-brutus-1 ; OUT=ci/reds-rtbis-1 GOODS="9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" BAD=df5e50ba969b87d2500f7e4d505e6557bae449c3 STEP_CUT=2400 PROBE="bash /tmp/reds-bis/p_rt2.sh" bash ci/reds-bis/bis.sh

@@ -1,59 +1,8 @@
-reds-rtbis-1 (WORKER-8): DONE, END 0. A first-parent bisect of master for ROUNDTRIP's 'no background loading in flight' row (probe p_rt.sh; exit 0 good, 1 bad). Built at every step in the worktree (builds not committed).
-BAD 8dec759d6 probes bad; GOODS tried in order: 4162234b1 bad, c956af2e7 bad, 6c43b5db8 GOOD.
-stage 1 first bad (first-parent): 08039aea8 2026-12-14 hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3)
-stage 2 first bad (inside that merge): b65d472a9e6cd95a2bf5169f85e50f835e88e2b2 2026-12-13 PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state
-No step was skipped (no 125/124 in steps.txt).
+reds-rtbis-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
-Per step (steps.txt order), then the probe's target row lines (probe_<sha>.log keeps the first 40 matching lines, so a step's cessna half can be cut):
-  8dec759d6 exit 1 | 2026-12-22 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 15 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  4162234b1 exit 1 | 2026-12-14 hotfix 176 - perf-lead-craftshadow-1 (9882a6fff, Perf Lead, G3110): GATE FRAMECOST counts the aeroplane's sha
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  c956af2e7 exit 1 | 2026-12-07 hotfix 72-75 (built)
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 248 / 19 / 0 (roll-out 2: the new aeroplane's own))
-  6c43b5db8 exit 0 | 2026-11-30 train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 4d43aea94
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 8 / 19 / 0 (roll-out 2: the new aeroplane's own))
-  23d8eeab2 exit 0 | 2026-12-12 LOG-CENSUS: every 10 s, one frame's draws, triangles and geometry/texture bytes per owner, the shadow pass ap
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own))
-  6aea17392 exit 1 | 2026-12-16 Merge master (hotfix 192) into perf-evenwait-1
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 15 / 29 / 0 (roll-out 2: the new aeroplane's own))
-  c7c3811ea exit 1 | 2026-12-14 AB-SWEEP: the rows go in the menu's way (GFX.set then FLYDIY_SETTLE; 8 quiet polls), the settings screen's se
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  4997be724 exit 0 | 2026-12-13 hotfix 168 (built)
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own))
-  542b256e4 exit 0 | 2026-12-13 HANDOVER: hotfix 172
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own))
-  fe6b23783 exit 1 | 2026-12-14 hotfix 175 (built)
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  dcdbcb465 exit 0 | 2026-12-13 hotfix 173 - mapreds-r39-fix-1 (17aaa7cf0, World map reds): DRIVE-TRIP TEE measured to r59's drawn line (pin
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own))
-  e4d80c536 exit 0 | 2026-12-14 hotfix 174 - mapreds-r39-fix-2 (7c0810bd6, World map reds): TERRAINMATCH ALLOWs for the ten rev-39 rows the u
-      ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own))
-  08039aea8 exit 1 | 2026-12-14 hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3): the aeroplane's shadow casters folded i
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  bc0363121 exit 1 | 2026-12-13 Merge commit 'ec985f9ae' into claude/planes-fold-shadow
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  56b5c9f0e exit 1 | 2026-12-13 Merge commit '628b13aad' into claude/planes-fold-shadow
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  92d8f2d6c exit 1 | 2026-12-13 PLANE-FOLD A (built): index.html, dev.html, sw.js, version.json
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
-  b65d472a9 exit 1 | 2026-12-13 PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
+build: none (built files as committed)
+probe_df5e50ba9.log: (no GATE line)  (running)
+run.log: (no GATE line)  (running)
 
-run.log:
-  start 2026-12-23T06:13:56Z HEAD edb0ab1265227aafe75be25e154fc486d9d9eb3e
-  PROBE: bash /tmp/reds-bis/p_rt.sh
-  BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
-  GOOD candidate 4162234b1cae1a1ed91526ac5019a6035a3f330e probe exit 1
-  GOOD candidate c956af2e7803 probe exit 1
-  GOOD candidate 6c43b5db8a6f probe exit 0
-  == stage 1: first-parent 6c43b5db8a6f..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
-  Bisecting: 242 revisions left to test after this (roughly 8 steps)
-  [23d8eeab228c3854806bfc1f0dcfab2c38f643c5] LOG-CENSUS: every 10 s, one frame's draws, triangles and geometry/texture bytes per owner, the shadow pass apart (a 'census' event; ?reccensus=0 off) - the user's ask: the log names the
-  stage 1 first bad: 08039aea8a0199774aaae6a5c581b74c142d2a8e 2026-12-14 hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3): the aeroplane's shadow casters folded into one shadow-only mesh per depth state
-  == stage 2: inside the merge, e4d80c53611d6b1c2132247a52e042c8904ced8d..08039aea8a0199774aaae6a5c581b74c142d2a8e
-  Bisecting: 7 revisions left to test after this (roughly 3 steps)
-  [bc0363121fd0831c6c7f9c69a16cec23166df4c9] Merge commit 'ec985f9ae' into claude/planes-fold-shadow
-  stage 2 first bad: b65d472a9e6cd95a2bf5169f85e50f835e88e2b2 2026-12-13 PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state
-  done 2026-12-23T11:28:20Z
-  END 0
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
