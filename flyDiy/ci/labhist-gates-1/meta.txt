@@ -1,0 +1,5 @@
+branch: 713c1205c5bea4b57c015eee721daffcf7f64d7d (claude/ready/lab-hist-1), HEAD checked
+base: 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (master), HEAD checked
+method: a fresh worktree per side (not 'checkout -f' in one tree); each side built (uncommitted), then run_gates --no-build --jobs=1 --verbose --only=PHONETAP,WEARTAB,UISMOKE,COMMITHYGIENE
+exit codes: build branch 0, base 0; gates branch 1, base 1 (PHONETAP's FAIL)
+machine: cloud container, no GPU (Chrome on SwiftShader)

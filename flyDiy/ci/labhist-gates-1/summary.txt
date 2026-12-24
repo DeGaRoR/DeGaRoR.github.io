@@ -1,0 +1,22 @@
+DONE
+
+gate | branch | base
+PHONETAP | FAIL (2) | FAIL (2)
+WEARTAB | PASS | PASS
+UISMOKE | PASS | PASS
+COMMITHYGIENE | PASS | PASS
+
+NOTE: PHONETAP's 2 FAILs on both sides are the run throwing 'page_rig: not on a real GPU' (this cloud box has SwiftShader only): no verdict on the phone taps themselves; it needs the GPU box.
+NOTE: WEARTAB PASSes on the base too (the job expected the base to fail the 3 new phone rows; it did not).
+
+FAIL rows, branch:
+FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+FAIL rows, base:
+FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+rows that differ between the sides (timings stripped): only COMMITHYGIENE's note:
+  base:   note: 0 commit(s) since origin/master (merge-base 88761dc5a)
+  branch: note: 1 commit(s) since origin/master (merge-base 88761dc5a)
