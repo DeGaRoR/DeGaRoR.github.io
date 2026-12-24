@@ -18,6 +18,11 @@
 //     stub and the real copy), routes the read-back's verdict (and a failed read-back) through it, gives the one-layer materials
 //     the layer's shared uniform (no `uLayer = { value: atlas.layer }` left), writes IMPA.set's diameter through it, and keeps a
 //     held sheet off the stand cards and the hangar's wall; build.js loads imp_hold.js before render_world.js
+//   9 THE RETRY QUEUE (LADDER-2 9 Dec, LADDER-3 24 Dec: GATE FRAMECOST's boot/garage:landing carried the retries), on stubs: due
+//     retries wait while the loading screen is up (window.BOOT 'loading' / 'landing'), then drain one a frame, oldest first,
+//     nothing dropped; the screen back up mid-drain holds the rest; a throwing retry stops nothing; a screen that never lifts
+//     gives way after HOLD_MAX frames; with no hold (?rqwait=0) the same jobs run on the same frames as LADDER-2's rqNext;
+//     render_world.js wires it, and reads the sheet statistics back through its pooled pixel buffer (three's call under ?rqwait=0)
 // Pure node, ~0.1 s. Usage: node tools/_imphold_check.js. Ends with: GATE IMPHOLD: PASS|FAIL. Exit 1 on a FAIL.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -89,6 +94,53 @@ try {
        IMP_HOLD.floorOf(snag) === 0.001 && IMP_HOLD.floorOf(live) === 0.005 && IMP_HOLD.bad({ cover: 0.0046, mean: 49.6 }),
       '8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held',
       JSON.stringify(got)); }
+  // 9 THE RETRY QUEUE (LADDER-2 + LADDER-3) on stubs: a frame list for requestAnimationFrame, a screen flag for io.hold
+  { const mk = (withHold) => { const F = [], ran = [], S = { up: true };
+      const Q = IMP_HOLD.queue({ raf: f => F.push(f), hold: withHold ? () => S.up : null, warn: () => {} });
+      const frame = () => { const fs_ = F.splice(0); for (const f of fs_) f(); };
+      const job = k => () => ran.push(k);
+      return { Q, F, ran, S, frame, job }; };
+    // held: three retries due under the screen run nothing; the screen lifts: one a frame, oldest first, none dropped
+    { const R = mk(true); R.Q.push(R.job('a')); R.Q.push(R.job('b'));
+      for (let i = 0; i < 5; i++) R.frame(); R.Q.push(R.job('c')); for (let i = 0; i < 5; i++) R.frame();
+      const heldOk = R.ran.length === 0 && R.Q.stat().queued === 3 && R.Q.stat().waits === 10 && R.F.length === 1;
+      R.S.up = false; const per = []; for (let i = 0; i < 5; i++) { R.frame(); per.push(R.ran.join('')); }
+      ok(heldOk && per.join(',') === 'a,ab,abc,abc,abc' && R.Q.stat().queued === 0 && R.Q.stat().ran === 3 && R.F.length === 0,
+        '9 the screen up: the due retries wait (asked again each frame); it lifts: one re-bake a frame, oldest first, nothing dropped, the queue idle after',
+        'held ' + heldOk + ', per frame ' + per.join(',') + ', ' + JSON.stringify(R.Q.stat())); }
+    // the screen back up mid-drain (the roll-out's): the rest wait again, then go on in order; a throwing retry stops nothing
+    { const R = mk(true); R.S.up = false; R.Q.push(R.job('a')); R.Q.push(() => { throw new Error('x'); }); R.Q.push(R.job('b')); R.Q.push(R.job('c'));
+      R.frame(); R.S.up = true; R.frame(); R.frame(); const mid = R.ran.join(''); R.S.up = false; R.frame(); R.frame(); R.frame();
+      ok(mid === 'a' && R.ran.join('') === 'abc' && R.Q.stat().ran === 4, '9 the screen back up mid-drain: the rest wait, then go on in order; a throwing retry stops nothing',
+        'mid ' + mid + ', after ' + R.ran.join('')); }
+    // a screen that never lifts: the hold gives way after HOLD_MAX frames, one a frame (deferred, never stranded)
+    { const R = mk(true); R.Q.push(R.job('a')); R.Q.push(R.job('b')); for (let i = 0; i < R.Q.HOLD_MAX; i++) R.frame();
+      const before = R.ran.length; R.frame(); R.frame();
+      ok(before === 0 && R.ran.join('') === 'ab', '9 a screen that never lifts: after ' + R.Q.HOLD_MAX + ' held frames the queue gives way, one a frame', before + ' then ' + R.ran.join('')); }
+    // ?rqwait=0 (no hold) is LADDER-2's rqNext exactly: the same pushes on the same frames run the same jobs on the same frames
+    { const old = () => { const F = [], ran = [], X = { RQ: [], on: false };
+        X.next = () => { if (X.on || !X.RQ.length) return; X.on = true; F.push(() => { X.on = false; const fn = X.RQ.shift(); try { if (fn) fn(); } catch (e) {} X.next(); }); };
+        return { F, ran, push: fn => { X.RQ.push(fn); X.next(); }, frame: () => { const fs_ = F.splice(0); for (const f of fs_) f(); } }; };
+      const A = old(), B = mk(false), script = 'pp.p.ppp..p....p.', tA = [], tB = [];
+      let k = 0; for (const ch of script) { if (ch === 'p') { const n = String.fromCharCode(97 + k++); A.push(() => A.ran.push(n)); B.Q.push(B.job(n)); } else { A.frame(); B.frame(); } tA.push(A.ran.join('')); tB.push(B.ran.join('')); }
+      for (let i = 0; i < 6; i++) { A.frame(); B.frame(); tA.push(A.ran.join('')); tB.push(B.ran.join('')); }
+      ok(tA.join(',') === tB.join(',') && B.ran.length === 8, '9 ?rqwait=0 (no hold): LADDER-2\'s queue exactly (the same jobs on the same frames as its rqNext)', tB.slice(-1)[0]); }
+    // wired: render_world.js drains through IMP_HOLD.queue, held on window.BOOT's 'loading' / 'landing', ?rqwait=0 no hold;
+    // the sheet statistics read back through the pooled buffer (three's call under ?rqwait=0)
+    const RWq = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 'utf8');
+    const qrows = [
+      ['IMPA.Q from IMP_HOLD.queue', /IMPA\.Q = \(typeof IMP_HOLD !== 'undefined' \? IMP_HOLD : window\.IMP_HOLD\)\.queue\(\{/.test(RWq)],
+      ['held on BOOT loading / landing, none under ?rqwait=0', /hold: RQ_WAIT \? \(\) => \{ const B = [^\n]*B\.state === 'loading' \|\| B\.state === 'landing'[^\n]*: null,/.test(RWq) &&
+        /const RQ_WAIT = !\(typeof location !== 'undefined' && \/\[\?&\]rqwait=0/.test(RWq)],
+      ['a due retry joins the queue', /later: \(fn, ms\) => setTimeout\(\(\) => IMPA\.Q\.push\(fn\), ms\)/.test(RWq) && !/IMPA\.rqOn/.test(RWq)],
+      ['the statistics read back pooled, three\'s call under ?rqwait=0', /readPooled\(SHEET_RT, R, R, px\)/.test(RWq) && /if \(!RQ_WAIT \|\|[^\n]*\n\s*return renderer\.readRenderTargetPixelsAsync\(rt, 0, 0, w, h, px\);/.test(RWq) &&
+        /PBO\.free\.length < PBO\.keep\) PBO\.free\.push\(b\)/.test(RWq)],
+      ['the counters on window (FLYDIY_IMPA.rqStats: queued, ran, waits, re-bake ms, the buffers)', /window\.FLYDIY_IMPA = \{ rqStats: IMPA\.rqStats/.test(RWq) &&
+        /IMPA\.rqStats = \(\) => Object\.assign\(IMPA\.Q\.stat\(\), \{ hold: RQ_WAIT, pboMade: PBO\.made, pboReused: PBO\.reused/.test(RWq) &&
+        ['queued', 'ran', 'waits', 'lastMs', 'maxMs', 'sumMs'].every(k => k in IMP_HOLD.queue({}).stat())],
+    ];
+    const qbad = qrows.filter(r => !r[1]).map(r => r[0]);
+    ok(!qbad.length, '9 wired in render_world.js (' + qrows.length + ' source rows)', qbad.length ? 'MISSING: ' + qbad.join('; ') : qrows.length + ' of ' + qrows.length); }
   // 7
   const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 'utf8');
   const BJ = fs.readFileSync(path.join(ROOT, 'tools', 'build.js'), 'utf8');

@@ -83,7 +83,41 @@
   // A dial moved without its replant (TREE_MIX.apply) deals no 'stand' from a list that has none. GATE TREESHEETS
   const made = (ser, furnished) => ser !== 'stand' || furnished < 1;
   const deal = (r, dead, furnished, st) => r < dead ? 2 : (!st || (r - dead) / Math.max(1e-6, 1 - dead) < furnished) ? 0 : 1;
-  const IMP_HOLD = { make, made, deal, TRIES, bad, empty, floorOf, FLOOR, THIN_FLOOR };
+  // THE RETRY QUEUE (LADDER-2, PERF-LEAD 9 Dec: a due retry joins a queue drained ONE re-bake a frame, so a batch of bad sheets
+  // never lands in one frame) + LADDER-3 (PERF-LEAD 24 Dec): THE QUEUE WAITS WHILE THE LOADING SCREEN IS UP. A sheet reads back
+  // bad when the GPU is busy with the world's compiles and uploads - the loading screen's frames are exactly those (boot.js:
+  // "frames under the overlay are where the shaders compile") - so a retry drained there met the load that failed the first
+  // bake and spent one of the four tries on it; the frames counted as the garage's landing carried them (GATE FRAMECOST,
+  // boot/garage:landing: three 64 KB read-backs and +649 draws). io.hold() true (render_world.js: window.BOOT's state
+  // 'loading' or 'landing'): the frame runs nothing and the queue asks again next frame; false: one re-bake, the oldest
+  // first. Nothing is dropped, the order is kept, one a frame after as before. A hold longer than HOLD_MAX frames in one
+  // stretch (a screen that never lifts) gives way, one a frame, until the screen goes. No io.hold (?rqwait=0): LADDER-2's
+  // queue exactly. GATE IMPHOLD 9
+  const HOLD_MAX = 3600;
+  const queue = io => {
+    const RQ = []; let on = false, ran = 0, waits = 0, stretch = 0, lastMs = 0, maxMs = 0, sumMs = 0;
+    const now = () => (io && io.now) ? io.now() : 0;
+    const raf = f => (io && io.raf) ? io.raf(f) : setTimeout(f, 16);
+    const Q = {
+      RQ, HOLD_MAX,
+      push: fn => { RQ.push(fn); Q.next(); },
+      next: () => {
+        if (on || !RQ.length) return; on = true;
+        raf(() => {
+          on = false;
+          if (!(io && io.hold && io.hold())) stretch = 0;
+          else if (stretch < HOLD_MAX) { stretch++; waits++; Q.next(); return; }
+          const fn = RQ.shift(); ran++; const t0 = now();
+          try { if (fn) fn(); } catch (e) { if (io && io.warn) io.warn(e); }
+          lastMs = now() - t0; sumMs += lastMs; if (lastMs > maxMs) maxMs = lastMs;
+          Q.next(); });
+      },
+      // by value: queued now, re-bakes run, frames deferred (held), the last / longest / total re-bake's main-thread ms
+      stat: () => ({ queued: RQ.length, ran, waits, lastMs, maxMs, sumMs }),
+    };
+    return Q;
+  };
+  const IMP_HOLD = { make, made, deal, queue, TRIES, bad, empty, floorOf, FLOOR, THIN_FLOOR };
   if (typeof window !== 'undefined') window.IMP_HOLD = IMP_HOLD;
   if (typeof globalThis !== 'undefined') globalThis.IMP_HOLD = IMP_HOLD;
   if (typeof module !== 'undefined' && module.exports) module.exports = IMP_HOLD;
