@@ -1,0 +1,32 @@
+fh-gates-1 part 2: every red gate of the branch (343d5f78f) run again on master 88761dc5a (build first): cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST
+
+GATE           | branch 343d5f78f         | master 88761dc5a
+FRAMECOST      | FAIL (9)                 | FAIL (9)
+
+==================== FRAMECOST ====================
+-- branch, every FAIL row word for word:
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+-- master, every FAIL row word for word:
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+== FAIL rows (numbers masked) on the branch only ==
+== on master only ==
+== on both: 9 ==
+
+SKIPPED-BROWSER lines: branch 0, master 0 (no gate here needed a real browser beyond the headless Chromium on this box)
