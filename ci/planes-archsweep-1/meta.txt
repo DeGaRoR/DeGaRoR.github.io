@@ -1,5 +1,5 @@
 job: planes-archsweep-1
 ref: 48b207c45e0cd1c33335d4f24a7d265e2e135c58
 sha: 48b207c45e0cd1c33335d4f24a7d265e2e135c58
-probe: flyDiy/tools/_scratch_archsweep.js from 279d43e15 (claude/scratch-ws561; untracked, never committed); side run beside brutus1-g2
+probe: flyDiy/tools/_scratch_archsweep.js v2 from 7d2b6b788 (claude/scratch-ws561, replacing v1 279d43e15 at the request of Planes; v1 was stopped before it ran a line, so there is no sweep_v1.txt; untracked, never committed); side run beside brutus1-g2
 out: claude/ci-results-planes-archsweep-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
