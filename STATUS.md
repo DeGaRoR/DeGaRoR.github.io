@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T16:59:59Z (UTC)
+- updated: 2026-12-24T17:33:37Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -50,6 +50,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- labw-gates-3 (from * A0 Assist, LANDING: next after reds-fulltip-5; ready/lab-workers-3 e8a37d976a vs ready/lab-workers-2 cbb9f096ae, each built; 11 node gates at --jobs=1; LAZY SKIPPED-BROWSER (chromium.launch), CREWLOAD SKIPPED-TIMING (real-time retries over 9 s); ~1.5 h a side, too long to slot between two REDS lines; no helper free) -> claude/ci-results-labw-gates-3
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - planes-c337nose-1 (from * Planes; 686eb8353; fit the c337 nose leg with table.js on a scratch copy, then the stance, the circuit, pilot_trace, the diff) -> claude/ci-results-planes-c337nose-1
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
