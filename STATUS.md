@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T08:49:11Z (UTC)
+- updated: 2026-12-24T08:59:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, brutus-1 9bc7a13a5..df5e50ba9, ROUNDTRIP first-40-frames row)
-- last progress: 08:49Z steps 9; run.log: [7ae02843da4cec53773d00c5a3304f3662f2b40b] WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD read
+- running job: reds-rtbis-1 #2 (from * A0 REDS) + BESIDE IT livery-defmap-2 (from * Livery; livery_defmap_2.sh @ 1f1e174f4)
+- last progress: 08:59Z steps 9; run.log: [7ae02843da4cec53773d00c5a3304f3662f2b40b] WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD read
 - queue: empty
 
 ## Finished jobs
