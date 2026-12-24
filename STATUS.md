@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 08:58Z
+# WORKER-2 status, 2026-12-24 09:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **floatkit-r3/REF-4**, started 08:58Z
+- **floatkit-r3/REF-7**, started 09:08Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -921,6 +921,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:41 skis-3 DONE: SKISARDENT f FAIL (4) / g FAIL (2) / h FAIL (1) / m FAIL (1). NOTE for * Pilot: no ref flew a PLANNED trip fuel - every fuel line says "the card's <L> (no plan)" (f, g 492 L / 1850 kg; h 144 L / 1460 kg). f: the powder take-off breaks a tail member in TAXI (16 breaks), and both landings end STOPPED at t 3 (-9364 m left / 9364 m past the end)
 - 08:45 deform-skisbis1 DONE: first bad b184d86b2 genfuel-4; FUEL ALONE (b184d86b2 at 144 L: off in 77 m, 0 breaks); parent 982eae392 does not take a 492 L card (flies 144 L) so control c is void; at the tip 144 L removes the breaks but the taxi never ends in 150 s; first break member 424 tail fitting (grp 6), brittle, FY 15715/15827 N
 - 08:58 floatkit-r3: REF L1-L3 in (main lane), B L1-L4 in (HELPER-A, merged): no gate differs so far (ARCHETYPES shard FAIL (3), DESIGNCHECK, ENGCONFIG red on both)
+- 09:11 floatkit-r3-b DONE (HELPER-A 2846786b1): B PASS 32 / FAIL 5 (ARCHETYPES shard (3), DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS), SIMWORKER-FLOAT PASS; merged. REF: L7, _floatkit_check, ROLLANIM alone to come. HELPER-A free
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -929,6 +930,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| floatkit-r3/REF-6 | 09:08 | end |  |
+| floatkit-r3/REF-5 | 09:08 | end |  |
+| floatkit-r3/REF-4 | 09:01 | end |  |
 | floatkit-r3/REF-3 | 08:58 | end |  |
 | floatkit-r3/REF-2 | 08:54 | end |  |
 | deform-skisbis1/scope2 | 08:45 | end |  |
