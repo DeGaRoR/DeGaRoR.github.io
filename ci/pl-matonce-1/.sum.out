@@ -1,0 +1,2 @@
+DONE pl-matonce-1: 7 PASS, 0 FAIL, 1 NO VERDICT. MATONCE NO VERDICT (no GATE line)
+ref b1bedc762b982e5a61ad8c65a8832ecb0e549c66 ("MATONCE: the world's matrices walked once a frame (WS-575 probe follow-up)"). Built here uncommitted (node tools/build.js); built files never committed or pushed.
