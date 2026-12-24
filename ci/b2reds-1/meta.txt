@@ -22,3 +22,8 @@ BASE batch 2 step gates: exit 1  (2026-12-24T18:38:32Z .. 2026-12-24T19:14:31Z) 
 bat: same built tree 3456d75dfa3e7c6987a6fc70384617450e12619c
 BASE batch 3: ROUTE,SLOPE,TAXICLEAR (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 0.87 1.12 1.58 3/155 15289
 BASE batch 3 step gates: exit 1  (2026-12-24T19:14:41Z .. 2026-12-24T19:39:44Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUTE,SLOPE,TAXICLEAR > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_b3.log 2>&1
+r: HEAD checked ffb0187ded838dfe4cb01e74b093dcb97bfccc09 (status after checkout: 0 changes)
+r step build: exit 0  (2026-12-24T19:39:58Z .. 2026-12-24T19:40:01Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_build.log 2>&1
+r: first R run takes only TAKEOFF,RADIALDIV (BASE showed the 11 at --jobs=2 do not fit one 105-min run); the other 9 go in the same batches as BASE
+r: gates start, nproc 4, loadavg 0.87 1.36 1.69 1/156 15784
+r step gates: exit 1  (2026-12-24T19:40:01Z .. 2026-12-24T19:59:32Z)  timeout 6300 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=TAKEOFF,RADIALDIV > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_gates.log 2>&1
