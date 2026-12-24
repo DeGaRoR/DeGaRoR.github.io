@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-24T16:20:22Z
+2026-12-24T16:22:24Z
 RUNNING: fc-prof-1 since 16:13Z (A0 Integration / Perf Lead, urgent; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: fc-prof-1 (A0 Integration / Perf Lead, urgent: E D H profiled, H0 fillhold=0, alone) since 16:13Z; skichain-1 z PAUSED (5 of 8 legs) until it ends / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-2b (A0 REDS full count list 2 on c6ff5cd98, ~6.5 h; first claim runs it) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: silent since 14:05Z (reds-fullbr-2b moved to helper 9; a late start stops at the claim)
+QUEUE PLACES: 1 WORKER-4: fc-prof-1 (A0 Integration / Perf Lead, urgent: E D H profiled, H0 fillhold=0, alone) since 16:13Z; skichain-1 z PAUSED (5 of 8 legs) until it ends / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: reds-fullbr-2b (A0 REDS full count list 2 on c6ff5cd98, 17 lines; claimed 16:22Z) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: silent since 14:05Z (reds-fullbr-2b moved to helper 9; a late start stops at the claim)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
