@@ -1,4 +1,5 @@
 reds-fulltip-4 on 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 20 of 21 lines done; updated 22:22:31Z
 
 line 00 (node -e "const f=require('fs');const a=f): exit 0
 WORLDRAIL PASS  | GATE WORLDRAIL: PASS
@@ -115,20 +116,21 @@ DERIVED list:27 FAIL  | GATE DERIVED: FAIL
 CARDFUTURE PASS  | GATE CARDFUTURE: PASS
 ENGHEADS PASS  | GATE ENGHEADS: PASS
 TREEWALK PASS  | GATE TREEWALK: PASS
-GEARFALL pending (line 20)
-WATERRAMP pending (line 20)
-DMGSKINGPU pending (line 20)
-AIDS pending (line 20)
-WHEELSIZE pending (line 20)
-SIMWORKER pending (line 20)
-BENCH pending (line 20)
-DMGFPS pending (line 20)
-WATERDAMP pending (line 20)
-STAGES pending (line 20)
-KTX2 pending (line 20)
-BOATLAB pending (line 20)
-OBSTACLE pending (line 20)
-COOKRETRY pending (line 20)
+GEARFALL PASS  | GATE GEARFALL: PASS
+WATERRAMP PASS  | GATE WATERRAMP: PASS
+DMGSKINGPU PASS  | GATE DMGSKINGPU: PASS
+AIDS PASS  | GATE AIDS: PASS
+WHEELSIZE PASS  | GATE WHEELSIZE: PASS
+SIMWORKER PASS  | GATE SIMWORKER: PASS
+BENCH PASS  | GATE BENCH: PASS
+DMGFPS PASS  | GATE DMGFPS: PASS
+WATERDAMP FAIL  | GATE WATERDAMP: FAIL (1)
+    FAIL the user's Cub: no runaway cost - the median frame sinking 6.38 ms within 2 x the floating ditch's 2.18 ms
+STAGES PASS  | GATE STAGES: PASS
+KTX2 PASS  | GATE KTX2: PASS
+BOATLAB PASS  | GATE BOATLAB: PASS
+OBSTACLE PASS  | GATE OBSTACLE: PASS
+COOKRETRY PASS  | GATE COOKRETRY: PASS
 STOL pending (line 21)
 DMGDRIVE pending (line 21)
 DMGGEAR pending (line 21)
@@ -145,4 +147,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   HBPHONE SKIPPED-BROWSER
   DMGDETERMINISM SKIPPED-BROWSER
 
-counts so far: PASS 80 / FAIL 8 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 93 / FAIL 9 / NO VERDICT 0 / SKIPPED 9
