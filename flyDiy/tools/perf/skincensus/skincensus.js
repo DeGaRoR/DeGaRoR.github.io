@@ -73,17 +73,20 @@ function pageLib(RULES_SRC) {
   S.count = () => {
     const root = S.root(), rl = root.layers.mask, R = window.__GBR, f = 1;
     const out = { meshes: 0, visible: 0, famSkin: 0, reasons: {}, reasonsSkin: {}, moved: {}, keys: 0, mergeKeys: 0, members: 0, saved: 0, savedSkin: 0, F: 0, W: 0,
-      top: [], famOfMerged: {}, famVisible: {} };
+      top: [], famOfMerged: {}, famVisible: {}, layers: {}, rootLayers: rl, hiNames: [] };
     const groups = new Map();
     root.traverseVisible(o => {
       if (!o.isMesh) return; out.visible++; const fm = fam(o), sk = fm === 'aircraft / skin'; if (sk) out.famSkin++;
       out.famVisible[fm] = (out.famVisible[fm] || 0) + 1;
       const bump = (r) => { out.reasons[r] = (out.reasons[r] || 0) + 1; if (sk) out.reasonsSkin[r] = (out.reasonsSkin[r] || 0) + 1; };
-      if (o.userData && o.userData.edHi) { bump('highlight'); return; }
-      const kind = R.eligible(o, rl);
-      if (!kind) { bump(why(o, rl)); return; }
+      if (o.userData && o.userData.edHi) { bump('highlight'); if (out.hiNames.length < 6) out.hiNames.push(o.name || o.type); return; }
+      // FLIGHT (skincensus-3): the craft group and its meshes stand on different render layers (skincensus-2: 131 of 147 'other layer');
+      // a chunk needs ONE layer mask, so the mask joins the key instead of having to equal the root's
+      out.layers[o.layers.mask] = (out.layers[o.layers.mask] || 0) + 1;
+      const kind = R.eligible(o, o.layers.mask);
+      if (!kind) { bump(why(o, o.layers.mask)); return; }
       if (S.moved.has(o)) { const w = S.moved.get(o); bump('moves (' + w + ')'); out.moved[w] = (out.moved[w] || 0) + 1; return; }
-      const k = R.keyOf(o, f, kind); let g = groups.get(k); if (!g) groups.set(k, g = { kind, list: [] }); g.list.push(o);
+      const k = R.keyOf(o, f, kind) + '|L' + o.layers.mask; let g = groups.get(k); if (!g) groups.set(k, g = { kind, list: [] }); g.list.push(o);
     });
     root.traverse(o => { if (o.isMesh) out.meshes++; });
     for (const g of groups.values()) {
