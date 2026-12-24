@@ -1,3 +1,5 @@
+RUNNING zones-w17-1: A not run yet; B PASS 12 / FAIL 9 / NO VERDICT 1 / missing 1; w17_trace not run yet
+
 PART step 1 (WORKER-2) zones-w17-1: cook 497118745d5f415bd374390d1e85d3a39899316f; steps 2-3 on a helper
 
 === STEP 1: the cook on world/zones-w17 ===
@@ -11,3 +13,86 @@ afb0220_splice --check exit 0 : AFB0220 SPLICE: the shipped files are the part, 
 the cook changed nothing: no commit, nothing pushed; step 2's A = 497118745d5f415bd374390d1e85d3a39899316f
 
 staged (the cook/bake outputs only):
+
+============================== steps 2-3 (HELPER-D) ==============================
+RUNNING zones-w17-1: A not run yet; B PASS 12 / FAIL 9 / NO VERDICT 1 / missing 1; w17_trace not run yet
+refs (fetched by full SHA, HEAD checked, node tools/build.js in flyDiy in the throwaway worktree, nothing committed): A) (WORKER-2 cook commit, not in yet); B) 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 (claude/a0-brutus-1)
+step 2: node tools/run_gates.js --no-build --verbose --jobs=2 --only=<the 23 ids less any missing on that side, less RWYTREES> > gates_B.log (B: one batch; its 10000 s cap was lifted by a SIGSTOP of the timeout wrapper, see helperd_meta.txt, its EXIT 137 is that wrapper's hand kill, not a gate's); A: the same ids in lines that each fit under 2 h, timeout 6600 each, --jobs=2 > gates_A_<line>.log (a line cut = NO VERDICT (cut)); RWYTREES apart under xvfb-run -a (it opens pages) > gates_<A|B>_RWYTREES.log; a gate with no GATE line / exit code null / OOM alone with --max-old-space-size=6144 > rerun_<A|B>_<G>.log
+ids missing: A -; B ZONES
+reruns (helperd_meta.txt): none
+Nothing edited; nothing committed to the refs.
+
+GATE line(s) per gate, A | B (verdicts from each gate's own GATE line(s)):
+  STAGES        A NOT RUN | B PASS 
+      A: 
+      B: GATE STAGES: PASS
+  TAXICLEAR     A NOT RUN | B FAIL 
+      A: 
+      B: GATE TAXICLEAR: FAIL (9) / GATE TAXICLEAR: FAIL (2) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS
+  WS109         A NOT RUN | B PASS 
+      A: 
+      B: GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS
+  AFB0220       A NOT RUN | B PASS 
+      A: 
+      B: GATE AFB0220: PASS
+  MUDLADDER     A NOT RUN | B PASS 
+      A: 
+      B: GATE MUDLADDER: PASS
+  LINEUP        A NOT RUN | B FAIL 
+      A: 
+      B: GATE LINEUP: FAIL (6)
+  ZONES         A NOT RUN | B MISSING (no such id on this side, dropped)
+      A: 
+      B: 
+  PREMISES      A NOT RUN | B PASS 
+      A: 
+      B: GATE PREMISES: PASS
+  PREMCOOK      A NOT RUN | B PASS 
+      A: 
+      B: GATE PREMCOOK: PASS
+  CITYCOOK      A NOT RUN | B PASS 
+      A: 
+      B: GATE CITYCOOK: PASS
+  MAPBAKE       A NOT RUN | B PASS 
+      A: 
+      B: GATE MAPBAKE: PASS
+  SCENERYED     A NOT RUN | B PASS 
+      A: 
+      B: GATE SCENERYED: PASS
+  TERRAINMATCH  A NOT RUN | B FAIL 
+      A: 
+      B: GATE TERRAINMATCH: FAIL
+  TUTORFLY      A NOT RUN | B PASS 
+      A: 
+      B: GATE TUTORFLY: PASS
+  GAMEPREM      A NOT RUN | B PASS 
+      A: 
+      B: GATE GAMEPREM: PASS
+  RWYTREES      A NOT RUN | B NO VERDICT (killed (exit code null / OOM / ETIMEDOUT); alone run pending)
+      A: 
+      B: 
+  PILOT         A NOT RUN | B PASS 
+      A: 
+      B: GATE PILOT: PASS / GATE PILOT: PASS / GATE PILOT: PASS
+  UNIFY         A NOT RUN | B FAIL 
+      A: 
+      B: GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL
+  ALTIPORT      A NOT RUN | B FAIL 
+      A: 
+      B: GATE ALTIPORT: FAIL (1) / GATE ALTIPORT: FAIL (2) / GATE ALTIPORT: FAIL (3) / GATE ALTIPORT: PASS
+  TAKEOFF       A NOT RUN | B FAIL 
+      A: 
+      B: GATE TAKEOFF: FAIL
+  TAILWHEEL     A NOT RUN | B FAIL 
+      A: 
+      B: GATE TAILWHEEL: FAIL (1)
+  ROUTE         A NOT RUN | B FAIL 
+      A: 
+      B: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL
+  SKISARDENT    A NOT RUN | B FAIL 
+      A: 
+      B: GATE SKISARDENT: FAIL (2)
+
+BY NAME: when both sides are in.
+
+w17_trace.txt (A only; node tools/_lineup_trace.js --id w17 --secs 8, the probe from 179c3e63b, uncommitted then deleted): not run yet

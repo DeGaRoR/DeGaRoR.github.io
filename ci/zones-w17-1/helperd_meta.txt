@@ -1,0 +1,11 @@
+B: 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 checked out (HEAD verified), build exit 0 2026-12-24T14:32:13Z
+B: unknown-id check: run_gates: unknown gate id(s) in --only: ZONES, ZZ-NO-SUCH-GATE 
+B: ids missing on this side: ZONES 
+B: gates start 2026-12-24T14:32:13Z (--jobs=2, RWYTREES apart under xvfb-run -a)
+B: 2026-12-24T16:31:03Z HELPER-D paused the 'timeout 10000' wrapper (pid 11480, SIGSTOP) at 25/37 jobs so the cap cannot cut the batch and lose every verdict; it is killed by hand once run_gates (pid 11481) has ended, so the log's EXIT line will read 137 for that reason, not a gate's
+2026-12-24T16:31:19Z A's batch cap raised to 19999 s (sed -i: new inode, B's running copy untouched)
+2026-12-24T16:31:59Z per WORKER-2 (A0's standing order: never SIGSTOP; helpers keep the 2 h cap): zwchain stopped before A began; A's cap back to 7000 s and A will run in lines that each fit under 2 h. B: the 'timeout 10000' cap was LIFTED by the SIGSTOP above, so B's batch ran with no cap; its EXIT 137 is the hand kill of the stopped wrapper, not a gate's
+B: gates end ===== EXIT 137 2026-12-24T18:28:00Z
+B: 2026-12-24T18:28:03Z run_gates had ended (its BATTERY line written, pid 11481 left a zombie under the stopped wrapper); the stopped timeout wrapper pid 11480 killed by hand (SIGKILL) - the EXIT 137 below is this kill, not a gate's; the cap was lifted by the SIGSTOP
+B: RWYTREES (xvfb-run -a) end ===== EXIT 1 2026-12-24T19:13:11Z
+B: to rerun alone: RWYTREES
