@@ -1,5 +1,6 @@
 DONE
 reds-pre-m1 (* A0 REDS): the master side of brutus-1's table, at c361a101f40f192c15f08f699682815e434c046b (claude/a0-brutus-1 tip), HEAD checked.
+run.txt = run_built.log (part 2, the result) with "END <n>" as its last line: END 1 is run_gates' own exit code (red gates); the job itself ran to its end.
 The result is PART 2: the same command on the same commit, BUILT first (node tools/build.js, never committed): run_built.log, build_built.log, meta_built.txt. PART 1, as sent with no build, gave no usable table (STALE CORE: the commit's built core is master 9bc7a13a5's, 276 src commits behind): run_nobuild.log, meta_nobuild.txt - not a result.
 Verdicts below are each gate's own GATE line(s), one per shard. run_gates exit 1; no OOM kill during part 2 (the last kill in dmesg is 06:31:48Z, part 1's OPENORDER shard 0).
 
