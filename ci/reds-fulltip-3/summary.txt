@@ -63,7 +63,12 @@ line 04 (rc 0): WEARPRICE ROUGHWHEEL HYDROTRIM DMGNOSEOVER PHYSPAGES DMGFABRIC C
   DRIVE-TRIP         PASS: GATE DRIVE-TRIP: PASS
   REALBAND           PASS: GATE REALBAND: PASS
   STICKERFIT         PASS: GATE STICKERFIT: PASS
-line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
+line 05 (rc 0): STABILATOR PROCURE RODROW JOIN ENGINELESS
+  STABILATOR         PASS: GATE STABILATOR: PASS
+  PROCURE            PASS: GATE PROCURE: PASS
+  RODROW             PASS: GATE RODROW: PASS
+  JOIN               PASS: GATE JOIN: PASS
+  ENGINELESS         PASS: GATE ENGINELESS: PASS
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
 line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
@@ -84,4 +89,4 @@ line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 56 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 61 / FAIL 0 / NO VERDICT 0
