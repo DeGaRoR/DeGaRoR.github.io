@@ -1,1 +1,9 @@
-RUNNING - disc-d (from * World · airfields), by [CLOUD] WORKER-9, started 14:05:35Z
+DONE - disc-d (from * World · airfields), by [CLOUD] WORKER-9. The command ran as given, exit 0 (2026-12-24T14:05:35Z -> 2026-12-24T14:16:33Z).
+pts.txt is whole (156 lines). Its block heads:
+  pave:a41~d (cut OFF): 34268 triangles
+  pave:a28~d (cut OFF): 40890 triangles
+  pave:a22~d (cut OFF): 3788 triangles
+  pave:a41~d (cut ON): 35884 triangles
+  pave:a28~d (cut ON): 43954 triangles
+  pave:a22~d (cut ON): 4312 triangles
+run.log = the build's output (the loop's output went into pts.txt). No .bin files.

@@ -1,0 +1,6 @@
+ref 1fcd5a890cb6b1c78eaef5026aaaf153d81d6a40 (HEAD checked), fresh detached worktree; build not committed
+cmd (run from the worktree root):
+cd flyDiy && node tools/build.js && mkdir -p ../ci/disc-d && for M in off on; do F=; [ $M = off ] && F=--off; node --max-old-space-size=6144 tools/_liftcut_pts.js 'pave:a41~d' 8126.5,84.0 8125.5,84.0 $F; node --max-old-space-size=6144 tools/_liftcut_pts.js 'pave:a28~d' -2779.5,-7719.5 $F; node --max-old-space-size=6144 tools/_liftcut_pts.js 'pave:a22~d' -7625.0,-23825.0 $F; done > ../ci/disc-d/pts.txt 2>&1
+start 2026-12-24T14:05:35Z
+exit 0 end 2026-12-24T14:16:33Z
+nproc 4, node v22.24.0; shared the box with perf-garage-3's INSTANT retry
