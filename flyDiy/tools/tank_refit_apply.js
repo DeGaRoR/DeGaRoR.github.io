@@ -16,6 +16,7 @@
 //   node tools/tank_refit_apply.js --in refit.json --deck deck.json [--dry]
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
@@ -31,7 +32,7 @@ const { D, C } = BJ.loadPanel();
 const out = {}, report = [];
 for (const t of table) {
   if (!t || !t.vessels) continue;
-  const a = D.ARCHETYPES.find(x => x.key === t.key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === t.key);
   if (!a) continue;
   // the card's own list, WITHOUT any tanks this table wrote before (idempotent)
   const over0 = Object.assign({}, a.over || {}); delete over0.tanks;

@@ -67,6 +67,7 @@
 //   (designBake + the load door, the cowl fitted once) and draws that.
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const FLAGS = new Set(['parts', 'sheet', 'door', 'flat', 'nowells', 'noedges', 'wire', 'half', 'fit', 'crew', 'cutq']);
@@ -101,8 +102,8 @@ let spec, doc = null;
 if (KEY) {
   const BJ = require(path.join(ROOT, 'tools', '_bake_joined.js')), LB = require(path.join(ROOT, 'tools', '_load_build.js'));
   const { D } = BJ.loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === KEY);
-  if (!a) { console.error('no archetype ' + KEY + ' - one of: ' + D.ARCHETYPES.map(x => x.key).join(' ')); process.exit(2); }
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === KEY);
+  if (!a) { console.error('no archetype ' + KEY + ' - one of: ' + TPL.of(D).TEST_PLANES.map(x => x.key).join(' ')); process.exit(2); }
   const s0 = D.designBake(a.sel, a.over);
   const r = LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 });
   if (r.errors.length) console.log('join errors: ' + r.errors.length + ' ' + r.errors[0]);

@@ -21,6 +21,7 @@
 // both trees); so are the core and the join.
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const arg = k => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : null; };
 const ROOT = path.resolve(arg('root') || path.join(T, '..'));
@@ -68,7 +69,7 @@ function buildFresh(spec) { return C.buildGen(clone(spec)); }
 
 if (CAPTURE) {
   const { D } = BJ.loadPanel();
-  for (const a of D.ARCHETYPES) {
+  for (const a of TPL.of(D).TEST_PLANES) {
     const r = BJ.bakeCard(a.key);
     if (!r) continue;
     const def = C.buildGen(clone(r.spec));

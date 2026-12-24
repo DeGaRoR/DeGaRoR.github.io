@@ -27,6 +27,7 @@
 // Run: node tools/_watertank_check.js   (one final `GATE WATERTANK: PASS|FAIL`)
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const SH = require(path.join(T, '_scene_headless.js'));
 for (const f of ['_bay_site.js', '_vessel_gen.js', '_vessel_mesh.js', '_cage_energy.js', '_cage_crew.js', '_cage_char.js', '_panel_gen.js', '_cage_panel.js']) SH.EXCLUDE.delete(f);
@@ -36,7 +37,7 @@ const fails = [];
 const ok = (c, label) => { if (!c) fails.push(label); console.log((c ? '  ok   ' : '  FAIL ') + label); };
 const r2 = v => v == null ? '-' : (+v).toFixed(2), r3 = v => v == null ? '-' : (+v).toFixed(3);
 const born = (key, cage, spec) => {
-  const A = D.ARCHETYPES.find(x => x.key === key);
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const over = { cage: Object.assign({}, A.over && A.over.cage, cage || {}), spec: Object.assign(JSON.parse(JSON.stringify((A.over && A.over.spec) || {})), spec || {}) };
   const s0 = D.designBake(Object.assign({}, A.sel), over);
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
@@ -46,7 +47,7 @@ const empty = d => { let m = 0; for (const k in d.parts.ledger) if (!d.parts.led
 
 console.log('A. LATENT');
 { const leak = [];
-  for (const A of D.ARCHETYPES) {
+  for (const A of TPL.of(D).TEST_PLANES) {
     let s; try { s = born(A.key); } catch (e) { continue; }
     const d = build(s), L = d.parts.ledger;
     const has = !!s.water || !!L.water || !!L.waterTank || !!d.params.water;
@@ -117,7 +118,7 @@ console.log('C. THE DUMP');
 // layer KNOWS the water - WATER_KNOWN never goes back to unknown, by design). A fuel list seeded alone on a layer that
 // never saw a spec must leave the water unknown, so the join leaves the card's own.
 const E0 = (() => { const E = SH.context().ctx.CAGE_ENERGY;
-  const A = D.ARCHETYPES.find(x => x.key === 'archaeopteryx');
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === 'archaeopteryx');
   E.fromSpec(C.genNormaliseSpec(D.designBake(A.sel, A.over)).energy);
   return { tw: E.toWater(), anyW: E.EN.vessels.some(v => v.holds === 'water') }; })();
 
@@ -133,7 +134,7 @@ const sA = BJ.bakeCard('archaeopteryx').spec, dA = build(sA);
 console.log('E. THE GARAGE');
 { const C0 = SH.context(), W = C0.ctx; SH.stubCanvas();
   const E = W.CAGE_ENERGY;
-  const A = D.ARCHETYPES.find(x => x.key === 'archaeopteryx'), birth = C.genNormaliseSpec(D.designBake(A.sel, A.over));
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === 'archaeopteryx'), birth = C.genNormaliseSpec(D.designBake(A.sel, A.over));
   ok(E0.tw === undefined && !E0.anyW, 'E a fuel list seeded alone: the water unknown (the join leaves the spec\'s)');
   E.fromSpec(birth.energy, birth);
   const wv = E.EN.vessels.filter(v => v.holds === 'water');

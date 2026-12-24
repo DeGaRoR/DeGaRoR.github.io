@@ -19,6 +19,7 @@
 //     "bugReports/cessnaFloatsWOrks.json"
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const T = __dirname;
 
@@ -38,7 +39,7 @@ const { D, C } = BJ.loadPanel();
 
 function specOf(b) {
   if (b === 'stock') return { name: 'stock (GEN_DEFAULT)', spec: JSON.parse(JSON.stringify(C.GEN_DEFAULT)) };
-  const a = D.ARCHETYPES.find(x => x.key === b);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === b);
   if (a) {
     let s = D.designBake(a.sel, a.over);
     if (typeof C.genNormaliseSpec === 'function') s = C.genNormaliseSpec(s);

@@ -12,6 +12,7 @@
 // Floats sit on the water: not this row. ~2 min. node tools/_propclear_check.js
 'use strict';
 const L = require('./_treecrash_lib.js'), C = L.core(), LB = require('./_load_build.js'), DS = require('./_cage_design.js');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const MIN = 0.10;
 // the type's own figure where the card is a recreation of one (A0 13 Dec: "keep 'beaver' looking like a DHC-2"): the
 // DHC-2's 8 ft 6 in prop clears ~25 cm in the three-point attitude; the row holds 0.22 (the tyres' and oleos' sag)
@@ -33,13 +34,13 @@ let fails = 0;
 const row = (id, ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + id.padEnd(14) + ' ' + msg); if (!ok) fails++; };
 const fromArch = a => { const s0 = DS.designBake(a.sel, a.over); return C.buildGen(C.genMigrateSpec(LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec)); };
 const CARDS = [
-  ...DS.ARCHETYPES.map(a => ({ id: a.key, def: () => fromArch(a) })),
-  ...Object.keys(LB.VALIDATED).filter(k => !DS.ARCHETYPES.some(a => a.key === k)).map(k => ({ id: k, def: () => L.defOf(k) })),
+  ...TPL.of(DS).TEST_PLANES.map(a => ({ id: a.key, def: () => fromArch(a) })),
+  ...Object.keys(LB.VALIDATED).filter(k => !TPL.of(DS).TEST_PLANES.some(a => a.key === k)).map(k => ({ id: k, def: () => L.defOf(k) })),
 ];
 console.log('GATE PROPCLEAR: ' + CARDS.length + ' cards, each disc >= ' + MIN + ' m over the ground braked at rest');
 const seen = new Set();
 for (const cd of CARDS) {
-  if (CARS[cd.id]) { const a = DS.ARCHETYPES.find(x => x.key === cd.id), still = a && CARS[cd.id].test(a.blocked || '');
+  if (CARS[cd.id]) { const a = TPL.of(DS).TEST_PLANES.find(x => x.key === cd.id), still = a && CARS[cd.id].test(a.blocked || '');
     if (still) { console.log('  --   ' + cd.id.padEnd(14) + ' a car (CAR-1, no propeller): not this row'); continue; }
     row(cd.id, false, 'no longer blocked as a car: drop it from CARS'); continue; }
   if (FLOATS.has(cd.id)) { console.log('  --   ' + cd.id.padEnd(14) + ' on floats (the water): not this row'); continue; }

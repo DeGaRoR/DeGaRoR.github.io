@@ -21,6 +21,7 @@
 // ~20 s.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const SHOW = process.argv.includes('--show'), SELF = process.argv.includes('--selftest');
 let C = require(path.join(T, 'flight_core.js'));
@@ -42,7 +43,7 @@ const MOVED = ['builds/candidates/dc3_2026-10.json', 'builds/player/beaver_2026-
 
 const baked = {};
 const specOf = (key, n) => {
-  if (!baked[key]) { const A = DS.ARCHETYPES.find(x => x.key === key); baked[key] = JSON.stringify(DS.designBake(A.sel, A.over)); }
+  if (!baked[key]) { const A = TPL.of(DS).TEST_PLANES.find(x => x.key === key); baked[key] = JSON.stringify(DS.designBake(A.sel, A.over)); }
   const S = JSON.parse(baked[key]); if (n == null) delete S.gear.twLeaves; else S.gear.twLeaves = n; return S;
 };
 const legOf = d => { const tw = d.refs.tw; return d.beams.find(b => b.cls === 'gear' && b.vis === 'leg' && (b.a === tw || b.b === tw)); };
