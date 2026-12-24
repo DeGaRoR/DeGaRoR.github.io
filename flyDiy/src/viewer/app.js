@@ -284,7 +284,9 @@
   //                  the background", which is the real change if the number is worth it.
   // (?lampsfixed=1 is render_premises.js's: the lamp pool's count kept by day.)
   const LABQ = k => typeof location !== 'undefined' && new RegExp('[?&]' + k + '(&|$)').test(location.search || '');
-  const SKINFLIP = LABQ('skinflip=1');   // the back-face flip (SKIN-PROGRAMS, A0 24 Dec): off by default
+  // the back-face flip (SKIN-PROGRAMS, 24 Dec): ON - the user accepted its <= 6 px a view of float/threshold ties (A0 24 Dec
+  // 22:15, option a); ?skinflip=0 draws the old BackSide skins, for an A/B
+  const SKINFLIP = !LABQ('skinflip=0');
   // PERF-LEAD LAB (?boot=garagefirst; OFF by default, 23 Nov 2026 - the user's row 3: "world loading time 1 minute, including
   // the background loading (so ideally 1 minute spent in the garage)"): THE GARAGE FIRST, THE WORLD BEHIND IT. The boot runs
   // none of the world's steps (as the phone's garage boot); when its screen is gone the SAME steps (TRIP_STEPS, by their
@@ -3703,7 +3705,7 @@
       c.needsUpdate = true;
       return c;
     };
-    // SKINFLIP (?skinflip=1, A0 24 Dec): a back-side skin drawn front-side - its winding reversed once, on a COPY of the index
+    // SKINFLIP (on; ?skinflip=0 off - A0 24 Dec): a back-side skin drawn front-side - its winding reversed once, on a COPY of the index
     // (the payload's array is shared by every build of it)
     const skinFlipGeo = mesh => {
       const m = mesh.material; if (!SKINFLIP || (FBK && FBK.ab) || !m || !m.userData || !m.userData.aeroFlip || !mesh.geometry.index) return;
