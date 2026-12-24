@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 17:07Z
+# WORKER-2 status, 2026-12-24 17:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1005,6 +1005,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:51 ef2-gates-1 PART P1 (607522885, ls-remote checked): CAGEFIT, ACCEPT, ROUNDTRIP, COMMITHYGIENE PASS; EDITFAST FAIL (1 row): '1a the loop's 0.1 s tick lays the flight screen out only outside the garage <- its flLayout calls: flLayout();'; FRAMECOST FAIL (9): the SAME 9 rows as rg-gates-1 on 9fe82293e (cub / cessna boot/garage:landing counters), word for word. EDITFASTEQ shards after twin-posewin-3 (running in wtfix; wt's build kept)
 - 16:55 labw-gates-1 (* A0 Assist, A0's order; job file on claude/a0-hp3-jobs fa1ce9cd0: 21 gates, branch 92415437b claude/ready/lab-workers-1 vs base 2e09b516a, --jobs=2, each side its own task, out under flyDiy/ci/labw-gates-1/) queued after gb-1, ahead of hlodrt-1 (* World)
 - 17:07 twin-posewin-3 DONE (b795b6258): TWIN_BISECT_OK. With the fix R is ~12.6-12.8 m (was ~349) and the eye sits ~18-23 m outside it, why = eye on nearly every frame; tol 3 mm. Skipped share v2: AP 0 / HAND tol+link-only 0.82 / tol no link-only 0.98 / posetol=0 0.75 (buffer KB a frame 778 / 108 / 1110 vs AP 4383); v1: AP 0 (link-only 0.49) / 0.67 / 0.88 / 0 (145 frames). Max skipped px 0.02-0.03. EDITFASTEQ S01 running
+- 17:12 gliders-abA / gliders-abB (* Game, A0 asked; A ed9c9c1c8, B 5a54c3182 = A + one 43_pilot.js commit; 8 gates --jobs=2 --verbose, the whole log pushed) queued on my box after labw-gates-1, A then B, each its own task. HELPER-J was created for it but its start was refused by the session limit; it stays pending and won't be messaged, so the pair runs once
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
