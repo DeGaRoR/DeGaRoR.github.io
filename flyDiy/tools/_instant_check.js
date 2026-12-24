@@ -60,10 +60,13 @@ const FLEETQ = argv.includes('--fleet') || BAKED;   // G2225
 const GNAME = opt('gate', 'INSTANT');
 // WS-554 D (A0, 24 Dec: "a second drag during a sliced build cancels and restarts cleanly (no half-built plane on screen,
 // no stale swap)"): before the first row, row INTR is dragged and released and its release is run WITHOUT its slices
-// (CAGE_UI.releaseOnly); then the first row is pressed. Its press must end the picture's hold (CAGE_UI.slicing() false:
+// (CAGE_UI.releaseOnly); then the first row is pressed. Its press must end the picture's hold (CAGE_UI.held() false:
 // the structural slices finished first, _cage_ui.js sliceFlushHeld), and the first row's release must end on the plain
-// build of BOTH rows (its own compare, below). GATE INSTANT's own run: stSpan; --interrupt <row> elsewhere, --nointerrupt off
-const INTR = argv.includes('--nointerrupt') ? null : opt('interrupt', GNAME === 'INSTANT' ? 'stSpan' : null);   // PERF-SLIDERS: the verdict line's name (GATE INSTANTREL runs this file on its own builds and rows)
+// build of BOTH rows (its own compare, below). GATE INSTANT's own run: rimW (its release leaves structural layers to the
+// slices - crew, cowl, gear ...; stSpan's left only R5's four detail layers, which wait out a drag and hold nothing, and the
+// first version judged those as a hold); --interrupt <row> elsewhere, --nointerrupt off. A release that left no structural
+// slice says so: not judged
+const INTR = argv.includes('--nointerrupt') ? null : opt('interrupt', GNAME === 'INSTANT' ? 'rimW' : null);   // PERF-SLIDERS: the verdict line's name (GATE INSTANTREL runs this file on its own builds and rows)
 const BUDGETF = opt('budget', null), BREST = argv.includes('--budget-rest');   // PERF-SLIDERS: the drag budget, forced (below)
 
 const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), 'utf8').match(/const FP = `([\s\S]*?)`;\n/)[1];
@@ -226,7 +229,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       let intr = null;
       if (INTR && !INTR_DONE && k !== INTR) { INTR_DONE = true;
         const ea = D.getElementById('p_' + INTR);
-        if (!ea || ea.type !== 'range' || ea.offsetParent === null || ea.disabled || !U.releaseOnly || !U.slicing) log('interrupt: ' + INTR + ' (no visible slider, or no releaseOnly/slicing) - not judged');
+        if (!ea || ea.type !== 'range' || ea.offsetParent === null || ea.disabled || !U.releaseOnly || !U.held) log('interrupt: ' + INTR + ' (no visible slider, or no releaseOnly/held) - not judged');
         else {
           const a0 = +ea.value, alo = +ea.min, ahi = +ea.max, ad = Math.max(+ea.step || 0.001, (ahi - alo) * 0.012) * ((ahi - a0) > (a0 - alo) ? 1 : -1);
           ea.dispatchEvent(new PE('pointerdown', EVO));
@@ -234,16 +237,16 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
           U.dragSettleMs = 350;
           ea.dispatchEvent(new Ev('change', EVO)); W.dispatchEvent(new PE('pointerup', EVO));
           U.releaseOnly();
-          intr = { held: U.slicing(), sliced: (U.release && U.release.last && U.release.last.sliced) || '' };
+          intr = { held: U.held(), sliced: (U.release && U.release.last && U.release.last.sliced) || '' };
           // (the row's own release counts from here: the interrupt's is not the row's)
           rl0 = U.release ? U.release.n : 0; rw0 = U.release ? U.release.whole : 0; sl0 = U.release ? (U.release.slices || 0) : 0;
           U.dragSettleMs = 1e9;
         } }
       el.dispatchEvent(new PE('pointerdown', EVO)); winToo('pointerdown');
-      if (intr) { const still = U.slicing();
+      if (intr) { const still = U.held();
         if (still) bad++;
-        log('interrupt: ' + INTR + ' released' + (intr.held ? ', its slices waiting [' + intr.sliced + ']' : ', NO slice waiting (the press is not tested)') + '; ' + k + ' pressed: the hold ' + (still ? 'STILL ON - RED (a drag over a half-built aeroplane)' : 'off'));
-        if (!intr.held) log('interrupt: not judged beyond the hold - ' + INTR + "'s release left no slice"); }
+        log('interrupt: ' + INTR + ' released' + (intr.held ? ', its structural slices waiting [' + intr.sliced + ']' : ', NO structural slice waiting (the press is not tested)') + '; ' + k + ' pressed: the hold ' + (still ? 'STILL ON - RED (a drag over a half-built aeroplane)' : 'off'));
+        if (!intr.held) log('interrupt: not judged beyond the hold - ' + INTR + "'s release left no structural slice"); }
       for (let i = 1; i <= 4; i++) { el.value = String(Math.min(hi, Math.max(lo, x0 + dir * d * i))); el.dispatchEvent(new Ev('input', EVO)); winToo('input'); await P.until(() => false, 30); }
       if (k === 'gearPos') { const wh1 = run(WHEEL_AT);
         const d = wh0 && wh1 ? Math.hypot(...JSON.parse(wh1).slice(0, 3).map((x, i) => x - JSON.parse(wh0)[i])) : null;
