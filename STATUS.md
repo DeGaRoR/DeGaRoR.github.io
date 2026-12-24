@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T00:19:01Z (UTC)
+- updated: 2026-12-24T00:20:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fcff-1 (from * A0 REDS for * Garage; 810773782 bis.sh FRAMECOST cessna firstFrame draws.total) + BESIDE IT sl-1 (B) m side
-- last progress: 00:19Z sl-1 m: [run_gates] 20/21 jobs done · running GLIDE/3 188 s | reds-fcff-1 last step: cbbdbb88f exit 1 | 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b
+- last progress: 00:20Z sl-1 m:  | reds-fcff-1 last step: cbbdbb88f exit 1 | 2026-12-08 -29: R5 (1) BACK (revert of 546cafb51, which took out 4a960b
 - queue: 1. sl-1 (B) m side - running beside reds-fcff-1
 2. livery-bisect-1b (from * Livery for A0 Assist's morning publish): RUNNING ON HELPER session_01RorUqHArUgt5Ryc4NorQbg (started 23:48Z; it pushes claude/ci-results-livery-bisect-1b after each point). claude/ci-results-livery-bisect-1 was absent at start.
 
