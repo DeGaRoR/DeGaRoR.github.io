@@ -1,0 +1,16 @@
+pl-rb-1 vs control pl-rb-2, row by row (FAIL rows compared with every number masked to #); both alone on this box, --jobs=1
+
+GATE           | card pl-rb-1               | control pl-rb-2
+FRAMECOST      | FAIL (13)                  | FAIL (15)
+IMPHOLD        | PASS                       | PASS
+WORLDRENDER    | PASS                       | PASS
+LOAD           | PASS                       | PASS
+COMMITHYGIENE  | PASS                       | PASS
+
+== FAIL rows on the card only ==
+== FAIL rows on the control only ==
+FAIL cessna boot/garage:landing/bytes.bufferData rose # -> #
+FAIL cub boot/garage:landing/bytes.bufferData rose # -> #
+== FAIL rows on both: 13 ==
+
+card-only FAIL rows: 0
