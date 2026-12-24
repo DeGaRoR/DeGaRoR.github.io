@@ -222,3 +222,16 @@ total            212.0 s
 BATTERY: PASS
 
 ##### G6 exit 0 (2026-12-24T13:41:39Z)
+
+##### G7 (2026-12-24T13:41:50Z): cd /workspace/wt-dsk-a-base && cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SOFTGROUND
+=== SOFTGROUND ===
+(80 s)
+GATE SOFTGROUND: PASS
+
+──────── summary ────────
+SOFTGROUND PASS    80.1 s
+total             80.1 s
+
+BATTERY: PASS
+
+##### G7 exit 0 (2026-12-24T13:43:10Z)
