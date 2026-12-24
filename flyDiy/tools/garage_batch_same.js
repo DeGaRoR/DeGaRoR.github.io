@@ -40,20 +40,20 @@
   out.shadows = !!(R.shadowMap && R.shadowMap.enabled);
   for (const v of views) { aim(v); const a = shot(true), a2 = shot(true), b = shot(false); out.views.push({ name: v.name, lit: lit(a), floor: cmp(a, a2), batch: cmp(a, b) }); }
   // HIGHLIGHT (Perf Lead): the editor's part highlight hangs its fill ON the layer mesh (editor.js hiBuild: o.add(m), renderOrder
-  // 6, edHi). One merged member, of the biggest chunk, gets that overlay (the editor's own fill settings); the batch must let the
-  // member out at once, so ON draws the overlay as OFF does
+  // 6, edHi). One merged member, of the biggest chunk, gets that overlay (the editor's own fill settings); the chunk stays merged and
+  // the overlay rides the batch's holder for the render (app.js begin), so ON draws it as OFF does
   { let host = null, hk = '', big = 0; for (const [k, g] of B.groups) if (g.mesh && g.members.length > big) { big = g.members.length; host = g.members[0]; hk = k; }
     if (host) {
       const hm = new THREE.MeshBasicMaterial({ color: 0xffa040, transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       const ov = new THREE.Mesh(host.geometry, hm); ov.renderOrder = 6; ov.userData.edHi = 1; host.add(ov); ov.updateMatrixWorld(true);
       const hb = new THREE.Box3().setFromObject(host), hc = hb.getCenter(new THREE.Vector3()), hr = Math.max(0.2, hb.getSize(new THREE.Vector3()).length() / 2);
       const v = Object.assign({ name: 'highlight' }, sph(35, 25, Math.max(hr * 2.6, rad * 0.8), hc)); aim(v);
-      const a = shot(true), memberOut = B.per.get(host) ? !B.per.get(host).batched : true, a2 = shot(true), b = shot(false);
-      out.views.push({ name: v.name, chunk: hk.slice(0, 60), memberOut, lit: lit(a), floor: cmp(a, a2), batch: cmp(a, b) });
+      const a = shot(true), stillMerged = !!(B.per.get(host) && B.per.get(host).batched), a2 = shot(true), b = shot(false);
+      out.views.push({ name: v.name, chunk: hk.slice(0, 60), stillMerged, lit: lit(a), floor: cmp(a, a2), batch: cmp(a, b) });
       host.remove(ov); hm.dispose();
     } }
   rt.dispose(); small.dispose(); B.on = onWas;
-  const bad = out.views.filter(v => v.batch.px > 0 || v.floor.px > 0 || v.memberOut === false);
+  const bad = out.views.filter(v => v.batch.px > 0 || v.floor.px > 0);
   out.verdict = !st.groups ? 'NOTHING MERGED (check the batch is eligible here)' : bad.length ? bad.length + ' view(s) NOT identical' : 'identical';
   return JSON.stringify(out);
 })()

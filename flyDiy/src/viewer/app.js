@@ -23050,7 +23050,7 @@
       return out;
     }
     function drop(g) { if (g.mesh) { if (g.mesh.parent) g.mesh.parent.remove(g.mesh); g.mesh.geometry.dispose(); B.geos--; if (g.ownMat) { g.mesh.material.dispose(); g.ownMat = false; } g.mesh = null; } for (const o of g.members) { const e = B.per.get(o); if (e) e.batched = false; } g.members = []; }
-    function reset() { for (const g of B.groups.values()) drop(g); B.groups.clear(); B.per.clear(); if (B.grp && B.grp.parent) B.grp.parent.remove(B.grp); B.grp = null; }
+    function reset() { for (const g of B.groups.values()) drop(g); B.groups.clear(); B.per.clear(); if (B.grp && B.grp.parent) B.grp.parent.remove(B.grp); B.grp = null; if (B.kids && B.kids.parent) B.kids.parent.remove(B.kids); }
     // before the garage's render: the merged copies stand in for the still meshes
     B.begin = function (root, drawn) {
       B.active = false;
@@ -23075,10 +23075,6 @@
           if (!e) { e = { mw: new Float64Array(16).fill(NaN), m: null, g: null, v: -1, ver: 0, still: f, ok: false, okAt: -1, batched: false, key: '', seen: f }; B.per.set(o, e); }
           e.seen = f;
           if (o.material !== e.m || o.geometry !== e.g || sweep || e.okAt < 0) { e.ok = !gOrd && eligible(o, rl); e.okAt = f; }
-          // (a mesh with a drawn child is drawn as it is - the editor's part highlight hangs its fill and edges ON the layer mesh
-          // (editor.js hiBuild: o.add(m)), and hiding a merged member hides its children: the hover / selection would vanish.
-          // Read every frame, so the chunk drops in the very render the highlight appears; re-read when the child goes - Perf Lead)
-          if (e.ok && o.children.length) { const ch = o.children; for (let i = 0; i < ch.length; i++) if (ch[i].visible) { e.ok = false; e.okAt = -1; break; } }
           // (a change re-reads the eligibility at once: a skin moved off its identity matrix may no longer be frame-merged)
           if (e.ok) { const ch = changed(o, e); if (ch) { e.still = f; e.ok = !gOrd && eligible(o, rl); }
             if (e.ok && (ch || sweep)) { const k = keyOf(o, f, e.ok); if (k !== e.key) { e.key = k; e.still = f; } } }
@@ -23143,10 +23139,25 @@
         if (g.frame) { const p = g.par; if (!g.members.every(o => o.parent === p)) continue;
           p.add(g.mesh); g.mesh.matrixWorld.copy(p.matrixWorld); FS.push(g.mesh); } else wN++;
         for (const o of g.members) { o.visible = false; H.push(o); } }
+      // THE MEMBERS' CHILDREN STILL DRAW (Perf Lead, 24 Dec): hiding a member hides its subtree, and the editor's part highlight
+      // hangs its fill and edges ON the layer mesh (editor.js hiBuild: o.add(m)) - the hover / selection would vanish. For this
+      // render only, a hidden member's drawn children that are not merged themselves ride a holder at the top (their world
+      // matrices as three has just made them: nothing recomputes them before the draw), and end() puts each back in its place.
+      // No chunk is rebuilt for a hover: the chunk stays, the overlay is drawn over it (polygonOffset -2: the copy's depth)
+      const K = B.moved; K.length = 0;
+      for (let i = 0; i < H.length; i++) { const o = H[i], ch = o.children; if (!ch.length) continue;
+        for (let j = ch.length - 1; j >= 0; j--) { const c = ch[j], ce = B.per.get(c); if (!c.visible || (ce && ce.batched)) continue;
+          if (!B.kids) { B.kids = new THREE.Group(); B.kids.name = 'garageBatch:children'; B.kids.matrixAutoUpdate = false; }
+          ch.splice(j, 1); K.push(c, o, j); B.kids.children.push(c); c.parent = B.kids; } }
+      if (K.length) { if (B.kids.parent !== top) { if (B.kids.parent) B.kids.parent.remove(B.kids); top.add(B.kids); } B.kids.visible = true; }
       B.grp.visible = wN > 0; B.active = H.length > 0;
     };
-    B.shownF = [];
+    B.shownF = []; B.moved = []; B.kids = null;
     B.end = function () {
+      // (the children back first, each at its own index, the last moved first - the order they were taken out in reverse)
+      const K = B.moved; for (let i = K.length - 3; i >= 0; i -= 3) { const c = K[i], o = K[i + 1], j = K[i + 2];
+        const kc = B.kids.children, at = kc.lastIndexOf(c); if (at >= 0) kc.splice(at, 1); o.children.splice(Math.min(j, o.children.length), 0, c); c.parent = o; }
+      K.length = 0; if (B.kids) B.kids.visible = false;
       const H = B.hidden; for (let i = 0; i < H.length; i++) H[i].visible = true; H.length = 0;
       const FS = B.shownF; for (let i = 0; i < FS.length; i++) if (FS[i].parent) FS[i].parent.remove(FS[i]); FS.length = 0;
       if (B.grp) B.grp.visible = false; B.active = false;
