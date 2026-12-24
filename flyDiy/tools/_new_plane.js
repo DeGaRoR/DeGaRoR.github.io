@@ -408,7 +408,7 @@ function stanceFor(ch) {
 //   both         the prop clearance >= 0.25 m on a tailwheel, 0.22 m on a nose wheel (FAR 23.925 0.229 / 0.178, a
 //                margin over each): the mains lengthened, a tricycle's nose leg with them
 // Returns the cage rows to change, or null when the drawn stance already holds (then nothing is rebuilt).
-const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, tolX: 0.03, tolDeg: 0.4 };
+const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
 function coreFn(n) {
   if (typeof W[n] === 'function') return W[n];
   try { const f = eval('typeof ' + n + ' === "function" ? ' + n + ' : null'); if (f) return f; } catch (e) {}
@@ -480,6 +480,14 @@ function stanceFit(spec, cage) {
     const k = Math.max(FIT.vvAim / Vv, FIT.vhAim / Vh);
     const ch0 = isFinite(c('stChord')) && c('stChord') > 0 ? c('stChord') : 1;
     if (k > 1.03 && ch0 < 1.6 - 1e-3) out.stChord = +Math.min(1.6, ch0 * k).toFixed(3);
+  }
+  // WS-270: A NEW FLOATPLANE'S KEEL HANGS LOW ENOUGH FOR ITS PROPELLER - the design check's own reading (aid.prop: the
+  // disc over the water at gross) brought to its limit; the chooser's Cub was born with its disc 14 cm under the water
+  if (type === 'floats') {
+    const AIDS = coreFn('genDesignAids'); let w = Infinity;
+    try { for (const p of (AIDS(def, null, {}).prop || [])) if (p.water != null) w = Math.min(w, p.water); } catch (e) {}
+    const drop = c('fltDrop');
+    if (isFinite(w) && isFinite(drop) && w < FIT.propWater - 0.005) out.fltDrop = Math.min(3, Math.ceil((drop + FIT.propWater - w) * 20 - 1e-6) / 20);
   }
   if (type !== 'taildragger' && type !== 'tricycle') return Object.keys(out).length ? out : null;
   const Pp = def.parts, G = def.spec.gear;
@@ -701,6 +709,13 @@ function bake(chIn) {
   const spec = D().designBake(c.sel, c.over);
   // (the retired seeds' nulls kept them from being lifted (compose, WS-002/005); the birth file does not carry them)
   if (spec.cage) for (const k of ['taperW', 'ringScrBot']) if (spec.cage[k] == null) delete spec.cage[k];
+  // WS-270: a new aeroplane on floats is born with the float kit's pitch (_cage_float.js: the birth is a load, and a load
+  // never runs the kit), its land pitch kept for the day the floats come off
+  if (c.choices.gear === 'floats') {
+    const K = ['auto', 'climb', 'standard', 'cruise', 'seaplane'];   // _cage_float.js KIT_PITCHES
+    spec.cage = Object.assign({}, spec.cage, { fltKit: 2, fltKitPrevPitch: K.indexOf((spec.prop && spec.prop.pitch) || 'standard') });
+    spec.prop = Object.assign({}, spec.prop, { pitch: 'seaplane' });
+  }
   spec.meta = Object.assign({}, spec.meta || {}, { newPlane: c.choices });
   return Object.assign(c, { spec });
 }
