@@ -1,1 +1,27 @@
-RUNNING planes-clipcab-5 (helper 6)
+DONE planes-clipcab-5 (helper 6)
+P = 3a665cf713db7114ae2ba37b52fca38814407aab (claude/planes-clipcab-1 tip). Fresh detached worktree from the full-depth blobless clone (shallow: false), HEAD checked, node tools/build.js from flyDiy/ (not committed); both gates run from flyDiy/. COMMITHYGIENE file from run_gates.js: _commit_hygiene.js. B was not run (clipcab-4's B stands).
+
+=== GATE lines ===
+GATE CLIP: PASS  (wall wall 34 s)
+GATE COMMITHYGIENE: PASS  (0 finding(s), 411 commit(s) since origin/master, merge-base 9bc7a13a5)
+Planes' expectation (CLIP PASS; stock, rod, stock+ifr and stock+panel each '0 NEW red, 16 declared'; 'DECLARED GAP: 76 lines'; COMMITHYGIENE PASS): ALL MET. (stock+ifr also has '4 known', as before.)
+
+=== CLIP summary block, word for word ===
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  rod: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 16 declared, worst 19.1 mm
+  stock+panel: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 76 lines, not counted
+  wall 23371 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+
+=== every FAIL line ===
+none (no FAIL line in P_CLIP.log or P_COMMITHYGIENE.log)
+
+Files: P_CLIP.log, P_COMMITHYGIENE.log, P.mk.
