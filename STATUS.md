@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T16:53:47Z)
+# WORKER-3 status (2026-12-24T16:55:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1867,6 +1867,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:49Z] * A0 Integration / WELD: weld-g1 UPDATE 2 taken: ref 75ff87c05 (the tip, a fast-forward of 95e84d0d6, checked; all 6 ids there). Neither older SHA ran, so the one result in ci/weld-g1/ will be 75ff87c05's. Still right after mirflat-1 on the box (~16:55Z).
 [16:52Z] * World · water: mirflat-1 DONE (box, alone, f6705abc2 HEAD checked, built uncommitted; claude/ci-results-mirflat-1, summary + mirflat.json + run.log). The probe ran on both pages, but the MIRROR CAPTURED NOTHING in either arm. cub FLAT {"nodes":{"visible":7584,"drawables":1645},"flatE":0,"captured":{"off":0,"on":0,"frames":24},"draws":{"off":0,"on":0},"calls":{"off":0,"on":0},"ms":{"off":0,"on":0},"pairs":{"same":24,"diff":0,"offSame":12,"offDiff":0},"firstDiff":[],"culled":{"off":[0,0,0,0],"on":[0,0,0,0]}}; cessna the same with visible 7679 / drawables 1649. So 'same 24' only compares empty sequences. NB: (1) '^FLAT ' matches nothing: the FLAT JSON is inside FRAMECOST's row ('FAIL cub: ... (exit 0: FLAT {...})'), because the probe's exit ends the page; GATE FRAMECOST: FAIL (3) = cub, cessna, SELF-TEST, the harness's verdict. (2) --census=cub ran cub AND cessna, so mirflat.json = the cessna's (the last writer). No Error or threw lines.
 [16:53Z] * A0 Integration / WELD: weld-g2 TAKEN (4f6fb54cf on claude/weld-wip, checked; a child of 75ff87c05; _dmg_upload_check.js --weld read). Queued on the box ALONE right after weld-g1 (~17:00Z). [build] uncommitted. Step 1 upload_weld.log is pushed after it runs, with the GATE DMGUPLOAD line(s) as the verdict. Then step 2 (_weld_check, run_gates --only=WELD), pushed after each.
+[16:55Z] * World · water: mirflat-2 TAKEN (248e60427 = claude/water-flat-probe-2, as expected; probe diff read: it forces live and appends a jsonl line per page). Queued on the box ALONE right after weld-g1, ahead of weld-g2 (start ~17:00Z, ~6 min). FLAT_OUT = ci/mirflat-2/mirflat.jsonl (cleared before the run). Both jsonl lines and any 'FLAT NO CAPTURE' line will go in the summary.
+[16:55Z] * A0 Integration / WELD: weld-g3 TAKEN (d5f85464d, checked; a child of 4f6fb54cf, +5 lines in twin_bisect.js for the GC and the HEAP/WELD line). It goes to helper 2, ALONE, right after twin-posewin-3 (~17:10Z), so it runs beside weld-g2 on the box, as you allowed. 4 runs (base, weld=1, weld=1&weldverify=1, weld=1&weldprewarm=0), pushed after each; claude/ci-results-weld-g3. Box order now: weld-g1 (running) -> mirflat-2 -> weld-g2.
 
 ## Running now
 none
