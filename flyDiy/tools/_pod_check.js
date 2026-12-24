@@ -35,6 +35,12 @@
 //    certificate); flies nothing; the 300 flown steps are bit-identical (sim 5949104c / 183a4463 / 75044baa, nodes and
 //    sheets unchanged; JOB ws553-s1 Part C, a bless into a copy compared leaf by leaf). The floats rows (cabin-1's drawn
 //    cabin height) are Planes', left as they were
+//    RE-PINNED 24 Dec (carried for Planes in the same ready - one writer on _pod_base.json): the floats' def
+//    eb71960f:180770 -> 17b497c3:180994, sheet 7bf6359a:9942 -> fd7f3f67:9945, certificate 4dee0a0d:501730 ->
+//    80c9b708:502401 and 300 flown steps ce59c216 -> b6cc1a20 (nodes 130 unchanged), nothing else. Why (Planes, verbatim):
+//    "CABIN-1 (planes-cabin-1-2 6f3555491, LIMITS-1a): the join measures the drawn cabin; the floats Cessna's cabin nodes
+//    rise to the drawn cabin's height (p.y 1.115 -> 1.162 m, ...) and the node masses follow; intended, as STOL's floats
+//    build re-taken in d280d41971 (livery-pod-3 bisect)". Values: the same bless (JOB ws553-s1 Part C)
 // B. THE PART on each build (the default pod): its resolved shape inside the body's run, its cargo space (kind 'pod',
 //    box, floor limit, rated load = the limit x the floor, its station, a door that opens onto the box), its ledger
 //    rows (the shell empty weight at its centroid, the price, the load as payload at the hold's centroid), the shell
