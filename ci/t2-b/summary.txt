@@ -7,6 +7,10 @@ G1 exit 0: cd flyDiy && echo "SIDE branch HEAD $(git rev-parse HEAD)"; node tool
 G2 exit 0: git checkout -f -q fd1af7502cf651051f9069f0218d74db209d7205 && echo "BASE HEAD $(git rev-parse HEAD)" && cd flyDiy && node tools/build.js > /workspace/worker6/t2-b-files/base-build.log 2>&1; echo "BASE build exit $?"
    BASE HEAD fd1af7502cf651051f9069f0218d74db209d7205
    BASE build exit 0
-G3 (not run yet)
+G3 exit 0: cd flyDiy && echo "SIDE base HEAD $(git rev-parse HEAD)"; node tools/_framecost_check.js > /workspace/worker6/t2-b-files/framecost_base.txt 2>&1; echo "EXIT base framecost $?"; node tools/_framecost_check.js --census cub > /workspace/worker6/t2-b-files/census_cub_base.json 2>&1; echo "EXIT base census cub $?"; node tools/_framecost_check.js --census cessna > /workspace/worker6/t2-b-files/census_cessna_base.json 2>&1; echo "EXIT base census cessna $?"
+   SIDE base HEAD fd1af7502cf651051f9069f0218d74db209d7205
+   EXIT base framecost 1
+   EXIT base census cub 0
+   EXIT base census cessna 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(SIDE |EXIT |BASE ))
-files: ./ (12 files, from /workspace/worker6/t2-b-files)
+files: ./ (15 files, from /workspace/worker6/t2-b-files)
