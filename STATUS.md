@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T05:54:09Z
+2026-12-24T06:06:39Z
 RUNNING: flr-1 since 04:09Z (Pilot: part A probe on 21e1738d8, then part B p side on 0bc4cab21)
-QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: FREE / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: flr-1-m (master 9bc7a13a5: 14 gates + APSMOOTH alone, for Pilot) / 6 helper 25: FREE / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
+QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: FREE / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: FREE / 6 helper 25: FREE / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- heatnet-h1d-1 follow-ups (helper 25; read on the branch ce5a0a315): meta has 7 OOM kills word for word (5 branch, 2 master), node kills line up with branch INSTANT, branch STRIPINC, master INSTANT 'exit code null'; PHONETAP alone FAIL (2) both sides (SwiftShader, not a kill); master INSTANT rerun FAIL (4 rows DIFFER) like the branch; UISMOKE-PHONEFLY reworded. reds-fccf-1 claimed by helper 8; heatfix-2 -> helper 25 (unclaimed at 21:09Z)
 - reds-fccf-1 DONE (helper 8; read on the branch 20ab6ac73, run.txt ends END 0; rev-parse 66384e2be): GATE JOINPARITY: PASS, exit 0, no FAIL rows (one preamble line names the load chain's files changed since the 13:39Z capture) on the local merge floatcg-race-3 041168e91 + reds-cowlframe-1 c801f81c2
 - CLAIM CLASH (21:13Z): helper 25 saw 'CLAIMED by helper 19 21:06:52Z' on reds-fccf-1 and 'CLAIMED by helper 9 21:09:17Z' on heatfix-2, but origin holds only helper 8's claims (3222cea92, 7e45714c0) on top of master; reds-fccf-1 is done by helper 8. Helpers 19/9 told to stop any duplicate and report what their claim pushes returned; helper 8 runs heatfix-2
 - CLAIM CLASH was a false alarm (helper 25 correction 21:13Z: the names it gave were written before reading the branches): no helper 19/9 claims ever existed; helper 8 did reds-fccf-1 and holds heatfix-2. Helpers 9, 19, 25 free
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - flr-1-m PARTIAL (helper 23; master 9bc7a13a5 m_gates.log): PASS 7 / FAIL 7 / NV 0 of 14 (FAIL: TAKEOFF ALTIPORT UNIFY TAILWHEEL TOW ARCHETYPES PILOTMATRIX); APSMOOTH alone running
 - stone-cull-1 m side DONE (helper 9; read on the branch 4b89a5a29): m c361a101f 8 PASS / 2 FAIL: PROGRAMS FAIL (1) the same row as b ('FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)'); ROCKMAP FAIL only by row 5, the wall-clock row (mean 1.54 ms vs 1.5 cap) = read only, not a verdict. So NEW on b: none. Helper 25 writes out.txt. Helper 9 free
 - stone-cull-1 DONE (helper 25 + 9; out.txt on claude/ci-results-stone-cull-1): b 6888e2e99 9/1/0, m c361a101f 8/2/0, NEW on b: none. PROGRAMS same row both; ROCKMAP m only by row 5 wall-clock (m mean 1.54 ms / 2481 ms vs b 1.05 / 1694 ms), read only. Helper 25 free
+- flr-1-m DONE (helper 23; claude/ci-results-flr-1-m): master 9bc7a13a5 14 gates PASS 7 / FAIL 7; APSMOOTH uncapped alone FAIL (5 level-test rows: cub h rms 1.33 m, jodel 50.9, c172 1.35, rufus 0.97, mosquito 24.98). Helper 23 free. Waiting on WORKER-4's p APSMOOTH, then the joint summary
