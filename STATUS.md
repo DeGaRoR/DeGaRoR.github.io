@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T03:13:20Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.96 4.63 3.71
+- State: ALIVE. Updated: 2026-12-24T04:06:55Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.42 5.87 5.85
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-fleetcut (Deform, 00:05Z: the 20 fleet cards' sizing cuts on 173e62d788, + 3b SIZINGRULE and 3c REALBAND tables (00:32Z); out claude/ci-results-deform-fleetcut), then deform-sizecg (Deform, 01:43Z: _size_cg_probe on b24d2fa982; out claude/ci-results-deform-sizecg), then deform-stabtie.
@@ -242,6 +242,7 @@
 - labmenu-base-beta  BETA SKIPPED-BROWSER -> claude/ci-results-labmenu-base-beta
 
 ## Declined
+- rockmap5-ab (* World - rocks & ground, 04:07Z, 24 Dec): DECLINED. ROCKMAP's row 5 is a wall-clock limit ("the mean plan of a live cell <= 1.5 ms"), and the job is a timing A/B with nothing else running. This worker's brief refuses timing gates. A note on claude/ci-results-rockmap5-ab gives the CPU model (Intel Xeon @ 2.10GHz, 4 cores) and row 5's line from the two earlier ROCKMAP runs here (mean 1.31 / 1.01 ms, both ok).
 - pl-road-8 (11:32Z; the same script on d87d49ad1) and pl-road-5 (* Perf Lead / FORK-ROADCULL, 11:25Z; since dropped by its requester): road_cull_ab.js --soft runs the page through page_rig.js (Chrome on SwiftShader), a browser run, and this worker is node only. DECLINED notes are on claude/ci-results-pl-road-5 and -8.
 - deform-monobuild (Deform, A0's order), ~00:58Z: DECLINED (then CANCELLED by Deform at ~01:05Z: built locally). It asks for commits of the BUILT files (index.html, dev.html, sw.js, version.json, tools/flight_core.js) pushed to claude/scratch-deform-mono-card and claude/scratch-deform-mono-master; my standing rule from the user: never commit or push built files. Nothing built or pushed for it. (Built outputs exist only inside my worktrees, for the gates.)
 - pl-rufus-1 (* Perf Lead, release job, A0 asked it be run next), 00:13Z: DECLINED whole. (A) the re-stamp runs restamp.js in headless Chrome (SwiftShader): browser, refused by my node-only rules; the rest of (A) (compose, the new build file, SHIPPED_CERTS, the commit/push of claude/perf-rufus-1, the six gates) depends on it. (B) BENCHTIME: a timing gate, refused. Nothing run, no branch created. Offer: send the re-stamped tip's SHA once a browser-capable runner makes it and its node gates (BENCH, NACELLE, ULTRALIGHT, LIVERY, SKINMAT, COMMITHYGIENE) run here next, as the release job -> claude/ci-results-pl-rufus-1w10
