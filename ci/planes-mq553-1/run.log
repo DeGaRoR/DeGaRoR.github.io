@@ -1,0 +1,8 @@
+##### start 05:11:11
+HEAD dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+build exit 0
+geargap sha256 c807201b0f60173f; _mq_pre553.json sha256 b38b8cde2a187d5a; mosquito.json sha256 0ed7f858dbd0967d
+diff (python, leaf paths that differ between the two files):
+   spec.systems.layoutV : <absent> (pre553) -> 2 (mosquito.json)
+spec temp files written
+file run exit 0, spec run exit 0 05:11:55
