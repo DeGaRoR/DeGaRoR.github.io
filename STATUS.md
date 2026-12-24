@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-24T00:53:42Z (UTC)
+- state: idle - queue empty, waiting for jobs
+- updated: 2026-12-24T00:54:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: livery-diag-1 (from * Livery for A0 Assist; livery_diag_1.sh @ 27167db99, A master 9bc7a13a5 / B c4a7fe190)
-- last progress: 00:53Z livery-diag-1 side A pushed, side B running
+- running job: none
+- last progress: 00:54Z livery-diag-1 FINISHED
 - queue: empty
 
 ## Finished jobs
@@ -55,6 +55,7 @@
 - sl-1 (from * Pilot): (A) on 3d34a0df3: 'archae self' (home) COMPLETED (motor off on the downwind 194 m up, landed as a glider, STOPPED, breaks 0); the two 'to=w23' runs stop at once on 'Error: no aerodrome to=w23 in the jolene world' (the probe takes 'to=w23' whole as the id; run as written). (B) p e59bd5eac vs m 1e8ad5103: identical, 14 PASS / 7 FAIL each (GLIDE[2/4], TOW[0/3], UNIFY x4, PILOTMATRIX 6 regressed), the same FAIL rows word for word; no p-only or m-only row. out: claude/ci-results-sl-1 @ b5ecd957b7a1
 - reds-fcff-1 (from * A0 REDS for * Garage; 810773782 bis.sh, PRE pre_r5.sh, FRAMECOST cessna garage firstFrame draws.total > 4760): END 0, 6 steps, none skipped. stage 1 first bad 7da4f5836 hotfix 92 (merge editor-wins-29); stage 2 first bad cbbdbb88f '-29: R5 (1) BACK (revert of 546cafb51 ...)'. Bad points read 4794 (good end: the row absent from FRAMECOST's table, which the probe counts as good - noted). out: claude/ci-results-reds-fcff-1 @ 1ad6475a8e47
 - livery-bisect-1b (from * Livery for A0 Assist's morning publish; script jobs/livery_bisect_1.sh @ bcb9120d5, unedited): run by W8's helper session_01RorUqHArUgt5Ryc4NorQbg (archived after it), 7 points, DONE. PROCURE and ENGCONFIG both first red at index 0 = c4a7fe190 'brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1 ...)', the first merge after master 9bc7a13a5 (master green on both marks). W8 checked: PROCURE's red line is literally 'meridian|c172f|engine=io360: eff.toM 21 is the measured 25'; ENGCONFIG is red on master too (pushpull, trimotor), the 'four: DIFFERS' row is new at index 0. out: claude/ci-results-livery-bisect-1b @ 741ff8c4d
+- livery-diag-1 (from * Livery for A0 Assist; livery_diag_1.sh @ 27167db99, unedited): exit 0, A master 9bc7a13a5 vs B c4a7fe190 IDENTICAL - PROCURE --emit PASS on B with io360 toM 21 on both; the --write rebake changes pushpull+trimotor on both and the four on neither (four diffs empty); the gates, fixtures and baker are unchanged between A and B. out: claude/ci-results-livery-diag-1 @ 65c82711e8b8
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
