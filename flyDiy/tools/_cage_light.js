@@ -777,6 +777,18 @@ function sites(scene, group, P) {
       if (P[i + 2] < z0) z0 = P[i + 2]; if (P[i + 2] > z1) z1 = P[i + 2];
     }
     if (!n || !(z1 > z0)) return null;
+    if (typeof window !== 'undefined' && Array.isArray(window.__LIGHT_DBG)) {
+      // DIAG (WS-554 D, the cub beacon): the slice, and the host's world matrix against one with its parents brought up to date
+      const r9 = x => Math.round(x * 1e9) / 1e9, mw = obj.matrixWorld.elements.slice();
+      const fresh = obj.clone(false); let staleD = 0;
+      try { const M = new THREE.Matrix4(); const chain = []; for (let q = obj; q; q = q.parent) chain.unshift(q);
+        for (const q of chain) { q.updateMatrix && q.matrixAutoUpdate && q.updateMatrix(); M.multiply(q.matrix); }
+        staleD = Math.max(...M.elements.map((e, i) => Math.abs(e - mw[i]))); } catch (e) { staleD = 'err ' + e.message; }
+      let nearCut = 0; for (let i = 1; i < P.length; i += 3) if (Math.abs(P[i] - cut) < 1e-4) nearCut++;
+      const chainN = []; for (let q = obj.parent; q; q = q.parent) chainN.push(q.name || q.type);
+      window.__LIGHT_DBG.push({ host: obj.name, chain: chainN.join('<'), nv: P.length / 3, yTop: r9(yTop), yLo: r9(yLo), cut: r9(cut), n, x0: r9(x0), x1: r9(x1), z0: r9(z0), z1: r9(z1), nearCut, staleD,
+        inv: invM.elements.map(r9).join(','), mw: mw.map(r9).join(',') });
+    }
     // the top line: the highest vertex in each of a few chord bins, then a
     // least-squares fit through them. Binning first stops the fit being
     // dragged by the crowd of vertices on the surfaces BELOW the edge.
@@ -1818,6 +1830,12 @@ PAGE.post = (ctx) => {
       if (!m) continue;
       m.name = 'edLamp_' + key;
       m.userData.lampKey = key;               // GATE CLIP's identity per lamp
+      if (key === 'beacon' && typeof window !== 'undefined' && Array.isArray(window.__LIGHT_DBG)) {
+        const pa = m.geometry.getAttribute('position'); let sm = 0; for (let i = 0; i < pa.array.length; i++) sm += pa.array[i];
+        const r9 = x => Math.round(x * 1e9) / 1e9;
+        window.__LIGHT_DBG.push({ made: m.name, nv: pa.count, sum: r9(sm), p: site.p.map(r9), ax: site.ax.map(r9), len: r9(site.len || 0), thick: r9(site.thick || 0), sink: site.sink, r: r9(r) });
+        m.userData.__dbgGeo = m.geometry;
+      }
       if (site.partOf) m.userData.partOf = site.partOf;   // G300: rides its part
     }
     // THE MIRROR THAT MAKES IT FLASH. It is a child GROUP so that it can turn
