@@ -1,1 +1,37 @@
-RUNNING planes-clipcab-2 (helper 6)
+DONE planes-clipcab-2 (helper 6)
+G = 6f35554915a9ba88fa7156eb83de3ab207616972. Each variant: fresh detached worktree at G, HEAD checked, ONE GEN_FIELDS row of src/core/60_gen_spec.js replaced by its df5e50ba9 line, node tools/build.js, node tools/_clip_check.js (both from flyDiy/). Edits and builds were never committed. Count = lines with both "edFit_liftstrut [wing]" and "INSIDE edLeg" (R or L).
+
+=== count per variant | GATE CLIP line ===
+V2a (cabin.halfW) count 32 | GATE CLIP: FAIL
+V2b (cabin.h) count 0 | GATE CLIP: PASS
+V2c (cabin.len) count 32 | GATE CLIP: FAIL
+V2d (fuselage.tailArm) count 32 | GATE CLIP: FAIL
+V2e (tail.hX) count 32 | GATE CLIP: FAIL
+V2f (tail.vX) count 32 | GATE CLIP: FAIL
+-> only V2b (cabin.h) clears. Each of the others leaves 32 lines: 16 edLegR + 16 edLegL.
+
+=== spec dumps, G | V3 (V3 = the whole 60_gen_spec.js from df5e50ba9) ===
+Script (untracked _dump_spec.js run from flyDiy/, deleted after): const SH = require('./tools/_scene_headless.js'); const S = SH.sceneBuild(null, {});
+sceneBuild's signature is as given: sceneBuild(spec, opts) -> { scene, P, spec, built, FS, ms, errors } (the top of _scene_headless.js).
+S.spec is NOT the resolved spec. It is the cage sheet's spec (= S.built.spec; keys waistY, bandY, cabin{halfW,roofHalfW,roofY,keelY,floorY,ceilY}, ring, tail, ...): only cabin.halfW exists there (0.554104 on both), and every other asked key is undefined. S.built holds {spec, cage, mesh, sheet}, with none of the keys either.
+The resolved spec used below is W.CAGE_WING.def.spec, which the wing layer publishes: resolveSpec(gspec).spec, tools/_cage_wing.js:1848, built from the cage P.
+  key                  | G                    | V3
+  cabin.halfW          | 0.5426861697297498   | 0.5426861697297498
+  cabin.h              | 1.916017764334947    | 1.45   <- differs
+  cabin.len            | 0.78                 | 0.78
+  fuselage.tailArm     | 4.94                 | 4.94
+  tail.hX              | 5.409000000000001    | 5.409000000000001
+  tail.vX              | 5.543                | 5.543
+  gear.x               | null                 | null
+  gear.y               | -0.68                | -0.68
+  gear.track           | null                 | null
+  gear.legDrop         | 0.66                 | 0.66
+  wings[0].xLE         | 0.38                 | 0.38
+  mass                 | "(absent)"           | "(absent)"
+S.spec (the cage sheet spec): cabin.halfW=0.554104|0.554104, cabin.h="(undefined)"|"(undefined)", cabin.len="(undefined)"|"(undefined)", fuselage.tailArm="(undefined)"|"(undefined)", tail.hX="(undefined)"|"(undefined)", tail.vX="(undefined)"|"(undefined)", gear="(undefined)"|"(undefined)", wings[0].xLE="(undefined)"|"(undefined)", mass="(absent)"|"(absent)"
+  (S.spec.mass and the resolved spec's mass are both absent.)
+  resolved gear whole (identical G and V3): {"type":"taildragger","fairing":"none","twFairing":"none","legFair":"none","twLegFair":"none","fairTail":1,"twFairTail":1,"fairMat":"glass","suspension":"bungee","track":null,"x":null,"y":-0.68,"wheelR":0.2,"twX":null,"twY":null,"twR":0.1,"stiffness":1,"legDrop":0.66,"twLeg":null,"camber":0,"floats":null,"place":{"dx":0,"dtrack":0},"camberRad":0,"contactR":0.2,"yBoundBy":"legDrop"}
+
+Reading: cabin.h is the only key that differs, 1.916 at G against 1.45 at V3. 1.45 is the old clamp's top ([0.75, 1.45]); G's row clamps to [0.75, 3.60], with clampAuto [0.75, 1.45]. This matches V2b being the only single-row revert that clears CLIP.
+
+Files: CLIP_<V>.log, <V>_count.txt, <V>_diff.txt / _diffstat.txt, <V>.mk (HEAD check, build exit, dump exit), specdump_<G|V3>.json (+ .err).

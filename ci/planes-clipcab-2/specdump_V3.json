@@ -22,6 +22,71 @@
     "wings[0].xLE": "(undefined)",
     "mass": "(absent)"
   },
+  "S.built.spec": {
+    "cabin": {
+      "halfW": 0.554104,
+      "h": "(undefined)",
+      "len": "(undefined)"
+    },
+    "fuselage.tailArm": "(undefined)",
+    "tail": {
+      "hX": "(undefined)",
+      "vX": "(undefined)"
+    },
+    "gear": "(undefined)",
+    "wings[0].xLE": "(undefined)",
+    "mass": "(absent)"
+  },
+  "S.built.spec top-level keys": [
+    "waistY",
+    "bandY",
+    "bandXFrac",
+    "ceilXFrac",
+    "gWaistT",
+    "gBandT",
+    "cabin",
+    "ring",
+    "pilot",
+    "cabinPillarW",
+    "pax",
+    "paxPillarW",
+    "aft",
+    "boom",
+    "tail",
+    "ws",
+    "top",
+    "crease",
+    "nose",
+    "windows",
+    "glazeMat",
+    "glaze",
+    "config",
+    "open",
+    "pillarW",
+    "frLeanCap",
+    "boomRound",
+    "boomRoundAt",
+    "taper",
+    "rod",
+    "hullTaper",
+    "hullTailCut",
+    "frames",
+    "paxProfile",
+    "win",
+    "cut",
+    "interior",
+    "shoulder",
+    "doorPanel",
+    "noseBody"
+  ],
+  "S.built.spec.cabin (whole)": {
+    "halfW": 0.554104,
+    "roofHalfW": 0.431009,
+    "roofY": 1,
+    "keelY": -0.921275,
+    "floorY": -0.49759,
+    "ceilY": 0.93985
+  },
   "S.built top-level keys": [
     "spec",
     "cage",
@@ -70,5 +135,55 @@
     "doorPanel",
     "noseBody"
   ],
-  "errors": []
+  "errors": [],
+  "W.CAGE_WING.def.spec (the wing layer resolveSpec(gspec).spec, _cage_wing.js:1848)": {
+    "cabin": {
+      "halfW": 0.5426861697297498,
+      "h": 1.45,
+      "len": 0.78
+    },
+    "fuselage.tailArm": 4.94,
+    "tail": {
+      "hX": 5.409000000000001,
+      "vX": 5.543
+    },
+    "gear": {
+      "x": null,
+      "y": -0.68,
+      "track": null,
+      "legDrop": 0.66
+    },
+    "wings[0].xLE": 0.38,
+    "mass": "(absent)"
+  },
+  "resolveSpec(...).spec.gear (whole)": {
+    "type": "taildragger",
+    "fairing": "none",
+    "twFairing": "none",
+    "legFair": "none",
+    "twLegFair": "none",
+    "fairTail": 1,
+    "twFairTail": 1,
+    "fairMat": "glass",
+    "suspension": "bungee",
+    "track": null,
+    "x": null,
+    "y": -0.68,
+    "wheelR": 0.2,
+    "twX": null,
+    "twY": null,
+    "twR": 0.1,
+    "stiffness": 1,
+    "legDrop": 0.66,
+    "twLeg": null,
+    "camber": 0,
+    "floats": null,
+    "place": {
+      "dx": 0,
+      "dtrack": 0
+    },
+    "camberRad": 0,
+    "contactR": 0.2,
+    "yBoundBy": "legDrop"
+  }
 }
