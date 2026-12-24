@@ -7,3 +7,5 @@ ad46a4256 exit 1 | 2026-12-24 brutus-1: merge a0-brutusfix-1 (d945e46e2, A0: SKI
 6f3555491 exit 1 | 2026-12-23 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + R
 0c01992e5 exit 0 | 2026-12-21 CABIN-1 (built): index.html, dev.html, sw.js, version.json, flight_core.js
 16bd96f0b exit 0 | 2026-12-23 CABIN-1 on brutus-1: merge planes-cabin-1-1 (5612afd65) onto claude/a0-brutus-1 1201015b9
+d280d4197 exit 1 | 2026-12-23 CABIN-1 on brutus-1: GATE STOL's 7 cards + the floats build and GATE REALBAND's pc6 / pc6f / dc3r W&B figures
+8b03a3c53 exit 1 | 2026-12-23 CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-ca

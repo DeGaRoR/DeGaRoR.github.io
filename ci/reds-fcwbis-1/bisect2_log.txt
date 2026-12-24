@@ -1,0 +1,12 @@
+# bad: [6f35554915a9ba88fa7156eb83de3ab207616972] brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+# good: [df5e50ba969b87d2500f7e4d505e6557bae449c3] brutus-1: merge stone-lod-1 (14d3da637)
+git bisect start '6f35554915a9ba88fa7156eb83de3ab207616972' 'df5e50ba969b87d2500f7e4d505e6557bae449c3'
+# good: [0c01992e594be04e81f5999644774acb94a5a7f9] CABIN-1 (built): index.html, dev.html, sw.js, version.json, flight_core.js
+git bisect good 0c01992e594be04e81f5999644774acb94a5a7f9
+# good: [16bd96f0b171e112ff0876d13f185ff30c969091] CABIN-1 on brutus-1: merge planes-cabin-1-1 (5612afd65) onto claude/a0-brutus-1 1201015b9
+git bisect good 16bd96f0b171e112ff0876d13f185ff30c969091
+# bad: [d280d419710f093a1ba4de5b683d328813fbb783] CABIN-1 on brutus-1: GATE STOL's 7 cards + the floats build and GATE REALBAND's pc6 / pc6f / dc3r W&B figures re-taken on the merged tree (WORKER-7 planes-cabin-r3)
+git bisect bad d280d419710f093a1ba4de5b683d328813fbb783
+# bad: [8b03a3c5372e88780762ed67fe27e6bd9c1a430f] CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)
+git bisect bad 8b03a3c5372e88780762ed67fe27e6bd9c1a430f
+# first bad commit: [8b03a3c5372e88780762ed67fe27e6bd9c1a430f] CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)

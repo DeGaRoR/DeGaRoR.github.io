@@ -9,3 +9,6 @@ stage 1 first bad: 6f35554915a9ba88fa7156eb83de3ab207616972 2026-12-23 brutus-1:
 == stage 2: inside the merge, df5e50ba969b87d2500f7e4d505e6557bae449c3..6f35554915a9ba88fa7156eb83de3ab207616972
 Bisecting: 9 revisions left to test after this (roughly 3 steps)
 [0c01992e594be04e81f5999644774acb94a5a7f9] CABIN-1 (built): index.html, dev.html, sw.js, version.json, flight_core.js
+stage 2 first bad: 8b03a3c5372e88780762ed67fe27e6bd9c1a430f 2026-12-23 CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)
+done 2026-12-24T14:19:56Z
+END 0

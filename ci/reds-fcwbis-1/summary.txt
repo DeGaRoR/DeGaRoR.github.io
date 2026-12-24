@@ -9,6 +9,8 @@ probe_5f7a51cb3.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 probe_6f3555491.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+probe_8b03a3c53.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
+     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 probe_97d4274d0.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 probe_ad46a4256.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
@@ -17,7 +19,8 @@ probe_c3e527099.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 probe_c6ff5cd98.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
-probe_d280d4197.log: (no GATE line)  (running)
+probe_d280d4197.log: GATE FLOATSCLASSIC-WATER: FAIL  (running)
+     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 probe_df5e50ba9.log: GATE FLOATSCLASSIC-WATER: PASS  (running)
 run.log: (no GATE line)  (running)
 

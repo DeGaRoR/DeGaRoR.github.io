@@ -5,3 +5,27 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 2 revisions left to test after this (roughly 1 step)
 [d280d419710f093a1ba4de5b683d328813fbb783] CABIN-1 on brutus-1: GATE STOL's 7 cards + the floats build and GATE REALBAND's pc6 / pc6f / dc3r W&B figures re-taken on the merged tree (WORKER-7 planes-cabin-r3)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[8b03a3c5372e88780762ed67fe27e6bd9c1a430f] CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)
+running 'bash' '/tmp/reds-bis/step.sh'
+8b03a3c5372e88780762ed67fe27e6bd9c1a430f is the first bad commit
+commit 8b03a3c5372e88780762ed67fe27e6bd9c1a430f
+Merge: b1bf1f6a8 16bd96f0b
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 23 21:16:17 2026 +0100
+
+    CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)
+    
+    Same resolution: sources only, both HANDOVER entries (CR 206825), the batch's own baselines here; GATE STOL's cabin
+    entries and REALBAND's pc6 / pc6f / dc3r figures are re-taken on this tree in the next commit.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md             | 31 +++++++++++++++++++++++++++++++
+ flyDiy/src/core/60_gen_spec.js | 28 ++++++++++++++++++----------
+ flyDiy/tools/_cage_join.js     | 22 +++++++++++++++++++++-
+ flyDiy/tools/_join_check.js    | 10 ++++++++++
+ flyDiy/tools/_specfix_check.js | 11 +++++++++--
+ flyDiy/tools/_stol_check.js    | 12 ++++++++++++
+ 6 files changed, 101 insertions(+), 13 deletions(-)
+bisect found first bad commit
