@@ -29,3 +29,123 @@ start 2026-12-24T10:49:08Z HEAD fd1af7502cf651051f9069f0218d74db209d7205
 [run_gates] 2/4 jobs done · running ARCHETYPES/2 219 s, ARCHETYPES/3 150 s
 [run_gates] 2/4 jobs done · running ARCHETYPES/2 249 s, ARCHETYPES/3 180 s
 [run_gates] 2/4 jobs done · running ARCHETYPES/2 279 s, ARCHETYPES/3 210 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 309 s, ARCHETYPES/3 240 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 339 s, ARCHETYPES/3 270 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 369 s, ARCHETYPES/3 300 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 399 s, ARCHETYPES/3 331 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 429 s, ARCHETYPES/3 361 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 460 s, ARCHETYPES/3 391 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 490 s, ARCHETYPES/3 421 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 520 s, ARCHETYPES/3 451 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 550 s, ARCHETYPES/3 481 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 580 s, ARCHETYPES/3 511 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 610 s, ARCHETYPES/3 541 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 640 s, ARCHETYPES/3 571 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 670 s, ARCHETYPES/3 601 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 700 s, ARCHETYPES/3 631 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 730 s, ARCHETYPES/3 661 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 760 s, ARCHETYPES/3 691 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 790 s, ARCHETYPES/3 721 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 820 s, ARCHETYPES/3 751 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 850 s, ARCHETYPES/3 781 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 880 s, ARCHETYPES/3 811 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 910 s, ARCHETYPES/3 841 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 940 s, ARCHETYPES/3 871 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 901 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 931 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 961 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 991 s
+[run_gates] 3/4 jobs done · running ARCHETYPES/3 1021 s
+=== ARCHETYPES ===
+--- shard 0/4 (660.3 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 1/4 (591.4 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 2/4 (949.2 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 320.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (1034.1 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+
+──────── summary ────────
+ARCHETYPES FAIL  1034.1 s  [4 shards]
+total           1034.1 s
+wall            1694.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+rc=1 end 2026-12-24T11:17:23Z
