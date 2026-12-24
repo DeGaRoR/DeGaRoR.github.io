@@ -4719,7 +4719,11 @@ function makePilot(sim, def, world, opts) {
           if (rollOK || (SKISEL && ap.skiHold && onStrip && alig > 0.95 && left >= need)) {
             go('ROLL'); ap.t = Math.max(ap.t, 1);
             ap.trackHold = true; thrRoll = GP.cap; thRest = null; rollS0 = null; softEase = false;
-          } else if (holdN < 2 && onStrip && left >= need) {
+          // SKI-HOLD 2 (skihold-1: master's PC-6 at Ardent's packed hold, 5.3 m off the centreline of a 12 m strip - onStrip asks
+          // half - 1 = 5 m - could neither line up nor roll and replanned to the same hold; on master the skis lowered at the hold
+          // let it creep inside 5 m by luck, braked on its wheels it never did): A HOLD AT THE STRIP'S EDGE LINES UP. Within the
+          // strip's half-width + 3 m the line-up turn (on its wheels) brings it onto the centreline
+          } else if (holdN < 2 && (onStrip || (SKISEL && Math.abs(sCr) <= half + 3)) && left >= need) {
             holdN++;
             ap.stopAfterLineup = true; ap.trackHold = true;
             go('LINEUP');
