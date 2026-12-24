@@ -3,3 +3,7 @@ b ref f48c56ea474ef649204c659aa791ed80e2ba199b; worktree rev-parse f48c56ea474ef
 b build exit 0 (never committed)
 b cmd 1 (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MATLIB,ROCKDARK,ROCKS,ROCKMAP,COVER,WORLDRENDER,MATONCE,BOOT,COMMITHYGIENE > b_gates.log
 b gates exit 0 end 2026-12-24T06:49:50Z
+b cmd 2: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST > b_framecost.log
+b FRAMECOST exit 1 end 2026-12-24T06:54:57Z
+kernel kills during this job: 0
+git status tracked changes (the build, never committed): 8
