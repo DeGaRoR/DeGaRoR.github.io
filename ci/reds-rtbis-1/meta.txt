@@ -3,3 +3,4 @@ ref ae126828ec0d9e368335903dd10e9c5c5914279e  worktree /workspace/wt-reds-rtbis-
 start 2026-12-24T06:22:20Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): git fetch origin w_brutus1 claude/a0-brutus-1 ; OUT=ci/reds-rtbis-1 GOODS="9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" BAD=df5e50ba969b87d2500f7e4d505e6557bae449c3 STEP_CUT=2400 PROBE="bash /tmp/reds-bis/p_rt2.sh" bash ci/reds-bis/bis.sh
+end 2026-12-24T09:04:09Z

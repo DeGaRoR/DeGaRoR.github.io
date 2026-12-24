@@ -1,55 +1,52 @@
-reds-rtbis-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+reds-rtbis-1 #2 (WORKER-8): DONE, END 0. A bisect on brutus-1's first-parent line, built at every step; probe p_rt2.sh (bad = ROUNDTRIP's row 'the first 40 frames of each flight link nothing' FAILs), STEP_CUT 2400. 10 steps, none skipped; every probe log has its GATE ROUNDTRIP line and no kill text.
+BAD df5e50ba9 (brutus-1: merge stone-lod-1) probes bad; GOOD 9bc7a13a5 (master) probes good.
+stage 1 (first-parent): first bad 020b98c99 'brutus-1: merge wx-menu-1 (7ae02843d)'.
+stage 2 (inside the merge, d19d34526..020b98c99): first bad ca8a19153ad1e40778399bef72a2747d225f8ed3 'WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON export/import; GATE WXMENU ...'
 
-build: none (built files as committed)
-bisect1.log: (no GATE line)  (running)
-bisect2.log: (no GATE line)  (running)
-probe_020b98c99.log: GATE ROUNDTRIP: FAIL (5)  (running)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-     FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
-     FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
-probe_453f54181.log: GATE ROUNDTRIP: FAIL (1)  (running)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-probe_50c9b395a.log: GATE ROUNDTRIP: FAIL (5)  (running)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-     FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
-     FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
-probe_7ae02843d.log: GATE ROUNDTRIP: FAIL (9)  (running)
-     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
-     FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
-     FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
-probe_9102a55ea.log: GATE ROUNDTRIP: FAIL (5)  (running)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-     FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
-     FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
-probe_9bc7a13a5.log: GATE ROUNDTRIP: FAIL (1)  (running)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-probe_9cb61420d.log: GATE ROUNDTRIP: FAIL (5)  (running)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-     FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
-     FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
-probe_ca8a19153.log: (no GATE line)  (running)
-probe_d19d34526.log: GATE ROUNDTRIP: FAIL (1)  (running)
-     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-probe_df5e50ba9.log: GATE ROUNDTRIP: FAIL (4)  (running)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
-     FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
-     FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
-run.log: (no GATE line)  (running)
+The row at the first bad (probe_ca8a19153.log): FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+At the good points the same row reads 'ok'. The wx-menu card's full core battery (claude/ci-results-wxmenu-full-1, cmp_master.txt) showed this ROUNDTRIP row card-only with 'links 3 / 0 / 0'.
+Note: every step's GATE ROUNDTRIP line is FAIL (1 at the good points: a row red on master too); the probe reads only the one row.
 
+OUT BRANCH: claude/ci-results-reds-rtbis-1 held the FIRST reds-rtbis-1 (22 Dec, END 0: ROUNDTRIP 'no background loading in flight', first bad b65d472a9 PLANE-FOLD A); this second run is committed on top of it as a fast-forward and its folder replaces the old one - the first run stays in the branch history at 784a79a3b.
+The command's 'git fetch origin w_brutus1' fetches nothing (no such branch on origin); BAD df5e50ba9 was in the clone already (on claude/a0-brutus-1).
+A side job (livery-defmap-2) ran beside the last step and was the process killed for memory at ~08:55Z; no bisect probe shows a kill.
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+steps.txt:
+  df5e50ba9 exit 1 | 2026-12-23 brutus-1: merge stone-lod-1 (14d3da637)
+  9bc7a13a5 exit 0 | 2026-12-23 floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+  453f54181 exit 0 | 2026-12-23 brutus-1: merge deform-benchtorn-1 (011e7bda9)
+  50c9b395a exit 1 | 2026-12-23 brutus-1: merge origin/claude/ready/ws522-2 (830ae0d80, rebased on brutus-1 by its owner)
+  9cb61420d exit 1 | 2026-12-23 brutus-1: merge ws547-1 (5417de930); 90_node_exports.js export lists unioned
+  d19d34526 exit 0 | 2026-12-23 brutus-1: merge r60-smooth-2 (88b4d9a83)
+  9102a55ea exit 1 | 2026-12-23 brutus-1: merge planes-ws551-2 (b7660c1a8); 90_node_exports.js: export lists unioned, master's CERT-STRICT bl
+  020b98c99 exit 1 | 2026-12-23 brutus-1: merge wx-menu-1 (7ae02843d)
+  7ae02843d exit 1 | 2026-12-23 WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD reads the deck r
+  ca8a19153 exit 1 | 2026-12-23 WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON expo
+
+per step, the row:
+  df5e50ba9  GATE ROUNDTRIP: FAIL (4) |  FAIL the first 40 frames of each flight link nothing  (links 3 / 0 / 0)
+  9bc7a13a5  GATE ROUNDTRIP: FAIL (1) |  ok the first 40 frames of each flight link nothing  (links 0 / 0 / 0)
+  453f54181  GATE ROUNDTRIP: FAIL (1) |  ok the first 40 frames of each flight link nothing  (links 0 / 0 / 0)
+  50c9b395a  GATE ROUNDTRIP: FAIL (5) |  FAIL the first 40 frames of each flight link nothing  (links 3 / 0 / 0)
+  9cb61420d  GATE ROUNDTRIP: FAIL (5) |  FAIL the first 40 frames of each flight link nothing  (links 3 / 0 / 0)
+  d19d34526  GATE ROUNDTRIP: FAIL (1) |  ok the first 40 frames of each flight link nothing  (links 0 / 0 / 0)
+  9102a55ea  GATE ROUNDTRIP: FAIL (5) |  FAIL the first 40 frames of each flight link nothing  (links 3 / 0 / 0)
+  020b98c99  GATE ROUNDTRIP: FAIL (5) |  FAIL the first 40 frames of each flight link nothing  (links 3 / 0 / 0)
+  7ae02843d  GATE ROUNDTRIP: FAIL (9) |  FAIL the first 40 frames of each flight link nothing  (links 3 / 0 / 0)
+  ca8a19153  GATE ROUNDTRIP: FAIL (7) |  FAIL the first 40 frames of each flight link nothing  (links 3 / 0 / 0)
+
+run.log:
+  start 2026-12-24T06:22:20Z HEAD ae126828ec0d9e368335903dd10e9c5c5914279e
+  PROBE: bash /tmp/reds-bis/p_rt2.sh
+  BAD end df5e50ba969b87d2500f7e4d505e6557bae449c3 probe exit 1
+  GOOD candidate 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 probe exit 0
+  == stage 1: first-parent 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44..df5e50ba969b87d2500f7e4d505e6557bae449c3
+  Bisecting: 21 revisions left to test after this (roughly 5 steps)
+  [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
+  stage 1 first bad: 020b98c9964105f72b40954b1755c49cd342d776 2026-12-23 brutus-1: merge wx-menu-1 (7ae02843d)
+  == stage 2: inside the merge, d19d345262468df5ea2b6129cbfccc3b42a66dd1..020b98c9964105f72b40954b1755c49cd342d776
+  Bisecting: 0 revisions left to test after this (roughly 1 step)
+  [7ae02843da4cec53773d00c5a3304f3662f2b40b] WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD reads the deck rows in the weather menu; HANDOVER
+  stage 2 first bad: ca8a19153ad1e40778399bef72a2747d225f8ed3 2026-12-23 WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON export/import; GATE WXMENU
+  done 2026-12-24T09:03:46Z
+  END 0
