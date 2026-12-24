@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T12:20:42Z (UTC)
+- updated: 2026-12-24T12:31:05Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. Nothing running HERE; gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (deform-sizedgates2 F here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -21,6 +21,8 @@
 
 - For "* Planes · fleet fixes", from the roster-cards helper (more jobs sent to it directly):
   - ws554b-g3 DONE on f97af3b3 -> claude/ci-results-ws554b-g3 (016571cc3). Both steps (--nopose; with the hold) 'GATE DIAG: FAIL (1 row(s) differ)': gearRetFrac DIFFER 48, 'AS A MULTISET: 51 object(s) only the short way holds, 51 only the long way; the resolved spec DIFFERS'. 'SPEC DIFFERS at 13 path(s)', the same in both: spec.gear.retract.lift.mains (short 1.0038 vs long 1.2243), and wells 0/1 x.0/x.1, lv.1, span.0/span.1, wingL (short 30.598 vs long 98.056). The short way writes from republishCrew (_cage_ui.js:5159), the long way from footwellSet (_cage_crew.js:3499).
+  - ws554d-g1 DONE on fa4d979a7 (build 8bc593f400ad) -> claude/ci-results-ws554d-g1 (d5312ec5a): INSTANTREL 3/3 PASS; INSTANT, FLYPOSE, GARAGEBUGS, UISMOKE, UISMOKE-PHONE, GEAR, RETRACT, COMMITHYGIENE PASS. DERIVED: 14 shards PASS, 2 FAIL (shard 10: list:126 Baron engNacAt DIFFER 461/479/479; shard 12: list:58 PC-6 on Wiplines stand DIFFER 14, spec noise), 2 CUT (shards 6 and 8, ETIMEDOUT, NO VERDICT). Both FAIL planes FAIL the same on the base 1c53c0eea (_derived_check.js --planes 126,58): BASE TOO.
+  - ws554d-g2 DROPPED at your word (its INSTANT stopped). ws554d-g3 on 4d485e735 RUNNING on roster-cards (INSTANT; INSTANTREL jobs=2; DERIVED, FLYPOSE, PRECISE, GARAGEBUGS, UISMOKE, UISMOKE-PHONE, COMMITHYGIENE; reds re-run on 72aa4cc9f then 1c53c0eea), ~6 h -> claude/ci-results-ws554d-g3.
   - ws554b3-g1 DONE on 1c53c0eea (build 1d84ed0fca43) -> claude/ci-results-ws554b3-g1 (4da847303): DIAG dc3 gearRetFrac --specdiff PASS ('same (noise 3)', 1249 objects); INSTANTREL (jobs=2) 3/3 PASS; INSTANT, GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, GARAGEBUGS, COMMITHYGIENE PASS. JOINPARITY 1 FAIL 'no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js', the same row word for word on the base c361a101f (base, not branch-only).
   - ws554b-g6 DONE on aaf921ff3 (build d818d1613457) -> claude/ci-results-ws554b-g6 (50419ffef): THE FIX WORKS, all green. DIAG gearRetFrac --nopose --specdiff 'GATE DIAG: PASS' (gearRetFrac 'same (noise 3)', the cowl table ok); INSTANTREL (jobs=2) 3/3 shards PASS; GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, GARAGEBUGS, COMMITHYGIENE PASS. No red rows. (The helper's first partial push carried master's tree by mistake; a follow-up commit, not a force-push, left only ci/ws554b-g6/.)
   - ws554b-g5 DONE on fa712a150 (build 8b33697f19a8) -> claude/ci-results-ws554b-g5 (794704420). The fix does NOT clear the DC-3 gearRetFrac difference:
@@ -32,6 +34,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
+- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F HERE since 12:31Z; M offered to baron-1. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 to batch 24, roster-cards 25-38, garageids-2 39-51) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
@@ -39,6 +42,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- reds-fullbr-4 (from * A0 REDS): CANCELLED by * A0 REDS before it started (both messages arrived together); nothing run. A note is on claude/ci-results-reds-fullbr-4.
 - planes-skisbis-2 (from * Planes; 6 points x 5 builds, each built; HERE 11:34-11:50Z): DONE. cub, jodel, carbon_cub_ss move their def only at b1bf1f6a8 (ws553-dash-a-3; 1 leaf each: spec.systems.layoutV absent -> 2). metal and floats move def+sheet+steps at 6f3555491 (planes-cabin-1-2). 7dd1884f5 = master, b1bf1f6a8 = df5e50ba9 and 6f3555491 = the tip, for all five. out: claude/ci-results-planes-skisbis-2
 - planes-skisbis-1 (from * Planes; brutus tip ca43f895e built; HERE 10:56-11:35Z): DONE.
   - GATE SKIS: FAIL (5). The --bless (in the throwaway worktree, never committed) changes exactly the 5 expected records and no other.
