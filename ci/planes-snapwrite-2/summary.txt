@@ -24,7 +24,7 @@ The patch: snap.patch = the write's source changes only (flyDiy/src, text). git 
    flyDiy/tools/flight_core.js         |   58 +-
    flyDiy/version.json                 |    2 +-
    11 files changed, 73 insertions(+), 9555 deletions(-)
-  No binary file moved (0 binaries in git diff --numstat). The full diff including the rebuilt files is snap_full_with_rebuilt_files.patch.txt.
+  No binary file moved (0 binaries in git diff --numstat). (The rebuilt files' diff is not pushed: built files are never pushed from here.)
 
 The moved fields, per snapshot record, before -> after (fields.txt):
   72_contract_data.js [design c172stol] massKg 1132 -> 1123; emptyKg 780 -> 770; toM 168 -> 165
