@@ -1,5 +1,399 @@
-RUNNING since start on WORKER-4 (arms in order E, D, H, H0); arms done, one labelled JSON line each, word for word:
+DONE fc-prof-1 (WORKER-4): four arms, each alone on the machine, a fresh worktree at its SHA, built (uncommitted). One labelled JSON line per arm, word for word:
 E {"q":"gfx=laptop","garageS":194.18,"worldS":1.051,"steps":{},"ring":null,"fill":{"gens":92,"walkMs":289.9100000063281,"buildMs":14.720000000321306,"lastMs":1.0200000000222644,"maxMs":29.670000000647633,"frameMax":8.810000000192304,"trees":171479,"townMiss":11,"queued":0,"live":64,"busy":false},"kinds":[]}
 D {"q":"gfx=laptop","garageS":194.342,"worldS":0.765,"steps":{},"ring":null,"fill":{"gens":92,"walkMs":1641.8300000358367,"buildMs":73.46000000160348,"lastMs":4.030000000087966,"maxMs":71.69000000156484,"frameMax":8.160000000178115,"trees":171479,"townMiss":11,"queued":0,"live":64,"busy":false,"mode":"flat","budgetMs":4,"fillMs":0.03,"overMs":0,"maxOverMs":0.3,"unitMs":0.01,"maxUnitMs":0.4,"walkSeg":32},"kinds":[]}
 H {"q":"gfx=laptop","garageS":175.9,"worldS":0.971,"steps":{},"ring":null,"fill":{"gens":92,"walkMs":1641.8300000358377,"buildMs":73.40000000160217,"lastMs":4.030000000087966,"maxMs":71.69000000156484,"frameMax":20.070000000438085,"trees":171479,"townMiss":11,"queued":0,"live":64,"busy":false,"mode":"flat","budgetMs":4,"fillMs":0.03,"overMs":0,"maxOverMs":0.32,"unitMs":0.01,"maxUnitMs":0.4,"walkSeg":32},"kinds":[]}
 H0 {"q":"gfx=laptop&fillhold=0","garageS":160.127,"worldS":0.828,"steps":{},"ring":null,"fill":{"gens":92,"walkMs":1641.8300000358377,"buildMs":73.40000000160217,"lastMs":4.030000000087966,"maxMs":71.69000000156484,"frameMax":20.070000000438085,"trees":171479,"townMiss":11,"queued":0,"live":64,"busy":false,"mode":"flat","budgetMs":4,"fillMs":0.03,"overMs":0,"maxOverMs":0.32,"unitMs":0.01,"maxUnitMs":0.4,"walkSeg":32},"kinds":[]}
+
+=== E: node tools/_cpuprof_top.js <E profile> 40 render_world
+profile prof_E/CPU.20261224.161412.6800.0.001.cpuprofile: 195248 ms sampled
+-- by self time
+    338.2    8875.3  walkRows render_world.js:7071
+    306.3    2297.3  Object.assign.heightAt render_world.js:9281
+    216.0     282.7  measure render_world.js:3712
+    206.0    6019.9  colorAt render_world.js:2300
+    199.1     199.1  rgbTexels render_world.js:2626
+    195.5    3532.0  standRocks render_world.js:1148
+    191.2   99115.5  buildWorldSceneSteps render_world.js:82
+    178.8     178.8  pk4Fill render_world.js:2736
+    162.9     248.3  patchOf render_world.js:3752
+    158.4    6626.1  bakeGroundSteps render_world.js:2349
+    153.8   11014.8  worldUpdate render_world.js:9683
+    151.3    1050.2   render_world.js:1236
+    140.8     319.3  RINGLOD.update render_world.js:3474
+    129.1     404.3  premTreeEx render_world.js:2198
+    125.2     455.1  buildGen render_world.js:7217
+    119.2     119.2  nearTree render_world.js:2144
+     94.5      95.6  vnoise render_world.js:6252
+     91.6     490.2   render_world.js:2569
+     77.8    1315.3  shedNodeAt render_world.js:8500
+     77.3    9454.2  fillStep render_world.js:7967
+     75.1     178.5  build render_world.js:3412
+     71.5      71.5  make render_world.js:2743
+     69.9    3606.2   render_world.js:9307
+     65.6    4103.4   render_world.js:6387
+     65.3     154.8  stripLodAdd render_world.js:9076
+     58.9     116.0  speciesWeight render_world.js:6261
+     56.6    5790.7  stripGeoOf render_world.js:1018
+     55.8    1040.3  dayApply render_world.js:9952
+     50.8     952.0  waterDrawY render_world.js:10211
+     49.4      86.2  mergeShell render_world.js:8401
+     48.8    1075.2  slope8 render_world.js:2217
+     46.7     647.9  FINE.build render_world.js:3547
+     45.4    1722.6  refreshGroundSteps render_world.js:9604
+     44.1     975.2  forestHere render_world.js:2246
+     43.8     112.9  lodUpdate render_world.js:6707
+     38.3     688.5  FINE.update render_world.js:3571
+     38.3    1044.8  groundH render_world.js:1150
+     37.9     602.8  poolPick render_world.js:6279
+     37.1      37.1  y render_world.js:3428
+     35.9     141.6   render_world.js:3963
+-- by total time
+    191.2   99115.5  buildWorldSceneSteps render_world.js:82
+    153.8   11014.8  worldUpdate render_world.js:9683
+     77.3    9454.2  fillStep render_world.js:7967
+      6.5    8880.5  walk render_world.js:7059
+    338.2    8875.3  walkRows render_world.js:7071
+     14.2    6696.8  fillUpdate render_world.js:7827
+     28.1    6649.7  standStrip render_world.js:9216
+    158.4    6626.1  bakeGroundSteps render_world.js:2349
+    206.0    6019.9  colorAt render_world.js:2300
+     56.6    5790.7  stripGeoOf render_world.js:1018
+     65.6    4103.4   render_world.js:6387
+      3.3    3751.4  next render_world.js:10228
+     69.9    3606.2   render_world.js:9307
+    195.5    3532.0  standRocks render_world.js:1148
+      2.3    2785.6  prewarm render_world.js:8082
+    306.3    2297.3  Object.assign.heightAt render_world.js:9281
+     45.4    1722.6  refreshGroundSteps render_world.js:9604
+     77.8    1315.3  shedNodeAt render_world.js:8500
+     27.0    1131.4  codeAt render_world.js:6362
+     10.4    1114.2  polishedShell render_world.js:8279
+      1.4    1077.9  slopeAt render_world.js:2218
+     48.8    1075.2  slope8 render_world.js:2217
+    151.3    1050.2   render_world.js:1236
+     38.3    1044.8  groundH render_world.js:1150
+     55.8    1040.3  dayApply render_world.js:9952
+      1.1    1020.2  setPlayerSheds render_world.js:10303
+     44.1     975.2  forestHere render_world.js:2246
+     50.8     952.0  waterDrawY render_world.js:10211
+     27.1     762.4  derelictShell render_world.js:8334
+      2.2     743.1  premisesPrewarm render_world.js:10295
+     38.3     688.5  FINE.update render_world.js:3571
+     46.7     647.9  FINE.build render_world.js:3547
+     12.8     607.3  groundAtPt render_world.js:2214
+     37.9     602.8  poolPick render_world.js:6279
+     29.4     573.7  mkBatches render_world.js:1265
+      9.4     560.2  H render_world.js:3539
+     91.6     490.2   render_world.js:2569
+    125.2     455.1  buildGen render_world.js:7217
+     15.8     455.0  groundAt render_world.js:6246
+      7.3     451.5   render_world.js:1271
+
+=== E: node tools/_cpuprof_top.js <E profile> 25 28c_biomes
+profile prof_E/CPU.20261224.161412.6800.0.001.cpuprofile: 195248 ms sampled
+-- by self time
+    387.6    4492.2  build 28c_biomes.js:159
+    314.1     315.3  knobs 28c_biomes.js:99
+     82.0    4628.7  at 28c_biomes.js:170
+     32.8     112.9  B.shoreHere 28c_biomes.js:202
+     30.4      64.1  B.edgeCanIn 28c_biomes.js:201
+     24.7      65.8  B.edgeBandAt 28c_biomes.js:198
+      8.1       8.1  B.edgeReachMax 28c_biomes.js:197
+      8.0       8.0  smooth 28c_biomes.js:87
+      7.1       7.1  B.density 28c_biomes.js:214
+      6.9       8.1  B.edgeReachAt 28c_biomes.js:196
+      4.7       5.9  vnoise 28c_biomes.js:90
+      3.5      15.4  B.codeOf 28c_biomes.js:127
+      1.2       1.2  hsh 28c_biomes.js:89
+      1.2       7.0  B.mixHere 28c_biomes.js:209
+      1.2       1.2  B.subCode 28c_biomes.js:137
+      1.2       1.2  B.mixAt 28c_biomes.js:203
+      1.2       1.2  make 28c_biomes.js:93
+      1.1       1.1  B.mixOf 28c_biomes.js:204
+      1.1     302.2  hold 28c_biomes.js:125
+-- by total time
+     82.0    4628.7  at 28c_biomes.js:170
+    387.6    4492.2  build 28c_biomes.js:159
+    314.1     315.3  knobs 28c_biomes.js:99
+      1.1     302.2  hold 28c_biomes.js:125
+     32.8     112.9  B.shoreHere 28c_biomes.js:202
+     24.7      65.8  B.edgeBandAt 28c_biomes.js:198
+     30.4      64.1  B.edgeCanIn 28c_biomes.js:201
+      3.5      15.4  B.codeOf 28c_biomes.js:127
+      6.9       8.1  B.edgeReachAt 28c_biomes.js:196
+      8.1       8.1  B.edgeReachMax 28c_biomes.js:197
+      8.0       8.0  smooth 28c_biomes.js:87
+      7.1       7.1  B.density 28c_biomes.js:214
+      1.2       7.0  B.mixHere 28c_biomes.js:209
+      4.7       5.9  vnoise 28c_biomes.js:90
+      1.2       1.2  hsh 28c_biomes.js:89
+      1.2       1.2  B.subCode 28c_biomes.js:137
+      1.2       1.2  B.mixAt 28c_biomes.js:203
+      1.2       1.2  make 28c_biomes.js:93
+      1.1       1.1  B.mixOf 28c_biomes.js:204
+
+=== D: node tools/_cpuprof_top.js <D profile> 40 render_world
+profile prof_D/CPU.20261224.161800.7414.0.001.cpuprofile: 195127 ms sampled
+-- by self time
+    376.3    4929.6  walkRows render_world.js:7083
+    260.4     415.8  measure render_world.js:3712
+    254.4    2043.0  Object.assign.heightAt render_world.js:9353
+    242.6   13064.2  worldUpdate render_world.js:9755
+    219.2     457.3  RINGLOD.update render_world.js:3474
+    213.3    6081.8  colorAt render_world.js:2300
+    202.9   96363.6  buildWorldSceneSteps render_world.js:82
+    192.1    3306.9  standRocks render_world.js:1148
+    168.3     262.7  patchOf render_world.js:3752
+    166.7     166.7  rgbTexels render_world.js:2626
+    157.3     157.3  pk4Fill render_world.js:2736
+    154.8    6633.8  bakeGroundSteps render_world.js:2349
+    146.2    1012.0   render_world.js:1236
+    134.3     408.7  buildGen render_world.js:7234
+    131.6     383.7  premTreeEx render_world.js:2198
+    118.7   10088.2  fillStep render_world.js:8028
+    117.2    1985.7  dayApply render_world.js:10024
+    114.7     235.8  build render_world.js:3412
+    103.4     521.4   render_world.js:2569
+     98.8      98.8  nearTree render_world.js:2144
+     96.2      96.2  recGrid render_world.js:5914
+     89.8      89.8  vnoise render_world.js:6252
+     84.0     246.9  lodUpdate render_world.js:6707
+     84.0    3393.1   render_world.js:9379
+     82.7     153.6  nearTag render_world.js:2032
+     78.5     669.0  FINE.update render_world.js:3571
+     68.5    1186.4  shedNodeAt render_world.js:8572
+     64.3     141.8  stripLodAdd render_world.js:9148
+     63.0    5329.5  stripGeoOf render_world.js:1018
+     60.0      60.0  make render_world.js:2743
+     53.3      85.2  mergeShell render_world.js:8473
+     50.9    4121.2   render_world.js:6387
+     48.2     476.1  mkBatches render_world.js:1265
+     47.2      94.9  speciesWeight render_world.js:6261
+     46.5      60.3  seaUpdate render_world.js:4193
+     45.0    1107.4  codeAt render_world.js:6362
+     45.0     183.2  BIO.over render_world.js:6210
+     44.4     173.9  lakeShoreSteps render_world.js:2509
+     43.0     916.6  waterDrawY render_world.js:10283
+     38.7     958.9  groundH render_world.js:1150
+-- by total time
+    202.9   96363.6  buildWorldSceneSteps render_world.js:82
+    242.6   13064.2  worldUpdate render_world.js:9755
+    118.7   10088.2  fillStep render_world.js:8028
+    154.8    6633.8  bakeGroundSteps render_world.js:2349
+      6.9    6256.8  fillUpdate render_world.js:7871
+     21.1    6147.0  standStrip render_world.js:9288
+    213.3    6081.8  colorAt render_world.js:2300
+     63.0    5329.5  stripGeoOf render_world.js:1018
+      9.2    4940.1  walk render_world.js:7071
+    376.3    4929.6  walkRows render_world.js:7083
+      4.6    4575.8  edgeWarm render_world.js:8024
+     50.9    4121.2   render_world.js:6387
+     13.0    3879.0  prewarm render_world.js:8154
+      1.2    3470.0  next render_world.js:10300
+     84.0    3393.1   render_world.js:9379
+    192.1    3306.9  standRocks render_world.js:1148
+    254.4    2043.0  Object.assign.heightAt render_world.js:9353
+    117.2    1985.7  dayApply render_world.js:10024
+     36.5    1791.7  refreshGroundSteps render_world.js:9676
+     68.5    1186.4  shedNodeAt render_world.js:8572
+     45.0    1107.4  codeAt render_world.js:6362
+    146.2    1012.0   render_world.js:1236
+     11.3    1011.3  slopeAt render_world.js:2218
+      7.3    1008.5  polishedShell render_world.js:8351
+     37.0     997.7  slope8 render_world.js:2217
+     29.2     971.8  forestHere render_world.js:2246
+     38.7     958.9  groundH render_world.js:1150
+     43.0     916.6  waterDrawY render_world.js:10283
+      1.1     705.8  premisesPrewarm render_world.js:10367
+     78.5     669.0  FINE.update render_world.js:3571
+     19.9     663.9  derelictShell render_world.js:8406
+     16.3     598.2  groundAtPt render_world.js:2214
+     22.1     589.3  FINE.build render_world.js:3547
+     23.8     576.4  poolPick render_world.js:6279
+      9.3     537.4  H render_world.js:3539
+    103.4     521.4   render_world.js:2569
+     48.2     476.1  mkBatches render_world.js:1265
+     21.0     466.1  groundAt render_world.js:6246
+    219.2     457.3  RINGLOD.update render_world.js:3474
+    260.4     415.8  measure render_world.js:3712
+
+=== D: node tools/_cpuprof_top.js <D profile> 25 28c_biomes
+profile prof_D/CPU.20261224.161800.7414.0.001.cpuprofile: 195127 ms sampled
+-- by self time
+    979.6     985.8  knobs 28c_biomes.js:99
+    170.8    4292.0  rows 28c_biomes.js:164
+    135.8     135.8  finish 28c_biomes.js:179
+     61.0      61.0  at 28c_biomes.js:191
+     42.8    4571.2  at.warm 28c_biomes.js:206
+     37.7      80.9  B.edgeCanIn 28c_biomes.js:235
+     34.0     107.0  B.shoreHere 28c_biomes.js:236
+     32.1      32.1  start 28c_biomes.js:162
+     16.4      64.0  B.edgeBandAt 28c_biomes.js:232
+     15.2      15.2  B.edgeReachAt 28c_biomes.js:230
+     10.6      10.6  B.mixAt 28c_biomes.js:237
+     10.2      10.2  smooth 28c_biomes.js:87
+      7.0     965.2  hold 28c_biomes.js:125
+      5.8       5.8  B.edgeReachMax 28c_biomes.js:231
+      5.7       5.7  vnoise 28c_biomes.js:90
+      4.6       4.6  B.density 28c_biomes.js:248
+      3.4      36.7  B.codeOf 28c_biomes.js:127
+      2.3       2.3  B.subCode 28c_biomes.js:137
+      1.3       1.3  evict 28c_biomes.js:190
+      1.2       1.2  hsh 28c_biomes.js:89
+      1.2       7.0  B.mixHere 28c_biomes.js:243
+-- by total time
+     42.8    4571.2  at.warm 28c_biomes.js:206
+    170.8    4292.0  rows 28c_biomes.js:164
+    979.6     985.8  knobs 28c_biomes.js:99
+      7.0     965.2  hold 28c_biomes.js:125
+    135.8     135.8  finish 28c_biomes.js:179
+     34.0     107.0  B.shoreHere 28c_biomes.js:236
+     37.7      80.9  B.edgeCanIn 28c_biomes.js:235
+     16.4      64.0  B.edgeBandAt 28c_biomes.js:232
+     61.0      61.0  at 28c_biomes.js:191
+      3.4      36.7  B.codeOf 28c_biomes.js:127
+     32.1      32.1  start 28c_biomes.js:162
+     15.2      15.2  B.edgeReachAt 28c_biomes.js:230
+     10.6      10.6  B.mixAt 28c_biomes.js:237
+     10.2      10.2  smooth 28c_biomes.js:87
+      1.2       7.0  B.mixHere 28c_biomes.js:243
+      5.8       5.8  B.edgeReachMax 28c_biomes.js:231
+      5.7       5.7  vnoise 28c_biomes.js:90
+      4.6       4.6  B.density 28c_biomes.js:248
+      2.3       2.3  B.subCode 28c_biomes.js:137
+      1.3       1.3  evict 28c_biomes.js:190
+      1.2       1.2  hsh 28c_biomes.js:89
+
+=== H: node tools/_cpuprof_top.js <H profile> 40 render_world
+profile prof_H/CPU.20261224.162145.8333.0.001.cpuprofile: 176889 ms sampled
+-- by self time
+    276.0    3492.7  walkRows render_world.js:7097
+    260.8    1874.8  Object.assign.heightAt render_world.js:9379
+    216.6     300.0  measure render_world.js:3720
+    190.5    3023.0  standRocks render_world.js:1148
+    178.8   89635.4  buildWorldSceneSteps render_world.js:82
+    170.9   10149.7  worldUpdate render_world.js:9781
+    160.1     324.1  RINGLOD.update render_world.js:3482
+    158.5    5178.9  colorAt render_world.js:2308
+    158.2     158.2  rgbTexels render_world.js:2634
+    151.7     220.8  patchOf render_world.js:3760
+    124.5    5628.4  bakeGroundSteps render_world.js:2357
+    123.6     431.0  buildGen render_world.js:7248
+    116.7     342.5  premTreeEx render_world.js:2206
+    113.1     113.1  nearTree render_world.js:2152
+    112.0     830.1   render_world.js:1243
+    109.3     109.3  pk4Fill render_world.js:2744
+    109.0     109.0  recGrid render_world.js:5922
+    105.4    8521.2  fillStepRun render_world.js:8053
+     95.4      97.6  vnoise render_world.js:6260
+     90.3     438.6   render_world.js:2577
+     88.3     170.4  pk2 render_world.js:2751
+     84.3    1393.8  dayApply render_world.js:10050
+     82.2      82.2  make render_world.js:2751
+     76.5    1056.8  shedNodeAt render_world.js:8598
+     72.6     161.7  build render_world.js:3420
+     68.0    3096.6   render_world.js:9405
+     66.3     604.6  FINE.update render_world.js:3579
+     60.6     209.4  lodUpdate render_world.js:6715
+     58.7     137.7  stripLodAdd render_world.js:9174
+     56.5     117.6  nearTag render_world.js:2040
+     53.6    4897.2  stripGeoOf render_world.js:1018
+     53.6     105.3  speciesWeight render_world.js:6269
+     53.5     924.0  slope8 render_world.js:2225
+     48.9    3588.4  walk render_world.js:7085
+     44.6    3935.2   render_world.js:6395
+     44.2      78.2  mergeShell render_world.js:8499
+     41.3     156.2   render_world.js:1236
+     41.1     151.1  BIO.over render_world.js:6218
+     41.0     464.0  mkBatches render_world.js:1272
+     39.1      56.0   render_world.js:2028
+-- by total time
+    178.8   89635.4  buildWorldSceneSteps render_world.js:82
+    170.9   10149.7  worldUpdate render_world.js:9781
+     30.0    8553.4  fillStep render_world.js:8050
+    105.4    8521.2  fillStepRun render_world.js:8053
+     19.6    5657.3  standStrip render_world.js:9314
+    124.5    5628.4  bakeGroundSteps render_world.js:2357
+      1.2    5206.6  fillUpdate render_world.js:7885
+    158.5    5178.9  colorAt render_world.js:2308
+     53.6    4897.2  stripGeoOf render_world.js:1018
+      2.3    4333.8  edgeWarm render_world.js:8039
+     44.6    3935.2   render_world.js:6395
+     48.9    3588.4  walk render_world.js:7085
+    276.0    3492.7  walkRows render_world.js:7097
+      1.3    3371.4  prewarm render_world.js:10345
+      1.7    3370.1  prewarm render_world.js:8180
+      2.4    3177.9  next render_world.js:10326
+     68.0    3096.6   render_world.js:9405
+    190.5    3023.0  standRocks render_world.js:1148
+    260.8    1874.8  Object.assign.heightAt render_world.js:9379
+     32.0    1395.2  refreshGroundSteps render_world.js:9702
+     84.3    1393.8  dayApply render_world.js:10050
+     76.5    1056.8  shedNodeAt render_world.js:8598
+     30.3    1008.8  codeAt render_world.js:6370
+     11.9     937.0  slopeAt render_world.js:2226
+     53.5     924.0  slope8 render_world.js:2225
+     32.6     888.0  forestHere render_world.js:2254
+      2.2     874.1  polishedShell render_world.js:8377
+     36.2     839.6  waterDrawY render_world.js:10309
+    112.0     830.1   render_world.js:1243
+     27.9     820.3  groundH render_world.js:1150
+      1.1     781.7  setPlayerSheds render_world.js:8733
+      2.4     611.9  premisesPrewarm render_world.js:10393
+     66.3     604.6  FINE.update render_world.js:3579
+     21.9     548.8  groundAtPt render_world.js:2222
+     14.0     544.1  derelictShell render_world.js:8432
+     31.3     541.5  poolPick render_world.js:6287
+     18.4     538.3  FINE.build render_world.js:3555
+     11.6     480.0  H render_world.js:3547
+     41.0     464.0  mkBatches render_world.js:1272
+     90.3     438.6   render_world.js:2577
+
+=== H: node tools/_cpuprof_top.js <H profile> 25 28c_biomes
+profile prof_H/CPU.20261224.162145.8333.0.001.cpuprofile: 176889 ms sampled
+-- by self time
+    158.9    4095.3  rows 28c_biomes.js:164
+    102.2     102.2  finish 28c_biomes.js:179
+     67.8      70.1  knobs 28c_biomes.js:99
+     44.6    4331.5  at.warm 28c_biomes.js:206
+     38.8      38.8  at 28c_biomes.js:191
+     35.7      68.7  B.edgeCanIn 28c_biomes.js:235
+     32.9     107.0  B.shoreHere 28c_biomes.js:236
+     31.9      31.9  start 28c_biomes.js:162
+     12.7      59.3  B.edgeBandAt 28c_biomes.js:232
+     12.6      12.6  B.edgeReachAt 28c_biomes.js:230
+     10.2      10.2  B.mixAt 28c_biomes.js:237
+      5.7       5.7  B.edgeReachMax 28c_biomes.js:231
+      4.7      39.8  B.codeOf 28c_biomes.js:127
+      3.5       4.7  B.subCode 28c_biomes.js:137
+      3.3       3.3  smooth 28c_biomes.js:87
+      2.4       2.4  vnoise 28c_biomes.js:90
+      2.3       2.3  B.density 28c_biomes.js:248
+      1.2      37.2  hold 28c_biomes.js:125
+      1.2       1.2  hsh 28c_biomes.js:89
+      1.2       1.2  B.mixOf 28c_biomes.js:238
+      1.2       1.2  make 28c_biomes.js:93
+      1.0       1.0  evict 28c_biomes.js:190
+-- by total time
+     44.6    4331.5  at.warm 28c_biomes.js:206
+    158.9    4095.3  rows 28c_biomes.js:164
+     32.9     107.0  B.shoreHere 28c_biomes.js:236
+    102.2     102.2  finish 28c_biomes.js:179
+     67.8      70.1  knobs 28c_biomes.js:99
+     35.7      68.7  B.edgeCanIn 28c_biomes.js:235
+     12.7      59.3  B.edgeBandAt 28c_biomes.js:232
+      4.7      39.8  B.codeOf 28c_biomes.js:127
+     38.8      38.8  at 28c_biomes.js:191
+      1.2      37.2  hold 28c_biomes.js:125
+     31.9      31.9  start 28c_biomes.js:162
+     12.6      12.6  B.edgeReachAt 28c_biomes.js:230
+     10.2      10.2  B.mixAt 28c_biomes.js:237
+      5.7       5.7  B.edgeReachMax 28c_biomes.js:231
+      3.5       4.7  B.subCode 28c_biomes.js:137
+      3.3       3.3  smooth 28c_biomes.js:87
+      2.4       2.4  vnoise 28c_biomes.js:90
+      2.3       2.3  B.density 28c_biomes.js:248
+      1.2       1.2  hsh 28c_biomes.js:89
+      1.2       1.2  B.mixOf 28c_biomes.js:238
+      1.2       1.2  make 28c_biomes.js:93
+      1.0       1.0  evict 28c_biomes.js:190
