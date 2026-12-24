@@ -1,1 +1,34 @@
-RUNNING since 2026-12-24T23:36:02Z - reds-fullb2-5a at [CLOUD] WORKER-9 (own container, one lane, nothing beside it); ref 3d854a84c27e3d19210c3d96f2d6763cb9284177, built by the list's first line (never committed); list fullb2/reds-fullb2-5a.txt @ 832337700dc8. Logs and this summary pushed after every line.
+IN PROGRESS (4 of 14 lines done) - PASS 27 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 3d854a84c27e3d19210c3d96f2d6763cb9284177, built by line 00 of the list, never committed)
+
+One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
+
+STEADY20         PASS
+TREEPACKJS       PASS
+ENGID            PASS
+HWCOV            PASS
+FLOWNBAKE        PASS
+FLEET            PASS
+CARS             PASS
+ENGINE           PASS
+PROPS            PASS
+SEATS            PASS
+SAVE             PASS
+WORKBENCH        PASS
+STORAGE          PASS
+FLAPS            PASS
+QUADWIN          PASS
+PARKING          PASS
+PROJECTS         PASS
+BIOME            PASS
+LAWN             PASS
+FIN              PASS
+FLOATKIT         PASS
+HUB              PASS
+HULLOVER         PASS
+CITYHOST         PASS
+DMGLOOK          PASS
+GEOPARITY        PASS
+LIVERY10         PASS
+BENCHTIME        SKIPPED-TIMING (a performance.now() limit: "performance.now() - t0 < 6")
+DESIGNCHECK      RUNNING
+TANKMOUNT        RUNNING
