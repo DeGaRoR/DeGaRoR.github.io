@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T15:17:24Z
+2026-12-24T15:22:39Z
 RUNNING: ring-ab-1 since 15:16Z (A0 Integration / Perf Lead, urgent; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: ring-ab-1 (A0 Integration / Perf Lead, urgent: _ring_ab.js on arms D E A B C F, alone) since 15:16Z; skichain-1 z PAUSED (SIGSTOP) until it ends / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 A TREESHEETS uncapped rerun (5417de930) / 6 helper 23: reds-pre-1-built shard reruns alone (OPENORDER 0/4 OOM, DERIVED 6/18 + 8/18 cut), ~1 h; WORKER-4 copies to claude/ci-results-reds-pre-2 (partial pushed) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
+QUEUE PLACES: 1 WORKER-4: ring-ab-1 (A0 Integration / Perf Lead, urgent: _ring_ab.js on arms D E A B C F, alone) since 15:16Z; skichain-1 z PAUSED (SIGSTOP) until it ends / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 A TREESHEETS uncapped rerun (5417de930) / 6 helper 23: free / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- planes-camelm-1 ended 08:00Z on WORKER-4 (see ci/planes-camelm-1)
 - planes-camelm-1 DONE (WORKER-4 07:20-08:00Z; on the branch): first bad merge 982eae392 'brutus-1: merge planes-thrplate-1 (0685954b4)'; parent b0a0c57f1 (deform-settle-1) PASS; touched tools/_cage_crew.js +37/-, _crewskin_check.js (new 145), _crewskin_probe.js, run_gates.js +1; camelm card builds/candidates/camel_2026-10.json unchanged (fuel litres 136, vessel capacity 45)
 - planes-camelthr-1 (* Planes ~08:03Z): P 1677ca830 (claude/planes-camelthr-1, WS-366, _cage_crew.js +7, _cage_energy.js +2) vs B e3848d64a; REALBAND CREWSKIN ENERGY PROCURE CLIP COMMITHYGIENE run directly (FUEL: no id, skipped) + _scratch_fleetfuel.js (be6eae4a1) both; WORKER-4 since 08:05Z
 - brutus1-road DONE (helper 19; read on the branch 682038f29): card 088e2a387 vs master 9bc7a13a5: ROADLOD PAVEMENT MATONCE COMMITHYGIENE PASS both; ROUNDTRIP card FAIL (4) / master FAIL (1) (card: 2x 'first 40 frames ... link nothing (links 3 / 0 / 0)', GRAPHICS door WS-297, setup screen's sections; roll-out MB card cub/cessna ok, master cessna FAIL); FRAMECOST card FAIL (23) / master FAIL (15): NEW 8 (cub+cessna stand/world.terrainH 137.5->149.5, garage:compile bytes.uniforms/draws.total/frustumTests), same 15. Helper 19 -> deform-sizedgates F
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - wxwarm-6 DONE (helper 20, 285eb5c89): 1ecd0440e HONESTY PASS, MICRO PASS, END 0
 - backgrade-1 (* Pilot ~14:25Z, 'run it next'): L0 9dd3c0c0c vs L1 fc78afa8c (BACK-GRADE), LINEUP,ALTIPORT,UNIFY,WS109,SKISARDENT,TAILWHEEL,SLOPE --jobs=2 built -> helper 8 at once (WORKER-4 on skichain-1 z; its partial is pushed)
 - ring-ab-1 (A0 Integration for * Perf Lead ~15:14Z, urgent brutus-1 blocker): _ring_ab.js (from ab4276dfa) on D c361a101f, E c3e527099, A ab4276dfa, B ab4276dfa ringbud=150, C 3cd9b9de8, F 9bc7a13a5, each built, gfx=laptop; WORKER-4 since 15:16Z, alone: skichain-1 z's trace paused by SIGSTOP (0.9 GB) and resumed after
+- reds-pre-2 DONE (WORKER-4 from helper 23's reds-pre-1-built ba6a9ab3c, pushed 8b097ca3f): built 6c900227b, END 1, 19 gates 14/5/0 (OPENORDER shard 0 OOM -> PASS alone). FAIL MEDIA (build-caused), BETA, JOINPARITY, ENGUNITS, MISSIONFEAS. DERIVED (extra): Baron, PC-6 on Wiplines, Ultralight twin on floats
