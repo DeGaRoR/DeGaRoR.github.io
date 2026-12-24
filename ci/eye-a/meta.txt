@@ -7,3 +7,4 @@ S1-fetch: 2026-12-24T08:37:01Z -> 2026-12-24T08:38:00Z exit 0: git fetch -q orig
 S2-head: 2026-12-24T08:38:00Z -> 2026-12-24T08:38:00Z exit 0: test "$(git rev-parse HEAD)" = "c68b63423c3c3c6645ef14802441e7d3ac8360fa" && echo "HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa, checked" || { echo WRONG HEAD; exit 9; }
 HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa, checked
 S3-build: 2026-12-24T08:38:00Z -> 2026-12-24T08:38:03Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-24T08:38:12Z -> 2026-12-24T08:40:52Z exit 0: cd flyDiy && echo "RUN branch c68b63423 start $(date -u +%FT%TZ) $(date +%s) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --no-build --verbose --jobs=2 --only=CARS,DRIVETRAFFIC,NAMES,UISMOKE,INPUT > /workspace/worker6/eye-a-files/branch.log 2>&1; echo "RUN branch c68b63423 exit $? end $(date -u +%FT%TZ) $(date +%s)"

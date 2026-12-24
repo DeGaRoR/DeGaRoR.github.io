@@ -1,6 +1,8 @@
 RUNNING eye-a: batch 1 of 3 since 2026-12-24T08:38:08Z
-G1 (not run yet)
+G1 exit 0: cd flyDiy && echo "RUN branch c68b63423 start $(date -u +%FT%TZ) $(date +%s) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --no-build --verbose --jobs=2 --only=CARS,DRIVETRAFFIC,NAMES,UISMOKE,INPUT > /workspace/worker6/eye-a-files/branch.log 2>&1; echo "RUN branch c68b63423 exit $? end $(date -u +%FT%TZ) $(date +%s)"
+   RUN branch c68b63423 start 2026-12-24T08:38:12Z 1798101492 HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa
+   RUN branch c68b63423 exit 0 end 2026-12-24T08:40:52Z 1798101652
 G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(RUN |BASE ))
-files: ./ (6 files, from /workspace/worker6/eye-a-files)
+files: ./ (7 files, from /workspace/worker6/eye-a-files)
