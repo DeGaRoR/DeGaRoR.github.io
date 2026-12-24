@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T05:48:36Z
+2026-12-24T05:50:09Z
 RUNNING: flr-1 since 04:09Z (Pilot: part A probe on 21e1738d8, then part B p side on 0bc4cab21)
 QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: stone-cull-1 m side (URGENT) / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: flr-1-m (master 9bc7a13a5: 14 gates + APSMOOTH alone, for Pilot) / 6 helper 25: stone-cull-1 b side + joint out.txt (URGENT, World rocks, for brutus-1) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-glidercut DONE (helper 8; read on the branch 131887cad: summary + archae_r1 report.json spot-checked): all four cuts on 6922a4208, exit 0 (the ad589128a set kept in out/old/): archae_r0 members 52, kg 1.74, short 6, empty 81.21 -> 82.95, CG x 1.3228 -> 1.3198; archae_r1 (tailRootFrame=1) 58, 1.73, short 1 (HR-HB tail 1.03 elevUpD), 81.26 -> 82.99, 1.3238 -> 1.3205; ls4_r0 42, 3.22, short 6, 255.66 -> 258.88, 1.6765 -> 1.6807; ls4_r1 41, 2.52, short 7, 255.77 -> 258.29, 1.6769 -> 1.6799
 - deform-sizecore2 DONE (helper 8; read on the branch 637170f72): f450c8a40 build exit 0; GATE SIZECORE: PASS, exit 0, no FAIL rows (the GEN_SIZE_V 2 fix). Helper 8 now on reds-fccf-1 / heatfix-2 by claim (neither claimed at 20:58Z)
 - heatfix-1: helper 8 had claimed it (~21:00Z) before reading the drop; stopped past HEATNET, pushed 'DROPPED ... no verdicts' + DROPPED.txt on claude/ci-results-heatfix-1 (a605bc38b): nothing there is a result. Helper 8 now on reds-fccf-1, then heatfix-2 if unclaimed
 - heatnet-h1d-1 follow-ups (helper 25; read on the branch ce5a0a315): meta has 7 OOM kills word for word (5 branch, 2 master), node kills line up with branch INSTANT, branch STRIPINC, master INSTANT 'exit code null'; PHONETAP alone FAIL (2) both sides (SwiftShader, not a kill); master INSTANT rerun FAIL (4 rows DIFFER) like the branch; UISMOKE-PHONEFLY reworded. reds-fccf-1 claimed by helper 8; heatfix-2 -> helper 25 (unclaimed at 21:09Z)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-fcland-2 DONE (helper 9; read on the branch 9726fd48a, run.log END 0, full clone 02:01-04:20Z): stage 1 first bad 6f308818a (12-09 world-bench-2: merge master 2d9accb9d); stage 2 first bad 49b2979a0 'LADDER-2: the impostor bake's retries one a frame (hotfix 131's SHEDSHADOW row 8 red)', parent 901a031d2 good. Cub garage landing draws.total: good 12540 -> 49b2979a0 12933. A SECOND rise to 13189 lies on first-parent between 37972fc95 (12-16, 12933) and 0611353b4 (12-19, 13189), not bisected (threshold 12865 doesn't split it; ~13061 would). Helper 9 free
 - stone-cull-1 (* World · rocks & ground ~05:30Z, URGENT for brutus-1): b 6888e2e99 (claude/stone-cull-1, STONE-CULL) vs m c361a101f (claude/a0-brutus-1 tip, its parent); neither built -> build both; 10 gates --jobs=2, all ids on both. b -> helper 25 (writes out.txt), m -> helper 9 (claude/ci-results-stone-cull-1-m), in parallel
 - stone-cull-1 PARTIAL b (helper 25; read on the branch 6b12bb0cf): b 6888e2e99 9 PASS / 1 FAIL / 0 NV; PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'; no kills; m side (helper 9) pending
+- flr-1-m PARTIAL (helper 23; master 9bc7a13a5 m_gates.log): PASS 7 / FAIL 7 / NV 0 of 14 (FAIL: TAKEOFF ALTIPORT UNIFY TAILWHEEL TOW ARCHETYPES PILOTMATRIX); APSMOOTH alone running
