@@ -1,0 +1,13 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SPAWNSEAT,SIMWORKER-START,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS
+# HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+# UTC start 2026-12-24T03:50:40Z
+[run_gates] 0/11 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 300 s
