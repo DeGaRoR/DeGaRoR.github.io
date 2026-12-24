@@ -1,0 +1,17 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=DESIGN,NEWPLANE,NEWPLANE-BUILDS,WIRES,HITBOX,TANKMOUNT,DASH,WINGFLEX,JOINPARITY,COMMITHYGIENE
+# HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 checked
+# UTC start 2026-12-24T11:18:22Z
+[run_gates] 0/10 jobs done · running WINGFLEX 30 s, HITBOX 30 s
+[run_gates] 0/10 jobs done · running WINGFLEX 60 s, HITBOX 60 s
+[run_gates] 0/10 jobs done · running WINGFLEX 90 s, HITBOX 90 s
+[run_gates] 0/10 jobs done · running WINGFLEX 120 s, HITBOX 120 s
+[run_gates] 0/10 jobs done · running WINGFLEX 150 s, HITBOX 150 s
+[run_gates] 0/10 jobs done · running WINGFLEX 180 s, HITBOX 180 s
+[run_gates] 0/10 jobs done · running WINGFLEX 210 s, HITBOX 210 s
+[run_gates] 0/10 jobs done · running WINGFLEX 240 s, HITBOX 240 s
+[run_gates] 0/10 jobs done · running WINGFLEX 270 s, HITBOX 270 s
+[run_gates] 0/10 jobs done · running WINGFLEX 300 s, HITBOX 300 s
+[run_gates] 0/10 jobs done · running WINGFLEX 330 s, HITBOX 330 s
+[run_gates] 0/10 jobs done · running WINGFLEX 360 s, HITBOX 360 s
+[run_gates] 0/10 jobs done · running WINGFLEX 390 s, HITBOX 390 s
+[run_gates] 0/10 jobs done · running WINGFLEX 420 s, HITBOX 420 s

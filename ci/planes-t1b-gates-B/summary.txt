@@ -59,14 +59,14 @@ ARCHETYPES: shard 0/4 GATE ARCHETYPES: PASS; shard 1/4 GATE ARCHETYPES: PASS; sh
         FAIL   Caravan-alike: the circuit completes — null
         FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
         FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-DESIGN: (not run yet - B07)
-NEWPLANE: (not run yet - B07)
-NEWPLANE-BUILDS: (not run yet - B07)
-WIRES: (not run yet - B07)
-HITBOX: (not run yet - B07)
-TANKMOUNT: (not run yet - B07)
-DASH: (not run yet - B07)
-WINGFLEX: (not run yet - B07)
-JOINPARITY: (not run yet - B07)
-COMMITHYGIENE: (not run yet - B07)
+DESIGN: (running - B07)
+NEWPLANE: (running - B07)
+NEWPLANE-BUILDS: (running - B07)
+WIRES: (running - B07)
+HITBOX: (running - B07)
+TANKMOUNT: (running - B07)
+DASH: (running - B07)
+WINGFLEX: (running - B07)
+JOINPARITY: (running - B07)
+COMMITHYGIENE: (running - B07)
 
