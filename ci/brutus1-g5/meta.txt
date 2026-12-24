@@ -1,0 +1,13 @@
+job: brutus1-g5-a (a share of brutus1-g5, A0 Assist; via WORKER-2): DERIVED shards 9-17 of 18. Out: claude/ci-results-brutus1-g5-a under ci/brutus1-g5/
+CARD = df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1) in /workspace/wt, built here with node tools/build.js (never committed); MASTER = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 in /workspace/wtfix, BUILT: not built here
+each shard from flyDiy/: timeout 3000 node tools/_derived_check.js --shard=<i>/18 > a_card_DERIVED_s<NN>.log (master: a_master_DERIVED_s<NN>.log), '===== EXIT <code>' at its end; verdict from its own GATE DERIVED line only; exit 124 = cut = NO VERDICT
+card: checkout df5e50ba969b87d2500f7e4d505e6557bae449c3; git status --porcelain after checkout: clean
+card: built (exit 0): syntax OK, build b340fa917953 (never committed)
+a_card_DERIVED_s09.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 0.44 1.84 2.16 1/158 27571; start 2026-12-24T03:43:21Z
+a_card_DERIVED_s09.log: end 2026-12-24T04:00:48Z, ===== EXIT 0 2026-12-24T04:00:48Z
+a_card_DERIVED_s10.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 1.47 1.53 1.66 1/151 27695; start 2026-12-24T04:00:48Z
+a_card_DERIVED_s10.log: end 2026-12-24T04:20:21Z, ===== EXIT 1 2026-12-24T04:20:21Z
+a_card_DERIVED_s11.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 1.57 1.50 1.55 1/149 27748; start 2026-12-24T04:20:21Z
+a_card_DERIVED_s11.log: end 2026-12-24T04:30:10Z, ===== EXIT 0 2026-12-24T04:30:10Z
+a_card_DERIVED_s12.log: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3, checked; nproc 4, loadavg 1.63 1.64 1.61 1/150 27791; start 2026-12-24T04:30:10Z
+a_card_DERIVED_s12.log: end 2026-12-24T04:43:31Z, ===== EXIT 1 2026-12-24T04:43:31Z
