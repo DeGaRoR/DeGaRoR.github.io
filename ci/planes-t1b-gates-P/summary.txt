@@ -1,6 +1,6 @@
 DONE (B01-B06 here; B07 run by WORKER-7)
 B07 (ARCHETYPES): run by WORKER-7 (claude/ci-results-planes-t1b-gates, P-side/B07.log). Its stop messages reached this session late (49 and 24 min after sending), after B07 had already run here too (10:49-11:17Z, same SHA and build): B07.log kept as a second sample, GATE ARCHETYPES: PASS | PASS | FAIL (3) | PASS.
-B01-B06 here: 35 PASS / 7 FAIL / 0 NO VERDICT (42 gates)  [with this session's B07 too: 36 PASS / 7 FAIL]
+B01-B06 here: 36 PASS / 6 FAIL / 0 NO VERDICT (42 gates)  [with this session's B07 too: 36 PASS / 7 FAIL]
 ref fd1af7502cf651051f9069f0218d74db209d7205 (claude/planes-retire-t1-2); 43 gates; a killed/OOM gate is rerun alone --jobs=1 and counts by the rerun
 
 SUBSTEP: PASS [B01] GATE SUBSTEP: PASS
