@@ -1,0 +1,6 @@
+livery-defmap-gates (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+
+build: 9102b5bb4421 
+
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
