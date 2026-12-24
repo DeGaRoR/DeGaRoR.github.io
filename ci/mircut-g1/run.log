@@ -1,2 +1,5 @@
 build exit 0
 gates exit 1 wall 326 s
+red among WATER,FRAMECOST: 'FRAMECOST'
+master build exit 0
+master gates exit 1 wall 308 s
