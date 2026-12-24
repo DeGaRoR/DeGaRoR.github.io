@@ -1,0 +1,65 @@
+[run_gates] 1/3 jobs done · running LINEUP 30 s, SCENERYED 20 s
+[run_gates] 1/3 jobs done · running LINEUP 60 s, SCENERYED 50 s
+[run_gates] 2/3 jobs done · running LINEUP 90 s
+[run_gates] 2/3 jobs done · running LINEUP 120 s
+[run_gates] 2/3 jobs done · running LINEUP 150 s
+[run_gates] 2/3 jobs done · running LINEUP 180 s
+[run_gates] 2/3 jobs done · running LINEUP 210 s
+[run_gates] 2/3 jobs done · running LINEUP 240 s
+[run_gates] 2/3 jobs done · running LINEUP 270 s
+[run_gates] 2/3 jobs done · running LINEUP 300 s
+[run_gates] 2/3 jobs done · running LINEUP 330 s
+[run_gates] 2/3 jobs done · running LINEUP 360 s
+[run_gates] 2/3 jobs done · running LINEUP 390 s
+[run_gates] 2/3 jobs done · running LINEUP 420 s
+=== LINEUP ===
+FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>LINEUP>FLARE
+  FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>LINEUP>FLARE
+  FAIL jolene w17: no drop and no bounce after the first second - 3.15 m/s
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w6 (Old Community Runway) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w6 (Old Community Runway) has no stand: no park a plane taxis from)
+  selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 254)
+
+GATE ZONES: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 106 ms; 25000 cover / surface / tree samples 104 ms (the walk 10456 ms); the drag's edit 49 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 78 ms, traffic changed 34 ms, a point dragged 22 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 22 ms (editor + the composition a rebuild runs); road keys 31 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, zp_w2, zc_w2, zp_xw_rough, zc_xw_rough, zp_HOME, zc_HOME, zp_w3, zc_w3, zp_SEA, zp_mk_sea, zp_mn_strip, zc_mn_strip, zp_nv_strip, zc_nv_strip, zp_tw_ski, zc_tw_ski, zp_w5, zc_w5, zp_w6, zc_w6, zp_w7, zc_w7, zp_w4, zc_w4, zp_w8, zc_w8, zp_w1, zc_w1, zp_cb_sea, zp_mt_strip, zp_w9, zc_w9, zp_w10, zp_w11, zc_w11, zp_w12, zc_w12, zp_w13, zp_w14, zc_w14, zp_w15, zc_w15, zp_w16, zc_w16, zp_w17, zp_w18, zp_w19, zp_w20, zp_w21, zc_w21, zp_w22, zp_w23, zc_w23, zp_w24, zc_w24, zh_HOME, zh_HOME_2, zh_w1, zc_mk_hall, zc_mk_cafe_als, zc_mk_store_acc, zc_mk_mp_west, zc_mk_coffee, zc_mk_mw_cannery, zc_mk_harbormaster, zc_tw_s_valley, zc_s7, zc_mk_minimart, zc_mk_gas, zc_mk_social, zc_s_vor_ann, zc_s11, zc_s29, zc_s30, zc_hy_s_upper, zc_hy_s_bayside, zc_s44, zc_s47, zc_s50, zc_s49, zc_ws131_ramp, zc_s77, zc_z_village, zc_s42, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3346 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 146 ms, with the town 3346 ms; load 143, select 6, roadDrag 115, areaDrag 129, siteDrag 115, objectDrag 0, traffic 367, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.4 s)
+  ! 15 the shipped record is the save entry by entry (held back: mk_c_east, mk_ma_bayside_0, mk_ma_bayside_1, mk_r_airport, mk_r_walden, mk_tt_cut2, mk_y_bw_bayside, mk_y_gas, tw_g_launch, tw_g_ridge, tw_p_launch, tw_p_lookout, tw_p_ridge, tw_y_launch, tw_y_park, xw_a_crumble0, xw_a_crumble1, xw_a_crumble2, xw_a_crumble3, xw_a_crumble4, xw_a_crumble5, xw_a_crumble6, xw_a_crumble7, xw_a_crumble8, xw_a_crumble9, xw_a_crumble10, xw_a_crumble11, xw_a_crumble12, xw_a_crumble13, xw_a_crumble14, xw_a_crumble15, xw_a_crumble16, xw_a_crumble17, xw_a_crumble18, xw_a_crumble19, xw_a_crumble20, xw_a_crumble21, xw_a_crumble22, xw_a_crumble23, xw_a_crumble24, xw_a_crumble25, xw_a_crumble26, xw_a_crumble27, xw_a_crumble28, xw_a_crumble29, xw_a_crumble30, xw_a_crumble31, xw_a_crumble32, xw_a_crumble33, xw_a_crumble34, xw_a_crumble35, xw_a_crumble36, xw_a_crumble37, xw_a_crumble38, xw_a_crumble39, xw_a_crumble40, xw_a_crumble41, xw_a_crumble42, xw_a_crumble43, xw_a_crumble44, xw_a_crumble45, xw_a_crumble46, xw_a_crumble47, xw_a_core0, xw_a_core1, xw_a_core2, xw_a_core3, xw_a_core4, xw_a_core5, xw_a_core6, xw_a_core7, xw_a_core8, xw_a_core9, xw_a_core10, xw_a_core11, xw_a_core12, xw_a_core13, xw_a_core14, xw_a_core15, xw_a_core16, xw_a_core17, xw_a_core18, xw_a_core19, xw_a_core20, xw_a_core21, xw_a_core22, xw_a_core23, xw_a_core24, xw_a_core25, xw_a_core26, xw_a_core27, xw_a_core28, xw_a_core29, xw_a_core30, xw_a_core31, xw_a_core32, xw_a_core33, xw_a_core34, xw_a_core35, xw_a_core36, xw_a_core37, xw_a_core38, xw_a_core39, xw_a_core40, xw_a_core41, xw_a_core42, xw_a_core43, xw_a_core44, xw_a_core45, xw_a_core46, xw_a_core47, xw_a_remnant0, xw_a_remnant1, xw_a_remnant2, xw_a_remnant3, xw_a_remnant4, xw_a_remnant5, xw_a_remnant6, xw_a_remnant7, xw_a_remnant8, xw_a_remnant9, xw_a_remnant10, xw_a_remnant11, xw_a_remnant12, xw_a_remnant13, xw_a_remnant14, xw_a_remnant15, xw_a_remnant16, xw_a_remnant17, xw_a_remnant18, xw_a_remnant19, xw_a_remnant20, xw_a_remnant21, xw_a_remnant22, xw_a_remnant23, xw_a_remnant24, xw_a_remnant25, xw_a_slab0, xw_a_slab1, xw_a_slab2, xw_a_slab3, xw_a_slab4, xw_a_slab5, xw_a_slab6, xw_a_slab7) — areas a15 differs; areas a22 differs; areas a23 differs
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+LINEUP    FAIL   426.9 s
+ZONES     PASS     9.8 s
+SCENERYED FAIL    56.5 s
+total            493.2 s
+wall             426.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

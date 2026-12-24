@@ -1,1 +1,37 @@
-RUNNING zones-lnz-1 (helper 6)
+DONE zones-lnz-1 (helper 6)
+ref origin/world/zones-lnz = 9865ec5645bbbcef522fe7b59228f5db9eff7b90; HEAD checked, equal (fresh detached worktree from the full-depth clone). cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LINEUP,SCENERYED,ZONES. Build OK (uncommitted); nothing pushed to world/*.
+
+=== verdict lines ===
+  GATE LINEUP: FAIL (6)
+  GATE ZONES: PASS
+  GATE SCENERYED: FAIL (1)
+  (no SKIP; all three gate ids exist)
+
+=== FAIL and '!' rows, word for word, per gate section ===
+--- LINEUP
+FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>LINEUP>FLARE
+  FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>LINEUP>FLARE
+  FAIL jolene w17: no drop and no bounce after the first second - 3.15 m/s
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+--- SCENERYED
+  ! 15 the shipped record is the save entry by entry (held back: mk_c_east, mk_ma_bayside_0, mk_ma_bayside_1, mk_r_airport, mk_r_walden, mk_tt_cut2, mk_y_bw_bayside, mk_y_gas, tw_g_launch, tw_g_ridge, tw_p_launch, tw_p_lookout, tw_p_ridge, tw_y_launch, tw_y_park, xw_a_crumble0, xw_a_crumble1, xw_a_crumble2, xw_a_crumble3, xw_a_crumble4, xw_a_crumble5, xw_a_crumble6, xw_a_crumble7, xw_a_crumble8, xw_a_crumble9, xw_a_crumble10, xw_a_crumble11, xw_a_crumble12, xw_a_crumble13, xw_a_crumble14, xw_a_crumble15, xw_a_crumble16, xw_a_crumble17, xw_a_crumble18, xw_a_crumble19, xw_a_crumble20, xw_a_crumble21, xw_a_crumble22, xw_a_crumble23, xw_a_crumble24, xw_a_crumble25, xw_a_crumble26, xw_a_crumble27, xw_a_crumble28, xw_a_crumble29, xw_a_crumble30, xw_a_crumble31, xw_a_crumble32, xw_a_crumble33, xw_a_crumble34, xw_a_crumble35, xw_a_crumble36, xw_a_crumble37, xw_a_crumble38, xw_a_crumble39, xw_a_crumble40, xw_a_crumble41, xw_a_crumble42, xw_a_crumble43, xw_a_crumble44, xw_a_crumble45, xw_a_crumble46, xw_a_crumble47, xw_a_core0, xw_a_core1, xw_a_core2, xw_a_core3, xw_a_core4, xw_a_core5, xw_a_core6, xw_a_core7, xw_a_core8, xw_a_core9, xw_a_core10, xw_a_core11, xw_a_core12, xw_a_core13, xw_a_core14, xw_a_core15, xw_a_core16, xw_a_core17, xw_a_core18, xw_a_core19, xw_a_core20, xw_a_core21, xw_a_core22, xw_a_core23, xw_a_core24, xw_a_core25, xw_a_core26, xw_a_core27, xw_a_core28, xw_a_core29, xw_a_core30, xw_a_core31, xw_a_core32, xw_a_core33, xw_a_core34, xw_a_core35, xw_a_core36, xw_a_core37, xw_a_core38, xw_a_core39, xw_a_core40, xw_a_core41, xw_a_core42, xw_a_core43, xw_a_core44, xw_a_core45, xw_a_core46, xw_a_core47, xw_a_remnant0, xw_a_remnant1, xw_a_remnant2, xw_a_remnant3, xw_a_remnant4, xw_a_remnant5, xw_a_remnant6, xw_a_remnant7, xw_a_remnant8, xw_a_remnant9, xw_a_remnant10, xw_a_remnant11, xw_a_remnant12, xw_a_remnant13, xw_a_remnant14, xw_a_remnant15, xw_a_remnant16, xw_a_remnant17, xw_a_remnant18, xw_a_remnant19, xw_a_remnant20, xw_a_remnant21, xw_a_remnant22, xw_a_remnant23, xw_a_remnant24, xw_a_remnant25, xw_a_slab0, xw_a_slab1, xw_a_slab2, xw_a_slab3, xw_a_slab4, xw_a_slab5, xw_a_slab6, xw_a_slab7) — areas a15 differs; areas a22 differs; areas a23 differs
+--- ZONES
+  (none)
+
+=== LINEUP contrast: zones-fix-1/2's 9 red rows (identical in both) -> zones-lnz-1 ===
+  CHANGED: FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI   -> still FAIL, now '- HOLD>LINEUP>FLARE'
+  CHANGED: FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI   -> still FAIL, now '- HOLD>LINEUP>FLARE'
+  GONE:    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  GONE:    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  GONE:    FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  GONE:    FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  SAME:    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  SAME:    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  SAME:    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  NEW:     FAIL jolene w17: no drop and no bounce after the first second - 3.15 m/s
+  => 9 -> 6: w18 and w24 clear; w17 still fails both rows (now HOLD>LINEUP>FLARE) plus a new drop/bounce row; HOME's 3 rows unchanged.
+  SCENERYED: the same '! 15' row as zones-fix-1/2. ZONES: PASS, as before.
+
+Files: gates.log, run.log (build + run_gates stdout; ends with the exit code), meta.txt.
