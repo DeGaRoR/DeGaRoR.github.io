@@ -1359,8 +1359,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built
       obj.updateMatrixWorld(true); obj.traverse(o => { o.matrixAutoUpdate = false; });
       if (STONE_WALK) obj.updateMatrixWorld = STONE_NO_WALK;   // (STONE-WALK: placed for good - out of the frame's matrix walk)
+      stoneParkReg(obj, cut);   // (STONE-PARK: past its cut, three's projection steps over it; before the add - GATE ROCKDARK / MATLIB lift standRocks to its scene.add)
       scene.add(keep(obj));
-      stoneParkReg(obj, cut);   // (STONE-PARK: past its cut, three's projection steps over it)
     }
   };
   const rocksWhenReady = job => { ROCK_JOBS.push(job); if (treeSettleOf) treeSettleOf().then(() => afterBuild(() => { const i = ROCK_JOBS.indexOf(job); if (i >= 0) { ROCK_JOBS.splice(i, 1); job(); } })).catch(() => {}); };
