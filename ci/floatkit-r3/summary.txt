@@ -1,4 +1,4 @@
-RUNNING floatkit-r3-b: 2 of 7 lines in; so far B PASS 11 / FAIL 2 / NV 0
+RUNNING floatkit-r3-b: 3 of 7 lines in; so far B PASS 17 / FAIL 3 / NV 0
 floatkit-r3-b: ref claude/a0-brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763, built here (never committed); lines L1-L7 from flyDiy/ (lines.txt; rows labelled L01-L07 = B_gates_L1..L7.log)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -15,13 +15,13 @@ L02 PROPCLEAR      38 cards, each disc >= 0.1 m over the ground braked at rest /
 L02 PROPFIT        PASS
 L02 SAVE           PASS
 L02 BENCH          PASS
-L03 ENGCONFIG      not run yet
-L03 ENGINEDIALS    not run yet
-L03 FRAMES         not run yet
-L03 PARTS          not run yet
-L03 PROCURE        not run yet
-L03 TECH           not run yet
-L03 TUTORLOCK      not run yet
+L03 ENGCONFIG      FAIL
+L03 ENGINEDIALS    PASS
+L03 FRAMES         PASS
+L03 PARTS          PASS
+L03 PROCURE        PASS
+L03 TECH           PASS
+L03 TUTORLOCK      PASS
 L04 TUTORWALK      not run yet
 L04 ROLLANIM       not run yet
 L04 WATERRAMP      not run yet
@@ -48,3 +48,7 @@ L07 SIMWORKER-FLOAT not run yet
 == B_gates_L2.log: ===== LINE L2 2026-12-24T08:41:31Z: timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=DESIGN,DESIGNCHECK,AIDS,PROPCLEAR,PROPFIT,SAVE,BENCH -> ===== EXIT 1 2026-12-24T08:47:40Z
   DESIGNCHECK FAIL rows, word for word:
         FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+== B_gates_L3.log: ===== LINE L3 2026-12-24T08:47:52Z: timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=ENGCONFIG,ENGINEDIALS,FRAMES,PARTS,PROCURE,TECH,TUTORLOCK -> ===== EXIT 1 2026-12-24T08:51:24Z
+  ENGCONFIG FAIL rows, word for word:
+        FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+        FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
