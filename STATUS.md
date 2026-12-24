@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 03:35Z
+# WORKER-2 status, 2026-12-24 03:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -882,6 +882,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:16 brutus1-g5 card done: 87 of 87, PASS 77 / FAIL 10 / NV 0 (IMPSHARE, DMGCLUSTERS, ENGUNITS (3), ROUNDTRIP (4), FLIGHTQ (1), NODUMMY, SKIS (3), FRAMECOST (23, box-only), DMGPAGEW, TANKTAIL). Now: IMPSHARE alone (possible OOM victim), card DERIVED by shard (0-3 first), then the reds on master 9bc7a13a5 in the side lane
 - 03:18 zones-full-1 master M01 (redone): ARCHETYPES PASS / PASS / FAIL (3) / FAIL (1) (the same shards as the branch), DESTTO PASS / FAIL / PASS, DMGWALL FAIL: all also red on master. So far also red on master: APSMOOTH, DMGSETTLE, ARCHETYPES, DESTTO, DMGWALL. M02 running
 - 03:35 check: brutus1-g5 IMPSHARE alone: PASS (its card-line FAIL came with the 00:13 chrome OOM kill), so the card stands at PASS 78 / FAIL 9 / NV 0; card DERIVED 0-3 running. zones master M02 running. HELPER-A brutus1-g1 at card L10 (74a1ddabb). HELPER-D zones-full-1-d 177 P / 18 F / 0 NV (7ad98119a)
+- 03:42 brutus1-g1 DONE (HELPER-A, all 10 lines): b9b48bde6 on claude/ci-results-brutus1-g1 (that commit's subject wrongly reads 0/0; summary.txt line 1 is right): 'DONE brutus1-g1: card 76/10/0, NEW rows 17 (TOW, BETA, STOL, SHADOWSKY, BENCHTORN, POD, SNAPSHOTS)'. Same on master: DESTTO, PROGRAMS, REALREFS; TOW's NEW ALTIPORT row is the same row with other numbers. Really new on the card: BETA (36 rows' pictures older than their builds), STOL, SHADOWSKY, POD (8), SNAPSHOTS (run snapshots.js --write), BENCHTORN (card-only gate, FAIL 2). brutus1-g5 card DERIVED split: shards 0-8 here, 9-17 to HELPER-A (brutus1-g5-a, out claude/ci-results-brutus1-g5-a)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
