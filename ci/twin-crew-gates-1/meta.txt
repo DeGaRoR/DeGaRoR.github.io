@@ -1,1 +1,2 @@
 sha: 10ef3b1b992e61447b81f87ab08a2f2d1d607b93 (branch, claude/twinotter-crew-cand), HEAD 10ef3b1b992e61447b81f87ab08a2f2d1d607b93 checked
+base: 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18, HEAD 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18 checked (checkout -f in the same worktree)
