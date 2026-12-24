@@ -1,14 +1,13 @@
-2026-12-24T16:28:31Z
-RUNNING: reds-fch-4 since 16:26Z (* A0 REDS; e4a666e51; FRAMECOST, COVER, ROUNDTRIP; ~25 min) | CHANGE OF PLAN (* A0 REDS, A0's go): reds-fullbr-3b STOPPED at the owner's word after line 11 of 25 (pushed 69d6e16a6: 70 PASS / 5 FAIL / 0 NO VERDICT so far); reds-fullbr-4b DROPPED (never started) | DONE since: reds-fch-3 c2032e99c, reds-pc6ab-1 bf7461491, reds-fch-2 d9e0ea58f, reds-fch-1 3c861cc92, reds-pre-4 3c0b7f9a2 | ON HELPERS: perf-garage-2 then 2b (A0 Assist); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-fch-4 (here) / 2 reds-fulltip-3 (here, 88761dc5a, no build, ~5 h, one lane) / 3 reds-d58bis-1 (here, after fulltip-3, low priority) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
+2026-12-24T16:55:06Z
+RUNNING: reds-fulltip-3 since 16:54Z (* A0 REDS full count on the brutus-1 tip 88761dc5a, NO build; 23 lines; one lane, alone; summary pushed after every line to claude/ci-results-reds-fulltip-3) | DONE since: reds-fch-4 27da40cee (FRAMECOST, COVER, ROUNDTRIP all PASS), reds-fch-3 c2032e99c, reds-pc6ab-1 bf7461491, reds-fch-2 d9e0ea58f | STOPPED at the owner's word: reds-fullbr-3b after line 11 (69d6e16a6); DROPPED: reds-fullbr-4b | ON HELPERS: perf-garage-2 then 2b (A0 Assist); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-fulltip-3 (here, ~5 h, one lane) / 2 reds-d58bis-1 (here, after fulltip-3, low priority) / 3 perf-garage-2 + 2b (helper) / 4 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 189; every result is on its claude/ci-results-<id> branch)
-- reds-jp5-3 DONE (here; 8dec759d6): page exit 0; float x 1.292256 repeats; jp5-2 vs jp5-3 differ only in 'at'
+(last 36 of 190; every result is on its claude/ci-results-<id> branch)
 - gliders-drive1 DONE (here; 0e8dcc854 built): self x4 throw at t 0 (landRep tdInfo null); ENGID PASS; ENGINEDIALS FAIL 3; JOIN PASS on rerun alone; ENGPAGE no such id
 - gliders-prop1 DONE (here; eaa11ccb5 built): glider_prop NO BLADE MESH x4; self throw at t 0 x4; PROP D 0.95 with cw_propD 1.17
 - gliders-drive2 DONE (here; ba36ee36e built): emit 54, ENGINEDIALS PASS; self x3 lift off then tail break (beam 536 x2 at ~194 m, beam 582 at 96 m)
@@ -44,3 +43,4 @@ reds-fch-1
 reds-fch-2
 reds-pc6ab-1
 reds-fch-3
+reds-fch-4
