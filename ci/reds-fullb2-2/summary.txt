@@ -79,7 +79,11 @@ line 07 (rc 1): NACLAG PRECISE DMGHEAL SIMDIVERGE JOINPARITY GARAGEBUGS-PAGE
   SIMDIVERGE         PASS: GATE SIMDIVERGE: PASS
   JOINPARITY         FAIL: GATE JOINPARITY: 1 FAIL
   GARAGEBUGS-PAGE    PASS: GATE GARAGEBUGS-PAGE: PASS
-line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
+line 08 (rc 1): GLIDE GEN MISSIONFEAS STORESPOT
+  GLIDE              PASS: GATE GLIDE: PASS | GATE GLIDE: PASS | GATE GLIDE: PASS | GATE GLIDE: PASS
+  GEN                PASS: GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS
+  MISSIONFEAS        FAIL: GATE MISSIONFEAS: FAIL (2)
+  STORESPOT          PASS: GATE STORESPOT: PASS
 line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
 line 11 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
@@ -97,5 +101,8 @@ line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 FAIL rows, word for word (per gate):
 -- JOINPARITY
   FAIL no tool flies a validated build raw: _editfast_eq_check.js
+-- MISSIONFEAS
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (913.4 m)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 68 / FAIL 1 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 71 / FAIL 2 / NO VERDICT 0
