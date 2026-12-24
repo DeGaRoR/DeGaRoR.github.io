@@ -1,0 +1,229 @@
+===== D05 2026-12-24T06:24:48Z: cd flyDiy && timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=PILOTPAGE,SKISARDENT,ROUTE,SCENERYED,TUTORFLY
+[run_gates] 0/7 jobs done · running TUTORFLY 30 s, SKISARDENT 30 s
+[run_gates] 0/7 jobs done · running TUTORFLY 60 s, SKISARDENT 60 s
+[run_gates] 0/7 jobs done · running TUTORFLY 90 s, SKISARDENT 90 s
+[run_gates] 0/7 jobs done · running TUTORFLY 120 s, SKISARDENT 120 s
+[run_gates] 0/7 jobs done · running TUTORFLY 150 s, SKISARDENT 150 s
+[run_gates] 0/7 jobs done · running TUTORFLY 180 s, SKISARDENT 180 s
+[run_gates] 0/7 jobs done · running TUTORFLY 210 s, SKISARDENT 210 s
+[run_gates] 0/7 jobs done · running TUTORFLY 240 s, SKISARDENT 240 s
+[run_gates] 0/7 jobs done · running TUTORFLY 270 s, SKISARDENT 270 s
+[run_gates] 0/7 jobs done · running TUTORFLY 300 s, SKISARDENT 300 s
+[run_gates] 0/7 jobs done · running TUTORFLY 330 s, SKISARDENT 330 s
+[run_gates] 0/7 jobs done · running TUTORFLY 360 s, SKISARDENT 360 s
+[run_gates] 0/7 jobs done · running TUTORFLY 390 s, SKISARDENT 390 s
+[run_gates] 0/7 jobs done · running TUTORFLY 420 s, SKISARDENT 420 s
+[run_gates] 0/7 jobs done · running TUTORFLY 450 s, SKISARDENT 450 s
+[run_gates] 0/7 jobs done · running TUTORFLY 480 s, SKISARDENT 480 s
+[run_gates] 0/7 jobs done · running TUTORFLY 510 s, SKISARDENT 510 s
+[run_gates] 0/7 jobs done · running TUTORFLY 541 s, SKISARDENT 541 s
+[run_gates] 0/7 jobs done · running TUTORFLY 571 s, SKISARDENT 571 s
+[run_gates] 0/7 jobs done · running TUTORFLY 601 s, SKISARDENT 601 s
+[run_gates] 0/7 jobs done · running TUTORFLY 631 s, SKISARDENT 631 s
+[run_gates] 0/7 jobs done · running TUTORFLY 661 s, SKISARDENT 661 s
+[run_gates] 0/7 jobs done · running TUTORFLY 691 s, SKISARDENT 691 s
+[run_gates] 0/7 jobs done · running TUTORFLY 721 s, SKISARDENT 721 s
+[run_gates] 0/7 jobs done · running TUTORFLY 751 s, SKISARDENT 751 s
+[run_gates] 1/7 jobs done · running TUTORFLY 781 s, ROUTE/1 21 s
+[run_gates] 1/7 jobs done · running TUTORFLY 811 s, ROUTE/1 51 s
+[run_gates] 1/7 jobs done · running TUTORFLY 841 s, ROUTE/1 81 s
+[run_gates] 1/7 jobs done · running TUTORFLY 871 s, ROUTE/1 112 s
+[run_gates] 1/7 jobs done · running TUTORFLY 901 s, ROUTE/1 142 s
+[run_gates] 1/7 jobs done · running TUTORFLY 931 s, ROUTE/1 172 s
+[run_gates] 1/7 jobs done · running TUTORFLY 961 s, ROUTE/1 202 s
+[run_gates] 1/7 jobs done · running TUTORFLY 991 s, ROUTE/1 232 s
+[run_gates] 1/7 jobs done · running TUTORFLY 1021 s, ROUTE/1 262 s
+[run_gates] 1/7 jobs done · running TUTORFLY 1051 s, ROUTE/1 292 s
+[run_gates] 1/7 jobs done · running TUTORFLY 1081 s, ROUTE/1 322 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1111 s, ROUTE/0 14 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1141 s, ROUTE/0 44 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1171 s, ROUTE/0 74 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1201 s, ROUTE/0 104 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1231 s, ROUTE/0 134 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1261 s, ROUTE/0 164 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1291 s, ROUTE/0 194 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1321 s, ROUTE/0 224 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1351 s, ROUTE/0 254 s
+[run_gates] 2/7 jobs done · running TUTORFLY 1381 s, ROUTE/0 284 s
+[run_gates] 3/7 jobs done · running TUTORFLY 1411 s, ROUTE/2 11 s
+[run_gates] 3/7 jobs done · running TUTORFLY 1441 s, ROUTE/2 41 s
+[run_gates] 3/7 jobs done · running TUTORFLY 1471 s, ROUTE/2 71 s
+[run_gates] 3/7 jobs done · running TUTORFLY 1501 s, ROUTE/2 101 s
+[run_gates] 3/7 jobs done · running TUTORFLY 1531 s, ROUTE/2 132 s
+[run_gates] 3/7 jobs done · running TUTORFLY 1561 s, ROUTE/2 162 s
+[run_gates] 3/7 jobs done · running TUTORFLY 1591 s, ROUTE/2 192 s
+[run_gates] 4/7 jobs done · running ROUTE/2 222 s, SCENERYED 1 s
+=== ROUTE ===
+--- shard 0/3 (302.6 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:cub: ok (100 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest: ok (99 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 174, +3.9 m
+  fly:cub/student: WP2 165 m of 258, -5.9 m
+  fly:cub/student: WP3 33 m of 150, -0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.8 m
+  fly:cub/student: WP5 0 m of 150, +1.7 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.17 m/s past); route 80-632 s, min 151 m agl, reversals 52.5/45.6
+  persona:student: ok (89 s) [shard 0/3]
+ROUTE: 0 failure(s), 302 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (338.0 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (133 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (105 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (100 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 338 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (235.7 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (141 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (95 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 235 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":728}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.3,"holdSlide":14.5,"to15m":272,"stripLeftAtLiftoff":119,"wallS":214}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4511,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":711}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":134.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":361}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+[run_gates] 5/7 jobs done · running SCENERYED 31 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 3 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 33 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 63 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 93 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 123 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 154 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 184 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 214 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 244 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 274 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 304 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 334 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 364 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 394 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 424 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 454 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 484 s
+[run_gates] 6/7 jobs done · running PILOTPAGE 514 s
+=== PILOTPAGE ===
+PILOTPAGE: 9 legs (cabin_expert, cub_expert, cub_student, rufus_student, metal_expert, floats_expert, floats_student, stol_expert, stol_student) · out /tmp/pilotpage_20261224T065246
+  node twins first (cub_expert, floats_expert)
+    cub_expert node exit 0
+    floats_expert node exit 0
+FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO cub_student (HOME,w3, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO rufus_student (HOME,w3, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO floats_student (SEA,mk_sea, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: capsize on the water lift-off - master's too (19 Oct); G3323 floats-person is the fix]
+INFO stol_expert (HOME,mn_strip, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO stol_student (HOME,mn_strip, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+GATE PILOTPAGE: FAIL (4)
+(exit code 1)
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 88 ms; 25000 cover / surface / tree samples 97 ms (the walk 10444 ms); the drag's edit 73 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 66 ms, traffic changed 33 ms, a point dragged 26 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 22 ms (editor + the composition a rebuild runs); road keys 33 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 2901 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 150 ms, with the town 2901 ms; load 143, select 10, roadDrag 116, areaDrag 117, siteDrag 103, objectDrag 0, traffic 110, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.8 s)
+  318 checks
+GATE SCENERYED: PASS
+=== TUTORFLY ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   3 T1_move: boarded, started, TAXIED, took off, flew, landed and stopped (1153 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on HOME)
+  ok   3 T4_delivery: boarded, started, TAXIED, took off, flew, landed and stopped (1182 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on w6)
+  ok   3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (351 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on SEA)
+  ok   3 the one job flown with its load: feasible, 2 flights, 1151 s  (HOME > w3              583 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              568 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the stand)
+  ok   3 the tutorial's time in the air and on the taxiways  (3837 s)
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+19 checks, 0 failed
+GATE TUTORFLY: PASS
+
+──────── summary ────────
+ROUTE     FAIL   338.0 s  [3 shards]
+SKISARDENT FAIL   759.3 s
+PILOTPAGE FAIL   528.4 s
+SCENERYED PASS    57.2 s
+TUTORFLY  PASS  1620.9 s
+total           3303.8 s
+wall            2206.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T07:01:34Z

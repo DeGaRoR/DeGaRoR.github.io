@@ -1,8 +1,8 @@
-RUNNING zones-full-1-dm: 11 also red on master / 1 branch only / 0 NV   (master: PASS 1 / FAIL 11 / NO VERDICT 0)
+RUNNING zones-full-1-dm: 14 also red on master / 3 branch only / 0 NV   (master: PASS 3 / FAIL 14 / NO VERDICT 0)
 zones-full-1-dm (WORKER-2): the 23 reds of zones-full-1-d (world/zones c383342fa, claude/ci-results-zones-full-1-d 584b1ca5a) run on master 153f9bd52628759ed74b64d65c74163074b49a4d, built once in flyDiy (node tools/build.js, not committed)
 lines: timeout 6000 node tools/run_gates.js --no-build --jobs=<J> --verbose --only=<line> (INSTANT and ROUNDTRIP each alone at --jobs=1, the rest in lines of 5-6 at --jobs=2), one line at a time; a gate with no GATE line (or ETIMEDOUT / exit code null) rerun alone at --jobs=1, timeout 1900; verdicts from each gate's own GATE line(s) only
 lines: D01 INSTANT 1; D02 ROUNDTRIP 1; D03 LAZY,TREESHEETS,TERRAINMATCH,JOINPARITY,MAPBAKE 2; D04 TAILWHEEL,FLIGHTQ,TAXICLEAR,LINEUP,DMGSCAR 2; D05 PILOTPAGE,SKISARDENT,ROUTE,SCENERYED,TUTORFLY 2; D06 STAGES,PHONETAP,DMGGEAR,DMGDETERMINISM,AFB0220,TAKEOFF 2
-not run yet: D05 D06
+not run yet: D06
 
 INSTANT          branch FAIL | master FAIL  (also red on master)   [branch L13: GATE INSTANT: FAIL (4 row(s) differ)] [master D01: GATE INSTANT: FAIL (4 row(s) differ)]
 ROUNDTRIP        branch FAIL | master FAIL  (also red on master)   [branch L16: GATE ROUNDTRIP: FAIL (2)] [master D02: GATE ROUNDTRIP: FAIL (5)]
@@ -16,11 +16,11 @@ FLIGHTQ          branch FAIL | master FAIL  (also red on master)   [branch L17: 
 TAXICLEAR        branch FAIL | master FAIL  (also red on master)   [branch L18: GATE TAXICLEAR: FAIL (17) / GATE TAXICLEAR: FAIL (5) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS] [master D04: GATE TAXICLEAR: FAIL (9) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: FAIL (1) / GATE TAXICLEAR: PASS]
 LINEUP           branch FAIL | master FAIL  (also red on master)   [branch L18: GATE LINEUP: FAIL (9)] [master D04: GATE LINEUP: FAIL (6)]
 DMGSCAR          branch FAIL | master FAIL  (also red on master)   [branch L18: GATE DMGSCAR: FAIL (2 of 111)] [master D04: GATE DMGSCAR: FAIL (2 of 111)]
-PILOTPAGE        branch FAIL | master NOT RUN  (not run yet)   [branch L18: GATE PILOTPAGE: FAIL (4)] [master D05: ]
-SKISARDENT       branch FAIL | master NOT RUN  (not run yet)   [branch L19: GATE SKISARDENT: FAIL (1)] [master D05: ]
-ROUTE            branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL] [master D05: ]
-SCENERYED        branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE SCENERYED: FAIL (1)] [master D05: ]
-TUTORFLY         branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE TUTORFLY: FAIL] [master D05: ]
+PILOTPAGE        branch FAIL | master FAIL  (also red on master)   [branch L18: GATE PILOTPAGE: FAIL (4)] [master D05: GATE PILOTPAGE: FAIL (4)]
+SKISARDENT       branch FAIL | master FAIL  (also red on master)   [branch L19: GATE SKISARDENT: FAIL (1)] [master D05: GATE SKISARDENT: FAIL (1)]
+ROUTE            branch FAIL | master FAIL  (also red on master)   [branch L20: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL] [master D05: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL]
+SCENERYED        branch FAIL | master PASS  (branch only)   [branch L20: GATE SCENERYED: FAIL (1)] [master D05: GATE SCENERYED: PASS]
+TUTORFLY         branch FAIL | master PASS  (branch only)   [branch L20: GATE TUTORFLY: FAIL] [master D05: GATE TUTORFLY: PASS]
 STAGES           branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE STAGES: FAIL (185)] [master D06: ]
 PHONETAP         branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE PHONETAP: FAIL (2)] [master D06: ]
 DMGGEAR          branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE DMGGEAR: FAIL] [master D06: ]
@@ -118,5 +118,24 @@ red rows, branch vs master (word for word; a row is matched by its text without 
     branch only: FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
     master only: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   DMGSCAR: the same 2 red row(s) on both
+  PILOTPAGE: the same 4 red row(s) on both
+  SKISARDENT: the same 1 red row(s) on both
+  ROUTE: the same 3 red row(s) on both
+  TUTORFLY: 15 red row(s) on branch, 0 on master; 15 branch only, 0 master only
+    branch only: FAIL 0 the run ended well  (T6's job, flown: infeasible - never took off on w3 > HOME (116 s on the ground: HOLD>LINEUP>STOP>HOLD>ROLL>ABORT) - the page ended it as a stop and the career counted it (a step judged on stop.aero alone))
+    branch only: FAIL 1 the eight beats, in order  (T0,T1,T2,T3,T4,T5)
+    branch only: FAIL 1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | )
+    branch only: FAIL 1 the end is the checkpoint: 17 July, 12 000, the one seed  ({})
+    branch only: FAIL 1 ...the same state as "New career, no tutorial"
+    branch only: FAIL 1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([null,null,null])
+    branch only: FAIL 2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+    branch only: FAIL 2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},null])
+    branch only: FAIL 3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:never took off on w3 > HOME (116 s on the ground: HOLD>LINEUP>STOP>HOLD>ROLL>ABORT) - the page ended it as a stop and the career counted it (a step judged on stop.aero alone))
+    branch only: FAIL 3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+    branch only: FAIL 3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (undefined s flown)  ()
+    branch only: FAIL 3 the one job flown with its load: feasible, 3 flights, 1311 s  (HOME > w3              583 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              116 s  stop w3 (already loaded) | aboard 40 kg + 0 pax | 3059.3 m from the stand | abort || w3 > HOME              612 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the s)
+    branch only: FAIL 3 the tutorial's time in the air and on the taxiways  (undefined s)
+    branch only: FAIL 4 after the tutorial: the board is the pack's, nothing drawn, projects open
+    branch only: FAIL 4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without  | has )
 
 SKIPs: none
