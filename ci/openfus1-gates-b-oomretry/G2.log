@@ -1,0 +1,10 @@
+=== STRIPWORKER ===
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+
+──────── summary ────────
+STRIPWORKER PASS   592.8 s
+total            592.8 s
+
+BATTERY: PASS
