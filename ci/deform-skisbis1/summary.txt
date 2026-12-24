@@ -44,6 +44,18 @@ b184d86b2 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 
 b184d86b2 FUEL_L=144 | mass 1460 kg | fuel 144 L | phase CLIMB t 75.9 | off (roll 77 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-genfuel-4 (d2924de53) => GOOD
     first break: none
 
+=== SCOPE UPDATE (* Deform, 08:1x UTC: no longer blocking, genfuel-4 reverted out of brutus-1): the three points 982eae392 (genfuel-4's first parent), b184d86b2 (genfuel-4 merged), e3848d64a, each plain and with FUEL_L, all with a TEMPORARY recorder in _skis_ardent.js (never committed; out/<sha>_x*.instr.txt) of the solver's firstBreak (member index, class, how) and that member's live caps from sim.damageCaps() at the break. The force AT the break is not exposed by any of the sim's readers (damageCaps gives caps, not forces): for how=tension a ductile member breaks at its plastic strain limit with the force at about its hardened FY, a brittle one at FY; so the caps are the best the readers give ===
+982eae392 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-thrplate-1 (0685954b4) => GOOD
+    first break: none
+982eae392 FUEL_L=492 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-thrplate-1 (0685954b4) => GOOD
+    first break: none
+b184d86b2 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 yields 230 OVER a tail member broke | first yield t 17.38 TAXI V 0.24 tail clr 0 m, reason None | brutus-1: merge planes-genfuel-4 (d2924de53) => BAD
+    first break: member 424, class tail, how tension, t 17.4 (TAXI, V 0.26 m/s), grp 6 seam fitting; caps at the break: FY (tension) 15715.087568235105 N, FC (compression) 10035.449941671874 N; PHY [yield, break, crush, sigY A] [15715, 15715, 10035, 10035]
+b184d86b2 FUEL_L=144 | mass 1460 kg | fuel 144 L | phase CLIMB t 75.9 | off (roll 77 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-genfuel-4 (d2924de53) => GOOD
+    first break: none
+e3848d64a | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 yields 1020 OVER a tail member broke | first yield t 27.02 TAXI V 1.19 tail clr 0.01 m, reason None | brutus-1: merge planes-clipcab-1 (3a665cf71, Planes: CLIP - the stock sheet's lift strut f => BAD
+    first break: member 424, class tail, how tension, t 27.04 (TAXI, V 1.18 m/s), grp 6 seam fitting; caps at the break: FY (tension) 15826.763862916554 N, FC (compression) 10106.764966808127 N; PHY [yield, break, crush, sigY A] [15827, 15827, 10107, 10107]
+
 === run.log ===
 start 2026-12-24T08:01:22Z: GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 BAD e3848d64a1cbc54881415a11b3e9864f6bde1763, first-parent, 73 merges
 BAD end exit 1
