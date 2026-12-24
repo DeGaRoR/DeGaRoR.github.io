@@ -1,0 +1,231 @@
+[run_gates] 0/10 jobs done · running SEAPLANE 30 s, FLOATSCLASSIC-WATER 30 s
+[run_gates] 0/10 jobs done · running SEAPLANE 60 s, FLOATSCLASSIC-WATER 60 s
+[run_gates] 0/10 jobs done · running SEAPLANE 90 s, FLOATSCLASSIC-WATER 90 s
+[run_gates] 0/10 jobs done · running SEAPLANE 120 s, FLOATSCLASSIC-WATER 120 s
+[run_gates] 0/10 jobs done · running SEAPLANE 150 s, FLOATSCLASSIC-WATER 150 s
+[run_gates] 1/10 jobs done · running FLOATSCLASSIC-WATER 180 s, HYDROTRIM 28 s
+[run_gates] 2/10 jobs done · running HYDROTRIM 58 s, HULL 7 s
+[run_gates] 2/10 jobs done · running HYDROTRIM 88 s, HULL 37 s
+=== HULL ===
+CAGE
+PASS hull off: 195 cage meshes (65 hull-off builds x 3 steps) identical to the rows' absence (0 differ)
+PASS hull off: no hull row reaches spec.cage (0 builds leak one)
+PASS hull on: every hull-on build (10) keeps hullOn and its rows in spec.cage (0 lose them)
+   default + hull: 14 stations, step at cage z 1.523 (fore keel -0.876, aft -0.800); mesh 164 -> 192 vertices
+PASS the step is a ring pair 0.0420 apart (0.6 x its depth, HULL-B6: room for its loops)
+PASS the afterbody keel is the step depth higher (0.0763 vs 0.0700)
+PASS the chine at the step stands on the deadrise: 22.00 deg (row 22.00)
+PASS every ring: keel <= chine <= gunwale
+PASS the cabin frame's lowest point is the same in both modes (-0.9213 / -0.9213)
+
+BUILD (the Cessna-on-floats build made a boat in the editor - the engine "Over the wing", the nose a bow - and the Hull tile picked, through the game's load chain)
+   the tile's fit: {"hullStepZ":0.735,"tailKeelY":-0.264,"hullTipKg":82,"hullTipY":0.54}; the table's rest {"trim":-0.83,"draft":0.42,"bowDeck":0.324}
+   133 nodes, gross 897.9 kg; the hull: 20 measured stations, L 6.84 m, beam 1.20 m, deadrise 22.0 / 18.0 deg, step 0.052 m at x 1.58 aft of the firewall; displaces 3055 kg to the gunwale (3.40 x gross)
+PASS the join measured the hull (gear.type hull, 20 stations)
+PASS the join files no error (none)
+PASS one centreline hull record and two strut tip floats (3 water records, 3 rigid clusters)
+PASS the water flies the measured rows (worst section difference 0.000000000000 m)
+PASS the hull is closed (|sum n A| 0.000000000)
+PASS the hull displaces 3.40 x the gross to the gunwale (bound 1.5)
+PASS no wheels: no tailwheel, no wheel node
+PASS the tip floats are drawn where they fly: worst station 0.0000 m, length 0.000000 m apart (2 drawn)
+PASS the step stands 12.0 deg aft of the CG (the seaplane's 10-15)
+
+SETTLE (dropped from 0.2 m, throttle 0)
+   at rest: L/W 1.004, draft at the step 0.419 m, trim -2.42 deg, roll 2.40 deg (max 3.16), max beam strain 0.0017
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.004 (bound +-3 %)
+PASS the step keel under the water: draft 0.419 m (bound 0.05-0.60)
+PASS trim -2.42 deg at rest on the fuselage datum (bound -6..8)
+PASS the bow's deck 0.334 m over the water at rest (bound 0.15: the bow is not awash)
+PASS upright: 2.40 deg at rest (a boat rests on one tip float), 3.16 max
+PASS the frame's max strain 0.0017 (bound 0.06)
+
+TAKEOFF (the pilot, the SEA lane, calm air)
+   hump R/W 0.263 at 8.3 m/s; the step ventilated to 1.00; airborne at 25.8 s, 27.9 m/s; on the run: heading swing 0.8 deg, roll 10.9 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.263 at 8.3 m/s (bound 0.05-0.45)
+PASS the step ventilates before lift-off (1.00)
+PASS airborne for real inside 60 s (25.8 s)
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 10.9 deg (bound 15)
+
+GATE HULL: PASS
+[run_gates] 4/10 jobs done · running PHYSPAGES 21 s, PETRELTRIM 20 s
+[run_gates] 4/10 jobs done · running PHYSPAGES 51 s, PETRELTRIM 50 s
+[run_gates] 4/10 jobs done · running PHYSPAGES 81 s, PETRELTRIM 80 s
+[run_gates] 5/10 jobs done · running PHYSPAGES 111 s, FLOATSCLASSIC 23 s
+=== FLOATSCLASSIC ===
+ABSENT - the Wipline line is what it was
+  ok    every Wipline hull (15 rows + DEF) hashes to the pin taken off master
+  ok    a Wipline preset carries no EDO key (the join writes none)
+  ok    a Wipline section has no dome (yt === yd everywhere)
+CATALOG - the EDO rows
+  ok    EDO 1320: the measured hull, its height solved for 599 kg: H 0.495 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 1650: the measured hull, its height solved for 748 kg: H 0.533 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2000: the measured hull, its height solved for 907 kg: H 0.568 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2440: the measured hull, its height solved for 1107 kg: H 0.607 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2870: the measured hull, its height solved for 1302 kg: H 0.641 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 4580: the measured hull, its height solved for 2077 kg: H 0.749 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 7170: the measured hull, its height solved for 3252 kg: H 0.869 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 78-28000: the measured hull, its height solved for 13154 kg: H 1.259 m = 0.73 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.08 %, bare deck
+DOME - the section and the reserve
+  ok    the measured section a third up the forebody: the side leans in 20.4 deg (formers 19-30) to a shoulder 0.69 of the half-beam out (0.63-0.74), 0.71 up the topside (0.53-0.77), the arc leaving it at 36.3 deg (tangent-ish: no knuckle)
+  ok    the measured profile: the keel within 0.011 of the depth of the plan's eight points, the step 0.12 of the depth deep at 0.573 L, the stern 0.39 of the depth deep (plan 0.39), a level deck
+  ok    the fluted bottom: the ridge 8.0 % of the half-beam under the V ahead of the step (formers A, B, D: 7.4-9), the flutes concave, a straight V at the bow (0.0 %) and aft of the step (0.0 %); the physics' ridge holds the flutes' area
+  ok    the EDO 2000 at the plan's proportions holds 907 kg at 4.72 m (15.5 ft hull; the owners' 16 ft is bumper to transom)
+  ok    levelVolume to the deck = volDeck (the section family and the panels agree)
+  ok    the dome is honest: the same rows flat-decked hold 1140 kg, domed 907 kg, and the advisor's reserve reads the dome
+WEIGHT AND PRICE - every model carries both, the ledger bills the pair in place of the wheels
+  ok    every catalogue row has a price and a hull mass (23 rows)
+  ok    the sourced figures: an EDO 2000 pair 263 lb installed (119 kg), a Model 78 float 2,284 lb (1036 kg), an EDO 2000 pair 15,000 credits rigged
+  ok    a catalogue price is its own family's: a Wipline row's name kept on a hull turned EDO is priced as an EDO
+JOIN - the style rides the game's own load path
+  ok    as saved: the PA-18's float record names no style
+  ok    style row 1: the record carries the EDO deck over the same rows (same length and beam)
+  ok    the vintage ventral flies its own area: the tail's Sv 1.058 -> 1.076 m2 (+0.0184, the lobe's 0.841 c h against the plate's)
+  ok    the frame flies the dome (911 kg to the deck against the flat deck's 1171)
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== PETRELTRIM ===
+card builds/candidates/superpetrel_V4_2.json  599.4 kg  gear tricycle
+  CG x 1.391 y 0.605; the hull step keel x 1.624 y 0.003, stern x 3.05: the step 21.2 deg aft of the CG (the seaplane rule 10-15)
+  the thrust line 0.841 m over the CG; the tail 47 nodes, its underside 0.590 m over the step keel; the boom upsweep 15.4 deg (node 16 -> 28)
+PASS (a) REST: the tail 0.17 m over the water at rest (>= 0.10)
+PASS (b) RUN: the fin, the rudder (over the root) and the tailplane lowest on the run 0.26 m over the water (> 0: never touch)
+PASS (b3) FOOT: the fin's root and the tail post (on the boom) lowest on the run -0.09 m over the water (>= -0.15: a brief dip over the hump allowed, A0 13 Nov)
+PASS (b2) BOOM ROOT: the boom's lowest on the run -0.20 m over the water (>= -0.4: the hump's squat, a coarse bound)
+PASS (c) LEVEL: the highest pitch on the water 7.2 deg <= the boom's upsweep 15.4 deg (at most parallel)
+PASS (d) AWAY: 30 kt at 17.8 s, lift-off at 25.8 s (inside 90 s)
+PASS (e) STABLE MIN: 458.1 kg, CG 37.5 % MAC, static margin 0.96 % (>= 0.15)
+PASS (e) STABLE TYP: 485.2 kg, CG 36.6 % MAC, static margin 2.03 % (>= 1.25)
+PASS (e) STABLE MTOW: 649.0 kg, CG 27.1 % MAC, static margin 13.06 % (>= 12.15)
+PASS (g) FINITE HOME: 300 steps from rest all finite
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+[run_gates] 8/10 jobs done · running WINGSTRUCT 26 s, PLANEFICHE 6 s
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== PHYSPAGES ===
+cub   ok   65 checks, data 18 KB
+        load HELD tip 2.2 cm, worst 17 %
+        destroy BROKE AT 6.01 g, first bend 6.01 g, wing0R:strut > wing0L:strut > wing0L:root > wing0R:root
+        drag cruise 113 km/h, 8 parts
+        elec night 19.52 A of 20 A, battery alone 49.3 min
+        cooling measured, climb 2.0756 x, cdA 0.0112
+  c172  ok   65 checks, data 22 KB
+        load HELD — over yield tip 10.5 cm, worst 50 %
+        destroy BROKE AT 6.50 g, first bend 3.85 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 192 km/h, 7 parts
+        elec night 22.04 A of 60 A, battery alone 43.6 min
+        cooling measured, climb 1.9904 x, cdA 0.0173
+  twin  ok   65 checks, data 28 KB
+        load HELD tip 1.3 cm, worst 32 %
+        destroy BROKE UP, first bend 6.96 g, 
+        drag cruise 164 km/h, 7 parts
+        elec night 18.9 A of 20 A, battery alone 50.8 min
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (135 s)
+GATE PHYSPAGES: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== FLOATSCLASSIC-WATER ===
+WATER - stands, floats at gross, taxies, lifts off
+  ok    the DC-3 candidate carries the EDO 78-28000 through the join (12.8 m x 1.73 m: inside the EDO family's widened bounds)
+  DC-3 on EDO 78-28000: 11988 kg, floats EDO 78-28000 12.80 x 1.73 x 1.26 m (edo), pair 26527 kg
+  ok    DC-3 on EDO 78-28000: floats at gross - reserve 2.21 (1.8 needed), sized
+  ok    DC-3 on EDO 78-28000: stands afloat - trim 3.04 deg, keel draft 0.757 m, |v| 0.023 m/s, props dry
+  ok    DC-3 on EDO 78-28000: taxies - 135 m in 30 s at throttle 0.25, top 5.7 m/s (displacement mode)
+  ok    DC-3 on EDO 78-28000: the hydroplane run lifts off - 38.3 s, 39.3 m/s, 726 m
+  PA-18 on its floats, EDO classic: 737 kg, floats Wipline 2100 5.36 x 0.74 x 0.53 m (edo), pair 1823 kg
+  ok    PA-18 on its floats, EDO classic: floats at gross - reserve 2.47 (1.8 needed), sized
+  ok    PA-18 on its floats, EDO classic: stands afloat - trim -0.35 deg, keel draft 0.296 m, |v| 0.007 m/s, props dry
+  ok    PA-18 on its floats, EDO classic: taxies - 91 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.8 s, 21.9 m/s, 221 m
+  PA-18 on EDO 2000s: 727 kg, floats EDO 2000 4.72 x 0.71 x 0.57 m (edo), pair 1820 kg
+  ok    PA-18 on EDO 2000s: floats at gross - reserve 2.50 (1.8 needed), sized
+  ok    PA-18 on EDO 2000s: stands afloat - trim 0.17 deg, keel draft 0.315 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on EDO 2000s: taxies - 89 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.2 s, 21.8 m/s, 214 m
+13/13 checks
+GATE FLOATSCLASSIC-WATER: PASS
+=== SEAPLANE ===
+CIRCUIT (calm, the pilot, SEA -> SEA)
+   lift-off 8.9 s; touch 306.1 s at (0, 1446), water 33.5 m deep; stopped 354.7 s; max |x| on the water 0.5 m; phases: ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+PASS the circuit stays finite
+PASS off the water inside 25 s (8.9)
+PASS the touch is on the lane's deep water (33.5 m, 0 m off the centreline)
+PASS rolled out to STOPPED (354.7 s)
+PASS never more than 0.5 m off the centreline on the water (bound 30)
+
+CROSSWIND TAKE-OFF (5.0 m/s across the lane = 0.35 V_SO; FAR 23.233 asks 0.2)
+   lift-off 10.0 s (airborne = dry 2 s; 1 skip before it); the run: max |x| 0.7 m, max heading swing 13.7 deg from the roll's -0; phases: ROLL LIFTOFF CLIMB
+PASS off the water inside 25 s (10.0)
+PASS the pilot reaches CLIMB (G1882: ROLL LIFTOFF CLIMB)
+PASS 1 skip before the aeroplane is away (bound 2)
+PASS the run holds the lane: 0.7 m off (bound 30)
+PASS the heading swings 13.7 deg at most (bound 30)
+
+TAXI (5 m/s across, throttle held at idle, 60 s)
+   max |hdg| 6.8 deg, max |x| 1.1 m
+PASS the water rudder holds the heading within 6.8 deg (bound 20)
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== HYDROTRIM ===
+TANK (the 172R's Wipline 2350 hull, 578 kg, 8.5 m/s, trim held, heave free)
+   trim  6 deg: afterbody   1 % of the lift, R/W 0.223 (L/W 1.00)  | the H0 wake: afterbody   0 %, R/W 0.216
+   trim  9 deg: afterbody  13 % of the lift, R/W 0.208 (L/W 1.00)  | the H0 wake: afterbody   0 %, R/W 0.229
+   trim 12 deg: afterbody  27 % of the lift, R/W 0.206 (L/W 1.00)  | the H0 wake: afterbody   2 %, R/W 0.249
+PASS the afterbody's share rises with the trim (1 % -> 13 % -> 27 %; >= 15 % at 12 deg): the wake stands on it
+PASS ...where the H0 wake left it dry at the hump (0 % / 0 % / 2 %): the trim had nothing to hold it
+PASS the tank carries its load (L/W 1.00 / 1.00 / 1.00), finite
+
+HUMP and LIFT-OFF (172R + Wipline 2350, STC prop 82x43, 1,157 kg, calm, damage on)
+   POH      : 1157 kg | hump R/W 0.177 at 9.0 m/s (C_V 3.35), trim 10.1 deg | at 16 m/s R/W 0.133 | swing 8.7 deg | lift-off 31.9 s, 26.4 m/s, 464 m
+   G3390 rig: 1157 kg | hump R/W 0.187 at 9.0 m/s (C_V 3.34), trim 10.2 deg | at 16 m/s R/W 0.158 | swing 8.1 deg | lift-off 39.5 s, 33.2 m/s, 695 m
+PASS the hump: R/W 0.177 at C_V 3.35 (bound 0.12-0.21 at C_V 2.2-4.5)
+PASS the trim at the hump 10.1 deg (bound 11.5; G3390 read 9.8-14, held there)
+PASS past the hump the drag falls: R/W 0.133 at 16 m/s against 0.177 (bound 0.85 x)
+PASS airborne in 31.9 s, 464 m (bound 18-36 s, 250-500 m)
+PASS the heading held on the run (the rudder and ailerons of G3446 against the propeller's torque, G2080): swing 8.7 / 8.1 deg (bound 15)
+PASS the G3390 rig's own technique gets off too: 39.5 s, 695 m (bound 60 s)
+
+GATE HYDROTRIM: PASS
+
+──────── summary ────────
+HULL      PASS    47.4 s
+FLOATSCLASSIC PASS    27.0 s
+PETRELTRIM PASS    86.6 s
+FLOATLETTERS PASS     0.0 s
+PLANEFICHE PASS    12.5 s
+PHYSPAGES PASS   135.4 s
+WINGSTRUCT PASS    34.9 s
+FLOATSCLASSIC-WATER PASS   202.9 s
+SEAPLANE  PASS   152.3 s
+HYDROTRIM PASS    96.7 s
+total            795.7 s
+wall             398.8 s  (jobs 2)
+
+BATTERY: PASS
