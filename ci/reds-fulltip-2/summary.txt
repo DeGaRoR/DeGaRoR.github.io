@@ -11,7 +11,7 @@ line 7: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --on
 line 8: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEN,MISSIONFEAS,STORESPOT   # GLIDE run by Pilot as JOB fulltip2-p (WORKER-1, same ref)
 line 9: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX   # UNIFY,WS109,APSMOOTH run by Pilot as JOB fulltip2-p (WORKER-1, same ref)
 line 10: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
-line 11: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+line 11: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
 line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 14: not run yet | for n in 2 25 61 18 38 102 108 124 47 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit 
@@ -99,5 +99,6 @@ Per gate (its own GATE line; FAIL rows word for word under it):
       FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
   GATE BOOTLIFT: FAIL (1)
       FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+  GATE PHONETRIP: PASS
 
-counts so far: PASS 70 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 71 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
