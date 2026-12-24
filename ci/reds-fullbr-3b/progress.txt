@@ -1,0 +1,30 @@
+12:53:03Z line 0 start
+12:53:05Z line 0 rc 0 
+12:53:26Z line 1 start
+12:53:26Z line 1 rc 0 
+12:53:30Z line 2 start
+12:53:43Z line 2 rc 0 
+12:53:47Z line 3 start
+12:55:12Z line 3 rc 0 
+12:55:16Z line 4 start
+12:59:34Z line 4 rc 0 
+12:59:38Z line 5 start
+13:25:20Z line 5 rc 0 
+13:25:24Z PAUSED for reds-pre-4 after: 13:25:20Z line 5 rc 0 
+13:30:06Z RESUMED after reds-pre-4
+13:30:24Z line 6 start
+13:42:12Z line 6 rc 0 
+13:42:16Z line 7 start
+13:59:19Z line 7 rc 1 
+13:59:23Z line 8 start
+14:18:47Z line 8 rc 1 
+14:18:52Z line 9 start
+14:44:55Z line 9 rc 1 
+14:44:59Z PAUSED for reds-fch-1 after: 14:44:55Z line 9 rc 1 
+15:15:10Z RESUMED after reds-fch-1
+15:15:29Z line 10 start
+15:24:07Z line 10 rc 0 
+15:24:11Z line 11 start
+15:31:06Z line 11 rc 0 
+15:31:20Z PAUSED for reds-fch-2 + reds-pc6ab-1 after: 15:31:06Z line 11 rc 0 
+16:27:39Z STOPPED at the owner's word after line 11 (list dropped: the tip moved past c6ff5cd98)

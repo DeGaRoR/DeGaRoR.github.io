@@ -1,6 +1,6 @@
-RUNNING
-REDS FULL 3 (job reds-fullbr-3b) on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (claude/a0-brutus-1 tip), built here for testing only; list fullbr/reds-fullbr-3.txt
-One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
+STOPPED at the owner's word, after line 11 of 25 (lines 0-11 ran and are pushed; lines 12-24 never ran) - * A0 REDS, with A0's go: the brutus-1 tip moved past c6ff5cd98, so this list is dropped; what is here stays a result for c6ff5cd98
+REDS FULL 3 (job reds-fullbr-3b) on c6ff5cd984a9740ffb00f384d63034bfb78b96f5, built here for testing only
+One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason.
 
 line 00 rc 0: node tools/build.js
 line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
@@ -89,15 +89,15 @@ line 10 (rc 0): SIMWORKER-FLOAT
   SIMWORKER-FLOAT    PASS: GATE SIMWORKER-FLOAT: PASS
 line 11 (rc 0): STRIPINC
   STRIPINC           PASS: GATE STRIPINC: PASS
-line 12 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
-line 13 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
-line 14 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
-line 15 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
-line 16 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
-line 17 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
-line 18 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
-line 19 NOT RUN YET: for n in 8 41 7 21 56 103 109 125; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; don
-line 20 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC,HANDBOOK,TANKTAIL   # registered since 22 Dec
+line 12 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+line 13 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+line 14 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+line 15 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+line 16 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+line 17 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+line 18 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+line 19 NOT RUN (stopped): for n in 8 41 7 21 56 103 109 125; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; don
+line 20 NOT RUN (stopped): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC,HANDBOOK,TANKTAIL   # registered since 22 Dec
 
 FAIL rows, word for word (per gate):
 -- CARDS
