@@ -1,0 +1,12 @@
+++ git rev-parse HEAD
+++ cut -c1-9
++ test ea7bb49b9 = ea7bb49b9
++ echo 'HEAD checked'
+HEAD checked
++ mkdir -p ci/ws553-a16
++ node tools/build.js
++ node tools/_panelrules_check.js --show
++ node tools/_panelrules_check.js --selftest
++ node tools/dash_layout_dump.js ci/ws553-a16 --v2 builds/candidates/dc3_2026-10.json
++ node tools/ws553_roster_v2.js ci/ws553-a16/roster.json
++ node tools/run_gates.js --no-build --jobs=1 --only=PANELRULES,GPSFACE,PANEL,DASH,PANELGEAR,COMMITHYGIENE

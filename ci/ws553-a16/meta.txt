@@ -1,0 +1,13 @@
+start 2026-12-23T23:43:47Z
+HEAD ea7bb49b94eb6600b3050343b4737c78cb574686
+job file exit 0
+end 2026-12-24T00:03:43Z
+job file ws553-a16.txt (claude/a0-hp3-jobs ccc7ba813) run as written from flyDiy/ (bash -x; trace in steps.txt), nice 5; built in its own worktree, never committed; nproc 4; node v22.23.5
+the job file's lines:
+test "$(git rev-parse HEAD | cut -c1-9)" = "ea7bb49b9" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a16; node tools/build.js > /dev/null 2>&1
+node tools/_panelrules_check.js --show > ci/ws553-a16/show.log 2>&1
+node tools/_panelrules_check.js --selftest > ci/ws553-a16/selftest.log 2>&1
+node tools/dash_layout_dump.js ci/ws553-a16 --v2 builds/candidates/dc3_2026-10.json > ci/ws553-a16/dump_v2.log 2>&1
+node tools/ws553_roster_v2.js ci/ws553-a16/roster.json > ci/ws553-a16/roster.log 2>&1
+node tools/run_gates.js --no-build --jobs=1 --only=PANELRULES,GPSFACE,PANEL,DASH,PANELGEAR,COMMITHYGIENE > ci/ws553-a16/gates.log 2>&1
