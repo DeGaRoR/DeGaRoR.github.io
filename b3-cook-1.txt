@@ -1,6 +1,6 @@
-# JOB b3-cook-1: a COOK for A0 Assist: brutus-3 after zones-1 (fleet spots + jolene premises re-cooked on the merged tree). Out: claude/ci-results-b3-cook-1 (commit flyDiy/ci/b3-cook-1 only: a patch + logs; never a build or a source file). ~30-45 min.
-# TREE = claude/a0-brutus-3 a3f58d5c29 (sources merged on the built master: BUILD it first, the cook tools refuse a stale core).
-# git fetch -q origin claude/a0-brutus-3 && git checkout -q -f a3f58d5c29 && test "$(git rev-parse --short=10 HEAD)" = "a3f58d5c29" || exit 9
+# JOB b3-cook-1: a COOK for A0 Assist: brutus-3 after zones-1 + zones-edit-1 (re-pointed 23:50: cook the NEW tip f205b49a8c) (fleet spots + jolene premises re-cooked on the merged tree). Out: claude/ci-results-b3-cook-1 (commit flyDiy/ci/b3-cook-1 only: a patch + logs; never a build or a source file). ~30-45 min.
+# TREE = claude/a0-brutus-3 f205b49a8c (sources merged on the built master: BUILD it first, the cook tools refuse a stale core).
+# git fetch -q origin claude/a0-brutus-3 && git checkout -q -f f205b49a8c && test "$(git rev-parse --short=10 HEAD)" = "f205b49a8c" || exit 9
 # cd flyDiy; O=ci/b3-cook-1; mkdir -p $O
 # node tools/build.js > $O/build.log 2>&1
 # node tools/fleet_spots.js --cook > $O/fleet.log 2>&1
