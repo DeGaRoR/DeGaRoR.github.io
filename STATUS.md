@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T06:19:07Z (UTC)
+- updated: 2026-12-24T06:49:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: rtfix1 (World, landing) HERE alone; heatnet-h1f-1-b paused at B39; planes-t1-gates on 7f/7e; heatnet-h1f-1 first half on 7c
-- last progress: 06:19Z rtfix1 started
+- running job: heatnet-h1f-1-b B39 HERE; planes-t1-gates on 7f/7e; heatnet-h1f-1 first half on 7c
+- last progress: 06:49Z rtfix1 DONE
 - queue: 
 
 ## With helpers / alongside
@@ -16,7 +16,6 @@
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28 (asked to stop after 28), WORKER-7 batches 29-44 HERE since 21:32Z (out claude/ci-results-heatnet-h1f-1-b); 7c alone ETA was ~19 h. Narrowing = the owner's call (* Engines · heat)
 - planes-t1-gates (* Planes, P 22eac83fc / B 9bc7a13a5, 83 gates + 2 selftests): P on WORKER-7f (out -P), B on WORKER-7e (out -B), sent 02:04Z; combined here at the end; out claude/ci-results-planes-t1-gates
-- rtfix1 (* World · airfields, brutus-1 c361a101f + ROUNDTRIP edit b92501385; HOUSEWORKER,ROUNDTRIP alone, cap raised): HERE since 06:19Z; heatnet-h1f-1-b stopped at B39 for it
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -87,6 +86,7 @@
 - wxdmg-c (* World · airfields, WS-549; HERE 00:50Z-01:0xZ): DONE DMGPAGEW PASS (rerun alone after an OOM kill beside heatnet-h1f-1-b); out claude/ci-results-wxdmg-c
 - planes-archsm-a1 (* Planes; HERE 00:30Z-01:33Z): DONE ARCHETYPES P FAIL (4) vs B FAIL (3): P-only = the new margin row on the Archaeopteryx-alike (SM -13.2 %); P selftest FAIL (1) MISSED 'a declared span the clamp bites'; probe winner only C wgDx 0 (+9.5 %), still rejected-takeoff; out claude/ci-results-planes-archsm-a1
 - rset2 (* World · airfields, WS-579; HERE 04:59Z-05:00Z): DONE ROADLOD FAIL (5) (8k, 10b, 11a, 11c, 11d); out claude/ci-results-rset2
+- rtfix1 (* World · airfields; HERE 06:18Z-06:49Z, alone, cap raised): DONE ROUNDTRIP FAIL (4) (first 40 frames link 3/0/0; the world not at rest at the stand; each twice), HOUSEWORKER PASS; out claude/ci-results-rtfix1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
