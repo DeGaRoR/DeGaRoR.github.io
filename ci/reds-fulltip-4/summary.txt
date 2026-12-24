@@ -1,5 +1,4 @@
 reds-fulltip-4 on 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 21 of 21 lines done; updated 23:26:16Z
 
 line 00 (node -e "const f=require('fs');const a=f): exit 0
 WORLDRAIL PASS  | GATE WORLDRAIL: PASS
@@ -165,3 +164,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   DMGDETERMINISM SKIPPED-BROWSER
 
 counts so far: PASS 95 / FAIL 11 / NO VERDICT 0 / SKIPPED 9
+REDS FULL TIP 4 DONE: PASS 95 / FAIL 11 / NO VERDICT 0 (SKIPPED 9)

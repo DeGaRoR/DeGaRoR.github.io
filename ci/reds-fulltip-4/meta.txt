@@ -25,3 +25,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
     21	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
     22	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
     23	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+end 2026-12-24T23:26:18Z
