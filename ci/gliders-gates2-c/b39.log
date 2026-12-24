@@ -1,0 +1,449 @@
+[run_gates] 0/10 jobs done · running PARKED 30 s, HITBOX 30 s
+[run_gates] 0/10 jobs done · running PARKED 60 s, HITBOX 60 s
+[run_gates] 0/10 jobs done · running PARKED 90 s, HITBOX 90 s
+[run_gates] 0/10 jobs done · running PARKED 120 s, HITBOX 120 s
+[run_gates] 0/10 jobs done · running PARKED 150 s, HITBOX 150 s
+[run_gates] 0/10 jobs done · running PARKED 180 s, HITBOX 180 s
+[run_gates] 0/10 jobs done · running PARKED 210 s, HITBOX 210 s
+[run_gates] 0/10 jobs done · running PARKED 240 s, HITBOX 240 s
+[run_gates] 0/10 jobs done · running PARKED 270 s, HITBOX 270 s
+[run_gates] 0/10 jobs done · running PARKED 300 s, HITBOX 300 s
+[run_gates] 0/10 jobs done · running PARKED 330 s, HITBOX 330 s
+[run_gates] 0/10 jobs done · running PARKED 360 s, HITBOX 360 s
+[run_gates] 0/10 jobs done · running PARKED 390 s, HITBOX 390 s
+[run_gates] 0/10 jobs done · running PARKED 420 s, HITBOX 420 s
+[run_gates] 0/10 jobs done · running PARKED 450 s, HITBOX 450 s
+[run_gates] 1/10 jobs done · running HITBOX 480 s, CITYCOOK 12 s
+[run_gates] 3/10 jobs done · running TOWNKIT 20 s, KITHOST 19 s
+=== TOWNKIT ===
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (31.1 s)
+  NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  37.0 s
+GATE TOWNKIT: PASS
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (31.2 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 579 ms
+  64/64 checks, 32.9 s
+GATE KITHOST: PASS
+[run_gates] 5/10 jobs done · running CITYHOST 16 s, METKIT 13 s
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (1.1 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 559 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 573 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (17.7 s)
+GATE CITYHOST: PASS
+[run_gates] 7/10 jobs done · running METKIT 43 s, OBSTACLE 18 s
+=== METKIT ===
+composed with the town (18.5 s)
+  A 381 kit plots of 381 sown; the village 46 plots, 195 site items unique (18.5 s)
+  B/C 381 lots generated in 21.2 s (55.6 ms a lot, the dressing included); kept 3236 of the plans' 414757 triangles
+  B REPORT: the sample's unique houses carry 19 wall lamps / porch lights (0.4 a house); a kit lot none (the kit house's windows glow by its lights byte)
+  D the harbour's water 0; 12 water plots: 10 jetties (the other stairs land on the beach), 10 piers | REPORT the unique path's tide (world.waterH(0, 0)): -Infinity - kept for every place but Metlakatla
+  F 58 outbuildings in the table for Metlakatla: {"outhouse":12,"storage shed":42,"garage":4} (51.7 s)
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 704 ms; the obstacles: 429972 lod-1 triangles rasterised in 410 ms, 47029 cells of 1 m (53.1 s)
+  45 checks, 53.1 s
+GATE METKIT: PASS
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 21.8 s (with the compose) + 0.4 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash 8241b668fa5e08bc / 8241b668fa5e08bc)
+3. the pack is fresh
+  ok   the hash as committed (8241b668fa5e08bc / 8241b668fa5e08bc)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 0278f1d3, record 53a4dad4, places 2cbbf5fe, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (568 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 78 files (0c758236f5f9b028)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (85447622418c): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 322798 tris under the Cub, 322798 under the metal Cessna; geometry 1c026859c638ee5d / 1c026859c638ee5d, atlas 496e36fadd6742e9 / 496e36fadd6742e9 (48 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas c876f740794f8594 / c876f740794f8594 (40 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+[run_gates] 8/10 jobs done · running OBSTACLE 48 s, HYDRODYN 20 s
+[run_gates] 8/10 jobs done · running OBSTACLE 78 s, HYDRODYN 50 s
+[run_gates] 8/10 jobs done · running OBSTACLE 108 s, HYDRODYN 80 s
+[run_gates] 8/10 jobs done · running OBSTACLE 138 s, HYDRODYN 110 s
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAPE)
+  ok   59 vehicle models, cell 0.07 m
+  ok   no contact further than 0.1 m from any of them (0.2 from the four with a sloping arm or ladder): worst machine_crane 0.171, machine_loader 0.136, truck_fire 0.122, machine_excavator 0.117 m; median 0.072; 4 models over
+  ok   no hole: every 2 cm of every model lies in its shape
+  ok   the planner's plan distance is the nearest cell's, on 2360 points (0 differ)
+  the cost: the raster 3.3 ms a model at the median, 55 at most; 27 KB at the median, 149 at most
+  ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+  ok   a car parked along a street: its box at the same cell, at most 6.0 cm past the car
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (5 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (65.1 m of 70)
+  ok   against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.48 m/s into / off the wall; along its face 0.46 m/s, reported)
+  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.91 m/s
+  (read, no limit) the nose crushed 43.2 cm on obstacle
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  ok   the trestle walk's pile (its column 0.1 m from the fixture's point, battered 4.0 deg: out along its own face) pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (-0.083,-0.007,-0.055)
+  ok   bow: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.1 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.46 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (4 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 5.3 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.01 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.37 m/s, reported)
+51 checks, 0 failed
+GATE OBSTACLE: PASS
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 97 ms)
+  ok   pietenpol stands a shape  (68 pieces, 70 ms)
+  ok   tigermoth stands a shape  (84 pieces, 96 ms)
+  ok   stearman stands a shape  (102 pieces, 101 ms)
+  ok   camel stands a shape  (112 pieces, 134 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 80 ms)
+  ok   sesqui stands a shape  (104 pieces, 131 ms)
+  ok   jodel stands a shape  (44 pieces, 28 ms)
+  ok   c172 stands a shape  (45 pieces, 54 ms)
+  ok   chinook stands a shape  (61 pieces, 37 ms)
+  ok   caravan stands a shape  (50 pieces, 60 ms)
+  ok   rv stands a shape  (43 pieces, 35 ms)
+  ok   savannah stands a shape  (44 pieces, 24 ms)
+  ok   ul1 stands a shape  (48 pieces, 52 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 62 ms)
+  ok   motorglider stands a shape  (52 pieces, 53 ms)
+  ok   radial stands a shape  (52 pieces, 77 ms)
+  ok   etrainer stands a shape  (57 pieces, 93 ms)
+  ok   ttail stands a shape  (43 pieces, 38 ms)
+  ok   vtail stands a shape  (53 pieces, 68 ms)
+  ok   mw5 stands a shape  (49 pieces, 24 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 42 ms)
+  ok   ls4 stands a shape  (53 pieces, 95 ms)
+  ok   da62 stands a shape  (48 pieces, 33 ms)
+  ok   twinBush stands a shape  (51 pieces, 39 ms)
+  ok   skymaster stands a shape  (54 pieces, 35 ms)
+  ok   p38 stands a shape  (60 pieces, 76 ms)
+  ok   pushPull stands a shape  (56 pieces, 31 ms)
+  ok   trimotor stands a shape  (49 pieces, 35 ms)
+  ok   fourEngine stands a shape  (51 pieces, 53 ms)
+  ok   beaver stands a shape  (45 pieces, 26 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  time each in a fraction of a second  (slowest 134 ms, first calls pay the JIT; 400 ms was the limit)
+3. the captures (the page in node)
+  ok   arch:cub captured
+  ok   arch:cub stands its spec shape  (63 pieces)
+  --   arch:cub: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:cub a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   arch:cub a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   arch:cub b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+  ok   arch:cub b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+  ok   arch:cub c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+  ok   arch:cub c: fuselage within 30.0 cm of the shape  (42216 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+  ok   arch:cub c: hardware within 45.0 cm of the shape  (159738 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+  ok   arch:cub c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+  ok   arch:cub c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+  ok   arch:cub c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+  ok   arch:cub c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+  time arch:cub e: the spec shape against the raster it replaces  (99 ms against 123 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+  ok   arch:c172 captured
+  ok   arch:c172 stands its spec shape  (46 pieces)
+  --   arch:c172: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:c172 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  ok   arch:c172 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.9 cm)
+  ok   arch:c172 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (1043317 samples, worst 1.1 cm at 0.970,2.122,-5.461)
+  ok   arch:c172 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+  ok   arch:c172 c: tail within 45.0 cm of the shape  (27804 vertices, worst 25.9 cm at -4.117,2.556,-0.000)
+  ok   arch:c172 c: fuselage within 30.0 cm of the shape  (80664 vertices, worst 14.2 cm at 2.455,1.777,-0.000)
+  ok   arch:c172 c: hardware within 45.0 cm of the shape  (138720 vertices, worst 12.4 cm at -2.366,1.259,-0.324)
+  ok   arch:c172 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.6 cm at 1.109,0.226,1.359)
+  ok   arch:c172 c: legs within 35.0 cm of the shape  (51720 vertices, worst 25.3 cm at 0.705,0.191,1.270)
+  ok   arch:c172 c: struts within 45.0 cm of the shape  (12912 vertices, worst 15.1 cm at 2.323,1.734,-2.462)
+  ok   arch:c172 c: engine within 20.0 cm of the shape  (135732 vertices, worst 8.4 cm at 4.068,1.285,0.000)
+  time arch:c172 e: the spec shape against the raster it replaces  (37 ms against 114 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
+  ok   arch:jodel captured
+  ok   arch:jodel stands its spec shape  (45 pieces)
+  --   arch:jodel: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:jodel a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   arch:jodel a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   arch:jodel b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+  ok   arch:jodel b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+  ok   arch:jodel c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+  ok   arch:jodel c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+  ok   arch:jodel c: hardware within 45.0 cm of the shape  (153768 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+  ok   arch:jodel c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+  ok   arch:jodel c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+  ok   arch:jodel c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+  time arch:jodel e: the spec shape against the raster it replaces  (35 ms against 153 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (arch:c172's drawn wing reaches 5.500 m out at that height)
+  ok   stock build d: its wingtip's track 10 cm clear of arch:c172's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into arch:c172's drawn wing - contact  (104 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (arch:cub's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of arch:cub's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+[run_gates] 9/10 jobs done · running HYDRODYN 140 s
+[run_gates] 9/10 jobs done · running HYDRODYN 170 s
+=== HYDRODYN ===
+float: L 4.6 m, beam 0.57 m, deadrise 22 deg, step 2.55 m aft of the bow / 0.075 m deep; 388 panels; mass 282 kg (W 2766 N), CG [-0.254, 1.054, 0.000], displacement to the deck 643 kg
+PASS hull closed: sum n*A = [-0.000000, 0.000000, 0.000000]
+
+1. ARCHIMEDES
+PASS level draft 0.12 m: clipper 580.4 N vs analytic sections 582.8 N (0.9958); fore-aft 0.00 N, side 0.00 N
+PASS level draft 0.2 m: clipper 1545.8 N vs analytic sections 1550.3 N (0.9971); fore-aft 0.00 N, side -0.00 N
+PASS level draft 0.3 m: clipper 3195.1 N vs analytic sections 3202.3 N (0.9978); fore-aft 0.00 N, side -0.00 N
+   drop from 5 cm: peak force 1.51 W (slam 1.36 W), settled draft at the step 0.296 m, trim 3.76 deg nose-up, |vy| peak 1-2 s 0.474 -> 6-7 s 0.077 m/s (zeta ~ 0.032)
+PASS settled: mean hydro force 2765.4 N over 8.5-10 s vs weight 2766.4 N (0.9996)
+PASS settled pose: Monte-Carlo submerged volume 0.2815 m3 = 2761.0 N vs the clipper's hydrostatic 2762.0 N at that instant (0.9996; vs weight 0.9981, 43859 wet of 200000)
+PASS freeboard: the deck stays dry (draft 0.296 m at the step, deck at 0.447)
+PASS the settle decays (the bob at 6-7 s is under half of 1-2 s)
+
+2. STABILITY (node share 3 kg; envelope: proven omega*dt 0.50 / c*dt 0.73, diverged 0.615 / 0.947)
+   sub 24 dt 6.94e-4: stiffest panel 0.0751 m2, k 737 N/m -> omega*dt 0.011
+        Vn 0.5 m/s: c_eff    168 N s/m, c*dt 0.039  uncapped stable (peak 43 N)  capped stable (peak 43 N)
+        Vn   1 m/s: c_eff    191 N s/m, c*dt 0.044  uncapped stable (peak 74 N)  capped stable (peak 74 N)
+        Vn   2 m/s: c_eff    299 N s/m, c*dt 0.069  uncapped stable (peak 219 N)  capped stable (peak 219 N)
+        Vn   3 m/s: c_eff    428 N s/m, c*dt 0.099  uncapped stable (peak 469 N)  capped stable (peak 469 N)
+        Vn   5 m/s: c_eff    698 N s/m, c*dt 0.162  uncapped stable (peak 1289 N)  capped stable (peak 1289 N)
+   sub 45 dt 3.70e-4: stiffest panel 0.0751 m2, k 737 N/m -> omega*dt 0.006
+        Vn 0.5 m/s: c_eff    168 N s/m, c*dt 0.021  uncapped stable (peak 43 N)  capped stable (peak 43 N)
+        Vn   1 m/s: c_eff    191 N s/m, c*dt 0.024  uncapped stable (peak 74 N)  capped stable (peak 74 N)
+        Vn   2 m/s: c_eff    299 N s/m, c*dt 0.037  uncapped stable (peak 217 N)  capped stable (peak 217 N)
+        Vn   3 m/s: c_eff    427 N s/m, c*dt 0.053  uncapped stable (peak 462 N)  capped stable (peak 462 N)
+        Vn   5 m/s: c_eff    694 N s/m, c*dt 0.086  uncapped stable (peak 1257 N)  capped stable (peak 1257 N)
+   sub 72 dt 2.31e-4: stiffest panel 0.0751 m2, k 737 N/m -> omega*dt 0.004
+        Vn 0.5 m/s: c_eff    168 N s/m, c*dt 0.013  uncapped stable (peak 43 N)  capped stable (peak 43 N)
+        Vn   1 m/s: c_eff    191 N s/m, c*dt 0.015  uncapped stable (peak 73 N)  capped stable (peak 73 N)
+        Vn   2 m/s: c_eff    299 N s/m, c*dt 0.023  uncapped stable (peak 216 N)  capped stable (peak 216 N)
+        Vn   3 m/s: c_eff    426 N s/m, c*dt 0.033  uncapped stable (peak 459 N)  capped stable (peak 459 N)
+        Vn   5 m/s: c_eff    693 N s/m, c*dt 0.053  uncapped stable (peak 1244 N)  capped stable (peak 1244 N)
+PASS buoyancy stiffness inside the envelope: omega*dt 0.011 at 24, 0.006 at 45 (bound 0.50)
+PASS the slam with the impulse cap never diverges (24/45/72 substeps, 0.5-5 m/s)
+PASS the slam's linearised c*dt up to 3 m/s at 45+ substeps 0.053 (bound 0.73)
+   uncapped divergences: none
+
+3. THE HUMP (tow, 0 -> 20 m/s at 0.6 m/s2)
+   (a) the seaplane: free trim, wing unloading to 20 m/s, tail at 6 deg
+      V    R/W   static planing   fric   suck |  Ls/W   Lp/W  load/W | trim  draft   rise  wetF  wetA  vent
+      0  0.000  -0.000   0.000  0.000  0.000 |  0.991  0.002   1.00 |  3.8  0.295  0.000  1.13  0.83  0.00
+      2  0.015   0.000   0.007  0.008  0.000 |  0.959  0.030   0.99 |  4.1  0.291  0.005  1.10  0.83  0.00
+      4  0.092   0.033   0.031  0.023  0.002 |  0.786  0.164   0.96 |  8.0  0.341 -0.036  0.98  0.83  0.49
+      6  0.173   0.014   0.112  0.036  0.002 |  0.358  0.525   0.91 | 13.3  0.362 -0.052  0.74  0.60  0.83
+      8  0.197   0.004   0.143  0.042  0.001 |  0.124  0.692   0.84 | 12.8  0.306  0.005  0.64  0.35  0.96
+     10  0.208  -0.001   0.178  0.028  0.000 |  0.022  0.721   0.75 | 14.1  0.221  0.089  0.40  0.04  0.99
+     12  0.152  -0.002   0.124  0.029  0.000 |  0.006  0.620   0.64 | 11.2  0.156  0.153  0.31  0.00  1.00
+     14  0.107  -0.002   0.072  0.035  0.000 |  0.003  0.502   0.51 |  8.1  0.127  0.179  0.30  0.00  1.00
+     16  0.072  -0.001   0.037  0.035  0.000 |  0.001  0.355   0.36 |  5.9  0.093  0.208  0.22  0.00  1.00
+     18  0.039  -0.000   0.016  0.023  0.000 |  0.000  0.189   0.19 |  4.7  0.061  0.236  0.12  0.00  1.00
+     20  0.009  -0.000   0.004  0.004  0.000 |  0.000  0.049   0.05 |  5.2  0.024  0.275  0.02  0.00  1.00
+   -> hump R/W 0.208 at 10 m/s (Cv 4.23, Fn_vol 3.94); after it R/W falls to 0.009 at 20 m/s; trim peaks 14.1 deg at 10 m/s; afterbody wet 0.83 m2 at rest -> 0.00 m2 at 20 m/s
+PASS a hump of R/W 0.208 (bound 0.10-0.40: tank floats at this loading read ~0.2-0.3)
+PASS the hump at Cv 4.23 (bound 2-4.5: tank floats ~2.5-3.5)
+PASS resistance falls 96 % past the hump (bound 50 %)
+PASS the trim peaks at or just past the hump (10 vs 10 m/s)
+PASS the afterbody unwets when planing (0 % of its rest area)
+PASS the tow stays finite
+   (b) the tank: trim held at 5 deg, wing unloading — H3 calibrates this against the NACA curves
+      V    R/W   static planing   fric   suck |  Ls/W   Lp/W  load/W | trim  draft   rise  wetF  wetA  vent
+      0  0.001  -0.000   0.000  0.000  0.000 |  0.995  0.002   1.00 |  5.0  0.298  0.000  1.07  0.83  0.00
+      2  0.015   0.000   0.006  0.008  0.000 |  0.957  0.029   0.99 |  5.0  0.292  0.006  1.06  0.83  0.00
+      4  0.101   0.041   0.035  0.022  0.002 |  0.811  0.145   0.96 |  5.0  0.336 -0.038  1.12  0.82  0.50
+      6  0.178   0.054   0.092  0.028  0.001 |  0.551  0.349   0.91 |  5.0  0.358 -0.059  1.15  0.09  0.85
+      8  0.187   0.028   0.116  0.041  0.001 |  0.317  0.512   0.84 |  5.0  0.318 -0.020  1.10  0.00  0.96
+     10  0.171   0.008   0.104  0.057  0.000 |  0.143  0.597   0.75 |  5.0  0.260  0.039  1.00  0.00  0.99
+     12  0.143   0.000   0.073  0.068  0.000 |  0.052  0.582   0.64 |  5.0  0.202  0.096  0.84  0.00  1.00
+     14  0.111  -0.001   0.047  0.064  0.000 |  0.013  0.491   0.51 |  5.0  0.146  0.153  0.58  0.00  1.00
+     16  0.076  -0.001   0.031  0.046  0.000 |  0.003  0.354   0.36 |  5.0  0.101  0.197  0.31  0.00  1.00
+     18  0.038  -0.000   0.017  0.022  0.000 |  0.000  0.189   0.19 |  5.0  0.060  0.238  0.11  0.00  1.00
+     20  0.009  -0.000   0.004  0.005  0.000 |  0.000  0.049   0.05 |  5.0  0.024  0.274  0.02  0.00  1.00
+   -> hump R/W 0.187 at 8 m/s (Cv 3.38, Fn_vol 3.15); after it R/W falls to 0.009 at 20 m/s; trim peaks 5.0 deg at 0 m/s; afterbody wet 0.83 m2 at rest -> 0.00 m2 at 20 m/s
+PASS held at 5 deg: hump R/W 0.187 at Cv 3.38, falling 95 % past it
+   (c) the lone float: free trim, the full load at every speed, no tail
+      V    R/W   static planing   fric   suck |  Ls/W   Lp/W  load/W | trim  draft   rise  wetF  wetA  vent
+      0  0.001  -0.000   0.000  0.000  0.000 |  0.997  0.002   1.00 |  3.8  0.295  0.000  1.12  0.83  0.00
+      2  0.015   0.000   0.007  0.008  0.000 |  0.967  0.031   1.00 |  4.1  0.292  0.004  1.11  0.83  0.00
+      4  0.094   0.033   0.032  0.023  0.003 |  0.819  0.170   1.00 |  8.1  0.348 -0.042  0.99  0.83  0.47
+      6  0.194   0.013   0.132  0.037  0.003 |  0.384  0.586   1.00 | 14.1  0.377 -0.066  0.74  0.64  0.82
+      8  0.242   0.002   0.182  0.046  0.001 |  0.150  0.824   1.00 | 13.8  0.336 -0.025  0.67  0.40  0.95
+     10  0.258   0.000   0.210  0.043  0.000 |  0.047  0.942   1.00 | 13.4  0.271  0.040  0.53  0.16  0.99
+     12  0.331  -0.003   0.304  0.025  0.000 |  0.007  0.994   1.00 | 16.9  0.190  0.118  0.28  0.00  1.00
+     14  0.297  -0.002   0.262  0.033  0.000 |  0.005  0.983   1.00 | 14.9  0.158  0.150  0.27  0.00  1.00
+     16  0.569  -0.001   0.484  0.046  0.000 |  0.020  0.979   1.00 | 17.8  0.042  0.194  0.33  0.03  1.00
+   -> hump R/W 0.331 at 12 m/s (Cv 5.07, Fn_vol 4.73); after it R/W falls to 0.297 at 14 m/s; trim peaks 18.3 deg at 15 m/s; afterbody wet 0.83 m2 at rest -> 0.03 m2 at 16 m/s
+PASS the lone float gets over its hump (afterbody 3 % wet at 16 m/s; R/W 0.331 at Cv 5.07)
+
+4. THE GRADIENT (touchdown: 16 m/s, sinking 1.0 m/s, the wing carrying 85 %, trim 4 deg, free to decelerate)
+   first wet at 0.217 s (sink 1.32 m/s at the touch); drag frame by frame: 0.000 0.013 0.050 0.097 0.123 0.130 0.144 0.154 ... first peak 0.160 W after 11 frames, half of it after 3 frames; largest one-frame rise 0.048 W
+   vertical: peak 1.18 W (slam 0.66 W) — the sink arrested in 0.23 s; the float skips out at +0.57 s; at 12.0 s: V 3.4 m/s, trim 5.9 deg, draft 0.315 m, R/W 0.062
+PASS no step in the drag: the largest one-frame rise is 4.8 % of the weight (bound 8 %)
+PASS the drag climbs over 11 frames to its first peak (bound 3), 3 to half (bound 2)
+PASS the touchdown peaks at 1.18 W vertical (bound 2.5)
+PASS the float decelerates under its own drag (3.4 m/s at 12.0 s)
+PASS the landing stays finite
+
+Savitsky buoyant term vs the transom fade (flat plate; ratio = model/Savitsky, Archimedes/Savitsky):
+   tau 4 lambda 2 Cv 2: CL_sav 0.0357 model 0.0591 (1.65)  bare Archimedes 0.0698 (1.95)
+   tau 4 lambda 2 Cv 3: CL_sav 0.0159 model 0.0187 (1.18)  bare Archimedes 0.0310 (1.95)
+   tau 4 lambda 3 Cv 3: CL_sav 0.0438 model 0.0514 (1.17)  bare Archimedes 0.0698 (1.59)
+   tau 6 lambda 2 Cv 3: CL_sav 0.0248 model 0.0280 (1.13)  bare Archimedes 0.0465 (1.87)
+   tau 4 lambda 2 Cv 5: CL_sav 0.0057 model 0.0033 (0.57)  bare Archimedes 0.0112 (1.95)
+   tau 2 lambda 3 Cv 4: CL_sav 0.0115 model 0.0107 (0.93)  bare Archimedes 0.0196 (1.71)
+
+THE COST (the 172 on Wipline 2350s, sim.step(1/60), best of 12 windows of 10 steps)
+   water 8.80 ms/step (hydro every 20 of 24 substeps)  dry 5.34 ms/step  ratio 1.65 x  L/W at rest 0.9973 (every substep: 0.9977)
+PASS the water costs 1.65 x the dry step (bound 2.5)
+PASS the sub-rated pass carries the weight as the full-rate one does (L/W 0.9973 vs 0.9977)
+
+6. THE LAKE'S SURFACE IS THE DATA'S (a stub island: a bowl with no outlet)
+   the bowl: floor 10.00 m, the record says 10.50 m, the depression fill says 40.00 m (the rim)
+PASS the fill still answers the rim (40.00 m) - the fixture reproduces the defect it guards
+PASS waterH is the RECORD'S level (10.500 m), not the fill's (40.00 m)
+PASS the surface stands on its own bed (0.50 m of water, not 30.0)
+PASS the waterline is where the bed crosses the level: water at 140 m from the centre (10.50), dry at 260 m (ground 32.0 m)
+PASS the renderer's five samples all survive its 3 m guard (10.50 10.50 10.50 10.50 10.50) - the drawn quad IS the physics' surface
+   Jolene: 283 lakes answer their own level, 0 do not; 1 ponds have no basin left in the quadtree (their bed is over their own level)
+   182671 water points: 181305 at their level (99.25 %), 1209 answered the sea (a lagoon at the coast), 156 a neighbouring record, 1 ABOVE their level
+PASS every lake on Jolene answers its own declared level
+PASS 1 of 182671 water points stand above their own record, by at most 0.42 m (bound: 10 points and 0.5 m - overlapping boxes; the fill's rim was 6.09 m at Skaters Lake and 23.15 m at worst)
+PASS 99.25 % of the island's lake water is exactly its record's level (bound 97 %; the rest is the coast, where the sea answers)
+
+== G1381 a wheeled aeroplane in the water ==
+PASS the stock taildragger ditched at 80 km/h is under 10 km/h in 0.97 s (bound 3 s), finite
+PASS ...and noses over: 90 deg nose-down at worst (bound 45 - the tyres plough below the CG)
+PASS dry, the wheeled-water pass is not even built and changes nothing (5 s on the strip: body never built, out keys [], 0 node coordinates differ from the pass removed)
+PASS a float build carries no wheeled-water body (the floats' pass alone: the floatplanes unchanged)
+
+== G1384.1-.4 the slam, the air a build holds, the flooding, the wings ==
+PASS the stock fabric build: 7 hull slices holding air (0.7146432993596438), 13 wing slabs
+PASS ...and it FLOODS as it sits: 5.6 % -> 7.5 % at 10 / 20 s
+PASS the bare frame (covering 'open') holds no hull air and floats lower: CG 0.80 m under the surface against 0.48 covered
+PASS an alloy hull floods slower than fabric: 0.4 % against 7.5 % at 20 s
+PASS a 5 m/s pancake slams (peak 556 kPa on the bottom) and holes 4 slice(s)
+
+== G1385 the tanks float ==
+PASS the user's Cub: its 45 L nose tank is two tanks (22.5 L + 22.5 L), each at its own kilos, ahead of the firewall (no hull slice holds it)
+PASS ARCHIMEDES, fully under: the nose tank adds 441.45 N = rho g 45 L 441.45 N (its fuel displaces as its air does)
+PASS the wing-tank Cub: both tanks in their wing slabs, carved from the slabs' air - fully under, the build lifts 34241.2 N with them against 34241.2 N without (the same air, now sealed)
+PASS the burn raises the net lift: the Cub set down with its tanks empty floats 1.1 cm higher than full (CG 0.624 m under against 0.635)
+PASS SEALED: after 20 s in the water the tanks are wet (100 %, 100 % under) and hold all their air, while the fabric wing has flooded 4.0 %
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+
+──────── summary ────────
+TOWNKIT   PASS    37.4 s
+KITHOST   PASS    33.0 s
+CITYHOST  PASS    27.8 s
+METKIT    PASS    53.2 s
+CITYCOOK  PASS    23.5 s
+PARKED    FAIL   468.1 s
+FLOWNBAKE PASS     0.2 s
+OBSTACLE  PASS   143.5 s
+HITBOX    PASS   490.2 s
+HYDRODYN  PASS   182.9 s
+total           1459.8 s
+wall             763.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
