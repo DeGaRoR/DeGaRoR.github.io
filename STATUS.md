@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T15:39:07Z
+2026-12-24T15:53:02Z
 RUNNING: skichain-1 z since (resumed 15:34Z) (Pilot)
-QUEUE PLACES: 1 WORKER-4: skichain-1 z (Pilot), its Ardent trace resumed 15:34Z after ring-ab-1 / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: free / 6 helper 23: free / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
+QUEUE PLACES: 1 WORKER-4: skichain-1 z (Pilot), its Ardent trace resumed 15:34Z after ring-ab-1 / 2 helper 8: backgrade-1 (Pilot; L0 9dd3c0c0c vs L1 fc78afa8c, 7 gates --jobs=2, built) / 3 helper 9: reds-fullbr-6 (A0 REDS; FULL COUNT list 6 on brutus-1 tip c6ff5cd98, built, ~6.5 h, one lane) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 6 helper 23: twin-posewin-1 (Twin Otter perf; 10fcee2d8 twin_bisect.js --posewin, built) / 7 helper 25: closing reds-pre-1 (stop no-build DERIVED rerun), then reds-fullbr-2b (A0 REDS; FULL COUNT list 2 on c6ff5cd98, ~6.5 h, one lane)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- planes-camelthr-1 STOPPED 08:14Z by its owner (replaced by camelthr-2; brutus moved, A0 reverted genfuel-4 9516e068a); P partial pushed: REALBAND FAIL (camelm row, same numbers), CREWSKIN PASS, ENERGY PASS. planes-camelthr-2: P 968c4dca9 (same 2-file fix) vs B 9516e068a, 7 gate files (+ANGLEDLEG) + fleet fuel + _angledleg_check --pins . on B; WORKER-4 since 08:15Z
 - deform-sizedgates F part A (helper 19; read on the branch 052955592): F f47ab8bb0 build 0; SIZING PASS 21; GATE SIZECORE: PASS; SIZINGRULE 21 PASS; REALBAND selftest FAIL, 8 cards moved (pc6 dc3r camelm stearman archaeo c172v2: build file changed; etrainer ls4: core changed). F core (part B) started ~08:5xZ
 - planes-camelthr-2 DONE (WORKER-4 08:15-09:04Z; on the branch): P 968c4dca9 vs B 9516e068a read the SAME: REALBAND FAIL both (same camelm row, core c3718a886a104c59), CREWSKIN ENERGY PROCURE CLIP ANGLEDLEG COMMITHYGIENE PASS both; diff.tsv 0 rows; Camel loads 85 L (raw 136, vessel 45 -> 85, fuelKg 61.2) on both, NOT 100 L; pins on B: cub 9e384aa7b439 83930e1c2fc0, c172r 61fae3ee70d3 2f48ef863f1c, c172r-retract 9769a935e5cb 6c9ace20333a
 - planes-angpins-1 DONE (WORKER-4 09:29-09:31Z): 9801f4761 ANGLEDLEG PASS, no FAIL lines; pins cub 9e384aa7b439 83930e1c2fc0 / c172r 61fae3ee70d3 2f48ef863f1c / c172r-retract 9769a935e5cb 6c9ace20333a (= 9516e068a's)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws547-5 rerun3 (helper 20, 734a13158): A TREESHEETS uncapped = NO VERDICT: the gate's own 'HARD CAP 3500 s reached' (exit 3), every printed row ok (T1-T6, P1, P1b, P2, P3); the one uncapped retry, stays NV
 - ring-ab-1 DONE (WORKER-4 15:16-15:34Z, e73663df8, 6 labelled JSON lines, alone; 0 kills): D c361a101f / E c3e527099 / A ab4276dfa / B ab4276dfa ringbud=150 / C 3cd9b9de8 / F 9bc7a13a5. steps {} and kinds [] on all six. TREE_FILL walkMs D 1641.8, E 289.9, A 1641.8, B 1636.4, C 1641.8, F 294.5; ring (A/B only) 28 ticks 1052 ms max 40 vs 9 ticks 786 ms max 150; garageS D 148.3 E 134.3 A 149.7 B 143.3 C 161.6 F 155.7. z resumed
 - reds-fullbr-6 progress (helper 9, 15:39Z, 788636e03): lines 1-17 of 20, PASS 75 / FAIL 8 / NV 0; line 18 DERIVED running (list:27, list:58 FAIL so far)
+- twin-pose-gates-1 and twin-posewin-1 (* Twin Otter perf via A0 ~15:45Z): -> helpers 20 and 23 at once, pinned SHAs (both branches have moved since: brutus-1 88761dc5a, perf-wip b1d933eea). Maybe a duplicate of WORKER-2's; the first to land wins
