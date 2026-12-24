@@ -1,0 +1,4 @@
+### B42 2026-12-24T10:15:43Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,BIOME,SETTLE,AERO,HOTHIGH,SOAR
+[run_gates] 0/12 jobs done · running HOTHIGH 30 s, SOAR 30 s
+[run_gates] 0/12 jobs done · running HOTHIGH 60 s, SOAR 60 s
+[run_gates] 0/12 jobs done · running HOTHIGH 90 s, SOAR 90 s
