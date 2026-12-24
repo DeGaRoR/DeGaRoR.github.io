@@ -1,0 +1,11 @@
+job: deform-ulretract (Deform); claimed first (branch did not exist; claim commit from origin/master)
+FIX 8437f04d4da5999610e3d60244af6247eda18707 (claude/deform-ulretract-wip): rev-parse 8437f04d4da5999610e3d60244af6247eda18707, is-shallow false
+BASE c361a101f40f192c15f08f699682815e434c046b (claude/a0-brutus-1, FIX's parent): rev-parse c361a101f40f192c15f08f699682815e434c046b, is-shallow false
+the clone was shallow at the start (rev-parse --is-shallow-repository true): git fetch --unshallow origin (exit 0), then false, before the worktrees were made
+per side, from the worktree root: node flyDiy/tools/build.js > ci/deform-ulretract/out/<side>_build.log 2>&1 (not committed); then cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=ULTRALIGHT,COMMITHYGIENE --jobs=1 > ../ci/deform-ulretract/out/<side>_gates.log 2>&1
+  fix:  build exit 0 UTC 2026-12-24T06:34:32Z -> 2026-12-24T06:34:34Z; gates exit 0 UTC 2026-12-24T06:34:34Z -> 2026-12-24T06:41:55Z
+  base: build exit 0 UTC 2026-12-24T06:41:55Z -> 2026-12-24T06:41:57Z; gates exit 1 UTC 2026-12-24T06:41:57Z -> 2026-12-24T06:49:21Z
+--jobs=1 is the owner's literal flag; run_gates caps each gate at 1800 s (job.gate.timeout || 1800_000). No gate reached it.
+dmesg kills: none ('Killed process' count 0 since the container's restart ~04:09Z)
+beside: nothing (alone; fix then base)
+nproc 4; node v22.24.0

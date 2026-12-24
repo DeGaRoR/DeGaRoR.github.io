@@ -1,1 +1,19 @@
-CLAIMED by helper 23 2026-12-24T06:21:00Z
+DONE 8437f04d4 / c361a101f
+
+FIX 8437f04d4 (fix_gates.log) GATE lines:
+GATE ULTRALIGHT: PASS
+GATE COMMITHYGIENE: PASS
+FIX FAIL rows: none
+
+BASE c361a101f (base_gates.log) GATE lines:
+GATE ULTRALIGHT: FAIL (1)
+GATE COMMITHYGIENE: PASS
+BASE FAIL rows, word for word:
+  FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+
+As expected: BASE fails row G ("none on the standard taildragger monowheel"); FIX passes every ULTRALIGHT row. FIX's row G, in full:
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it; the standard taildragger monowheel retracts too, built full weight (WS-558: {"time":3,"act":"manual"}, ul false)
+  ok   G the kit billed ultralight: +2.05 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+
+No kill, no cap hit, no rerun.
