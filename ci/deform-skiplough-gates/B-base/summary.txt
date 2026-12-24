@@ -280,54 +280,54 @@ POSEBACK PASS
 APHONEST PASS
 WS087 PASS
 WS109 PASS [4 shards: PASS,PASS,PASS,PASS]
-GEAR (not run yet)
-BRAKEDRAW (not run yet)
-RETRACT (not run yet)
-HOUSE (not run yet)
-LODS (not run yet)
-VILLAGE (not run yet)
-BAY (not run yet)
-BEACON (not run yet)
-PARTS (not run yet)
-ENGUNITS (not run yet)
-SHOULDER (not run yet)
-DESIGN (not run yet)
-SPITFIX (not run yet)
-NEWPLANE (not run yet)
-FLEET (not run yet)
-STARTCHOOSER (not run yet)
-VIEW (not run yet)
-STRUT (not run yet)
-STRUTOPT (not run yet)
-WIRES (not run yet)
-PROPFIT (not run yet)
-IDLEPROP (not run yet)
-DRAGROWS (not run yet)
-REF (not run yet)
-BLUEPRINT (not run yet)
-REFBLOCK (not run yet)
-SITE (not run yet)
-HONESTY (not run yet)
-BLDLIGHT (not run yet)
-PARKING (not run yet)
-FENCES (not run yet)
-ROCKS (not run yet)
-WATERRAMP (not run yet)
-PIERS (not run yet)
-SCENERYED (not run yet)
-PATCHFAR (not run yet)
-GROUNDBOX (not run yet)
-PREMRASTER (not run yet)
-PREMCOOK (not run yet)
-COOKRETRY (not run yet)
-TARR (not run yet)
-BC7 (not run yet)
-TOWNKIT (not run yet)
-KITHOST (not run yet)
-CITYHOST (not run yet)
-METKIT (not run yet)
-CITYCOOK (not run yet)
-PARKED (not run yet)
+GEAR PASS
+BRAKEDRAW PASS
+RETRACT PASS
+HOUSE PASS
+LODS PASS
+VILLAGE PASS
+BAY PASS
+BEACON PASS
+PARTS PASS
+ENGUNITS PASS
+SHOULDER PASS
+DESIGN PASS
+SPITFIX PASS
+NEWPLANE PASS
+FLEET PASS
+STARTCHOOSER PASS
+VIEW PASS
+STRUT PASS
+STRUTOPT PASS
+WIRES PASS
+PROPFIT PASS
+IDLEPROP PASS
+DRAGROWS PASS
+REF PASS
+BLUEPRINT PASS
+REFBLOCK PASS
+SITE PASS
+HONESTY PASS
+BLDLIGHT PASS
+PARKING PASS
+FENCES PASS
+ROCKS PASS
+WATERRAMP PASS
+PIERS PASS
+SCENERYED PASS
+PATCHFAR PASS
+GROUNDBOX PASS
+PREMRASTER PASS
+PREMCOOK PASS
+COOKRETRY PASS
+TARR PASS
+BC7 PASS
+TOWNKIT PASS
+KITHOST PASS
+CITYHOST PASS
+METKIT PASS
+CITYCOOK PASS
+PARKED PASS
 FLOWNBAKE (not run yet)
 OBSTACLE (not run yet)
 HITBOX (not run yet)
@@ -462,7 +462,7 @@ AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (mea
 SCENEDETAIL SKIPPED SKIPPED-TIMING (_scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 252 / FAIL 26 / NO VERDICT 3 / SKIPPED 38 / not run yet 143 of 462
+totals: PASS 300 / FAIL 26 / NO VERDICT 3 / SKIPPED 38 / not run yet 95 of 462
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
