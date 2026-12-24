@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T07:14:29Z (UTC)
+- updated: 2026-12-24T07:14:31Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b-oomretry (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035 | WORKER-6's retry of the gates killed for lack of memory; ref 392d1499e)
-- last progress: 2026-12-24T07:14:29Z openfus1-gates-b-oomretry: DONE
+- running: none
+- last progress: 2026-12-24T07:14:31Z openfus1-gates-b-oomretry finished
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
@@ -77,6 +77,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - stallg-g1 (* Pilot, the autopilot's AoA stall guard; 0db2cf568, local build; side lane beside openfus): DONE 02:4xZ. PASS 1 (WS109, 4/4 shards) / FAIL 6 / NO VERDICT 1 / SKIPPED 2 (PILOT, TAKEOFF: timing) of 10. Red: PILOTMATRIX (6 regressed, e.g. 'REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04'), TOUR (3/4), ROUTE (2/3: 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min'), FLIGHTQ ('the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed'), ALTIPORT (3/4), DESIGNSIM ('cub: predicted spiral root 0.0457 /s, flown 0.0953 /s'). APSMOOTH: CUT at run_gates' own 1800 s limit (NO VERDICT); RETRIED once alone, --jobs=1, uncapped: FAIL (cub, jodel, c172, mosquito level rows with real numbers; its rufus row has empty numbers and may come from a probe killed for lack of memory). Master twin: not run here (Pilot: 'today's master battery') -> claude/ci-results-stallg-g1
 - stallg-g1-apsmooth: DONE stallg-g1-apsmooth on 0db2cf568: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-stallg-g1
 - openfus1-gates-b: DONE openfus1-gates-b on 392d1499e: PASS 376 / FAIL 39 / NO VERDICT 3 / SKIPPED 38 of 456; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGLOOK,DMGDAMP,DMGTYRE,DMGSCAR,FRAMECOST,CABINFAR,ROUNDTRIP,HOUSEWORKER,STRIPWORKER,STRIPINC,PATCHWORKER,COMPSTEPS,REALBAND,CONTACT,TERRAINMATCH,INSTANT,DESIGNCHECK,JOINPARITY,SCENERYED,PREMRASTER,PREMCOOK,OBSTACLE,MICRO,STORYPACK,ENGTORQUE,WINGFLEX,ENGCONFIG -> claude/ci-results-openfus1-gates-b
+- openfus1-gates-b-oomretry: DONE openfus1-gates-b-oomretry on 392d1499e: PASS 2 / FAIL 1 / NO VERDICT 0 of 3; red: INSTANT -> claude/ci-results-openfus1-gates-b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
