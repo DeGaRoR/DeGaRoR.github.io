@@ -26,3 +26,8 @@ C sha 3cd9b9de8b980a015d37536585a0687c53f9e945 query 'gfx=laptop' worktree rev-p
 C build exit 0
 C ring exit 0 start 2026-12-24T15:28:48Z end 2026-12-24T15:31:30Z
 C tracked changes (the build, never committed): 8
+C pushed d28a0f853f1e
+F sha 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 query 'gfx=laptop' worktree rev-parse 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+F build exit 0
+F ring exit 0 start 2026-12-24T15:32:00Z end 2026-12-24T15:34:37Z
+F tracked changes (the build, never committed): 0
