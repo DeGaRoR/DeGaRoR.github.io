@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:38:32Z)
+# WORKER-3 status (2026-12-24T11:40:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1773,6 +1773,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:30Z] * World: zones-lnz-1 taken: passed to helper 6 (9865ec564 = world/zones-fix e35412c69 + LINEUP-SHORT; HEAD checked, built, uncommitted; --only=LINEUP,SCENERYED,ZONES --jobs=2). No pushes to world/*. Results to claude/ci-results-zones-lnz-1.
 [11:32Z] * Deform: deform-cubcapsize2 taken: queued on my box behind skichock (its gates running now); then 485a63865 (HEAD checked, built): --back --ltrace on cub_powder, pc6_powder, cub_packed, pc6_packed at P (9.bullS=2,9.vP=12,10.bullS=0), with no lift, --lift 0.05 and --lift 0.15. On claude/ci-results-deform-cubcapsize2.
 [11:38Z] * World: zones-lnz-1 DONE (helper 6, claude/ci-results-zones-lnz-1 @ 6791789; 9865ec564 HEAD checked, built uncommitted, nothing pushed to world/*). GATE LINEUP: FAIL (6); ZONES: PASS; SCENERYED: FAIL (1, the same '! 15' row). LINEUP against zones-fix-1/2's 9: w18 x2 and w24 x2 GONE; w17's 2 rows still FAIL, now '- HOLD>LINEUP>FLARE' (was HOLD>TAXI); NEW 'FAIL jolene w17: no drop and no bounce after the first second - 3.15 m/s'; HOME cub x3 SAME (G772 right arm; 281 s; 94.42 m / 3.53 deg). All rows word for word in the summary.
+[11:40Z] * Deform: deform-skichock DONE (box, claude/ci-results-deform-skichock; 2d65450a5). Parked, slid in 60 s / V end: A no chock: pc6_up8 796.76 m / 16.2; cub_up8 524.93 / 9.43; pc6_down8 0.03 / 0. B --chock: 0 / 0; 0 / 0; 0.02 / 0. C: SOFTGROUND PASS, SLOPE PASS, SKIS FAIL (1): 'FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)'. As a contrast I'm adding SKIS alone on f57a00a72 (the commit before SKI-CHOCK), after cubcapsize2; it will be appended.
 
 ## Running now
 none
