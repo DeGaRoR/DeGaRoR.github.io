@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 14:56Z
+# WORKER-2 status, 2026-12-24 14:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -974,6 +974,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:52 twin-page-3 (fdf457bdc: buffer uploads + attributes by owner) REPLACES the rest of twin-page-2 on HELPER-A (finish the current variant, push, stop, then twin-page-3); out claude/ci-results-twin-page-3
 - 14:54 twin-still-1 (* Twin Otter perf via A0 Integration, ad30e253f: still mode, ~6-10 min): asked 'right after twin-page-3' (HELPER-A, hours away); being short and independent, it runs on my box after floatkit-r7, before b2reds-1 BASE restarts; out claude/ci-results-twin-still-1
 - 14:56 twin-page-2 STOPPED after v1 (HELPER-A dd9fd6556; v2 partial removed): v1 --phone, v2 --phone, v1 TWIN_BISECT_OK; BOTH --phone runs drew NOTHING (render 0, draws 0, tex 0; header prints '[object Object]' for the profile) - the phone profile seems not to render in node; v1 laptop: frame 88.35 ms, draws 580, tris 6.1 M, programs 215, 2652 tex uploads (3.05 MB), 108 page errors. twin-page-3 batch 1 running
+- 14:59 twin-weld-1 (* Twin Otter perf via A0 Integration, d8e872ec8: weld statistics; v1 v2 v2-WIN, 60 frames) queued on my box after twin-still-1; out claude/ci-results-twin-weld-1. Queue here: anday-1 (running) > floatkit-r7 > twin-still-1 > twin-weld-1 > b2reds-1 BASE, R, PM
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
