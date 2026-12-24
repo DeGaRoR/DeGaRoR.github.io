@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 18:28Z
+# WORKER-2 status, 2026-12-24 18:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **gb-1**, started 18:16Z
+- **labw-gates-1/BR**, started 18:33Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1015,6 +1015,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 18:15 check: ef2 S23 running (/tmp/claude-0/s/227682572163/scratchpad/out-ef2-gates-1/editfasteq_shard2.log:1 /tmp/claude-0/s/227682572163/scratchpad/out-ef2-gates-1/editfasteq_shard3.log:0 ); queue: gb-1 > labw-gates-1 BR, MA > gliders-phA, phB > hlodrt-1 BR, MA. No OOM kill
 - 18:16 ef2-gates-1 DONE (A0 for * Perf Lead; 3d7d1fcf0, ls-remote checked; A0 Integration can't be messaged, so this line is the report): EDITFASTEQ PASS on all 4 shards, each alone (partition lines agree: 1 of 4 heavy jobs each); CAGEFIT, ACCEPT, ROUNDTRIP, COMMITHYGIENE PASS; EDITFAST FAIL (1 row: '1a the loop's 0.1 s tick lays the flight screen out only outside the garage <- its flLayout calls: flLayout();'); FRAMECOST FAIL (9): the same garage-landing counter rows as rg-gates-1. gb-1 running
 - 18:28 HELPER-D zones-w17-1: B's 21 gates all have verdicts: 12 PASS, 9 FAIL (TAXICLEAR, LINEUP, TERRAINMATCH, UNIFY, ALTIPORT, TAKEOFF, TAILWHEEL, ROUTE, SKISARDENT); B ended ~16:49 (8185 s) but its watcher missed the exit (zombie under the stopped wrapper), ~1.6 h lost, wrapper 11480 killed 18:28. RWYTREES under xvfb running, then PART B; A in 4 lines (A1 slow 5, A2 7, A3 10 incl. ZONES, A4 RWYTREES xvfb), then the trace
+- 18:33 gb-1 DONE (A0 for * Perf Lead; d440bef21, ls-remote checked; A0 Integration can't be messaged: this is the report). All 3 arms exit 0; NO node over 50 m in any arm (largest: garage cub 10.7 m, Cessna 11.0 m, Twin Otter v2 19.7 m). Group box setFromObject vs without the >50 m nodes: garage 7.1x2.8x10.7 = same; Cessna roll-out 8.9x8.3x11.0 vs 8.2x3.0x11.0; Twin Otter v2 roll-out 17.4x17.3x19.7 vs 15.1x6.9x19.7 (so the boxes differ though no node is over 50 m). Twin Otter card used: tools/perf/twinotter/v2.json at 522d44cca. labw-gates-1 BR running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1023,6 +1024,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| gb-1 | 18:33 | end | DONE gb-1: arms 1-3 ran (exits: EXIT 0 EXIT 0 EXIT 0 ); HEAD 31114ef1a8ee24ead8e152cbdab7ad3d376e054b checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed); arm 3: the Twin Otter v2 card = flyDiy/tools/perf/twinotter/v2.json on claude/twinotter-perf-wip at 522d44cca42f1c9869cf23a482281fd74c471d7c (name "Twin Otter v2"; the file twin_bisect.js reads as V2; no file named Twin_Otter_v2 / twin_v2 is on that branch), copied to builds/twin_v2.json (uncommitted); arm 1 exit: ===== EXIT 0 2026-12-24T18:20:41Z; arm 2 exit: ===== EXIT 0 2026-12-24T18:26:14Z; arm 3 exit: ===== EXI |
 | ef2-gates-1/S23 | 18:16 | end |  |
 | ef2-gates-1/S01 | 17:43 | end |  |
 | twin-posewin-3 | 17:07 | end | DONE twin-posewin-3: TWIN_BISECT_OK; HEAD 522d44cca42f1c9869cf23a482281fd74c471d7c checked (git rev-parse HEAD in /workspace/wtfix); build exit 0 (never committed); twin_bisect --mode page --posewin exit 0 17:07:38; -- the POSEWIN lines |
