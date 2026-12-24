@@ -1,13 +1,14 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T16:37:25Z (UTC)
+- updated: 2026-12-24T16:53:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-24T16:37:25Z dsk-b-fix: batch 6 starts
+- running: dsk-b-fix (part B on FIX f57a00a72, batch 6 of 18); 6d: B-base (batch 5); 6e: pp2-ident-1, then retire-b-1
+- last progress: 2026-12-24T16:53:32Z B-fix PASS 71 / FAIL 9 so far; retire-b-1 re-routed from 6d to 6e
 
 ## Queue (in order)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): TAKEN by helper 6d 13:56Z, running (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 pp2-ident-1 (A0 Integration for * Perf Lead, 24 Dec ~16:2xZ; A 88761dc5a vs B c4040323cd, phys2_ident.js + 7 gates; out claude/ci-results-pp2-ident-1): PASSED to helper 6e at 16:29Z (TAKEN, setting up 16:31Z), since this machine runs B-fix and 6d runs B-base. If 6e declines, it runs here after B-fix.
+retire-b-1 (Garage -> helper 6d, 16:44Z; claude/garage-retire-b @23bfe07716 vs claude/a0-brutus-1 @88761dc5ad, build + 15 gates each side): 6d runs only dsk-b-base (~8 h left), so it is RE-ROUTED to helper 6e, after pp2-ident-1 (6d forwards the job text). Garage: results on claude/ci-results-retire-b-1 (or the out the job names).
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
