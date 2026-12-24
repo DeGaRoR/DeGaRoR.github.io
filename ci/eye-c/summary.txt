@@ -5,3 +5,12 @@ G1 exit 0: cd flyDiy && echo "HEAD $(git rev-parse HEAD)"; node tools/_drive_tri
    EXIT _tow_check.js 1
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(HEAD |EXIT ))
 files: ./ (9 files, from /workspace/worker6/eye-c-files)
+
+==== GARAGE SUMMARY (eye-c on 8e39889f6) ====
+Raw tool runs, NOT gate verdicts; PERF rows ignored.
+EXIT _drive_trip_check.js 0
+EXIT _tow_check.js 1
+-- trip.txt: lines starting FAIL --
+(none)
+-- tow.txt: lines starting FAIL --
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
