@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-24 02:34Z
+# WORKER-2 status, 2026-12-24 03:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **zones-full-1/master-M01**, started 02:32Z
-- **brutus1-g5/L05**, started 02:33Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -879,6 +878,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:43 reds-ws582-2 re-pushed 7b7388ac7: the first push's a/split.txt stopped at the cross heading (the copy kept at 23:26 was saved before the cross rows were written). Final replay from the cache in a throwaway worktree (wta7, removed): 84 read back, 0 flown. Cross with the union (cabin.h, cabin.halfW, cabin.len, cabin.noseGap): pushPull, skymaster, p38, fourEngine PASS; mw5, pittsAlike fail (rejected-takeoff).
 - 02:32 zones-full-1 master side: line 1's first try ran no line (my lines file held bare gate lists, exit 127); its alone reruns stand: APSMOOTH FAIL and DMGSETTLE FAIL on master too (also red on master). ARCHETYPES and DESTTO were cut alone (unsharded at --jobs=1): redone with DMGWALL as line 1 (lines file fixed). brutus1-g5: L03 all PASS (27 of 87 in: 22 P / 5 F), L04 running
 - 02:34 brutus1-g1 (HELPER-A): card L01-L05 in, 38 P / 6 F / 0 NV (TOW, DESTTO, BETA, STOL, PROGRAMS, SHADOWSKY); L06 running. HELPER-D (zones-full-1-d at L20, 156 P / 14 F / 0 NV) is too far off, so HELPER-A runs all of L06-L10, then the master side, then DONE. brutus1-g5 here: L04 all PASS (36 of 87: 31 P / 5 F), L05 running
+- 03:08 OOM check: cgroup kills at 00:13:31 (chrome) and 00:29:57 (node), during brutus1-g5 L01 + zones DERIVED 5-8. DERIVED 5-8 all exit 0 PASS; brutus1-g5 IMPSHARE (page call over 150 s) goes to its alone reruns as a possible victim. brutus1-g5 L05-L07 in: 63 of 87, 54 P / 9 F (L06 NODUMMY; L07 SKIS (3), FRAMECOST (23, box-only), DMGPAGEW real rows), L08 next
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -887,6 +887,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| brutus1-g5/L07 | 03:07 | end |  |
+| brutus1-g5/L06 | 02:47 | end |  |
+| brutus1-g5/L05 | 02:46 | end |  |
 | brutus1-g5/L04 | 02:33 | end |  |
 | brutus1-g5/L03 | 02:28 | end |  |
 | brutus1-g5/L02 | 02:09 | end |  |
