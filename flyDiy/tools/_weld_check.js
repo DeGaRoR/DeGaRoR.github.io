@@ -155,7 +155,7 @@ const cam = new THREE.PerspectiveCamera();
 // ---- 2. INTACT FLIGHT ----
 const R = mkRenderer();
 WD.install(THREE, R);
-global.FLYDIY_WELD = true; global.FLYDIY_WELD_VERIFY = false;
+global.FLYDIY_WELD = true; global.FLYDIY_WELD_VERIFY = false; global.FLYDIY_WELD_PREWARM = false;   // (sections 2-6 without the prewarm; 9 with)
 let damaged = false;
 {
   const scene = new THREE.Scene(), grp = new THREE.Group(); scene.add(grp);
@@ -310,6 +310,33 @@ let damaged = false;
   yes(R.drawn[0].g === A.g, 'damage: a full spare tail draws the soup');
   exact(R, 'damage: the soup after a full spare tail');
   WD.frame(); R.render(scene, cam); exact(R, 'damage: the soup a frame later');
+}
+
+// ---- 9. THE PREWARM (the switch without a freeze) ----
+{
+  global.FLYDIY_WELD_PREWARM = true; damaged = false;
+  const scene = new THREE.Scene(), grp = new THREE.Group(); scene.add(grp);
+  const A = mkSoup(1200, 3000), m = new THREE.Mesh(A.g, new THREE.MeshBasicMaterial()); grp.add(m);
+  WD.attach(grp, { damaged: () => damaged });
+  WD.frame(); R.render(scene, cam);
+  yes(R.drawn[0].g === A.g && R.gpu.has(A.g.attributes.uv), 'prewarm: the first draw is the soup\'s (three holds its buffers)');
+  exact(R, 'prewarm: the first draw');
+  WD.frame(); pose(A, 0, 1200, 0.01, true); R.render(scene, cam);
+  yes(R.drawn[0].g !== A.g, 'prewarm: the twin from the next frame');
+  exact(R, 'prewarm: the twin');
+  for (let f = 0; f < 5; f++) { WD.frame(); pose(A, 0, 1200, 0.02 + f * 0.01, f % 2 === 0); R.render(scene, cam); }
+  exact(R, 'prewarm: flight');
+  // the switch: the spare tail runs out after a damage event - three sends only what moved since the prewarm
+  damaged = true; WD.frame();
+  const N = A.g.attributes.normal; for (let v = 0; v < A.nS; v++) N.array[v * 3] = 0.1 + v * 1e-6; N.needsUpdate = true;
+  R.clear(); R.render(scene, cam);
+  yes(R.drawn[0].g === A.g, 'prewarm: a full spare tail draws the soup');
+  exact(R, 'prewarm: the soup after the switch');
+  const up = R.up, moved = (up.get(A.g.attributes.position) || 0) + (up.get(A.g.attributes.normal) || 0), still = (up.get(A.g.attributes.uv) || 0) + (up.get(A.g.attributes.aDmg) || 0) + (up.get(A.g.index) || 0);
+  yes(moved > 0 && still === 0, 'prewarm: the switch sends the moving attributes only (' + moved + ' B moved, ' + still + ' B still)');
+  const sw = WD.stats();
+  yes(Math.abs(sw.switchMaxMB * 1048576 - moved) < 2048, 'prewarm: stats() counts the switch as three sends it (' + sw.switchMaxMB + ' MB vs ' + moved + ' B)');
+  WD.frame(); pose(A, 0, 1200, 0.2, true); R.render(scene, cam); exact(R, 'prewarm: the soup a frame later');
 }
 
 // ---- 8. THE WIRING (static) ----

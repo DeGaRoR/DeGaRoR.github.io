@@ -231,6 +231,7 @@
   if (typeof window !== 'undefined' && typeof location !== 'undefined') {
     if (/[?&]weld=1(&|$)/.test(location.search || '')) window.FLYDIY_WELD = true;
     if (/[?&]weldverify=1(&|$)/.test(location.search || '')) window.FLYDIY_WELD_VERIFY = true;
+    if (/[?&]weldprewarm=0(&|$)/.test(location.search || '')) window.FLYDIY_WELD_PREWARM = false;   // (the A/B of the switch's upload: weld_draw.js PREWARM)
   }
   if (typeof window !== 'undefined' && window.WELD_DRAW && !TSL_ON) window.WELD_DRAW.install(THREE, renderer);
   // SOLID-FIRST (A0, 20 Dec 2026; the user: '30 FPS comfortable at home'): ORDER_NOTE's rule (render_world.js) for everything nobody gave an

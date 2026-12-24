@@ -29,6 +29,11 @@
 // an array: skin_gpu.js's drawer, its own GL buffer; a count) or whose spare tail ran out draws its soup again, uploaded
 // whole - per space, only where the damage reaches (stats(): switchMaxMB, the worst frame's bytes). No new twin is made
 // after the event.
+// THE SWITCH WITHOUT A FREEZE (PREWARM, on unless window.FLYDIY_WELD_PREWARM === false / ?weldprewarm=0): a geometry's
+// FIRST draw is its soup's (three uploads it then, as without the weld; at the roll-out, behind the garage), its twin
+// from the next frame; three keeps the soup's buffers. A space that switches back then sends only what changed since
+// (its moving attributes, whole; its still ones - uv, aStruct, aRest, the bindings - nothing). The price: the soup's GPU
+// buffers stay beside the twin's (stats(): soupMB) - the GPU memory saving is given back for the freeze's sake.
 // THE SAFETY NET (intact): each copy checks a rotating sixteenth of the soup vertices it copied against their twin
 // (bitwise, every attribute); a copy that ever differs un-welds that geometry for good and says so (stats().killed).
 // ?weldverify=1 / window.FLYDIY_WELD_VERIFY = true: every vertex, every copy, plus the index (the proof's mode).
@@ -140,8 +145,9 @@
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
   const on = () => G.FLYDIY_WELD === true;
   const verifyAll = () => G.FLYDIY_WELD_VERIFY === true;
+  const prewarm = () => G.FLYDIY_WELD_PREWARM !== false;
   const freshCur = () => ({ copyMs: 0, verifyMs: 0, bytes: 0, copies: 0, switchBytes: 0, switched: 0 });
-  const freshStats = () => ({ weldMs: 0, spaces: 0, soupV: 0, twinV: 0, twinBytes: 0, soupBytes: 0, killed: [], frames: 0,
+  const freshStats = () => ({ weldMs: 0, spaces: 0, soupV: 0, twinV: 0, twinBytes: 0, soupBytes: 0, mapBytes: 0, killed: [], frames: 0,
     copyMs: 0, verifyMs: 0, copyBytes: 0, ring: [], cur: freshCur(), checked: 0, mismatches: 0, reslots: 0, reslotMs: 0, switchMaxBytes: 0, switchMaxN: 0, switchedAfterDmg: 0, switchedBytesAfterDmg: 0 });
   S.st = freshStats();
 
@@ -150,7 +156,7 @@
     if (S.hooked.has(m)) return;
     let g = m.geometry;
     Object.defineProperty(m, 'geometry', { configurable: true, enumerable: true,
-      get() { if (S.live > 0) { const t = S.geos.get(g); if (t && !t.sp.dead) return t.twin; } return g; },
+      get() { if (S.live > 0) { const t = S.geos.get(g); if (t && !t.sp.dead && t.ready <= S.fid) return t.twin; } return g; },
       set(v) { g = v; } });
     S.hooked.set(m, () => g);
     S.hookedList.push(m);
@@ -189,7 +195,8 @@
                  dead: r.nW > MAX_RATIO * nS, why: null, name: (m.name || g.name || '') + '', fold: views ? m : null, phase: 0, reslots: 0 };
     if (sp.dead) sp.why = 'ratio';
     S.st.weldMs += now() - t0;
-    if (!sp.dead) { S.st.spaces++; S.st.soupV += nS; S.st.twinV += sp.nW; }
+    if (!sp.dead) { S.st.spaces++; S.st.soupV += nS; S.st.twinV += sp.nW;
+      S.st.mapBytes += sp.W.byteLength + sp.F.byteLength + sp.E.byteLength + sp.inv.st.byteLength + sp.inv.cn.byteLength; }
     S.spaces.set(pa, sp);
     return sp;
   }
@@ -226,11 +233,12 @@
     const twin = new S.THREE.BufferGeometry();
     twin.name = g.name;
     sp.geos.add(g);
-    const t = { twin, sp, soup: g };
+    const t = { twin, sp, soup: g, ready: prewarm() ? S.fid + 1 : S.fid };   // (prewarm: the soup drawn this frame, the twin from the next)
     S.geos.set(g, t);
     // (a skinned mesh's own sphere is three's from the geometry it first draws: the soup's, as without the weld - the twin's
     // spare tail would add its unused vertices)
     if (m.isSkinnedMesh && m.boundingSphere === null && m.computeBoundingSphere) m.computeBoundingSphere();
+    if (t.ready > S.fid) { sp.warm = sp.warm || new Map(); for (const k in g.attributes) sp.warm.set(g.attributes[k], g.attributes[k].version); if (g.index) sp.warm.set(g.index, g.index.version); }
     if (syncGeo(t)) hook(m);
   }
   // the twin geometry follows its soup's shape: its attributes (one added since - the rest bake's, the scuff's pair -
@@ -359,8 +367,9 @@
     if (bad >= 0) { S.st.mismatches++; kill(sp, 'index entry ' + bad + ' (' + sp.name + ')'); return false; }
     return true;
   }
-  // a space un-welded for good (this build): its soups drawn again from this render, uploaded WHOLE (ranges cleared,
-  // versions moved; a fold marked stale). The bytes it sends are counted (stats(): the switch's worst frame)
+  // a space un-welded for good (this build): its soups drawn again from this render. Their ranges are cleared: three
+  // sends WHOLE every attribute whose version moved since it last uploaded it (with the prewarm: the moving ones only;
+  // without: three makes every buffer now). The bytes are counted as three will send them (stats(): the worst frame)
   function kill(sp, why) {
     if (sp.dead) return;
     sp.dead = true; sp.why = why;
@@ -370,12 +379,12 @@
     for (const a of sp.attrs.keys()) marks.add(a);
     for (const I of sp.idx.keys()) if (I && I.isBufferAttribute) marks.add(I);
     let bytes = 0;
-    for (const a of marks) { if (a.array) bytes += a.array.byteLength; if (a.clearUpdateRanges) a.clearUpdateRanges(); a.needsUpdate = true; }
-    if (sp.fold && sp.fold.userData.flownMerge && sp.fold.userData.flownMerge.dirty) sp.fold.userData.flownMerge.dirty();
+    for (const a of marks) { if (a.array && (!sp.warm || sp.warm.get(a) !== a.version)) bytes += a.array.byteLength; if (a.clearUpdateRanges) a.clearUpdateRanges(); }
     for (const g of sp.geos) { const t = S.geos.get(g); if (t) { try { t.twin.dispose(); } catch (e) {} } }
     S.st.spaces--; S.st.soupV -= sp.nS; S.st.twinV -= sp.nW;
+    if (why === 'off') return;   // (the A/B's own switch is not the game's)
     const c = S.st.cur; c.switchBytes += bytes; c.switched++;
-    if (S.dmg && why !== 'off') { S.st.switchedAfterDmg++; S.st.switchedBytesAfterDmg += bytes; }
+    if (S.dmg) { S.st.switchedAfterDmg++; S.st.switchedBytesAfterDmg += bytes; }
   }
   function killAll(why) { for (const sp of S.spaces.values()) kill(sp, why); }
   // the twins of every mesh the model group draws now (a fold first: its members' ranges are the weld's segments)
@@ -445,11 +454,11 @@
   function stats() {
     const s = S.st, R = s.ring, r3 = x => Math.round(x * 1000) / 1000;
     return { on: on(), attached: !!S.grp, damaged: S.dmg, spaces: s.spaces, soupV: s.soupV, twinV: s.twinV,
-      ratio: s.soupV ? r3(s.twinV / s.soupV) : null, twinMB: r3(s.twinBytes / 1048576), soupMB: r3(s.soupBytes / 1048576), weldMs: r3(s.weldMs),
+      ratio: s.soupV ? r3(s.twinV / s.soupV) : null, twinMB: r3(s.twinBytes / 1048576), mapMB: r3(s.mapBytes / 1048576), heapAddMB: r3((s.twinBytes + s.mapBytes) / 1048576), soupMB: r3(s.soupBytes / 1048576), weldMs: r3(s.weldMs),
       frames: s.frames, copyMsMed: r3(q(R.map(x => x[0]), 0.5)), copyMsP95: r3(q(R.map(x => x[0]), 0.95)), copyMsMax: r3(q(R.map(x => x[0]), 1)),
       verifyMsMed: r3(q(R.map(x => x[1]), 0.5)), verifyMsP95: r3(q(R.map(x => x[1]), 0.95)), verifyMsMax: r3(q(R.map(x => x[1]), 1)),
       copyKBMed: r3(q(R.map(x => x[2]), 0.5) / 1024), copyKBMax: r3(q(R.map(x => x[2]), 1) / 1024), checked: s.checked, mismatches: s.mismatches, reslots: s.reslots, reslotMs: r3(s.reslotMs),
-      switchMaxMB: r3(s.switchMaxBytes / 1048576), switchMaxN: s.switchMaxN, switchedAfterDmg: s.switchedAfterDmg, switchedMBAfterDmg: r3(s.switchedBytesAfterDmg / 1048576),
+      switchMaxMB: r3(Math.max(s.switchMaxBytes, s.cur.switchBytes) / 1048576), switchMaxN: Math.max(s.switchMaxN, s.cur.switched), switchedAfterDmg: s.switchedAfterDmg, switchedMBAfterDmg: r3(s.switchedBytesAfterDmg / 1048576),
       killed: s.killed.slice(0, 20), verifyAll: verifyAll() };
   }
   // the proof's read (a rig's, never the game's): every live twin against its soup, every vertex, every attribute, every
