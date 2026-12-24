@@ -1,0 +1,17 @@
+DONE rg-gates-1: 8 PASS / 1 FAIL / 0 NO VERDICT (by gate, the last verdict where a gate ran alone again)
+
+HEAD 9fe82293e2d5291ce0f910a8bdf2be1d5f828317 checked (git rev-parse HEAD in /workspace/wt); build exit 0 15:17:26 (never committed)
+
+-- GATE lines
+GATE TREEWALK: PASS
+GATE PACE: PASS
+GATE WORLDRENDER: PASS
+GATE COVER: PASS
+GATE TREE: PASS
+GATE TREES: PASS
+GATE SETTLE: PASS
+GATE ROUNDTRIP: PASS
+GATE FRAMECOST: FAIL (9)
+
+-- FAIL rows, word for word
+(none)
