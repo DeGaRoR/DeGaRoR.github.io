@@ -1,1 +1,1 @@
-QUESTION: see QUESTION.txt
+DROPPED by * Game (the probe is Game's, not on PHYSICS); replaced by gliders-prF.
