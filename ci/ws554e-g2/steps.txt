@@ -16,3 +16,5 @@ build wsm 89699ed6c55c1505e745205af097c9f6e37e54bd 2026-12-23T20:23:51Z
 ### ma_INSTANT end 2026-12-23T20:51:16Z exit 1
 ### ma_INSTANTREL tree wsm 89699ed6c55c1505e745205af097c9f6e37e54bd start 2026-12-23T20:51:18Z loadavg 1.60 1.61 1.67 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL
 ### ma_INSTANTREL end 2026-12-23T21:21:19Z exit 1
+### ma_DERIVED tree wsm 89699ed6c55c1505e745205af097c9f6e37e54bd start 2026-12-23T23:09:54Z loadavg 2.18 2.78 2.92 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED
+### ma_DERIVED end 2026-12-24T03:40:25Z exit 1
