@@ -1,0 +1,4 @@
+job skiroll-2 (* Pilot); nproc 4; is-shallow false; start 2026-12-24T10:01:27Z
+a = a91c2d3bb4cba388ae250e76b550fde5fd840a92 (claude/pilot-probe-skiroll: master + the probe, packed mu 0.04)
+b = a78a811367d466acb37284be78a1cfa63f11b653 (claude/pilot-probe-skiroll-mu10: Deform's claude/deform-skimu-wip 2880d6603 + the probe, packed mu 0.10; 2880d6603 checked as its ancestor)
+per ref: fresh detached worktree, HEAD checked, node tools/build.js (uncommitted), then from flyDiy/: node tools/_skiroll_probe.js --back --to > <a|b>_roll.log 2>&1 (a 3600 s timeout wrapper)
