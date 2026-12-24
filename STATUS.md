@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T00:08:39Z (UTC)
+- updated: 2026-12-24T00:08:43Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: openfus1-gates-b (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035; ref 392d1499e)
-- last progress: 2026-12-24T00:08:39Z openfus1-gates-b: batch 6 done
+- last progress: 2026-12-24T00:08:43Z openfus1-gates-b: batch 7 starts
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
