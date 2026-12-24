@@ -1314,26 +1314,45 @@ function genWingInto(def, out) {
             if (nx * (u[0] - mid[0]) + ny * (u[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
             return [u[0] - nx * sink, u[1] - ny * sink]; });
           const top = ups.map((u, i) => [u[0], u[1] + H * (1 - 0.66 * xs[i] / 0.75)]);
-          // the wrap's foot: the point the first fence used, to the bit (2 % chord ahead of the lower skin's 3 % along x)
-          const lw = E.lo(0.03), lwP = F.at(lw[0], lw[1]), wrap = { p3: [lwP[0] - 0.02 * F.ch[0] * c, lwP[1], lwP[2]] };
-          const P3 = (q, dz) => { const p = q.p3 || F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
+          // THE FRONT, AHEAD OF THE FOOT (the stills, 24 Dec: a band down the plate's front on the Cessna STOL): the old wrap
+          // point (2 % chord ahead of the LOWER skin at 3 %) still lay 1 % chord BEHIND the foot at the nose, so the wrap's
+          // triangle folded back over the face's first column, wound the other way - two coplanar triangles facing opposite
+          // ways, the band (the old fence had the same fold). Now the front runs from the top's first point down to a point
+          // just ahead of the nose at the lower skin's 3 % height (the wrap), back under the nose to the lower skin at 1 %
+          // (sunk, the hug) and up to the foot: no triangle overlaps another
+          const lw = E.lo(0.03), wrap = [-0.005, lw[1]];
+          const hug = (() => { const a = E.lo(0.005), b = E.lo(0.015), q = E.lo(0.01);
+            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+            if (nx * (q[0] - mid[0]) + ny * (q[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
+            return [q[0] - nx * sink, q[1] - ny * sink]; })();
+          const P3 = (q, dz) => { const p = F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
           const V = (q, dz, x) => skin.v(P3(q, dz), Math.max(0, Math.min(1, x)), genUVPanel(spanV(zf)), inf);
-          // the two faces: each its own vertices, the strip foot->top and the wrap's triangle
+          // EVERY TRIANGLE WOUND BY WHERE IT FACES, not by the side's flag: its normal as drawn against the way out (the
+          // face's side off the midplane, a rim's outward normal in the section) - no mirror or fold can turn one in
+          const S3 = genV3.sub, faces = (pa, pb, pc, out) => genV3.dot(genV3.cross(S3(pb, pa), S3(pc, pa)), out) >= 0;
+          // the two faces: each its own vertices (one an outline point), the front's two triangles and the strip foot->top
+          const pts = [[wrap, 0], [hug, 0.01], ...foot.map((q, i) => [q, xs[i]]), ...top.map((q, i) => [q, xs[i]])];
           for (const off of [-T2, T2]) {
-            const lo = foot.map((q, i) => V(q, off, xs[i])), hi = top.map((q, i) => V(q, off, xs[i])), w0 = V(wrap, off, 0);
-            const fw = (off > 0) !== flip;
-            if (fw) skin.tri(w0, lo[0], hi[0]); else skin.tri(w0, hi[0], lo[0]);
-            for (let i = 0; i < n; i++)
-              if (fw) skin.quad(lo[i], lo[i + 1], hi[i + 1], hi[i]); else skin.quad(lo[i], hi[i], hi[i + 1], lo[i + 1]);
+            const out = S3(P3(top[0], off), P3(top[0], 0)), id = new Map(pts.map(([q, x]) => [q, V(q, off, x)]));
+            const T = (a, b, c) => { if (faces(P3(a, off), P3(b, off), P3(c, off), out)) skin.tri(id.get(a), id.get(b), id.get(c));
+                                     else skin.tri(id.get(a), id.get(c), id.get(b)); };
+            T(top[0], wrap, foot[0]); T(wrap, hug, foot[0]);
+            for (let i = 0; i < n; i++) { T(foot[i], foot[i + 1], top[i + 1]); T(foot[i], top[i + 1], top[i]); }
           }
-          // the rim: the outline walked the way the + face's front side walks it (top forward, down the front to the wrap's
-          // foot, the foot of the trailing edge up) - each quad the other way round, on its own four vertices
+          // the rim, on its own four vertices a quad: the top aft to front, the front down to the wrap, under the nose to
+          // the hug (sunk), and the trailing edge; the foot's run is inside the wing and is not drawn
+          const ring = [...top.slice().reverse(), wrap, hug, ...foot];
+          let area = 0;
+          for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; area += p[0] * q[1] - q[0] * p[1]; }
+          const rim = (p, q) => {
+            // the way out of the edge p->q in the section: its right for a counter-clockwise outline, its left otherwise
+            const dx = q[0][0] - p[0][0], dy = q[0][1] - p[0][1], sg = area > 0 ? 1 : -1, m2 = [p[0][0] + 0.5 * dx, p[0][1] + 0.5 * dy];
+            const out = S3(P3([m2[0] + sg * dy, m2[1] - sg * dx], 0), P3(m2, 0));
+            const pP = V(p[0], T2, p[1]), qP = V(q[0], T2, q[1]), pM = V(p[0], -T2, p[1]), qM = V(q[0], -T2, q[1]);
+            if (faces(P3(p[0], T2), P3(q[0], T2), P3(q[0], -T2), out)) skin.quad(pP, qP, qM, pM); else skin.quad(pP, pM, qM, qP); };
           const loop = [];
           for (let i = n; i >= 0; i--) loop.push([top[i], xs[i]]);
-          loop.push([wrap, 0], [foot[0], xs[0]]);
-          const rim = (p, q) => {
-            const pP = V(p[0], T2, p[1]), qP = V(q[0], T2, q[1]), pM = V(p[0], -T2, p[1]), qM = V(q[0], -T2, q[1]);
-            if (!flip) skin.quad(qP, pP, pM, qM); else skin.quad(pP, qP, qM, pM); };
+          loop.push([wrap, 0], [hug, 0.01]);
           for (let i = 0; i + 1 < loop.length; i++) rim(loop[i], loop[i + 1]);
           rim([foot[n], xs[n]], [top[n], xs[n]]);   // the trailing edge, foot to top
         }
