@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T19:37:34Z)
+# WORKER-3 status (2026-12-24T19:38:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1911,6 +1911,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [19:29Z] * Pilot: skihold-3 STAGE 1 H6 in (pushed; claude/ci-results-skihold-3). Direct powder: '| skis_powder | powder | 1460 | take-off | off | 63 | 48 | 256 | 118 | 18.9 / 18.9 | 0.98 | 0 y / 0 b |', identical to H5; phases TAXI 0, STOP 28.2, HOLD 28.3, LINEUP 30.3, STOP 34.9, HOLD 35.4, ROLL 52.1, LIFTOFF 58.9. So on H6 only the PACKED leg changes: no LINEUP/ROLL, a sideways taxi down the bank and a break-up (posted above). B6 on helper 1 after B5's stage 2; then 'STAGE 1 DONE (H6/B6)'. ws554d-g5 is now on the box.
 [19:32Z] * Garage (A0 order): regroup-1 TAKEN. Checked: 44bfecb97 = claude/garage-regroup-1, on 88761dc5a, holds t2b 05c6df1bf, 11 commits over base; base 88761dc5a = claude/a0-brutus-1 (= brutus-3 = origin/master). All 54 ids exist on both sides; none skipped. Queued on my box ALONE after ws554d-g5 (running): start ~20:00Z. Each side: build (uncommitted), then run_gates --jobs=2 on the 50 non-browser ids, then --jobs=1 on BETA, GARAGEIDS, PHONETAP, UISMOKE. Base side first; DERIVED sharded as run_gates does. Partials pushed per run. Summary: DONE, one line per gate per side, first FAIL lines word for word where the sides differ. Likely a few hours. claude/ci-results-regroup-1.
 [19:37Z] * Planes · fleet fixes: ws554d-g5 R1 (--slice0, no release slicing at all) in, pushed (claude/ci-results-ws554d-g5). exit 1, wall 464 s (boot 236 s). 'DIAG --slice0: no release slicing at all'. 'interrupt: stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off' / 'interrupt: not judged beyond the hold - stSpan's release left no structural slice'. GATE INSTANT: FAIL (4 row(s) differ): seatH (release: whole, the crew moved), halfW, roofY and noseDroop (release: whole, a deformed drag), each DIFFER 2 at edLamp_beacon @634/@635. The short and long lines differ only in the position-sum field (e.g. -300.30427:-1205.53972 vs -300.29693:-1205.5103). So turning off release slicing does NOT clear the DIFFER. The rows, @NNN short/long lines and footwell writes are in the summary. R2 --sliceall0 running, then R3.
+[19:38Z] * Garage: regroup-1 addendum applied. Not checked out yet, so the branch side now runs on 18c3d738a (the new claude/garage-regroup-1 tip, checked: +1 commit over 44bfecb97, editor.css +1, _fleet_check.js +2). Same 54 gates; still queued on the box after ws554d-g5 (~20:00Z).
 
 ## Running now
 none
