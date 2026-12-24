@@ -1,0 +1,9 @@
+# JOB labhist-gates-1: 4 gates (PHONETAP/UISMOKE open a browser: --jobs=1), branch vs base, for * Garage · phone UI via A0 Assist (Brutus-3, the user's Lab history). Out: claude/ci-results-labhist-gates-1 (commit flyDiy/ci/labhist-gates-1 only; never a build or a source file). ~45 min.
+# BRANCH = claude/ready/lab-hist-1 713c1205c5 (sources only: BUILD it). BASE = master 88761dc5ad (build anyway).
+# For each SIDE in (branch 713c1205c5, base 88761dc5ad), one after the other:
+#   git fetch -q origin claude/ready/lab-hist-1 master && git checkout -q -f <sha> && test "$(git rev-parse --short=10 HEAD)" = "<sha>" || { echo WRONG HEAD; exit 9; }
+#   mkdir -p flyDiy/ci/labhist-gates-1; (cd flyDiy && node tools/build.js > ci/labhist-gates-1/<side>_build.log 2>&1)
+#   (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PHONETAP,WEARTAB,UISMOKE,COMMITHYGIENE > ci/labhist-gates-1/<side>.log 2>&1)
+#   git checkout -q -f -- . (drop the build before the next side; keep flyDiy/ci/labhist-gates-1 aside and restore it)
+# NOTE: WEARTAB is re-pinned on the branch (3 new phone rows): the base failing those new rows is expected.
+# summary.txt: a table gate | branch | base, every FAIL row word for word on each side, and the rows that differ between sides.
