@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T05:50:09Z
+2026-12-24T05:53:49Z
 RUNNING: flr-1 since 04:09Z (Pilot: part A probe on 21e1738d8, then part B p side on 0bc4cab21)
-QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: stone-cull-1 m side (URGENT) / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: flr-1-m (master 9bc7a13a5: 14 gates + APSMOOTH alone, for Pilot) / 6 helper 25: stone-cull-1 b side + joint out.txt (URGENT, World rocks, for brutus-1) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
+QUEUE PLACES: 1 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 2 helper 9: FREE / 3 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 4 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 5 helper 23: flr-1-m (master 9bc7a13a5: 14 gates + APSMOOTH alone, for Pilot) / 6 helper 25: stone-cull-1 b side + joint out.txt (URGENT, World rocks, for brutus-1) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-sizecore2 DONE (helper 8; read on the branch 637170f72): f450c8a40 build exit 0; GATE SIZECORE: PASS, exit 0, no FAIL rows (the GEN_SIZE_V 2 fix). Helper 8 now on reds-fccf-1 / heatfix-2 by claim (neither claimed at 20:58Z)
 - heatfix-1: helper 8 had claimed it (~21:00Z) before reading the drop; stopped past HEATNET, pushed 'DROPPED ... no verdicts' + DROPPED.txt on claude/ci-results-heatfix-1 (a605bc38b): nothing there is a result. Helper 8 now on reds-fccf-1, then heatfix-2 if unclaimed
 - heatnet-h1d-1 follow-ups (helper 25; read on the branch ce5a0a315): meta has 7 OOM kills word for word (5 branch, 2 master), node kills line up with branch INSTANT, branch STRIPINC, master INSTANT 'exit code null'; PHONETAP alone FAIL (2) both sides (SwiftShader, not a kill); master INSTANT rerun FAIL (4 rows DIFFER) like the branch; UISMOKE-PHONEFLY reworded. reds-fccf-1 claimed by helper 8; heatfix-2 -> helper 25 (unclaimed at 21:09Z)
 - reds-fccf-1 DONE (helper 8; read on the branch 20ab6ac73, run.txt ends END 0; rev-parse 66384e2be): GATE JOINPARITY: PASS, exit 0, no FAIL rows (one preamble line names the load chain's files changed since the 13:39Z capture) on the local merge floatcg-race-3 041168e91 + reds-cowlframe-1 c801f81c2
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-cull-1 (* World · rocks & ground ~05:30Z, URGENT for brutus-1): b 6888e2e99 (claude/stone-cull-1, STONE-CULL) vs m c361a101f (claude/a0-brutus-1 tip, its parent); neither built -> build both; 10 gates --jobs=2, all ids on both. b -> helper 25 (writes out.txt), m -> helper 9 (claude/ci-results-stone-cull-1-m), in parallel
 - stone-cull-1 PARTIAL b (helper 25; read on the branch 6b12bb0cf): b 6888e2e99 9 PASS / 1 FAIL / 0 NV; PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'; no kills; m side (helper 9) pending
 - flr-1-m PARTIAL (helper 23; master 9bc7a13a5 m_gates.log): PASS 7 / FAIL 7 / NV 0 of 14 (FAIL: TAKEOFF ALTIPORT UNIFY TAILWHEEL TOW ARCHETYPES PILOTMATRIX); APSMOOTH alone running
+- stone-cull-1 m side DONE (helper 9; read on the branch 4b89a5a29): m c361a101f 8 PASS / 2 FAIL: PROGRAMS FAIL (1) the same row as b ('FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)'); ROCKMAP FAIL only by row 5, the wall-clock row (mean 1.54 ms vs 1.5 cap) = read only, not a verdict. So NEW on b: none. Helper 25 writes out.txt. Helper 9 free
