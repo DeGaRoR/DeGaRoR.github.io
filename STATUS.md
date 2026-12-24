@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T17:09:12Z (UTC)
+- updated: 2026-12-24T17:09:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: dsk-b-base (* Deform (re-queued from W10, silent since 12:13Z 24 Dec) -> WORKER-6 -> helper 6d (BASE side of part B; WORKER-6 runs part A and the FIX side of B, and combines); ref 9bc7a13a5)
-- last progress: 2026-12-24T17:09:12Z dsk-b-base: batch 5 done
+- last progress: 2026-12-24T17:09:17Z dsk-b-base: batch 6 starts
 
 ## Queue (in order)
 
