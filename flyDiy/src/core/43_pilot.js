@@ -4173,12 +4173,16 @@ function makePilot(sim, def, world, opts) {
           // BRAKELESS GLIDER ON A FIELD UNDER 700 m plans its circuit on the glide it will fly on the final - the flap's, 0.75 of the
           // ratio flown (Game's polar) until the final measures its own - with the flare's float (5 s at the approach speed) and an
           // 8 m margin: the flap whole (NOBRAKE 2) is then the plan, not a correction
-          const nbS = !G.abk && glideKind === 'glider' && fLDG > 0 && (G.len || 1e9) < 700;
+          // GLIDER-NOBRAKE 4 (gliders-sl3: the Archaeopteryx is BUILT FLAPLESS - fLDG 0, genTrim's landFlapless: its full flap breaks
+          // the trim budget and no notch fits - and it aimed 23 m in, so the 300 m long was the plan's margin and float alone): the
+          // short-field plan (the flare's float, the 8 m margin) holds for every brakeless glider; the flapped ratio only where a
+          // landing flap is there to fly
+          const nbS = !G.abk && glideKind === 'glider' && (G.len || 1e9) < 700;
           const floatD = nbS ? 5 * Vap : G.abk ? 3 * Vap * (G.floatK || 1) : 10 * Math.max(ap.VAppr || 0, A.VAppr || 0, 18) * clamp(G.E / 14, 0.3, 1) * (G.floatK || 1);
           // (GLIDER-AIRBRAKE: the ratio with the handle full out, for the path the brakes can still take down - a quarter of the
           //  clean polar's best, the LS4's ~27 down to ~7, the sailplane's full-brake approach of 7-8 deg)
           const Ecl = 0.9 * (G.LD || 12), Efull = Math.max(4, Ecl / 4);
-          const Epl = nbS && G.stage !== 'final' ? 0.75 * G.E : G.E;
+          const Epl = nbS && fLDG > 0 && G.stage !== 'final' ? 0.75 * G.E : G.E;
           const need = d => Math.max(0, d - floatD) / Epl + (nbS ? 8 : (G.margin || 20));
           const sKey = G.sAim + 0.8 * G.W, cD = G.side * G.W, dMin = 0.8 * G.W + G.W + 2 * Rt;
           const next = st => { if (st !== G.stage) { G.log.push({ t: +ap.t.toFixed(1), stage: st, h: Math.round(h) }); G.stage = st; say('glider-circuit', st + ' at ' + Math.round(h) + ' m over the aim'); } };
