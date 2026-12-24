@@ -10,3 +10,4 @@ L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CE
 L10 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
 L11 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
 L12 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
+L13 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
