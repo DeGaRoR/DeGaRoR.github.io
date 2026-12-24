@@ -1,0 +1,13 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.097 cgX 0.884 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

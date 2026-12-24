@@ -1,0 +1,15 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  aerobatic biplane: flies the rule tail — 
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.6/50 · LD 5.2/12 · TORun 206.0/420
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.119 cgX 0.574 | wings.0.xLE ? / 0.135 | engines x ? / ?,?
+  ok     aerobatic biplane: no NaN in flight
+  FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
+  ok     aerobatic biplane: full stop inside 700 s
+           1 s  rejected-takeoff  nose-over: 44 deg nose-down on the wheels at V=0.0 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

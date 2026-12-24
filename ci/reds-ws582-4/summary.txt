@@ -10,9 +10,21 @@ da62_wing.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — rejected-takeoff
 mw5_all.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+mw5_eng.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
 mw5_game.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
-mw5_wing.log: (no GATE line)  (running)
+mw5_wing.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+p38_all.log: (no GATE line)  (running)
+p38_game.log: GATE ARCHETYPES: PASS  (running)
+pittsAlike_all.log: GATE ARCHETYPES: PASS  (running)
+pittsAlike_eng.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
+pittsAlike_game.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
+pittsAlike_wing.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
 pushPull_all.log: GATE ARCHETYPES: PASS  (running)
 pushPull_eng.log: GATE ARCHETYPES: FAIL (2)  (running)
      FAIL   Push-pull starter: the circuit completes — null
