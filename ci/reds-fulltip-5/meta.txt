@@ -1,0 +1,4 @@
+ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1 'brutus-1 (built)'), git rev-parse HEAD in the worktree = 88761dc5ad6603124e130cdbaa07d5c7babbafe1; NOT built (the train's built commit)
+list: fulltip/reds-fulltip-5.txt at d625e2281e747824a2ebb0ed0e7e478bd08736d9 (list.txt); each line run with bash from flyDiy/, in order
+skipped by the node-only rule (cls.tsv = the grep): BENCHTIME timing; PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU browser
+started 2026-12-24T16:35:12Z; nproc 4, node v22.24.0; ONE lane: deform-sizedgates2 F stopped for it

@@ -1,0 +1,92 @@
+STEADY20	_steady20_check.js		B:	T:
+TREEPACKJS	_treepackjs_check.js		B:	T:
+ENGID	_engid_check.js		B:	T:
+HWCOV	_hwcov_check.js		B:	T:
+FLOWNBAKE	_flown_bake_check.js		B:	T:
+FLEET	_fleet_check.js	argv: ['--selftest']	B:	T:
+CARS	_car_check.js		B:	T:
+ENGINE	_engcustom_check.js		B:	T:
+PROPS	_prop_check.js		B:	T:
+SEATS	_seats_check.js		B:	T:
+SAVE	_save_check.js		B:	T:
+WORKBENCH	_workbench_check.js		B:	T:
+STORAGE	_storage_check.js		B:	T:
+FLAPS	test_flaps.js		B:	T:
+FLOATLETTERS	_float_letters_check.js		B:	T:
+HYDRO	test_hydro.js		B:	T:
+PIERS	_piers_check.js		B:	T:
+LOOKS	_looks_check.js		B:	T:
+PWA	_pwa_check.js		B:	T:
+LAKEBED	_lakebed_check.js		B:	T:
+FRAMES	_frames_check.js		B:	T:
+DRAG	_drag_check.js		B:	T:
+STARTCHOOSER	_startchooser_check.js	argv: ['--selftest']	B:	T:
+PLANELISTS	_planelists_check.js	argv: ['--selftest']	B:	T:
+GAMEPREM	_gameprem_check.js		B:	T:
+HULLWARM	_hullwarm_check.js		B:	T:
+POSTFX	test_postfx.js		B:	T:
+CHARS	_chars_check.js		B:	T:
+QUADWIN	_quadwin_check.js		B:	T:
+PARKING	_parking_check.js		B:	T:
+PROJECTS	_projects_check.js		B:	T:
+BIOME	test_biome.js		B:	T:
+LAWN	_lawn_check.js		B:	T:
+FIN	_fin_check.js		B:	T:
+FLOATKIT	_floatkit_check.js		B:	T:
+HUB	_hub_check.js		B:	T:
+HULLOVER	_hullover_check.js		B:	T:
+CITYHOST	_cityhost_check.js		B:	T:
+DMGLOOK	_dmg_look_check.js		B:	T:
+GEOPARITY	_geoparity_check.js		B:	T:
+LIVERY10	_livery10_check.js		B:	T:
+BENCHTIME	_benchtime_check.js		B:	T:performance.now() - t0 < 6,
+MAPBAKE	_mapbake_check.js	argv: ['--selftest']	B:	T:
+GREENGRASS	_greengrass_check.js		B:	T:
+NACELLE	_nacelle_check.js		B:	T:
+SCENERYED	_scenery_ed_check.js		B:	T:
+ONEWAYLAND	_onewayland_check.js		B:	T:
+HOTHIGH	test_hothigh.js		B:	T:
+NEWPLANE-BUILDS	_newplane_check.js	argv: ['--builds']	B:	T:
+WILGAGEAR	_wilga_gear_check.js		B:	T:
+DMGPLOUGH	_dmgplough_check.js		B:	T:
+CANDIDATES	_candidates_check.js	argv: ['--selftest']	B:	T:
+DMGTYRE	_dmgtyre_check.js		B:	T:
+DMGDAMP	_dmgdamp_check.js		B:	T:
+PREMRASTER	_premraster_check.js		B:	T:
+ROLLSND	_rollsnd_check.js		B:	T:
+DESIGNCHECK	_designcheck_check.js		B:	T:
+TANKMOUNT	_tank_mount_check.js		B:	T:
+NIGHTEXPOSURE	_nightexposure_check.js		B:	T:
+PHONETAP	_phonetap_check.js		B:page_rig.js,	T:
+FMIST	_fmist_check.js		B:	T:
+LIGHT	_light_check.js		B:	T:
+ROLLANIM	_rollanim_check.js		B:	T:
+DMGSETTLE	_dmg_settle_check.js		B:	T:
+SHEDSHADOW	_shedshadow_check.js		B:	T:
+LINKFLEX	_linkflex_check.js		B:	T:
+GARAGETAPS	_garagetaps_check.js		B:'plane_shot.js',	T:
+COVERBOOT	_coverboot_check.js		B:	T:
+COVERBLOCKS	_coverblocks_check.js		B:	T:
+ACCEPT	_accept_check.js		B:	T:
+DMGCERT	_dmg_cert_check.js		B:	T:
+FLIGHTSCRIPT	_flightscript_check.js		B:	T:
+ULTRALIGHT	_ultralight_check.js		B:	T:
+SKISARDENT	_skis_ardent.js	argv: ['--gate']	B:	T:
+FINALCLEAR	_finalclear_check.js		B:	T:
+ALTIPORT	_altiport_check.js		B:	T:
+DESTTO	_destto_check.js		B:	T:
+ARCHETYPES	_arch_check.js		B:	T:
+TUTORFLY	_tutorfly_check.js		B:	T:
+WS087	_ws087_check.js		B:	T:
+RECDIVERGE	_recdiverge_check.js		B:	T:
+SKISEL	_skisel_check.js		B:	T:
+PILOTPAGE	_pilotpage_check.js		B:tour_real.js,	T:
+CARDFUZZ	_cardfuzz_check.js	argv: ['--selftest']	B:	T:
+FETCHQUIET	_fetchquiet_check.js		B:	T:
+LABEND	_labend_check.js		B:	T:
+WORKSHOP	_workshop_check.js		B:	T:
+PILOT	test_pilot.js		B:	T:
+DMGCOMPOSITE	_dmg_composite_check.js		B:	T:
+ENGCONFIG	_engconfig_check.js		B:	T:
+GAUGECULL	_gaugecull_check.js		B:	T:
+SOFTGPU	_softgpu_check.js		B:soft_still,	T:
