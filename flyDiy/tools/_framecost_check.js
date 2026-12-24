@@ -579,6 +579,7 @@ const ALLOW = [
   { key: 'boot/garage:compile/bytes.uniforms', build: 'cessna', rise: 32856, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
   { key: 'boot/garage:compile/draws.total', build: 'cub', rise: 269, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
   { key: 'boot/garage:compile/draws.total', build: 'cessna', rise: 267, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
+  { key: 'boot/garage:compile/three.frustumTests', build: '*', rise: 225, why: 'WS-549: the game boots into the showcase evening the user asked for (green on master 9bc7a13a5 - fcmaster-1 - and red by +225 on the brutus-1 tip 3456d75dfa in wx-warm-7, cub and cessna alike: brutus-1\'s own compile, A0 Assist\'s standing go)', g: 'WS-549' },
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------
