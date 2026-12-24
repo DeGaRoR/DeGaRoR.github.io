@@ -1059,3 +1059,17 @@ after the freeze, against this document.
   entry or site item, no entry standing only below a track's max) - the ship compares with `stage` and `src` taken away,
   restages what it ships, never removes a staged entry, takes removals and record settings only when named; the
   fixture stays record v1. Numbers reserved after this one: v1.40 RUNWAY-ED, v1.41 BIOME-PAINT, v1.42 WATERFRONT.
+- **v1.43 (2026-12-23, WS-541 ZONES; record v2 unchanged).** A PLACE is an area whose props carry **`zone`**
+  `{ type, cat?, hangar?, spots? }`: type `car_park | plane_park | pax | freight | fuel | hangar_spawn`; `cat` the menu's group
+  `airfield | town | harbour | utilities | landmark` (an aerodrome's park or spawn airfield when unsaid); a hangar spawn names its
+  hangar (`hangar`: a runway plot id or a hangar site's id, `zoneHangars`); `spots` `[{ x, z, yaw }]` are optional stands
+  inside it. Its NAME is the area's top-level `name` (the menus' name for the place; one name a type); its shape the
+  area's `round` / `rect`; its markings the area's own `marks` on its `draw` (none = an invisible circle). A zone
+  COMPOSES NOTHING (areaEntries reads no `zone`) and the cooks hash the record without it (`recordForCook`: `zone` and
+  the name of a zone's area left out, a zone-only area dropped), so placing, moving or naming one never stales a cook.
+  Readers go through `zonesOf(record, type?)`; a lot from before zones (`marks.kind` parking, no zone) reads as a
+  car_park. The island record's zones: a plane_park at every runway (its stand or slip; a land strip without a stand gets a
+  small drawn patch beside its runway - dirt, concrete or gravel by its surface - with the runway's own `stand` at its middle
+  and a `taxiOut` to the centreline), a car_park by every land runway a road reaches and by every car place, a hangar
+  spawn at each of the game's three hangars (the club at HOME, the works HOME.2, the Shed at w1).
+  The editor's AREAS tab places one (`parkzone`: centre, then rim) and inspects it. Held by GATE ZONES.

@@ -678,7 +678,10 @@ if (plots.length) {
   //  tw_t_valley: + wheels + draw; tw_m_parking: + wheels + marks) ships as v1 sources and folds back with its props in the
   //  fold's order and its marks inside its draw - the same ground, another spelling
   const sk = v => Array.isArray(v) ? v.map(sk) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => (o[k] = sk(v[k]), o), {}) : v;
-  const canA = s => { const c = JSON.parse(s); if (c.props) c.props = PG.areaEntries(Object.assign({}, c, { src: null })).map(q => { const x = Object.assign({}, q.entry); delete x.id; delete x.poly; return [q.layer, sk(x)]; }).sort((p, q) => p[0] < q[0] ? -1 : 1); return JSON.stringify(c); };
+  const canA = s => { const c = JSON.parse(s); if (c.props) c.props = PG.areaEntries(Object.assign({}, c, { src: null })).map(q => { const x = Object.assign({}, q.entry); delete x.id; delete x.poly; return [q.layer, sk(x)]; }).sort((p, q) => p[0] < q[0] ? -1 : 1); return JSON.stringify(sk(c)); };
+  // (WS-541 ZONES, 24 Dec: and its own keys sorted too, as DIRT-STRIP sorts every other layer's - a field patch the save's area lacks
+  //  (a15 / a22 / a23: their zone NAME, which the save never had) lands last in it, second in the shipped one: the same area, another
+  //  key order. Every value is still compared, the props through their composed entries as before)
   // (JOLENE-FOLD) a staged item the save has not at all - shown only below its track's max, so not in the sandbox's view - is
   //  the shipped entry's own (the old club hangar, the mine's mill)
   const svItems = (x, y) => { if (!Array.isArray(x.items) || !Array.isArray(y.items)) return x; const ids = new Set(y.items.map(q => q && q.id));
