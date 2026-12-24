@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T19:27:29Z
-RUNNING: labw-gates-2 since 17:21Z (* A0 Assist)
-QUEUE PLACES: 1 WORKER-4: labw-gates-2 (* A0 Assist: 18 gates, branch cbb9f096a vs base 92415437b, built, --jobs=2) since 17:21Z / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: free / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+2026-12-24T19:36:44Z
+RUNNING: idle since 19:36Z
+QUEUE PLACES: 1 WORKER-4: idle / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: free / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-fullbr-6 (* A0 REDS ~12:20Z): FULL COUNT list 6 (88 gates + DERIVED 7 of 46) on brutus-1 tip c6ff5cd98, not built (list builds), per fullbr/README.txt on claude/reds-full-jobs b870d6f99; summary pushed after every line -> helper 9 (WORKER-4 busy with skichain-1 for hours; one lane). reds-pre-2: helper 23 never got my change and runs reds-pre-1-built (built, same ref, + DERIVED), at 20/41 jobs; it answers reds-pre-2
 - reds-fullbr-2b (* A0 REDS ~12:25Z): FULL COUNT list 2 (88 gates + DERIVED 8 of 46) on c6ff5cd98, after fullbr-6 in A0 REDS' order -> helper 25 in parallel on its own machine (after it closes reds-pre-1)
 - wxwarm-4 (* World · airfields ~12:30Z, brutus-1 blocker candidate): 1bdd13eac ROUNDTRIP,FRAMECOST,MICRO --jobs=1 built (SYNTAX not a gate name, dropped as the owner said) -> helper 20 after its ws547-5 addendum (all other runners busy)
 - wxwarm-4 DROPPED by its owner (superseded, never claimed); wxwarm-5 (f1d8edc79 ROUNDTRIP,FRAMECOST,MICRO) then fcmaster-1 (master 9bc7a13a5 FRAMECOST) -> helper 20 after its addendum
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - rg2-fc-1 (A0 Integration for * Perf Lead ~18:35Z): 34d8b8f0e, A as is, B app.js:18771 'return 0' -> 'return 150' uncommitted; FRAMECOST,ROUNDTRIP --jobs=2 -> helper 9
 - backgrade-1 DONE (helper 23, 07ddc9886): L1 fc78afa8c 2/5/0 vs L0 9dd3c0c0c 2/5/0 of 7; GATE lines identical, ok/FAIL rows byte-identical (checked); no 'backtrack' line in either log
 - rg2-fc-1 DONE (helper 9, 73a4684d9): 34d8b8f0e A and B (ringgrant default 150, uncommitted) both FRAMECOST FAIL (9), ROUNDTRIP PASS; the 9 rows identical by name and value
+- labw-gates-2 DONE (WORKER-4): branch cbb9f096a 15/3/0 vs base 92415437b 14/4/0 of 18; LINEUP (6), TAXICLEAR (3 shards), LAZY (1) red on both with identical rows; BENCHTIME FAIL only on base (cessna bench 6265 ms > 6000, wing loading 9601 ms > 8000: timing)
