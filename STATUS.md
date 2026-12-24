@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T07:58:14Z (UTC)
+- updated: 2026-12-24T08:18:14Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-bfc-th and planes-fleetfuel-1 here, both URGENT); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -33,7 +33,7 @@
 
 ## Running
 - planes-fleetfuel-1 (from * Planes, URGENT for A0 by ~09:30 local; M master 9bc7a13a5 and Z brutus c9e3d86e0, each built; probe _scratch_fleetfuel.js from be6eae4a1, untracked; node): HERE since 07:35Z, beside reds-bfc-th. out: claude/ci-results-planes-fleetfuel-1
-- reds-bfc-th (from * A0 REDS, URGENT, the train ~10:00 local; 352335c33 = claude/reds-bis; bis.sh: a FRAMECOST bisect on brutus-1's first-parent line 9bc7a13a5..df5e50ba9, THRS cub stand/world.terrainH 142, a build at every step; node): HERE since 07:08Z. Partial push at 'stage 1 first bad:'. out: claude/ci-results-reds-bfc-th
+- reds-bfc-th (from * A0 REDS, URGENT, the train ~10:00 local; 352335c33 = claude/reds-bis; bis.sh: a FRAMECOST bisect on brutus-1's first-parent line 9bc7a13a5..df5e50ba9, THRS cub stand/world.terrainH 142, a build at every step; node): HERE since 07:08Z. STAGE 1 FIRST BAD (pushed 08:18Z): 020b98c99 'brutus-1: merge wx-menu-1 (7ae02843d)'; stage 2 running (1 step). out: claude/ci-results-reds-bfc-th
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
