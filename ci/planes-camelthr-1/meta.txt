@@ -1,0 +1,5 @@
+job planes-camelthr-1 (* Planes); nproc 4; is-shallow false (full-depth clone); start 2026-12-24T08:05:15Z
+P = 1677ca830fd907665ac270a5b5dfb7b94ca1c35f (claude/planes-camelthr-1); B = e3848d64a1cbc54881415a11b3e9864f6bde1763 (its parent, the brutus tip)
+FUEL: no "id: 'FUEL'" in run_gates.js on P or B -> skipped
+per side: fresh detached worktree, HEAD checked, node tools/build.js (uncommitted); each gate file run directly from flyDiy/ with the argv its run_gates.js line lists (read as text); each under a 3600 s timeout wrapper
+fleet: git show be6eae4a1:flyDiy/tools/_scratch_fleetfuel.js > tools/_scratch_fleetfuel.js (untracked); node tools/_scratch_fleetfuel.js > fleet_<P|B>.tsv
