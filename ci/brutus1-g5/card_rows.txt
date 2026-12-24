@@ -7,3 +7,12 @@ L01 GLIDE                  PASS / PASS / PASS / PASS
 L01 DMGCLUSTERS            FAIL
 L01 DMGPLOUGH              PASS
 L01 ENGUNITS               FAIL (3)
+L02 ROUNDTRIP              FAIL (4)
+L02 CESSNAVREF             PASS / PASS
+L02 DMGCOMPOSITE           PASS
+L02 BRAKEDRAW              PASS
+L02 MUDFLY                 PASS
+L02 AFB0220                PASS
+L02 LABEND                 the Lab test field, the take-off way from the stand / PASS
+L02 FLIGHTQ                FAIL (1)
+L02 PROCURE                PASS
