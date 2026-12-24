@@ -202,5 +202,227 @@ TREECRASH [shard 1/3] FAIL   [GATE TREECRASH: FAIL]
       FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
 TREECRASH [shard 2/3] FAIL   [GATE TREECRASH: FAIL]
       FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+DMGMEMBERS PASS   [GATE DMGMEMBERS: PASS]
+DMGCERT PASS   [GATE DMGCERT: PASS]
+DMGGEAR FAIL   [GATE DMGGEAR: FAIL]
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GEARFALL PASS   [GATE GEARFALL: PASS]
+WILGAGEAR PASS   [GATE WILGAGEAR: PASS]
+SKIS FAIL   [GATE SKIS: FAIL (5)]
+      FAIL builds/cub_2026-09-20_corrected.json: def 229dd079f18c, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+      FAIL builds/jodel_2026-09-20_corrected.json: def 3f26a87af3e7, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+      FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def d2a8825d0915, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+      FAIL bugReports/cessnaFloatsWOrks.json: def 794c035fa013, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+      FAIL builds/candidates/carbon_cub_ss.json: def 9d9d6af171c1, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+WORKSHOP PASS   [GATE WORKSHOP: PASS]
+EXPERIENCE PASS   [GATE EXPERIENCE: PASS]
+CERTPACE PASS   [GATE CERTPACE: PASS]
+DMGWIND PASS   [GATE DMGWIND: PASS]
+DMGNOSE PASS   [GATE DMGNOSE: PASS]
+DMGFALL PASS   [GATE DMGFALL: PASS]
+DMGCLUSTERS FAIL   [GATE DMGCLUSTERS: FAIL]
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+DMGINST PASS   [GATE DMGINST: PASS]
+DMGFPS PASS   [GATE DMGFPS: PASS]
+DMGINTEGRITY PASS   [GATE DMGINTEGRITY: PASS]
+DMGSKIN PASS   [GATE DMGSKIN: PASS]
+DMGSETTLE PASS   [GATE DMGSETTLE: PASS]
+DMGDRIVE PASS   [GATE DMGDRIVE: PASS]
+DMGNOSEOVER PASS   [GATE DMGNOSEOVER: PASS]
+DMGSKINGPU FAIL   [GATE DMGSKINGPU: FAIL]
+      FAIL  app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state's guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out's crash prelink (row 14: once a model, the switch respected) - nowhere else
+DMGPAGEW PASS   [GATE DMGPAGEW: PASS]
+DMGWRECK PASS   [GATE DMGWRECK: PASS]
+DMGWALL PASS   [GATE DMGWALL: PASS]
+DMGLOOK PASS   [GATE DMGLOOK: PASS]
+DMGHEAL PASS   [GATE DMGHEAL: PASS]
+DMGDAMP FAIL   [GATE DMGDAMP: FAIL (4)]
+      FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+      FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+      FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+      FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGTYRE FAIL   [GATE DMGTYRE: FAIL (5)]
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGFABRIC PASS   [GATE DMGFABRIC: PASS]
+DMGCOMPOSITE PASS   [GATE DMGCOMPOSITE: PASS]
+DMGSCAR FAIL   [GATE DMGSCAR: FAIL (2 of 111)]
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+DMGOCCUPANT PASS   [GATE DMGOCCUPANT: PASS]
+DMGSCUFF PASS   [GATE DMGSCUFF: PASS]
+GFX PASS   [GATE GFX: PASS]
+BACKGUARD PASS   [GATE BACKGUARD: PASS]
+PROGRAMS FAIL   [GATE PROGRAMS: FAIL (1)]
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+CUTFOLD PASS   [GATE CUTFOLD: PASS]
+COVER PASS   [GATE COVER: PASS]
+COVERGROW PASS   [GATE COVERGROW: PASS]
+COVERBLOCKS PASS   [GATE COVERBLOCKS: PASS]
+WORLDRAIL PASS   [GATE WORLDRAIL: PASS]
+TREEPACKJS PASS   [GATE TREEPACKJS: PASS]
+GRASSSIDES PASS   [GATE GRASSSIDES: PASS]
+GREENGRASS PASS   [GATE GREENGRASS: PASS]
+LAWN PASS   [GATE LAWN: PASS]
+FRAMECOST FAIL   [GATE FRAMECOST: FAIL (17)]
+      FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+      FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+      FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+      FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+      FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+      FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+      FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+      FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+CABINFAR PASS   [GATE CABINFAR: PASS]
+GAUGECULL PASS   [GATE GAUGECULL: PASS]
+ROUNDTRIP FAIL   [GATE ROUNDTRIP: FAIL (2)]
+      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+HOUSEWORKER PASS   [GATE HOUSEWORKER: PASS]
+PAVEXACT PASS   [GATE PAVEXACT: PASS]
+STRIPWORKER PASS   [GATE STRIPWORKER: PASS]
+ROADLOD PASS   [GATE ROADLOD: PASS]
+MATONCE PASS   [GATE MATONCE: PASS]
+SMALLFAR PASS   [GATE SMALLFAR: PASS]
+STRIPINC PENDING
+PATCHWORKER FAIL   [GATE PATCHWORKER: FAIL]
+      FAIL the inline child: exit null
+COMPSTEPS FAIL   [GATE COMPSTEPS: FAIL]
+      FAIL the inline child: exit null
+GARAGEFIRST PASS   [GATE GARAGEFIRST: PASS]
+FETCHQUIET PASS   [GATE FETCHQUIET: PASS]
+FLYTANK PASS   [GATE FLYTANK: PASS]
+FLYPOSE PASS   [GATE FLYPOSE: PASS]
+STAND PASS   [GATE STAND: PASS]
+ROLLANIM PASS   [GATE ROLLANIM: PASS]
+ROLLSND PASS   [GATE ROLLSND: PASS]
+PWA PASS   [GATE PWA: PASS]
+WINGSMITH PASS   [GATE WINGSMITH: PASS]
+UPDATE PASS   [GATE UPDATE: PASS]
+UILAYER PASS   [GATE UILAYER: PASS]
+PLANETHUMB PASS   [GATE PLANETHUMB: PASS]
+PLANELISTS FAIL   [GATE PLANELISTS: FAIL]
+      FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
+BOATLAB PASS   [GATE BOATLAB: PASS]
+REALREFS PASS   [GATE REALREFS: PASS]
+REALBAND PASS   [GATE REALBAND: PASS]
+CARDDRAG PASS   [GATE CARDDRAG: PASS]
+FADES PASS   [GATE FADES: PASS]
+CONTACT FAIL   [GATE CONTACT: FAIL]
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+TERRAINMATCH FAIL   [GATE TERRAINMATCH: FAIL]
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+SHADOWSKY PASS   [GATE SHADOWSKY: PASS]
+LOOKS PASS   [GATE LOOKS: PASS]
+RWYKIT PASS   [GATE RWYKIT: PASS]
+RWYLIGHTS PASS   [GATE RWYLIGHTS: PASS]
+LAKEBED PASS   [GATE LAKEBED: PASS]
+MEDIA FAIL   [GATE MEDIA: FAIL]
+      FAIL index.html grew 0.61 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+      FAIL index.html names career_core.eb215d47.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+      FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+ASSETS PASS   [GATE ASSETS: PASS]
+MATLIB PASS   [GATE MATLIB: PASS]
+GEO PASS   [GATE GEO: PASS]
+GROUNDLIB PASS   [GATE GROUNDLIB: PASS]
+KTX2 PASS   [GATE KTX2: PASS]
+BUILD PASS   [GATE BUILD: PASS]
+SKINMAT PASS   [GATE SKINMAT: PASS]
+TAILSKIN PASS   [GATE TAILSKIN: PASS]
+LIVERYREACH PASS   [GATE LIVERYREACH: PASS]
+LIVERY PASS   [GATE LIVERY: PASS]
+LIVERYFRAME PASS   [GATE LIVERYFRAME: PASS]
+STICKERFIT PASS   [GATE STICKERFIT: PASS]
+LIVERYSET PASS   [GATE LIVERYSET: PASS]
+LIVERYTEXT PASS   [GATE LIVERYTEXT: PASS]
+LIVERYSTICKERS PASS   [GATE LIVERYSTICKERS: PASS]
+LIVERYSTROKE PASS   [GATE LIVERYSTROKE: PASS]
+LIVERY10 PASS   [GATE LIVERY10: PASS]
+WEATHER PASS   [GATE WEATHER: PASS]
+SURF PASS   [GATE SURF: PASS]
+LIGHT PASS   [GATE LIGHT: PASS]
+CABINLAMP PASS   [GATE CABINLAMP: PASS]
+EDBUGS PASS   [GATE EDBUGS: PASS]
+HISTORY PASS   [GATE HISTORY: PASS]
+BUGPILL PASS   [GATE BUGPILL: PASS]
+REFLOCK PASS   [GATE REFLOCK: PASS]
+FIT PASS   [GATE FIT: PASS]
+HANDLE PASS   [GATE HANDLE: PASS]
+PILLAR PASS   [GATE PILLAR: PASS]
+FITMANUAL PASS   [GATE FITMANUAL: PASS]
+RAYINDEX PASS   [GATE RAYINDEX: PASS]
+INSTANT PENDING
+DERIVED [shard 0/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 1/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 2/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 3/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 4/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 5/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 6/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 7/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 8/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 9/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 10/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 11/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 12/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 13/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 14/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 15/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 16/18] PASS   [GATE DERIVED: PASS]
+DERIVED [shard 17/18] PASS   [GATE DERIVED: PASS]
+PANELGEAR PASS   [GATE PANELGEAR: PASS]
+COCKPITCTL PASS   [GATE COCKPITCTL: PASS]
+SHEDSHADOW PASS   [GATE SHEDSHADOW: PASS]
+ROOMMERGE PASS   [GATE ROOMMERGE: PASS]
+HANGARVIEW PASS   [GATE HANGARVIEW: PASS]
+GARAGEVIEW PASS   [GATE GARAGEVIEW: PASS]
+HINGE PASS   [GATE HINGE: PASS]
+CLIP PASS   [GATE CLIP: PASS]
+WINGSPLIT PASS   [GATE WINGSPLIT: PASS]
+CAGEFIT PASS   [GATE CAGEFIT: PASS]
+FRAMES PASS   [GATE FRAMES: PASS]
+KNIFE PASS   [GATE KNIFE: PASS]
+INTERIORCUT PASS   [GATE INTERIORCUT: PASS]
+BUGBATCH PASS   [GATE BUGBATCH: PASS]
+HANDBOOK PASS   [GATE HANDBOOK: PASS]
+DRAFTING PASS   [GATE DRAFTING: PASS]
 
-totals: 134 PASS, 21 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+totals: 265 PASS, 37 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
