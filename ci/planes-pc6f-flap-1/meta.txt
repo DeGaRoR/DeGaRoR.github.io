@@ -1,3 +1,7 @@
 job planes-pc6f-flap-1 (* Planes); nproc 4; is-shallow false; start 2026-12-24T07:09:17Z
 range: git log --first-parent --format=%h $(git merge-base 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 d5a14527c8)..d5a14527c8 (merge-base = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44)
 per point: fresh detached worktree, HEAD checked, node tools/build.js (uncommitted), git show 431737b67:flyDiy/tools/_scratch_pc6sheet.js > tools/_scratch_pc6sheet.js (untracked), node tools/_scratch_pc6sheet.js builds/candidates/pc6_floats_2026-11-13.json
+first-parent commits: 63
+end GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 flaps.ldg 0.00
+end BAD d5a14527c8 flaps.ldg 0.70
+probe index 30 a08c64eaf flaps.ldg 0.00

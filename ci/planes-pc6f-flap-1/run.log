@@ -1,0 +1,15 @@
+== 9bc7a13a5c 2026-12-23 21:20:17 +0100 floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+   HEAD checked 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; build exit 0
+   === builds/candidates/pc6_floats_2026-11-13.json
+     raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+     loaded   mass 2101.0 empty ? fuelL 492 | Vs 25.67 Vs0 25.67 VsFlap 26.46 VsFlapAP ? flaps.ldg 0.00 landsFlapless true | aStop ? brakeMax 0.30 | LDGrun 329.6 TORun 168.0 | wing S 30.31
+== d5a14527c8 2026-12-24 07:28:45 +0100 brutus-1: merge planes-ws554b-1 (1c53c0eea, Planes fleet: WS-554 B - the gear's fold rows hold on a drag tick, the cowl table kept, the nacelles read uncut wellGeo
+   HEAD checked d5a14527c86f5a36d5caa855ecf99d10605bf8b4; build exit 0
+   === builds/candidates/pc6_floats_2026-11-13.json
+     raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+     loaded   mass 2116.7 empty ? fuelL 492 | Vs 25.75 Vs0 23.44 VsFlap 23.44 VsFlapAP ? flaps.ldg 0.70 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 277.3 TORun 170.0 | wing S 30.31
+== a08c64eaf9 2026-12-23 21:08:54 +0100 brutus-1: merge origin/claude/ready/enggarage-3 (903fb0e19, rebased on brutus-1 by its owner)
+   HEAD checked a08c64eaf9f75377e129e2198746bacbb0771692; build exit 0
+   === builds/candidates/pc6_floats_2026-11-13.json
+     raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+     loaded   mass 2101.0 empty ? fuelL 492 | Vs 25.67 Vs0 25.67 VsFlap 26.46 VsFlapAP ? flaps.ldg 0.00 landsFlapless true | aStop ? brakeMax 0.30 | LDGrun 329.6 TORun 168.0 | wing S 30.31
