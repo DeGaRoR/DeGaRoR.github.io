@@ -66,3 +66,9 @@ p38 gxtw:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop insi
   pittsAlike game birth (joined)       | gear.x 0.601 frame gx 0.601 twX 4.982 type taildragger | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
   pittsAlike joined, gear.x removed    | gear.x undefined frame gx 0.195 twX 4.982 type taildragger | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
   pittsAlike cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout tail
+  p38        designBake                | gear.x undefined frame gx 1.413 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+  p38        game birth (joined)       | gear.x 1.684 frame gx 1.684 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+  p38        joined, gear.x removed    | gear.x undefined frame gx 1.222 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+  p38        cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+probe exit 0
+END 0

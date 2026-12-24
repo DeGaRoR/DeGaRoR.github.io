@@ -4,3 +4,4 @@ start 2026-12-24T02:40:43Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): OUT=ci/reds-gear-1 bash ci/reds-ws576/run7.sh
 W8: run as written, no build (the ref's built files); own worktree /workspace/wt-reds-gear-1.
+end 2026-12-24T03:36:39Z

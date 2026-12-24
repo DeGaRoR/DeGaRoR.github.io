@@ -1,51 +1,111 @@
-reds-gear-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+reds-gear-1 (WORKER-8): DONE, END 0. 3021bc7d8 ci/reds-ws576/run7.sh as written (OUT=ci/reds-gear-1), no build (the ref's built files); 21 single-card _arch_check runs, each under timeout 900, one after another (none cut), then _gearseat_probe.js (probe exit 0).
 
-build: none (built files as committed)
-da62_game.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   DA62-alike: the circuit completes — capsized
-da62_gx.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   DA62-alike: the circuit completes — rejected-takeoff
-da62_gxtw.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   DA62-alike: the circuit completes — rejected-takeoff
-mw5_game.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
-mw5_gx.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
-mw5_gxtw.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   Whittaker-alike: the circuit completes — capsized
-p38_game.log: GATE ARCHETYPES: PASS  (running)
-p38_gx.log: GATE ARCHETYPES: PASS  (running)
-p38_gxtw.log: GATE ARCHETYPES: PASS  (running)
-pittsAlike_game.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
-pittsAlike_gx.log: GATE ARCHETYPES: PASS  (running)
-pittsAlike_gxtw.log: GATE ARCHETYPES: PASS  (running)
-pushPull_game.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Push-pull starter: the circuit completes — null
-     FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
-pushPull_gx.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Push-pull starter: the circuit completes — null
-     FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
-pushPull_gxtw.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Push-pull starter: the circuit completes — null
-     FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
-skymaster_game.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Skymaster-alike: the circuit completes — null
-     FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
-skymaster_gx.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Skymaster-alike: the circuit completes — null
-     FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
-skymaster_gxtw.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Skymaster-alike: the circuit completes — null
-     FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
-twinBush_game.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Twin bush hauler: the circuit completes — capsized
-     FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
-twinBush_gx.log: GATE ARCHETYPES: FAIL (2)  (running)
-     FAIL   Twin bush hauler: the circuit completes — capsized
-     FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
-twinBush_gxtw.log: GATE ARCHETYPES: FAIL (1)  (running)
-     FAIL   Twin bush hauler: the circuit completes — capsized
+circuit completes / full stop inside 700 s, and the flown 'half tanks' row's cgX / mainX (from run.txt):
+  card        game                                         gx                                           gxtw                                        
+  da62        FAIL:capsized/ok cgX 1.011 mainX 1.669       FAIL:rejected-takeoff/ok cgX 1.013 mainX 1.279 FAIL:rejected-takeoff/ok cgX 1.009 mainX 1.277
+  twinBush    FAIL:capsized/FAIL cgX 1.450 mainX 1.689     FAIL:capsized/FAIL cgX 1.450 mainX 1.838     FAIL:capsized/ok cgX 1.446 mainX 1.838      
+  skymaster   FAIL:null/FAIL cgX 1.360 mainX 0.809 NOW     FAIL:null/FAIL cgX 1.396 mainX 1.921         FAIL:null/FAIL cgX 1.377 mainX 1.911        
+  pushPull    FAIL:null/FAIL cgX 1.373 mainX 1.661         FAIL:null/FAIL cgX 1.377 mainX 1.924         FAIL:null/FAIL cgX 1.376 mainX 1.925        
+  mw5         FAIL:rejected-takeoff/ok cgX 1.168 mainX 1.257 FAIL:rejected-takeoff/ok cgX 1.097 mainX 1.263 FAIL:capsized/ok cgX 1.152 mainX 1.372      
+  pittsAlike  FAIL:rejected-takeoff/ok cgX 0.254 mainX 0.861 NOW ok/ok cgX 0.559 mainX 0.194                  ok/ok cgX 0.566 mainX 0.196                 
+  p38         ok/ok cgX 0.895 mainX 1.531                  ok/ok cgX 0.881 mainX 1.110 NOW              ok/ok cgX 0.871 mainX 1.108 NOW             
+  (NOW = that row says NOT ON ITS WHEELS)
 
+GATE lines:
+  da62_game            GATE ARCHETYPES: FAIL (1)
+  da62_gx              GATE ARCHETYPES: FAIL (1)
+  da62_gxtw            GATE ARCHETYPES: FAIL (1)
+  mw5_game             GATE ARCHETYPES: FAIL (1)
+  mw5_gx               GATE ARCHETYPES: FAIL (1)
+  mw5_gxtw             GATE ARCHETYPES: FAIL (1)
+  p38_game             GATE ARCHETYPES: PASS
+  p38_gx               GATE ARCHETYPES: PASS
+  p38_gxtw             GATE ARCHETYPES: PASS
+  pittsAlike_game      GATE ARCHETYPES: FAIL (1)
+  pittsAlike_gx        GATE ARCHETYPES: PASS
+  pittsAlike_gxtw      GATE ARCHETYPES: PASS
+  pushPull_game        GATE ARCHETYPES: FAIL (2)
+  pushPull_gx          GATE ARCHETYPES: FAIL (2)
+  pushPull_gxtw        GATE ARCHETYPES: FAIL (2)
+  skymaster_game       GATE ARCHETYPES: FAIL (2)
+  skymaster_gx         GATE ARCHETYPES: FAIL (2)
+  skymaster_gxtw       GATE ARCHETYPES: FAIL (2)
+  twinBush_game        GATE ARCHETYPES: FAIL (2)
+  twinBush_gx          GATE ARCHETYPES: FAIL (2)
+  twinBush_gxtw        GATE ARCHETYPES: FAIL (1)
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+run.txt whole:
+  HEAD 3021bc7d885cb622fd4b4768ed2cb8b97a85c6fa
+  da62 game:  FAIL DA62-alike: the circuit completes — capsized |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.059 cgX 0.992 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.348,-0.348
+       flown | half tanks as loaded | tricycle m 893 | cgX 1.011 mainX 1.669 twX 0.065 | cg-mains -0.658 tw-cg -0.946 twShare 0.410 | noseOver -36.5 tipBack 36.5
+  da62 gx:  FAIL DA62-alike: the circuit completes — rejected-takeoff |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.065 cgX 0.985 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.348,-0.348
+       flown | half tanks as loaded | tricycle m 893 | cgX 1.013 mainX 1.279 twX 0.076 | cg-mains -0.266 tw-cg -0.937 twShare 0.221 | noseOver -16.6 tipBack 16.6
+  da62 gxtw:  FAIL DA62-alike: the circuit completes — rejected-takeoff |  ok DA62-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.080 cgX 1.127 | flown spec SM 0.066 cgX 0.982 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.348,-0.348
+       flown | half tanks as loaded | tricycle m 893 | cgX 1.009 mainX 1.277 twX -0.224 | cg-mains -0.268 tw-cg -1.233 twShare 0.179 | noseOver -16.7 tipBack 16.7
+  twinBush game:  FAIL Twin bush hauler: the circuit completes — capsized |  FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s | ARCH_SM: designBake SM 0.027 cgX 1.117 | flown spec SM -0.123 cgX 1.406 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.339,-0.339
+       flown | half tanks as loaded | tricycle m 1340 | cgX 1.450 mainX 1.689 twX 0.080 | cg-mains -0.239 tw-cg -1.369 twShare 0.149 | noseOver -9.6 tipBack 9.6
+  twinBush gx:  FAIL Twin bush hauler: the circuit completes — capsized |  FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s | ARCH_SM: designBake SM 0.027 cgX 1.117 | flown spec SM -0.124 cgX 1.407 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.339,-0.339
+       flown | half tanks as loaded | tricycle m 1339 | cgX 1.450 mainX 1.838 twX 0.079 | cg-mains -0.387 tw-cg -1.372 twShare 0.220 | noseOver -15.3 tipBack 15.3
+  twinBush gxtw:  FAIL Twin bush hauler: the circuit completes — capsized |  ok Twin bush hauler: full stop inside 700 s | ARCH_SM: designBake SM 0.027 cgX 1.117 | flown spec SM -0.122 cgX 1.404 | wings.0.xLE ? / 0.375 | engines x ?,? / -0.339,-0.339
+       flown | half tanks as loaded | tricycle m 1340 | cgX 1.446 mainX 1.838 twX -0.218 | cg-mains -0.392 tw-cg -1.664 twShare 0.191 | noseOver -15.5 tipBack 15.5
+  skymaster game:  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s | ARCH_SM: designBake SM 0.294 cgX 1.158 | flown spec SM 0.144 cgX 1.307 | wings.0.xLE ? / 0.968 | engines x ?,? / -0.985,2.558
+       flown | half tanks as loaded | tricycle m 1015 | cgX 1.360 mainX 0.809 twX -0.044 | cg-mains 0.551 tw-cg -1.404 twShare -0.646 | noseOver 27.2 tipBack -27.2 | NOT ON ITS WHEELS
+  skymaster gx:  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s | ARCH_SM: designBake SM 0.294 cgX 1.158 | flown spec SM 0.115 cgX 1.345 | wings.0.xLE ? / 0.968 | engines x ?,? / -0.985,2.558
+       flown | half tanks as loaded | tricycle m 1016 | cgX 1.396 mainX 1.921 twX 0.108 | cg-mains -0.525 tw-cg -1.288 twShare 0.290 | noseOver -24.0 tipBack 24.0
+  skymaster gxtw:  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s | ARCH_SM: designBake SM 0.294 cgX 1.158 | flown spec SM 0.123 cgX 1.335 | wings.0.xLE ? / 0.968 | engines x ?,? / -0.985,2.558
+       flown | half tanks as loaded | tricycle m 1016 | cgX 1.377 mainX 1.911 twX -0.421 | cg-mains -0.534 tw-cg -1.798 twShare 0.229 | noseOver -24.5 tipBack 24.5
+  pushPull game:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s | ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.129 cgX 1.326 | wings.0.xLE ? / 0.918 | engines x ?,? / -0.985,2.558
+       flown | half tanks as loaded | tricycle m 979 | cgX 1.373 mainX 1.661 twX 0.091 | cg-mains -0.288 tw-cg -1.282 twShare 0.184 | noseOver -13.5 tipBack 13.5
+  pushPull gx:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s | ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.126 cgX 1.330 | wings.0.xLE ? / 0.918 | engines x ?,? / -0.985,2.558
+       flown | half tanks as loaded | tricycle m 980 | cgX 1.377 mainX 1.924 twX 0.090 | cg-mains -0.547 tw-cg -1.288 twShare 0.298 | noseOver -24.5 tipBack 24.5
+  pushPull gxtw:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s | ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.129 cgX 1.326 | wings.0.xLE ? / 0.918 | engines x ?,? / -0.985,2.558
+       flown | half tanks as loaded | tricycle m 981 | cgX 1.376 mainX 1.925 twX -0.432 | cg-mains -0.549 tw-cg -1.808 twShare 0.233 | noseOver -24.7 tipBack 24.7
+  mw5 game:  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.092 cgX 1.087 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+       flown | half tanks as loaded | tricycle m 292 | cgX 1.168 mainX 1.257 twX -0.195 | cg-mains -0.089 tw-cg -1.363 twShare 0.061 | noseOver -5.9 tipBack 5.9
+  mw5 gx:  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.100 cgX 1.077 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+       flown | half tanks as loaded | tricycle m 293 | cgX 1.097 mainX 1.263 twX -0.269 | cg-mains -0.166 tw-cg -1.366 twShare 0.108 | noseOver -10.8 tipBack 10.8
+  mw5 gxtw:  FAIL Whittaker-alike: the circuit completes — capsized |  ok Whittaker-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.105 cgX 1.070 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+       flown | half tanks as loaded | tricycle m 294 | cgX 1.152 mainX 1.372 twX -0.436 | cg-mains -0.220 tw-cg -1.588 twShare 0.122 | noseOver -14.6 tipBack 14.6
+  pittsAlike game:  FAIL aerobatic biplane: the circuit completes — rejected-takeoff |  ok aerobatic biplane: full stop inside 700 s | ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.231 cgX 0.438 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
+       flown | half tanks as loaded | taildragger m 603 | cgX 0.254 mainX 0.861 twX 4.117 | cg-mains -0.607 tw-cg 3.863 twShare -0.186 | noseOver -37.5 | NOT ON ITS WHEELS
+  pittsAlike gx:  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s | ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.240 cgX 0.427 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
+       flown | half tanks as loaded | taildragger m 603 | cgX 0.559 mainX 0.194 twX 5.020 | cg-mains 0.365 tw-cg 4.461 twShare 0.076 | noseOver 20.5
+  pittsAlike gxtw:  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s | ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.244 cgX 0.423 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
+       flown | half tanks as loaded | taildragger m 603 | cgX 0.566 mainX 0.196 twX 4.841 | cg-mains 0.370 tw-cg 4.275 twShare 0.080 | noseOver 20.8
+  p38 game:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.097 cgX 0.884 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+       flown | half tanks as loaded | tricycle m 556 | cgX 0.895 mainX 1.531 twX -0.175 | cg-mains -0.636 tw-cg -1.070 twShare 0.373 | noseOver -38.4 tipBack 38.4
+  p38 gx:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.105 cgX 0.874 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+       flown | half tanks as loaded | tricycle m 557 | cgX 0.881 mainX 1.110 twX -0.177 | cg-mains -0.229 tw-cg -1.058 twShare 0.178 | noseOver -18.5 tipBack 18.5 | NOT ON ITS WHEELS
+  p38 gxtw:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.108 cgX 0.871 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+       flown | half tanks as loaded | tricycle m 557 | cgX 0.871 mainX 1.108 twX -0.463 | cg-mains -0.237 tw-cg -1.334 twShare 0.151 | noseOver -19.2 tipBack 19.2 | NOT ON ITS WHEELS
+  == _gearseat_probe
+    da62       designBake                | gear.x undefined frame gx 1.467 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+    da62       game birth (joined)       | gear.x 1.684 frame gx 1.684 twX 0.082 type tricycle | cabin.seats 8 pilots 1 pax 0 seatsX 8 seating side4 | resolved seats 8 occupants 1 cab.seats 8
+    da62       joined, gear.x removed    | gear.x undefined frame gx 1.248 twX 0.082 type tricycle | cabin.seats 8 pilots 1 pax 0 seatsX 8 seating side4 | resolved seats 8 occupants 1 cab.seats 8
+    da62       cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+    twinBush   designBake                | gear.x undefined frame gx 1.651 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+    twinBush   game birth (joined)       | gear.x 1.684 frame gx 1.684 twX 0.082 type tricycle | cabin.seats 10 pilots 1 pax 0 seatsX 10 seating side4 | resolved seats 10 occupants 1 cab.seats 10
+    twinBush   joined, gear.x removed    | gear.x undefined frame gx 1.800 twX 0.082 type tricycle | cabin.seats 10 pilots 1 pax 0 seatsX 10 seating side4 | resolved seats 10 occupants 1 cab.seats 10
+    twinBush   cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+    skymaster  designBake                | gear.x undefined frame gx 1.669 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+    skymaster  game birth (joined)       | gear.x 0.934 frame gx 0.934 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+    skymaster  joined, gear.x removed    | gear.x undefined frame gx 1.902 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+    skymaster  cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+    pushPull   designBake                | gear.x undefined frame gx 1.536 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+    pushPull   game birth (joined)       | gear.x 1.651 frame gx 1.651 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+    pushPull   joined, gear.x removed    | gear.x undefined frame gx 1.879 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+    pushPull   cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+    mw5        designBake                | gear.x undefined frame gx 1.454 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+    mw5        game birth (joined)       | gear.x 1.651 frame gx 1.651 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+    mw5        joined, gear.x removed    | gear.x undefined frame gx 1.464 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+    mw5        cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+    pittsAlike designBake                | gear.x undefined frame gx 0.258 twX undefined type taildragger | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+    pittsAlike game birth (joined)       | gear.x 0.601 frame gx 0.601 twX 4.982 type taildragger | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+    pittsAlike joined, gear.x removed    | gear.x undefined frame gx 0.195 twX 4.982 type taildragger | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+    pittsAlike cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout tail
+    p38        designBake                | gear.x undefined frame gx 1.413 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+    p38        game birth (joined)       | gear.x 1.684 frame gx 1.684 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+    p38        joined, gear.x removed    | gear.x undefined frame gx 1.222 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+    p38        cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+  probe exit 0
+  END 0
