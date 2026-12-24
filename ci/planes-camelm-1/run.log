@@ -26,3 +26,8 @@
      FAIL camelm moved, the core changed (3fce445188586285 -> a1f00d5e0d921366): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
    GATE REALBAND: FAIL
    exit 1
+== cc2114bc83 2026-12-23 20:59:40 +0100 brutus-1: merge a0-drag-same-1 (18c58410a)
+   HEAD checked cc2114bc8321ea70ceb42a60b2692e55ceea1a3b; build exit 0; cmd: node tools/_realband_check.js  --selftest --jobs=2
+     note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+   GATE REALBAND: PASS
+   exit 0
