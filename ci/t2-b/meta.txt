@@ -1,0 +1,5 @@
+job t2-b from * Garage (FRAMECOST file raw, two sides; virtual clock, counts)
+ref 2b9035f356335f514c8f78b77257e4c10ce0bebb (claude/garage-retire-t2; base claude/ready/planes-retire-t1-1 fd1af7502c; built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T11:44:05Z
+NOTE: The FRAMECOST file run raw (not via run_gates). It counts GL calls on a fake GL with a virtual clock (its own header), so it is not a wall-clock timing run. Side switch: git checkout -f to the base, then build.
