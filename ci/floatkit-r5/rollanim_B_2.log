@@ -1,0 +1,13 @@
+===== ROLLANIM alone, order 4, B run 2 2026-12-24T09:40:23Z: run_gates --jobs=1 (nothing else running)
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    43.7 s
+total             43.7 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T09:41:07Z
