@@ -7,6 +7,33 @@
 // v2: bakes until two joined bakes in a row agree (WS-563), the bake number printed
 // run from flyDiy/: node tools/_scratch_archsweep.js [--fly] [--only=key,key]
 'use strict';
+// v3 (Garage, WS-563/588): ONE FRESH CHILD PROCESS PER CARD, settled inside it - in one process a card can read its
+// predecessor's carried-over value (the Stearman after the Tiger Moth) identically on every bake. The parent only spawns
+// and sums; each child (--one=key) bakes, settles, measures and flies one card, and prints one SUMJSON line.
+{
+  const one0 = process.argv.find(a => a.startsWith('--one='));
+  if (!one0) {
+    const cp = require('child_process'), D0 = require(require('path').join(__dirname, '_cage_design.js'));
+    const only0 = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7), O0 = only0 ? only0.split(',') : null;
+    const tot = { n: 0, preNeg: [], joinNeg: [], joinWarn: [], flyRed: [], err: [] };
+    console.log('key'.padEnd(16), '| PRE  SM  worst  circ  xLE     pdx     engX    | JOINED SM worst circ  xLE     pdx     engX    | dSM   | joined errs | fly(joined)');
+    for (const a of D0.ARCHETYPES) {
+      if (O0 && !O0.includes(a.key)) continue;
+      const r = cp.spawnSync(process.execPath, ['--max-old-space-size=4096', __filename, '--one=' + a.key].concat(process.argv.includes('--fly') ? ['--fly'] : []), { encoding: 'utf8', maxBuffer: 64 << 20 });
+      const out = (r.stdout || '').split('\n');
+      for (const l of out) if (l && !l.startsWith('SUMJSON ') && !l.startsWith('key ') && !l.startsWith('SUMMARY') && !/^(JOINED|ERRORS)/.test(l) && l.trim()) console.log(l);
+      const sj = out.find(l => l.startsWith('SUMJSON '));
+      if (!sj) { console.log(a.key.padEnd(16), '| CHILD FAILED exit', r.status, (r.stderr || '').split('\n').slice(-3).join(' | ')); tot.err.push(a.key); continue; }
+      const q = JSON.parse(sj.slice(8)); for (const k of Object.keys(tot)) tot[k] = k === 'n' ? tot.n + q.n : tot[k].concat(q[k]);
+    }
+    console.log('\nSUMMARY archetypes', tot.n, '| pre-join negative:', tot.preNeg.join(' ') || 'none');
+    console.log('JOINED negative (FAIL under the margin row):', tot.joinNeg.join(', ') || 'none');
+    console.log('JOINED under +5 % (WARN):', tot.joinWarn.join(', ') || 'none');
+    if (process.argv.includes('--fly')) console.log('JOINED circuit RED (the gate flying what players fly):', tot.flyRed.join(' ') || 'none');
+    console.log('ERRORS:', tot.err.join(' ') || 'none');
+    process.exit(0);
+  }
+}
 const path = require('path'), T = __dirname;
 const BJ = require(path.join(T, '_bake_joined.js'));
 BJ.loadPanel();
@@ -15,7 +42,7 @@ for (const k of Object.keys(C)) if (!(k in global)) global[k] = C[k];
 const D = require(path.join(T, '_cage_design.js'));
 const TH = require(path.join(T, '_tail_headless.js'));
 const FLY = process.argv.includes('--fly');
-const onlyArg = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+const onlyArg = (process.argv.find(a => a.startsWith('--one=')) || '').slice(6);
 const ONLY = onlyArg ? onlyArg.split(',') : null;
 const clone = o => JSON.parse(JSON.stringify(o));
 const pc = v => (Number.isFinite(v) ? (100 * v).toFixed(1) : '-');
@@ -83,3 +110,4 @@ console.log('JOINED negative (FAIL under the margin row):', sum.joinNeg.join(', 
 console.log('JOINED under +5 % (WARN):', sum.joinWarn.join(', ') || 'none');
 if (FLY) console.log('JOINED circuit RED (the gate flying what players fly):', sum.flyRed.join(' ') || 'none');
 console.log('ERRORS:', sum.err.join(' ') || 'none');
+console.log('SUMJSON ' + JSON.stringify(sum));
