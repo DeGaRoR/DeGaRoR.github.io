@@ -382,6 +382,10 @@
     { k: 'ctlstrip', label: 'controls strip', free: true, def: 'on', steps: [
         { v: 'on',  label: 'on', why: 'the stick, the rudder, the toe brakes, the throttle, the flaps and the gear at the bottom of the screen - amber while the autopilot flies, white by hand (the default)' },
         { v: 'off', label: 'off', why: 'no strip: the controls are read on the panel alone' } ] },
+    // HANDBOOK-4 (the user, 20 Dec): the lessons on the loading screens, kept in flydiy.hb.off (handbook/boot_hb.js reads it before this file runs)
+    { k: 'lessons', label: 'lessons while loading', free: true, def: 'on', steps: [
+        { v: 'on',  label: 'on', why: 'a short lesson on how an aeroplane works over the loading picture' },
+        { v: 'off', label: 'off', why: 'the loading pictures alone, with the full progress' } ] },
     // THE WATER (H6, G460): the one material's two tiers
     { k: 'water', label: 'water', steps: [
         { v: 'simple', label: 'simple', why: 'the swell’s shading and the sun’s glitter; no ripple tile, no lifted surface, no foam' },
@@ -719,6 +723,8 @@
               for (const o of OPTIONS) if (o.k in own && o.steps.some(t => t.v === own[o.k])) S[o.k] = own[o.k];
               S.fpsOwn = own.fpsOwn === true; S.preset = presetOf(); if (PRESETS[S.preset]) S.build = S.preset;
             } } } catch (e) {}
+    // HANDBOOK-4: the loading screen's own button may have changed it before this file ran, so its key is the one that counts
+    try { S.lessons = W.localStorage.getItem('flydiy.hb.off') === '1' ? 'off' : 'on'; } catch (e) {}
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
@@ -932,6 +938,7 @@
     if (W.GUARDRAIL && applied.rails !== S.rails) { W.GUARDRAIL.setOn(S.rails !== 'off'); applied.rails = S.rails; }
     if (W.POWERLINE && applied.poles !== S.poles) { W.POWERLINE.setOn(S.poles !== 'off'); applied.poles = S.poles; }
     if (W.WATER && applied.mirror !== S.mirror) { W.WATER.set({ mirror: S.mirror }); applied.mirror = S.mirror; }
+    if (W.BOOT && W.BOOT.hb && W.BOOT.hb.setOff) W.BOOT.hb.setOff(S.lessons === 'off', true);   // HANDBOOK-4
     if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
@@ -1050,7 +1057,7 @@
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
     // CONTROLS-STRIP (the user 16 Nov): the eighth fold - what the screen shows over the flight, not the picture's
-    { k: 'ui', label: 'interface', sub: 'what the screen shows over the flight', rows: ['ctlstrip'] },
+    { k: 'ui', label: 'interface', sub: 'what the screen shows over the flight', rows: ['ctlstrip', 'lessons'] },
   ];
   const OPT = {}; for (const o of OPTIONS) OPT[o.k] = o;
 
@@ -1322,7 +1329,7 @@
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
-    { k: 'ui',      label: 'Interface', rows: ['ctlstrip'] } ];
+    { k: 'ui',      label: 'Interface', rows: ['ctlstrip', 'lessons'] } ];
   // an option the pages above do not name (a new row, e.g. World's cover sliders) goes on the page of its menu group, never nowhere
   const GROUP_PAGE = { perf: 'display', light: 'sky', terrain: 'ground', water: 'water', sky: 'sky', post: 'effects', town: 'town', ui: 'ui' };
   const pages = () => { const named = new Set([].concat(...SCREEN.map(c => c.rows)).concat(['mirror'])), out = SCREEN.map(c => ({ k: c.k, label: c.label, rows: c.rows.slice() }));

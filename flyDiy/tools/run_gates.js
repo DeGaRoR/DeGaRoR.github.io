@@ -380,6 +380,9 @@ const GATES = [
   // floating cards in portrait and landscape: the bench's in the sheet, the music line and the update pill in the view,
   // none over the tab bar. GARAGETAPS (* Garage) is the other half: every kind of control acts, phone and desktop
   { id: 'PHONETAP', file: '_phonetap_check.js', tier: 'core', wall: 600 },
+  // HANDBOOK-7 (23 Dec): the real phone garage never stays on the loading screen - the handbook's file on time, missing, held
+  // past the loading, throwing, and the lessons hidden; each: the screen lifts, nothing of it over the garage, a real touch reaches it
+  { id: 'HBPHONE', file: '_hbphone_check.js', tier: 'core', wall: 900 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
@@ -944,6 +947,7 @@ const GATES = [
   { id: 'KNIFE', file: '_knife_check.js', tier: 'core' },     // T2.2: the drawn windows — corpus identity, watertight, shapes, rows, refusal, glazing
   { id: 'INTERIORCUT', file: '_interiorcut_check.js', tier: 'core', wall: 30 },   // WS-084/125 (EDITOR-WINS 8, 30 Nov): the cabin's lining meets every drawn window on its true outline (rays through the skin round the panes find the lining behind; list:50, list:61, list:8) and no headliner slab hangs under the glass (~18 s; --selftest)
   { id: 'BUGBATCH', file: '_bugbatch_check.js', tier: 'core', wall: 60 },   // EDITOR-WINS 9 (30 Nov, the user's bug batch): WS-008 the four open-pit cards draw a dash, at the PILOT's pit (the Tiger Moth's rear one); WS-058 a cabin tank saved as a strut pod bills the box it draws and a taller tank draws taller; WS-047 a half-width row reads the whole width (the Mini-Max: 0.52 m, not 35 cm)
+  { id: 'HANDBOOK', file: '_handbook_check.js', tier: 'core', wall: 40 },   // BUILDERS-HANDBOOK-1 (16 Dec): the loading screen's 30 chapters - build list, ids, titles, legends, pictures named <-> present, plane outlines, the boot hooks, the stylesheet's reach; HANDBOOK-5: its own file in a browser - late, missing, offline, hidden = no request (~25 s; --fit: tools/handbook/hb_fit.js, every chapter at 13 screen sizes)
   { id: 'DRAFTING', file: 'drafting/dt_check.js', tier: 'core', wall: 6 },   // FIT-PROCEDURE: the drafting table's own checks and the PC-6 fitted to its reference (4 s)
   { id: 'QSPARITY', file: '_qsparity_check.js', tier: 'core', weight: 3, wall: 40 },   // QUICKSHOT-ONE 15 Nov: the table and quickshot measure the same PC-6 (frame, every key measurement, the score), --sheet writes the projection; the garage's level 2 and the load door's moves said (~15 s, three quickshot children)
   { id: 'QSCUT', file: '_qscut_check.js', tier: 'core', weight: 1, wall: 20 },   // 16 Nov, the user: "cut views with the pilot and the controls shown": quickshot --cut side on the Cub draws the pilot, seats, controls, panel and the sheet's dash whole, the rest clipped with a section line (~13 s, one quickshot child)
@@ -1778,7 +1782,8 @@ const GATES = [
   // boot never requests it, ?career=1 / ?map=1 / ?freight=1 fetch and run it before app.js, an offline career boots from
   // the worker's cache (SKIPPED without Playwright); ~2 s static + ~3-6 min of SwiftShader boots. G3070 (ROUTE-LAZY): the
   // drawn route's drawing (route_draw.<h8>.js) the same - not in the page, the door's first demand fetches it, an armed
-  // route's boot runs it before app.js (and offline from the worker's cache)
+  // route's boot runs it before app.js (and offline from the worker's cache). HANDBOOK-5: the handbook's file
+  // (handbook.<h8>.js) - not in the page, the loader's async tag asks for it once, sw.js keeps it
   { id: 'LAZY', file: '_lazy_check.js', tier: 'core', wall: 360 },
 ];
 

@@ -505,7 +505,9 @@ const MANIFEST = {
     // appended inside #wsUI, scoped entirely under #bpDesk.
     // ...and phone.css (G2102, MOBILE-GARAGE 1): the workshop re-laid for a phone, scoped entirely under html.phone
     // (profile.js sets it on the phone profile only - on the desktop not one of its selectors matches)
-    styles: ['style.css', 'editor.css', 'flight.css', 'controls.css', 'bench.css', 'blueprint.css', 'phone.css'],
+    // ...and handbook/handbook.css (BUILDERS-HANDBOOK-1): the builder's handbook on the loading screen, its classes all .hb-*
+    // and its game rules under #boot / #bootHb
+    styles: ['style.css', 'editor.css', 'flight.css', 'controls.css', 'bench.css', 'blueprint.css', 'phone.css', 'handbook/handbook_page.css'],
     body: 'body.html',
     // THE LOADING SCREEN (LOADING S1, 2026-09-14): boot.js fills the BOOT slot
     // of body.html - a plain script in BOTH pages (inlined here, a src ref in
@@ -517,6 +519,20 @@ const MANIFEST = {
     // G640: the carousel's cards (window.BOOT_CARDS, data only) ride in the
     // SAME inline block, ahead of boot.js (a second tag in dev.html)
     bootCards: 'boot_cards.js',
+    // BUILDERS-HANDBOOK-1 (2026-12-16): THE BUILDER'S HANDBOOK - the page kit (window.HANDBOOK), its chapters (each file
+    // pushes its own onto window.HANDBOOK_PAGES, in its own scope) and boot_hb.js, which shows one on every loading
+    // screen. HANDBOOK-5 (20 Dec, A0: index.html at 7.03 MiB gzipped against GATE MEDIA's 7): NOT in index.html - its
+    // own file beside the page, handbook.<h8>.js (writeHandbook), asked for with an async tag by hbLoader (inlined right
+    // after boot.js: no request while the lessons are hidden); a tag each in dev.html, as before.
+    // Its pictures are media/handbook/, fetched only for the chapter on screen (GATE MEDIA reads the pages as manifests)
+    hbLoader: 'handbook/hb_loader.js',
+    // HANDBOOK-6 (20 Dec, A0: index.html nearly full): the handbook's sheet rides in handbook.<h8>.js (put into the page by
+    // the file before a chapter is drawn); the styles above carry handbook_page.css alone ('show lessons' / 'hide
+    // lessons'); dev.html links this one after the styles, as before
+    hbStyle: 'handbook/handbook.css',
+    handbook: ['handbook/handbook.js', 'handbook/page01_balance.js', 'handbook/page02_wing.js', 'handbook/page03_tail.js',
+      'handbook/page04_cooling.js', 'handbook/page05_materials.js', 'handbook/page06_wheels.js', 'handbook/page07_body.js',
+      'handbook/page08_fin.js', 'handbook/page09_pilot.js', 'handbook/boot_hb.js'],
     // G1210 (WELCOME): the welcome screen and the device gate - its OWN inline block right after boot.js's (a plain
     // script in both pages): it decides before the vendor, and the island loader waits on its FLYDIY_WELCOME
     welcome: 'welcome.js',
@@ -903,7 +919,7 @@ const GENERATED = new Set(['tools/flight_core.js', 'index.html', 'dev.html', 'sw
 // that stops being inlined stays an input: [dir, file pattern]
 const DYNAMIC_INPUTS = [['tools/fixtures', /^(?:island_.+|premises_v1_.+)\.json$/], ['vendor/ktx2', /^basis_transcoder\./],
   ['src/viewer/audio', /_catalogue\.json$/], ['src/viewer', /^shots_pack\.json$/]];
-const LAST = { build: null, inputs: null, career: null, route: null };
+const LAST = { build: null, inputs: null, career: null, route: null, hb: null };
 function shippedInputs(texts) {
   const seen = new Map(), queue = [];
   const add = rel => {
@@ -1060,6 +1076,27 @@ function writeRouteDraw() {
   return { name, bytes: text.length };
 }
 
+// THE HANDBOOK'S FILE (HANDBOOK-5): handbook.<h8>.js beside the page, the drawn route's rules - h8 the sha of its bytes
+// (sw.js's cache-first rule rests on it), any other handbook.*.js in the output folder a superseded build's and swept.
+// The kit, the chapters and the hook, in MANIFEST.viewer.handbook's order, each checked; run by hb_loader.js's async tag.
+const HB_RE = /^handbook\.[0-9a-f]{8}\.js$/;
+// HANDBOOK-6: and its sheet (MANIFEST.viewer.hbStyle), first, as a <style id="hbStyle"> the file puts into the page
+// before any of its code runs - so no chapter is ever drawn unstyled, and a page without the file has none of it
+function writeHandbook(files, texts, cssName, cssText) {
+  const styleJs = cssText ? `(function () { try { var d = document; if (!d || !d.createElement || d.getElementById('hbStyle')) return; var s = d.createElement('style'); s.id = 'hbStyle';\n`
+    + `  s.textContent = ${JSON.stringify(cssText).replace(/</g, '\\u003c')};\n  (d.head || d.documentElement).appendChild(s); } catch (e) {} })();\n` : '';
+  const text = `// GENERATED FILE - DO NOT EDIT. Built from src/viewer/${(cssText ? [cssName] : []).concat(files).join(', src/viewer/')} by tools/build.js (HANDBOOK-5/6).\n`
+    + `// The builder's handbook on the loading screen: asked for by the page's hb_loader.js with an async tag (never while the\n`
+    + `// lessons are hidden); it puts its sheet into the page, registers window.HANDBOOK, window.HANDBOOK_PAGES and BOOT.hb, and joins a loading screen already up.\n`
+    + styleJs + texts.join('\n') + `\n//# sourceURL=handbook.js\n`;
+  syntaxCheck('handbook.<h8>.js', text, { served: true });
+  const name = `handbook.${sha(text).slice(0, 8)}.js`;
+  for (const f of fs.readdirSync(OUT)) if (HB_RE.test(f) && f !== name) fs.unlinkSync(path.join(OUT, f));
+  fs.writeFileSync(outPath(name), text);
+  LAST.hb = name;
+  return { name, bytes: text.length };
+}
+
 function inlineFonts(css) {
   // url(../../vendor/fonts/X.woff2) -> data URI (artifact must be self-contained)
   return css.replace(/url\((['"]?)\.\.\/\.\.\/vendor\/fonts\/([^'")]+)\1\)/g, (_, __, file) => {
@@ -1102,6 +1139,15 @@ function buildViewer(core) {
   const cardsPath = path.join(VIEW_DIR, V.bootCards);
   const cardsJs = fs.existsSync(cardsPath) ? read(cardsPath) : '';
   if (cardsJs) syntaxCheck(V.bootCards, cardsJs);
+  // BUILDERS-HANDBOOK-1: the handbook's files, read and checked one by one, one inline block in index.html
+  const hbFiles = (V.handbook || []).filter(f => fs.existsSync(path.join(VIEW_DIR, f)));
+  const hbJs = hbFiles.map(f => { const t = read(path.join(VIEW_DIR, f)); syntaxCheck(f, t); return t; });
+  // HANDBOOK-5: they go to their own file; the page carries the loader alone (and the file's name)
+  const hbCss = V.hbStyle && fs.existsSync(path.join(VIEW_DIR, V.hbStyle)) ? read(path.join(VIEW_DIR, V.hbStyle)) : '';
+  if (/url\(/.test(hbCss)) { console.error('BUILD FAILED: ' + V.hbStyle + ' names a url() (it rides in handbook.<h8>.js, not through inlineFonts)'); process.exit(1); }
+  const HB = hbJs.length ? writeHandbook(hbFiles, hbJs, V.hbStyle, hbCss) : null;
+  const hbLoaderJs = HB && V.hbLoader ? read(path.join(VIEW_DIR, V.hbLoader)) : '';
+  if (hbLoaderJs) syntaxCheck(V.hbLoader, hbLoaderJs);
   const welcomeJs = V.welcome && fs.existsSync(path.join(VIEW_DIR, V.welcome)) ? read(path.join(VIEW_DIR, V.welcome)) : '';
   if (welcomeJs) syntaxCheck(V.welcome, welcomeJs);
   const profileJs = V.profile && fs.existsSync(path.join(VIEW_DIR, V.profile)) ? read(path.join(VIEW_DIR, V.profile)) : '';
@@ -1125,10 +1171,12 @@ function buildViewer(core) {
   const menuMusicArt = menuMusicJs ? `\n<script>window.FLYDIY_MUSIC=${MUSIC_BOOT};\n${menuMusicJs}</script>` : '';
   const menuMusicDev = menuMusicJs ? `\n<script>window.FLYDIY_MUSIC=${MUSIC_BOOT};</script>\n<script src="src/viewer/audio/menu_music.js?v=${sha(menuMusicJs).slice(0, 8)}"></script>` : '';
   const bodyArt = fill(bodyHtml, 'BOOT', BUILD_MARK + `\n<script>\n${namesJs}\n${cardsJs}\n${bootJs}</script>`
+    + (hbLoaderJs ? `\n<script>window.FLYDIY_HB_SRC = ${JSON.stringify(HB.name)};\n${hbLoaderJs}</script>` : '')
     + (updateJs ? `\n<script>\n${updateJs}</script>` : '') + (profileJs ? `\n<script>\n${profileJs}</script>` : '') + menuMusicArt + (welcomeJs ? `\n<script>\n${welcomeJs}</script>` : ''));
   const bodyDev = fill(bodyHtml, 'BOOT', BUILD_MARK + '\n' + (namesJs ? `<script src="src/core/01_names.js?v=${sha(namesJs).slice(0, 8)}"></script>\n` : '')
     + (cardsJs ? `<script src="src/viewer/${V.bootCards}?v=${sha(cardsJs).slice(0, 8)}"></script>\n` : '')
     + `<script src="src/viewer/${V.boot}?v=${sha(bootJs).slice(0, 8)}"></script>`
+    + hbFiles.map((f, i) => `\n<script src="src/viewer/${f}?v=${sha(hbJs[i]).slice(0, 8)}"></script>`).join('')
     + (updateJs ? `\n<script src="src/viewer/${V.updateNow}?v=${sha(updateJs).slice(0, 8)}"></script>` : '')
     + (profileJs ? `\n<script src="src/viewer/${V.profile}?v=${sha(profileJs).slice(0, 8)}"></script>` : '')
     + menuMusicDev
@@ -1604,8 +1652,14 @@ const CAREER_URL = /[?&](career|map|freight)=1(&|$)/;
 // route's boot), so an armed route's next boot has it offline; any other route_draw.*.js swept on activate.
 const ROUTE_KEEP = ${JSON.stringify([ROUTE.name])};
 const ROUTE_RE = /\\/route_draw\\.[0-9a-f]{8}\\.js$/;
+// HANDBOOK-5: THE HANDBOOK'S FILE, this build's (handbook.<h8>.js) - the same rules: cache-first for this name, cached on
+// the way through and on the page's word (a page that ran it), so the next boot has it offline; any other swept on activate.
+const HB_KEEP = ${JSON.stringify(LAST.hb ? [LAST.hb] : [])};
+const HB_RE = /\\/handbook\\.[0-9a-f]{8}\\.js$/;
 const CACHE = 'flydiy-media-v1';
 const routeCache = () => caches.open(CACHE).then(c => Promise.all(ROUTE_KEEP.map(f => c.match(new URL(f, self.registration.scope).href)
+  .then(hit => hit || c.add(new URL(f, self.registration.scope).href))))).catch(() => {});
+const hbCache = () => caches.open(CACHE).then(c => Promise.all(HB_KEEP.map(f => c.match(new URL(f, self.registration.scope).href)
   .then(hit => hit || c.add(new URL(f, self.registration.scope).href))))).catch(() => {});
 const careerCache = () => caches.open(CACHE).then(c => Promise.all(CAREER_KEEP.map(f => c.match(new URL(f, self.registration.scope).href)
   .then(hit => hit || c.add(new URL(f, self.registration.scope).href))))).catch(() => {});
@@ -1618,15 +1672,17 @@ self.addEventListener('install', e => {
 self.addEventListener('message', e => {
   if (e.data && e.data.flydiy === 'career-core') { const p = careerCache(); if (e.waitUntil) e.waitUntil(p); }
   if (e.data && e.data.flydiy === 'route-draw') { const p = routeCache(); if (e.waitUntil) e.waitUntil(p); }
+  if (e.data && e.data.flydiy === 'handbook') { const p = hbCache(); if (e.waitUntil) e.waitUntil(p); }
 });
 self.addEventListener('activate', e => { e.waitUntil((async () => {
   await self.clients.claim();
   try {
-    const c = await caches.open(CACHE), keep = new Set(WORLD_KEEP.concat(GEO_KEEP)), careerKeep = new Set(CAREER_KEEP), routeKeep = new Set(ROUTE_KEEP);
+    const c = await caches.open(CACHE), keep = new Set(WORLD_KEEP.concat(GEO_KEEP)), careerKeep = new Set(CAREER_KEEP), routeKeep = new Set(ROUTE_KEEP), hbKeep = new Set(HB_KEEP);
     for (const req of await c.keys()) {
       const p = new URL(req.url).pathname;
       if (CAREER_RE.test(p)) { if (!careerKeep.has(p.slice(p.lastIndexOf('/') + 1))) await c.delete(req); continue; }
       if (ROUTE_RE.test(p)) { if (!routeKeep.has(p.slice(p.lastIndexOf('/') + 1))) await c.delete(req); continue; }
+      if (HB_RE.test(p)) { if (!hbKeep.has(p.slice(p.lastIndexOf('/') + 1))) await c.delete(req); continue; }
       let i = p.indexOf('/media/world/');
       if (i < 0) i = p.indexOf('/media/geo/');
       if (i >= 0 && !keep.has(p.slice(i + 1))) await c.delete(req);
@@ -1639,9 +1695,10 @@ self.addEventListener('fetch', e => {
   let u; try { u = new URL(req.url); } catch (err) { return; }
   if (u.origin !== self.location.origin) return;
   // G2685: the career's core, this build's name alone - cache-first, cached on the way through
-  // G3070: the drawn route's drawing, this build's name alone - the same
+  // G3070: the drawn route's drawing, this build's name alone - the same; HANDBOOK-5: the handbook's file, the same
   if ((CAREER_RE.test(u.pathname) && CAREER_KEEP.includes(u.pathname.slice(u.pathname.lastIndexOf('/') + 1)))
-      || (ROUTE_RE.test(u.pathname) && ROUTE_KEEP.includes(u.pathname.slice(u.pathname.lastIndexOf('/') + 1)))) {
+      || (ROUTE_RE.test(u.pathname) && ROUTE_KEEP.includes(u.pathname.slice(u.pathname.lastIndexOf('/') + 1)))
+      || (HB_RE.test(u.pathname) && HB_KEEP.includes(u.pathname.slice(u.pathname.lastIndexOf('/') + 1)))) {
     e.respondWith(caches.open(CACHE).then(c => c.match(u.href).then(hit => hit || fetch(req).then(res => {
       if (res && res.ok) c.put(u.href, res.clone()).catch(() => {});
       return res;
@@ -1826,11 +1883,18 @@ window.FLYDIY_BOOT.then(function () {
   for (const sig of ['G.ROUTE_DRAW_UI = ROUTE_DRAW;', 'function drawProfile() {'])
     if (art.includes(sig)) { console.error(`POST-BUILD ASSERTION FAILED: index.html inlines the route drawing (${sig})`); process.exit(1); }
   if (!art.includes('var SRC = window.FLYDIY_ROUTE_SRC = ' + JSON.stringify(ROUTE.name) + ';')) { console.error('POST-BUILD ASSERTION FAILED: the route loader does not name ' + ROUTE.name); process.exit(1); }
+  // HANDBOOK-5: the page carries none of the handbook (the kit's export, a chapter's push, the hook's join) and its loader
+  // names this build's handbook.<h8>.js
+  if (LAST.hb) {
+    for (const sig of ['window.HANDBOOK = HANDBOOK;', 'G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])', 'A SCREEN ALREADY UP (HANDBOOK-5', '@keyframes hbFade', '.hb-stage'])
+      if (art.includes(sig)) { console.error(`POST-BUILD ASSERTION FAILED: index.html inlines the handbook (${sig})`); process.exit(1); }
+    if (!art.includes('window.FLYDIY_HB_SRC = ' + JSON.stringify(LAST.hb) + ';')) { console.error('POST-BUILD ASSERTION FAILED: the handbook loader does not name ' + LAST.hb); process.exit(1); }
+  }
   art = swapBuild(art, BUILD_TAG, 'index.html');
 
   // --- dev page: refs only; JS/CSS edits need just a browser refresh ---
   let dev = shell;
-  dev = fill(dev, 'STYLE', V.styles.map(f =>
+  dev = fill(dev, 'STYLE', V.styles.concat(V.hbStyle ? [V.hbStyle] : []).map(f =>
     `<link rel="stylesheet" href="src/viewer/${f}${ver(path.join(VIEW_DIR, f))}">`)
     .join('\n'));
   dev = fill(dev, 'BODY', bodyDev);
@@ -1906,7 +1970,7 @@ window.FLYDIY_BOOT.then(function () {
     { file: 'dev.html', bytes: dev.length },
     { file: CAREER.name, bytes: CAREER.bytes },
     { file: ROUTE.name, bytes: ROUTE.bytes },
-  ];
+  ].concat(LAST.hb ? [{ file: LAST.hb, bytes: fs.statSync(outPath(LAST.hb)).size }] : []);
 }
 
 function build(opts) {
@@ -1916,7 +1980,8 @@ function build(opts) {
   const viewer = buildViewer(core);
   // G2685: the career core's name is the build's (content-hashed): OUTPUTS names this build's file (GATE BUILT compares it)
   // G3070: and the drawn route's drawing (route_draw.<h8>.js), the same
-  OUTPUTS.splice(BASE_OUTPUTS.length, OUTPUTS.length, ...(LAST.career ? [LAST.career] : []), ...(LAST.route ? [LAST.route] : []));
+  // HANDBOOK-5: and the handbook's file (handbook.<h8>.js), the same
+  OUTPUTS.splice(BASE_OUTPUTS.length, OUTPUTS.length, ...(LAST.career ? [LAST.career] : []), ...(LAST.route ? [LAST.route] : []), ...(LAST.hb ? [LAST.hb] : []));
   const outs = [{ file: 'tools/flight_core.js', bytes: core.bytes }, ...viewer];
   if (!(opts && opts.quiet)) console.log(
     outs.map(o => `${o.file} (${(o.bytes / 1024).toFixed(1)} KB)`).join(', ') +
@@ -1934,8 +1999,10 @@ const OUTPUTS = BASE_OUTPUTS.slice();
 const careerCoreNames = dir => fs.readdirSync(dir || ROOT).filter(f => CAREER_RE.test(f)).sort();
 // G3070: the drawn route's drawing in a folder, the same (route_draw.<h8>.js)
 const routeDrawNames = dir => fs.readdirSync(dir || ROOT).filter(f => ROUTE_RE.test(f)).sort();
+// HANDBOOK-5: the handbook's file in a folder, the same (handbook.<h8>.js)
+const handbookNames = dir => fs.readdirSync(dir || ROOT).filter(f => HB_RE.test(f)).sort();
 
-module.exports = { build, MANIFEST, OUTPUTS, BASE_OUTPUTS, GENERATED, CAREER_RE, careerCoreNames, ROUTE_RE, routeDrawNames };
+module.exports = { build, MANIFEST, OUTPUTS, BASE_OUTPUTS, GENERATED, CAREER_RE, careerCoreNames, ROUTE_RE, routeDrawNames, HB_RE, handbookNames };
 // node tools/build.js [--out=DIR] [--inputs]   --out writes the five outputs under DIR (the inputs are this tree's);
 // --inputs lists the files the build id hashes beyond the pages (path and content sha)
 if (require.main === module) {

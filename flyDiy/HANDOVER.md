@@ -323556,3 +323556,25 @@ physics should follow. These are arbitrary limits."), then "Cabin update and rod
   chin's buildScoop1 is brutus-1's buildScoop with its scoopIn (the pair does not follow the line, so no depth of its
   own); with WS-522 (cut-outs): coolOpenings' rounding and the cut-outs both kept, COWL_API the union; the pair's follow
   reads go through LP() (the unit-aware rows), as the batch's own.
+
+## HANDBOOK-5 (20 Dec 2026, Builder's handbook): THE LESSONS IN THEIR OWN FILE (index.html back under 7 MiB)
+
+- A0: index.html was 7.03 MiB gzipped with the handbook inline, against GATE MEDIA's 7 (the limit stays). The kit, the 30 chapters and boot_hb.js are now handbook.<h8>.js beside the page (build.js writeHandbook, the route drawing's rules: sw.js HB_KEEP cache-first, swept when superseded; handbookNames beside routeDrawNames). index.html carries hb_loader.js alone (+ handbook.css): an async tag at once, NO request while the lessons are hidden (flydiy.hb.off) until 'show lessons' or the menu's row. boot_hb.js joins a loading screen already up, or does nothing. dev.html keeps its tags.
+- index.html 6.99 MiB gzipped (6.98 with no handbook at all; 9.8 KB of room). The file: 153 KB, 45 KB gzipped.
+- The user's condition ("only if we confirm they don't make the loadings longer"): tools/handbook/hb_loadtime.js, 9 alternated pairs of real sandbox boots (SwiftShader): loading over at a median 81.3 s lessons on, 86.4 s hidden; not longer within the ~10 s noise. hb_cost.js: the file evaluated in 10 ms, a chapter drawn and laid out in ~6 ms. A GPU run on the box: hb_loadtime.js --gpu.
+- GATE HANDBOOK + hb_lazy.js (late, late after the loading, late on settings, missing, offline, hidden = no request); GATE LAZY H1-H4; BUILT, COMMITHYGIENE, NAMES and MEDIA name the file beside route_draw. LAZY's 'the door's first demand fetched route_draw once' row is red on the base e62f40879 too (not this change).
+
+## HANDBOOK-6 (20 Dec 2026, Builder's handbook): HANDBOOK-5 ON A0's BASE, ITS SHEET IN THE FILE
+
+- handbook-5 (3595c43e) merged on claude/a0-prep-next1 (9e1e85e75), HANDOVER as bytes, the built files rebuilt. A0 first asked for handbook.css in the file (<= 3 KiB over a page with no handbook), then withdrew the target (the user's 14 Oct ruling: no page-size work) with 'if you have already moved it and the gates are green, keep it': it was moved and is green, so it stays.
+- handbook.css rides in handbook.<h8>.js, put into the page as <style id="hbStyle"> before its code runs (build.js writeHandbook; a url( in it fails the build). The page keeps handbook_page.css alone: the show / hide button and its placement. dev.html links both. index.html 2.29 KiB gzipped over the same build with no handbook (6.986 MiB, 14 KiB under 7); the file 182 KB, 53 KB gzipped.
+- GATE HANDBOOK new rows: the styles carry handbook_page.css alone, it holds nothing but the button, the sheet goes in ahead of the code; hb_lazy.js L8: with the file missing (404) every element of the loading screen has the rect and computed style of a page with no handbook at all, at 1280x720 and 844x390 phone (the bar's fill, scaled by the clock, reads 'js'). GATE LAZY H1 sees the sheet first in the file, H2 no sheet in index.html.
+- The same gates on both (MEDIA, LAZY, BUILT, NAMES, GFX, BOOT, UISMOKE, UISMOKE-PHONE; HANDBOOK only here): all PASS on handbook-6 and on the base 9e1e85e75 but LAZY's 'the door's first demand fetched route_draw once', red on both (not this change).
+
+## HANDBOOK-7: THE BUILDER'S HANDBOOK BACK ON THE LOADING SCREENS, THE LAB BUILDING-ONLY, GATE HBPHONE (24 Dec 2026, * Planes - fleet fixes; on master 8dec759d6)
+
+- Hotfix 201 (18 Dec) took the handbook off the loading screens after the user's "the phone interface is stuck on it"; hotfix 202 put it back on its work branch. This branch re-applies HANDBOOK-1..6 (the picture first then the chapter, the loading words under the one bar, 'hide lessons' remembered, the lessons in their own file handbook.<h8>.js with its sheet in it).
+- The user, 23 Dec (relayed by A0): "The tuto for the labs should only concern building, not piloting." Every chapter carries a topic ('build' on 01A-08C, 'fly' on 09A-12A); boot_hb.js deals the Lab (FLYDIY_MODE 'garage', the phone always, or the profile's garage boot) the 'build' chapters alone, read at each screen.
+- GATE HBPHONE (new, tools/_hbphone_check.js, after PHONETAP): the real phone garage (page_rig, ?profile=phone, touch) booted once per case - the file on time, missing, held past the loading, throwing, the lessons hidden: the screen lifts, nothing of #boot is topmost on a 5 x 7 grid, a real touch reaches the Finish tab; on time a chapter showed before the lift and the phone got building chapters only; hidden, no request. On this branch PASS, all 5 cases (WORKER-5, hbphone-1); on BUILDERS-HANDBOOK-1's build FAIL (3).
+- GATE HANDBOOK: every chapter has a topic, the piloting theme and 'fly' agree, the hook deals the Lab by the tag.
+- The (built) commit must add handbook.<h8>.js (quote the glob so the superseded chunk's deletion goes in too): GATE MEDIA names it untracked until then.
