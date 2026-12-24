@@ -25241,7 +25241,18 @@
   // atlases and the world's shaders. Only the tree bins are asked for now,
   // so they are in by the time the ring is grown.
   bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && !PHONE_PAGE && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
+  // (the seed's assets in flight: the seed step waits for them, SEED_WARM_MS at most - LAB-WORKERS 3 below)
+  let seedWarm = null;
+  const SEED_WARM_MS = 6000;
   bootStep('aircraft', 'building your aeroplane', 6, () => {
+    // LAB-WORKERS 3 (A0 24 Dec, item 5 of the HP Lab profile): THE SEED'S ASSETS AHEAD OF IT. The pilot's character (the racer, or
+    // the career's pilot) and the panel's hardware kit were first asked for INSIDE the seed's build (_cage_crew charOf,
+    // _cage_panel hwGet), and each landing rebuilt the whole aeroplane: on the HP 1.45 s (the kit) and 0.8 s (the pilot),
+    // two long tasks before the garage was up. Asked here, ~6 s before the seed, they are in when it builds and neither
+    // rebuild runs. A load still in flight at the seed: charOf / hwGet join it and rebuild when it lands, as before.
+    seedWarm = [];
+    try { const CC = window.CAGE_CHAR, k = CC && (window.FLYDIY_CREW_PILOT || CC.RACER); if (k && CC.load && !CC.ready(k)) seedWarm.push(CC.load(k)); } catch (e) {}
+    try { if (typeof propWarm === 'function' && typeof PROP_REG !== 'undefined' && PROP_REG.props) for (const k of ['hw_knob', 'hw_key']) if (PROP_REG.props[k]) seedWarm.push(propWarm(k)); } catch (e) {}
     const sel = $('selAc');
     if (sel) sel.value = 'gen';
     // ---- THE AUTOSAVE IS READ BACK (2026-09-03) --------------------------
@@ -25325,10 +25336,16 @@
     const H = edHold; edHold = null;
     if (!edSeedOwed || !H) { if (H) H.release(); return; }
     edSeedOwed = false;
-    const g = seedEditorSteps();
-    function* held() { for (;;) { const r = H.run(() => g.next()); if (r.done) return r.value; yield r.value; } }
-    return sliced(held(), 'seed', 'your aeroplane on the stand')
-      .then(() => { H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
+    // LAB-WORKERS 3: ...and it waits for them (SEED_WARM_MS at most): the HP's page, busy from end to end, landed them 12-14 s
+    // after the ask, each landing a whole rebuild; with the boot's chain waiting here they land in the quiet and the seed draws
+    // them. A load that fails or is late: the seed builds without it and its landing rebuilds, as before
+    const W = seedWarm; seedWarm = null;
+    const ready = W && W.length ? Promise.race([Promise.all(W.map(p => Promise.resolve(p).catch(() => null))), new Promise(r => setTimeout(r, SEED_WARM_MS))]) : Promise.resolve();
+    return ready.then(() => {
+      const g = seedEditorSteps();
+      function* held() { for (;;) { const r = H.run(() => g.next()); if (r.done) return r.value; yield r.value; } }
+      return sliced(held(), 'seed', 'your aeroplane on the stand');
+    }).then(() => { H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
   });
   // ...AND THE AEROPLANE BEHIND THE CAGE IS THE CAGE. Until now the first
   // build of a session had no snapshot, so `buildModel('gen')` fell back to
