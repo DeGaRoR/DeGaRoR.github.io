@@ -1,0 +1,153 @@
+===== L19 STRUTOPT alone 2026-12-24T01:53:59Z: timeout 1900 node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRUTOPT
+=== STRUTOPT ===
+1. absent rows are the old bytes
+  ok   cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cub: no member, ref or param carries the new fields
+  ok   cessna: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cessna: no member, ref or param carries the new fields
+  ok   ruckus: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   ruckus: no member, ref or param carries the new fields
+2-4. every option on the Cub and the Ruckus
+  ok   cub struts 1 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury wing: left / right mass symmetric
+  ok   cub struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury wing: strut drag area +0.0033 m2 (the bill: 0.0033)
+  ok   cub struts 1 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury cabin: strut drag area +0.0115 m2 (the bill: 0.0115)
+  ok   cub struts 1 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 1 tube jury none: left / right mass symmetric
+  ok   cub struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury none: strut drag area +0.3159 m2 (the bill: 0.3159)
+  ok   cub struts 1 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury wing: left / right mass symmetric
+  ok   cub struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury wing: strut drag area +0.3520 m2 (the bill: 0.3520)
+  ok   cub struts 1 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury cabin: left / right mass symmetric
+  ok   cub struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury cabin: strut drag area +0.4427 m2 (the bill: 0.4427)
+  ok   cub struts 2 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury wing: left / right mass symmetric
+  ok   cub struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury wing: strut drag area +0.0064 m2 (the bill: 0.0064)
+  ok   cub struts 2 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury cabin: strut drag area +0.0218 m2 (the bill: 0.0218)
+  ok   cub struts 2 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 2 tube jury none: left / right mass symmetric
+  ok   cub struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury none: strut drag area +0.6694 m2 (the bill: 0.6694)
+  ok   cub struts 2 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury wing: left / right mass symmetric
+  ok   cub struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury wing: strut drag area +0.7403 m2 (the bill: 0.7403)
+  ok   cub struts 2 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury cabin: left / right mass symmetric
+  ok   cub struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury cabin: strut drag area +0.9091 m2 (the bill: 0.9091)
+  ok   ruckus struts 1 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury wing: strut drag area +0.0032 m2 (the bill: 0.0032)
+  ok   ruckus struts 1 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury cabin: strut drag area +0.0083 m2 (the bill: 0.0083)
+  ok   ruckus struts 1 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 1 tube jury none: left / right mass symmetric
+  ok   ruckus struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury none: strut drag area +0.2729 m2 (the bill: 0.2729)
+  ok   ruckus struts 1 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury wing: strut drag area +0.3082 m2 (the bill: 0.3082)
+  ok   ruckus struts 1 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury cabin: strut drag area +0.3641 m2 (the bill: 0.3641)
+  ok   ruckus struts 2 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury wing: strut drag area +0.0063 m2 (the bill: 0.0063)
+  ok   ruckus struts 2 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury cabin: strut drag area +0.0159 m2 (the bill: 0.0159)
+  ok   ruckus struts 2 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 2 tube jury none: left / right mass symmetric
+  ok   ruckus struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury none: strut drag area +0.5763 m2 (the bill: 0.5763)
+  ok   ruckus struts 2 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury wing: strut drag area +0.6456 m2 (the bill: 0.6456)
+  ok   ruckus struts 2 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury cabin: strut drag area +0.7515 m2 (the bill: 0.7515)
+5. keys
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+
+──────── summary ────────
+STRUTOPT  PASS     3.1 s
+total              3.1 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T01:54:02Z

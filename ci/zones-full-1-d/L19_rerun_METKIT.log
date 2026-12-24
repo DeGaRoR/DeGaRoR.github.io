@@ -1,0 +1,18 @@
+===== L19 METKIT alone 2026-12-24T01:56:30Z: timeout 1900 node tools/run_gates.js --no-build --jobs=1 --verbose --only=METKIT
+=== METKIT ===
+composed with the town (15.5 s)
+  A 381 kit plots of 381 sown; the village 46 plots, 195 site items unique (15.5 s)
+  B/C 381 lots generated in 16.4 s (43.1 ms a lot, the dressing included); kept 3236 of the plans' 414757 triangles
+  B REPORT: the sample's unique houses carry 19 wall lamps / porch lights (0.4 a house); a kit lot none (the kit house's windows glow by its lights byte)
+  D the harbour's water 0; 12 water plots: 10 jetties (the other stairs land on the beach), 10 piers | REPORT the unique path's tide (world.waterH(0, 0)): -Infinity - kept for every place but Metlakatla
+  F 58 outbuildings in the table for Metlakatla: {"outhouse":12,"storage shed":42,"garage":4} (41.5 s)
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 596 ms; the obstacles: 429972 lod-1 triangles rasterised in 364 ms, 47029 cells of 1 m (42.7 s)
+  45 checks, 42.7 s
+GATE METKIT: PASS
+
+──────── summary ────────
+METKIT    PASS    42.8 s
+total             42.8 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T01:57:12Z

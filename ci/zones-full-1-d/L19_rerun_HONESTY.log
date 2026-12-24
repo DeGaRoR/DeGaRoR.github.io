@@ -1,0 +1,14 @@
+===== L19 HONESTY alone 2026-12-24T01:54:02Z: timeout 1900 node tools/run_gates.js --no-build --jobs=1 --verbose --only=HONESTY
+=== HONESTY ===
+STAND: 58 placements (2 builds x every Jolene stand, HOME walked to HD 20 and 26): the lowest contact within 0.0 cm of 1 cm clear, settle <= 7.3 cm (the sag); the pre-G700 walked placement caught 4/4; TAS at rest in calm stock 0.00, cessnaMetal 0.00 km/h
+WIRING: applyRoute reads the walked stand's ground and seats the wheels
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+192 checks, 0 failed
+GATE HONESTY: PASS
+
+──────── summary ────────
+HONESTY   PASS   147.6 s
+total            147.6 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T01:56:30Z
