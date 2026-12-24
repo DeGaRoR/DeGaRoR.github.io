@@ -1,0 +1,8 @@
+job: mirflat-g3 (* World · water)
+sha: bdbefef0f81abab21bc2489f11ed0c7f67d712ce
+ref: claude/water-mirror-cost-1
+box (idle), worktree /workspace/wt-skis-2-m; build uncommitted
+HEAD bdbefef0f81abab21bc2489f11ed0c7f67d712ce checked 18:32:21
+build exit 0 18:32:25
+gates exit 0 18:32:38
+out: claude/ci-results-mirflat-g3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
