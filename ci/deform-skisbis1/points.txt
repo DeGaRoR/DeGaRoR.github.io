@@ -2,3 +2,4 @@ e3848d64a | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 
 9bc7a13a5 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/ => GOOD
 7dd1884f5 | mass 1838 kg | fuel 492 L | phase TAXI t 22.3 | not off | breaks 16 yields 195 OVER a tail member broke | first yield t 18.22 TAXI V 1.01 tail clr 0.01 m, reason None | brutus-1: merge newcards-7 (bb30bf083, Livery WS-517 Dart 40 row 124 etc.; media indexes u => BAD
 15f0d78e5 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 yields 230 OVER a tail member broke | first yield t 17.38 TAXI V 0.24 tail clr 0 m, reason None | brutus-1: merge deform-ls4gear-1 (2a7b78bb3) => BAD
+794bb8122 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge pilotreds-2own-1 (61477a955) => GOOD
