@@ -1,2 +1,4 @@
 line 01 start 2026-12-24T12:26:23Z
 line 01 end 2026-12-24T12:26:26Z exit 0
+line 02 start 2026-12-24T12:26:29Z
+line 02 end 2026-12-24T12:26:29Z exit 0
