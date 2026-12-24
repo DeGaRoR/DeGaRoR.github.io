@@ -33,6 +33,9 @@
 //      the ultra-light wheel train selection, with a retractable option, that can be billed as ultra light too, no need
 //      for a user choice"): on a taildragger's monowheel, gearRetract writes a manual 3 s gear.retract (none on the
 //      standard monowheel), the kit billed at GEN_RULES.ulGear.retractKg, flown as a retract with its tail wheel fixed.
+//      WS-558 (23 Dec, a design change): ANY monowheel may retract - the standard (full-weight) one too, the same lever, and
+//      it stays built full weight (gear.ul not set). The LS4 had taken the 250 kg ultralight wheel only to get the
+//      retraction and broke it on every grass roll-out; so G's last clause now reads that the standard one DOES retract.
 'use strict';
 const path = require('path');
 const T = __dirname;
@@ -146,8 +149,9 @@ console.log('G. THE ULTRALIGHT MONOWHEEL RETRACTS');
   const rt = born('cub', Object.assign({ gearRetract: 1 }, G0)), fx = born('cub', G0), st = born('cub', Object.assign({ gearRetract: 1 }, G0, { s1Ul: 0 }));
   const d1 = C.buildGen(JSON.parse(JSON.stringify(rt))), d0 = C.buildGen(JSON.parse(JSON.stringify(fx)));
   const R = rt.gear.retract, gk = ledger(d1).gear - ledger(d0).gear;
-  ok(!!R && R.act === 'manual' && R.time === 3 && rt.gear.ul === true && rt.gear.mono === true && rt.gear.type === 'taildragger' && !('retract' in fx.gear) && !('retract' in st.gear),
-     `G gearRetract on the ultralight monowheel writes gear.retract (${JSON.stringify(R && { time: R.time, act: R.act })}: the lever, no choice); none without it, none on the standard taildragger monowheel`);
+  ok(!!R && R.act === 'manual' && R.time === 3 && rt.gear.ul === true && rt.gear.mono === true && rt.gear.type === 'taildragger' && !('retract' in fx.gear)
+     && !!st.gear.retract && st.gear.retract.act === 'manual' && st.gear.retract.time === 3 && st.gear.ul !== true,
+     `G gearRetract on the ultralight monowheel writes gear.retract (${JSON.stringify(R && { time: R.time, act: R.act })}: the lever, no choice); none without it; the standard taildragger monowheel retracts too, built full weight (WS-558: ${JSON.stringify(st.gear.retract && { time: st.gear.retract.time, act: st.gear.retract.act })}, ul ${st.gear.ul === true})`);
   ok(Math.abs(gk - UG.retractKg) < 0.05, `G the kit billed ultralight: +${r2(gk)} kg on the gear's row (GEN_RULES.ulGear.retractKg ${UG.retractKg})`);
   const W = C.makeWorld(), sm = C.makeSim(d1, W);
   ok(d1.params.retract && d1.params.retract.fixedTw === true && sm.gear() !== null,
