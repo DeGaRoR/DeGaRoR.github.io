@@ -2055,11 +2055,12 @@ function patternGate() {
   if (!check(CF === SH + 1 && CF === A.AERO_KIT.length - 1 && typeof A.aeroCubFlashGeom === 'function',
     'Cub flash: appended after the shark mouth, the last pattern (every saved index kept), its geometry exported', CF)) return;
   const cfp = A.AERO_KIT[CF];
-  check(cfp.cn.length === 1 && cfp.asp === 1 && cfp.fit === 0 && cfp.k.length === 3
-        && /stripe width/.test(cfp.k[0].n) && /bolt length/.test(cfp.k[1].n) && /drop/.test(cfp.k[2].n),
-    'Cub flash: one colour, metric, hand-placed, and its three knobs in order (stripe width, bolt length, drop)',
+  check(cfp.cn.join() === 'bolt,keyline' && cfp.asp === 1 && cfp.fit === 0 && cfp.k.length === 4
+        && /stripe width/.test(cfp.k[0].n) && /bolt length/.test(cfp.k[1].n) && /drop/.test(cfp.k[2].n)
+        && /keyline/.test(cfp.k[3].n) && cfp.k[3].def === 0,
+    'Cub flash: two colours (the bolt, its keyline), metric, hand-placed, and its four knobs in order (stripe width, bolt length, drop, keyline - off by default)',
     cfp.k.map(k => k.n).join(' / '));
-  check(cfp.pick && cfp.pick.A === 0x141210 && cfp.pick.Clr === 0
+  check(cfp.pick && cfp.pick.A === 0x141210 && cfp.pick.B === 0xfbfaf6 && cfp.pick.Clr === 0
         && Math.abs(cfp.pick.W - 5.2) < 1e-9 && Math.abs(cfp.pick.H - 0.27) < 1e-9
         && cfp.pick.Mode === 0 && Math.abs(cfp.pick.L - 2.6) < 1e-9 && Math.abs(cfp.pick.C + 0.18) < 1e-9,
     'Cub flash: picked, it arrives black at a Cub\'s size (5.2 m x 0.27 m) and in place (field frame, its front edge on the firewall, under the cabin windows; the editor applies a pattern\'s pick)');
@@ -2069,6 +2070,19 @@ function patternGate() {
         && ff[0].path.every((p, j) => p[0] === (j ? 'L' : 'M') && isFinite(p[1]) && isFinite(p[2])),
     'Cub flash: polygons only - ONE fill of seven points (spear, stripe, notch, tooth)', f0.ops.length + ' ops');
   check(JSON.stringify(run(FD).ops) === JSON.stringify(f0.ops), 'Cub flash: two draws are identical');
+  const fk = run(Object.assign({ m1S: 0.04, m1A: 0x141210, m1B: 0xfbfaf6 }, FD)).ops.filter(q => q.op === 'fill');
+  const xr = f => { const x = f.path.map(p => p[1]), y = f.path.map(p => p[2]); return [Math.min.apply(null, x), Math.max.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, y)]; };
+  check(fk.length === 2 && fk[0].path.length === 7 && fk[1].path.length === 7 && /fbfaf6/i.test(String(fk[0].style))
+        && /141210/.test(String(fk[1].style)) && JSON.stringify(fk[1].path) === JSON.stringify(ff[0].path)
+        && xr(fk[0])[0] < xr(fk[1])[0] && xr(fk[0])[2] < xr(fk[1])[2] && xr(fk[0])[3] > xr(fk[1])[3],
+    'Cub flash: a keyline is a second fill UNDER the bolt, in the second colour and larger all round; the bolt itself unchanged',
+    fk.map(f => f.style + ' ' + f.path.length).join(' | '));
+  const Fk = A.aeroCubFlashGeom({ asp: 5.2 / 0.27, k: [0.4, 2.2, 0, 0.04] });
+  const kq = 0.04, Tp = Fk.top, Wd = Fk.w;
+  check(Math.abs(Fk.ring[2][1] - (Tp + kq)) < 1e-9 && Math.abs(Fk.ring[3][1] - (Tp + kq)) < 1e-9 && Math.abs(Fk.ring[4][1] - (Tp - Wd - kq)) < 1e-9
+        && Fk.ring.every((q, j) => Math.hypot(q[0] - Fk.pts[j][0], q[1] - Fk.pts[j][1]) <= 3 * kq + 1e-9),
+    'Cub flash: the keyline is even in metres (the stripe\'s top and bottom edges pushed out by exactly its width, every mitre held to three widths at the needles)');
+
   const fasp = 5.2 / 0.27, F0 = A.aeroCubFlashGeom({ asp: fasp, k: [] });
   const ys = F0.pts.map(p => p[1]), xs = F0.pts.map(p => p[0]);
   check(F0.tip[0] === Math.min.apply(null, xs) && F0.tip[0] < 0.05 && F0.tooth[1] === Math.min.apply(null, ys)
