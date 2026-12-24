@@ -5,3 +5,15 @@ nproc 4; node v22.23.5; mem 15 GiB, no swap; no real GPU (SwiftShader); alone on
 1) node tools/run_gates.js --only=MATLIB,STRIPINC,CONTACT,ROCKDARK,WALKSKIP --verbose --jobs=1 > stones_master.txt  (the owner's step 1, at --jobs=1: at 4 jobs the branch side lost STRIPINC to an OOM kill; run_gates builds in the tree first, never committed)
 2) node tools/run_gates.js --no-build --jobs=2 > core_master.txt  (the owner's step 3: the core tier; --no-build because step 1 built this tree)
 1) exit 1, 2026-12-23T13:36:16Z - 2026-12-23T13:57:28Z
+2) exit 1, 2026-12-23T13:57:31Z - 2026-12-24T02:06:22Z
+kernel OOM kills during this job (dmesg, word for word):
+[42599.285031] Memory cgroup out of memory: Killed process 5214 (chrome) total-vm:1534476160kB, anon-rss:5339808kB, file-rss:2020kB, shmem-rss:206240kB, UID:0 pgtables:28460kB oom_score_adj:300
+[42915.532504] Memory cgroup out of memory: Killed process 5216 (chrome) total-vm:1536687760kB, anon-rss:6070036kB, file-rss:2184kB, shmem-rss:186852kB, UID:0 pgtables:33848kB oom_score_adj:300
+[42915.542166] Memory cgroup out of memory: Killed process 5119 (chrome) total-vm:55361688kB, anon-rss:2735420kB, file-rss:3404kB, shmem-rss:57032kB, UID:0 pgtables:12388kB oom_score_adj:200
+[43326.624873] Memory cgroup out of memory: Killed process 6976 (chrome) total-vm:1538827912kB, anon-rss:4867300kB, file-rss:2208kB, shmem-rss:112476kB, UID:0 pgtables:25868kB oom_score_adj:300
+[43326.634097] Memory cgroup out of memory: Killed process 5838 (node) total-vm:113217148kB, anon-rss:7510872kB, file-rss:33952kB, shmem-rss:0kB, UID:0 pgtables:61480kB oom_score_adj:0
+[54704.424748] Memory cgroup out of memory: Killed process 20698 (node) total-vm:69750452kB, anon-rss:5057440kB, file-rss:36352kB, shmem-rss:0kB, UID:0 pgtables:31372kB oom_score_adj:0
+[54726.218115] Memory cgroup out of memory: Killed process 20320 (node) total-vm:47004524kB, anon-rss:4160420kB, file-rss:33816kB, shmem-rss:0kB, UID:0 pgtables:36220kB oom_score_adj:0
+[54983.570520] Memory cgroup out of memory: Killed process 20887 (node) total-vm:71609052kB, anon-rss:6929228kB, file-rss:36456kB, shmem-rss:0kB, UID:0 pgtables:40712kB oom_score_adj:0
+[55239.417153] Memory cgroup out of memory: Killed process 21403 (node) total-vm:71642332kB, anon-rss:6945736kB, file-rss:36464kB, shmem-rss:0kB, UID:0 pgtables:40896kB oom_score_adj:0
+git status --porcelain after: 3 entries (never committed)
