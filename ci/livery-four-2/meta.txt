@@ -1,0 +1,7 @@
+job livery-four-2 (from * Livery: livery_four_2.sh @ b03bc56a7 (unedited), brutus-1 9516e068a)
+ref 9516e068ac6240917ac9ffc003ee0818e0265218  worktree /workspace/wt-livery-four-2 (built there only, never committed)
+start 2026-12-24T08:19:11Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): bash /tmp/livery_four_2.sh
+W8: run as written from the root of its own worktree /workspace/wt-livery-four-2 (the script checks out 9516e068a itself in ../livery-four2-wt = /workspace/livery-four2-wt). Ran beside reds-rtbis-1 #2.
+end 2026-12-24T08:21:41Z

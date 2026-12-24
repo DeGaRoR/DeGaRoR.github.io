@@ -1,0 +1,14 @@
+livery-four-2: HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 (want 9516e068ac6240917ac9ffc003ee0818e0265218), caches OFF
+fixtures compare exit 1
+fixtures write exit 0
+-- compare:
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: DIFFERS from the saved file (run --write after a deliberate change)
+-- stat:
+ .../build_v10_engcfg_four_2026-10-22.json          | 30 +++++++++++++++++-----
+ .../build_v10_engcfg_pushpull_2026-10-22.json      |  6 +++--
+ .../build_v10_engcfg_trimotor_2026-10-22.json      |  7 ++---
+ 3 files changed, 31 insertions(+), 12 deletions(-)
+-- four diff lines: 51
+livery-four-2 DONE

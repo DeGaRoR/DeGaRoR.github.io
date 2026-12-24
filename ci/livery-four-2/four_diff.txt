@@ -1,0 +1,51 @@
+diff --git a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+index b93cc7476..1e86cf411 100644
+--- a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
++++ b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+@@ -1410,7 +1410,7 @@
+    }
+   },
+   "fuel": {
+-   "litres": 90,
++   "litres": 60,
+    "tank": "nose"
+   },
+   "systems": {
+@@ -1556,15 +1556,31 @@
+    "vessels": [
+     {
+      "bay": "nose",
+-     "capacity": 90,
+-     "along": 0,
+-     "lv": 1,
++     "capacity": 60,
++     "along": -0.2642,
++     "lv": 0.7283,
+      "rot": 0,
+-     "form": "box",
+-     "dims": null,
++     "form": "deck",
++     "dims": {
++      "L": 0.356,
++      "W": 0.81,
++      "H": 0.281,
++      "profile": [
++       1,
++       0.988,
++       0.976,
++       0.953,
++       0.916,
++       0.873,
++       0.804,
++       0.707,
++       0.537
++      ]
++     },
+      "finish": null,
+      "hue": null,
+-     "tint": null
++     "tint": null,
++     "fit": "auto"
+     }
+    ]
+   },
