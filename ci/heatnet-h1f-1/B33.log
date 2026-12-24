@@ -1,0 +1,42 @@
+### B33 2026-12-24T07:24:22Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=PARKING,FENCES,ROCKS,WATERRAMP,PIERS,SCENERYED,PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR
+[run_gates] 0/12 jobs done · running PREMCOOK 30 s, COOKRETRY 30 s
+[run_gates] 0/12 jobs done · running PREMCOOK 60 s, COOKRETRY 60 s
+[run_gates] 0/12 jobs done · running PREMCOOK 90 s, COOKRETRY 90 s
+[run_gates] 0/12 jobs done · running PREMCOOK 120 s, COOKRETRY 120 s
+[run_gates] 0/12 jobs done · running PREMCOOK 150 s, COOKRETRY 150 s
+[run_gates] 2/12 jobs done · running PREMCOOK 180 s, ROCKS 1 s
+[run_gates] 3/12 jobs done · running PREMCOOK 210 s, WATERRAMP 14 s
+[run_gates] 3/12 jobs done · running PREMCOOK 240 s, WATERRAMP 44 s
+=== PARKING ===
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+=== FENCES ===
+  ok   no issue
+  ok   the site's inspector has the fences row, each item its lot's fence
+GATE FENCES: PASS
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.3 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== PIERS ===
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+[run_gates] 6/12 jobs done · running PREMCOOK 270 s, SCENERYED 2 s
+[run_gates] 6/12 jobs done · running PREMCOOK 300 s, SCENERYED 32 s
+=== SCENERYED ===
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.0 s)
+  318 checks
+GATE SCENERYED: PASS
+=== PATCHFAR ===
+20 checks
+GATE PATCHFAR: PASS
+[run_gates] 8/12 jobs done · running PREMCOOK 330 s, GROUNDBOX 0 s
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
