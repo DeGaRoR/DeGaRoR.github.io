@@ -1,0 +1,27 @@
+A) The 11 ski / ground gates: FIX 8 PASS, 3 FAIL (TOW shard 0, SKISARDENT (2)) ; BASE 7 PASS, 4 FAIL (TOW shard 0, SKISARDENT (1), SNOWMUDFX (1)).
+   Exact per gate (fix | base): SKIS PASS|PASS; SKISFLY PASS|PASS; SKISEL PASS|PASS (*); SKISARDENT FAIL (2)|FAIL (1); SNOWFLY PASS|PASS; SOFTGROUND PASS|PASS;
+   SNOWMUDFX PASS|FAIL (1); SLOPE PASS|PASS; TOW FAIL (shard 0/3; shards 1, 2 PASS)|FAIL (the same); ROUGHWHEEL PASS|PASS; MICRO PASS|PASS.
+   (*) SKISEL in the joint run: its children were killed by the kernel for lack of memory on BOTH sides ("child simw exit null SIGKILL") = NO VERDICT there;
+       re-run alone, one side at a time (--jobs=1): PASS on both (out/A2_SKISEL_*.log, 964 s / 937 s), 0 lines differ.
+   FAIL rows on FIX only, word for word (both SKISARDENT, the PC-6 on wheel-skis at the Ardent altiport):
+     FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+       (BASE: "ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage". The FIX record: firstYield at t 72.78 s in LINEUP, V 14.95 m/s, the CG 52.4 m off the
+        centreline, damage 8893 yields / 33 breaks, over: true. So the "no damage" in the row's text is the gate's wording; the record says it broke.)
+     FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 1530 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+       (The same row FAILs on BASE with "4511 member yields". The text differs by the count only, so it is listed here; it is not a new red.)
+   Lines changed (per gate, base vs fix, timings masked): 17 in all. SKISARDENT 10 (4 JSON records + 6 rows: powder landing run 89 -> 107 m, packed take-off ok -> FAIL,
+   packed landing yields 4511 -> 1530, the verdict). SNOWMUDFX 4 and TOW 1 are BASE-only red timing rows (FAIL E "p99 under 1 ms": p99 3286 us; FAIL PERF: the glider's
+   frame ms), noise under load: PASS on FIX. ROUGHWHEEL 2 (the solver's us per frame, a timing print). Every other gate: 0 lines changed.
+
+B) _skiroll_probe.js (a691b56ee, untracked copy): --case pc6_packed,pc6_packed_up8 --parked     (mean decel m/s^2; bands 22.4->17.9 / 17.9->11.2 / 11.2->4.5)
+                         FIX                                              BASE
+   pc6_packed            0.777 (run 323.1 m, 35.4 s; 1.137/0.802/0.511)   0.777 (identical, to the digit)
+   pc6_packed_up8        3.774 (run 66.5 m, 10.2 s; 536.249/1.568/1.294)  1.052 (run 238.6 m, 28.5 s; 1.726/1.141/0.625)
+   up8 - flat            +2.997                                           +0.275
+   parked on 8 %, 60 s   slid 796.76 m, 16.2 m/s at the end               0 m, 0 m/s
+   Expectations:
+   - FIX up8 ~0.78 more than flat: NOT on the mean (+3.00), because the first band holds a 536 m/s^2 spike at touchdown: the up-slope arrival hits the rising
+     ground (maxPitch 10.4 deg). In the two slower bands it HOLDS to the digit: +0.766 (1.568 - 0.802) and +0.783 (1.294 - 0.511), i.e. g x 0.08 = 0.78.
+   - FIX parked slides: HOLDS (796.76 m in 60 s).
+   - BASE up8 about the same as flat: ROUGHLY. +0.275 on the mean (bands +0.589 / +0.339 / +0.114). Not equal: the slope still changes the roll on BASE.
+   - BASE parked doesn't move: HOLDS (0 m).
