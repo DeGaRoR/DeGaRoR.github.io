@@ -59,6 +59,7 @@
 // of it runs here in file order, as before
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const PT = require(path.join(T, 'pilot_trace.js'));
 PT.loadPanel();
@@ -91,8 +92,8 @@ const BASE = SHD.take();   // heavy job 1: sections 1-5
 // 1 the footprint table against the archetypes' own nodes
 if (BASE) {
   let worst = null, n = 0;
-  for (const a of D.ARCHETYPES) {
-    if (D.archInactive(a)) continue;
+  for (const a of TPL.of(D).TEST_PLANES) {
+    if (TPL.of(D).testInactive(a)) continue;
     const F = C.GP_PARKED_FOOT[a.key];
     if (!check(!!F, '1 archetype ' + a.key + ' has a footprint row')) continue;
     const def = C.buildGen(D.designBake(a.sel, a.over));

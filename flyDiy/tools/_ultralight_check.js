@@ -38,6 +38,7 @@
 //      retraction and broke it on every grass roll-out; so G's last clause now reads that the standard one DOES retract.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const BJ = require(path.join(T, '_bake_joined.js')), LB = require(path.join(T, '_load_build.js'));
@@ -49,7 +50,7 @@ const { D } = BJ.loadPanel();
 const r1 = v => v == null ? '-' : (+v).toFixed(1), r2 = v => v == null ? '-' : (+v).toFixed(2);
 
 const born = (key, cage) => {
-  const A = D.ARCHETYPES.find(x => x.key === key);
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const over = { cage: Object.assign({}, A.over && A.over.cage, cage || {}), spec: Object.assign({}, A.over && A.over.spec) };
   const s0 = D.designBake(Object.assign({}, A.sel), over);
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
@@ -94,7 +95,7 @@ const arch = born('archaeopteryx');
      `A the Construction tile's 7th option (intCons 6) writes '${arch.fuselage.material}' (0: '${c0.fuselage.material}'); the row built for ${ROW && ROW.buildKg} kg, its own phys, its hard roles '${ROW && ROW.hard}'`);
   ok(UG && UG.linK > 0 && UG.buildKg > 0 && arch.gear.mono === true && arch.gear.ul === true && !('ul' in m0.gear) && !('ul' in tri.gear),
      `A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (${arch.gear.ul}), nothing with it off (${'ul' in m0.gear}) nor on a two-wheel gear (${'ul' in tri.gear})`);
-  const others = D.ARCHETYPES.filter(a => a.key !== 'archaeopteryx').map(a => { try { return [a.key, born(a.key)]; } catch (e) { return [a.key, null]; } }).filter(([, s]) => s);
+  const others = TPL.of(D).TEST_PLANES.filter(a => a.key !== 'archaeopteryx').map(a => { try { return [a.key, born(a.key)]; } catch (e) { return [a.key, null]; } }).filter(([, s]) => s);
   // (the LS4-alike, 15 Nov: the ultralight monowheel retracting under a sailplane - its gear.ul is its own; no soft shell)
   const leak = others.filter(([k, s]) => s.fuselage.material === 'softShell' || (s.gear && s.gear.ul && k !== 'ls4'));
   ok(others.length > 10 && !leak.length, `A latent: none of the ${others.length} other cards flies either (${leak.map(x => x[0]).join(', ') || 'none'})`); }

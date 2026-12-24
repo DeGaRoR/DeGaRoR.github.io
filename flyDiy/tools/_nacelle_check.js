@@ -35,6 +35,7 @@
 //    on the body no cut (nothing to cut); none of it without the row.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const BJ = require(path.join(T, '_bake_joined.js')), LB = require(path.join(T, '_load_build.js'));
@@ -43,7 +44,7 @@ const fails = [];
 const ok = (c, label) => { if (!c) fails.push(label); console.log((c ? '  ok   ' : '  FAIL ') + label); };
 const r3 = v => Math.round(v * 1000) / 1000;
 const { D } = BJ.loadPanel();
-const A = D.ARCHETYPES.find(x => x.key === 'archaeopteryx');
+const A = TPL.of(D).TEST_PLANES.find(x => x.key === 'archaeopteryx');
 const born = cage => {
   const s0 = D.designBake(Object.assign({}, A.sel), { cage: Object.assign({}, A.over.cage, cage), spec: Object.assign({}, A.over.spec) });
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;

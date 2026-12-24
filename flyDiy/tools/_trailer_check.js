@@ -23,6 +23,7 @@
 // ~3 min. node tools/_trailer_check.js
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const ROOT = path.join(__dirname, '..');
 { const T = __dirname, src = fs.readFileSync(path.join(__dirname, 'arch_fly.js'), 'utf8');
   eval(src.slice(src.indexOf('function loadPanel()'), src.indexOf('loadPanel();')).replace(/__dirname/g, JSON.stringify(__dirname)).replace('function loadPanel()', 'global.loadPanel = function ()')); global.loadPanel(); void T; }
@@ -41,7 +42,7 @@ const G = Dr.vehRoadGraph(I.spec);
 const aH = W.aerodromes.find(a => a.id === 'HOME');
 const P0 = G.places['rwy:HOME:0'], P1 = G.places['rwy:HOME:1'];
 const dl = Math.hypot(P1.x - P0.x, P1.z - P0.z), dx = (P1.x - P0.x) / dl, dz = (P1.z - P0.z) / dl, hdg = Math.atan2(dz, dx);
-const A = DS.ARCHETYPES.find(x => x.key === 'floatplane');
+const A = TPL.of(DS).TEST_PLANES.find(x => x.key === 'floatplane');
 const DEF = { floats: C.buildGen(DS.designBake(A.sel, A.over)),
               hull: C.buildGen(C.genMigrateSpec(JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'test_copies', 'trailer_hull_classic_pylon.json'), 'utf8')).spec)) };
 
@@ -289,7 +290,7 @@ const clipWords = c => (c.n ? c.n + ' points inside a tyre (the worst ' + (c.wor
       // the drive mode
       await DM.enter({ THREE, scene, world: W, at: [st.x, 0, st.z] }); for (let i = 0; i < 30; i++) DM.frame(1); DM.words(); DM.trip(); DM.choices(); DM.leave(); did.push('drive');
       // the glider tow
-      const gA = DS.ARCHETYPES.find(x => x.key === 'motorglider'), g0 = DS.designBake(gA.sel, gA.over), gD = C.buildGen(C.genMigrateSpec(require('./_load_build.js').gameSpecFull({ v: g0.v, birth: 1, spec: g0 }).spec)), gs = C.makeSim(gD, W); gs.reset(0);   // (the game's build: through the join)
+      const gA = TPL.of(DS).TEST_PLANES.find(x => x.key === 'motorglider'), g0 = DS.designBake(gA.sel, gA.over), gD = C.buildGen(C.genMigrateSpec(require('./_load_build.js').gameSpecFull({ v: g0.v, birth: 1, spec: g0 }).spec)), gs = C.makeSim(gD, W); gs.reset(0);   // (the game's build: through the join)
       C.placeAtLineup(gs, aH, { x: P0.x, z: P0.z, hdg }, W, gD.refs); for (let i = 0; i < 60; i++) gs.step(1 / 60);
       await DM.towStart({ THREE, scene, world: W, sim: gs }); DM.tow.start();
       for (let i = 0; i < 30; i++) { DM.towPre(); gs.step(1 / 60); DM.towPost(1 / 60); DM.towDraw(); } DM.towWords(); DM.towStop(); did.push('tow');

@@ -3,6 +3,7 @@
 //   const DT = require('./dt_node.js');  DT.birth('beaver') -> spec;  DT.build(spec, over, opts) -> B (dt_build.js)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const TPL = require('../_test_planes.js');   // the test planes (archetypes retired, tools only)
 const ROOT = path.resolve(__dirname, '..', '..');            // flyDiy/
 const MAN = require('./dt_manifest.js');
 let W = null, LOAD = null;
@@ -32,7 +33,7 @@ function context() {
 function birth(key) { return context().DT_BUILD.birth(W, key); }
 // a card's birth with some of its choices changed (the architecture step): the card's sel + over, designBake's own way
 function birthSel(key, sel) {
-  const D = context().CAGE_DESIGN, a = D.ARCHETYPES.find(x => x.key === key);
+  const D = context().CAGE_DESIGN, a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   if (!a) throw new Error('no archetype ' + key);
   return D.designBake(Object.assign({}, a.sel, sel), a.over);
 }

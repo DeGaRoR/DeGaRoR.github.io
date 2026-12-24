@@ -33,6 +33,7 @@
 //                                                          newshapes_build.js's way) - the file the garage's lists open
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname, ROOT = path.join(T, '..');
 const V = require(path.join(ROOT, 'src/vehicle/vehicle.js'));
 
@@ -138,7 +139,7 @@ if (require.main === module) {
   if (key) { bj = BJ.bakeCard(key); if (!bj) { console.error('no card ' + key); process.exit(2); } }
   else { const raw = JSON.parse(fs.readFileSync(file, 'utf8')); bj = BJ.bakeJoined(raw.spec || raw); }
   if (save && key) {
-    const { D } = BJ.loadPanel(), a = D.ARCHETYPES.find(x => x.key === key);
+    const { D } = BJ.loadPanel(), a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
     const spec0 = D.designBake(a.sel, a.over);
     const r = require(path.join(T, '_load_build.js')).gameSpecFull({ v: spec0.v, birth: 1, spec: spec0 });
     const env = { what: 'CAR-1 - ' + a.name + ': ' + a.note + ' (tools/car_sheet.js --save; a car: it drives on the ground ' +
