@@ -1,5 +1,5 @@
 reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 of 20
+lines done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 of 20
 counts so far (gates of run_gates lines; DERIVED rows apart): PASS 75 / FAIL 8 / NO VERDICT 0
 
 SCENERYLIGHTS          GATE SCENERYLIGHTS: PASS [line 3]
@@ -128,3 +128,12 @@ DMGDETERMINISM         GATE DMGDETERMINISM: FAIL [line 16]
     FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
     FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
 SOFTGPU                GATE SOFTGPU: PASS [line 17]
+DERIVED list:11        exit 0 | GATE DERIVED: PASS
+DERIVED list:47        exit 0 | GATE DERIVED: PASS
+DERIVED list:13        exit 0 | GATE DERIVED: PASS
+DERIVED list:27        exit 1 | GATE DERIVED: FAIL
+    FAIL list:27 Ultralight twin on floats
+DERIVED list:58        exit 1 | GATE DERIVED: FAIL
+    FAIL list:58 PC-6 on Wiplines
+DERIVED list:106       exit 0 | GATE DERIVED: PASS
+DERIVED list:113       exit 0 | GATE DERIVED: PASS
