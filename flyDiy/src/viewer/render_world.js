@@ -1220,6 +1220,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const STONE_LODQ = typeof location !== 'undefined' ? ((location.search || '').match(/[?&]stonelod=(\w+)/) || [])[1] : undefined;
     const STONE_LOD = STONE_REACH && ROCK_BATCH && STONE_LODQ !== '0' && !!(parts.farOf && parts.farOf.size);
     const STONE_PER = STONE_LOD && STONE_LODQ !== 'cell', STONE_SW = 50, STONE_SW0 = 8;
+    // STONE-CULL (brutus-1's 3080 CPU, A0 24 Dec; ?stonecull=0 = as before, for the A/B): three culls a batch stone by stone in EVERY pass (the eye
+    // and each shadow cascade: a matrix read, a sphere moved, six planes, then the batch's indirect list re-sent), and the size-class cells
+    // of WS-577 put many more batches and stones through it. A batch whose every stone lies inside the pass's frustum keeps them all, so
+    // there it is not walked: its sphere (built over each stone's OWN sphere, both copies, as three reads them) inside every plane draws
+    // the full list - re-built without the arithmetic when the last list was a cut one, not re-built at all when it was already full. The
+    // per-stone LOD's swap skips a batch whose stones are all far and the eye past the farthest switch. The same stones are drawn
+    const STONE_CULL = !(typeof location !== 'undefined' && /[?&]stonecull=0(?:&|$)/.test(location.search || ''));
+    const scFr = STONE_CULL && THREE.Frustum ? new THREE.Frustum() : null, scM = new THREE.Matrix4();
     const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
     for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
       const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
@@ -1272,12 +1280,34 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const L = per ? { near: [], far: [], x: [], z: [], sw2: [], cur: [], eye: null } : null;
           for (const [g, m4, ext] of B.list) { const i = bm.addInstance(ids.get(g)); bm.setMatrixAt(i, m4);
             if (L) { const sw = Math.max(STONE_SW0, STONE_SW * ext); L.near.push(ids.get(g)); L.far.push(idOf.get(parts.farOf.get(g) || g)); L.x.push(cx + m4.elements[12]); L.z.push(cz + m4.elements[14]); L.sw2.push(sw * sw); L.cur.push(ids.get(g)); } }
+          // (STONE-CULL: the sphere holding every stone's own sphere - both its copies - in the batch's frame, from the stored float32 matrices and
+          //  the batch's own geometry spheres, the values three's walk reads; a hair wider, so it can only be stricter)
+          const sAll = scFr && THREE.Sphere && THREE.Box3 ? (() => { const m = new THREE.Matrix4(), sp = new THREE.Sphere(), box = new THREE.Box3(), v = [];
+            for (let i = 0; i < B.list.length; i++) { bm.getMatrixAt(i, m); for (const id of (L ? [L.near[i], L.far[i]] : [bm.getGeometryIdAt(i)])) {
+              bm.getBoundingSphereAt(id, sp); sp.applyMatrix4(m); v.push(sp.center.x, sp.center.y, sp.center.z, sp.radius); box.expandByPoint(sp.center); } }
+            if (!v.length) return null; const C = box.getCenter(new THREE.Vector3()); let R = 0;
+            for (let j = 0; j < v.length; j += 4) R = Math.max(R, Math.hypot(v[j] - C.x, v[j + 1] - C.y, v[j + 2] - C.z) + v[j + 3]);
+            return new THREE.Sphere(C, R * 1.001 + 0.01); })() : null;
           if (L) { // the eye's camera only (a reflection's square cube faces would swap them back and forth each frame), when it has moved 1.5 m
-            L.to = (ex, ez) => { L.eye = [ex, ez]; for (let i = 0; i < L.cur.length; i++) { const dx = L.x[i] - ex, dz = L.z[i] - ez, w = dx * dx + dz * dz < L.sw2[i] ? L.near[i] : L.far[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };
-            bm.onBeforeRender = function (a, b, cam, d, e) { if (cam && cam.isPerspectiveCamera && cam.aspect !== 1) { const m = cam.matrixWorld.elements; if (!L.eye || (m[12] - L.eye[0]) ** 2 + (m[14] - L.eye[1]) ** 2 > 2.25) L.to(m[12], m[14]); }
-              return THREE.BatchedMesh.prototype.onBeforeRender.call(this, a, b, cam, d, e); };
-            L.all = far => { L.eye = null; for (let i = 0; i < L.cur.length; i++) { const w = far ? L.far[i] : L.near[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };   // (GATE MATLIB)
+            // (STONE-CULL: the band - the stones' ground centre, their spread and the farthest switch; all far and the eye past it: nothing can swap)
+            L.allFar = false; L.hx = 0; L.hz = 0; L.hr = 0; L.swMax = 0;
+            if (STONE_CULL && L.x.length) { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (let i = 0; i < L.x.length; i++) { x0 = Math.min(x0, L.x[i]); x1 = Math.max(x1, L.x[i]); z0 = Math.min(z0, L.z[i]); z1 = Math.max(z1, L.z[i]); L.swMax = Math.max(L.swMax, Math.sqrt(L.sw2[i])); }
+              L.hx = (x0 + x1) / 2; L.hz = (z0 + z1) / 2; for (let i = 0; i < L.x.length; i++) L.hr = Math.max(L.hr, Math.hypot(L.x[i] - L.hx, L.z[i] - L.hz)); }
+            L.to = (ex, ez) => { L.eye = [ex, ez]; if (STONE_CULL && L.allFar && Math.hypot(L.hx - ex, L.hz - ez) - L.hr > L.swMax + 0.01) return;
+              let af = true; for (let i = 0; i < L.cur.length; i++) { const dx = L.x[i] - ex, dz = L.z[i] - ez, w = dx * dx + dz * dz < L.sw2[i] ? L.near[i] : L.far[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } if (w !== L.far[i]) af = false; } L.allFar = af; };
+            L.all = far => { L.eye = null; for (let i = 0; i < L.cur.length; i++) { const w = far ? L.far[i] : L.near[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } L.allFar = !!far || L.near.every((n, i) => n === L.far[i]); };   // (GATE MATLIB)
             bm.userData.stoneLod = L; }
+          if (L || sAll) bm.onBeforeRender = function (a, b, cam, d, e) {
+            if (L && cam && cam.isPerspectiveCamera && cam.aspect !== 1) { const m = cam.matrixWorld.elements; if (!L.eye || (m[12] - L.eye[0]) ** 2 + (m[14] - L.eye[1]) ** 2 > 2.25) L.to(m[12], m[14]); }
+            if (sAll && cam && !cam.isArrayCamera) {   // (STONE-CULL: the frustum three builds for this batch, the same planes)
+              scM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).multiply(this.matrixWorld); scFr.setFromProjectionMatrix(scM, cam.coordinateSystem, cam.reversedDepth);
+              let inside = true; for (const pl of scFr.planes) if (pl.distanceToPoint(sAll.center) < sAll.radius) { inside = false; break; }
+              if (inside) { if (!this.userData.fullList) this._visibilityChanged = true; this.perObjectFrustumCulled = false;
+                try { return THREE.BatchedMesh.prototype.onBeforeRender.call(this, a, b, cam, d, e); } finally { this.perObjectFrustumCulled = true; this.userData.fullList = true; } }
+            }
+            this.userData.fullList = false;
+            return THREE.BatchedMesh.prototype.onBeforeRender.call(this, a, b, cam, d, e); };
+          if (sAll) bm.userData.stoneAll = sAll;
           bm.perObjectFrustumCulled = true; bm.sortObjects = false;   // three's per-stone culling, each camera; opaque, no sort
           bm.castShadow = B.cast; bm.receiveShadow = true; bm.name = 'rocks:' + o.id;
           bm.userData.geos = gs;   // geometry id -> geometry (GATE MATLIB reads the stones back)
