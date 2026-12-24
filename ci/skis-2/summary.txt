@@ -1,4 +1,4 @@
-RUNNING skis-2: c done, p pending, m pending
+RUNNING skis-2: c done, p done, m pending
 c: 94b8f4cc99133e94dedf49c985d29fbce35a9bf7 (claude/pilot-probe-skis2)
 p: aa0c979305c5406367cf2a3e5334f2bc5a6f46c1 (claude/pilot-alti-uprun-1)
 m: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master)
@@ -28,12 +28,12 @@ GATE SKISARDENT: FAIL (2)
       says: 753.8 out-of-energy: the engine seized at t=754 s — engines stopped
 
 == p vs m, gate by shard (every GATE verdict line, log order):
-  SKISARDENT  | p: pending                                  | m: pending
-  ALTIPORT    | p: pending                                  | m: pending
-  WS109       | p: pending                                  | m: pending
-  UNIFY       | p: pending                                  | m: pending
-  PILOT       | p: pending                                  | m: pending
-  TAKEOFF     | p: pending                                  | m: pending
-  STOL        | p: pending                                  | m: pending
-  SKIS        | p: pending                                  | m: pending
-  ARCHETYPES  | p: pending                                  | m: pending
+  SKISARDENT  | p: FAIL (1)                                 | m: pending
+  ALTIPORT    | p: FAIL (1) / FAIL (2) / FAIL (3) / PASS    | m: pending
+  WS109       | p: PASS / PASS / PASS / PASS                | m: pending
+  UNIFY       | p: FAIL / FAIL / FAIL / FAIL                | m: pending
+  PILOT       | p: PASS / PASS / PASS                       | m: pending
+  TAKEOFF     | p: FAIL                                     | m: pending
+  STOL        | p: PASS                                     | m: pending
+  SKIS        | p: PASS                                     | m: pending
+  ARCHETYPES  | p: PASS / PASS / FAIL (3) / FAIL (1)        | m: pending
