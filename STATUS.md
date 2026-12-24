@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T12:27:16Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.10 3.45 4.15
+- State: ALIVE. Updated: 2026-12-24T12:36:33Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.61 3.33 3.91
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
@@ -86,6 +86,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-matonce-1 (fly helper) -> claude/ci-results-pl-matonce-1: DONE. 7 PASS, 0 FAIL, 1 NO VERDICT: MATONCE has no GATE line. Its check prints "MATONCE: PASS" without the "GATE " prefix (_matonce_check.js:100), so by the rule it gets no verdict; every row it prints reads ok. The base pl-matonce-2 follows on the helper.
 - pl-prelink-4 (fly helper) -> claude/ci-results-pl-prelink-4: DONE. 7 PASS, 2 FAIL: ROUNDTRIP (5) and FRAMECOST (15, master's known rows word for word). PROGRAMS SKIPPED-BROWSER.
 - deform-sizecg (Deform helper) -> claude/ci-results-deform-sizecg: DONE. Probe exit 0; SIZING NOT APPLIED: none. NAMED: cessna172r (past its aft limit already, 40.5 -> 40.5 % MAC) and pc6_drafting (already past, 49.5 -> 49.6). No card crosses a band edge or its aft limit because of the sizing.
 - deform-benchround (Deform helper) -> claude/ci-results-deform-benchround: DONE. FIX 6/6 PASS; BASE BENCHTORN FAIL (2), the 2 expected TORN rows; the other 5 PASS on both. BENCHTIME SKIPPED-TIMING, SHEETWORKER SKIPPED-BROWSER. Deform's expectation HOLDS: 2 of 28 notes lines change (superpetrel_V4_1 5.4 -> 5.5 g, stearman 4 -> 4.1 g), with the same member and verdict.
