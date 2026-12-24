@@ -14,21 +14,7 @@ TAILWHEEL   FAIL (1) | FAIL (1)
 TAKEOFF     FAIL | FAIL
 
 -- differing rows, word for word (rows of a gate that are on one side only)
-SNOWFLY
-  only on b:
-    TAKEOFF   FAIL   329.9 s
-    ALTIPORT  FAIL   641.5 s  [4 shards]
-    UNIFY     FAIL   601.7 s  [4 shards]
-    TAILWHEEL FAIL   405.6 s
-    SKIS      FAIL   105.3 s
-    SKISARDENT FAIL   919.0 s
-  only on B:
-    TAKEOFF   FAIL   379.4 s
-    ALTIPORT  FAIL   865.0 s  [4 shards]
-    UNIFY     FAIL   757.7 s  [4 shards]
-    TAILWHEEL FAIL   505.2 s
-    SKIS      FAIL   131.0 s
-    SKISARDENT FAIL   879.2 s
+(none: every gate has the same rows on both sides; the first push listed run_gates' timing table under SNOWFLY by mistake, now left out)
 
 -- SKISARDENT in full, b
 the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)

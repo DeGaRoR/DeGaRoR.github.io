@@ -14,21 +14,7 @@ TAILWHEEL   FAIL (1) | FAIL (1)
 TAKEOFF     FAIL | FAIL
 
 -- differing rows, word for word (rows of a gate that are on one side only)
-SNOWFLY
-  only on b:
-    TAKEOFF   FAIL   329.9 s
-    ALTIPORT  FAIL   641.5 s  [4 shards]
-    UNIFY     FAIL   601.7 s  [4 shards]
-    TAILWHEEL FAIL   405.6 s
-    SKIS      FAIL   105.3 s
-    SKISARDENT FAIL   919.0 s
-  only on B:
-    TAKEOFF   FAIL   379.4 s
-    ALTIPORT  FAIL   865.0 s  [4 shards]
-    UNIFY     FAIL   757.7 s  [4 shards]
-    TAILWHEEL FAIL   505.2 s
-    SKIS      FAIL   131.0 s
-    SKISARDENT FAIL   879.2 s
+(none: every gate has the same rows on both sides; the first push listed run_gates' timing table under SNOWFLY by mistake, now left out)
 
 -- SKISARDENT in full, b
 the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
@@ -62,6 +48,7 @@ GATE SKISARDENT: FAIL (2)
 === END PART b ===
 
 === the rest (h / q / m, HELPER-D) ===
+
 RUNNING skihold-1: h PASS 4 / FAIL 4 / NO VERDICT 0; m PASS 4 / FAIL 4 / NO VERDICT 0; h vs m: 1 gate(s) differ, 7 the same; q SKISARDENT not run yet, q direct 0 leg(s)
 refs (each fetched by full SHA, HEAD checked, node tools/build.js in flyDiy, the build never committed): h) 3f0b1e95b58ec178c02d84faa72a7ef2a0e39c14 (claude/pilot-skihold-1 = master 9bc7a13a5 + SKI-HOLD); q) 1772aaeac2a868415df742afcf48fbc289141dd4 (claude/pilot-probe-skihold = master + SKIS-FUEL 1+2 + SKI-HOLD; a probe, never to land); m) 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master)
 h and m: timeout 6000 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,SKISFLY,SKISARDENT,SNOWFLY,PILOT,UNIFY,ALTIPORT,TAILWHEEL > <h|m>_gates.log; a gate with no GATE line, exit code null or ETIMEDOUT rerun alone at --jobs=1 (<k>_rerun_<G>.log). q: run_gates --jobs=1 --only=SKISARDENT > q_skis.log, then node tools/_skis_ardent.js --trace <out>/q_tr > q_direct.log. Nothing edited.
