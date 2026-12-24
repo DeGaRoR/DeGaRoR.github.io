@@ -1,0 +1,11 @@
+=== tools/fixtures/test_copies/pc6_skis.json (loaded): fuel.litres 144 wing xLE 0.413 chord 1.910
+  as loaded    mass 1472.2 cgX 0.984 cg 29.9 % np 51.2 % SM 0.213
+      solo · full fuel           L 144 m 1472.2 cgX 0.984 cg 29.9 % SM 0.213
+      solo · reserves            L 22 m 1374.3 cgX 1.073 cg 34.6 % SM 0.166
+      full cabin · full fuel     L 144 m 2032.2 cgX 1.227 cg 42.6 % SM 0.088
+      full cabin · reserves      L 22 m 1934.3 cgX 1.303 cg 46.6 % SM 0.048
+  at 144 L     mass 1472.2 cgX 0.984 cg 29.9 % np 51.2 % SM 0.213
+      solo · full fuel           L 144 m 1472.2 cgX 0.984 cg 29.9 % SM 0.213
+      solo · reserves            L 22 m 1374.3 cgX 1.073 cg 34.6 % SM 0.166
+      full cabin · full fuel     L 144 m 2032.2 cgX 1.227 cg 42.6 % SM 0.088
+      full cabin · reserves      L 22 m 1934.3 cgX 1.303 cg 46.6 % SM 0.048

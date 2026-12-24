@@ -14,3 +14,9 @@ card fuel {"litres": 144, "tank": "wing"} energy null
 B pc6mac exit 0
 B skistance exit 0
 B skis exit 0 08:44:54
+##### C 08:44:57
+ 1 file changed, 5284 insertions(+), 1 deletion(-)
+card fuel {"litres": 144, "tank": "nose"} energy {"vessels": [{"bay": "nose", "capacity": 45, "along": null, "lv": null, "rot": 0, "form": "box", "dims": null}]}
+C pc6mac exit 0
+C skistance exit 0
+C skis exit 0 09:12:07
