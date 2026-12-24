@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T23:39:05Z (UTC)
+- updated: 2026-12-24T23:57:46Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -46,7 +46,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- reds-fullb2-5a (from * A0 REDS, A0's priority) RUNNING here since 23:36:02Z, one lane, own container; ref 3d854a84c (built by line 00, never committed); 14 lines; RUNNING summary pushed at start; lines 00-02 done (02: 11 PASS) -> claude/ci-results-reds-fullb2-5a
+- reds-fullb2-5a (from * A0 REDS, A0's priority) RUNNING here since 23:36:02Z, one lane, own container; ref 3d854a84c (built by line 00, never committed); 14 lines; RUNNING summary pushed at start; at 23:57Z 6 of 14 lines done: PASS 29 / FAIL 1 / NO VERDICT 0 / SKIPPED 2 -> claude/ci-results-reds-fullb2-5a
 - perf-garage-4 (from * A0 Assist, LANDING; card 46f3f1d930 vs base ca43f895e6, each built; 18 node gates, GARAGEBUGS-PAGE/GARAGETAPS/PHONETAP SKIPPED-BROWSER; INSTANTREL alone): on helper roster-cards, STARTED ~22:20Z (card build ee65cb6085aa, base build 8b838bdbeada) -> claude/ci-results-perf-garage-4
 - deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M on baron-1 since 12:41Z -> claude/ci-results-deform-sizedgates2-m: at 18:40Z batches 01-09 done, master build 9a046efa875a, ABSENT-ON-M: SIZECORE, SIZING; ~20 h more. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
