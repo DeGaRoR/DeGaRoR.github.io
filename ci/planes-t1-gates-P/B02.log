@@ -1,0 +1,31 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SPAWNSEAT,SIMWORKER-START,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS
+start 2026-12-24T02:56:44Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+[run_gates] 0/11 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 330 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 360 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 390 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 420 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 450 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 6 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 36 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 66 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 96 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 126 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 156 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 186 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 216 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 246 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 276 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 12 s, LIGHTWING 12 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 42 s, LIGHTWING 42 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 72 s, LIGHTWING 72 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 102 s, LIGHTWING 102 s
