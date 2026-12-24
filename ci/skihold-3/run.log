@@ -9,3 +9,4 @@ B3 build rc=0
 B3 stage1 SKISARDENT rc=1 end Thu Dec 24 15:21:05 UTC 2026
 B3 stage1 direct rc=0 end Thu Dec 24 15:30:17 UTC 2026
 B3 stage2 start Thu Dec 24 16:24:05 UTC 2026, HEAD baabc42f44b27a866a806536b2f4733087667f8c
+B3 stage2 rc=1 end Thu Dec 24 17:10:22 UTC 2026
