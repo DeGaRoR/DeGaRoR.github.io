@@ -1,0 +1,5 @@
+job settle-b from * Garage, for A0 (settle cost in ms)
+ref a1b056900e9554a736d78241fe359a2e9482b064 (claude/garage-settle-probe; built here once, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T01:18:30Z
+NOTE: (1) _settle_cost.js > cost.txt, then (2) BAKE_SETTLE=1 run_gates > settle2.log, back to back. LOAD WARNING: this worker's stone-core-a (run_gates --jobs=2, a long node battery for * World) runs on the same machine during both steps, so millisecond costs carry that neighbour's load.
