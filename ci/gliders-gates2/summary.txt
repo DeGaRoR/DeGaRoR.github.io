@@ -1,4 +1,4 @@
-IN PROGRESS (2 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (3 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -21,16 +21,16 @@ STEADY20               PASS
 SCENERYLIGHTS          PASS
 AA                     PASS
 POSTFX                 PASS
-INPUT                  RUNNING
-ATMOS                  RUNNING
-HYPOT                  RUNNING
-BEAMSIMD               RUNNING
-SUBSTEP                RUNNING
-PACE                   RUNNING
-FLIGHTREC              RUNNING
-RECDIVERGE             RUNNING
-AUDIO                  RUNNING
-BOOMBOX                RUNNING
+INPUT                  PASS
+ATMOS                  PASS
+HYPOT                  PASS
+BEAMSIMD               PASS
+SUBSTEP                PASS
+PACE                   PASS
+FLIGHTREC              PASS             PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+RECDIVERGE             PASS
+AUDIO                  PASS
+BOOMBOX                PASS
 MIXLEAD                PENDING
 DAY                    PENDING
 CLOCK                  PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 450, SKIPPED-BROWSER: 23, PASS: 20, RUNNING: 10, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 450, PASS: 30, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 (none yet)
