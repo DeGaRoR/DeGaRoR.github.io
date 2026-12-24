@@ -1,4 +1,4 @@
-JOB livery-engcfg-1 (from * Livery, for A0 Assist), run by [CLOUD] WORKER-9 (partial: side R running)
+JOB livery-engcfg-1 (from * Livery, for A0 Assist), run by [CLOUD] WORKER-9 (partial: side R done, M running)
 script: jobs/livery_engcfg_1.sh on claude/livery-jobs @2b7d3a7d67971610de98bee9524e5d17c9ba6849, sha1 9b2fd70e728e18fe70f05426976bfd8ea782497a, run UNEDITED: cd <full clone root> && bash livery_engcfg_1.sh
 clone: /workspace/DeGaRoR.github.io (full, not shallow); its worktree: ../livery-engcfg-wt
 start 2026-12-24T03:49:48Z
