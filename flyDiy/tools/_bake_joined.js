@@ -116,20 +116,21 @@ function bakeOnce(spec0, opt) {
 }
 // SETTLE PROBE (not to land; A0 23 Dec: measure before proposing): BAKE_SETTLE=1 rebuilds the card - a build with no
 // row change, as the page's next build - until its joined spec stops changing (at most 4 builds); the bakes counted
-let SETTLE_N = 0, SETTLE_EXTRA = 0;
+let SETTLE_N = 0, SETTLE_EXTRA = 0, SETTLE_MS0 = 0, SETTLE_MSX = 0;
 function bakeJoined(spec0, opt) {
   let r = bakeOnce(spec0, opt);
+  if (process.env.BAKE_SETTLE) SETTLE_MS0 += r.ms;
   if (!process.env.BAKE_SETTLE || (opt && opt.slider)) return r;
   SETTLE_N++;
   for (let i = 1; i < 4; i++) {
     const h = JSON.stringify(r.spec), r2 = bakeOnce(spec0, Object.assign({}, opt, { slider: true }));
-    SETTLE_EXTRA++;
+    SETTLE_EXTRA++; SETTLE_MSX += r2.ms;
     r2.ms += r.ms; r = r2;
     if (JSON.stringify(r.spec) === h) break;
   }
   return r;
 }
-if (process.env.BAKE_SETTLE) process.on('exit', () => { try { process.stderr.write('SETTLE-COUNT bakes ' + SETTLE_N + ' extra builds ' + SETTLE_EXTRA + '\n'); } catch (e) {} });
+if (process.env.BAKE_SETTLE) process.on('exit', () => { try { process.stderr.write('SETTLE-COUNT bakes ' + SETTLE_N + ' extra builds ' + SETTLE_EXTRA + ' first ms ' + SETTLE_MS0 + ' extra ms ' + SETTLE_MSX + '\n'); } catch (e) {} });
 
 function bakeCard(key) {
   const { D } = loadPanel();
