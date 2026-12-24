@@ -1,0 +1,64 @@
+pl-ts-1 (d3379893c, TREE-SETTLE on) - the rows asked for; control pl-tf5-2 (c361a101f, an ancestor; its cmd ran FRAMECOST only)
+
+== ROUNDTRIP 'come to rest at the stand' rows (rest, cap, fill queued), word for word, pl-ts-1 ==
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":1500,"ms":14552,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":356,"naps":0,"held":{"geo":356,"fill":352,"cover":32,"grass":4,"rocks":43,"hlod":18,"hit":4,"count":1},"last":{"geo":[1500,14552],"fill":[1332,14418],"cover":[63,1448],"grass":[7,222],"rocks":[96,1899],"hlod":[39,944],"hit":[7,222],"count":[1351,14458]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":1492,"ms":14134,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":344,"naps":0,"held":{"geo":344,"fill":340,"cover":29,"grass":4,"rocks":40,"hlod":18,"hit":4,"count":1},"last":{"geo":[1492,14134],"fill":[1296,13972],"cover":[63,1371],"grass":[7,222],"rocks":[96,1818],"hlod":[39,942],"hit":[7,222],"count":[1300,14012]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+(control: ROUNDTRIP not in pl-tf5-2's run)
+
+== FRAMECOST stand/world.grHeight, cub and cessna ==
+-- pl-ts-1:
+-- pl-tf5-2:
+  FAIL cub stand/world.grHeight rose 2 -> 2066.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.grHeight rose 0 -> 2856.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+(a passing row prints nothing in a non-verbose run; the table rows below carry the numbers either way)
+-- table rows, pl-ts-1:
+    stand/world.grHeight                                  2          0  
+    stand/world.grHeight                                  0        5.5  ALLOW
+-- table rows, pl-tf5-2:
+    stand/world.grHeight                                  2     2066.5  RED
+    stand/world.grHeight                                  0     2856.5  RED
+
+== FRAMECOST boot step 'settle' rows (baseline / now / mark), word for word, in log order ==
+-- pl-ts-1:
+    boot/garage:settle/bytes.bufferData            18896680   31388960  ALLOW
+    boot/garage:settle/bytes.uniforms                555916    2338316  ALLOW
+    boot/garage:settle/draws.total                     6385      20069  ALLOW
+    boot/garage:settle/gl.calls                       40211     134193  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        348  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        35814      75377  ALLOW
+    boot/garage:settle/world.grHeight               9117481   10903061  ALLOW
+    boot/garage:settle/world.terrainH               8197637    8051866  down
+    boot/garage:settle/bytes.bufferData            18896680   31388960  ALLOW
+    boot/garage:settle/bytes.uniforms                555916    2368908  ALLOW
+    boot/garage:settle/draws.total                     6385      20304  ALLOW
+    boot/garage:settle/gl.calls                       40211     135068  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        348  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        37089      77191  ALLOW
+    boot/garage:settle/world.grHeight               9117484   10538581  ALLOW
+    boot/garage:settle/world.terrainH               8197637    7676074  down
+-- pl-tf5-2:
+    boot/garage:settle/bytes.bufferData            18896680   31388960  ALLOW
+    boot/garage:settle/bytes.uniforms                555916    2217996  ALLOW
+    boot/garage:settle/draws.total                     6385      19493  ALLOW
+    boot/garage:settle/gl.calls                       40211     137713  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        348  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        35814      56761  ALLOW
+    boot/garage:settle/world.grHeight               9117481    7171565  down
+    boot/garage:settle/world.terrainH               8197637    6141096  down
+    boot/garage:settle/bytes.bufferData            18896680   31388960  ALLOW
+    boot/garage:settle/bytes.uniforms                555916    2265868  ALLOW
+    boot/garage:settle/draws.total                     6385      19873  ALLOW
+    boot/garage:settle/gl.calls                       40211     139326  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        348  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        37089      58544  ALLOW
+    boot/garage:settle/world.grHeight               9117484    6866047  down
+    boot/garage:settle/world.terrainH               8197637    5790298  down
+
+== FRAMECOST: card GATE FRAMECOST
+GATE FRAMECOST: FAIL (17) | control GATE FRAMECOST
+GATE FRAMECOST: FAIL (19)
+== card-only FAIL rows vs pl-tf5-2: see addendum_vs_pl-tf5-2.txt (numbers masked; gates the control did not run count every card FAIL row as card-only)
