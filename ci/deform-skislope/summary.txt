@@ -1,6 +1,6 @@
-INTERIM (A and B final; C running): A fix 8 PASS / 3 FAIL, base 7 PASS / 4 FAIL | B up8-minus-flat decel fix +3.00 (bands 2-3: +0.77 / +0.78) vs base +0.28; parked slide fix 796.76 m vs base 0 m | C pending
+INTERIM (A and B final; C running): A fix 9 PASS / 2 FAIL, base 8 PASS / 3 FAIL | B up8-minus-flat decel fix +3.00 (bands 2-3: +0.77 / +0.78) vs base +0.28; parked slide fix 796.76 m vs base 0 m | C pending
 
-A) The 11 ski / ground gates: FIX 8 PASS, 3 FAIL (TOW shard 0, SKISARDENT (2)) ; BASE 7 PASS, 4 FAIL (TOW shard 0, SKISARDENT (1), SNOWMUDFX (1)).
+A) The 11 ski / ground gates: FIX 9 PASS, 2 FAIL (TOW (shard 0), SKISARDENT (2)) ; BASE 8 PASS, 3 FAIL (TOW (shard 0), SKISARDENT (1), SNOWMUDFX (1)).
    Exact per gate (fix | base): SKIS PASS|PASS; SKISFLY PASS|PASS; SKISEL PASS|PASS (*); SKISARDENT FAIL (2)|FAIL (1); SNOWFLY PASS|PASS; SOFTGROUND PASS|PASS;
    SNOWMUDFX PASS|FAIL (1); SLOPE PASS|PASS; TOW FAIL (shard 0/3; shards 1, 2 PASS)|FAIL (the same); ROUGHWHEEL PASS|PASS; MICRO PASS|PASS.
    (*) SKISEL in the joint run: its children were killed by the kernel for lack of memory on BOTH sides ("child simw exit null SIGKILL") = NO VERDICT there;
