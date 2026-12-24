@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-24T03:54:59Z (UTC)
+- state: busy
+- updated: 2026-12-24T06:21:31Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 03:54Z livery-census-1 DECLINED (headless Chrome)
+- running job: reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, brutus-1 9bc7a13a5..df5e50ba9, ROUNDTRIP first-40-frames row)
+- last progress: 06:21Z reds-rtbis-1 #2 started
 - queue: empty
 
 ## Finished jobs
