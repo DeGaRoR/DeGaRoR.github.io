@@ -8,3 +8,5 @@ line 03 start 2026-12-24T22:02:31Z: node tools/run_gates_long.js --no-build --jo
 line 03 exit 0 end 2026-12-24T22:04:02Z kills so far 0
 line 04 start 2026-12-24T22:04:05Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PILLAR,POD,DRIVE-TRIP,REALBAND,STICKERFIT
 line 04 exit 0 end 2026-12-24T22:35:20Z kills so far 0
+line 05 start 2026-12-24T22:35:22Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
+line 05 exit 1 end 2026-12-24T22:55:23Z kills so far 0

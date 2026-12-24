@@ -1,4 +1,4 @@
-RUNNING: 4 of 13 lines done; so far PASS 28 / FAIL 0 / NO VERDICT 0
+RUNNING: 5 of 13 lines done; so far PASS 33 / FAIL 2 / NO VERDICT 0
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -30,3 +30,12 @@ POD | line 4 | GATE POD: PASS
 DRIVE-TRIP | line 4 | GATE DRIVE-TRIP: PASS
 REALBAND | line 4 | GATE REALBAND: PASS
 STICKERFIT | line 4 | GATE STICKERFIT: PASS
+PAGERIG | line 5 | GATE PAGERIG: PASS
+CARDS | line 5 | GATE CARDS: FAIL
+    FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+GARAGERES | line 5 | GATE GARAGERES: PASS
+LAZY | line 5 | GATE LAZY: FAIL (1)
+    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+TREEHIT | line 5 | GATE TREEHIT: PASS
+CTXRESTORE | line 5 | GATE CTXRESTORE: PASS
+ROCKMAP | line 5 | GATE ROCKMAP: PASS
