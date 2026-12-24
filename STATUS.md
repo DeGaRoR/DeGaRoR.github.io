@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T20:14:09Z (UTC)
+- updated: 2026-12-24T20:52:20Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -8,8 +8,8 @@
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
   - heads-1: B1-B24 -> claude/ci-results-gliders-gates2. At 18:30Z: 14 batches done, 123 PASS / 17 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT, FLIGHTQ, DESTTO, ROUTE, TOW, TREECRASH, DMGGEAR, SKISARDENT), no kills or NO VERDICT. Its B15-B24 hold long DMG*/BOOTLIFT gates.
-  - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b. At 18:07Z, B25-B32 done: 66 PASS, 4 FAIL (DESIGNCHECK '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)'; PROPCLEAR 'archaeopteryx disc 0.097 m over the ground ... needs >= 0.1'; JOINPARITY 3 rows, metal Cessna node/page mass; ENGINEDIALS 'MISSING: ruppert_e105'), 0 CUT, 0 NO VERDICT. B33 running.
-  - nine63-d: B39-B51 -> ...-c. It went idle and disconnected before starting, so B39-B51 have NOT run; re-sent to it at 16:42Z.
+  - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b: DONE 20:51Z, 123 PASS / 7 FAIL / 0 CUT / 0 NO VERDICT (FAILs: DESIGNCHECK, PROPCLEAR, JOINPARITY x3, ENGINEDIALS, ARCHETYPES shards 2-3 'Caravan-alike: the circuit completes - null', PILOTMATRIX 6 regressed 'cub:HOME:x2: verdict true -> warn', APSMOOTH 'cub level HOME,w3 ... before the capture 2.8 s (worst 8.01 m)'; all 18 DERIVED + 4 OPENORDER shards PASS). Earlier, at 18:07Z, B25-B32: 66 PASS, 4 FAIL (DESIGNCHECK '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)'; PROPCLEAR 'archaeopteryx disc 0.097 m over the ground ... needs >= 0.1'; JOINPARITY 3 rows, metal Cessna node/page mass; ENGINEDIALS 'MISSING: ruppert_e105'), 0 CUT, 0 NO VERDICT. B33 running.
+  - B39-B51 -> claude/ci-results-gliders-gates2-c: nine63-d never started them (idle, disconnected); handed to garageids-2 at 21:00Z.
   - WORKER-9 merges the three into claude/ci-results-gliders-gates2's summary.txt, first line DONE when complete. No 6th helper can be made (the user's limit of 5); if nine63-d doesn't wake, WORKER-9 runs B39-B51 here after reds-fulltip-5.
  (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -53,7 +53,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- gliders-gates2 B39-B51 (nine63-d never started them): HERE after reds-fulltip-5, unless nine63-d wakes first -> claude/ci-results-gliders-gates2-c
+- reds-fullb2-5 (from * A0 REDS, LANDING: next after reds-fulltip-5; 3d854a84c sources only, the list's own build line; fullb2/reds-fullb2-5.txt @ b69015bae; fresh worktree) -> claude/ci-results-reds-fullb2-5
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
 
