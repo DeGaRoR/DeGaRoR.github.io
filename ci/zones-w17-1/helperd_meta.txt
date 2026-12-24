@@ -16,3 +16,7 @@ A: unknown-id check: run_gates: unknown gate id(s) in --only: ZZ-NO-SUCH-GATE
 A: ids missing on this side: none
 A: line A1 start 2026-12-24T19:16:59Z: --jobs=2 --only=TUTORFLY,SKISARDENT,TERRAINMATCH,TAILWHEEL,UNIFY
 A: line A1 end ===== EXIT 1 2026-12-24T20:00:34Z; to rerun alone: none
+A line pushed: fccf476c2f CI zones-w17-1: steps 2-3 (A lines in: A1): A 1 pass 4 fail 18 nv, B 12 pass 9 fail 1 nv, NEW 0 GONE 28 SAME 23 20:00:38
+A: 497118745d5f415bd374390d1e85d3a39899316f already checked out (HEAD verified) 2026-12-24T20:00:50Z
+A: line A2 start 2026-12-24T20:00:50Z: --jobs=2 --only=ALTIPORT,WS109,TAXICLEAR,PREMCOOK,LINEUP,ROUTE,TAKEOFF
+2026-12-24T20:51:06Z zones-w17-1 DROPPED (* World / A0, via WORKER-2): line A2 stopped by hand (my pids 16157/16196/16197 + their node children); A3, A4, B's RWYTREES rerun and the w17 trace not run
