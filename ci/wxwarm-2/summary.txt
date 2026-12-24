@@ -20,5 +20,8 @@ FRAMECOST FAIL   [GATE FRAMECOST: FAIL (17)]
       FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
       FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+ROUNDTRIP FAIL   [GATE ROUNDTRIP: FAIL (2)]
+      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 1 / 0 / 0)
+      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 1 / 0 / 0)
 
-totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+totals: 0 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
