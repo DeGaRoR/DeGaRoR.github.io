@@ -1,0 +1,5 @@
+job: twin-boot-1 (from * Twin Otter perf, via A0 Integration)
+sha: ec535b630574bb647259f11519992b8f65f2f5cb
+ref: claude/twinotter-perf-wip
+plan: box, ALONE, after skihold-3 box half; [build] uncommitted; the job cmd loop run literally except its commit/push (push.sh partial per iteration, ci files only, no branch history pushed)
+out: claude/ci-results-twin-boot-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
