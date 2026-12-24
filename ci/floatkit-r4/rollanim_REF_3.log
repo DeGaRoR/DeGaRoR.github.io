@@ -1,0 +1,14 @@
+===== ROLLANIM alone REF run 3 2026-12-24T09:22:56Z: run_gates --jobs=1 (nothing else on the box)
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0) — 96.1 check
+GATE ROLLANIM: FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0))
+(exit code 1)
+
+──────── summary ────────
+ROLLANIM  FAIL    41.0 s
+total             41.0 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T09:23:37Z
