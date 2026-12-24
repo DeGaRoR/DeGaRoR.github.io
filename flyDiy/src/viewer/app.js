@@ -23075,6 +23075,10 @@
           if (!e) { e = { mw: new Float64Array(16).fill(NaN), m: null, g: null, v: -1, ver: 0, still: f, ok: false, okAt: -1, batched: false, key: '', seen: f }; B.per.set(o, e); }
           e.seen = f;
           if (o.material !== e.m || o.geometry !== e.g || sweep || e.okAt < 0) { e.ok = !gOrd && eligible(o, rl); e.okAt = f; }
+          // (a mesh with a drawn child is drawn as it is - the editor's part highlight hangs its fill and edges ON the layer mesh
+          // (editor.js hiBuild: o.add(m)), and hiding a merged member hides its children: the hover / selection would vanish.
+          // Read every frame, so the chunk drops in the very render the highlight appears; re-read when the child goes - Perf Lead)
+          if (e.ok && o.children.length) { const ch = o.children; for (let i = 0; i < ch.length; i++) if (ch[i].visible) { e.ok = false; e.okAt = -1; break; } }
           // (a change re-reads the eligibility at once: a skin moved off its identity matrix may no longer be frame-merged)
           if (e.ok) { const ch = changed(o, e); if (ch) { e.still = f; e.ok = !gOrd && eligible(o, rl); }
             if (e.ok && (ch || sweep)) { const k = keyOf(o, f, e.ok); if (k !== e.key) { e.key = k; e.still = f; } } }

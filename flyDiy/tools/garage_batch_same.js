@@ -21,8 +21,11 @@
   const cam = new THREE.PerspectiveCamera(35, W / H, 0.01, 500);
   const sph = (yaw, el, dist, at) => { const y = yaw * Math.PI / 180, e = el * Math.PI / 180;
     return { pos: new THREE.Vector3(at.x + dist * Math.cos(e) * Math.sin(y), at.y + dist * Math.sin(e), at.z + dist * Math.cos(e) * Math.cos(y)), at: at.clone() }; };
+  // (shadow: the floor under the aeroplane from above, its own shadow in the frame - Perf Lead: the depth pass must draw the
+  // copies with the same shadow flags)
+  const floorAt = new THREE.Vector3(ctr.x, box.min.y, ctr.z);
   const views = [Object.assign({ name: 'whole-a' }, sph(38, 12, rad * 3.0, ctr)), Object.assign({ name: 'whole-b' }, sph(220, 10, rad * 3.0, ctr)),
-    Object.assign({ name: 'plan' }, sph(10, 80, rad * 3.0, ctr))];
+    Object.assign({ name: 'plan' }, sph(10, 80, rad * 3.0, ctr)), Object.assign({ name: 'shadow' }, sph(150, 55, rad * 2.6, floorAt))];
   const aim = v => { cam.position.copy(v.pos); cam.lookAt(v.at); cam.updateMatrixWorld(true); };
   // warm: the STILL frames, then until every chunk is merged (BUDGET per render), at most 400 small draws
   aim(views[0]); let warm = 0; for (; warm < 400; warm++) { draw0(small, cam, true); if (warm > B.STILL + 2 && B.deferred === 0) break; }
@@ -34,9 +37,23 @@
   const cmp = (a, b) => { let n = 0, n2 = 0, mx = 0; for (let i = 0; i < a.length; i += 4) { let dd = 0; for (let c = 0; c < 3; c++) dd = Math.max(dd, Math.abs(a[i + c] - b[i + c])); if (dd) { n++; if (dd > 1) n2++; if (dd > mx) mx = dd; } } return { px: n, beyond1: n2, max: mx }; };
   const lit = a => { let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] > 30) n++; return n; };
   const out = { stats: st, warm, views: [] };
+  out.shadows = !!(R.shadowMap && R.shadowMap.enabled);
   for (const v of views) { aim(v); const a = shot(true), a2 = shot(true), b = shot(false); out.views.push({ name: v.name, lit: lit(a), floor: cmp(a, a2), batch: cmp(a, b) }); }
+  // HIGHLIGHT (Perf Lead): the editor's part highlight hangs its fill ON the layer mesh (editor.js hiBuild: o.add(m), renderOrder
+  // 6, edHi). One merged member, of the biggest chunk, gets that overlay (the editor's own fill settings); the batch must let the
+  // member out at once, so ON draws the overlay as OFF does
+  { let host = null, hk = '', big = 0; for (const [k, g] of B.groups) if (g.mesh && g.members.length > big) { big = g.members.length; host = g.members[0]; hk = k; }
+    if (host) {
+      const hm = new THREE.MeshBasicMaterial({ color: 0xffa040, transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      const ov = new THREE.Mesh(host.geometry, hm); ov.renderOrder = 6; ov.userData.edHi = 1; host.add(ov); ov.updateMatrixWorld(true);
+      const hb = new THREE.Box3().setFromObject(host), hc = hb.getCenter(new THREE.Vector3()), hr = Math.max(0.2, hb.getSize(new THREE.Vector3()).length() / 2);
+      const v = Object.assign({ name: 'highlight' }, sph(35, 25, Math.max(hr * 2.6, rad * 0.8), hc)); aim(v);
+      const a = shot(true), memberOut = B.per.get(host) ? !B.per.get(host).batched : true, a2 = shot(true), b = shot(false);
+      out.views.push({ name: v.name, chunk: hk.slice(0, 60), memberOut, lit: lit(a), floor: cmp(a, a2), batch: cmp(a, b) });
+      host.remove(ov); hm.dispose();
+    } }
   rt.dispose(); small.dispose(); B.on = onWas;
-  const bad = out.views.filter(v => v.batch.px > 0 || v.floor.px > 0);
+  const bad = out.views.filter(v => v.batch.px > 0 || v.floor.px > 0 || v.memberOut === false);
   out.verdict = !st.groups ? 'NOTHING MERGED (check the batch is eligible here)' : bad.length ? bad.length + ' view(s) NOT identical' : 'identical';
   return JSON.stringify(out);
 })()
