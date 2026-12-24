@@ -1,6 +1,6 @@
 // GLIDERS (WS-524) repro probe: the game's own glider files (the plane list's, through _load_build's game chain), each
 // launch the page offers, the pilot to the Glider Field (w23). Mirrors app.js towTick / pushTick / winch and GATE TOW / WINCH.
-// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--build=<file.json>] [--sizemap=<file.json>] [--rule=<key>=<v>,..] [--watch=<beam,..>@<t0>]
+// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--build=<file.json>] [--sizemap=<file.json>] [--rule=<key>=<v>,..] [--watch=<beam,..>@<t0>] [--beams=<i,..>]
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), T = __dirname;
@@ -57,6 +57,10 @@ if (arg('sizemap')) { if (typeof C.genSizeMapSet !== 'function') { console.error
   console.log('SIZEMAP ' + arg('sizemap') + ': ' + Object.keys(SM).length + ' entries set' + (r != null ? ' (' + JSON.stringify(r).slice(0, 120) + ')' : '')); }
 const SPEC_IN = C.genMigrateSpec(lb.spec);
 const def = C.buildGen(SPEC_IN);
+// --beams=<i,..> (* Deform 24 Dec: the members' ends, class, material and seam - the skid wires' question) printed after the build
+if (arg('beams')) for (const s of String(arg('beams')).split(',')) { const i = +s, bm = def.beams[i]; if (!bm) { console.log('BEAM ' + s + ' none (the build has ' + def.beams.length + ')'); continue; }
+  const A = bm.a ?? bm[0], B = bm.b ?? bm[1], na = def.nodes[A], nb = def.nodes[B], P = n => n && n.p ? n.p.map(v => +v.toFixed(3)) : null;
+  console.log('BEAM ' + i + ' ' + A + ' ' + (na && na.tag) + ' ' + JSON.stringify(P(na)) + ' - ' + B + ' ' + (nb && nb.tag) + ' ' + JSON.stringify(P(nb)) + ' cls ' + bm.cls + ' mat ' + (bm.mat || '-') + ' seam ' + (bm.seam || '-') + ' L ' + (+(bm.L || 0)).toFixed(3) + ' k ' + Math.round(bm.k || 0)); }
 // THE MAP'S FRAME (* Deform 23 Dec: a map is keyed by node INDEX pairs - on a card that numbers its nodes differently the
 // matched keys land on OTHER members, silently; gliders-size1's LS4 took +42 kg so): the map's signature 'of' (spec.sizing's,
 // tools/size_cards.js) against genSizeSig over THIS build's members with the map undone - a mismatch refuses the flight
