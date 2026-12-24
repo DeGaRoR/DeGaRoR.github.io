@@ -1388,6 +1388,25 @@ function mount(host, ctx) {
     rows.section(insp, 'THE SCENERY');   // (G2890: the scenery editor's record)
     rows.note(insp, rec.name || '(unnamed)');
     rows.note(insp, PG.LAYERS.filter(k => rec.layers[k].length).map(k => k + ' ' + rec.layers[k].length).join(' · ') || 'nothing yet — pick a tab, a tool, and click the ground');
+    // PARKING & ZONES (SCENERY-EDIT-OPEN, A0 24 Dec, the browser proof: a car park was 'a15' among 255 areas): every area that is a
+    // place - a car park, an aeroplane park, a hangar's spawn... - by its NAME, A-Z, a filter box over it; a row selects and frames it
+    // (the areas' own rows below as ever). Only where the core reads zones (WS-541 zonesOf); none, no section
+    const ZS = typeof PG.zonesOf === 'function' ? PG.zonesOf(rec).slice().sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id))) : [];
+    if (ZS.length) {
+      const d = $('details', { class: 'pr-outline' }); d.appendChild($('summary', { text: 'PARKING & ZONES · ' + ZS.length })); insp.appendChild(d);
+      const TYPE = { car_park: 'car park', plane_park: 'aeroplane park', pax: 'passengers', freight: 'freight', fuel: 'fuel', hangar_spawn: 'hangar' };
+      const q = $('input', { class: 'pr-filter', type: 'search', placeholder: 'find by name', title: 'type part of a name' }); d.appendChild(q);
+      const list = $('div'); d.appendChild(list);
+      const draw = () => { list.textContent = ''; const t = String(q.value || '').trim().toLowerCase();
+        for (const z of ZS) { const nm = String(z.name || z.id), ty = TYPE[z.type] || z.type || '';
+          if (t && nm.toLowerCase().indexOf(t) < 0 && ty.indexOf(t) < 0) continue;
+          const r = $('div', { class: 'r item', style: 'cursor:pointer' }); r.appendChild($('span', { class: 'k', text: nm + (ty ? ' · ' + ty : ''), title: z.id }));
+          r.onclick = () => { const e = PG.findById(rec, z.id); select(z.id); if (e && ctx.cameras && ctx.cameras.frame) { const b = bboxOf(e); if (b) ctx.cameras.frame(b); } };
+          list.appendChild(r); } };
+      q.addEventListener('input', draw); q.addEventListener('keydown', ev => ev.stopPropagation());   // (the editor's own keys - Del, F, Ctrl+Z - stay out of the box)
+      draw(); if (OUTLINE_OPEN === 'zones-by-name' || OUTLINE_OPEN === null) d.setAttribute('open', '');
+      d.addEventListener('toggle', () => { if (d.open) OUTLINE_OPEN = 'zones-by-name'; });
+    }
     const groups = [['areas', 'AREAS', e => PG.areaLabel(e)], ['runways', 'RUNWAYS', e => e.name || ''], ['roads', 'ROADS', e => (e.cls || '') + ' ' + (+e.w || 3.6).toFixed(1) + ' m'], ['zones', 'ZONES', e => e.kind],
                     ['sites', 'SITES', e => e.name || ''], ['objects', 'OBJECTS', e => e.kind + ' ' + (e.key || '')], ['terrain', 'TERRAIN (lines and the rest)', e => e.kind], ['surface', 'SURFACES', e => ''], ['material', 'MATERIALS', e => e.look || e.set || ''],
                     ['exclude', 'EXCLUSIONS', e => (e.what || []).join(', ')], ['ttype', 'COVERS', e => ''], ['links', 'LINKS', e => e.kind], ['sounds', 'SOUNDS', e => String(e.key).slice(4) + (e.on === false ? ' (off)' : '')]];
@@ -2857,10 +2876,13 @@ function mount(host, ctx) {
   }, true);
 
   let downAt = null, swallowClick = false;
-  view.addEventListener('mousedown', ev => { if (!active) return; if (ev.button === 0) { downAt = [ev.clientX, ev.clientY]; if (onDown(ev)) ev.stopPropagation(); } });
+  // (SCENERY-EDIT-OPEN, the browser proof 24 Dec: the press too, like the click below, only on the sheet itself or its canvas - the rail,
+  //  the strip and the palette stand inside the sheet, and a press on the FILE tab grabbed the runway under it and selected it)
+  const onSheet = ev => ev.target === view || ev.target === view.querySelector('canvas');
+  view.addEventListener('mousedown', ev => { if (!active || !onSheet(ev)) return; if (ev.button === 0) { downAt = [ev.clientX, ev.clientY]; if (onDown(ev)) ev.stopPropagation(); } });
   addEventListener('mousemove', ev => { if (active) onMove(ev); });
   addEventListener('mouseup', ev => { if (!active) return; if (swallowClick) { swallowClick = false; downAt = null; return; } if (onUp()) return; if (ev.button === 0 && downAt && Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) < 4 && (ev.target === view || ev.target === view.querySelector('canvas'))) onClick(ev); downAt = null; });   // the sheet itself, or the bench's canvas in it - never a plate or a pill over it (G398.1)
-  view.addEventListener('dblclick', ev => { if (active && ev.button === 0) onDblClick(ev); });
+  view.addEventListener('dblclick', ev => { if (active && ev.button === 0 && onSheet(ev)) onDblClick(ev); });
   addEventListener('keydown', ev => { if (active) onKey(ev); });
 
   // the record the host hands in (the game's: the one its world composed at the boot) comes first; else the wip slot
