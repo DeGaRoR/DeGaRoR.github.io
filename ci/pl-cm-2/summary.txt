@@ -1,0 +1,5 @@
+pl-cm-2 at 05f587aa4645ec1a71d0c687dc021110236c958f (rev 05f587aa4645ec1a71d0c687dc021110236c958f); a probe (page in node), not a gate; local build e65779190aa5, not committed; alone on the box; command run exactly as given
+exit code: 0 (neither census threw: no stderr beyond the build line)
+ci_cessna.json: build cessna, n 317, rigs 83, 143037 bytes, one line of JSON (the census stdout, redirected by the cmd); top keys: build,n,rigs,drawnMain,drawnRt,cabinFar,cam,gfx,list
+ci_cub.json: build cub, n 288, rigs 85, 129320 bytes, one line of JSON (the census stdout, redirected by the cmd); top keys: build,n,rigs,drawnMain,drawnRt,cabinFar,cam,gfx,list
+log.txt is the build line only.
