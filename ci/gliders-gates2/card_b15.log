@@ -1,0 +1,842 @@
+[run_gates] 0/10 jobs done · running DMGWIND 30 s
+[run_gates] 0/10 jobs done · running DMGWIND 60 s
+[run_gates] 0/10 jobs done · running DMGWIND 90 s
+[run_gates] 0/10 jobs done · running DMGWIND 120 s
+[run_gates] 0/10 jobs done · running DMGWIND 150 s
+[run_gates] 0/10 jobs done · running DMGWIND 180 s
+[run_gates] 0/10 jobs done · running DMGWIND 210 s
+[run_gates] 0/10 jobs done · running DMGWIND 240 s
+[run_gates] 0/10 jobs done · running DMGWIND 270 s
+[run_gates] 0/10 jobs done · running DMGWIND 300 s
+[run_gates] 0/10 jobs done · running DMGWIND 330 s
+[run_gates] 0/10 jobs done · running DMGWIND 360 s
+[run_gates] 0/10 jobs done · running DMGWIND 390 s
+[run_gates] 0/10 jobs done · running DMGWIND 420 s
+[run_gates] 0/10 jobs done · running DMGWIND 450 s
+[run_gates] 0/10 jobs done · running DMGWIND 480 s
+[run_gates] 0/10 jobs done · running DMGWIND 510 s
+[run_gates] 0/10 jobs done · running DMGWIND 541 s
+[run_gates] 0/10 jobs done · running DMGWIND 571 s
+[run_gates] 0/10 jobs done · running DMGWIND 601 s
+[run_gates] 0/10 jobs done · running DMGWIND 631 s
+[run_gates] 0/10 jobs done · running DMGWIND 661 s
+[run_gates] 0/10 jobs done · running DMGWIND 691 s
+[run_gates] 0/10 jobs done · running DMGWIND 721 s
+[run_gates] 0/10 jobs done · running DMGWIND 751 s
+[run_gates] 0/10 jobs done · running DMGWIND 781 s
+[run_gates] 0/10 jobs done · running DMGWIND 811 s
+[run_gates] 0/10 jobs done · running DMGWIND 841 s
+[run_gates] 0/10 jobs done · running DMGWIND 871 s
+[run_gates] 0/10 jobs done · running DMGWIND 901 s
+[run_gates] 0/10 jobs done · running DMGWIND 931 s
+[run_gates] 0/10 jobs done · running DMGWIND 961 s
+[run_gates] 0/10 jobs done · running DMGWIND 991 s
+[run_gates] 0/10 jobs done · running DMGWIND 1021 s
+[run_gates] 0/10 jobs done · running DMGWIND 1051 s
+[run_gates] 0/10 jobs done · running DMGWIND 1081 s
+[run_gates] 0/10 jobs done · running DMGWIND 1111 s
+[run_gates] 1/10 jobs done · running DMGNOSE 15 s
+[run_gates] 1/10 jobs done · running DMGNOSE 45 s
+[run_gates] 1/10 jobs done · running DMGNOSE 75 s
+[run_gates] 1/10 jobs done · running DMGNOSE 105 s
+[run_gates] 1/10 jobs done · running DMGNOSE 135 s
+[run_gates] 1/10 jobs done · running DMGNOSE 165 s
+[run_gates] 1/10 jobs done · running DMGNOSE 195 s
+[run_gates] 1/10 jobs done · running DMGNOSE 225 s
+[run_gates] 1/10 jobs done · running DMGNOSE 255 s
+[run_gates] 1/10 jobs done · running DMGNOSE 285 s
+[run_gates] 1/10 jobs done · running DMGNOSE 315 s
+[run_gates] 1/10 jobs done · running DMGNOSE 345 s
+[run_gates] 1/10 jobs done · running DMGNOSE 375 s
+[run_gates] 1/10 jobs done · running DMGNOSE 405 s
+[run_gates] 1/10 jobs done · running DMGNOSE 436 s
+[run_gates] 1/10 jobs done · running DMGNOSE 466 s
+[run_gates] 1/10 jobs done · running DMGNOSE 496 s
+[run_gates] 1/10 jobs done · running DMGNOSE 526 s
+[run_gates] 1/10 jobs done · running DMGNOSE 556 s
+[run_gates] 1/10 jobs done · running DMGNOSE 586 s
+[run_gates] 1/10 jobs done · running DMGNOSE 616 s
+[run_gates] 1/10 jobs done · running DMGNOSE 646 s
+[run_gates] 1/10 jobs done · running DMGNOSE 676 s
+[run_gates] 1/10 jobs done · running DMGNOSE 706 s
+[run_gates] 1/10 jobs done · running DMGNOSE 736 s
+[run_gates] 2/10 jobs done · running SKISEL 9 s
+[run_gates] 2/10 jobs done · running SKISEL 39 s
+[run_gates] 2/10 jobs done · running SKISEL 69 s
+[run_gates] 2/10 jobs done · running SKISEL 99 s
+[run_gates] 2/10 jobs done · running SKISEL 129 s
+[run_gates] 2/10 jobs done · running SKISEL 159 s
+[run_gates] 2/10 jobs done · running SKISEL 189 s
+[run_gates] 2/10 jobs done · running SKISEL 219 s
+[run_gates] 2/10 jobs done · running SKISEL 249 s
+[run_gates] 2/10 jobs done · running SKISEL 279 s
+[run_gates] 2/10 jobs done · running SKISEL 309 s
+[run_gates] 2/10 jobs done · running SKISEL 339 s
+[run_gates] 2/10 jobs done · running SKISEL 370 s
+[run_gates] 2/10 jobs done · running SKISEL 400 s
+[run_gates] 2/10 jobs done · running SKISEL 430 s
+[run_gates] 2/10 jobs done · running SKISEL 460 s
+[run_gates] 2/10 jobs done · running SKISEL 490 s
+[run_gates] 2/10 jobs done · running SKISEL 520 s
+[run_gates] 2/10 jobs done · running SKISEL 550 s
+[run_gates] 2/10 jobs done · running SKISEL 580 s
+[run_gates] 2/10 jobs done · running SKISEL 610 s
+[run_gates] 2/10 jobs done · running SKISEL 640 s
+[run_gates] 2/10 jobs done · running SKISEL 670 s
+[run_gates] 2/10 jobs done · running SKISEL 700 s
+[run_gates] 2/10 jobs done · running SKISEL 730 s
+[run_gates] 2/10 jobs done · running SKISEL 760 s
+[run_gates] 2/10 jobs done · running SKISEL 790 s
+[run_gates] 2/10 jobs done · running SKISEL 820 s
+[run_gates] 2/10 jobs done · running SKISEL 850 s
+[run_gates] 2/10 jobs done · running SKISEL 880 s
+[run_gates] 2/10 jobs done · running SKISEL 910 s
+[run_gates] 2/10 jobs done · running SKISEL 940 s
+[run_gates] 2/10 jobs done · running SKISEL 970 s
+[run_gates] 2/10 jobs done · running SKISEL 1000 s
+[run_gates] 2/10 jobs done · running SKISEL 1030 s
+[run_gates] 2/10 jobs done · running SKISEL 1060 s
+[run_gates] 2/10 jobs done · running SKISEL 1090 s
+[run_gates] 2/10 jobs done · running SKISEL 1120 s
+[run_gates] 2/10 jobs done · running SKISEL 1150 s
+[run_gates] 2/10 jobs done · running SKISEL 1180 s
+[run_gates] 2/10 jobs done · running SKISEL 1210 s
+[run_gates] 2/10 jobs done · running SKISEL 1240 s
+[run_gates] 2/10 jobs done · running SKISEL 1270 s
+[run_gates] 2/10 jobs done · running SKISEL 1300 s
+[run_gates] 2/10 jobs done · running SKISEL 1330 s
+=== SKISEL ===
+GATE SKISEL: PASS
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 19 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 49 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 79 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 109 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 139 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 169 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 199 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 229 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 259 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 289 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 319 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 349 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 379 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 409 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 440 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 470 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 500 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 530 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 560 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 590 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 620 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 650 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 680 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 710 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 740 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 770 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 800 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 830 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 860 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 890 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 920 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 950 s
+[run_gates] 3/10 jobs done · running DMGCLUSTERS 980 s
+[run_gates] 4/10 jobs done · running DMGFALL 18 s
+[run_gates] 4/10 jobs done · running DMGFALL 48 s
+[run_gates] 4/10 jobs done · running DMGFALL 78 s
+[run_gates] 4/10 jobs done · running DMGFALL 108 s
+[run_gates] 4/10 jobs done · running DMGFALL 138 s
+[run_gates] 4/10 jobs done · running DMGFALL 168 s
+[run_gates] 4/10 jobs done · running DMGFALL 198 s
+[run_gates] 4/10 jobs done · running DMGFALL 228 s
+[run_gates] 4/10 jobs done · running DMGFALL 259 s
+[run_gates] 4/10 jobs done · running DMGFALL 289 s
+[run_gates] 5/10 jobs done · running DMGFPS 16 s
+[run_gates] 5/10 jobs done · running DMGFPS 46 s
+[run_gates] 5/10 jobs done · running DMGFPS 76 s
+[run_gates] 5/10 jobs done · running DMGFPS 106 s
+[run_gates] 5/10 jobs done · running DMGFPS 136 s
+[run_gates] 5/10 jobs done · running DMGFPS 166 s
+[run_gates] 5/10 jobs done · running DMGFPS 196 s
+=== WORKSHOP ===
+ok   1. worldShedBox found in app.js
+  ok   1a on the test field (render_field.js draws the world: no hangar) the camera has no shed box  (null)
+  ok   1b everywhere else HOME's hangar box as before (its ridge EAVE + 2.6)  ({"x0":1,"x1":19,"z0":8,"z1":32,"y1":7.6})
+  ok   2a the roll-out sets the camera's box from worldShedBox (keepOutOfShed reads only that)
+  ok   2b worldShedBox is the camera code's one reader of the site's hangar box (siteHangarBox calls in app.js: 1)  (4 callers)
+  ok   3a profile.js WORKSHOP: hides only in the Workshop (the phone profile), nothing on the full game
+  ok   3b the menu's rows found (28)
+  ok   3c the menu: every one placed, kept or hidden (28)
+  ok   3c the menu: the table names nothing that is gone
+  ok   3d the camera page: every one placed, kept or hidden (6)
+  ok   3d the camera page: the table names nothing that is gone
+  ok   3e the graphics pages: every one placed, kept or hidden (11)
+  ok   3e the graphics pages: the table names nothing that is gone
+  ok   3f the hidden graphics rows are rows of the screen
+  ok   3g the hidden screen controls all exist (a rename would leave one showing)
+  ok   3h the Workshop's style hides every one of them, under html.phone
+  ok   3i the menu reads the table (gmRows)
+  ok   3j the camera page reads the table
+  ok   3k the graphics screen reads the table (pages)
+  ok   3l the phone profile lays the style
+  ok   4a render_field.js names the ground and adds it to the scene - in code, not in a comment
+  ok   4b ...and the runway and the sky
+GATE WORKSHOP: PASS
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) is below the full game's minimum - first visit, card seen, either choice made (it greys the menu's Story and Sandbox); no offer card any more (LAB-MENU)  (Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, false/false/false/false)
+  ok   1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not  (, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it  (phone, none, )
+  ok   1d a rig, localhost and ?gfx= see no screen; no decision carries an offer  (none, none, none, welcome, welcome)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab's address, ?mode=, a rig)
+  ok   4c the menu's Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back
+  ok   5a the Lab's address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate  (none, phone, gate, garage, garage)
+  ok   5b profile.js on the Lab's address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game's menu)  (, phone, https://degaror.github.io/flyDiy/)
+  ok   5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab's name (profile.js EXP) as its title
+  ok   5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab's FLYDIY_LAB
+GATE EXPERIENCE: PASS
+=== CERTPACE ===
+ok   1a held between two cases: no case moves over 200 turns, the job kept on a timer, nothing posted  (cases 2 -> 2, timers 1, posted 0)
+  ok   1b let go: it finishes and posts its answer once  (cases 5, posted 1)
+  ok   1c a 'pace' only paces: it returns before any job is replaced
+  ok   2. certPace found in app.js
+  ok   2a a flight at real time (dilation 1) never holds it  (0 posts)
+  ok   2b behind real time (dilation 0.5): one hold, posted once over 20 s  ([{"kind":"pace","hold":true}])
+  ok   2c back at real time for 4 s: still held
+  ok   2d past 5 s at real time: let go (a quick machine runs it as before)  ({"kind":"pace","hold":false})
+  ok   2e held again, then the garage lets it go at once  (4 posts)
+  ok   2f a replaced job (a new thread, unheld) is held afresh, not believed held  (5 -> 6)
+  ok   2g a finished job clears the hold; the holds are in the flight log ('cert' events) and counted  (held 28100 ms over 4 holds)
+  ok   3a the frame paces the certificate while one is on its way
+  ok   3b CERT_STATE says whether it is held, how often and for how long
+GATE CERTPACE: PASS
+=== DMGWIND ===
+(1126 s; on the certificate, damage on)
+1. THE PAGE'S STAGING: settled 2 s in the wind, 3 m/s, the throttle shut, a trunk 6 m ahead (49 winds a build)
+  the user's Cub:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    the user's Cub: no mount member breaks in any wind to 5 m/s (25 of 49 runs gated, 49 met the trunk at 1.70-2.52 m/s; the mount's worst 0.19 of its limit)
+  --    REPORT the user's Cub at 7.5 and 10 m/s: 0 of 24 winds break the mount
+  --    REPORT the user's Cub: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  Jodel:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    Jodel: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 1.94-2.42 m/s; the mount's worst 0.18 of its limit)
+  --    REPORT Jodel: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  metal Cessna:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    metal Cessna: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 2.26-2.36 m/s; the mount's worst 0.15 of its limit)
+  --    REPORT metal Cessna: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+2. THE PAGE'S OWN WIND on the Cub (5.48 m/s from 112 deg off the nose; the gust field 1 m over the CG at t = 2 s: -1.91, -0.11, 5.06)
+  ok    steady, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 0.5, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 1, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    steady, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 0.5, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 1, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+3. THE FLOATPLANES on the water, 10 s at 3 m/s in the wind
+  ok    twin floatplane: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    Cessna floats: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    the per-substep reader (sim.onSubstep, damagePush) changes nothing: 633b300bda96 / 633b300bda96 (13500 substeps read)
+REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as on the page)
+  --    REPORT the user's Cub: 0 of 49 winds break the mount (met at 2.58-3.18 m/s)
+  --    REPORT Jodel: 0 of 49 winds break the mount (met at 2.75-3.11 m/s)
+  --    REPORT metal Cessna: 0 of 49 winds break the mount (met at 3.01-3.09 m/s)
+  --    REPORT the Cub, no wind, started at 3 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  12/12 checks
+GATE DMGWIND: PASS
+=== DMGNOSE ===
+(757 s; on the certificate, damage on)
+1. THE STACK - the spinner, the propeller at its hub, the nose bowl (33_drive.js GEN_NOSE: Alexander 1960, MIL-HDBK-5J, the
+   Wood Handbook, as recalled - A0 to open; the hub's protrusion, the blade root's thickness and arm, the bowl's depth GAME)
+  the user's Cub (477 kg; wood prop, 2 blades; Rn 0.27 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 24 cm to 17.4 kN, prop 12 cm to 17.3 kN, bowl 8 cm to 19.1 kN; 6.36 kJ in 44 cm
+  ok    the user's Cub: every plateau under the certificate's nose reaction at limit (19.1 < 28.1 kN: the whole aeroplane at 9 g / 1.5)
+  ok    the user's Cub: the stack takes a 3 m/s taxi's energy (6.36 > 2.15 kJ)
+  ok    the user's Cub: a separation leaves less (the prop layer 17.3 -> 14.3 kN, the stack 6.36 -> 5.99 kJ)
+  Jodel (470 kg; wood prop, 2 blades; Rn 0.41 m, spinner tip 0.34 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 22 cm to 16.8 kN, prop 12 cm to 15.9 kN, bowl 8 cm to 23.6 kN; 6.29 kJ in 42 cm
+  ok    Jodel: every plateau under the certificate's nose reaction at limit (23.6 < 27.6 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Jodel: the stack takes a 3 m/s taxi's energy (6.29 > 2.11 kJ)
+  ok    Jodel: a separation leaves less (the prop layer 15.9 -> 13.1 kN, the stack 6.29 -> 5.96 kJ)
+  metal Cessna (1069 kg; alu prop, 2 blades; Rn 0.37 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 199 kg): spinner 29 cm to 19.1 kN, prop 7 cm to 8.1 kN, bowl 8 cm to 22.6 kN; 6.02 kJ in 44 cm
+  ok    metal Cessna: every plateau under the certificate's nose reaction at limit (22.6 < 62.9 kN: the whole aeroplane at 9 g / 1.5)
+  ok    metal Cessna: the stack takes a 3 m/s taxi's energy (6.02 > 4.81 kJ)
+  ok    metal Cessna: a separation leaves less (the prop layer 8.1 -> 6.7 kN, the stack 6.02 -> 5.92 kJ)
+  Cessna floats (941 kg; alu prop, 2 blades; Rn 0.41 m, spinner tip 0.39 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 233 kg): spinner 32 cm to 20.0 kN, prop 7 cm to 9.5 kN, bowl 8 cm to 23.8 kN; 6.78 kJ in 47 cm
+  ok    Cessna floats: every plateau under the certificate's nose reaction at limit (23.8 < 55.4 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Cessna floats: the stack takes a 3 m/s taxi's energy (6.78 > 4.24 kJ)
+  ok    Cessna floats: a separation leaves less (the prop layer 9.5 -> 7.8 kN, the stack 6.78 -> 6.67 kJ)
+  twin floatplane engine 0 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGL/MNTL/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 0: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+  twin floatplane engine 1 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGR/MNTR/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 1: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+2. THE CERTIFICATE - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike, no limit lowered
+  ok    the user's Cub: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    the user's Cub: every mirror pair of the mount alike (11 pairs)
+  ok    the user's Cub: no member's envelope under the rules before (279 of 404 raised)
+  --    REPORT the user's Cub: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTL-S0BL 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTL-S0TR 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTTR-S0TR 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTR-S0BR 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTR-S0TL 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTBL-S0BL 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBL-S0BR 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBL-S0TL 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR); MNTBR-S0BR 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBR-S0BL 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBR-S0TR 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR)
+  ok    Jodel: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    Jodel: every mirror pair of the mount alike (11 pairs)
+  ok    Jodel: no member's envelope under the rules before (362 of 502 raised)
+  --    REPORT Jodel: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTL-S0BL 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTTR-S0TR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTR-S0BR 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTBL-S0BL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTBR-S0BR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL)
+  ok    metal Cessna: the corner cases (impactNoseL, impactNoseR; 48 cases)
+  ok    metal Cessna: every mirror pair of the mount alike (12 pairs)
+  ok    metal Cessna: no member's envelope under the rules before (340 of 495 raised)
+  --    REPORT metal Cessna: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTL-S0BL 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTL-S0TR 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTTR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTR-S0BR 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTR-S0TL 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTBL-S0BL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBL-S0BR 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BL 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL)
+  ok    Cessna floats: the corner cases (impactNoseL, impactNoseR; 49 cases)
+  ok    Cessna floats: every mirror pair of the mount alike (11 pairs)
+  ok    Cessna floats: no member's envelope under the rules before (419 of 543 raised)
+  --    REPORT Cessna floats: the mount's stamped limits (FY / FC kN, before -> after): unchanged
+  --    REPORT twin floatplane: no nose engine (its engines on the wing): no corner case, the nose reacts on the nose frame as before
+  ok    twin floatplane: every mirror pair of the mount alike (14 pairs)
+  ok    twin floatplane: no member's envelope under the rules before (355 of 500 raised)
+  --    REPORT twin floatplane: the mount's stamped limits (FY / FC kN, before -> after): ENGL-WR 24.8/22.0 -> 24.8/22.0 (flownElev / bow); MNTL-WF 24.8/30.0 -> 24.8/30.0 (bow / bow); CGE-WF 28.7/7.1 -> 28.7/7.1 (bow / bow); CGE-WF 35.0/17.0 -> 35.0/17.0 (bow / flownElev); MNTR-WF 25.6/34.0 -> 25.9/34.0 (bow / bow); CGE-WR 24.8/4.4 -> 24.8/4.5 (bow / flownElev); CGE-WR 24.8/11.1 -> 24.8/11.1 (bow / bow)
+3a. THE ACCEPTANCE: 3 m/s into a trunk at the page's impact speed (started at 3.6 m/s), steady winds 0-10 m/s from 12 directions
+  the user's Cub:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/19     0/19     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/18
+         7.5 m/s      0/17     0/17     0/18     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/18     0/17
+          10 m/s      0/16      0/4     0/12     0/18     0/19     0/20     0/21     0/20     0/19     0/18     0/13      0/5
+  ok    the user's Cub: no mount member breaks in any of 49 winds (49 met the trunk at 2.58-3.18 m/s; the nose crushed 4-21 cm; the mount's worst 0.30 of its limit)
+  --    REPORT the user's Cub: runs where a mount member passed its limit (a set, nothing broken): none
+  Jodel:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18
+         7.5 m/s      0/17     0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18     0/18
+          10 m/s      0/17     0/17     0/17     0/18     0/19     0/19     0/20     0/19     0/19     0/18     0/17     0/17
+  ok    Jodel: no mount member breaks in any of 49 winds (49 met the trunk at 2.75-3.11 m/s; the nose crushed 17-20 cm; the mount's worst 0.22 of its limit)
+  --    REPORT Jodel: runs where a mount member passed its limit (a set, nothing broken): none
+  metal Cessna:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/37   (calm: one run)
+         2.5 m/s      0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37
+           5 m/s      0/37     0/36     0/36     0/36     0/37     0/37     0/37     0/37     0/37     0/36     0/36     0/36
+         7.5 m/s      0/37     0/35     0/27     0/27     0/32     0/36     0/37     0/36     0/32     0/27     0/27     0/35
+          10 m/s      0/36     0/26     0/18     0/16     0/21     0/32     0/38     0/32     0/21     0/16     0/18     0/26
+  ok    metal Cessna: no mount member breaks in any of 49 winds (49 met the trunk at 3.01-3.09 m/s; the nose crushed 16-38 cm; the mount's worst 0.31 of its limit)
+  --    REPORT metal Cessna: runs where a mount member passed its limit (a set, nothing broken): none
+3b. THE ACCEPTANCE: the trunk across the nose (-0.45..0.45 m, no wind), started at 3.6 m/s
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm      5     7     9    11    14    16    18    19    19    19    19    19    18    16    14    11     9     7     5
+  ok    the user's Cub: no mount member breaks at any of 19 offsets (the mount's worst 0.32 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     10    12    13    14    16    17    18    18    19    19    19    18    18    17    16    15    13    12    10
+  ok    Jodel: no mount member breaks at any of 19 offsets (the mount's worst 0.25 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     13    16    19    22    25    28    35    36    37    37    37    36    35    28    25    22    19    16    13
+  ok    metal Cessna: no mount member breaks at any of 19 offsets (the mount's worst 0.31 of its limit)
+  ok    4. one physics with DMG-DRIVE: every run whose crush passed the spinner (44 of 204) has a stopped prop (a stoppage or a separation): 44
+  --    REPORT the strikes: cub null 52, jodel null 58, cub separation 16, metal stoppage 68, jodel separation 10
+5. NORMAL OPERATIONS: the circuit - nothing in the nose's reach (the crush layer costs nothing and pushes nothing)
+  ok    the user's Cub: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Jodel: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    metal Cessna: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Cessna floats: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    twin floatplane: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+6. THE CRASHES STILL CRASH: 30 m/s into a trunk on the centreline
+  ok    the user's Cub: crashed (a fus member broke; 103 broken, 26.3 kJ; the nose 44 of 44 cm, to its core, 6.01 kJ)
+  ok    Jodel: crashed (a fus member broke; 131 broken, 12.3 kJ; the nose 42 of 42 cm, to its core, 5.95 kJ)
+  ok    metal Cessna: crashed (a gear member broke; 116 broken, 39.2 kJ; the nose 44 of 44 cm, to its core, 6.03 kJ)
+  --    REPORT the user's Cub: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 25 cm (prop, 2913 J, 17.4 kN), 1 broken, crashed
+  --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3065 J, 18.0 kN), 0 broken
+  41/41 checks
+GATE DMGNOSE: PASS
+=== DMGFALL ===
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+1. THE FREEZE
+  ---- cub fly0: over 2.30 s "a fus member broke", pieces still 7.35 s, freeze 10.37 s, 3 pieces
+       core  n=79 376.2 kg h -0.00..1.64 m, ties 0 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.32 m, ties 2 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.28 m, ties 2 lift 0.00 W
+  PASS cub fly0: the watch froze it (at 10.37 s), finite
+  PASS cub fly0: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub fly25: over 4.43 s "a wing member broke", pieces still 9.58 s, freeze 12.60 s, 2 pieces
+       core  n=92 448.9 kg h -0.01..1.75 m, ties 2 lift 0.00 W
+       piece n=4 20.6 kg h -0.00..0.16 m, ties 2 lift 0.00 W
+  PASS cub fly25: the watch froze it (at 12.60 s), finite
+  PASS cub fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- cub drop6: over 4.58 s "a gear member broke", pieces still 11.22 s, freeze 14.23 s, 1 pieces
+       core  n=94 457.6 kg h -0.01..2.05 m, ties 0 lift 0.00 W
+  PASS cub drop6: the watch froze it (at 14.23 s), finite
+  PASS cub drop6: no piece off the core in the air at the freeze (0 of 0)
+  ---- cub air (pull nz 6.45): over 9.05 s "a fus member broke", pieces still NOT (the cap), freeze 35.42 s, 1 pieces
+       core  n=97 477.3 kg h 0.00..2.79 m, ties 0 lift 0.00 W
+  PASS cub air (pull nz 6.45): the watch froze it (at 35.42 s), finite
+  PASS cub air (pull nz 6.45): no piece off the core in the air at the freeze (0 of 0)
+  ---- jodel fly0: over 2.40 s "a fus member broke", pieces still 9.33 s, freeze 12.33 s, 4 pieces
+       core  n=59 352.6 kg h -0.00..1.09 m, ties 0 lift 0.00 W
+       piece n=20 46.8 kg h -0.11..0.41 m, ties 2 lift 0.09 W
+       piece n=20 46.8 kg h -0.06..1.02 m, ties 2 lift -0.09 W
+       piece n=13 5.6 kg h -0.06..0.10 m, ties 0 lift 0.00 W
+  PASS jodel fly0: the watch froze it (at 12.33 s), finite
+  PASS jodel fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- jodel fly25: over 4.78 s "a wing member broke", pieces still 8.55 s, freeze 11.55 s, 2 pieces
+       core  n=104 437.6 kg h -0.18..1.94 m, ties 0 lift 0.00 W
+       piece n=9 17.9 kg h -0.16..0.16 m, ties 0 lift 0.00 W
+  PASS jodel fly25: the watch froze it (at 11.55 s), finite
+  PASS jodel fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- jodel drop6: no crash (intact) - nothing to watch
+  ---- jodel air (pull nz 5.59): over 9.10 s "the airframe crushed (1.6 kJ of plastic work)", pieces still NOT (the cap), freeze 31.32 s, 1 pieces
+       core  n=115 469.7 kg h 101.00..103.97 m, ties 0 lift 0.00 W
+  PASS jodel air (pull nz 5.59): the watch froze it (at 31.32 s), finite
+  PASS jodel air (pull nz 5.59): no piece off the core in the air at the freeze (0 of 0)
+  ---- metal fly0: over 3.03 s "a gear member broke", pieces still 9.08 s, freeze 12.08 s, 4 pieces
+       core  n=63 658 kg h -0.01..1.15 m, ties 4 lift -0.06 W
+       piece n=17 8.9 kg h -0.05..0.10 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.26 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.15..0.25 m, ties 0 lift 0.00 W
+  PASS metal fly0: the watch froze it (at 12.08 s), finite
+  PASS metal fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- metal fly25: over 4.37 s "a gear member broke", pieces still 14.05 s, freeze 17.05 s, 2 pieces
+       core  n=101 976.5 kg h -0.00..2.52 m, ties 1 lift 0.00 W
+       piece n=13 55.2 kg h -0.00..0.31 m, ties 1 lift 0.00 W
+  PASS metal fly25: the watch froze it (at 17.05 s), finite
+  PASS metal fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- metal drop6: no crash (intact) - nothing to watch
+  ---- metal air (pull nz 1.26): over 9.03 s "broke up: the fuselage parted (TPB off the core)" (broke up), pieces still NOT (the cap), freeze 24.03 s, 5 pieces
+       core  n=56 1004.1 kg h -0.01..1.69 m, ties 2 lift 0.00 W
+       piece n=18 38.7 kg h -0.00..0.73 m, ties 2 lift 0.00 W
+       piece n=17 8.9 kg h -0.05..0.11 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h 0.00..0.24 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.12..0.12 m, ties 0 lift 0.00 W
+  PASS metal air (pull nz 1.26): the watch froze it (at 24.03 s), finite
+  PASS metal air (pull nz 1.26): no piece off the core in the air at the freeze (0 of 4)
+2. ONE RULE
+  PASS app.js's watch constants are the gate's (WATCH_PIECES 12, WATCH_FALL 40, WATCH_HOLD 3)
+  PASS app.js's watch waits for the solver's pieces (D.rest, D.fall)
+  PASS sim_host.js sends rest and fall to the page (the physics worker)
+  PASS the HUD's word strips a break-up's own 'broke up:'
+3. A WHOLE FLIGHT
+  PASS the Cub's circuit: no crash, DMG.rest null ({"crashed":false,"rest":null,"finite":true})
+GATE DMGFALL: PASS
+=== DMGCLUSTERS ===
+(992 s, 6 builds)
+Cub:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    1 clusters, each with its root cut: FIN root 6.68 / 20.29 / 11.71 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    FIN root: read 0.08 kN.m, the statics 0.08 (13 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (FIN root, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.038 (FIN root, twist; 0.06 of first yield)
+  ok    load test 5.7 g, the stab: 0.011 (FIN root, bend; 0.02 of first yield)
+  ok    flown pull (TREECRASH's, from 42 m/s): 0.011 (FIN root, bend; 0.02 of first yield)
+  ok    drop at FAR 23.473 (7.0 ft/s): 0.012 (FIN root, bend; 0.02 of first yield)
+  ok    drop at 10 ft/s: 0.016 (FIN root, bend; 0.02 of first yield)
+  ok    a circuit with the pilot: 0.018 (FIN root, bend; 0.03 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.001)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.85 s (6.68 kN.m bending, -10.35 torque; limits 6.68 / 20.29 / 11.71), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.20 m off; clusters now FIN:13
+Jodel:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    2 clusters, each with its root cut: SHELL root 74.59 / 75.39 / 86.58 (its bay); SHELL station 52.21 / 52.77 / 60.60 (its bay); FIN root 0.76 / 3.01 / 1.74 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    SHELL root: read 4.02 kN.m, the statics 4.02 (52 nodes)
+  ok    SHELL station: read 1.74 kN.m, the statics 1.74 (44 nodes)
+  ok    FIN root: read 0.07 kN.m, the statics 0.07 (13 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (SHELL root, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.401 (FIN root, bend; 0.46 of first yield)
+  ok    load test 5.7 g, the stab: 0.000 (FIN root, bend; 0.00 of first yield)
+  ok    flown pull (TREECRASH's, from 49 m/s): 0.167 (FIN root, bend; 0.19 of first yield)
+  ok    drop at FAR 23.473 (7.2 ft/s): 0.046 (FIN root, bend; 0.05 of first yield)
+  ok    drop at 10 ft/s: 0.064 (FIN root, bend; 0.07 of first yield)
+  ok    a circuit with the pilot: 0.102 (FIN root, twist; 0.12 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.010)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.93 s (0.76 kN.m bending, -1.07 torque; limits 0.76 / 3.01 / 1.74), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.15 m off; clusters now SHELL:22, FIN:13
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.78 s (52.21 kN.m bending, 9.48 torque; limits 52.21 / 52.77 / 60.60), 10 members broken (its bay, 0 others), the part rigid to 0.1 mm and 1.00 m off; clusters now SHELL:12, FIN:17, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+metal Cessna:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    2 clusters, each with its root cut: SHELL root 44.89 / 46.20 / 52.54 (its bay); SHELL station 31.42 / 32.34 / 36.78 (its bay); FIN root 4.96 / 24.64 / 14.23 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  --    SHELL root: the part is half the aeroplane
+  ok    SHELL station: read 3.01 kN.m, the statics 3.01 (53 nodes)
+  ok    FIN root: read 0.01 kN.m, the statics 0.01 (17 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (SHELL root, twist; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.286 (FIN root, bend; 0.45 of first yield)
+  ok    load test 5.7 g, the stab: 0.004 (SHELL twist bay, twist)
+  ok    flown pull (TREECRASH's, from 69 m/s): 0.509 (SHELL root, bend; 0.51 of first yield)
+  ok    drop at FAR 23.473 (8.4 ft/s): 0.143 (SHELL root, bend; 0.14 of first yield)
+  ok    drop at 10 ft/s: 0.194 (SHELL root, bend; 0.19 of first yield)
+  ok    a circuit with the pilot: 0.113 (FIN root, bend; 0.18 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.063)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.02 s (31.43 kN.m bending, 3.61 torque; limits 31.42 / 32.34 / 36.78), 10 members broken (its bay, 0 others), the part rigid to 0.2 mm and 1.07 m off; clusters now SHELL:12, FIN:21, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+Cessna floats:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: SHELL root 67.21 / 59.63 / 71.95 (its bay); SHELL station 47.05 / 41.74 / 50.36 (its bay); FIN root 6.85 / 25.27 / 14.59 (fin:attach); FLTL root 2825.46 / 2901.96 / 256.85 (floatL:strut); FLTR root 2825.46 / 2901.96 / 256.85 (floatR:strut)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    SHELL root: read 7.85 kN.m, the statics 7.85 (51 nodes)
+  ok    SHELL station: read 2.68 kN.m, the statics 2.68 (43 nodes)
+  ok    FIN root: read 0.16 kN.m, the statics 0.16 (13 nodes)
+  ok    FLTL root: read 0.59 kN.m, the statics 0.60 (15 nodes)
+  ok    FLTR root: read 0.59 kN.m, the statics 0.60 (15 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.000 (SHELL root, twist; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.142 (FIN root, twist; 0.22 of first yield)
+  ok    load test 5.7 g, the stab: 0.001 (SHELL twist bay, twist)
+  ok    flown pull (TREECRASH's, from 64 m/s): 0.314 (SHELL root, bend; 0.31 of first yield)
+  ok    drop at FAR 23.473 (8.2 ft/s), onto the water: 0.195 (SHELL root, bend; 0.19 of first yield)
+  ok    drop at 10 ft/s, onto the water: 0.239 (SHELL root, bend; 0.24 of first yield)
+  ok    the 5 m/s level pancake on the water: 0.560 (SHELL root, bend; 0.56 of first yield)
+  ok    a circuit with the pilot (on the water): 0.100 (SHELL root, bend; 0.10 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.028)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.20 s (47.05 kN.m bending, 5.99 torque; limits 47.05 / 41.74 / 50.36), 10 members broken (its bay, 0 others), the part rigid to 0.1 mm and 1.12 m off; clusters now SHELL:12, FIN:17, FLTL:15, FLTR:15, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  ok    the FLTL dug in (its bow driven up and aft, ramped): FLTL root by member at 0.95 s (280.88 kN.m bending, -24.07 torque; limits 2825.46 / 2901.96 / 256.85), 12 members broken (floatL:strut, 0 others), the part rigid to 0.0 mm and 0.58 m off; clusters now SHELL:22, FIN:17, FLTL:15, FLTR:15
+  ok    the FLTR dug in (its bow driven up and aft, ramped): FLTR root by member at 0.95 s (280.88 kN.m bending, 24.07 torque; limits 2825.46 / 2901.96 / 256.85), 12 members broken (floatR:strut, 0 others), the part rigid to 0.0 mm and 0.58 m off; clusters now SHELL:22, FIN:17, FLTL:15, FLTR:15
+5. the water
+  ok    the float nose-in at its own V_S0 (89 km/h, 5.0 m/s, 20 deg): the worst cut 0.622 (SHELL root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - finite
+  REPORT  the float nose-in at its own V_S0 (89 km/h, 5.0 m/s, 20 deg): the float fittings held (§7.4)
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst cut 2.095 (SHELL root, bend); the floats' roots FLTL 0.05 bend / 0.14 twist, FLTR 0.05 bend / 0.14 twist; damage on: SHELL root by bend at 0.15 s, SHELL station by bend at 0.15 s, FIN root by bend at 0.44 s; groups eng:mount@0.182 wing0L:strut@0.396 fin:attach@0.444 stab:attach@0.476; CRASHED (broke up: the fuselage parted (TPB off the core)) - finite
+  REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+twin floatplane:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: ROD root 10.31 / 10.31 / 9.35 (its bay); ROD station 7.22 / 7.22 / 6.55 (its bay); FIN root 7.91 / 36.12 / 20.86 (fin:attach); FLTL root 620.59 / 634.54 / 104.84 (floatL:strut); FLTR root 620.59 / 634.54 / 104.84 (floatR:strut)
+  ok    ROD: its mid-span station at bay 2 (at 0.7 of the tube), the twist limits per bay 9.35 / 9.35 / 6.55 / 9.35
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    ROD root: read 3.63 kN.m, the statics 3.65 (57 nodes)
+  ok    ROD station: read 1.66 kN.m, the statics 1.65 (49 nodes)
+  ok    FIN root: read 0.19 kN.m, the statics 0.19 (13 nodes)
+  ok    FLTL root: read 0.30 kN.m, the statics 0.30 (15 nodes)
+  ok    FLTR root: read 0.30 kN.m, the statics 0.30 (15 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.000 (ROD station, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.057 (FIN root, twist; 0.08 of first yield)
+  ok    load test 5.7 g, the stab: 0.007 (ROD twist bay, twist)
+  ok    flown pull (TREECRASH's, from 43 m/s): 0.836 (ROD root, bend; 1.55 of first yield)
+  ok    drop at FAR 23.473 (7.0 ft/s), onto the water: 0.349 (ROD root, bend; 0.65 of first yield)
+  ok    drop at 10 ft/s, onto the water: 0.561 (ROD root, bend; 1.04 of first yield)
+  ok    the float nose-in at its own V_S0 (51 km/h, 2.8 m/s, 20 deg): 0.874 (ROD root, bend; 1.62 of first yield)
+  ok    a circuit with the pilot (on the water): 0.304 (ROD root, bend; 0.56 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.106)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 9.93 s (26.16 kN.m bending, -16.15 torque; limits 7.91 / 36.12 / 20.86), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.01 m off; clusters now ROD:22, FIN:13, FLTL:15, FLTR:15
+  ok    the ROD loaded down at its tail (n g on the tube and the tail, ramped): ROD root by bend at 1.23 s (10.31 kN.m bending, 0.75 torque; limits 10.31 / 10.31 / 9.35), 10 members broken (its bay, 0 others), the part rigid to 3.6 mm and 0.70 m off; clusters now ROD:18, FIN:17, FLTL:15, FLTR:15
+  ok    the ROD levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): ROD station by bend at 3.10 s (7.22 kN.m bending, 0.53 torque; limits 7.22 / 7.22 / 6.55), 10 members broken (its bay, 0 others), the part rigid to 1.0 mm and 0.69 m off; clusters now ROD:12, FIN:17, FLTL:15, FLTR:15, ROD/aft:10
+  ok    ROD split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  ok    the ROD twisted (a torque on its last ring, ramped): ROD station by twist at 2.13 s (1.15 kN.m bending, -6.55 torque; limits 7.22 / 7.22 / 6.55), 10 members broken (its bay, 0 others), the part rigid to 1.4 mm and 0.75 m off; clusters now ROD:12, FIN:17, FLTL:15, FLTR:15, ROD/aft:10
+  ok    the FLTL dug in (its bow driven up and aft, ramped): FLTL root by member at 1.25 s (37.77 kN.m bending, 9.44 torque; limits 620.59 / 634.54 / 104.84), 12 members broken (floatL:strut, 0 others), the part rigid to 0.0 mm and 0.96 m off; clusters now ROD:22, FIN:17, FLTL:15, FLTR:15
+  ok    the FLTR dug in (its bow driven up and aft, ramped): FLTR root by member at 1.25 s (37.77 kN.m bending, -9.44 torque; limits 620.59 / 634.54 / 104.84), 12 members broken (floatR:strut, 0 others), the part rigid to 0.0 mm and 0.96 m off; clusters now ROD:22, FIN:17, FLTL:15, FLTR:15
+5. the water
+  ok    the float nose-in at its own V_S0 (51 km/h, 2.8 m/s, 20 deg): the worst cut 0.874 (ROD root, bend); the floats' roots FLTL 0.01 bend / 0.01 twist, FLTR 0.01 bend / 0.01 twist; damage on: no cluster parts; groups -
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst cut 9.406 (ROD root, bend); the floats' roots FLTL 0.10 bend / 0.12 twist, FLTR 0.11 bend / 0.12 twist; damage on: ROD root by bend at 0.08 s; groups -; CRASHED (broke up: the fuselage parted (TPB off the core)) - finite
+  REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+twin boom (FIXTURE, report only):
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: BML root 25.10 / 20.45 / 20.23 (boomL:attach); BML station 17.57 / 14.31 / 14.16 (its bay); BMR root 25.10 / 20.45 / 20.23 (boomR:attach); BMR station 17.57 / 14.31 / 14.16 (its bay); FINR root 5.61 / 41.50 / 23.96 (finR:attach); FINL root 5.61 / 41.50 / 23.96 (finL:attach)
+  ok    BML: its mid-span station at bay 1 (at 0.7 of the tube), the twist limits per bay 20.23 / 14.16
+  ok    BMR: its mid-span station at bay 1 (at 0.7 of the tube), the twist limits per bay 20.23 / 14.16
+4. the parts come off cleanly (the FIXTURE: reported)
+  REPORT  (clean) the FINR pulled sideways (n g on the fin, ramped): FINR root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finR:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:13, FINL:17
+  REPORT  (clean) the FINL pulled sideways (n g on the fin, ramped): FINL root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finL:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:17, FINL:13
+  REPORT  (clean) the BML loaded down at its tail (n g on the tube and the tail, ramped): BML root by bend at 3.58 s (25.07 kN.m bending, -0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomL:attach, 0 others), the part rigid to 0.5 mm and 0.59 m off; clusters now BML:9, BMR:17, FINR:17, FINL:17
+  REPORT  (clean) the BMR loaded down at its tail (n g on the tube and the tail, ramped): BMR root by bend at 3.58 s (25.07 kN.m bending, 0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomR:attach, 0 others), the part rigid to 0.5 mm and 0.59 m off; clusters now BML:17, BMR:9, FINR:17, FINL:17
+  REPORT  (clean) the BML levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BML station by bend at 3.27 s (17.57 kN.m bending, -0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.77 m off; clusters now BML:14, BMR:17, FINR:17, FINL:16, BML/aft:3
+  REPORT  (ok) BML split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  REPORT  (clean) the BMR levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BMR station by bend at 3.27 s (17.57 kN.m bending, 0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.77 m off; clusters now BML:17, BMR:14, FINR:16, FINL:17, BMR/aft:3
+  REPORT  (ok) BMR split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  93/96 checks
+GATE DMGCLUSTERS: FAIL
+(exit code 1)
+[run_gates] 9/10 jobs done · running DMGINST 25 s
+[run_gates] 9/10 jobs done · running DMGINST 55 s
+[run_gates] 9/10 jobs done · running DMGINST 85 s
+[run_gates] 9/10 jobs done · running DMGINST 115 s
+[run_gates] 9/10 jobs done · running DMGINST 145 s
+[run_gates] 9/10 jobs done · running DMGINST 175 s
+[run_gates] 9/10 jobs done · running DMGINST 205 s
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "a member let go before the ultimate load"
+2. G1801: the velocity guard (150 m/s off the CG)
+  ok    every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame 1, tripped at frame 1 (the same, within 3) as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  ok    the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame 1, within 3) on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.69 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 21.03 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.59 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.27 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.85 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 7.21 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.29 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.79 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 17.97 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.72 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 76.95 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.22 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 76.95 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (62364.506 J against 62364.506 J)
+  ok    109 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 31.9 kJ, wings 15.7 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.1 kJ
+  ok    the metal Cessna's: 72435.201 J against 72435.201 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":291,"stress":0,"set":24,"broken":89} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  34/34 checks
+GATE DMGINST: PASS
+=== DMGFPS ===
+(201 s, 9 cases, damage on)
+  ok    the PACE block lifted out of app.js: page 30 fps, cap 30 2; page 30 fps, cap 30, 2x 4; page 10 fps, cap 30 4; page 10 fps, cap 30, 2x 8; page 5 fps, cap 30 4; page 5 fps, cap 30, 2x 8; page 2 fps, cap 30 2; page 2 fps, cap 30, 2x 4; page 30 fps, cap 60 2; page 30 fps, cap 60, 2x 4; page 10 fps, cap 60 4; page 10 fps, cap 60, 2x 8; page 5 fps, cap 60 4; page 5 fps, cap 60, 2x 8; page 2 fps, cap 60 1; page 2 fps, cap 60, 2x 2
+the Cub into a trunk at 30 m/s, the centreline:
+  the 60 fps run: 155 of 300 steps (over: the page ends it); CRASHED (a fus member broke at 1.32 s), 109 members set, 88 broken, 61267.5 J; the fastest node 17.97 m/s off the CG (62 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 2c05a8036188, here 2c05a8036188)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 17.97 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 180 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 160 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61282.9 J, 88 broken, 17059 yields; past the 60 fps end +15.324 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 180 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 180 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+the metal Cessna into a trunk at 30 m/s, the centreline:
+  the 60 fps run: 78 of 300 steps (over: the page ends it); CRASHED (broke up: the fuselage parted (TPB off the core) at 1.28 s), 35 members set, 49 broken, 22946.6 J; the fastest node 27.44 m/s off the CG (61 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk d24c6b0f7d2f, here d24c6b0f7d2f)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 27.44 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 90 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (52107.4 J, 81 broken, 8486 yields; past the 60 fps end +29160.894 J, +32 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 84 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 78 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 78 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 80 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 80 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 90 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (52107.4 J, 81 broken, 8486 yields; past the 60 fps end +29160.894 J, +32 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 84 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 78 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 78 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 92 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (55774.6 J, 90 broken, 11406 yields; past the 60 fps end +32828.065 J, +41 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 84 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+the Cub into a trunk at 30 m/s, the wing 2.5 m out:
+  the 60 fps run: 257 of 360 steps (over: the page ends it); CRASHED (a wing member broke at 1.37 s), 30 members set, 12 broken, 12592.3 J; the fastest node 23.72 m/s off the CG (71 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 3f8cc67c6c25, here 3f8cc67c6c25)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 23.72 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 270 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 264 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 258 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 258 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 260 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 264 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 270 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 264 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 258 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 258 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 272 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 264 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cub dropped at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 3.30 m/s off the CG (51 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 3.30 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the metal Cessna dropped at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.97 m/s off the CG (83 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 4.97 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cessna on floats dropped onto the water at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 1.81 m/s off the CG (140 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 1.81 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cub's 5 m/s level pancake on the water:
+  the 60 fps run: 240 of 240 steps; no crash, 7 members set, 0 broken, 225.5 J; the fastest node 8.26 m/s off the CG (61 s)
+  ok    the velocity guard never trips (the fastest node 8.26 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cessna on floats' 5 m/s level pancake on the water:
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.06 m/s off the CG (102 s)
+  ok    the velocity guard never trips (the fastest node 4.06 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the twin's float nose-in (90 km/h, 5 m/s, 20 deg):
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 16.84 m/s off the CG (70 s)
+  ok    the velocity guard never trips (the fastest node 16.84 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  145/145 checks
+GATE DMGFPS: PASS
+
+──────── summary ────────
+SKISEL    PASS  1341.4 s
+WORKSHOP  PASS     0.1 s
+EXPERIENCE PASS     0.1 s
+CERTPACE  PASS     0.0 s
+DMGWIND   PASS  1126.0 s
+DMGNOSE   PASS   756.7 s
+DMGFALL   PASS   302.5 s
+DMGCLUSTERS FAIL   991.7 s
+DMGINST   PASS   206.9 s
+DMGFPS    PASS   201.4 s
+total           4926.8 s
+wall            4926.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
