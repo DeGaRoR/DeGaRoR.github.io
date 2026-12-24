@@ -1,4 +1,4 @@
-RUNNING reds-fulltip-1: 67 PASS / 5 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 41 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 9 of 24
+RUNNING reds-fulltip-1: 67 PASS / 9 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 37 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 10 of 24
 
 ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, "brutus-1 (built)"), HEAD checked before every line; NO build (the core as committed). List: fulltip/reds-fulltip-1.txt @ d625e2281 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -78,10 +78,10 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   CESSNAVREF         | PASS            | PASS/PASS
   INSTANTREL         | PASS            | PASS/PASS/PASS
   MONOWHEEL          | PASS            | PASS
-  LINEUP             | PENDING         | 
-  DMGSCAR            | PENDING         | 
-  RADIALDIV          | PENDING         | 
-  TOUR               | PENDING         | 
+  LINEUP             | FAIL            | FAIL (6)
+  DMGSCAR            | FAIL            | FAIL (2 of 111)
+  RADIALDIV          | FAIL            | FAIL (2)
+  TOUR               | FAIL            | FAIL (1)/PASS/PASS/PASS
   RETRACT            | PENDING         | 
   FLOATDUP           | SKIPPED-BROWSER | spawns Chrome (--headless, CDP)
   HITBOX             | PENDING         | 
@@ -144,3 +144,18 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
 -- FREIGHT (FAIL (1 of 2570))
    (no FAIL row printed; see its GATE line)
+-- LINEUP (FAIL (6))
+   FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+   FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+   FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+-- DMGSCAR (FAIL (2 of 111))
+   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+-- RADIALDIV (FAIL (2))
+   FAIL mosquito: FLIGHT airborne inside 300 s
+   FAIL mosquito_1: FLIGHT airborne inside 300 s
+-- TOUR (FAIL (1)/PASS/PASS/PASS)
+   FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (509 m (the hold 110 m in))

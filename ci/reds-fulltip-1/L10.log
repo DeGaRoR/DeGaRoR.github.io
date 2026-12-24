@@ -1,0 +1,551 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+# HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1 checked; UTC start 2026-12-24T17:51:39Z
+[run_gates] 0/7 jobs done · running DMGSCAR 30 s
+[run_gates] 0/7 jobs done · running DMGSCAR 60 s
+[run_gates] 0/7 jobs done · running DMGSCAR 90 s
+[run_gates] 0/7 jobs done · running DMGSCAR 120 s
+[run_gates] 0/7 jobs done · running DMGSCAR 150 s
+[run_gates] 0/7 jobs done · running DMGSCAR 180 s
+[run_gates] 0/7 jobs done · running DMGSCAR 210 s
+[run_gates] 0/7 jobs done · running DMGSCAR 240 s
+[run_gates] 0/7 jobs done · running DMGSCAR 270 s
+[run_gates] 0/7 jobs done · running DMGSCAR 300 s
+[run_gates] 0/7 jobs done · running DMGSCAR 330 s
+[run_gates] 0/7 jobs done · running DMGSCAR 360 s
+[run_gates] 0/7 jobs done · running DMGSCAR 390 s
+[run_gates] 0/7 jobs done · running DMGSCAR 420 s
+[run_gates] 0/7 jobs done · running DMGSCAR 450 s
+[run_gates] 0/7 jobs done · running DMGSCAR 480 s
+[run_gates] 0/7 jobs done · running DMGSCAR 510 s
+[run_gates] 0/7 jobs done · running DMGSCAR 541 s
+[run_gates] 0/7 jobs done · running DMGSCAR 571 s
+[run_gates] 0/7 jobs done · running DMGSCAR 601 s
+[run_gates] 0/7 jobs done · running DMGSCAR 631 s
+[run_gates] 0/7 jobs done · running DMGSCAR 661 s
+[run_gates] 0/7 jobs done · running DMGSCAR 691 s
+[run_gates] 0/7 jobs done · running DMGSCAR 721 s
+[run_gates] 0/7 jobs done · running DMGSCAR 751 s
+[run_gates] 1/7 jobs done · running RADIALDIV 10 s, TOUR/0 10 s
+[run_gates] 1/7 jobs done · running RADIALDIV 40 s, TOUR/0 40 s
+[run_gates] 1/7 jobs done · running RADIALDIV 70 s, TOUR/0 70 s
+[run_gates] 1/7 jobs done · running RADIALDIV 100 s, TOUR/0 100 s
+[run_gates] 1/7 jobs done · running RADIALDIV 130 s, TOUR/0 130 s
+[run_gates] 1/7 jobs done · running RADIALDIV 160 s, TOUR/0 160 s
+[run_gates] 1/7 jobs done · running RADIALDIV 190 s, TOUR/0 190 s
+[run_gates] 1/7 jobs done · running RADIALDIV 220 s, TOUR/0 220 s
+[run_gates] 1/7 jobs done · running RADIALDIV 250 s, TOUR/0 250 s
+[run_gates] 1/7 jobs done · running RADIALDIV 280 s, TOUR/0 280 s
+[run_gates] 1/7 jobs done · running RADIALDIV 310 s, TOUR/0 310 s
+[run_gates] 1/7 jobs done · running RADIALDIV 340 s, TOUR/0 340 s
+[run_gates] 1/7 jobs done · running RADIALDIV 370 s, TOUR/0 370 s
+[run_gates] 1/7 jobs done · running RADIALDIV 400 s, TOUR/0 400 s
+[run_gates] 1/7 jobs done · running RADIALDIV 430 s, TOUR/0 430 s
+[run_gates] 1/7 jobs done · running RADIALDIV 460 s, TOUR/0 460 s
+[run_gates] 1/7 jobs done · running RADIALDIV 490 s, TOUR/0 490 s
+[run_gates] 1/7 jobs done · running RADIALDIV 520 s, TOUR/0 520 s
+[run_gates] 1/7 jobs done · running RADIALDIV 550 s, TOUR/0 550 s
+[run_gates] 1/7 jobs done · running RADIALDIV 580 s, TOUR/0 580 s
+[run_gates] 1/7 jobs done · running RADIALDIV 610 s, TOUR/0 610 s
+[run_gates] 1/7 jobs done · running RADIALDIV 640 s, TOUR/0 640 s
+[run_gates] 1/7 jobs done · running RADIALDIV 670 s, TOUR/0 670 s
+[run_gates] 1/7 jobs done · running RADIALDIV 700 s, TOUR/0 700 s
+[run_gates] 1/7 jobs done · running RADIALDIV 730 s, TOUR/0 730 s
+[run_gates] 1/7 jobs done · running RADIALDIV 760 s, TOUR/0 760 s
+[run_gates] 1/7 jobs done · running RADIALDIV 790 s, TOUR/0 790 s
+[run_gates] 1/7 jobs done · running RADIALDIV 820 s, TOUR/0 820 s
+[run_gates] 1/7 jobs done · running RADIALDIV 850 s, TOUR/0 850 s
+[run_gates] 1/7 jobs done · running RADIALDIV 880 s, TOUR/0 880 s
+[run_gates] 1/7 jobs done · running RADIALDIV 910 s, TOUR/0 910 s
+[run_gates] 1/7 jobs done · running RADIALDIV 940 s, TOUR/0 940 s
+[run_gates] 1/7 jobs done · running RADIALDIV 970 s, TOUR/0 970 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1000 s, TOUR/0 1000 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1030 s, TOUR/0 1030 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1060 s, TOUR/0 1060 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1091 s, TOUR/0 1091 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1121 s, TOUR/0 1121 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1151 s, TOUR/0 1151 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1181 s, TOUR/0 1181 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1211 s, TOUR/0 1211 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1241 s, TOUR/0 1241 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1271 s, TOUR/0 1271 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1301 s, TOUR/0 1301 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1331 s, TOUR/0 1331 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1361 s, TOUR/0 1361 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1391 s, TOUR/0 1391 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1421 s, TOUR/0 1421 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+GATE RADIALDIV: FAIL (2)
+(exit code 1)
+[run_gates] 2/7 jobs done · running TOUR/0 1451 s, TOUR/1 22 s
+[run_gates] 2/7 jobs done · running TOUR/0 1481 s, TOUR/1 52 s
+[run_gates] 2/7 jobs done · running TOUR/0 1511 s, TOUR/1 82 s
+[run_gates] 2/7 jobs done · running TOUR/0 1541 s, TOUR/1 112 s
+[run_gates] 2/7 jobs done · running TOUR/0 1571 s, TOUR/1 142 s
+[run_gates] 2/7 jobs done · running TOUR/0 1601 s, TOUR/1 173 s
+[run_gates] 2/7 jobs done · running TOUR/0 1631 s, TOUR/1 203 s
+[run_gates] 2/7 jobs done · running TOUR/0 1661 s, TOUR/1 233 s
+[run_gates] 2/7 jobs done · running TOUR/0 1691 s, TOUR/1 263 s
+[run_gates] 2/7 jobs done · running TOUR/0 1721 s, TOUR/1 293 s
+[run_gates] 2/7 jobs done · running TOUR/0 1751 s, TOUR/1 323 s
+[run_gates] 2/7 jobs done · running TOUR/0 1781 s, TOUR/1 353 s
+[run_gates] 2/7 jobs done · running TOUR/0 1811 s, TOUR/1 383 s
+[run_gates] 2/7 jobs done · running TOUR/0 1841 s, TOUR/1 413 s
+[run_gates] 2/7 jobs done · running TOUR/0 1871 s, TOUR/1 443 s
+[run_gates] 3/7 jobs done · running TOUR/1 473 s, TOUR/2 20 s
+[run_gates] 3/7 jobs done · running TOUR/1 503 s, TOUR/2 50 s
+[run_gates] 3/7 jobs done · running TOUR/1 533 s, TOUR/2 80 s
+[run_gates] 3/7 jobs done · running TOUR/1 563 s, TOUR/2 110 s
+[run_gates] 3/7 jobs done · running TOUR/1 593 s, TOUR/2 140 s
+[run_gates] 3/7 jobs done · running TOUR/1 623 s, TOUR/2 170 s
+[run_gates] 3/7 jobs done · running TOUR/1 653 s, TOUR/2 200 s
+[run_gates] 3/7 jobs done · running TOUR/1 683 s, TOUR/2 230 s
+[run_gates] 3/7 jobs done · running TOUR/1 713 s, TOUR/2 260 s
+[run_gates] 3/7 jobs done · running TOUR/1 743 s, TOUR/2 290 s
+[run_gates] 3/7 jobs done · running TOUR/1 773 s, TOUR/2 320 s
+[run_gates] 3/7 jobs done · running TOUR/1 803 s, TOUR/2 350 s
+[run_gates] 3/7 jobs done · running TOUR/1 833 s, TOUR/2 380 s
+[run_gates] 3/7 jobs done · running TOUR/1 863 s, TOUR/2 410 s
+[run_gates] 3/7 jobs done · running TOUR/1 893 s, TOUR/2 440 s
+[run_gates] 3/7 jobs done · running TOUR/1 923 s, TOUR/2 470 s
+[run_gates] 4/7 jobs done · running TOUR/1 953 s, TOUR/3 16 s
+[run_gates] 4/7 jobs done · running TOUR/1 983 s, TOUR/3 46 s
+[run_gates] 4/7 jobs done · running TOUR/1 1013 s, TOUR/3 76 s
+[run_gates] 4/7 jobs done · running TOUR/1 1043 s, TOUR/3 106 s
+[run_gates] 4/7 jobs done · running TOUR/1 1073 s, TOUR/3 137 s
+[run_gates] 4/7 jobs done · running TOUR/1 1103 s, TOUR/3 167 s
+[run_gates] 4/7 jobs done · running TOUR/1 1133 s, TOUR/3 197 s
+[run_gates] 4/7 jobs done · running TOUR/1 1163 s, TOUR/3 227 s
+[run_gates] 4/7 jobs done · running TOUR/1 1193 s, TOUR/3 257 s
+[run_gates] 4/7 jobs done · running TOUR/1 1223 s, TOUR/3 287 s
+[run_gates] 4/7 jobs done · running TOUR/1 1254 s, TOUR/3 317 s
+[run_gates] 4/7 jobs done · running TOUR/1 1284 s, TOUR/3 347 s
+[run_gates] 4/7 jobs done · running TOUR/1 1314 s, TOUR/3 377 s
+[run_gates] 4/7 jobs done · running TOUR/1 1344 s, TOUR/3 407 s
+[run_gates] 4/7 jobs done · running TOUR/1 1374 s, TOUR/3 437 s
+[run_gates] 4/7 jobs done · running TOUR/1 1404 s, TOUR/3 467 s
+[run_gates] 4/7 jobs done · running TOUR/1 1434 s, TOUR/3 497 s
+[run_gates] 4/7 jobs done · running TOUR/1 1464 s, TOUR/3 527 s
+[run_gates] 4/7 jobs done · running TOUR/1 1494 s, TOUR/3 557 s
+[run_gates] 4/7 jobs done · running TOUR/1 1524 s, TOUR/3 587 s
+[run_gates] 5/7 jobs done · running TOUR/1 1554 s, LINEUP 23 s
+[run_gates] 5/7 jobs done · running TOUR/1 1584 s, LINEUP 53 s
+[run_gates] 5/7 jobs done · running TOUR/1 1614 s, LINEUP 83 s
+[run_gates] 5/7 jobs done · running TOUR/1 1644 s, LINEUP 113 s
+[run_gates] 5/7 jobs done · running TOUR/1 1674 s, LINEUP 143 s
+[run_gates] 5/7 jobs done · running TOUR/1 1704 s, LINEUP 173 s
+[run_gates] 5/7 jobs done · running TOUR/1 1734 s, LINEUP 203 s
+[run_gates] 5/7 jobs done · running TOUR/1 1764 s, LINEUP 233 s
+[run_gates] 5/7 jobs done · running TOUR/1 1794 s, LINEUP 263 s
+[run_gates] 5/7 jobs done · running TOUR/1 1824 s, LINEUP 293 s
+[run_gates] 5/7 jobs done · running TOUR/1 1854 s, LINEUP 323 s
+[run_gates] 5/7 jobs done · running TOUR/1 1884 s, LINEUP 353 s
+[run_gates] 5/7 jobs done · running TOUR/1 1914 s, LINEUP 383 s
+[run_gates] 5/7 jobs done · running TOUR/1 1944 s, LINEUP 413 s
+[run_gates] 5/7 jobs done · running TOUR/1 1974 s, LINEUP 443 s
+[run_gates] 6/7 jobs done · running TOUR/1 2004 s
+[run_gates] 6/7 jobs done · running TOUR/1 2034 s
+[run_gates] 6/7 jobs done · running TOUR/1 2064 s
+[run_gates] 6/7 jobs done · running TOUR/1 2094 s
+[run_gates] 6/7 jobs done · running TOUR/1 2124 s
+[run_gates] 6/7 jobs done · running TOUR/1 2154 s
+[run_gates] 6/7 jobs done · running TOUR/1 2184 s
+[run_gates] 6/7 jobs done · running TOUR/1 2214 s
+[run_gates] 6/7 jobs done · running TOUR/1 2244 s
+[run_gates] 6/7 jobs done · running TOUR/1 2274 s
+[run_gates] 6/7 jobs done · running TOUR/1 2304 s
+[run_gates] 6/7 jobs done · running TOUR/1 2334 s
+[run_gates] 6/7 jobs done · running TOUR/1 2364 s
+[run_gates] 6/7 jobs done · running TOUR/1 2394 s
+[run_gates] 6/7 jobs done · running TOUR/1 2425 s
+[run_gates] 6/7 jobs done · running TOUR/1 2455 s
+[run_gates] 6/7 jobs done · running TOUR/1 2485 s
+[run_gates] 6/7 jobs done · running TOUR/1 2515 s
+[run_gates] 6/7 jobs done · running TOUR/1 2545 s
+[run_gates] 6/7 jobs done · running TOUR/1 2575 s
+[run_gates] 6/7 jobs done · running TOUR/1 2605 s
+[run_gates] 6/7 jobs done · running TOUR/1 2635 s
+[run_gates] 6/7 jobs done · running TOUR/1 2665 s
+[run_gates] 6/7 jobs done · running TOUR/1 2695 s
+[run_gates] 6/7 jobs done · running TOUR/1 2725 s
+[run_gates] 6/7 jobs done · running TOUR/1 2755 s
+[run_gates] 6/7 jobs done · running TOUR/1 2785 s
+[run_gates] 6/7 jobs done · running TOUR/1 2815 s
+[run_gates] 6/7 jobs done · running TOUR/1 2845 s
+[run_gates] 6/7 jobs done · running TOUR/1 2875 s
+[run_gates] 6/7 jobs done · running TOUR/1 2905 s
+[run_gates] 6/7 jobs done · running TOUR/1 2935 s
+[run_gates] 6/7 jobs done · running TOUR/1 2965 s
+[run_gates] 6/7 jobs done · running TOUR/1 2995 s
+[run_gates] 6/7 jobs done · running TOUR/1 3025 s
+[run_gates] 6/7 jobs done · running TOUR/1 3055 s
+[run_gates] 6/7 jobs done · running TOUR/1 3085 s
+[run_gates] 6/7 jobs done · running TOUR/1 3115 s
+[run_gates] 6/7 jobs done · running TOUR/1 3145 s
+[run_gates] 6/7 jobs done · running TOUR/1 3175 s
+[run_gates] 6/7 jobs done · running TOUR/1 3205 s
+[run_gates] 6/7 jobs done · running TOUR/1 3235 s
+[run_gates] 6/7 jobs done · running TOUR/1 3265 s
+[run_gates] 6/7 jobs done · running TOUR/1 3295 s
+[run_gates] 6/7 jobs done · running TOUR/1 3325 s
+[run_gates] 6/7 jobs done · running TOUR/1 3355 s
+[run_gates] 6/7 jobs done · running TOUR/1 3385 s
+[run_gates] 6/7 jobs done · running TOUR/1 3415 s
+[run_gates] 6/7 jobs done · running TOUR/1 3445 s
+[run_gates] 6/7 jobs done · running TOUR/1 3475 s
+[run_gates] 6/7 jobs done · running TOUR/1 3505 s
+[run_gates] 6/7 jobs done · running TOUR/1 3535 s
+[run_gates] 6/7 jobs done · running TOUR/1 3565 s
+[run_gates] 6/7 jobs done · running TOUR/1 3595 s
+[run_gates] 6/7 jobs done · running TOUR/1 3625 s
+[run_gates] 6/7 jobs done · running TOUR/1 3655 s
+[run_gates] 6/7 jobs done · running TOUR/1 3686 s
+[run_gates] 6/7 jobs done · running TOUR/1 3716 s
+[run_gates] 6/7 jobs done · running TOUR/1 3746 s
+[run_gates] 6/7 jobs done · running TOUR/1 3776 s
+[run_gates] 6/7 jobs done · running TOUR/1 3806 s
+[run_gates] 6/7 jobs done · running TOUR/1 3836 s
+[run_gates] 6/7 jobs done · running TOUR/1 3866 s
+[run_gates] 6/7 jobs done · running TOUR/1 3896 s
+[run_gates] 6/7 jobs done · running TOUR/1 3926 s
+=== TOUR ===
+--- shard 0/4 (1881.7 s) ---
+INFO the strips' block (1-4): ISLAND-TOUR's src and fixture are not on this tree (no C.turnPadNodes, no tp_y_* / mn_y_apron surface) - computed and printed, not judged
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3611 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3611 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3611 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3611 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+15 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: the 5.7 % final clears everything by 10 m  (3.3 m (forest 75 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+147.9 m, ground 1475 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: the 5.7 % final clears everything by 10 m  (-143.3 m (ground 1500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.9 m, tree 212.5 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, forest 225 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+160.2 m, forest 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: the 5.7 % final clears everything by 10 m  (-149.6 m (forest 875 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.7 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: the 5.7 % final clears everything by 10 m  (-1.3 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.7 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: the 5.7 % final clears everything by 10 m  (-1.3 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+160.2 m, forest 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: the 5.7 % final clears everything by 10 m  (-149.6 m (forest 875 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.3 m, ground 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+8.1 m, forest 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+8.1 m, forest 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.3 m, ground 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+375.5 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: the 5.7 % final clears everything by 10 m  (-368.6 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+375.5 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: the 5.7 % final clears everything by 10 m  (-368.6 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: the 5.7 % final clears everything by 10 m  (2.7 m (forest 50 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16 m, ground 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: the 5.7 % final clears everything by 10 m  (1 m (ground 200 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+19.8 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 100 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+19.8 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 100 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+459.4 m, forest 2950 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: the 5.7 % final clears everything by 10 m  (-420.7 m (forest 2950 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+9.7 m, ground 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+9.7 m, ground 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+257.9 m, ground 1775 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: the 5.7 % final clears everything by 10 m  (-227.5 m (ground 1775 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+21.4 m, forest 350 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 approach k1: the 5.7 % final clears everything by 10 m  (-1 m (forest 350 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+21.4 m, forest 350 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: the 5.7 % final clears everything by 10 m  (-1 m (forest 350 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.6 m, forest 150 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 175 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+140 m, forest 700 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: the 5.7 % final clears everything by 10 m  (-127.7 m (forest 700 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 2 calibration: Jumbo Mine left south has the ridge through its climb-out  (+8.5 m 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3a no water on a land strip, a turn pad or the mine's apron  (718 wet samples, first w2 (335.7, 440.7))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the turn pads exist on this tree (25_airfield turnPadNodes, ISLAND-TOUR G1965)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the pads: Tamgas Hill, the altiport and East Point, both ends  (0 pads)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 4 the mine's apron: a gravel apron surface with the gravel look  (missing)
+  INFO the strips' block: 169 lines computed, 116 would fail - ISLAND-TOUR's to hold once it lands
+  the user's Cub: HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME - DONE, 6 legs, fuel left 34 L (1855 s)
+  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (509 m (the hold 110 m in))
+  ([shard 0/4])
+GATE TOUR: FAIL (1)
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 1/4 (3929.0 s) ---
+the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - DONE, 4 legs, fuel left 194.7 L (3919 s)
+  ([shard 1/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (483.5 s) ---
+the float Cessna: SEA > mk_sea > SEA - DONE, 2 legs, fuel left 15.3 L (473 s)
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.41 m/s, run 357 m; ; no break, no crash (942.5 kg)
+  ([shard 2/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (594.3 s) ---
+the user's Cub: HOME > nv_strip > mn_strip (586 s)
+  ([shard 3/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== DMGSCAR ===
+GATE DMGSCAR (398 s, 3 builds, the certificate stamped)
+the user's Cub:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    2 a severe drop onto the wheels at 6 m/s: a crash (a gear member broke) - it scars (0 craters, 1 gouges incl. the prop's slot)
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (fd720d2827f8)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (43e4131a46ad)
+  ok    2 30 m/s into a trunk, the centreline: a scar (4 craters, 2 gouges, 0 sweep; 40.3 m2 torn, 40.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 19 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (025fa80574c7)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 10 gouges, 1 sweep; 75.5 m2 torn, 199.0 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 15 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (36ba56a535b6)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (ef3ae83c71c2)
+  ok    2 a severe drop onto the wheels at 6 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (35bc28532039)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 11 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (ad67014974f5)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 5940 B of scar in 101 damage payloads (100350 B in all)
+  ok    4L the live trail: strokes on the page from 2.4333333333331795 s, the seal at 4.433333333333425 s (the first contact 2.4166666666665035 s); 128 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v2, 5 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 59.70 m2 (113.63 with the sweep), 401 B; 100 % of 4235 contact samples in it; record 288387 contacts, 715 frames, 2 seal(s), 3.727 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v2, 19 primitives (4 craters, 2 gouges, 0 sweep), 40.28 m2 (40.28 with the sweep), 1307 B; 100 % of 14639 contact samples in it; record 1053705 contacts, 592 frames, 2 seal(s), 2.412 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 15 primitives (0 craters, 10 gouges incl. 1 prop slot, 1 sweep), 75.53 m2 (198.99 with the sweep), 1989 B; 100 % of 7088 contact samples in it; record 514266 contacts, 576 frames, 3 seal(s), 2.618 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v2, 5 primitives (0 craters, 1 gouges incl. 1 prop slot, 0 sweep), 55.21 m2 (55.21 with the sweep), 289 B; 100 % of 1324 contact samples in it; record 88412 contacts, 475 frames, 2 seal(s), 0.929 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 11 primitives (0 craters, 7 gouges, 1 sweep), 59.22 m2 (153.73 with the sweep), 865 B; 100 % of 2097 contact samples in it; record 145399 contacts, 638 frames, 2 seal(s), 1.105 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 8.342 / 8.743 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 37.2 m2 of hull) inside the grass's cull (59.7 m2, its 1 hull(s) with it) - 3760 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (13 piece(s), 11.5 m2 of hull) inside the grass's cull (40.3 m2, its 13 hull(s) with it) - 1234 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 14.1 m2 of hull) inside the grass's cull (75.5 m2, its 4 hull(s) with it) - 1469 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 9 skipping run(s) the reader saw (3, 4, 4, 5, 6, 6, 4, 9, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (4 piece(s), 34.1 m2 of hull) inside the grass's cull (55.2 m2, its 4 hull(s) with it) - 3486 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 17.6 m2 of hull) inside the grass's cull (59.2 m2, its 3 hull(s) with it) - 1831 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 32 slides in 19 chains (24 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 37.2 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 76 slides in 50 chains (43 joined), 5 blows over eBlow (5 stopped: craters; 0 on the way: the furrow's), 2 gouges, 13 hulls (the last seal); the wreck 13 piece(s), 11.5 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 49 slides in 20 chains (35 joined), 4 blows over eBlow (0 stopped: craters; 4 on the way: the furrow's), 5 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 14.1 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 38 slides in 33 chains (10 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 34.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 19 slides in 15 chains (6 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 17.6 m2 of hull
+the Jodel:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a65735313c3f)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (7 primitives)
+  ok    2 a nose-over at 4 m/s: 7 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (ae3b8ba33e56)
+  ok    2 30 m/s into a trunk, the centreline: a scar (2 craters, 7 gouges, 1 sweep; 45.4 m2 torn, 131.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 18 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (48b6b1359c60)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 7 gouges, 1 sweep; 205.8 m2 torn, 957.0 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (490d0f690e4a)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (409ac586352a)
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (c623ae9659f2)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (15cffaa1b22e)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6288 B of scar in 185 damage payloads (129742 B in all)
+  ok    4L the live trail: strokes on the page from 1.716666666666888 s, the seal at 4.783333333331529 s (the first contact 1.5166666666668567 s); 677 strokes, at most 10 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v3, 7 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 47.01 m2 (74.71 with the sweep), 487 B; 100 % of 7985 contact samples in it; record 457580 contacts, 715 frames, 3 seal(s), 5.595 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 18 primitives (2 craters, 7 gouges, 1 sweep), 45.36 m2 (131.92 with the sweep), 1598 B; 100 % of 15016 contact samples in it; record 1359115 contacts, 631 frames, 3 seal(s), 3.156 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 12 primitives (0 craters, 7 gouges incl. 1 prop slot, 1 sweep), 205.81 m2 (957.00 with the sweep), 2096 B; 100 % of 12642 contact samples in it; record 972472 contacts, 630 frames, 3 seal(s), 6.107 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v3, 12 primitives (0 craters, 7 gouges, 1 sweep), 53.06 m2 (121.65 with the sweep), 862 B; 100 % of 9438 contact samples in it; record 586437 contacts, 656 frames, 3 seal(s), 1.862 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 15.459 / 15.802 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (3 piece(s), 29.1 m2 of hull) inside the grass's cull (47.0 m2, its 3 hull(s) with it) - 3013 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (8 piece(s), 14.0 m2 of hull) inside the grass's cull (45.4 m2, its 8 hull(s) with it) - 1505 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 23.9 m2 of hull) inside the grass's cull (205.8 m2, its 4 hull(s) with it) - 2489 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 13 skipping run(s) the reader saw (4, 6, 6, 5, 8, 13, 4, 4, 3, 3, 6, 9, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 97 %)
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (4 piece(s), 29.1 m2 of hull) inside the grass's cull (53.1 m2, its 4 hull(s) with it) - 3000 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 skipping run(s) the reader saw (5, 5, 7, 7, 5, 5, 7, 5, 5, 7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 62 slides in 32 chains (44 joined), 1 blows over eBlow (1 stopped: craters; 0 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 29.1 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 76 slides in 48 chains (40 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 6 gouges, 8 hulls (the last seal); the wreck 8 piece(s), 14.0 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 39 slides in 15 chains (33 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 6 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 23.9 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 38 slides in 15 chains (34 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.1 m2 of hull
+the metal Cessna:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a28d6ea7ef09)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (7a87332936a9)
+  ok    2 30 m/s into a trunk, the centreline: a scar (3 craters, 10 gouges, 1 sweep; 71.9 m2 torn, 316.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 26 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (92f643ddd4be)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 10 gouges, 1 sweep; 153.8 m2 torn, 471.8 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 16 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (f88993e566d0)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (222b27b6d633)
+  ok    2 a severe drop onto the wheels at 6 m/s: 1 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (404f9fb7f1f3)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (067e49c5f74f)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 2 scar payload(s) (one a sealed event), 3512 B of scar in 153 damage payloads (107271 B in all)
+  ok    4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 4.366666666664587 s (the first contact 1.3499999999998598 s); 275 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v3), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing; prop stoppage
+  REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 421 B; 100 % of 1350 contact samples in it; record 182151 contacts, 716 frames, 1 seal(s), 1.103 ms sealing; prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 26 primitives (3 craters, 10 gouges incl. 1 prop slot, 1 sweep), 71.88 m2 (316.88 with the sweep), 2408 B; 100 % of 18901 contact samples in it; record 1898102 contacts, 645 frames, 3 seal(s), 3.826 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, 2.5 m out: v2, 16 primitives (0 craters, 10 gouges incl. 1 prop slot, 1 sweep), 153.83 m2 (471.84 with the sweep), 1747 B; 100 % of 5073 contact samples in it; record 543731 contacts, 645 frames, 2 seal(s), 2.081 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 4 contact samples in it; record 501 contacts, 65 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.38 m2 (29.38 with the sweep), 152 B; 100 % of 27 contact samples in it; record 3080 contacts, 166 frames, 1 seal(s), 0.411 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.74 m2 (373.67 with the sweep), 440 B; 100 % of 2553 contact samples in it; record 251946 contacts, 661 frames, 2 seal(s), 1.132 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 17.629 / 16.499 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 4.8 m2 of hull) inside the grass's cull (13.3 m2, its 1 hull(s) with it) - 497 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (12 piece(s), 20.7 m2 of hull) inside the grass's cull (71.9 m2, its 12 hull(s) with it) - 2169 points, none out
+  ok    2J 30 m/s into a trunk, the centreline: 3 skipping run(s) the reader saw (4, 3, 6 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %)
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (5 piece(s), 27.7 m2 of hull) inside the grass's cull (153.8 m2, its 5 hull(s) with it) - 2864 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 8 skipping run(s) the reader saw (6, 4, 5, 5, 8, 10, 3, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (1 piece(s), 15.1 m2 of hull) inside the grass's cull (29.4 m2, its 1 hull(s) with it) - 1568 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 27.8 m2 of hull) inside the grass's cull (49.7 m2, its 3 hull(s) with it) - 2852 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 1 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (2.14)
+  ok    2W the Cessna on floats nosed into the water at 35 m/s (crashed: an impact of 10 g, 4 breaks): 0 primitives - no decal, no cull
+  REPORT  a nose-over at 4 m/s: the join - 6 slides in 3 chains (6 joined), 3 blows over eBlow (3 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 4.8 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 81 slides in 41 chains (55 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 6 gouges, 12 hulls (the last seal); the wreck 12 piece(s), 20.7 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 41 slides in 24 chains (26 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 3 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 27.7 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 3 slides in 2 chains (2 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 32 slides in 26 chains (12 joined), 1 blows over eBlow (0 stopped: craters; 1 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 27.8 m2 of hull
+the page (the cover ring and the decal on the real three, a fake WebGL2):
+  ok    6 the grass cull is exactly the footprint: 79 tufts gone of 188736, 72 shrubs and 10 debris (the sweep too); none outside, none left inside, the rocks all kept (2 cells, 6.6 ms)
+  ok    6 cells planted after the event plant none in it: the same instances as the cull left
+  ok    7 no program links in a crash: the decal parked and compiled with the scene, the scar laid and drawn, the cull done - links 7 -> 7, program keys 7 -> 7 (the same)
+  ok    7 every decal vertex on the ground (terrainH + 0.03 m on a hilly ground, worst 0.001 mm) and inside the footprint
+  REPORT  the decal: 10 primitives -> 4704 triangles, 2814 vertices, 159.5 KB of buffers, built in 12.86 ms; the first frame after the event uploads 97 buffers / textures (the decal's and the rebuilt blocks'), the next 13 (a steady frame before the crash: 13)
+  ok    7 a frame after the event uploads nothing more than a frame before the crash (13: the batches' own) - the decal's buffers and the rebuilt blocks went once (84)
+  ok    7L the live trail: 51 strokes laid over 1 frames on the decal's own program - links 7 -> 7, program keys the same; each frame uploads only its new strokes (at most 1377 floats of position); every vertex on the ground (0 off)
+  ok    7L the seal (or a reset) clears the trail: hidden, nothing drawn, no link
+  ok    5 reset restores: the decal's buffers freed and the mesh parked; the ring's cells under the scar planted again - the very instances before the crash (251712); no link
+  REPORT  the user's Cub, a nose-over at 4 m/s: culls 44 tufts, 16 shrubs, 3 debris (1 cells, 0.83 ms); the decal 472 triangles, 15.6 KB, 2.02 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, the centreline: culls 32 tufts, 10 shrubs, 3 debris (2 cells, 1.29 ms); the decal 1636 triangles, 52.1 KB, 3.9 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, 2.5 m out: culls 79 tufts, 72 shrubs, 10 debris (2 cells, 2.27 ms); the decal 4704 triangles, 159.5 KB, 5.03 ms
+  REPORT  the user's Cub, a severe drop onto the wheels at 6 m/s: culls 51 tufts, 4 shrubs, 1 debris (1 cells, 0.78 ms); the decal 60 triangles, 2.3 KB, 0.26 ms
+  REPORT  the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 63 tufts, 24 shrubs, 6 debris (2 cells, 12.1 ms); the decal 800 triangles, 33.3 KB, 3.59 ms
+  REPORT  the Jodel, a nose-over at 4 m/s: culls 42 tufts, 6 shrubs, 2 debris (1 cells, 0.87 ms); the decal 460 triangles, 15.2 KB, 0.8 ms
+  REPORT  the Jodel, 30 m/s into a trunk, the centreline: culls 41 tufts, 36 shrubs, 6 debris (2 cells, 1.37 ms); the decal 1568 triangles, 52.9 KB, 2.31 ms
+  REPORT  the Jodel, 30 m/s into a trunk, 2.5 m out: culls 186 tufts, 282 shrubs, 34 debris (3 cells, 20.26 ms); the decal 14832 triangles, 494.8 KB, 22.64 ms
+  REPORT  the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 47 tufts, 8 shrubs, 4 debris (2 cells, 8.3 ms); the decal 2464 triangles, 95.3 KB, 5.66 ms
+  REPORT  the metal Cessna, a nose-over at 4 m/s: culls 15 tufts, 0 shrubs, 1 debris (1 cells, 0.47 ms); the decal 1152 triangles, 36.4 KB, 2.48 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 59 tufts, 44 shrubs, 12 debris (3 cells, 1.34 ms); the decal 3108 triangles, 104.3 KB, 20.66 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 136 tufts, 130 shrubs, 19 debris (3 cells, 2.42 ms); the decal 3480 triangles, 118.8 KB, 14.46 ms
+  REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 25 tufts, 0 shrubs, 1 debris (1 cells, 0.59 ms); the decal 0 triangles, 0 KB, 0.01 ms
+  REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 43 tufts, 94 shrubs, 14 debris (2 cells, 9.82 ms); the decal 1050 triangles, 40.2 KB, 2.41 ms
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 45 %, worn asphalt (asphaltW) 45 %, the apron (concreteD) 49 % (alpha-weighted; 30 % or more), 0.4 m wide = 35.9 px at 14.979999999999999 m (10 or more)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 52 %, worn asphalt (asphaltW) 51 %, the apron (concreteD) 56 % (alpha-weighted; 30 % or more), 0.4 m wide = 46.3 px at 11.620000000000001 m (10 or more)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 57 %, worn asphalt (asphaltW) 56 %, the apron (concreteD) 61 % (alpha-weighted; 30 % or more), 2.14 m wide = 186.9 px at 15.399999999999999 m (10 or more)
+  ok    2 water: a slide from dry ground into the water - its scar stops at the shore (3 primitives, none over the water)
+  ok    2J the join: a node skipping 8 times along the ground (blows of 600 J, under eBlow 970 J) is ONE gouge of 8 slides (1 gouge(s) of 8, 0.69 m wide, 0.272 m deep), no crater (0)
+  ok    2J the join: skipping with blows of 1.5 kJ on the way and a 3 kJ one that stops: one gouge (1) and ONE crater where it stopped (1, r 0.56 m at x 36.75)
+  ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
+  109/111 checks
+GATE DMGSCAR: FAIL (2 of 111)
+(exit code 1)
+
+──────── summary ────────
+RADIALDIV FAIL  1428.5 s
+TOUR      FAIL  3929.0 s  [4 shards]
+LINEUP    FAIL   450.2 s
+DMGSCAR   FAIL   771.2 s
+total           6578.9 s
+wall            6128.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+# rc=1 end 2026-12-24T19:33:48Z; OOM kills during: 0

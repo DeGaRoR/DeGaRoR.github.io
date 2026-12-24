@@ -7,3 +7,4 @@ L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HIN
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
 L08 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,WETFX-PAGE,FRAMECOST
 L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+L10 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
