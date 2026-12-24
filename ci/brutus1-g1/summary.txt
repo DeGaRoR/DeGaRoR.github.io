@@ -1,23 +1,23 @@
-RUNNING brutus1-g1: card lines 10 of 10 in; card 76/10/0 so far; card reds on master: 1 of 10; NEW rows so far 2 (BENCHTORN)
+RUNNING brutus1-g1: card lines 10 of 10 in; card 76/10/0 so far; card reds on master: 10 of 10; NEW rows so far 17 (TOW, BETA, STOL, SHADOWSKY, BENCHTORN, POD, SNAPSHOTS)
 brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1, built here, never committed) vs MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, not built here); run_gates_long.js (3 h gate timeout); the 89 gates in 10 lines (lines.txt); card P/F/NV = PASS/FAIL/NO VERDICT; verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
   SIMWORKER-EDGES      card: GATE SIMWORKER-EDGES: PASS [card_L01.log]  ||  master: -
-  TOW                  card: GATE TOW: FAIL / PASS / PASS [card_L01.log]  ||  master: not run yet
-  DESTTO               card: GATE DESTTO: PASS / FAIL / PASS [card_L01.log]  ||  master: not run yet
+  TOW                  card: GATE TOW: FAIL / PASS / PASS [card_L01.log]  ||  master: GATE TOW: FAIL / PASS / PASS [master_L01.log]
+  DESTTO               card: GATE DESTTO: PASS / FAIL / PASS [card_L01.log]  ||  master: GATE DESTTO: PASS / FAIL / PASS [master_L01.log]
   DMGDRIVE             card: GATE DMGDRIVE: PASS [card_L01.log]  ||  master: -
   WS109                card: GATE WS109: PASS / PASS / PASS / PASS [card_L01.log]  ||  master: -
   TREEWALK             card: GATE TREEWALK: PASS [card_L01.log]  ||  master: -
   MONOWHEEL            card: GATE MONOWHEEL: PASS [card_L01.log]  ||  master: -
   BATTPLACE            card: GATE BATTPLACE: PASS [card_L01.log]  ||  master: -
-  BETA                 card: GATE BETA: FAIL [card_L01.log]  ||  master: not run yet
+  BETA                 card: GATE BETA: FAIL [card_L01.log]  ||  master: GATE BETA: PASS [master_L01.log]
   SIMWORKER-PLACE      card: GATE SIMWORKER-PLACE: PASS [card_L02.log]  ||  master: -
   FLIGHTSCRIPT         card: GATE FLIGHTSCRIPT: PASS [card_L02.log]  ||  master: -
   GARAGEBUGS-PAGE      card: GATE GARAGEBUGS-PAGE: PASS [card_L02.log]  ||  master: -
   DMGFABRIC            card: GATE DMGFABRIC: PASS [card_L02.log]  ||  master: -
   COCKPITCTL           card: GATE COCKPITCTL: PASS [card_L02.log]  ||  master: -
   PARKED               card: GATE PARKED: PASS [card_L02.log]  ||  master: -
-  STOL                 card: GATE STOL: FAIL [card_L02.log]  ||  master: not run yet
+  STOL                 card: GATE STOL: FAIL [card_L02.log]  ||  master: GATE STOL: PASS [master_L01.log]
   SEAPLANE             card: GATE SEAPLANE: PASS [card_L02.log]  ||  master: -
   DMGFPS               card: GATE DMGFPS: PASS [card_L02.log]  ||  master: -
   FLOATSCLASSIC-WATER  card: GATE FLOATSCLASSIC-WATER: PASS [card_L03.log]  ||  master: -
@@ -34,11 +34,11 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   TOTEM                card: GATE TOTEM: PASS [card_L04.log]  ||  master: -
   ANIMALS              card: GATE ANIMALS: PASS [card_L04.log]  ||  master: -
   DMGNOSEOVER          card: GATE DMGNOSEOVER: PASS [card_L04.log]  ||  master: -
-  PROGRAMS             card: GATE PROGRAMS: FAIL (1) [card_L04.log]  ||  master: not run yet
+  PROGRAMS             card: GATE PROGRAMS: FAIL (1) [card_L04.log]  ||  master: GATE PROGRAMS: FAIL (1) [master_L01.log]
   GRASSSIDES           card: GATE GRASSSIDES: PASS [card_L04.log]  ||  master: -
   MATONCE              card: GATE MATONCE: PASS [card_L04.log]  ||  master: -
   BOATLAB              card: GATE BOATLAB: PASS [card_L04.log]  ||  master: -
-  SHADOWSKY            card: GATE SHADOWSKY: FAIL (1) [card_L05.log]  ||  master: not run yet
+  SHADOWSKY            card: GATE SHADOWSKY: FAIL (1) [card_L05.log]  ||  master: GATE SHADOWSKY: PASS [master_L01.log]
   SPLAT                card: GATE SPLAT: PASS [card_L05.log]  ||  master: -
   LIVERY               card: GATE LIVERY: PASS [card_L05.log]  ||  master: -
   EDBUGS               card: GATE EDBUGS: 40 rows, 0 red / PASS [card_L05.log]  ||  master: -
@@ -66,7 +66,7 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   BEAMSIMD             card: GATE BEAMSIMD: PASS [card_L07.log]  ||  master: -
   STABILATOR           card: GATE STABILATOR: PASS [card_L07.log]  ||  master: -
   TRAILER              card: GATE TRAILER: PASS [card_L08.log]  ||  master: -
-  POD                  card: GATE POD: FAIL [card_L08.log]  ||  master: not run yet
+  POD                  card: GATE POD: FAIL [card_L08.log]  ||  master: GATE POD: PASS [master_L01.log]
   KTX2                 card: GATE KTX2: PASS [card_L08.log]  ||  master: -
   PANELGEAR            card: GATE PANELGEAR: PASS [card_L08.log]  ||  master: -
   PHYSPAGES            card: GATE PHYSPAGES: PASS [card_L08.log]  ||  master: -
@@ -87,42 +87,44 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   DRAFTING             card: GATE DRAFTING: PASS [card_L10.log]  ||  master: -
   PWA                  card: GATE PWA: PASS [card_L10.log]  ||  master: -
   ROUTES               card: GATE ROUTES: PASS [card_L10.log]  ||  master: -
-  REALREFS             card: GATE REALREFS: FAIL [card_L10.log]  ||  master: not run yet
+  REALREFS             card: GATE REALREFS: FAIL [card_L10.log]  ||  master: GATE REALREFS: FAIL [master_L01.log]
   SCENES               card: GATE SCENES: PASS [card_L10.log]  ||  master: -
   WORKBENCH            card: GATE WORKBENCH: PASS [card_L10.log]  ||  master: -
-  SNAPSHOTS            card: GATE SNAPSHOTS: FAIL [card_L10.log]  ||  master: not run yet
+  SNAPSHOTS            card: GATE SNAPSHOTS: FAIL [card_L10.log]  ||  master: GATE SNAPSHOTS: PASS [master_L01.log]
 
 == THE CARD vs MASTER TABLE, BY ROW, for each card red (NEW = card only, same = both, only on master)
-  TOW: card GATE TOW: FAIL / PASS / PASS | master not run yet
-      (master not run yet) FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 606 m, burn 449 m, downwind 182 m, base 102 m, final 66 m); landed OFF it 326 m in, 0.3 m off the centreline, -111 m left (completed)
-  DESTTO: card GATE DESTTO: PASS / FAIL / PASS | master not run yet
-      (master not run yet) FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
-  BETA: card GATE BETA: FAIL | master not run yet
-      (master not run yet) FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (1 design:cub (build 2026-12-23), 2 design:jodel (build 2026-12-23), 8 list:8 (build 2026-12-23), 9 cand:stearman_2026-10.json (build 2026-12-23), 10 cand:tigermoth_2026-10.json (build 2026-12-23), 12 cand:dc3_2026-10.json (build 2026-12-23), 25 list:25 (build 2026-12-23), 41 list:41 (build 2026-12-23), 47 list:47 (build 2026-12-23), 50 list:50 (build 2026-12-23), 53 list:53 (build 2026-12-23), 54 list:54 (build 2026-12-23), 61 list:61 (build 2026-12-23), 85 list:85 (build 2026-12-23), 97 cand:ls4_2026-11.json (build 2026-12-23), 6 cand:Twin_busher_floats_4b.json (build 2026-12-23), 13 cand:stol_cub_showcase.json (build 2026-12-23), 17 cand:ugly_bi.json (build 2026-12-23), 18 cand:mosquito.json (build 2026-12-23), 21 cand:build_v8_pusher_2026-09-11.json (build 2026-12-23), 22 cand:flydiy-build (4).json (build 2026-12-23), 23 cand:B-ITES.json (build 2026-12-23), 27 design:twinf (build 2026-12-23), 26 list:26 (build 2026-12-23), 57 cand:pc6_drafting_2026-11-11.json (build 2026-12-23), 58 cand:pc6_floats_2026-11-13.json (build 2026-12-23), 102 list:102 (build 2026-12-23), 103 list:103 (build 2026-12-23), 104 list:104 (build 2026-12-23), 105 list:105 (build 2026-12-23), 106 list:106 (build 2026-12-23), 107 list:107 (build 2026-12-23), 108 list:108 (build 2026-12-23), 109 list:109 (build 2026-12-23), 110 list:110 (build 2026-12-23), 111 list:111 (build 2026-12-23))
-  STOL: card GATE STOL: FAIL | master not run yet
-      (master not run yet) FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
-      (master not run yet) FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
-      (master not run yet) FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
-  PROGRAMS: card GATE PROGRAMS: FAIL (1) | master not run yet
-      (master not run yet) FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
-  SHADOWSKY: card GATE SHADOWSKY: FAIL (1) | master not run yet
-      (master not run yet) FAIL 4 app: FLYDIY_HELD is the Pause button's
+  TOW: card GATE TOW: FAIL / PASS / PASS | master GATE TOW: FAIL / PASS / PASS
+      NEW            FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 606 m, burn 449 m, downwind 182 m, base 102 m, final 66 m); landed OFF it 326 m in, 0.3 m off the centreline, -111 m left (completed)
+      only on master FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+      only on master FAIL PERF     the glider's frame 4.043 ms without the line, 6.590 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  DESTTO: card GATE DESTTO: PASS / FAIL / PASS | master GATE DESTTO: PASS / FAIL / PASS
+      same           FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  BETA: card GATE BETA: FAIL | master GATE BETA: PASS
+      NEW            FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (1 design:cub (build 2026-12-23), 2 design:jodel (build 2026-12-23), 8 list:8 (build 2026-12-23), 9 cand:stearman_2026-10.json (build 2026-12-23), 10 cand:tigermoth_2026-10.json (build 2026-12-23), 12 cand:dc3_2026-10.json (build 2026-12-23), 25 list:25 (build 2026-12-23), 41 list:41 (build 2026-12-23), 47 list:47 (build 2026-12-23), 50 list:50 (build 2026-12-23), 53 list:53 (build 2026-12-23), 54 list:54 (build 2026-12-23), 61 list:61 (build 2026-12-23), 85 list:85 (build 2026-12-23), 97 cand:ls4_2026-11.json (build 2026-12-23), 6 cand:Twin_busher_floats_4b.json (build 2026-12-23), 13 cand:stol_cub_showcase.json (build 2026-12-23), 17 cand:ugly_bi.json (build 2026-12-23), 18 cand:mosquito.json (build 2026-12-23), 21 cand:build_v8_pusher_2026-09-11.json (build 2026-12-23), 22 cand:flydiy-build (4).json (build 2026-12-23), 23 cand:B-ITES.json (build 2026-12-23), 27 design:twinf (build 2026-12-23), 26 list:26 (build 2026-12-23), 57 cand:pc6_drafting_2026-11-11.json (build 2026-12-23), 58 cand:pc6_floats_2026-11-13.json (build 2026-12-23), 102 list:102 (build 2026-12-23), 103 list:103 (build 2026-12-23), 104 list:104 (build 2026-12-23), 105 list:105 (build 2026-12-23), 106 list:106 (build 2026-12-23), 107 list:107 (build 2026-12-23), 108 list:108 (build 2026-12-23), 109 list:109 (build 2026-12-23), 110 list:110 (build 2026-12-23), 111 list:111 (build 2026-12-23))
+  STOL: card GATE STOL: FAIL | master GATE STOL: PASS
+      NEW            FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+      NEW            FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+      NEW            FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  PROGRAMS: card GATE PROGRAMS: FAIL (1) | master GATE PROGRAMS: FAIL (1)
+      same           FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  SHADOWSKY: card GATE SHADOWSKY: FAIL (1) | master GATE SHADOWSKY: PASS
+      NEW            FAIL 4 app: FLYDIY_HELD is the Pause button's
   BENCHTORN: card GATE BENCHTORN: FAIL (2) | master no such gate on master 9bc7a13a5 (not run there)
       NEW (no such gate on master) FAIL tools/fixtures/test_copies/superpetrel_V4_1.json TORN #280 (wing) called torn at 5.4 g where every member is inside its own limit (it carries 42.6 kN of 42.8 kN)
       NEW (no such gate on master) FAIL builds/candidates/stearman_2026-10.json TORN #477 (wire, fitting) called torn at 4 g where every member is inside its own limit (it carries 21.9 kN of 22.0 kN)
-  POD: card GATE POD: FAIL | master not run yet
-      (master not run yet) FAIL cub: pod off, the whole def is the base's bytes (7d2ac616:144517)
-      (master not run yet) FAIL jodel: pod off, the whole def is the base's bytes (80501d88:171286)
-      (master not run yet) FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
-      (master not run yet) FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
-      (master not run yet) FAIL cub: no pod - the certificate (b71b79dd:379135) and 300 flown steps (5949104c) are the base core's, to the bit
-      (master not run yet) FAIL jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
-      (master not run yet) FAIL c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
-      (master not run yet) FAIL metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
-  REALREFS: card GATE REALREFS: FAIL | master not run yet
-      (master not run yet) FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
-  SNAPSHOTS: card GATE SNAPSHOTS: FAIL | master not run yet
-      (master not run yet) FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files 78f57a0df9712358 - run node tools/snapshots.js --write
+  POD: card GATE POD: FAIL | master GATE POD: PASS
+      NEW            FAIL cub: pod off, the whole def is the base's bytes (7d2ac616:144517)
+      NEW            FAIL jodel: pod off, the whole def is the base's bytes (80501d88:171286)
+      NEW            FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+      NEW            FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+      NEW            FAIL cub: no pod - the certificate (b71b79dd:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+      NEW            FAIL jodel: no pod - the certificate (385746e2:472524) and 300 flown steps (183a4463) are the base core's, to the bit
+      NEW            FAIL c172: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+      NEW            FAIL metal: no pod - the certificate (47d38963:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+  REALREFS: card GATE REALREFS: FAIL | master GATE REALREFS: FAIL
+      same           FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+  SNAPSHOTS: card GATE SNAPSHOTS: FAIL | master GATE SNAPSHOTS: PASS
+      NEW            FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files 78f57a0df9712358 - run node tools/snapshots.js --write
 
 == LOGS
   card_L01.log
@@ -135,3 +137,4 @@ brutus1-g1 (A0 Assist, via WORKER-2): CARD df5e50ba969b87d2500f7e4d505e6557bae44
   card_L08.log
   card_L09.log
   card_L10.log
+  master_L01.log
