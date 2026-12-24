@@ -1,0 +1,7 @@
+WORKER-2's note on reds-bfc-cp (read it beside run.log): on every GOOD step the probe found NO 'cub boot/garage:compile/draws.total' row (p_fcrow.sh prints 'THR ...: no row' and does not count it bad), so GOOD means FRAMECOST printed no such row there, not a value measured at or below 6450. The row appears first at 7ae02843d (6609 > 6450) and stays to the BAD end. The cessna compile/draws.total row was already RED (6607) at the good parent ca8a19153, so the cessna row moved earlier than WX-MENU's second commit. Per step:
+9bc7a13a5: 0 cub compile row; THR cub boot/garage:compile/draws.total: no row; 
+453f54181: 0 cub compile row; THR cub boot/garage:compile/draws.total: no row; 
+d19d34526: 0 cub compile row; THR cub boot/garage:compile/draws.total: no row; 
+ca8a19153: 0 cub compile row; THR cub boot/garage:compile/draws.total: no row; cessna boot/garage:compile/draws.total 6367 6607 RED
+7ae02843d: 1 cub compile row; THR cub boot/garage:compile/draws.total = 6609 > 6450 BAD; cessna boot/garage:compile/draws.total 6367 6607 RED
+df5e50ba9: 1 cub compile row; THR cub boot/garage:compile/draws.total = 6609 > 6450 BAD; cessna boot/garage:compile/draws.total 6367 6607 RED
