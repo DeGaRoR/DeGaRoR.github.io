@@ -1,0 +1,3 @@
+job: wingfence-g1
+sha: 972a05e32db792944c524bf7d8ee5c4fff80c60d
+out: claude/ci-results-wingfence-g1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

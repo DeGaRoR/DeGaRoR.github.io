@@ -1,0 +1,1 @@
+QUESTION: the probe's source did not come through: the message holds only the literal text 'PROBE_PLACEHOLDER' after '--- probe.js ---'. Please send probe.js (paste it in a new message, or commit it to a branch of yours and name branch + path). Steps 1 and 3 (the gates) start without it; step 2 waits for the probe.
