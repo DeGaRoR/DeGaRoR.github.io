@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T01:23:20Z (UTC)
+- updated: 2026-12-24T01:23:24Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: settle-b (* Garage, for A0 (settle cost in ms); ref a1b056900)
-- last progress: 2026-12-24T01:23:20Z settle-b: batch 1 done
+- last progress: 2026-12-24T01:23:24Z settle-b: batch 2 starts
 
 ## Queue (in order)
 
