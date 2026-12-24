@@ -1,0 +1,104 @@
+[run_gates] 1/4 jobs done · running CARDCORPUS 30 s, HANDBOOK 10 s
+=== DRIVETRAFFIC ===
+ok   ABSENT    no traffic read vs an empty road: the same drive to the bit (2715 steps, ARRIVED)
+ok   FOLLOW    a car at 8 m/s 120 m ahead in the lane: the van behind it at 8.0 m/s, 23.1 m bumper to bumper (2 s + 6 m = 22 m) from 45 to 60 s; the nearest 23.1 m (> 1)
+ok   STOP      a car standing in the lane at x 300: the van stopped 7.7 m short of it (1.5 - 9), waited 39 s (not STUCK), the car gone at 60 s: ARRIVED at 95 s
+ok   ONCOMING  a car at 15 m/s in the other lane coming at the van: no slowing, the trip 0.00 s longer than alone
+ok   YIELD     a car on the crossing road reaching the junction at 19.5 s, as the van would: the van yielded: down to 13.4 m/s (< 15) with its nose 22.9 m short of the junction's centre, at the crossing once the car was through it, the nearest the two came 15.7 m (> 4); ARRIVED
+ok   MEET      a single-track road (3.6 m), a car coming at 6 m/s: the van passed it at 3.4 m/s (<= 4), 1.06 m right of the middle (> 0.5), the bodies 0.11 m apart at the nearest (> 0); ARRIVED
+ok   OVERTAKE  a car at 8 m/s on a straight two-way road, nothing coming: 1 pass(es), the van out to -1.81 m (the other lane -1.60), past it, back at 1.60 m (its lane 1.60), the nearest 1.41 m (> 0.5), the body on the road; ARRIVED in 94 s vs 234 s behind it
+ok   NOPASS    a car at 8 m/s ahead, two coming the other way at 15 m/s: 0 samples in the other lane with one of them within 2 s (0), the nearest to them 1.4 m (> 1: two lanes side by side), to the car ahead 1.32 m (> 0.5); 1 pass(es), first out at 16 s (the first one by at 15 s: it waited for it), aborted 0; ARRIVED
+ok   GUEST     the van stopped in its lane: a car behind it at 14 m/s stops 2.0 m short (0.5 - 6); the van in the other lane's line: its car coming at it stops 2.0 m short; the van in its own lane holds no car of the other: yes; the drive mode hands the van to the traffic and takes it back, reads trafficNear: yes
+ok   HANDS     the player drives the van: forward 19.1 m/s after 6 s (> 8), steering right turns it right 78.8 deg, the brake stops it in 2.3 s, held there it backs up -5.9 m/s (gear -1), the throttle then goes forward 16.3 m/s (gear 1), nothing pressed creeps 0.000 m in 3 s; the drive mode steps the hands, app.js hands it the Cars tab's actions (INP.car: a remap drives, the plane's keys act not - GATE INPUT CARS), a hand takes the car, its key gives it back, its view key cycles, the plane's dash and autopilot keys stay out: yes
+GATE DRIVETRAFFIC: PASS
+=== HANDBOOK ===
+30 chapters (01A 01B 02A 02B 02C 02D 02E 03A 03B 03C 04A 04B 05A 05B 06A 06B 07A 07B 07C 07D 07E 08A 08B 08C 09A 09B 10A 11A 11B 12A), 52 pictures
+  24 build chapters (the Lab), 6 fly
+  ok   L1 on time: handbook.77c5e16d.js asked once by an async tag (1), the lesson 09B shows, no page error 
+  ok   L2 late, held 3 s: the normal screen (no hbOn, the full panel), the next script and DOMContentLoaded ran, the phase follows ({"hbOn":false,"why":true,"next":true,"dcl":true,"phase":"testing the line"})
+  ok   L2 released: the lesson 09A joins the screen that is up, no page error 
+  ok   L3 late, after the loading: the file ran, nothing shows over the game ({"hbOn":false,"cur":null}) 
+  ok   L3 the next loading screen deals a lesson (09B)
+  ok   L4 late, on the settings screen: nothing shows ({"hbOn":false,"cur":null}) 
+  ok   L5 missing (404): the normal screen stays, the boot went on, no page error ({"hbOn":false,"why":true,"next":true}) 
+  ok   L6 offline (dropped): the normal screen stays, the boot went on, no page error ({"hbOn":false,"why":true,"next":true}) 
+  ok   L7 hidden: NO REQUEST in 4 s (0), 'show lessons' on the normal screen ({"stub":true,"show":true,"why":true})
+  ok   L7 'show lessons' pressed: one request, the lesson 02B joins, flydiy.hb.off cleared (null) 
+  ok   L8 1280x720: the file missing, the normal loading screen is the page's without any handbook (37 elements)
+  ok   L8 844x390 (phone): the file missing, the normal loading screen is the page's without any handbook (37 elements)
+HB LAZY: PASS
+GATE HANDBOOK: PASS
+[run_gates] 3/4 jobs done · running CARDCORPUS 60 s
+=== CARDCORPUS ===
+GATE CARDCORPUS - 134 frozen plane files, format v10
+  ok     every listed file is there with its bytes, every .card is listed
+  note   master has no corpus manifest yet (this branch founds it) or there is no git: the append-only check vs master is skipped
+  ok     a frozen file of every format version 5..10 (absent by record: v6; unversioned/flat files: 2)
+  ok     every file opens through the game’s file door (cardRead)
+  ok     the door changes no value of a real file (the cleaner is for hostile files)
+  ok     every file builds (genNormaliseSpec + buildGen) without a throw
+  ok     every built mass is a finite positive number
+  ok     every file has a pinned fingerprint
+  ok     every file keeps its fingerprint (version landed, planes, engines, gear, material, span, area, the migrated rows, unknown parts)
+  info   slowest file through door + build: 511 ms
+  chain  v10 birdman.card: loads, v10, 386 kg (6.5 s)
+  chain  v7 build_v7_twin_2026-09-04.card: loads, v10, 403 kg (4.6 s)
+  chain  v8 composite_jodel_2026-10-07.card: loads, v10, 490 kg (10.5 s)
+  chain  v5 build_v5_2026-08-30.card: loads, v10, 758 kg (9.4 s)
+  chain  vnull build_v8_drawn-tail_2026-09-08.card: loads, v10, 513 kg (9.4 s)
+  chain  v9 build_v9_stock_2026-09-15.card: loads, v10, 513 kg (9.0 s)
+  ok     the page’s own load chain (_load_build.js) opens one file of each stated version (6)
+  selftest the v5 -> v6 migrator removed (2 v5 files): red (ok)
+  selftest a listed file deleted: red (ok)
+  selftest a byte changed: red (ok)
+  selftest an unlisted file: red (ok)
+  selftest an entry master lists, dropped here: red (ok)
+GATE CARDCORPUS: PASS
+=== TANKTAIL ===
+ok   1a the page made its readouts worker from its own source, and the source runs
+  ok   1b a readouts job answers, no error
+  ok   1c its shakedown is the core's own (genShakedown on buildGen), byte for byte (cgX 0.7421588903070208, mass 459.91753442251854)
+  ok   1d its fill litres are the resolved spec's (50)
+  ok   1e its fill shakedown is the core's own, byte for byte
+  FAIL 1 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  FAIL 2 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  ok   3 src/core/54_decimate.js meshDecimate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/bench_worker.js benchWorkerBody(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js toksvig(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js dilate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js mipSteps(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js wkMain(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packDrawer(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packStack(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packBc7(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/render_world.js ROCK_BIAS(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 tools/_cage_energy.js readoutCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js balanceCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 2; 12 in all)
+  ok   4a the same spec asked twice while out: one post, the second waiting (posted 1)
+  FAIL 4 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  FAIL 5 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
+  ok   6a the first walk builds the soup (102 of 102 triangles, built 1)
+  ok   6b the same objects: the key holds, as before
+  ok   6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built 1, kept 1)
+  ok   6d ...and the obstacle grid on it stands
+  ok   6e it stands under the new objects' key: the next ask is the key's own hit
+  ok   6f the kept soup IS a fresh walk's: n, sheet, key, every double and every tag, byte for byte
+  ok   6g one vertex moved by a micrometre: walked again (built 3)
+  ok   6h a mesh moved by a nanometre (its matrixWorld): walked again
+  ok   6i the layer frame moved by a nanometre: walked again
+  ok   6j the plane's scale changed: walked again
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: FAIL
+(exit code 1)
+
+──────── summary ────────
+DRIVETRAFFIC PASS     1.7 s
+HANDBOOK  PASS    34.2 s
+CARDCORPUS PASS    70.8 s
+TANKTAIL  FAIL    20.0 s
+total            126.7 s
+wall              70.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
