@@ -1227,6 +1227,42 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // root's walk is a no-op once placed - render_premises' SKIP_UMW way. Its LOD still picks its level from the eye; nothing drawn changes
     const STONE_WALK = !(typeof location !== 'undefined' && /[?&]stonewalk=0(?:&|$)/.test(location.search || ''));
     const STONE_NO_WALK = function () {};
+    // STONE-PARK (A0 24 Dec, after STONE-WALK; ?stonepark=0 = as before): the ~0.3 ms STONE-WALK left on brutus-1's 3080 was three's LOD.update on
+    // the 574 cells round w15 (against 83 without WS-577's classes), called in its projection every render - for cells most of which stand past
+    // their cut, showing their empty level. BEFORE EACH RENDER of the scene (scene.onBeforeRender: after three's walk, before its projection; the
+    // animals' farGather way) a cell whose LEVEL ROUND ITS EYE is the empty one for THIS render's camera is parked: its update off, every level
+    // hidden (its empty level draws nothing either), so the projection steps over it. Three's own test is the 3-D distance / camera.zoom >= cut
+    // (hysteresis 0, every level before the cut nearer than it); a cell parks only when its LEVEL distance - the flat one, never more than the
+    // 3-D one - is past cut x max(1, zoom): then three's answer is the empty level for sure. Back in reach, its update is on again and three
+    // picks its level in the same projection. Nothing drawn changes, in any camera (cube faces, the mirror, a capture's own)
+    const STONE_PARK = !(typeof location !== 'undefined' && /[?&]stonepark=0(?:&|$)/.test(location.search || ''));
+    const stoneParkReg = (obj, cut) => {
+      if (!STONE_PARK || !obj.isLOD || !(obj.levels.length > 1) || !(cut > 0)) return;
+      let P = scene.userData.stonePark;
+      if (!P) {
+        P = scene.userData.stonePark = { cells: [], parked: 0, renders: 0 };
+        const prev = scene.onBeforeRender;
+        scene.onBeforeRender = function (renderer, sc, cam) { if (prev) prev.apply(this, arguments); try { stonePark(P, sc, cam); } catch (e) {} };
+      }
+      const m = obj.matrixWorld.elements; P.cells.push({ obj, x: m[12], z: m[14], c2: cut * cut, parked: false });
+    };
+    const stonePark = (P, sc, cam) => {
+      const m = cam && cam.matrixWorld && cam.matrixWorld.elements; if (!m) return;
+      const zz = cam.zoom > 1 ? cam.zoom * cam.zoom : 1, ex = m[12], ez = m[14], C = P.cells; let k = 0, n = 0;
+      for (let i = 0; i < C.length; i++) {
+        const c = C[i], o = c.obj;
+        if (o.parent !== sc) { if (c.parked) { c.parked = false; o.autoUpdate = true; } if (o.parent) C[k++] = c; continue; }   // (a repaint's cell gone: dropped)
+        C[k++] = c;
+        const dx = c.x - ex, dz = c.z - ez, out = dx * dx + dz * dz >= c.c2 * zz;
+        if (out !== c.parked) {
+          c.parked = out;
+          if (out) { o.autoUpdate = false; const lv = o.levels; for (let j = 0; j < lv.length; j++) lv[j].object.visible = false; o._currentLevel = lv.length - 1; }
+          else o.autoUpdate = true;   // (three's update, in this render's projection, shows its level)
+        }
+        if (out) n++;
+      }
+      C.length = k; P.parked = n; P.renders++;
+    };
     const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
     for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
       const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
@@ -1324,6 +1360,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       obj.updateMatrixWorld(true); obj.traverse(o => { o.matrixAutoUpdate = false; });
       if (STONE_WALK) obj.updateMatrixWorld = STONE_NO_WALK;   // (STONE-WALK: placed for good - out of the frame's matrix walk)
       scene.add(keep(obj));
+      stoneParkReg(obj, cut);   // (STONE-PARK: past its cut, three's projection steps over it)
     }
   };
   const rocksWhenReady = job => { ROCK_JOBS.push(job); if (treeSettleOf) treeSettleOf().then(() => afterBuild(() => { const i = ROCK_JOBS.indexOf(job); if (i >= 0) { ROCK_JOBS.splice(i, 1); job(); } })).catch(() => {}); };
