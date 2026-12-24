@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-24 14:02Z
+# WORKER-2 status, 2026-12-24 14:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-fix-3**, started 13:11Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -959,6 +958,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:44 check: zones-fix-3 gates 3 of 18 (TUTORFLY 23 min); the task's cap is ~15:08, so I'm watching for a continuation. HELPER-A floatkit-r6 B; HELPER-D skihold-1 q. No OOM since 08:03
 - 14:02 b2reds-1 (* Pilot, A0's Brutus-2 ready proof: BASE brutus-1 3456d75df vs R ffb0187de = + TAXICLEAR re-pin + W4 park fix; 11 gates + PILOTMATRIX each, final_probe jodel:w4 on R) given to HELPER-D after skihold-1 q (my box: zones-fix-3; HELPER-A: floatkit-r6); out claude/ci-results-b2reds-1
 - 14:02 HELPER-D: skihold-1 q SKISARDENT done, direct legs 4 of 8; q DONE ~14:50, then b2reds-1
+- 14:22 zones-fix-3 DONE (3fb31b789): cook 66a33f74e on world/zones-fix (ff); gates on cook + pilot-probe-lineuptrace: STAGES, WS109 (4), AFB0220, ZONES, PREMISES, PREMCOOK, MAPBAKE, SCENERYED, TUTORFLY PASS; TAXICLEAR FAIL (shards 9/1/1, 4th PASS: chinook footprint, 11a w11 Cessna turn-arounds, 11b/11c calibrations), LINEUP FAIL (6: w17 x3, HOME cub x3), TERRAINMATCH FAIL (w16/w17/w18 strips, w17 overrun, over-run inside the patch, HOME stand mesh count); no '!' rows on PREMISES or SCENERYED; traces w17/w24/w18 exit 0 (w17 ends in FLARE). (The summary's PASS count counts shard lines.) My box is free
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -967,6 +967,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| zones-fix-3 | 14:21 | end | DONE zones-fix-3: cook 66a33f74e7451ebfc6cd3061080c567f18d5729f; gates PASS 13 / not PASS 5 of 12; NOTE: world/zones-fix is now at FETCH_HEAD, not 7b41bee1c6da50fe690f3468513d7aa9290c7ccf; build exit 0; premises_cook exit 0; city_cook exit 0; fleet_spots --cook exit 0; map_bake exit 0; afb0220_splice --check exit 0 : AFB0220 SPLICE: the shipped files are the part, byte for byte; cook commit 66a33f74e7451ebfc6cd3061080c567f18d5729f: 3 files ( 3 files changed, 5 insertions(+), 5 deletions(-)); hygiene: GATE COMMITHYGIENE: PASS; pushed 66a33f74e7451ebfc6cd3061080c567f18d5729f to world/zones-fix ( |
 | skihold-1/h-trace | 13:11 | end |  |
 | skihold-1/b | 13:05 | end |  |
 | deform-skimu | 10:56 | end | DONE FIX: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS / BASE: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS; FINDING: the same verdicts on both sides (8 PASS, SKISARDENT FAIL (1)), but SKISARDENT trades one red row for another. FIX passes the PACKED LANDING (run 224 m, 41 m past the end, REPORTED; BASE: the overrun into the bank, 4511 yields) and FAILS the PACKED TAKE-OFF: "off in null m (null m left)" - the PC-6 on skis never leaves TAXI in  |
