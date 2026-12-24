@@ -1,0 +1,76 @@
+DONE skis-3: SKISARDENT f FAIL (4) / g FAIL (2) / h FAIL (1) / m FAIL (1)
+NOTE: no ref flew a PLANNED trip fuel: every "the fuel, <case> <leg>" line on f, g and h says "the card's <L> (no plan)" (f and g 492 L / 1850 kg, h 144 L / 1460 kg); master prints no fuel line. So the SKIS-FUEL plan did not engage in these runs.
+each ref fetched by full SHA, HEAD checked, built in flyDiy/ (never committed), node tools/run_gates.js --no-build --jobs=1 --verbose --only=SKISARDENT; no gate or baseline edited
+
+=== f) 1b657f64cf7210aa9849b8dbad14022887977c5d claude/pilot-probe-skis3 = brutus tip c361a101f + SKIS-FUEL only ===
+GATE SKISARDENT: FAIL (4)
+  the fuel, skis_powder land: the card's 492 L (no plan), 1850 kg
+  the fuel, skis_powder to: the card's 492 L (no plan), 1850 kg
+  the fuel, skis_packed land: the card's 492 L (no plan), 1850 kg
+  the fuel, skis_packed to: the card's 492 L (no plan), 1850 kg
+  FAIL POWDER, LANDING uphill: the skis down at the touchdown (0), undefined m in at undefined m/s, run undefined m, stopped with -9364 m left, no damage
+  FAIL ...the skis in powder: a 0 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  ok   PACKED, TAKE-OFF: off in 90 m (86 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip - REPORTED: run null m, 9364 m PAST THE END (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  legs (the JSON lines):
+    skis_powder land: mass 1850 kg, fuel 492 L, plan None | final STOPPED t 3 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+    skis_powder to: mass 1850 kg, fuel 492 L, plan None | final TAXI t 31.1 | damage {'yields': 1020, 'breaks': 16, 'over': True, 'reason': 'a tail member broke'} | first says: (says not in the gate JSON)
+    skis_packed land: mass 1850 kg, fuel 492 L, plan None | final STOPPED t 3 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+    skis_packed to: mass 1850 kg, fuel 492 L, plan None | final CLIMB t 119.5 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+
+=== g) bb2f75d76dcfe5bfca23faa5036382882d07a5ef claude/pilot-probe-skis2 = brutus + ALTI-UPRUN + SKIS-FUEL ===
+GATE SKISARDENT: FAIL (2)
+  the fuel, skis_powder land: the card's 492 L (no plan), 1850 kg
+  the fuel, skis_powder to: the card's 492 L (no plan), 1850 kg
+  the fuel, skis_packed land: the card's 492 L (no plan), 1850 kg
+  the fuel, skis_packed to: the card's 492 L (no plan), 1850 kg
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 35 m in at 24.5 m/s, run 129 m, stopped with 46 m left, no damage
+  ok   ...the skis in powder: a 23.4 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  ok   PACKED, TAKE-OFF: off in 90 m (86 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 14940 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  legs (the JSON lines):
+    skis_powder land: mass 1850 kg, fuel 492 L, plan None | final STOPPED t 746.6 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+    skis_powder to: mass 1850 kg, fuel 492 L, plan None | final TAXI t 31.1 | damage {'yields': 1020, 'breaks': 16, 'over': True, 'reason': 'a tail member broke'} | first says: (says not in the gate JSON)
+    skis_packed land: mass 1850 kg, fuel 492 L, plan None | final ROLLOUT t 754.6 | damage {'yields': 14940, 'breaks': 70, 'over': True, 'reason': 'an impact of 9 g'} | first says: (says not in the gate JSON)
+    skis_packed to: mass 1850 kg, fuel 492 L, plan None | final CLIMB t 119.5 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+
+=== h) 61277b72fc0aad081a28656040ac4473d2c760d8 claude/pilot-skisfuel-1 = master 9bc7a13a5 + SKIS-FUEL ===
+GATE SKISARDENT: FAIL (1)
+  the fuel, skis_powder land: the card's 144 L (no plan), 1460 kg
+  the fuel, skis_powder to: the card's 144 L (no plan), 1460 kg
+  the fuel, skis_packed land: the card's 144 L (no plan), 1460 kg
+  the fuel, skis_packed to: the card's 144 L (no plan), 1460 kg
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  legs (the JSON lines):
+    skis_powder land: mass 1460 kg, fuel 144 L, plan None | final STOPPED t 1036.9 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+    skis_powder to: mass 1460 kg, fuel 144 L, plan None | final CLIMB t 73.8 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+    skis_packed land: mass 1460 kg, fuel 144 L, plan None | final ROLLOUT t 1040.9 | damage {'yields': 4511, 'breaks': 11, 'over': True, 'reason': 'broke up: the fuselage parted (TPB off the core)'} | first says: (says not in the gate JSON)
+    skis_packed to: mass 1460 kg, fuel 144 L, plan None | final CLIMB t 134.9 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+
+=== m) 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 master ===
+GATE SKISARDENT: FAIL (1)
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  legs (the JSON lines):
+    skis_powder land: mass 1460 kg, fuel 144 L, plan (no field) | final STOPPED t 1036.9 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+    skis_powder to: mass 1460 kg, fuel 144 L, plan (no field) | final CLIMB t 73.8 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+    skis_packed land: mass 1460 kg, fuel 144 L, plan (no field) | final ROLLOUT t 1040.9 | damage {'yields': 4511, 'breaks': 11, 'over': True, 'reason': 'broke up: the fuselage parted (TPB off the core)'} | first says: (says not in the gate JSON)
+    skis_packed to: mass 1460 kg, fuel 144 L, plan (no field) | final CLIMB t 134.9 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: (says not in the gate JSON)
+
+=== f direct: node tools/_skis_ardent.js --case skis_packed,skis_powder --legs land --trace (f_trd/) ===
+
+    skis_packed land: mass 1850 kg, fuel 492 L, plan None | final STOPPED t 3 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: 0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there
+    skis_powder land: mass 1850 kg, fuel 492 L, plan None | final STOPPED t 3 | damage {'yields': 0, 'breaks': 0, 'over': False, 'reason': None} | first says: 0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_packed | packed | 1850 | landing | STOPPED, td - m in | - | - | sink - m/s | -9364 | 0 / 0 | 0 | 0 y / 0 b |
+| skis_powder | powder | 1850 | landing | STOPPED, td - m in | - | - | sink - m/s | -9364 | 0 / 0 | 0 | 0 y / 0 b |
