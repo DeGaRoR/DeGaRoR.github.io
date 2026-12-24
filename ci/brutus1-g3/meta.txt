@@ -1,0 +1,62 @@
+job: brutus1-g3 (from WORKER-4; job file brutus1-g3.txt on claude/a0-hp3-jobs at 5dfa7054f75b842e1bb27906d9ef1221a0ea1d04, followed literally; its non-comment lines run with bash -x from the card's flyDiy/)
+claim: claude/ci-results-brutus1-g3 b2a1c3cff "CLAIMED by helper 25", from master 9bc7a13a5
+CARD df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1): worktree git worktree add --detach /workspace/wt-brutus-card df5e50ba9...; the file's HEAD check printed "HEAD checked"
+  the job file's lines, from flyDiy/:
+    git fetch -q origin master:refs/remotes/origin/master
+    test "$(git rev-parse HEAD)" = "df5e50ba969b87d2500f7e4d505e6557bae449c3" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+    mkdir -p ci/brutus1-g3; node tools/build.js > ci/brutus1-g3/build.log 2>&1
+    node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+    node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOTPAGE,DMGGEAR,TOUR,OPENORDER,INSTANT,NOCONES,TAILWHEEL,SKISEL,DMGOCCUPANT,SIMWORKER-FLOAT,PILOTMATRIX,RADIALDIV,CABINFAR,SKIP-AMPHIB,SNOWFLY,STRIPWORKER,DMGTYRE,TAXICLEAR,LINKFLEX,AUDIOENG,PACKINPUTS,PATCHBOUNDS,SCENERYLIGHTS,BOOMBOX,FOG,GE,NAV,HONEST,BOOT,ASSETBUDGET,SEATS,BACKGUARD,COVERGROW,ROADLOD,PATCHWORKER,CONTACT,RWYLIGHTS,LIVERYREACH,WEATHER,FITMANUAL,CLIP,ENGMESH,CREWSKIN,WS087,BAY,STRUT,SITE,PREMRASTER,KITHOST,WETFX,LIFE,MISSIONPROPS,PRICE,TANKMOUNT,ELEC,MIXLEAD,DRAG,DMGSKINGPU,SOAR,DESIGNSIM,TESTFIELD,PANELRULES,SHEDSHADOW,DESIGNCHECK,WEIGHT,UISMOKE-PHONEFLY,ROCKS,MUDLADDER,DMGPOD,MATLIB,ONEWAYLAND,JOINPARITY,MICRO,AIDS,ANIMOTION,HANGARVIEW,CGBAND,ASSETS,MIRROWN,VEHICLE,STORYPACK,SINKVIS,STRIPGROUND,UPDATE,OBSTFRAME,BENCHREPORT,COMMITHYGIENE > ci/brutus1-g3/card.log 2>&1
+  (build.log exit: the build line has no exit capture in the file; build.log is attached)
+  times: jobfile lines start 2026-12-23T21:27:15Z jobfile lines exit 1 2026-12-24T00:46:39Z 
+  git status --porcelain on the card worktree after:
+     D flyDiy/career_core.67203272.js
+     M flyDiy/dev.html
+     M flyDiy/index.html
+     M flyDiy/lab/index.html
+     M flyDiy/lab/sw.js
+     M flyDiy/reports/evidence/TESTFIELD/flights.json
+     M flyDiy/sw.js
+     M flyDiy/tools/flight_core.js
+     M flyDiy/version.json
+    ?? flyDiy/career_core.98c7191e.js
+    ?? flyDiy/ci/
+    ?? flyDiy/tools/run_gates_long.js
+MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (not built): worktree git worktree add --detach /workspace/wt-brutus-master 9bc7a13a5...; HEAD check, the same node -e line (exit 0), then from flyDiy/:
+    node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RADIALDIV,TAXICLEAR,TOUR,TAILWHEEL,DMGGEAR,DMGSKINGPU,DMGTYRE,PATCHWORKER,CONTACT,ASSETS,DESIGNCHECK,JOINPARITY,PILOTPAGE,PILOTMATRIX,NOCONES > ci/brutus1-g3/master.log 2>&1
+  (PANELRULES left out: card only, no such gate on master; CREWSKIN passed on the card)
+  git status --porcelain on the master worktree after:
+    ?? flyDiy/ci/
+    ?? flyDiy/tools/run_gates_long.js
+lone re-runs (--jobs=1, run_gates_long, --no-build --verbose --only=<gate>, each alone): card NOCONES, PATCHWORKER, PILOTPAGE; master PILOTPAGE
+all times (UTC):
+    worktree start 2026-12-23T21:27:03Z
+    worktree end 2026-12-23T21:27:15Z rev-parse df5e50ba969b87d2500f7e4d505e6557bae449c3
+    jobfile lines start 2026-12-23T21:27:15Z
+    jobfile lines exit 1 2026-12-24T00:46:39Z
+    CARDDONE
+    card rerun NOCONES start 2026-12-24T00:47:38Z
+    card rerun NOCONES exit 0 2026-12-24T00:54:44Z
+    card rerun PATCHWORKER start 2026-12-24T00:54:44Z
+    card rerun PATCHWORKER exit 0 2026-12-24T00:59:50Z
+    master worktree start 2026-12-24T00:59:50Z
+    master HEAD checked 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 2026-12-24T01:00:02Z
+    master node -e exit 0 2026-12-24T01:00:02Z
+    master run start 2026-12-24T01:00:02Z
+    master run exit 1 2026-12-24T02:28:24Z
+    MASTERDONE
+    card rerun PILOTPAGE start 2026-12-24T02:33:01Z
+    card rerun PILOTPAGE exit 1 2026-12-24T02:40:38Z
+    D3DONE
+    master rerun PILOTPAGE start 2026-12-24T02:40:38Z
+    master rerun PILOTPAGE exit 1 2026-12-24T02:48:17Z
+    D4DONE
+machine: nproc 4, node -v v22.24.0, 15 GiB RAM, no swap, no real GPU (Chromium is SwiftShader); nothing else ran beside these runs
+kernel OOM kills (dmesg word for word; UTC from /proc/uptime; the gates running then from run_gates' 30-s progress lines, approximate):
+  2026-12-23T21:55:29Z [ 2200.373419] Memory cgroup out of memory: Killed process 1761 (chrome) total-vm:1536957760kB, anon-rss:5895444kB, file-rss:2056kB, shmem-rss:201912kB, UID:0 pgtables:34208kB oom_score_adj:300
+      card run; running then: INSTANT 268 s, NOCONES 268 s -> next line INSTANT 298 s, NOCONES 298 s (NOCONES' page call then "took over 150 s" and "the page run threw")
+  2026-12-23T23:13:28Z [ 6879.042581] Memory cgroup out of memory: Killed process 2533 (node) total-vm:71921576kB, anon-rss:7242184kB, file-rss:34520kB, shmem-rss:0kB, UID:0 pgtables:43004kB oom_score_adj:0
+      card run; running then: OPENORDER/3 499 s, PATCHWORKER 154 s -> next line OPENORDER/3 529 s, MIXLEAD 14 s (PATCHWORKER: "the inline child: exit null")
+  no further kills after these two (dmesg count 2)
+note: the machine's uptime restarted at about 21:09Z before this job; dmesg covers this job only
+- the network proxy refused connections to redirector.gvt1.com:443 (HTTP 403) during the runs

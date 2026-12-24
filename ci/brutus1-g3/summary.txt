@@ -1,2 +1,198 @@
-CARD DONE brutus1-g3: card 71/16/0 (P/F/NV of 87); master side of 15 reds RUNNING (PANELRULES card only, no such gate on master); lone card reruns: NOCONES, PATCHWORKER, PILOTPAGE
-card run: UTC 2026-12-23T21:27:15Z -> 2026-12-24T00:46:39Z, exit 1
+DONE brutus1-g3: card 71/16/0, NEW rows 18 (TAXICLEAR, TOUR, TAILWHEEL, DMGSKINGPU, PATCHWORKER, CONTACT, ASSETS, JOINPARITY, PILOTPAGE, NOCONES)
+
+card df5e50ba9 (claude/a0-brutus-1, built here): 87 gates, PASS 71 / FAIL 16 / NO VERDICT 0 / SKIPPED 0; no CUT (no gate reached run_gates_long's 10800 s cap)
+master 9bc7a13a5 (not built): the card's 15 reds that are gates there: PASS 4 / FAIL 11 / NO VERDICT 0; PANELRULES is card only (no such gate on master)
+verdicts only from a gate's own GATE line(s); 'NEW (card only)' = a FAIL row on the card with no same row on master (rows compared whole, whitespace collapsed, only a leading [n s] / trailing (n s) run time dropped).
+red gate count by side: RADIALDIV: both, TAXICLEAR: both, TOUR: both, TAILWHEEL: both, DMGGEAR: both, DMGSKINGPU: card only (master PASS), DMGTYRE: both, PATCHWORKER: card only (master PASS), CONTACT: both, ASSETS: card only (master PASS), DESIGNCHECK: both, JOINPARITY: both, PILOTPAGE: both, PILOTMATRIX: both, NOCONES: card only (master PASS), PANELRULES: card only, no such gate on master
+
+== every gate on the card ==
+PACKINPUTS: PASS
+PATCHBOUNDS: PASS
+SCENERYLIGHTS: PASS
+BOOMBOX: PASS
+MIXLEAD: PASS
+FOG: PASS
+GE: PASS
+NAV: PASS
+RADIALDIV: FAIL   | master: FAIL
+TAXICLEAR: FAIL  [4 shards]   | master: FAIL
+TOUR: FAIL  [4 shards]   | master: FAIL
+ONEWAYLAND: PASS
+TAILWHEEL: FAIL   | master: FAIL
+VEHICLE: PASS
+HONEST: PASS
+WEIGHT: PASS
+DRAG: PASS
+UISMOKE-PHONEFLY: PASS
+TESTFIELD: PASS
+BOOT: PASS
+ASSETBUDGET: PASS
+ANIMOTION: PASS
+SEATS: PASS
+DMGGEAR: FAIL   | master: FAIL
+SKISEL: PASS
+DMGSKINGPU: FAIL   | master: PASS
+DMGTYRE: FAIL   | master: FAIL
+DMGOCCUPANT: PASS
+BACKGUARD: PASS
+COVERGROW: PASS
+CABINFAR: PASS
+STRIPWORKER: PASS
+ROADLOD: PASS
+PATCHWORKER: FAIL   | master: PASS
+UPDATE: PASS
+CONTACT: FAIL   | master: FAIL
+RWYLIGHTS: PASS
+ASSETS: FAIL   | master: PASS
+MATLIB: PASS
+LIVERYREACH: PASS
+WEATHER: PASS
+FITMANUAL: PASS
+INSTANT: PASS
+SHEDSHADOW: PASS
+HANGARVIEW: PASS
+CLIP: PASS
+COMMITHYGIENE: PASS
+ENGMESH: PASS
+DESIGNCHECK: FAIL   | master: FAIL
+DESIGNSIM: PASS
+JOINPARITY: FAIL   | master: FAIL
+OPENORDER: PASS  [4 shards]
+CREWSKIN: PASS
+BENCHREPORT: PASS
+CGBAND: PASS
+AIDS: PASS
+WS087: PASS
+PILOTPAGE: FAIL   | master: FAIL
+SIMWORKER-FLOAT: PASS
+SKIP-AMPHIB: PASS
+BAY: PASS
+PILOTMATRIX: FAIL   | master: FAIL
+STRUT: PASS
+SITE: PASS
+ROCKS: PASS
+PREMRASTER: PASS
+KITHOST: PASS
+SINKVIS: PASS
+MIRROWN: PASS
+SNOWFLY: PASS
+MUDLADDER: PASS
+WETFX: PASS
+MICRO: PASS
+NOCONES: FAIL   | master: PASS
+LIFE: PASS
+DMGPOD: PASS
+STORYPACK: PASS
+MISSIONPROPS: PASS
+PRICE: PASS
+TANKMOUNT: PASS
+ELEC: PASS
+PANELRULES: FAIL
+SOAR: PASS
+LINKFLEX: PASS
+AUDIOENG: PASS
+OBSTFRAME: PASS
+STRIPGROUND: PASS
+
+== lone re-runs at --jobs=1 (gates whose section shows a killed child or page, or a missing result; labelled; the first run's verdicts stay as printed) ==
+note: PILOTPAGE fails alone too on both sides with "*** Error: no page target" at ~24 s (tour_real.js:187); whether that is this machine (headless SwiftShader Chrome) is not shown by the log, so it stays FAIL from its GATE line, not SKIPPED.
+card rerun_card_NOCONES.log: PASS
+card rerun_card_PATCHWORKER.log: PASS
+card rerun_card_PILOTPAGE.log: FAIL
+  FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt-brutus-card/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-card/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-card/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+  FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-card/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+master rerun_master_PILOTPAGE.log: FAIL
+  FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt-brutus-master/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-master/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-master/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+  FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-master/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+
+== the card vs master BY ROW, for each red gate ==
+[RADIALDIV] card FAIL / master FAIL
+  same: FAIL mosquito: FLIGHT airborne inside 300 s
+  same: FAIL mosquito_1: FLIGHT airborne inside 300 s
+  only on master: FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+[TAXICLEAR] card FAIL / master FAIL
+  same: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  same: FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  same: FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  same: FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  same: FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  same: FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  same: FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  same: FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  same: FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  NEW (card only): FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  same: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  same: FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+[TOUR] card FAIL / master FAIL
+  NEW (card only): FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (509 m (the hold 110 m in))
+  only on master: FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+  only on master: FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; yield: 51 member(s) yielded (first: {"beam":131,"cls":"fus","t":915.3049381909682}); break: 1 member(s) broke; prop-strike: the propeller struck (ground, t 915.3); dent: the airframe dented)
+  only on master: FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  only on master: FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+[TAILWHEEL] card FAIL / master FAIL
+  NEW (card only): FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  only on master: FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+[DMGGEAR] card FAIL / master FAIL
+  same: FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  same: FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  same: FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  same: FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  same: FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  same: FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+[DMGSKINGPU] card FAIL / master PASS
+  NEW (card only): FAIL  the tear on the read-back places: 2320 torn (the CPU's full tear 2321): 1 it tore that this still draws (0 more gone here by an event instead), 2318 later (up to 4 frames), 2 earlier; the worst live edge past the bound on any frame 256.0 mm (the CPU's 206.6 mm) [the GPU path's worst: {"frameFromFirstBreak":19,"simT":0.45,"mesh":"flapL","tri":198,"excessMm":256,"worldCentroid":[-1.78,-2.02,1296.71],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.047,"len":1.147,"rest":1.1,"mesh":"longeron","tri":9,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.834,"len":1.004,"rest":0.17,"mesh":"skin","tri":2667,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 6 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.1956 mm; at most max(3, 1 %)): 1 exempted; 1 torn later past one period that the CPU tore within 0.2 mm of the bound (float32's reach: up to 16 frames) [{"build":"floats","case":"nosein-water","mesh":"members","t":3860,"lagFrames":16,"lagS":0.27,"cpuMarginMm":0.0401,"heldG":null}]; misses (transients between the read-backs, past the bound at most 4 frames on the GPU path) [{"mesh":"members","t":10394,"frame":36,"overFramesGpu":4}]
+  NEW (card only): FAIL  app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state's guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out's crash prelink (row 14: once a model, the switch respected) - nowhere else
+[DMGTYRE] card FAIL / master FAIL
+  same: FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+  same: FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+  same: FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+  same: FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+  same: FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+[PATCHWORKER] card FAIL / master PASS
+  NEW (card only): FAIL the inline child: exit null
+[CONTACT] card FAIL / master FAIL
+  NEW (card only): FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  same: FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  NEW (card only): FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+  NEW (card only): FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+  same: FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  NEW (card only): FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  only on master: FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  only on master: FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  only on master: FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  only on master: FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  only on master: FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+[ASSETS] card FAIL / master PASS
+  NEW (card only): FAIL jpgNormal: media/tex/ground has 65 (allowed 64) - a normal map stored as JPEG: media_lib's `normal` role writes WebP
+[DESIGNCHECK] card FAIL / master FAIL
+  same: FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+[JOINPARITY] card FAIL / master FAIL
+  NEW (card only): FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+  only on master: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  only on master: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+[PILOTPAGE] card FAIL / master FAIL
+  NEW (card only): FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt-brutus-card/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  NEW (card only): FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-card/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  NEW (card only): FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-card/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+  NEW (card only): FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-card/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  only on master: FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt-brutus-master/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  only on master: FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-master/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+  only on master: FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-brutus-master/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+  only on master: FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt-brutus-master/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+[PILOTMATRIX] card FAIL / master FAIL
+  same: REGRESSED cub:HOME:x2: verdict true -> warn
+  same: REGRESSED cub:HOME:x4: verdict warn -> false
+  same: REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  same: REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  same: REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  same: REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+[NOCONES] card FAIL / master PASS
+  NEW (card only): FAIL 10 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  NEW (card only): FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve(window.__NC_REC || null).then(v => JSON.stringify(v === undefine
+[PANELRULES] card FAIL / master card only (no such gate on master)
+  card only (no such gate on master): FAIL dc3_2026-10: the alt inside the pilot's cluster
+  card only (no such gate on master): FAIL dc3_2026-10: the vsi inside the pilot's cluster
