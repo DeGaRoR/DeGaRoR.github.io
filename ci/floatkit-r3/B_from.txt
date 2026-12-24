@@ -1,1 +1,1 @@
-B side by HELPER-A (claude/ci-results-floatkit-r3-b 6d248c38b), merged here
+B side by HELPER-A (claude/ci-results-floatkit-r3-b 2846786b1, DONE: B PASS 32 / FAIL 5 / NV 0, no reruns needed), merged here
