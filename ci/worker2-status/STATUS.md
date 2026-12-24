@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 08:45Z
+# WORKER-2 status, 2026-12-24 08:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **floatkit-r3/REF-1**, started 08:19Z
+- **floatkit-r3/REF-4**, started 08:58Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -920,6 +920,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:26 deform-skisbis1: bisect first bad b184d86b29 'brutus-1: merge planes-genfuel-4 (d2924de53)' - d2924de53 changes ONE line, the PC-6 skis test copy's fuel 1257 -> 492 L. The first FUEL_L controls (pushed 68b63be3d) are VOID: the hook in _tour_lib.js gameHost was placed but mass/fuel did not move (the card is read when the aeroplane is built). Scope 2 relaunched with hook v2 in the test card itself (never committed) + the first-break recorder: 982eae392 / b184d86b2 / e3848d64a plain and forced
 - 08:41 skis-3 DONE: SKISARDENT f FAIL (4) / g FAIL (2) / h FAIL (1) / m FAIL (1). NOTE for * Pilot: no ref flew a PLANNED trip fuel - every fuel line says "the card's <L> (no plan)" (f, g 492 L / 1850 kg; h 144 L / 1460 kg). f: the powder take-off breaks a tail member in TAXI (16 breaks), and both landings end STOPPED at t 3 (-9364 m left / 9364 m past the end)
 - 08:45 deform-skisbis1 DONE: first bad b184d86b2 genfuel-4; FUEL ALONE (b184d86b2 at 144 L: off in 77 m, 0 breaks); parent 982eae392 does not take a 492 L card (flies 144 L) so control c is void; at the tip 144 L removes the breaks but the taxi never ends in 150 s; first break member 424 tail fitting (grp 6), brittle, FY 15715/15827 N
+- 08:58 floatkit-r3: REF L1-L3 in (main lane), B L1-L4 in (HELPER-A, merged): no gate differs so far (ARCHETYPES shard FAIL (3), DESIGNCHECK, ENGCONFIG red on both)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -928,7 +929,10 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| floatkit-r3/REF-3 | 08:58 | end |  |
+| floatkit-r3/REF-2 | 08:54 | end |  |
 | deform-skisbis1/scope2 | 08:45 | end |  |
+| floatkit-r3/REF-1 | 08:48 | end |  |
 | deform-skisbis1 | 08:25 | end | DONE first-bad b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53); range: claude/a0-brutus-1 first-parent 9bc7a13a5 (master, GOOD) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (BAD), 73 merges; each point checkout -f, HEAD checked, built (never committed); node tools/_skis_ardent.js --case skis_powder --legs to --trace; BAD = a break before lift-off (first yield in TAXI/ROLL, or not off with breaks); GOOD = off, 0 breaks. The tool prints the tail clearance AT THE FIRST YIELD and the damage reason; it does not print the broken member's class or the least tail c |
 | skis-3 | 08:40 | end | DONE skis-3: SKISARDENT f FAIL (4) / g FAIL (2) / h FAIL (1) / m FAIL (1); NOTE: no ref flew a PLANNED trip fuel: every "the fuel, <case> <leg>" line on f, g and h says "the card's <L> (no plan)" (f and g 492 L / 1850 kg, h 144 L / 1460 kg); master prints no fuel line. So the SKIS-FUEL plan did not engage in these runs.; each ref fetched by full SHA, HEAD checked, built in flyDiy/ (never committed), node tools/run_gates.js --no-build --jobs=1 --verbose --only=SKISARDENT; no gate or baseline edited; GATE SKISARDENT: FAIL (4); GATE SKISARDENT: FAIL (2); GATE SKISARDENT: FAIL (1); GATE SKISARDENT |
 | reds-bfc-cp | 08:04 | end |  |
