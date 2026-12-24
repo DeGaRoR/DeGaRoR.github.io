@@ -1,7 +1,0 @@
-start 2026-12-24T00:23:15Z HEAD 810773782e9abe83910fa4d0efa37381870a43cc
-PROBE: bash /tmp/reds-bis/p_fcrow.sh
-BAD end 790154f72e85d7fe1420a704dd7f0cf6c40cad35 probe exit 1
-GOOD candidate 7da4f58361d2d56ef89652f01003b087883bf652 probe exit 0
-== stage 1: first-parent 7da4f58361d2d56ef89652f01003b087883bf652..790154f72e85d7fe1420a704dd7f0cf6c40cad35
-Bisecting: 70 revisions left to test after this (roughly 6 steps)
-[4fbab45ec1b8026928eaf41eed6a6454a7e0b796] GATE DMGPAGEW 7: one real gear leg gone loose with its tear sample open

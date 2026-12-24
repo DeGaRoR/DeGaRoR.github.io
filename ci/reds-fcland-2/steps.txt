@@ -1,6 +1,0 @@
-790154f72 exit 1 | 2026-12-23 reds-3c (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
-7da4f5836 exit 0 | 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
-4fbab45ec exit 1 | 2026-12-20 GATE DMGPAGEW 7: one real gear leg gone loose with its tear sample open
-add5fc655 exit 1 | 2026-12-20 GATE WORLDRENDER: the three.js stub has a Vector2 (the world build threw since a2b66ea82); HANDOVER: hotfix 2
-0e6cd340a exit 1 | 2026-12-19 LOOKS of 19 Dec, the user from the pictures: five grounds, shadow defaults, the shade's edge, logs, trunks, b
-227d73544 exit 1 | 2026-12-19 PHONE-LIGHT + PHYSICS-FAST (built): index.html, dev.html, sw.js, version.json, flight_core.js
