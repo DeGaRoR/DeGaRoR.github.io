@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T13:41:00Z) - steps run one at a time
+PARTIAL (2026-12-24T13:54:36Z) - steps run one at a time
 JOB ws554d-g3 (from * Planes · fleet fixes). ref 4d485e735fd98e9e1d5803702e141a76563e9e7d (on 72aa4cc9f; g2 dropped at the peer's ask, g3 covers both; PRECISE added), HEAD checked; built in my tree only (build 8bc1c0310462, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from d3/flyDiy)
@@ -140,8 +140,14 @@ GATE INSTANTREL: PASS
 === STEP 3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED,FLYPOSE,PRECISE,GARAGEBUGS,UISMOKE,UISMOKE-PHONE,COMMITHYGIENE (from d3/flyDiy)
     2026-12-24T13:40:39Z -> running exit 
 --- GATE line(s):
+GATE UISMOKE: PASS
+GATE UISMOKE-PHONE: PASS
+GATE FLYPOSE: PASS
+GATE GARAGEBUGS: PASS
+GATE PRECISE: FAIL
 --- red rows (word for word), each with its SPEC DIFFERS paths:
-  (none)
+  FAIL PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.009999999999999998, 0.005000000000000001, 0.009999999999999998, 0.0050000000000000044, 0.009999999999999995, 0.0050000000000000044, 0.009999999999999995 vs 0.07398273736128237)
+  FAIL PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([true,true,true,true,true,true,true,true,true])
 --- every "interrupt:" line (word for word) and the row line after it:
   (none)
 --- first diff lines "short only" / "long only":
@@ -221,8 +227,36 @@ GATE INSTANT: PASS
 --- first diff lines "short only" / "long only":
   (no line says short only / long only; the first diff lines, @N short: / long:, are under each red row above)
 
+=== STEP 6: node tools/run_gates.js --no-build --jobs=1 --verbose --only=PRECISE (from d2/flyDiy)
+    2026-12-24T13:49:02Z -> 2026-12-24T13:51:49Z exit 0
+--- GATE line(s):
+GATE PRECISE: PASS
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  (none)
+--- every "interrupt:" line (word for word) and the row line after it:
+  (none)
+--- first diff lines "short only" / "long only":
+  (no line says short only / long only; the first diff lines, @N short: / long:, are under each red row above)
+
+=== STEP 7: node tools/run_gates.js --no-build --jobs=1 --verbose --only=PRECISE (from d3/flyDiy) - repeat on the branch, while DERIVED runs
+    2026-12-24T13:51:56Z -> 2026-12-24T13:54:31Z exit 1
+--- GATE line(s):
+GATE PRECISE: FAIL
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  FAIL PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.009999999999999998, 0.005000000000000001, 0.009999999999999998, 0.0050000000000000044, 0.009999999999999995, 0.0050000000000000044, 0.009999999999999995 vs 0.07398273736128237)
+  FAIL PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([true,true,true,true,true,true,true,true,true])
+--- every "interrupt:" line (word for word) and the row line after it:
+  (none)
+--- first diff lines "short only" / "long only":
+  (no line says short only / long only; the first diff lines, @N short: / long:, are under each red row above)
+
 STEP 4/5 VERDICT on INSTANT (each run alone with the gate's own command; DERIVED step 3 was held until after them, then run as step 3):
 - step 4, 72aa4cc9f (D1, build 3478735b26bf in my tree): GATE INSTANT: FAIL (6 row(s) differ), the SAME 6 as on 4d485e735: the interrupt RED on cub and on metal (word for word as above) + cub seatH/halfW/roofY/noseDroop DIFFER 2 at @634/@635 edLamp_beacon -> IN D1 TOO, not only with the ghost.
 - step 5, base 1c53c0eea (build 1d84ed0fca43): GATE INSTANT: PASS; every row same on cub and metal (cub seatH/halfW/roofY/noseDroop same). The base's _instant_check.js has no interrupt check (it comes with 72aa4cc9f), so the interrupt is not judged there.
 - also g1 (fa4d979a7, the D1 commit before 72aa4cc9f): GATE INSTANT: PASS.
 => the 4 cub DIFFER rows appear first at 72aa4cc9f (not on fa4d979a7, not on the base); the interrupt RED is on 72aa4cc9f and 4d485e735 (the check is new at 72aa4cc9f).
+
+PRECISE (red in step 3 on 4d485e735, 2 rows, both "WS-554 E - the Lab's knob ..."):
+- step 6, 72aa4cc9f (build 3478735b26bf, re-made worktree; run while DERIVED ran with jobs=1): GATE PRECISE: PASS.
+- step 7, 4d485e735 again (same conditions as step 6): GATE PRECISE: FAIL, the same 2 rows -> reproducible, ONLY WITH THE GHOST (not in D1), so the base was not needed.
+- note: while step 3 ran, one connection to redirector.gvt1.com (a Chrome update host) was refused by the proxy; no Chrome/playwright process was seen, and none of the step-3 gate files names a browser; the gates ran to their GATE lines.

@@ -1,0 +1,27 @@
+=== PRECISE ===
+PRECISE the rows of the real garage
+  ok   PRECISE: the garage booted and the probe found a wide slider  ({"k":"paxSeatZ","label":"fore / aft in bay","lo":-1.5,"hi":1.5,"st":0.005})
+  ok   PRECISE: the canon Cub as loaded has no row outside its range (a linked sentinel, a window corner -1 is not a value)  ([])
+  ok   PRECISE: a mouse drag of 120 px moves the value  (moved 0.44)
+  ok   PRECISE: the same drag with Shift moves it a tenth as far (within a step)  (plain 0.44, shift 0.045, step 0.005)
+  ok   PRECISE: WS-554 E - a drag with Shift pressed and let go mid-drag ran  ({"v":[0,0.075,0.145,0.22,0.225,0.235,0.24,0.315,0.39,0.46],"cue":[false,false,false,true,true,true,false,false,false],"unit":0.07326007326007326,"cueAfter":false})
+  ok   PRECISE: WS-554 E - Shift pressed mid-drag: the next moves go a tenth of their share, no jump  (moves 0.0050000000000000044, 0.009999999999999981, 0.0050000000000000044 vs 0.007326007326007326)
+  ok   PRECISE: WS-554 E - Shift let go mid-drag: the next move goes its whole share, no jump  (move 0.07500000000000001 vs 0.07326007326007326)
+  ok   PRECISE: WS-554 E - the knob is amber (.edFine) while Shift holds it fine, and only then  ([false,false,false,true,true,true,false,false,false] after false)
+  FAIL PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.009999999999999998, 0.005000000000000001, 0.009999999999999998, 0.0050000000000000044, 0.009999999999999995, 0.0050000000000000044, 0.009999999999999995 vs 0.07398273736128237)
+  FAIL PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([true,true,true,true,true,true,true,true,true])
+  ok   PRECISE: ArrowUp in the typed value = one step  (moved 0.005, step 0.005)
+  ok   PRECISE: a typed value half a range past the end is ACCEPTED (it stands in P)  (typed 3, P 3)
+  ok   PRECISE: ...the row turns amber, "outside the tested range"  (amber true, title "outside the tested range (-1.5 – 1.5)")
+  ok   PRECISE: ...and the bench check lists it (CAGE_UI.outOfRange, benchRangeHtml)  (["paxSeatZ"])
+  ok   PRECISE: typed back inside, the amber and the listing go
+  ok   PRECISE: HARD LIMIT - a row whose range starts at 0 never takes a negative value (typed -5)  ({"k":"wsTopOff","v":0})
+  ok   PRECISE: HARD LIMIT - a row whose range starts above 0 never takes 0 (a zero span)  ({"k":"roofY","lo":0.4,"v":0.005})
+GATE PRECISE: FAIL
+(exit code 1)
+
+──────── summary ────────
+PRECISE   FAIL   155.0 s
+total            155.0 s
+
+BATTERY: FAIL — never deliver red.
