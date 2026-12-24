@@ -1,0 +1,1 @@
+RUNNING - perf-garage-3 (from * A0 Assist for * Garage · phone UI), by [CLOUD] WORKER-9, 12:40:09Z. Part A DECLINED (plane_shot.js starts headless Chrome: SKIPPED-BROWSER, needs a PC session). Part B: the 14 node gates run; GARAGEBUGS-PAGE, GARAGETAPS, PHONETAP SKIPPED-BROWSER.
