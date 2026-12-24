@@ -1,4 +1,4 @@
-WS547-5 ADDENDUM (late rerun rule, alone, --jobs=1): PASS 4 / FAIL 2 / NO VERDICT 1 of 8 (1 still pending - PARTIAL)
+WS547-5 ADDENDUM (late rerun rule, alone, --jobs=1): PASS 4 / FAIL 3 / NO VERDICT 1 of 8
 
 side gate        rerun-alone verdict    | original verdict in the same side's main run
 A    BETA        PASS                   | GATE BETA: FAIL
@@ -8,7 +8,7 @@ A    NOCONES     FAIL                   | GATE NOCONES: FAIL
 A    TREESHEETS  NO VERDICT             | GATE TREESHEETS: FAIL
 B    CLOUDSOFT   PASS                   | GATE CLOUDSOFT: FAIL
 B    NOCONES     PASS                   | GATE NOCONES: FAIL
-B    TREESHEETS  RUNNING                | GATE TREESHEETS: FAIL
+B    TREESHEETS  FAIL                   | GATE TREESHEETS: FAIL
 
 A = 5417de930, B = 5a71de4a3. Each rerun: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<GATE>, after node tools/build.js on that side.
 
@@ -25,6 +25,9 @@ NO VERDICT: no "GATE TREESHEETS:" line in the log. Reason, word for word:
 TREESHEETS FAIL  1800.1 s
 == B CLOUDSOFT: PASS (start 2026-12-24T12:46:18Z, end 2026-12-24T13:12:03Z, exit=0)
 == B NOCONES: PASS (start 2026-12-24T13:12:03Z, end 2026-12-24T13:25:59Z, exit=0)
-== B TREESHEETS: RUNNING (start 2026-12-24T13:25:59Z, end -, -)
+== B TREESHEETS: FAIL (start 2026-12-24T13:25:59Z, end 2026-12-24T13:33:14Z, exit=1)
+  FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
 
-WS547E ADDENDUM PARTIAL
+Note (read from the logs above): every FAIL left after rerunning alone (A IMPSHARE, A NOCONES, B TREESHEETS) is the page timing out, "page_rig: a page call took over 150 s", during boot. It is not a check row that ran and came out wrong. A TREESHEETS passed P1, P1b and P2, then hit run_gates' 1800 s timeout. No OOM kill line in dmesg during any addendum rerun (16 kill lines before and after).
+
+WS547E ADDENDUM DONE
