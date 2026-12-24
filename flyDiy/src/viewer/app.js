@@ -17340,12 +17340,32 @@
   // its own (none, or cut for another frame or rating: 64_gen_build parts.sizing) is sized on the bench's thread (bench_worker
   // 'size', 66_gen_cert genSizeSteps: minutes, a case a turn) once it has SETTLED in the garage (SIZE_SETTLE_MS unchanged);
   // the answer is written into the design (GARAGE_SPEC.update({ sizing }): the spec carries it, saved with the build) and
-  // the stand rebuilt. Kept per signature for the page's life (a rating toggled back lands at once). THE ROLL-OUT WAITS for
-  // it (never a flight on an unfinished structure): sizeHold keeps Go's call and makes it when the answer lands. The bar
+  // the stand rebuilt. Kept per signature for the page's life (a rating toggled back lands at once). (23 Dec: the roll-out waited
+  // for it; SIZE-BG 25 Dec below: it never waits.) The bar
   // is the garage's (Game): window.SIZE_STATE() and the 'flydiy:size' event { pending, progress, waiting, kg }.
   // No worker (file://) or the phone garage: not sized, said on the console - the build flies as drawn.
-  const SIZE_SETTLE_MS = 3000;
-  const SZS = { cache: new Map(), bad: new Set(), job: null, seen: null, seenT: 0, wait: null, last: null };
+  // SIZE-BG (A0 25 Dec, the user's standing rules - smooth first, compute on demand, no sized / unsized state or button):
+  // THE ROLL-OUT NEVER WAITS. The aeroplane rolls out at once with the structure it has (its own map, or as drawn); the job
+  // runs only while the garage is IDLE (SIZE_SETTLE_MS with no edit: every edit moves the signature and restarts the clock,
+  // so a slider never starts one), any edit kills a running job, leaving the garage kills it (it never runs in a flight),
+  // and what it finds is written into the design and counts from the NEXT roll-out, one quiet line on the sheet. An undo
+  // lands at once (the page's cache by signature). An untouched shipped or listed plane never waits at all: its map comes
+  // from src/core/sizing_index.json (tools/size_cards.js --index: every sized card's map by its signature). The phone
+  // profile (rung 0, 'laptop') runs no job, as the phone garage: its designs fly as drawn unless the index has them
+  const SIZE_SETTLE_MS = 30000;
+  const sizeLow = () => { try { return !!(window.GFX && window.GFX.get && window.GFX.get().preset === 'laptop'); } catch (e) { return false; } };
+  function sizeKill() {
+    const J = SZS.job; SZS.seen = null;
+    if (J) { if (J.w) J.w.kill(); SZS.job = null; sizeEmit(); }
+  }
+  // the shipped maps by signature (fetched once, lazily; offline or missing: {} - the job does the work)
+  function sizeIndex() {
+    if (SZS.ix && !SZS.ix.then) return SZS.ix;
+    if (!SZS.ix) SZS.ix = fetch(((window.FLYDIY_ASSET_BASE) || '') + 'src/core/sizing_index.json').then(r => (r.ok ? r.json() : {}), () => ({}))
+      .then(j => { SZS.ix = (j && j.maps) || {}; }, () => { SZS.ix = {}; });
+    return null;
+  }
+  const SZS = { cache: new Map(), bad: new Set(), job: null, seen: null, seenT: 0, last: null, ix: null };
   function sizeSigNow() {
     if (GARAGE_ONLY || curKey !== 'gen' || !def || !def.spec || typeof genSizeSig !== 'function') return null;
     const Z = def.parts && def.parts.sizing;
@@ -17361,20 +17381,19 @@
     try { if (window.GARAGE_SPEC && typeof window.GARAGE_SPEC.update === 'function') window.GARAGE_SPEC.update({ sizing: Z }); } catch (e) { console.warn('sizing:', e && e.message); }
     SZS.last = { sig, kg: Z.kg, short: Z.short, rating: Z.rating };
     sizeEmit();
-    const W = SZS.wait; SZS.wait = null;
-    if (W) setTimeout(() => rollOut(W.after, W.sync), 0);
   }
   function sizeTick() {
     try {
       let sig = sizeSigNow();
       if (sig && SZS.bad.has(sig)) sig = null;                         // (a design the thread could not size: flies as drawn, said once)
-      if (!sig) { if (SZS.wait) { const W = SZS.wait; SZS.wait = null; setTimeout(() => rollOut(W.after, W.sync), 0); } return; }
-      const hit = SZS.cache.get(sig);
-      if (hit) { sizeLand(hit, sig); return; }
+      if (SZS.job && SZS.job.sig !== sig) sizeKill();                  // SIZE-BG: an edit kills the running job at once
+      if (!sig) return;
+      const ix = sizeIndex(), hit = SZS.cache.get(sig) || (ix && ix[sig]);   // (the page's own answers, then the shipped maps)
+      if (hit) { SZS.cache.set(sig, hit); sizeLand(hit, sig); return; }
       if (SZS.job && SZS.job.sig === sig) return;                     // on its way
-      if (!inGarage) return;
+      if (!inGarage || sizeLow() || !ix) return;                       // (the index first: an untouched plane never starts a job)
       if (SZS.seen !== sig) { SZS.seen = sig; SZS.seenT = perfNow(); return; }
-      if (!SZS.wait && perfNow() - SZS.seenT < SIZE_SETTLE_MS) return;   // (Go asked: no settling wait)
+      if (perfNow() - SZS.seenT < SIZE_SETTLE_MS) return;             // SIZE-BG: only an idle garage
       const BW = window.BENCH_WORKER;
       if (!BW || typeof BW.start !== 'function') { if (!SZS.warned) { SZS.warned = true; console.warn('sizing: no bench thread here - the design flies as drawn'); } return; }
       if (SZS.job && SZS.job.w) SZS.job.w.kill();
@@ -17390,28 +17409,21 @@
       sizeEmit();
     } catch (e) { console.warn('sizing:', e && e.message); }
   }
-  function sizeHold(after, sync) {
-    const sig = sizeSigNow();
-    if (!sig || SZS.bad.has(sig) || !window.BENCH_WORKER) return false;
-    SZS.wait = { after, sync };
-    sizeTick(); sizeEmit();
-    return true;
-  }
   if (typeof window !== 'undefined') {
     // (pending: to be sized, not yet; failed: the thread could not size it - it flies as drawn, the bar says so)
-    window.SIZE_STATE = () => { const J = SZS.job, sg = sizeSigNow(), bad = !!sg && SZS.bad.has(sg); return { pending: !!sg && !bad, failed: bad, running: !!J, progress: J ? J.progress : null, waiting: !!SZS.wait,
+    window.SIZE_STATE = () => { const J = SZS.job, sg = sizeSigNow(), bad = !!sg && SZS.bad.has(sg); return { pending: !!sg && !bad, failed: bad, running: !!J, progress: J ? J.progress : null, waiting: false,
       ms: J ? Math.round(perfNow() - J.t0) : 0, last: SZS.last, cached: SZS.cache.size,
       // the rating's limit g on this build (the transport's by its design gross) and its label, for the bar (* Garage)
       nz: def && def.spec && typeof genCatNz === 'function' ? genCatNz(def.spec, def.parts && def.parts.gauge && def.parts.gauge.W0) : null,
       rating: def && def.spec ? (def.spec.category || 'normal') : null }; };
-    setInterval(() => { if (inGarage || SZS.wait) sizeTick(); }, 1000);   // (the garage and a kept Go only: nothing in flight)
+    setInterval(() => { if (inGarage) sizeTick(); else if (SZS.job) sizeKill(); }, 1000);   // (the garage only: out of it, the job dies)
   }
   function rollOut(after, sync) {      // `after` runs when the aeroplane is on the stand and on screen (S3)
     if (GARAGE_ONLY) return;           // G2100: the phone garage has no world to roll out into
     if (STAND_EMPTY && inGarage) return;   // EMPTY-STAND: nothing on the stand to roll out (the card says what fills it)
     if (brokenRollRefused()) return;                 // WEAR-PRICE: a broken airframe is grounded until repaired
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
-    if (sizeHold(after, sync)) return;               // WS-585: the structure is still being worked out - Go is kept, made when it lands
+    sizeKill();                                      // SIZE-BG (A0 25 Dec): the roll-out never waits; a sizing job in its thread dies here
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
     // WS-552: a floatplane rolled out in its CG handshake's window flies the settled float station (garage.js settleFloatCg)
     // (window.GARAGE_SPEC read once: a bare GARAGE_SPEC throws where window is not the global - GATE UISMOKE's node page)

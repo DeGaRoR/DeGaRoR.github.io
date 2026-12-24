@@ -72,7 +72,14 @@ console.log('D. THE WIRING');
 { const bw = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'bench_worker.js'), 'utf8');
   const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
   ok(/job\.kind === 'size'/.test(bw) && /J\.kind === 'size'/.test(bw) && /genSizeSteps: typeof genSizeSteps/.test(bw), 'D the worker runs the core\'s pass');
-  ok(/if \(sizeHold\(after, sync\)\) return;/.test(app) && /window\.SIZE_STATE = /.test(app), 'D the roll-out waits; SIZE_STATE for the bar');
+  // SIZE-BG (A0 25 Dec, the user's standing rules; was 'D the roll-out waits'): the roll-out NEVER waits and kills the job;
+  // the job runs only in an idle garage (30 s), dies out of it, never on the phone rung; the shipped index first
+  const ro = app.slice(app.indexOf('function rollOut('), app.indexOf('function rollOut(') + 1500);
+  ok(!/sizeHold/.test(app) && /\n    sizeKill\(\);/.test(ro), 'D the roll-out never waits, and kills a running sizing job');
+  ok(/const SIZE_SETTLE_MS = (\d+);/.test(app) && +app.match(/const SIZE_SETTLE_MS = (\d+);/)[1] >= 30000, 'D the job starts only after 30 s of an idle garage');
+  ok(/if \(inGarage\) sizeTick\(\); else if \(SZS\.job\) sizeKill\(\);/.test(app), 'D out of the garage the job dies (never in a flight)');
+  ok(/SZS\.job && SZS\.job\.sig !== sig\) sizeKill\(\)/.test(app), 'D an edit kills the running job');
+  ok(/sizing_index\.json/.test(app) && /sizeLow\(\)/.test(app) && /window\.SIZE_STATE = /.test(app), 'D the shipped index first; no job on the phone rung; SIZE_STATE');
 }
 console.log(bad ? `GATE SIZECORE: FAIL (${bad})` : 'GATE SIZECORE: PASS');
 process.exit(bad ? 1 : 0);

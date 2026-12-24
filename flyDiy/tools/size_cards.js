@@ -10,6 +10,7 @@
 //   node tools/size_cards.js --check           every card's sizing applies on the game's own spec (tools/_load_build.js),
 //                                              its kg is the build's, the LS4 carries none (GATE SIZING)
 //   node tools/size_cards.js --list            the cards and what they carry
+//   node tools/size_cards.js --index           src/core/sizing_index.json: the cards' maps by signature (the page's)
 //   node tools/size_cards.js --into=<dir>      the cuts --cut wrote (sizing_<card>.json) written into the cards, each
 //                                              refused unless its 'of' is the card's signature now (the fleet cut)
 //   node tools/size_cards.js --cut=<card> --out=<file.json> [--rule=k=v ...] [--rounds=5] [--cap=8] [--capfit=N]
@@ -123,6 +124,15 @@ if (opt('into')) {
   }
   process.exit(bad ? 1 : 0);
 }
+// SIZE-BG (A0 25 Dec): the shipped maps by signature, for the page (app.js sizeIndex): an untouched shipped or listed plane
+// a player saved before its card was sized takes its map at once, no job
+const INDEX = path.join(ROOT, 'src', 'core', 'sizing_index.json');
+function indexOf() {
+  const maps = {};
+  for (const f of CARDS) { const Z = (JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).spec || {}).sizing; if (Z && Z.of) maps[Z.of] = Z; }
+  return JSON.stringify({ what: 'tools/size_cards.js --index: every sized card\'s spec.sizing by its signature (66_gen_cert genSizeSig); app.js sizeIndex', v: C.GEN_SIZE_V, maps }) + '\n';
+}
+if (args.includes('--index')) { fs.writeFileSync(INDEX, indexOf()); console.log('wrote', path.relative(ROOT, INDEX)); process.exit(0); }
 if (args.includes('--check')) {
   let bad = 0;
   const fail = (f, why) => { bad++; console.log('FAIL', base(f).padEnd(40), why); };
@@ -145,6 +155,9 @@ if (args.includes('--check')) {
     const raw = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).spec || {};
     if (raw.sizing) fail(f, 'carries a sizing: ' + UNSIZED[f]); else console.log('PASS', base(f).padEnd(40), 'unsized (' + UNSIZED[f] + ')');
   }
+  { let now = null; try { now = fs.readFileSync(INDEX, 'utf8'); } catch (e) {}
+    if (now !== indexOf()) { bad++; console.log('FAIL', 'src/core/sizing_index.json'.padEnd(40), now == null ? 'missing' : 'not the cards\' maps: tools/size_cards.js --index'); }
+    else console.log('PASS', 'src/core/sizing_index.json'.padEnd(40), 'the cards\' maps by signature'); }
   console.log(bad ? 'SIZING FAIL ' + bad : 'SIZING PASS ' + (CARDS.length + Object.keys(UNSIZED).length));
   process.exit(bad ? 1 : 0);
 }
