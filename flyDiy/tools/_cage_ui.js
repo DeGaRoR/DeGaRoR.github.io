@@ -1789,6 +1789,17 @@ function releaseFlush() { if (REL_PEND) relRun(REL_PEND); }
 // release cancels them and makes its own list (the stale ones, and the tail of those already run: OWED); a whole build
 // runs every layer and the tail. A layer still stale when its turn comes runs; one a build has run since is skipped. CAGE_UI.releaseFlush() runs the rest now (the gates' compare, the
 // snapshot: CAGE_UI.sliceFlush). Off: ?relslice=0, or CAGE_UI.releaseSlice = false - the release as before.
+// WS-554 D (the user, 23 Dec: "the rebuild should not freeze the interface, so I can keep scrolling through the slider
+// list while it rebuilds"): EVERY LAYER OF A RELEASE, ONE A TASK. The HP census (DC-3, Lab) found the plan's releases
+// 1.4-3.6 s in ONE task (skinT 2.1 s, paxWinN 3.6 s: crew and wing on another sheet, and everything they feed) - R5 sliced
+// only the four detail layers. Now every layer the release's plan runs (not the always-run ones) leaves this task and
+// runs alone, in the chain's order, each publishing to the layers after it as the chain does (a layer's slice comes after
+// every layer it reads); the always-run layers and the tail run in the first task and again in the last. While slices
+// are left the game holds its garage picture (CAGE_UI.slicing(): app.js draws no new frame), so the aeroplane on screen
+// is the last whole one until the last slice - the interface stays live in between. Off: ?relsliceall=0, or
+// CAGE_UI.releaseSliceAll = false - R5's four only. GATE INSTANT / INSTANTREL flush the slices before they compare.
+const sliceAllOff = () => (window.CAGE_UI && window.CAGE_UI.releaseSliceAll === false) ||
+  /(^|[?&])relsliceall=0(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
 let SLICE = null;                       // { built, left: [layer names still to run], all: [every sliced one], done, waits }
 const sliceOff = () => (window.CAGE_UI && window.CAGE_UI.releaseSlice === false) ||
   /(^|[?&])relslice=0(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
@@ -1833,7 +1844,8 @@ function sliceRun(S, now) {
   if (last) { S.done = true; if (SLICE === S) SLICE = null; return; }
   if (!now) sliceNext(S);
 }
-function sliceFlush() { const S = SLICE; let k = 0; while (S && SLICE === S && !S.done && k++ < 16) sliceRun(S, true); }
+// (WS-554 D: every layer of a release may be a slice now - 14 and the tail; the cap is the chain's length twice)
+function sliceFlush() { const S = SLICE; let k = 0; const cap = 2 * ((window.CAGE_CHAIN && window.CAGE_CHAIN.layers.length) || 16) + 2; while (S && SLICE === S && !S.done && k++ < cap) sliceRun(S, true); }
 function releaseFlushAll() { releaseFlush(); sliceFlush(); }
 let BUSY_EL = null;
 function busySpin(on) {
@@ -2769,7 +2781,7 @@ function* buildSteps() {
       let sliced = null;
       if (!sliceOff() && CH.DEFERS && CH.only && typeof setTimeout === 'function')
         CH.layers.forEach((l, i) => {
-          if (!rplan.run[i] || !CH.DEFERS.has(l.name) || rplan.why[i] === 'always' || (Array.isArray(RF) && RF.includes(l.name))) return;
+          if (!rplan.run[i] || !(CH.DEFERS.has(l.name) || !sliceAllOff()) || rplan.why[i] === 'always' || (Array.isArray(RF) && RF.includes(l.name))) return;
           rplan.run[i] = false; rplan.why[i] = ''; l.stale = true; (sliced || (sliced = [])).push(l.name);
         });
       const owed = [...SLICE_OWED].filter(n => !(sliced && sliced.includes(n)));
@@ -7031,7 +7043,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, slicing: () => !!(SLICE && !SLICE.done) /* WS-554 D: app.js holds the garage picture */, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)

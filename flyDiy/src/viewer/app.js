@@ -25095,7 +25095,12 @@
     // out of the shed its static depths are let go
     if (inShed) hviewTick(); else if (!inGarage) hviewFlight();
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
-    const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
+    // WS-554 D: A RELEASE IN SLICES HOLDS THE GARAGE PICTURE. While the editor's release runs its layers a task each
+    // (_cage_ui.js sliceRun, CAGE_UI.slicing()), the aeroplane in the scene is half old, half new: no new frame is drawn
+    // (nor the shed's shadow passes), the canvas keeps the last whole aeroplane and the main thread is the interface's
+    // between slices; the last slice's frame shows the new one. Off: window.FLYDIY_RELHOLD = false
+    const relHold = inGarage && !introAt && window.FLYDIY_RELHOLD !== false && !!(window.CAGE_UI && window.CAGE_UI.slicing && window.CAGE_UI.slicing());
+    const shedSh = inShed && !studioOn && !relHold && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     // MATONCE: pre() walked the room (shed_shadow.js); with its shadow cache serving it holds the render off the walk itself,
     // otherwise (shadows off: the laptop and phone presets) the main pass below would walk it again
     if (inShed && !studioOn && window.SHED_SHADOW && inGarage && !introAt && matOnceHold(garageScene(), false)) MAT1.shed++;
@@ -25107,7 +25112,8 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
-    if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
+    if (relHold) framePresented = false;
+    else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
