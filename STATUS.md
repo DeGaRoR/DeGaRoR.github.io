@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T00:30:52Z (UTC)
+- updated: 2026-12-24T00:40:09Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (wxhw-probe2 here; brutus1-g4 on heads-1, overnight). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (wxhw-probe2 here; brutus1-pav on heads-1). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -24,15 +24,21 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
+- brutus1-pav (from * A0 Assist; card eb1e680a2 = claude/a0-brutus-1, built; file brutus1-pav.txt @0e3155621; MICRO, PAVEMENT, WORLDRENDER, ROADLOD, PROGRAMS, ROUNDTRIP, COMMITHYGIENE at --jobs=1, all node; card reds then on master 9bc7a13a5): first queued on roster-cards (busy ~40 min more on a Planes job), moved at 00:4xZ to heads-1, which is free; roster-cards drops its copy. out: claude/ci-results-brutus1-pav
 - wxhw-probe2 (from * World · airfields, WS-549, a PROBE; f70831e6e = claude/wx-hw-probe2, built; _hw_diff_probe.js through its own gate copy _hw_probe_gate.js, node only): HERE since 00:29Z. out: claude/ci-results-wxhw-probe2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- brutus1-pav (from * A0 Assist; card eb1e680a2 = claude/a0-brutus-1, built; file brutus1-pav.txt @0e3155621; MICRO, PAVEMENT, WORLDRENDER, ROADLOD, PROGRAMS, ROUNDTRIP, COMMITHYGIENE at --jobs=1, all node (no browser gate in it); card reds then on master 9bc7a13a5): sent 00:3xZ to the roster-cards helper. out: claude/ci-results-brutus1-pav
-- brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:20Z to baron-1, which didn't wake (disconnected), so cancelled there and sent 21:46Z to heads-1. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- brutus1-g4 (from * A0 Assist; card df5e50ba9 built vs master 9bc7a13a5; heads-1 helper, 21:46Z-00:25Z): DONE. Card 74 PASS / 5 FAIL / 0 NV of the 79 node gates; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP, DMGDETERMINISM, DMGGLASS, LAZY, FLOATDUP). All 5 reds PASS on master, so all 9 rows are NEW:
+  - HOUSEWORKER (3): cold/warm/partial '470 / 508 ... differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut'.
+  - MEDIA (2): 'index.html grew 0.50 MiB over HEAD against the 0.3 MiB one build may add'; 'index.html names career_core.98c7191e.js: not tracked by git'. heads-1 notes both may come from building the sources locally, not from the code (not verified).
+  - PARTS (2): 'rows the editor renders that no part claims ... s1_agIn s1_agOut s1_agBend s1_agTilt s2_agIn s2_agOut s2_agBend s2_agTilt'; 'selecting the root ... 1752 vs 1760'. brutus1-fix1's card ad46a4256 PASSes PARTS.
+  - GAMEPREM (1 of 696): '- page: import tells the player document'.
+  - CARDDRAG (1): 'C the card-like #gImpNote is draggable (card_drag.js CARDS) or allow-listed with its reason'.
+  out: claude/ci-results-brutus1-g4
 - brutus1-fix1 (from * A0 Assist; card ad46a4256, built; HERE): DONE 00:31Z. 8 PASS / 1 FAIL: PARTS, SKINMAT, SKIN, CREWSKIN, GEAR, GEARFALL, GARAGEIDS (2/2), LIVERY PASS. ANGLEDLEG FAIL, 3 rows ('the cub / c172r / c172r-retract joins and draws its gear as on master': in each the spec hash is off its pin and the gear hash is on its pin). Master 9bc7a13a5 can't run ANGLEDLEG: no such gate there (unknown gate id), so its rows are card-only by construction. out: claude/ci-results-brutus1-fix1
 - pavmask3-c (from * World · airfields, WS-579; 1ba61d225, pass mask ON by default, built; HERE, at --jobs=1 beside brutus1-fix1): DONE 23:58Z. 5 PASS / 1 FAIL: PROGRAMS FAIL (1), the rock-map row word for word as on pavmask2-m (master's red). MICRO, PAVEMENT, WORLDRENDER, ROADLOD, COMMITHYGIENE PASS. Nothing red on the card only. (pavmask2-c had already finished when this replaced it.) out: claude/ci-results-pavmask3-c
 - pavmask2-c + pavmask2-m (from * World · airfields, WS-579; card c3839966c built vs master 9bc7a13a5): DONE 23:48Z. 5 PASS / 1 FAIL on each side. MICRO (with the 9h fix), PAVEMENT, WORLDRENDER, ROADLOD, COMMITHYGIENE PASS on both. PROGRAMS FAIL (1) on both, word for word ('FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)'): master's red. Nothing red on one side only. out: claude/ci-results-pavmask2-c, -m
