@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/core/60_gen_spec.js b/flyDiy/src/core/60_gen_spec.js
+index 5084572ba..e8688eb14 100644
+--- a/flyDiy/src/core/60_gen_spec.js
++++ b/flyDiy/src/core/60_gen_spec.js
+@@ -6123,7 +6123,7 @@ const GEN_FIELDS = {
+   // 1.64 m cabin flew 6.50 and 1.45. `clampAuto` is the DERIVED value's bound, as it was: a derived arm must not run away
+   // (B8's 8.99 m), and an aeroplane that states nothing flies the same numbers as before
+   'cabin.h':       { def: null, clamp: [0.75, 3.60], clampAuto: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
+-  'cabin.len':     { def: null, clamp: [0.60, 14.0], clampAuto: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },   // (CABIN-1)
++  'cabin.len':     { def: null, clamp: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },
+   'cabin.canopy.reach':   { def: null, clamp: [0, 1], rule: 'derive', auto: 'cabin.canopy.reach' },
+   'cabin.canopy.x1':      { def: null, clamp: [0, 9], rule: 'derive', auto: 'cabin.canopy.x1' },
+   'cabin.canopy.wsAngle': { def: null, clamp: [22, 80], rule: 'derive', auto: 'cabin.canopy.wsAngle' },
