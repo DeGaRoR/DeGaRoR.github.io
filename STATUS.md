@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T02:50:18Z (UTC)
+- updated: 2026-12-24T02:59:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-gear-1 (from * A0 REDS; 3021bc7d8 run7.sh, 21 _arch_check runs + _gearseat_probe)
-- last progress: 02:50Z 6/21 done; last:      flown | half tanks as loaded | tricycle m 893 | cgX 1.009 mainX 1.277 twX -
+- last progress: 02:59Z 8/21 done; last:      flown | half tanks as loaded | tricycle m 1340 | cgX 1.450 mainX 1.689 twX 
 - queue: empty
 
 ## Finished jobs
