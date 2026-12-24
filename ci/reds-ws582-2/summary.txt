@@ -1,10 +1,11 @@
 DONE reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's split.js part a (da62,twinBush --cross=pushPull,skymaster,mw5,pittsAlike,p38,fourEngine) on d953d9338, master 30bc6dbc9's built files, no build. Part b not run: * A0 REDS dropped it (archetypes retired).
-Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js's process by 'node -r'; your files untouched) that reads back an _arch_check run already flown for the same card + the same paths put back, so each run is flown once. a/split.txt is the last, complete replay.
+Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js's process by 'node -r'; your files untouched) that reads back an _arch_check run already flown for the same card + the same paths put back, so each run is flown once.
+a/split.txt and a.log: a final replay at 01:41Z in a clean worktree at d953d9338, all 84 runs read back, 0 flown (the copy kept at 23:26 had been saved before the cross rows were written; the cross runs were flown then).
 Tries:
   21:34:07 split a exit 124 (124 = this task's slot ran out; resumes next task)
   23:19:18 split a exit 124 (124 = this task's slot ran out; resumes next task)
   23:26:18 split a exit 0 (124 = this task's slot ran out; resumes next task)
-Shim: 2026-12-23T23:26:18.153Z /workspace/wtfix/ci/reds-ws582-2/a da62,twinBush: 78 read back, 6 flown
+  01:41:59 final replay: 84 read back, 0 flown, exit 0
 
 HEAD d953d933859c36b07bea145e90e5e95c1aca84f4
 split a exit 0
@@ -101,4 +102,12 @@ split a exit 0
     cabin.len: designBake undefined  vs  game birth 3.2035
 
 ######## the union of the sets (cabin.h, cabin.halfW, cabin.len, cabin.noseGap) put back on the other cards
+  pushPull   PASS | ok Push-pull starter: the circuit completes | ok Push-pull starter: full stop inside 700 s
+  skymaster  PASS | ok Skymaster-alike: the circuit completes | ok Skymaster-alike: full stop inside 700 s
+  mw5        fail | FAIL Whittaker-alike: the circuit completes — rejected-takeoff | ok Whittaker-alike: full stop inside 700 s
+  pittsAlike fail | FAIL aerobatic biplane: the circuit completes — rejected-takeoff | ok aerobatic biplane: full stop inside 700 s
+  p38        PASS | ok P-38-alike: the circuit completes | ok P-38-alike: full stop inside 700 s
+  fourEngine PASS | ok Four-engine starter: the circuit completes | ok Four-engine starter: full stop inside 700 s
+
+84 runs
 END 0 (part b skipped: archetypes retired)

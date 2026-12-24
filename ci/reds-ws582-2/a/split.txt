@@ -91,3 +91,11 @@
     cabin.len: designBake undefined  vs  game birth 3.2035
 
 ######## the union of the sets (cabin.h, cabin.halfW, cabin.len, cabin.noseGap) put back on the other cards
+  pushPull   PASS | ok Push-pull starter: the circuit completes | ok Push-pull starter: full stop inside 700 s
+  skymaster  PASS | ok Skymaster-alike: the circuit completes | ok Skymaster-alike: full stop inside 700 s
+  mw5        fail | FAIL Whittaker-alike: the circuit completes — rejected-takeoff | ok Whittaker-alike: full stop inside 700 s
+  pittsAlike fail | FAIL aerobatic biplane: the circuit completes — rejected-takeoff | ok aerobatic biplane: full stop inside 700 s
+  p38        PASS | ok P-38-alike: the circuit completes | ok P-38-alike: full stop inside 700 s
+  fourEngine PASS | ok Four-engine starter: the circuit completes | ok Four-engine starter: full stop inside 700 s
+
+84 runs
