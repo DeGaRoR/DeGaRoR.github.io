@@ -1,0 +1,104 @@
+tools/flight_core.js (5269.1 KB), index.html (21412.2 KB), dev.html (154.1 KB), career_core.67203272.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 9a046efa875a (496 named inputs), 2089 ms
+[run_gates] 0/5 jobs done · running RWYTREES/0 30 s
+[run_gates] 0/5 jobs done · running RWYTREES/0 60 s
+[run_gates] 0/5 jobs done · running RWYTREES/0 90 s
+[run_gates] 0/5 jobs done · running RWYTREES/0 120 s
+[run_gates] 0/5 jobs done · running RWYTREES/0 150 s
+[run_gates] 0/5 jobs done · running RWYTREES/0 180 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 26 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 56 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 86 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 116 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 146 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 176 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 206 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 236 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 266 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 296 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 326 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 356 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 387 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 417 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 447 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 477 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 507 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 537 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 567 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 597 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 627 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 657 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 687 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 717 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 747 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 777 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 807 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 837 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 867 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 897 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 927 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 957 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 987 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1017 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1047 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1077 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1107 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1137 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1167 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1197 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1227 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1257 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1287 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1317 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1347 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1378 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1408 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1438 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1468 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1498 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1528 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1558 s
+[run_gates] 1/5 jobs done · running RWYTREES/1 1588 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 21 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 51 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 81 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 111 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 141 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 171 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 201 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 231 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 261 s
+[run_gates] 2/5 jobs done · running RWYTREES/2 291 s
+[run_gates] 3/5 jobs done · running RWYTREES/3 25 s
+[run_gates] 3/5 jobs done · running RWYTREES/3 55 s
+[run_gates] 3/5 jobs done · running RWYTREES/3 85 s
+[run_gates] 3/5 jobs done · running RWYTREES/3 115 s
+[run_gates] 3/5 jobs done · running RWYTREES/3 145 s
+[run_gates] 3/5 jobs done · running RWYTREES/3 175 s
+[run_gates] 4/5 jobs done · running RWYTREES/4 27 s
+[run_gates] 4/5 jobs done · running RWYTREES/4 57 s
+[run_gates] 4/5 jobs done · running RWYTREES/4 87 s
+=== RWYTREES ===
+--- shard 0/5 (183.9 s) ---
+  w23       today - | 81.2 | -3.3   map - | 35.8 | -3.3   mapx - | 35.8 | -3.3
+  w24       today - | 54.6 | -93.7   map - | 52.5 | -108.0   mapx - | 52.5 | -108.0
+GATE RWYTREES: PASS
+--- shard 1/5 (1597.2 s) ---
+  apron       visible  today   6.8 | map   1.9 | mapx   1.9
+  road        visible  today   7.2 | map   2.0 | mapx   2.0
+GATE RWYTREES: PASS
+--- shard 2/5 (295.9 s) ---
+ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+--- shard 3/5 (178.5 s) ---
+ok   8 map: the Cub flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 639 s, highest 314 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 75.8 m, climb 69.1 m, circuit none within 64 m, final none within 64 m, landing 70.1 m)
+GATE RWYTREES: PASS
+--- shard 4/5 (89.5 s) ---
+ok   8 map: the Cub flies East Point Clearing's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 250 s, highest 242 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 70.0 m, roll 74.3 m, climb 21.5 m, circuit none within 64 m, final none within 64 m, landing 43.0 m)
+GATE RWYTREES: PASS
+
+──────── summary ────────
+RWYTREES  PASS  1597.2 s  [5 shards]
+total           1597.2 s
+wall            2345.1 s  (jobs 2)
+
+BATTERY: PASS

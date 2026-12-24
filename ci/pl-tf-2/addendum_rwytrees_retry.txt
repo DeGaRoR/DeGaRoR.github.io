@@ -1,0 +1,16 @@
+pl-tf-2 addendum: RWYTREES split retry (A0's default for a timeout: split, retry once). In the main run (--jobs=1) the runner spawned RWYTREES as ONE process and cut it at 1800 s ([spawn error] ETIMEDOUT): no verdict.
+Retry: same tree 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (rev-parse 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44), local build, alone on the box: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=RWYTREES --jobs=2
+start 2026-12-24T08:42:20Z end 2026-12-24T09:21:27Z exit 0
+
+--- shard 0/5 (183.9 s) ---
+GATE RWYTREES: PASS
+--- shard 1/5 (1597.2 s) ---
+GATE RWYTREES: PASS
+--- shard 2/5 (295.9 s) ---
+GATE RWYTREES: PASS
+--- shard 3/5 (178.5 s) ---
+GATE RWYTREES: PASS
+--- shard 4/5 (89.5 s) ---
+GATE RWYTREES: PASS
+RWYTREES  PASS  1597.2 s  [5 shards]
+
