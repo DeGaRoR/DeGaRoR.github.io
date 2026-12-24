@@ -1,0 +1,253 @@
+[run_gates] 0/8 jobs done · running AFB0220 30 s, MUDLADDER 30 s
+[run_gates] 1/8 jobs done · running AFB0220 60 s, STAGES 8 s
+[run_gates] 1/8 jobs done · running AFB0220 90 s, STAGES 38 s
+[run_gates] 1/8 jobs done · running AFB0220 120 s, STAGES 68 s
+[run_gates] 1/8 jobs done · running AFB0220 150 s, STAGES 98 s
+[run_gates] 1/8 jobs done · running AFB0220 180 s, STAGES 128 s
+[run_gates] 1/8 jobs done · running AFB0220 210 s, STAGES 158 s
+[run_gates] 1/8 jobs done · running AFB0220 240 s, STAGES 188 s
+[run_gates] 2/8 jobs done · running AFB0220 270 s, MICRO 24 s
+[run_gates] 4/8 jobs done · running MICRO 54 s, PREMISES 15 s
+[run_gates] 4/8 jobs done · running MICRO 84 s, PREMISES 45 s
+[run_gates] 4/8 jobs done · running MICRO 114 s, PREMISES 75 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w6 (Old Community Runway) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w6 (Old Community Runway) has no stand: no park a plane taxis from)
+  selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
+  selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
+  selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
+the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 254)
+
+GATE ZONES: PASS
+[run_gates] 6/8 jobs done · running SCENERYED 21 s, GAMEPREM 9 s
+[run_gates] 7/8 jobs done · running SCENERYED 51 s
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 77 ms; 25000 cover / surface / tree samples 95 ms (the walk 10421 ms); the drag's edit 46 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 69 ms, traffic changed 32 ms, a point dragged 25 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.5 ms (editor) vs 38 ms (editor + the composition a rebuild runs); road keys 28 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, zp_w2, zc_w2, zp_xw_rough, zc_xw_rough, zp_HOME, zc_HOME, zp_w3, zc_w3, zp_SEA, zp_mk_sea, zp_mn_strip, zc_mn_strip, zp_nv_strip, zc_nv_strip, zp_tw_ski, zc_tw_ski, zp_w5, zc_w5, zp_w6, zc_w6, zp_w7, zc_w7, zp_w4, zc_w4, zp_w8, zc_w8, zp_w1, zc_w1, zp_cb_sea, zp_mt_strip, zp_w9, zc_w9, zp_w10, zp_w11, zc_w11, zp_w12, zc_w12, zp_w13, zp_w14, zc_w14, zp_w15, zc_w15, zp_w16, zc_w16, zp_w17, zp_w18, zp_w19, zp_w20, zp_w21, zc_w21, zp_w22, zp_w23, zc_w23, zp_w24, zc_w24, zh_HOME, zh_HOME_2, zh_w1, zc_mk_hall, zc_mk_cafe_als, zc_mk_store_acc, zc_mk_mp_west, zc_mk_coffee, zc_mk_mw_cannery, zc_mk_harbormaster, zc_tw_s_valley, zc_s7, zc_mk_minimart, zc_mk_gas, zc_mk_social, zc_s_vor_ann, zc_s11, zc_s29, zc_s30, zc_hy_s_upper, zc_hy_s_bayside, zc_s44, zc_s47, zc_s50, zc_s49, zc_ws131_ramp, zc_s77, zc_z_village, zc_s42, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3391 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 166 ms, with the town 3391 ms; load 151, select 7, roadDrag 123, areaDrag 123, siteDrag 101, objectDrag 0, traffic 98, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.3 s)
+  318 checks
+GATE SCENERYED: PASS
+=== MUDLADDER ===
+A. the rungs
+  ok   dirt (weather): dry dirt / firm mud / soft mud, the ruts x 0.85 / 1 / 1.3 (6 0 0.85 | 11 1 1 | 12 2 1.3)
+  ok   grass (weather): dry / wet (0 / 13)
+  ok   sand (weather): dry / wet (firmer: its ruts x 0.9) (7 0 1 | 14 1 0.9)
+  ok   the dirt climbs the ladder as the soil wets, never back
+  ok   the darkening at saturation: sand <= 10 %, grass <= 12 %, dirt <= 30 %
+  ok   a fixed code is itself, whatever the soil
+  ok   the rows: wet grass and wet sand; a weather code unresolved reads its dry rung
+  ok   wet grass brakes worse than dry, wet sand rolls easier than dry
+B. the island
+  ok   the New Community Runway and the Hiking Strip (the showcase) are dirt (weather) (dirtwx, dirtwx)
+  ok   the Old Community Runway is gravel (the user's AFB (30)) (gravel)
+  ok   world.setGround holds both on dirt / firm mud / soft mud; every other strip as it was (dry 6/6, firm 11/11, soft 12/12)
+  ok   the grass and sand (weather) strips stay on their rungs: nv_strip grasswx 0/13/13, w11 grasswx 0/13/13, w13 grasswx 0/13/13, w17 grasswx 0/0/0, w18 sandwx 7/14/14, w21 sandwx 7/14/14
+  ok   let go: the weather's (the sandbox day: dry)
+  ok   the plan has a storm day (2026-05-27)
+  ok   the storm day (2026-05-27) at 17:00: the New Community Runway is soft mud (surface 12, the dirt's water 0.90)
+  ok   the days after walk it back to dirt (within five) (+1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00))
+       the walk: storm 17:00 12 (0.90), +1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00)
+  ok   the pilot plans on the rung (world.surfaceNow: the weather code now, a fixed code itself)
+  ok   the pilot's three strip rows read the rung
+C. the wheels
+  ok   dirt (weather) on each rung rolls bit for bit as dirt / firm mud / soft mud
+       the Cub to 0.9 Vs: dirt 63 m, firm mud 65 m, soft mud 80 m
+  ok   dirt < firm mud < soft mud (soft at least 1.2 x dirt: soft ground costs 20-50 %) (63 m / 65 m / 80 m, x1.27)
+  ok   sand (weather) wet rolls as wet sand, shorter than dry sand (74 m dry / 64 m wet)
+  ok   grass (weather) wet brakes as wet grass, longer than dry (from 0.6 Vs to a stop) (10 m dry / 20 m wet)
+D. the bumps
+  ok   the ground on its box is the record's + (wear - 1) x the worn relief, exactly (soft 1.4e-14, dry 1.4e-14 m over 20370 points)
+  ok   the deepest trough: soft mud cuts it deeper, dry dirt firms it (worn 10.9 / 12.8 / 16.6 cm (dry / firm / soft))
+  ok   the ceiling holds the ground on every rung (300 rectangles a rung)
+  ok   off the box nothing moves
+  ok   sand (weather) on the same strip: wet, its worn relief x 0.9 (the trough fills a little) (1.32 mm where the relief is -1.3 cm)
+  ok   the field names its worn relief and the shader rows scale by it
+E. the colour
+  ok   the pavement names the rung's colour (groundWxMult, groundWxColor, setGroundWx)
+  ok   a soaked dirt strip is drawn - and throws - the mud's own colour (0.070 0.061 0.053 = mud 0.070 0.061 0.053)
+  ok   wet sand a shade darker, no more (<= 10 %) (10.0 %)
+  ok   firm mud drawn between the dirt and the mud (0.580 > 0.302 > 0.063)
+  ok   the projections take the strip's rung colour (app.js: world.wxAt -> PAVEMENT.groundWxColor -> the dust's setGround)
+  ok   a weather dirt strip on a mud rung throws mud
+  ok   the dust and the puddles read the world's soil (the override included)
+  ok   the drawn strip follows its rung (render_world: the row re-applied, a bumpy one re-draped)
+  ok   a weather look's pavement carries its code (PAVEMENT.resolve -> make's wx), a fixed one none (22 / 0)
+  ok   every pavement of a weather look is re-tinted on its rung - the strips by their owner (re-draped), the aprons, pads and roads by the tick
+F. the override reaches the worker
+  ok   setGround is replayed on the physics worker's world (as setDay)
+  ok   and handed at a flight's start
+  ok   a bad level lets go (the weather's)
+G. the world editor (A0 for the user, 16 Nov: every new world setting editable in the world rail)
+  ok   the ladder's 17 numbers, each with its range, the shipped ones inside it
+  ok   shipped: S 0.7 is firm mud
+  ok   world.setGroundLadder moves the rung (firm mud from 0.9: S 0.7 is dirt) and counts a version
+  ok   clamped: soft mud never under firm, an unknown key ignored, a value held to its range ({"mudFirm":0.9,"mudSoft":0.9,"darkSand":0.4})
+  ok   null: back to the shipped ladder
+  ok   the soft-mud ruts knob (1.3 -> 1.6) deepens the showcase's trough by 0.3 x its worn relief, at once (4.0 mm)
+  ok   the override's water is a knob ('soft' held at 0.7 instead: the strip is firm mud)
+  ok   the ladder reaches the physics worker: replayed, and handed at a flight's start
+  ok   the world rail's RUNWAYS carries a 'weather ladder' block, set through the world
+  ok   kept in THE LOOK (the delta against the shipped) and put back at boot / import
+  ok   exported (its changes and where they go) and reset
+  ok   the drawn strips and aprons re-apply when the numbers move (the version in their keys)
+  ok   the editor names a weather code (a wheels property on one no longer reads '?') and offers it
+  ok   a wet grass strip keeps its tufts (the cover's landBy takes GRASS_WET)
+  ok   the editor's save keeps the ladder on w7 and w8 (saved, composed, saved again) (dirtwx/20/0.4 dirtwx/20/0.6 | dirtwx/20/0.4 dirtwx/20/0.6)
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (52 s, 57 checks)
+GATE MUDLADDER: PASS
+=== MICRO ===
+the saves read: AFB (39), AFB (41)
+PASS Jolene as shipped is bumpy at the user's marks (the saves) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+PASS Jolene with every strip's micro taken out publishes none (0)
+PASS chaos 0 is off whatever the other knobs say: 0 of 3000 points moved, 0 published
+PASS deterministic: two fields of one record agree bit for bit (0 differ)
+PASS 0 outside the strip's box (0 of the outside points not 0)
+PASS on the last half metre inside an edge only the crown (0 at the edge itself): 0 points carry bumps
+PASS never over its ceiling 1.182 m (0 over, 10874 inside)
+PASS ISO 8608 roughness: chaos 0.4 sd 1.41 cm (class C 0.5-2), 0.8 sd 5.62 cm (class E 2.5-7)
+PASS potholes: 30 on 400 m (expected ~31), 24 in the wheel lanes, 0 reaching the edge taper or the ends
+PASS the bumpy strip is published (1)
+PASS terrainH on w7 = the shipped ground + STRIP_MICRO.at + the stones' bodies to 13.3 mm (the raster's lattice; 303 points, bumps to 25.6 cm)
+PASS off the strip's box nothing moved (0 points)
+PASS the analytic path: the premises' terrainAt carries the field exactly (3.6e-15 m)
+PASS the ground's ceiling holds over the bumps: 0 of 400 rectangles have a point above groundMaxRect
+PASS the stones grow with chaos: the widest 27 cm at 0.2 (cap 28), 54 cm at 0.8
+PASS the clear band and the end pads: 5529 stones reach within 3 m of the centreline or into a pad (70 m on a 600 m strip, 41 m on 250 m), the tallest 6.0 cm proud (cap 6.0 cm); outside, up to 19.8 cm
+PASS the stones on w7 at chaos 0.8: 579, 14-54 cm across, whole inside the strip, none in a rut (0 not)
+PASS the wheels feel them: terrainH = the ground + the stone's body to 0.6 mm at 45 points on stones (bodies to 6.0 cm)
+PASS the drawn ground (terrainH - stoneH) carries none of them: 0.6 mm (0 where stoneH is not the field's)
+PASS the ground's ceiling holds over the stones (0 under)
+PASS no puddle with puddles 0 (0) or a dry soil (0)
+PASS puddles 1, wet 0.9: water in 1095 of 30000 points, never deeper than its hole (0)
+PASS none on a 5 % strip (0)
+  taxi chaos 0: 380 m, vertical accel rms 0.00 m/s2 (peak 0.0), airborne 0.00 s, roll 0.2 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.4: 380 m, vertical accel rms 0.92 m/s2 (peak 6.0), airborne 0.00 s, roll 2.0 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.8: 380 m, vertical accel rms 2.12 m/s2 (peak 7.2), airborne 0.00 s, roll 4.7 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 1: 380 m, vertical accel rms 2.73 m/s2 (peak 16.2), airborne 0.00 s, roll 5.8 deg, under-ground frames 0, breaks 0, yields 0
+PASS the Cub taxies 300 m+ over every chaos upright, undamaged, never under the ground
+  taxi through a row of stones: 380 m, vertical accel peak 17.4 m/s2 (the flat's 0.0), roll 0.2 deg, under 0, breaks 0, yields 0
+PASS the Cub through a row of 40 cm stones: upright, undamaged, never under, the jolt felt (17.4 against 0.0 m/s2 flat)
+PASS the bumps are felt and grow with chaos: rms 0.00 < 0.92 < 2.12 < 2.73 m/s2
+  the ribbon over w7 at chaos 0.8 (1020 x 9 m): rows as before 17719 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm; refined to 0.3 m 176865 vertices, p50 0.3 p99 1.9 max 3.3 mm
+PASS the drawn ribbon is the wheels' ground: p99 1.9 mm (< 10), max 3.3 mm (< 40: a rut's wall between two rows), 176865 vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)
+  rung x2 (0.60 m x 10 cm): 50431 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+  rung x4 (0.75 m x 20 cm): 31349 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+PASS the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 6.3 (< 90) max 9.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 31349 > the plain form 17719 (every rung refined)
+PASS 144 hazards over 4 chaos x 4 strips x 6 seeds: inside 0.3 m of the centreline to 0.5 m of the edge on ONE side, clear of the ends, the other half untouched
+PASS how many: none at chaos 0.1, at most 1 at 0.3, 3 at 0.9 where they fit (000000000000000000000000 / 111111111111111111111111 / 222222222222222222222222 / 333333333333333333333333)
+PASS a hazard's hole holds water when the soil is wet (17 of the holes tried, no potholes on)
+PASS the shader's holes, hazards and relief are the field's, line for line (37 GLSL lines, 28 JS lines), on the field's v (the ribbon's flipped)
+PASS the ribbon's (u, v) is the field's (u, -v) at 60 vertices of w7 (0 off by more than 1 cm)
+PASS the detail rung: full is the shader's text byte for byte, low cuts pvTread, pvBand, pvRuts2, pvHoles, min those and pvWays, nothing else moves (the table's text 25830 / 21465 / 19681 characters), three program keys - on low / min the wheels feel what is not drawn
+PASS exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (1 / 1 texts without the switches), 5 program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none
+PASS pav-pass (USER 23 Dec): on by default, reading each pass from its two texels (no hash in the loop), its own key, nothing else moved, the old path unchanged, the CPU hashes the shader formula
+PASS pav-zero: off by default with no line; ?pavzero=1 discards an exact-0 alpha right where it is set (both paths, never under a debug view), its own key, nothing else moved, the blend normal and straight
+PASS pav-ceil: never in the default text; ?pavceil=1 sends every grass pixel out at the exit (both paths), its own key, nothing else moved
+PASS pav-mask (A0 24 Dec): on by default, ?pavmask=0 the shipped text with no trace; on, it reads its bin's mask once and skips a clear pass before its read (LEAN only), its own key, nothing else moved, the old path unchanged; exact - 1470231 pass x pixel checks, every pass the LEAN test keeps has its bit
+PASS the strip inspector carries the bumps: the bumpiness and every knob row (crown, ruts, rut, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed) through PG.microSet
+PASS w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor's setter move the ground under the wheels (41.9 cm at most over 60 points of its lanes)
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: PASS
+=== AFB0220 ===
+1. the splice
+  ok   the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: the shipped files are the part, byte for byte)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   none of the 130 hand-cut pieces (crumble, core, remnant, slab) is in the record
+  ok   the band is the strip's own worn concrete, edge to edge: no pavement polygon of the record lies over it (25170 points, 67 polygons)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 36 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.5 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 11 contacts, the CG to 48.2 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 51605 contacts, the aeroplane slews round it, the CG 3.6 m past its line (3 members broken, a crash) - as a prop alone 11 contacts and 8.2 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 8.0 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  ok   the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED; the CG -0.15 m across, 53 m along from xw_rough's centre - ON xw_rough; none crashed, 0 members broken)
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.62 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (20868 rows) in 194 s
+GATE STAGES: PASS
+
+──────── summary ────────
+PREMISES  PASS    84.1 s
+ZONES     PASS    10.3 s
+SCENERYED PASS    56.3 s
+MUDLADDER PASS    52.5 s
+MICRO     PASS   134.8 s
+AFB0220   PASS   275.2 s
+GAMEPREM  PASS    16.7 s
+STAGES    PASS   194.0 s
+total            823.9 s
+wall             426.0 s  (jobs 2)
+
+BATTERY: PASS

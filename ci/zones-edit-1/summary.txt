@@ -1,3 +1,114 @@
+DONE
+STEP 2 (gates): A = 464f866820c0b52897b91b0c8485f97fd926caf0 (world/zones-edit), B = 575622b42df2709565623f6dfb828ccaf48b3883 (claude/ready/zones-1). Fresh worktree per side, HEADs checked, built uncommitted.
+exit codes: A build 0, A gates 0, A selftest 0; B build 0, B gates 0. Logs in step2/.
+
+gate | A | B
+ZONES | PASS | PASS
+SCENERYED | PASS | PASS
+PREMISES | PASS | PASS
+AFB0220 | PASS | PASS
+MUDLADDER | PASS | PASS
+MICRO | PASS | PASS
+STAGES | PASS | PASS
+GAMEPREM | PASS | PASS
+
+GATE lines A:
+GATE PREMISES: PASS
+GATE ZONES: PASS
+GATE SCENERYED: PASS
+GATE MUDLADDER: PASS
+GATE MICRO: PASS
+GATE AFB0220: PASS
+GATE GAMEPREM: PASS
+GATE STAGES: PASS
+GATE lines B:
+GATE PREMISES: PASS
+GATE ZONES: PASS
+GATE SCENERYED: PASS
+GATE MUDLADDER: PASS
+GATE MICRO: PASS
+GATE AFB0220: PASS
+GATE GAMEPREM: PASS
+GATE STAGES: PASS
+
+FAIL rows: none on A, none on B. '!' rows: none on A, none on B.
+
+selftest on A (_zones_check.js --selftest):
+GATE ZONES: PASS
+red lines (each a planted fault caught):
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w6 (Old Community Runway) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w6 (Old Community Runway) has no stand: no park a plane taxis from)
+  selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
+  selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
+  selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
+missed lines: none
+
+rows by name: A 208, B 205; SAME (word for word) 195, SAME name with changed values 10, NEW on A 3, GONE on A 0
+
+NEW on A:
+  [ZONES] selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
+  [ZONES] selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
+  [ZONES] the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
+
+GONE on A:
+
+SAME name, values changed (B -> A):
+  [SCENERYED]
+    B: 9 two island roads (4779 + 4400 drawn points): compose 82 ms; 25000 cover / surface / tree samples 119 ms (the walk 11803 ms); the drag's edit 86 ms
+    A: 9 two island roads (4779 + 4400 drawn points): compose 77 ms; 25000 cover / surface / tree samples 95 ms (the walk 10421 ms); the drag's edit 46 ms
+  [SCENERYED]
+    B: 10 the user scenery: load 64 ms, traffic changed 45 ms, a point dragged 31 ms (headless: the record and its composition)
+    A: 10 the user scenery: load 69 ms, traffic changed 32 ms, a point dragged 25 ms (headless: the record and its composition)
+  [SCENERYED]
+    B: 14 PLACER-FAST: an object released 0.3 ms (editor) vs 24 ms (editor + the composition a rebuild runs); road keys 29 ms for 138 roads
+    A: 14 PLACER-FAST: an object released 0.5 ms (editor) vs 38 ms (editor + the composition a rebuild runs); road keys 28 ms for 138 roads
+  [SCENERYED]
+    B: reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3491 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+    A: reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3391 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+  [SCENERYED]
+    B: 20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 315 ms, with the town 3491 ms; load 168, select 15, roadDrag 115, areaDrag 112, siteDrag 101, objectDrag 0, traffic 123, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+    A: 20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 166 ms, with the town 3391 ms; load 151, select 7, roadDrag 123, areaDrag 123, siteDrag 101, objectDrag 0, traffic 98, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+  [SCENERYED]
+    B: 22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.0 s)
+    A: 22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.3 s)
+  [MUDLADDER]
+    B: (49 s, 57 checks)
+    A: (52 s, 57 checks)
+  [AFB0220]
+    B: ok   the island composes in 7.0 s in node with the part (the premises cook carries it in play)
+    A: ok   the island composes in 8.0 s in node with the part (the premises cook carries it in play)
+  [STAGES]
+    B: 37 stage values composed and censused (20868 rows) in 208 s
+    A: 37 stage values composed and censused (20868 rows) in 194 s
+  [STAGES]
+    B: wall             476.5 s  (jobs 2)
+    A: wall             426.0 s  (jobs 2)
+
+SAME word for word, by gate:
+  AFB0220: 52
+  GAMEPREM: 1
+  MICRO: 52
+  MUDLADDER: 66
+  PREMISES: 3
+  SCENERYED: 5
+  ZONES: 16
+
+(row names = the row's text before its first '(' with digits masked; a 'changed values' row is the same row with other numbers, all timings here)
+
+superseded_284a114f5/: the stopped run on the old A (see its README.txt)
+
+=================== step 1 (WORKER-3), kept below ===================
 PARTIAL 2 (step 1: _zones_check.js and --selftest on 284a114f5541c732ab53ab6ec25c171af0bb3131; step 2 gates follow)
 
 == _zones_check.js (GATE / row 6 / FAIL lines)
