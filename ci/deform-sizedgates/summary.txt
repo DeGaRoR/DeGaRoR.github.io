@@ -1,4 +1,4 @@
-RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 132 gate sections printed, last progress "[run_gates] 493/512 jobs done · running DMGCERT 138 s"
+RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F finished 23:12Z (core_F.txt, exit 1); solo reruns of its 6 NO VERDICT gates running (core_F_rerun.log); the final summary follows
 
 F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip); build_F.log exit 0
 
