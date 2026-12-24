@@ -13,3 +13,7 @@ HEAD 3d854a84c27e3d19210c3d96f2d6763cb9284177, checked
 tools/flight_core.js (5348.2 KB), index.html (22066.0 KB), dev.html (156.3 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build d3b9ec80c664 (513 named inputs), 2673 ms
 
 ##### G1 exit 0 (2026-12-24T22:31:47Z)
+
+##### G2 (2026-12-24T22:31:55Z): cd /workspace/wt-reds-fullb2-1b && cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+
+##### G2 exit 0 (2026-12-24T22:31:55Z)
