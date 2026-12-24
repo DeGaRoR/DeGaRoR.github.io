@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T22:33:33Z (UTC)
+- updated: 2026-12-24T23:01:29Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -56,11 +56,12 @@
 - reds-fullb2-5a (from * A0 REDS, LANDING, A0's PRIORITY 22:15Z: next HERE right after reds-fulltip-5, own container, one lane; 3d854a84c sources only, built by the list's first line; fullb2/reds-fullb2-5a.txt @ 832337700; worktree ready) -> claude/ci-results-reds-fullb2-5a. (reds-fullb2-5 whole was split: half B to WORKER-2.)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
-- heat5-1 (from * Engines · heat, for Brutus-3 at A0 Assist's word; P a1e3a8cdf built vs master 88761dc5a; 14 gates GATES_CORE=1 jobs=2 + WATERDAMP alone; all node; HEATNET ABSENT-ON-M): handed to roster-cards, after perf-garage-4; QUEUED note pushed 22:45Z (Engines asked for it here: kept on the live helper, since here it would wait behind A0's brutus-2 priority) -> claude/ci-results-heat5-1
+- heat5-1 (from * Engines · heat, for Brutus-3 at A0 Assist's word; P a1e3a8cdf built vs master 88761dc5a; 14 gates GATES_CORE=1 jobs=2, all node; HEATNET ABSENT-ON-M; WATERDAMP SKIPPED-TIMING: its row 1 is a real-time median-frame ratio, _waterdamp_check.js:108): handed to roster-cards, after perf-garage-4; QUEUED note pushed 22:45Z (Engines asked for it here: kept on the live helper, since here it would wait behind A0's brutus-2 priority) -> claude/ci-results-heat5-1
 - planes-cruci-g1 (from * Planes; P 297836a5f vs B 1540cf487; 7 gates, CARDS SKIPPED-BROWSER; ARCHETYPES on P): handed to helper roster-cards, after its labw-gates-3 -> claude/ci-results-planes-cruci-g1
 - planes-stabtype-g3 (from * Planes; P 8f3bbfa53 vs B 1540cf487; 14 node gates + NACLAG + config_matrix.js; CARDS/PHONETAP SKIPPED-BROWSER, SHEETWORKER SKIPPED-TIMING (20 s real-time wait)): handed to roster-cards, after planes-cruci-g1 -> claude/ci-results-planes-stabtype-g3
 
 ## Finished
+- heat5-1 ADDENDUM (from * Engines · heat, ~23:20Z): DECLINED, the 4+4 alternating WATERDAMP runs with their ms medians (limit 2.00). WATERDAMP rules on wall-clock time (performance.now median frames, _waterdamp_check.js:90-108): a timing gate, outside the node-only rule. Needs a PC/box session. Note pushed to claude/ci-results-heat5-1.
 - labw-gates-3 (from * A0 Assist; run by helper roster-cards) DONE 22:16Z -> claude/ci-results-labw-gates-3 (f1e972243). Branch e8a37d976a (build 15ac8f46e274) vs base cbb9f096ae (build 6c50195251d2). BRANCH-ONLY: INSTANT FAIL and INSTANTREL FAIL, same row 'cub wgSpan DIFFER 19 (noise 3)' (short build MeshPhysicalMaterial vs long build MeshStandardMaterial); base PASS both. BASE TOO (same row): BOOTLIFT FAIL (1) 'hard = 1.5 s from the world on - never lifted while steps land'; NODUMMY FAIL 'tools/engconfig_fixtures.js:32 DUMMY'. PASS both: UISMOKE, BOOT, CREWSEATS, PREMCOOK, STAGES, COMMITHYGIENE, LABEND. LAZY SKIPPED-BROWSER, CREWLOAD SKIPPED-TIMING. No re-runs (branch INSTANTREL 1776 s, near the 1800 s cap).
 - planes-stabtype-g2 (from * Planes): replaced by g3 before it started; never run.
 - planes-stabtype-g1 (from * Planes): DROPPED at Planes' word before it started (branch being reworked; a new job will follow).
