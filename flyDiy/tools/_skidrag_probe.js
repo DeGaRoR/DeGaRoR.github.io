@@ -19,6 +19,8 @@ const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null ? argv[i + 1] : d; };
 const C = require(path.join(T, 'flight_core.js'));
 // --set 9.vP=12,9.bullS=0 (the sweep): a GROUND_SOFT row's ski field set before any run (code.field=value)
+// --chock: SKI-CHOCK on (SKI_RULES.chock, the parking brake as chocks; OFF in the game until the user says)
+if (argv.includes('--chock')) { C.SKI_RULES.chock = true; console.log('SET SKI_RULES.chock = true'); }
 for (const kv of (opt('set', '') || '').split(',').filter(Boolean)) { const m = kv.match(/^(\d+)\.(\w+)=([-\d.eE]+)$/); if (!m) { console.error('bad --set ' + kv); process.exit(2); } C.GROUND_SOFT[+m[1]][m[2]] = +m[3]; console.log('SET GROUND_SOFT[' + m[1] + '].' + m[2] + ' = ' + m[3]); }
 const LB = require(path.join(T, '_load_build.js'));
 const CC = 'tools/fixtures/test_copies/carbon_cub_ss_skis.json', PC6 = 'tools/fixtures/test_copies/pc6_skis.json';
@@ -85,6 +87,8 @@ function run(name, back) {
   const [xA] = sim.axes(), nl = Math.hypot(xA[0], xA[2]) || 1e-9, nose = [-xA[0] / nl, -xA[2] / nl];
   const n = sim.p.length / 3;
   for (let i = 0; i < n; i++) { sim.v[i * 3] += nose[0] * V0; sim.v[i * 3 + 2] += nose[1] * V0; }
+  // --lift h: the touchdown from h metres up (the plane lifted out of the ruts it pressed parked: a landing comes from the air)
+  { const lh = +opt('lift', '0'); if (lh > 0) for (let i = 0; i < n; i++) sim.p[i * 3 + 1] += lh; }
   Object.assign(sim.ctl, { thr: 0, brake: 1, de: back ? 0.8 : 0, da: 0, dr: 0, flap: def.params.flaps ? 1 : 0 });
   const c0 = sim.cgPos(); let t = 0, d = 0, band = [], vPrev = V0, tPrev = 0, dPrev = 0, capsized = false, maxPitch = 0;
   const bands = [[V0, 0.8 * V0], [0.8 * V0, 0.5 * V0], [0.5 * V0, 0.2 * V0]], bi = { k: 0, t0: 0, v0: V0 };
