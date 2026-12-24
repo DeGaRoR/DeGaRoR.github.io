@@ -1,4 +1,4 @@
-IN PROGRESS (18 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (19 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -187,14 +187,14 @@ CUTFOLD                PASS
 COVER                  PASS
 COVERGROW              PASS
 COVERBLOCKS            PASS
-WORLDRAIL              PENDING
-TREEPACKJS             PENDING
-GRASSSIDES             PENDING
-GREENGRASS             PENDING
-LAWN                   PENDING
-FRAMECOST              PENDING
-CABINFAR               PENDING
-GAUGECULL              PENDING
+WORLDRAIL              PASS
+TREEPACKJS             PASS
+GRASSSIDES             PASS
+GREENGRASS             PASS
+LAWN                   PASS
+FRAMECOST              FAIL             FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+CABINFAR               PASS
+GAUGECULL              PASS
 ROUNDTRIP              PENDING
 HOUSEWORKER            PENDING
 PAVEXACT               PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 300, PASS: 157, SKIPPED-BROWSER: 23, FAIL: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 292, PASS: 164, FAIL: 24, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -629,3 +629,19 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
 -- DMGSCAR --
   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+-- FRAMECOST --
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
