@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T08:05:41Z
+2026-12-24T08:09:46Z
 RUNNING: planes-camelthr-1 since 08:05Z (Planes: P 1677ca830 vs B e3848d64a, 6 gates + fleet fuel)
-QUEUE PLACES: 1 WORKER-4: planes-camelthr-1 (Planes: P 1677ca830 vs B e3848d64a, 6 gate files + fleet fuel) since 08:05Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+QUEUE PLACES: 1 WORKER-4: planes-camelthr-1 (Planes: P 1677ca830 vs B e3848d64a, 6 gate files + fleet fuel) since 08:05Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- brutus1-g3 progress (helper 25, 00:30Z): card 91/96, in the serial tail; then the card's reds on master
 - deform-sizedgates (* Deform ~00:40Z): F claude/deform-sizing-wip f47ab8bb0 (20 cards sized, GATE SIZING registered, 4 tools present, base a813c6357) A pins + full core; M = origin/master 9bc7a13a5 (floats, built) full core. F side -> helper 19 after brutus1-road; M side -> helper 8 after handbook7-g1 (dropped its fcland-2 backup); same branch, merged not forced
 - brutus1-g3 card done (helper 25; read on the branch c5eaafc71): 16 FAIL gates match its list (RADIALDIV TAXICLEAR TOUR TAILWHEEL DMGGEAR DMGSKINGPU DMGTYRE PATCHWORKER CONTACT ASSETS DESIGNCHECK JOINPARITY PILOTPAGE PILOTMATRIX NOCONES PANELRULES card-only); helper's count 71 PASS of 87 (the log has 73 PASS names: extra GATE lines). 2 OOM kills. Lone reruns NOCONES, PATCHWORKER, PILOTPAGE, then the 15 reds on master 9bc7a13a5
 - handbook7-g1 DONE (helper 8; read on the branch a1a2f04ae): 1807000c6 build 20eb99813a5a wrote handbook.77c5e16d.js; branch 21/2/0/1, master 21/1/0/1 (P/F/NV/SKIPPED). HANDBOOK PASS (branch only). NEW on branch: MEDIA 'FAIL index.html names handbook.77c5e16d.js: not tracked by git' (the uncommitted test build's chunk; no built commit). Same both: LAZY FAIL (1) (route_draw.551be74d.js fetched once). PHONETAP SKIPPED both (SwiftShader). Helper 8 -> sizedgates M side, claimed 26634c87d, core started 01:13Z
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - planes-camelm-1 ended 08:00Z on WORKER-4 (see ci/planes-camelm-1)
 - planes-camelm-1 DONE (WORKER-4 07:20-08:00Z; on the branch): first bad merge 982eae392 'brutus-1: merge planes-thrplate-1 (0685954b4)'; parent b0a0c57f1 (deform-settle-1) PASS; touched tools/_cage_crew.js +37/-, _crewskin_check.js (new 145), _crewskin_probe.js, run_gates.js +1; camelm card builds/candidates/camel_2026-10.json unchanged (fuel litres 136, vessel capacity 45)
 - planes-camelthr-1 (* Planes ~08:03Z): P 1677ca830 (claude/planes-camelthr-1, WS-366, _cage_crew.js +7, _cage_energy.js +2) vs B e3848d64a; REALBAND CREWSKIN ENERGY PROCURE CLIP COMMITHYGIENE run directly (FUEL: no id, skipped) + _scratch_fleetfuel.js (be6eae4a1) both; WORKER-4 since 08:05Z
+- brutus1-road DONE (helper 19; read on the branch 682038f29): card 088e2a387 vs master 9bc7a13a5: ROADLOD PAVEMENT MATONCE COMMITHYGIENE PASS both; ROUNDTRIP card FAIL (4) / master FAIL (1) (card: 2x 'first 40 frames ... link nothing (links 3 / 0 / 0)', GRAPHICS door WS-297, setup screen's sections; roll-out MB card cub/cessna ok, master cessna FAIL); FRAMECOST card FAIL (23) / master FAIL (15): NEW 8 (cub+cessna stand/world.terrainH 137.5->149.5, garage:compile bytes.uniforms/draws.total/frustumTests), same 15. Helper 19 -> deform-sizedgates F
