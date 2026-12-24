@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T03:22:13Z (UTC)
+- updated: 2026-12-24T03:40:45Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (reds-shapefit-1 here). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, IDLE since 03:41Z: nothing running, queue empty. Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -31,13 +31,19 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- reds-shapefit-1 (from * A0 REDS, WS-589 probe; 9a4700198 = claude/reds-ws576-2, no build (its own built files); OUT=ci/reds-shapefit-1 bash ci/reds-ws576/run8.sh: _shapefit_probe.js then 16 _arch_check --only runs, node): HERE since 02:42Z. out: claude/ci-results-reds-shapefit-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- reds-shapefit-1 (from * A0 REDS, WS-589 probe; 9a4700198, no build; HERE 02:43-03:40Z): DONE, run.txt ends 'END 0'. Probe exit 0. Before the fit, 4 cards were NOT ON THEIR WHEELS (skymaster, mw5, pittsAlike, spitfire); after it, none.
+  Flown, 'circuit completes | full stop', nofit -> fit:
+  - skymaster FAIL null | FAIL -> FAIL null | FAIL;  da62 FAIL rejected-takeoff | ok -> ok | ok;  twinBush FAIL capsized | FAIL -> ok | ok;
+  - pushPull ok | ok -> FAIL null | FAIL (BASE at 700 s);  mw5 FAIL capsized | ok -> FAIL rejected-takeoff | ok;
+  - pittsAlike FAIL rejected-takeoff | ok -> ok | ok;  p38 ok | ok -> ok | ok;
+  - spitfire: not flown (the gate SKIPs it as WIP).
+  out: claude/ci-results-reds-shapefit-1
 - livery-bisect-2-procure (from * Livery; jobs/livery_bisect_2.sh @efc9cd444 unedited; HERE 02:46-03:19Z): DONE. First PROCURE red at index 43, 6f3555491 (merge planes-cabin-1-2); 42 df5e50ba9 green. out: claude/ci-results-livery-bisect-2-procure
 - livery-diag-2 (from * Livery; script jobs/livery_diag_2.sh @762fe6c69, unedited; HERE 02:02-02:36Z): DONE. A = B (PROCURE PASS, four = its file); C 7facf5224 has both reds (PROCURE 'eff.toM 21 is the measured 25'; four DIFFERS). The script's own side C ran on B (checkout aborted on B's built files), so C was re-run in a fresh worktree. See For A0. out: claude/ci-results-livery-diag-2
 - wxhw-c (from * World · airfields, WS-549; 46f00cb8f = claude/wx-menu-3, built; HERE): DONE 01:35Z. HOUSEWORKER PASS, GPSFACE PASS (both were red on wxre-c). out: claude/ci-results-wxhw-c
