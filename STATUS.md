@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T16:31:48Z
+2026-12-24T16:34:53Z
 RUNNING: gliders-weak-a,b since 16:29Z (* Game for A0; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: gliders-weak-a then -b (* Game for A0: _tow_check --shard=0/3 on f2c1109c1 / bb2563452, built) since 16:31Z; skichain-1 z PAUSED until they end / 2 WORKER-4: gliders-ul1 (* Game: _ultralight_check on 6f2b12d6f, built) right after the glider pair, z paused / 3 WORKER-4: pp-gates-1 (A0 Integration / Perf Lead: 311709ef4 build + 10 gates --jobs=2) after gliders-ul1, z paused / 4 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 5 helper 9: reds-fullbr-2b DROPPED by A0 REDS 16:27Z, closing (push partial, then free) / 6 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 7 helper 20: twin-pose-gates-1 (Twin Otter perf; branch 9ca7c21f4 vs base 2e09b516a, 12 gates --jobs=2) / 8 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 9 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+QUEUE PLACES: 1 WORKER-4: gliders-weak-a then -b (* Game for A0: _tow_check --shard=0/3 on f2c1109c1 / bb2563452, built) since 16:31Z; skichain-1 z PAUSED until they end / 2 WORKER-4: gliders-ul1 (* Game: _ultralight_check on 6f2b12d6f, built) right after the glider pair, z paused / 3 WORKER-4: pp-gates-1 (A0 Integration / Perf Lead: 311709ef4 build + 10 gates --jobs=2) after gliders-ul1, z paused / 4 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 5 helper 9: reds-fullbr-2b DROPPED by A0 REDS 16:27Z, closing (push partial, then free) / 6 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 7 helper 20: twin-pose-gates-1 DROPPED by A0 16:40Z (stale ref), closing (push partial, then free) / 8 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 9 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- stone-park-1 (* World · rocks & ground ~10:28Z): b 72ec91764 (STONE-PARK, render_world.js +37) vs m 6a2fe4595 (brutus tip); 11 gates --jobs=2 + FRAMECOST alone --jobs=1 each -> helper 9 (both sides, in sequence); WORKER-4 (busy with skichain-1) writes out.txt
 - stone-park-1 DONE (helper 9, logs a4258be85; out.txt by WORKER-4, pushed): b 72ec91764 8/4/0 vs m 6a2fe4595 10/2/0. NEW on b: MATLIB FAIL (1) row 3 'rockPartsOf / standRocks not found in render_world.js', ROCKDARK FAIL (threw 'not found: const standRocks = (field, o, keep) => {'). Known on both: PROGRAMS row 3, FRAMECOST 17 rows identical. ROCKMAP row 5: b mean 0.80 ms vs m 0.76 ms
 - skichain-1 amended (* Pilot ~11:15Z): + z 2e829027c (x + SKI-HOLD + SOFT-BACK 2-5, mu 0.04), same 3 commands after x and y; summary z beside x; DONE only after z
 - ws547-5 DONE (helper 20, a516772b7, read on the branch): A 5417de930 PASS 410 / FAIL 44 / NV 5 of 459; the 5 NV rerun alone: RADIALDIV FAIL (3), DMGGEAR FAIL, STRIPINC PASS, INSTANT FAIL (4 row(s) differ), DERIVED FAIL (all red on B too). A-only reds (B 5a71de4a3 PASS, B run as --only of A's 49 reds): BETA, BENCHTIME, IMPSHARE, BIOME, SETTLE - all timing/load rows per helper (A in the full battery --jobs=2)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - gliders-weak-a/-b (* Game for A0 ~16:30Z): _tow_check.js --shard=0/3 on f2c1109c1 (a) and bb2563452 (b = a + slow take-up), built; WORKER-4 back to back since 16:31Z, z paused
 - gliders-ul1 (* Game ~16:35Z): _ultralight_check.js on 6f2b12d6f, built (as the sender's usual), queued right after gliders-weak on WORKER-4
 - pp-gates-1 (A0 Integration for * Perf Lead ~16:37Z): 311709ef4 (claude/perf-presetpick-wip), build + GFX,BETA,BACKGUARD,EXPERIENCE,HWCOV,STORY,WINGSMITH,GLLOSS,UPDATE,COMMITHYGIENE --jobs=2; WORKER-4 after gliders-ul1 (the script leaves z paused until I write the summary)
+- 16:40Z A0: DROP twin-pose-gates-1 (9ca7c21f4 stale, a new candidate follows). It was mid-run on helper 20 since 15:55Z (only the claim pushed) -> told to stop now and push a DROPPED partial. pp-gates-1 and the gliders jobs are kept
