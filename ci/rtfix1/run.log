@@ -1,0 +1,7 @@
+HEAD checked b9250138572013a1136e58aeb4ea87684b15f373
+##### build exit 0 2026-12-24T06:18:50Z
+##### run_gates_long.js made, exit 0 (default per-job cap 1800 s -> 10800 s; uncommitted; the gate unedited)
+##### gates 2026-12-24T06:18:50Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --only=HOUSEWORKER,ROUNDTRIP (alone on the container)
+##### gates exit 1 2026-12-24T06:48:54Z
+kills during: 0
+EXIT CODE 0

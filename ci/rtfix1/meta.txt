@@ -1,0 +1,3 @@
+job: rtfix1 (* World · airfields)
+ref: b9250138572013a1136e58aeb4ea87684b15f373 (parent c361a101f40f192c15f08f699682815e434c046b = claude/a0-brutus-1)
+utc start 2026-12-24T06:18:47Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)
