@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 09:48Z
+# WORKER-2 status, 2026-12-24 09:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **floatkit-r5**, started 09:31Z: RUNNING floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 0 of 6, B 2 of 6; REF claude/floatkit-props-3 2c3e4fda04b26bf3b0b28ead5ce6b920caf62586 (wt) | B brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763 (wtfix); both built (never committed); ROLLA
+- **deform-skimu**, started 09:50Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -929,6 +929,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:34 lnz-1 (* Pilot, LINEUP z/w + 8 gates p/m) given to HELPER-A (my box is held for floatkit-r5's isolated ROLLANIM runs); out claude/ci-results-lnz-1
 - 09:44 deform-skimu (* Deform): 9 snow/ski gates on FIX 30f531b21 (packed snow ski mu x2) vs BASE 9bc7a13a5, queued to start when floatkit-r5 ends (it wants the box alone), one lane at a time; out claude/ci-results-deform-skimu
 - 09:48 deform-skimu: FIX changed to 2880d66038 (packed 0.10/0.20) before anything ran; relaunched, still queued behind floatkit-r5
+- 09:50 floatkit-r5 DONE: ROLLANIM FAIL REF 1 of 8, B 2 of 8 (G1037 snap 0.0; G1115 THE FIXED ROLL 64.1 vs 64) - flaky on both; four: the saved file is the bake; ENGCONFIG FAIL (pushpull, trimotor). deform-skimu starting
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -937,6 +938,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| floatkit-r5 | 09:50 | end | DONE floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 1 of 8, B 2 of 8; FINDING: ROLLANIM is flaky on BOTH sides, the same way - 3 FAILs in 16 alternating runs, REF 1 / B 2, with two failure modes: (1) G1037 THE CHECK 96.1 B/frame when the bound's "linkage snap" measured 0.0 (B run 4; as in r3 and r4's REF run 3), and (2) G1115 THE FIXED ROLL 64.1 B/frame against a bound of 64 (B run 6, REF run 7) - a 0.1 B/frame overshoot. Neither is REF's: the four card re-bake fixed "four" (efx: the saved file is the bake); ENGCONFIG still FAILs on pushpu |
 | floatkit-r4 | 09:26 | end | DONE floatkit-r4: four.json leaves + ROLLANIM alone 3 runs a side; FINDING: THE CHECK is 96.1 bytes / frame on EVERY run, both sides (and THE ROLL 16.1). What moves is the BOUND: 64 + "the linkage's snap", measured each run - 98.0 or 96.9 in the passing runs, 0.0 in the one FAILING run (REF run 3, as in r3's line). So ROLLANIM's red is the snap allowance measuring 0.0 on that run, not REF allocating more; B can hit it the same way (its six runs here all measured the snap). run_gates prints a check's row only when it fails, so the passing runs above show "(no G1037 line)"; the six runs of the g |
 | floatkit-r3/REF-FK | 09:18 | end |  |
 | floatkit-r3/REF-7 | 09:17 | end |  |
