@@ -47,3 +47,22 @@ $ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --o
 [run_gates] 7/13 jobs done · running TAXICLEAR/2 364 s, TAXICLEAR/3 256 s
 [run_gates] 7/13 jobs done · running TAXICLEAR/2 394 s, TAXICLEAR/3 286 s
 [run_gates] 7/13 jobs done · running TAXICLEAR/2 424 s, TAXICLEAR/3 316 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/3 346 s, SPAWNSEAT 8 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 376 s, SLOPE 19 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 406 s, SLOPE 49 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 436 s, SLOPE 79 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 466 s, SLOPE 109 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 496 s, SLOPE 139 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 526 s, SLOPE 169 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/3 556 s, SLOPE 199 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 586 s, SIMWORKER-START 22 s
+[run_gates] 11/13 jobs done · running TAXICLEAR/3 616 s, SUBSTEP 18 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 646 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 676 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 706 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 736 s
+[run_gates] 12/13 jobs done · running TAXICLEAR/3 766 s
