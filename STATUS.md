@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T11:12:08Z (UTC)
+- updated: 2026-12-24T11:21:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
-- last progress: 11:12Z [run_gates] 4/510 jobs done · running ENGUNITS 479 s, ENGN 141 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 11:21Z [run_gates] 6/510 jobs done · running ROUNDTRIP 482 s, FLIGHTSCRIPT 119 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: empty
 
 ## Finished jobs
