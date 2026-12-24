@@ -1,4 +1,4 @@
-RUNNING 65 PASS / 16 FAIL / 0 NO VERDICT / 2 SKIPPED-BROWSER (DMGGLASS, LIVERYFRAME, withheld)
+DONE 65 PASS / 16 FAIL / 0 NO VERDICT / 2 SKIPPED-BROWSER (DMGGLASS, LIVERYFRAME, withheld)
 ref 22eac83fcc7cb575103a73cd5c08d740e198dda9 (claude/planes-retire-t1); 81 gates; a killed/OOM gate is rerun alone --jobs=1 and counts by the rerun
 
 SUBSTEP: PASS [B01] GATE SUBSTEP: PASS
