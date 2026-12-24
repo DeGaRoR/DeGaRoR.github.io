@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 22:25Z
+# WORKER-2 status, 2026-12-24 22:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1043,6 +1043,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:22 NEW from * A0 Assist (moved from WORKER-1): labw-gates-5 (lab-workers-5 5f7bbe4da3 vs -2 cbb9f096ae, 9 gates --jobs=1 + INSTANTREL alone) and labw-bootlift-1 (_bootlift_check --child hard on -3 e8a37d976a and -2, + seedwarm=0). Claims pushed (55b7abb7a, d4d6f8084). They run on HELPER-D after its current gliders-phB line; gliders then wait till morning (A0's call via * A0 REDS). My own lane stays: labw-gates-1 BR line, then reds-fullb2-5b
 - 22:24 to * Game (can't be messaged): your gliders are NOT on a stuck helper. HELPER-D is live and landed gliders-phA (e84caf6a2); its gliders-phB line 1 (4d0145d13) is running now and will be pushed as a PART. Only HELPER-K is pending, and it holds nothing: deform-fleetcut2 and wingfence-g6 are on my own queue. The rest of phB, phA3 and phB3 wait: A0's call via * A0 REDS tonight is Brutus-2's count first and every other queued job till morning; my container runs reds-fullb2-5b after labw-gates-1's branch line, one lane, and HELPER-D runs * A0 Assist's labw-gates-5 and labw-bootlift-1. If A0 wants gliders before those, say so here and I'll reorder
 - 22:25 wingfence-g6, g7, g8 WITHDRAWN at * Planes · fleet fixes' word (they run on the box); none had started here, nothing pushed
+- 22:26 A0 Integration: deform-fleetcut2 DROPPED (never started; runs elsewhere); wingfence, beta-bake, retire-b/a, pavfast already dropped. Tonight's only job here: reds-fullb2-5b, own container, after labw-gates-1's branch line ends at its own cap (~22:56)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
