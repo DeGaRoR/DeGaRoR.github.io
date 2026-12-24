@@ -22,3 +22,5 @@ B5 build rc=0
 B5 stage1 SKISARDENT rc=1 end Thu Dec 24 18:33:18 UTC 2026
 B5 stage1 packed direct rc=0 end Thu Dec 24 18:40:39 UTC 2026
 B5 stage1 powder direct rc=0 end Thu Dec 24 18:43:41 UTC 2026
+B5 stage2 start Thu Dec 24 18:43:56 UTC 2026, HEAD a72f7159382fa10d0b0078fd1d2f589b3d7b155f
+B5 stage2 rc=1 end Thu Dec 24 19:38:50 UTC 2026
