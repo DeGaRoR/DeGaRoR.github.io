@@ -1,0 +1,9 @@
+# JOB phys-stabtie-1: 15 node gates, PHYSICS tree vs master, for A0 Assist (deform-stabtie-1 on claude/a0-physics-1). Out: claude/ci-results-phys-stabtie-1 (commit flyDiy/ci/phys-stabtie-1 only; never a build or a source file). ~1-1.5 h.
+# BRANCH = claude/a0-physics-1 ba48bc7c08 (sources merged on the built master: BUILD it). BASE = master 88761dc5ad (built; build anyway).
+# For each SIDE in (branch ba48bc7c08, base 88761dc5ad), one after the other:
+#   git fetch -q origin claude/a0-physics-1 master && git checkout -q -f <sha> && test "$(git rev-parse --short=10 HEAD)" = "<sha>" || { echo WRONG HEAD; exit 9; }
+#   mkdir -p flyDiy/ci/phys-stabtie-1; (cd flyDiy && node tools/build.js > ci/phys-stabtie-1/<side>_build.log 2>&1)
+#   (cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GEN,GENPAIRS,JOIN,JOINPARITY,PARTS,ARCHETYPES,CARDS,DESIGNCHECK,CAGEFIT,SPECFIX,STABILATOR,TAILSKIN,CERTGATES,ENERGY,COMMITHYGIENE > ci/phys-stabtie-1/<side>.log 2>&1)
+#   git checkout -q -f -- . (drop the build before the next side; keep flyDiy/ci/phys-stabtie-1 aside and restore it)
+# The garage row stTieK is ABSENT at 1: no card should move. Any hash/row that differs between sides is the finding.
+# summary.txt: a table gate | branch | base, every FAIL row word for word on each side, and the rows that differ between sides.
