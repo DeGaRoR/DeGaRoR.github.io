@@ -1,0 +1,16 @@
+diff --git a/flyDiy/tools/_tour_lib.js b/flyDiy/tools/_tour_lib.js
+index 9759d9092d..607eed82a7 100644
+--- a/flyDiy/tools/_tour_lib.js
++++ b/flyDiy/tools/_tour_lib.js
+@@ -290,6 +290,11 @@ function onGameDay(C, game) {
+ function gameHost(C, W, def, from, to, g) {
+   const SH = require(SH_PATH);
+   const spec = def.spec;
++  if (process.env.FUEL_L) { // TEMP HOOK (deform-skisbis2-a control), never committed
++    const L = +process.env.FUEL_L, f = spec.fuel;
++    if (Array.isArray(f)) { const tot = f.reduce((a, v) => a + (+v.litres || 0), 0) || 1; f.forEach(v => { v.litres = (+v.litres || 0) * L / tot; }); }
++    else if (f && typeof f === 'object') f.litres = L;
++  }
+   const day = g.day === undefined ? gameDay(C) : g.day;   // (null: calm, no tick - an experiment's)
+   const shake = g.shake === false ? null : C.genShakedown(C.buildGen(spec), { corners: false });
+   const st = C.siteOf(from.id);
