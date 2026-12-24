@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T19:43:30Z
-RUNNING: idle since 19:36Z
+2026-12-24T20:06:31Z
+RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
 QUEUE PLACES: 1 WORKER-4: idle / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 6 helper 23: free
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
