@@ -19532,6 +19532,7 @@
 
   window.CAGE_ON_BUILD = () => {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: the phone's still shed draws again
+    if (window.GARAGE_BATCH) window.GARAGE_BATCH.touch();   // GARAGE-BATCH: an edit is live - no new merge until it settles
     placeEditor();
     refreshInterior();
     // THE HALF-AND-HALF SURVIVES A REBUILD (G142). Every slider drag throws
@@ -22912,6 +22913,238 @@
     }
     GAUGE_CULL.last = { d, k, T: GAUGE_CULL.T }; GAUGE_CULL.n++;
   }
+  // ---- GARAGE-BATCH (WS-469, the HP laptop 22 Dec) ---------------------------------------------------------------------
+  // THE GARAGE'S AEROPLANE IS DRAWN IN FEWER CALLS, THE SAME PICTURE (identical, pixel for pixel: since GARAGE-BATCH 7 nothing
+  // is baked - see SAME MATRIX in the module). The editor's aeroplane is ~500 meshes (the Cub)
+  // to ~800 (the DC-3) - the panel's dials, the crew, the lamps, the gear, the engine - over ~110-125 materials, and on the HP
+  // laptop (HD 620) three's per-draw work (the vertex arrays, the attributes, the matrices, the uniforms) is the garage's
+  // frame: 47 ms (Cub) and 62 ms (DC-3) a frame while the camera moves. Before the garage's render, the meshes that have NOT
+  // MOVED for a while are swapped for one merged copy per material and world matrix (their vertices as they are, drawn with
+  // that matrix) and swapped back right after: picking, the highlights, the editor's visibility switches and
+  // every edit see the original meshes exactly as before, and a mesh that moves (a hand, a part being dragged, a rebuilt
+  // layer) is drawn on its own until it has stood still again. Left alone (drawn as they are): see-through materials (their
+  // order), skinned / instanced / morphing meshes, multi-material and grouped geometries, a partial draw range, custom
+  // shaders and onBeforeRender hooks (a skin's onBeforeCompile shares only its own material object), object-space normal maps, displacement, other render layers, the
+  // highlight overlays. ?gbatch=0 turns it off, ?gbatch=collapse adds the colour collapse; window.GARAGE_BATCH.stats() says what it merged.
+  const GARAGE_BATCH = (() => {
+    const q = (typeof location !== 'undefined' && location.search) ? location.search.match(/[?&]gbatch=([^&]*)/) : null;
+    // (24 Dec, * Garage · phone UI, the HP's A/B: SETTLE / BUDGET / CHUNK_V / geos - see begin() and idleHold)
+    const B = { on: !(q && (q[1] === '0' || q[1] === 'off')), COLLAPSE: !!(q && q[1] === 'collapse'), STILL: 20, MIN: 2, frame: 0, built: 0, lastMs: 0,
+      SETTLE: 700, BUDGET: 8, CHUNK_V: 24000, editAt: -1e9, geos: 0, deferred: 0,
+      root: null, grp: null, per: new Map(), groups: new Map(), hidden: [], active: false,
+      stats() { let merged = 0, meshes = 0, solo = 0; for (const g of this.groups.values()) if (g.mesh) { merged++; meshes += g.members.length; }
+        for (const e of this.per.values()) if (e.ok && !e.batched) solo++;
+        let collapsed = 0; for (const g of this.groups.values()) if (g.ownMat) collapsed++;
+        return { on: this.on, groups: merged, collapsed, meshesMerged: meshes, solo, builds: this.built, lastMs: this.lastMs, geos: this.geos, deferred: this.deferred }; } };
+    // THE EDIT IN PROGRESS (Perf Lead, 24 Dec: "never re-merge while an edit is in progress"): a slider held or released into
+    // its settle build, or a build less than SETTLE ms ago (CAGE_ON_BUILD calls touch()) - no new merge then; a group whose
+    // members changed is still dropped at once (its parts drawn as they are, live)
+    B.touch = () => { B.editAt = performance.now(); };
+    const editLive = () => { try { const U = window.CAGE_UI; if (U && U.dragging && U.dragging()) return true; } catch (e) {} return performance.now() - B.editAt < B.SETTLE; };
+    const STOCK = m => m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial);
+    const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    // eligible: false, 'W' (a plain material: shares a material of the same settings) or 'F' (a hooked skin: its material object only)
+    function eligible(o, rootLayers) {
+      if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || (o.userData && (o.userData.edHi || o.userData.gbMerged))) return false;
+      const m = o.material, g = o.geometry;
+      if (!m || Array.isArray(m) || !STOCK(m) || m.visible === false || m.transparent || m.opacity < 1 || m.alphaHash || m.depthTest === false || m.depthWrite === false) return false;
+      // (a hook: since G432.2 atmo.js serves Material.prototype.onBeforeCompile as an ACCESSOR and keeps a material's own hook
+      // on _atmoHook - never an own property. The HP's pixel A/B, 24 Dec: AEROSKIN's skins slipped through and were baked to
+      // world space, but their shader reads OBJECT space (vObjPos = transformed: the detail's triplanar field) and the craft's
+      // rest place (aeroRestP x modelMatrix): the surface detail moved, 1-2 of 255 all over; and collapsed on colour alone, a
+      // glossy black tip took a matte black's finish (its aeroD block rides userData) - up to 80 of 255)
+      // A SKIN (Perf Lead, 24 Dec, as the flight's mergeStill does) is merged only with meshes of the same world matrix sharing
+      // its material OBJECT - its vertices byte for byte, its modelMatrix its own: vObjPos, aeroRestP x modelMatrix and uCraftInv
+      // read exactly what they read (keyOf: 'H:' + the material's uuid; see SAME MATRIX below)
+      const hooked = own(m, 'onBeforeCompile') || !!m._atmoHook || own(m, 'customProgramCacheKey');
+      if (m.displacementMap || (m.normalMap && m.normalMapType === 1)) return false;   // (1: THREE.ObjectSpaceNormalMap)
+      if (own(o, 'onBeforeRender') || own(o, 'onAfterRender') || o.morphTargetInfluences || o.layers.mask !== rootLayers || o.customDepthMaterial || o.customDistanceMaterial) return false;
+      if (!g || !g.isBufferGeometry || !g.attributes.position || (g.groups && g.groups.length) || (g.morphAttributes && g.morphAttributes.position)) return false;
+      const n = g.index ? g.index.count : g.attributes.position.count;
+      if (g.drawRange.start !== 0 || (g.drawRange.count !== Infinity && g.drawRange.count < n)) return false;
+      for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute || !a.array) return false; }
+      return hooked ? 'F' : 'W';
+    }
+    // has the mesh changed since the last look (its world matrix, material, geometry, the geometry's versions)? Plain compares
+    // against its record - the HP's profile: a hash of every mesh every frame was 5 ms of a 41 ms frame
+    function changed(o, e) {
+      const m = o.matrixWorld.elements, w = e.mw, g = o.geometry; let ch = o.material !== e.m || g !== e.g;
+      for (let i = 0; i < 16; i++) if (w[i] !== m[i]) { w[i] = m[i]; ch = true; }
+      let v = g.index ? g.index.version : 0; for (const k in g.attributes) v += g.attributes[k].version * 7 + 1;
+      if (v !== e.v) { e.v = v; ch = true; }
+      const c = o.material.color; if (c && (c.r !== e.cr || c.g !== e.cg || c.b !== e.cb)) { e.cr = c.r; e.cg = c.g; e.cb = c.b; ch = true; }
+      if (ch) { e.m = o.material; e.g = g; e.ver++; }
+      return ch;
+    }
+    const attrSig = g => Object.keys(g.attributes).sort().map(k => { const a = g.attributes[k]; return k + a.itemSize + (a.normalized ? 'n' : '') + a.array.constructor.name; }).join(',');
+    // GARAGE-COLLAPSE (A0 22 Dec): materials that differ ONLY in colour are drawn as one - the colour moved to the vertices
+    // (a 'color' attribute of the part's own linear colour, the material white with vertexColors: the same multiply in the
+    // shader, the same pixel). Its key: every setting of the material but its colour, textures by uuid (re-read every 30th
+    // render, and whenever a member changed)
+    const MSKIP = new Set(['uuid', 'name', 'id', 'userData', 'version', 'needsUpdate', 'uniforms', 'defines', 'color']);
+    const mval = v => { if (v == null) return String(v); if (v.isTexture) return 'T' + v.uuid; if (v.isColor) return v.r + ',' + v.g + ',' + v.b; if (Array.isArray(v)) return 'A' + v.length;
+      if (typeof v.toArray === 'function') return v.toArray().join(','); if (typeof v === 'object') return 'O'; if (typeof v === 'function') return 'F'; return String(v); };
+    const mkeys = new WeakMap();
+    function matKey(m, f) {
+      let r = mkeys.get(m); if (r && f - r.at < 30) return r.k;
+      // (clipping planes - the cutaway - are an array of objects the key cannot read by value: such a material shares nothing)
+      let k; if (m.vertexColors || !m.color || (m.clippingPlanes && m.clippingPlanes.length)) k = 'own:' + m.uuid;
+      else { k = m.type; for (const p of Object.keys(m)) if (!MSKIP.has(p) && p[0] !== '_') k += '|' + p + '=' + mval(m[p]);
+        // (everything the program sees beyond three's fields: its defines by value and its program key - A0 / Perf Lead 24 Dec)
+        k += '|D=' + JSON.stringify(m.defines || null) + '|P=' + (typeof m.customProgramCacheKey === 'function' ? m.customProgramCacheKey() : ''); }
+      mkeys.set(m, r = { k, at: f }); return k;
+    }
+    const collapseKey = (o, f) => o.geometry.attributes.color ? 'own:' + o.material.uuid : matKey(o.material, f);
+    // SAME MATRIX, NOTHING BAKED (the 20-plane proof, 24 Dec: baking to world space left single edge pixels - up to 81 of 255 -
+    // on 4 planes of 20, the JS rounding of the baked positions against the GPU's own M x v). Meshes are merged only with meshes
+    // of the SAME world matrix (exact, element by element): the vertices are copied as they are and the copy is drawn with that
+    // matrix - modelMatrix, the normal matrix, the facing of a mirrored part and every object-space read are the members' own.
+    // A hooked material (a skin) shares only its material OBJECT; a plain one shares a material of exactly the same settings
+    // COLOUR INCLUDED (read live: the material key is cached), drawn with the first member's material - the same program, the
+    // same uniforms. The colour collapse (A0 22 Dec) interpolates a colour that was a constant: off unless ?gbatch=collapse
+    const msig = o => { const e = o.matrixWorld.elements; let s = ''; for (let i = 0; i < 16; i++) s += e[i] + ','; return s; };
+    const colKey = m => (B.COLLAPSE || !m.color) ? '' : '|c=' + m.color.r + ',' + m.color.g + ',' + m.color.b;
+    const keyOf = (o, f, kind) => (kind === 'F' ? 'H:' + o.material.uuid : collapseKey(o, f) + colKey(o.material)) + '|M=' + msig(o) + '|' + o.renderOrder + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + (o.frustumCulled ? 1 : 0) + '|' + attrSig(o.geometry);
+    // the merge: the members' vertices and indices copied as they are (same matrix: nothing to transform); with the collapse,
+    // each member's linear colour as a Float32 'color' attribute
+    const noRay = () => {};   // (a copy is never picked: the editor picks its own meshes)
+    function merge(members, collapse) {
+      let nv = 0, ni = 0; for (const o of members) { const g = o.geometry; nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+      const g0 = members[0].geometry, out = new THREE.BufferGeometry(), arrs = {};
+      for (const k in g0.attributes) { const a = g0.attributes[k]; arrs[k] = new a.array.constructor(nv * a.itemSize); }
+      const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+      let vo = 0, io = 0;
+      for (const o of members) {
+        const g = o.geometry, cnt = g.attributes.position.count;
+        for (const k in g.attributes) { const a = g.attributes[k]; arrs[k].set(a.array.subarray(0, cnt * a.itemSize), vo * a.itemSize); }
+        if (g.index) { const s = g.index.array, n = g.index.count; for (let i = 0; i < n; i++) idx[io + i] = s[i] + vo; io += n; }
+        else { for (let i = 0; i < cnt; i++) idx[io + i] = vo + i; io += cnt; }
+        vo += cnt;
+      }
+      for (const k in arrs) { const a = g0.attributes[k]; out.setAttribute(k, new THREE.BufferAttribute(arrs[k], a.itemSize, a.normalized)); }
+      if (collapse) { const col = new Float32Array(nv * 3); let o3 = 0;
+        for (const o of members) { const c = o.material.color, cnt = o.geometry.attributes.position.count; for (let i = 0; i < cnt; i++, o3 += 3) { col[o3] = c.r; col[o3 + 1] = c.g; col[o3 + 2] = c.b; } }
+        out.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+      out.setIndex(new THREE.BufferAttribute(idx, 1));
+      out.computeBoundingSphere(); out.computeBoundingBox();
+      return out;
+    }
+    function drop(g) { if (g.mesh) { if (g.mesh.parent) g.mesh.parent.remove(g.mesh); g.mesh.geometry.dispose(); B.geos--; if (g.ownMat) { g.mesh.material.dispose(); g.ownMat = false; } g.mesh = null; } for (const o of g.members) { const e = B.per.get(o); if (e) e.batched = false; } g.members = []; }
+    function reset() { for (const g of B.groups.values()) drop(g); B.groups.clear(); B.per.clear(); if (B.grp && B.grp.parent) B.grp.parent.remove(B.grp); B.grp = null; if (B.kids && B.kids.parent) B.kids.parent.remove(B.kids); }
+    // before the garage's render: the merged copies stand in for the still meshes
+    B.begin = function (root, drawn) {
+      B.active = false;
+      if (!B.on || !root) { if (B.groups.size) reset(); return; }
+      if (root !== B.root) { reset(); B.root = root; }
+      let top = root; while (top.parent) top = top.parent;
+      if (drawn && top !== drawn) return;   // (another scene is being drawn: nothing swapped)
+      if (!B.grp) { B.grp = new THREE.Group(); B.grp.name = 'garageBatch'; B.grp.matrixAutoUpdate = false; B.grp.visible = false; }
+      if (B.grp.parent !== top) { top.add(B.grp); B.grp.updateMatrixWorld(true); }
+      // (called from the scene's onBeforeRender: three has just updated every world matrix - no second pass here)
+      // the copies hold world positions: their group undoes whatever the scene's own root carries (identity in the shed)
+      B.grp.matrix.copy(top.matrixWorld).invert(); B.grp.matrixWorld.identity();
+      const t0 = performance.now(), f = ++B.frame, sweep = f % 30 === 0, want = new Map();
+      const rl = root.layers.mask;
+      // (gOrd: a group above with a renderOrder of its own sorts its meshes as a block - those are left as they are)
+      const walk = (o, gOrd) => {
+        if (!o.visible) return;
+        if (o.isGroup && o.renderOrder) gOrd = true;
+        if (o.userData && o.userData.gbMerged) return;   // (a copy of ours)
+        if (o.isMesh) {
+          let e = B.per.get(o);
+          if (!e) { e = { mw: new Float64Array(16).fill(NaN), m: null, g: null, v: -1, ver: 0, still: f, ok: false, okAt: -1, batched: false, key: '', seen: f }; B.per.set(o, e); }
+          e.seen = f;
+          if (o.material !== e.m || o.geometry !== e.g || sweep || e.okAt < 0) { e.ok = !gOrd && eligible(o, rl); e.okAt = f; }
+          // (a change re-reads the eligibility at once: a skin moved off its identity matrix may no longer be frame-merged)
+          if (e.ok) { const ch = changed(o, e); if (ch) { e.still = f; e.ok = !gOrd && eligible(o, rl); }
+            if (e.ok && (ch || sweep)) { const k = keyOf(o, f, e.ok); if (k !== e.key) { e.key = k; e.still = f; } } }
+          if (e.ok && f - e.still >= B.STILL) { let w = want.get(e.key); if (!w) want.set(e.key, w = []); w.push(o); }
+        }
+        const ch = o.children; for (let i = 0; i < ch.length; i++) if (ch[i] !== B.grp) walk(ch[i], gOrd);
+      };
+      walk(root, false);
+      for (const [o, e] of B.per) if (e.seen !== f) B.per.delete(o);
+      // CHUNKS (the HP, 24 Dec: one re-merge of the Cub's groups was 356-395 ms in one go): a key's still meshes are cut, in walk
+      // order, into chunks of at most CHUNK_V vertices; a chunk is merged on its own, so a change rebuilds its chunk only, and the
+      // merges of one render stop past BUDGET ms (at least one a render; the rest at the next drawn frames - never in the
+      // background: an idle-held garage draws nothing and merges nothing). A chunk of one is drawn as it is
+      const wantC = new Map();
+      for (const [k, list] of want) {
+        if (list.length < B.MIN) continue;
+        let c = 0, n = 0, cur = [];
+        for (const o of list) { const nv = o.geometry.attributes.position.count;
+          if (cur.length && n + nv > B.CHUNK_V) { if (cur.length >= B.MIN) wantC.set(k + '#' + c, cur); c++; cur = []; n = 0; }
+          cur.push(o); n += nv; }
+        if (cur.length >= B.MIN) wantC.set(k + '#' + c, cur);
+      }
+      // a chunk is rebuilt when its members changed (one moved, came, went or was swapped): dropped at once, built again when no
+      // edit is live (Perf Lead, 24 Dec)
+      const sameList = (g, list) => g.members.length === list.length && g.members.every((o, i) => o === list[i] && B.per.get(o).ver === g.sigs[i]);
+      for (const [k, g] of B.groups) { const l = wantC.get(k); if (!l || !sameList(g, l)) { drop(g); B.groups.delete(k); } }
+      let built = false; const live = editLive(); B.deferred = 0;
+      for (const [k, list] of wantC) {
+        if (B.groups.has(k)) continue;
+        if (live || (built && performance.now() - t0 > B.BUDGET)) { B.deferred++; continue; }
+        let g; B.groups.set(k, g = { members: [], sigs: [], mesh: null });
+        const collapse = B.COLLAPSE && B.per.get(list[0]).ok === 'W' && list.some(o => o.material !== list[0].material);
+        let mat = list[0].material;
+        if (collapse) { mat = mat.clone(); mat.color.setRGB(1, 1, 1); mat.vertexColors = true; mat.name = (list[0].material.name || '') + ':garageBatch'; }
+        const mesh = new THREE.Mesh(merge(list, collapse), mat); g.ownMat = collapse;
+        mesh.matrixAutoUpdate = false; mesh.renderOrder = list[0].renderOrder; mesh.castShadow = list[0].castShadow; mesh.receiveShadow = list[0].receiveShadow;
+        // (never culled: drawn in the render that made it, so three counts its geometry at once - B.geos is exactly what the batch
+        // adds to renderer.info.memory.geometries, and idleHold takes it off: a merge or a drop is not "a load landed", the phone's
+        // shed holds again - the HP's A/B, 24 Dec: the idle after an edit drew on and on with the batch on)
+        mesh.frustumCulled = false; mesh.raycast = noRay; mesh.userData.gbMerged = true; mesh.name = 'garageBatch:' + (list[0].material.name || list[0].material.type);
+        B.grp.add(mesh); g.mesh = mesh; B.geos++; g.members = list.slice(); g.sigs = list.map(o => B.per.get(o).ver);
+        for (const o of list) B.per.get(o).batched = true;
+        built = true;
+      }
+      if (built) { B.built++; B.lastMs = +(performance.now() - t0).toFixed(1); }
+      // the swap: the merged copies drawn, their members not (put back in end())
+      // (each copy drawn with its members' world matrix, read now: three has made every world matrix already and makes none
+      // again before the draw; the members' matrices are equal by the key - a member that moved changed its key at the walk
+      // above and left its chunk)
+      const H = B.hidden; H.length = 0; let wN = 0;
+      for (const g of B.groups.values()) { if (!g.mesh) continue;
+        g.mesh.matrixWorld.copy(g.members[0].matrixWorld); wN++;
+        for (const o of g.members) { o.visible = false; H.push(o); } }
+      // THE MEMBERS' CHILDREN STILL DRAW (Perf Lead, 24 Dec): hiding a member hides its subtree, and the editor's part highlight
+      // hangs its fill and edges ON the layer mesh (editor.js hiBuild: o.add(m)) - the hover / selection would vanish. For this
+      // render only, a hidden member's drawn children that are not merged themselves ride a holder at the top (their world
+      // matrices as three has just made them: nothing recomputes them before the draw), and end() puts each back in its place.
+      // No chunk is rebuilt for a hover: the chunk stays, the overlay is drawn over it (polygonOffset -2: the copy's depth)
+      const K = B.moved; K.length = 0;
+      for (let i = 0; i < H.length; i++) { const o = H[i], ch = o.children; if (!ch.length) continue;
+        for (let j = ch.length - 1; j >= 0; j--) { const c = ch[j], ce = B.per.get(c); if (!c.visible || (ce && ce.batched)) continue;
+          if (!B.kids) { B.kids = new THREE.Group(); B.kids.name = 'garageBatch:children'; B.kids.matrixAutoUpdate = false; }
+          ch.splice(j, 1); K.push(c, o, j); B.kids.children.push(c); c.parent = B.kids; } }
+      if (K.length) { if (B.kids.parent !== top) { if (B.kids.parent) B.kids.parent.remove(B.kids); top.add(B.kids); } B.kids.visible = true; }
+      B.grp.visible = wN > 0; B.active = H.length > 0;
+    };
+    B.moved = []; B.kids = null;
+    B.end = function () {
+      // (the children back first, each at its own index, the last moved first - the order they were taken out in reverse)
+      const K = B.moved; for (let i = K.length - 3; i >= 0; i -= 3) { const c = K[i], o = K[i + 1], j = K[i + 2];
+        const kc = B.kids.children, at = kc.lastIndexOf(c); if (at >= 0) kc.splice(at, 1); o.children.splice(Math.min(j, o.children.length), 0, c); c.parent = o; }
+      K.length = 0; if (B.kids) B.kids.visible = false;
+      const H = B.hidden; for (let i = 0; i < H.length; i++) H[i].visible = true; H.length = 0;
+      if (B.grp) B.grp.visible = false; B.active = false;
+    };
+    B.reset = reset;
+    // armed for one render: the app sets B.want (the editor's root) before the garage's render; the scene's own hooks run the
+    // swap at the right moment (after three's matrix update, before it lists what to draw) and put it back after
+    B.want = null;
+    B.arm = function (scene, root) {
+      B.want = root;
+      if (!scene || scene.__gbHook) return;
+      scene.__gbHook = true;
+      const ob = scene.onBeforeRender, oa = scene.onAfterRender;
+      scene.onBeforeRender = function () { if (B.want) B.begin(B.want, this); return ob.apply(this, arguments); };
+      scene.onAfterRender = function () { if (B.active) B.end(); return oa.apply(this, arguments); };
+    };
+    return B;
+  })();
+  if (typeof window !== 'undefined') window.GARAGE_BATCH = GARAGE_BATCH;
   function flCamera() {
     if (!FL.ready) return;
     if (inGarage) {                       // the shed has the editor's camera
@@ -24635,7 +24868,8 @@
     if (typeof BOOT !== 'undefined' && BOOT.state && BOOT.state !== 'gone') { IDLE.wake = perfNow(); return false; }
     if (typeof ROLLANIM !== 'undefined' && ROLLANIM.busy && ROLLANIM.busy()) { IDLE.wake = perfNow(); return false; }
     const gs = garageScene(), mem = renderer.info && renderer.info.memory;
-    const sig = (gs ? gs.children.length : 0) * 1e6 + (mem ? mem.geometries * 1e3 + mem.textures : 0);
+    const gb = typeof window !== 'undefined' && window.GARAGE_BATCH ? window.GARAGE_BATCH.geos : 0;   // (GARAGE-BATCH's own merged copies are not a load)
+    const sig = (gs ? gs.children.length : 0) * 1e6 + (mem ? (mem.geometries - gb) * 1e3 + mem.textures : 0);
     if (sig !== IDLE.sig) { IDLE.sig = sig; IDLE.wake = perfNow(); }
     const h = perfNow() - IDLE.wake >= IDLE_HOLD_MS;
     IDLE.held = h ? IDLE.held + 1 : 0;
@@ -25069,6 +25303,7 @@
       CLOUDS.S.rpNearAuto = Math.hypot(camera.position.x - cN[0], camera.position.y - cN[1], camera.position.z - cN[2]) + 0.5 * Math.max(12, spN) + 10;
     }
     matOnceRelease();   // (MATONCE: a hold a throw left behind)
+    if (GARAGE_BATCH.active) GARAGE_BATCH.end(); GARAGE_BATCH.want = null;   // (GARAGE-BATCH: merged meshes a throw left swapped in)
     if (!inGarage) matOnceHold(scene, true);   // MATONCE: the frame's ONE walk of the world, before the mirror's capture and the main pass
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit
@@ -25116,9 +25351,12 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
+    const gbOn = inGarage && !introAt;   // GARAGE-BATCH: the still meshes drawn merged, for this render only
+    if (gbOn) GARAGE_BATCH.arm(garageScene(), window.CAGE_UI_SCENE || null); else { GARAGE_BATCH.want = null; if (GARAGE_BATCH.groups.size) GARAGE_BATCH.reset(); }
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
+    if (GARAGE_BATCH.active) GARAGE_BATCH.end(); GARAGE_BATCH.want = null;   // GARAGE-BATCH: the originals back right after the pass (a throw: the next frame's start, as MATONCE's hold)
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
     // recorder's frame times - and puts nothing on the screen: the Cub's crash read "worst frame 233 ms" while the screen
     // stood still (or showed the page) for 4-9 s (the user, 23 Nov: "the 200 ms quoted before are rubbish, it freezes for
