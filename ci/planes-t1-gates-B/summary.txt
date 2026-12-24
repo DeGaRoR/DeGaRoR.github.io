@@ -31,7 +31,7 @@ LINEUP: GATE LINEUP: FAIL (6)   [FAIL, B01]
         FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
         FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
 SLOPE: GATE SLOPE: PASS   [PASS, B01]
-TOUR: (not run yet - B02)
+TOUR: (running - B02)
 SPAWNSEAT: (not run yet - B03)
 SIMWORKER-START: (not run yet - B03)
 TAILWHEEL: (not run yet - B03)
