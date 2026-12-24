@@ -1,0 +1,6 @@
+job: reds-fullb2-5b (* A0 REDS, A0's go)
+ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt
+git rev-parse HEAD: 3d854a84c27e3d19210c3d96f2d6763cb9284177
+list: fullb2/reds-fullb2-5b.txt from claude/reds-full-jobs 832337700 (11 lines); README.txt beside it
+start: 2026-12-24T22:31:36Z
+each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
