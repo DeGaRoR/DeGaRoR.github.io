@@ -2676,8 +2676,8 @@ const AERO_KIT = [
     } },
 
   { name: 'flash', cn: ['band', 'keyline'],
-    help: 'the kinked stripe — the Cub lightning bolt, and every stripe that ' +
-          'steps up over the cabin',
+    help: 'the kinked stripe — every stripe that steps up over the cabin ' +
+          '(the Piper Cub\u2019s own lightning bolt is the Cub flash)',
     k: [{ n: 'band width', lo: 0.04, hi: 0.50, st: 0.01, def: 0.16 },
         { n: 'step', lo: 0, hi: 0.60, st: 0.01, def: 0.28 }],
     draw(g, P, o) {
@@ -3087,7 +3087,81 @@ const AERO_KIT = [
         { n: 'mouth length (of the length)', lo: 0.3, hi: 0.97, st: 0.01, def: 0.95 },
         { n: 'eye position (along the mouth)', lo: 0, hi: 0.9, st: 0.01, def: 0.3 }],
     draw(g, P, o) { aeroSharkDraw(g, P, o); } },
+
+  // THE CUB FLASH (the user 24 Dec, the J-3's lightning bolt; aeroCubFlashGeom): one colour, black when picked, at a
+  // Cub's size (the cowl's back edge to the tail, 5.2 m; the bolt's height, 0.27 m) - placed and sized like any layer
+  { name: 'Cub flash', cn: ['bolt', 'keyline'], asp: 1, fit: 0,
+    // placed as well as sized (24 Dec, the first stills): the field frame, its front edge on the firewall (L = half its 5.2 m) and
+    // at a Cub's registration height (C -0.18 m, under the cabin windows: higher, the bolt falls on the glass, which takes no paint)
+    pick: { A: 0x141210, B: 0xfbfaf6, Clr: 0, W: 5.2, H: 0.27, Mode: 0, L: 2.6, C: -0.18 },
+    help: 'the Piper Cub\u2019s lightning bolt: a thin spear from the cowl, one sharp tooth pointing down, then the ' +
+          'stripe to the tail - on both flanks, the spear forward on each. Picked, it comes black at a Cub\u2019s size ' +
+          '(5.2 m long), just under the windows. Bolt length sets spear and tooth; the stripe\u2019s tail ' +
+          'follows the layer\u2019s length. A keyline (off by default, as on the J-3) rings the whole bolt in the second colour; give the layer a little more height with it, or the page edge trims it at the stripe\u2019s top and the tooth\u2019s point',
+    k: [{ n: 'stripe width (of the height)', lo: 0.15, hi: 0.6, st: 0.01, def: 0.40 },
+        { n: 'bolt length (spear tip to tooth, of the height)', lo: 1, hi: 5, st: 0.05, def: 2.2 },
+        { n: 'drop toward the tail (of the height)', lo: -1, hi: 1, st: 0.01, def: 0 },
+        { n: 'keyline (of the height, 0 = none)', lo: 0, hi: 0.15, st: 0.005, def: 0 }],
+    draw(g, P, o) { aeroCubFlashDraw(g, P, o); } },
 ];
+
+// ---- THE CUB FLASH (AERO_KIT 'Cub flash', the user 24 Dec: "to finish the cub once and for all, I need this livery, the
+// flash, or the lighting bolt"). The classic J-3 bolt, measured off the user's photo (its outline traced from the dark
+// pixels, in units of the stripe's width w): a thin SPEAR from the cowl's back edge, its top edge level 1.22-1.27 w under
+// the stripe's top, its bottom edge falling 0.207 w a w aft to the TOOTH's point (5.35 w aft of the spear's tip, 2.34 w
+// down); the STRIPE starts 2.9 w aft of the tip, its forward end leaning forward at the top (it reaches the spear 0.8 w aft
+// and 1.27 w down), and runs straight to the tail; the NOTCH climbs from the tooth's point to the stripe's bottom edge at
+// 1.59 w aft (1.5 down for 1 along). One polygon, one colour. Worked in METRES-OVER-HEIGHT like the shark mouth: the
+// layer is 1 high and `a` long, X forward (0) to aft (a), Y up; the bolt fills the height (3 % top and bottom), the
+// knobs are fractions of the height so a longer or shorter layer only moves the stripe's tail, never the bolt. Every
+// kit layer holds one physical direction on both flanks (noMirror), so the tooth points down on each and the spear
+// leads from the cowl on each
+function aeroCubFlashGeom(o) {
+  const k = o.k || [];
+  const kv = (j, d) => (k[j] == null || !isFinite(+k[j]) ? d : +k[j]);
+  const a = o.asp || 1;
+  const w = Math.max(0.15, Math.min(0.6, kv(0, 0.40)));      // the stripe's width, of the height
+  const Lb = Math.max(1, Math.min(5, kv(1, 2.2)));            // the spear's tip to the tooth's point, of the height
+  const drop = Math.max(-1, Math.min(1, kv(2, 0)));           // the stripe's fall toward the tail, of the height
+  const top = 0.97, D = 0.94;                                  // the stripe's top; the tooth's point D below it
+  const u = Lb / 5.35, x0 = 0.02;                              // along: one photo w of length; the spear's tip
+  const X = t => x0 + t * u;
+  const yS = t => D * t / 2.34;                                // down from the stripe's top, the photo's spear and tooth
+  const xC = X(2.9), xEnd = a + 0.02, sl = drop / Math.max(1e-6, xEnd - xC);
+  const fall = x => (x > xC ? (x - xC) * sl : 0);              // the stripe's own fall aft of its forward end
+  const T = [X(5.35), top - D];
+  const pts = [
+    [x0, top - yS(1.22)],                                      // the spear's tip
+    [X(3.7), top - yS(1.27)],                                  // the spear's top meets the stripe's forward end
+    [xC, top],                                                 // the stripe's forward top corner
+    [xEnd, top - drop],                                        // the tail
+    [xEnd, top - drop - w],
+    [X(4.49), top - w - fall(X(4.49))],                        // the notch's top, on the stripe's bottom edge
+    T,                                                         // the tooth's point
+  ];
+  const kl = Math.max(0, Math.min(0.15, kv(3, 0)));
+  return { a, w, D, top, pts, tip: pts[0], tooth: T, notch: pts[5], corner: pts[2], kl, ring: kl > 0 ? aeroPolyGrow(pts, kl, 3) : null };
+}
+// A POLYGON GROWN BY e (the keyline's outer edge): every edge pushed out by e, each corner the meeting of its two pushed
+// edges (a mitre), the mitre held to `cap` times e - the spear's tip and the tooth are needles, and an unheld mitre there
+// would run a keyline spike a metre past the bolt. Outward is read off the polygon's own winding (its signed area).
+function aeroPolyGrow(pts, e, cap) {
+  const n = pts.length; let ar = 0;
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; ar += p[0] * q[1] - q[0] * p[1]; }
+  const s = ar >= 0 ? 1 : -1, nrm = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [s * dy / l, -s * dx / l]; };
+  return pts.map((p, i) => {
+    const a = nrm(pts[(i + n - 1) % n], p), b = nrm(p, pts[(i + 1) % n]), d = 1 + a[0] * b[0] + a[1] * b[1];
+    let mx = (a[0] + b[0]) / Math.max(d, 1e-6), my = (a[1] + b[1]) / Math.max(d, 1e-6); const m = Math.hypot(mx, my);
+    if (m > cap) { mx *= cap / m; my *= cap / m; }
+    return [p[0] + e * mx, p[1] + e * my];
+  });
+}
+function aeroCubFlashDraw(g, P, o) {
+  const G = aeroCubFlashGeom(o), kx = P / G.a;
+  const fill = (pts, c) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, p[0] * kx, (1 - p[1]) * P)); g.closePath(); aeroKitInk(g, c); g.fill(); };
+  if (G.ring) fill(G.ring, o.b);   // the keyline under the bolt: what shows is the ring
+  fill(G.pts, o.a);
+}
 
 // ---- THE SHARK MOUTH'S DRAW (AERO_KIT 'shark mouth'). Worked in METRES-OVER-HEIGHT: the layer is 1 high and `a` (its
 // aspect, W / H) long; X runs forward (0) to aft (a), Y up from the bottom; a point lands on the page at
@@ -6692,6 +6766,7 @@ if (typeof window !== 'undefined')
                       aeroLabExport };
 if (typeof module !== 'undefined')
   module.exports = { aeroSharkGeom, AERO_SHARK_TEETH, AERO_SHARK_SEED,   // the shark mouth (GATE SKINMAT)
+                     aeroCubFlashGeom,   // the Cub flash (GATE SKINMAT)
                      AERO_FINISH, AERO_ROLE, AERO_BY_CONS, AERO_LINER,
                      AERO_GLASS, AERO_SKIN_ROLES, aeroFinishFor, aeroIsSkin, GLASS_MATS, aeroGlassMat,
                      aeroLinear, AERO_TEX, AERO_MAXD, AERO_ATLAS_N, aeroDecPack, aeroDecUnpack,
