@@ -26,3 +26,18 @@ $ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --o
 [run_gates] 1/11 jobs done · running MONOWHEEL 168 s
 [run_gates] 1/11 jobs done · running MONOWHEEL 198 s
 [run_gates] 1/11 jobs done · running MONOWHEEL 228 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 258 s
+[run_gates] 1/11 jobs done · running MONOWHEEL 288 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 9 s, LIGHTWING 9 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 39 s, LIGHTWING 39 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 69 s, LIGHTWING 69 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 99 s, LIGHTWING 99 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 129 s, LIGHTWING 129 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 159 s, LIGHTWING 159 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 189 s, LIGHTWING 189 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 219 s, LIGHTWING 219 s
+[run_gates] 2/11 jobs done · running ULTRALIGHT 249 s, LIGHTWING 249 s
+[run_gates] 3/11 jobs done · running ULTRALIGHT 279 s, HUB 10 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 309 s, RODROW 7 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 339 s, RODROW 37 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 369 s, RODROW 67 s
