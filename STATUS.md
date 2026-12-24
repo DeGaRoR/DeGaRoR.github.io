@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T17:52:05Z (UTC)
+- updated: 2026-12-24T18:01:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
-- last progress: 17:52Z [run_gates] 461/510 jobs done · running DMGWIND 473 s | totals: 61 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 18:01Z [run_gates] 463/510 jobs done · running DMGDRIVE 172 s | totals: 61 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end)
 2. reds-fulltip-2 (from * A0 REDS with A0's go; ref 88761dc5a, list fulltip/reds-fulltip-2.txt @ d625e2281, no build, one lane): STARTS HERE when the livery-defmap-gates candidate battery ends (the sender: "start when your current job ends"). Pre-read: 106 gates + DERIVED 10 of 46. SKIPPED-BROWSER here (W8 is node only; README: "if it can't run there, write SKIPPED-BROWSER"): PRECISE, GARAGEBUGS-PAGE (plane_shot.js), NOCONES (page_rig.js), DMGCERTCOST (its own Chrome) - taken out of their lines; the NOCONES and DMGCERTCOST lines are then empty and not run. CLOUD (hand-checked node) and the node-page gates (ENGHEADS-PAGE, SIMDIVERGE, BOOTLIFT, DMGUPLOAD, GARAGEIDS: tools/_page_node.js) run. tools/run_gates_long.js (an uncommitted runner copy, timer 3 h) is made as the list says and never committed.
 
