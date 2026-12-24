@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T00:35:35Z (UTC)
+- updated: 2026-12-24T00:35:40Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: stallg-g1 (* Pilot (the autopilot's AoA stall guard; master twin = today's master battery); ref 0db2cf568)
-- last progress: 2026-12-24T00:35:35Z stallg-g1: ready, gates next
+- last progress: 2026-12-24T00:35:40Z stallg-g1: batch 1 starts
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
