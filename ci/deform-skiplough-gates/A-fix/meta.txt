@@ -17,3 +17,4 @@ G7: 2026-12-24T12:57:59Z -> 2026-12-24T12:59:19Z exit 0: cd flyDiy && node --max
 G8: 2026-12-24T12:59:26Z -> 2026-12-24T13:03:23Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=MUDFLY
 G9: 2026-12-24T13:03:32Z -> 2026-12-24T13:04:04Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=MUDLADDER
 G10: 2026-12-24T13:04:14Z -> 2026-12-24T13:06:01Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SLOPE
+G11: 2026-12-24T13:06:10Z -> 2026-12-24T13:07:10Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUGHWHEEL

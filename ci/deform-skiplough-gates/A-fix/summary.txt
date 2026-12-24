@@ -8,10 +8,10 @@ SOFTGROUND PASS
 MUDFLY PASS
 MUDLADDER PASS
 SLOPE PASS
-ROUGHWHEEL (not run yet)
+ROUGHWHEEL PASS
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here) [its row E: 'the frame's simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111]
 
-totals: PASS 7 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 / not run yet 1 of 11
+totals: PASS 8 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 of 11
 
 == every FAIL / NO VERDICT row, word for word:
 --- SKIS: FAIL
