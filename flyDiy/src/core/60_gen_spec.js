@@ -6647,6 +6647,11 @@ function clampSpec(spec) {
   // STRUT-FOOT (16 Nov, the 172): the lift strut's foot at its own station, metres aft of the firewall (absent: its ring)
   if (S.bracing.strutFoot != null && Number.isFinite(+S.bracing.strutFoot) && +S.bracing.strutFoot > 0)
     S.bracing.strutFoot = genClamp(+S.bracing.strutFoot, 0.05, 8); else delete S.bracing.strutFoot;
+  // WS-610a (24 Dec, the user on the Twin Otter: "more freedom for the foot placement ... anchor to every passenger section
+  // intermediate pillar"): the foot stands on a FITTING of its own - a local frame stub and its lug, drawn and weighed
+  // (61_gen_frame) - when the strut pillar row put it on a mid pillar, the main gear's station or a free station. 1 or
+  // absent, and only with a foot station (the A post's foot, every build before, stays the massless node it was)
+  if (S.bracing.strutFit && S.bracing.strutFoot > 0) S.bracing.strutFit = 1; else delete S.bracing.strutFit;
   // STRUT-AXLE (24 Nov): the lift struts' feet on the main axles (61_gen_frame) - 1 or absent
   if (S.bracing.strutAxle) S.bracing.strutAxle = 1; else delete S.bracing.strutAxle;
   if (S.bracing.jury !== 'wing' && S.bracing.jury !== 'cabin') delete S.bracing.jury;

@@ -857,7 +857,7 @@ function cageJoinSpec(P, M, T) {
   // ONE-CESSNA (18 Nov, GATE PILLAR IDENTITY): only a pick RETURNED TO AUTO clears. A pick still set whose drawing did
   // not run this time (the pillar snap off: the pick is read through it) keeps the station its build states - the
   // flown spec is the build's own with the snap on or off (the 172 states its A post's strutFoot 0.6851 in its file)
-  const pilPicked = Math.round(+P.wgStrutPil || 0) > 0 && Math.round(+P.wgStrutPil || 0) < 4;   // (WS-129: 4 is the main gear, no pillar)
+  const pilPicked = Math.round(+P.wgStrutPil || 0) > 0 && Math.round(+P.wgStrutPil || 0) !== 4;   // (WS-129: 4 is the main gear's axle, no pillar; WS-610a: 5 and 6 the foot's own frame)
   if (spec.bracing) {
     if (typeof M.strutAt === 'number' && isFinite(M.strutAt)) spec.bracing.strutAt = M.strutAt;
     else if (!pilPicked) {
@@ -871,6 +871,19 @@ function cageJoinSpec(P, M, T) {
       let had = false;
       try { const G = typeof window !== 'undefined' && window.GARAGE_SPEC && window.GARAGE_SPEC.get(); had = !!(G && G.bracing && G.bracing.strutFoot != null); } catch (e) {}
       if (had) spec.bracing.strutFoot = null;
+    }
+    // WS-610a: THE FOOT'S OWN FITTING (a mid pillar, the main gear's station, a free station): stated with its station, and
+    // a foot moved back to a ring (strutAt) or the A post takes the fitting off; a foot of its own clears a ring the build
+    // stated before (the frame would root the strut on the station either way - the spec says the one it is)
+    if (M.strutFit === 1 && typeof M.strutFoot === 'number') {
+      spec.bracing.strutFit = 1;
+      let hadAt = false;
+      try { const G = typeof window !== 'undefined' && window.GARAGE_SPEC && window.GARAGE_SPEC.get(); hadAt = !!(G && G.bracing && G.bracing.strutAt != null); } catch (e) {}
+      if (hadAt) spec.bracing.strutAt = null;
+    } else {
+      let hadF = false;
+      try { const G = typeof window !== 'undefined' && window.GARAGE_SPEC && window.GARAGE_SPEC.get(); hadF = !!(G && G.bracing && G.bracing.strutFit); } catch (e) {}
+      if (hadF) { spec.bracing.strutFit = null; if (typeof M.strutFoot !== 'number') spec.bracing.strutFoot = null; }
     }
     // STRUT-AXLE (24 Nov, the Minimax 1100R): the lift struts' feet on the main axles - stated when the row is on (lift
     // struts, the mains' cross axle), cleared the same way when it is off
@@ -1973,7 +1986,10 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         if (fwOk && CW && CW.strutPil && isFinite(CW.strutPil.zNode)) {
           // A-POST STRUT (16 Nov, the 172): the A post carries no cabin ring - its station is the strut's OWN node's
           // (bracing.strutFoot), not a ring the frame snaps to (strutAt)
-          if (CW.strutPil.key === 'A') M.strutFoot = +(zFw - CW.strutPil.zNode).toFixed(4);
+          // WS-610a: a foot of its own (a mid pillar 'M<i>', the main gear's station 'G', a free station 'S') - its own node
+          // and its fitting (bracing.strutFit)
+          if (CW.strutPil.fit) { M.strutFoot = +(zFw - CW.strutPil.zNode).toFixed(4); M.strutFit = 1; }
+          else if (CW.strutPil.key === 'A') M.strutFoot = +(zFw - CW.strutPil.zNode).toFixed(4);
           else M.strutAt = +(zFw - CW.strutPil.zNode).toFixed(4);
         }
       }

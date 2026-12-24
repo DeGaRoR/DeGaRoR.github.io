@@ -2938,7 +2938,9 @@ function* buildSteps() {
   // final rows', as it was.
   // WS-129: the lift struts on the main axles - the wing layer stands each foot on the axle the gear layer DREW, so the
   // gear is built first on this sheet (else the wing read the last build's axles: one build behind a gear row)
-  const AXLE_PRE = !DEFORMED && !!(window.CAGE_STRUT_AXLE_OF && window.CAGE_STRUT_AXLE_OF(P));
+  // WS-610a: the foot along the cabin snaps to the main gear's station the gear layer drew (CAGE_GEAR) - the same pre-pass
+  const AXLE_PRE = !DEFORMED && (!!(window.CAGE_STRUT_AXLE_OF && window.CAGE_STRUT_AXLE_OF(P))
+    || (+P.wingOn && !Math.round(+P.wgBrace || 0) && Math.round(+P.pilSnap) === 1 && Math.round(+P.wgStrutPil || 0) === 5));
   if ((DEFORMED || AXLE_PRE) && CH && CH.only && PAGE.post) {
     const pre = CH.only(['gear', 'float']);   // the floats stand a floatplane (CAGE_GEAR.gy)
     if (pre) try {

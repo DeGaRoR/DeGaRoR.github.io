@@ -113,7 +113,8 @@ PAGE.defaults = Object.assign({
   // spec.cage at 1 (CAGE_DEFAULT_ABSENT: a saved build keeps every key it had), 0 written only when a builder
   // turns it off. It moves drawings only: the frame already roots these loads on the pillars' rings
   pilSnap: 1,
-  wgStrutPil: 0,                   // P4: the lift strut's pillar - 0 auto (the frame's own ring), 1 A, 2 B, 3 C
+  wgStrutPil: 0,                   // P4: the lift strut's pillar - 0 auto (the frame's own ring), 1 A, 2 B, 3 C, 4 the axle, 5 along the cabin
+  wgStrutSta: 0.5,                 // WS-610a: the foot's station along the passenger section (B pillar 0 .. C pillar 1), with stop 5
   // STRUT-OPTIONS (2026-11-10): the lift strut's section (0 profiled = every build before, 1 round tube) and its
   // jury strut (0 none, 1 up to the wing's spar - the J-3 / PA-18's, 2 aft to the cabin - the Ruckus's). Both at 0
   // are absent from every key (GEN_CAGE_ROW_NEUTRAL) and from the spec (bracing.section / .jury, 60_gen_spec)
@@ -396,8 +397,15 @@ const WING_ITEMS = [
     // WS-129 (the user, 30 Nov, the Mini-Max: "this should be another pillar anchor option, not a separate option"):
     // the fifth stop stands the strut's foot on the MAIN GEAR's axle, outboard of the wheel (STRUT-AXLE, strutAxleOf);
     // offered with the mains' cross axle, else it reads as auto
-    ['wgStrutPil', 'strut pillar', 0, 4, 1, ['auto (the frame\'s)', 'A post', 'B pillar', 'C pillar', 'on the main gear (outboard of the wheel)'],
+    ['wgStrutPil', 'strut pillar', 0, 5, 1, ['auto (the frame\'s)', 'A post', 'B pillar', 'C pillar', 'on the main gear (outboard of the wheel)', 'along the cabin (its own fitting)'],
      { when: P => +P.wingOn && !Math.round(P.wgBrace) && Math.round(+P.pilSnap) === 1 }],
+    // WS-610a (24 Dec, the user on the Twin Otter: "more freedom for the foot placement? Or ability to anchor to every
+    // passenger section intermediate pillar?"): the sixth stop's slider - the foot's station from the B pillar (0) to the
+    // C pillar (1). It snaps lightly (5 cm) to every mid pillar and to the main gear's station, and the foot stands on a
+    // fitting of its own there (bracing.strutFoot + strutFit: a node on the lower longeron, its frame stub, 0.45 kg a
+    // side); the row's line says what it stands on ('mid pillar 2', 'the main gear frame', 'its own frame')
+    ['wgStrutSta', 'foot station', 0, 1, 0.005,
+     { when: P => +P.wingOn && !Math.round(P.wgBrace) && Math.round(+P.pilSnap) === 1 && Math.round(+P.wgStrutPil) === 5 }],
     // STRUT-OPTIONS (2026-11-10, the user: "we have by default these profile struts. I would like an option so that
     // these are simply tubes ... from the middle of the truss, you got another half one going back towards the
     // cabin ... maybe all of these could be options of the struts"). The section is the drawing AND the drag (a round
@@ -474,7 +482,7 @@ const WING_ITEMS = [
 // (biplane audit, 2026-09-21: wgDy dropped too — the second plane's
 // `up / down` is the explicit row below, in the spec's own metres; the
 // generated twin was a second row of the same key that moved nothing)
-const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
+const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSta', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
                          'wgDx', 'wgDy', 'wgParaH',
                          'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH',
                          'wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft',   // (QOL 6: the first plane's)
@@ -2942,7 +2950,28 @@ const wingPost = ctx => {
         // frame node (the join writes its station into bracing.strutFoot; 61_gen_frame stands the node there)
         if (!picked && pick === 'A' && PSm.windscreenPost) picked = PSm.windscreenPost(CG2.cageResolve(spec), FS);
         if (pick && !picked) pilWhy = 'the ' + pick + ' pillar carries no frame ring here - auto';
-        if (picked) { pil = picked; STRUT_PIL = { key: picked.key, zNode: picked.zNode }; }
+        // WS-610a: ALONG THE CABIN - the foot at its own station between the B and the C pillar, snapped lightly to a mid
+        // pillar or the main gear's station (the drawn wheels', CAGE_GEAR: the axle the frame's mains stand at); the join
+        // writes the station into bracing.strutFoot with strutFit, and 61_gen_frame stands a node and its fitting there
+        if (Math.round(+P.wgStrutPil || 0) === 5) {
+          const pB = PSx.pillars.find(q => q.key === 'B'), pC = PSx.pillars.find(q => q.key === 'C');
+          if (pB && pC && pB.zNode != null && pC.zNode != null) {
+            const t = Math.max(0, Math.min(1, +P.wgStrutSta >= 0 ? +P.wgStrutSta : 0.5));
+            let zf = pB.zNode + (pC.zNode - pB.zNode) * t, key = 'S', label = 'foot\'s own frame', best = 0.05;
+            for (const q of PSx.pillars) if (/^M\d+$/.test(q.key) && Math.abs(q.zc - zf) < best) { best = Math.abs(q.zc - zf); key = q.key; label = q.label; }
+            const GR = window.CAGE_GEAR;
+            const mains = GR && Array.isArray(GR.contacts) ? GR.contacts.filter(q => q && q.p && Math.abs(q.p[0]) > 0.05) : [];
+            const zg = mains.length ? mains.reduce((a, q) => a + q.p[2], 0) / mains.length : null;
+            if (zg != null && Math.abs(zg - zf) < best) { best = Math.abs(zg - zf); key = 'G'; label = 'main gear frame'; }
+            if (key !== 'S') zf = key === 'G' ? zg : PSx.pillars.find(q => q.key === key).zc;
+            // (span: the run's two ends and the gear's station, slider units - the row's line and the checks read them)
+            const tOf = z => +((z - pB.zNode) / (pC.zNode - pB.zNode)).toFixed(4);
+            picked = { key, label, zc: zf, z0: zf - 0.03, z1: zf + 0.03, zNode: zf, fit: true,
+                       span: { zB: pB.zNode, zC: pC.zNode, tGear: zg != null ? tOf(zg) : null,
+                               tMids: PSx.pillars.filter(q => /^M\d+$/.test(q.key)).map(q => tOf(q.zc)) } };
+          } else pilWhy = 'no B and C pillar to run between - auto';
+        }
+        if (picked) { pil = picked; STRUT_PIL = { key: picked.key, zNode: picked.zNode, ...(picked.fit ? { fit: true, label: picked.label, span: picked.span } : {}) }; }
         else {
           const rs = PSm.strutRootStation(st, nodeCage(refP)[2]);
           pil = rs && rs.pillar ? rs.pillar : null;
