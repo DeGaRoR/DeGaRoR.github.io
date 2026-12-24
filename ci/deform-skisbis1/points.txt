@@ -9,3 +9,4 @@ b184d86b2 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 
 == fuel controls
 e3848d64a FUEL_L=144 | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 yields 1020 OVER a tail member broke | first yield t 27.02 TAXI V 1.19 tail clr 0.01 m, reason None | brutus-1: merge planes-clipcab-1 (3a665cf71, Planes: CLIP - the stock sheet's lift strut f => BAD
 b184d86b2 FUEL_L=144 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 yields 230 OVER a tail member broke | first yield t 17.38 TAXI V 0.24 tail clr 0 m, reason None | brutus-1: merge planes-genfuel-4 (d2924de53) => BAD
+982eae392 FUEL_L=492 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-thrplate-1 (0685954b4) => GOOD

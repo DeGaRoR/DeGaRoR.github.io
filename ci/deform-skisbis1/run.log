@@ -6,3 +6,4 @@ Bisecting: 36 revisions left to test after this (roughly 5 steps)
 first bad: b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53)
 control a: BAD end FUEL_L=144 exit 1
 control b: first bad FUEL_L=144 exit 1
+control c: its parent 982eae392c13e506ce66bbae9a8fb927e3d20289 FUEL_L=492 exit 0
