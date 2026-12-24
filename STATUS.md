@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-24 07:55Z
+# WORKER-2 status, 2026-12-24 08:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **reds-bfc-cp**, started 07:08Z
 - **skis-3**, started 07:50Z
+- **deform-skisbis1**, started 08:01Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -912,6 +913,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:53 floatkit-r3 (* Planes · seaplanes): 37 gates on REF bd9e2c38a and B e3848d64a + _floatkit_check on REF; split into 7 lines a side (SIMWORKER-FLOAT alone); REF in the main lane, B in the side lane, starting when the urgent bisect and skis-3 free the box (~08:30); out claude/ci-results-floatkit-r3
 - 07:54 zones-full-1 DONE (merged, claude/ci-results-zones-full-1): of 54 branch reds, 45 also red on master 153f9bd52; 6 branch only (WS109 shard 0 (1), MAPBAKE, SCENERYED, TUTORFLY, STAGES (185), AFB0220 (3 of 40)); 3 not branch reds (COMPSTEPS, IMPSHARE, CLOUDSOFT PASS alone on the branch, HELPER-A zones-full-1-ab 3183ef4d9). HELPER-A now brutus1-g5-am (ROUNDTRIP, DMGPAGEW on master)
 - 07:55 reds-bfc-cp stage 1 first bad: 020b98c9964105f72b40954b1755c49cd342d776 'brutus-1: merge wx-menu-1 (7ae02843d)' (good below it: d19d34526 merge r60-smooth-2); pushed partial 8a3b53c72 on claude/ci-results-reds-bfc-cp. Stage 2 inside the merge running (~1 step left). skis-3 started 07:50 in wta13
+- 08:01 deform-skisbis1 (* Deform, blocks brutus-1's publish): first-parent bisect 9bc7a13a5..e3848d64a (73 merges, ~7 points + 2 ends) of the PC-6 skis powder take-off with _skis_ardent.js, then 3 fuel controls (FUEL_L hook in _tour_lib.js, never committed); throwaway worktree wta14, running beside skis-3; floatkit-r3 waits behind both. out claude/ci-results-deform-skisbis1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
