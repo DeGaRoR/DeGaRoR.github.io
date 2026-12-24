@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T09:31:11Z
-RUNNING: idle since 09:31Z
-QUEUE PLACES: 1 WORKER-4: idle since 09:05Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+2026-12-24T09:41:02Z
+RUNNING: skiroll-1 since 09:40Z (Pilot: ski roll probe on 514248299)
+QUEUE PLACES: 1 WORKER-4: skiroll-1 (Pilot: ski roll probe on 514248299) since 09:40Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-fcland-2 (helper 9, claimed 5cf2ce91e): run 1 END 0 'first bad 0611353b4 PHONE-LIGHT (built)' is INVALID (shallow container clone: 0611353b4 a shallow boundary, seen parentless; WORKER-4 confirms its parent is 7658a14c2, 221 first-parent commits after 7da4f5836). Kept in run1_shallow_INVALID/ with README. Probes valid: 7da4f5836 draws.total 12540 good; 0611353b4 + 7 later commits 13189 bad. Run 2 since 02:01Z in a full-history clone, ~2.5 h. LESSON: check git rev-parse --is-shallow-repository before any bisect or ancestry check
 - stone-master-1 DONE stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates); core_master.txt: PASS 418 / FAIL 37 / NO VERDICT 4 (of 459 gates) -> claude/ci-results-stone-master-1
 - stone-master-1 DONE (WORKER-4; pushed 2fbfc4355, read in the log): master dfbb58b97 stones PASS 4 / FAIL 1 (CONTACT); core 459 gates, closing table PASS 419 / FAIL 40, 'CORE BATTERY: FAIL'; by own GATE lines PASS 418 / FAIL 37 / NO VERDICT 4 (CLOUDSOFT, UISMOKE-PHONEFLY (its section prints GATE UISMOKE: FAIL), STRIPINC, INSTANT). Wall 43673 s at --jobs=2; 13 kernel OOM kills in all. Part b started 02:06Z: alone uncapped CLOUDSOFT,UISMOKE-PHONEFLY,PHONETAP,STRIPINC,INSTANT. Helper 23 told to compare gamer-medium-1 now
 - gamer-medium-1 DONE (helper 23; read on the branch ba6d26544, master side = WORKER-4's 2fbfc4355): 2987fa673 GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT 2 of 459. Red on the branch only: REALREFS, its one row 'FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final' = an environment gap (ref origin/claude/cessna-final not fetched); with it fetched, alone PASS. Master only: COMPSTEPS, PAVEXACT. CLOUDSOFT NV master / branch PASS alone; STRIPINC + INSTANT NV both (branch alone PASS / FAIL 4 rows). TREESHEETS same row both sides (page call >150 s). 34 others both sides, by row. Helper 23 free
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-sizedgates F part A (helper 19; read on the branch 052955592): F f47ab8bb0 build 0; SIZING PASS 21; GATE SIZECORE: PASS; SIZINGRULE 21 PASS; REALBAND selftest FAIL, 8 cards moved (pc6 dc3r camelm stearman archaeo c172v2: build file changed; etrainer ls4: core changed). F core (part B) started ~08:5xZ
 - planes-camelthr-2 DONE (WORKER-4 08:15-09:04Z; on the branch): P 968c4dca9 vs B 9516e068a read the SAME: REALBAND FAIL both (same camelm row, core c3718a886a104c59), CREWSKIN ENERGY PROCURE CLIP ANGLEDLEG COMMITHYGIENE PASS both; diff.tsv 0 rows; Camel loads 85 L (raw 136, vessel 45 -> 85, fuelKg 61.2) on both, NOT 100 L; pins on B: cub 9e384aa7b439 83930e1c2fc0, c172r 61fae3ee70d3 2f48ef863f1c, c172r-retract 9769a935e5cb 6c9ace20333a
 - planes-angpins-1 DONE (WORKER-4 09:29-09:31Z): 9801f4761 ANGLEDLEG PASS, no FAIL lines; pins cub 9e384aa7b439 83930e1c2fc0 / c172r 61fae3ee70d3 2f48ef863f1c / c172r-retract 9769a935e5cb 6c9ace20333a (= 9516e068a's)
+- skiroll-1 (* Pilot ~09:38Z, for A0's ski check): 514248299 (claude/pilot-probe-skiroll = master + _skiroll_probe.js), build + _skiroll_probe.js --back; WORKER-4 since 09:40Z
