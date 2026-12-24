@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T10:53:37Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.43 4.66 4.70
+- State: ALIVE. Updated: 2026-12-24T11:29:43Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.41 5.28 4.88
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-prelink-4 (e986283ee), then (moved from my queue at 10:58Z) pl-matonce-1, pl-matonce-2, pl-road-9, pl-cube-1, pl-cube-2. PROGRAMS is SKIPPED-BROWSER.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (11:30Z, moved from my queue at 10:58Z): pl-matonce-1, pl-matonce-2, pl-road-9, pl-cube-1, pl-cube-2. PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
 - RUNNING HERE (02:59Z, 24 Dec): snow-detail-1 part 3, the core tier on 89a780345: 425 node-only gates in 11 chunks of 40 at --jobs=3, then the heavy ones alone (INSTANT, INSTANTREL, ROUNDTRIP, PARKED, DERIVED, DMGWALL, BOOTLIFT). A push after every chunk to claude/ci-results-snow-detail-1 (core.txt, core_gates.txt).
@@ -84,6 +84,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-prelink-4 (fly helper) -> claude/ci-results-pl-prelink-4: DONE. 7 PASS, 2 FAIL: ROUNDTRIP (5) and FRAMECOST (15, master's known rows word for word). PROGRAMS SKIPPED-BROWSER.
 - deform-sizecg (Deform helper) -> claude/ci-results-deform-sizecg: DONE. Probe exit 0; SIZING NOT APPLIED: none. NAMED: cessna172r (past its aft limit already, 40.5 -> 40.5 % MAC) and pc6_drafting (already past, 49.5 -> 49.6). No card crosses a band edge or its aft limit because of the sizing.
 - deform-benchround (Deform helper) -> claude/ci-results-deform-benchround: DONE. FIX 6/6 PASS; BASE BENCHTORN FAIL (2), the 2 expected TORN rows; the other 5 PASS on both. BENCHTIME SKIPPED-TIMING, SHEETWORKER SKIPPED-BROWSER. Deform's expectation HOLDS: 2 of 28 notes lines change (superpetrel_V4_1 5.4 -> 5.5 g, stearman 4 -> 4.1 g), with the same member and verdict.
 - pl-prelink-5 (fly helper) -> claude/ci-results-pl-prelink-5: DONE. 6 PASS, 2 FAIL: ROUNDTRIP (5) and FRAMECOST (15, master's known rows word for word). PROGRAMS SKIPPED-BROWSER.
