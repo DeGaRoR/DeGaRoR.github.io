@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:47:00Z)
+# WORKER-3 status (2026-12-24T11:48:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1776,6 +1776,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:40Z] * Deform: deform-skichock DONE (box, claude/ci-results-deform-skichock; 2d65450a5). Parked, slid in 60 s / V end: A no chock: pc6_up8 796.76 m / 16.2; cub_up8 524.93 / 9.43; pc6_down8 0.03 / 0. B --chock: 0 / 0; 0 / 0; 0.02 / 0. C: SOFTGROUND PASS, SLOPE PASS, SKIS FAIL (1): 'FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)'. As a contrast I'm adding SKIS alone on f57a00a72 (the commit before SKI-CHOCK), after cubcapsize2; it will be appended.
 [11:44Z] * Deform: deform-cubcapsize2 DONE (box, claude/ci-results-deform-cubcapsize2; 485a63865, 3 runs exit 0). Run m neutral | back at P: no lift: cub_powder 20.6 CAPSIZED | 25.0 CAPSIZED; pc6_powder 75.4 | 79.4; cub_packed 167.5 | 154.3; pc6_packed 323.1 | 297.2. --lift 0.05: 21.2 C | 25.9 C; 75.3 | 79.6; 167.6 | 154.1; 322.9 | 297.5. --lift 0.15: 27.8 C | 42.1 C; 90.0 | 91.0; 168.1 | 154.5; 323.5 | 297.6. Only cub_powder capsizes, in all 6. A capsize run has 6-14 LT lines, so 'first 10' and 'last 10' overlap; both are given in full. NB: the t 0.02 LT frame still shows load 2631/2685/661 N and sink 7.5/7.6/16.7 cm with --lift (softF 532 vs 10612 without), so the lift seems to land after the parked loads are read for that first frame. With 0.15 and back stick, the skis stay airborne (load 0/0/0) from t 0.27 to at least t 0.77.
 [11:47Z] * Deform: deform-skichock parent check: SKIS alone on f57a00a72 (before SKI-CHOCK): FAIL (1), the SAME row 'the Carbon Cub on its drawn skis lifts off in null m (25.0 s)'. So SKI-CHOCK doesn't add it; the red comes from the parent (the ski-plough pick). Appended to the summary on claude/ci-results-deform-skichock. Box idle.
+[11:48Z] * Deform: deform-cubcapsize3 taken: a side run on my box now, d6959453c (HEAD checked, built; probe diff is the --v0f knob only). cub_powder, pc6_powder --back --ltrace --lift 0.15 at S = pick / plough off × F = 1.0, 1.05, 1.15 (6 runs). On claude/ci-results-deform-cubcapsize3.
 
 ## Running now
 none
