@@ -279,9 +279,16 @@ PAGE.load = spec => {
 // A STARTER like the preset's: it fires on a CHANGE of (floats on, float model) - the first look records, and a LOAD
 // is not a change (PAGE.load forgets) - so no saved aeroplane is ever refitted by opening it. The builder can still
 // change the propeller after; the kit does not fight them (it re-acts only on the next floats / model change).
+// WS-270 (the user 15 Dec, on a Cub that never left the water: "we already have the mechanics that sets the right
+// propeller when fitting floats, right? Let's use this, and if broken, fix it"): a float model WITHOUT a row left the
+// land pitch on, and the default height (0.55 m) hung a Cub's disc 14 cm under the water. So now:
+//   fltKit 1  the model has a certified propeller: fitted whole (above)
+//   fltKit 2  it has none (or no catalogue model): the aeroplane's own propeller, only its PITCH set to 'seaplane'
+//   the HEIGHT (floatHeightFit, below): the keel lowered until every disc clears the water; never raised
+// and all of it (the propeller, the pitch, the height) goes back when the floats come off.
 const KIT_PITCHES = ['auto', 'climb', 'standard', 'cruise', 'seaplane'];
 const KIT_MATS = ['wood', 'wood', 'alu', 'carbon', 'carbon', 'carbon', 'maple', 'walnut'];   // _cage_join's CAGE_JOIN_PROP_MATS
-Object.assign(PAGE.defaults, { fltKit: 0, fltKitPrevD: 0, fltKitPrevN: 0, fltKitPrevMat: 0, fltKitPrevPitch: -1 });
+Object.assign(PAGE.defaults, { fltKit: 0, fltKitPrevD: 0, fltKitPrevN: 0, fltKitPrevMat: 0, fltKitPrevPitch: -1, fltKitPrevDrop: 0 });
 const seaProps = () => (typeof GEN_SEAPLANE_PROPS !== 'undefined' ? GEN_SEAPLANE_PROPS : (window.GEN_SEAPLANE_PROPS || {}));
 const kitModel = P => (+P.gearFloats ? PRESET_NAMES[Math.round(P.fltPreset)] || null : null);
 const specPitch = () => { try { const S = window.GARAGE_SPEC && window.GARAGE_SPEC.get(); return (S && S.prop && S.prop.pitch) || null; } catch (e) { return null; } };
@@ -290,7 +297,7 @@ const specPitch = () => { try { const S = window.GARAGE_SPEC && window.GARAGE_SP
 const setPitch = (p, P) => { if (!p) return; const PR = window.CAGE_PROP_PITCH; if (PR && PR.set && P) { PR.set(P, p); return; }
   setTimeout(() => { try { if (window.GARAGE_SPEC && window.GARAGE_SPEC.update) window.GARAGE_SPEC.update({ prop: { pitch: p } }); } catch (e) {} }, 0); };
 let lastKit = null;
-// -> null (nothing changed) or { kind: 'fit' | 'restore' | 'floats' | 'off', model, row, prev }; writes the rows
+// -> null (nothing changed) or { kind: 'fit' | 'pitch' | 'restore' | 'floats' | 'off', model, row, prev }; writes the rows
 function floatKitStep(P) {
   const model = kitModel(P), row = model ? seaProps()[model] || null : null;
   const key = (+P.gearFloats ? 1 : 0) + ':' + (model || '');
@@ -298,22 +305,57 @@ function floatKitStep(P) {
   if (key === lastKit) return null;
   lastKit = key;
   const prev = { D: +P.cw_propD, N: Math.round(P.cw_bladeN), mat: KIT_MATS[Math.round(P.cw_material)] || null, pitch: specPitch() };
-  if (row && !+P.fltKit) {
-    Object.assign(P, { fltKitPrevD: prev.D, fltKitPrevN: prev.N, fltKitPrevMat: Math.round(P.cw_material),
-                       fltKitPrevPitch: KIT_PITCHES.indexOf(prev.pitch) });
+  const on = !!+P.gearFloats, kit = Math.round(+P.fltKit || 0);
+  heightPasses = on ? 3 : 0; heightAt = null;     // the floats, or their model, changed: the height is fitted again
+  // the aeroplane's own propeller, kept the first time the kit touches it (from 2 to 1 the pitch and the height are
+  // already kept: only the blades are still its own)
+  const keepProp = () => Object.assign(P, { fltKitPrevD: prev.D, fltKitPrevN: prev.N, fltKitPrevMat: Math.round(P.cw_material) });
+  const keepRest = () => Object.assign(P, { fltKitPrevPitch: KIT_PITCHES.indexOf(prev.pitch), fltKitPrevDrop: +P.fltDrop || 0 });
+  // (an aeroplane whose spec named no pitch class flies 'standard': genPropSynth)
+  const own = { D: +P.fltKitPrevD, N: +P.fltKitPrevN, pitch: KIT_PITCHES[+P.fltKitPrevPitch] || 'standard' };
+  const giveProp = () => { if (own.D > 0) Object.assign(P, { cw_propD: own.D, cw_bladeN: own.N, cw_material: +P.fltKitPrevMat }); };
+  if (on && row) {
+    if (kit !== 1) keepProp();
+    if (!kit) keepRest();
     Object.assign(P, { cw_propD: row.D, cw_bladeN: row.blades, cw_material: Math.max(0, KIT_MATS.indexOf(row.material)), fltKit: 1 });
     setPitch(row.pitch, P);
     return { kind: 'fit', model, row, prev };
   }
-  if (!row && +P.fltKit) {
-    const back = { D: +P.fltKitPrevD, N: +P.fltKitPrevN, pitch: KIT_PITCHES[+P.fltKitPrevPitch] || null };
-    if (back.D > 0) Object.assign(P, { cw_propD: back.D, cw_bladeN: back.N, cw_material: +P.fltKitPrevMat });
-    P.fltKit = 0;
-    setPitch(back.pitch, P);
-    return { kind: 'restore', model, row: null, prev: back };
+  if (on && kit !== 2) {
+    if (kit === 1) giveProp(); else keepRest();
+    P.fltKit = 2;
+    setPitch('seaplane', P);
+    return { kind: 'pitch', model, row: null, prev: kit === 1 ? own : prev };
   }
-  return { kind: +P.gearFloats ? 'floats' : 'off', model, row: null, prev };
+  if (!on && kit) {
+    if (kit === 1) giveProp();
+    const mine = { D: +P.cw_propD, N: Math.round(P.cw_bladeN), pitch: own.pitch };
+    if (+P.fltKitPrevDrop > 0) P.fltDrop = +P.fltKitPrevDrop;
+    P.fltKit = 0;
+    setPitch(own.pitch, P);
+    return { kind: 'restore', model, row: null, prev: mine };
+  }
+  return { kind: on ? 'floats' : 'off', model, row: null, prev };
 }
+// THE HEIGHT (WS-270): how far the keel must hang below the belly for every propeller disc to stand PROP_CLEAR over the
+// water at the flown mass - the design check's own line (aid.prop, GEN_AIDS.propWater) read backwards, level as it reads
+// it. hubY: the disc's centre, bellyY: the belly over the step (one frame, metres); draft: the pair's waterline over the
+// keel. Only ever LOWERS the keel, on the 5 cm grid, inside the row's range; -> the drop, or null (it already clears).
+const PROP_CLEAR = () => (typeof GEN_AIDS !== 'undefined' && GEN_AIDS.propWater) || 0.30, DROP_MAX = 3.0;
+function floatHeightFit(drop, bellyY, draft, discs) {
+  let need = -Infinity;
+  for (const d of discs || []) need = Math.max(need, PROP_CLEAR() + draft + d.R - (d.hubY - bellyY));
+  if (!(need > drop + 0.005)) return null;
+  return Math.min(DROP_MAX, Math.ceil(need * 20 - 1e-6) / 20);
+}
+// the pair's waterline over the step keel for a mass (64c_gen_aids genAidWaterline's bisection; null: it sinks)
+function floatDraft(F, kg, rho) {
+  const HY = HYc(), need = kg / (2 * (rho || 1000)); let lo = 0, hi = (F.P.H || 0.5) * 1.6;
+  if (!HY || !HY.levelVolume || HY.levelVolume(F, hi, 160) < need) return null;
+  for (let i = 0; i < 22; i++) { const m = 0.5 * (lo + hi); if (HY.levelVolume(F, m, 160) < need) lo = m; else hi = m; }
+  return 0.5 * (lo + hi);
+}
+let lastEv = null, heightAt = null, heightPasses = 0;                             // armed by floatKitStep, spent by the builds that follow it; a load: 0
 // THE CARD: what else the floats change. The garage's look (--ed tokens, redeclared on the body as bench.css does for
 // its cards), buttons not hover, top right of the shed - an editor card, never shown in flight (PAGE.post runs only
 // when the editor builds, and only after a builder's change). OK keeps it; UNDO puts the floats off (the kit then
@@ -329,8 +371,12 @@ function floatKitCard(ev, P) {
     const lines = [];
     if (ev.kind === 'fit') lines.push(['Propeller', 'the certified seaplane propeller: <b>' + esc(ev.row.name) + '</b>, replacing ' + esc(propOf(ev.prev)) + '. Taking the floats off puts yours back.']);
     else if (ev.kind === 'restore') lines.push(['Propeller', 'your own propeller is back (' + esc(propOf(ev.prev)) + ').']);
-    else lines.push(['Propeller', ev.model && ev.model !== CUSTOM ? 'unchanged: no certified seaplane propeller is listed for the ' + esc(ev.model) + '.'
-                                     : 'unchanged. Pick a Wipline model: one with a certified propeller (the 2350, for the Cessna 172) fits it.']);
+    else if (ev.kind === 'pitch') lines.push(['Propeller', 'yours stays (' + esc(propOf({ D: ev.prev.D, N: ev.prev.N })) + '), <b>its pitch now seaplane</b>' +
+      (ev.prev.pitch && ev.prev.pitch !== 'seaplane' ? ' instead of ' + esc(ev.prev.pitch) : '') + ': a finer pitch pulls harder off the water. ' +
+      (ev.model && ev.model !== CUSTOM ? 'No certified seaplane propeller is listed for the ' + esc(ev.model) + '. ' : '') + 'Taking the floats off puts your pitch back.']);
+    else lines.push(['Propeller', 'unchanged: its pitch was already set for these floats.']);
+    if (+P.gearFloats && ev.drop) lines.push(['Height', 'the floats now hang <b>' + ev.drop.to.toFixed(2) + ' m</b> below the belly (they were at ' + ev.drop.from.toFixed(2) +
+      ' m), so the propeller clears the water.']);
     if (+P.gearFloats) {
       lines.push(['Ventral fin', +P.finOn && +P.finVentralOn ? 'added under the tail (it comes with floats)' +
                   (Math.round(+P.finVentralShape || 0) === 1 ? ' - the vintage lobe of the EDO kits.' : '.') : 'not fitted (switch it on in the fin rows).']);
@@ -359,12 +405,13 @@ function floatKitCard(ev, P) {
   } catch (e) { /* a card is never worth a build */ }
 }
 const prevLoadKit = PAGE.load;                    // (A0 L28b: G3700's load hold is chained before; the spec passes through)
-PAGE.load = spec => { if (prevLoadKit) prevLoadKit(spec); lastPreset = null; lastKit = null; };
+PAGE.load = spec => { if (prevLoadKit) prevLoadKit(spec); lastPreset = null; lastKit = null; heightPasses = 0; };
 if (typeof window !== 'undefined') {
   window.CAGE_FLOAT_STARTER = floatPresetStarter;
   window.CAGE_FLOAT_APPLY_PRESET = applyFloatPreset;
   window.CAGE_FLOAT_KIT = floatKitStep;          // G3445 (GATE FLOATKIT drives it without a scene)
   window.CAGE_FLOAT_KIT_CARD = floatKitCard;
+  window.CAGE_FLOAT_HEIGHT = { fit: floatHeightFit, draft: floatDraft, clear: PROP_CLEAR, passes: () => heightPasses };   // WS-270 (GATE FLOATKIT)
   window.CAGE_FLOAT_PRESETS = PRESET_NAMES;
   window.CAGE_FLOAT_CUSTOM = CUSTOM_IDX;
   window.CAGE_FLOAT_STYLES = STYLE_NAMES;
@@ -1018,11 +1065,13 @@ PAGE.post = ctx => {
       if (UI && UI.syncSliders) UI.syncSliders();
     }
   }
-  // G3445: the float kit (the seaplane propeller in / out) and its card, after the preset wrote its rows
+  // G3445: the float kit (the seaplane propeller in / out) and its card, after the preset wrote its rows. The card waits
+  // for the height (below: it needs the airframe's belly) while the floats are on
   {
     const ev = floatKitStep(P);
     if (ev) {
-      if (ev.kind === 'fit' || ev.kind === 'restore') { const UI = window.CAGE_UI; if (UI && UI.syncSliders) UI.syncSliders(); }
+      if (ev.kind === 'fit' || ev.kind === 'pitch' || ev.kind === 'restore') { const UI = window.CAGE_UI; if (UI && UI.syncSliders) UI.syncSliders(); }
+      lastEv = ev;
       floatKitCard(ev, P);
     }
   }
@@ -1051,6 +1100,24 @@ PAGE.post = ctx => {
   const DAT = window.CAGE_DATUM, CGM = window.FLYDIY_CG_MODEL;
   const cgZ = (DAT && DAT.fwOk && CGM) ? DAT.zFw - CGM[0] : +P.cgZ;
   const cgY = (DAT && CGM) ? CGM[1] + DAT.yD : +P.cgY;
+  // WS-270: THE HEIGHT, on the builds that follow a kit change (never on a load, never on the builder's own move after):
+  // the discs of the flown aeroplane (app.js publishes them with its mass, as the boat's fit reads them), the blades as
+  // the rows have them now. One build measures the floats' own weight into the mass, so up to three, each while it moves
+  // (the builder moved the height row in between: it is theirs, the kit lets go)
+  if (heightPasses > 0 && heightAt != null && Math.abs(+P.fltDrop - heightAt) > 1e-6) heightPasses = 0;
+  if (heightPasses > 0 && DAT && DAT.fwOk && window.FLYDIY_MASS_MODEL > 0 && (window.FLYDIY_PROPS_MODEL || []).length) {
+    heightPasses--;
+    const draft = floatDraft(F, window.FLYDIY_MASS_MODEL, HP.rho);
+    const R = +P.cw_propD > 0 ? +P.cw_propD / 2 : 0;
+    const to = draft == null ? null : floatHeightFit(+P.fltDrop, AF.keelAt(cgZ), draft,
+      window.FLYDIY_PROPS_MODEL.map(d => ({ hubY: d.y + DAT.yD, R: R || d.R })));
+    if (to != null && to > +P.fltDrop + 1e-6) {
+      if (lastEv) { lastEv.drop = { from: lastEv.drop ? lastEv.drop.from : +P.fltDrop, to }; floatKitCard(lastEv, P); }
+      P.fltDrop = to;
+      setTimeout(() => { const UI = window.CAGE_UI; if (UI && UI.syncSliders) UI.syncSliders(); if (UI && UI.build) UI.build(); }, 0);
+    }
+    heightAt = +P.fltDrop;
+  }
   const keelY0 = AF.keelAt(cgZ) - +P.fltDrop;
   let zStep = cgZ - Math.tan(12 * D2R) * Math.max(0.2, cgY - keelY0) + +P.fltZ;
   // the load's station, while no row has changed since (the hold above)

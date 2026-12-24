@@ -61,7 +61,7 @@ const UPGRADE = [
 ];
 const FLOATS = [
   { part: 'floats > catalogue', k: 'gearFloats', v: 1, row: 'floats (instead of wheels)',
-    why: 'the wheels off, the floats on (the 1450 brings no seaplane propeller: the float kit leaves the prop alone)' },
+    why: 'the wheels off, the floats on (the 1450 brings no seaplane propeller: the float kit keeps the prop, sets its pitch and the height)' },
   { part: 'floats > catalogue', k: 'fltPreset', v: 0, name: 'Wipline 1450', row: 'float model (applies once)',
     why: 'the frame\'s sizing (32_hydro floatParamsFor: a pair displaces 1.8 x the gross) at this Cub\'s gross asks for ' +
          'the smallest row; the catalogue sells it for the Carbon Cub SS' },
@@ -271,7 +271,7 @@ if (argv.includes('--page')) (async () => {
         await settle();
       }
       const got = await settle();
-      const d = diffKeys(got, want);
+      const d = diffKeys(got, want).filter(x => !/^cage\.fltKit/.test(x[0]));   // (WS-270: the float kit's own undo memory, not the aeroplane)
       console.log('  ' + (d.length ? 'FAIL' : 'ok  ') + ' the page after ' + E.edits.length + ' rows = ' + FILES[key] + (d.length ? ': ' + d.length + ' leaves differ' : ' to the leaf'));
       for (const x of d.slice(0, 30)) console.log('     ' + x[0] + ' ' + String(x[2]).slice(0, 70) + ' (file) / ' + String(x[1]).slice(0, 70) + ' (page)');
       // ...and the target opened in the same page comes back as written (the game's load door holds it: G3700 keeps a

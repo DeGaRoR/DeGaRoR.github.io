@@ -3320,12 +3320,24 @@ const GEN_PROP_PITCH = {
 };
 // G3445 THE CERTIFIED SEAPLANE PROPELLER, per float model: what the float's STC fits with it (Wipaire's Wipline 2350
 // page, the 172R / 172S row: McCauley 1A200/WFA8243, fixed pitch; McCauley's naming = 82 in diameter x 43 in pitch).
-// A float model with no row here fits no propeller: the aeroplane keeps its own (the user: other planes left alone).
+// A float model with no row here has no propeller we could SOURCE (an STC, a TCDS or the maker's own page: never invented):
+// the aeroplane keeps its own and the kit sets the pitch alone (WS-270, the user 15 Dec: "we already have the mechanics
+// that sets the right propeller when fitting floats ... Let's use this, and if broken, fix it").
+//   2100      Wipaire's Cessna 172/175 page, its 2100 table: the 172I-N at 2,300 lb and the 172P at 2,400 lb carry the
+//             McCauley 1A200/DFA8243 (https://www.wipaire.com/aircraft_page/cessna-172-175-skyhawk/, read 15 Dec 2026)
+//   EDO 1320  FAA TCDS A-691 rev 34 (the J3C-65), propeller item 2: McCauley 1A90CF / 1B90CM, with its own seaplane
+//             static limits (2050-2250 rpm), 72.5 to 74 in
+//   none found on Wipaire's pages for the 1450 (Carbon Cub), 3000, 3450, 6000 and up: the 82 / 84 in Hartzell
+//             Trailblazers there belong to an engine conversion, not to the floats
 // Read by the editor's float layer (tools/_cage_float.js) when floats are fitted; `D` m, `blades`, `material` the
 // cowl page's blade rows, `pitch` a GEN_PROP_PITCH class.
 const GEN_SEAPLANE_PROPS = {
   'Wipline 2350': { name: 'McCauley 1A200/WFA8243 (82 x 43 in)', D: 2.083, blades: 2, material: 'alu', pitch: 'seaplane',
                     for: 'Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)' },
+  'Wipline 2100': { name: 'McCauley 1A200/DFA8243 (82 x 43 in)', D: 2.083, blades: 2, material: 'alu', pitch: 'seaplane',
+                    for: 'Cessna 172I-N / 172P on Wipline 2100 (Wipaire\'s 172 page)' },
+  'EDO 1320': { name: 'McCauley 1A90CF / 1B90CM (74 in)', D: 1.880, blades: 2, material: 'alu', pitch: 'seaplane',
+                for: 'Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)' },
 };
 
 // COWL INTAKES. Texture only, deliberately (and still: ENGINE-COOLING measures the cowl's DRAWN openings - its
