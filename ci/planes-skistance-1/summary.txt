@@ -1,1 +1,55 @@
-RUNNING planes-skistance-1 (helper 6)
+DONE planes-skistance-1 (helper 6)
+Trees, each a fresh detached worktree from the full-depth clone, HEAD checked, node tools/build.js from flyDiy/ (not committed): M = 9bc7a13a5 (master), D = df5e50ba9, G = 6f3555491, Z = e3848d64a1cbc54881415a11b3e9864f6bde1763 (claude/a0-brutus-1 tip).
+Probe files tools/_scratch_skistance.js and tools/_geargap.js from 14e2052b3, copied in untracked (git status '??' on every tree) and never committed. I read both: they only compute, with no writes, spawns or network. The fixture tools/fixtures/test_copies/pc6_skis.json is present on all four trees, so none was skipped. Each run exited 0.
+Run: node tools/_scratch_skistance.js tools/fixtures/test_copies/pc6_skis.json (from flyDiy/), its stdout written straight to ski_<V>.txt.
+
+=== table (LOADED rows, through _load_build.js) ===
+Fields: m = mass (printed as 'm'); onWheels is not printed as a value. _geargap.js's line() appends ' | NOT ON ITS WHEELS' when onWheels is false; no line has that text, so onWheels = true everywhere.
+tree | loaded full: m cgX mainX twX twShare noseOver onWheels | loaded 144 L: m cgX mainX twX twShare noseOver onWheels | loaded cabin.h / tailArm
+M    | 1460 1.088 0.047 7.487 0.140 35.1 true | 1460 1.088 0.047 7.487 0.140 35.1 true | 1.450 / 6.500
+D    | 1838 1.198 -0.007 7.435 0.162 36.7 true | 1557 1.219 0.025 7.466 0.160 38.5 true | 1.450 / 6.500
+G    | 1850 1.220 -0.005 7.434 0.165 37.2 true | 1569 1.244 0.026 7.464 0.164 39.0 true | 1.510 / 7.107
+Z    | 1850 1.220 -0.005 7.434 0.165 37.2 true | 1569 1.244 0.026 7.464 0.164 39.0 true | 1.510 / 7.107
+
+Notes:
+  - M (master): the loaded spec already comes at fuel.litres 144 (the raw card says 1000), so 'loaded full' = 'loaded 144 L' (m 1460). On D/G/Z the loaded spec keeps 492 L.
+  - D to G (cabin-1-2): loaded cabin.h 1.450 -> 1.510 and tailArm 6.500 -> 7.107. Loaded full m 1838 -> 1850, cgX 1.198 -> 1.220, twShare 0.162 -> 0.165, noseOver 36.7 -> 37.2. mainX is negative (-0.007 / -0.005), i.e. the mains are at or aft of x 0.
+  - G and Z give identical outputs (raw and loaded).
+  - The raw rows are identical on D, G and Z (m 1086 full / 826 at 144 L). M's raw card is the 1000 L one (m 1573 / 990).
+
+=== ski_M.txt ===
+=== tools/fixtures/test_copies/pc6_skis.json
+  raw spec: fuel.litres 1000 cabin.h 1.000 cabin.len 0.780 cabin.halfW 0.360 tailArm 5.650 gear {"type":"taildragger","x":0.4451903937365309,"y":-1.0190000000000001,"twX":6.22,"twY":0.01999999999999999,"ski":null}
+  raw full       | settled                  | taildragger m 1573 | cgX 1.052 mainX 0.165 twX 6.044 | cg-mains 0.887 tw-cg 4.991 twShare 0.151 | noseOver 25.4
+  raw 144 L      | settled                  | taildragger m 990 | cgX 1.142 mainX 0.339 twX 6.105 | cg-mains 0.803 tw-cg 4.963 twShare 0.139 | noseOver 25.4
+  loaded spec: fuel.litres 144 cabin.h 1.450 cabin.len 2.371 cabin.halfW 0.633 tailArm 6.500 gear {"type":"taildragger","x":0.07269347961439054,"y":-0.613350747078609,"twX":7.490591834763281,"twY":-0.023535895370104032,"ski":{"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","prot":0.03,"drop":0.06,"third":{"L":0.95,
+  loaded full    | settled                  | taildragger m 1460 | cgX 1.088 mainX 0.047 twX 7.487 | cg-mains 1.041 tw-cg 6.399 twShare 0.140 | noseOver 35.1
+  loaded 144 L   | settled                  | taildragger m 1460 | cgX 1.088 mainX 0.047 twX 7.487 | cg-mains 1.041 tw-cg 6.399 twShare 0.140 | noseOver 35.1
+
+=== ski_D.txt ===
+=== tools/fixtures/test_copies/pc6_skis.json
+  raw spec: fuel.litres 492 cabin.h 1.000 cabin.len 0.780 cabin.halfW 0.360 tailArm 5.650 gear {"type":"taildragger","x":0.4780894085236852,"y":-1.0190000000000001,"twX":6.22,"twY":0.01999999999999999,"ski":null}
+  raw full       | settled                  | taildragger m 1086 | cgX 1.055 mainX 0.214 twX 6.056 | cg-mains 0.841 tw-cg 5.001 twShare 0.144 | noseOver 25.1
+  raw 144 L      | settled                  | taildragger m 826 | cgX 1.115 mainX 0.324 twX 6.109 | cg-mains 0.790 tw-cg 4.994 twShare 0.137 | noseOver 25.1
+  loaded spec: fuel.litres 492 cabin.h 1.450 cabin.len 2.371 cabin.halfW 0.633 tailArm 6.500 gear {"type":"taildragger","x":0.07269347961439054,"y":-0.613350747078609,"twX":7.490591834763281,"twY":-0.023535895370104032,"ski":{"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","prot":0.03,"drop":0.06,"third":{"L":0.95,
+  loaded full    | settled                  | taildragger m 1838 | cgX 1.198 mainX -0.007 twX 7.435 | cg-mains 1.204 tw-cg 6.237 twShare 0.162 | noseOver 36.7
+  loaded 144 L   | settled                  | taildragger m 1557 | cgX 1.219 mainX 0.025 twX 7.466 | cg-mains 1.194 tw-cg 6.247 twShare 0.160 | noseOver 38.5
+
+=== ski_G.txt ===
+=== tools/fixtures/test_copies/pc6_skis.json
+  raw spec: fuel.litres 492 cabin.h 1.000 cabin.len 0.780 cabin.halfW 0.360 tailArm 5.650 gear {"type":"taildragger","x":0.4780894085236852,"y":-1.0190000000000001,"twX":6.22,"twY":0.01999999999999999,"ski":null}
+  raw full       | settled                  | taildragger m 1086 | cgX 1.055 mainX 0.214 twX 6.056 | cg-mains 0.841 tw-cg 5.001 twShare 0.144 | noseOver 25.1
+  raw 144 L      | settled                  | taildragger m 826 | cgX 1.115 mainX 0.324 twX 6.109 | cg-mains 0.790 tw-cg 4.994 twShare 0.137 | noseOver 25.1
+  loaded spec: fuel.litres 492 cabin.h 1.510 cabin.len 2.371 cabin.halfW 0.633 tailArm 7.107 gear {"type":"taildragger","x":0.07269347961439054,"y":-0.613350747078609,"twX":7.490591834763281,"twY":-0.023535895370104032,"ski":{"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","prot":0.03,"drop":0.06,"third":{"L":0.95,
+  loaded full    | settled                  | taildragger m 1850 | cgX 1.220 mainX -0.005 twX 7.434 | cg-mains 1.225 tw-cg 6.214 twShare 0.165 | noseOver 37.2
+  loaded 144 L   | settled                  | taildragger m 1569 | cgX 1.244 mainX 0.026 twX 7.464 | cg-mains 1.218 tw-cg 6.219 twShare 0.164 | noseOver 39.0
+
+=== ski_Z.txt ===
+=== tools/fixtures/test_copies/pc6_skis.json
+  raw spec: fuel.litres 492 cabin.h 1.000 cabin.len 0.780 cabin.halfW 0.360 tailArm 5.650 gear {"type":"taildragger","x":0.4780894085236852,"y":-1.0190000000000001,"twX":6.22,"twY":0.01999999999999999,"ski":null}
+  raw full       | settled                  | taildragger m 1086 | cgX 1.055 mainX 0.214 twX 6.056 | cg-mains 0.841 tw-cg 5.001 twShare 0.144 | noseOver 25.1
+  raw 144 L      | settled                  | taildragger m 826 | cgX 1.115 mainX 0.324 twX 6.109 | cg-mains 0.790 tw-cg 4.994 twShare 0.137 | noseOver 25.1
+  loaded spec: fuel.litres 492 cabin.h 1.510 cabin.len 2.371 cabin.halfW 0.633 tailArm 7.107 gear {"type":"taildragger","x":0.07269347961439054,"y":-0.613350747078609,"twX":7.490591834763281,"twY":-0.023535895370104032,"ski":{"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","prot":0.03,"drop":0.06,"third":{"L":0.95,
+  loaded full    | settled                  | taildragger m 1850 | cgX 1.220 mainX -0.005 twX 7.434 | cg-mains 1.225 tw-cg 6.214 twShare 0.165 | noseOver 37.2
+  loaded 144 L   | settled                  | taildragger m 1569 | cgX 1.244 mainX 0.026 twX 7.464 | cg-mains 1.218 tw-cg 6.219 twShare 0.164 | noseOver 39.0
+
