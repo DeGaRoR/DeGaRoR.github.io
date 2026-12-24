@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T08:45:01Z
-RUNNING: planes-camelthr-2 since 08:15Z (Planes: P 968c4dca9 vs B 9516e068a, 7 gates + fleet fuel + pins)
-QUEUE PLACES: 1 WORKER-4: planes-camelthr-2 (Planes: P 968c4dca9 vs B 9516e068a, 7 gate files + fleet fuel + B pins) since 08:15Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
+2026-12-24T09:05:17Z
+RUNNING: idle since 09:05Z
+QUEUE PLACES: 1 WORKER-4: idle since 09:05Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: FREE / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- handbook7-g1 DONE (helper 8; read on the branch a1a2f04ae): 1807000c6 build 20eb99813a5a wrote handbook.77c5e16d.js; branch 21/2/0/1, master 21/1/0/1 (P/F/NV/SKIPPED). HANDBOOK PASS (branch only). NEW on branch: MEDIA 'FAIL index.html names handbook.77c5e16d.js: not tracked by git' (the uncommitted test build's chunk; no built commit). Same both: LAZY FAIL (1) (route_draw.551be74d.js fetched once). PHONETAP SKIPPED both (SwiftShader). Helper 8 -> sizedgates M side, claimed 26634c87d, core started 01:13Z
 - ws547-5 (helper 20, 01:46Z): DERIVED rerun alone on shard 8/18 after 2 h 10 min (alone, every shard flies; ~3 h more at that pace); B (49 A reds) after it
 - reds-fcland-2 (helper 9, claimed 5cf2ce91e): run 1 END 0 'first bad 0611353b4 PHONE-LIGHT (built)' is INVALID (shallow container clone: 0611353b4 a shallow boundary, seen parentless; WORKER-4 confirms its parent is 7658a14c2, 221 first-parent commits after 7da4f5836). Kept in run1_shallow_INVALID/ with README. Probes valid: 7da4f5836 draws.total 12540 good; 0611353b4 + 7 later commits 13189 bad. Run 2 since 02:01Z in a full-history clone, ~2.5 h. LESSON: check git rev-parse --is-shallow-repository before any bisect or ancestry check
 - stone-master-1 DONE stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates); core_master.txt: PASS 418 / FAIL 37 / NO VERDICT 4 (of 459 gates) -> claude/ci-results-stone-master-1
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - brutus1-road DONE (helper 19; read on the branch 682038f29): card 088e2a387 vs master 9bc7a13a5: ROADLOD PAVEMENT MATONCE COMMITHYGIENE PASS both; ROUNDTRIP card FAIL (4) / master FAIL (1) (card: 2x 'first 40 frames ... link nothing (links 3 / 0 / 0)', GRAPHICS door WS-297, setup screen's sections; roll-out MB card cub/cessna ok, master cessna FAIL); FRAMECOST card FAIL (23) / master FAIL (15): NEW 8 (cub+cessna stand/world.terrainH 137.5->149.5, garage:compile bytes.uniforms/draws.total/frustumTests), same 15. Helper 19 -> deform-sizedgates F
 - planes-camelthr-1 STOPPED 08:14Z by its owner (replaced by camelthr-2; brutus moved, A0 reverted genfuel-4 9516e068a); P partial pushed: REALBAND FAIL (camelm row, same numbers), CREWSKIN PASS, ENERGY PASS. planes-camelthr-2: P 968c4dca9 (same 2-file fix) vs B 9516e068a, 7 gate files (+ANGLEDLEG) + fleet fuel + _angledleg_check --pins . on B; WORKER-4 since 08:15Z
 - deform-sizedgates F part A (helper 19; read on the branch 052955592): F f47ab8bb0 build 0; SIZING PASS 21; GATE SIZECORE: PASS; SIZINGRULE 21 PASS; REALBAND selftest FAIL, 8 cards moved (pc6 dc3r camelm stearman archaeo c172v2: build file changed; etrainer ls4: core changed). F core (part B) started ~08:5xZ
+- planes-camelthr-2 DONE (WORKER-4 08:15-09:04Z; on the branch): P 968c4dca9 vs B 9516e068a read the SAME: REALBAND FAIL both (same camelm row, core c3718a886a104c59), CREWSKIN ENERGY PROCURE CLIP ANGLEDLEG COMMITHYGIENE PASS both; diff.tsv 0 rows; Camel loads 85 L (raw 136, vessel 45 -> 85, fuelKg 61.2) on both, NOT 100 L; pins on B: cub 9e384aa7b439 83930e1c2fc0, c172r 61fae3ee70d3 2f48ef863f1c, c172r-retract 9769a935e5cb 6c9ace20333a
