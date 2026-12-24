@@ -787,6 +787,20 @@ function sites(scene, group, P) {
       if (k < 0) k = 0; if (k >= NB) k = NB - 1;
       if (P[i + 1] > hi[k]) { hi[k] = P[i + 1]; zc[k] = P[i + 2]; }
     }
+    // A TIE IS BROKEN BY THE CHORD, NOT BY THE ROUND-OFF (WS-554 D, GATE INSTANT's interrupt step on the Cub): a flat top
+    // run puts several vertices at one height in a bin (the Cub's rudder: 12 within 1 um, at two chord positions 4 mm
+    // apart), and the strict '>' above kept whichever came first by a 1e-7 m margin - the whole release and the long
+    // build stand the craft 4.7 um apart, that margin flipped, the fitted slope moved 1 % and the beacon with it. So of
+    // the vertices within 1 um of the bin's top, the one at the least z is the bin's point, every time
+    const zcOld = zc.slice();
+    for (let i = 0; i < P.length; i += 3) {
+      if (P[i + 1] < cut) continue;
+      let k = Math.floor((P[i + 2] - z0) / (z1 - z0) * NB);
+      if (k < 0) k = 0; if (k >= NB) k = NB - 1;
+      if (P[i + 1] > hi[k] - 1e-6 && P[i + 2] < zc[k]) zc[k] = P[i + 2];
+    }
+    if (typeof window !== 'undefined' && Array.isArray(window.__TIE_DBG)) { const ch = []; for (let k = 0; k < NB; k++) if (zc[k] !== zcOld[k]) ch.push([k, +hi[k].toFixed(6), +zcOld[k].toFixed(6), +zc[k].toFixed(6)]);
+      window.__TIE_DBG.push({ host: obj.name || obj.type, ch }); }
     let sz = 0, sy = 0, szz = 0, szy = 0, m2 = 0;
     for (let k = 0; k < NB; k++) {
       if (hi[k] < -1e8) continue;
