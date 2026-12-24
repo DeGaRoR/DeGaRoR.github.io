@@ -365,6 +365,13 @@ if (!process.argv.includes('--selftest')) {
     const r = game && sailplane(game) ? flyWinch(half, maxS) : fly(half, maxS);
     if (game && sailplane(game)) console.log('           the game birth (no engine): winch-launched on HOME, ' + r.launch);
     else if (game) console.log('           the game birth (gameSpecFull' + (process.env.ARCH_GAMETAIL ? ' of the tailed spec' : ' of a fresh designBake') + '), flown from the strip');
+    if (process.env.ARCH_SM) {   // (WS-582 x WS-561, Planes) the static margin and CG of the flown spec vs designBake's
+      const f3 = v => v == null || !isFinite(v) ? '?' : (+v).toFixed(3);
+      let gs = null; try { if (game) gs = genShakedown(buildGen(game)); } catch (e) { console.log('           ARCH_SM: the flown spec\'s shakedown threw: ' + e.message); }
+      console.log('           ARCH_SM: designBake SM ' + f3(sh && sh.staticMargin) + ' cgX ' + f3(sh && sh.cgX) + ' | flown spec SM ' + f3(gs && gs.staticMargin) + ' cgX ' + f3(gs && gs.cgX) +
+        ' | wings.0.xLE ' + f3(spec.wings && spec.wings[0] && spec.wings[0].xLE) + ' / ' + f3(game && game.wings && game.wings[0] && game.wings[0].xLE) +
+        ' | engines x ' + (spec.engines || []).map(e => f3(e && e.x)).join(',') + ' / ' + ((game && game.engines) || []).map(e => f3(e && e.x)).join(','));
+    }
     checkFlight(a.name, r, maxS);
     // G3914: half tanks hid the radial's take-off: at full tanks its tail is lighter, G3800's wheel broke out on the step to full power and it gave up in ROLL
     if (a.key === 'radial') checkFlight(a.name + ' at full tanks', fly(spec, maxS), maxS);
