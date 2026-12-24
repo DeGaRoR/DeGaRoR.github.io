@@ -2,3 +2,7 @@ job: skihold-1 (WORKER-2, from * Pilot), HELPER-D, started 2026-12-24T10:40:07Z
 h: 3f0b1e95b58ec178c02d84faa72a7ef2a0e39c14 checked out (HEAD verified), build exit 0 2026-12-24T10:40:15Z
 h: gates start 2026-12-24T10:40:15Z
 h: gates end ===== EXIT 1 2026-12-24T11:44:20Z; to rerun alone: none
+h pushed: b81c72f63c CI skihold-1: 3f0b1e95b refs h in: h 4 pass 4 fail 0 no-verdict, m - 11:44:23
+m: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked out (HEAD verified), build exit 0 2026-12-24T11:44:37Z
+m: gates start 2026-12-24T11:44:37Z
+m: gates end ===== EXIT 1 2026-12-24T12:50:19Z; to rerun alone: none
