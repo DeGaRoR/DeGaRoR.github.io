@@ -1,0 +1,11 @@
+PILOT MATRIX: 2 cells, 2 at a time (quick) on core_1798132226428.js
+  ~  cub:HOME:x2                 completed 341.4 s · sink 0.89 · 1.15 Vs · aim 29 · swing 6.3
+  X  cub:HOME:x4                 completed 354.4 s · sink 0.95 · 1.15 Vs · aim 36 · swing 15.7
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.89 m/s       1.15       29 m      0.2 m   ~6.3 deg          0 341.4
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.95 m/s       1.15       36 m      0.2 m  *15.7 deg          0 354.4   Δ sink 0.64->0.95
+
+2 cells: 0 good, 1 warn, 1 bad
+wall 96 s
+PILOT MATRIX: FAIL (1 bad)
