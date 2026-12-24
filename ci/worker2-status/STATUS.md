@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 13:02Z
+# WORKER-2 status, 2026-12-24 13:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -950,6 +950,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:50 skihold-1 m in (HELPER-D, 8612f4b25): m 4 PASS / 4 FAIL; h vs m only SKISARDENT differs (h's extra row: PACKED TAKE-OFF off in null m); PACKED LANDING red on both. q running
 - 12:54 skihold-1 add (* Pilot): h 3f0b1e95b, _skis_ardent --case skis_packed --legs to --trace (built here, throwaway wta16) right after part b and before zones-fix-3; pushes h_direct.log + the tsv + summary 'PART h-trace DONE' (final phase/t, ALL says) add-only to claude/ci-results-skihold-1
 - 13:02 skihold-1 part b: my 2 h task cap cut run.sh at 13:01:37 (two sides of ~55 min each did not fit; my misjudgement); B's run_gates ran on (16 of 17, TAILWHEEL); the tail (reruns, B in, PART b DONE) finishes in a new task. h-trace and zones-fix-3 follow it
+- 13:03 check: part b's B on its last job (TAILWHEEL); tail, h-trace and zones-fix-3 queued in order. HELPER-A floatkit-r6; HELPER-D skihold-1 q. No OOM since 08:03
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
