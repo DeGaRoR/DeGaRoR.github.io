@@ -12,3 +12,5 @@ line 05 start 17:10:49Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 05 exit 1 17:20:53Z
 line 06 start 17:20:56Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
 line 06 exit 0 17:37:09Z
+line 07 start 17:37:11Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+line 07 exit 0 17:43:38Z

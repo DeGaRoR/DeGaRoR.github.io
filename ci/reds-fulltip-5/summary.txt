@@ -1,4 +1,4 @@
-IN PROGRESS (7 of 20 lines done) - PASS 61 / FAIL 3 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+IN PROGRESS (8 of 20 lines done) - PASS 62 / FAIL 3 / NO VERDICT 0 / SKIPPED 3 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -78,3 +78,5 @@ ROLLANIM         PASS
 DMGSETTLE        PASS
 SHEDSHADOW       PASS
 LINKFLEX         PASS
+GARAGETAPS       SKIPPED-BROWSER (spawns plane_shot.js: headless Chrome)
+COVERBOOT        PASS
