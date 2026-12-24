@@ -1,0 +1,10 @@
+ROOM (how many of each fit, empty):
+  cub      club/bare 6 · club/full 2 · works/bare 21 · works/full 14 · field/bare 0 · field/full 0
+  jodel    club/bare 9 · club/full 3 · works/bare 24 · works/full 24 · field/bare 2 · field/full 0
+  c172     club/bare 4 · club/full 2 · works/bare 18 · works/full 13 · field/bare 0 · field/full 0
+  caravan  club/bare 4 · club/full 1 · works/bare 12 · works/full 8 · field/bare 0 · field/full 0
+  twinBush club/bare 2 · club/full 1 · works/bare 12 · works/full 8 · field/bare 0 · field/full 0
+  - page: import tells the player document
+696 checks
+GATE GAMEPREM: FAIL (1 of 696)
+(exit code 1)

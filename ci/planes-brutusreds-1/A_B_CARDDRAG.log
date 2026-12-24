@@ -1,0 +1,5 @@
+C census: 235 files, 34 card-like ids - 17 draggable, 16 allow-listed; 20 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+  FAIL C the card-like #gImpNote is draggable (card_drag.js CARDS) or allow-listed with its reason
+GATE CARDDRAG: FAIL
+(exit code 1)

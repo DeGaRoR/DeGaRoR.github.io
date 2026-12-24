@@ -1,0 +1,4 @@
+  4 bodies swept, 88 sections measured, 87777 litres of interior
+  FAIL load: a loaded build seeds the energy panel, unconditionally
+GATE ENERGY: FAIL
+(exit code 1)
