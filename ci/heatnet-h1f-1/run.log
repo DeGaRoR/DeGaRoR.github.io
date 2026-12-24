@@ -5587,3 +5587,75 @@ wall             952.0 s  (jobs 2)
 
 BATTERY: PASS
 ### B25 END 2026-12-24T03:01:31Z rc=0
+### B26 2026-12-24T03:01:33Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=KNIFE,INTERIORCUT,BUGBATCH,DRAFTING,QSPARITY,QSCUT,WORKBENCH,COMMITHYGIENE,QUADWIN,FIN,COWL,NACLAG
+[run_gates] 0/12 jobs done · running NACLAG 30 s
+[run_gates] 0/12 jobs done · running NACLAG 60 s
+[run_gates] 1/12 jobs done · running BUGBATCH 15 s, INTERIORCUT 15 s
+[run_gates] 3/12 jobs done · running BUGBATCH 45 s, DRAFTING 6 s
+=== KNIFE ===
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== INTERIORCUT ===
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== BUGBATCH ===
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== DRAFTING ===
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+[run_gates] 11/12 jobs done · running QSPARITY 6 s
+=== QSPARITY ===
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== QSCUT ===
+  ok   the section line: 4542 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+=== WORKBENCH ===
+20 workbench row(s), 6 skill(s)
+GATE WORKBENCH: PASS
+=== COMMITHYGIENE ===
+note: 23 commit(s) since origin/master (merge-base 30bc6dbc9)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== QUADWIN ===
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+=== FIN ===
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== NACLAG ===
+
+all checks pass (75 s)
+GATE NACLAG: PASS
+
+──────── summary ────────
+KNIFE     PASS    13.1 s
+INTERIORCUT PASS    27.0 s
+BUGBATCH  PASS    47.3 s
+DRAFTING  PASS    12.2 s
+QSPARITY  PASS    19.1 s
+QSCUT     PASS    12.1 s
+WORKBENCH PASS     0.0 s
+COMMITHYGIENE PASS     1.4 s
+QUADWIN   PASS     1.3 s
+FIN       PASS    16.7 s
+COWL      PASS     0.4 s
+NACLAG    PASS    75.1 s
+total            225.7 s
+wall             163.6 s  (jobs 2)
+
+BATTERY: PASS
+### B26 END 2026-12-24T03:04:17Z rc=0
