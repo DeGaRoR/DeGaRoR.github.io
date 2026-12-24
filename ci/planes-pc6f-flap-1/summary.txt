@@ -1,0 +1,1 @@
+RUNNING since 2026-12-24T07:09:17Z on WORKER-4: bisect of the first-parent merges 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44..d5a14527c8; BAD = loaded flaps.ldg > 0
