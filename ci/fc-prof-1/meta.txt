@@ -3,3 +3,10 @@ per arm: git worktree add (detached) at the SHA; into E and D: tools/_ring_ab.js
 the .cpuprofile files stay on WORKER-4 in /workspace/fc-prof-1-profiles (not pushed)
 skichain-1 z's _skis_ardent.js --trace (pid 31137) is PAUSED (SIGSTOP) for this whole job so each arm runs alone on the machine, then resumed (SIGCONT)
 paused pid 31137 at 2026-12-24T16:13:46Z
+E sha c3e5270997a0f2db2ca2e19e244820a2739cc13d query 'gfx=laptop' profile yes worktree rev-parse c3e5270997a0f2db2ca2e19e244820a2739cc13d
+E copied tools/_ring_ab.js from f3ef1baacd
+E copied tools/_cpuprof_top.js from f3ef1baacd
+E build exit 0
+E ring exit 0 start 2026-12-24T16:14:12Z end 2026-12-24T16:17:28Z
+E profile CPU.20261224.161412.6800.0.001.cpuprofile 6.3M; kept as /workspace/fc-prof-1-profiles/E.cpuprofile
+E tracked changes (the build, never committed): 8

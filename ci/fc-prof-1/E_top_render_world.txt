@@ -1,0 +1,83 @@
+profile prof_E/CPU.20261224.161412.6800.0.001.cpuprofile: 195248 ms sampled
+-- by self time
+    338.2    8875.3  walkRows render_world.js:7071
+    306.3    2297.3  Object.assign.heightAt render_world.js:9281
+    216.0     282.7  measure render_world.js:3712
+    206.0    6019.9  colorAt render_world.js:2300
+    199.1     199.1  rgbTexels render_world.js:2626
+    195.5    3532.0  standRocks render_world.js:1148
+    191.2   99115.5  buildWorldSceneSteps render_world.js:82
+    178.8     178.8  pk4Fill render_world.js:2736
+    162.9     248.3  patchOf render_world.js:3752
+    158.4    6626.1  bakeGroundSteps render_world.js:2349
+    153.8   11014.8  worldUpdate render_world.js:9683
+    151.3    1050.2   render_world.js:1236
+    140.8     319.3  RINGLOD.update render_world.js:3474
+    129.1     404.3  premTreeEx render_world.js:2198
+    125.2     455.1  buildGen render_world.js:7217
+    119.2     119.2  nearTree render_world.js:2144
+     94.5      95.6  vnoise render_world.js:6252
+     91.6     490.2   render_world.js:2569
+     77.8    1315.3  shedNodeAt render_world.js:8500
+     77.3    9454.2  fillStep render_world.js:7967
+     75.1     178.5  build render_world.js:3412
+     71.5      71.5  make render_world.js:2743
+     69.9    3606.2   render_world.js:9307
+     65.6    4103.4   render_world.js:6387
+     65.3     154.8  stripLodAdd render_world.js:9076
+     58.9     116.0  speciesWeight render_world.js:6261
+     56.6    5790.7  stripGeoOf render_world.js:1018
+     55.8    1040.3  dayApply render_world.js:9952
+     50.8     952.0  waterDrawY render_world.js:10211
+     49.4      86.2  mergeShell render_world.js:8401
+     48.8    1075.2  slope8 render_world.js:2217
+     46.7     647.9  FINE.build render_world.js:3547
+     45.4    1722.6  refreshGroundSteps render_world.js:9604
+     44.1     975.2  forestHere render_world.js:2246
+     43.8     112.9  lodUpdate render_world.js:6707
+     38.3     688.5  FINE.update render_world.js:3571
+     38.3    1044.8  groundH render_world.js:1150
+     37.9     602.8  poolPick render_world.js:6279
+     37.1      37.1  y render_world.js:3428
+     35.9     141.6   render_world.js:3963
+-- by total time
+    191.2   99115.5  buildWorldSceneSteps render_world.js:82
+    153.8   11014.8  worldUpdate render_world.js:9683
+     77.3    9454.2  fillStep render_world.js:7967
+      6.5    8880.5  walk render_world.js:7059
+    338.2    8875.3  walkRows render_world.js:7071
+     14.2    6696.8  fillUpdate render_world.js:7827
+     28.1    6649.7  standStrip render_world.js:9216
+    158.4    6626.1  bakeGroundSteps render_world.js:2349
+    206.0    6019.9  colorAt render_world.js:2300
+     56.6    5790.7  stripGeoOf render_world.js:1018
+     65.6    4103.4   render_world.js:6387
+      3.3    3751.4  next render_world.js:10228
+     69.9    3606.2   render_world.js:9307
+    195.5    3532.0  standRocks render_world.js:1148
+      2.3    2785.6  prewarm render_world.js:8082
+    306.3    2297.3  Object.assign.heightAt render_world.js:9281
+     45.4    1722.6  refreshGroundSteps render_world.js:9604
+     77.8    1315.3  shedNodeAt render_world.js:8500
+     27.0    1131.4  codeAt render_world.js:6362
+     10.4    1114.2  polishedShell render_world.js:8279
+      1.4    1077.9  slopeAt render_world.js:2218
+     48.8    1075.2  slope8 render_world.js:2217
+    151.3    1050.2   render_world.js:1236
+     38.3    1044.8  groundH render_world.js:1150
+     55.8    1040.3  dayApply render_world.js:9952
+      1.1    1020.2  setPlayerSheds render_world.js:10303
+     44.1     975.2  forestHere render_world.js:2246
+     50.8     952.0  waterDrawY render_world.js:10211
+     27.1     762.4  derelictShell render_world.js:8334
+      2.2     743.1  premisesPrewarm render_world.js:10295
+     38.3     688.5  FINE.update render_world.js:3571
+     46.7     647.9  FINE.build render_world.js:3547
+     12.8     607.3  groundAtPt render_world.js:2214
+     37.9     602.8  poolPick render_world.js:6279
+     29.4     573.7  mkBatches render_world.js:1265
+      9.4     560.2  H render_world.js:3539
+     91.6     490.2   render_world.js:2569
+    125.2     455.1  buildGen render_world.js:7217
+     15.8     455.0  groundAt render_world.js:6246
+      7.3     451.5   render_world.js:1271
