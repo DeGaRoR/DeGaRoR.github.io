@@ -244,7 +244,7 @@ let damaged = false;
   }
   for (let f = 0; f < 6; f++) { WD.frame(); pose(A, 0, 1200, 0.05 + f * 0.01, true); N.array[(300 + f) * 9] = 0.9 - f * 0.01; N.needsUpdate = true; R.render(scene, cam); exact(R, 'damage frame ' + f); }
   // the shape changes: skin_gpu.js's drawer puts a GL buffer in the soup's position
-  const glA = new THREE.GLBufferAttribute(null, 5126, 3, 4, B.nS);
+  const glA = new THREE.GLBufferAttribute(null, 5126, 3, 4, B.nS); glA.array = B.g.attributes.position.array;   // (skin_gpu.js's drawer keeps the CPU array readable on it)
   const savedB = B.g.attributes.position; B.g.attributes.position = glA;
   WD.frame(); R.render(scene, cam);
   yes(R.drawn[1].g === B.g, 'damage: a GL buffer in the soup draws the soup (that space only)');
@@ -359,5 +359,6 @@ let damaged = false;
 }
 
 console.warn = warn0;
-console.log((fails ? 'GATE WELD: FAIL' : 'GATE WELD: PASS') + ' (' + oks + ' checks, ' + fails + ' failed)');
+console.log('  ' + oks + ' checks passed, ' + fails + ' failed');
+console.log(fails ? 'GATE WELD: FAIL (' + fails + ' of ' + (oks + fails) + ' checks)' : 'GATE WELD: PASS');   // (run_gates reads ^GATE WELD: PASS$)
 process.exit(fails ? 1 : 0);

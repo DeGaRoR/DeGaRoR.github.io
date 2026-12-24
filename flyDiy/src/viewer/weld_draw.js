@@ -170,7 +170,9 @@
   // the geometry three draws for a mesh now (a gate's read: GATE DMGUPLOAD --weld=1 compares the GPU's copy with it)
   const drawnOf = o => { const g = geoOf(o), t = g && S.geos.get(g); return t && !t.sp.dead && t.ready <= S.fid && on() ? t.twin : g; };
 
-  function attrOk(a) { return !!(a && !a.isInterleavedBufferAttribute && a.array && a.array.buffer && intView(a.array)); }
+  // (a GL attribute is never one: skin_gpu.js's drawer puts a GLBufferAttribute in the soup's position and hangs the CPU
+  // array on it for reading - weld-g2, DMGUPLOAD --weld=1: "a.clearUpdateRanges is not a function")
+  function attrOk(a) { return !!(a && a.isBufferAttribute && !a.isGLBufferAttribute && !a.isInterleavedBufferAttribute && typeof a.clearUpdateRanges === 'function' && a.array && a.array.buffer && intView(a.array)); }
   function eligible(m, g) {
     if (!m.isMesh || m.isInstancedMesh || m.isBatchedMesh || !g || !g.isBufferGeometry) return false;
     if (m.userData && (m.userData.shadowFoldMesh || m.userData.cutTwin || m.userData.noWeld)) return false;
