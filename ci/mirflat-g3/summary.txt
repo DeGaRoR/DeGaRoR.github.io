@@ -1,1 +1,11 @@
-RUNNING on the box.
+DONE mirflat-g3 (bdbefef0f = claude/water-mirror-cost-1, HEAD checked, built uncommitted; box alone 18:32Z; exit 0): GATE WATER: PASS | GATE COMMITHYGIENE: PASS. BATTERY: PASS.
+The new row now passes:
+PASS mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (14 nodes, same order) and lists m1 G1 m5 Lt LOD m9 (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.0 s
+WATER     PASS     9.1 s
+total             10.1 s
+wall               9.1 s  (jobs 2)
+
+BATTERY: PASS
