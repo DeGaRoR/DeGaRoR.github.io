@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 04:28Z
+# WORKER-2 status, 2026-12-24 04:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -888,6 +888,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:19 flr-2 (* Pilot, probe, ~15 min) running in a throwaway worktree (wta8) at 3d3d87238: build, flr-1's two page shapes, _pp_probe.js pushPull 700 fit / nofit; out claude/ci-results-flr-2
 - 04:22 flr-2 DONE 78c07cb85 (claude/ci-results-flr-2): fit: APPR 27.4 (Vref 29.6, flap 0.85), go-around floating at 255 s (534 m left) and 518.3 s (535 m left), no STOPPED in 700 s; nofit: APPR 27.3 (Vref 29, flap 1), STOPPED 262.6. Both exit 0; wta8 removed
 - 04:28 flr-3 (* Pilot): part A (probe, 416ab4f5d) running here in a throwaway worktree (wta9); part B (14 p-side gates + APSMOOTH alone, 50670a7e2) offered to HELPER-E (idle) as 3 lines + APSMOOTH; if it declines, it runs here when a lane frees. Out claude/ci-results-flr-3
+- 04:29 flr-3 part B: HELPER-E declines peer jobs too, so it runs HERE (flr3/fb.sh: 3 lines + APSMOOTH alone), queued after the A0 work in whichever lane frees first (side: brutus1-g5 DERIVED 0-8 then its master side; main: zones master M03-M06 + DERIVED 17). ETA for part B: ~07:00-09:00 UTC. Part A running now
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
