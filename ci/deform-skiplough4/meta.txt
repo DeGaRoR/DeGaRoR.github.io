@@ -1,0 +1,4 @@
+job: deform-skiplough4
+sha: 57060dede1078594ac3fd01911a1dadcd65631bc
+tree: 57060dede1078594ac3fd01911a1dadcd65631bc (claude/deform-skiplough-chain)
+out: claude/ci-results-deform-skiplough4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
