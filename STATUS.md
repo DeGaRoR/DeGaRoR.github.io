@@ -1,14 +1,13 @@
-2026-12-24T00:05:05Z
-RUNNING: brutus1-ws554 since 00:04Z (A0 Assist; card c188bbbbe built, 9 gates; then each card red once on master 9bc7a13a5) | gliders-size3 (USER-ASKED, 865dfbbfb, 6 flights; 2 done) beside it | DONE since: ws553-a16 cdb724d47 (six gates PASS; PANELRULES selftest PASS, 7 broken layouts caught; 40 of 40 eligible), reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb, gliders-size2 132d17437 | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z) | cards-a4 rerun (WORKER-5's decision): HERE, alone, after the two above, one gate per run (DERIVED then OPENORDER), since both helper slots are held by the batteries; results under ci/cards-a4/rerun/
-QUEUE PLACES: 1 brutus1-ws554 (here) / 2 gliders-size3 (here) / 3 cards-a4 rerun DERIVED then OPENORDER (here, alone, after 1-2) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper)
+2026-12-24T00:16:57Z
+RUNNING: brutus1-ws554 since 00:04Z (A0 Assist; card c188bbbbe built, 9 gates; then each card red once on master 9bc7a13a5) | DONE since: gliders-size3 d037651d8 (6 flights, logs whole), ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb, gliders-size2 132d17437 | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z) | cards-a4 rerun (WORKER-5's decision): HERE, alone, after brutus1-ws554, one gate per run (DERIVED then OPENORDER); results under ci/cards-a4/rerun/
+QUEUE PLACES: 1 brutus1-ws554 (here) / 2 cards-a4 rerun DERIVED then OPENORDER (here, alone, after 1) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 172; every result is on its claude/ci-results-<id> branch)
-- dart40-net-1 DONE (here; 824223dcd built): exit 0; blue_plane_4 PASS->FAIL T2 0.799 engine, cure none (0.897); dart40_side_scoops ERR ENOENT - the file is not in that tree
+(last 36 of 173; every result is on its claude/ci-results-<id> branch)
 - gliders-hook1: replaced by gliders-aoa1 before it started (as * Game asked); nothing run
 - gliders-a4 DONE (here; ec83a93c5 built): noline/hook2/hook1/card: all crash, tail beam 535 kink at ~5.5 s, no motion; the line is not the cause
 - gliders-still-base DONE (here; b377e6554 no build): lineup = centre: banks to ~11 deg onto one wingtip skid, no yields/breaks
@@ -44,3 +43,4 @@ brutus1-heads
 brutus1-engn
 reds-ws582-3
 ws553-a16
+gliders-size3
