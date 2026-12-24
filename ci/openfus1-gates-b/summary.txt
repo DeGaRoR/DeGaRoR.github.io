@@ -228,55 +228,55 @@ FITMANUAL PASS
 RAYINDEX PASS
 INSTANT NO VERDICT | KILLED (signal, no GATE line)
 DERIVED PASS [18 shards: PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS]
-PANELGEAR (not run yet)
-SHEDSHADOW (not run yet)
-ROOMMERGE (not run yet)
-HANGARVIEW (not run yet)
-GARAGEVIEW (not run yet)
-HINGE (not run yet)
-CLIP (not run yet)
-WINGSPLIT (not run yet)
-CAGEFIT (not run yet)
-FRAMES (not run yet)
-KNIFE (not run yet)
-INTERIORCUT (not run yet)
-BUGBATCH (not run yet)
-DRAFTING (not run yet)
-QSPARITY (not run yet)
-QSCUT (not run yet)
-WORKBENCH (not run yet)
-COMMITHYGIENE (not run yet)
-QUADWIN (not run yet)
-FIN (not run yet)
-COWL (not run yet)
-NACLAG (not run yet)
-ENGMESH (not run yet)
-JOIN (not run yet)
-GEOPARITY (not run yet)
-WINGROWS (not run yet)
-TIPROW (not run yet)
-DESIGNCHECK (not run yet)
-PROPCLEAR (not run yet)
-SPECFIX (not run yet)
-JOINPARITY (not run yet)
-CREWSEATS (not run yet)
-CREWSYM (not run yet)
-ENGINE (not run yet)
-ENGID (not run yet)
-ENGINEDIALS (not run yet)
-STARTER (not run yet)
-FLOATKIT (not run yet)
-SAVE (not run yet)
-BENCH (not run yet)
-BENCHREPORT (not run yet)
-CGBAND (not run yet)
-AIDS (not run yet)
-COOL (not run yet)
-SIMWORKER (not run yet)
-POSEBACK (not run yet)
-APHONEST (not run yet)
-WS087 (not run yet)
-WS109 (not run yet)
+PANELGEAR PASS
+SHEDSHADOW PASS
+ROOMMERGE PASS
+HANGARVIEW PASS
+GARAGEVIEW PASS
+HINGE PASS
+CLIP PASS
+WINGSPLIT PASS
+CAGEFIT PASS
+FRAMES PASS
+KNIFE PASS
+INTERIORCUT PASS
+BUGBATCH PASS
+DRAFTING PASS
+QSPARITY PASS
+QSCUT PASS
+WORKBENCH PASS
+COMMITHYGIENE PASS
+QUADWIN PASS
+FIN PASS
+COWL PASS
+NACLAG PASS
+ENGMESH PASS
+JOIN PASS
+GEOPARITY PASS
+WINGROWS PASS
+TIPROW PASS
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+PROPCLEAR PASS
+SPECFIX PASS
+JOINPARITY NO VERDICT | THROW (no GATE line, (exit code 1))
+CREWSEATS PASS
+CREWSYM PASS
+ENGINE PASS
+ENGID PASS
+ENGINEDIALS PASS
+STARTER PASS
+FLOATKIT PASS
+SAVE PASS
+BENCH PASS
+BENCHREPORT PASS
+CGBAND PASS
+AIDS PASS
+COOL PASS
+SIMWORKER PASS
+POSEBACK PASS
+APHONEST PASS
+WS087 PASS
+WS109 PASS [4 shards: PASS,PASS,PASS,PASS]
 GEAR (not run yet)
 BRAKEDRAW (not run yet)
 RETRACT (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 196 / FAIL 29 / NO VERDICT 2 / SKIPPED 38 / not run yet 191 of 456
+totals: PASS 243 / FAIL 30 / NO VERDICT 3 / SKIPPED 38 / not run yet 142 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -672,3 +672,10 @@ totals: PASS 196 / FAIL 29 / NO VERDICT 2 / SKIPPED 38 / not run yet 191 of 456
       [run_gates] 21/22 jobs done · running DERIVED/1 931 s
       [run_gates] 21/22 jobs done · running DERIVED/1 961 s
       [run_gates] 21/22 jobs done · running DERIVED/1 991 s
+--- DESIGNCHECK: FAIL
+   GATE DESIGNCHECK: FAIL
+      FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+--- JOINPARITY: NO VERDICT (THROW (no GATE line, (exit code 1)))
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
