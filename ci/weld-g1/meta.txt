@@ -1,0 +1,5 @@
+job: weld-g1 (* WELD via A0 Integration)
+sha: e6ddc21190ea92cc57f591754a11c1e6ad7f7da7
+ref: claude/weld-wip
+box, after mirflat-1; fresh worktree /workspace/wt-weld-g1; NO build (as the job says: gates --no-build on the committed tree)
+out: claude/ci-results-weld-g1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
