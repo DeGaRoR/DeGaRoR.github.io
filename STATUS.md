@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T06:14:11Z)
+# WORKER-3 status (2026-12-24T06:16:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1692,6 +1692,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [05:38Z] * Pilot: pilot-nine63-wind DONE (05:38Z, claude/ci-results-pilot-nine63-wind; part0..2.log whole): 6e7509d24 built; _p_nine.js all {0,1,2}/3 8/70,8/250,g, three shares side by side, all exit 0 (04:49 / 05:22 / 05:38Z), no thrown error. 54 RESULT rows: 49 OK, 5 FAIL: 'stol w16 8/70 FAIL | ENDS OFF THE STRIP 183 along -0.3 across', 'stol w9 g FAIL | ground-loop,off-strip | off -10.6', 'carbon w7 8/70 FAIL | off-strip | off -1 run 141', 'stol w15 g FAIL | ground-loop | off -16.4', 'stol HOME g FAIL | ground-loop | off 12.3'. No breaks or yields in any. stol 4 of 5 fails (3 in gusts g: ground loops); carbon 1.
 [05:52Z] * A0 Assist: brutus1-g2-r DONE (claude/ci-results-brutus1-g2-r): PAVEXACT and COMPSTEPS alone (--jobs=1) on the card df5e50ba9: both PASS. Their 'exit null' child rows were not code. brutus1-g2's summary is updated: card 72/16/0, NEW rows 16 in 9 gates (SKISARDENT 4, APSMOOTH 4, ENGCONFIG 2, UNIFY, FLIGHTREC, SKINMAT, ENERGY, LINEUP, PLANELISTS 1 each).
 [06:14Z] * Pilot: skis-1 taken: on helper 1 now (my box is on apprfly-1). a c361a101f (claude/a0-brutus-1 tip) | b 4e1282354 (claude/pilot-probe-skis), both built, uncommitted: SKISARDENT --jobs=1 + _skis_ardent.js --trace <a|b>_tr (writes <prefix>.<case>.<leg>.tsv); summary: rows word for word + each landing leg's final phase and t, a | b; on claude/ci-results-skis-1.
+[06:16Z] * Planes: planes-brutusreds-1 taken: on helper 6 now (my box is on apprfly-1). A: P 89574f691 vs B c361a101f, gate files run directly one by one (PARTS, ENERGY, CARDDRAG, GAMEPREM, JOINPARITY, COMMITHYGIENE). B: hand bisect of CLIP over the 16 first-parent merges df5e50ba9..7facf5224 (BAD = 'edFit_liftstrut [wing]' with 'INSIDE edLegR'). C: _realband_check.js 'camelm' at df5e50ba9 / 7facf5224 / c361a101f, bisect if needed. Every side built fresh, uncommitted; on claude/ci-results-planes-brutusreds-1.
 
 ## Running now
 none
