@@ -1,1 +1,43 @@
-RUNNING ground-ab-1
+DONE ground-ab-1: b PASS 9 / FAIL 1 / NO VERDICT 0; m PASS 9 / FAIL 1 / NO VERDICT 0
+sha: 55082706b6b60d2a1dd73ce43e61959bc1238a87 (b, claude/ground-ab-1), HEAD 55082706b6b60d2a1dd73ce43e61959bc1238a87 checked
+m: 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d (b's parent, brutus-1), HEAD 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d checked
+all 10 ids present on both
+
+== b vs m by gate name: GATE lines (every shard)
+SPLAT | b: PASS | m: PASS
+    b: GATE SPLAT: PASS
+    m: GATE SPLAT: PASS
+GROUNDLIB | b: PASS | m: PASS
+    b: GATE GROUNDLIB: PASS
+    m: GATE GROUNDLIB: PASS
+PROGRAMS | b: FAIL | m: FAIL
+    b: GATE PROGRAMS: FAIL (1)
+    m: GATE PROGRAMS: FAIL (1)
+STRIPWORKER | b: PASS | m: PASS
+    b: GATE STRIPWORKER: PASS
+    m: GATE STRIPWORKER: PASS
+BOOT | b: PASS | m: PASS
+    b: GATE BOOT: PASS
+    m: GATE BOOT: PASS
+WORLDRENDER | b: PASS | m: PASS
+    b: GATE WORLDRENDER: PASS
+    m: GATE WORLDRENDER: PASS
+MATONCE | b: PASS | m: PASS
+    b: GATE MATONCE: PASS
+    m: GATE MATONCE: PASS
+ASSETS | b: PASS | m: PASS
+    b: GATE ASSETS: PASS
+    m: GATE ASSETS: PASS
+GFX | b: PASS | m: PASS
+    b: GATE GFX: PASS
+    m: GATE GFX: PASS
+COMMITHYGIENE | b: PASS | m: PASS
+    b: GATE COMMITHYGIENE: PASS
+    m: GATE COMMITHYGIENE: PASS
+
+== Every FAIL row, word for word: NEW (b only), GONE (m only), SAME (both)
+-- PROGRAMS
+  SAME   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  SAME GATE PROGRAMS: FAIL (1)
+
+GROUNDAB1 DONE
