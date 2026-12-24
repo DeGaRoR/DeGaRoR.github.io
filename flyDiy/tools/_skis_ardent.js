@@ -70,12 +70,15 @@ const FUEL_CARD = opt('fuel', 'plan') === 'card';
 function fuelPlan(def, from, to) {
   const S = def.spec;
   if (FUEL_CARD || !S || !S.fuel || !(S.fuel.litres > 0) || (S.energy && S.energy.kind === 'battery')) return null;
-  const engs = Array.isArray(S.engines) && S.engines.length ? S.engines : S.engine ? [S.engine] : [];
-  const burnKgH = engs.reduce((a, e) => a + (C.genEngineThermo(e).burnKgH || 0), 0);
+  // (the solver's own dict: def.params.engine, else the powerplant's - 30_solver's EN; the burn x the engine count, as its tSum)
+  const P = def.params || {}, EN = P.engine || (C.POWERPLANTS && C.POWERPLANTS[P.powerplant] && C.POWERPLANTS[P.powerplant].engine);
+  const nEng = Array.isArray(S.engines) && S.engines.length ? S.engines.length : 1;
+  const burnKgH = EN ? (C.genEngineThermo(EN).burnKgH || 0) * nEng : 0;
   const sh = typeof C.machineSheet === 'function' ? C.machineSheet(def) : null;
   const V = (sh && sh.Vcruise) || null;
-  if (!(burnKgH > 0) || !(V > 0)) return null;
-  const kgL = (S.energy && S.energy.kgL > 0) ? S.energy.kgL : 0.72;
+  if (!(burnKgH > 0) || !(V > 0)) { console.error('_skis_ardent: no fuel plan (burn ' + burnKgH + ' kg/h, cruise ' + V + ' m/s) - the card\'s litres'); return null; }
+  const E = P.energy || S.energy || null, kgL = E && E.kgL > 0 ? E.kgL : 0.72;   // (30_solver's ENERGY: def.params.energy)
+  if (E && E.kind === 'battery') return null;
   const d = Math.hypot(to.x - from.x, to.z - from.z);
   const blockMin = 5 + 1.6 * d / V / 60, resMin = 30;
   const L = Math.min(S.fuel.litres, Math.ceil(0.75 * burnKgH / kgL * (blockMin + resMin) / 60));
