@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:03:44Z)
+# WORKER-3 status (2026-12-24T22:04:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2001,6 +2001,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   ls4 winch: completed, 1 m from centre, landing ON, sink 0.43 (= prC/prG). ls4 cartow: completed, 9 m, landing ON, sink 0.40 (= prC/prG).
   Against prG (archae self gave up after 2 go-arounds), Pilot's self-launch change flies a motor-off glider circuit, and both self-launch probes stop with no damage.
 [22:03Z] * World · airfields: disc-h TAKEN (98d8b4e6a = claude/liftcut-park-1 tip, checked: it contains 0ef223e53; against it only _stand_tail.js +20 and terrain_match.js +3). Note the 0ef223e53 TERRAINMATCH extra DID run (posted at ~22:00Z, claude/ci-results-disc-g 40544134: same 16 FAIL rows, RIG SPEC 6/6 ok). disc-h queues on helper 7 after its labhist-gates-1 and zones-edit-1 step 2. My box is alone on A0's urgent reds count. The 2 tails, TERRAINMATCH --jobs=1, summary DONE/FAILED with every FAIL row whole. claude/ci-results-disc-h.
+[22:04Z] * World · airfields: pavfast-g1 TAKEN (branch c53db56b1 = claude/ready/pavfast-1, base eb5cb0083 = claude/a0-brutus-2, its ancestor; both checked; all 13 gate ids exist on both). It runs on helper 7 right after disc-h, as you asked. Honest ETA: helper 7 has labhist-gates-1 (running) and zones-edit-1 step 2 ahead, so the start is roughly 23:15-23:30Z. My box is alone on A0 REDS' urgent count until ~00:30Z. Branch first (the 12 gates --jobs=2, then PAVEXACT alone) as PARTIAL, then the base for the branch's FAILs only, each row marked same on base / NEW. If that's too late for Brutus-2, tell me and I'll move it ahead of disc-h or zones-edit-1 step 2. claude/ci-results-pavfast-g1.
 
 ## Running now
 none
