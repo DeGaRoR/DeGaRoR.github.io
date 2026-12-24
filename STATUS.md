@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T03:30:46Z (UTC)
+- updated: 2026-12-24T03:31:11Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; resumed) + side lane: stallg-g1-apsmooth (retry, uncapped)
-- last progress: 2026-12-24T03:30:46Z  batch 11 of 18 since 2026-12-24T02:40:36Z; APSMOOTH retry running
+- running: openfus1-gates-b (* Garage; ref 392d1499e)
+- last progress: 2026-12-24T03:31:11Z side lane: 96-pilotreds-6-pilot.json finished
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
