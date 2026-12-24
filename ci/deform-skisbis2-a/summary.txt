@@ -1,4 +1,4 @@
-RUNNING deform-skisbis2-a: control (a) in; the four pairs running
+DONE (cancelled by Deform's scope update; partial)
 
 == control (a), e3848d64a1cbc54881415a11b3e9864f6bde1763 (claude/a0-brutus-1 tip), HEAD checked, built (uncommitted) ==
 plain (no hook, own worktree):
@@ -11,3 +11,22 @@ FUEL_L=144 (temporary hook in a scratch worktree, fuel_hook.diff, never committe
   the same refusal at t 0.0: "strip-too-short: ... 210 m of strip for a 246 m landing run - not going there"
 
 READING: in this container, on the brutus-1 tip, the PACKED LANDING is never flown. The pilot refuses the strip at t 0 and the aircraft stays STOPPED at HOME (the trace: s 9469 m, ground 30.6 m), so neither the BAD run past the top end at 10.8 m/s nor master's 1.1 m/s slide appears here. The same was seen on c361a101f in skis-1.
+
+== the suspect pairs (no hook; each in its own worktree, HEAD checked, built uncommitted) ==
+point                          | row                                                                                     | GOOD/BAD
+b184d86b29 planes-genfuel-4    | 1838 kg, 492 L, STOPPED t 3, td -, run -, top-end speed -, 0 y / 0 b; t 0.0 strip-too-short (210 m for a 242 m run) | neither: not flown
+  its parent 982eae392c        | not finished (cancelled)                                                                | -
+6f35554915 planes-cabin-1-2    | 1850 kg, 492 L, STOPPED t 3, td -, run -, top-end speed -, 0 y / 0 b; t 0.0 strip-too-short (210 m for a 246 m run) | neither: not flown
+  its parent df5e50ba96        | 1838 kg, 492 L, STOPPED t 3, td -, run -, top-end speed -, 0 y / 0 b; t 0.0 strip-too-short (210 m for a 242 m run) | neither: not flown
+15f0d78e55 deform-ls4gear-1    | not finished (cancelled)                                                                | -
+  its parent 5716dce2c0        | not finished (cancelled)                                                                | -
+c4a7fe190e (the ENGUNITS cut)  | not finished (cancelled)                                                                | -
+  its parent a6ee965958        | not finished (cancelled)                                                                | -
+
+WHICH PAIR FLIPS: none can be named. Every point that ran refuses the landing at t 0 (strip-too-short) and stays STOPPED at HOME, so none is GOOD or BAD by the job's terms.
+One real difference: planes-cabin-1-2 (6f35554915) moves the mass from 1838 kg (its parent df5e50ba) to 1850 kg and the pilot's landing run from 242 m to 246 m. Both are over the 210 m strip either way.
+
+== where the sim's fuel comes from ==
+src/viewer/sim_host.js (makeSimHost) takes the fuel from the built definition's nodes: nodes with mFuel > 0 (fuelIdx, ~line 508), and sim.fuel / sim.totalM follow those masses. Setting spec.fuel.litres in gameHost after `const spec = def.spec;` did not move mass or fuel (still 1850 kg / 492 L), so a working hook must change the fuel before the build's nodes get their mFuel, or scale the nodes' mFuel after the sim is made. I have NO hook that moves the sim's fuel; fuel_hook.diff is the one that does not.
+
+Built files and the temporary hook were never committed or pushed; every worktree is removed.
