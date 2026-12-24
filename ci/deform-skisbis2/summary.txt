@@ -1,4 +1,12 @@
-RUNNING deform-skisbis2
-Range: first-parent 9bc7a13a5 (master) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (brutus tip), 73 merges.
-FINDING at the tip e3848d64a (HEAD checked, built): the leg is NOT flown. The game's pilot declines: "0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there" (mass 1850 kg, fuel 492 L, phase STOPPED at t 3 s, no touchdown, no damage). The reported capsize at 14.5 m/s does not reproduce at this tip.
-Master 9bc7a13a5: running (the leg is flown; it takes >10 min).
+DONE stopped: tip leg not flown (strip-too-short)
+
+Stopped on WORKER-3's word (Deform asked). Rows held; each marked. All runs: node tools/_skis_ardent.js --case skis_packed --legs land --trace out/<sha8>, HEAD checked at each point, built, uncommitted.
+
+[DECLINED] unpatched e3848d64a (brutus tip): 1850 kg, 492 L, phase STOPPED at t 3 s, no touchdown, no damage. The pilot says: "0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there". (out/unpatched_e3848d64.txt)
+[NO ROW] master 9bc7a13a5: no flown row. The unpatched master run was still flying when the ALTI-UPRUN instruction arrived, so I stopped it to redo it patched; the patched master point was then cut from the job. Nothing to report for master.
+[flown-BAD] patched e3848d64a (ALTI-UPRUN applied + FUEL_L hook present but not set, i.e. the card's fuel): 1850 kg, 492 L, phase ROLLOUT t 754.6 s, damage OVER "an impact of 9 g" (14940 yields, 70 breaks); first yield t 749.35 in ROLLOUT at 10.84 m/s (tail at s 207 m of the 210 m strip); "751.4 capsized: on its back in ROLLOUT at 14.5 m/s (bank 90 deg)"; touchdown distance, touchdown speed/sink and run are not filled ('td - m in', roll '-') because the leg ended in the capsize. Earlier says: "249.3 strip-short: 210 m of strip for a 246 m landing run - landing short-field, no margin", "646.3 slip: high on energy on the short final (+14.2 m at idle)". This reproduces Deform's failure (past the top end at ~10.8 m/s, capsized at 14.5 m/s). (out/e3848d64.txt, out/e3848d64.skis_packed.land.tsv)
+[STOPPED, no result] patched 982eae392 plain, patched b184d86b2 plain, patched e3848d64a FUEL_L=144: killed by the stop (exit 143) before any result line; their logs are kept as out/stopped_*.txt.
+
+No verdict on fuel alone versus genfuel-4's change: the runs that would decide it were stopped.
+
+The temporary edits at each point (never committed): out/<sha8>.local.diff (the ALTI-UPRUN patch from git diff c361a101f 94b8f4cc9 -- flyDiy/src/core/43_pilot.js, plus the FUEL_L hook in tools/_tour_lib.js gameHost: const spec = process.env.FUEL_L ? C.genSpecAtFuel(def.spec, +process.env.FUEL_L) : def.spec).

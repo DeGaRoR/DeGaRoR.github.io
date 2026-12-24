@@ -1,0 +1,6 @@
+ARDENT {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1850,"fuelL":492,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":3,"maxSkiSinkCm":0,"maxSoftZcm":0,"skiPos":[0],"landing":null,"stopLeft":-9364,"says":["0.0 strip-too-short: Ardent Altiport has 210 m of strip for a 246 m landing run - not going there"],"wallS":19}
+
+mt_strip: 210 x undefined m, ends 1020.0 / 1038.9 m; persona expert
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_packed | packed | 1850 | landing | STOPPED, td - m in | - | - | sink - m/s | -9364 | 0 / 0 | 0 | 0 y / 0 b |
