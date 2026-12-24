@@ -3,12 +3,16 @@ reds-fcff-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard),
 build: none (built files as committed)
 bisect1.log: (no GATE line)  (running)
 bisect2.log: (no GATE line)  (running)
+pre_390d34050.log: (no GATE line)  (running)
 pre_48f99e90d.log: (no GATE line)  (running)
 pre_58785f053.log: (no GATE line)  (running)
 pre_7da4f5836.log: (no GATE line)  (running)
-probe_48f99e90d.log: (no GATE line)  (running)
+pre_cbbdbb88f.log: (no GATE line)  (running)
+probe_390d34050.log: (no GATE line)  (running)
+probe_48f99e90d.log: GATE FRAMECOST: FAIL (11)  (running)
 probe_58785f053.log: GATE FRAMECOST: FAIL (2)  (running)
 probe_7da4f5836.log: GATE FRAMECOST: FAIL (11)  (running)
+probe_cbbdbb88f.log: GATE FRAMECOST: FAIL (11)  (running)
 run.log: (no GATE line)  (running)
 
 
