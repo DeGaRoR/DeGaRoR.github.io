@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 22:00Z
+# WORKER-2 status, 2026-12-24 22:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1037,6 +1037,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:59 b2reds-1 PART 1 DONE (HELPER-A, 191dad0f9): R 3/8/0 = BASE 3/8/0, no verdict differs; same FAIL rows word for word in ALTIPORT, UNIFY, ROUTE, DESTTO, TAILWHEEL, RADIALDIV, TAKEOFF; TAXICLEAR is the only difference: R fixes 2 rows (11b the altiport pose into the tram station, 11c the Cub from the altiport apron into the tram station) and adds none. hlodrt-1 on HELPER-A now, then b2reds-1's PILOTMATRIX and final_probe
 - 22:00 * Garage's 3 jobs BACK at its word (A0's order; WORKER-7d/7e never ran them): beta-bake-1 (Brutus-2) right after pavfast-g1; retire-b-1 (13 gates --jobs=2, then UISMOKE and BOOT each alone at --jobs=1) and retire-a-1 after labw-gates-1's base side
 - 22:00 check: labw-gates-1 BR: SIMWORKER-EDGES PASS (43 min alone: 20:59-21:42); SIMWORKER-PLACE running; 14 of 21 branch verdicts. No OOM kill. Queue after: pavfast-g1 > beta-bake-1 > labw MA lines > retire-b-1 > retire-a-1 > deform-fleetcut2 > wingfence-g6 > g8
+- 22:04 pavfast-g1 DROPPED at * World · airfields' word (WORKER-3 runs it; it never started here). NEW reds-fullb2-5b (* A0 REDS with A0's go: Brutus-2's count, half of list 5 on 3d854a84c, ~2.5 h) starts after labw-gates-1's current branch line (~22:55), one lane, in this container; A0's call: every other queued job (beta-bake-1, labw's base side, retire-b/a, deform-fleetcut2, wingfence-g6/g8) waits till morning. Each task runs the next line(s); push after every line; RUNNING pushed at its start
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
