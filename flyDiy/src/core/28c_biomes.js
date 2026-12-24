@@ -146,13 +146,36 @@ const BIOMES = (() => {
     // FOREST-EDGE (KNOBS edge*): the signed distance to the forest's edge (+ in, - out, m) over `isForest(x, z)` - a chamfer
     // field per tile, cached, read bilinear; the renderer's tree fill and tools/veg_bench.js build it on the same test
     B.edgeOn = true;
+    // TREE-FLAT (Perf Lead 24 Dec): A TILE IN SLICES. One tile is n x n isForest reads (48 x 48 at the shipped knobs, 5-10 ms on
+    // the 3080) and the woodland fill's walk met them inside ONE lattice point: the 3080 profile's longest fill steps were 17-34 ms
+    // of walk, 93 % of it these builds, against a 9.3 ms grant. `at.hold` (an object, set by a sliced caller): a cold tile THROWS it
+    // ({ ti, tj } filled) instead of building; the caller builds it with at.warm(ti, tj, until) - the same reads in the same order,
+    // a row of cells at a time, resumed until done (`pend`) - and reads the point again. Without a hold (every other reader) a cold
+    // tile is built at once as before, a tile half-warmed finished first. The same S to the bit either way.
     B.edgeField = isForest => {
-      let K, c, T, M, n, ver = -1; const cache = new Map();
-      const lay = () => { K = B.knobs(); c = K.edgeCell; T = K.edgeTile; M = Math.ceil(K.edgeMargin / c); n = Math.round(T / c) + 2 * M; cache.clear(); ver = B.kver; };   // (again on a setKnobs: the cell, the tile, the margin)
+      let K, c, T, M, n, ver = -1; const cache = new Map(), pend = new Map();
+      const lay = () => { K = B.knobs(); c = K.edgeCell; T = K.edgeTile; M = Math.ceil(K.edgeMargin / c); n = Math.round(T / c) + 2 * M; cache.clear(); pend.clear(); ver = B.kver; };   // (again on a setKnobs: the cell, the tile, the margin)
       lay();
+      const BIG = 1e6;
+      const start = (ti, tj) => ({ ox: ti * T - M * c, oz: tj * T - M * c, F: new Uint8Array(n * n), Din: new Float32Array(n * n), Dout: new Float32Array(n * n), j: 0 });
+      // the cells' rows from p.j on; past `until` (performance.now) after a row it stops - false: not done (one row at least each call)
+      const rows = (p, until) => {
+        const { ox, oz, F, Din, Dout } = p;
+        while (p.j < n) {
+          const j = p.j;
+          for (let i = 0; i < n; i++) { const k = j * n + i; F[k] = isForest(ox + (i + 0.5) * c, oz + (j + 0.5) * c) ? 1 : 0; Din[k] = F[k] ? BIG : 0; Dout[k] = F[k] ? 0 : BIG; }
+          p.j++;
+          if (p.j < n && until !== Infinity && performance.now() > until) return false;
+        }
+        return true;
+      };
       const build = (ti, tj) => {
-        const ox = ti * T - M * c, oz = tj * T - M * c, F = new Uint8Array(n * n), Din = new Float32Array(n * n), Dout = new Float32Array(n * n), BIG = 1e6, a = c, b = c * Math.SQRT2;
-        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i; F[k] = isForest(ox + (i + 0.5) * c, oz + (j + 0.5) * c) ? 1 : 0; Din[k] = F[k] ? BIG : 0; Dout[k] = F[k] ? 0 : BIG; }
+        const pk = ti * 100003 + tj; let p = pend.get(pk); if (p) pend.delete(pk); else p = start(ti, tj);
+        rows(p, Infinity);
+        return finish(p);
+      };
+      const finish = p => {
+        const { ox, oz, F, Din, Dout } = p, a = c, b = c * Math.SQRT2;
         for (const D of [Din, Dout]) {
           for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i; if (!D[k]) continue; let v = D[k];
             if (i > 0) v = Math.min(v, D[k - 1] + a); if (j > 0) { v = Math.min(v, D[k - n] + a); if (i > 0) v = Math.min(v, D[k - n - 1] + b); if (i < n - 1) v = Math.min(v, D[k - n + 1] + b); } D[k] = v; }
@@ -164,12 +187,25 @@ const BIOMES = (() => {
       const at = (x, z) => {
         if (ver !== B.kver) lay();
         const ti = Math.floor(x / T), tj = Math.floor(z / T), key = ti * 100003 + tj;
-        let t = cache.get(key); if (!t) { if (cache.size > 512) cache.clear(); t = build(ti, tj); cache.set(key, t); }
+        let t = cache.get(key); if (!t) { if (at.hold) { at.hold.ti = ti; at.hold.tj = tj; throw at.hold; } if (cache.size > 512) cache.clear(); t = build(ti, tj); cache.set(key, t); }
         const u = (x - t.ox) / c - 0.5, v = (z - t.oz) / c - 0.5, i = Math.max(0, Math.min(n - 2, Math.floor(u))), j = Math.max(0, Math.min(n - 2, Math.floor(v)));
         const fu = u - i, fv = v - j, k = j * n + i, S = t.S;
         return (S[k] * (1 - fu) + S[k + 1] * fu) * (1 - fv) + (S[k + n] * (1 - fu) + S[k + n + 1] * fu) * fv;
       };
-      at.clear = () => cache.clear();
+      at.clear = () => { cache.clear(); pend.clear(); };
+      at.hold = null;
+      // the tile (ti, tj) built in slices: true once it is in the cache (the cache's own rule as at()'s: past 512 tiles it starts again)
+      at.warm = (ti, tj, until) => {
+        if (ver !== B.kver) lay();
+        const key = ti * 100003 + tj;
+        if (cache.has(key)) return true;
+        let p = pend.get(key); if (!p) { p = start(ti, tj); pend.set(key, p); }
+        if (!rows(p, until)) return false;
+        pend.delete(key);
+        if (cache.size > 512) cache.clear();
+        cache.set(key, finish(p));
+        return true;
+      };
       return at;
     };
     // the canopy a tree d m inside the edge stands at (null: the map's own): `canIn` the interior's, read by the caller
