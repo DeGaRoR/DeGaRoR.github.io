@@ -1,1 +1,114 @@
-RUNNING since 2026-12-24T17:21:09Z on WORKER-4: branch then base
+DONE labw-gates-2 (WORKER-4): branch claude/ready/lab-workers-2 cbb9f096ae 15/3/0 vs base claude/ready/lab-workers-1 92415437bc 14/4/0 (P/F/NV of 18)
+Each side built (never committed), run alone on WORKER-4, --jobs=2 --verbose. Verdicts only from each gate's own GATE line(s); a sharded gate is FAIL if any shard's GATE line is FAIL. No GATE line = NO VERDICT.
+
+gate | branch | base
+STAGES | PASS | PASS
+COMMITHYGIENE | PASS | PASS
+SHEETWORKER | PASS | PASS
+ACCEPT | PASS | PASS
+BENCH | PASS | PASS
+BENCHTIME | PASS | FAIL
+BENCHTORN | PASS | PASS
+BENCHREPORT | PASS | PASS
+JOINPARITY | PASS | PASS
+DRIVE-TRIP | PASS | PASS
+PREMISES | PASS | PASS
+LINEUP | FAIL (6) | FAIL (6)
+TAXICLEAR | FAIL (9), FAIL (2), FAIL (1), PASS | FAIL (9), FAIL (2), FAIL (1), PASS
+PARKED | PASS | PASS
+SIMWORKER-START | PASS | PASS
+SIMWORKER-PAGE | PASS | PASS
+LAZY | FAIL (1) | FAIL (1)
+LABEND | PASS | PASS
+
+FAIL rows, word for word, by gate (B = branch, A = base):
+== BENCHTIME
+  A: FAIL   cessna172r_2026-11-08: the bench check in 6265 ms (<= 6000)
+  A: FAIL   cessna172r_2026-11-08: the wing loading, computed, in 9601 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+== LINEUP
+  B: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  B: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  B: FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  B: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  B: FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  B: FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  A: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  A: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  A: FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  A: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  A: FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  A: FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+== TAXICLEAR
+  B: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  B: FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  B: FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  B: FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  B: FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  B: FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  B: FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  B: FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  B: FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  B: FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  B: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  B: FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  A: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  A: FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  A: FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  A: FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  A: FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  A: FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  A: FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  A: FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  A: FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  A: FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  A: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  A: FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+== LAZY
+  B: FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  A: FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+
+Rows that differ between the sides (matched by text with numbers masked; values shown from each side):
+  BENCHTIME only on base: FAIL   cessna172r_2026-11-08: the bench check in 6265 ms (<= 6000)
+  BENCHTIME only on base: FAIL   cessna172r_2026-11-08: the wing loading, computed, in 9601 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+
+run_gates summary table, branch:
+TAXICLEAR FAIL   647.5 s  [4 shards]
+LINEUP    FAIL   457.9 s
+SIMWORKER-START PASS    14.8 s
+DRIVE-TRIP PASS   187.2 s
+LABEND    PASS   146.3 s
+COMMITHYGIENE PASS    12.9 s
+JOINPARITY PASS   166.8 s
+BENCH     PASS    40.2 s
+BENCHTORN PASS   300.6 s
+BENCHTIME PASS    51.1 s
+BENCHREPORT PASS     0.1 s
+SHEETWORKER PASS    34.4 s
+SIMWORKER-PAGE PASS  1592.3 s
+PREMISES  PASS    90.4 s
+PARKED    PASS   813.3 s
+ACCEPT    PASS   416.7 s
+STAGES    PASS   193.5 s
+LAZY      FAIL   170.9 s
+BATTERY: FAIL — never deliver red.
+
+run_gates summary table, base:
+TAXICLEAR FAIL   784.0 s  [4 shards]
+LINEUP    FAIL   393.5 s
+SIMWORKER-START PASS    17.8 s
+DRIVE-TRIP PASS   255.4 s
+LABEND    PASS   143.5 s
+COMMITHYGIENE PASS    14.6 s
+JOINPARITY PASS   211.0 s
+BENCH     PASS    50.3 s
+BENCHTORN PASS   258.7 s
+BENCHTIME FAIL    52.9 s
+BENCHREPORT PASS     0.1 s
+SHEETWORKER PASS    31.4 s
+SIMWORKER-PAGE PASS  1516.3 s
+PREMISES  PASS   107.6 s
+PARKED    PASS   775.8 s
+ACCEPT    PASS   381.6 s
+STAGES    PASS   224.9 s
+LAZY      FAIL   138.5 s
+BATTERY: FAIL — never deliver red.
