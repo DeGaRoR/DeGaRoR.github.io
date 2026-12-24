@@ -1,0 +1,2 @@
+row  off list          name                          | SM     worst  circ | flown (gate circuit, half tanks) | join errs | file
+56      wip           Skymaster                     |   12.8   12.8  ok  | completed 266 s | 0 | builds/player/skymaster_2026-12-21.json

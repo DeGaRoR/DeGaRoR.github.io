@@ -1,1 +1,1 @@
-RUNNING planes-c337-1 (started 04:52:28): P 686eb8353 then B d2f7ac3db, each built (never committed); 75 gates, the cardsweep / geargap / pilot_trace checks on P
+RUNNING planes-c337-1 (09:44Z): the P side is done (P_L01.log: 98 GATE lines, 19 FAIL, 3 memory kills: ENGHEADS-PAGE and OPENORDER shards 0 and 1 killed, DERIVED shards 6 and 11 cut at 1800 s - no verdict yet, to be re-run alone); now the card checks on P, then the B side
