@@ -65,8 +65,12 @@ const GROUND_V2 = (() => {
   // THE VARY'S NOISE FROM A TEXTURE too (item 2: the vary - 28b gfShade's 4 value noises, 16 hashes - and its hue turn were ~0.8 ms at w15):
   // one gfVnoise wrapped every P cells, 8 texels a cell (P 64: 512^2 half floats, 0.5 MiB), read where gfShade read it - the function's
   // own text with gfVnoise( -> v2VN( (so its octaves, offsets and weights stay 28b's). Behind ?v2vary=1, apart from ?v2noise=1
-  const NOISE = { on: false, K: 8, R: 1024, tex: null, vary: false, P: 64, RV: 512, vtex: null, ms: 0 };
-  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); NOISE.vary = /[?&]v2vary=1(&|$)/.test(location.search); } catch (e) {}
+  // LAZY COLOUR (item 4a, A0 24 Dec; ?v2lazy=1 until the 1060 A/B): stage 1's colour block computes only what the pixel keeps - the bank's
+  // row (v2C(1)) once a pixel and only where bank > 0 (it was one a slot everywhere: mix(a, b, 0) is a), a derived code's row (12 / 13 / 14)
+  // only where its split is over 0 (and its own alone at 1), the near or far triple alone outside the detail band (gV2fb 0 / 1). The
+  // arithmetic kept is the same; off, the text is as it was
+  const NOISE = { on: false, K: 8, R: 1024, tex: null, vary: false, P: 64, RV: 512, vtex: null, ms: 0, lazy: false };
+  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); NOISE.vary = /[?&]v2vary=1(&|$)/.test(location.search); NOISE.lazy = /[?&]v2lazy=1(&|$)/.test(location.search); } catch (e) {}
   const BKV = '\n  float bkV(float px, float pz, int P){   // gfVnoise, the lattice wrapped every P cells\n' +
     '    int iu = int(floor(px)), iw = int(floor(pz)); float tu = px - float(iu), tw = pz - float(iw);\n' +
     '    tu = tu * tu * (3.0 - 2.0 * tu); tw = tw * tw * (3.0 - 2.0 * tw);\n' +
@@ -230,7 +234,11 @@ ${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE ab
 #ifdef GS_V2NOTRI
     vec3 c = mix(uV2NA[i].rgb, uV2FA[i].rgb, gV2fb);
 #else
-    vec3 c = mix(v2Tri(uV2NA[i], uV2NB[i], uV2NC[i], m1, m2), v2Tri(uV2FA[i], uV2FB[i], uV2FC[i], m1, m2), gV2fb);
+    ${NOISE.lazy ? `vec3 c;
+    if (gV2fb <= 0.0) c = v2Tri(uV2NA[i], uV2NB[i], uV2NC[i], m1, m2);
+    else if (gV2fb >= 1.0) c = v2Tri(uV2FA[i], uV2FB[i], uV2FC[i], m1, m2);
+    else c = mix(v2Tri(uV2NA[i], uV2NB[i], uV2NC[i], m1, m2), v2Tri(uV2FA[i], uV2FB[i], uV2FC[i], m1, m2), gV2fb);`
+    : 'vec3 c = mix(v2Tri(uV2NA[i], uV2NB[i], uV2NC[i], m1, m2), v2Tri(uV2FA[i], uV2FB[i], uV2FC[i], m1, m2), gV2fb);'}
 #endif
 #ifndef GS_V2NOVARY
     vec4 V = uSVary[i];
@@ -257,12 +265,21 @@ ${pools ? `#define V2_POOLS
   int v2CodeAt(ivec2 cell, ivec2 gmax){ return int(texelFetch(uGPackB, clamp(cell, ivec2(0), gmax), 0).g * 255.0 + 0.5); }
   // a slot's colour: the derived codes (6 -> 12 cliff by slope, 8 -> 13 old forest and 7 -> 14 dense scrub by canopy)
   // blended by their splits, the bank's share (non-mineral codes only: scree and rock keep theirs) given to slot 1's row
+${patch && NOISE.lazy ? `  vec3 gV2bankC = vec3(0.0);   // (LAZY: the bank's row, once a pixel where bank > 0 - v2Ground)
   vec3 v2ColOf(int c, float sC, float sO, float sD, float bank){
+    vec3 a;
+    if (c == 6) { if (sC >= 1.0) a = v2C(12); else if (sC > 0.0) a = mix(v2C(6), v2C(12), sC); else a = v2C(6); }
+    else if (c == 8) { if (sO >= 1.0) a = v2C(13); else if (sO > 0.0) a = mix(v2C(8), v2C(13), sO); else a = v2C(8); }
+    else if (c == 7) { if (sD >= 1.0) a = v2C(14); else if (sD > 0.0) a = mix(v2C(7), v2C(14), sD); else a = v2C(7); }
+    else a = v2C(c);
+    if (c != 5 && c != 6 && bank > 0.0) a = mix(a, gV2bankC, bank);
+    return a;
+  }` : `  vec3 v2ColOf(int c, float sC, float sO, float sD, float bank){
     vec3 a = v2C(c);
     if (c == 6) a = mix(a, v2C(12), sC); else if (c == 8) a = mix(a, v2C(13), sO); else if (c == 7) a = mix(a, v2C(14), sD);
     if (c != 5 && c != 6) a = mix(a, v2C(1), bank);
     return a;
-  }
+  }`}
   int v2DomOf(int c, float sC, float sO, float sD, float bank){
     if (bank > 0.5 && c != 5 && c != 6) return 1;
     if (c == 6 && sC > 0.5) return 12; if (c == 8 && sO > 0.5) return 13; if (c == 7 && sD > 0.5) return 14;
@@ -355,7 +372,7 @@ ${pools ? `#define V2_POOLS
       int dc = dk >= 0 ? v2DomOf(dk, sC, sO, sD, bank) : 0;
       float per = max(uSMatM[dc].x, 0.5) * 6.0;   // (the splat's period: 2x of the recipe's, sMat)
       gV2n1 = v2MixN(xz, per); gV2n2 = v2MixN(xz + vec2(101.0, -77.0), per * 1.61);
-      gV2sh = ${NOISE.vary ? 'v2Shade' : 'gfShade'}(xz, uSVary[dc].z); }   // (no #if inside this block: GATE SPLAT strips it to its first #endif)
+      gV2sh = ${NOISE.vary ? 'v2Shade' : 'gfShade'}(xz, uSVary[dc].z);${patch && NOISE.lazy ? ' if (bank > 0.0) gV2bankC = v2C(1);' : ''} }   // (no #if inside this block: GATE SPLAT strips it to its first #endif)
 #endif
     vec3 col = vec3(0.0); float wt = 0.0, wd = -1.0; int dom = -1;
 #ifdef GS_V2ONECODE
