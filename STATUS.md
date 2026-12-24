@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-24T06:21:40Z
-RUNNING: idle since 06:19Z
+2026-12-24T06:43:16Z
+RUNNING: stone-walk-1 since 06:43Z (World rocks: b side f48c56ea4, 9 gates then FRAMECOST alone)
 QUEUE PLACES: 1 WORKER-4: idle since 06:19Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: FREE / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: deform-ulretract (Deform; FIX 8437f04d4 vs BASE c361a101f, ULTRALIGHT+COMMITHYGIENE --jobs=1) / 7 helper 25: reds-pre-1 (A0 REDS; 6c900227b, 20 gates --jobs=2, no build)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
