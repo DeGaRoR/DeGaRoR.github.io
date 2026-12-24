@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T21:39:15Z
+2026-12-24T21:45:51Z
 RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
 QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) then b3trio-1 (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) / 5 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built) / 6 helper 26: phys-stabtie-1 RUNNING since 21:39Z (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) / 7 WORKER-4 next (if helpers still not started): deform-sz2core M (~13.6 h) / 8 WORKER-4 then: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2) / 9 WORKER-4 then: ws365-b-1 (* World: A 0685269677 vs B 88761dc5a, 7 gates --jobs=1 + HWCOV --selftest on A)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- wxwarm-6 DONE (helper 20, 285eb5c89): 1ecd0440e HONESTY PASS, MICRO PASS, END 0
 - backgrade-1 (* Pilot ~14:25Z, 'run it next'): L0 9dd3c0c0c vs L1 fc78afa8c (BACK-GRADE), LINEUP,ALTIPORT,UNIFY,WS109,SKISARDENT,TAILWHEEL,SLOPE --jobs=2 built -> helper 8 at once (WORKER-4 on skichain-1 z; its partial is pushed)
 - ring-ab-1 (A0 Integration for * Perf Lead ~15:14Z, urgent brutus-1 blocker): _ring_ab.js (from ab4276dfa) on D c361a101f, E c3e527099, A ab4276dfa, B ab4276dfa ringbud=150, C 3cd9b9de8, F 9bc7a13a5, each built, gfx=laptop; WORKER-4 since 15:16Z, alone: skichain-1 z's trace paused by SIGSTOP (0.9 GB) and resumed after
 - reds-pre-2 DONE (WORKER-4 from helper 23's reds-pre-1-built ba6a9ab3c, pushed 8b097ca3f): built 6c900227b, END 1, 19 gates 14/5/0 (OPENORDER shard 0 OOM -> PASS alone). FAIL MEDIA (build-caused), BETA, JOINPARITY, ENGUNITS, MISSIONFEAS. DERIVED (extra): Baron, PC-6 on Wiplines, Ultralight twin on floats
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - b3trio-1 (* Pilot ~21:30Z): P side only, A 2ae6f0be1 (7 gates), C 670f59780 (10), B 3fc6b50ed (7 + _ws109_check.js --selftest); queued on helper 20 after flr-b2
 - ws365-b-1 (* World ~21:35Z): A world/ws365-b 068526967 vs B 88761dc5a, HWCOV,ROUNDTRIP,FLIGHTREC,SCENERYLIGHTS,BOOT,UISMOKE,COMMITHYGIENE --jobs=1 (ROUNDTRIP alone) + HWCOV --selftest on A; queued (no free helper)
 - phys-stabtie-1 CLAIMED by helper 26 (534fb832d, 21:39Z, checked); dropped from WORKER-4's fallback
+- t2-joint-2 branch gates done 21:45Z (exit 1): 22 PASS / 6 FAIL (HITBOX, LINEUP 6, MEDIA, PLANELISTS, TAXICLEAR 3 shards red) / RWYTREES shard 1 ETIMEDOUT 1800 s (others PASS) = NO VERDICT so far -> one uncapped rerun alone at the end (both sides if needed)
