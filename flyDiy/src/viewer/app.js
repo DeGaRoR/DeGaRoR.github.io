@@ -25245,14 +25245,14 @@
   // through KHR_parallel_shader_compile), its meshes hidden till then; the screen waits on 'props' as before. Without the
   // extension (node, old drivers) nothing changes. 10 s at most
   if (LABQ('proplinks=1') && typeof window !== 'undefined') {
-    const PL = LAB.propLinks = { n: 0, ms: 0, worst: 0, timedOut: 0 };
+    const PL = LAB.propLinks = { n: 0, ms: 0, worst: 0, timedOut: 0, at: [] };   // (at: [landed, linked] page ms a landing - the pop check)
     window.FLYDIY_PROP_LINK = g => {
       const ext = renderer && renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
       if (!ext || typeof renderer.compileAsync !== 'function' || !camera || !scene) return null;
       const t0 = performance.now();
       let cap; const capP = new Promise(res => { cap = setTimeout(() => { PL.timedOut++; res(); }, 10000); });
       return Promise.race([Promise.resolve().then(() => renderer.compileAsync(g, camera, scene)), capP])
-        .then(() => { clearTimeout(cap); const ms = performance.now() - t0; PL.n++; PL.ms += Math.round(ms); if (ms > PL.worst) PL.worst = Math.round(ms); },
+        .then(() => { clearTimeout(cap); const ms = performance.now() - t0; PL.n++; PL.ms += Math.round(ms); if (ms > PL.worst) PL.worst = Math.round(ms); if (PL.at.length < 200) PL.at.push([Math.round(t0), Math.round(t0 + ms)]); },
               e => { clearTimeout(cap); console.warn('prop links:', e && e.message); });
     };
   }
