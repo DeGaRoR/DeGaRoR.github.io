@@ -176,7 +176,7 @@ async function pageRun() {
         e.draws++; e.side.add(m && m.side);
         try { const idx = geo.index, pos = geo.attributes.position, n = grp ? grp.count : (idx ? idx.count : pos.count), inst = o && o.isInstancedMesh ? o.count : 1;
           e.tris += Math.floor(Math.min(n, idx ? idx.count : pos.count) / 3) * inst;
-          if (!seen.has(geo)) { seen.add(geo); e.verts += pos.count; if (!idx) e.nonIdx++; let b = idx ? idx.array.byteLength : 0;
+          if (!seen.has(geo)) { seen.add(geo); if (/^aircraft/.test(k)) (e.geos || (e.geos = [])).push(geo); e.verts += pos.count; if (!idx) e.nonIdx++; let b = idx ? idx.array.byteLength : 0;
             for (const an in geo.attributes) { const a = geo.attributes[an]; b += (a.array ? a.array.byteLength : 0); e.attrs.add(an + (a.itemSize ? a.itemSize : '')); } e.geoKB += b / 1024; } } catch (er) {}
         return rb.apply(this, arguments); };
       const ver = new Map(), ownOf = new Map(); if (rec.scene) rec.scene.traverse(o => { if (!o.isMesh || !o.geometry) return; const m = Array.isArray(o.material) ? o.material[0] : o.material;
@@ -187,7 +187,12 @@ async function pageRun() {
         const add = (an, at) => { if (!ver.has(at) || at.version === ver.get(at)) return; const e = upd[k] || (upd[k] = { attrs: new Set(), kb: 0, n: 0 }); e.n++; e.attrs.add(an);
           const r = at.updateRanges && at.updateRanges.length ? at.updateRanges.reduce((s, q) => s + q.count, 0) * (at.array.BYTES_PER_ELEMENT || 4) : at.array.byteLength; e.kb += r / 1024; };
         for (const an in o.geometry.attributes) add(an, o.geometry.attributes[an]); if (o.geometry.index) add('index', o.geometry.index); }); } }
-    const ownRows = Object.entries(own).sort((a, b) => b[1].tris - a[1].tris).map(([k, e]) => ({ k, draws: e.draws, tris: e.tris, verts: e.verts, geoKB: Math.round(e.geoKB), nonIdx: e.nonIdx, side: [...e.side].join('/'), attrs: [...e.attrs].join(',') }));
+    // THE WELD: the vertices an aircraft owner would keep if every vertex identical in ALL its attributes (bit for bit) were
+    // shared - and in position + normal + uv alone, and in position alone (what the other attributes cost in sharing)
+    const weld = geos => { const out = { all: 0, pnu: 0, p: 0 }; if (!geos) return out; for (const g of geos) { const A = g.attributes, n = A.position.count, names = Object.keys(A);
+      const key = (list, i) => { let s = ''; for (const an of list) { const a = A[an]; if (!a || !a.array) continue; const it = a.itemSize; for (let c = 0; c < it; c++) s += a.array[i * it + c] + ','; } return s; };
+      for (const [f, list] of [['all', names], ['pnu', ['position', 'normal', 'uv']], ['p', ['position']]]) { const S = new Set(); for (let i = 0; i < n; i++) S.add(key(list, i)); out[f] += S.size; } } return out; };
+    const ownRows = Object.entries(own).sort((a, b) => b[1].tris - a[1].tris).map(([k, e]) => ({ k, draws: e.draws, tris: e.tris, verts: e.verts, geoKB: Math.round(e.geoKB), nonIdx: e.nonIdx, side: [...e.side].join('/'), attrs: [...e.attrs].join(','), weld: e.geos ? weld(e.geos) : null }));
     // the profile by file (self time), and the top functions
     const byFile = {}, byFn = {}; { const nodes = new Map(prof.nodes.map(n => [n.id, n])); const dts = prof.timeDeltas;
       for (let i = 0; i < prof.samples.length; i++) { const n = nodes.get(prof.samples[i]), cf = n.callFrame, f = (cf.url || '(v8)').replace(/^.*flyDiy[\\/]/, '').split('?')[0], dt = (dts[i + 1] || dts[i]) / 1000;
@@ -207,7 +212,8 @@ async function pageRun() {
     console.log('   by file (ms a frame): ' + row.files.map(([k, x]) => k + ' ' + x).join(' | '));
     console.log('   by function: ' + row.fns.map(([k, x]) => x + ' ' + k).join(' | '));
     console.log('   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):');
-    for (const o of ownRows.slice(0, 30)) console.log('     ' + String(o.draws).padStart(4) + String(o.tris).padStart(8) + String(o.verts).padStart(8) + String(o.geoKB).padStart(7) + String(o.nonIdx).padStart(4) + '  ' + o.side.padEnd(5) + ' ' + o.k + '  [' + o.attrs + ']');
+    for (const o of ownRows.filter((o, i) => i < 30 || o.weld)) console.log('     ' + String(o.draws).padStart(4) + String(o.tris).padStart(8) + String(o.verts).padStart(8) + String(o.geoKB).padStart(7) + String(o.nonIdx).padStart(4) + '  ' + o.side.padEnd(5) + ' ' + o.k + '  [' + o.attrs + ']' + (o.weld ? '  WELD all ' + o.weld.all + ' / pos+nrm+uv ' + o.weld.pnu + ' / pos ' + o.weld.p : ''));
+    { const ac = ownRows.filter(o => o.weld); console.log('   AIRCRAFT WELD: verts ' + ac.reduce((q, o) => q + o.verts, 0) + ', unique by all attributes ' + ac.reduce((q, o) => q + o.weld.all, 0) + ', by pos+nrm+uv ' + ac.reduce((q, o) => q + o.weld.pnu, 0) + ', by pos ' + ac.reduce((q, o) => q + o.weld.p, 0) + '; tris ' + ac.reduce((q, o) => q + o.tris, 0) + ', geo MB ' + r2(ac.reduce((q, o) => q + o.geoKB, 0) / 1024)); }
     console.log('   OWNERS TOTAL: draws ' + ownRows.reduce((s, o) => s + o.draws, 0) + ', tris ' + ownRows.reduce((s, o) => s + o.tris, 0) + ', geo MB ' + r2(ownRows.reduce((s, o) => s + o.geoKB, 0) / 1024));
     console.log('   BUFFER UPLOADS a frame (median): ' + row.bufCalls + ' calls, ' + row.bufKB + ' KB; attributes updated on the census frame, by owner: ' + row.updates.slice(0, 20).map(u => u.k + ' ' + u.kb + ' KB (' + u.n + ': ' + u.attrs + ')').join(' | '));
     if (P.errors.length) console.log('   errors: ' + P.errors.slice(0, 3).join(' | ').slice(0, 500));
