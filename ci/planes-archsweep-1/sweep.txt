@@ -3,3 +3,7 @@ cub              |   17.5    3.1  ok    0.285   0.000  -0.892 |   17.5    3.1  o
 pietenpol        |   17.6   14.2  ok        -       -       - |   20.1   14.0  ok    0.480   0.000  -0.881 |    2.4 |   0  | completed 359 s
 tigermoth        |    5.8   -0.0  ok        -  -0.350       - |    9.3   -2.2  ok   -0.116   0.000  -1.121 |    3.5 |   0  | completed 346 s
 stearman         |    5.8    0.8  ok        -  -0.550       - |   10.6    3.7  ok    0.101   0.000  -0.901 |    4.8 |   0  | completed 299 s
+camel            |   17.3    7.0  ok        -  -0.400       - |    0.2   -3.8  ok   -0.233   0.000  -0.609 |  -17.1 |   0  | completed 328 s
+pittsAlike       |    7.1   -4.5  ok        -  -0.400       - |   18.2   14.3  ok    0.135   0.000  -0.985 |   11.1 |   0  | RED rejected-takeoff STOPPED 5 s rejected-takeoff nose-over: 32 deg nose-down on the wheels at V=0.0 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+sesqui           |    8.1    6.4  ok        -       -       - |    9.1    4.9  ok    0.490   0.000  -0.899 |    1.0 |   0  | completed 384 s
+jodel            |    2.8    1.8  ok   -0.012   0.000  -0.986 |    3.0    2.0  ok   -0.012   0.000  -0.986 |    0.2 |   0  | completed 365 s
