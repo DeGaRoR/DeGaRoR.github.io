@@ -391,3 +391,66 @@ totals: PASS 169 / FAIL 22 / NO VERDICT 2 / SKIPPED 23 of 216
       FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+
+==== FINAL (WORKER-6d, for * World) ====
+Run: 14d3da637e23af098429f82813dd6ef834d736a9, built once, run_gates --jobs=2; HALF A = the first 216 tier:core ids; 193 run, 23 skipped (list below).
+Memory: the kernel OOM-killed 3 node processes (about 7 GB each) at 23:48:37, 23:51:56 and 23:54:49Z (dmesg), while Garage's settle-a also ran in this container. STRIPINC died then (KILLED, no GATE line) and was re-run ALONE once at --jobs=1 on the same checkout and build: "GATE STRIPINC: PASS" (exit 0; log stone-core-a-STRIPINC-rerun.log). The core verdict above stays NO VERDICT, as in stone-master-1's part b.
+DMGGEAR: NO VERDICT, cut by run_gates' own 1800 s runner timeout (the first job, at 0/214). That is not a memory kill, so it was not re-run.
+
+== every FAIL / NO VERDICT marked against claude/ci-results-stone-master-1 (b841300b4) core_master.txt verdict table ==
+RADIALDIV FAIL | FAIL mosquito: FLIGHT airborne inside 300 s (+2 more FAIL rows in G1.log) [both]  (master: RADIALDIV              FAIL)
+TAXICLEAR FAIL [4 shards: FAIL,FAIL,FAIL,PASS] | FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2) (+10 more FAIL rows in G1.log) [both]  (master: TAXICLEAR              FAIL)
+ALTIPORT FAIL [4 shards: FAIL,FAIL,FAIL,PASS] | FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6}) (+7 more FAIL rows in G1.log) [both]  (master: ALTIPORT               FAIL)
+UNIFY FAIL [4 shards: FAIL,FAIL,FAIL,FAIL] | FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal) (+4 more FAIL rows in G1.log) [both]  (master: UNIFY                  FAIL)
+LINEUP FAIL | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s (+5 more FAIL rows in G1.log) [both]  (master: LINEUP                 FAIL)
+TAILWHEEL FAIL | FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20) [both]  (master: TAILWHEEL              FAIL)
+FLIGHTQ FAIL | FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: [both]  (master: FLIGHTQ                FAIL)
+DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF [both]  (master: DESTTO                 FAIL)
+ROUTE FAIL [3 shards: PASS,FAIL,FAIL] | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s (+2 more FAIL rows in G1.log) [both]  (master: ROUTE                  FAIL)
+TREECRASH FAIL [3 shards: PASS,FAIL,FAIL] | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7) (+2 more FAIL rows in G1.log) [both]  (master: TREECRASH              FAIL)
+DMGGEAR NO VERDICT | CUT (runner timeout)        not comparable: NO VERDICT here (master: DMGGEAR FAIL)
+DMGCLUSTERS FAIL | FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17 (+2 more FAIL rows in G1.log) [both]  (master: DMGCLUSTERS            FAIL)
+DMGSETTLE FAIL | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25) (+1 more FAIL rows in G1.log) [both]  (master: DMGSETTLE              FAIL)
+DMGWALL FAIL | FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %) (+1 more FAIL rows in G1.log) [both]  (master: DMGWALL                FAIL)
+DMGDAMP FAIL | FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069) (+3 more FAIL rows in G1.log) [both]  (master: DMGDAMP                FAIL)
+DMGTYRE FAIL | FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m) (+4 more FAIL rows in G1.log) [both]  (master: DMGTYRE                FAIL)
+DMGSCAR FAIL | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar (+1 more FAIL rows in G1.log) [both]  (master: DMGSCAR                FAIL)
+FRAMECOST FAIL | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180 (+16 more FAIL rows in G1.log) [both]  (master: FRAMECOST              FAIL)
+ROUNDTRIP FAIL | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0) (+4 more FAIL rows in G1.log) [both]  (master: ROUNDTRIP              FAIL)
+PAVEXACT FAIL | FAIL the new child: exit null    [both]  (master: PAVEXACT FAIL). Here its child died by signal (exit null) in the OOM window; re-run alone: PASS
+STRIPINC NO VERDICT | KILLED (signal, no GATE line) not comparable: NO VERDICT on both (master's core run too); re-run alone: PASS here, PASS on master (part b)
+PATCHWORKER FAIL | FAIL the inline child: exit null [branch only]  (master: PATCHWORKER PASS). Its child died by signal (exit null) in the OOM window; re-run alone: PASS
+CONTACT FAIL | FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm) (+6 more FAIL rows in G1.log) [both]  (master: CONTACT                FAIL)
+TERRAINMATCH FAIL | FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass) (+14 more FAIL rows in G1.log) [both]  (master: TERRAINMATCH           FAIL)
+
+== the 23 skipped gates and why ==
+SCENEDETAIL: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()
+FLIGHTREC: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _flightrec_check.js:450 verdict(own < 20) us a frame, measured with performance.now()
+CLIMATE: SKIPPED-TIMING (node-only worker refuses wall-clock limits): test_climate.js:150 R.ms < 6000 and :287 us < 60 (measured)
+CLOUDSOFT: SKIPPED-BROWSER (node-only worker): _cloudsoft_check.js drives tools/page_rig.js (Chrome)
+PILOT: SKIPPED-TIMING (node-only worker refuses wall-clock limits): test_pilot.js:697 check(... dtq < 40 ...) the first ap.stol read in < 40 ms
+TAKEOFF: SKIPPED-TIMING (node-only worker refuses wall-clock/CPU limits): _takeoff_check.js:325 check(cpu < 60, 'measured inside a minute of CPU time')
+DRIVE-TRIP: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _drive_trip_check.js:198 row('PERF', car_ms < 2.5 && drv_ms < 1 ...)
+TOW: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _tow_check.js:205 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured frame ms
+TRAILER: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _trailer_check.js:174 row('PERF', a < b * 1.5 + 0.5) on measured frame ms
+WINCH: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _winch_check.js:154 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured ms a frame
+BIPLANE: SKIPPED-TIMING (node-only worker refuses wall-clock limits): a verdict row on measured time (classified with openfus1-gates-b)
+PHONETAP: SKIPPED-BROWSER (node-only worker): _phonetap_check.js:138 drives tools/page_rig.js (Chrome, CDP touch events)
+TESTFIELD: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _testfield_check.js:89 check(msF < 100, 'the test field is made in < 100 ms')
+DMGCERT: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _dmg_cert_check.js:211 yes(c.cacheSame && c.cacheMs < 50, ...) on Date.now()-measured ms
+DMGCERTCOST: SKIPPED-BROWSER (node-only worker): _dmg_certcost_check.js launches Chrome (and its verdict 1 is a node wall-clock ceiling)
+DMGLOOK: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _dmg_look_check.js:178 c.planMs < PLAN_MS (2 ms, hrtime)
+DMGGLASS: SKIPPED-BROWSER (node-only worker): _dmg_glass_check.js:270 launches Chromium through Playwright (installed here) for its G and R rows
+DMGDETERMINISM: SKIPPED-BROWSER (node-only worker): _dmg_determinism_check.js launches Chromium/Playwright
+DMGSCUFF: SKIPPED-TIMING (node-only worker refuses wall-clock limits): a verdict row on measured time (classified with openfus1-gates-b)
+ROLLANIM: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _rollanim_check.js:654 check(us < 200) us a hooked frame, hrtime
+CARDS: SKIPPED-BROWSER (node-only worker): _cards_check.js:20/267 lays the cards out in headless Chrome
+LOOKS: SKIPPED-TIMING (node-only worker refuses wall-clock limits): _looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time')
+SPLAT: SKIPPED-BROWSER (node-only worker): _splat_check.js:661 spawns headless Chrome
+
+== re-runs ALONE (--jobs=1, same checkout and build; the core verdicts above stay) ==
+STRIPINC: KILLED in the core run (no GATE line). Alone: "GATE STRIPINC: PASS", exit 0 (stone-core-a-STRIPINC-rerun.log)
+PAVEXACT: core FAIL row 'the new child: exit null' (child killed during the OOM window 23:48-23:55Z). Alone: "GATE PAVEXACT: PASS", exit 0 (stone-core-a-PAVEXACT-rerun.log)
+PATCHWORKER: core FAIL row 'the inline child: exit null' (same window). Alone: "GATE PATCHWORKER: PASS", exit 0 (stone-core-a-PATCHWORKER-rerun.log)
+No further OOM kill during the re-runs (dmesg count stayed at 3).
+With the re-runs counted, the reds that hold up are: 20 FAIL [both] against master, plus DMGGEAR NO VERDICT (timeout; master FAIL). No branch-only red is left.
