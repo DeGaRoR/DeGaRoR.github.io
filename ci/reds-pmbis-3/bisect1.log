@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 96 revisions left to test after this (roughly 7 steps)
 [8e29e4830bf68a50e838df47ee88dd3926ba50b0] train L40G-BONUS: merge origin/claude/ready/reg-jost
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 48 revisions left to test after this (roughly 6 steps)
+[cc4a9ef699509badee712f7f179ed7b56320ee37] train L40K: merge origin/claude/ready/deform-composite-fibre
+running 'bash' '/tmp/reds-bis/step.sh'
