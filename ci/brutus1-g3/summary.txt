@@ -1,1 +1,1 @@
-RUNNING brutus1-g3: card run in progress ([run_gates] 85/96 jobs done · running TAILWHEEL 266 s), as of 2026-12-23T23:53:11Z
+RUNNING brutus1-g3: card run in progress ([run_gates] 90/96 jobs done · running CABINFAR 577 s), as of 2026-12-24T00:29:50Z

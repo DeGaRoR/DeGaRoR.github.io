@@ -608,3 +608,635 @@ GATE ONEWAYLAND: PASS
 [run_gates] 85/96 jobs done · running TAILWHEEL 206 s
 [run_gates] 85/96 jobs done · running TAILWHEEL 236 s
 [run_gates] 85/96 jobs done · running TAILWHEEL 266 s
+=== TAILWHEEL ===
+A. THE STEERABLE WHEEL (law 1)
+  ok   A1 the Cub pivots 180 deg on the brake in 4.73 s, the CG within 0.19 spans (<= 2), broken out at 1.25 s
+  ok   A1 ...released, it re-locks (4.52 s) and rolls straight (7.9 deg < 10)
+  ok   A2 cub: a brake-free 180 deg on full rudder and power in 4.28 s (< 20), the circle 2.07 m
+  ok   A2 jodel: a brake-free 180 deg on full rudder and power in 4.2 s (< 20), the circle 1.98 m
+  ok   A2 rufus: a brake-free 180 deg on full rudder and power in 3.35 s (< 20), the circle 1.66 m
+  ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.33 deg, the roll-out 6.13 deg, the touchdown 1.02 m/s
+  ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.92 deg, the roll-out 4.24 deg, the touchdown 1.49 m/s
+  ok   A3 rufus: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.75 deg, the roll-out 0.99 deg, the touchdown 0.37 m/s
+B. THE LOCKABLE WHEEL (law 2, the DC-3)
+  ok   B locked: the DC-3's full-power roll holds 0.26 deg / 0.29 m (< 2, < 2), never castoring
+  ok   B unlocked: the brake pivot turns 180 deg in 14.33 s (< 40)
+C. FIXED AND THE SKID (laws 3, 4), the Tiger Moth-alike
+  ok   C the skid build stands on its shoe (law 4)
+  ok   C the skid stops it from 12 m/s on grass, no brake, in 62.43 m / 13.5 s (the wheel's 123.2 m / 21.18 s)
+  ok   C ...on pavement in 65.36 m (its wheel's 228.36 m: the mains roll further there, the shoe drags harder)
+  ok   C fixed: the take-off roll 7.23 deg (< 10)
+D. TWIN BOOMS, A TAILWHEEL A BOOM
+  ok   D it stands on both tail contacts (clear [0,0] m) and both mains, deck 4.58 deg
+  ok   D it rolls straight at full power (0.04 deg)
+  ok   D it turns 180 deg on the brake in 4.52 s within 0.25 spans
+  ok   D it flies HOME's circuit and lands (1.43 m/s), the roll-out 0.55 deg
+E. THE INVERTED V ON TWIN BOOMS, ON ITS TIP WHEELS
+  ok   E it stands on its two tip wheels (the V at 30 deg, clear [0,0] m), deck 1.29 deg tail-down
+  ok   E it turns 180 deg on the brake in 5.85 s within 0.24 spans
+  ok   E it takes off, flies HOME's circuit and lands (2.15 m/s), the roll-out 0.56 deg (< 20)
+F. THE INVERTED V'S CONTROLS AND VOLUMES
+  ok   F 25 deg: dYaw/dr 8142 (twin conv 5478), dPitch/de 16133 (11398), x-talk 1.0 %
+  ok   F 25 deg: S 5.99 m2, the design check's Vh 0.922 (pass) Vv 0.032 (pass) on its projections
+  ok   F 35 deg: dYaw/dr 10768 (twin conv 5478), dPitch/de 14097 (11398), x-talk 0.5 %
+  ok   F 35 deg: S 3.58 m2, the design check's Vh 0.45 (pass) Vv 0.035 (pass) on its projections
+  ok   F 45 deg: dYaw/dr 17057 (twin conv 5478), dPitch/de 15576 (11398), x-talk 0.3 %
+  ok   F 45 deg: S 4.81 m2, the design check's Vh 0.45 (pass) Vv 0.072 (pass) on its projections
+  ok   F 55 deg: dYaw/dr 27611 (twin conv 5478), dPitch/de 17551 (11398), x-talk 0.1 %
+  ok   F 55 deg: S 7.30 m2, the design check's Vh 0.45 (pass) Vv 0.147 (pass) on its projections
+G. OLD SAVES
+  ok   G a spec's twSwivel: true clamps to twMode 'lock' (lock)
+  ok   G no key: the steerable wheel (params.twMode absent = law 1)
+  ok   G the Cub saved with s2Steer 0 / 1 / 2 loads as steerable / steerable / lock
+I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 0.31 deg tail-down
+  ok   I down & out: turns 180 deg on the brake in 6.25 s within 0.24 spans
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & in: turns 180 deg on the brake in 15.63 s within 0.37 spans
+  ok   I up & in: takes off, flies HOME's circuit and lands (2.11 m/s), the roll-out 0.42 deg (< 20)
+  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & out: turns 180 deg on the brake in 6.67 s within 0.26 spans
+  ok   I up & out: takes off, flies HOME's circuit and lands (1.77 m/s), the roll-out 0.33 deg (< 20)
+  ok   I downOut 25 deg: dYaw/dr 8518, dPitch/de 16152 (the conventional's signs), x-talk 0.9 % (< 4)
+  ok   I downOut 40 deg: dYaw/dr 13915, dPitch/de 14836 (the conventional's signs), x-talk 0.4 % (< 4)
+  ok   I downOut 55 deg: dYaw/dr 28244, dPitch/de 17723 (the conventional's signs), x-talk 0.2 % (< 4)
+  ok   I upIn 25 deg: dYaw/dr 7941, dPitch/de 15726 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upIn 40 deg: dYaw/dr 13118, dPitch/de 14419 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upIn 55 deg: dYaw/dr 26548, dPitch/de 17240 (the conventional's signs), x-talk 3.0 % (< 4)
+  ok   I upOut 25 deg: dYaw/dr 7902, dPitch/de 15708 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upOut 40 deg: dYaw/dr 13047, dPitch/de 14450 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upOut 55 deg: dYaw/dr 26869, dPitch/de 17599 (the conventional's signs), x-talk 2.9 % (< 4)
+  ok   I the clamp: an unknown way drops (undefined), an inward V keeps no reach (undefined), an outward one's 5 m reads 2
+J. THE PUSHER WITH THE A (the chooser's path)
+  ok   J the A on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.35 m, Vv 0.031 Vh 0.489, the deck 6.33 deg (named, not counted: join: prop: through the wing (15 of 288 points) | stance: three-point deck 6.33 deg (7-17))
+  ok   J the inverted V on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.41 m, Vv 0.031 Vh 0.489, the deck 9.82 deg (named, not counted: join: prop: through the wing (15 of 288 points))
+H. THE INVERTED V'S HARDWARE
+  ok   H down & in build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & in Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & in build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 19 mm
+  ok   H down & out build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & out Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & out build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 19 mm / 18 mm
+  ok   H up & in build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & in Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 34 mm
+  ok   H up & in build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+  ok   H up & out build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & out Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 34 mm / 33 mm
+  ok   H up & out build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+K. THE V HUNG DOWN ON A SINGLE BOOM (LAZAIR)
+  ok   K1 the drawn V at -25 deg: the panels mirrored true, the tips 0.826,-0.465,-1.834 / -0.826,-0.465,-1.834 under the root (-0.047), a wheel contact under each true (-0.826,-0.595,-1.834 / 0.826,-0.595,-1.834), the fin layer stood down
+  ok   K1 the join: tail.type v, vAngle -25, Svt 1.6589 m2 = the drawn panels' 1.6589 m2 
+  ok   K1 the drawn ruddervators' trailing edges to port on dr > 0: 19 mm / 19 mm
+  ok   K2 the V at +30 deg: dPitchUp/de 22008 (> 0), dYawLeft/dr 13844 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw 0.0e+0 roll 2.3e-13
+  ok   K2 the V at -30 deg: dPitchUp/de 21811 (> 0), dYawLeft/dr 14089 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw -5.7e-14 roll 8.0e-13
+  ok   K2 the tail's sideslip roll couple at 30 deg: up -182.8, hung down 222.8 N m (opposite signs)
+  ok   K2 the V at +55 deg: dPitchUp/de 23841 (> 0), dYawLeft/dr 36843 (> 0), the rudder's pitch 1.3 % (< 2), at zero input yaw -5.7e-14 roll 6.3e-13
+  ok   K2 the V at -55 deg: dPitchUp/de 23036 (> 0), dYawLeft/dr 37216 (> 0), the rudder's pitch 1.6 % (< 2), at zero input yaw 0.0e+0 roll 5.7e-13
+  ok   K2 the tail's sideslip roll couple at 55 deg: up -612.8, hung down 784.3 N m (opposite signs)
+  ok   K3 off: no tip contact - the Chinook's one tailwheel on the centreline (z 0.000), no vTip, no tw2, no extra wheels
+  ok   K3 as the tail wheel: the tail contacts are the two tips (z -0.826 / 0.826, drawn x -0.826 / 0.826), 2 tail nodes, no other
+  ok   K3 as the tail wheel: it stands on its mains and both tip wheels, clear 0.000 / -0.000 / -0.000 / -0.000 m (< 0.03), nothing else down (none)
+  ok   K3 extra wheels on the Cessna's tricycle: two more contacts at the tips (5.50,0.49,-0.82 / 5.50,0.49,0.82), castoring, the nose wheel and the mains where they were
+  ok   K4 vtD 0.30 / vtFork 0.10: the drawn wheel R 0.15 / 0.15, its hub -120 mm, the flown contact R 0.15, -120 mm (-120 each)
+  ok   K5 the Chinook as a Lazair: it stands on its two tip wheels (the V at -25 deg, clear [0,0] m), deck 1.34 deg tail-down
+  ok   K5 it turns 180 deg on the brake in 7.1 s within 0.19 spans
+  ok   K5 it takes off, flies HOME's circuit and lands (0.84 m/s), the roll-out 0.54 deg (< 20)
+K9-K10. THE SWIVEL ON ITS AXIS (WS-076)
+  ok   K9 the PC-6 (its oleo tail) pivots on the brake and is released: broken out 3x (1.3 s), re-engaged 3x (4.55 s), -180 deg, 120 substeps
+  ok   K9 the wheel on its cylinder's line after every substep: 0 mm off (< 1; the hold's worst correction 0.0633 mm), the stroke 191.39 mm
+  ok   K9 the fork's angle (out.twAng) steps under 2 deg a substep: 1.7377 deg worst, 1.7377 at the breakout and the re-engage
+  ok   K9 the drawn rig coaxial: the slider, the V's bands and the cables' ears ride the travel along the axis only (3 of 3), the slider and the collar turn by the solver's fork (2 of 2)
+  ok   K10 the Cub's take-off roll never castors (no breakout): the castor's own constants (wRl, E) cannot touch it - b3727dd2133a848a = b3727dd2133a848a
+  ok   K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - 46dbefdbfeba0bfe = 46dbefdbfeba0bfe
+(291 s)
+GATE TAILWHEEL: FAIL (1)
+(exit code 1)
+=== VEHICLE ===
+ok   DEF       wb 3.0143 m, track 1.4123 m, r 0.3501 m, 1850 kg (56.0 % front), rMin 5.01 m at the rear axle, steer 31.0 deg (bicycle); parked 2 s: 0.028 mm
+ok   ACCEL     0-100 km/h 11.9 s, 150 km/h at 40 s (80 kW at the wheels, F0 7.2 kN)
+ok   COAST     from 24.7 m/s, the throttle closed: 0.55 m/s2 over 10 s
+ok   BRAKE     from 99 km/h: 47.7 m in 3.48 s (0.81 g), 5 mm off the line
+ok   REVERSE   full throttle in reverse 8 s: -7.38 m/s (the gear 8), -43.1 m
+ok   AIRBORNE  dropped at full throttle: 20 frames off the ground, drive 0 N, dv 0.0 mm/s; the rear axle over a ledge: 8 frames, drive 0 N (the fronts on: 9)
+ok   TURN      full lock at 2.5 m/s: kerb-to-kerb 13.01 m right, 13.01 m left; the rear axle on 5.00 m (kinematic 5.01); inner 35.0 deg, outer 27.8 deg (Ackermann)
+ok   HILL      10 % up: parked 0.08 mm in 10 s, released -0.85 m/s after 1 s; hill start 0 mm back, 5 m/s in 2.5 s; down from 15 m/s: stopped in 16.7 m (2.6 s), held 1.25 mm in 10 s
+ok   ROAD      290 m (R 60 m, R 40 m): 32.4 s, 12.1 m/s at most; cross-track 0.27 m max, 0.14 m rms; stopped 0.05 m from B
+ok   UTURN     3 m road + 9 m apron right: re-routed "uturn", nose-in (2 moves, tracked within 2 cm), body outside the road + apron 0.000 m, home in 51.4 s facing 180.0 deg back, 0.04 m from S | 6 m road + 5 m apron left: re-routed "uturn", back-in (2 moves, tracked within 3 cm), body outside the road + apron 0.000 m, home in 50.3 s facing 180.0 deg back, 0.04 m from S | parked 0.3 m short of / 2.5 m past an apron, a To behind: U-turn, home / U-turn, home
+ok   LONG      road 0 of the world (3957 m, the first 2.6 km, 84 vertices, graded, gravel): 5.02 km in 5.6 min (73 km/h at most); setDest replan / uturn / uturn; U-turns back-in at MID, back-in at HOME; 5 windows (1500 m); cross-track 0.27 m max, 0.04 m rms; at END 0.04 m; body on the ground 0 frames; 3.9 s
+ok   FORD      road 0 s 2 450 -> 2 950 across the stream: ARRIVED at 47.5 s (in the water 249 frames, 6.5 m/s at the least, the body on the ground 0 frames) - never a silent stop: the road's grade must win at a crossing (world)
+ok   TRAPS     a traced road round R 150 m (2.5 m vertices, ~1 deg each): patternPath (bends < 2 deg are dots) strays 62.9 m off it, its curvature 0.0000; vehPath 0.002 m; the world's road 3 (9650 m) as one pattern path: 3196 samples at 3.02 m (GP_MAXPTS) - the driver samples 1500 m windows at 1 m
+ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (7cca13919d1174bd) - the aeroplane's core is not touched
+ok   LIST      every garage-built row in the Vehicles category (4 validated + 2 candidate of 6), each a car by VEHICLE_KIND (car car car car car car)
+ok   LIST      no vehicle among the planes (the candidates index, plane_lists.json)
+ok   LIST      the switches: showVehicles false -> 0 rows; showCandidates false -> 0 candidates, 4 validated kept
+ok   LIST      the user's statuses (15 Nov): van x3 + roadster validated, UTV + Dune Bug candidates, the Conquer selectable with no garage build
+ok   LIST      the Fleet's Vehicles tab (fleet_screen.js) reads the garage's vehicleLists door (VEHICLE_KIND.layers) and heads the layers: Validated, Candidates
+GATE VEHICLE: PASS
+=== HONEST ===
+-- S1: the undercarriage has drag --
+  ok     gear: the stock build is the reference — its drag delta is ~zero (0.0000 m²)
+  ok     gear: spats BUY drag back (0.380 < 0.475 m² axial)
+  ok     gear: doubling the tyres COSTS drag (0.676 m²)
+  ok     gear: dropping the lift struts shows up (0.442 m²)
+  ok     gear: a nosewheel spat buys drag on a trike (0.475 < 0.488 m²)
+  ok     gear: a tailwheel spat buys drag now the castor draws one (0.470 < 0.475 m²)
+  ok     gear: a leg fairing alone buys drag (0.429 < 0.475 m²)
+  ok     gear: the tail droplet shades the spat's own Cd (0.432 < 0.436 m²)
+  ok     gear: spats weigh (465.0 vs 459.9 kg) and carbon is lighter (463.0)
+-- S2: the ground has a surface --
+  ok     surface: the same aeroplane accelerates further on pavement (69 m vs 64 m grass in 8 s)
+  ok     surface: all eight ground classes, the five soft ones and the two wet rungs carry a row (15), the weather codes their dry rung's (true)
+  ok     surface: scree rolls hard, water harder, and brakes do NOTHING in water
+  ok     surface: the same run over scree falls short of the grass datum (42 m vs 64 m)
+  ok     surface: and a lakebed run barely moves at all (2 m) — ditching decelerates like it means it
+  ok     surface: HOME rolls like its declared grass, not like the forest (64 m vs stub 64 m)
+-- S4: the fin is real --
+  ok     fin: its own lift slope, off its own AR (3.03 < the stab's 3.34)
+  ok     fin: a taller fin has the steeper slope (3.80)
+  ok     fin: the stock weathervane number is in the fleet's band (0.114)
+  ok     fin: halving the fin area weakens the weathervane (0.066 < 0.114)
+-- S9: the truss pays (G185) --
+  ok     brace: a wired biplane pays its truss (0.194 m² > 0.10)
+  ok     brace: no wires, less drag (0.098 < 0.194 - 0.05)
+  ok     brace: an I-strut is cleaner than an N (0.075 < 0.098)
+  ok     brace: the sesquiplane's short plane flies its own lower slope (4.18 < 4.25)
+  ok     brace: a monoplane pays nothing here (0)
+-- S7/S8: the plaque agrees with itself --
+  ok     plaque: TORun IS roll + air, no padding factor (148 + 68 = 216)
+  ok     plaque: a weak climber pays a LONGER air segment (178 m vs 68 m)
+  ok     plaque: the displayed stall IS the measured one
+  ok     plaque: Vs, VsFlap and VsRatio are one instrument (0.856 vs 0.862)
+GATE HONEST: PASS
+=== WEIGHT ===
+| card | empty ours / real | band | seats / fuel L | design gross | gauge fus/wing/tail/gear | gear % W0 | structure % empty |
+| cub        | 356 / 345 (3 %) | +-15 % | 2 / 45 | 558 | 1.00/1.01/1.01/1.01 | 4.9 | 52 |
+  ok     cub: empty 356 kg within 15 % of 345 (J-3C-65: 308-345 published; 345 with the 65 hp)
+  ok     cub: the gear is 2-9 % of the design gross
+  ok     cub: the structure is 40-72 % of the empty weight
+  ok     cub: every gauge inside GEN_GAUGE's clamp
+  ok     cub: the design gross carries a load over the empty weight
+| pietenpol  | 343 / 280 (22 %) | +-25 % | 2 / 60 | 566 | 0.96/1.01/1.01/0.90 | 4.2 | 50 |
+  ok     pietenpol: empty 343 kg within 25 % of 280 (Air Camper (A-65): 250-300 by builder)
+  ok     pietenpol: the gear is 2-9 % of the design gross
+  ok     pietenpol: the structure is 40-72 % of the empty weight
+  ok     pietenpol: every gauge inside GEN_GAUGE's clamp
+  ok     pietenpol: the design gross carries a load over the empty weight
+| jodel      | 337 / 360 (-6 %) | +-15 % | 2 / 22 | 523 | 0.94/0.98/0.98/0.85 | 4.8 | 53 |
+  ok     jodel: empty 337 kg within 15 % of 360 (D.119: 360)
+  ok     jodel: the gear is 2-9 % of the design gross
+  ok     jodel: the structure is 40-72 % of the empty weight
+  ok     jodel: every gauge inside GEN_GAUGE's clamp
+  ok     jodel: the design gross carries a load over the empty weight
+| c172       | 655 / 736 (-11 %) | +-15 % | 4 / 212 | 1168 | 1.02/1.02/1.02/1.04 | 3.7 | 53 |
+  ok     c172: empty 655 kg within 15 % of 736 (172R: 736 (1620 lb) standard empty)
+  ok     c172: the gear is 2-9 % of the design gross
+  ok     c172: the structure is 40-72 % of the empty weight
+  ok     c172: every gauge inside GEN_GAUGE's clamp
+  ok     c172: the design gross carries a load over the empty weight
+| rv         | 456 / 500 (-9 %) | +-15 % | 2 / 159 | 750 | 0.89/0.83/0.85/0.74 | 4.5 | 48 |
+  ok     rv: empty 456 kg within 15 % of 500 (RV-7 (IO-360, fixed pitch): 490-510)
+  ok     rv: the gear is 2-9 % of the design gross
+  ok     rv: the structure is 40-72 % of the empty weight
+  ok     rv: every gauge inside GEN_GAUGE's clamp
+  ok     rv: the design gross carries a load over the empty weight
+| savannah   | 347 / 300 (16 %) | +-35 % | 2 / 68 | 566 | 0.82/0.72/0.76/0.60 | 4.3 | 59 |
+  ok     savannah: empty 347 kg within 35 % of 300 (Savannah S (912): 295-305)
+  ok     savannah: the gear is 2-9 % of the design gross
+  ok     savannah: the structure is 40-72 % of the empty weight
+  ok     savannah: every gauge inside GEN_GAUGE's clamp
+  ok     savannah: the design gross carries a load over the empty weight
+| tigermoth  | 555 / 506 (10 %) | +-20 % | 2 / 87 | 797 | 1.06/1.20/1.16/1.17 | 4.1 | 55 |
+  ok     tigermoth: empty 555 kg within 20 % of 506 (DH.82A: 506)
+  ok     tigermoth: the gear is 2-9 % of the design gross
+  ok     tigermoth: the structure is 40-72 % of the empty weight
+  ok     tigermoth: every gauge inside GEN_GAUGE's clamp
+  ok     tigermoth: the design gross carries a load over the empty weight
+| stearman   | 881 / 878 (0 %) | +-15 % | 2 / 174 | 1206 | 1.27/1.47/1.38/1.80 | 4.4 | 58 |
+  ok     stearman: empty 881 kg within 15 % of 878 (PT-17 (W-670): 878)
+  ok     stearman: the gear is 2-9 % of the design gross
+  ok     stearman: the structure is 40-72 % of the empty weight
+  ok     stearman: every gauge inside GEN_GAUGE's clamp
+  ok     stearman: the design gross carries a load over the empty weight
+| beaver     | 1118 / 1361 (-18 %) | +-30 % | 8 / 360 | 2057 | 1.20/1.35/1.29/1.59 | 2.2 | 48 |
+  ok     beaver: empty 1118 kg within 30 % of 1361 (DHC-2 (R-985): 1361; wheels, no floats)
+  ok     beaver: the gear is 2-9 % of the design gross
+  ok     beaver: the structure is 40-72 % of the empty weight
+  ok     beaver: every gauge inside GEN_GAUGE's clamp
+  ok     beaver: the design gross carries a load over the empty weight
+| caravan    | 1140 / 2145 (-47 %) | +-50 % | 10 / 1257 | 2780 | 1.32/1.57/1.46/1.99 | 2.3 | 54 |
+  ok     caravan: empty 1140 kg within 50 % of 2145 (208 (PT6A-114A): 2145 typical equipped)
+  ok     caravan: the gear is 2-9 % of the design gross
+  ok     caravan: the structure is 40-72 % of the empty weight
+  ok     caravan: every gauge inside GEN_GAUGE's clamp
+  ok     caravan: the design gross carries a load over the empty weight
+| mw5        | 206 / 160 (28 %) | +-45 % | 1 / 20 | 300 | 0.83/0.74/0.78/0.63 | 6.8 | 62 |
+  ok     mw5: empty 206 kg within 45 % of 160 (MW5 Sorcerer (503): 160)
+  ok     mw5: the gear is 2-9 % of the design gross
+  ok     mw5: the structure is 40-72 % of the empty weight
+         JOIN mw5: prop: through the wing (42 of 288 points), through the body (14 points), through the rod boom (149 mm of blade past it)
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (8 %) | +-25 % | 0.159 | 0.017 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.5 | 5.1 | 1.46 |
+  ok     c172: CdS 0.510 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.33 / 0.2 (67 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.334 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.77 / 0.8 (-3 %) | +-35 % | 0.211 | 0.017 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 26.1 | 4.9 | 1.53 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.67 / 0.57 (17 %) | +-35 % | 0.215 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 30.4 | 5.6 | 1.35 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+=== UISMOKE-PHONEFLY ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 24 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+the phone test flight: out on the test field (flat, HOME + the water lane SEA alone), armed, the hand refused, html.phfly
+the way back: the shed button loads /flyDiy/?profile=phone (the garage page, no world in memory)
+GATE UISMOKE-PHONEFLY: PASS
+=== TESTFIELD ===
+THE WORLD
+  made in 3 ms, 0.4 MB of heap (the analytic world: 3182 ms)
+  ok   world.flat: true on the test field, false on the analytic world
+  ok   the test field is made in < 100 ms (3)
+  ok   the test field takes < 8 MB of heap (0.4)
+  ok   the ground is 0 at the strip, the old peak, the old sea, the corners and past them
+  ok   no water off the Lab's lane: the strip, the old peak, the old sea, the corners (waterH -Infinity)
+  ok   HOME and the Lab's water lane (SEA) alone in the registry (HOME, SEA)
+  ok   HOME is the analytic record at its apron end (place, line, heading, width, elevation), 2325 m long (13/31), touchdown 20 % in (1100 -> 2325 m)
+  ok   HOME is paved on the test field (surface 5)
+  ok   its site: the hangar, the one building
+  ok   no tree (0)
+  ok   no settlement, road or building box
+  ok   no generated strip, no river, no bake lake (the Lab's lane is its own rectangle)
+  ok   grass everywhere off the strip, paved on it
+THE WATER
+  the lane: 2000 x 200 m, centre -1100, -320, spawn -135,-320, touchdown target -1700,-320
+  ok   its middle: water at 0 over a bed under 2 m, surface WATER
+  ok   its spawn on the water, over 2 m deep
+  ok   the water is the rectangle 2040 x 212 m at level 0 exactly (25083 points)
+  ok   water to its registry box's margin (20 m ends, 6 m sides)
+  ok   dry grass at 0 just past it
+  ok   clear of HOME and of the painted name (its band to 110 m off the centreline; the water's edge 214 m off)
+  ok   on the side away from the apron
+THE TRUNK
+  ok   without the switch the analytic world stands whole (SEA, 24686 trees, 528 reaches, the peak)
+  ok   makeWorld(0, {}) is the analytic world
+THE PAGE
+  ok   the loader publishes the Test field in FLYDIY_WORLDS
+  ok   the loader boots the test field (no island fetched)
+  ok   the world's boot passes flat on the test field
+  ok   the physics worker makes the same flat world
+  ok   the phone's flight variant boots the test field (the sessionStorage intent)
+THE CIRCUITS
+  cub: STOPPED completed at HOME, 356 s, touchdown 0.96 m/s at 56 km/h (43 s wall)
+  ok   cub flies the circuit on the test field and arrives
+  jodel: STOPPED completed at HOME, 384 s, touchdown 1.38 m/s at 67 km/h (70 s wall)
+  ok   jodel flies the circuit on the test field and arrives
+  c172: STOPPED completed at HOME, 367 s, touchdown 1.13 m/s at 85 km/h (76 s wall)
+  ok   c172 flies the circuit on the test field and arrives
+  c172f (floats, the water lane): STOPPED completed at SEA, 377 s; run on the water 347.7 m (23.5 s), touch -554.1, -318.9 (3 m deep) at 0.39 m/s, stop -921.4,-320, widest 1.3 m off the centreline afloat, top 307 m
+  ok   the Cessna on floats flies the water circuit off the Lab's lane and stops on it
+  cub on the analytic world: STOPPED completed at HOME, 363 s
+  cub on the test field, analytic strip: STOPPED completed at HOME, 366 s
+  ok   the Cub flies the same circuit on the analytic world as on the flat field, same strip (363 s vs 366 s, the same phases)
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  33 checks, 0 failed
+GATE TESTFIELD: PASS
+=== BOOT ===
+ok: BOOT defined, first picture on, a phase set: reading the scripts
+  ok: three steps in order, the throwing one logged and skipped, state landing
+  ok: required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  ok: second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  ok: img() dedupes a shared Image, a broken one lands as failed
+  ok: the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  ok: the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  ok: the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+  ok: a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+  ok: a first visit on a weak machine weighs every step by the measured table (first light 26 % of the bar, the w gave it 5 %; the cold compile + first light 90 %, the w 72 %)
+  ok: a step timed in another list of its set weighs that time (ring 4321 ms)
+  ok: the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  ok: the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+GATE BOOT: PASS
+[stderr]
+boot: test - never landed: the forest 1/3
+boot: hard timeout
+boot: hard timeout
+=== ASSETBUDGET ===
+camp 10 props + levels, infra 15 props + levels
+  8 report scenery: 17 props, worst L0 heating_plant 59999 tris, 6 without levels, 0 / 35 map slots without a KTX2 twin
+  8 report cars: 8 props, worst L0 car_conquer_body 17013 tris, 5 without levels, 0 / 13 map slots without a KTX2 twin
+  8 report pier: 101 props, worst L0 car_buick 94500 tris, 1 without levels, 0 / 317 map slots without a KTX2 twin
+  8 report props: 48 props, worst L0 cart_tool_cab 80112 tris, 8 without levels, 0 / 204 map slots without a KTX2 twin
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== ANIMOTION ===
+bear: head swing per frame p50 0.43 p99 3.02 max 4.43 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.46 p50 0.83 | on the spot 130 frames
+  elk: head swing per frame p50 0.34 p99 2.94 max 4.44 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.54 p50 1.13 | on the spot 10261 frames
+  doe: head swing per frame p50 0.47 p99 3.00 max 4.07 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.47 p50 1.03 | on the spot 4355 frames
+  $ R.tick for 15 land animals (all in reach, level 0 posed): median 0.186 ms, p99 0.500 ms per frame (12.4 us an animal), node, wall clock
+  H2 every transition the machine makes, from three points: the head's worst frame 4.58 deg (bear idle:Stand_Idle_01 -> toLie:Trans_Stand_to_Lying at 0.2, frame 15)
+  S orca (pod of 4, 6 min): leader surfacings 13, series 3,3,3,4 | members missed 0 | min up.y 0.82 | wake points (most at once) 43, points off a deep pod 0 | wakes.step median 0.002 ms p99 0.094 ms
+  S whale (pod of 2, 6 min): leader surfacings 8, series 3,4 | members missed 0 | min up.y 0.71 | wake points (most at once) 7, points off a deep pod 0 | wakes.step median 0.008 ms p99 0.050 ms
+  S7/S8 whale x8 over a 12 m shelf, 4 min: the closest to the bed -0.00 m above (bed less half its own beam), 7200 lists to the water, 12 capsules at most
+  S12 the guard: 12 capsules near, 0 hidden, 0 at 6 km
+  S9 orca: the trunk capsule centre y -0.49 z 0.42, r 0.50, half-length 1.63 m
+  S9 orca: a section z -2.87..-1.20, r 0.19, on bone joint3_04
+  S9 orca: a section z 2.05..3.37, r 0.46, on bone joint1_010
+  S9 whale: the trunk capsule centre y 0.72 z 1.25, r 1.35, half-length 4.90 m
+  S9 whale: a section z -8.45..-3.65, r 0.55, on bone joint7_06
+  S9 whale: a section z 6.15..10.29, r 0.96, on bone joint1_02
+  F1 elk x6 at 2 km: all shown, frozen on the ground; back in reach 6 stepped, 6 with a clip or moved
+  S10 the slick: r 2.76 m, k 0.80 at 3 s; 6 handed of 10
+  S11 the blow: mist, 28 droplet clouds, up in 0.3 s, gone after 5.1 s
+  L bear (2.20 m): moving skin to 401.13 m (6 px), static cuts 401.13 / 802.27 m (table 40 / 140), 30/30 frames posed at 381.08 m
+  L elk (2.50 m): moving skin to 455.83 m (6 px), static cuts 455.83 / 911.67 m (table 40 / 140), 30/30 frames posed at 433.04 m
+  L doe (1.60 m): moving skin to 291.73 m (6 px), static cuts 291.73 / 583.47 m (table 40 / 140), 30/30 frames posed at 277.15 m
+  L orca (8.50 m): moving skin to 1549.83 m (6 px), static cuts 1549.83 / 3099.67 m (table 90 / 320), 29/30 frames posed at 1472.34 m
+  L whale (25.00 m): moving skin to 4558.33 m (6 px), static cuts 4558.33 / 9116.67 m (table 90 / 320), 30/30 frames posed at 4330.42 m
+  B the body through every transition: 0 bone-frames faster than the clips themselves
+  H3 a fade cut short twice (doe): the head's worst frame 3.00 deg
+  H4/H5 head up from the grass (doe): 54.44 deg over 1.11 s, first frame 0.15 deg (a ramp: 1.64)
+  C the control (motion rules off): the head's worst frame 17.40 deg (bear lie:Lying_Breathing_01 -> fromLie:Trans_Lying_to_Stand at 0.85, frame 6)
+  C the body control (motion rules off): 524 bone-frames over, worst by 6.07 deg (bear browse:Stand_Eating_01 -> idle:Stand_Idle_02 at 0.2, frame 6, RigHead_021 14.21 deg vs the clips own 3.76)
+GATE ANIMOTION: PASS
+=== SEATS ===
+1 one order
+2 honest mass
+3 every preset builds, at every level
+  sling 19012/7 4256/3 908/2
+  carbon 23264/6 5212/2 956/2
+  airliner 28136/6 6544/4 1320/4
+  touring 31308/9 6512/4 1250/3
+  sculpted 31952/7 6732/3 1028/3
+  executive 28120/6 5808/3 936/2
+  ultralight 12816/6 2640/3 766/3
+  aerobatic 21218/6 5164/4 728/4
+  vintageCrew 29952/7 6812/3 1028/2
+  work 41796/7 7820/4 1228/3
+  cane 44330/6 11684/3 1272/2
+  reclined 21672/7 5744/3 988/3
+  folding 8544/6 2692/3 640/3
+  parachute 22680/8 5480/4 792/3
+  utility 21684/7 4704/4 1012/3
+5 the cabin seat
+6 the mass reaches the build
+GATE SEATS: PASS
+=== DMGGEAR ===
+(961 s, 6 builds; on the certificate, 66_gen_cert.js)
+Cub:
+1. the bracket (taildragger, bungee)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.04 of a member's length); limits 1.39-7.84 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.84-6.78 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.09 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-TPT, kink) - set 0 gear / 18 airframe, broken 15 / 2, the first group tw:gear, 1.95 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S0TR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.39 (gear AXLER-S0TR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.29 (S1BL-S2TL), the gear 0.53 (AXLER-S0TR)
+  ok    a taxi on grass at 8 m/s: 0.23 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.28 (gear TW-TPT, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.26 (gear AXLER-S0BR, compression)
+  ok    the circuit (null, 340 s): 0.23 (gear AXLER-S0BR, compression, ROLL)
+  ok    a crosswind circuit (2.88 m/s across, 0.2 V_S0) (null, 340 s): 0.23 (gear AXLEL-S0BL, compression, ROLL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s, the base's staging): groups none, the lowest wingtip -0.02 m (struck) - the wheels slide
+  ok    the ground loop (15 m/s, swung 30 deg at 180 deg/s): a main gear folds (gearL:gear), the low wing strikes (at 4.43 s); the groups in order gearL:gear > wing0L:strut; a wing member broke
+Jodel:
+1. the bracket (taildragger, oleo)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 of a member's length); limits 1.36-9.99 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.81-11.34 kN
+  ok    the drop at its FAR 23.473 limit sink (2.18 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.84 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear yields, nothing breaks, the airframe takes no set - set 2 gear / 0 airframe, broken 0 / 0, 2.43 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (AXLEL-AXLER, ragged) - set 2 gear / 1 airframe, broken 9 / 2, the first group gearR:gear, 1.55 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.32 (gear AXLER-S0BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.44 (gear TW-TPT, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.18 m/s (the gear's own limit case): the airframe 0.27 (WB-S0TR), the gear 0.63 (TW-TPT)
+  ok    a taxi on grass at 8 m/s: 0.14 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear AXLEL-S0TL, tension)
+  ok    a taxi on the rough field at 12 m/s: 0.45 (gear AXLER-S0TR, tension)
+  ok    the circuit (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+  ok    a crosswind circuit (3.43 m/s across, 0.2 V_S0) (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s): groups none, the lowest wingtip 0.97 m - on flat grass the wheels slide (friction-limited side load)
+metal Cessna:
+1. the bracket (tricycle, spring)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.15 / 0.06 of a member's length); limits 3.11-26.31 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 4.13-21.11 kN
+  ok    the drop at its FAR 23.473 limit sink (2.56 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 2.13 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.60 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-MNTBL, kink) - set 4 gear / 1 airframe, broken 6 / 0, the first group tw:gear, 2.57 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S2BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.40 (gear AXLER-S2BR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.56 m/s (the gear's own limit case): the airframe 0.39 (WF-WF), the gear 0.60 (AXLER-S2BR)
+  ok    a taxi on grass at 8 m/s: 0.26 (gear TW-S1BL, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear TW-MNTBL, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.48 (gear AXLEL-S1BR, compression)
+  ok    the circuit (null, 340 s): 0.25 (gear TW-S1BL, compression, ROLL)
+  ok    a crosswind circuit (4.37 m/s across, 0.2 V_S0) (null, 340 s): 0.31 (tail VX-TPB, compression, ROLL)
+3. §7.4's gear rows
+  ok    the porpoise (nose-first at 25 m/s, 5 deg down, the bounces at 3 / 4 / 5 / 6 m/s): the nose gear collapses on bounce 3 (the third since GEAR-FALLS, the ruling of 4 Nov: its first strut kinked lets the leg go; the fourth from G2365, accepted by name 8 Oct, was that kink with the leg left standing) - 1: whole; 2: whole; 3: tw:gear; the prop strikes; a gear member broke
+Cessna floats:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 12.80-92.89 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 10.10-101.67 kN
+  ok    the drop at its FAR 23.473 limit sink (2.49 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.66 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.74 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.44 (wing WR-WR, tension)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.48 (wing WR-WR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.49 m/s (the gear's own limit case): the airframe 0.59 (WR-WR), the gear 0.46 (FLD-S1BR)
+  ok    a taxi on the water at 4 m/s: 0.14 (tail HTL-S6BL, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.14 (gear FLD-S1BL, compression)
+  ok    the circuit (null, 340 s): 0.29 (wing WB-WF, tension, FINAL)
+  ok    a crosswind circuit (4.96 m/s across, 0.2 V_S0) (null, 340 s): 0.27 (wing WB-WF, tension, FINAL)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 89.2 km/h, 4.96 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S1BL, root-twist); then floatR:strut, wing0L:root; broke up: the fuselage parted (TPB off the core)
+twin floatplane:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 2.78-36.00 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.39-17.31 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.96 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.36 (HB-HB), the gear 0.33 (FLD-S2TR)
+  ok    a taxi on the water at 4 m/s: 0.10 (gear FLD-S1TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.15 (gear FLD-S1TL, compression)
+  ok    the circuit (null, 340 s): 0.25 (tail HB-HB, compression, CLIMB)
+  OPEN  a crosswind circuit (2.82 m/s across) - the twin skips, owner DMG-RECAL2: 0.25 (tail HB-HB, compression, LIFTOFF)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 50.8 km/h, 2.82 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    SEVERE for the twin: the 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 water load, past its ultimate): the airframe holds - the boom root at 0.96 of its limit (DMGCLUSTERS) since G2640 drew the fin where it is - no group off, at most a float's own member (FLD-FLD gear tension at 2.57 s, 1 broken, groups none)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S2TL, tension); then floatR:strut, wing0R:root, wing0L:root, engR:mount; broke up: the fuselage parted (TPB off the core)
+Super Petrel:
+1. the bracket (tricycle, oleo)
+  ok    35 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 / 0.06 of a member's length); limits 1.68-8.05 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.23-58.63 kN
+  ok    the drop at its FAR 23.473 limit sink (2.27 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.56 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.76 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.58 (tail VF-S4TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  ok    a taxi on the water at 4 m/s: 0.24 (tail HTR-S6TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.33 (tail HTR-S6TR, compression)
+  ok    the circuit (null, 340 s): 0.41 (tail HTR-S6TR, compression, ROLL)
+  ok    a crosswind circuit (4.14 m/s across, 0.2 V_S0) (null, 340 s): 0.59 (tail HTR-S6TR, compression, ROLL)
+3. §7.4's gear rows
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+THE HEADROOM TABLE (the worst member over its certified yield; the 23.473 row: the airframe):
+  Cub             td 1.0 0.30 | td 1.5 0.39 | td 23.473 0.29 | taxi on grass at 8 m/s 0.23 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.28 | taxi on the rough field at 12 m/s 0.26 | circuit 0.23 | crosswind circuit 0.23
+  Jodel           td 1.0 0.32 | td 1.5 0.44 | td 23.473 0.27 | taxi on grass at 8 m/s 0.14 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.45 | circuit 0.17 | crosswind circuit 0.17
+  metal Cessna    td 1.0 0.30 | td 1.5 0.40 | td 23.473 0.39 | taxi on grass at 8 m/s 0.26 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.48 | circuit 0.25 | crosswind circuit 0.31
+  Cessna floats   td 1.0 0.44 | td 1.5 0.48 | td 23.473 0.59 | taxi on the water at 4 m/s 0.14 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.14 | circuit 0.29 | crosswind circuit 0.27
+  twin floatplane td 1.0 0.78 | td 1.5 1.06 | td 23.473 0.36 | taxi on the water at 4 m/s 0.10 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.15 | circuit 0.25 | crosswind circuit (OPEN) 0.25
+  Super Petrel    td 1.0 0.58 | td 1.5 0.69 | td 23.473 0.91 | taxi on the water at 4 m/s 0.24 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.33 | circuit 0.41 | crosswind circuit 0.59
+  80/86 checks
+OPEN (split out of the gate until their owner lands; not counted):
+  the twin on floats, its crosswind water circuit: 0.25 (owner DMG-RECAL2, opened 2026-10-07 at 2.00)
+GATE DMGGEAR: FAIL
+(exit code 1)
+[run_gates] 86/96 jobs done · running SKISEL 4 s
+[run_gates] 86/96 jobs done · running SKISEL 34 s
+[run_gates] 86/96 jobs done · running SKISEL 64 s
+[run_gates] 86/96 jobs done · running SKISEL 94 s
+[run_gates] 86/96 jobs done · running SKISEL 124 s
+[run_gates] 86/96 jobs done · running SKISEL 154 s
+[run_gates] 86/96 jobs done · running SKISEL 184 s
+[run_gates] 86/96 jobs done · running SKISEL 214 s
+[run_gates] 86/96 jobs done · running SKISEL 244 s
+[run_gates] 86/96 jobs done · running SKISEL 274 s
+[run_gates] 86/96 jobs done · running SKISEL 304 s
+[run_gates] 86/96 jobs done · running SKISEL 334 s
+[run_gates] 86/96 jobs done · running SKISEL 365 s
+[run_gates] 86/96 jobs done · running SKISEL 395 s
+[run_gates] 86/96 jobs done · running SKISEL 425 s
+[run_gates] 86/96 jobs done · running SKISEL 455 s
+[run_gates] 86/96 jobs done · running SKISEL 485 s
+[run_gates] 86/96 jobs done · running SKISEL 515 s
+[run_gates] 86/96 jobs done · running SKISEL 545 s
+=== SKISEL ===
+GATE SKISEL: PASS
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 11 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 41 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 71 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 101 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 131 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 161 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 191 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 222 s
+[run_gates] 87/96 jobs done · running DMGOCCUPANT 252 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 24 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 54 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 84 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 114 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 144 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 174 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 204 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 234 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 264 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 294 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 324 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 354 s
+[run_gates] 88/96 jobs done · running SIMWORKER-FLOAT 384 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 22 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 52 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 82 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 112 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 142 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 172 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 202 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 232 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 262 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 292 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 322 s
+[run_gates] 89/96 jobs done · running PILOTMATRIX 352 s
+[run_gates] 90/96 jobs done · running CABINFAR 7 s
+[run_gates] 90/96 jobs done · running CABINFAR 37 s
+[run_gates] 90/96 jobs done · running CABINFAR 67 s
+[run_gates] 90/96 jobs done · running CABINFAR 97 s
+[run_gates] 90/96 jobs done · running CABINFAR 127 s
+[run_gates] 90/96 jobs done · running CABINFAR 157 s
+[run_gates] 90/96 jobs done · running CABINFAR 187 s
+[run_gates] 90/96 jobs done · running CABINFAR 217 s
+[run_gates] 90/96 jobs done · running CABINFAR 247 s
+[run_gates] 90/96 jobs done · running CABINFAR 277 s
+[run_gates] 90/96 jobs done · running CABINFAR 307 s
+[run_gates] 90/96 jobs done · running CABINFAR 337 s
+[run_gates] 90/96 jobs done · running CABINFAR 367 s
+[run_gates] 90/96 jobs done · running CABINFAR 397 s
+[run_gates] 90/96 jobs done · running CABINFAR 427 s
+[run_gates] 90/96 jobs done · running CABINFAR 457 s
+[run_gates] 90/96 jobs done · running CABINFAR 487 s
+[run_gates] 90/96 jobs done · running CABINFAR 517 s
+[run_gates] 90/96 jobs done · running CABINFAR 547 s
+[run_gates] 90/96 jobs done · running CABINFAR 577 s
