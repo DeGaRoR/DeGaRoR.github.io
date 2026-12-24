@@ -1,16 +1,28 @@
-RUNNING  so far: 1 PASS / 0 FAIL / 0 NO VERDICT (43 gates)
+RUNNING  so far: 9 PASS / 1 FAIL / 0 NO VERDICT (43 gates)
 JOB planes-t1b-gates-B on 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
-TAXICLEAR: (running - B01)
-SLOPE: (running - B01)
-SPAWNSEAT: (running - B01)
-SIMWORKER-START: (running - B01)
-LEAVES: (running - B01)
-MONOWHEEL: (running - B01)
-HUB: (running - B01)
-NACELLE: (running - B01)
-LIGHTWING: (running - B01)
+TAXICLEAR: shard 0/4 GATE TAXICLEAR: FAIL (9); shard 1/4 GATE TAXICLEAR: FAIL (2); shard 2/4 GATE TAXICLEAR: FAIL (1); shard 3/4 GATE TAXICLEAR: PASS   [FAIL, B01]
+      FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+        FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+        FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+        FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+        FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+        FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+        FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+        FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+        FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+        FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+        FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+        FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+SLOPE: GATE SLOPE: PASS   [PASS, B01]
+SPAWNSEAT: GATE SPAWNSEAT: PASS   [PASS, B01]
+SIMWORKER-START: GATE SIMWORKER-START: PASS   [PASS, B01]
+LEAVES: GATE LEAVES: PASS   [PASS, B01]
+MONOWHEEL: GATE MONOWHEEL: PASS   [PASS, B01]
+HUB: GATE HUB: PASS   [PASS, B01]
+NACELLE: GATE NACELLE: PASS   [PASS, B01]
+LIGHTWING: GATE LIGHTWING: PASS   [PASS, B01]
 GLIDE: (not run yet - B02)
 RODROW: (not run yet - B03)
 ULTRALIGHT: (not run yet - B03)
