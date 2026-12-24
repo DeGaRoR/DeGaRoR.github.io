@@ -101,6 +101,10 @@ const PAVEMENT = (() => {
   const HASH_M = typeof location !== 'undefined' && /[?&]pavhash=(h|t|th)(?:&|$)/.exec(location.search || '');
   const PAV_HASH = !!(HASH_M && HASH_M[1] !== 't'), PAV_HASHT = !!(HASH_M && HASH_M[1] !== 'h');
   let HASHT_U = null;
+  // PAV-TAP (WS-579, 24 Dec, A0, a MEASUREMENT): ?pavtap=1 - every set read with ONE tap (pvTile's plain path: no hex blend, no
+  // rotation); ?pavtap=0 - no texture read at all (pvFetch returns a constant albedo / height / flat normal / roughness). Whether the
+  // strip's 11.5 ms on the 1060 is its texture fetches (2 RGBA array reads a tap, the maps already packed) or its arithmetic
+  const TAP_M = typeof location !== 'undefined' && /[?&]pavtap=([01])(?:&|$)/.exec(location.search || ''), PAV_TAP = TAP_M ? TAP_M[1] : '';
   const hashTex = THREE => {
     if (HASHT_U) return HASHT_U;
     const N = 1024, d = new Uint8Array(N * N); let s = 0x9e3779b9;
@@ -2431,6 +2435,17 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (GLSL.map.split(EX[0]).length !== 2) throw new Error('PAV-PROF: exit ' + PROF_N + ' moved');
     GLSL.map = GLSL.map.replace(EX[0], '    if (' + (PROF_ROAD ? 'road && !isPoly' : 'grassy') + ' && uPavDbg < 0.5 && (' + EX[1] + ') > -1e30) discard;   // PAV-PROF ' + (PROF_ROAD ? 'r' : '') + PROF_N + '\n' + EX[0]);
   }
+  if (PAV_TAP === '1') {   // PAV-TAP 1: the plain path for every set
+    const k = '  if (uHex.y < 0.5 || gPlain > 0.999) return pvFetch(layer, st, vec2(1.0, 0.0), slot);\n';
+    if (GLSL.common.split(k).length !== 2) throw new Error('PAV-TAP: pvTile moved');
+    GLSL.common = GLSL.common.replace(k, '  if (uHex.y > -1e9) return pvFetch(layer, st, vec2(1.0, 0.0), slot);   // PAV-TAP 1\n');
+  }
+  if (PAV_TAP === '0') {   // PAV-TAP 0: no texture read
+    const k = '  vec4 c = texture(uPavA, vec3(uv, layer));\n';
+    const k2 = '  vec4 nr = texture(uPavN, vec3(uv, layer));\n';
+    if (GLSL.common.split(k).length !== 2 || GLSL.common.split(k2).length !== 2) throw new Error('PAV-TAP: pvFetch moved');
+    GLSL.common = GLSL.common.replace(k, '  vec4 c = vec4(0.16 + 0.01 * layer, 0.15, 0.11, 0.5);   // PAV-TAP 0\n').replace(k2, '  vec4 nr = vec4(0.5, 0.5, 1.0, 0.85);   // PAV-TAP 0\n');
+  }
   if (PAV_HASHT) {   // PAV-HASH t: the value noise read from the table
     const n0 = 'float pvNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(pvHash(i), pvHash(i + vec2(1.0, 0.0)), f.x), mix(pvHash(i + vec2(0.0, 1.0)), pvHash(i + vec2(1.0, 1.0)), f.x), f.y); }\n';
     if (GLSL.common.split(n0).length !== 2) throw new Error('PAV-HASH t: pvNoise moved');
@@ -2978,7 +2993,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.userData.pavTable = true;
     if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3261,7 +3276,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     }
     if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
