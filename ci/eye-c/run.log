@@ -13,3 +13,10 @@ HEAD 8e39889f6b46f7334f1e5fe540421526154ad162, checked
 tools/flight_core.js (5347.0 KB), index.html (22030.4 KB), dev.html (156.3 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 504994d142cb (513 named inputs), 2628 ms
 
 ##### S3-build exit 0 (2026-12-24T09:37:14Z)
+
+##### G1 (2026-12-24T09:37:21Z): cd /workspace/wt-eye-c && cd flyDiy && echo "HEAD $(git rev-parse HEAD)"; node tools/_drive_trip_check.js > /workspace/worker6/eye-c-files/trip.txt 2>&1; echo "EXIT _drive_trip_check.js $?"; node tools/_tow_check.js > /workspace/worker6/eye-c-files/tow.txt 2>&1; echo "EXIT _tow_check.js $?"
+HEAD 8e39889f6b46f7334f1e5fe540421526154ad162
+EXIT _drive_trip_check.js 0
+EXIT _tow_check.js 1
+
+##### G1 exit 0 (2026-12-24T09:55:44Z)
