@@ -6,3 +6,4 @@ NOTE: The lines of fullb2/reds-fullb2-1b.txt (claude/reds-full-jobs 832337700) i
 S1-fetch: 2026-12-24T22:31:08Z -> 2026-12-24T22:31:37Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 3d854a84c27e3d19210c3d96f2d6763cb9284177 && (git worktree remove --force /workspace/wt-reds-fullb2-1b 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-fullb2-1b 3d854a84c27e3d19210c3d96f2d6763cb9284177)
 S2-head: 2026-12-24T22:31:37Z -> 2026-12-24T22:31:37Z exit 0: test "$(git rev-parse HEAD)" = "3d854a84c27e3d19210c3d96f2d6763cb9284177" && echo "HEAD 3d854a84c27e3d19210c3d96f2d6763cb9284177, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 3d854a84c27e3d19210c3d96f2d6763cb9284177, checked
+G1: 2026-12-24T22:31:44Z -> 2026-12-24T22:31:47Z exit 0: cd flyDiy && node tools/build.js   # brutus-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
