@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:06:21Z)
+# WORKER-3 status (2026-12-24T12:17:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1783,6 +1783,16 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:03Z] * Deform: deform-toelift DONE (box, claude/ci-results-deform-toelift; 8a5ccf49f, 8 runs exit 0). (a) landings --lift 0.15 --v0f 1.0, neutral | back, cub_powder ; pc6_powder ; cub_packed — (b) lift-off cub_powder ; pc6_powder: toeLift 0: 23.4 C | 31.7 C ; 68.6 | 66.0 ; 140.7 | 132.9 — 165.3 ; 118.2. 0.5: 24.9 C | 39.4 C ; 73.7 | 70.5 ; same — 136.7 ; 107.4. 1.0: 26.3 C | 46.1 OK ; 78.8 | 75.0 ; same — 121.9 ; 101.7. 1.7: 28.8 C | 50.2 OK ; 85.9 | 81.3 ; same — 110.3 ; 96.6. toeLift >= 1.0 saves the Cub's back-stick powder landing (neutral still capsizes) and cuts both take-offs; cub_packed unmoved.
 [12:04Z] * World · airfields: disc-a and disc-b taken, side by side: disc-a (7c2452c6e, the parks drawn again) on helper 6, disc-b (64dae7eb6, LIFT-CUT on the parks drawn) on helper 1. Each builds (uncommitted), runs the 7 gates (--jobs=2), then terrain_match --preset gamer, even if a gate is red. Results to claude/ci-results-disc-a / -disc-b.
 [12:06Z] * Deform: deform-toelift2 taken: a side run on my box now, 8a5ccf49f (HEAD checked, built). toeLift 1.0 / 1.7 × (bullS, vP) (2,15) (3,12) (3,15) (4,12): (a) landings, (b) take-offs; 16 runs. On claude/ci-results-deform-toelift2.
+[12:17Z] * Deform: deform-toelift2 DONE (box, claude/ci-results-deform-toelift2; 8a5ccf49f, 16 runs exit 0). (a) landings neutral | back, cub_powder ; pc6_powder — (b) lift-off cub ; pc6:
+    toeLift=1.0 bullS=2 vP=15: (a) cub_powder 25.5 CAPSIZED | 44.4 ; pc6_powder 75.2 | 71.6   (b) cub_powder 128.1 ; pc6_powder 103.4
+    toeLift=1.0 bullS=3 vP=12: (a) cub_powder 23.7 CAPSIZED | 33 CAPSIZED ; pc6_powder 68.9 | 66.5   (b) cub_powder 149.2 ; pc6_powder 112.5
+    toeLift=1.0 bullS=3 vP=15: (a) cub_powder 23 CAPSIZED | 30.8 CAPSIZED ; pc6_powder 65.7 | 63.4   (b) cub_powder 162.7 ; pc6_powder 115.8
+    toeLift=1.0 bullS=4 vP=12: (a) cub_powder 22 CAPSIZED | 28.3 CAPSIZED ; pc6_powder 62.3 | 60.7   (b) cub_powder 196.4 ; pc6_powder 125.6
+    toeLift=1.7 bullS=2 vP=15: (a) cub_powder 28 CAPSIZED | 49 ; pc6_powder 82.9 | 78.3   (b) cub_powder 113.1 ; pc6_powder 97.5
+    toeLift=1.7 bullS=3 vP=12: (a) cub_powder 26.2 CAPSIZED | 45.6 ; pc6_powder 77.9 | 74.2   (b) cub_powder 120.8 ; pc6_powder 103.1
+    toeLift=1.7 bullS=3 vP=15: (a) cub_powder 25.5 CAPSIZED | 44.4 ; pc6_powder 75.3 | 71.6   (b) cub_powder 124.9 ; pc6_powder 104.4
+    toeLift=1.7 bullS=4 vP=12: (a) cub_powder 24.7 CAPSIZED | 40.9 ; pc6_powder 72.5 | 69.5   (b) cub_powder 131.6 ; pc6_powder 109.4
+    The Cub's neutral landing capsizes in all 8. Back stick holds it at toeLift 1.7 in all four, and at 1.0 only with (2,15).
 
 ## Running now
 none
