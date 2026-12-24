@@ -34,3 +34,4 @@ A killed / OOM / no-verdict gate is retried once alone: same command with --jobs
 2026-12-24T05:25:11Z B06 end rc=0 end 2026-12-24T05:24:58Z
 2026-12-24T05:25:14Z HEAD check 22eac83fcc7cb575103a73cd5c08d740e198dda9 OK
 2026-12-24T05:25:14Z B07 start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=POD,TUTORWALK,TUTORFLY,MISSIONFEAS,STAGES,TUTORLOCK,TANKMOUNT,DASH,GPSFACE,SOAR,WINGFLEX -> B07.log
+2026-12-24T06:02:39Z B07 end rc=1 end 2026-12-24T06:02:25Z
