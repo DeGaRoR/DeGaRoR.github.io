@@ -841,3 +841,21 @@ GATE ATMO: PASS
 GATE FMIST: PASS
 [run_gates] 284/510 jobs done · running CLOUD 12 s, GE 2 s
 [run_gates] 284/510 jobs done · running CLOUD 42 s, GE 32 s
+[run_gates] 284/510 jobs done · running CLOUD 72 s, GE 62 s
+[run_gates] 284/510 jobs done · running CLOUD 102 s, GE 92 s
+[run_gates] 284/510 jobs done · running CLOUD 132 s, GE 122 s
+[run_gates] 284/510 jobs done · running CLOUD 162 s, GE 152 s
+[run_gates] 285/510 jobs done · running CLOUD 192 s, FLAPS 1 s
+[run_gates] 287/510 jobs done · running CLOUD 222 s, PILOTCANFLY 20 s
+[run_gates] 292/510 jobs done · running CLOUD 252 s, TREE 1 s
+[run_gates] 309/510 jobs done · running CLOUD 282 s, TREES 9 s
+[run_gates] 310/510 jobs done · running CLOUD 312 s, TREEHIT 30 s
+[run_gates] 315/510 jobs done · running CLOUD 342 s, COVER 17 s
+[run_gates] 315/510 jobs done · running CLOUD 372 s, COVER 47 s
+[run_gates] 316/510 jobs done · running CLOUD 402 s, COVERGROW 21 s
+[run_gates] 316/510 jobs done · running CLOUD 432 s, COVERGROW 51 s
+[run_gates] 316/510 jobs done · running CLOUD 462 s, COVERGROW 81 s
+[run_gates] 316/510 jobs done · running CLOUD 492 s, COVERGROW 111 s
+[run_gates] 316/510 jobs done · running CLOUD 522 s, COVERGROW 141 s
+[run_gates] 316/510 jobs done · running CLOUD 552 s, COVERGROW 171 s
+[run_gates] 316/510 jobs done · running CLOUD 582 s, COVERGROW 201 s
