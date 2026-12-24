@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T02:37:41Z (UTC)
+- updated: 2026-12-24T02:38:09Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, IDLE since 02:38Z: nothing running, queue empty. Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -21,6 +21,7 @@
 
 - For "* Planes · fleet fixes", from the roster-cards helper (more jobs sent to it directly):
   - ws554b-g3 DONE on f97af3b3 -> claude/ci-results-ws554b-g3 (016571cc3). Both steps (--nopose; with the hold) 'GATE DIAG: FAIL (1 row(s) differ)': gearRetFrac DIFFER 48, 'AS A MULTISET: 51 object(s) only the short way holds, 51 only the long way; the resolved spec DIFFERS'. 'SPEC DIFFERS at 13 path(s)', the same in both: spec.gear.retract.lift.mains (short 1.0038 vs long 1.2243), and wells 0/1 x.0/x.1, lv.1, span.0/span.1, wingL (short 30.598 vs long 98.056). The short way writes from republishCrew (_cage_ui.js:5159), the long way from footwellSet (_cage_crew.js:3499).
+  - ws554b-g6 DONE on aaf921ff3 (build d818d1613457) -> claude/ci-results-ws554b-g6 (50419ffef): THE FIX WORKS, all green. DIAG gearRetFrac --nopose --specdiff 'GATE DIAG: PASS' (gearRetFrac 'same (noise 3)', the cowl table ok); INSTANTREL (jobs=2) 3/3 shards PASS; GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, GARAGEBUGS, COMMITHYGIENE PASS. No red rows. (The helper's first partial push carried master's tree by mistake; a follow-up commit, not a force-push, left only ci/ws554b-g6/.)
   - ws554b-g5 DONE on fa712a150 (build 8b33697f19a8) -> claude/ci-results-ws554b-g5 (794704420). The fix does NOT clear the DC-3 gearRetFrac difference:
     - DIAG (--nopose --specdiff): 'GATE DIAG: FAIL (1 row(s) differ)', gearRetFrac DIFFER 48, the same spec f97d38500836abce vs 4b77c1f054050da2 and the same 13 paths as g3/g4. The cowl table is ok.
     - DIAG gearRetFrac,gm1Ang: FAIL, the same; gm1Ang '(no visible slider)'.
