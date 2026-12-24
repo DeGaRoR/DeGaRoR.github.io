@@ -1,17 +1,33 @@
-RUNNING FIX: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS / BASE: not in yet
+RUNNING FIX: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS / BASE: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS
 FIX claude/deform-skimu-wip 2880d66038cf4aead35d51912742987c9c7721f7 (packed snow ski mu 0.04/0.08 -> 0.10/0.20, SOFTGROUND B bound 0.10-0.20; replaces 30f531b21) | BASE master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44; each built (never committed), run_gates --no-build --jobs=2 --verbose; full logs in out/
 
 === per gate: FIX | BASE ===
-SOFTGROUND  PASS | -
-SNOWMUDFX   PASS | -
-SKIS        PASS | -
-SNOWFLY     PASS | -
-SKISFLY     PASS | -
-SKISEL      PASS | -
-SKISARDENT  FAIL (1) | -
-MUDFLY      PASS | -
-MUDLADDER   PASS | -
+SOFTGROUND  PASS | PASS
+SNOWMUDFX   PASS | PASS
+SKIS        PASS | PASS
+SNOWFLY     PASS | PASS
+SKISFLY     PASS | PASS
+SKISEL      PASS | PASS
+SKISARDENT  FAIL (1) | FAIL (1)
+MUDFLY      PASS | PASS
+MUDLADDER   PASS | PASS
 
 === FAIL rows on FIX only (not on BASE), word for word ===
+SKISARDENT
+    FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
 
 === packed-snow lines, BASE vs FIX (">>" marks a line that changed; lines matched by position within each gate) ===
+-- SKIS
+  >> BASE ok   a straight-ski slide-out on packed snow: 60.6 m with the brake held as without - to the bit
+  >> FIX  ok   a straight-ski slide-out on packed snow: 31.7 m with the brake held as without - to the bit
+-- SNOWFLY
+   = aeroplane               grass               packed snow (8)         powder (9)                  wet snow (10)
+-- SKISARDENT
+  >> BASE {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4511,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1040}
+  >> FIX  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1040.7,"maxSkiSinkCm":1.1,"maxSoftZcm":1.1,"skiPos":[1,1],"landing":{"run":224,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":false,"tdIn":27,"stopLeft":-41},"stopLeft":-41,"wallS":876}
+  >> BASE {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":134.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":498}
+  >> FIX  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":0.8,"maxSoftZcm":0.8,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":493}
+  >> BASE ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  >> FIX  ok   PACKED, LANDING: down on its skis, no damage on the strip - REPORTED: run 224 m, 41 m PAST THE END (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  >> BASE FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  >> FIX  (none)
