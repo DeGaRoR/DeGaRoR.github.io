@@ -1,5 +1,5 @@
-reds-fullb2-5b: line 4/11 done 22:51:35
-so far: 26 PASS / 2 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4] of 11; not run yet: NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
+reds-fullb2-5b: line 5/11 done 23:03:04
+so far: 32 PASS / 3 FAIL / 1 NO VERDICT; lines done [1, 2, 3, 4, 5] of 11; not run yet: DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
 
 job: reds-fullb2-5b (* A0 REDS, A0's go)
 ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt
@@ -37,6 +37,14 @@ DMGTYRE          FAIL       (line 4) GATE DMGTYRE: FAIL (5)
 DMGDAMP          FAIL       (line 4) GATE DMGDAMP: FAIL (4)
 PREMRASTER       PASS       (line 4) GATE PREMRASTER: PASS
 ROLLSND          PASS       (line 4) GATE ROLLSND: PASS
+NIGHTEXPOSURE    PASS       (line 5) GATE NIGHTEXPOSURE: PASS
+PHONETAP         FAIL       (line 5) GATE PHONETAP: FAIL (2)
+FMIST            PASS       (line 5) GATE FMIST: PASS
+LIGHT            PASS       (line 5) GATE LIGHT: PASS
+ROLLANIM         NO VERDICT (line 5) GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too || GATE ROLLANIM: PASS
+DMGSETTLE        PASS       (line 5) GATE DMGSETTLE: PASS
+SHEDSHADOW       PASS       (line 5) GATE SHEDSHADOW: PASS
+LINKFLEX         PASS       (line 5) GATE LINKFLEX: PASS
 
 -- every FAIL row, word for word
 DMGTYRE
