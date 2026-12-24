@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T00:19:52Z) - steps run one at a time
+PARTIAL (2026-12-24T00:35:02Z) - steps run one at a time
 JOB ws554b-g5 (from * Planes · fleet fixes). ref fa712a150b9164ac8a64028dca589ef08be0445f (claude/planes-ws554b-2), HEAD checked; built in my tree only (build 8b33697f19a8, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --nopose --specdiff (from flyDiy/tools)
@@ -65,8 +65,40 @@ GATE DIAG: FAIL (1 row(s) differ)
   wall dc3: 306 s (boot 273 s; slowest rows gearRetFrac 20 s)
 
 === STEP 3: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from flyDiy)
-    2026-12-24T00:19:29Z -> running exit 
+    2026-12-24T00:19:29Z -> 2026-12-24T00:34:40Z exit 1
+--- GATE line(s):
+--- shard 0/3 (585.8 s) ---
+GATE INSTANTREL: FAIL (1 row(s) differ)
+--- shard 1/3 (696.7 s) ---
+GATE INSTANTREL: PASS
+--- shard 2/3 (324.8 s) ---
+GATE INSTANTREL: PASS
+--- red rows (word for word), each with its SPEC DIFFERS paths:
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1181/1181  DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (22.4 s)
+     footwell, crew: short {"xHalf":1.25,"yLip":-4.618,"zTop":0.147,"zFloor":-0.454}  long {"xHalf":1.25,"yLip":-4.618,"zTop":0.147,"zFloor":-0.454}
+   writes, short:
+     -4.618/0.147/-0.454  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+     -4.618/0.147/-0.454  republishCrew (_cage_ui.js:5159:30) < releaseSteps (_cage_ui.js:2570:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -4.618/0.147/-0.454  footwellSet (_cage_crew.js:3499:21) < PAGE.post (_cage_crew.js:3548:3) < runLayer (_cage_chain.js:134:23)
+--- every gearRetFrac / gm1Ang / gearPos / 'cowl table' line:
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  gearPos      the wheels moved 50.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (22.4 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1181/1181  DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (22.4 s)
+  gm1Ang       (no visible slider)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (21.3 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1026/1026  same  (noise 5)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (20.8 s)
+  gm1Ang       (no visible slider)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  gearPos      (no visible slider)
+  gearRetFrac  (no visible slider)
+  gm1Ang       (no visible slider)
+
+=== STEP 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from flyDiy)
+    2026-12-24T00:34:40Z -> running exit 
 --- GATE line(s):
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   (none)
---- every gearRetFrac / gm1Ang / gearPos / 'cowl table' line:
