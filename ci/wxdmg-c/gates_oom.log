@@ -1,0 +1,11 @@
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  FAIL  child exit null SIGKILL
+GATE DMGPAGEW: FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGPAGEW  FAIL   361.7 s
+total            361.7 s
+
+BATTERY: FAIL — never deliver red.

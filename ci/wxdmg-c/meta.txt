@@ -1,0 +1,3 @@
+job: wxdmg-c (* World · airfields, WS-549)
+ref: e09e9bcbae9f8848b61913559bbbdab47bf6cb42
+utc start 2026-12-24T00:50:29Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)

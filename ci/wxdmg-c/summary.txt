@@ -1,0 +1,16 @@
+DONE wxdmg-c: PASS 1 / FAIL 0 / NO VERDICT 0 of 1 - GATE DMGPAGEW: PASS (its rerun alone; the first run lost its child to the kernel's OOM kill: 'child exit null SIGKILL' = NO VERDICT, gates_oom.log)
+card: e09e9bcbae9f8848b61913559bbbdab47bf6cb42 (WS-549: GATE DMGPAGEW names its own day; on 3f9e86ede, sources only), HEAD checked, built here (node tools/build.js, not committed)
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=DMGPAGEW (gates.log whole). The first run shared the container with a heavy battery (heatnet-h1f-1-b), which was then stopped; the rerun ran beside only a light job (_arch_check).
+for reference (same container, earlier tonight): DMGPAGEW FAIL on 3f9e86ede (wxre3-c: 'THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 36 of 120 frames'), PASS on master 9bc7a13a5 (wxre3-m) and on the probe 4bdb1e12d (wxprobe-c).
+
+the gate's lines:
+  === DMGPAGEW ===
+    the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":118,"why":{"moved":2,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":8.5,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"l
+    ok    the worker's breaks on the page, the skin break and the debris ran there
+  GATE DMGPAGEW: PASS
+  
+  ──────── summary ────────
+  DMGPAGEW  PASS   382.4 s
+  total            382.4 s
+  
+  BATTERY: PASS
