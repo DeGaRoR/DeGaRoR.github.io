@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T11:05:13Z)
+# WORKER-3 status (2026-12-24T11:06:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1760,6 +1760,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:03Z] * Deform: deform-skiplough6 taken: queued on my box behind skiplough5 (finishing on 0c3f31fb2); then e6efd50d0 (HEAD checked, rebuilt), cub_powder --to --drag at the 5 settings. On claude/ci-results-deform-skiplough6.
 [11:04Z] * Deform: deform-skiplough5 DONE (box, claude/ci-results-deform-skiplough5; DRAG blocks verbatim). 0c3f31fb2 (+ SOFT-BACK 3), 8 runs exit 0. A cub_powder / cub_packed / pc6_powder: bullS=0 74.1 / 70.7 / 78.5; 1 202.6 / 70.7 / 83.8; 2 197.1 / 70.7 / 89.9 — IDENTICAL to skiplough4 on 57060dede (SOFT-BACK 3 moves no lift-off). B pc6 / cub: 2.5,vP20 152.3 / NO LIFT-OFF (ABORT 163.2 m); 3,vP20 218.4 / NO (ABORT 130.2 m); 4 109.3 / 291.3. C landings pc6_powder / cub_powder / pc6_packed / pc6_wet: 0,0 173.7 / 52.2 CAPSIZED / 323.1 / 193.8; 2.5,vP20 43.0 / 16.1 CAPSIZED / 323.1 / 169.8. skiplough6 starts now on e6efd50d0.
 [11:05Z] * Pilot: softback-2 second amendment passed to helper 2: the full p set on d9a94f415 (SOFT-BACK 1-4) if it hasn't started; else whatever p ran stays, plus ONE p4 run on d9a94f415 (SKIS, SKISFLY, SNOWFLY, SOFTGROUND, TAKEOFF, TAILWHEEL, PILOT) to p4_gates.log. Each p log's ref named in the summary.
+[11:06Z] * Deform: deform-skiplough6 UPDATE taken: I stopped the e6efd50d0 run (4 of 5 done; kept under out/superseded_e6efd50d0/, the 5th marked invalid since the tree moved under it) and it now runs on f71c79080 (+ SOFT-BACK 4; HEAD checked, rebuilt): A) cub_powder, pc6_powder, cub_packed at 9.bullS=0/1/2; B) cub_powder at bullS=2 with latPl=0 / lat=0.6 / lat=0.15. Same branch claude/ci-results-deform-skiplough6.
 
 ## Running now
 none
