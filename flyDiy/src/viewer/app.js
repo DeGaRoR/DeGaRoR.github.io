@@ -26552,5 +26552,23 @@
     require: ['sky', 'env', 'room', 'props', 'propTex', 'skin', 'crew', 'crewTex', 'crewBuild'],
     // the program count rides on every step's log entry: what each step compiled
     probe: () => ({ programs: renderer.info && renderer.info.programs ? renderer.info.programs.length : -1 }) };
+  // SLICED LATE LINKS 2b (A0, 24 Dec; ?revealdrain=1, off by default): THE SCREEN LIFTS ON AN EMPTY LINK QUEUE. A last step polls
+  // three's isReady (COMPLETION_STATUS_KHR: non-blocking) over every program still linking until none is, or 8 s - the garage's
+  // first frames then never wait in the driver on a link still in flight (?latelinks=bg's 2.7 s at +0.8 s, cold 3080)
+  if (LABQ('revealdrain=1')) {
+    const D = LAB.drain = { pending0: -1, pending: -1, ms: 0, polls: 0, timedOut: false };
+    bootStep('drain', 'the last shaders', 1, () => new Promise(res => {
+      const t0 = performance.now();
+      const poll = () => {
+        let n = 0; const L = (renderer.info && renderer.info.programs) || [];
+        for (const p of L) { try { if (p && typeof p.isReady === 'function' && !p.isReady()) n++; } catch (e) {} }
+        D.polls++; if (D.pending0 < 0) D.pending0 = n; D.pending = n; D.ms = Math.round(performance.now() - t0);
+        if (!n) { res(); return; }
+        if (D.ms > 8000) { D.timedOut = true; res(); return; }
+        setTimeout(poll, 16);
+      };
+      poll();
+    }));
+  }
   BOOT.run(bootSteps, bootOpts);
 })();
