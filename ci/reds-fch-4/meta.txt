@@ -1,0 +1,6 @@
+HEAD e4a666e51402317908861469847a051b95ca3d4d (want e4a666e51402317908861469847a051b95ca3d4d)
+start 2026-12-24T16:26:51Z
+nproc 4; node v22.23.5; alone (a pause between two lines of reds-fullbr-3b); build testing only, throwaway worktree, never committed
+cmd (as sent): cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST > ../fch4_gate.txt 2>&1 ; node tools/run_gates.js --no-build --jobs=2 --verbose --only=COVER,ROUNDTRIP > ../fch4_others.txt 2>&1   (build output in build.log)
+end 2026-12-24T16:52:58Z; last command exit 0
+[Thu Dec 24 06:31:48 2026] Memory cgroup out of memory: Killed process 20268 (node) total-vm:60864908kB, anon-rss:7671780kB, file-rss:33176kB, shmem-rss:0kB, UID:0 pgtables:79516kB oom_score_adj:0

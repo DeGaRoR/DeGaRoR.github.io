@@ -1,0 +1,15 @@
+DONE
+reds-fch-4 (* A0 REDS) at e4a666e51402317908861469847a051b95ca3d4d, HEAD checked; built in a throwaway worktree (testing only, never committed); run alone.
+
+fch4_gate.txt - FRAMECOST (--jobs=1):
+   GATE FRAMECOST: PASS
+   (rows DIFFER from reds-fch-3's - see the log)
+
+fch4_others.txt - COVER,ROUNDTRIP (--jobs=2):
+   GATE COVER: PASS
+   GATE ROUNDTRIP: PASS
+   (rows DIFFER from reds-fch-3's - see the log)
+
+
+(END below = the exit code of the last command as sent, run_gates COVER,ROUNDTRIP)
+END 0
