@@ -1,0 +1,236 @@
+[run_gates] 1/10 jobs done · running BUGBATCH 30 s, QSCUT 2 s
+[run_gates] 6/10 jobs done · running CLIP 11 s, FRAMES 6 s
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298030 queries — 4824 ms (build 2801, trees 97)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356652 queries — 4357 ms (build 2470, trees 63)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 4735 ms (build 2129, trees 109)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299300 queries — 4037 ms (build 2310, trees 72)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322940 queries — 4269 ms (build 2571, trees 68)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4521 ms (build 2780, trees 78)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  rod: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 0 declared, worst 6.5 mm
+  stock+panel: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 26743 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== WINGSPLIT ===
+13 wings frozen, 8 groups each, 30914 skin vertices
+GATE WINGSPLIT: PASS
+=== CAGEFIT ===
+=== STEP 0 vs templatePlaneProcedural_0 ===
+  verts: gen 56 / ref 56  unmatched gen 0, unhit ref 0  maxDev 0.000001 at (0.053,0.091,-4.162)
+  faces: gen 54 / ref 54  matched 54, geomBad 0, matDiff 0  refLeftover 0
+
+=== STEP 1 vs templatePlaneProcedural_1 ===
+  verts: gen 164 / ref 164  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 162 / ref 162  matched 159, geomBad 0, matDiff 3  refLeftover 0
+  mat: 2 x body -> pasengerWindow
+  mat: 1 x body -> ceilingLoop
+
+=== STEP 2 vs templatePlaneProcedural_2 ===
+  verts: gen 320 / ref 320  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 318 / ref 318  matched 318, geomBad 0, matDiff 0  refLeftover 0
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== FRAMES ===
+ok     IDENTITY 59 corpus items compared
+  ok     LOCALITY page: the base cage is a closed 2-manifold
+  ok     LOCALITY page: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY page: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY page: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY page: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW page: every frame row written at its resolved value = identical rings
+  ok     FOLLOW page: every frame row null, then at its default = identical rings
+  ok     FOLLOW page: 35 height/width rows follow (35)
+  ok     MIGRATION page: the lift drops every retired key
+  ok     MIGRATION page: the lift wrote 13 frame rows for 14 retired values (13 expected)
+  ok     MIGRATION page: a lifted file re-lifted is a fixed point
+  ok     MIGRATION page: lifted rings = the pre-chantier resolver's (12 rings; the run may re-lerp)
+  ok     LOCALITY taper3: the base cage is a closed 2-manifold
+  ok     LOCALITY taper3: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY taper3: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: pax frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: boom frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     FOLLOW taper3: every frame row written at its resolved value = identical rings
+  ok     FOLLOW taper3: every frame row null, then at its default = identical rings
+  ok     FOLLOW taper3: 35 height/width rows follow (35)
+  ok     MIGRATION taper3: the lift drops every retired key
+  ok     MIGRATION taper3: the lift wrote 16 frame rows for 14 retired values (16 expected)
+  ok     MIGRATION taper3: a lifted file re-lifted is a fixed point
+  ok     MIGRATION taper3: lifted rings = the pre-chantier resolver's (18 rings; the run may re-lerp)
+  ok     LOCALITY box: the base cage is a closed 2-manifold
+  ok     LOCALITY box: 104 row settings each move their own frame only, cage closed
+  ok     LOCALITY box: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY box: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY box: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW box: every frame row written at its resolved value = identical rings
+  ok     FOLLOW box: every frame row null, then at its default = identical rings
+  ok     FOLLOW box: 35 height/width rows follow (35)
+  ok     PROFILE page: straight ignores the curve rows (identity)
+  ok     PROFILE page {"frPaxEase":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":-1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeW":-0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+=== KNIFE ===
+ok     IDENTITY 22 aeroplanes with drawn windows sheet as recorded
+  ok     WATERTIGHT page aeroplane, two drawn windows: 4 loops, pane edges 259 = loop points 259, over-shared 0
+  ok     SHAPES the rectangle with four equal radii is the old outline verbatim (36 points)
+  ok     SHAPES 72 corner sets are convex outlines
+  ok     SHAPES top width 0 is a triangle (3 points)
+  ok     SHAPES four oversize radii clamp to the corner they sit on (17 points)
+  ok     SHAPES radius R1 ("fwd top") rounds the forward top corner on both flanks (starboard: R1 rounds the fwd top, port: R1 rounds the fwd top)
+  ok     SHAPES a five-corner window is a convex pentagon, cut watertight (5 corners, 2 loops, refused false)
+  ok     SHAPES a fifth corner in line with its edge is refused (quad: three corners in a line (no window there))
+  ok     SHAPES trapezoid cut watertight: 4 loops, pane edges 261 = loop points 261, over-shared 0
+  ok     SHAPES parallelogram cut watertight: 4 loops, pane edges 257 = loop points 257, over-shared 0
+  ok     SHAPES triangle cut watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0
+  ok     SHAPES four radii cut watertight: 4 loops, pane edges 250 = loop points 250, over-shared 0
+  ok     ROWS three rows, none refused (1,2,3)
+  ok     ROWS a window on the pax bay, the taper and the boom: 6 loops, watertight (6, over 0)
+  ok     ROWS a sixth row cuts its window too: rows 1,2,3,6, 8 loops, watertight true
+  ok     ROWS a row with only its count set takes the row's own values (1.6 0.4x0.32)
+  ok     REFUSAL a row-2 window over a row-1 window is refused, the earlier one kept (overlaps row 1 window 1)
+  ok     REFUSAL the refused window is not cut: 4 loops, watertight (4, over 0)
+  ok     REFUSAL (informative) neighbour test ran
+  ok     GLAZING 2 m2 of glass weighs 9.03 kg more than acrylic (table 7.80, the gross-sized structure on top)
+  ok     GLAZING polycarbonate weighs what acrylic does
+  ok     GLAZING a measured area replaces the cabin-box estimate (459.92 -> 464.66 kg)
+  ok     BUBBLE rounded blister watertight: 4 loops, pane edges 259 = loop points 259, over-shared 0, dome triangles 572/572/858/847, reveal walls 0
+  ok     BUBBLE rounded stands 0.068 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE rounded a row at 0 is the flat window
+  ok     BUBBLE oval blister watertight: 4 loops, pane edges 571 = loop points 571, over-shared 0, dome triangles 1298/1298/1892/1793, reveal walls 0
+  ok     BUBBLE oval stands 0.063 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE oval a row at 0 is the flat window
+  ok     BUBBLE triangle blister watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0, dome triangles 286/286/484/495, reveal walls 0
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== INTERIORCUT ===
+ok   list:50 Cessna 172: the lining meets the drawn windows - 4 window sides, 2513 rays through the skin round them, 0 met bare skin
+  ok   list:50 Cessna 172: no headliner slab under the glass (WS-125) - lowest slab face 0.815, the cabin's mid height 0.686
+  ok   list:61 Electric trainer (the Velis type): the lining meets the drawn windows - 2 window sides, 1912 rays through the skin round them, 0 met bare skin
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== BUGBATCH ===
+WS-008 the open pit's dash
+  ok   WS-008: tigermoth_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: tigermoth_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 1.15..1.33, fore arcs at 1.31 / 2.45
+  ok   WS-008: stearman_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: stearman_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 0.97..1.18, fore arcs at 1.16 / 2.45
+  ok   WS-008: camel_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: camel_2026-10: the panel stands at the pit's fore coaming, behind it - dash z 2.29..2.47, fore arcs at 2.45
+  ok   WS-008: roadster_2026-11 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: roadster_2026-11: the panel stands at the pit's fore coaming, behind it - dash z 2.31..2.47, fore arcs at 2.45
+WS-058 a cabin tank saved as a strut pod
+  ok   WS-058: the probe read both tanks
+  ok   WS-058: off the strut the tank is billed as the box it draws (litres = a box tank of its drawn size) - saved 0.74 x 0.28 x 0.58 ogive: form box, 55 L drawn 0.280 x 0.280 x 0.740 m; a 0.74 x 0.28 x 0.28 box: 55 L drawn 0.280 x 0.280 x 0.740
+  ok   WS-058: the height row raised, the tank draws taller and its litres follow - height -> 0.40: drawn 0.280 -> 0.400 m, 55 -> 78 L
+WS-047 the half-width readout
+  ok   WS-047: the shared readout exists (CAGE2.cageLenReadout)
+  ok   WS-047: a half-width row reads the whole width - half width 0.35 at 0.745 -> "≈ 0.52 m wide"
+  ok   WS-047: a frame's half-width row too - "≈ 0.60 m wide"
+  ok   WS-047: any other length row reads as before - "≈ 0.26 m", "≈ 1.20 m"
+  ok   WS-047: every half-width slider is caught by the rule - 27 half rows
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== DRAFTING ===
+GATE DRAFTING
+  ok   every editor file is loaded or left out on purpose
+  ok   the editor files load in build.js order
+  ok   the core files exist and load in build.js order
+  ok   the table's files load (2128 ms)
+  ok   the PC-6 builds with no layer error (1168 ms)
+  ok   every part is drawn
+  ok   the PC-6 on Wiplines draws its floats (80264 triangles)
+  ok   the PC-6: 133 / 175 key measurements and line checks inside tolerance (floor 120)
+  ok   the PC-6's skin has no fold (0.02 m)
+  ok   the PC-6's inside never shows
+  ok   the PC-6 span: +0.007
+  ok   the PC-6 wing.le: -0.005
+  ok   the PC-6 tailpost: -0.000
+  ok   the PC-6 cowl.back: +0.007
+  ok   the PC-6 body.front: +0.001
+  ok   the PC-6 wheel.a: -0.004
+  ok   the PC-6 track: +0.000
+  ok   the PC-6 stab.span: +0.013
+  ok   the PC-6 prop.dia: +0.000
+  ok   the PC-6 fin.top: -0.028
+  ok   the PC-6 stab.top: +0.002
+  ok   the PC-6 line.fin.le.fin LE.slope: +0.927
+  ok   the PC-6 line.dorsal.dorsal.slope: +0.130
+  ok   the PC-6's A-pillar stands at 45 deg in side view (43.2)
+  ok   the PC-6 cowl's top falls to the nose as drawn (slope within 2 deg: -1.14)
+  ok   the view mapping round-trips every turn and mirror (worst 0.0e+0)
+  ok   two sheet scales round-trip every turn, the vertical one along the page (-97.0 px)
+  ok   a free tilt round-trips (every pivot, mirror, two scales; worst 2.7e-15), runs at 4.80 deg, and keeps its mark
+  ok   the PC-6 on a sheet turned 4.8 deg: 133 / 175 (level 133)
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+[run_gates] 9/10 jobs done · running QSPARITY 13 s
+=== QSPARITY ===
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+  ok   quickshot measured the PC-6 at the table's level (133 / 175)
+  ok   the same frame: spinner tip z 5.7837 / 5.7837, thrust line y -0.3735 / -0.3735
+  ok   175 key measurements read by both agree to half their tolerance (largest: strut.at 0.0120, line.side.top.nose.cowl fore.offset 0.0000, line.side.top.nose.cowl fore.worst 0.0000)
+  ok   the same score: quickshot 133 / 175, the table 133 / 175
+  ok   quickshot --sheet wrote the stacked projection (307 KB)
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== QSCUT ===
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+  ok   quickshot exits 0 (0)
+  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107656 kept of 206702 clipped, 4550 section edges
+  ok   the pilot (edCrew) drawn whole: 1 meshes
+  ok   the seats (edSeat) drawn whole: 6 meshes
+  ok   the controls (edCtl) drawn whole: 61 meshes
+  ok   the panel (edPanel) drawn whole: 209 meshes
+  ok   the sheet's dash drawn whole: 1672 tris
+  ok   the rest clipped on the plane: 107656 kept of 206702
+  ok   the section line: 4550 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+
+──────── summary ────────
+CLIP      PASS    28.1 s
+WINGSPLIT PASS     1.1 s
+CAGEFIT   PASS     0.1 s
+FRAMES    PASS     8.4 s
+KNIFE     PASS    11.7 s
+INTERIORCUT PASS    28.4 s
+BUGBATCH  PASS    48.6 s
+DRAFTING  PASS    12.3 s
+QSPARITY  PASS    19.6 s
+QSCUT     PASS    11.8 s
+total            170.1 s
+wall              96.3 s  (jobs 2)
+
+BATTERY: PASS
