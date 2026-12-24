@@ -19,3 +19,9 @@ RUN branch start 2026-12-24T11:19:16Z HEAD 2b9035f356335f514c8f78b77257e4c10ce0b
 RUN branch exit 1 end 2026-12-24T11:31:49Z
 
 ##### G1 exit 0 (2026-12-24T11:31:49Z)
+
+##### G2 (2026-12-24T11:31:57Z): cd /workspace/wt-t2-a && git checkout -f -q fd1af7502cf651051f9069f0218d74db209d7205 && echo "BASE HEAD $(git rev-parse HEAD)" && cd flyDiy && node tools/build.js > /workspace/worker6/t2-a-files/base-build.txt 2>&1; echo "BASE build exit $?"
+BASE HEAD fd1af7502cf651051f9069f0218d74db209d7205
+BASE build exit 0
+
+##### G2 exit 0 (2026-12-24T11:32:00Z)
