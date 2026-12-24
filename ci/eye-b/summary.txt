@@ -1,4 +1,4 @@
-RUNNING eye-b: batch 3 of 3 since 2026-12-24T09:14:28Z
+DONE eye-b on c68b63423: 3 commands run (exit codes below)
 G1 exit 0: cd flyDiy && echo "SIDE branch HEAD $(git rev-parse HEAD)"; for t in drive_trip:trip tow:tow trailer:trailer; do f=${t%%:*}; n=${t##*:}; node tools/_${f}_check.js > /workspace/worker6/eye-b-files/${n}_branch.txt 2>&1; echo "EXIT branch _${f}_check.js $?"; done
    SIDE branch HEAD c68b63423c3c3c6645ef14802441e7d3ac8360fa
    EXIT branch _drive_trip_check.js 1
@@ -13,4 +13,4 @@ G3 exit 0: cd flyDiy && echo "SIDE base HEAD $(git rev-parse HEAD)"; for t in dr
    EXIT base _tow_check.js 1
    EXIT base _trailer_check.js 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(SIDE |EXIT |BASE ))
-files: ./ (15 files, from /workspace/worker6/eye-b-files)
+files: ./ (16 files, from /workspace/worker6/eye-b-files)
