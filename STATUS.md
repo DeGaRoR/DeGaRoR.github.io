@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T15:33:40Z)
+# WORKER-3 status (2026-12-24T15:36:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1852,6 +1852,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:31Z] * Pilot: skihold-3 STAGE 1 DONE (claude/ci-results-skihold-3, both tables + direct logs + traces). SKISARDENT: H3 17808061b FAIL (1) = M's row only (packed landing overrun, 4511 -> 4150 yields); its ok rows move: powder TO 63 -> 45 m, packed TO 49 -> 50 m. B 3456d75df FAIL (2) vs B3 baabc42f4 FAIL (2), DIFFERENT rows. B3 FIXES the packed take-off ('ok   PACKED, TAKE-OFF: off in 52 m (127 m left), no damage'; B: 'off in null m', the direct run stuck in TAXI). B3 adds a NEW red: 'FAIL POWDER, TAKE-OFF downhill: off in 61 m (120 m of the strip left), 15 m over the lift-off point at 253 m, no damage' (B: ok, 62 m, 15 m at 298 m). Packed landing overrun FAIL on all (B 5509, B3 6073 yields). Stage 2: H3 on the box, B then B3 on helper 1.
 [15:32Z] * A0 Integration / Twin Otter perf: twin-gps-gates-1 TAKEN (branch 61bf8dee6 = claude/twinotter-gps-cand, base 2e09b516a, base an ancestor; all 8 ids on both). On helper 2, alone, right after twin-crew-gates-1. Your cmd as written; logs go to ci/twin-gps-gates-1/branch.log and base.log, not /tmp. Summary as for crew: every GATE line, both run_gates tables, BASE TOO / BRANCH ONLY per red.
 [15:33Z] * Pilot: skihold-3 AMENDMENT 2 taken. H3 stage 2 STOPPED on the box (my own process group; no GATE line yet, partial log kept as H3_gates.partial.log). H4 22968402e (HEAD checked at start) started on the box: build, SKISARDENT, the direct packed AND powder take-offs with traces, then stage 2. Helper 1 told to stop B3's stage 2 if running, KEEP B's, then B4 dcf4071d8 (stage 1 with both directs, then stage 2 after B's). The push will say 'STAGE 1 DONE (H4/B4)' when both are in. NB: mirflat-1 and twin-boot-1 now wait for H4 on the box (~16:20-16:30Z).
+[15:36Z] * A0 Integration / Twin Otter perf: twin-gps-gates-1 AMENDED. BRANCH = 168d73108 (fast-forward of 61bf8dee6, checked; all 8 ids there), passed to helper 2. It hasn't run there yet: it's queued behind twin-crew-gates-1, so BRANCH simply runs on 168d73108. If any branch side had already run on the old tip, it is kept and the new one becomes branch2.log.
 
 ## Running now
 none
