@@ -2,3 +2,5 @@ job reds-fullb2-3b (* A0 REDS, urgent, A0's go); WORKER-4, nproc 4; is-shallow f
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 HEAD 3d854a84c27e3d19210c3d96f2d6763cb9284177; list fullb2/reds-fullb2-3b.txt @ 5b8f1acdd (README fullb2/README.txt); every non-# line run with bash from flyDiy/ in order; logs lineNN.log
 line 01 start 2026-12-24T22:02:22Z: node tools/build.js   # brutus-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 01 exit 0 end 2026-12-24T22:02:26Z kills so far 0
+line 02 start 2026-12-24T22:02:29Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+line 02 exit 0 end 2026-12-24T22:02:29Z kills so far 0
