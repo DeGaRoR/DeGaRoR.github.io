@@ -1,1 +1,30 @@
-PARTIAL: L0 done (PASS 2 / FAIL 5 / NO VERDICT 0 of 7: SLOPE, WS109 PASS; ALTIPORT, UNIFY, LINEUP, TAILWHEEL, SKISARDENT FAIL); L1 running
+DONE backgrade-1: L1 2/5/0 vs L0 2/5/0 (P/F/NV of 7)
+
+VERDICTS (L1 | L0), each from the gate's own GATE lines:
+  ALTIPORT    L1 FAIL       | L0 FAIL         L1: GATE ALTIPORT: FAIL (1) / GATE ALTIPORT: FAIL (2) / GATE ALTIPORT: FAIL (3) / GATE ALTIPORT: PASS   ||   L0: GATE ALTIPORT: FAIL (1) / GATE ALTIPORT: FAIL (2) / GATE ALTIPORT: FAIL (3) / GATE ALTIPORT: PASS
+  UNIFY       L1 FAIL       | L0 FAIL         L1: GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL   ||   L0: GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL
+  LINEUP      L1 FAIL       | L0 FAIL         L1: GATE LINEUP: FAIL (5)   ||   L0: GATE LINEUP: FAIL (5)
+  SLOPE       L1 PASS       | L0 PASS         L1: GATE SLOPE: PASS   ||   L0: GATE SLOPE: PASS
+  TAILWHEEL   L1 FAIL       | L0 FAIL         L1: GATE TAILWHEEL: FAIL (1)   ||   L0: GATE TAILWHEEL: FAIL (1)
+  SKISARDENT  L1 FAIL       | L0 FAIL         L1: GATE SKISARDENT: FAIL (1)   ||   L0: GATE SKISARDENT: FAIL (1)
+  WS109       L1 PASS       | L0 PASS         L1: GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS   ||   L0: GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS
+
+ROWS THAT DIFFER (L1 vs L0), word for word, by gate:
+  == ALTIPORT: 0 row(s) differ
+  == UNIFY: 0 row(s) differ
+  == LINEUP: 0 row(s) differ
+  == SLOPE: 0 row(s) differ
+  == TAILWHEEL: 0 row(s) differ
+  == SKISARDENT: 0 row(s) differ
+  == WS109: 0 row(s) differ
+
+EVERY LINE CONTAINING 'backtrack', word for word:
+  L0: (none)
+  L1: (none)
+
+NOTES (data, not verdicts):
+- Every gate printed its GATE line(s) on both sides (ALTIPORT, UNIFY, WS109: 4 shards each); no "(exit code null)"/130, no kill -> no reruns were needed.
+- Rows compared = every "ok"/"FAIL" row (the [n.ns] prefix dropped), matched by text with numbers masked; 0 differ in all 7 gates (L1 rows: ALTIPORT 6, UNIFY 30, LINEUP 5, SLOPE 11, TAILWHEEL 88, SKISARDENT 5, WS109 25).
+- A whole-log diff (timing columns masked) shows only SKISARDENT's 4 per-case JSON lines differing, and only in their "wallS" (wall seconds): powder land 1328 -> 1206, powder to 328 -> 339, packed land 1297 -> 1164, packed to 609 -> 615 (L0 -> L1).
+- No line in either log contains "backtrack" (case-sensitive, as asked).
+- L1 = L0 + 1 commit touching only flyDiy/src/core/43_pilot.js (+24 -6); the builds differ (L0 build 3dc60c929e02, L1 build 05910869ba33).

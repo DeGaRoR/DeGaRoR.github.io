@@ -1,0 +1,12 @@
+job: backgrade-1 (Pilot); claimed first (branch did not exist; claim commit from origin/master)
+L0 9dd3c0c0c7d371073dde1716cd3b50d5bbcfcb1c: fresh detached worktree, rev-parse 9dd3c0c0c7d371073dde1716cd3b50d5bbcfcb1c, is-shallow false
+L1 fc78afa8c1c146c8536052df94a592ab67406fff: fresh detached worktree, rev-parse fc78afa8c1c146c8536052df94a592ab67406fff, is-shallow false; L1^ = 9dd3c0c0c7d371073dde1716cd3b50d5bbcfcb1c
+per side, one after the other (L0 then L1), from flyDiy/:
+  node tools/build.js > ../ci/backgrade-1/<side>_build.log 2>&1   (not committed)
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=LINEUP,ALTIPORT,UNIFY,WS109,SKISARDENT,TAILWHEEL,SLOPE > ../ci/backgrade-1/<side>_gates.log 2>&1
+L0 build exit 0 UTC 2026-12-24T16:12:21Z -> 2026-12-24T16:12:23Z; gates exit 1 UTC 2026-12-24T16:12:23Z -> 2026-12-24T17:50:22Z
+L1 build exit 0 UTC 2026-12-24T17:50:22Z -> 2026-12-24T17:50:25Z; gates exit 1 UTC 2026-12-24T17:50:25Z -> 2026-12-24T19:10:55Z
+reruns: none (every gate/shard printed a GATE line on both sides)
+CHROME not set (default browser found)
+dmesg kills: none (0 'Killed process' lines since boot ~15:53Z)
+beside: nothing (alone); nproc 4; node v22.24.0
