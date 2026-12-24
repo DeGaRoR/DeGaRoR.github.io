@@ -2044,6 +2044,26 @@ function standPadOf(r, E, pr, elev, T1, covered) {
   const hdg = Math.atan2(E.d[0], E.d[1]) * 180 / Math.PI;   // the ramp's 0 = +z, 90 = +x, rising along the strip's d
   return { id: r.id + ':standpad', kind: 'ramp', poly, level: +level.toFixed(3), slope: +slope.toFixed(5), hdg: +hdg.toFixed(3), falloff: fall, abs: true, derived: true };
 }
+// ZONES-FLAT (WS-541): a stand's LEAD-IN, standPadOf's rectangle whether or not a pad is built there - from the strip's edge to
+// the stand's far side across, the pad's length along, centred on the stand (the premises frame); null without a stand
+function standLeadIn(r, E) {
+  const st = r.stand, P = st && st.pad;
+  if (!st || !isFinite(+st.x) || !isFinite(+st.z)) return null;
+  const custom = P && typeof P === 'object';
+  const W2 = (custom && +P.w > 0 ? +P.w : STAND_PAD.w) / 2, L2 = (custom && +P.l > 0 ? +P.l : STAND_PAD.l) / 2;
+  const du = +st.x - E.end0[0], dv = +st.z - E.end0[1];
+  const u = du * E.d[0] + dv * E.d[1], v = du * E.n[0] + dv * E.n[1], sg = v >= 0 ? 1 : -1;
+  const v0 = sg * r.wid / 2, v1 = v + sg * W2, uA = u - L2, uB = u + L2;
+  const at = (a, b) => [E.end0[0] + E.d[0] * a + E.n[0] * b, E.end0[1] + E.d[1] * a + E.n[1] * b];
+  return [at(uA, v0), at(uB, v0), at(uB, v1), at(uA, v1)];
+}
+// the points of a convex quad every `step` m (its corners' bilinear grid, ends included)
+function polyGrid(Q, step) {
+  const nu = Math.max(1, Math.ceil(Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]) / step)), nv = Math.max(1, Math.ceil(Math.hypot(Q[3][0] - Q[0][0], Q[3][1] - Q[0][1]) / step)), out = [];
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const a = i / nu, b = j / nv;
+    out.push([(1 - a) * (1 - b) * Q[0][0] + a * (1 - b) * Q[1][0] + a * b * Q[2][0] + (1 - a) * b * Q[3][0], (1 - a) * (1 - b) * Q[0][1] + a * (1 - b) * Q[1][1] + a * b * Q[2][1] + (1 - a) * b * Q[3][1]]); }
+  return out;
+}
 // (v1.33) a stage's `sock: false` / `ties: false` onto the aerodrome (render_world's windsock, 25_airfield fleetSpots);
 // absent - the record never says it - the aerodrome is untouched
 function stageAero(a, r) {
@@ -2821,7 +2841,7 @@ function plotGroundOff(zone, plotId) {
 // came from (GATE PREMISES: every fixture and Jolene, sample for sample), and nothing past compose knows areas exist.
 // The v1 -> v2 migrator folds every polygon entry not on a stage, the same `poly` exactly into one area (one entry of a
 // layer an area); a terrain grade (a line), a zone that sows, a staged entry stay what they were.
-const AREA_PROPS = ['terraform', 'wheels', 'draw', 'marks', 'exclude', 'cover', 'roadside'];   // (v1.37: roadside - an apron's junction, G2953)
+const AREA_PROPS = ['terraform', 'wheels', 'draw', 'marks', 'exclude', 'cover', 'roadside', 'zone'];   // (v1.37: roadside - an apron's junction, G2953; v1.43: zone - a place's zone, WS-541, composes nothing)
 const AREA_LAYERS = ['terrain', 'surface', 'material', 'exclude', 'ttype', 'zones'];
 const AREA_SLOT = { terrain: 'terraform', surface: 'wheels', material: 'draw', exclude: 'exclude', zones: 'exclude', ttype: 'cover' };
 const AREA_SUFFIX = { terrain: '~t', surface: '~w', material: '~d', exclude: '~x', zones: '~x', ttype: '~c' };
@@ -2831,6 +2851,94 @@ const MARK_KINDS = ['parking', 'dock', 'hatch'];
 const MARK_DEF = { parking: { bay: 2.7, depth: 5.5, aisle: 6.5, inset: 1, line: 0.12, colour: 'white', rows: 0 },
                    dock: { inset: 0.6, line: 0.2, colour: 'yellow', bollard: 9, edge: null },
                    hatch: { pitch: 1.4, bar: 0.45, inset: 0.6, colour: 'yellow' } };
+// THE PLACES' ZONES (WS-541, contract v1.43 - record v2 unchanged; the user, 23 Dec: "a flexible parking zone ... an area, round or square, with
+// or without markings ... several possible types ... placeable with the editor, with a name. These places will be the base
+// for the car", and "All reachable areas in the menus should have a parking spot, even if it's a small invisible circle.
+// That's how we will define the locations, and the parking areas will give the location their names"). A zone is an AREA
+// whose props carry `zone` { type, hangar?, spots? }; its name is the area's own top-level `name`; its shape the area's
+// `round` / `rect` (a migrated lot keeps its polygon); its markings the area's own `marks` (paint on its `draw`), none = an
+// invisible circle. A zone alone composes nothing (areaEntries reads no `zone`) and is kept out of the cooks' record hash
+// (recordForCook), so placing, moving or naming one never stales a cook. Readers (the car, the pilot, the hangars, the
+// menus) read zonesOf, never the raw areas. A lot drawn before zones (marks.kind 'parking', no zone) reads as a car_park.
+const PARK_ZONE_TYPES = ['car_park', 'plane_park', 'pax', 'freight', 'fuel', 'hangar_spawn'];
+const PARK_ZONE_MARK = { car_park: 'parking', plane_park: 'parking', pax: 'hatch', freight: 'hatch', fuel: 'hatch', hangar_spawn: null };   // the marks a zone's "markings on" paints
+// the menu's groups (the user, 23 Dec: "Categorize the car possible locations because it becomes a lot"): `cat`, an aerodrome's
+// zones airfield when unsaid
+const PARK_ZONE_CATS = ['airfield', 'town', 'harbour', 'utilities', 'landmark'];
+const zoneCatOf = z => (z && PARK_ZONE_CATS.indexOf(z.cat) >= 0 ? z.cat : z && (z.type === 'plane_park' || z.type === 'hangar_spawn') ? 'airfield' : null);
+const PARK_ZONE_R = 10;   // m: a new zone's circle (the editor's default)
+const zoneOfArea = a => {
+  const P = (a && a.props) || {}, z = P.zone;
+  if (z && typeof z === 'object' && PARK_ZONE_TYPES.indexOf(z.type) >= 0) return z;
+  if (!z && P.marks && P.marks.kind === 'parking') return { type: 'car_park', legacy: true };   // (a lot from before WS-541)
+  return null;
+};
+// every hangar a hangar_spawn may name: each runway's plots (its `hangar` as plot <runway id>, its authored plots, slips
+// left out) and each site whose items hold a hangar
+function zoneHangars(rec) {
+  const L = rec.layers, out = new Map();
+  for (const r of L.runways || []) if (r) for (const p of runwayPlots(r)) if (!p.slip) out.set(p.id, { id: p.id, runway: r.id, x: +p.x, z: +p.z, kind: 'plot' });
+  for (const s of L.sites || []) if (s && s.at && (s.items || []).some(i => /^hangar\//.test(i && i.key || ''))) {
+    const it = s.items.find(i => /^hangar\//.test(i.key)); out.set(s.id, { id: s.id, x: +s.at.x, z: +s.at.z, kind: 'site', key: it.key, name: s.name || null });
+  }
+  return out;
+}
+// zonesOf(record, type?, O?): [{ id, name, type, cat, shape, poly, centre, r, rect, marks, spots, hangar, legacy }] in the record's order
+// THE GAME'S RECORD IS THE COMPOSED ONE (* Garage, 23 Dec, DRIVE-TRIP): compose folds the areas into the v1 layers (expandAreas) and
+// leaves layers.areas empty - world.premises.rec has no zones; the overlay keeps the record's own areas as O.areas (the same key the
+// car reads, vehicle_island viAreas). So: the record's areas when it has any, else O.areas. ONCE PER LOAD: the overlay's answer is
+// kept with its areas (a WeakMap on the array), so a reader may call it every frame for nothing; the editor's raw record is not cached
+const ZONES_OF_O = typeof WeakMap === 'function' ? new WeakMap() : null;
+function zonesOf(rec0, type, O) {
+  const own = rec0 && rec0.layers && Array.isArray(rec0.layers.areas) && rec0.layers.areas.length ? null : (O && Array.isArray(O.areas) ? O.areas : null);
+  if (own && ZONES_OF_O) { let all = ZONES_OF_O.get(own); if (!all) { all = zonesFrom(own); ZONES_OF_O.set(own, all); } return type ? all.filter(z => z.type === type) : all.slice(); }
+  return own ? zonesFrom(own, type) : zonesFrom(normalise(rec0).layers.areas || [], type);
+}
+function zonesFrom(areas, type) {
+  const out = [];
+  for (const a of areas) {
+    const z = a && zoneOfArea(a); if (!z || (type && z.type !== type)) continue;
+    const shape = roundOk(a.round) ? 'round' : rectOk(a.rect) ? 'rect' : 'poly';
+    const centre = shape === 'round' ? [+a.round.c[0], +a.round.c[1]] : shape === 'rect' ? [+a.rect.c[0], +a.rect.c[1]] : polyCentroid(a.poly);
+    const spots = Array.isArray(z.spots) ? z.spots.filter(s => s && isFinite(+s.x) && isFinite(+s.z)).map(s => ({ x: +s.x, z: +s.z, yaw: +s.yaw || 0 })) : [];
+    out.push({ id: a.id, name: typeof a.name === 'string' && a.name.trim() ? a.name.trim() : null, type: z.type, cat: zoneCatOf(z), shape, poly: a.poly, centre,
+      r: shape === 'round' ? +a.round.r : null, rect: shape === 'rect' ? a.rect : null, marks: !!(a.props.marks && a.props.draw), spots,
+      hangar: z.type === 'hangar_spawn' ? (z.hangar || null) : null, legacy: !!z.legacy });
+  }
+  return out;
+}
+// the record as the cooks hash it: a zone's `zone` and its area's `name` left out (an area with no zone keeps its name), an area that was a
+// zone and nothing else dropped - so a zone (its place, shape, name, type) never stales a cook; everything a cook reads is kept byte for byte
+function recordForCook(rec) {
+  const A = rec && rec.layers && rec.layers.areas;
+  const isZ = a => !!(a && a.props && a.props.zone !== undefined);
+  if (!Array.isArray(A) || !A.some(isZ)) return rec;
+  const areas = [];
+  for (const a of A) {
+    if (!isZ(a)) { areas.push(a); continue; }
+    const props = Object.assign({}, a.props); delete props.zone;
+    if (!Object.keys(props).length) continue;
+    const b = Object.assign({}, a, { props }); delete b.name; areas.push(b);
+  }
+  return Object.assign({}, rec, { layers: Object.assign({}, rec.layers, { areas }) });
+}
+function zoneIssues(recA) {
+  const out = [], H = zoneHangars(recA), seen = new Map();
+  for (const a of recA.layers.areas || []) {
+    const z = a && a.props && a.props.zone; if (z === undefined) continue;
+    const w = 'zone ' + a.id;
+    if (!z || typeof z !== 'object' || PARK_ZONE_TYPES.indexOf(z.type) < 0) { out.push(w + ': type is ' + PARK_ZONE_TYPES.join(' | ')); continue; }
+    for (const k of Object.keys(z)) if (['type', 'cat', 'hangar', 'spots'].indexOf(k) < 0) out.push(w + ': no field `' + k + '` (type, cat, hangar, spots)');
+    if (z.cat !== undefined && PARK_ZONE_CATS.indexOf(z.cat) < 0) out.push(w + ': its category is ' + PARK_ZONE_CATS.join(' | '));
+    // (a lone area checked by the editor's inspector has no runways or sites: its hangar is checked only against a record that has some)
+    if (z.type === 'hangar_spawn' && !(typeof z.hangar === 'string' && (H.has(z.hangar) || (!H.size && z.hangar)))) out.push(w + ': a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar site)');
+    if (z.type !== 'hangar_spawn' && z.hangar !== undefined) out.push(w + ': only a hangar spawn names a hangar');
+    if (z.spots !== undefined && (!Array.isArray(z.spots) || z.spots.some(s => !s || !isFinite(+s.x) || !isFinite(+s.z)))) out.push(w + ': spots are [{ x, z, yaw }]');
+    if (a.name !== undefined && !(typeof a.name === 'string' && a.name.trim())) out.push(w + ': its name is a word or none');
+    if (typeof a.name === 'string' && a.name.trim()) { const k = z.type + '|' + a.name.trim().toLowerCase(); if (seen.has(k)) out.push(w + ': the name "' + a.name.trim() + '" is ' + seen.get(k) + '\'s already (one ' + z.type + ' a name)'); else seen.set(k, a.id); }
+  }
+  return out;
+}
 // a ROUNDED RECTANGLE (the shape of a parking lot, a dock's quay): its polygon, counter-clockwise like roundPoly's
 function rectPoly(Q) {
   const hw = Math.max(0.5, +Q.hw || 5), hd = Math.max(0.5, +Q.hd || 5), r = clamp(+Q.radius || 0, 0, Math.min(hw, hd) * 0.999);
@@ -3153,7 +3261,18 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // (it goes in BEFORE the strip's grade - the grade applies after it, so the strip keeps its own heights inside its width)
     { const covered = (x0, z0, x1, z1) => mods.slice(0, nAuth).some(Q => Q.bbox && x1 >= Q.bbox.x0 && x0 <= Q.bbox.x1 && z1 >= Q.bbox.z0 && z0 <= Q.bbox.z1);
       const pd = r.site && r.site.stand ? standPadOf(r, E, pr, elev, T1, covered) : null; const PM = pd ? makeModifier(pd, F.y0) : null;
-      if (PM) { const gi = M ? mods.indexOf(M) : -1; if (gi >= 0) mods.splice(gi, 0, PM); else mods.push(PM); r.site.standPad = { level: pd.level, slope: pd.slope }; } }
+      if (PM) { const gi = M ? mods.indexOf(M) : -1; if (gi >= 0) mods.splice(gi, 0, PM); else mods.push(PM); r.site.standPad = { level: pd.level, slope: pd.slope }; }
+      // ZONES-FLAT (WS-541, 24 Dec): a stand OUTSIDE its strip's graded box (a zone's patch beside a narrow strip: w18, w24) walks
+      // to the strip over its LEAD-IN - standPadOf's own rectangle, the strip's edge to the stand's far side. siteOnFlat counts
+      // that ground as flat only where it IS graded: the pad built there, or its grade measured at or under STAND_PAD.grade
+      // (every 3 m). No ground is made here, the pad rule is unchanged (A0 24 Dec: "lead-in only where the ground is already
+      // graded"); a stand beside steep ground the pad stepped aside from stays off the flat, as before
+      if (r.site && r.site.stand && !inPoly(runwayBox(r, fall), +r.stand.x, +r.stand.z)) {
+        const lead = standLeadIn(r, E), A = aerodromes[aerodromes.length - 1];
+        let level = !!pd;
+        if (!level && lead) { const B = STAND_PAD.base / 2, gr = (x, z) => Math.hypot((T1(x + B, z) - T1(x - B, z)) / (2 * B), (T1(x, z + B) - T1(x, z - B)) / (2 * B));
+          level = true; for (const q of polyGrid(lead, 3)) if (gr(q[0], q[1]) > STAND_PAD.grade) { level = false; break; } }
+        if (level && lead && A && typeof A.flat === 'function') { const f0 = A.flat, W = lead.map(q => F.toWorld(q[0], q[1])); A.flat = (x, z) => f0(x, z) || inPoly(W, x, z); r.site.leadFlat = true; } } }
     // G710: THE PARKED AEROPLANES the way out must clear (25_airfield.js gpClearWay): every `aircraft`
     // object within 400 m of the stand or a taxi point, in the world (x, z, and `ry` = rotation.y, the
     // record's yaw plus the frame's - render_premises' own placement), its key naming the footprint
@@ -4783,6 +4902,7 @@ function issues(rec0) {
     if (P.draw && !P.draw.set && !P.draw.look) out.push('area ' + a.id + ': draw has neither a set nor a look');
     if (P.roadside && (!P.roadside.node || !junctionIds(recA).has(P.roadside.node))) out.push('area ' + a.id + ': a roadside apron names a junction of a road (`roadside.node`)');
   }
+  out.push.apply(out, zoneIssues(recA));   // (WS-541: the places' zones)
   for (const k of ['terrain', 'surface', 'material', 'exclude', 'zones']) for (const e of rec.layers[k]) {
     if (e.kind === 'grade') { if (!e.pts || e.pts.length < 2) out.push(k + ' ' + e.id + ': a grade needs two points'); continue; }
     if (!e.poly || e.poly.length < 3) { out.push(k + ' ' + e.id + ': a polygon needs three points'); continue; }
@@ -5180,6 +5300,7 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   laneOff, laneFits, polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
+  PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
   frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };

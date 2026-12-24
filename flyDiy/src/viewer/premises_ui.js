@@ -34,7 +34,7 @@ const PG = window.PREMISES_GEN;
 // AREA (contract v1.36) with the tool's properties attached - the inspector adds and removes the rest.
 const SECTIONS = [
   { k: 'terrain',    label: 'TERRAIN',    icon: '⛰', tools: ['select', 'area', 'flatten', 'raise', 'ramp', 'surface', 'material', 'probe'] },
-  { k: 'areas',      label: 'AREAS',      icon: '▱',  tools: ['select', 'area', 'rect', 'concrete', 'parking', 'dock', 'hatch', 'probe'] },
+  { k: 'areas',      label: 'AREAS',      icon: '▱',  tools: ['select', 'area', 'rect', 'concrete', 'parking', 'dock', 'hatch', 'parkzone', 'probe'] },   // (WS-541: parkzone - a place's zone)
   { k: 'airfield',   label: 'AIRFIELD',   icon: '✈',  tools: ['select', 'runway', 'apron', 'pad', 'stand', 'probe'] },
   { k: 'roads',      label: 'ROADS',      icon: '⌇',  tools: ['select', 'road', 'probe'] },
   { k: 'zones',      label: 'ZONES',      icon: '▦',  tools: ['select', 'zone', 'probe'] },
@@ -66,7 +66,7 @@ const ICONS = {
   sounds: 'M2.5 7h3l4-3.5v11l-4-3.5h-3Z|M12 6.5a3.5 3.5 0 0 1 0 5|M14 4.5a6.3 6.3 0 0 1 0 9',
 };
 const iconSvg = k => { const d = ICONS[k]; if (!d) return null; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 18 18'); svg.setAttribute('aria-hidden', 'true'); for (const q of d.split('|')) { const pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', q); svg.appendChild(pth); } return svg; };
-const TOOL_LABEL = { area: 'an area', rect: 'a rectangle', concrete: 'concrete', parking: 'parking', dock: 'a dock', hatch: 'keep clear', place: 'place a model', scatter: 'scatter', select: 'select', flatten: 'flatten', raise: 'raise / lower', ramp: 'slope', material: 'material', road: 'trace a road', surface: 'surface', zone: 'zone', forest: 'forest', biome: 'vegetation', clear: 'no trees', tree: 'a tree', runway: 'runway', apron: 'apron / taxiway', pad: 'round pad', stand: 'the stand', building: 'a building', theme: 'the mine (theme)', cable: 'a cable', prop: 'a prop', billboard: 'a billboard', aircraft: 'an aeroplane', animal: 'animals', rock: 'a rock', probe: 'probe', soundpt: 'a point sound', soundarea: 'a sound area' };
+const TOOL_LABEL = { parkzone: 'a place (zone)', area: 'an area', rect: 'a rectangle', concrete: 'concrete', parking: 'parking', dock: 'a dock', hatch: 'keep clear', place: 'place a model', scatter: 'scatter', select: 'select', flatten: 'flatten', raise: 'raise / lower', ramp: 'slope', material: 'material', road: 'trace a road', surface: 'surface', zone: 'zone', forest: 'forest', biome: 'vegetation', clear: 'no trees', tree: 'a tree', runway: 'runway', apron: 'apron / taxiway', pad: 'round pad', stand: 'the stand', building: 'a building', theme: 'the mine (theme)', cable: 'a cable', prop: 'a prop', billboard: 'a billboard', aircraft: 'an aeroplane', animal: 'animals', rock: 'a rock', probe: 'probe', soundpt: 'a point sound', soundarea: 'a sound area' };
 const TOOL_HELP = {
   rock: 'pick a rock in the palette and click the ground: ONE record, solid to the aeroplane (a boulder, a slab, a coast rock - the tree pack\'s rocks). The inspector turns it, sizes it, sinks it, leans it, and scatters a group round it',   // WS-142
   // G2890 (the user: "I don't know how to edit an existing polygon"): the shape's whole grammar, said where the tool is
@@ -78,6 +78,7 @@ const TOOL_HELP = {
   parking: 'click one corner of the lot, then the opposite one: concrete with weathered parking bays (bay, depth, aisle in the inspector)',
   dock: 'click the corners of the quay, close: concrete with its edge line and bollard spots along the side that meets the water',
   hatch: 'click the corners, close: concrete with keep-clear hatching',
+  parkzone: 'click its centre, then its rim: a PLACE the menus list (an invisible circle; its name, type and markings in the inspector)',
   place: 'pick a model in the palette, then click the ground to drop it; R turns the ghost 15 degrees, Alt + wheel scales it; each drop is one record you can select, drag, turn and scale',
   scatter: 'pick a model, click the ground: n of it within the radius (the palette sets them), each its own record',
   raise: 'click the corners, close; then set the lift in the inspector',
@@ -111,7 +112,7 @@ function materialSets() {
   const S = Object.assign({}, (typeof LOT_TEX_SETS !== 'undefined' && LOT_TEX_SETS) || {}, (typeof SITE_TEX_SETS !== 'undefined' && SITE_TEX_SETS) || {});
   return Object.keys(S).filter(k => S[k] && S[k].diff).map(k => [k, (S[k].name || k) + ' · ' + S[k].tile + ' m']);
 }
-const TWO_POINT_TOOLS = { runway: 'runways', pad: 'areas', rect: 'areas', parking: 'areas' };   // (G2890: the round pad - its centre, then its rim; G2910: a rectangle's two corners)
+const TWO_POINT_TOOLS = { runway: 'runways', pad: 'areas', rect: 'areas', parking: 'areas', parkzone: 'areas' };   // (WS-541: a place's zone - its centre, then its rim, as a pad)   // (G2890: the round pad - its centre, then its rim; G2910: a rectangle's two corners)
 const LINE_TOOLS = { road: 'roads' };
 const POINT_TOOLS = { rock: 'objects', tree: 'objects', building: 'sites', theme: 'sites', prop: 'objects', billboard: 'objects', aircraft: 'objects', animal: 'objects' };
 const OBJ_PICK = { prop: null, billboard: null, aircraft: null, animal: null };   // what the prop, billboard, aircraft and animal tools stand
@@ -775,7 +776,7 @@ function mount(host, ctx) {
   }
   function ghostFeature() {
     if (!T.pts.length) return null;
-    if (tool === 'pad' && T.pts.length >= 2) return { poly: PG.roundPoly({ c: T.pts[0], r: Math.max(1, Math.hypot(T.pts[1][0] - T.pts[0][0], T.pts[1][1] - T.pts[0][1])) }) };
+    if ((tool === 'pad' || tool === 'parkzone') && T.pts.length >= 2) return { poly: PG.roundPoly({ c: T.pts[0], r: Math.max(1, Math.hypot(T.pts[1][0] - T.pts[0][0], T.pts[1][1] - T.pts[0][1])) }) };
     if (TWO_POINT_TOOLS[tool]) return T.pts.length >= 2 ? { pts: [T.pts[0], T.pts[1]], width: 24 } : { kind: 'tree', x: T.pts[0][0], z: T.pts[0][1] };
     return isLine() ? { pts: T.pts.map(p => [p[0], p[1]]), width: 3.6 } : { poly: T.pts };
   }
@@ -848,6 +849,16 @@ function mount(host, ctx) {
       // (G2910: an AREA - its circle, concrete drawn, the wheels on paved; the inspector changes either)
       const e = { id: PG.newId(rec, 'areas'), poly: PG.roundPoly(round), round, props: { wheels: { surface: PG.SURFACE.PAVED }, draw: { look: 'concrete', z: 0 } } };
       run({ layer: 'areas', id: e.id, before: null, after: e, label: 'round pad ' + e.id });
+      cancelTool(); select(e.id); return;
+    }
+    if (tool === 'parkzone') {
+      // A PLACE'S ZONE (WS-541): an invisible circle the menus name - a car park until the inspector says otherwise; its name, type
+      // and markings in the inspector. A rim closer than 3 m is a 10 m circle (PARK_ZONE_R)
+      if (T.pts.length < 2) { strip.status('click a point on the rim'); return; }
+      const c = [+T.pts[0][0].toFixed(2), +T.pts[0][1].toFixed(2)], r0 = Math.hypot(T.pts[1][0] - c[0], T.pts[1][1] - c[1]);
+      const round = { c, r: +(r0 >= 3 ? r0 : PG.PARK_ZONE_R).toFixed(2) };
+      const e = { id: PG.newId(rec, 'areas'), poly: PG.roundPoly(round), round, props: { zone: { type: 'car_park' } } };
+      run({ layer: 'areas', id: e.id, before: null, after: e, label: 'place zone ' + e.id });
       cancelTool(); select(e.id); return;
     }
     if (tool === 'rect' || tool === 'parking') {
@@ -1964,9 +1975,10 @@ function mount(host, ctx) {
   }
 
   // ---- AN AREA (G2910): the facts, what it does, what it overlaps, then a section per property ----------------------------
-  const PROP_TITLE = { terraform: 'TERRAFORM', wheels: 'WHEELS', draw: 'DRAW', marks: 'MARKS', exclude: 'EXCLUDE', cover: 'COVER', roadside: 'ROADSIDE' };
+  const PROP_TITLE = { terraform: 'TERRAFORM', wheels: 'WHEELS', draw: 'DRAW', marks: 'MARKS', exclude: 'EXCLUDE', cover: 'COVER', roadside: 'ROADSIDE', zone: 'ZONE' };
   const PROP_WHY = { terraform: 'moves the ground: flat, raised or lowered, a slope', wheels: 'the class the wheels feel (a hard one keeps the trees and plots out)', draw: 'a surface drawn on the ground: a pavement (concrete, asphalt, gravel, dirt, sand, grass, snow, mud) or a texture',
-                     marks: 'weathered paint on the pavement: parking bays, a dock\'s edge, keep-clear hatching', exclude: 'keeps the trees and / or the plots out', cover: 'what grows here and the terrain type it stamps' };
+                     marks: 'weathered paint on the pavement: parking bays, a dock\'s edge, keep-clear hatching', exclude: 'keeps the trees and / or the plots out', cover: 'what grows here and the terrain type it stamps',
+                     zone: 'makes it a PLACE the menus list (the car, the start, the hangars): a car park, a plane park, a pax or freight stop, fuel, a hangar\'s spawn - its name is the place\'s name' };
   const HARD = [PG.SURFACE.PAVED, PG.SURFACE.GRAVEL, PG.SURFACE.SAND, PG.SURFACE.SNOW_PACKED, PG.SURFACE.SNOW_POWDER, PG.SURFACE.SNOW_WET, PG.SURFACE.MUD_FIRM, PG.SURFACE.MUD_SOFT, PG.SURFACE.SAND_WET, PG.SURFACE.DIRT_WX, PG.SURFACE.SAND_WX];   // (SNOW-MUD: 27_premises FEEL_HARD)
   const lookCls = d => (d && d.look && PG.RUNWAY_LOOKS[d.look] && PG.RUNWAY_LOOKS[d.look].cls) || null;
   const m2 = A => (A >= 10000 ? (A / 10000).toFixed(2) + ' ha' : Math.round(A).toLocaleString() + ' m²');
@@ -1980,6 +1992,7 @@ function mount(host, ctx) {
       return { look: k2 || 'concrete', z: 0 };
     }
     if (k === 'marks') return { kind: 'parking' };
+    if (k === 'zone') return { type: 'car_park' };
     if (k === 'exclude') return { what: ['trees'] };
     if (k === 'cover') { const bs = biomeNames(); return { code: null, veg: bs.length ? { mode: 'biome', mix: bs[0] } : { mode: 'none' } }; }
     return {};
@@ -2036,6 +2049,7 @@ function mount(host, ctx) {
     if (P.wheels) { does.push('the wheels feel ' + (PG.surfaceName(P.wheels.surface) || '?').toLowerCase() + (P.wheels.apron ? ' (an apron)' : '')); if (HARD.indexOf(+P.wheels.surface) >= 0) { keeps.add('trees'); keeps.add('plots'); } }
     if (P.draw) does.push('draws ' + (lookCls(P.draw) ? (PG.RUNWAY_LOOKS[P.draw.look].name || P.draw.look) + ' (the pavement: no repetition)' : 'the texture ' + P.draw.set));
     if (P.marks) does.push('paints ' + P.marks.kind + ' marks');
+    { const Z = PG.zoneOfArea(a); if (Z) does.push('a place: ' + Z.type.replace('_', ' ') + (a.name ? ' "' + a.name + '"' : ' (no name yet: the menus show none)') + (Z.legacy ? ' - a lot from before zones, read as a car park' : '')); }
     if (keeps.size) does.push('keeps out: ' + Array.from(keeps).join(', '));
     if (P.roadside) does.push('a roadside apron: cars ' + ((P.roadside.use || ['turn', 'stop']).join(' and ')) + ' here (junction ' + P.roadside.node + ')');
     if (P.cover) does.push(P.cover.code !== null && P.cover.code !== undefined && P.cover.code !== '' ? 'stamps terrain type ' + P.cover.code : 'grows ' + (P.cover.veg ? (P.cover.veg.mode === 'biome' ? 'the biome ' + P.cover.veg.mix : P.cover.veg.mode === 'none' ? 'nothing of a biome' : 'its own biome') : 'its type\'s biome'));
@@ -2170,6 +2184,21 @@ function mount(host, ctx) {
       const rp = junctionPts(P.roadside.node);
       rows.note(insp, rp.length ? 'beside ' + rp.map(q => q.id + ' (' + (q.index + 1) + ')').join(', ') : 'its junction ' + P.roadside.node + ' is on no road any more', rp.length ? 'ok' : 'warn');
       rm('roadside');
+    }
+    if (P.zone) {
+      // (WS-541) A PLACE'S ZONE: its type, the hangar a spawn belongs to, its markings (paint on a pavement - none is an invisible circle)
+      const Z = P.zone, TY = PG.PARK_ZONE_TYPES;
+      sec('zone', String(Z.type).replace('_', ' ') + (a.name ? ' · ' + a.name : ''));
+      rows.select(insp, 'type', TY.map(t => [t, t.replace('_', ' ')]), () => Z.type, v => edP('zone', q => { q.type = v; if (v !== 'hangar_spawn') delete q.hangar; }, 'zone type', 'zt'));
+      rows.select(insp, 'menu group', [['', '(by its type)']].concat(PG.PARK_ZONE_CATS.map(c => [c, c])), () => Z.cat || '', v => edP('zone', q => { if (v) q.cat = v; else delete q.cat; }, 'zone group', 'zc'));
+      if (Z.type === 'hangar_spawn') {
+        const H = Array.from(PG.zoneHangars(PG.normalise(rec)).values());
+        rows.select(insp, 'hangar', [['', '(pick its hangar)']].concat(H.map(h => [h.id, h.id + (h.name ? ' - ' + h.name : h.runway ? ' (plot of ' + h.runway + ')' : '')])), () => Z.hangar || '', v => edP('zone', q => { if (v) q.hangar = v; else delete q.hangar; }, 'zone hangar', 'zh'));
+      }
+      const mk = PG.PARK_ZONE_MARK[Z.type];
+      if (mk) rows.check(insp, 'markings (' + mk + ')', () => !!P.marks, v => { if (v && !P.marks) { addProp(id, 'marks'); edP('marks', q => { q.kind = mk; }, 'markings', 'zm'); } else if (!v && P.marks) removeProp(id, 'marks'); });
+      if (!a.name) rows.note(insp, 'no name: the menus list it without one - type its name at the top', 'warn');
+      rm('zone');
     }
     if (P.cover) {
       sec('cover', P.cover.code !== null && P.cover.code !== undefined && P.cover.code !== '' ? 'type ' + P.cover.code : 'vegetation');

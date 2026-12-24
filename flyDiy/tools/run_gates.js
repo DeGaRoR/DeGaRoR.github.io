@@ -1265,6 +1265,10 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
+  // WS-541 ZONES: the places' zones (an area's props.zone, 27_premises zonesOf): well made, every menu place has its named
+  // zone (each runway a plane_park, each land runway a road reaches and each car place a car_park, the hangar spawns), a zone
+  // composes nothing and stales no cook (recordForCook), the editor's parkzone tool; ~2 s. `--selftest`: nine breaks, each red
+  { id: 'ZONES', file: '_zones_check.js', argv: ['--selftest'], tier: 'core', wall: 10 },
   // WS-140: the buildings take the light - every generator's preset over an albedo floor (the real three, the library's
   // own table), the ground's snow round the meteo station and not round HOME (world.snowAt), the house hook's snow term
   { id: 'BLDLIGHT', file: '_bldlight_check.js', tier: 'core' },

@@ -484,7 +484,8 @@ function cook(id, opt) {
       if (had) { if (!had.buf.equals(c.buf)) throw new Error('premises_cook: cell ' + key + ' has one signature and two contents - the signature misses an input'); had.in.push(V.name); continue; }
       rasterCells.set(key, Object.assign(c, { in: [V.name] }));
     }
-    const recH = crypto.createHash('sha256').update(JSON.stringify(O.rec)).digest('hex').slice(0, 16);
+    // (WS-541) the record as the cooks hash it: the places' zones left out (PREMISES_GEN.recordForCook) - a zone composes nothing
+    const recH = crypto.createHash('sha256').update(JSON.stringify(headless().PG.recordForCook(O.rec))).digest('hex').slice(0, 16);
     if (Pl) {
       let raw = 0, ship = 0; for (const c of Pl.cells) { raw += c.buf.length; ship += c.gz.length; }
       log('  ' + V.name.padEnd(8) + ' places: ' + Pl.things + ' things in ' + Pl.cells.length + ' cells, ' + (raw / 1e3).toFixed(1) + ' KB raw -> ' + (ship / 1e3).toFixed(1) + ' KB gz, cooked in ' + Pl.ms + ' ms, hash ' + Pl.hash + (Pl.failed.length ? ', FAILED ' + Pl.failed.length + ': ' + Pl.failed.slice(0, 3).join('; ') : ''));
