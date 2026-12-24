@@ -1,4 +1,4 @@
-IN PROGRESS (4 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (5 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -41,17 +41,17 @@ SOILWET                PASS
 FOG                    PASS
 ATMO                   PASS
 FMIST                  PASS
-CLOUD                  PENDING
+CLOUD                  PASS
 CLOUDSOFT              SKIPPED-BROWSER  the gate file drives a browser: const RJ = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8');
-CLOUDGHOST             PENDING
-FARSLOTS               PENDING
-RAIN                   PENDING
-SWAY                   PENDING
-GE                     PENDING
-FLAPS                  PENDING
-STOL                   PENDING
-STRESS                 PENDING
-FLIGHTSCRIPT           PENDING
+CLOUDGHOST             PASS
+FARSLOTS               PASS
+RAIN                   PASS
+SWAY                   PASS
+GE                     PASS
+FLAPS                  PASS
+STOL                   PASS
+STRESS                 PASS
+FLIGHTSCRIPT           PASS
 GEN                    PENDING
 PILOT                  PENDING
 PILOTCANFLY            PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 440, PASS: 40, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 430, PASS: 50, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 (none yet)
