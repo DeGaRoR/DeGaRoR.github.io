@@ -1,4 +1,25 @@
-DONE heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 171 PASS / 10 FAIL / 0 NO VERDICT / 0 PENDING
+DONE heatnet-h1f-1-b (batches 29-44 of heatnet-h1f-1, the second half; batches 1-28 on WORKER-7c, claude/ci-results-heatnet-h1f-1): 171 PASS / 10 FAIL / 0 NO VERDICT / 0 PENDING + master side DONE: 2 card-only reds (PARTS, ENGUNITS), 8 known
+
+READING with the master side (master_compare.txt, M1.log): of the 10 card FAIL gates, 2 are CARD-ONLY (PARTS: cowlBodyGap rendered but claimed by no part, root shows 1695 vs 1696 rows; ENGUNITS (1): row 5, the official cards byte-identical to the base 17 of 49) - both PASS on master 30bc6dbc9. The other 8 (PILOTMATRIX, APSMOOTH, OBSTACLE, MICRO, MISSIONFEAS, WINGFLEX, ENGCONFIG, ARCHETYPES) are red on master by the same rows = known.
+
+MASTER SIDE for the card FAIL gates of batches 29-44: master 30bc6dbc9c454b9a806e1f44de43fb22984d394e = merge-base of claude/engines-heat-h1f-wip (397e84bb5) and master; its own committed build (not rebuilt); same run_gates_long.js, --jobs=2, one batch (M1.log), 07:59Z-09:04Z, no process killed.
+gate | card 397e84bb5 | master 30bc6dbc9 | reading
+  PARTS        | FAIL                                 | PASS                                 | CARD-ONLY red (PASS on master)
+  ENGUNITS     | FAIL (1)                             | PASS                                 | CARD-ONLY red (PASS on master)
+  PILOTMATRIX  | FAIL (6 regressed)                   | FAIL (6 regressed)                   | known: same FAIL rows on master
+  APSMOOTH     | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  OBSTACLE     | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  MICRO        | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  MISSIONFEAS  | FAIL (2)                             | FAIL (2)                             | known: same FAIL rows on master
+  WINGFLEX     | FAIL (3)                             | FAIL (3)                             | known: same FAIL rows on master
+  ENGCONFIG    | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  ARCHETYPES   | PASS/PASS/FAIL (3)/FAIL (1)          | PASS/PASS/FAIL (3)/FAIL (1)          | known: same FAIL rows on master
+
+FAIL/REGRESSED/WARN rows found on ONE side only (timings stripped):
+  card only  PARTS: FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+  card only  PARTS: FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+  card only  ENGUNITS: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), <T> <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
+
 ref 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip), HEAD checked, built here (build 1a391d645a42 = 7c's); per batch Bnn from flyDiy/: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batches.txt line n> (run_gates_long.js = run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted; the same as 7c). Browser/timing gates were withheld from batches.txt by 7c (22 SKIPPED-BROWSER + 1 SKIPPED-TIMING, see its summary). A Chrome watchdog runs alongside (chrome_watch.log).
 verdicts from each gate's own GATE line (sharded gates: one per shard). A gate with a non-PASS GATE line counts FAIL (e.g. "PASS in 52.3 s" format).
 

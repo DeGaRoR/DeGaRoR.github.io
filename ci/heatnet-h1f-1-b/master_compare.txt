@@ -1,0 +1,17 @@
+MASTER SIDE for the card FAIL gates of batches 29-44: master 30bc6dbc9c454b9a806e1f44de43fb22984d394e = merge-base of claude/engines-heat-h1f-wip (397e84bb5) and master; its own committed build (not rebuilt); same run_gates_long.js, --jobs=2, one batch (M1.log), 07:59Z-09:04Z, no process killed.
+gate | card 397e84bb5 | master 30bc6dbc9 | reading
+  PARTS        | FAIL                                 | PASS                                 | CARD-ONLY red (PASS on master)
+  ENGUNITS     | FAIL (1)                             | PASS                                 | CARD-ONLY red (PASS on master)
+  PILOTMATRIX  | FAIL (6 regressed)                   | FAIL (6 regressed)                   | known: same FAIL rows on master
+  APSMOOTH     | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  OBSTACLE     | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  MICRO        | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  MISSIONFEAS  | FAIL (2)                             | FAIL (2)                             | known: same FAIL rows on master
+  WINGFLEX     | FAIL (3)                             | FAIL (3)                             | known: same FAIL rows on master
+  ENGCONFIG    | FAIL                                 | FAIL                                 | known: same FAIL rows on master
+  ARCHETYPES   | PASS/PASS/FAIL (3)/FAIL (1)          | PASS/PASS/FAIL (3)/FAIL (1)          | known: same FAIL rows on master
+
+FAIL/REGRESSED/WARN rows found on ONE side only (timings stripped):
+  card only  PARTS: FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+  card only  PARTS: FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+  card only  ENGUNITS: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), <T> <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
