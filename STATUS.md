@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T05:38:15Z)
+# WORKER-3 status (2026-12-24T05:52:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1690,9 +1690,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [05:16Z] * Planes: planes-mqmaster-1 DONE (05:16Z, claude/ci-results-planes-mqmaster-1, both tables whole): master 9bc7a13a5 built; _geargap.js loads fine on master; both runs exit 0. The mosquito on MASTER gives exactly the brutus (dd53e7cda) numbers at every corner. --file: half tanks m 636 cgX -0.113 mainX 0.496 twShare -0.285 NOT ON ITS WHEELS; full fuel 0.044 on wheels; reserves -0.257 NOT ON ITS WHEELS. --spec: half tanks m 641 twShare 0.036 on wheels; full fuel 0.050; reserves -0.277 NOT ON ITS WHEELS. So the mosquito's off-wheels load is already on master, not brought by brutus.
 [05:25Z] * Pilot: pilot-nine63-wind (6e7509d24) still running, ~1 h 55 min in (three shares side by side since 03:31Z, logs pushed as partials every 10-20 min to claude/ci-results-pilot-nine63-wind): 51 RESULT rows so far (18 at 8/70, 18 at 8/250, 15 gusts 'g'; carbon 26, stol 25), none stopped on a thrown error. It holds the box; brutus1-g2-r, apprfly-1 and ws553-dump wait behind it.
 [05:38Z] * Pilot: pilot-nine63-wind DONE (05:38Z, claude/ci-results-pilot-nine63-wind; part0..2.log whole): 6e7509d24 built; _p_nine.js all {0,1,2}/3 8/70,8/250,g, three shares side by side, all exit 0 (04:49 / 05:22 / 05:38Z), no thrown error. 54 RESULT rows: 49 OK, 5 FAIL: 'stol w16 8/70 FAIL | ENDS OFF THE STRIP 183 along -0.3 across', 'stol w9 g FAIL | ground-loop,off-strip | off -10.6', 'carbon w7 8/70 FAIL | off-strip | off -1 run 141', 'stol w15 g FAIL | ground-loop | off -16.4', 'stol HOME g FAIL | ground-loop | off 12.3'. No breaks or yields in any. stol 4 of 5 fails (3 in gusts g: ground loops); carbon 1.
+[05:52Z] * A0 Assist: brutus1-g2-r DONE (claude/ci-results-brutus1-g2-r): PAVEXACT and COMPSTEPS alone (--jobs=1) on the card df5e50ba9: both PASS. Their 'exit null' child rows were not code. brutus1-g2's summary is updated: card 72/16/0, NEW rows 16 in 9 gates (SKISARDENT 4, APSMOOTH 4, ENGCONFIG 2, UNIFY, FLIGHTREC, SKINMAT, ENERGY, LINEUP, PLANELISTS 1 each).
 
 ## Running now
-brutus1-g2-r
+none
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -2031,6 +2032,7 @@ brutus1-g2-r
 | brutus1-g2 | df5e50ba9 | claude/ci-results-brutus1-g2 |
 | brutus1-g2-m2 | 9bc7a13a5 | claude/ci-results-brutus1-g2-m2 |
 | pilot-nine63-wind | 6e7509d24 | claude/ci-results-pilot-nine63-wind |
+| brutus1-g2-r | df5e50ba9 | claude/ci-results-brutus1-g2-r |
 | snow-cook-1 | 7947b954d | claude/ci-results-snow-cook-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
 | openfus-p3 | 89b72031a | claude/ci-results-openfus-p3 |
