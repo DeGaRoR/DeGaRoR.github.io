@@ -6919,8 +6919,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // TREE-SETTLE (Perf Lead 24 Dec, option (b) for the user): under the loading screen's 'settle' step (app.js worldAtRest, the user's B9 rule: no
       // background loading in the garage or in flight) the woods take the rest of the step's slice (FLYDIY_SLICE.until), not the flat 4 ms a call -
       // flat, the step met its 1 500-update cap with the far queue still busy (ROUNDTRIP's rest at the stand, FRAMECOST's stand rows).
-      // ?treesettle=1 on (the A/B for the user's choice), off by default; never in flight (no slice there)
-      FILL.settle = typeof location !== 'undefined' && /[?&]treesettle=1(?:&|$)/.test(location.search || '');
+      // ON by default (A0 24 Dec, inside the user's B9 rule; the 3080 load table: the settle step +0.6 s cold / +0.7 s warm); ?treesettle=0 the flat 4 ms there too.
+      // Never in flight (no slice there)
+      FILL.settle = !(typeof location !== 'undefined' && /[?&]treesettle=0(?:&|$)/.test(location.search || ''));
       // TREE-FLAT: THE STEP'S UNITS (fillStep): a walk takes a row in segments of walkSeg lattice points (a fifth of the island's 160)
       FILL.walkSeg = FILL.walkSeg || 32;
       FILL.calm = typeof location !== 'undefined' && /[?&]plantcalm=1(?:&|$)/.test(location.search || '');   // OFF by default (cover_ring.js CALM, 20 Dec)
