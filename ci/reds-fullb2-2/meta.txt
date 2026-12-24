@@ -1,0 +1,30 @@
+JOB reds-fullb2-2 (* A0 REDS): the lines of fullb2/reds-fullb2-2.txt (claude/reds-full-jobs b69015bae19f0312945fba74298db45353b6e04d), run with bash from flyDiy/, in order, one lane, alone on this machine
+ref 3d854a84c27e3d19210c3d96f2d6763cb9284177; git rev-parse HEAD in the worktree: 3d854a84c27e3d19210c3d96f2d6763cb9284177
+start 2026-12-24T22:26:26Z; this push 2026-12-24T22:26:29Z
+nproc 4; mem 15 GB, swap none; node v22.23.5
+the build (node tools/build.js) and tools/run_gates_long.js are testing only, never committed (the worktree is never committed in)
+a gate with no GATE line or killed for memory: run once more alone, --jobs=1 (DERIVED: that aeroplane's command once more), both reported
+lines (as run):
+ 0  node tools/build.js   # brutus-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
+ 1  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+ 2  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,LIVERYSTROKE
+ 3  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION
+ 4  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEADING
+ 5  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,INPUT,SKIS,ENGTORQUE,HANDLE
+ 6  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
+ 7  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,PRECISE,DMGHEAL,SIMDIVERGE,JOINPARITY,GARAGEBUGS-PAGE
+ 8  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
+ 9  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
+10  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
+11  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
+12  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+13  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+14  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+15  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+16  for n in 2 25 61 18 38 102 108 124 47 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 46; a row per aeroplane in summary.txt
+17  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
+18  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
+19  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+20  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+21  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
+per-line exit codes and OOM kills: done.json
