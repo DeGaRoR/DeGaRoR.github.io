@@ -1,0 +1,1245 @@
+[run_gates] 0/21 jobs done · running FLYTANK 30 s, FINALCLEAR 30 s
+[run_gates] 0/21 jobs done · running FLYTANK 60 s, FINALCLEAR 60 s
+[run_gates] 0/21 jobs done · running FLYTANK 90 s, FINALCLEAR 90 s
+[run_gates] 0/21 jobs done · running FLYTANK 120 s, FINALCLEAR 120 s
+[run_gates] 1/21 jobs done · running FLYTANK 150 s, ENGN 5 s
+[run_gates] 1/21 jobs done · running FLYTANK 180 s, ENGN 35 s
+[run_gates] 1/21 jobs done · running FLYTANK 210 s, ENGN 65 s
+[run_gates] 1/21 jobs done · running FLYTANK 240 s, ENGN 95 s
+[run_gates] 1/21 jobs done · running FLYTANK 270 s, ENGN 125 s
+[run_gates] 1/21 jobs done · running FLYTANK 300 s, ENGN 155 s
+[run_gates] 2/21 jobs done · running FLYTANK 330 s, PILOT/0 11 s
+[run_gates] 2/21 jobs done · running FLYTANK 360 s, PILOT/0 41 s
+[run_gates] 2/21 jobs done · running FLYTANK 390 s, PILOT/0 71 s
+[run_gates] 2/21 jobs done · running FLYTANK 420 s, PILOT/0 101 s
+[run_gates] 2/21 jobs done · running FLYTANK 450 s, PILOT/0 131 s
+[run_gates] 2/21 jobs done · running FLYTANK 480 s, PILOT/0 161 s
+[run_gates] 2/21 jobs done · running FLYTANK 510 s, PILOT/0 191 s
+[run_gates] 2/21 jobs done · running FLYTANK 540 s, PILOT/0 221 s
+[run_gates] 3/21 jobs done · running FLYTANK 570 s, PILOT/1 5 s
+[run_gates] 3/21 jobs done · running FLYTANK 601 s, PILOT/1 35 s
+[run_gates] 3/21 jobs done · running FLYTANK 631 s, PILOT/1 65 s
+[run_gates] 3/21 jobs done · running FLYTANK 661 s, PILOT/1 95 s
+[run_gates] 3/21 jobs done · running FLYTANK 691 s, PILOT/1 125 s
+[run_gates] 3/21 jobs done · running FLYTANK 721 s, PILOT/1 155 s
+[run_gates] 5/21 jobs done · running PILOT/2 20 s, INSTANTREL/0 18 s
+[run_gates] 5/21 jobs done · running PILOT/2 50 s, INSTANTREL/0 48 s
+[run_gates] 5/21 jobs done · running PILOT/2 80 s, INSTANTREL/0 78 s
+[run_gates] 5/21 jobs done · running PILOT/2 110 s, INSTANTREL/0 108 s
+[run_gates] 5/21 jobs done · running PILOT/2 140 s, INSTANTREL/0 138 s
+[run_gates] 5/21 jobs done · running PILOT/2 170 s, INSTANTREL/0 168 s
+[run_gates] 5/21 jobs done · running PILOT/2 200 s, INSTANTREL/0 198 s
+=== PILOT ===
+--- shard 0/3 (245.6 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   8s rejected-takeoff — not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere
+  ok     heavy: no NaN
+  ok     heavy: the takeoff is REJECTED
+  ok     heavy: rejected and stopped inside 60 s
+  ok     heavy: never airborne (agl max 0.0 m)
+  ok     heavy: the verdict says why, on the record
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   148.6s cant-hold-speed — full throttle holds 147 of the 180 km/h asked
+  ok     fast: the pilot still completes, flying what it CAN
+  ok     fast: an impossible speed ask is SAID, not silently missed
+  ok     fast: the flown speed is the aeroplane's truth (41.2 m/s of 50 asked)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   lift-off run 143 m of a 151 m sheet
+  ok     trike: the tricycle completes its circuit
+  ok     trike: lifts off inside 1.5x the sheet run (143 of 151 m)
+  ok     trike: a landing, not an arrival (0.59 m/s)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   alt 0.7 m, hdg 0.0 deg, ias 0.1 m/s, vs 0.03 m/s | hand da 0.05, alt 4.8 m | nav xtk 2 m, 2017 m nearer | completed at 559 s
+  ok     box: no NaN
+  ok     box: the phase and the status say the box is flying
+  ok     box: ALT holds the selected altitude (0.7 m off)
+  ok     box: HDG holds the selected heading (0.0 deg off)
+  ok     box: SPD holds the selected airspeed (0.1 m/s off)
+  ok     box: VS holds the selected vertical speed (0.03 m/s off)
+  ok     box: an axis released to the hand is left untouched (da 0.05)
+  ok     box: ALT still holds while the hand rolls (4.8 m)
+  ok     box: NAV direct-to converges on the course (xtk 2 m)
+  ok     box: NAV closes on the waypoint (2017 m nearer)
+  ok     box: the pilot resumes on disengage and lands
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   showcase {"on":true,"ratio":0.848,"Vs0":11.8,"VsPlain0":13.92} | kit {"on":false,"ratio":1.018,"Vs0":14.05,"VsPlain0":13.8}
+  ok     STOL: the showcase STOL Cub qualifies (its Vs0 0.848 x its wing without the devices)
+  ok     STOL: the kit Cub does not (the elevator-held Vs0, 1.018 x - its tail cannot use the slot)
+   validated: cub null, jodel null, metal null, floats null, twinFloats null, petrel null, rufus null, c172 null
+  ok     STOL: no validated build (cub, jodel, metal, floats, twinFloats, petrel, rufus, c172) carries a STOL device - the law is never even probed
+   qualified: expert true, bush true, club false, student false, hamfist false | custom true, custom with the knob off false
+  ok     STOL: the qualification - the expert and the bush pilot fly the law; the club pilot, the student, the ham-fist do not; the knob decides a custom person
+   the shakedown's stolGain {"gain":0.8477895824646486,"VsPlain0":13.92303536164501}, the first ap.stol read with it 0 ms
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 91 s wall]
+GATE PILOT: PASS
+[stderr]
+SHARD 0/3: 5 of 13 heavy jobs
+--- shard 1/3 (167.3 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   39.6s rejected-takeoff — nose-over: 12 deg nose-down on the wheels at V=21.3 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+  ok     hover: no NaN
+  ok     hover: put back down = a rejected takeoff
+  ok     hover: the wont-climb (or rejected-takeoff) verdict is on the record
+  ok     hover: down and stopped inside 150 s — the donor hangs here forever
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+  ok     good: no NaN
+  ok     good: full stop inside 440 s
+  ok     good: outcome is completed
+  ok     good: no rejection and no giving up on a sound aeroplane
+  ok     good: the landing run came back (227 m)
+  ok     good: touched within 200 m of the aim (72 m)
+  ok     good: a landing, not an arrival (0.62 m/s)
+   77.5s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   second leg: TAXI STOP HOLD ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED | completed at 433 s
+  ok     again: a second leg was flown from the stopped pose
+  ok     again: it taxied (the turn-around) to a hold before rolling
+  ok     again: the second circuit completes inside 560 s
+  ok     again: no rejection and no lost taxi on the turn-around
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet
+  ok     trike-xwind: the pusher completes its circuit across the wind
+  ok     trike-xwind: the roll holds its pursuit line (3.1 deg, bound 12)
+  ok     trike-xwind: no rudder limit cycle on the roll (0 reversals past 0.2, bound 4)
+  ok     trike-xwind: wings level on three wheels (1.3 deg of bank on the ground, bound 5)
+  ok     trike-xwind: lifts off near the centreline (-0.5 m, bound 5)
+  ok     trike-xwind: rotates, not floats (113 of 115 m sheet, bound 1.6x)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   calm: from the +hdg end 1 (wind 0.0), from the -hdg end -1 (wind 0.0)
+   wind along hdg: from the +hdg end -1 (wind 8.0), from the -hdg end -1 (wind 8.0)
+   wind against hdg: from the +hdg end 1 (wind 8.0), from the -hdg end 1 (wind 8.0)
+  ok     LAND-WAY: landWayFrom answers { u (unit), way +-1 along the runway heading, why } from both ends
+  ok     LAND-WAY: asking changes nothing (dirWhy, phase, verdicts as they were)
+  ok     LAND-WAY: 8 m/s down the runway - both ends answer into the wind
+  ok     LAND-WAY: no aerodrome or no point - null
+   finalFrom calm: way 1 aim -125,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+   finalFrom wind along hdg: way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+  ok     FINAL-FROM: { u, way, why, aim, aimY, gs, dIaf } - the way landWayFrom gives, a finite aim, a slope in 2-30 %, the IAF out
+  ok     FINAL-FROM: the aim is on the centreline through the field, inside the strip
+  ok     FINAL-FROM: asking plans nothing (frame, aim, slope, plan, approach as they were; nothing said)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 1/3: 4 of 13 heavy jobs
+--- shard 2/3 (222.2 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   0s card-clamped — speed 25.0 m/s asked, 25.5 m/s flown (92 km/h) — not slower than the approach, not absurd
+  ok     card: the carded circuit completes
+  ok     card: the ask is on the report, unclamped
+  ok     card: held the asked altitude (78 m of 70)
+  ok     card: held the asked speed (25.5 m/s of 25)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   190.4s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   landed along [1,0] in 544 s
+  ok     wind: the windy circuit completes
+  ok     wind: the landing is INTO the wind
+  ok     wind: touched within 200 m of the aim (50 m)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   51.6s vx-climb — ground ahead above the aeroplane — climbing at Vx 18.5 m/s until clear
+   flap at the flare 1.00 | roll status: accelerating to rotation speed [RWY PITCH SET]
+  ok     flaps: the flapped build completes from the stand
+  ok     flaps: the flare flies the build's own landing flap (1.00 of 1.00)
+  ok     status: the roll says its goal and its conditions (airspeed, runway left)
+  ok     status: the AFCS modes are annunciated
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   stock Cub (GATE STOL's baseline lap): lift-off run 105.5 m, landing 93 m
+   STOL Cub:   completed, lift-off run 36.9 m, landing {"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047}, appr {"tq":"short","Vref":14.2,"aimIn":10,"gs":0.12,"stol":true}, dep {"technique":"short","Vx":16.5,"runNeed":52,"len":1100,"surface":0,"stol":true}
+  ok     STOL: the showcase flies the STOL law - the plan says so, landed first time
+  ok     STOL: the approach slope 6.8 deg (gsStol 0.12 = 6.8 deg)
+  ok     STOL: a three-point touch at the stall (11.2 m/s for a Vs0 of 11.80, three true) and not hard (1.32 m/s, 1.6 at most)
+  ok     STOL: the landing roll 28 m, at most 0.60 x the stock Cub's 93 m
+  ok     STOL: on the aim (15 m past it, 30 m at most)
+  ok     STOL: the lift-off run 36.9 m under 0.6 x the stock Cub's 105.5
+   [STOL part: 43 s wall]
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 2/3: 4 of 13 heavy jobs
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 139 s
+GATE FINALCLEAR: PASS
+[run_gates] 6/21 jobs done · running INSTANTREL/0 228 s, INSTANTREL/1 8 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 258 s, INSTANTREL/1 38 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 288 s, INSTANTREL/1 68 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 318 s, INSTANTREL/1 98 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 348 s, INSTANTREL/1 128 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 378 s, INSTANTREL/1 158 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 408 s, INSTANTREL/1 188 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 438 s, INSTANTREL/1 218 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 468 s, INSTANTREL/1 248 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 498 s, INSTANTREL/1 278 s
+[run_gates] 6/21 jobs done · running INSTANTREL/0 528 s, INSTANTREL/1 308 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 338 s, INSTANTREL/2 6 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 368 s, INSTANTREL/2 36 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 398 s, INSTANTREL/2 66 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 429 s, INSTANTREL/2 96 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 459 s, INSTANTREL/2 126 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 489 s, INSTANTREL/2 156 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 519 s, INSTANTREL/2 186 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 549 s, INSTANTREL/2 216 s
+[run_gates] 7/21 jobs done · running INSTANTREL/1 579 s, INSTANTREL/2 246 s
+[run_gates] 8/21 jobs done · running INSTANTREL/2 276 s
+[run_gates] 8/21 jobs done · running INSTANTREL/2 306 s
+[run_gates] 8/21 jobs done · running INSTANTREL/2 336 s
+[run_gates] 9/21 jobs done · running SOFTGPU 4 s
+[run_gates] 9/21 jobs done · running SOFTGPU 34 s
+[run_gates] 9/21 jobs done · running SOFTGPU 64 s
+[run_gates] 9/21 jobs done · running SOFTGPU 94 s
+[run_gates] 9/21 jobs done · running SOFTGPU 124 s
+[run_gates] 9/21 jobs done · running SOFTGPU 154 s
+[run_gates] 9/21 jobs done · running SOFTGPU 184 s
+[run_gates] 9/21 jobs done · running SOFTGPU 214 s
+[run_gates] 9/21 jobs done · running SOFTGPU 244 s
+[run_gates] 10/21 jobs done · running DMGWIND 6 s
+[run_gates] 10/21 jobs done · running DMGWIND 36 s
+[run_gates] 10/21 jobs done · running DMGWIND 66 s
+[run_gates] 10/21 jobs done · running DMGWIND 96 s
+[run_gates] 10/21 jobs done · running DMGWIND 126 s
+[run_gates] 10/21 jobs done · running DMGWIND 156 s
+[run_gates] 10/21 jobs done · running DMGWIND 186 s
+[run_gates] 10/21 jobs done · running DMGWIND 216 s
+[run_gates] 10/21 jobs done · running DMGWIND 246 s
+[run_gates] 10/21 jobs done · running DMGWIND 276 s
+[run_gates] 10/21 jobs done · running DMGWIND 306 s
+[run_gates] 10/21 jobs done · running DMGWIND 336 s
+[run_gates] 10/21 jobs done · running DMGWIND 366 s
+[run_gates] 10/21 jobs done · running DMGWIND 396 s
+[run_gates] 10/21 jobs done · running DMGWIND 426 s
+[run_gates] 10/21 jobs done · running DMGWIND 456 s
+[run_gates] 10/21 jobs done · running DMGWIND 486 s
+[run_gates] 10/21 jobs done · running DMGWIND 516 s
+[run_gates] 10/21 jobs done · running DMGWIND 546 s
+[run_gates] 11/21 jobs done · running DMGSCAR 11 s
+[run_gates] 11/21 jobs done · running DMGSCAR 41 s
+[run_gates] 11/21 jobs done · running DMGSCAR 71 s
+[run_gates] 11/21 jobs done · running DMGSCAR 101 s
+[run_gates] 11/21 jobs done · running DMGSCAR 131 s
+[run_gates] 11/21 jobs done · running DMGSCAR 161 s
+[run_gates] 11/21 jobs done · running DMGSCAR 191 s
+[run_gates] 11/21 jobs done · running DMGSCAR 221 s
+[run_gates] 11/21 jobs done · running DMGSCAR 251 s
+[run_gates] 11/21 jobs done · running DMGSCAR 281 s
+[run_gates] 11/21 jobs done · running DMGSCAR 311 s
+[run_gates] 11/21 jobs done · running DMGSCAR 341 s
+[run_gates] 11/21 jobs done · running DMGSCAR 371 s
+[run_gates] 11/21 jobs done · running DMGSCAR 401 s
+[run_gates] 11/21 jobs done · running DMGSCAR 431 s
+[run_gates] 11/21 jobs done · running DMGSCAR 461 s
+[run_gates] 11/21 jobs done · running DMGSCAR 491 s
+[run_gates] 11/21 jobs done · running DMGSCAR 521 s
+[run_gates] 11/21 jobs done · running DMGSCAR 551 s
+[run_gates] 11/21 jobs done · running DMGSCAR 581 s
+[run_gates] 11/21 jobs done · running DMGSCAR 611 s
+[run_gates] 11/21 jobs done · running DMGSCAR 641 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 10 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 40 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 70 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 100 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 130 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 160 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 190 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 220 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 250 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 280 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 310 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 341 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 371 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 401 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 431 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 461 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 491 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 521 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 551 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 581 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 611 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 641 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 671 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 701 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 731 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 761 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 791 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 821 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 851 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 881 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 911 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 941 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 971 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1001 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1031 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1061 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1091 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1121 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1151 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1181 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1211 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1241 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1271 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1301 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1331 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1361 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1392 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1422 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1452 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1482 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1512 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1542 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1572 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1602 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1632 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1662 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1692 s
+[run_gates] 12/21 jobs done · running BOOTLIFT 1722 s
+=== BOOTLIFT ===
+fly (215 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (221 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":[]}, the screen: garage)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (175 s)
+  ok   hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails [], 6 virtual s)
+  ok   hard: the watchdog looked past the timeout while the chain still ran (2 looks: none = the row above proves nothing)
+  ok   hard: no page error ([])
+under (254 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (884 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:273","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (45 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: PASS
+=== DMGWIND ===
+(565 s; on the certificate, damage on)
+1. THE PAGE'S STAGING: settled 2 s in the wind, 3 m/s, the throttle shut, a trunk 6 m ahead (49 winds a build)
+  the user's Cub:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    the user's Cub: no mount member breaks in any wind to 5 m/s (25 of 49 runs gated, 49 met the trunk at 1.70-2.52 m/s; the mount's worst 0.19 of its limit)
+  --    REPORT the user's Cub at 7.5 and 10 m/s: 0 of 24 winds break the mount
+  --    REPORT the user's Cub: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  Jodel:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    Jodel: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 1.94-2.42 m/s; the mount's worst 0.18 of its limit)
+  --    REPORT Jodel: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  metal Cessna:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    metal Cessna: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 2.26-2.36 m/s; the mount's worst 0.15 of its limit)
+  --    REPORT metal Cessna: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+2. THE PAGE'S OWN WIND on the Cub (5.48 m/s from 112 deg off the nose; the gust field 1 m over the CG at t = 2 s: -1.91, -0.11, 5.06)
+  ok    steady, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 0.5, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 1, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    steady, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 0.5, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 1, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+3. THE FLOATPLANES on the water, 10 s at 3 m/s in the wind
+  ok    Cessna floats: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    twin floatplane: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    the per-substep reader (sim.onSubstep, damagePush) changes nothing: 633b300bda96 / 633b300bda96 (13500 substeps read)
+REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as on the page)
+  --    REPORT the user's Cub: 0 of 49 winds break the mount (met at 2.58-3.18 m/s)
+  --    REPORT Jodel: 0 of 49 winds break the mount (met at 2.75-3.11 m/s)
+  --    REPORT metal Cessna: 0 of 49 winds break the mount (met at 3.01-3.09 m/s)
+  --    REPORT the Cub, no wind, started at 3 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  12/12 checks
+GATE DMGWIND: PASS
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 3 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 33 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 63 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 94 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 124 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 154 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 184 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 214 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 244 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 274 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 304 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 334 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 364 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 394 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 424 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 454 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 484 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 514 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 544 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 574 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 604 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 634 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 664 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 694 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 724 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 754 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 784 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 814 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 844 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 874 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 904 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 934 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 964 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 994 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 1024 s
+[run_gates] 13/21 jobs done · running DMGUPLOAD/0 1054 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 24 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 54 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 84 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 114 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 144 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 174 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 204 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 234 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 264 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 294 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 324 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 354 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 384 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 414 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 444 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 474 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 504 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 534 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 564 s
+[run_gates] 14/21 jobs done · running DMGUPLOAD/1 594 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 18 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 48 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 78 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 108 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 138 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 168 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 198 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 228 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 258 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 288 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 318 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 348 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 378 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 408 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 438 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 468 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 498 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 528 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 558 s
+[run_gates] 15/21 jobs done · running DMGUPLOAD/2 588 s
+=== DMGUPLOAD ===
+--- shard 0/3 (1060.4 s) ---
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 0/3]
+  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash
+  metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19535,"subs":33596,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":160,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":346,"fold":50})
+  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1199 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1199 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20955,"subs":72982,"contexts":3}; drawn meshes by class {"mesh":160,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 167 / after 167; members against their fold []; the wreck layer idle
+  ok    cub Fly again (damage OFF): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+[stderr]
+SHARD 0/3: 3 of 7 heavy jobs
+--- shard 1/3 (606.5 s) ---
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 1/3]
+  cub, THE HARD STAGING ({"id":"hard","V":30,"agl":1,"tr":0.5,"D":40}): the wreck must break up (80+ members)
+  cub: fresh - 373 drawn buffers checked, 0 stale; the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 373 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":18726,"subs":35995,"contexts":3}; drawn meshes by class {"mesh":53,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub: fold buffers checked fresh 50, after 50 (by class {"mesh":323,"fold":50})
+  cub: the wreck objects at the crash {"twins":28,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub: fresh - 290 drawn buffers checked, 0 stale; the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 290 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":17605,"subs":23877,"contexts":3}; drawn meshes by class {"mesh":45,"still":1,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub DAMAGE OFF: the heal upload marking fired 0 times; 0 stale
+  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":239,"still":7,"fold":44})
+  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+GATE DMGUPLOAD: PASS
+[stderr]
+SHARD 1/3: 2 of 7 heavy jobs
+--- shard 2/3 (592.2 s) ---
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 2/3]
+  cub, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  cub: fresh - 1157 drawn buffers checked, 0 stale; the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1157 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20085,"subs":75374,"contexts":3}; drawn meshes by class {"mesh":156,"still":1}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":669,"worst":0,"shot":668}; after the crash - {"frames":655,"worst":0,"shot":654} (the shot’s wreck resets 0)
+  cub: the wreck objects at the crash {"twins":57,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub FLY AGAIN after the crash (damage on): the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 7 meshes, after Fly again []; hidden fresh 167 / after 167; members against their fold []; the wreck layer idle
+  cub Fly again: the wreck objects at the crash {"twins":28,"ws":0}, after {"twins":0,"ws":0,"extra":[]}
+  ok    cub Fly again (damage on): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+[stderr]
+SHARD 2/3: 2 of 7 heavy jobs
+=== DMGSCAR ===
+GATE DMGSCAR (293 s, 3 builds, the certificate stamped)
+the user's Cub:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    2 a severe drop onto the wheels at 6 m/s: a crash (a gear member broke) - it scars (0 craters, 1 gouges incl. the prop's slot)
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (fd720d2827f8)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (43e4131a46ad)
+  ok    2 30 m/s into a trunk, the centreline: a scar (4 craters, 2 gouges, 0 sweep; 40.3 m2 torn, 40.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 19 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (025fa80574c7)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 10 gouges, 1 sweep; 75.5 m2 torn, 199.0 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 15 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (36ba56a535b6)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (ef3ae83c71c2)
+  ok    2 a severe drop onto the wheels at 6 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (35bc28532039)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 11 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (ad67014974f5)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 5940 B of scar in 101 damage payloads (100350 B in all)
+  ok    4L the live trail: strokes on the page from 2.4333333333331795 s, the seal at 4.433333333333425 s (the first contact 2.4166666666665035 s); 128 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v2, 5 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 59.70 m2 (113.63 with the sweep), 401 B; 100 % of 4235 contact samples in it; record 288387 contacts, 715 frames, 2 seal(s), 2.801 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v2, 19 primitives (4 craters, 2 gouges, 0 sweep), 40.28 m2 (40.28 with the sweep), 1307 B; 100 % of 14639 contact samples in it; record 1053705 contacts, 592 frames, 2 seal(s), 2.147 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 15 primitives (0 craters, 10 gouges incl. 1 prop slot, 1 sweep), 75.53 m2 (198.99 with the sweep), 1989 B; 100 % of 7088 contact samples in it; record 514266 contacts, 576 frames, 3 seal(s), 1.655 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v2, 5 primitives (0 craters, 1 gouges incl. 1 prop slot, 0 sweep), 55.21 m2 (55.21 with the sweep), 289 B; 100 % of 1324 contact samples in it; record 88412 contacts, 475 frames, 2 seal(s), 0.525 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 11 primitives (0 craters, 7 gouges, 1 sweep), 59.22 m2 (153.73 with the sweep), 865 B; 100 % of 2097 contact samples in it; record 145399 contacts, 638 frames, 2 seal(s), 0.71 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 6.229 / 5.628 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 37.2 m2 of hull) inside the grass's cull (59.7 m2, its 1 hull(s) with it) - 3760 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (13 piece(s), 11.5 m2 of hull) inside the grass's cull (40.3 m2, its 13 hull(s) with it) - 1234 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 14.1 m2 of hull) inside the grass's cull (75.5 m2, its 4 hull(s) with it) - 1469 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 9 skipping run(s) the reader saw (3, 4, 4, 5, 6, 6, 4, 9, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (4 piece(s), 34.1 m2 of hull) inside the grass's cull (55.2 m2, its 4 hull(s) with it) - 3486 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 17.6 m2 of hull) inside the grass's cull (59.2 m2, its 3 hull(s) with it) - 1831 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 32 slides in 19 chains (24 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 37.2 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 76 slides in 50 chains (43 joined), 5 blows over eBlow (5 stopped: craters; 0 on the way: the furrow's), 2 gouges, 13 hulls (the last seal); the wreck 13 piece(s), 11.5 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 49 slides in 20 chains (35 joined), 4 blows over eBlow (0 stopped: craters; 4 on the way: the furrow's), 5 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 14.1 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 38 slides in 33 chains (10 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 34.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 19 slides in 15 chains (6 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 17.6 m2 of hull
+the Jodel:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a65735313c3f)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (7 primitives)
+  ok    2 a nose-over at 4 m/s: 7 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (ae3b8ba33e56)
+  ok    2 30 m/s into a trunk, the centreline: a scar (2 craters, 7 gouges, 1 sweep; 45.4 m2 torn, 131.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 18 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (48b6b1359c60)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 7 gouges, 1 sweep; 205.8 m2 torn, 957.0 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (490d0f690e4a)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (409ac586352a)
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (c623ae9659f2)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (15cffaa1b22e)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6288 B of scar in 185 damage payloads (129742 B in all)
+  ok    4L the live trail: strokes on the page from 1.716666666666888 s, the seal at 4.783333333331529 s (the first contact 1.5166666666668567 s); 677 strokes, at most 10 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v3, 7 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 47.01 m2 (74.71 with the sweep), 487 B; 100 % of 7985 contact samples in it; record 457580 contacts, 715 frames, 3 seal(s), 2.941 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 18 primitives (2 craters, 7 gouges, 1 sweep), 45.36 m2 (131.92 with the sweep), 1598 B; 100 % of 15016 contact samples in it; record 1359115 contacts, 631 frames, 3 seal(s), 2.061 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 12 primitives (0 craters, 7 gouges incl. 1 prop slot, 1 sweep), 205.81 m2 (957.00 with the sweep), 2096 B; 100 % of 12642 contact samples in it; record 972472 contacts, 630 frames, 3 seal(s), 3.743 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v3, 12 primitives (0 craters, 7 gouges, 1 sweep), 53.06 m2 (121.65 with the sweep), 862 B; 100 % of 9438 contact samples in it; record 586437 contacts, 656 frames, 3 seal(s), 1.195 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 10.062 / 9.59 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (3 piece(s), 29.1 m2 of hull) inside the grass's cull (47.0 m2, its 3 hull(s) with it) - 3013 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (8 piece(s), 14.0 m2 of hull) inside the grass's cull (45.4 m2, its 8 hull(s) with it) - 1505 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 23.9 m2 of hull) inside the grass's cull (205.8 m2, its 4 hull(s) with it) - 2489 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 13 skipping run(s) the reader saw (4, 6, 6, 5, 8, 13, 4, 4, 3, 3, 6, 9, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 97 %)
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (4 piece(s), 29.1 m2 of hull) inside the grass's cull (53.1 m2, its 4 hull(s) with it) - 3000 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 skipping run(s) the reader saw (5, 5, 7, 7, 5, 5, 7, 5, 5, 7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 62 slides in 32 chains (44 joined), 1 blows over eBlow (1 stopped: craters; 0 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 29.1 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 76 slides in 48 chains (40 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 6 gouges, 8 hulls (the last seal); the wreck 8 piece(s), 14.0 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 39 slides in 15 chains (33 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 6 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 23.9 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 38 slides in 15 chains (34 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.1 m2 of hull
+the metal Cessna:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a28d6ea7ef09)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (7a87332936a9)
+  ok    2 30 m/s into a trunk, the centreline: a scar (3 craters, 10 gouges, 1 sweep; 71.9 m2 torn, 316.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 26 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (92f643ddd4be)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 10 gouges, 1 sweep; 153.8 m2 torn, 471.8 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 16 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (f88993e566d0)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (222b27b6d633)
+  ok    2 a severe drop onto the wheels at 6 m/s: 1 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (404f9fb7f1f3)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (067e49c5f74f)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 2 scar payload(s) (one a sealed event), 3512 B of scar in 153 damage payloads (107271 B in all)
+  ok    4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 4.366666666664587 s (the first contact 1.3499999999998598 s); 275 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v3), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing; prop stoppage
+  REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 421 B; 100 % of 1350 contact samples in it; record 182151 contacts, 716 frames, 1 seal(s), 0.726 ms sealing; prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 26 primitives (3 craters, 10 gouges incl. 1 prop slot, 1 sweep), 71.88 m2 (316.88 with the sweep), 2408 B; 100 % of 18901 contact samples in it; record 1898102 contacts, 645 frames, 3 seal(s), 2.563 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, 2.5 m out: v2, 16 primitives (0 craters, 10 gouges incl. 1 prop slot, 1 sweep), 153.83 m2 (471.84 with the sweep), 1747 B; 100 % of 5073 contact samples in it; record 543731 contacts, 645 frames, 2 seal(s), 2.317 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 4 contact samples in it; record 501 contacts, 65 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.38 m2 (29.38 with the sweep), 152 B; 100 % of 27 contact samples in it; record 3080 contacts, 166 frames, 1 seal(s), 0.229 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.74 m2 (373.67 with the sweep), 440 B; 100 % of 2553 contact samples in it; record 251946 contacts, 661 frames, 2 seal(s), 0.804 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 10.782 / 10.736 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 4.8 m2 of hull) inside the grass's cull (13.3 m2, its 1 hull(s) with it) - 497 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (12 piece(s), 20.7 m2 of hull) inside the grass's cull (71.9 m2, its 12 hull(s) with it) - 2169 points, none out
+  ok    2J 30 m/s into a trunk, the centreline: 3 skipping run(s) the reader saw (4, 3, 6 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %)
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (5 piece(s), 27.7 m2 of hull) inside the grass's cull (153.8 m2, its 5 hull(s) with it) - 2864 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 8 skipping run(s) the reader saw (6, 4, 5, 5, 8, 10, 3, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (1 piece(s), 15.1 m2 of hull) inside the grass's cull (29.4 m2, its 1 hull(s) with it) - 1568 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 27.8 m2 of hull) inside the grass's cull (49.7 m2, its 3 hull(s) with it) - 2852 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 1 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (2.14)
+  ok    2W the Cessna on floats nosed into the water at 35 m/s (crashed: an impact of 10 g, 4 breaks): 0 primitives - no decal, no cull
+  REPORT  a nose-over at 4 m/s: the join - 6 slides in 3 chains (6 joined), 3 blows over eBlow (3 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 4.8 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 81 slides in 41 chains (55 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 6 gouges, 12 hulls (the last seal); the wreck 12 piece(s), 20.7 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 41 slides in 24 chains (26 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 3 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 27.7 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 3 slides in 2 chains (2 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 32 slides in 26 chains (12 joined), 1 blows over eBlow (0 stopped: craters; 1 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 27.8 m2 of hull
+the page (the cover ring and the decal on the real three, a fake WebGL2):
+  ok    6 the grass cull is exactly the footprint: 79 tufts gone of 188736, 72 shrubs and 10 debris (the sweep too); none outside, none left inside, the rocks all kept (2 cells, 4.3 ms)
+  ok    6 cells planted after the event plant none in it: the same instances as the cull left
+  ok    7 no program links in a crash: the decal parked and compiled with the scene, the scar laid and drawn, the cull done - links 7 -> 7, program keys 7 -> 7 (the same)
+  ok    7 every decal vertex on the ground (terrainH + 0.03 m on a hilly ground, worst 0.001 mm) and inside the footprint
+  REPORT  the decal: 10 primitives -> 4704 triangles, 2814 vertices, 159.5 KB of buffers, built in 8.29 ms; the first frame after the event uploads 97 buffers / textures (the decal's and the rebuilt blocks'), the next 13 (a steady frame before the crash: 13)
+  ok    7 a frame after the event uploads nothing more than a frame before the crash (13: the batches' own) - the decal's buffers and the rebuilt blocks went once (84)
+  ok    7L the live trail: 51 strokes laid over 1 frames on the decal's own program - links 7 -> 7, program keys the same; each frame uploads only its new strokes (at most 1377 floats of position); every vertex on the ground (0 off)
+  ok    7L the seal (or a reset) clears the trail: hidden, nothing drawn, no link
+  ok    5 reset restores: the decal's buffers freed and the mesh parked; the ring's cells under the scar planted again - the very instances before the crash (251712); no link
+  REPORT  the user's Cub, a nose-over at 4 m/s: culls 44 tufts, 16 shrubs, 3 debris (1 cells, 0.62 ms); the decal 472 triangles, 15.6 KB, 1.62 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, the centreline: culls 32 tufts, 10 shrubs, 3 debris (2 cells, 0.93 ms); the decal 1636 triangles, 52.1 KB, 3.22 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, 2.5 m out: culls 79 tufts, 72 shrubs, 10 debris (2 cells, 1.9 ms); the decal 4704 triangles, 159.5 KB, 10.62 ms
+  REPORT  the user's Cub, a severe drop onto the wheels at 6 m/s: culls 51 tufts, 4 shrubs, 1 debris (1 cells, 0.61 ms); the decal 60 triangles, 2.3 KB, 0.16 ms
+  REPORT  the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 63 tufts, 24 shrubs, 6 debris (2 cells, 5.67 ms); the decal 800 triangles, 33.3 KB, 3.21 ms
+  REPORT  the Jodel, a nose-over at 4 m/s: culls 42 tufts, 6 shrubs, 2 debris (1 cells, 5.13 ms); the decal 460 triangles, 15.2 KB, 0.72 ms
+  REPORT  the Jodel, 30 m/s into a trunk, the centreline: culls 41 tufts, 36 shrubs, 6 debris (2 cells, 7.15 ms); the decal 1568 triangles, 52.9 KB, 2.09 ms
+  REPORT  the Jodel, 30 m/s into a trunk, 2.5 m out: culls 186 tufts, 282 shrubs, 34 debris (3 cells, 7.8 ms); the decal 14832 triangles, 494.8 KB, 14.44 ms
+  REPORT  the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 47 tufts, 8 shrubs, 4 debris (2 cells, 0.8 ms); the decal 2464 triangles, 95.3 KB, 4.8 ms
+  REPORT  the metal Cessna, a nose-over at 4 m/s: culls 15 tufts, 0 shrubs, 1 debris (1 cells, 0.26 ms); the decal 1152 triangles, 36.4 KB, 1.45 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 59 tufts, 44 shrubs, 12 debris (3 cells, 1.15 ms); the decal 3108 triangles, 104.3 KB, 7.36 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 136 tufts, 130 shrubs, 19 debris (3 cells, 1.97 ms); the decal 3480 triangles, 118.8 KB, 7.9 ms
+  REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 25 tufts, 0 shrubs, 1 debris (1 cells, 0.43 ms); the decal 0 triangles, 0 KB, 0.01 ms
+  REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 43 tufts, 94 shrubs, 14 debris (2 cells, 7.2 ms); the decal 1050 triangles, 40.2 KB, 2.13 ms
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 45 %, worn asphalt (asphaltW) 45 %, the apron (concreteD) 49 % (alpha-weighted; 30 % or more), 0.4 m wide = 35.9 px at 14.979999999999999 m (10 or more)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 52 %, worn asphalt (asphaltW) 51 %, the apron (concreteD) 56 % (alpha-weighted; 30 % or more), 0.4 m wide = 46.3 px at 11.620000000000001 m (10 or more)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 57 %, worn asphalt (asphaltW) 56 %, the apron (concreteD) 61 % (alpha-weighted; 30 % or more), 2.14 m wide = 186.9 px at 15.399999999999999 m (10 or more)
+  ok    2 water: a slide from dry ground into the water - its scar stops at the shore (3 primitives, none over the water)
+  ok    2J the join: a node skipping 8 times along the ground (blows of 600 J, under eBlow 970 J) is ONE gouge of 8 slides (1 gouge(s) of 8, 0.69 m wide, 0.272 m deep), no crater (0)
+  ok    2J the join: skipping with blows of 1.5 kJ on the way and a 3 kJ one that stops: one gouge (1) and ONE crater where it stopped (1, r 0.56 m at x 36.75)
+  ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
+  109/111 checks
+GATE DMGSCAR: FAIL (2 of 111)
+(exit code 1)
+=== FLYTANK ===
+reference (shaped in the layout) (117 s wall): captures ["steps@744 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":1,"ms":16.646666666666704}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page (37 s wall): captures ["steps@103 tank","steps@110 tank"]; shapings {"sync":3,"sliced":0,"syncNow":3,"frames":null,"ms":null}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":6}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":["ran:key"]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page, off switch (37 s wall): captures ["steps@103 NO TANK (shaping pending)"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.90000000000012}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  full game (129 s wall): captures ["steps@894 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":499.98000000000013}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":151,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  full game, off switch (161 s wall): captures ["steps@744 NO TANK (shaping pending)","steps@1126 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":733.3533333333335}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:key"]}]; tank null, energy 4f582be3d22d2df1
+  full game, cap 40 ms (190 s wall): captures ["steps@794 NO TANK (shaping pending)","steps@1059 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":666.6866666666667}; snapshot-tank {"on":true,"cap":40,"stale":false,"waits":[{"waited":50,"timedOut":true}],"taken":2,"staleTaken":1,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:no key"]}]; tank null, energy 4f582be3d22d2df1
+  phone garage (44 s wall): captures ["steps@254 tank"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.98000000000005}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":150,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]}]; tank b787f23fcc62ea32, energy 4f582be3d22d2df1
+PASS 1 the field page shapes the tank at once under its screen (3 shaping(s)) and every capture holds it (5,5 tank meshes)
+PASS 2 the off switch: the field page captures WITHOUT the tank (today's flight; 0p; the shaping took 6 frames)
+PASS 3 the full game: every capture holds the tank, the boot's and the roll-out's (steps:5; waits [{"waited":151,"timedOut":false}])
+PASS 4 the off switch: the full game captures WITHOUT the tank (0p,5)
+PASS 5 the cap cut to 40 ms: a capture taken while the shaping was pending is stale (1), a later trip takes the snapshot again (true) and the last capture holds the tank (0p,5)
+PASS 6 the phone garage keeps its slicing (4 sliced, 0 at once) and its captures hold the tank (5)
+PASS 7 IDENTITY: the tank each page flies and the export's energy section are the reference's (b787f23fcc62ea32 / 4f582be3d22d2df1; field page b787f23fcc62ea32 / 4f582be3d22d2df1; full game b787f23fcc62ea32 / 4f582be3d22d2df1; full game, cap 40 ms b787f23fcc62ea32 / 4f582be3d22d2df1; phone garage b787f23fcc62ea32 / 4f582be3d22d2df1)
+  the still pair: 392003 triangles, 1980 of the tank; the pilot's eye [0,0.317,1.408] (Head), forward +z
+  triangles drawn 392003 vs the capture's own 185920 (live crew are drawn here, not baked); skipped {"highlight/marker":1,"invisible material":1}
+  triangles by layer: {"(none) ?":75964,"cageLayer:crew":123625,"cageLayer:cowl":14206,"cageLayer:eng":44344,"cageLayer:wing":28980,"cageLayer:gear":41596,"cageLayer:fin":4212,"cageLayer:stab":6440,"cageLayer:access":7778,"cageLayer:light":7310,"cageLayer:energy":1980,"cageLayer:hinge":35568}
+  drawn as see-through (glass by name, or opacity under 0.95 at the capture): 3 kind(s) [["? a35",3],["edLens_wingR a20",1],["edLens_wingL a20",1]]
+    out_az0_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el8: tank pixels visible 1 (pixels that change without it 1)
+    out_az135_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el8: tank pixels visible 1 (pixels that change without it 1)
+    out_az315_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az0_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az0_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_below: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_fwd: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_fwd_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_left: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_right: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_left_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_right_down: tank pixels visible 0 (pixels that change without it 0)
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 2 (out_az90_el8 1 px, out_az270_el8 1 px)
+GATE FLYTANK: PASS
+=== INSTANTREL ===
+--- shard 0/3 (552.5 s) ---
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 44 answered, the gear 3: on empty space 0, through a surface in front 0
+  wgSpan       previews 4/4 (deformed 0)  objects 1263/1263  same  (noise 3)  release: whole (the wing moved under its engines)  (27.5 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1263/1263  same  (noise 3)  release: whole (the wing moved under its engines)  (25.8 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1263/1263  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (20.1 s)
+  s1X          previews 4/4 (deformed 0)  objects 1263/1263  same  (noise 3)  release: whole (the crew moved in the drag)  (27.8 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1263/1263  same  (noise 3)  release: whole (the sit turned under the crew)  (28.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 1263/1263  same  (noise 3)  release: whole (the crew moved in the drag)  (33.2 s)
+  wall dc3: 552 s (boot 308 s; slowest rows seatH 33 s, s1Z 29 s, s1X 28 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (599.4 s) ---
+== petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  wgSpan       previews 4/4 (deformed 0)  objects 1032/1032  same  (noise 5)  release: whole (the wing moved under its engines)  (60.9 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1032/1032  same  (noise 5)  release: whole (the wing moved under its engines)  (24.8 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1032/1032  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (25.6 s)
+  s1X          (no visible slider)
+  s1Z          previews 4/4 (deformed 0)  objects 1032/1032  same  (noise 5)  release: whole (the crew moved in the drag)  (31.9 s)
+  seatH        previews 4/4 (deformed 0)  objects 1032/1032  same  (noise 5)  release: whole (the crew moved in the drag)  (30.0 s)
+  wall petrel: 599 s (boot 336 s; slowest rows wgSpan 61 s, s1Z 32 s, seatH 30 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (362.2 s) ---
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.1 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.0 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.3 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.0 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (10.0 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (11.4 s)
+  wall cub: 362 s (boot 279 s; slowest rows seatH 11 s, wgSpan 10 s, s1Z 10 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+=== ENGN ===
+FAIL 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less  <- 1 engines, step 0
+PASS 1 five engines: thrL / thrR are the throttle times their side's mean lever, a cut engine 0
+PASS 1 eight engines, no lever touched: both sides on the main throttle
+PASS 1 side levers: none up to four engines, none when a side has no engine, twenty engines have them
+PASS 1 engines are counted from the left: a pair's left one first, the others as they stand
+PASS 1 a nose engine added after others keeps the number the garage calls it by, and the order is the numbers turned round
+PASS 2 a twin, the engines menu never opened: the key of engine 2 moves the RIGHT engine's lever alone (the frame's first)
+PASS 2 ...and the base's did nothing there (the fault this row holds)
+PASS 2 no lever touched: no record made (the main throttle's, as before)
+PASS 2 a single engine: no record made
+PASS 2 seven engines: engine 1's key moves the left side, the right and the centre engine stay
+PASS 2 ...engine 2's key the right side
+PASS 2 one engine of a side moved by itself: it stays where it was put, the side's lever lets go
+PASS 2 the controls panel names the sides on an eight, and engine 1 again on a twin
+PASS 3 the sound: 1 to 4 engines, the parameter block = the base's to the bit, the eye moving
+PASS 3 eight engines, heard from the right: the four slots are the right wing's four, each with its own engine's numbers
+PASS 3 ...the eye crossing to 3 m off the left tip, they move over within two seconds
+PASS 3 ...then 40 m off the right: an engine only a tenth nearer takes no slot (engine 0 at 42 m keeps its own against engine 1 at 38 m)
+PASS 3 ...the eye on the centreline, trembling: two equal engines never trade places
+PASS 3 a new aeroplane: every slot its own engine again
+PASS 4 the cockpit is drawn in every case (crew and panel parts found)
+PASS 4 one to four engines: the levers, the panel and their every vertex = the base's (12 layouts)
+PASS 4 the tandem: two engines, two levers (one on the base)
+PASS 4 the levers stand as the engines do, from the left
+PASS 4 five engines: one lever a side, on the wall, the dash and the console
+PASS 4 five: the engine selector has 5 positions
+PASS 4 eight engines: one lever a side, on the wall, the dash and the console
+PASS 4 eight: the engine selector has 8 positions
+PASS 4 twenty engines: one lever a side, on the wall, the dash and the console
+PASS 4 twenty: the engine selector has 20 positions
+PASS 4 centre (six, none off the centreline): one lever, the main throttle's, on the wall, the dash and the console
+PASS 4 centre: the engine selector has 6 positions
+PASS 4 no selector up to four engines
+PASS 5 the dials read the selector's engine on an eight, held to the engines there are
+PASS 5 up to four engines: engine 1, as before
+GATE ENGN: FAIL (1)
+(exit code 1)
+[run_gates] 16/21 jobs done · running RWYTREES/0 26 s
+[run_gates] 16/21 jobs done · running RWYTREES/0 56 s
+[run_gates] 16/21 jobs done · running RWYTREES/0 86 s
+[run_gates] 16/21 jobs done · running RWYTREES/0 116 s
+[run_gates] 16/21 jobs done · running RWYTREES/0 146 s
+[run_gates] 16/21 jobs done · running RWYTREES/0 176 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 29 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 59 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 89 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 119 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 149 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 179 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 209 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 239 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 269 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 300 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 330 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 360 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 390 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 420 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 450 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 480 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 510 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 540 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 570 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 600 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 630 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 660 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 690 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 720 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 750 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 780 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 810 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 840 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 870 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 900 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 930 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 960 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 990 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1020 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1050 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1080 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1110 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1140 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1170 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1200 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1230 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1260 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1290 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1320 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1350 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1381 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1411 s
+[run_gates] 17/21 jobs done · running RWYTREES/1 1441 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 2 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 32 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 62 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 92 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 122 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 152 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 182 s
+[run_gates] 18/21 jobs done · running RWYTREES/2 212 s
+[run_gates] 19/21 jobs done · running RWYTREES/3 18 s
+[run_gates] 19/21 jobs done · running RWYTREES/3 48 s
+[run_gates] 19/21 jobs done · running RWYTREES/3 78 s
+[run_gates] 19/21 jobs done · running RWYTREES/3 108 s
+[run_gates] 19/21 jobs done · running RWYTREES/3 138 s
+[run_gates] 20/21 jobs done · running RWYTREES/4 22 s
+[run_gates] 20/21 jobs done · running RWYTREES/4 52 s
+=== RWYTREES ===
+--- shard 0/5 (177.2 s) ---
+GATE RWYTREES - the trees by the runways (core + full)
+  ok   1 Jolene's runway clearances are named  (fans a36~x a46~x a48~x a50~x a51~x a62~x a63~x a71~x a72~x a73~x a78~x mn_x_fan_n nv_fan_s x_fan3_0 x_fan_w1_0 | boxes 27 | shoulders )
+  ok   1 today lifts none  (0 lifted: none)
+  ok   1 map lifts box+fan  (42 lifted: box+fan)
+  ok   1 mapx lifts box  (27 lifted: box)
+  ok   3 today: no collidable tree on paving  (24579 trees; 0 on paving, 0 on a side)
+  ok   5 today: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 today: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 today: no collidable tree inside the aerodrome box the fill keeps (no unseen hitbox)  (0 inside)
+  ok   3 map: no collidable tree on paving or its drawn side  (24652 trees; 0 on paving, 0 on a side)
+  ok   5 map: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 map: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   3 mapx: no collidable tree on paving or its drawn side  (24636 trees; 0 on paving, 0 on a side)
+  ok   5 mapx: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 mapx: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 mapx: the shoulders and the fans stay clear  (0 inside)
+  ok   4 map: 13/31 has its woods nearer than today on both sides, and no side of 13/31 or 02/20 farther  (nearer HOME L, HOME R | HOME L 50.8 -> 39.0, HOME R 46.9 -> 33.2, w2 L 70.5 -> 70.5, w2 R 40.5 -> 40.5)
+  ok   6 map: every stand's way out clears every collidable tree by the widest half-span (twinBush 8 m)  (least margin 21.3 m)
+  ok   6 map: every runway's centreline clears every collidable tree by the widest half-span  (least margin 8.8 m)
+  ok   6 map: 13/31's climb-out and approach clear a 5 % surface over the collidable trees  (7.5 m under it at worst (past end 0, 162 m out))
+  ok   3 no collidable tree on a taxiway, an apron or a road in any variant  (today taxiway 64.2 apron 8.3 road 7.2 | map taxiway 64.2 apron 3.6 road 2.1 | mapx taxiway 64.2 apron 3.6 road 2.1)
+  ok   9 the strips with a clearance of their own are the user's authored HOME, w14, w2, w3, w4, w5, w6, w7, w8, w9, xw_rough (every other today's box), no collidable tree inside one  (HOME w14 w2 w3 w4 w5 w6 w7 w8 w9 xw_rough | )
+  ok   9 02/20's own wide clearance (200 m, 500 m, taper 0.15) clears its trapezoid of collidable trees  (today 55 trees in it, with the clearance 0; today's own box 0)
+  ok   9 02/20's own narrow clearance (10 m, 20 m) lets the woods in past today's 60 m and keeps its own 10 m clear  (5 trees inside today's box, 0 inside its own)
+  ok   9 the taper: 400 m past the end the clearance reaches 260 m, beside the strip 200 m
+  ok   10 WS-117 no bush inside a strip's own outline (len/2 x wid/2 + 1 m), whatever its clearance; outside it the clearances as authored  (162 points on 27 strips, 81 inside blocked)
+
+  metres past the paved edge, inside the runway's length: the MAP's nearest TREE cell (canopy >= 2.5 m);
+  per variant the nearest COLLIDABLE tree (col) and VISIBLE tree (vis: the forest rule / the open ground; --all)
+  (map: the nearest / the median over 10 m stations of the first TREE cell within 200 m)
+  runway side  map near/median |  today col   vis(for/open) |    map col   vis(for/open) |   mapx col   vis(for/open)
+  w2 L         42.5/ 73.0 |      70.5       -      |     70.5       -      |     70.5       -     
+  w2 R          0.5/ 37.0 |      40.5       -      |     40.5       -      |     40.5       -     
+  xw_rough L    0.0/ 85.5 |      86.3       -      |     86.3       -      |     86.3       -     
+  xw_rough R    0.0/ 21.5 |      21.7       -      |     21.7       -      |     21.7       -     
+  HOME L       11.0/ 42.5 |      50.8       -      |     39.0       -      |     39.0       -     
+  HOME R        0.0/ 38.5 |      46.9       -      |     33.2       -      |     33.2       -     
+  w3 L          0.0/ 34.5 |      30.2       -      |     30.2       -      |     30.2       -     
+  w3 R          0.0/  0.0 |      17.8       -      |     17.8       -      |     17.8       -     
+  mn_strip L    0.0/  0.0 |      72.0       -      |     72.0       -      |     72.0       -     
+  mn_strip R    0.0/  0.0 |     217.0       -      |    217.0       -      |    217.0       -     
+  nv_strip L    0.0/  0.0 |      53.4       -      |     53.4       -      |     53.4       -     
+  nv_strip R    0.0/  0.0 |     148.4       -      |     34.7       -      |     34.7       -     
+  tw_ski L      -  /  -   |     963.6       -      |    963.6       -      |    963.6       -     
+  tw_ski R      -  /  -   |     521.0       -      |    521.0       -      |    521.0       -     
+  w5 L          0.0/ 12.0 |      50.7       -      |     50.7       -      |     50.7       -     
+  w5 R          0.0/ 13.0 |     2286.5       -      |      9.5       -      |      9.5       -     
+  w6 L          8.0/ 49.5 |      85.3       -      |     19.4       -      |     19.4       -     
+  w6 R         25.5/169.0 |     237.2       -      |    237.2       -      |    237.2       -     
+  w7 L          9.0/150.0 |      44.8       -      |     44.8       -      |     44.8       -     
+  w7 R          5.5/146.0 |     257.7       -      |    257.7       -      |    257.7       -     
+  w4 L          1.5/ 24.0 |      26.8       -      |     26.8       -      |     26.8       -     
+  w4 R          0.5/ 18.0 |     463.2       -      |    463.2       -      |    463.2       -     
+  w8 L          0.0/ 18.0 |      39.2       -      |     39.2       -      |     39.2       -     
+  w8 R          0.0/ 71.5 |     268.3       -      |    268.3       -      |    268.3       -     
+  w1 L          0.0/ 21.5 |      73.6       -      |     53.0       -      |     53.0       -     
+  w1 R          0.0/  5.5 |      64.9       -      |      8.4       -      |      8.4       -     
+  mt_strip L    -  /  -   |     1197.7       -      |    1197.7       -      |    1197.7       -     
+  mt_strip R    -  /  -   |     1368.5       -      |    1368.5       -      |    1368.5       -     
+  w9 L          0.0/ 90.0 |     135.1       -      |    135.1       -      |    135.1       -     
+  w9 R          0.0/ 47.5 |      42.0       -      |     42.0       -      |     42.0       -     
+  w11 L         0.0/  9.0 |      84.5       -      |     84.5       -      |     84.5       -     
+  w11 R         0.0/  0.0 |     143.8       -      |     30.4       -      |     30.4       -     
+  w12 L         0.0/  0.0 |     130.1       -      |     38.6       -      |     38.6       -     
+  w12 R         0.0/  0.0 |      65.4       -      |     12.3       -      |     12.3       -     
+  w13 L       169.0/187.5 |     388.4       -      |    388.4       -      |    388.4       -     
+  w13 R         -  /  -   |     893.8       -      |    893.8       -      |    893.8       -     
+  w14 L         0.0/  0.0 |      28.4       -      |     28.2       -      |     28.2       -     
+  w14 R         0.0/  0.0 |      24.3       -      |     24.3       -      |     24.3       -     
+  w15 L        95.0/132.0 |     123.0       -      |    123.0       -      |    123.0       -     
+  w15 R       120.0/137.0 |     978.8       -      |    978.8       -      |    978.8       -     
+  w16 L        25.5/ 57.5 |     819.5       -      |    819.5       -      |    819.5       -     
+  w16 R        36.0/ 88.5 |     102.9       -      |    102.9       -      |    102.9       -     
+  w17 L         0.0/  0.0 |      88.7       -      |     17.2       -      |     17.2       -     
+  w17 R         0.0/  0.0 |      78.3       -      |     29.1       -      |     29.1       -     
+  w18 L       123.5/171.5 |     166.7       -      |    166.7       -      |    166.7       -     
+  w18 R        73.5/ 90.0 |      92.8       -      |     92.8       -      |     92.8       -     
+  w20 L         0.0/ 30.0 |     103.4       -      |    103.4       -      |    103.4       -     
+  w20 R         0.0/ 42.5 |      65.2       -      |     65.2       -      |     65.2       -     
+  w21 L         0.0/ 29.0 |     417.2       -      |    417.2       -      |    417.2       -     
+  w21 R         0.0/ 19.0 |      61.4       -      |     40.9       -      |     40.9       -     
+  w23 L         0.0/  0.0 |      87.2       -      |     41.9       -      |     41.9       -     
+  w23 R         0.0/  0.0 |      98.6       -      |     45.5       -      |     45.5       -     
+  w24 L         0.0/ 66.0 |      94.1       -      |     58.5       -      |     58.5       -     
+  w24 R        48.5/ 69.5 |      60.7       -      |     60.7       -      |     60.7       -     
+
+  the pavement kinds - the nearest collidable tree past the edge (the island) / the nearest visible (HOME's field, --all), m:
+    rule: today - the pavement + its band + 6 m fade (taxiway 3+6, apron 3+6, road <= 1.2+6), the aerodrome box, the strip box
+          map / mapx - taxiways and aprons: the paving + 1.8 m (their drawn side); roads: unchanged (band + fade: what they draw)
+  taxiway   today  64.2 /   -     map  64.2 /   -     mapx  64.2 /   -  
+  apron     today   8.3 /   -     map   3.6 /   -     mapx   3.6 /   -  
+  road      today   7.2 /   -     map   2.1 /   -     mapx   2.1 /   -  
+
+  the ground paths (the widest footprint, twinBush half-span 8 m, against each tree's cylinder), per variant: taxi | roll | 5 % surface
+  w2        today - | 39.4 | 4.3   map - | 39.4 | 4.3   mapx - | 39.4 | 4.3
+  xw_rough  today - | 22.2 | 25.5   map - | 22.2 | 25.5   mapx - | 22.2 | 25.5
+  HOME      today 64.7 | 60.8 | 7.5   map 51.6 | 47.1 | 7.5   mapx 51.6 | 47.1 | 7.5
+  w3        today 49.7 | 18.2 | 37.5   map 49.7 | 18.2 | -1.9   mapx 49.7 | 18.2 | 37.5
+  mn_strip  today 86.2 | 72.4 | 42.5   map 86.2 | 11.3 | -2.8   mapx 86.2 | 72.4 | 42.5
+  nv_strip  today 64.4 | 47.8 | 11.4   map 21.3 | 29.1 | -0.4   mapx 21.3 | 29.1 | 2.4
+  tw_ski    today 496.3 | 515.4 | 469.1   map 496.3 | 515.4 | 469.1   mapx 496.3 | 515.4 | 469.1
+  w5        today - | 23.2 | -396.0   map - | 9.4 | -396.0   mapx - | 9.4 | -396.0
+  w6        today - | 83.7 | -2.9   map - | 17.8 | -2.9   mapx - | 17.8 | -2.9
+  w7        today - | 38.7 | 0.0   map - | 38.7 | 3.3   mapx - | 38.7 | 3.3
+  w4        today 46.1 | 22.2 | -46.2   map 46.1 | 22.2 | -46.2   mapx 46.1 | 22.2 | -46.2
+  w8        today - | 38.1 | -16.3   map - | 38.1 | -16.3   mapx - | 38.1 | -16.3
+  w1        today 73.0 | 65.4 | -33.8   map 73.0 | 8.8 | -33.8   mapx 73.0 | 8.8 | -33.8
+  mt_strip  today 733.7 | 631.0 | 625.5   map 733.7 | 631.0 | 625.5   mapx 733.7 | 631.0 | 625.5
+  w9        today - | 45.9 | 7.2   map - | 45.9 | 7.2   mapx - | 45.9 | 7.2
+  w11       today 95.5 | 79.4 | -272.1   map 61.5 | 25.3 | -272.1   mapx 61.5 | 25.3 | -272.1
+  w12       today - | 64.3 | 2.0   map - | 11.2 | -2.3   mapx - | 11.2 | -2.3
+  w13       today - | 391.7 | 585.0   map - | 391.7 | 585.0   mapx - | 391.7 | 585.0
+  w14       today - | 27.5 | -90.2   map - | 27.5 | -90.2   mapx - | 27.5 | -90.2
+  w15       today - | 135.7 | clear   map - | 135.7 | clear   mapx - | 135.7 | clear
+  w16       today - | 96.8 | 98.0   map - | 95.4 | 28.3   mapx - | 95.4 | 28.3
+  w17       today - | 72.1 | -98.5   map - | 10.8 | -98.5   mapx - | 10.8 | -98.5
+  w18       today - | 66.9 | -13.4   map - | 66.9 | -17.7   mapx - | 66.9 | -17.7
+  w20       today 90.5 | 71.7 | -6.7   map 87.8 | 71.7 | -6.7   mapx 87.8 | 71.7 | -6.7
+  w21       today - | 72.8 | -0.5   map - | 52.3 | -0.5   mapx - | 52.3 | -0.5
+  w23       today - | 81.2 | -3.3   map - | 35.8 | -3.3   mapx - | 35.8 | -3.3
+  w24       today - | 54.6 | -93.7   map - | 52.5 | -108.0   mapx - | 52.5 | -108.0
+GATE RWYTREES: PASS
+[stderr]
+SHARD 0/5: 1 of 5 heavy jobs
+--- shard 1/5 (1468.4 s) ---
+GATE RWYTREES - the trees by the runways (the pages)
+  ok   7 today: the page composed Jolene in its variant  (jolene / today / today, 555 s)
+  ok   7 today: no visible tree on paving  (206199 fill trees near the runways; 0 on paving)
+  ok   7 today: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 today: the page threw nothing
+  ok   7 today: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 9.5 apron 9.1 road 7.2)
+  ok   7 map: the page composed Jolene in its variant  (jolene / map / map, 445 s)
+  ok   7 map: no visible tree on paving  (218240 fill trees near the runways; 0 on paving)
+  ok   7 map: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 map: the page threw nothing
+  ok   7 map: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 mapx: the page composed Jolene in its variant  (jolene / mapx / mapx, 464 s)
+  ok   7 mapx: no visible tree on paving  (217718 fill trees near the runways; 0 on paving)
+  ok   7 mapx: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 mapx: the page threw nothing
+  ok   7 mapx: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 map: the visible forest of 13/31 and 02/20 nearer than today on every side (as near where the record plants its own: w2 L, w2 R)  (HOME L, HOME R, w2 L, w2 R | HOME L 46.0 -> 11.1, HOME R 46.0 -> 6.9, w2 L 45.5 -> 45.5, w2 R 14.2 -> 10.7)
+  w2 L        visible (for/open)  today  45.5/  8.2 | map  45.5/  7.2 | mapx  45.5/  7.2
+  w2 R        visible (for/open)  today  14.2/ 17.7 | map  10.7/  5.5 | mapx  10.7/  5.5
+  xw_rough L  visible (for/open)  today  63.7/ 41.9 | map  63.7/ 41.9 | mapx  63.7/ 41.9
+  xw_rough R  visible (for/open)  today  18.0/ 18.3 | map   8.3/  8.2 | mapx   8.3/  8.2
+  HOME L      visible (for/open)  today  46.0/ 46.1 | map  11.1/  2.6 | mapx  11.1/  2.6
+  HOME R      visible (for/open)  today  46.0/ 46.0 | map   6.9/  2.4 | mapx   6.9/  2.4
+  w3 L        visible (for/open)  today  10.4/ 10.0 | map   8.2/  7.9 | mapx   8.2/  7.9
+  w3 R        visible (for/open)  today  10.1/ 10.2 | map   7.9/  8.4 | mapx   7.9/  8.4
+  mn_strip L  visible (for/open)  today  60.7/ 60.2 | map   8.6/ 25.6 | mapx   8.6/ 25.6
+  mn_strip R  visible (for/open)  today  60.2/ 62.2 | map   8.0/ 29.0 | mapx   8.0/ 29.0
+  nv_strip L  visible (for/open)  today  33.0/  -   | map  17.5/  -   | mapx  17.5/  -  
+  nv_strip R  visible (for/open)  today  33.8/173.6 | map  21.2/173.6 | mapx  21.2/173.6
+  tw_ski L    visible (for/open)  today   -  / 60.2 | map   -  / 11.9 | mapx   -  / 11.9
+  tw_ski R    visible (for/open)  today   -  / 60.0 | map   -  / 26.3 | mapx   -  / 26.3
+  w5 L        visible (for/open)  today  10.7/  8.7 | map  10.7/  8.2 | mapx  10.7/  8.2
+  w5 R        visible (for/open)  today  13.9/ 12.9 | map   8.0/  8.1 | mapx   8.0/  8.1
+  w6 L        visible (for/open)  today  20.8/ 20.9 | map  13.3/ 10.9 | mapx  13.3/ 10.9
+  w6 R        visible (for/open)  today  26.2/ 20.6 | map  26.2/  8.7 | mapx  26.2/  8.7
+  w7 L        visible (for/open)  today  46.2/ 43.6 | map  27.3/  8.0 | mapx  27.3/  8.0
+  w7 R        visible (for/open)  today  49.3/ 44.1 | map   8.9/  8.3 | mapx   8.9/  8.3
+  w4 L        visible (for/open)  today  20.8/ 21.3 | map  12.7/  9.1 | mapx  12.7/  9.1
+  w4 R        visible (for/open)  today  20.5/ 20.6 | map   9.7/  8.5 | mapx   9.7/  8.5
+  w8 L        visible (for/open)  today  18.3/ 18.3 | map  16.2/ 16.7 | mapx  16.2/ 16.7
+  w8 R        visible (for/open)  today  54.9/ 18.0 | map  54.9/ 12.1 | mapx  54.9/ 12.1
+  w1 L        visible (for/open)  today  60.1/ 60.3 | map   8.3/  8.1 | mapx   8.3/  8.1
+  w1 R        visible (for/open)  today  60.1/ 60.6 | map   7.9/  8.4 | mapx   7.9/  8.4
+  mt_strip L  visible (for/open)  today   -  /  -   | map   -  /  -   | mapx   -  /  -  
+  mt_strip R  visible (for/open)  today   -  /  -   | map   -  /  -   | mapx   -  /  -  
+  w9 L        visible (for/open)  today  35.8/ 35.1 | map  35.8/ 35.1 | mapx  35.8/ 35.1
+  w9 R        visible (for/open)  today  35.1/ 35.1 | map  35.1/ 35.1 | mapx  35.1/ 35.1
+  w11 L       visible (for/open)  today  67.6/ 60.0 | map   8.6/  8.3 | mapx   8.6/  8.3
+  w11 R       visible (for/open)  today  61.6/ 60.6 | map  11.9/  8.1 | mapx  11.9/  8.1
+  w12 L       visible (for/open)  today  60.1/ 60.4 | map   8.1/  8.3 | mapx   8.1/  8.3
+  w12 R       visible (for/open)  today  60.1/ 60.2 | map   7.9/  9.2 | mapx   7.9/  9.2
+  w13 L       visible (for/open)  today 180.5/ 60.0 | map 180.5/  8.0 | mapx 180.5/  8.0
+  w13 R       visible (for/open)  today   -  / 60.1 | map   -  /  8.3 | mapx   -  /  8.3
+  w14 L       visible (for/open)  today  20.1/ 21.3 | map  20.1/ 21.1 | mapx  20.1/ 21.1
+  w14 R       visible (for/open)  today  20.1/ 68.0 | map  20.1/ 68.0 | mapx  20.1/ 68.0
+  w15 L       visible (for/open)  today  96.3/ 60.7 | map  96.3/  8.9 | mapx  96.3/  8.9
+  w15 R       visible (for/open)  today 120.9/ 60.6 | map 120.9/ 13.4 | mapx 120.9/ 13.4
+  w16 L       visible (for/open)  today  61.4/ 60.2 | map  34.1/  8.4 | mapx  34.1/ 17.6
+  w16 R       visible (for/open)  today  62.3/ 61.3 | map  37.7/ 12.1 | mapx  37.7/ 12.1
+  w17 L       visible (for/open)  today  60.0/122.6 | map  13.3/ 19.3 | mapx  13.3/ 19.3
+  w17 R       visible (for/open)  today  60.2/  -   | map  13.9/  -   | mapx  13.9/  -  
+  w18 L       visible (for/open)  today 133.7/117.6 | map 133.7/117.6 | mapx 133.7/117.6
+  w18 R       visible (for/open)  today  80.3/ 60.7 | map  80.3/ 22.5 | mapx  80.3/ 22.5
+  w20 L       visible (for/open)  today  96.6/ 60.3 | map  96.6/ 31.6 | mapx  96.6/ 31.6
+  w20 R       visible (for/open)  today  61.6/100.8 | map  49.7/ 51.8 | mapx  49.7/ 51.8
+  w21 L       visible (for/open)  today 147.5/ 90.9 | map 147.5/ 86.6 | mapx 147.5/ 86.6
+  w21 R       visible (for/open)  today  60.0/ 60.2 | map   9.2/ 11.1 | mapx   9.2/ 11.1
+  w23 L       visible (for/open)  today  60.0/ 67.8 | map  19.9/ 32.2 | mapx  19.9/ 32.2
+  w23 R       visible (for/open)  today  60.1/ 62.1 | map  28.8/ 29.5 | mapx  28.8/ 29.5
+  w24 L       visible (for/open)  today  60.0/ 60.2 | map  14.3/  8.5 | mapx  14.3/  8.5
+  w24 R       visible (for/open)  today  61.0/ 60.3 | map  49.5/  9.0 | mapx  49.5/  9.0
+  taxiway     visible  today   9.5 | map   2.1 | mapx   2.1
+  apron       visible  today   9.1 | map   1.9 | mapx   1.9
+  road        visible  today   7.2 | map   2.0 | mapx   2.0
+GATE RWYTREES: PASS
+[stderr]
+SHARD 1/5: 1 of 5 heavy jobs
+--- shard 2/5 (224.2 s) ---
+ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 2/5: 1 of 5 heavy jobs
+--- shard 3/5 (146.4 s) ---
+ok   8 map: the Cub flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 639 s, highest 314 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 75.8 m, climb 69.1 m, circuit none within 64 m, final none within 64 m, landing 70.1 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 3/5: 1 of 5 heavy jobs
+--- shard 4/5 (79.1 s) ---
+ok   8 map: the Cub flies East Point Clearing's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 250 s, highest 242 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 70.0 m, roll 74.3 m, climb 21.5 m, circuit none within 64 m, final none within 64 m, landing 43.0 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 4/5: 1 of 5 heavy jobs
+=== SOFTGPU ===
+[0.8s] nav http://127.0.0.1:40565/flyDiy/index.html?day=afternoon
+[6s] warn flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily
+[22.1s] warn THREE.Source: "Source" has been renamed to "TextureSource". Please update your code to use "THREE.TextureSource" instead.
+[64.7s] garage ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) tier software
+[66.3s] roll out
+[120.5s] warn matlib: the layer media/tex/ktx2/animals/elk_5.e4970ae8.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[120.5s] warn matlib: the layer media/tex/ktx2/animals/bear_3_normal.42548022.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[120.5s] warn matlib: the layer media/tex/ktx2/animals/elk_2.66e40fad.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[120.6s] warn matlib: the layer media/tex/ktx2/animals/doe_2.d80dd4eb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[120.6s] warn matlib: the layer media/tex/ktx2/animals/orca_0.93f4890f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[121.6s] warn matlib: the layer media/tex/ktx2/animals/elk_6_normal.9028591d.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[121.6s] warn matlib: the layer media/tex/ktx2/animals/bear_4.ef370a4e.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[121.6s] warn matlib: the layer media/tex/ktx2/animals/bear_1_normal.57a75664.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[121.7s] warn matlib: the layer media/tex/ktx2/animals/orca_1_normal.00400f28.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[121.9s] warn matlib: the layer media/tex/ktx2/animals/elk_1_normal.cdabcd43.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[121.9s] warn matlib: the layer media/tex/ktx2/animals/elk_4_normal.06ba2902.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[125.6s] warn matlib: the layer media/tex/ktx2/animals/bear_2.f57b5265.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[125.6s] warn matlib: the layer media/tex/ktx2/animals/bear_0.88cd511e.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[125.6s] warn matlib: the layer media/tex/ktx2/animals/doe_0.2f57602c.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[128.4s] warn matlib: the layer media/tex/ktx2/animals/whale_0.e97829eb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[128.4s] warn matlib: the layer media/tex/ktx2/animals/whale_2_normal.bd8ee5c3.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[128.4s] warn matlib: the layer media/tex/ktx2/animals/doe_1.0acf2fbf.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[128.4s] warn matlib: the layer media/tex/ktx2/animals/elk_0.287ebb7b.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[128.4s] warn matlib: the layer media/tex/ktx2/animals/whale_1_data.cd7f95e5.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[128.5s] warn matlib: the layer media/tex/ktx2/animals/elk_3.13f9d0eb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[142.8s] warn matlib: the layer media/tex/ktx2/pier/4b966d2737e8_normal.c39e804c.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[142.8s] warn matlib: the layer media/tex/ktx2/pier/291859e6963a_normal.01ccf1e2.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[143s] warn matlib: the layer media/tex/ktx2/pier/4c8d8c21ec74_normal.871360f5.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.5s] warn matlib: the layer media/tex/ktx2/pier/a61ce8152e60.17f8fe47.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.5s] warn matlib: the layer media/tex/ktx2/pier/c971cb971ba7_normal.c5dcc54d.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.5s] warn matlib: the layer media/tex/ktx2/pier/442e3a96b599.6451c469.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.6s] warn matlib: the layer media/tex/ktx2/pier/6c42dee89132_normal.c57bd4e4.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.6s] warn matlib: the layer media/tex/ktx2/pier/162c373c08ce.0974ae2d.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.6s] warn matlib: the layer media/tex/ktx2/pier/e8c84bf31abc_normal.01ee77f4.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.6s] warn matlib: the layer media/tex/ktx2/pier/6d0f4bdc9a55.7331f665.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.7s] warn matlib: the layer media/tex/ktx2/pier/820e5cb770fc_normal.8aa12b03.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.8s] warn matlib: the layer media/tex/ktx2/pier/c7e4405256d7_normal.b7106ea2.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[147.8s] warn matlib: the layer media/tex/ktx2/pier/51e667315afc_normal.adbc72d5.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148s] warn matlib: the layer media/tex/ktx2/pier/c6bb94b944df_normal.2b2558bb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148s] warn matlib: the layer media/tex/ktx2/pier/73e64c970d58.e05d841f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.1s] warn matlib: the layer media/tex/ktx2/pier/c32ff6faf04b.6f7eafa0.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.1s] warn matlib: the layer media/tex/ktx2/pier/4abf807d14a5_normal.4f6650f2.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.2s] warn matlib: the layer media/tex/ktx2/pier/140e0c6bf1ee_normal.f1a7f66f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.5s] warn matlib: the layer media/tex/ktx2/pier/aa0c58b5e637.5b8a1df4.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.5s] warn matlib: the layer media/tex/ktx2/pier/24691a997805_normal.d2ea6292.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.6s] warn matlib: the layer media/tex/ktx2/pier/745c0a9f765d_normal.b6b3877f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.6s] warn matlib: the layer media/tex/ktx2/pier/af1e92ac3d91.f70470f0.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.7s] warn matlib: the layer media/tex/ktx2/pier/753be23ea2db_normal.1815cc69.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[148.7s] warn matlib: the layer media/tex/ktx2/pier/7ed0f373a7bf.54c55a42.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[237.5s] stand {"kind":"rollout","anim":"timeout","ms":31232}
+[256.2s] still /tmp/softgpu_stand.jpg {"w":960,"h":540,"clearShare":0.012739197530864197,"topShare":0.07805555555555556,"colours":1148,"lowerMean":86.1,"lowerSd":16.8} {"calls":1,"triangles":2,"programs":324,"textures":432,"geometries":2779}
+[268.4s] aero {"mean":5.19,"share":0.0641}
+  SOFTGPU {"t":{"garage":62.5,"stand":236.3,"view":242.8,"still":253.6,"total":268.4},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","soft":{"tier":"software","gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","forced":false,"preset":"potato"},"info":{"calls":1,"triangles":2,"programs":324,"textures":432,"geometries":2779},"picture":{"w":960,"h":540,"clearShare":0.012739197530864197,"topShare":0.07805555555555556,"colours":1148,"lowerMean":86.1,"lowerSd":16.8},"aero":{"mean":5.19,"share":0.0641},"trip":{"kind":"rollout","anim":"timeout","ms":31232}}
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 62.5 s)
+  ok   the roll-out reached the stand (236.3 s, trip {"kind":"rollout","anim":"timeout","ms":31232})
+  ok   the still is not the clear colour (1.3 % of the pixels are)
+  ok   nor one flat colour (the most common is 7.8 %, 1148 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 16.8)
+  ok   the frame drew the world (1132 draw calls in the scene pass, 11920448 triangles)
+  ok   the aeroplane is in it: hidden, 6.41 % of the pixels change (mean 5.19)
+  ok   no page error
+  the still: /tmp/softgpu_stand.jpg (268.4 s in all)
+GATE SOFTGPU: PASS
+
+──────── summary ────────
+PILOT     PASS   245.6 s  [3 shards]
+FINALCLEAR PASS   145.2 s
+BOOTLIFT  PASS  1748.4 s
+DMGWIND   PASS   565.2 s
+DMGUPLOAD PASS  1060.4 s  [3 shards]
+DMGSCAR   FAIL   661.2 s
+FLYTANK   PASS   730.5 s
+INSTANTREL PASS   599.4 s  [3 shards]
+ENGN      FAIL   174.5 s
+RWYTREES  PASS  1468.4 s  [5 shards]
+SOFTGPU   PASS   268.7 s
+total           7667.5 s
+wall            9245.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
