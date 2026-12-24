@@ -1,0 +1,7 @@
+[0.6s] nav http://127.0.0.1:41463/flyDiy/index.html?day=afternoon&profile=phone&day=2026-06-21T17:00 mobile emulation 390x844 @3
+[13.5s] still /workspace/lh_out/after_history_loading.jpg
+[23.4s] garage {"profile":"phone","steps":11,"world":"none","preset":"laptop"}
+[40.4s] js {"edited":["p_topRound","p_botRound","p_roofY"],"steps":3,"mode":"history","wrap":"opts-off opts-empty his","histTab":true,"sectionShown":false,"view":true}
+[42.1s] still /workspace/lh_out/after_history_portrait.jpg
+[45.9s] still /workspace/lh_out/after_history_landscape.jpg
+PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":23.2,"total":45.9},"wire":{"world":0,"all":29537190,"n":151},"heap":{"garage":288.4,"peak":338.9},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1375,"stills":["/workspace/lh_out/after_history_portrait.jpg","/workspace/lh_out/after_history_landscape.jpg"]}

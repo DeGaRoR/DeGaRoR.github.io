@@ -1,0 +1,1 @@
+sha: f28351fd23f26e100a73506c71f8ff194d59be48 (A, claude/garage-labhist-wip), HEAD checked; B = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (master), HEAD checked. Separate fresh worktrees per side (in place of checkout -f in one tree); edit files copied from A's flyDiy/ci/labhist-wip/ to the scratchpad and used for both sides; alone in the container
