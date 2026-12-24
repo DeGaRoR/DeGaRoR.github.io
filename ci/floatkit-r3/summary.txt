@@ -1,0 +1,47 @@
+RUNNING floatkit-r3-b: 1 of 7 lines in; so far B PASS 5 / FAIL 1 / NV 0
+floatkit-r3-b: ref claude/a0-brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763, built here (never committed); lines L1-L7 from flyDiy/ (lines.txt; rows labelled L01-L07 = B_gates_L1..L7.log)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 FLOATKIT       PASS
+L01 STARTER        PASS
+L01 NEWPLANE       PASS
+L01 NEWPLANE-BUILDS PASS
+L01 STARTCHOOSER   PASS
+L01 ARCHETYPES     PASS / PASS / FAIL (3) / PASS
+L02 DESIGN         not run yet
+L02 DESIGNCHECK    not run yet
+L02 AIDS           not run yet
+L02 PROPCLEAR      not run yet
+L02 PROPFIT        not run yet
+L02 SAVE           not run yet
+L02 BENCH          not run yet
+L03 ENGCONFIG      not run yet
+L03 ENGINEDIALS    not run yet
+L03 FRAMES         not run yet
+L03 PARTS          not run yet
+L03 PROCURE        not run yet
+L03 TECH           not run yet
+L03 TUTORLOCK      not run yet
+L04 TUTORWALK      not run yet
+L04 ROLLANIM       not run yet
+L04 WATERRAMP      not run yet
+L04 FLOATS         not run yet
+L04 WIPLINE        not run yet
+L04 SEAPLANE       not run yet
+L05 FLOATSCLASSIC  not run yet
+L05 FLOATSCLASSIC-WATER not run yet
+L05 HYDROTRIM      not run yet
+L05 JOINPARITY     not run yet
+L05 ENERGY         not run yet
+L05 BOATLAB        not run yet
+L06 CARDS          not run yet
+L06 FLEET          not run yet
+L06 BUILD          not run yet
+L06 COMMITHYGIENE  not run yet
+L07 SIMWORKER-FLOAT not run yet
+
+== B_gates_L1.log: ===== LINE L1 2026-12-24T08:19:28Z: timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATKIT,STARTER,NEWPLANE,NEWPLANE-BUILDS,STARTCHOOSER,ARCHETYPES -> ===== EXIT 1 2026-12-24T08:41:18Z
+  ARCHETYPES FAIL rows, word for word:
+        FAIL   Caravan-alike: the circuit completes — null
+        FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+        FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff

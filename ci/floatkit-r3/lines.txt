@@ -1,0 +1,7 @@
+timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATKIT,STARTER,NEWPLANE,NEWPLANE-BUILDS,STARTCHOOSER,ARCHETYPES
+timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=DESIGN,DESIGNCHECK,AIDS,PROPCLEAR,PROPFIT,SAVE,BENCH
+timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=ENGCONFIG,ENGINEDIALS,FRAMES,PARTS,PROCURE,TECH,TUTORLOCK
+timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=TUTORWALK,ROLLANIM,WATERRAMP,FLOATS,WIPLINE,SEAPLANE
+timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLOATSCLASSIC,FLOATSCLASSIC-WATER,HYDROTRIM,JOINPARITY,ENERGY,BOATLAB
+timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=CARDS,FLEET,BUILD,COMMITHYGIENE
+timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=1 --only=SIMWORKER-FLOAT
