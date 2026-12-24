@@ -1,6 +1,6 @@
-2026-12-24T12:06:56Z
-RUNNING: reds-pre-m1 PART 2 since 09:11Z (* A0 REDS; c361a101f BUILT, never committed; same 20 gates; alone; 20/41 jobs). PART 1 as sent (no build) pushed 364ac1ce0: STALE CORE, no usable table | DONE since: brutus1-ungf abe23cd23 (helper; 9 NEW rows), gliders-skid3 dd201e351, gliders-skid2 e1c4365a6 | DROPPED at the owner's word: gliders-gates1 (07b243015, 'not a result') | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist; one helper, since 11:38Z); gliders-gates1m (master a6ee96595; the master side for gliders-gates2)
-QUEUE PLACES: 1 reds-pre-m1 part 2 (here, alone) / 2 perf-garage-2 (helper) / 3 perf-garage-2b (same helper, after 2) / 4 gliders-gates1m (helper)
+2026-12-24T12:26:48Z
+RUNNING: reds-pre-m1 PART 2 since 09:11Z (* A0 REDS; c361a101f BUILT, never committed; same 20 gates; alone; 28/41 jobs). PART 1 as sent (no build) pushed 364ac1ce0: STALE CORE, no usable table | DONE since: brutus1-ungf abe23cd23 (helper; 9 NEW rows), gliders-skid3 dd201e351 | DROPPED at the owner's word: gliders-gates1 (07b243015) | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist; since 11:38Z); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-pre-m1 part 2 (here) / 2 reds-fullbr-3b (here, ~6.5 h, one lane) / 3 reds-fullbr-4b (here, ~6.5 h, after 3b) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
