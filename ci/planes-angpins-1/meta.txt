@@ -1,0 +1,6 @@
+job planes-angpins-1 (* Planes); nproc 4; is-shallow false; start 2026-12-24T09:29:29Z
+tree 9801f476113b1631b6b7b3e5df88929082f8f219; worktree rev-parse 9801f476113b1631b6b7b3e5df88929082f8f219
+build exit 0 (uncommitted)
+node tools/_angledleg_check.js -> exit 0
+node tools/_angledleg_check.js --pins . -> exit 0
+end 2026-12-24T09:30:53Z

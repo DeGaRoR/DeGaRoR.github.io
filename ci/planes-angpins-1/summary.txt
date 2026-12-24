@@ -1,0 +1,12 @@
+DONE 2026-12-24T09:30:53Z (WORKER-4): tree 9801f476113b1631b6b7b3e5df88929082f8f219 ("brutus-1: revert the planes-thrplate-1 merge (982eae392) ..."), fresh detached worktree, HEAD checked, built (exit 0, uncommitted)
+
+node tools/_angledleg_check.js (exit 0):
+  GATE ANGLEDLEG: PASS
+FAIL lines: 0 (none)
+
+node tools/_angledleg_check.js --pins . (exit 0), its three lines:
+    ['cub', '9e384aa7b439', '83930e1c2fc0'],
+    ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+    ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+
+(the same three pins as on 9516e068a in planes-camelthr-2)
