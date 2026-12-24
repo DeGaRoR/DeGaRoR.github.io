@@ -1,4 +1,5 @@
 DONE floatkit-r3: REF PASS 31 / not PASS 6 (7 of 7 lines); B PASS 32 / not PASS 5 (7 of 7 lines); _floatkit_check on REF in
+VERDICT: the only gate that differs is ROLLANIM, and it is not a REF regression: REF FAIL (1 of 941) in its --jobs=2 line (G1037: 96.1 bytes / frame, bound 64), PASS when run alone at --jobs=1 on the same REF build (REF_alone_ROLLANIM.log); B PASS. Red on both REF and B (not REF's): ARCHETYPES (one shard, FAIL (3)), DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS. _floatkit_check on REF: FLOATKIT 51/51 ok, GATE FLOATKIT PASS (fk_ref.log, with its ROWS, HEIGHT and SAVED sections). B ran on HELPER-A (claude/ci-results-floatkit-r3-b 2846786b1), merged here.
 REF claude/floatkit-props-3 bd9e2c38a51e89bbaa78c96b2dfe8b6cacaa3eca | B claude/a0-brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763; each built here (never committed); the 37 gates as 7 lines of run_gates --jobs=2 (split only to fit a 2 h task; SIMWORKER-FLOAT alone at --jobs=1); a gate with no GATE line / exit null / ETIMEDOUT once more alone with --max-old-space-size=6144 (said so on its row)
 
 === GATE line per gate: REF | B ===
@@ -23,7 +24,7 @@ PROCURE              PASS | PASS
 TECH                 PASS | PASS
 TUTORLOCK            PASS | PASS
 TUTORWALK            PASS | PASS
-ROLLANIM             32 archetypes, the club shed; the eye planned in the works and field sheds too / FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0)) | 32 archetypes, the club shed; the eye planned in the works and field sheds too / PASS
+ROLLANIM             32 archetypes, the club shed; the eye planned in the works and field sheds too / FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0)) / [alone again at --jobs=1: 32 archetypes, the club shed; the eye planned in the works and field sheds too / PASS] | 32 archetypes, the club shed; the eye planned in the works and field sheds too / PASS
 WATERRAMP            PASS | PASS
 FLOATS               PASS | PASS
 WIPLINE              PASS | PASS

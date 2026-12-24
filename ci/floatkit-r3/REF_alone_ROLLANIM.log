@@ -1,0 +1,13 @@
+===== ROLLANIM alone on REF 2026-12-24T09:18:13Z: run_gates --jobs=1 (its line red: an allocation count, 96.1 bytes/frame, under --jobs=2)
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    42.4 s
+total             42.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T09:18:56Z
