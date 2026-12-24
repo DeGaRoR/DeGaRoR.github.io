@@ -971,6 +971,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:47 twin-page-2 (07d6879df: owner census, --phone, LIV* groups) REPLACES twin-page-1, which never started: given to HELPER-A after floatkit-r6; out claude/ci-results-twin-page-2
 - 14:48 floatkit-r6 DONE (HELPER-A 6eaff53b2): four's leaves exactly fltKitPrevDrop undefined -> 0 (pushpull/trimotor also rewritten by --write: leaves recorded, restored); REF 30/5/0 = B 30/5/0, identical GATE lines, no FAIL row on one side only (red on both: ARCHETYPES, DESIGNCHECK, ENGCONFIG, FLOATSCLASSIC-WATER, CARDS); four_rows.diff EMPTY (11 ok rows each side); FLOATKIT 51/51 PASS. HELPER-A now on twin-page-2
 - 14:52 floatkit-r7 (* Planes · seaplanes, a short confirm on 025e51fdf = r6's REF + the r6 four file + a comment): COMMITHYGIENE + FLOATKIT, efx, cmp the four vs r6's; queued right after anday-1 (short), then b2reds-1 BASE restarts
+- 14:52 twin-page-3 (fdf457bdc: buffer uploads + attributes by owner) REPLACES the rest of twin-page-2 on HELPER-A (finish the current variant, push, stop, then twin-page-3); out claude/ci-results-twin-page-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
