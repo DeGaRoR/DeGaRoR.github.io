@@ -25,3 +25,22 @@ GATE COOL: PASS
 [run_gates] 1/15 jobs done · running RETRACT 540 s, STORESPOT 414 s
 [run_gates] 1/15 jobs done · running RETRACT 571 s, STORESPOT 444 s
 [run_gates] 1/15 jobs done · running RETRACT 601 s, STORESPOT 474 s
+[run_gates] 1/15 jobs done · running RETRACT 631 s, STORESPOT 504 s
+[run_gates] 1/15 jobs done · running RETRACT 661 s, STORESPOT 534 s
+[run_gates] 1/15 jobs done · running RETRACT 691 s, STORESPOT 564 s
+[run_gates] 1/15 jobs done · running RETRACT 721 s, STORESPOT 594 s
+[run_gates] 1/15 jobs done · running RETRACT 751 s, STORESPOT 624 s
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+[run_gates] 2/15 jobs done · running STORESPOT 654 s, HITBOX 25 s
+[run_gates] 2/15 jobs done · running STORESPOT 684 s, HITBOX 55 s
+[run_gates] 2/15 jobs done · running STORESPOT 714 s, HITBOX 85 s
+[run_gates] 2/15 jobs done · running STORESPOT 744 s, HITBOX 115 s
+[run_gates] 2/15 jobs done · running STORESPOT 774 s, HITBOX 145 s
+[run_gates] 2/15 jobs done · running STORESPOT 804 s, HITBOX 175 s
+[run_gates] 2/15 jobs done · running STORESPOT 834 s, HITBOX 205 s
+[run_gates] 2/15 jobs done · running STORESPOT 864 s, HITBOX 235 s
+[run_gates] 2/15 jobs done · running STORESPOT 894 s, HITBOX 265 s
+[run_gates] 2/15 jobs done · running STORESPOT 924 s, HITBOX 295 s
