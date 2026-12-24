@@ -1,0 +1,14 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Whittaker-alike: flies the rule tail — 
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.128 cgX 1.061 | flown spec SM 0.092 cgX 1.087 | wings.0.xLE ? / 0.490 | engines x ? / 1.389
+  ok     Whittaker-alike: no NaN in flight
+  FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+  ok     Whittaker-alike: full stop inside 700 s
+           8.5 s  rejected-takeoff  will not reach Vr: 0.07 m/s^2 needs 937 m more, 1020 m left
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

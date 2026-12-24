@@ -1,0 +1,16 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Push-pull starter: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Push-pull starter: clamp did not bite the declared span
+  ok     Push-pull starter: clamp did not bite the declared chord
+  ok     Push-pull starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.0/50 · LD 6.5/12 · TORun 103.0/420
+           ARCH_RESTORE: 4 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.343 cgX 1.076 | flown spec SM 0.340 cgX 1.411 | wings.0.xLE ? / ? | engines x ?,? / ?,?
+  ok     Push-pull starter: no NaN in flight
+  ok     Push-pull starter: the circuit completes
+  ok     Push-pull starter: full stop inside 700 s
+           183.4 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+           199.6 s  vref-raised  the elevator cannot hold 32.9 m/s at this power — flying the approach faster
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

@@ -8,7 +8,19 @@ da62_game.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — capsized
 da62_wing.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — rejected-takeoff
-pushPull_game.log: (no GATE line)  (running)
+mw5_all.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+mw5_game.log: GATE ARCHETYPES: FAIL (1)  (running)
+     FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+mw5_wing.log: (no GATE line)  (running)
+pushPull_all.log: GATE ARCHETYPES: PASS  (running)
+pushPull_eng.log: GATE ARCHETYPES: FAIL (2)  (running)
+     FAIL   Push-pull starter: the circuit completes — null
+     FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+pushPull_game.log: GATE ARCHETYPES: FAIL (2)  (running)
+     FAIL   Push-pull starter: the circuit completes — null
+     FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+pushPull_wing.log: GATE ARCHETYPES: PASS  (running)
 skymaster_all.log: GATE ARCHETYPES: PASS  (running)
 skymaster_eng.log: GATE ARCHETYPES: PASS  (running)
 skymaster_game.log: GATE ARCHETYPES: FAIL (2)  (running)
