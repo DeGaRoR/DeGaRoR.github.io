@@ -1,0 +1,24 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.108 cgX 0.871 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+           designBake | half tanks as loaded     | tricycle m 591 | cgX 1.138 mainX 1.508 twX -0.170 | cg-mains -0.370 tw-cg -1.307 twShare 0.221 | noseOver -16.1 tipBack 16.1
+           designBake | solo · full fuel         | tricycle m 618 | cgX 1.089 mainX 1.445 twX -0.172 | cg-mains -0.356 tw-cg -1.261 twShare 0.220 | noseOver -15.3 tipBack 15.3
+           designBake | solo · reserves          | tricycle m 575 | cgX 1.158 mainX 1.439 twX -0.178 | cg-mains -0.280 tw-cg -1.336 twShare 0.173 | noseOver -12.4 tipBack 12.4
+           designBake | full cabin · full fuel   | tricycle m 698 | cgX 1.136 mainX 1.449 twX -0.168 | cg-mains -0.313 tw-cg -1.304 twShare 0.194 | noseOver -14.1 tipBack 14.1
+           designBake | full cabin · reserves    | tricycle m 655 | cgX 1.195 mainX 1.438 twX -0.178 | cg-mains -0.243 tw-cg -1.373 twShare 0.151 | noseOver -11.2 tipBack 11.2
+           flown | half tanks as loaded     | tricycle m 557 | cgX 0.871 mainX 1.108 twX -0.463 | cg-mains -0.237 tw-cg -1.334 twShare 0.151 | noseOver -19.2 tipBack 19.2 | NOT ON ITS WHEELS
+           flown | solo · full fuel         | tricycle m 568 | cgX 0.845 mainX 1.075 twX -0.470 | cg-mains -0.230 tw-cg -1.315 twShare 0.149 | noseOver -18.7 tipBack 18.7 | NOT ON ITS WHEELS
+           flown | solo · reserves          | tricycle m 550 | cgX 0.886 mainX 1.083 twX -0.461 | cg-mains -0.197 tw-cg -1.348 twShare 0.128 | noseOver -16.5 tipBack 16.5 | NOT ON ITS WHEELS
+           flown | full cabin · full fuel   | tricycle m 568 | cgX 0.845 mainX 1.075 twX -0.470 | cg-mains -0.230 tw-cg -1.315 twShare 0.149 | noseOver -18.7 tipBack 18.7 | NOT ON ITS WHEELS
+           flown | full cabin · reserves    | tricycle m 550 | cgX 0.886 mainX 1.083 twX -0.461 | cg-mains -0.197 tw-cg -1.348 twShare 0.128 | noseOver -16.5 tipBack 16.5 | NOT ON ITS WHEELS
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

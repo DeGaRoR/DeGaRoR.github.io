@@ -13,7 +13,9 @@ mw5_gx.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
 mw5_gxtw.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   Whittaker-alike: the circuit completes — capsized
-p38_game.log: (no GATE line)  (running)
+p38_game.log: GATE ARCHETYPES: PASS  (running)
+p38_gx.log: GATE ARCHETYPES: PASS  (running)
+p38_gxtw.log: GATE ARCHETYPES: PASS  (running)
 pittsAlike_game.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
 pittsAlike_gx.log: GATE ARCHETYPES: PASS  (running)

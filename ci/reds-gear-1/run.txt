@@ -35,3 +35,34 @@ pittsAlike gx:  ok aerobatic biplane: the circuit completes |  ok aerobatic bipl
      flown | half tanks as loaded | taildragger m 603 | cgX 0.559 mainX 0.194 twX 5.020 | cg-mains 0.365 tw-cg 4.461 twShare 0.076 | noseOver 20.5
 pittsAlike gxtw:  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s | ARCH_SM: designBake SM 0.071 cgX 0.497 | flown spec SM 0.244 cgX 0.423 | wings.0.xLE ? / 0.135 | engines x ? / -0.985
      flown | half tanks as loaded | taildragger m 603 | cgX 0.566 mainX 0.196 twX 4.841 | cg-mains 0.370 tw-cg 4.275 twShare 0.080 | noseOver 20.8
+p38 game:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.097 cgX 0.884 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+     flown | half tanks as loaded | tricycle m 556 | cgX 0.895 mainX 1.531 twX -0.175 | cg-mains -0.636 tw-cg -1.070 twShare 0.373 | noseOver -38.4 tipBack 38.4
+p38 gx:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.105 cgX 0.874 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+     flown | half tanks as loaded | tricycle m 557 | cgX 0.881 mainX 1.110 twX -0.177 | cg-mains -0.229 tw-cg -1.058 twShare 0.178 | noseOver -18.5 tipBack 18.5 | NOT ON ITS WHEELS
+p38 gxtw:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_SM: designBake SM 0.020 cgX 1.023 | flown spec SM 0.108 cgX 0.871 | wings.0.xLE ? / 0.475 | engines x ?,? / 0.060,0.060
+     flown | half tanks as loaded | tricycle m 557 | cgX 0.871 mainX 1.108 twX -0.463 | cg-mains -0.237 tw-cg -1.334 twShare 0.151 | noseOver -19.2 tipBack 19.2 | NOT ON ITS WHEELS
+== _gearseat_probe
+  da62       designBake                | gear.x undefined frame gx 1.467 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+  da62       game birth (joined)       | gear.x 1.684 frame gx 1.684 twX 0.082 type tricycle | cabin.seats 8 pilots 1 pax 0 seatsX 8 seating side4 | resolved seats 8 occupants 1 cab.seats 8
+  da62       joined, gear.x removed    | gear.x undefined frame gx 1.248 twX 0.082 type tricycle | cabin.seats 8 pilots 1 pax 0 seatsX 8 seating side4 | resolved seats 8 occupants 1 cab.seats 8
+  da62       cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+  twinBush   designBake                | gear.x undefined frame gx 1.651 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+  twinBush   game birth (joined)       | gear.x 1.684 frame gx 1.684 twX 0.082 type tricycle | cabin.seats 10 pilots 1 pax 0 seatsX 10 seating side4 | resolved seats 10 occupants 1 cab.seats 10
+  twinBush   joined, gear.x removed    | gear.x undefined frame gx 1.800 twX 0.082 type tricycle | cabin.seats 10 pilots 1 pax 0 seatsX 10 seating side4 | resolved seats 10 occupants 1 cab.seats 10
+  twinBush   cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+  skymaster  designBake                | gear.x undefined frame gx 1.669 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+  skymaster  game birth (joined)       | gear.x 0.934 frame gx 0.934 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+  skymaster  joined, gear.x removed    | gear.x undefined frame gx 1.902 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+  skymaster  cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+  pushPull   designBake                | gear.x undefined frame gx 1.536 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+  pushPull   game birth (joined)       | gear.x 1.651 frame gx 1.651 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+  pushPull   joined, gear.x removed    | gear.x undefined frame gx 1.879 twX 0.082 type tricycle | cabin.seats 4 pilots 1 pax 0 seatsX 4 seating side2 | resolved seats 4 occupants 1 cab.seats 4
+  pushPull   cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+  mw5        designBake                | gear.x undefined frame gx 1.454 twX undefined type tricycle | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+  mw5        game birth (joined)       | gear.x 1.651 frame gx 1.651 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+  mw5        joined, gear.x removed    | gear.x undefined frame gx 1.464 twX 0.082 type tricycle | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+  mw5        cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout trike
+  pittsAlike designBake                | gear.x undefined frame gx 0.258 twX undefined type taildragger | cabin.seats undefined pilots undefined pax undefined seatsX - seating undefined | resolved seats 2 occupants 1 cab.seats null
+  pittsAlike game birth (joined)       | gear.x 0.601 frame gx 0.601 twX 4.982 type taildragger | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+  pittsAlike joined, gear.x removed    | gear.x undefined frame gx 0.195 twX 4.982 type taildragger | cabin.seats 1 pilots 1 pax 0 seatsX 1 seating single | resolved seats 1 occupants 1 cab.seats 1
+  pittsAlike cage s1Z undefined (the starter: trike 0.95, tail 2.00 unless the card sets it) | gearLayout tail
