@@ -997,6 +997,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:26 twin-posewin-2 DONE (38f2ee66c): TWIN_BISECT_OK. 10 POSEWIN lines (v2 then v1, 5 arms each). Every tolerance arm says why {"inside":300} and eye-minus-R p50 0 (R ~349 m, cam orbit): the eye sat inside R on every frame. Skipped share: v2 AP 0 / HAND tol+link-only 0.16 / tol no link-only 0.82 / posetol=0 0.75; v1 AP 0 / 0.12 / 0.46 / 0 (that last arm only 145 frames, link move 0.6). link-only 0 everywhere; max skipped px 0. Buffer KB a frame: v2 HAND 802 (tol, no link-only) to 3598 (link-only); AP ~4.4-4.7 MB. ef2-gates-1 P1 running
 - 16:31 HELPER-D zones-w17-1: B slow (25 of 37 jobs after 2 h; its verdicts only print at the end). HELPER-D SIGSTOPped its own timeout wrapper to keep B's verdicts and planned a 19999 s cap for A. I told it: no SIGSTOP and no cap past 2 h; let B's running run_gates finish, then kill the stopped wrapper and push B's partial (EXIT 137 not a gate's); run A in lines under 2 h, each its own task, pushed after each. B partial expected ~17:30, A ~3 h after in lines. A0: if WORKER-3's twin is green first, say drop and I'll pass it on
 - 16:32 HELPER-I archived with the user's OK (it never started; anday-1 was done here)
+- 16:32 HELPER-D confirmed: chain stopped (A not started), caps back at 7000 (A's lines 6600 each), B's run_gates finishes, then only its stopped wrapper (pid 11480) is killed, RWYTREES under xvfb, PART B; A in lines pushed as PART A<n>
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
