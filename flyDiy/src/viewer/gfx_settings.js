@@ -755,6 +755,13 @@
   const MEM_OF = { potato: true, retro: true };
   const memRung = () => S.litePics === 'on' || S.litePics !== 'off' && !!(MEM_OF[S.preset] || !PRESETS[S.preset] && MEM_OF[S.build]);
   let BOOT_MEM = false;   // set right after load(), like BOOT_PAVD
+  // PAV-FAST (THE USER via A0, 24 Dec: "they all look equivalent to me, choose the fastest. Ensure all strips get these speed ups"): the
+  // presets whose pavement program takes pavement.js PAV-FAST (the 1060's X2: the loose surfaces' second ground, tufts and stones out, one
+  // tap a set, the fbm table, the strip's near pieces at 4 px). Retro alone; another preset's turn waits for the user. Fixed for this load
+  // (the program is compiled with it); a custom mix follows its build; ?pavfast=1|0 a rig over it (pavement.js)
+  const PAVFAST_OF = { retro: true };
+  const fastRung = () => !!(PAVFAST_OF[S.preset] || !PRESETS[S.preset] && PAVFAST_OF[S.build]);
+  let BOOT_PAVFAST = false;   // set right after load(), like BOOT_PAVD
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -1587,6 +1594,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
   BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
   BOOT_PAVD = pavRung();      // PAVE-MIN: the pavement program's rung, the same way
   BOOT_MEM = memRung();   // MEM-PRESETS: fixed for this load
+  BOOT_PAVFAST = fastRung();   // PAV-FAST: fixed for this load
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
@@ -1596,7 +1604,8 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
     groundTier: () => groundTier(),   // DEFAULTS-2: 'plain' | 'lean' | 'full', what the far rocks' map and the mud's depth follow
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
-    pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())
+    pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),
+    pavfast: () => ({ on: BOOT_PAVFAST, of: Object.assign({}, PAVFAST_OF) }),   // PAV-FAST: this load's (pavement.js fast())   // PAVE-MIN: this load's rung (pavement.js detail())
     mem: () => BOOT_MEM, memOf: () => Object.assign({}, MEM_OF),   // MEM-PRESETS: this load's graphics-memory savings (assets.js MEM_TRIAL), and the presets auto turns them on for
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
