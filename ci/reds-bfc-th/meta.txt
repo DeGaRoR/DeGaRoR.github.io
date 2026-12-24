@@ -1,4 +1,4 @@
-JOB reds-bfc-th (from * A0 REDS), run by [CLOUD] WORKER-9 (partial: stage 1 running)
+JOB reds-bfc-th (from * A0 REDS), run by [CLOUD] WORKER-9 (partial: stage 1, 5 steps)
 ref 352335c3335bce538c1fb224671295286c8e507c (claude/reds-bis), its own worktree /tmp/claude-0/s/877877209957/scratchpad/w_reds-bfc-th (nothing else commits in it)
 cmd (repo root): git fetch origin w_brutus1 claude/a0-brutus-1 ; OUT=ci/reds-bfc-th GOODS="9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" BAD=df5e50ba969b87d2500f7e4d505e6557bae449c3 STEP_CUT=1800 THRS="cub:stand/world.terrainH:142" PROBE="bash /tmp/reds-bis/p_fcrow.sh" bash ci/reds-bis/bis.sh
 (the fetch: origin has no w_brutus1 ref, so that fetch failed; every commit needed was already in the clone, claude/a0-brutus-1 fetched before)
