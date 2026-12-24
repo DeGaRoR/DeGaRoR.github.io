@@ -1,0 +1,5 @@
+job livery-diag-1 (from * Livery for A0 Assist's morning publish: livery_diag_1.sh @ 27167db99 (unedited), sides A master 9bc7a13a5 / B c4a7fe190)
+ref 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44  worktree /workspace/wt-livery-diag-1 (built there only, never committed)
+start 2026-12-24T00:44:33Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): bash /tmp/livery_diag_1.sh

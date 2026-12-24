@@ -1,0 +1,5 @@
+  EFF meridian|c172f|engine=o320 {"cost":-13499,"emptyKg":-86,"massKg":-86,"toM":60,"cruiseKmh":-20,"rangeKm":42,"tankL":0,"seats":0}
+  EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0}
+  EFF meridian|c172f|tank=long {"cost":809,"emptyKg":7,"massKg":16,"toM":8,"cruiseKmh":2,"rangeKm":53,"tankL":13.3,"seats":0}
+  EFF meridian|c172f|seats=3 {"cost":-1535,"emptyKg":-15,"massKg":-15,"toM":-9,"cruiseKmh":-1,"rangeKm":-1,"tankL":0,"seats":-1}
+  EFF meridian|c172f|avionics=basic {"cost":-13193,"emptyKg":-9,"massKg":-9,"toM":-6,"cruiseKmh":-1,"rangeKm":0,"tankL":0,"seats":0}

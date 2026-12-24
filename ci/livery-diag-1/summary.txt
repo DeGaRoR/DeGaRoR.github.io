@@ -1,0 +1,10 @@
+livery-diag-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+
+build: none (built files as committed)
+build_A.log: (no GATE line)  (running)
+build_B.log: (no GATE line)  (running)
+fixtures_write_A.log: (no GATE line)  (running)
+procure_emit_A.log: GATE PROCURE: PASS  (running)
+
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
