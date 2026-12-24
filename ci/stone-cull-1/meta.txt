@@ -28,3 +28,5 @@ git status --porcelain after:
 machine: nproc 4, node -v v22.24.0, 15 GiB RAM, no swap, no real GPU (Chromium is SwiftShader); nothing else ran beside it
 dmesg kills during the b run: none (the only "Killed process" lines in dmesg are from 2026-12-23, before this job: 0 in all)
 no NO VERDICT, so no rerun
+m side: m_build.log, m_gates.log, meta_m.txt copied unchanged from claude/ci-results-stone-cull-1-m at 4b89a5a29eafcea139e5cf90911bfdaf3c8fe4a5 (helper 9; its meta_m.txt gives rev-parse c361a101f40f192c15f08f699682815e434c046b, is-shallow false)
+out.txt written by helper 25 from b_gates.log and m_gates.log at 2026-12-24T05:53:53Z

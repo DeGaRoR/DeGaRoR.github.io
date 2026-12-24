@@ -1,0 +1,28 @@
+job: stone-cull-1-m (m side of stone-cull-1, for brutus-1)   helper 9   out: claude/ci-results-stone-cull-1-m (claim 5fcdb3c41 "CLAIMED by helper 9 2026-12-24T05:35:53Z", from origin/master)
+m = c361a101f40f192c15f08f699682815e434c046b (claude/a0-brutus-1 tip)   git rev-parse HEAD: c361a101f40f192c15f08f699682815e434c046b   is-shallow-repository: false
+tree: a fresh full-history clone (git clone --filter=blob:none), checked out detached at m. Build never committed.
+UTC and exits:
+  build start 2026-12-24T05:37:58Z
+  build end 2026-12-24T05:38:01Z exit 0
+  gates start 2026-12-24T05:38:01Z
+  gates end 2026-12-24T05:48:37Z exit 0
+commands (from flyDiy/), run detached, nothing else on the machine:
+  node tools/build.js > ../ci/stone-cull-1/m_build.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MATLIB,ROCKDARK,ROCKS,ROCKMAP,COVER,WORLDRENDER,PROGRAMS,MATONCE,BOOT,COMMITHYGIENE > ../ci/stone-cull-1/m_gates.log 2>&1
+CHROME not set (not needed: no gate reported Chrome missing). No kill or timeout, so no reruns.
+dmesg kills (dmesg | grep -i "killed process|out of memory"): none printed
+nproc: 4   node -v: v22.24.0
+GATE lines (m_gates.log):
+  GATE BOOT: PASS
+  GATE WORLDRENDER: PASS
+  GATE PROGRAMS: FAIL (1)
+  GATE COVER: PASS
+  GATE MATONCE: PASS
+  GATE MATLIB: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE ROCKS: PASS
+  GATE ROCKMAP: FAIL
+  GATE ROCKDARK: PASS
+FAIL rows, word for word:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.54 ms (max 9.2), total 2481 ms, instances 66428]
