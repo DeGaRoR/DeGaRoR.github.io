@@ -2,23 +2,42 @@ IN PROGRESS brutus1-pav
 card = eb1e680a2fd1bdc8c16e9486fec0492eb4371383 (built here), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). Verdict = each gate's own GATE line; no GATE line = NO VERDICT (re-run once alone); ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card: every gate / shard (its own GATE line) ====
-MICRO         | PENDING | 
-PAVEMENT      | PENDING | 
+MICRO         | PASS | GATE MICRO: PASS
+PAVEMENT      | PASS | GATE PAVEMENT: PASS
 WORLDRENDER   | PASS | GATE WORLDRENDER: PASS
-ROADLOD       | PENDING | 
+ROADLOD       | PASS | GATE ROADLOD: PASS
 PROGRAMS      | FAIL | GATE PROGRAMS: FAIL (1)
-ROUNDTRIP     | PENDING | 
-COMMITHYGIENE | PENDING | 
+ROUNDTRIP     | FAIL | GATE ROUNDTRIP: FAIL (4)
+COMMITHYGIENE | PASS | GATE COMMITHYGIENE: PASS
 
 ==== master: every GATE line (card reds only) ====
-(none run)
+(none run yet)
 
 ==== card vs master BY ROW, per red gate ====
-(card not done)
+
+### PROGRAMS
+  card:   PROGRAMS FAIL
+  master: (not run yet)
+  -- NEW (card only): 1 --
+    card:   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  -- same (card and master): 0 --
+  -- only on master: 0 --
+
+### ROUNDTRIP
+  card:   ROUNDTRIP FAIL
+  master: (not run yet)
+  -- NEW (card only): 4 --
+    card:   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+    card:   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+    card:   FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
+    card:   FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+  -- same (card and master): 0 --
+  -- only on master: 0 --
 
 ==== ROUNDTRIP roll-out MB rows ====
 -- card --
-(none found)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 17 / 0 (roll-out 2: the new aeroplane's own))
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 19 / 0 (roll-out 2: the new aeroplane's own))
 -- master --
 (none found)
 
@@ -27,3 +46,4 @@ START 2026-12-24T00:41:51Z
 CARD HEAD checked
 BUILD exit=0 2026-12-24T00:41:54Z
 CARD START 2026-12-24T00:41:54Z
+CARD END exit=1 2026-12-24T01:06:13Z
