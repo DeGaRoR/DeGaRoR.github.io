@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T16:54:45Z
+2026-12-24T16:55:12Z
 RUNNING: pp-gates-1 since 16:54Z (A0 Integration / Perf Lead; skichain-1 z paused)
-QUEUE PLACES: 1 WORKER-4: gliders-ul1 (* Game: _ultralight_check on 6f2b12d6f, built) right after the glider pair, z paused / 2 WORKER-4: pp-gates-1 (A0 Integration / Perf Lead: 311709ef4 build + 10 gates --jobs=2) after gliders-ul1, z paused / 3 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 4 helper 9: free / 5 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 6 helper 20: free / 7 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 8 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+QUEUE PLACES: 1 WORKER-4: pp-gates-1 (A0 Integration / Perf Lead: 311709ef4 build + 10 gates --jobs=2) after gliders-ul1, z paused / 2 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: free / 6 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 7 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-snowstands (* Deform ~11:30Z): _snow_stands.js --all on b77bde733 (master + probe), built -> helper 9 (WORKER-4 busy with skichain-1)
 - deform-snowstands DONE (helper 9, defbf1532, read on the branch): exit 0; SNOWSTANDS {"n":10,"over8":[]}; only mt_strip on snow (surface 8): along -0.4 %, across 0.2 %, steepest 0.5 %; steepest overall w20 3.6 % (surface 5)
 - deform-snowstands2 (* Deform ~11:35Z): _snow_stands.js --all --grid on bbb1ae1d9, built -> helper 9
 - deform-snowstands2 DONE (helper 9, bd78ac0e1, read on the branch): exit 0; SNOWSTANDS {"n":10,"over8":[]}; GRID: only mt_strip has snow: 196 cells (34 packed, 162 powder), 101 past 8 % (51.5 %), steepest 16 % at [9417,-5962,9]; its stand 0.5 %
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-fullbr-2b DROPPED (helper 9, 6ba930d52): stopped 16:34:41Z in line 6; partial PASS 43 / FAIL 0 / NV 13 (lines 1-5 whole, line 6 STOPPED by owner); helper 9 free
 - twin-pose-gates-1 DROPPED (helper 20, 5ad068d12): branch 3 of 16 jobs, no GATE line, all 12 NV; base not run; helper 20 free
 - gliders-weak-a/-b DONE (WORKER-4; a 1f1cdd916, b b5bc60f54): both GATE TOW: FAIL. WEAK a ok 'broke (3.6 kN) at 1.6 s, 1.0 m up', b FAIL 'broke (1.2 kN) at 33.1 s, 27.8 m up'. lift-off a 13.1 s vs b 24.7 s; PERF a FAIL (3.963/6.958 ms) b ok (4.774/7.362); TAKEUP and ALTIPORT FAIL on both
+- gliders-ul1 DONE (WORKER-4, bf63b4864): 6f2b12d6f GATE ULTRALIGHT: FAIL (1): 'G the standard monowheel's kit billed the same (WS-558): +2.15 kg on the gear's row' (ultralight +2.04); 17 rows ok
