@@ -100,7 +100,7 @@ const TOOL_HELP = {
   cable: 'click a tram station, then the other: the line is solved between them (the village\'s tramLine, once its branch lands) and the ropes drawn',
   prop: 'pick a prop in the inspector, click the ground to stand it there (on the ground, tilted to it); drag its disc to move it',
   billboard: 'pick a painted sign in the inspector, click the verge to stand it on its posts; turn it in the inspector',
-  aircraft: 'pick a build in the inspector (an archetype, a stock design, one of yours), click the apron to park it there, nose along its turn; captured through the workshop, so a moment to stand',
+  aircraft: 'pick a build in the inspector (a plane of the default list, a stock design, one of yours), click the apron to park it there, nose along its turn; captured through the workshop, so a moment to stand',
   soundpt: 'pick a sound in the inspector, click the ground: it is heard there, fading out over its own reach (the ring); on / off in the inspector - off silences that sound around the point',
   soundarea: 'pick a sound in the inspector, click the corners of the area, close: heard at full inside, fading out over its reach (the outer line); off silences it inside',
   animal: 'pick a species in the inspector and click the ground (or the water, for a whale): ONE record is a HOTSPOT - how many live there and over what radius. The land animals wander between idle bouts, a pod swims a circuit and dives, a flock circles. Drag the disc to move the lot.',
@@ -146,7 +146,7 @@ function speciesNames() {
 // the keys a prop or billboard tool may stand: the prop registry's floor-standing props by group,
 // the sign painter's roadside keys - read at call time, so a pack loaded later is offered
 function objectKeys(kind, rec) {
-  // G411: the parked aeroplanes - the archetypes, the stock designs, your own saved builds
+  // G411: the parked aeroplanes - the default list's planes, the stock designs, your own saved builds
   if (kind === 'aircraft') { const PK = (typeof window !== 'undefined' && window.PARKED) || null; return PK && PK.keys ? PK.keys() : []; }
   // THE ANIMALS (2026-09-22): the baked table's own order (the registry IS the
   // list - nothing here scans a directory), each row saying where it lives

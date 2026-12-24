@@ -5,18 +5,7 @@
  "build": "cb6bf0846e16",
  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
  "keys": {
-  "arch:c172": {
-   "src": "media/parked/arch_c172.eb65b78d.gz.bin",
-   "sig": "4bbbea3f1d4d15ad",
-   "kb": 3839,
-   "rawKb": 14148,
-   "tris": [
-    183954,
-    22073,
-    4598
-   ]
-  },
-  "arch:cub": {
+  "list:1": {
    "src": "media/parked/arch_cub.004962d8.gz.bin",
    "sig": "4e9e2ec5d3a42eee",
    "kb": 3881,
@@ -27,7 +16,7 @@
     4608
    ]
   },
-  "arch:jodel": {
+  "list:2": {
    "src": "media/parked/arch_jodel.0ffd134c.gz.bin",
    "sig": "19b3eee3611f65d6",
    "kb": 3524,
@@ -37,6 +26,18 @@
     19594,
     4081
    ]
+  },
+  "list:50": {
+   "src": "media/parked/arch_c172.eb65b78d.gz.bin",
+   "sig": "4bbbea3f1d4d15ad",
+   "kb": 3839,
+   "rawKb": 14148,
+   "tris": [
+    183954,
+    22073,
+    4598
+   ]
   }
- }
+ },
+ "retireNote": "The archetypes retired (the user 24 Dec 2026): rows 1 (Piper Cub), 50 (Cessna 172) and 2 (Jodel D112) stand on the packs cooked before under the archetypes' keys until the re-cook (tools/parked_cook.js, a GPU turn) writes them under their own; parked.js takes a pack whose header key is the row or reads as it (25_airfield.js parkedKey)."
 }

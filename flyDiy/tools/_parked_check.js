@@ -33,8 +33,8 @@
 //      ladder the switch keeps
 //   8  the far levels baked (G569): the unwrap, the cut per chart, the dilation,
 //      the bake hook, and L1 / L2 / L3 each ONE mesh on ONE material
-//   7  the fixture: every aircraft object in island_jolene.json names an
-//      archetype the design table declares and stands inside a flatten
+//   7  the fixture: every aircraft object in island_jolene.json names a
+//      default-list row with a card (list:<n>; ARCHETYPES RETIRED 24 Dec) and stands inside a flatten
 //  10  the cook (G805): the container both ways (atlases lossless, the cut
 //      rungs to the bit, L1 within half a step), torn files refused, the
 //      cooked record's ladder = the live bake's at the same placement, the
@@ -45,7 +45,7 @@
 //      the look), the flag off queues nothing
 //  11  THE CAPTURE LEAK (G2220), the page in node (tools/_page_node.js, its 2D
 //      canvases digested: tools/_c2d_digest.js; ~5 min): the same `mine:` spec
-//      (and arch:c172, G809's case) captured under the user's Cub and under the
+//      (and list:50, the Cessna 172 card - G809's case) captured under the user's Cub and under the
 //      metal Cessna - the geometry's bytes and the atlas's (the copy's digest +
 //      the block's numbers) identical; PARKED.cleanCapture = false re-opens the
 //      leak and the row goes red (the negative control, every run)
@@ -98,12 +98,12 @@ const PG = require(path.join(ROOT, 'src', 'core', '27_premises.js'));
 {
   const synth = { id: 'synth', terrainH: (x, z) => 2 + 0.01 * x + 0.02 * z, waterH: () => -4 };
   const rec = PG.normalise(PG.DEF());
-  rec.layers.objects.push({ id: 'o1', kind: 'aircraft', key: 'arch:cub', x: 12, z: -7, yaw: 0.4 });
+  rec.layers.objects.push({ id: 'o1', kind: 'aircraft', key: 'list:1', x: 12, z: -7, yaw: 0.4 });
   const O = PG.compose(rec, synth);
   const ob = (O.records.objects || []).find(q => q.kind === 'aircraft');
   check(!!ob, '1 an aircraft object composes into records.objects');
   if (ob) {
-    check(ob.key === 'arch:cub' && ob.x === 12 && ob.z === -7 && near(ob.yaw, 0.4, 1e-9), '1 the record keeps key, place and yaw');
+    check(ob.key === 'list:1' && ob.x === 12 && ob.z === -7 && near(ob.yaw, 0.4, 1e-9), '1 the record keeps key, place and yaw');
     check(near(ob.y, O.localH(12, -7), 1e-6), '1 the record stands at the composed ground', String(ob.y));
   }
   const bad = PG.normalise(PG.DEF());
@@ -626,7 +626,7 @@ async function cookRungs() {
     '10 the signature: stable; moves with the build, the spec and the key; none without a spec');
   const src = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'parked.js'), 'utf8');
   check(/\(function parkedJs\(\)/.test(src) && /selfHash\(\)/.test(src.slice(src.indexOf('function cookSig'), src.indexOf('function cookSig') + 600)), '10 the signature hashes parked.js itself (the world pack is not in FLYDIY_BUILD)');
-  check(PK.cookable('arch:cub') === false && PK.COOK.pending === 0, '10 headless (no fetch) the cook stands aside: captured as before');
+  check(PK.cookable('list:1') === false && PK.COOK.pending === 0, '10 headless (no fetch) the cook stands aside: captured as before');
   // the shipped cook
   const MF = path.join(ROOT, 'src', 'core', 'parked_packs.json');
   if (fs.existsSync(MF)) {
@@ -637,7 +637,8 @@ async function cookRungs() {
       const e = man.keys[k], f = path.join(ROOT, ...String(e.src).split('/'));
       if (!check(/^media\/parked\/[\w.]+\.gz\.bin$/.test(e.src) && fs.existsSync(f), '10 ' + k + ': its file is in media/parked', e.src)) continue;
       let dk = null, why = ''; try { dk = PK.cookDecode(new Uint8Array(zlib.gunzipSync(fs.readFileSync(f)))); } catch (x) { dk = null; why = x && x.message; }
-      check(dk && dk.hdr.key === k && dk.hdr.sig === e.sig && dk.hdr.build === man.build && dk.L.length === 3, '10 ' + k + ': one gzip stream, its header the manifest\'s', dk ? dk.hdr.key + ' ' + dk.hdr.sig : 'no decode: ' + why);
+      // (ARCHETYPES RETIRED: a pack cooked under an archetype's key stands for its list row until the re-cook - 25_ parkedKey)
+      check(dk && (dk.hdr.key === k || CORE.parkedKey(dk.hdr.key) === k) && dk.hdr.sig === e.sig && dk.hdr.build === man.build && dk.L.length === 3, '10 ' + k + ': one gzip stream, its header the manifest\'s', dk ? dk.hdr.key + ' ' + dk.hdr.sig : 'no decode: ' + why);
     }
     const ver = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).build; } catch (x) { return null; } })();
     console.log('  the cook: ' + keys.length + ' keys, cooked on build ' + man.build + (ver && ver !== man.build ? ' - STALE for this build (' + ver + '): the page captures live until tools/parked_cook.js runs' : ' (this build)'));
@@ -665,13 +666,13 @@ const seatParks = S => !!S && Number.isFinite(S.a) && Number.isFinite(S.b) && Ma
     const rec = J.premises || J;
     const objs = (rec.layers.objects || []).filter(o => o.kind === 'aircraft');
     check(objs.length >= 2, '7 the field parks at least two aeroplanes', String(objs.length));
-    const design = fs.readFileSync(path.join(TOOLS, '_cage_design.js'), 'utf8');
+    const LROWS = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes || [];
     // (G3020 rev 28: a flatten is a v1 terrain entry or a v2 AREA's terraform - the user's own areas, a29 under o64 / o65)
     const flats = rec.layers.terrain.filter(t => t.kind === 'flatten').concat((rec.layers.areas || []).filter(a => a && a.poly && a.props && a.props.terraform && a.props.terraform.kind === 'flatten'));
     for (const ob of objs) {
-      check(!!ob.key && /^(arch|stock|mine):/.test(ob.key), '7 ' + ob.id + ' names a build', ob.key);
-      const m = /^arch:(\w+)$/.exec(ob.key || '');
-      if (m) check(new RegExp("\\{ key: '" + m[1] + "', kind:").test(design), '7 ' + ob.id + ': archetype ' + m[1] + ' is declared');
+      check(!!ob.key && /^(list|stock|mine):/.test(ob.key), '7 ' + ob.id + ' names a build', ob.key);
+      const m = /^list:(\d+)$/.exec(ob.key || '');
+      if (m) check(LROWS.some(p => p && p.n === +m[1] && p.file && !p.deleted && !p.rides && fs.existsSync(path.join(ROOT, ...String(p.file).split('/')))), '7 ' + ob.id + ': default-list row ' + m[1] + ' has its card');
       // MAPREDS-PARKED (the user 6 Dec via A0, the parked planes' option (a)): a parked aeroplane SEATS ON ITS OWN WHEELS
       // (parked.js seatGrp, 2b), so the ground under it need not be a flatten - on one it stands level as before. Off one, the
       // ground under its feet (a Cub's, nominal: the mains +-0.9 m, the tailwheel 4.9 m aft) must be ground an aeroplane
@@ -1001,7 +1002,9 @@ async function pageRows() {
     const a = atlasHash(rec); const out = { tris: rec.tris, g: geomHash(rec), a: a.h, parts: a.parts }; delete K.records[key]; return out; };
   const diffParts = (a, b) => { const d = []; for (let i = 0; i < Math.max(a.parts.length, b.parts.length); i++) if (a.parts[i] !== b.parts[i]) d.push((a.parts[i] || '').slice(0, 40)); return d.slice(0, 4).join('; '); };
   // 11 THE CAPTURE LEAK
-  for (const key of ['mine:parkC172', 'arch:c172']) {
+  // (ARCHETYPES RETIRED: the C172 is the default list's card, row 50, seeded as the page's list door would hand it)
+  K.listSpec(50, JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'cessna172r_2026-11-08.json'), 'utf8')).spec);
+  for (const key of ['mine:parkC172', 'list:50']) {
     const tA = Date.now();
     const a = capUnder(CUB, key), b = capUnder(MET, key);
     if (!check(!!(a && b), '11 ' + key + ' captured under both current builds')) continue;
@@ -1009,16 +1012,16 @@ async function pageRows() {
     check(a.a === b.a, '11 ' + key + ': the same atlas under both (the copy\'s digest, the block, the faces)', a.a + ' / ' + b.a + (a.a !== b.a ? ': ' + diffParts(a, b) : ''));
     console.log('  11 ' + key + ': ' + a.tris + ' tris under the Cub, ' + b.tris + ' under the metal Cessna; geometry ' + a.g + ' / ' + b.g + ', atlas ' + a.a + ' / ' + b.a + ' (' + ((Date.now() - tA) / 1000).toFixed(0) + ' s)');
   }
-  // 11b (G2228) THE INSIDE-ONLY SHELLS NEVER REACH A BAKE, the outside unchanged. On a real capture (arch:c172, under the
+  // 11b (G2228) THE INSIDE-ONLY SHELLS NEVER REACH A BAKE, the outside unchanged. On a real capture (list:50, under the
   // metal Cessna): the cowl's inside twins cross the snapshot FLAGGED (inner: counted, > 0 triangles); the far cut
   // (exteriorMesh: L2 / L3 and the bake's charts) holds none of them and the L1 / bake selection (isInterior) skips every
   // one - 0 triangles; the SILHOUETTE: the exterior's projected area on three planes (2 cm cells), with and without those
   // shells, within 0.1 % (they stand 1.5 mm inside the skin); DOCTORED: the same record with the flag stripped puts them
   // back in the cut - the row sees the triangles (a lost flag goes red)
   {
-    G.set(JSON.parse(JSON.stringify(MET))); delete K.records['arch:c172'];
-    const rec = K.capture('arch:c172');
-    if (check(!!rec, '11b arch:c172 captured')) {
+    G.set(JSON.parse(JSON.stringify(MET))); delete K.records['list:50'];
+    const rec = K.capture('list:50');
+    if (check(!!rec, '11b list:50 captured')) {
       const vis = rec.vis, ik = Object.keys(vis.mats).filter(k => vis.mats[k] && vis.mats[k].inner);
       const lists = k => [vis.groups[k]].concat(vis.parts.map(p => p.groups[k])).filter(Boolean);
       const triIn = ks => ks.reduce((n, k) => n + lists(k).reduce((m, g) => m + g.idx.length / 3, 0), 0);
@@ -1061,8 +1064,8 @@ async function pageRows() {
       const mats2 = {}; for (const k in vis.mats) { mats2[k] = Object.assign({}, vis.mats[k]); delete mats2[k].inner; }
       const doc = inCut(Object.assign({}, rec, { vis: Object.assign({}, vis, { mats: mats2 }) }));
       check(doc === innerTris && doc > 0, '11b DOCTORED (the inner flag stripped): the shells land in the cut and the row counts them - ' + doc + ' triangles (red)', doc + ' / ' + innerTris);
-      console.log('  11b arch:c172: ' + ik.length + ' inside-only buckets, ' + innerTris + ' triangles; in the cut ' + cut + '; silhouette ' + rows.join(', ') + '; doctored ' + doc);
-      delete K.records['arch:c172'];
+      console.log('  11b list:50: ' + ik.length + ' inside-only buckets, ' + innerTris + ' triangles; in the cut ' + cut + '; silhouette ' + rows.join(', ') + '; doctored ' + doc);
+      delete K.records['list:50'];
     }
   }
   // the negative control: the leak re-opened, the row must see it

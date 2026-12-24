@@ -4720,7 +4720,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // composed ground (tilted to it when `on` is 'ground'), a billboard a painted sign's key on its
     // posts at the width given; both in the premises frame, their y the ground plus `dy`
     // ...and the PARKED AEROPLANES (G411, contract v1.12): kind 'aircraft', its key naming a build
-    // ('arch:cub', 'stock:<name>', 'mine:<slot>' - src/viewer/parked.js), stood on its wheels on the
+    // ('list:1' a default-list row, 'stock:<name>', 'mine:<slot>' - src/viewer/parked.js), stood on its wheels on the
     // composed ground, nose along its yaw. Same record shape as a prop; the renderer tells them apart.
     O.records.objects = [];
     for (const ob of rec.layers.objects) if (ob.kind === 'prop' || ob.kind === 'billboard' || ob.kind === 'aircraft') {
