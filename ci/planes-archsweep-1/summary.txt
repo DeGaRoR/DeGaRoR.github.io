@@ -1,4 +1,4 @@
-RUNNING planes-archsweep-1 (48b207c45): 22 archetype lines so far at 01:12Z; sweep.txt so far:
+RUNNING planes-archsweep-1 (48b207c45): 23 archetype lines so far at 01:18Z; sweep.txt so far:
 
 key              | PRE  SM  worst  circ  xLE     pdx     engX    | JOINED SM worst circ  xLE     pdx     engX    | dSM   | joined errs | fly(joined)
 cub              |   17.5    3.1  ok    0.285   0.000  -0.892 |   17.5    3.1  ok    0.285   0.000  -0.892 |    0.0 |   0  | completed 359 s
@@ -24,3 +24,4 @@ radial           |   18.5   10.6  ok        -       -       - |    5.9  -11.3  o
 etrainer         |   35.0   24.9  ok        -   0.300       - |   22.3    0.6  ok    0.798   0.000  -0.748 |  -12.7 |   0  | completed 345 s
 ttail            |   21.9   13.1  ok        -       -       - |   17.1   -0.6  ok    0.468   0.000  -0.985 |   -4.8 |   0  | completed 311 s
 vtail            |   21.0   11.4  ok        -       -       - |   -9.3  -88.6  ok    0.468   0.000  -0.985 |  -30.2 |   0  | completed 310 s (settled at bake 3)
+mw5              |   12.8    8.2  ok        -       -       - |    0.3   -3.4  ok    0.490   0.000   1.389 |  -12.5 |   1 prop: through the wing (42 of 288 points), through | RED capsized STOPPED 13 s rejected-takeoff not accelerating (0.06 m/s^2 at V=12.1) — thrust is going nowhere
