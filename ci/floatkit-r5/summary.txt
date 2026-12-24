@@ -1,4 +1,4 @@
-RUNNING floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 0 of 4, B 1 of 4
+RUNNING floatkit-r5: REF GATE COMMITHYGIENE: PASS GATE FLOATKIT: PASS GATE ENGCONFIG: FAIL; ROLLANIM FAIL REF 0 of 5, B 1 of 5
 REF claude/floatkit-props-3 2c3e4fda04b26bf3b0b28ead5ce6b920caf62586 (wt) | B brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763 (wtfix); both built (never committed); ROLLANIM via run_gates --jobs=1, alternating, nothing else on the box. run_gates prints a check's row only when it FAILS, so a PASS run shows no G1037 row: its CHECK/ROLL are "(row not printed: PASS)". (floatkit-r4 ran the gate file itself with --verbose, 6 runs: CHECK 96.1 / ROLL 16.1 bytes/frame on every run, both sides; the bound is 64 + the linkage's snap, which measured 96.9-98.0 when it passed and 0.0 when it failed.)
 
 === ROLLANIM, 16 runs (order, side, run, CHECK B/frame, ROLL B/frame, verdict) ===
@@ -10,15 +10,15 @@ REF claude/floatkit-props-3 2c3e4fda04b26bf3b0b28ead5ce6b920caf62586 (wt) | B br
  6  B   3  CHECK (row not printed: PASS)        ROLL (row not printed: PASS)    PASS
  7  REF 4  CHECK (row not printed: PASS)        ROLL (row not printed: PASS)    PASS
  8  B   4  CHECK 96.1 (snap 0.0)                ROLL (row not printed: PASS)    FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0))
- 9  REF 5  not run yet
-10  B   5  not run yet
+ 9  REF 5  CHECK (row not printed: PASS)        ROLL (row not printed: PASS)    PASS
+10  B   5  CHECK (row not printed: PASS)        ROLL (row not printed: PASS)    PASS
 11  REF 6  not run yet
 12  B   6  not run yet
 13  REF 7  not run yet
 14  B   7  not run yet
 15  REF 8  not run yet
 16  B   8  not run yet
-FAIL counts: REF 0 of 4, B 1 of 4
+FAIL counts: REF 0 of 5, B 1 of 5
 
 === ENGCONFIG FAIL rows on REF, word for word ===
 FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
