@@ -1,0 +1,8 @@
+pl-ra-1 note on the 'bytes / frame' lines: ROLLANIM prints a G1115 row only when it FAILS; a passing run prints '941 checks' and no value, even with --verbose (seen in the 3 verbose re-runs). So the values that exist are:
+pl-ra-1 run 1: GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+pl-ra-1 run 2: GATE ROLLANIM: PASS
+pl-ra-1 run 3: GATE ROLLANIM: PASS
+pl-ra-1-rav run 1: GATE ROLLANIM: PASS
+pl-ra-1-rav run 2: GATE ROLLANIM: PASS
+pl-ra-1-rav run 3: GATE ROLLANIM: PASS
+Every printed value is 'THE FIXED ROLL: 64.1 bytes / frame (bound 64)'; no other 'bytes / frame' line was printed in any run.
