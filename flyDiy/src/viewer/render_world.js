@@ -4207,7 +4207,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               'float lakeA = smoothstep(-3.0, 1.0, (texture2D(uGPackA, (vWL.xz - uGGrid.xy) / uGGrid.zw).a * 255.0 - 128.0) * 4.0); if (lakeA <= 0.0) discard;')   // G424: the lake field is the packed A's alpha
             .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\ndiffuseColor.a *= lakeA;');
         };
-        // ---- LAKE-UNDER (Plateau 30, A0 24 Dec; ?lakeunder=1, OFF by default until the 1060 A/B): THE GROUND UNDER AN OPAQUE LAKE
+        // ---- LAKE-UNDER (Plateau 30, A0 24 Dec; ON by default since the 1060 A/B, ?lakeunder=0 turns it off): THE GROUND UNDER AN OPAQUE LAKE
         // IS NOT SHADED. World-rocks' shading count (?gcount, w15 low on Retro) found every ground pixel shaded about once, but a
         // fifth of the screen was the lakebed - shaded in full, then covered by the lake. The water never reads what is behind it
         // (no depth or colour copy; its cover is its own: a = 1 - exp(-opa wD wPath) from the lake FIELD, wD = min(lakeK f, lakeCap),
@@ -4220,7 +4220,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // Off while the planar mirror captures, while a hull keeps the water out (WS-181) or a body lies under the surface (the
         // window over it shows the bed), and with the water's kill switch.
         const lakeUnder = (lakesMesh, quads) => {
-          if (!(typeof location !== 'undefined' && /[?&]lakeunder=1(?:&|$)/.test(location.search || ''))) return null;
+          if (typeof location !== 'undefined' && /[?&]lakeunder=0(?:&|$)/.test(location.search || '')) return null;   // (1060 Retro, w15 low: ground 7.39 / 8.02 -> 6.24 / 6.29 ms; diffs at the load floor)
           if (typeof MATLIB === 'undefined' || !WSH.PRESETS || !WSH.PRESETS.lake || !WSH.S) return null;
           const G = ISLA.grid, opa = WSH.PRESETS.lake.opa, K = WSH.S.lakeK, cap = WSH.S.lakeCap, eps = 1 / 1024;
           const dNeed = Math.log(1 / eps) / opa;   // the column's metres for that cover at normal incidence (wPath >= 1)
