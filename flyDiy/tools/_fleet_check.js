@@ -37,6 +37,8 @@ function sourceRows(S) {
   if (/\b(confirm|alert|prompt)\s*\(/.test(strip(S.fleet))) bad.push('fleet: a browser pop-up (confirm / alert / prompt) - the tile asks');
   need('css', /#flWrap \{ position:fixed; inset:0; z-index:62;/, 'the screen is full-screen, the chooser\'s layer');
   need('css', /html\.phone #flWrap \.flGrid \{ grid-template-columns:repeat\(2, minmax\(0,1fr\)\)/, 'the phone shows two tiles across');
+  // (T2's NEW screen hides the tabs by the hidden attribute; .flSeg's display:flex beat it - REGROUP's 24 Dec still showed them)
+  need('css', /\.flSeg\[hidden\] \{ display:none; \}/, 'a hidden tab row is not drawn (the NEW screen: no tabs)');
   return bad;
 }
 

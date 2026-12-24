@@ -912,6 +912,7 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
   background:var(--ed-panel); border-bottom:1px solid var(--ed-hair); flex-wrap:wrap; }
 .flTitle { font:500 13px/1 'IBM Plex Sans'; letter-spacing:.16em; }
 .flSeg { display:flex; border:1px solid var(--ed-border); border-radius:6px; overflow:hidden; }
+.flSeg[hidden] { display:none; }   /* (the NEW screen hides the tabs - T2; display:flex above would beat the hidden attribute: the 24 Dec still showed them) */
 .flSeg button { background:transparent; border:0; color:var(--ed-dim); font:500 12px/1 'IBM Plex Sans'; padding:8px 12px; cursor:pointer; }
 .flSeg button.on { background:var(--ed-acc-soft); color:var(--ed-ink); }
 .flSeg button b { font:500 11px/1 'IBM Plex Mono', ui-monospace, monospace; color:var(--ed-faint); margin-left:6px; }
