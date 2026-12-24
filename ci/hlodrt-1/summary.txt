@@ -1,4 +1,4 @@
-PART DONE hlodrt-1: A(branch) 9/1/0, B(master side) 9/1/0 (P/F/NV, 10 gates); NEW reds: none
+DONE hlodrt-1: A(branch) 9/1/0, B(master side) 9/1/0 (P/F/NV, 10 gates); NEW reds: none
 hlodrt-1 (* World via A0, confirmed by WORKER-2): A = claude/world-hlodrt 2a9102e6fd288b042f43abe2c6ebd81bd04e30e4 vs B = claude/a0-brutus-1 88761dc5ad6603124e130cdbaa07d5c7babbafe1. Verdicts from each gate's own "GATE NAME: verdict" lines only; a section is read whole, from its === header to the next; timing-table rows left out; run_gates prints a check's row only when it fails. A red is NEW when A fails and B does not; master's when B fails too.
 
 == meta (exit codes, HEAD checks, skips, reruns)
@@ -10,6 +10,7 @@ hlodrt-1 (* World via A0, confirmed by WORKER-2): A = claude/world-hlodrt 2a9102
   b step build: exit 0  (2026-12-24T22:15:42Z .. 2026-12-24T22:15:45Z)  node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-hlodrt-1/B_build.log 2>&1
   b: gates start, nproc 4, loadavg 2.17 2.99 2.64 1/158 19741
   b step gates: exit 1  (2026-12-24T22:15:45Z .. 2026-12-24T22:31:19Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=STAGES,TARR,LODS,PREMISES,COMPSTEPS,FRAMECOST,PIERS,GAMEPREM,CONTRACTS,COMMITHYGIENE > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-hlodrt-1/B_gates.log 2>&1
+  finish: /workspace/wta2 restored; status: ?? ci/ 
 
 == by name: gate | A (branch) | B (master side) | red
   STAGES         PASS        PASS        
