@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-24T03:07:43Z
+2026-12-24T03:08:09Z
 RUNNING: idle since 03:07Z
 QUEUE PLACES: 1 reds-fcland-2 (A0 REDS for Garage; bisect 7da4f5836..790154f72 on Cub garage landing draws.total>12865; helper 9) / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 4 helper 19: brutus1-road, then deform-sizedgates F side (A pins + full core on f47ab8bb0) / 5 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 6 helper 23: FREE / 7 helper 25: FREE / 8 by claim / 9 / 25, by claim / 10 by claim, before heatfix-2 / 11 9 / 12 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,8 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- stone-reach-1 core on 373c4c8ad SUPERSEDED (* World · rocks & ground, A0's 21:00 rule, ~20:00Z: split on 14d3da637e (stone-lod-1) over 6d + W3; was 82/510 at 19:31Z): helper 19 stops it, pushes the partial labelled, then takes deform-sizecore + heatfix-1 by claim. stone-master-1 (master core) continues: the halves compare against it
-- reds-thbis-1 DONE (helper 8; read on the branch de40a82ff, run.log + both probe logs): END 2 'STOP: no GOOD candidate probes good': the good end 7ad1ce0b8 (6 Dec, perf-lead-31, the baseline's own write) already prints 'FAIL cub/cessna stand/world.terrainH rose 137.5 -> 140.5' and GATE FRAMECOST: FAIL (2), same as 58785f053; so on this machine the rise is not a commit in that range (the same +3 on taxi/world.terrainH 141.5 -> 144.5 is ALLOW-listed in both logs). No bisect ran
 - deform-w4-certattach RE-RUNS (helper 9; read on the branch 36d414b64, rerun_*.log GATE lines + summary block): APSMOOTH uncapped alone card FAIL (3549 s) / master FAIL (3100 s), same 5 rows = known; DMGCERTCOST alone card FAIL / master FAIL: the 3 card-only rows do NOT repeat alone (Cub 25.5 card vs 25.2 master, Jodel 44.9 vs 36.5: red on both; twin floatplane card ok 47.7 / ceiling 48, master red 52.9). certattach complete. Helper 9 had started a duplicate tailgust DMGGEAR (done by helper 8, 969f89ef8): told to stop
 - reds-fccf-1 (* A0 REDS ~20:20Z; ref 66384e2be (local merge 041168e91 + c801f81c2, checked); JOINPARITY --jobs=1, ~150 s on reds-r47-c) -> helper 9 / helper 19 by claim, ahead of heatfix-1. deform-sizecore claimed by helper 8 (20:02Z)
 - ws547-5 (helper 20, sent 20:34Z): A 478/510 (TREECRASH shards)
@@ -57,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - gamer-medium-1 TREESHEETS rerun 2 alone uncapped (helper 23; read on the branch): GATE TREESHEETS: PASS (first verdict FAIL stays; same build 7559dc7ec4f0). Master's TREESHEETS FAIL in the core was the same page-call row, never rerun alone
 - gamer-medium-1 FINAL (helper 23; master part b folded in): branch-only red still only REALREFS (env gap, PASS with the ref); reruns alone branch|master: CLOUDSOFT PASS|PASS, STRIPINC PASS|PASS, INSTANT FAIL|FAIL same 4 DIFFER rows, PHONETAP no GPU both, UISMOKE-PHONEFLY FAIL both by section; TREESHEETS uncapped PASS on the branch. Helper 23 free
 - livery-bisect-2-four (* Livery) ended 03:07Z, exit 0: FIRST RED [four]: index 14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53) FIRST RED [cover]: index 44 97d4274d0710e329cf263524bfa1b7ae94aa9929 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows livery-bisect-2 four DONE
+- livery-bisect-2-four DONE (WORKER-4; pushed 142cf7cc7, read in summary.txt, exit 0, 02:52-03:07Z, full clone): FIRST RED [four] index 14 b184d86b2 'brutus-1: merge planes-genfuel-4 (d2924de53)'; [tank] index 14 b184d86b2 (same); [cover] index 44 97d4274d0 'brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads ... GATE ENGHEADS + ENGHEADS-PAGE)'. 14 points probed, no failures. WORKER-4 idle
