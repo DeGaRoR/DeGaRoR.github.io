@@ -132,6 +132,17 @@ function sheetFromBake(bj, C, opts) {
     engine: { type: CU ? 'custom' : (E.type || null), name: engName, powerW, mass: CU ? CU.mass : (PP.engine && PP.engine.mass), driveline: awd ? DRIVELINE_4WD : DRIVELINE },
     drive: awd ? '4wd' : 'rwd',
   };
+  // THE DRIVER'S EYE (B.1 fix, 24 Dec: the cockpit view of the boat-tail roadster stood inside its bonnet - drive_mode.js's
+  // estimate is a closed van's, mid-wheelbase and left of the middle): the page's garage car carries the garage's own SEATED
+  // PILOT, and the crew layer publishes his eye (CAGE_CREW_EYE, world) - taken into the craft root's frame and then the
+  // rig's (x forward = the garage z, y up from the ground, z = -the garage x: carRigFromGarage's rotation), so the camera
+  // stands in the head the car is drawn with: a single seat on the middle, a side-by-side car's driver on his side. No
+  // pilot (the crew layer off) or node: no cameras row, and the drive keeps its estimate
+  const EYE = W.CAGE_CREW_EYE;
+  if (inv && EYE && EYE.p && EYE.p.every(v => isFinite(v))) {
+    const v = new THREE.Vector3().fromArray(EYE.p).applyMatrix4(inv);
+    sheet.cameras = { driver_eye: [+v.z.toFixed(4), +(v.y - ground).toFixed(4), +(-v.x).toFixed(4)], from: 'the seated pilot' };
+  }
   return sheet;
 }
 
@@ -159,7 +170,7 @@ function tuneFor(sheet) {
 // under the craft root that is not a wheel unit (edWheel*) nor the prop (edProp / edSpinner); each wheel its unit's
 // meshes about its own hub (the contact's centre). Meshes are CLONES (their geometry and materials shared with the
 // garage's drawing, which outlives the drive). Returns { g, wheels[4] in the def's order, lamps: {} } - drive_mode.js's.
-function carRigFromGarage(THREE, root, sheet, def, ground, contacts) {
+function carRigFromGarage(THREE, root, sheet, def, ground, contacts, heads) {
   root.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
   const visible = o => { for (let a = o; a && a !== root; a = a.parent) if (!a.visible) return false; return true; };
@@ -167,13 +178,14 @@ function carRigFromGarage(THREE, root, sheet, def, ground, contacts) {
     if (n.lastIndexOf('edWheel', 0) === 0) return { wheel: a }; if (n.lastIndexOf('edProp', 0) === 0 || n.lastIndexOf('edSpinner', 0) === 0) return { prop: a }; } return null; };
   const clone = (o, M) => { const m = new THREE.Mesh(o.geometry, o.material); m.matrixAutoUpdate = false; m.matrix.copy(M); m.castShadow = o.castShadow; m.receiveShadow = o.receiveShadow; return m; };
   const body = new THREE.Group(); body.rotation.y = Math.PI / 2; body.position.y = -ground; body.updateMatrix();
-  const units = new Map();
+  const units = new Map(), hd = [];
   root.traverse(o => {
     if (!o.isMesh || !o.geometry || !visible(o)) return;
     const u = unitOf(o), M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
     if (u && u.prop) return;
     if (u && u.wheel) { if (!units.has(u.wheel)) units.set(u.wheel, []); units.get(u.wheel).push([o, M]); return; }
-    body.add(clone(o, M));
+    const m = clone(o, M); body.add(m);
+    if (heads && heads.has(o)) hd.push(m);   // (B.1: the pilot's own body - hidden while you look out of his eye)
   });
   const g = new THREE.Group(); g.name = 'drive:garageCar'; g.matrixAutoUpdate = false; g.add(body);
   // the wheel units by their hub: the nearest contact (garage frame) to each unit's box centre
@@ -195,7 +207,7 @@ function carRigFromGarage(THREE, root, sheet, def, ground, contacts) {
       o.add(inner); }
     g.add(o); return o;
   });
-  return { g, wheels, lamps: {}, M: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() };
+  return { g, wheels, heads: hd, lamps: {}, M: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() };
 }
 // THE PAGE'S DOOR: the build on the garage's stand as a drive-mode vehicle - { name, sheet, tune, buildRig(THREE, def) }
 // (drive_mode.js DM.vehicleSource). Throws, with the reason, when the drawing is not a car a shell can drive.
@@ -211,7 +223,8 @@ function carFromGarage(W) {
   const tune = tuneFor(sheet);
   const G = W.CAGE_GEAR, ground = Math.min(...G.contacts.map(c => c.p[1] - c.R));
   return { name: (spec.meta && spec.meta.name) || 'the car', sheet, tune,
-           buildRig: (THREE, def) => carRigFromGarage(THREE, root, sheet, def, ground, G.contacts) };
+           buildRig: (THREE, def) => carRigFromGarage(THREE, root, sheet, def, ground, G.contacts,
+             new Set((W.CAGE_CREW_EYE && W.CAGE_CREW_EYE.heads) || [])) };
 }
 const CAR_SHEET_API = { sheetFromBake, tuneFor, carRows, carLedger, carEngine, carRigFromGarage, carFromGarage, NOT_A_CAR, CHASSIS, DRIVELINE, DRIVELINE_4WD };
 if (typeof module !== 'undefined' && module.exports) module.exports = CAR_SHEET_API;

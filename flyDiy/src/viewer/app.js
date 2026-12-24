@@ -22504,6 +22504,7 @@
   const HEAD_I = new THREE.Matrix4();
   let HEADCAM_ACTIVE = false;
   const dmEyeP = new THREE.Vector3(), dmEyeF = new THREE.Vector3();   // B.1: the driver's eye, in the car's frame
+  let dmHidHeads = null;   // (B.1: the seated pilot's meshes hidden while the cockpit view looks out of his eye)
   headCam.enter = () => {                 // back to the pilot's own eye, looking ahead
     headCam.off.set(0, 0, 0); headCam.yaw = 0; headCam.pitch = 0;
     headCam.keys.clear(); headCam.last = performance.now();
@@ -22954,10 +22955,12 @@
       FLOWN_BAKE.hybrid(t, tEye);
     } else if (model && model.fold && model.fold.view) model.fold.view(cam.mode === 'cockpit');
     HEADCAM_ACTIVE = false;
+    if (dmHidHeads && !(cam.mode === 'cockpit' && DMc)) { for (const h of dmHidHeads) h.visible = true; dmHidHeads = null; }
     if (cam.mode === 'cockpit' && DMc) {   // B.1: driving, the driver's eye (drive_mode.js DM.eyeLoc) - the same head, in the car's frame
       const L = DMc.eyeLoc && DMc.eyeLoc();
       if (L) {
         HEADCAM_ACTIVE = true;
+        if (L.heads && L.heads.length && !dmHidHeads) { dmHidHeads = L.heads.filter(h => h.visible); for (const h of dmHidHeads) h.visible = false; }
         flyEye = headCam.update(dmEyeP.fromArray(L.p), dmEyeF.fromArray(L.f), L.M);
         target.copy(flyEye); setNear(EYE_NEAR);
         return;
@@ -26459,7 +26462,7 @@
       const src = C.carFromGarage(window), def = vehicleDef(src.sheet, src.tune), rig = src.buildRig(THREE, def), wheels = {};
       def.wheels.forEach((w, i) => { wheels[w.id] = rig.wheels[i]; rig.g.remove(rig.wheels[i]); });
       const mesh = rig.g.children[0]; rig.g.remove(mesh);
-      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, name: src.name, liverySpec: genSpec };
+      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, heads: rig.heads || [], name: src.name, liverySpec: genSpec };
     } catch (e) { console.warn('flyDiy: the car on the stand cannot drive -', e && e.message); return null; }
   };
   const DRIVE = { busy: false,
