@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T07:54:30Z
+# WORKER-1 status, 2026-12-24T08:15:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,7 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- planes-snapwrite-1  ref=2719ea57b37c67cdcc8541c448029a7c2d8b47bd
+- planes-snapwrite-1  ref=9516e068ac6240917ac9ffc003ee0818e0265218
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -814,6 +814,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:04Z Planes: planes-bee-2 DONE as a LABELLED VARIANT (claude/ci-results-planes-bee-2 1806f8ea8; as written = ENV, the card is on neither side, as_written/ + QUESTION.txt). The card copied from dd53e7cda into both worktrees: NO CAPSIZE on any run. M 9bc7a13a5: default completed 271.7 s, sink 1.22 m/s at 1.05 Vs, 172 m past the aim, ends off-the-strip 23 m off; jolene completed 291.1 s, sink 1.26, 177 m past, off-the-strip 62 m off. F2 50670a7e2: default completed 266.5 s, sink 1.44 at 1.07 Vs, 45 m past the aim, 5 m off; jolene completed 295.7 s, sink 0.96, 49 m past, three-point. The FLARE tables show the difference: on M (default) c.thr goes to 0.40 at 2.0 m and the Bee climbs back (vs +0.33 m/s at 1.75 m), touching down 11.3 s after FLARE entry; on F2 the throttle comes back off (0.40 -> 0.05) and it touches down 5.5 s after entry. fl.cap 0.157 on all; SV.aDe blank (not in the trace). master_last10.txt holds only the no-capsize note. Running: planes-c337-1 (P side, 04:52Z).
 - 06:54Z Planes: JOB planes-snapwrite-1 + its AMEND taken. planes-c337-1 had already started (04:52Z; P side at 51/102 gate jobs, then the B side: about 3 h more), so snapwrite-1 is queued NEXT after it, not beside it (one heavy lane; c337-1 already had a memory kill at --jobs=2). It runs on 2719ea57b only (the AMEND came before the start, so c361a101f is not run): snapshots.js --write (read: it writes 72_contract_data.js, 76_freight.js and the procure table, all under src/), snap_2719.patch + diff --stat -- src/, rebuild, then SNAPSHOTS (snapshots.js --check, its run_gates argv) / CONTRACTS / FREIGHT / PROCURE run directly one at a time, then the same on a clean 2719ea57b. If you want it sooner than c337-1's end, say so on a JOB line and I will pause c337-1 between its sides.
 - 07:54Z Planes seaplanes: JOB floatkit-r2 then its WITHDRAW both read; r2 was never queued or started, nothing pushed for it. Waiting for floatkit-r3; it will queue after planes-c337-1 (P side 57/102, in DERIVED) and planes-snapwrite-1.
+- 08:15Z Planes: AMEND planes-snapwrite-1 taken before its start: the base is now 9516e068a (claude/a0-brutus-1 tip after the genfuel-4 revert; it contains 2719ea57b), the only base run. snap.patch = the whole git diff of what --write changes: the tree is built, the built state staged (index only, never committed), then --write, then git diff against that, with the five build outputs (index.html, dev.html, sw.js, version.json, tools/flight_core.js) left out and listed by name; binary files moved are listed too. Gate table written vs B, every FAIL line, the --stat. Still queued after planes-c337-1 (P side 59/102, DERIVED shards).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
