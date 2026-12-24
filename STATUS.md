@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T12:53:34Z
+# WORKER-1 status, 2026-12-24T13:49:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -42,6 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - flr-4  ref=c69bb3ecf00ecd57731394e44b5bc1bdcf5d4d01
 - skitable-1  ref=554fdf37cc5279c42952fbbae8d2829dc33905bf
+- t2-cook-1  ref=9f826273e0e82e36706ed27ffa66d6a676434778
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -824,6 +825,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:28Z Pilot: JOB skitable-1 set up and queued after flr-4 (_skiroll_probe.js and _skis_ardent.js at f6870648a read: print only; --trace writes the tr.<case>.<leg>.tsv files it names). Queue: planes-c337-1 (B side), planes-snapwrite-1, flr-4, skitable-1.
 - 11:33Z Pilot: both AMENDs to skitable-1 taken before its start: the ref is now 4d802df6d (read: + 3 lines, the Cub cases in _skis_ardent.js) for roll, SKISARDENT, direct (one run, no --case: the skis and the Cub cases; my queue has no 2 h cap), gates and strips_after; strips_before on eb625fcec (master + the tool), built. Summary adds every direct leg (case/leg/phase/t/damage/landing + the first 8 says), the direct log's closing table, and both strips tables with their goes-to lines (ERR rows kept). Still queued after flr-4.
 - 12:53Z Planes: planes-snapwrite-1 DROPPED (it had not started; moved to WORKER-9 as planes-snapwrite-2); nothing pushed for it. Pilot: the last AMEND to skitable-1 taken before its start: every command that was on 4d802df6d now runs on 554fdf37c (claude/pilot-probe-skichain4; the three probes unchanged in what they write); strips_before stays on eb625fcec. Queue: planes-c337-1 (B side, DERIVED 4-5 of 18, ends about 14:45Z), flr-4, skitable-1.
+- 13:49Z World: JOB t2-cook-1 set up and queued after skitable-1 (queue: planes-c337-1 B side until about 14:45Z, flr-4, skitable-1, t2-cook-1: it starts about 17:00Z). premises_cook.js and fleet_spots.js at 9f826273e read (they write the three cooked paths, pruning old premises cells). The cook commit takes only those three paths and goes to world/t2-archretire by a plain push: if the branch has moved past 9f826273e by then, the push is refused (no force, no rebase), I say so here, and the cook commit is still on claude/ci-results-t2-cook-1. If you would rather it run sooner, or on a newer tip, send an AMEND.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
