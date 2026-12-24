@@ -1,3 +1,5 @@
 build exit 0 20:29:01
 archae_cartow start 20:29:01: node --max-old-space-size=4096 tools/glider_probe.js archae cartow --build=/tmp/claude-0/s/571582303081/scratchpad/archae_master.json
 archae_cartow exit 0 20:40:11
+archae_self start 20:40:13: node --max-old-space-size=4096 tools/glider_probe.js archae self --build=/tmp/claude-0/s/571582303081/scratchpad/archae_master.json
+archae_self exit 0 20:41:39

@@ -1,0 +1,16 @@
+BUILD /tmp/claude-0/s/571582303081/scratchpad/archae_master.json (in place of builds/archaeopteryx_2026-11-10.json)
+SPEC engines [{"type":"eppg_direct_130","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"sense":1}] prop {"D":0.95,"blades":2,"material":"carbon","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 31 engModel undefined cw_propD 0.95
+DEF powerplant eppg_direct_130 spec.prop {"pitch":"standard","pitchUsed":"standard","D":0.95,"powerW":12000}
+CERT attached, limit 3.80 g, ult 5.70 g, 37106 ms
+PROP standard D 0.95 P 12.0 kW: Tstatic 331 N, kV2 0.0568 V1 85.8; T at 10 / 15 / 20.8 m/s 326 / 319 / 307 N; launch wheel none
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae /tmp/claude-0/s/571582303081/scratchpad/archae_master.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -4.4 deg
+   0.0 PHASE ROLL agl 1 V 0.1 water 5.0 kg
+   8.0 PHASE ABORT agl 0 V 0.0 water 5.0 kg
+   8.0 PHASE STOPPED agl 0 V 0.0 water 5.0 kg
+END archae self: phase STOPPED, outcome rejected-takeoff; at w23 (175 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases ABORT>STOPPED
+WHERE w23 along -175.0 m, across -0.1 m (half-width 2.5)
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":8,"code":"rejected-takeoff","note":"not accelerating (-0.01 m/s^2 at V=0.0) — thrust is going nowhere"}]
+GLIDER null
