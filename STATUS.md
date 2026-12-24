@@ -1,14 +1,13 @@
-2026-12-24T05:46:13Z
-RUNNING: gliders-skid3 since 05:46Z (USER-ASKED, e59f1122d, 6 flights, ~50 min) | DONE since: gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf, gliders-size4 2d36f1389, brutus1-ws554 9d57ab155 | ON HELPERS: gliders-gates1 (300aaca18; whole battery, started 22:58Z); gliders-gates1m (master a6ee96595; whole battery, started ~22:00Z)
-QUEUE PLACES: 1 gliders-skid3 (here) / 2 gliders-gates1 (helper) / 3 gliders-gates1m (helper)
+2026-12-24T06:20:57Z
+RUNNING: reds-pre-m1 since 06:20Z (* A0 REDS; c361a101f, claude/a0-brutus-1 tip; NO BUILD as sent - its built files are master 9bc7a13a5's; 20 gates incl. DERIVED, OPENORDER; alone) | DONE since: gliders-skid3 dd201e351, gliders-skid2 e1c4365a6, cards-a4 rerun 28c89d5f0, gliders-skid1 330bac5ee, reds-fcld-1 05ba3ff96, reds-fctm-1 c2aec39cf | ON HELPERS: gliders-gates1 (300aaca18); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-pre-m1 (here, alone) / 2 gliders-gates1 (helper) / 3 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 180; every result is on its claude/ci-results-<id> branch)
-- heat-impact-3 DONE (here; 93d2f67ba built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
+(last 36 of 181; every result is on its claude/ci-results-<id> branch)
 - gliders-fix3 DONE (here; 521198311 built): still --hands: fastest node 5.9 m/s (was 35), tail beam 581 still breaks 4.2 s; archae cartow beam 581 at 6.0 s / winch beam 535 at 5.9 s; ls4 cartow rejected-takeoff (car stopped, released 1 m); ls4 winch released 372 m, COMPLETED
 - cards-a4 DONE (helper cfb81b83f; verified + note 'rows complete; DERIVED/OPENORDER incomplete'): PASS 39 / FAIL 12; rerun DERIVED,OPENORDER alone queued here after pl-aero-g1
 - cards-b4 DONE (helper b3ed7753a; verified by WORKER-5: 30 verdicts match, 45 FAIL rows all in summary): PASS 21 / FAIL 9 on 123b8cd79 - DMGGEAR, DMGCERTCOST, DMGCLUSTERS, DMGSETTLE, DMGWALL, DMGDAMP (4), DMGTYRE (5), DMGSCAR (2 of 111), DMGDETERMINISM
@@ -44,3 +43,4 @@ reds-fcld-1
 gliders-skid1
 cards-a4 rerun
 gliders-skid2
+gliders-skid3
