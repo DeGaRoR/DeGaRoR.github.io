@@ -33,6 +33,19 @@
 //   the outfit's drawn/ctl and the lamp census off the card: G2809 billed as drawn 4a5581e8d (25 Oct, re-landed a18ba17c2)
 //   the last 1e-7 m of the tails and nacelles: the fin taper's and the nacelle step's own rounding
 // No field moved without one of these. GATE ENGCONFIG's 3 quad flight rows are not the files' (claude/ready/reds-quad-2-1).
+//
+// REBAKED 24 Dec 2026 (* Livery, on brutus-1 d2f7ac3db, A0's re-bake word via A0 Assist): THE FOUR ONLY - the push-pull and
+// the trimotor are not rewritten here (they differ from their files on master 9bc7a13a5 too). Found by livery-bisect-2 (caches
+// off, forced checkouts; claude/ci-results-livery-bisect-2-four), each part against its own first red merge:
+//   eng_coverStyle 4 (added): heads-1 (brutus-1 97d4274d0; Livery) - the Rotax 912 preset's own cylinder cover plate, written
+//     into the card by applyEngPreset as WIDTH-1's cylK is; drawing only (no src/core file reads it; GATE ENGID 11c)
+//   the nose tank (fuel.litres 60 -> 90; vessels[0] capacity 60 -> 90, along -0.2642 -> 0, lv 0.7283 -> 1, form deck -> box,
+//     dims -> null, fit 'auto' gone): planes-genfuel-4 (brutus-1 b184d86b2; Planes, confirmed intended): the card's own tank
+//     reaches the game. The four's fuel.litres (90 L) is lifted by the core (genEnergyLift) into ONE nose vessel at the core's
+//     explicit station (along 0 = the firewall top, lv 1: GATE ENERGYBASE's billing point). The old 60 L deck auto-fit was the
+//     energy layer's own default tank, which the physics never declared; the 3 Nov nose auto-shape applies only to a nose tank
+//     with NO station of its own, and the lifted one has the core's, so it is drawn as a plain box
+// No other field of the four moved.
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname;

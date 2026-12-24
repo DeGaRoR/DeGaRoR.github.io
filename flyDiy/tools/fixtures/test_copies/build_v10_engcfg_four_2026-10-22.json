@@ -1090,6 +1090,7 @@
    "acc_grabHandle_lv": 0,
    "acc_tieDownTail_sL": 0,
    "acc_tieDownTail_lv": 0,
+   "eng_coverStyle": 4,
    "cw_scoopFollow": 1,
    "cw_scoopHold": 0.33
   },
@@ -1409,7 +1410,7 @@
    }
   },
   "fuel": {
-   "litres": 60,
+   "litres": 90,
    "tank": "nose"
   },
   "systems": {
@@ -1555,31 +1556,15 @@
    "vessels": [
     {
      "bay": "nose",
-     "capacity": 60,
-     "along": -0.2642,
-     "lv": 0.7283,
+     "capacity": 90,
+     "along": 0,
+     "lv": 1,
      "rot": 0,
-     "form": "deck",
-     "dims": {
-      "L": 0.356,
-      "W": 0.81,
-      "H": 0.281,
-      "profile": [
-       1,
-       0.988,
-       0.976,
-       0.953,
-       0.916,
-       0.873,
-       0.804,
-       0.707,
-       0.537
-      ]
-     },
+     "form": "box",
+     "dims": null,
      "finish": null,
      "hue": null,
-     "tint": null,
-     "fit": "auto"
+     "tint": null
     }
    ]
   },
