@@ -1,0 +1,5 @@
+job eye-a from * Garage (car cockpit-eye fix, two-sided)
+ref c68b63423c3c3c6645ef14802441e7d3ac8360fa (claude/garage-cockpit-eye; base claude/a0-brutus-1 86a4399bc7; built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T08:36:55Z
+NOTE: Asked list DRIVE-TRIP,CARS,TOW,TRAILER,DRIVETRAFFIC,NAMES,UISMOKE,INPUT; DRIVE-TRIP, TOW and TRAILER are not run (wall-clock PERF rows; this worker runs no timing gates), the other 5 run on both sides with the same line. Side switch: git checkout -f to the base (-f only drops this disposable worktree's freshly built files), then node tools/build.js.
