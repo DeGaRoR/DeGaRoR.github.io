@@ -1,0 +1,10 @@
+ref 644b09348d9d2bb10b481a9fe3f22a575108c29c (HEAD checked); cmd from the worktree root:
+cd flyDiy && node tools/build.js && mkdir -p ../ci/disc-e && node --max-old-space-size=6144 tools/_liftcut_delta.js dump ../ci/disc-e/off off && node --max-old-space-size=6144 tools/_liftcut_delta.js dump ../ci/disc-e/on && node --max-old-space-size=6144 tools/_liftcut_delta.js cmp ../ci/disc-e/off ../ci/disc-e/on > ../ci/disc-e/reach.txt; rm -f ../ci/disc-e/*.bin; node tools/terrain_match.js --preset gamer > ../ci/disc-e/tm_gamer.txt; node tools/run_gates.js --only=TERRAINMATCH,PAVEMENT,PAVEXACT,MICRO,STRIPGROUND,GROUNDQUERY,AFB0220,MUDLADDER --jobs=2
+PAVEXACT retries from flyDiy/: node tools/run_gates.js --no-build --only=PAVEXACT --jobs=1
+start 2026-12-24T14:17:47Z
+exit 1 end 2026-12-24T15:17:12Z
+PAVEXACT retry alone start 2026-12-24T15:17:24Z
+PAVEXACT retry exit 1 2026-12-24T15:23:11Z
+PAVEXACT retry 2, truly alone, start 2026-12-24T15:50:33Z
+PAVEXACT retry 2 exit 0 2026-12-24T16:02:22Z
+nproc 4, node v22.24.0; the main run shared the box with perf-garage-3's runs

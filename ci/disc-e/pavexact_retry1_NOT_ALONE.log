@@ -1,0 +1,10 @@
+=== PAVEXACT ===
+FAIL the old child: exit null 
+GATE PAVEXACT: FAIL
+(exit code 1)
+
+──────── summary ────────
+PAVEXACT  FAIL   347.7 s
+total            347.7 s
+
+BATTERY: FAIL — never deliver red.

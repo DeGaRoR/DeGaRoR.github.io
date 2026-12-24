@@ -1,1 +1,38 @@
-RUNNING - disc-e (from * World · airfields), by [CLOUD] WORKER-9, started 14:17:47Z. PREMISES SKIPPED-TIMING (its check 9c: 'the built solve is under 8 s', Date.now): taken out of the --only list; the rest of the command as given.
+DONE - disc-e (from * World · airfields), by [CLOUD] WORKER-9, 14:17-16:02Z. Ref 644b09348d9d2bb10b481a9fe3f22a575108c29c, fresh detached worktree, HEAD checked; the command's own build, never committed.
+
+The command ran as given, except: PREMISES SKIPPED-TIMING (its check 9c 'the built solve is under 8 s' is a Date.now wall-clock limit, which this lane refuses), taken out of the --only list. Chain exit 1 (= the gate run's exit).
+  _liftcut_delta dump off / dump on / cmp -> reach.txt (whole, 102 lines); the .bin files removed by the command, none committed. (The dumps' off.json / on.json are not committed: not asked for, 16K / 16K.)
+  terrain_match.js --preset gamer -> tm_gamer.txt (whole, 531 lines).
+
+Gates (node tools/run_gates.js --only=... --jobs=2):
+  GROUNDQUERY PASS     3.7 s
+  PAVEXACT  NO VERDICT in this run (see below)
+  TERRAINMATCH FAIL  1587.1 s
+  MUDLADDER PASS    71.7 s
+  PAVEMENT  PASS    83.8 s
+  MICRO     PASS   205.5 s
+  AFB0220   PASS   583.1 s
+  STRIPGROUND PASS     8.0 s
+  PREMISES  SKIPPED-TIMING
+
+  PAVEXACT: in the --jobs=2 run it printed 'GATE PAVEXACT: FAIL' with ONE row, 'FAIL the old child: exit null': the kernel OOM-killed its child (dmesg: node, 6.7 GB anon-rss) while the box also ran another job's ROUNDTRIP. A kill = NO VERDICT. The retry meant to run alone shared the box with another job by WORKER-9's mistake and was killed the same way (pavexact_retry1_NOT_ALONE.log; child 7.1 GB). Run truly alone (node tools/run_gates.js --no-build --only=PAVEXACT --jobs=1, 15:50-16:02Z): GATE PAVEXACT: PASS (pavexact_retry2_alone.log). Its two children each take ~7 GB (--max-old-space-size=6144).
+
+  TERRAINMATCH FAIL, every FAIL row:
+    FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst -20.1 mm, w17 jodel on tier (patch))
+    FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+    FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3610238 (patch 473472, pavement 3128574, tier 8192))
+    FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836746 (patch 455536, pavement 3373018, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4387278 (patch 1250512, pavement 3128574, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4669082 (patch 1287872, pavement 3373018, tier 8192))
+
+TOTALS: 7 PASS (GROUNDQUERY, MUDLADDER, PAVEMENT, MICRO, AFB0220, STRIPGROUND, PAVEXACT on its alone run), 1 FAIL (TERRAINMATCH), 1 SKIPPED-TIMING (PREMISES).

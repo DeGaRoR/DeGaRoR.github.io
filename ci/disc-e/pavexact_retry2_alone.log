@@ -1,0 +1,10 @@
+=== PAVEXACT ===
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":5480710,"enabled":false} / {"checks":5480672,"rejected":2791435,"exact":2689275,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 740 -> 870, during the strips 740 -> 870, typed arrays 2929 -> 2944
+GATE PAVEXACT: PASS
+
+──────── summary ────────
+PAVEXACT  PASS   708.8 s
+total            708.8 s
+
+BATTERY: PASS
