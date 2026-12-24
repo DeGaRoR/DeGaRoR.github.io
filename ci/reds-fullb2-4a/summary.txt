@@ -1,0 +1,66 @@
+reds-fullb2-4a on 3d854a84c27e3d19210c3d96f2d6763cb9284177 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 14 lines done; updated 23:26:26Z
+
+line 00 (node tools/build.js   # brutus-2 is SOUR): pending
+line 01 (node -e "const f=require('fs');const a=f): pending
+WORLDRAIL pending (line 02)
+CAGEFIT pending (line 02)
+SWAY pending (line 02)
+REFBLOCK pending (line 02)
+CARDDRAG pending (line 02)
+SCENERY pending (line 02)
+ROADLOD pending (line 02)
+WINGSPLIT pending (line 02)
+SURF pending (line 02)
+WIRES pending (line 02)
+ANIMALS pending (line 02)
+WINDRASTER pending (line 03)
+SOILWET pending (line 03)
+CABIN pending (line 03)
+BAY pending (line 03)
+PATCHFAR pending (line 03)
+MISSIONPROPS pending (line 03)
+CERTGATES pending (line 03)
+MIXLEAD pending (line 03)
+CREWSYM pending (line 03)
+HOUSE pending (line 03)
+PAVEMENT pending (line 03)
+MOUNT pending (line 03)
+NEWPLANE pending (line 03)
+GPSFACE pending (line 04)
+BEAMSIMD pending (line 04)
+TRAILER pending (line 04)
+LIGHTWING pending (line 04)
+SKISFLY pending (line 05)
+TERRAINMATCH pending (line 05)
+PREMCOOK pending (line 05)
+DMGNOSE pending (line 05)
+ROUTE pending (line 06)
+POSEHIDDEN pending (line 07)
+PARKED pending (line 08)
+HOUSEWORKER pending (line 09)
+SIMWORKER-PLACE pending (line 10)
+TOW pending (line 11)
+DERIVED (7 aeroplanes) pending
+GEARFALL pending (line 13)
+WATERRAMP pending (line 13)
+DMGSKINGPU pending (line 13)
+AIDS pending (line 13)
+WHEELSIZE pending (line 13)
+SIMWORKER pending (line 13)
+BENCH pending (line 13)
+DMGFPS pending (line 13)
+WATERDAMP pending (line 13)
+STAGES pending (line 13)
+KTX2 pending (line 13)
+BOATLAB pending (line 13)
+OBSTACLE pending (line 13)
+COOKRETRY pending (line 13)
+
+SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/README.txt):
+  COOKWAIT SKIPPED-BROWSER
+  UILAYER SKIPPED-BROWSER
+  FLIGHTREC SKIPPED-BROWSER
+  TUTORWALK SKIPPED-BROWSER
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 4
