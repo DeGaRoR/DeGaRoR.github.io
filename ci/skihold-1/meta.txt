@@ -6,3 +6,7 @@ h pushed: b81c72f63c CI skihold-1: 3f0b1e95b refs h in: h 4 pass 4 fail 0 no-ver
 m: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked out (HEAD verified), build exit 0 2026-12-24T11:44:37Z
 m: gates start 2026-12-24T11:44:37Z
 m: gates end ===== EXIT 1 2026-12-24T12:50:19Z; to rerun alone: none
+m pushed: 8612f4b251 CI skihold-1: 3f0b1e95b refs h+m in: h 4 pass 4 fail 0 no-verdict, m 4 pass 4 fail 0 no-verdict 12:50:22
+q: 1772aaeac2a868415df742afcf48fbc289141dd4 checked out (HEAD verified), build exit 0 2026-12-24T12:50:34Z
+q: SKISARDENT end ===== EXIT 1 2026-12-24T13:07:03Z
+q: direct end ===== EXIT 0 2026-12-24T14:29:34Z; trace files: 8
