@@ -1,4 +1,4 @@
-RUNNING t2-c
+RUNNING t2-c: batch 1 of 1 since 2026-12-24T13:44:26Z
 G1 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
-files: ./ (3 files, from /workspace/worker6/t2-c-files)
+files: ./ (6 files, from /workspace/worker6/t2-c-files)
