@@ -1,0 +1,73 @@
+DONE
+JOB brutus1-ungf. CARD 9516e068ac6240917ac9ffc003ee0818e0265218 (built), MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (as committed, no build).
+No gate on either side had a no-verdict marker (no ETIMEDOUT / exit null / SIGKILL); no reruns were needed.
+
+== CARD verdicts (each gate's own GATE line) ==
+  GATE TOW: FAIL
+  GATE TOW: PASS
+  GATE TOW: PASS
+  GATE SKIS: FAIL (5)
+  GATE SKISARDENT: FAIL (2)
+  GATE REALBAND: FAIL
+  GATE COMMITHYGIENE: PASS
+  GATE JOINPARITY: PASS
+  GATE ANGLEDLEG: PASS
+  GATE POD: PASS
+  GATE CONTRACTS: PASS
+  GATE PROCURE: PASS
+  GATE SNAPSHOTS: PASS
+  GATE FREIGHT: FAIL (1 of 2570)
+  GATE ENERGY: PASS
+  GATE ENGCONFIG: FAIL
+  (TOW has 3 shards: shard 0/3 FAIL, 1/3 PASS, 2/3 PASS)
+
+== MASTER verdicts (card red gates only: TOW, SKIS, SKISARDENT, REALBAND, FREIGHT, ENGCONFIG) ==
+  GATE TOW: FAIL
+  GATE TOW: PASS
+  GATE TOW: PASS
+  GATE SKIS: PASS
+  GATE SKISARDENT: FAIL (1)
+  GATE REALBAND: PASS
+  GATE FREIGHT: PASS
+  GATE ENGCONFIG: FAIL
+
+== Card FAIL rows (NEW = not on master; same = on master) ==
+-- TOW (shard 0/3) --
+  same (the ALTIPORT check is red on master too, numbers differ): FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+  master's row: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+-- SKIS (master PASS, so all NEW) --
+  NEW: FAIL builds/cub_2026-09-20_corrected.json: def 229dd079f18c, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+  NEW: FAIL builds/jodel_2026-09-20_corrected.json: def 3f26a87af3e7, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+  NEW: FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def d2a8825d0915, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+  NEW: FAIL bugReports/cessnaFloatsWOrks.json: def 794c035fa013, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+  NEW: FAIL builds/candidates/carbon_cub_ss.json: def 9d9d6af171c1, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+-- SKISARDENT --
+  NEW: FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+      (master: ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage)
+  same (numbers differ): FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5509 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+      master's row: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+-- REALBAND (master PASS) --
+  NEW: FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+  (the 'selftest red on ...' lines are the gate's own self-test, present on both sides; not FAIL rows)
+-- FREIGHT (master PASS) --
+  NEW: the 1 failing check (no FAIL label; the only row in the block): - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+-- ENGCONFIG --
+  same: FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  NEW (differs): FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+      master's row: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+      i.e. pushpull and trimotor DIFFERS are on both; 'four: DIFFERS from the saved file' is NEW on the card (master: 'four: the saved file is the bake').
+
+NEW rows count: 10 (SKIS 5, SKISARDENT 1, REALBAND 1, FREIGHT 1, ENGCONFIG 1 changed row [four DIFFERS], plus 0 for TOW). Master-only rows: none.
+
+== SKISARDENT legs (build / mass / fuelL) ==
+  card:
+    "case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144
+    "case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144
+    "case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144
+    "case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144
+  master:
+    "case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144
+    "case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144
+    "case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144
+    "case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144
+  card mass 1472 vs master 1460 (+12 kg), fuelL 144 both, build pc6_skis.json both.
