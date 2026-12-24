@@ -1,1 +1,78 @@
-RUNNING deform-toelift
+DONE on 8a5ccf49fd843ad125e386bd948485c96449bfc7, P = 9.bullS=2,9.vP=12,10.bullS=0. (a) landings --lift 0.15 --v0f 1.0, run m neutral | back (CAPSIZED marked): cub_powder ; pc6_powder ; cub_packed. (b) --to lift-off m: cub_powder ; pc6_powder.
+  toeLift=0:   (a) 23.4 CAPSIZED | 31.7 CAPSIZED ; 68.6 | 66.0 ; 140.7 | 132.9   (b) 165.3 ; 118.2
+  toeLift=0.5: (a) 24.9 CAPSIZED | 39.4 CAPSIZED ; 73.7 | 70.5 ; 140.7 | 132.9   (b) 136.7 ; 107.4
+  toeLift=1.0: (a) 26.3 CAPSIZED | 46.1 not capsized ; 78.8 | 75.0 ; 140.7 | 132.9   (b) 121.9 ; 101.7
+  toeLift=1.7: (a) 28.8 CAPSIZED | 50.2 not capsized ; 85.9 | 81.3 ; 140.7 | 132.9   (b) 110.3 ; 96.6
+NB (b) with --back also prints the --back landing rows (from the ground, the default v0f 1.15); they are in the logs b_T*.log, not used here. HEAD checked, built (uncommitted); 8 runs exit 0. Full logs ci/deform-toelift/out/.
+
+######## (a) toeLift=0 table
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 15.92 | 23.4 | 1.9 | 5.405 (0.551) | 0.12 | 15.9->12.7: 3.195; 12.7->8: 7.452 | 0 | true |
+| cub_powder_back | 609 | 15.92 | 31.7 | 3 | 3.996 (0.407) | 0.12 | 15.9->12.7: 3.148; 12.7->8: 3.848; 8->3.2: 7.841 | 0 | true |
+| pc6_powder | 1460 | 19.48 | 68.6 | 7.5 | 2.766 (0.282) | 0.12 | 19.5->15.6: 2.769; 15.6->9.7: 3.047; 9.7->3.9: 2.474 | 16.1 | false |
+| pc6_powder_back | 1460 | 19.48 | 66 | 7.3 | 2.875 (0.293) | 0.12 | 19.5->15.6: 2.907; 15.6->9.7: 3.191; 9.7->3.9: 2.512 | 16.1 | false |
+| cub_packed | 609 | 15.92 | 140.7 | 22.2 | 0.901 (0.092) | 0.04 | 15.9->12.7: 1.276; 12.7->8: 0.989; 8->3.2: 0.571 | 0.4 | false |
+| cub_packed_back | 609 | 15.92 | 132.9 | 21.6 | 0.953 (0.097) | 0.04 | 15.9->12.7: 1.549; 12.7->8: 1.009; 8->3.2: 0.576 | 0.4 | false |
+######## (b) toeLift=0
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 12
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 0
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+| cub_powder_to | 609 | 165.3 | 19.1 | 18 | 88 | 0.12 |  |
+| pc6_powder_to | 1460 | 118.2 | 9.9 | 27.6 | 89 | 0.12 |  |
+
+######## (a) toeLift=0.5 table
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 15.92 | 24.9 | 2 | 5.099 (0.52) | 0.12 | 15.9->12.7: 3.007; 12.7->8: 6.909 | 0 | true |
+| cub_powder_back | 609 | 15.92 | 39.4 | 4.4 | 3.215 (0.328) | 0.12 | 15.9->12.7: 2.959; 12.7->8: 3.416; 8->3.2: 3.193 | 0 | true |
+| pc6_powder | 1460 | 19.48 | 73.7 | 7.9 | 2.576 (0.263) | 0.12 | 19.5->15.6: 2.533; 15.6->9.7: 2.82; 9.7->3.9: 2.368 | 16.1 | false |
+| pc6_powder_back | 1460 | 19.48 | 70.5 | 7.7 | 2.692 (0.274) | 0.12 | 19.5->15.6: 2.694; 15.6->9.7: 2.956; 9.7->3.9: 2.402 | 16.1 | false |
+| cub_packed | 609 | 15.92 | 140.7 | 22.2 | 0.901 (0.092) | 0.04 | 15.9->12.7: 1.276; 12.7->8: 0.989; 8->3.2: 0.571 | 0.4 | false |
+| cub_packed_back | 609 | 15.92 | 132.9 | 21.6 | 0.953 (0.097) | 0.04 | 15.9->12.7: 1.549; 12.7->8: 1.009; 8->3.2: 0.576 | 0.4 | false |
+######## (b) toeLift=0.5
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 12
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 0.5
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+| cub_powder_to | 609 | 136.7 | 16.3 | 18 | 88 | 0.12 |  |
+| pc6_powder_to | 1460 | 107.4 | 9.3 | 27.1 | 89 | 0.12 |  |
+
+######## (a) toeLift=1.0 table
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 15.92 | 26.3 | 2.1 | 4.813 (0.491) | 0.12 | 15.9->12.7: 2.846; 12.7->8: 6.493 | 0 | true |
+| cub_powder_back | 609 | 15.92 | 46.1 | 6.1 | 2.752 (0.28) | 0.12 | 15.9->12.7: 2.786; 12.7->8: 2.978; 8->3.2: 2.433 | 12.8 | false |
+| pc6_powder | 1460 | 19.48 | 78.8 | 8.3 | 2.41 (0.246) | 0.12 | 19.5->15.6: 2.341; 15.6->9.7: 2.619; 9.7->3.9: 2.268 | 16.1 | false |
+| pc6_powder_back | 1460 | 19.48 | 75 | 8 | 2.531 (0.258) | 0.12 | 19.5->15.6: 2.516; 15.6->9.7: 2.75; 9.7->3.9: 2.303 | 16.1 | false |
+| cub_packed | 609 | 15.92 | 140.7 | 22.2 | 0.901 (0.092) | 0.04 | 15.9->12.7: 1.276; 12.7->8: 0.989; 8->3.2: 0.571 | 0.4 | false |
+| cub_packed_back | 609 | 15.92 | 132.9 | 21.6 | 0.953 (0.097) | 0.04 | 15.9->12.7: 1.549; 12.7->8: 1.009; 8->3.2: 0.576 | 0.4 | false |
+######## (b) toeLift=1.0
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 12
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 1.0
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+| cub_powder_to | 609 | 121.9 | 14.8 | 18 | 88 | 0.12 |  |
+| pc6_powder_to | 1460 | 101.7 | 9 | 27.1 | 89 | 0.12 |  |
+
+######## (a) toeLift=1.7 table
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 15.92 | 28.8 | 2.3 | 4.397 (0.448) | 0.12 | 15.9->12.7: 2.634; 12.7->8: 5.626 | 0 | true |
+| cub_powder_back | 609 | 15.92 | 50.2 | 6.5 | 2.525 (0.257) | 0.12 | 15.9->12.7: 2.576; 12.7->8: 2.661; 8->3.2: 2.288 | 12.8 | false |
+| pc6_powder | 1460 | 19.48 | 85.9 | 8.9 | 2.21 (0.225) | 0.12 | 19.5->15.6: 2.112; 15.6->9.7: 2.383; 9.7->3.9: 2.14 | 16.1 | false |
+| pc6_powder_back | 1460 | 19.48 | 81.3 | 8.6 | 2.336 (0.238) | 0.12 | 19.5->15.6: 2.305; 15.6->9.7: 2.506; 9.7->3.9: 2.173 | 16.1 | false |
+| cub_packed | 609 | 15.92 | 140.7 | 22.2 | 0.901 (0.092) | 0.04 | 15.9->12.7: 1.276; 12.7->8: 0.989; 8->3.2: 0.571 | 0.4 | false |
+| cub_packed_back | 609 | 15.92 | 132.9 | 21.6 | 0.953 (0.097) | 0.04 | 15.9->12.7: 1.549; 12.7->8: 1.009; 8->3.2: 0.576 | 0.4 | false |
+######## (b) toeLift=1.7
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 12
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 1.7
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+| cub_powder_to | 609 | 110.3 | 13.6 | 18 | 88 | 0.12 |  |
+| pc6_powder_to | 1460 | 96.6 | 8.6 | 27 | 89 | 0.12 |  |
